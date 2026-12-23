@@ -32,8 +32,8 @@ for response in paginator.paginate():
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-examples.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-examples.rst, tag 1.44.15; retrieved 2026-12-02)
-- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-users.html (retrieved 2026-12-02): listing IAM users with a paginator is a read-only example of the IAM client calls shown in this section.
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-examples.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/iam-examples.rst, tag 1.45.7; retrieved 2026-12-24)
+- Snippet taken from https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-users.html (retrieved 2026-12-24): listing IAM users with a paginator is a read-only example of the IAM client calls shown in this section.
 
 ## Related
 

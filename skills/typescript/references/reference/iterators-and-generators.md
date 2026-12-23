@@ -31,7 +31,7 @@ for (let i of list) {
 }
 ```
 
-- Targeting ES5 (without `downlevelIteration`): iterators are only allowed on values of `Array` type; `for..of` on a non-Array value is an error even if it implements `Symbol.iterator`. With `downlevelIteration` enabled (TypeScript 6.0 and earlier only), non-Array iterables that implement `Symbol.iterator` are also downleveled. The compiler generates a simple `for` loop (without `downlevelIteration`):
+- Targeting ES5 (TypeScript 6.0 and below, without `downlevelIteration`): iterators are only allowed on values of `Array` type; `for..of` on a non-Array value is an error even if it implements `Symbol.iterator`. With `downlevelIteration` enabled (TypeScript 6.0 and earlier only), non-Array iterables that implement `Symbol.iterator` are also downleveled. The compiler generates a simple `for` loop (without `downlevelIteration`):
 
 ```js
 var numbers = [1, 2, 3];
@@ -43,6 +43,7 @@ for (var _i = 0; _i < numbers.length; _i++) {
 
 - Targeting ECMAScript 2015 and higher: the compiler generates `for..of` loops that target the engine's built-in iterator implementation.
 - Deprecated (6.0) / Removed (7.0): `target: es5` and `downlevelIteration` (the ES5 section above) are deprecated in 6.0 and no longer supported in 7.0 (6.0 release notes, 7.0 announcement).
+- Source: https://www.typescriptlang.org/docs/handbook/iterators-and-generators.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

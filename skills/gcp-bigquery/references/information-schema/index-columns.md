@@ -35,12 +35,12 @@ When you query the `INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS` view, the query res
 The `INFORMATION_SCHEMA.SEARCH_INDEX_COLUMNS` view has the following schema:
 
 | Column name | Data type | Value |
-|---|---|---|---|
+|---|---|---|
 | `index_catalog` | `STRING` | The name of the project that contains the dataset. |
 | `index_schema` | `STRING` | The name of the dataset that contains the index. |
 | `table_name` | `STRING` | The name of the base table that the index is created on. |
 | `index_name` | `STRING` | The name of the index. |
-| `index_column_name` | `STRING` | The name of the top-level indexed column. |   |
+| `index_column_name` | `STRING` | The name of the top-level indexed column. |
 | `index_field_path` | `STRING` | The full path of the expanded indexed field, starting with the column name. Fields are separated by a period. |
 
 For stability, we recommend that you explicitly list columns in your information schema queries instead of

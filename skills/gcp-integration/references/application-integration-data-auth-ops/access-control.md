@@ -52,8 +52,12 @@ https://www.googleapis.com/auth/cloud-platform
 - Predefined roles for Application Integration are listed at https://docs.cloud.google.com/application-integration/docs/integrations-access-permissions.
 - The default service account is created during provisioning with the basic IAM roles and permissions; the source does not recommend it as the identity for integrations. For granting additional roles or permissions to it, see https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access.
 - Run-as authorization change: the Authentication rule row and the optional service account are as the source states them. Per https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes, every run must now have an explicit identity (the triggering user or a run-as service account); this already applies to integrations created on or after October 15, 2026 and applies to all existing integrations starting January 15, 2027 (UTC). Do not rely on the default-service-account fallback for new integrations.
-- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-11-18; CC BY 4.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/access-control (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Templates (Preview): starting December 7, 2026, Viewer (`roles/viewer`), Reader (`roles/reader`), Integrations Viewer (`roles/integrations.viewer`) and Support User (`roles/iam.supportUser`) no longer include `integrations.templates.share`, `integrations.templates.unshare` and `integrations.templates.use`; principals with only these roles receive `PERMISSION_DENIED`. Sharing or unsharing a template, creating an integration from a template or importing a template into an existing integration needs a role with these permissions, such as Application Integration Editor (`roles/integrations.integrationEditor`), Application Integration Admin (`roles/integrations.integrationAdmin`) or Integrations Admin (`roles/integrations.admin`). The release note also lists the basic roles Editor (`roles/editor`) and Owner (`roles/owner`).
+- Source: https://docs.cloud.google.com/application-integration/docs/release-notes (December 7, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/share-templates (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/create-integration-from-templates (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-12-24; CC BY 4.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/access-control (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

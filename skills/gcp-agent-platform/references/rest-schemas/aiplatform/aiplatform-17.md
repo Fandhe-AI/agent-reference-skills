@@ -2032,6 +2032,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.format` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use FetchFeatureValuesRequest.data_format." REST JSON field name of the replacement (a separate field with its own type; see its row): `dataFormat` (`data_format` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.id` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
+- Not confirmed: the `displayName` descriptions of `GoogleCloudAiplatformV1beta1FunctionResponseBlob` and `GoogleCloudAiplatformV1beta1FunctionResponseFileData` give the reference as `{"$ref": ""}`, with an empty value in the Discovery document. The Discovery document drops angle-bracket placeholders of the source comments, so the value may be missing here; do not send an empty `$ref`, and check the product documentation for the value.
 
 ## Related
 

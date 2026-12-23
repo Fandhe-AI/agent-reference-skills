@@ -8,6 +8,38 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `schemas:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `schemas` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-resource-based-schemas.html (lines 79-105 of its Markdown twin https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-resource-based-schemas.md, retrieved 2026-12-24, verbatim: a resource-based policy example, not an identity-based policy, from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Test",
+            "Effect": "Allow",
+            "Action": [
+                "schemas:DescribeRegistry",
+                "schemas:ListSchemas",
+                "schemas:SearchSchemas",
+                "schemas:DescribeSchema",
+                "schemas:ListSchemaVersions",
+                "schemas:DescribeCodeBinding",
+                "schemas:GetCodeBindingSource"
+            ],
+            "Principal": {
+                "AWS": [
+                    "109876543210"
+                ]
+            },
+            "Resource": [
+                "arn:aws:schemas:us-east-1:012345678901:registry/default",
+                "arn:aws:schemas:us-east-1:012345678901:schema/default*"
+            ]
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -100,8 +132,8 @@ Use `schemas:<Action>` in the `Action` element of an IAM policy. The tables belo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `schemas:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-resource-based-schemas.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-resource-based-schemas.md). The policy example in Signature / Usage (a resource-based policy example, not an identity-based policy) is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

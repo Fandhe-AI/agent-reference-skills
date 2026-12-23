@@ -14,21 +14,15 @@ To begin, create a style that you can apply to your user pool or an app client.
 
 1. [Create a domain](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html) from the **Domain** tab, or update your existing domain. Under **Branding version**, set your domain to use **Managed login**.
 
-1. Delete the existing app client style, if any.
-
-   1. In the **App clients** menu, select your app client.
-
-   1. Under **Managed login style**, select the style assigned to your app client.
-
-   1. Choose **Delete style**. Confirm your selection.
+1. You don't have to remove the style that your app client already displays. When you assign another style, Amazon Cognito replaces the assignment in one step. To change the style of an app client that you have already set up, open the **App clients** menu, select your app client, and choose a style under **Managed login style**.
 
 1. Navigate to the **Managed login** menu in your user pool. If you haven't already, follow the prompt to select a [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) that includes managed login. You can also select **Preview this feature** if you want to check out the branding editor without making changes.
 
 1. Under **Styles**, choose **Create a style**.
 
-1. Choose the app client that you want to assign your style to and select **Create**. You can also create a new app client.
+1. Enter a **Style name**, choose the app clients that you want to display your style, and select **Create**. You can choose more than one app client, create a new one, or create the style without app clients.
 
-1. The Amazon Cognito console launches the branding editor.
+1. The Amazon Cognito console launches the branding editor. When your style has more than one app client, choose the app client that the preview and the editor represent. Your edits apply to the style itself, so they affect every app client that displays it.
 
 1. Choose a tab where you want to start editing, or select **Launch editor** and enter [quick setup](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html#branding-designer-quick-setup). The following tabs are available:  
 **Components**  
@@ -62,9 +56,69 @@ To enter the visual editor for a component, choose the edit icon in the tile for
 
 You can also apply branding to a managed login style with the API operations [CreateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html) and [UpdateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateManagedLoginBranding.html). These operations are ideal for creating identical or slightly modified versions of a branding style for another app client or user pool. Query the managed login branding of an existing style with the API operation [DescribeManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBranding.html), then modify the output as needed and apply it to another resource.
 
-The `UpdateManagedLoginBranding` operation doesn't change the app client that your style is applied to. It only updates the existing style that's assigned to an app client. To completely replace the style for an app client, delete the existing style with [DeleteManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteManagedLoginBranding.html) and assign a new style with `CreateManagedLoginBranding`. In the Amazon Cognito console, the same is true: you must delete the existing style and create a new one.
+The `UpdateManagedLoginBranding` operation changes the settings of a style. It doesn't change the app clients that display the style. To change the style that an app client displays, assign the other style with `AssociateManagedLoginBranding`. You don't have to delete the current style and create a new one.
+
+To work with the styles in a user pool, list them with [ListManagedLoginBrandings](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListManagedLoginBrandings.html). The response has a summary of each style, including the `ManagedLoginBrandingName` that you set in your create or update request. Give your styles names that describe the applications they serve, for example `retail-apps`, so that you can tell them apart in the response. To find the app clients that display a style, pass its ID to [ListManagedLoginBrandingAssociations](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListManagedLoginBrandingAssociations.html).
 
 Setting up managed login branding in an API or SDK request requires that your settings be embedded in a JSON file that's converted to a `Document` datatype. The following is guidance for images that you can add and for generating programmatic requests to configure a branding style.
+
+#### Share one style between app clients
+
+When several app clients in a user pool present the same managed login pages, assign them one style instead of maintaining a copy of your settings for each one. An update to the style then applies to every app client that displays it. You can assign a style to a maximum of 100 app clients. For more information about the limit, see [Amazon Cognito user pools resource quotas](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#resource-quotas-cup).
+
+##### Amazon Cognito console
+
+**To assign a style to more app clients**
+
+1. In your user pool, choose the **Managed login** menu. Under **Styles**, choose the style that you want to share.
+
+1. Under **App clients**, choose **Assign app clients**.
+
+1. Select the app clients that you want to display the style, then choose **Assign**. The app clients that you assigned now display the style in managed login, and later updates to the style apply to all of them.
+
+To stop an app client from displaying the style, select it under **App clients** and choose **Remove**. The app client then has no style, and its managed login pages are unavailable until you assign one.
+
+> [!NOTE]
+> You can assign a style to a maximum of 100 app clients. For more information about the limit, see [Amazon Cognito user pools resource quotas](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#resource-quotas-cup).
+
+##### Amazon Cognito user pools API
+
+Omit `ClientId` from your [CreateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html) request to create a style that no app client displays yet. The following is an example JSON request body that creates a named style with the default settings that Amazon Cognito provides:
+
+```json
+{
+   "ManagedLoginBrandingName": "retail-apps",
+   "UseCognitoProvidedValues": true,
+   "UserPoolId": "us-east-1_EXAMPLE"
+}
+```
+
+Replace the example values with your own:
+- `ManagedLoginBrandingName`: a name that identifies the style when you list the styles in your user pool.
+- `UseCognitoProvidedValues`: specifies whether the style applies the default settings that Amazon Cognito manages. When you set this to `true`, omit `Settings` and `Assets`.
+- `UserPoolId`: the ID of your user pool.
+
+Record the `ManagedLoginBrandingId` from the response, then assign the style to each app client with an `AssociateManagedLoginBranding` request. The following is an example JSON request body:
+
+```json
+{
+   "ClientId": "1example23456789",
+   "ManagedLoginBrandingId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+   "UserPoolId": "us-east-1_EXAMPLE"
+}
+```
+
+Replace the example values with your own:
+- `ClientId`: the ID of the app client that you want to display the style.
+- `ManagedLoginBrandingId`: the ID of the style, from the `CreateManagedLoginBranding` response.
+- `UserPoolId`: the ID of your user pool.
+
+To move an app client to a different style, send an `AssociateManagedLoginBranding` request with the other style's ID. To remove a style from an app client without replacing it, send a `DisassociateManagedLoginBranding` request. The app client has no style until you assign one, and its managed login pages are unavailable.
+
+> [!NOTE]
+> You can delete a style that has no app clients or one app client. To delete a style that several app clients display, first remove the other assignments. This restriction prevents the deletion of a style from changing the managed login pages of app clients that you didn't intend to change.
+>
+> Deleting an app client doesn't delete the style that it displayed. The style remains in your user pool, and you can assign it to other app clients or delete it.
 
 #### Image assets
 
@@ -164,11 +218,12 @@ svg, a, altglyph, altglyphdef, altglyphitem, animatecolor, animatemotion, animat
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); tabbed sections are written as sub-sections or italic labels named after the tabs; callouts are written as GitHub alerts; links to in-page anchors that have no heading in this skill page are written as absolute links to the source page; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
+- The generated pages under `references/api/` are built from `api-models-aws` commit `5f67801665323ce243c208079783ed895324e99a` (2026-11-30): they have no `AssociateManagedLoginBranding`, `DisassociateManagedLoginBranding`, `ListManagedLoginBrandings` or `ListManagedLoginBrandingAssociations` operation and mark `ClientId` of `CreateManagedLoginBranding` as required, while https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html (retrieved 2026-12-24) shows `ClientId` as `Required: No`.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
-- Omitted: the "Tools for managed login branding operations" section (its introduction, the "To update branding in the user pools API" procedure and the example `DescribeManagedLoginBrandingByClient` request body), because the procedure sends the response body with only the top-level `ManagedLoginBranding` element removed, while the response syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBrandingByClient.html (retrieved 2026-12-11) includes `CreationDate`, `LastModifiedDate` and `UseCognitoProvidedValues`, which are not all in the request syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html (retrieved 2026-12-11), and that page states for `UseCognitoProvidedValues`: "When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request."
+- Omitted: the "Tools for managed login branding operations" section (its introduction, the "To update branding in the user pools API" procedure and the example `DescribeManagedLoginBrandingByClient` request body), because the procedure sends the response body with only the top-level `ManagedLoginBranding` element removed, while the response syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBrandingByClient.html (retrieved 2026-12-24) includes `CreationDate`, `LastModifiedDate` and `UseCognitoProvidedValues`, which are not all in the request syntax of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html (retrieved 2026-12-24), and that page states for `UseCognitoProvidedValues`: "When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request."
 - Omitted: the empty **Foundation** and **Components** headings under Detailed settings.
 
 ## Related

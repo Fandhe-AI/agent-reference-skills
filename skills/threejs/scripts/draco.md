@@ -19,7 +19,7 @@ const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('/draco/');
 ```
 
-r186 で `setDecoderPath()` はパス文字列に加え、各デコーダーファイルの URL を明示した config オブジェクトも受け取る（シグネチャは `path : string | Object`）。config オブジェクトのキー構成は原本に記載がないため省略。
+`setDecoderPath()` はパス文字列のほか、各デコーダーファイルの URL を持つオブジェクト `{ js, wasm }` も受け取る（JSDoc の型は `string|{js:string, wasm:string}`）。オブジェクトで渡すと JS 版デコーダーへのフォールバックは無く、WebAssembly が必須。呼ばない場合は、three に同梱の `examples/jsm/libs/draco/` を `import.meta.url` からの相対で参照する。
 
 ## DRACOLoader のセットアップ（CDN デコーダー使用）
 
@@ -69,4 +69,5 @@ dracoLoader.dispose();
 
 ## Notes
 
-- `setDecoderConfig()` は r185 で deprecated（Migration Guide 184 → 185）。将来 `DRACOLoader` は WASM のみを使用する予定。
+- `setDecoderConfig()` は r185 で deprecated（Migration Guide 184 → 185）。r188 のソースの警告文では r194 で削除予定。将来 `DRACOLoader` は WASM のみを使用する予定。
+- Source: https://github.com/mrdoob/three.js/blob/r188/examples/jsm/loaders/DRACOLoader.js（タグ r188、2026-12-24 取得）

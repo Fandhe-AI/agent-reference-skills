@@ -12,7 +12,7 @@
 | Amazon S3 | Boto 2.x contains a number of customizations to make working with Amazon S3 buckets and keys easy. | [migrations3.md](./migrations3.md) |
 | What's new | Boto3 is a ground-up rewrite of Boto. | [new.md](./new.md) |
 | Paginators | Some AWS operations return results that are incomplete and require subsequent requests in order to attain the entire result set. | [paginators.md](./paginators.md) |
-| Quickstart | This guide details the steps needed to install or update the AWS SDK for Python. | [quickstart.md](./quickstart.md) |
+| Quickstart | This guide details the steps needed to install or update the AWS SDK for Python (Boto3). | [quickstart.md](./quickstart.md) |
 | Resources | Resources represent an object-oriented interface to Amazon Web Services (AWS). | [resources.md](./resources.md) |
 | Security | Cloud security at Amazon Web Services (AWS) is the highest priority. | [security.md](./security.md) |
 | Session | A session manages state about a particular configuration. | [session.md](./session.md) |

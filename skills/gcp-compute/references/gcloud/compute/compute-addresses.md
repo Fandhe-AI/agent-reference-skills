@@ -24,7 +24,8 @@ SYNOPSIS
         [--addresses=ADDRESS,[ADDRESS,...] | --ip-version=IP_VERSION]
         [--global | --region=REGION]
         [--internal-range=INTERNAL_RANGE | --ip-collection=IP_COLLECTION]
-        [GCLOUD_WIDE_FLAG ...]
+        [--network-attachment=NETWORK_ATTACHMENT
+          : --service-class-id=SERVICE_CLASS_ID] [GCLOUD_WIDE_FLAG ...]
 
 DESCRIPTION
     gcloud compute addresses create is used to reserve one or more IP
@@ -118,10 +119,15 @@ FLAGS
         addresses.
 
      --purpose=PURPOSE
-        The purpose of the address resource. This field is not applicable to
-        external addresses. PURPOSE must be one of: VPC_PEERING,
+        The purpose of the address resource. VPC_PEERING,
+        SHARED_LOADBALANCER_VIP, GCE_ENDPOINT, IPSEC_INTERCONNECT, and
+        PRIVATE_SERVICE_CONNECT are only applicable to internal addresses.
+        PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0 and
+        PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1 are only applicable to
+        global external addresses. PURPOSE must be one of: VPC_PEERING,
         SHARED_LOADBALANCER_VIP, GCE_ENDPOINT, IPSEC_INTERCONNECT,
-        PRIVATE_SERVICE_CONNECT.
+        PRIVATE_SERVICE_CONNECT, PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0,
+        PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1.
 
      --subnet=SUBNET
         If specified, the subnet name in which the address(es) should be
@@ -181,6 +187,25 @@ FLAGS
           must be in EXTERNAL_IPV6_FORWARDING_RULE_CREATION mode. If not
           specified, the address will be allocated from the Google-owned IP
           pool.
+
+     Flags for reserving an address with a network attachment.
+
+     --network-attachment=NETWORK_ATTACHMENT
+        Regional network attachment resource in which the address(es) should be
+        reserved.
+
+        This is used to reserve an internal IP address for a PSC interface.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --service-class-id=SERVICE_CLASS_ID
+        Regional Service Class ID of the producer service associated with the
+        address.
+
+        This is used in conjunction with --network-attachment to authorize
+        address reservation based on the service class. Can only be specified
+        if --network-attachment is also specified.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -847,6 +872,8 @@ SYNOPSIS
 | `gcloud compute addresses create` | `--region=REGION` | FLAGS | Region of the addresses to create. |
 | `gcloud compute addresses create` | `--internal-range=INTERNAL_RANGE` | FLAGS | If specified, the internal range from which to allocate the global internal IP address. |
 | `gcloud compute addresses create` | `--ip-collection=IP_COLLECTION` | FLAGS | If specified, the public delegated prefix (PDP) from which to allocate the BYOIP IP address. |
+| `gcloud compute addresses create` | `--network-attachment=NETWORK_ATTACHMENT` | FLAGS | Regional network attachment resource in which the address(es) should be reserved. |
+| `gcloud compute addresses create` | `--service-class-id=SERVICE_CLASS_ID` | FLAGS | Regional Service Class ID of the producer service associated with the address. |
 | `gcloud compute addresses delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the addresses to delete. |
 | `gcloud compute addresses delete` | `--global` | FLAGS | If set, the addresses are global. |
 | `gcloud compute addresses delete` | `--region=REGION` | FLAGS | Region of the addresses to delete. |
@@ -887,14 +914,14 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `move` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`. Apart from the `--clear-labels` examples (see the labels line below), the `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute addresses update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute addresses list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute addresses list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples and flag descriptions marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute addresses list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute addresses list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples and flag descriptions marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

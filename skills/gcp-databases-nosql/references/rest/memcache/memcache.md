@@ -41,7 +41,7 @@ Base URL: `https://memcache.googleapis.com`. Methods are listed by `id`; the `Ve
 - Creates a new Instance in a given location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Instance` (v1)](../../rest-schemas/memcache/memcache.md#instance), [`Instance` (v1beta2)](../../rest-schemas/memcache/memcache.md#instance-v1beta2); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `updateAvailable` (v1beta2 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `updateAvailable` (v1beta2 only; defined as `Output only` in the v1beta2 schema, so do not send it in a request body).
 
 ### `memcache.projects.locations.instances.delete`
 
@@ -82,7 +82,7 @@ Base URL: `https://memcache.googleapis.com`. Methods are listed by `id`; the `Ve
 - Updates an existing Instance in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Instance` (v1)](../../rest-schemas/memcache/memcache.md#instance), [`Instance` (v1beta2)](../../rest-schemas/memcache/memcache.md#instance-v1beta2); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `updateAvailable` (v1beta2 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `updateAvailable` (v1beta2 only; defined as `Output only` in the v1beta2 schema, so do not send it in a request body).
 
 ### `memcache.projects.locations.instances.rescheduleMaintenance`
 

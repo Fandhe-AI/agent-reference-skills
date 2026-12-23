@@ -147,7 +147,7 @@ Now utilities like `shadow-regal-blue`, `inset-shadow-regal-blue`, `ring-regal-b
 
 Migration (v3 → v4): the default shadow scale was renamed. The "bare" versions still work for backward compatibility, but `shadow-sm` will look different unless updated: replace v3 `shadow-sm` with `shadow-xs`, and v3 `shadow` with `shadow-sm`. `ring-opacity-*` was removed; use opacity modifiers like `ring-black/50`.
 
-Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/box-shadow.mdx` (fetched 2026-10-16); palette values from `tailwindlabs/tailwindcss@v4.3.3` `packages/tailwindcss/theme.css`.
+Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/box-shadow.mdx` (fetched 2026-10-16); palette values from `tailwindlabs/tailwindcss@v4.3.5` `packages/tailwindcss/theme.css`.
 
 ## Related
 

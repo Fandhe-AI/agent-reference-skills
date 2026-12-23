@@ -36,7 +36,7 @@ api_trigger/APITriggerX
 - Best practices: set the cohort size based on quota limits of the sub-integrations; use SYNC to collect sub-integration output; use ASYNC when a sub-integration may run longer than 2 minutes.
 - Do not use SYNC if a sub-integration takes longer than 2 minutes or if you combine the task with naturally asynchronous tasks such as the Approval task.
 - Usage limits: https://docs.cloud.google.com/application-integration/docs/quotas#usage-limits
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-for-each-parallel-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-for-each-parallel-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

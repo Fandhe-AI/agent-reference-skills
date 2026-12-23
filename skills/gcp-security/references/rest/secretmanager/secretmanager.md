@@ -43,7 +43,7 @@ Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; th
 - Creates a new Secret containing no SecretVersions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2); Response: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2)
-- Request body fields that not every version has (Discovery documents): `policyMember`, `secretType` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `secretType` (v1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `policyMember` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `secretmanager.projects.locations.secrets.delete`
 
@@ -92,7 +92,7 @@ Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; th
 - Updates metadata of an existing Secret.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2); Response: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2)
-- Request body fields that not every version has (Discovery documents): `policyMember`, `secretType` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `secretType` (v1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `policyMember` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `secretmanager.projects.locations.secrets.rotateSecret`
 
@@ -181,7 +181,7 @@ Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; th
 - Creates a new Secret containing no SecretVersions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2), [`Secret` (v1beta1)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta1); Response: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2), [`Secret` (v1beta1)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta1)
-- Request body fields that not every version has (Discovery documents): `policyMember`, `secretType` (v1 only); `annotations`, `customerManagedEncryption`, `etag`, `expireTime`, `rotation`, `topics`, `ttl`, `versionAliases`, `versionDestroyTtl` (v1, v1beta2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `secretType` (v1 only); `annotations`, `customerManagedEncryption`, `etag`, `expireTime`, `rotation`, `topics`, `ttl`, `versionAliases`, `versionDestroyTtl` (v1, v1beta2 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `policyMember` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `secretmanager.projects.secrets.delete`
 
@@ -230,7 +230,7 @@ Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; th
 - Updates metadata of an existing Secret.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2), [`Secret` (v1beta1)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta1); Response: [`Secret` (v1)](../../rest-schemas/secretmanager/secretmanager.md#secret), [`Secret` (v1beta2)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta2), [`Secret` (v1beta1)](../../rest-schemas/secretmanager/secretmanager.md#secret-v1beta1)
-- Request body fields that not every version has (Discovery documents): `policyMember`, `secretType` (v1 only); `annotations`, `customerManagedEncryption`, `etag`, `expireTime`, `rotation`, `topics`, `ttl`, `versionAliases`, `versionDestroyTtl` (v1, v1beta2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `secretType` (v1 only); `annotations`, `customerManagedEncryption`, `etag`, `expireTime`, `rotation`, `topics`, `ttl`, `versionAliases`, `versionDestroyTtl` (v1, v1beta2 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `policyMember` (v1 only; defined as `Output only` in the v1 schema, so do not send it in a request body).
 
 ### `secretmanager.projects.secrets.rotateSecret`
 

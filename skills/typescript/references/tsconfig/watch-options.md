@@ -4,7 +4,7 @@ source: https://www.typescriptlang.org/tsconfig/#watch-options
 
 # Watch and Build Modes + watchOptions
 
-The `assumeChangesOnlyAffectDirectDependencies` compiler option (Watch and Build Modes category) plus the six `watchOptions` keys that configure how `tsc --watch` watches files and directories.
+The `assumeChangesOnlyAffectDirectDependencies` compiler option (Watch and Build Modes category) plus the six `watchOptions` keys that configured how `tsc --watch` watches files and directories in TypeScript 6.0 and below. Watch configuration options were removed in TypeScript 7.0.
 
 ## Signature / Usage
 
@@ -28,7 +28,7 @@ The `assumeChangesOnlyAffectDirectDependencies` compiler option (Watch and Build
 
 | Option (in `compilerOptions`) | Default | Allowed | Description |
 | --- | --- | --- | --- |
-| `assumeChangesOnlyAffectDirectDependencies` | — | — | Have recompiles in projects that use `incremental` and `watch` mode assume that changes within a file will only affect files directly depending on it. |
+| `assumeChangesOnlyAffectDirectDependencies` | `false` | — | Have recompiles in projects that use `incremental` and `watch` mode assume that changes within a file will only affect files directly depending on it. |
 
 | Option (top-level `watchOptions` key) | Default | Allowed | Description |
 | --- | --- | --- | --- |
@@ -41,7 +41,8 @@ The `assumeChangesOnlyAffectDirectDependencies` compiler option (Watch and Build
 
 ## Notes
 
-- The Default column is copied from the rendered `/tsconfig/` page; "—" means the page shows no default. The `useFsEvents` default for `watchFile` / `watchDirectory` is stated in the option description text; the Allowed values are copied as rendered (lowercase).
+- Removed (7.0): `watchOptions` and its six keys. The Configuring Watch page says they "only apply to TypeScript 6.0 and below", and the current `/tsconfig/` page no longer has sections for the keys. The Usage example above needs 6.0 or below; on 7.x use only `assumeChangesOnlyAffectDirectDependencies`.
+- The Default column of the first table is copied from the current `/tsconfig/` page. The second table is from the 6.0-era page (retrieved 2026-10-16); "—" means the page showed no default. The `useFsEvents` default for `watchFile` / `watchDirectory` is stated in the option description text; the Allowed values are copied as rendered (lowercase).
 - The Watch Options section is mainly for cases where `fs.watch` and `fs.watchFile` have additional constraints, like on Linux; see the Configuring Watch handbook page.
 - `assumeChangesOnlyAffectDirectDependencies`: only files that changed and files that directly import them are rechecked/rebuilt. A "fast & loose" watching algorithm that can drastically reduce incremental rebuild times at the expense of having to run the full build occasionally to get all compiler error messages.
 - `watchFile` strategies: `fixedPollingInterval` (check every file several times a second), `priorityPollingInterval` (heuristics check some file types less frequently), `dynamicPriorityPolling` (less-frequently modified files checked less often), `useFsEvents` (the default; native OS/file system events), `useFsEventsOnParentDirectory` (native events on a file's parent directory).
@@ -50,7 +51,9 @@ The `assumeChangesOnlyAffectDirectDependencies` compiler option (Watch and Build
 - The official `fallbackPolling` option text also lists `fixedPollingInterval`, `priorityPollingInterval`, `dynamicPriorityPolling` and `synchronousWatchDirectory`, but these are not `fallbackPolling` values: the first three are `watchFile` values, and `synchronousWatchDirectory` is a separate boolean option.
 - `synchronousWatchDirectory`: disables deferred watching on directories. Deferred watching helps when many changes occur at once, e.g. `npm install` changing `node_modules`.
 - `excludeDirectories` / `excludeFiles` reduce the number of watched files, which can reduce the number of open files TypeScript tracks on Linux.
-- Changed (7.0): the TypeScript 7.0 announcement describes a new `--watch` implementation; see the project-config references and the TypeScript 7.0 version notes. The `watchOptions` keys above are as documented for 6.0 and are not re-verified against 7.0.
+- Changed (7.0): the TypeScript 7.0 announcement describes a new `--watch` implementation; see [Configuring Watch](../project-config/configuring-watch.md) and the TypeScript 7.0 version notes.
+- Source: https://www.typescriptlang.org/tsconfig/ (retrieved 2026-12-24; TypeScript 7.1, TypeScript-Website `0f42ac7`)
+- Source: https://www.typescriptlang.org/docs/handbook/configuring-watch.html (retrieved 2026-12-24)
 
 ## Related
 

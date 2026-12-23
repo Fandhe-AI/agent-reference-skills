@@ -105,11 +105,12 @@ A successful run returns:
 - The run should show the steps `create-sandbox`, `run-command`, and `destroy-sandbox`.
 - Durable Sandbox steps do not automatically guarantee cleanup after a permanent function failure. Add an `onFailure` handler or a separate deferred cleanup function that receives the Sandbox ID. A JavaScript `finally` block is not a substitute.
 - Destroying a Sandbox removes its filesystem, processes, and retained output; save anything needed first.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/quick-start (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/quick-start (retrieved 2026-12-24)
 - Source inconsistency: this page says the caller owns cleanup after a permanent failure; the Run-owned page (https://www.inngest.com/docs-markdown/sandboxes/features/run-owned, retrieved 2026-12-10) says a Sandbox owned by the run is destroyed when the run ends, whatever the outcome. Treat this page's cleanup guidance as applying to `owner: "persistent"` Sandboxes and direct-client Sandboxes. See [Run-owned Sandboxes](./run-owned.md).
 
 ## Related
 
+- [Troubleshooting](./troubleshooting.md)
 - [Sandboxes overview](./overview.md)
 - [Features overview](./features-overview.md)
 - [Base images](./base-images.md)

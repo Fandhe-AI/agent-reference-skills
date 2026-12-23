@@ -4,6 +4,19 @@ Command-line interface for managing Vercel Projects, deployments, domains, envir
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the official `curl -fsSL https://vercel.com/setup.sh | bash` is split into download, inspect, and run.
+
+```bash
+curl -fsSL https://vercel.com/setup.sh -o vercel-setup.sh
+less vercel-setup.sh
+bash vercel-setup.sh
+```
+
+```bash
+vercel --version
+vercel upgrade --dry-run --json
+```
+
 ```bash
 # Install
 npm i -g vercel
@@ -25,6 +38,8 @@ vercel deploy
 ## Notes
 
 - Default command (no subcommand) is `vercel deploy`
+- On macOS and Linux (x64 or arm64) the official page recommends the standalone installer (needs Bash, curl, and tar; it can update the shell startup file or the `vercel` / `vc` links in `~/.local/bin`). It installs independently of the package manager's minimum release age; `vercel upgrade --dry-run --json` then reports `"installationType": "installer"`. On Windows, or with a package manager, install the `vercel` package, which requires Node.js 22 or later
+- Adapted from the official docs: the standalone installer example splits `curl -fsSL https://vercel.com/setup.sh | bash` into download, inspect, and run.
 - CI/CD: set `VERCEL_TOKEN` env var or pass `--token`
 - Native binaries ship in the standard `vercel` package as optional dependencies (still needs Node.js for the launcher). `vercel upgrade --enable-binary` / `--disable-binary` were removed in vercel@65.4.0, so there is no opt-in step; the CLI banner shows `(native)` when running the native binary
 - macOS uses the installed native binary by default unless you opt out. Linux packages target glibc; on musl hosts (e.g. Alpine) the launcher looks for a musl package and falls back to Node.js if missing. A missing native package falls back to Node.js; a failure after native execution starts does not retry with Node.js
@@ -41,7 +56,13 @@ vercel deploy
 - Release notes (vercel@66.5.0): the CLI no longer prints the `Vercel CLI <version>` line on stderr when you pass `--non-interactive`, or when an AI agent runs the command with no terminal on stdin. The beta notice at the end of that line goes with it. Other runs still get the line, in a terminal and in CI. `--non-interactive=false` restores it. `vercel --version` always prints the line
 - Release notes (vercel@68.7.0): bare `vercel` asks once before it first uploads a directory. When a person at a terminal runs `vercel` with no command in a directory that isn't linked to a project, the CLI shows the directory and asks `Upload and deploy this directory? All future vercel invocations will cause a deployment. (y/N)` before logging in or uploading anything. The answer is saved as `deployWithoutCommand` in the global config: yes deploys from then on without asking, and no shows help from then on when a person runs `vercel` at a terminal. CI, agents, non-interactive runs, and linked directories deploy as before and never see the question, and CI, agents, and non-interactive runs deploy even after a saved no. To change the answer, run `vercel version deploy-without-command enable` or `disable`; `status` shows it. `vercel deploy` always deploys. This qualifies the "Default command is `vercel deploy`" note above
 - Release notes (vercel@66.5.0): `vercel setup plugin` expands to additional coding agents: Grok Build, Kimi Code, GitHub Copilot CLI, and VS Code
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.0.0, Major): the Vercel CLI minimum is Node.js 22.
+- Release notes (vercel@69.0.0): a successful command with `--json` or `--format json` no longer writes spinner text, the `Inspect` and URL rows of `vercel deploy` / `vercel deploy init`, or the Claude Code plugin hint line to stderr. stdout and exit codes are unchanged.
+- Release notes (vercel@69.1.0): `vercel logout` no longer runs with `--token` or `VERCEL_TOKEN` (before, it revoked the passed token and left the saved login in place); `vercel login` and `vercel signup` also refuse `VERCEL_TOKEN`.
+- Release notes (vercel@69.5.0): `vercel httpstat` shows curl timings when `httpstat` is unavailable and no options are forwarded.
+- Release notes (vercel@69.6.0): `vercel billing overview` shows a scheduled Pro cancellation date and a dashboard billing settings link.
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
+- Source: https://vercel.com/docs/cli (fetched 2026-12-24; installation section only)
 
 ## Related
 

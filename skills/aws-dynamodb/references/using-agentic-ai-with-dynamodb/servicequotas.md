@@ -156,6 +156,8 @@ AWS places some default quotas on the write capacity for DynamoDB tables with Dy
 
 DynamoDB Import from Amazon S3 can support up to 50 concurrent import jobs with a total import source object size of 15TB at a time in us-east-1, us-west-2, and eu-west-1 regions. In all other regions, up to 50 concurrent import tasks with a total size of 1TB is supported. Each import job can take up to 50,000 Amazon S3 objects in all regions. For more information on import and validation, see [import format quotas and validation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Validation.html#S3DataImport.Validation.limits).
 
+For tables that have vector indexes, DynamoDB Import from Amazon S3 can support a total import source object size of 250 GB at a time.
+
 ### Table export to Amazon S3
 
 Full export: up to 300 concurrent export tasks, or up to a total of 100TB from all in-flight table exports, can be exported. Both of these limits are checked before an export is queued.
@@ -186,6 +188,8 @@ For permissions and other considerations for bulk put items, see [Bulk put items
 ### Backup and restore
 
 DynamoDB supports up to 50 concurrent restores totaling 50 TB through DynamoDB on-demand or continuous backups. AWS Backup supports up to 50 concurrent restores totaling 25 TB.
+
+For tables that have vector indexes, DynamoDB supports restores totaling 250 GB through DynamoDB on-demand or continuous backups. AWS Backup supports restores totaling 250 GB.
 
 ### Contributor Insights
 
@@ -227,7 +231,7 @@ $ aws service-quotas list-aws-default-service-quotas \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotasRevised.html (retrieved 2026-12-02): the source page has no code; the `list-aws-default-service-quotas` command lists the default DynamoDB quotas described by this page.
 - Caution: the sample output of the borrowed command is truncated in the source (it ends with `}......`) and is not valid JSON.
 - Links to sections of the same page (`#fragment`) are written as links to the source page URL with the same fragment, because the fragment targets are not headings of this page.

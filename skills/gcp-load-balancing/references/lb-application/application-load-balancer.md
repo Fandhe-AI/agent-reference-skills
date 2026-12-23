@@ -39,7 +39,7 @@ Check the `loadBalancingScheme`, region and network tier in the output. The full
 
 | Capability | External | Internal |
 |---|---|---|
-| IPv6 termination | Yes; client IPv6 is terminated and proxied over IPv4 or IPv6 (IPv6 only if backends are dual-stack). Classic proxies over IPv4 only | Yes; same proxying rule |
+| IPv6 termination | Yes; client IPv6 is terminated and proxied over IPv4 or IPv6 (IPv6 requires dual-stack or IPv6-only (Preview) backends). Classic proxies over IPv4 only | Yes; same proxying rule |
 | Traffic management | Mirroring, weight-based splitting, header transformations | Locality policies within an instance group / NEG |
 | Cloud CDN, Cloud Armor | Supported | Not listed in this page |
 | Global access / connected networks | n/a | Global access lets clients from any region reach it; peering, Cloud VPN or Cloud Interconnect networks can reach it |
@@ -66,8 +66,11 @@ Check the `loadBalancingScheme`, region and network tier in the output. The full
 - Snippet taken from https://docs.cloud.google.com/load-balancing/docs/https (the source overview has no code block).
 - Source inconsistency: the internal Application Load Balancer feature list says "Compatibility with GKE by using Ingress (fully orchestrated)", while the GKE deployment options on the same page say the GKE Gateway controller is "Supported only by the global external Application Load Balancers, classic Application Load Balancers, and regional internal Application Load Balancers". The external Application Load Balancer page (https://docs.cloud.google.com/load-balancing/docs/https, retrieved 2026-11-17) lists GKE compatibility per mode: global external "using Gateway (fully orchestrated) or Standalone NEGs (manual orchestration)", classic "Gateway (fully orchestrated), Ingress (fully orchestrated), or Standalone NEGs (manual orchestration)", and regional external "Standalone NEGs (manual orchestration)". The GKE row in the capability table above merges the external modes; use the per-mode statements when choosing a controller.
 - Source: https://docs.cloud.google.com/load-balancing/docs/application-load-balancer (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Agent Gateway (Preview): a regional external or regional internal Application Load Balancer can enforce authentication, access control and AI guardrails for agents and MCP servers (`europe-west1` and `us-central1`; see [agent-gateway.md](./agent-gateway.md)).
+- Source: https://docs.cloud.google.com/load-balancing/docs/application-load-balancer (IPv6 and Agent Gateway sections, retrieved 2026-12-24)
 
 ## Related
 
 - [https.md](./https.md)
 - [proxy-only-subnets.md](./proxy-only-subnets.md)
+- [agent-gateway.md](./agent-gateway.md)

@@ -817,6 +817,14 @@ Base URL: `https://oracledatabase.googleapis.com`. Methods are listed by `id`; t
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListOdbDnsZonesResponse`
 
+### `oracledatabase.projects.locations.odbNetworks.odbDnsZones.patch`
+
+- Versions: v1
+- `PATCH https://oracledatabase.googleapis.com/v1/{+name}`
+- Updates the `labels` of a single ODB DNS Zone.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: `OdbDnsZone`; Response: `Operation`
+
 ### `oracledatabase.projects.locations.odbNetworks.odbSubnets.create`
 
 - Versions: v1
@@ -998,7 +1006,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The name of the Autonomous Database resource in the following format: projects/{project}/locations/{region}/autonomousDatabases/{autonomous_database} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/autonomousDatabases/{autonomousDatabasesId}`. |
 | `requestId` | query | string | no | Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the Exadata resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the Autonomous Database resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. |
 
 ### `oracledatabase.projects.locations.autonomousDatabases.refresh` parameters
 
@@ -1694,6 +1702,14 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of items to return. If unspecified, at most 50 OdbDnsZones will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. |
 | `pageToken` | query | string | no | Optional. A token identifying a page of results the server should return. In the REST JSON response the field is `nextPageToken` (`ListOdbDnsZonesResponse`); pass its value as `pageToken`. |
 
+### `oracledatabase.projects.locations.odbNetworks.odbDnsZones.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The name of the OdbDnsZone resource in the following format: projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/odbNetworks/{odbNetworksId}/odbDnsZones/{odbDnsZonesId}`. |
+| `requestId` | query | string | no | Optional. An optional ID to identify the request. This value is used to identify duplicate requests. If you make a request with the same request ID and the original request is still in progress or completed, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. A mask specifying which fields in the OdbDnsZone should be updated. A field specified in the mask is updated. If a mask isn't provided, the service treats this as an implied field mask equivalent to all fields that are populated (have a non-empty value). To clear or unset a field, the field must be explicitly specified in the `update_mask`. |
+
 ### `oracledatabase.projects.locations.odbNetworks.odbSubnets.create` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1786,11 +1802,11 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `oracledatabase` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/oracledatabase.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/oracledatabase.v1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1 of `oracledatabase` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/oracledatabase.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/oracledatabase.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/oracledatabase/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `oracledatabase.projects.locations.entitlements.list` is "Lists the entitlements in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Regional endpoints: the Discovery document (`oracledatabase` v1, revision 20261104) also lists 6 endpoints of the form `https://oracledatabase.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-northeast2`, `asia-south1`, `asia-south2`, `australia-southeast2`, `europe-west8`, `northamerica-northeast2`. The method URLs above use the global host `https://oracledatabase.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://oracledatabase.asia-northeast2.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`oracledatabase` v1, revision 20261130) also lists 6 endpoints of the form `https://oracledatabase.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-northeast2`, `asia-south1`, `asia-south2`, `australia-southeast2`, `europe-west8`, `northamerica-northeast2`. The method URLs above use the global host `https://oracledatabase.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://oracledatabase.asia-northeast2.rep.googleapis.com/`) and keep the path.
 - Corrected from the official docs (the Discovery text above is verbatim): the `parent` of `oracledatabase.projects.locations.exadbVmClusters.dbNodes.list` repeats the `cloudVmClusters` format of `cloudVmClusters.dbNodes.list`; its Discovery path pattern is `projects/[^/]+/locations/[^/]+/exadbVmClusters/[^/]+`, so use `projects/{project}/locations/{location}/exadbVmClusters/{exadbVmCluster}`.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.

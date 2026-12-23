@@ -118,7 +118,7 @@ Create or update a budget (`--amount` (in dollars) is required on create; `--pau
 vercel billing budgets set --amount 200 --pause --webhook https://example.com/spend
 ```
 
-Set budgets for a project, product, or organization (product and organization budgets cannot pause; they only notify and call webhooks).
+Set budgets for a project, product, or organization (`--pause` also works for a product that supports pausing; organization budgets and budgets for other products cannot pause and only notify and call webhooks).
 
 ```sh
 vercel billing budgets set --project my-app --amount 100 --pause
@@ -128,12 +128,12 @@ vercel billing budgets set --organization my-org --amount 10000
 
 > **Note**: `set` with a webhook shows the webhook secret only once. Store it when shown, and do not leave it in logs or CI output.
 
-Remove a budget (scripts need `--yes` to skip confirmation).
+Remove a budget (approve without a prompt by naming what the budget is on).
 
-> **Warning**: A removed budget no longer sends notifications or pauses deployments. Alert history for removed budgets remains in `alerts`.
+> **Warning**: A removed budget no longer sends notifications or pauses deployments. Removing a product's budget does not resume a product it already paused; run `vercel billing budgets resume --product <product>` first. Alert history for removed budgets remains in `alerts`.
 
 ```sh
-vercel billing budgets remove --project my-app --yes
+vercel billing budgets remove --project my-app --confirm-name my-app
 ```
 
 Show alert history, newest first (`--since` / `--until` take ISO 8601 or relative times such as `7d`; `--limit` is 1 to 100).
@@ -146,6 +146,6 @@ vercel billing budgets alerts --since 7d --limit 20
 
 - `vercel billing contract` (and `vercel contract`) was removed in `vercel@66.6.0`; there is no replacement command (release notes https://vercel.com/docs/cli/release-notes, fetched 2026-12-10)
 - `vercel@68.0.0` [MAJOR]: `vercel billing invoices list --json` returns one summary per invoice; use `vercel billing invoices inspect <INVOICE_ID> --json` for line items, discounts, and groups
-- `vercel@68.1.0`: `vercel billing budgets remove` takes `--confirm-name <NAME>` in place of `--yes` (`--yes` still works with a deprecation warning until the next major); the `--yes` example above follows the official page
+- `vercel@68.1.0`: `vercel billing budgets remove` takes `--confirm-name <NAME>` in place of `--yes` (`--yes` still works with a deprecation warning until the next major)
 - `vercel@68.1.0`: `vercel billing usage` shows Hobby teams their usage against the included amounts. `vercel@67.0.0`: `--organization <slug|id>` and `--group-by team` for organizations
-- Source: https://vercel.com/docs/cli/billing , https://vercel.com/docs/cli/usage , https://vercel.com/docs/cli/budgets (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/billing , https://vercel.com/docs/cli/usage , https://vercel.com/docs/cli/budgets (fetched 2026-12-10; `remove` last verified 2026-12-24)

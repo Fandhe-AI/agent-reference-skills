@@ -28,6 +28,12 @@ pnpm add --save-dev @commitlint/cli @commitlint/config-conventional @commitlint/
 bun add --dev @commitlint/cli @commitlint/config-conventional @commitlint/prompt-cli
 ```
 
+## @commitlint/prompt-cli のインストール（deno）
+
+```sh
+deno add --dev npm:@commitlint/cli npm:@commitlint/config-conventional npm:@commitlint/prompt-cli
+```
+
 ## 設定ファイルの作成
 
 ```sh
@@ -62,4 +68,19 @@ pnpm commit
 ```sh
 git add .
 bun commit
+```
+
+## 対話型プロンプトの実行（deno）
+
+```sh
+git add .
+deno task commit
+```
+
+## 設定ファイルを指定して実行
+
+npm ではフラグを `--` の後ろに置く。
+
+```sh
+npm run commit -- --config ./config/commitlint.config.js
 ```

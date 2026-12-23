@@ -21,7 +21,7 @@ When SnapStart is enabled, Lambda takes a snapshot of your function's execution 
 When Lambda restores an execution environment from a snapshot, it reseeds the kernel random number generator from `/dev/random` and `/dev/urandom` with fresh entropy. Software that reads random numbers directly from these devices maintains randomness with SnapStart.
 
 If your application depends on randomness, we recommend that you use cryptographically secure random number generators (CSPRNGs). In addition to the AL provided OpenSSL, the Lambda managed runtimes that support SnapStart (Java version 11\+, Python version 3.12\+, and .NET version 8\+), include the following built-in CSPRNGs:
-- **Java:** `java.security.SecureRandom`
+- **Java:** `new java.security.SecureRandom()`, which uses the `NativePRNG` algorithm. The `DRBG` and `SHA1PRNG` algorithms (for example, `SecureRandom.getInstance("DRBG")`) don't guarantee unique values when Lambda restores your function from a snapshot.
 - **Python:** `random.SystemRandom`
 - **.NET:** `System.Security.Cryptography.RandomNumberGenerator`
 
@@ -80,7 +80,7 @@ To learn more about handling uniqueness with SnapStart, see [Starting up faster 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/snapstart-uniqueness.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Omitted: the example "Generating a unique ID in Event Function handler" (with its lead-in sentence) under "Avoid saving state that depends on uniqueness during initialization". The Python example seeds `random` with a millisecond timestamp and picks a number from 1 to 10,000, so execution environments can produce the same value, and it could not be fixed without writing code that is not in the source. The Java and .NET examples are dropped by the language decision below.
 - Dropped languages: Java, .NET (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - Adapted (not in the official docs): in-page links of the form `(#fragment)` were changed to `(<this page URL>#fragment)` so that the fragments stay valid in this page layout.

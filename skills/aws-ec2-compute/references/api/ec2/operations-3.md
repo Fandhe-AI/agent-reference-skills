@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 3/19)
@@ -31,7 +31,7 @@ Response (`CreateInternetGatewayResult`):
 |---|---|---|---|
 | `InternetGateway` | [InternetGateway](shapes-11.md#internetgateway) |  | Information about the internet gateway. |
 
-Example from the model (`smithy.api#examples` of `CreateInternetGateway`, lines 22866-22876 of the model file, verbatim): To create an Internet gateway
+Example from the model (`smithy.api#examples` of `CreateInternetGateway`, lines 22936-22946 of the model file, verbatim): To create an Internet gateway
 
 ```json
           {
@@ -368,7 +368,7 @@ Response (`KeyPair`):
 | `KeyFingerprint` | string |  | - For RSA key pairs, the key fingerprint is the SHA-1 digest of the DER encoded private key.<br>- For ED25519 key pairs, the key fingerprint is the base64-encoded SHA-256 digest, which is the default for OpenSSH, starting with OpenSSH 6.8. |
 | `KeyMaterial` | string | sensitive | An unencrypted PEM encoded RSA or ED25519 private key. |
 
-Example from the model (`smithy.api#examples` of `CreateKeyPair`, lines 23900-23906 of the model file, verbatim): To create a key pair
+Example from the model (`smithy.api#examples` of `CreateKeyPair`, lines 23970-23976 of the model file, verbatim): To create a key pair
 
 ```json
           {
@@ -407,7 +407,7 @@ Response (`CreateLaunchTemplateResult`):
 | `LaunchTemplate` | [LaunchTemplate](shapes-11.md#launchtemplate) |  | Information about the launch template. |
 | `Warning` | [ValidationWarning](shapes-13.md#validationwarning) |  | If the launch template contains parameters or parameter combinations that are not valid, an error code and an error message are returned for each issue that's found. |
 
-Example from the model (`smithy.api#examples` of `CreateLaunchTemplate`, lines 23964-24004 of the model file, verbatim): To create a launch template
+Example from the model (`smithy.api#examples` of `CreateLaunchTemplate`, lines 24034-24074 of the model file, verbatim): To create a launch template
 
 ```json
           {
@@ -481,7 +481,7 @@ Response (`CreateLaunchTemplateVersionResult`):
 | `LaunchTemplateVersion` | [LaunchTemplateVersion](shapes-14.md#launchtemplateversion) |  | Information about the launch template version. |
 | `Warning` | [ValidationWarning](shapes-13.md#validationwarning) |  | If the new version of the launch template contains parameters or parameter combinations that are not valid, an error code and an error message are returned for each issue that's found. |
 
-Example from the model (`smithy.api#examples` of `CreateLaunchTemplateVersion`, lines 24099-24137 of the model file, verbatim): To create a launch template version
+Example from the model (`smithy.api#examples` of `CreateLaunchTemplateVersion`, lines 24169-24207 of the model file, verbatim): To create a launch template version
 
 ```json
           {
@@ -779,7 +779,7 @@ Response (`CreateNatGatewayResult`):
 | `ClientToken` | string |  | Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request. |
 | `NatGateway` | [NatGateway](shapes-11.md#natgateway) |  | Information about the NAT gateway. |
 
-Example from the model (`smithy.api#examples` of `CreateNatGateway`, lines 24908-24929 of the model file, verbatim): To create a NAT gateway
+Example from the model (`smithy.api#examples` of `CreateNatGateway`, lines 24978-24999 of the model file, verbatim): To create a NAT gateway
 
 ```json
           {
@@ -830,7 +830,7 @@ Response (`CreateNetworkAclResult`):
 | `NetworkAcl` | [NetworkAcl](shapes-11.md#networkacl) |  | Information about the network ACL. |
 | `ClientToken` | string |  | Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request. |
 
-Example from the model (`smithy.api#examples` of `CreateNetworkAcl`, lines 25059-25090 of the model file, verbatim): To create a network ACL
+Example from the model (`smithy.api#examples` of `CreateNetworkAcl`, lines 25129-25160 of the model file, verbatim): To create a network ACL
 
 ```json
           {
@@ -892,7 +892,7 @@ Request (`CreateNetworkAclEntryRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `CreateNetworkAclEntry`, lines 25105-25120 of the model file, verbatim): To create a network ACL entry
+Example from the model (`smithy.api#examples` of `CreateNetworkAclEntry`, lines 25175-25190 of the model file, verbatim): To create a network ACL entry
 
 ```json
           {
@@ -1090,7 +1090,7 @@ Response (`CreatePlacementGroupResult`):
 |---|---|---|---|
 | `PlacementGroup` | [PlacementGroup](shapes-11.md#placementgroup) |  | Information about the placement group. |
 
-Example from the model (`smithy.api#examples` of `CreatePlacementGroup`, lines 25876-25884 of the model file, verbatim): To create a placement group
+Example from the model (`smithy.api#examples` of `CreatePlacementGroup`, lines 25946-25954 of the model file, verbatim): To create a placement group
 
 ```json
           {
@@ -1237,7 +1237,7 @@ Response (`CreateRouteResult`):
 |---|---|---|---|
 | `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
 
-Example from the model (`smithy.api#examples` of `CreateRoute`, lines 26282-26290 of the model file, verbatim): To create a route
+Example from the model (`smithy.api#examples` of `CreateRoute`, lines 26352-26360 of the model file, verbatim): To create a route
 
 ```json
           {
@@ -1349,7 +1349,7 @@ Response (`CreateRouteTableResult`):
 | `RouteTable` | [RouteTable](shapes-11.md#routetable) |  | Information about the route table. |
 | `ClientToken` | string |  | Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request. |
 
-Example from the model (`smithy.api#examples` of `CreateRouteTable`, lines 26680-26702 of the model file, verbatim): To create a route table
+Example from the model (`smithy.api#examples` of `CreateRouteTable`, lines 26750-26772 of the model file, verbatim): To create a route table
 
 ```json
           {
@@ -1412,7 +1412,7 @@ Response (`CreateSecondaryNetworkResult`):
 - HTTP: `POST /` with `Action=CreateSecondaryNetworkAcl`
 - CLI: `aws ec2 create-secondary-network-acl`
 - boto3: `create_secondary_network_acl` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateSecondaryNetworkAclRequest`):
 
@@ -1437,7 +1437,7 @@ Response (`CreateSecondaryNetworkAclResult`):
 - HTTP: `POST /` with `Action=CreateSecondaryNetworkAclAssociation`
 - CLI: `aws ec2 create-secondary-network-acl-association`
 - boto3: `create_secondary_network_acl_association` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateSecondaryNetworkAclAssociationRequest`):
 
@@ -1458,12 +1458,12 @@ Response (`CreateSecondaryNetworkAclAssociationResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 3 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

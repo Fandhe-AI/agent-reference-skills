@@ -49,7 +49,7 @@ skills/aws-security/
 | 証明書・ACME endpoint・証明書 inventory（`RequestCertificate`・`ExportCertificate`） | api (acm) | [acm](references/api/acm/README.md) |
 | CloudHSM のクラスター・HSM・バックアップ（`CreateCluster`・`InitializeCluster`） | api (cloudhsm-v2) | [cloudhsm-v2](references/api/cloudhsm-v2/README.md) |
 | CloudHSM Classic の HAPG・HSM（`CreateHapg`） | api (cloudhsm) | [cloudhsm](references/api/cloudhsm/README.md) |
-| environment・collector・integration・code scan・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
+| AWS Continuum の environment・collector・integration・code scan・pentest・target domain・supply chain policy・package decision・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
 | behavior graph・member・investigation | api (detective) | [detective](references/api/detective/README.md) |
 | Microsoft AD・AD Connector（`CreateMicrosoftAD`・`ConnectDirectory`・`ShareDirectory`） | api (directory-service) | [directory-service](references/api/directory-service/README.md) |
 | user・group・group member（`CreateUser`・`AddGroupMember`・`SearchUsers`） | api (directory-service-data) | [directory-service-data](references/api/directory-service-data/README.md) |
@@ -87,10 +87,10 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は各ページの `source:` に記載
-- operation ページの `IAM actions` 行と IAM アクションページ（`references/iam-actions/`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions`・`waf`・`waf-regional`・`wafv2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は各ページの `source:` に記載
+- operation ページの `IAM actions` 行と IAM アクションページ（`references/iam-actions/`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions`・`waf`・`waf-regional`・`wafv2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

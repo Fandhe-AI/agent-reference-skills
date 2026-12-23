@@ -111,11 +111,12 @@ await sb.$`npm login --token ${token}`;                       // token is in the
 - Awaiting the result directly gives `{ stdout, stderr, exitCode, output }`. `.json()` throws a `NonRetriableError`, naming the command, when the output is not JSON.
 - `commands.run` takes `exitCodes` too, but defaults to `"any"`, so there the exit code comes back as data. `exitCodes` can't be combined with `tools` on `commands.run` (this page's source; the 4.26.2 release notes say `exitCodes` works with tools and shims, see Tools).
 - A command that exits with a code not in `exitCodes` fails its step and is not retried. A program that isn't found also fails the step. The error reaches your handler as a `StepError` (a `NonRetriableError` for a timeout of 5m or less), so check it with `getCommandError`, not `instanceof`. To treat an exit as success, allow it with `exitCodes`.
-- A timeout over five minutes runs the command as a process that the steps follow, with one wait step per five minutes; it is still one `[$]` row in the trace. Output is the last 512 KiB. Each wait counts against the run's step limit. The `timeout` does not extend the Sandbox's one hour of active runtime. A command that times out is killed and fails with `type: "timeout"`.
+- A timeout over five minutes runs the command as a process that the steps follow, with one wait step per five minutes; it is still one `[$]` row in the trace. Output is the last 512 KiB. Each wait counts against the run's step limit. The `timeout` does not extend the Sandbox's runtime limit. A command that times out is killed and fails with `type: "timeout"`.
 - Each command is one trace row tagged `[$]` and named after the command. `env` values are redacted from the trace, but the command text and step ID are not; pass secrets in `env` rather than interpolating them into the command.
 - `group` comes from the function's arguments. `$` is also on the Sandbox from `step.sandbox.create()`.
 - The `sb.$` / `sb.$.sh` helper, `exitCodes`, and `getCommandError(err)` are covered by this page's source. Command shims (`tool.shim()`) are described in the Tools page.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/features/commands (retrieved 2026-11-14)
+- inngest@4.28.0 preserves a configured step `id` across chained options calls on `sandbox.$` unless a later call overrides it (confirmed in `components/sandbox/dollar.js` of npm `inngest` 4.28.1). Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24; the official page does not mention this).
+- Source: https://www.inngest.com/docs-markdown/sandboxes/features/commands (retrieved 2026-12-24)
 
 ## Related
 

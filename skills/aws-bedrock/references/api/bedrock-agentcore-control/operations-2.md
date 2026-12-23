@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control operations (bedrock-agentcore-control) (part 2/4)
@@ -49,7 +49,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `DELETE /harnesses/{harnessId}` (success 200)
 - CLI: `aws bedrock-agentcore-control delete-harness`
 - boto3: `delete_harness` (client `bedrock-agentcore-control`)
-- IAM actions: `bedrock-agentcore:DeleteAgentRuntime`, `bedrock-agentcore:DeleteHarness`
+- IAM actions: `bedrock-agentcore:DeleteAgentRuntime`, `bedrock-agentcore:DeleteAgentRuntimeEndpoint`, `bedrock-agentcore:DeleteHarness`, `bedrock-agentcore:GetAgentRuntime`
 - Idempotent
 
 Request (`DeleteHarnessRequest`):
@@ -261,7 +261,7 @@ Response (`DeletePolicyResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine from which the policy was deleted. This confirms the policy engine context for the deletion operation. |
 | `createdAt` | timestamp | body |  | The timestamp when the deleted policy was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the deleted policy was last modified before deletion. This tracks the final state of the policy before it was removed from the system. |
-| `policyArn` | string | body | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the deleted policy. This globally unique identifier confirms which policy resource was successfully removed. |
+| `policyArn` | string | body | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the deleted policy. This globally unique identifier confirms which policy resource was successfully removed. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | body |  | The status of the policy deletion operation. This provides information about any issues that occurred during the deletion process. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | body | model default `"ACTIVE"` | The enforcement mode of the deleted policy. |
 | `definition` | [PolicyDefinition](shapes-3.md#policydefinition) | body |  |  |
@@ -293,19 +293,21 @@ Response (`DeletePolicyEngineResponse`):
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name of the deleted policy engine. |
 | `createdAt` | timestamp | body |  | The timestamp when the deleted policy engine was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the deleted policy engine was last modified before deletion. This tracks the final state of the policy engine before it was removed from the system. |
-| `policyEngineArn` | string | body | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the deleted policy engine. This globally unique identifier confirms which policy engine resource was successfully removed. |
+| `policyEngineArn` | string | body | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the deleted policy engine. This globally unique identifier confirms which policy engine resource was successfully removed. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | body |  | The status of the policy engine deletion operation. This provides status about any issues that occurred during the deletion process. |
 | `encryptionKeyArn` | string | body | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 | `description` | string | body | length 1..4096; sensitive | The human-readable description of the deleted policy engine. |
 | `statusReasons` | list<string> | body |  | Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred. |
+| `policyInformationProviderConfiguration` | map<string, [PolicyInformationProviderConfiguration](shapes-5.md#policyinformationproviderconfiguration)> | body | length 0..7 | The guardrail providers that were registered on the deleted policy engine, keyed by provider ID. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
 ### `DeleteRegistry`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process asynchronously.
 - HTTP: `DELETE /registries/{registryId}` (success 202)
-- CLI: `aws bedrock-agentcore-control delete-registry`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `delete_registry` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:DeleteRegistry`
 - Idempotent
@@ -326,9 +328,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `DeleteRegistryRecord`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Deletes a registry record. The record's status transitions to `DELETING` and the record is removed asynchronously.
 - HTTP: `DELETE /registries/{registryId}/records/{recordId}` (success 200)
-- CLI: `aws bedrock-agentcore-control delete-registry-record`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `delete_registry_record` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:DeleteRegistryRecord`
 - Idempotent
@@ -452,6 +455,7 @@ Response (`GetAgentRuntimeResponse`):
 | `failureReason` | string | body |  | The reason for failure if the AgentCore Runtime is in a failed state. |
 | `description` | string | body | length 1..4096; sensitive | The description of the AgentCore Runtime. |
 | `workloadIdentityDetails` | [WorkloadIdentityDetails](shapes-5.md#workloadidentitydetails) | body |  | The workload identity details for the AgentCore Runtime. |
+| `workloadIdentityTemplateArn` | string | body | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so `workloadIdentityDetails` isn't returned for it. |
 | `agentRuntimeArtifact` | [AgentRuntimeArtifact](shapes-3.md#agentruntimeartifact) | body |  | The artifact of the AgentCore Runtime. |
 | `protocolConfiguration` | [ProtocolConfiguration](shapes-4.md#protocolconfiguration) | body |  | The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available. |
 | `environmentVariables` | map<string, string> | body | length 0..50; sensitive | Environment variables set in the AgentCore Runtime environment. |
@@ -464,6 +468,7 @@ Response (`GetAgentRuntimeResponse`):
 | `allowedPorts` | list<[AllowedPort](shapes-3.md#allowedport)> | body | length 1..5 | The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. |
 | `resourceConfigurations` | list<[ResourceConfiguration](shapes-3.md#resourceconfiguration)> | body | length ..1 | The resource configurations for the AgentCore Runtime. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body | length ..1 | The CPU configurations for the AgentCore Runtime. |
+| `quarantineStatus` | [AgentRuntimeQuarantineStatus](shapes-5.md#agentruntimequarantinestatus) | body |  | The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
@@ -498,6 +503,7 @@ Response (`GetAgentRuntimeEndpointResponse`):
 | `failureReason` | string | body |  | The reason for failure if the AgentCore Runtime endpoint is in a failed state. |
 | `name` | string | body | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,47}$`; sensitive | The name of the AgentCore Runtime endpoint. |
 | `id` | string | body | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,99}-[a-zA-Z0-9]{10}$` | The unique identifier of the AgentCore Runtime endpoint. |
+| `quarantineStatus` | [AgentRuntimeQuarantineStatus](shapes-5.md#agentruntimequarantinestatus) | body |  | The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
@@ -884,6 +890,7 @@ Response (`GetGatewayResponse`):
 | `webAclArn` | string | body | length 1..2048; pattern `^arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+$` | The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway. |
 | `wafConfiguration` | [WafConfiguration](shapes-5.md#wafconfiguration) | body |  | The Amazon Web Services WAF configuration for the gateway. |
 | `domainOverride` | [DomainOverride](shapes-1.md#domainoverride) | body |  | The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. |
+| `workloadIdentityTemplateArn` | string | body | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
@@ -980,7 +987,7 @@ Response (`GetGatewayTargetResponse`):
 | `name` | string | body | pattern `^([0-9a-zA-Z][-]?){1,100}$`; sensitive | The name of the gateway target. |
 | `description` | string | body | length 1..200; sensitive | The description of the gateway target. |
 | `targetConfiguration` | [TargetConfiguration](shapes-4.md#targetconfiguration) | body |  |  |
-| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-2.md#credentialproviderconfiguration)> | body | length 1..1 | The credential provider configurations for the gateway target. |
+| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-5.md#credentialproviderconfiguration)> | body | length 1..1 | The credential provider configurations for the gateway target. |
 | `lastSynchronizedAt` | timestamp | body |  | The last synchronization of the target. |
 | `metadataConfiguration` | [MetadataConfiguration](shapes-2.md#metadataconfiguration) | body |  | The metadata configuration for HTTP header and query parameter propagation for the retrieved gateway target. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | body |  | The private endpoint configuration for the gateway target. |
@@ -1258,7 +1265,7 @@ Response (`GetPolicyResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine that manages this policy. This confirms the policy engine context for the retrieved policy. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy was last modified. This tracks the most recent changes to the policy configuration. |
-| `policyArn` | string | body | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. This globally unique identifier can be used for cross-service references and IAM policy statements. |
+| `policyArn` | string | body | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. This globally unique identifier can be used for cross-service references and IAM policy statements. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | body |  | The current status of the policy. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | body | model default `"ACTIVE"` | The current enforcement mode of the policy. |
 | `definition` | [PolicyDefinition](shapes-3.md#policydefinition) | body |  | The Cedar or Dogwood policy statement that defines the access control rules. This contains the actual policy logic used for agent behavior control and access decisions. |
@@ -1290,11 +1297,12 @@ Response (`GetPolicyEngineResponse`):
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name of the policy engine. This is the human-readable identifier that was specified when the policy engine was created. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy engine was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration. |
-| `policyEngineArn` | string | body | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements. |
+| `policyEngineArn` | string | body | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | body |  | The current status of the policy engine. |
 | `encryptionKeyArn` | string | body | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 | `description` | string | body | length 1..4096; sensitive | The human-readable description of the policy engine's purpose and scope. This helps administrators understand the policy engine's role in governance. |
 | `statusReasons` | list<string> | body |  | Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine. |
+| `policyInformationProviderConfiguration` | map<string, [PolicyInformationProviderConfiguration](shapes-5.md#policyinformationproviderconfiguration)> | body | length 0..7 | The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in `BedrockGuardrails` provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
@@ -1321,7 +1329,7 @@ Response (`GetPolicyEngineSummaryResponse`):
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name of the policy engine. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy engine was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy engine was last modified. |
-| `policyEngineArn` | string | body | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. |
+| `policyEngineArn` | string | body | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy engine. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | body |  | The current status of the policy engine. |
 | `encryptionKeyArn` | string | body | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 
@@ -1350,7 +1358,7 @@ Response (`GetPolicyGenerationResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine associated with this policy generation. This confirms the policy engine context for the generation operation. |
 | `policyGenerationId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier of the policy generation request. This matches the generation ID provided in the request and serves as the tracking identifier. |
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name for the policy generation request. This helps identify and track generation operations across multiple requests. |
-| `policyGenerationArn` | string | body | length 103..210; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy generation. This globally unique identifier can be used for tracking, auditing, and cross-service references. |
+| `policyGenerationArn` | string | body | length 106..213; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy generation. This globally unique identifier can be used for tracking, auditing, and cross-service references. |
 | `resource` | [Resource](shapes-3.md#resource) | body |  | The resource information associated with the policy generation. This provides context about the target resources for which the policies are being generated. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy generation request was created. This is used for tracking and auditing generation operations and their lifecycle. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy generation was last updated. This tracks the progress of the generation process and any status changes. |
@@ -1383,7 +1391,7 @@ Response (`GetPolicyGenerationSummaryResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine associated with this policy generation. |
 | `policyGenerationId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier of the policy generation request. |
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name for the policy generation request. |
-| `policyGenerationArn` | string | body | length 103..210; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy generation request. |
+| `policyGenerationArn` | string | body | length 106..213; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy generation request. |
 | `resource` | [Resource](shapes-3.md#resource) | body |  | The resource information associated with the policy generation. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy generation request was created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy generation was last updated. |
@@ -1417,7 +1425,7 @@ Response (`GetPolicySummaryResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine that manages this policy. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy was originally created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy was last modified. |
-| `policyArn` | string | body | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. |
+| `policyArn` | string | body | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The Amazon Resource Name (ARN) of the policy. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | body |  | The current status of the policy. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | body | model default `"ACTIVE"` | The current enforcement mode of the policy. |
 
@@ -1425,9 +1433,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `GetRegistry`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Retrieves information about a specific registry.
 - HTTP: `GET /registries/{registryId}` (success 200)
-- CLI: `aws bedrock-agentcore-control get-registry`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `get_registry` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:GetRegistry`
 - Read-only
@@ -1458,11 +1467,14 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: the operation `DeleteRegistry` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `DeleteRegistryRecord` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `GetRegistry` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -28,7 +28,7 @@ const ref = await step.run("store-result", async () => {
 | Active workspaces per account | 3 | 10 | 10 | 50 |
 | Active apps per workspace | 5 | 10 | 10 | 250 |
 | Active functions per app | 100 | 500 | 500 | 1,000 |
-| Trace and log history | 24 hours | 7 days | 14 days | Up to 365 days |
+| Trace and log history | 24 hours | 7 days | 14 days | Up to 90 days |
 | Maximum function run length, including sleeps | 30 days | 90 days | 366 days | Custom |
 
 ### Active branch deploys
@@ -57,7 +57,7 @@ const ref = await step.run("store-result", async () => {
 - Only active resources count toward workspace, app, and function limits. Functions-per-workspace is the app limit multiplied by the function limit, not a separate limit.
 - Concurrent steps bound active work; rate limiting and throttling settings control how a function handles incoming work and do not add plan capacity.
 - Inngest's 2-hour step ceiling does not extend a shorter host timeout. Confirm current host numbers (request size, concurrency, memory, timeout) with your provider, and ensure your framework's body parser accepts the expected payload and run state.
-- Source: https://www.inngest.com/docs-markdown/durable-execution/limits (fetched 2026-10).
+- Source: https://www.inngest.com/docs-markdown/durable-execution/limits (retrieved 2026-12-24).
 
 ## Related
 

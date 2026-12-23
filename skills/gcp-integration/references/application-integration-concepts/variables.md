@@ -89,12 +89,14 @@ Auto-generated (task) variables must be referenced by their full unique name, in
 ## Notes
 
 - A value passed dynamically with the trigger overwrites a static assignment of the same variable. The variable roles input / output are not mutually exclusive.
-- Config variables are not a secret store: values are stored and exported in plain text (also on download or when shared as a template), and masking in logs is not supported for them. Do not store passwords, API keys, tokens or other credentials in config variables; use an authentication profile or the Secret Manager access task (Secret Manager itself is in `gcp-security`).
-- Masking a variable in logs applies to execution logs only and requires masking to be enabled for the integration and the region; it does not redact values on download or export.
+- Config variables are not a secret store: values are stored and exported in plain text (also on download or when shared as a template). Masking a config variable does not change this. Do not store passwords, API keys, tokens or other credentials in config variables; use an authentication profile or the Secret Manager access task (Secret Manager itself is in `gcp-security`; the access task cannot be used when a VPC Service Controls perimeter is enabled for Application Integration, see [vpc-service-controls.md](../application-integration-data-auth-ops/vpc-service-controls.md)).
+- Variables, including config variables, can be masked in execution logs: select **Mask the variable in logs** when you create or edit the variable. Masking must also be enabled for the integration and the region. It applies to execution logs only and does not redact values on download or export. Application Integration doesn't support masking data in nested fields. Masking is not a substitute for a secret store.
 - At runtime, input data is converted into an in-memory `Event` object; tasks read and write variables through it.
 - In the **Variables** pane task variables may be listed by output name (for example `responseBody`) without Task ID or backticks; click the variable to see the full unique name.
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/variables (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/variables (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/mask-sensitive-data-logs (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/release-notes (November 18, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

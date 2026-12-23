@@ -58,7 +58,7 @@ Base URL: `https://workflows.googleapis.com`. Methods are listed by `id`; the `V
 - Creates a new workflow. If a workflow with the specified name already exists in the specified project and location, the long running operation returns a ALREADY_EXISTS error.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Workflow` (v1)](../../rest-schemas/workflows/workflows.md#workflow), [`Workflow` (v1beta)](../../rest-schemas/workflows/workflows.md#workflow-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `allKmsKeys`, `allKmsKeysVersions`, `callLogLevel`, `cryptoKeyName`, `cryptoKeyVersion`, `executionHistoryLevel`, `stateError`, `tags`, `userEnvVars` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `callLogLevel`, `cryptoKeyName`, `executionHistoryLevel`, `tags`, `userEnvVars` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `allKmsKeys`, `allKmsKeysVersions`, `cryptoKeyVersion`, `stateError` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `workflows.projects.locations.workflows.delete`
 
@@ -99,7 +99,7 @@ Base URL: `https://workflows.googleapis.com`. Methods are listed by `id`; the `V
 - Updates an existing workflow. Running this method has no impact on already running executions of the workflow. A new revision of the workflow might be created as a result of a successful update operation. In that case, the new revision is used in new workflow executions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Workflow` (v1)](../../rest-schemas/workflows/workflows.md#workflow), [`Workflow` (v1beta)](../../rest-schemas/workflows/workflows.md#workflow-v1beta); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `allKmsKeys`, `allKmsKeysVersions`, `callLogLevel`, `cryptoKeyName`, `cryptoKeyVersion`, `executionHistoryLevel`, `stateError`, `tags`, `userEnvVars` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `callLogLevel`, `cryptoKeyName`, `executionHistoryLevel`, `tags`, `userEnvVars` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `allKmsKeys`, `allKmsKeysVersions`, `cryptoKeyVersion`, `stateError` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### Example request
 

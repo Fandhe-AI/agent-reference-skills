@@ -149,7 +149,7 @@ Example 3: `dbString` (`"type": ["string"]`) is recognized as a string type.
 - When deleting a variable, delete every mapping that contains it.
 - Usage limits for the task: https://docs.cloud.google.com/application-integration/docs/quotas#usage-limits. Error handling strategies: https://docs.cloud.google.com/application-integration/docs/error-handling-strategy.
 - Omitted: Console click-path images and the links on each function name (per-function pages are under `https://docs.cloud.google.com/application-integration/docs/data-mapping-functions-reference`).
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-mapping-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-mapping-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

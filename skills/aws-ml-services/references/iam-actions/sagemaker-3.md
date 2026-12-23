@@ -33,10 +33,45 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 
 ## Options / Props
 
-### Resource types (continued)
+### Actions (continued)
+
+| Action | Description | Access level | Resource types (*required) | Condition keys |
+|---|---|---|---|---|
+| `sagemaker:StartAgentSession` | Grants permission to start an agent session | Write | user-profile\* | `aws:ResourceTag/${TagKey}`, `sagemaker:AgentType`, `sagemaker:ResourceTag/${TagKey}` |
+| `sagemaker:UpdateAgentSession` | Grants permission to update an agent session | Write | user-profile\* | `aws:ResourceTag/${TagKey}`, `sagemaker:AgentType`, `sagemaker:ResourceTag/${TagKey}` |
+| `sagemaker:UpdateClusterInference` | Grants permission to update the inference operator for a SageMaker HyperPod cluster | Write | cluster\* | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `sagemaker:UpdateConversation` | Grants permission to update an agent conversation | Write | user-profile\* | `aws:ResourceTag/${TagKey}`, `sagemaker:AgentType`, `sagemaker:ResourceTag/${TagKey}` |
+| `sagemaker:UpdateSharedModel` | Grants permission to update a shared model | Write | shared-model\* | not listed |
+
+### Resource types
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
+| `action` | `arn:${Partition}:sagemaker:${Region}:${Account}:action/${ActionName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `ai-benchmark-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:ai-benchmark-job/${AIBenchmarkJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `ai-recommendation-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:ai-recommendation-job/${AIRecommendationJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `ai-workload-config` | `arn:${Partition}:sagemaker:${Region}:${Account}:ai-workload-config/${AIWorkloadConfigName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `algorithm` | `arn:${Partition}:sagemaker:${Region}:${Account}:algorithm/${AlgorithmName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `app` | `arn:${Partition}:sagemaker:${Region}:${Account}:app/${DomainId}/${UserProfileName}/${AppType}/${AppName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `app-image-config` | `arn:${Partition}:sagemaker:${Region}:${Account}:app-image-config/${AppImageConfigName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `artifact` | `arn:${Partition}:sagemaker:${Region}:${Account}:artifact/${HashOfArtifactSource}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `automl-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:automl-job/${AutoMLJobJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `cluster` | `arn:${Partition}:sagemaker:${Region}:${Account}:cluster/${ClusterId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `cluster-scheduler-config` | `arn:${Partition}:sagemaker:${Region}:${Account}:cluster-scheduler-config/${ClusterSchedulerConfigId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `code-repository` | `arn:${Partition}:sagemaker:${Region}:${Account}:code-repository/${CodeRepositoryName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `compilation-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:compilation-job/${CompilationJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `compute-quota` | `arn:${Partition}:sagemaker:${Region}:${Account}:compute-quota/${ComputeQuotaId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `context` | `arn:${Partition}:sagemaker:${Region}:${Account}:context/${ContextName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `data-quality-job-definition` | `arn:${Partition}:sagemaker:${Region}:${Account}:data-quality-job-definition/${DataQualityJobDefinitionName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `device` | `arn:${Partition}:sagemaker:${Region}:${Account}:device-fleet/${DeviceFleetName}/device/${DeviceName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `device-fleet` | `arn:${Partition}:sagemaker:${Region}:${Account}:device-fleet/${DeviceFleetName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `domain` | `arn:${Partition}:sagemaker:${Region}:${Account}:domain/${DomainId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `edge-deployment-plan` | `arn:${Partition}:sagemaker:${Region}:${Account}:edge-deployment/${EdgeDeploymentPlanName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `edge-packaging-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:edge-packaging-job/${EdgePackagingJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `endpoint` | `arn:${Partition}:sagemaker:${Region}:${Account}:endpoint/${EndpointName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `endpoint-config` | `arn:${Partition}:sagemaker:${Region}:${Account}:endpoint-config/${EndpointConfigName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `experiment` | `arn:${Partition}:sagemaker:${Region}:${Account}:experiment/${ExperimentName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `experiment-trial` | `arn:${Partition}:sagemaker:${Region}:${Account}:experiment-trial/${TrialName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `experiment-trial-component` | `arn:${Partition}:sagemaker:${Region}:${Account}:experiment-trial-component/${TrialComponentName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `extension` | `arn:${Partition}:sagemaker:${Region}:${Account}:extension/${ClusterIdentifier}/${ExtensionName}/${ExtensionId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `feature-group` | `arn:${Partition}:sagemaker:${Region}:${Account}:feature-group/${FeatureGroupName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
@@ -55,14 +90,16 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `inference-router` | `arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `job` | `arn:${Partition}:sagemaker:${Region}:${Account}:job/${JobCategory}/${JobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `labeling-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:labeling-job/${LabelingJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `leaderboard` | `arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `lineage-group` | `arn:${Partition}:sagemaker:${Region}:${Account}:lineage-group/${LineageGroupName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `mlflow-app` | `arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-app/${MLflowAppId}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
-| `mlflow-tracking-server` | `arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-tracking-server/${MlflowTrackingServerName}` | not listed |
+| `mlflow-tracking-server` | `arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-tracking-server/${MlflowTrackingServerName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model` | `arn:${Partition}:sagemaker:${Region}:${Account}:model/${ModelName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-bias-job-definition` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-bias-job-definition/${ModelBiasJobDefinitionName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-card` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-card/${ModelCardName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-card-export-job` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-card/${ModelCardName}/export-job/${ExportJobName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-explainability-job-definition` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-explainability-job-definition/${ModelExplainabilityJobDefinitionName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
+| `model-monitor-config` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-monitor-config/${ModelMonitorConfigName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-package` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-package/${ModelPackageName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:CurrentCustomerMetadataProperties/${MetadataKey}`, `sagemaker:CurrentModelLifeCycleStage`, `sagemaker:CurrentModelLifeCycleStageStatus`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-package-group` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-package-group/${ModelPackageGroupName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
 | `model-quality-job-definition` | `arn:${Partition}:sagemaker:${Region}:${Account}:model-quality-job-definition/${ModelQualityJobDefinitionName}` | `aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}` |
@@ -99,6 +136,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `aws:ResourceTag/${TagKey}` | Filters access by a tag key and value pair | String |
 | `aws:TagKeys` | Filters access by the list of all the tag key names associated with the resource in the request | ArrayOfString |
 | `sagemaker:AcceleratorTypes` | Filters access by the list of all accelerator types associated with the resource in the request | ArrayOfString |
+| `sagemaker:AgentType` | Filters access by the agent type associated with the request | String |
 | `sagemaker:AppNetworkAccessType` | Filters access by the app network access type associated with the resource in the request | String |
 | `sagemaker:AuthMode` | Filters access by the authentication mode specified in the request | String |
 | `sagemaker:BearerTokenType` | Filters access by the type of bearer token used in the request | String |
@@ -138,6 +176,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `sagemaker:ModelArn` | Filters access by the model arn associated with the resource in the request | ARN |
 | `sagemaker:ModelLifeCycle:Stage` | Filters access by stage field in the model life cycle object associated with the model-package resource in the request | String |
 | `sagemaker:ModelLifeCycle:StageStatus` | Filters access by stageStatus field in the model life cycle object associated with the model-package resource in the request | String |
+| `sagemaker:ModelMonitorJobDefinitionName` | Filters access by the name of the monitoring job definition that a monitoring schedule references in the request | String |
 | `sagemaker:NetworkIsolation` | Filters access by the network isolation associated with the resource in the request | Bool |
 | `sagemaker:NotebookInstanceLifecycleConfigArns` | Filters access by the list of notebook instance lifecycle configuration ARNs associated with the resource in the request | ArrayOfARN |
 | `sagemaker:OutputKmsKey` | Filters access by the output kms key associated with the resource in the request. This key has been deprecated. It has been replaced by sagemaker:OutputKmsKeyArn | ARN |
@@ -171,6 +210,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | Operation | SDK client | IAM actions |
 |---|---|---|
 | `AddAssociation` | `sagemaker` | `sagemaker:AddAssociation` |
+| `AddCandidate` | `sagemaker` | `sagemaker:AddCandidate` |
 | `AddInferenceGateway` | `sagemaker` | `sagemaker:AddInferenceGateway` |
 | `AddTags` | `sagemaker` | `sagemaker:AddTags` |
 | `AssociateTrialComponent` | `sagemaker` | `sagemaker:AssociateTrialComponent` |
@@ -219,6 +259,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `CreateInferenceRouter` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateInferenceRouter` |
 | `CreateJob` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateJob`, `sagemaker:ImportHubContent`, `sagemaker:UpdateHubContent`, `iam:PassRole` |
 | `CreateLabelingJob` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateLabelingJob`, `iam:PassRole` |
+| `CreateLeaderboard` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateLeaderboard` |
 | `CreateMlflowApp` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateMlflowApp`, `iam:PassRole` |
 | `CreateMlflowTrackingServer` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateMlflowTrackingServer`, `iam:PassRole` |
 | `CreateModel` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModel`, `iam:PassRole` |
@@ -226,6 +267,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `CreateModelCard` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelCard` |
 | `CreateModelCardExportJob` | `sagemaker` | `sagemaker:CreateModelCardExportJob` |
 | `CreateModelExplainabilityJobDefinition` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelExplainabilityJobDefinition`, `iam:PassRole` |
+| `CreateModelMonitorConfig` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelMonitorConfig`, `iam:PassRole` |
 | `CreateModelPackage` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelPackage`, `iam:PassRole` |
 | `CreateModelPackageGroup` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelPackageGroup` |
 | `CreateModelQualityJobDefinition` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:CreateModelQualityJobDefinition`, `iam:PassRole` |
@@ -262,6 +304,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `DeleteAppImageConfig` | `sagemaker` | `sagemaker:DeleteAppImageConfig` |
 | `DeleteArtifact` | `sagemaker` | `sagemaker:DeleteArtifact` |
 | `DeleteAssociation` | `sagemaker` | `sagemaker:DeleteAssociation` |
+| `DeleteCandidate` | `sagemaker` | `sagemaker:DeleteCandidate` |
 | `DeleteCluster` | `sagemaker` | `sagemaker:DeleteCluster` |
 | `DeleteClusterExtension` | `sagemaker` | `sagemaker:DeleteClusterExtension` |
 | `DeleteClusterSchedulerConfig` | `sagemaker` | `sagemaker:DeleteClusterSchedulerConfig` |
@@ -289,12 +332,14 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `DeleteInferenceExperiment` | `sagemaker` | `sagemaker:DeleteInferenceExperiment` |
 | `DeleteInferenceRouter` | `sagemaker` | `sagemaker:DeleteInferenceRouter` |
 | `DeleteJob` | `sagemaker` | `sagemaker:DeleteJob` |
+| `DeleteLeaderboard` | `sagemaker` | `sagemaker:DeleteLeaderboard` |
 | `DeleteMlflowApp` | `sagemaker` | `sagemaker:DeleteMlflowApp` |
 | `DeleteMlflowTrackingServer` | `sagemaker` | `sagemaker:DeleteMlflowTrackingServer` |
 | `DeleteModel` | `sagemaker` | `sagemaker:DeleteModel` |
 | `DeleteModelBiasJobDefinition` | `sagemaker` | `sagemaker:DeleteModelBiasJobDefinition` |
 | `DeleteModelCard` | `sagemaker` | `sagemaker:DeleteModelCard` |
 | `DeleteModelExplainabilityJobDefinition` | `sagemaker` | `sagemaker:DeleteModelExplainabilityJobDefinition` |
+| `DeleteModelMonitorConfig` | `sagemaker` | `sagemaker:DeleteModelMonitorConfig` |
 | `DeleteModelPackage` | `sagemaker` | `sagemaker:DeleteModelPackage` |
 | `DeleteModelPackageGroup` | `sagemaker` | `sagemaker:DeleteModelPackageGroup` |
 | `DeleteModelPackageGroupPolicy` | `sagemaker` | `sagemaker:DeleteModelPackageGroupPolicy` |
@@ -400,14 +445,18 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `DisassociateTrialComponent` | `sagemaker` | `sagemaker:DisassociateTrialComponent` |
 | `EnableSagemakerServicecatalogPortfolio` | `sagemaker` | `sagemaker:EnableSagemakerServicecatalogPortfolio` |
 | `ExtendTrainingPlan` | `sagemaker` | `sagemaker:ExtendTrainingPlan` |
+| `GetCandidate` | `sagemaker` | `sagemaker:GetCandidate` |
 | `GetCapacityReservationUsage` | `sagemaker` | `sagemaker:GetCapacityReservationUsage` |
 | `GetEndpointPolicy` | `sagemaker` | `sagemaker:GetEndpointPolicy` |
+| `GetLeaderboard` | `sagemaker` | `sagemaker:GetLeaderboard` |
 | `GetLineageGroupPolicy` | `sagemaker` | `sagemaker:GetLineageGroupPolicy` |
+| `GetModelMonitorConfig` | `sagemaker` | `sagemaker:GetModelMonitorConfig` |
+| `GetModelMonitorExecution` | `sagemaker` | `sagemaker:GetModelMonitorExecution` |
 | `GetModelPackageGroupPolicy` | `sagemaker` | `sagemaker:GetModelPackageGroupPolicy` |
 | `GetSagemakerServicecatalogPortfolioStatus` | `sagemaker` | `sagemaker:GetSagemakerServicecatalogPortfolioStatus` |
 | `GetScalingConfigurationRecommendation` | `sagemaker` | `sagemaker:GetScalingConfigurationRecommendation` |
 | `GetSearchSuggestions` | `sagemaker` | `sagemaker:GetSearchSuggestions` |
-| `ImportHubContent` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:ImportHubContent`, `iam:PassRole` |
+| `ImportHubContent` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:DescribeHubContent`, `sagemaker:ImportHubContent`, `iam:PassRole` |
 | `ListAIBenchmarkJobs` | `sagemaker` | `sagemaker:ListAIBenchmarkJobs` |
 | `ListAIRecommendationJobs` | `sagemaker` | `sagemaker:ListAIRecommendationJobs` |
 | `ListAIWorkloadConfigs` | `sagemaker` | `sagemaker:ListAIWorkloadConfigs` |
@@ -419,6 +468,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `ListArtifacts` | `sagemaker` | `sagemaker:ListArtifacts` |
 | `ListAssociations` | `sagemaker` | `sagemaker:ListAssociations` |
 | `ListAutoMLJobs` | `sagemaker` | `sagemaker:ListAutoMLJobs` |
+| `ListCandidates` | `sagemaker` | `sagemaker:ListCandidates` |
 | `ListCandidatesForAutoMLJob` | `sagemaker` | `sagemaker:ListCandidatesForAutoMLJob` |
 | `ListCapacityReservations` | `sagemaker` | `sagemaker:ListCapacityReservations` |
 | `ListClusterEvents` | `sagemaker` | `sagemaker:ListClusterEvents` |
@@ -456,6 +506,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `ListJobs` | `sagemaker` | `sagemaker:ListJobs` |
 | `ListLabelingJobs` | `sagemaker` | `sagemaker:ListLabelingJobs` |
 | `ListLabelingJobsForWorkteam` | `sagemaker` | `sagemaker:ListLabelingJobsForWorkteam` |
+| `ListLeaderboards` | `sagemaker` | `sagemaker:ListLeaderboards` |
 | `ListLineageGroups` | `sagemaker` | `sagemaker:ListLineageGroups` |
 | `ListMlflowApps` | `sagemaker` | `sagemaker:ListMlflowApps` |
 | `ListMlflowTrackingServers` | `sagemaker` | `sagemaker:ListMlflowTrackingServers` |
@@ -465,6 +516,8 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `ListModelCards` | `sagemaker` | `sagemaker:ListModelCards` |
 | `ListModelExplainabilityJobDefinitions` | `sagemaker` | `sagemaker:ListModelExplainabilityJobDefinitions` |
 | `ListModelMetadata` | `sagemaker` | `sagemaker:ListModelMetadata` |
+| `ListModelMonitorConfigs` | `sagemaker` | `sagemaker:ListModelMonitorConfigs` |
+| `ListModelMonitorExecutions` | `sagemaker` | `sagemaker:ListModelMonitorExecutions` |
 | `ListModelPackageGroups` | `sagemaker` | `sagemaker:ListModelPackageGroups` |
 | `ListModelPackages` | `sagemaker` | `sagemaker:ListModelPackages` |
 | `ListModelQualityJobDefinitions` | `sagemaker` | `sagemaker:ListModelQualityJobDefinitions` |
@@ -500,111 +553,21 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `ListUserProfiles` | `sagemaker` | `sagemaker:ListUserProfiles` |
 | `ListWorkforces` | `sagemaker` | `sagemaker:ListWorkforces` |
 | `ListWorkteams` | `sagemaker` | `sagemaker:ListWorkteams` |
-| `MoveClusterNodes` | `sagemaker` | `sagemaker:BatchAddClusterNodes`, `sagemaker:BatchDeleteClusterNodes` |
+| `MoveClusterNodes` | `sagemaker` | `sagemaker:BatchAddClusterNodes`, `sagemaker:BatchDeleteClusterNodes`, `sagemaker:MoveClusterNodesFrom`, `sagemaker:MoveClusterNodesTo` |
 | `PutEndpointPolicy` | `sagemaker` | `sagemaker:PutEndpointPolicy` |
 | `PutModelPackageGroupPolicy` | `sagemaker` | `sagemaker:PutModelPackageGroupPolicy` |
 | `QueryLineage` | `sagemaker` | `sagemaker:QueryLineage` |
 | `RemoveInferenceGateway` | `sagemaker` | `sagemaker:RemoveInferenceGateway` |
 | `RenderUiTemplate` | `sagemaker` | `sagemaker:RenderUiTemplate`, `iam:PassRole` |
-| `RetryPipelineExecution` | `sagemaker` | `sagemaker:RetryPipelineExecution` |
-| `Search` | `sagemaker` | `sagemaker:Search` |
-| `SearchTrainingPlanOfferings` | `sagemaker` | `sagemaker:SearchTrainingPlanOfferings` |
-| `SendPipelineExecutionStepFailure` | `sagemaker` | `sagemaker:SendPipelineExecutionStepFailure` |
-| `SendPipelineExecutionStepSuccess` | `sagemaker` | `sagemaker:SendPipelineExecutionStepSuccess` |
-| `StartClusterHealthCheck` | `sagemaker` | `sagemaker:StartClusterHealthCheck` |
-| `StartInferenceExperiment` | `sagemaker` | `sagemaker:StartInferenceExperiment` |
-| `StartMlflowTrackingServer` | `sagemaker` | `sagemaker:StartMlflowTrackingServer` |
-| `StartMonitoringSchedule` | `sagemaker` | `sagemaker:StartMonitoringSchedule` |
-| `StartNotebookInstance` | `sagemaker` | `sagemaker:StartNotebookInstance` |
-| `StartPipelineExecution` | `sagemaker` | `sagemaker:StartPipelineExecution` |
-| `StartSession` | `sagemaker` | `sagemaker:StartSession` |
-| `StopAIBenchmarkJob` | `sagemaker` | `sagemaker:StopAIBenchmarkJob` |
-| `StopAIRecommendationJob` | `sagemaker` | `sagemaker:StopAIRecommendationJob` |
-| `StopAutoMLJob` | `sagemaker` | `sagemaker:StopAutoMLJob` |
-| `StopCompilationJob` | `sagemaker` | `sagemaker:StopCompilationJob` |
-| `StopHyperParameterTuningJob` | `sagemaker` | `sagemaker:StopHyperParameterTuningJob` |
-| `StopInferenceExperiment` | `sagemaker` | `sagemaker:StopInferenceExperiment` |
-| `StopInferenceRecommendationsJob` | `sagemaker` | `sagemaker:StopInferenceRecommendationsJob` |
-| `StopJob` | `sagemaker` | `sagemaker:StopJob` |
-| `StopLabelingJob` | `sagemaker` | `sagemaker:StopLabelingJob` |
-| `StopMlflowTrackingServer` | `sagemaker` | `sagemaker:StopMlflowTrackingServer` |
-| `StopMonitoringSchedule` | `sagemaker` | `sagemaker:StopMonitoringSchedule` |
-| `StopNotebookInstance` | `sagemaker` | `sagemaker:StopNotebookInstance` |
-| `StopOptimizationJob` | `sagemaker` | `sagemaker:StopOptimizationJob` |
-| `StopPipelineExecution` | `sagemaker` | `sagemaker:StopPipelineExecution` |
-| `StopProcessingJob` | `sagemaker` | `sagemaker:StopProcessingJob` |
-| `StopTrainingJob` | `sagemaker` | `sagemaker:StopTrainingJob` |
-| `StopTrainingSession` | `sagemaker` | `sagemaker:StopTrainingSession` |
-| `StopTransformJob` | `sagemaker` | `sagemaker:StopTransformJob` |
-| `UpdateAction` | `sagemaker` | `sagemaker:UpdateAction` |
-| `UpdateAppImageConfig` | `sagemaker` | `sagemaker:UpdateAppImageConfig` |
-| `UpdateArtifact` | `sagemaker` | `sagemaker:UpdateArtifact` |
-| `UpdateCluster` | `sagemaker` | `sagemaker:BatchAddClusterNodes`, `sagemaker:BatchDeleteClusterNodes`, `sagemaker:UpdateCluster`, `sagemaker:UpdateClusterSoftware`, `iam:PassRole` |
-| `UpdateClusterExtension` | `sagemaker` | `sagemaker:UpdateClusterExtension` |
-| `UpdateClusterSchedulerConfig` | `sagemaker` | `sagemaker:UpdateClusterSchedulerConfig` |
-| `UpdateClusterSoftware` | `sagemaker` | `sagemaker:UpdateClusterSoftware` |
-| `UpdateCodeRepository` | `sagemaker` | `sagemaker:UpdateCodeRepository` |
-| `UpdateComputeQuota` | `sagemaker` | `sagemaker:UpdateComputeQuota` |
-| `UpdateContext` | `sagemaker` | `sagemaker:UpdateContext` |
-| `UpdateDomain` | `sagemaker` | `sagemaker:UpdateDomain`, `iam:PassRole` |
-| `UpdateEndpoint` | `sagemaker` | `sagemaker:UpdateEndpoint` |
-| `UpdateEndpointWeightsAndCapacities` | `sagemaker` | `sagemaker:UpdateEndpointWeightsAndCapacities` |
-| `UpdateExperiment` | `sagemaker` | `sagemaker:UpdateExperiment` |
-| `UpdateFeatureGroup` | `sagemaker` | `sagemaker:UpdateFeatureGroup` |
-| `UpdateFeatureMetadata` | `sagemaker` | `sagemaker:UpdateFeatureMetadata` |
-| `UpdateGlobalInferenceGateway` | `sagemaker` | `sagemaker:UpdateGlobalInferenceGateway` |
-| `UpdateHub` | `sagemaker` | `sagemaker:UpdateHub` |
-| `UpdateHubContent` | `sagemaker` | `sagemaker:UpdateHubContent` |
-| `UpdateHubContentReference` | `sagemaker` | `sagemaker:UpdateHubContentReference` |
-| `UpdateImage` | `sagemaker` | `sagemaker:UpdateImage`, `iam:PassRole` |
-| `UpdateImageVersion` | `sagemaker` | `sagemaker:UpdateImageVersion` |
-| `UpdateInferenceComponent` | `sagemaker` | `sagemaker:UpdateInferenceComponent` |
-| `UpdateInferenceComponentRuntimeConfig` | `sagemaker` | `sagemaker:UpdateInferenceComponentRuntimeConfig` |
-| `UpdateInferenceExperiment` | `sagemaker` | `sagemaker:UpdateInferenceExperiment` |
-| `UpdateInferenceRouter` | `sagemaker` | `sagemaker:UpdateInferenceRouter` |
-| `UpdateMlflowApp` | `sagemaker` | `sagemaker:UpdateMlflowApp` |
-| `UpdateMlflowTrackingServer` | `sagemaker` | `sagemaker:UpdateMlflowTrackingServer` |
-| `UpdateModelCard` | `sagemaker` | `sagemaker:UpdateModelCard` |
-| `UpdateModelPackage` | `sagemaker` | `sagemaker:UpdateModelPackage` |
-| `UpdateMonitoringAlert` | `sagemaker` | `sagemaker:UpdateMonitoringAlert` |
-| `UpdateMonitoringSchedule` | `sagemaker` | `sagemaker:UpdateMonitoringSchedule`, `iam:PassRole` |
-| `UpdateNotebookInstance` | `sagemaker` | `sagemaker:UpdateNotebookInstance`, `iam:PassRole` |
-| `UpdateNotebookInstanceLifecycleConfig` | `sagemaker` | `sagemaker:UpdateNotebookInstanceLifecycleConfig` |
-| `UpdatePartnerApp` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:UpdatePartnerApp` |
-| `UpdatePipeline` | `sagemaker` | `sagemaker:UpdatePipeline`, `iam:PassRole` |
-| `UpdatePipelineExecution` | `sagemaker` | `sagemaker:UpdatePipelineExecution` |
-| `UpdatePipelineVersion` | `sagemaker` | `sagemaker:UpdatePipelineVersion` |
-| `UpdateProject` | `sagemaker` | `sagemaker:AddTags`, `sagemaker:UpdateProject` |
-| `UpdateSpace` | `sagemaker` | `sagemaker:UpdateSpace` |
-| `UpdateTrainingJob` | `sagemaker` | `sagemaker:UpdateTrainingJob` |
-| `UpdateTrial` | `sagemaker` | `sagemaker:UpdateTrial` |
-| `UpdateTrialComponent` | `sagemaker` | `sagemaker:UpdateTrialComponent` |
-| `UpdateUserProfile` | `sagemaker` | `sagemaker:UpdateUserProfile`, `iam:PassRole` |
-| `UpdateWorkforce` | `sagemaker` | `sagemaker:UpdateWorkforce` |
-| `UpdateWorkteam` | `sagemaker` | `sagemaker:UpdateWorkteam` |
-| `DeleteHumanLoop` | `sagemaker-a2i-runtime` | `sagemaker:DeleteHumanLoop` |
-| `DescribeHumanLoop` | `sagemaker-a2i-runtime` | `sagemaker:DescribeHumanLoop` |
-| `ListHumanLoops` | `sagemaker-a2i-runtime` | `sagemaker:ListHumanLoops` |
-| `StartHumanLoop` | `sagemaker-a2i-runtime` | `sagemaker:StartHumanLoop` |
-| `StopHumanLoop` | `sagemaker-a2i-runtime` | `sagemaker:StopHumanLoop` |
-| `BatchGetRecord` | `sagemaker-featurestore-runtime` | `sagemaker:BatchGetRecord` |
-| `BatchWriteRecord` | `sagemaker-featurestore-runtime` | `sagemaker:BatchWriteRecord`, `sagemaker:PutRecord` |
-| `DeleteRecord` | `sagemaker-featurestore-runtime` | `sagemaker:DeleteRecord` |
-| `GetRecord` | `sagemaker-featurestore-runtime` | `sagemaker:GetRecord` |
-| `ListRecords` | `sagemaker-featurestore-runtime` | `sagemaker:ListRecords` |
-| `PutRecord` | `sagemaker-featurestore-runtime` | `sagemaker:PutRecord` |
-| `UpdateRecord` | `sagemaker-featurestore-runtime` | `sagemaker:PutRecord` |
-| `BatchGetMetrics` | `sagemaker-metrics` | `sagemaker:BatchGetMetrics` |
-| `BatchPutMetrics` | `sagemaker-metrics` | `sagemaker:BatchPutMetrics` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Added from the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/sagemaker/latest/dg/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
 - Adapted from the official docs: in lines 833-848 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{private-crowd}}`); only the braces were removed, leaving the values unchanged.
-- Not published: the Service Authorization Reference JSON lists 27 actions, 6 action/resource-type pairs, 2 resource types, 1 condition keys for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Added from the actions table: the "API operations defined by" entry of the reference does not list the following actions for these rows, but their own entries in the actions table link to the operation's API Reference page, so they are added to the row (the same mapping as the API reference pages generated from the service models). `InvokeEndpointWithResponseStream` (SDK client `sagemaker-runtime`): `sagemaker:InvokeEndpointWithResponseStream` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_runtime_InvokeEndpointWithResponseStream.html).
-- API operations without an entry: the "API operations defined by" section of the reference has 439 entries for this prefix (the rows of "API operations and the actions they authorize"). For 31 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 455 entries for this prefix (the rows of "API operations and the actions they authorize"). For 31 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [sagemaker-1.md](sagemaker-1.md), [sagemaker-2.md](sagemaker-2.md), [sagemaker-4.md](sagemaker-4.md).
 
 ## Related

@@ -15,3 +15,7 @@
 | REST API Call with curl and gh CLI | GitHub REST API を curl または gh CLI で呼び出す基本パターン。 | [rest-api-call.md](./rest-api-call.md) |
 | Scheduled Workflow | cron スケジュールで定期実行するワークフロー。依存関係の更新チェックや定期レポートなどに使用する。 | [scheduled-workflow.md](./scheduled-workflow.md) |
 | Secret Usage in Workflows | シークレットをワークフローで安全に参照・管理するパターン。 | [secret-usage.md](./secret-usage.md) |
+
+## Notes
+
+- 例のアクションには `node20` を宣言する旧版（`@v4` 等のタグと、`# v4.x` のように注記した commit SHA）が残る。ランナーは Node 24 で実行する。`setup-node` の `node-version` は、アクション自身の実行環境とは別の設定。実際のワークフローでは Node 24 対応版を使う。対象と理由は [runners.md の Notes](../references/actions/runners.md#runner-images-and-node-versions) を参照

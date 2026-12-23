@@ -302,6 +302,11 @@ Message types referenced by the methods listed under `references/rest/hypercompu
 - The component responsible for scheduling and running workloads on the cluster as well as providing the user interface for interacting with the cluster at runtime.
 - Version: v1
 
+### `ServiceAccount`
+
+- Service account email and scopes
+- Version: v1
+
 ### `SlurmLoginNodes`
 
 - Configuration for Slurm login nodes (https://slurm.schedmd.com/quickstart_admin.html#login) in the cluster. Login nodes are Compute Engine VM instances that allow users to access the cluster over SSH.
@@ -757,6 +762,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `slurm` | SlurmOrchestrator | Optional. If set, indicates that the cluster should use Slurm as the orchestrator. |
 
+### `ServiceAccount` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `email` | string | Optional. Service account email |
+| `scopes` | `array<string>` | Optional. Service account scopes |
+
 ### `SlurmLoginNodes` fields
 
 | Field | Type | Description |
@@ -768,6 +780,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instances` | `array<ComputeInstance>` | Output only. Information about the login node instances that were created in Compute Engine. |
 | `labels` | `map<string, string>` | Optional. Labels (https://cloud.google.com/compute/docs/labeling-resources) that should be applied to each login node instance. |
 | `machineType` | string | Required. Name of the Compute Engine machine type (https://cloud.google.com/compute/docs/machine-resource) to use for login nodes, e.g. `n2-standard-2`. |
+| `serviceAccount` | ServiceAccount | Optional. Service account to be used by login node instances. |
 | `startupScript` | string | Optional. Startup script (https://cloud.google.com/compute/docs/instances/startup-scripts/linux) to be run on each login node instance. Max 256KB. The script must complete within the system-defined default timeout of 5 minutes. For tasks that require more time, consider running them in the background using methods such as `&` or `nohup`. |
 | `storageConfigs` | `array<StorageConfig>` | Optional. How storage resources should be mounted on each login node. |
 | `zone` | string | Required. Name of the zone in which login nodes should run, e.g., `us-central1-a`. Must be in the same region as the cluster, and must match the zone of any other resources specified in the cluster. |
@@ -780,6 +793,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `computeInstance` | ComputeInstanceSlurmNodeSet | Optional. If set, indicates that the nodeset should be backed by Compute Engine instances. |
 | `id` | string | Required. The ID for the nodeset, which allows it to be referenced by cluster partitions. The nodeset ID must start with a lowercase letter (`a`-`z`), use only lowercase letters or numbers, and contain up to 15 characters. For example, specify `nodeset001`. |
 | `maxDynamicNodeCount` | string (int64) | Optional. Controls how many additional nodes a cluster can bring online to handle workloads. Set this value to enable dynamic node creation and limit the number of additional nodes the cluster can bring online. Leave empty if you do not want the cluster to create nodes dynamically, and instead rely only on static nodes. |
+| `serviceAccount` | ServiceAccount | Optional. Immutable. Service account to be used by instances in the nodeset. |
 | `staticNodeCount` | string (int64) | Optional. Number of nodes to be statically created for this nodeset. The cluster will attempt to ensure that at least this many nodes exist at all times. |
 | `storageConfigs` | `array<StorageConfig>` | Optional. How storage resources should be mounted on each compute node. |
 
@@ -850,7 +864,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `hypercomputecluster` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/hypercomputecluster.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261021) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/hypercomputecluster.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `hypercomputecluster` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/hypercomputecluster.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/hypercomputecluster.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Source: https://hypercomputecluster.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

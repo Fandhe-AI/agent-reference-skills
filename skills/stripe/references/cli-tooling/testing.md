@@ -6,7 +6,7 @@ Tools and methods for testing Stripe integrations in a sandbox environment witho
 
 ```bash
 # Webhook testing: forward events to local endpoint
-stripe listen --forward-to localhost:4242/webhook
+stripe listen --all-snapshot --forward-to localhost:4242/webhook
 
 # Trigger a specific event manually
 stripe trigger payment_intent.succeeded

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""SAR JSON を公開物に使わない案（SAR の Markdown（CC-BY-SA）+ api-models-aws（Apache-2.0）+ botocore 1.44.15（Apache-2.0））
+"""SAR JSON を公開物に使わない案（SAR の Markdown（CC-BY-SA）+ api-models-aws（Apache-2.0）+ botocore 1.45.7（Apache-2.0））
 で、何が残り何が失われるかを測る（追加計測 2026-12-01。生成器は変えない。JSON はローカルの照合にだけ使う）。
 使い方: python3 -I measure_sar_md.py <api-models-aws dir> <sar json dir> <sar full.md> <botocore/data dir> <botocore/__init__.py>
 測るもの:
  A. operation → IAM action: md の「API operations defined by」節（項目ごとに IAM action と、ある場合は SDK client）。
     SDK client が書かれていない項目は、その節の prefix と同名の arnNamespace / sigv4 / endpointPrefix / CLI 名を持ち、
     その operation を持つモデルに割り当てる（JSON は使わない）。gen_ops.py の JSON 版（19,517 件）と集合で比べる
- B. boto3 名: botocore 1.44.15 の service-2.json に operation があれば xform_name（gen_ops.xform。botocore の
+ B. boto3 名: botocore 1.45.7 の service-2.json に operation があれば xform_name（gen_ops.xform。botocore の
     xform_name と同じ正規表現・_xform_cache の写し）で作る。JSON の SDK Method と照合する
  C. iam-actions ページ: action 名集合・access level・action ごとのリソース型と condition key・リソース型の ARN と
     condition key・condition key の型を、md と JSON で比べる"""

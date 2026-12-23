@@ -9,17 +9,32 @@ source: https://ai-sdk.dev/docs/ai-sdk-harnesses/terminal-ui
 ## Signature / Usage
 
 ```bash
-npm i @ai-sdk/tui @ai-sdk/harness @ai-sdk/harness-codex @ai-sdk/sandbox-vercel
+npm i @ai-sdk/tui @ai-sdk/harness @ai-sdk/harness-codex @ai-sdk/sandbox-vercel @workflow/world-local
 ```
+
+`tui.ts`:
 
 ```ts
 import { HarnessAgent, type HarnessAgentSession } from '@ai-sdk/harness/agent';
 import { codex } from '@ai-sdk/harness-codex';
-import { createVercelNetworkSandboxSession } from '@ai-sdk/sandbox-vercel';
+import {
+  createVercelNetworkSandboxSession,
+  resumeVercelNetworkSandboxSession,
+} from '@ai-sdk/sandbox-vercel';
 import { runAgentTUI, type AgentTUIAgent } from '@ai-sdk/tui';
+import { createWorld } from '@workflow/world-local';
 
 const agent = new HarnessAgent({
+  id: 'codex-tui',
   harness: codex,
+  world: createWorld(),
+  getSandboxSession: async ({ sandboxId }) => {
+    try {
+      return await resumeVercelNetworkSandboxSession({ sandboxId });
+    } catch {
+      return createVercelNetworkSandboxSession({ sandboxId });
+    }
+  },
 });
 
 function createTUIAgent({
@@ -48,31 +63,24 @@ function createTUIAgent({
   } as AgentTUIAgent;
 }
 
-const sandboxSession = await createVercelNetworkSandboxSession({
-  runtime: 'node24',
-  ports: [4000],
-  template: await agent.getSandboxTemplate(),
+const session = await agent.createSession({
+  sandboxId: 'codex-tui',
 });
-const session = await agent.createSession({ sandboxSession });
 
-try {
-  await runAgentTUI({
-    title: 'Codex',
-    agent: createTUIAgent({ agent, session }),
-    tools: 'auto-collapsed',
-    reasoning: 'collapsed',
-  });
-} finally {
-  await session.destroy();
-  await sandboxSession.destroy();
-}
+await runAgentTUI({
+  title: 'Codex',
+  agent: createTUIAgent({ agent, session }),
+  tools: 'auto-collapsed',
+  reasoning: 'collapsed',
+});
 ```
 
 ## Notes
 
 - Stability: harness packages are experimental.
 - The terminal UI runs until the user exits with `Esc` or `Ctrl+C`.
-- Use one session per terminal run. For long-lived terminal tools, persist the state from `session.detach()` or `session.stop()` to resume later.
+- The session is backed by a durable `world`: save `{ sessionId: session.sessionId, sandboxId: session.sandboxId, runId: session.runId }` and pass those IDs to `agent.createSession(...)` to resume the conversation in a later run.
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/terminal-ui (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

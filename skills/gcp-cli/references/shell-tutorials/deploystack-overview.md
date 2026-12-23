@@ -34,7 +34,7 @@ Snippet taken from https://docs.cloud.google.com/shell/docs/cloud-shell-tutorial
 | Stack | Description (from the DeployStack index) |
 | --- | --- |
 | Cost Sentry | A simple set of scripts and configurations that allow you to shut down resources when Google Cloud Billing Budgets are exceeded. |
-| ETL Pipeline | An architecture for running batch data processing pipelines using the extract, transform, load method. |
+| ETL Pipeline | An architecture for running batch data processing pipelines using the extract, transform, load method. (Not in the index as of 2026-12-24.) |
 | Load Balanced VMs | A simple infrastructure building script that sets up a cluster of VMs and puts a Load Balancer in front of them to expose publically. |
 | NoSQL Client Server | Configures and creates two Compute Engine instances to work with MongoDB. |
 | Ops Agent | Creates a virtual machine and installs the Ops Agent for integrating with Monitoring and Logging services. |
@@ -65,6 +65,8 @@ All stacks are open source on GitHub:
 - Running a stack applies Terraform to your project and creates billable resources. The source documents no teardown or destroy command for any stack; none is given here.
 - If DeployStack has no app that suits your needs, see the Cloud Architecture Center (https://cloud.google.com/architecture/). The DeployStack library is still growing.
 - Terraform / IaC in general is outside this page; see the `gcp-iac` skill. Product details for Cloud Run and Cloud Storage: `gcp-run` and `gcp-storage` skills.
+- The ETL Pipeline stack was in the index retrieved on 2026-11-14; on 2026-12-24 neither the index nor the overview lists it, and its page redirects to the overview.
+- The default Cloud Shell image no longer includes the Terraform CLI (release notes, 2026-06-20); install it on environment startup or keep the binary in your home directory. The launch links above use a custom image (`deploystack_custom_image`), whose contents were not checked. https://docs.cloud.google.com/shell/docs/release-notes (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/overview (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack (index of stacks, retrieved 2026-11-14)
 - Source (snippet): https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/cost-sentry (retrieved 2026-11-14)

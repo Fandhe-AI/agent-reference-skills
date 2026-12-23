@@ -114,17 +114,17 @@ skills/aws-cost-billing/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（版は各ページの `source:` に記載）
 - IAM アクションのページ（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
-- ポリシー例（`iam-actions/` の 10 ページ）: 各ページ Notes の `Source:` 行の AWS ガイド（Markdown twin）、取得 2026-12-01（`compute-optimizer` は Compute Optimizer User Guide の security-iam、`pricing`・`purchase-orders` は Billing User Guide の billing-example-policies。`bcm-dashboards`・`billingconductor` は 2026-12-17）（MIT-0）
+- ポリシー例（`iam-actions/` の該当ページ）: 各ページ Notes の `Source:` 行の AWS ガイド（Markdown twin）、取得 2026-12-01（`compute-optimizer` は Compute Optimizer User Guide の security-iam、`pricing`・`purchase-orders`・`invoicing` は Billing User Guide の billing-example-policies。`bcm-dashboards`・`billingconductor` は 2026-12-17。`finops-agent`（FinOps agent User Guide の setting-up）と `payments`（Billing User Guide の manage-connected-accounts）、`freetier`・`pricingplanmanager`・`sustainability` は 2026-12-24）（MIT-0）。`savingsplans` と `sustainability` は `Action` 要素だけの断片
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から `xform_name` で導出（収録済みの全モデル）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのページに載るコマンドのみ（収録済みの全モデル）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と `references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `aco-automation`・`bcm-dashboards`・`bcm-data-exports`・`bcm-data-hub`・`billing`・`billingconductor`・`budgets`・`compute-optimizer`・`pricing`・`purchase-orders`）
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `bcm-recommended-actions`・`consolidatedbilling`・`eventsbilltoaws` 以外の全ページ。この 3 ページは公式の例が見つからず、`## Notes` に理由を記載）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換と `smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換と `smithy.api#documentation` の HTML の Markdown 化を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

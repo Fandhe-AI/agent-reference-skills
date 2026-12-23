@@ -50,7 +50,7 @@ Filter expression syntax:
 | Token | Meaning |
 |-------|---------|
 | `and` / `&&` | Both expressions |
-| `or` / `||` | At least one |
+| `or` / `\|\|` | At least one |
 | `not` / `!` | Exclude |
 | `*` | Wildcard for any number of characters (e.g. `unit/*`) |
 | `()` | Grouping |

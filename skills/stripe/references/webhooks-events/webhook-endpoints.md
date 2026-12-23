@@ -50,8 +50,9 @@ curl https://api.stripe.com/v1/webhook_endpoints \
 - Respond with a `2xx` status quickly; offload heavy processing to an async queue.
 - The endpoint must accept `POST` requests and be publicly accessible over HTTPS (TLS v1.2+).
 - Redirect responses (`3xx`) are not followed — configure the final destination URL directly.
-- Use `stripe listen --forward-to localhost:4242/webhook` (Stripe CLI) for local testing.
+- Use `stripe listen --all-snapshot --forward-to localhost:4242/webhook` (Stripe CLI v1.51.0 or later) for local testing. (Source: https://docs.stripe.com/webhooks, retrieved 2026-12-24)
 - v2 event destinations, `events_from` (`2026-03-25.dahlia`, breaking): changed from an enum to a nullable array of strings: `@self` (replaces `self`), `@accounts` (replaces `other_accounts`), `@organization_members` (accounts in your organization) and `@organization_members/@accounts` (connected accounts of platform accounts in your organization). The API still accepts the old values on input and converts them (`self` becomes `@self`), so update code that reads the value back. (Source: https://docs.stripe.com/changelog/dahlia/2026-03-25/updates-eventsfrom-parameter-on-event-destinations)
+- Disabled event destinations (`2026-12-16.endive`, non-breaking): the v2 event destination create call accepts an optional `status`; `disabled` creates a destination that gets no delivery attempts until enabled, while `enabled` or omission keeps the previous behavior. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/create-disabled-event-destinations, retrieved 2026-12-24)
 
 ## Related
 

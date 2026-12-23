@@ -220,7 +220,7 @@ Provider polling requests use the provider's `fetch` option; the final video dow
 
 ### Polling
 
-Video generation is an asynchronous process that can take several minutes to complete. The SDK automatically polls the provider to check if the video is ready. Configure the polling behavior:
+For models that support asynchronous generation, the SDK polls the provider until the video is ready. If you are updating an older fal example, move `providerOptions.fal.pollTimeoutMs` to `poll.timeoutMs`. Set `poll.intervalMs` to control how often the SDK checks the status:
 
 ```tsx
 const { video } = await generateVideo({
@@ -357,11 +357,12 @@ A small subset of the video models supported by the AI SDK providers (see the re
 | Replicate | `minimax/video-01` | Text-to-video |
 | xAI | `grok-imagine-video` | Text-to-video, image-to-video, editing, extension, R2V |
 | xAI | `grok-imagine-video-1.5` | Text-to-video, image-to-video, editing, extension, R2V (with reference audio) |
+| xAI | `grok-imagine-video-1.5-lite` | Text-to-video, image-to-video |
 
 ### General notes
 
 - Experimental: `experimental_generateVideo` may change in patch releases.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/video-generation (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/video-generation (ai@7.1.19, retrieved 2026-12-24)
 - This page covers `experimental_generateVideo` through AI SDK provider packages, not the raw provider video APIs. For raw OpenAI video (Sora) APIs see openai-images-video; its Videos API end-of-life is tracked in openai-api-core.
 - For running `generateVideo` as a durable workflow step, see the workflow-harnesses category (`generateVideo` in `@ai-sdk/workflow`).
 

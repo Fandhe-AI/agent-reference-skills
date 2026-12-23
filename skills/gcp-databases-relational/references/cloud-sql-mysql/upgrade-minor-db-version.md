@@ -95,3 +95,4 @@ Alternative: perform a point-in-time recovery into a new instance.
 - [known-issues.md](./known-issues.md)
 - [replication.md](./replication.md)
 - [features.md](./features.md)
+- [about-blue-green-deployments.md](./about-blue-green-deployments.md)

@@ -43,7 +43,7 @@ curl -X POST \
 - Executions resumed from a suspension or an approval task run in asynchronous mode, even if the initial execution was synchronous.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/configure-api-trigger (the triggers page has no code block). The triggers documentation names no IAM permission for `execute`; the test-and-publish documentation names `integrations.integrations.invoke` (Application Integration Invoker, granted on the project) for testing, see [test-publish-integrations.md](./test-publish-integrations.md).
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/triggers (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/triggers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

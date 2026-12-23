@@ -180,6 +180,7 @@ gcloud beta emulators datastore env-unset
 - Adapted from the official docs: the help example `gcloud emulators firestore start --host-port=0.0.0.0:8080` is shown with `localhost:8080`; the emulator has no authentication, so `0.0.0.0` makes its data readable and writable from other hosts.
 - Adapted from the official docs: `gcloud components repositories add http://repo.location.com` (help example) is shown with an HTTPS placeholder `https://REPOSITORY_URL`, since components fetched over plain HTTP can be altered in transit.
 - Flags worth knowing, see each command's `--help`: `gcloud components list --only-local-state` and `--show-platform`; `gcloud components repositories remove --all` (removes every registered Trusted Tester repository; run `gcloud components update` afterwards to revert to standard component versions); `gcloud beta emulators pubsub start --host-port --data-dir`; `gcloud beta emulators bigtable start --host-port`; `gcloud beta emulators datastore start --data-dir --host-port --no-store-on-disk`, with `--consistency` (default 0.9) and `--use-firestore-in-datastore-mode` mutually exclusive.
+- The `skaffold` and `minikube` components are scheduled for removal (January 2027), and `gsutil` is scheduled to leave the default installation package after March 2027; see [components.md](../references/install-setup/components.md).
 - `gcloud emulators firestore` and `gcloud emulators spanner` are GA in the 593.0.0 reference; `pubsub`, `bigtable`, and `datastore` appear there as alpha and beta only, so they are written as `gcloud beta emulators ...`.
 - `env-init` prints the commands that export the emulator's environment variables; `env-unset` (Datastore) prints the commands that unset them. Neither sets variables by itself.
 - Emulators ship as separate packages (for example `google-cloud-cli-firestore-emulator`, `google-cloud-cli-pubsub-emulator`, `google-cloud-cli-spanner-emulator`); the apt and rpm package lists are on the install page, see install.md.
@@ -197,7 +198,7 @@ gcloud beta emulators datastore env-unset
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/emulators/bigtable (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/emulators/datastore (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/interactive (gcloud 593.0.0 help)
-- Source: https://docs.cloud.google.com/sdk/docs/components (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/components (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/docs/interactive-gcloud (retrieved 2026-11-14)
 
 ## Related
