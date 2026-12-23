@@ -102,7 +102,9 @@ on('tool.check', { tool: 'Bash' }, async ($, e, next) => {
 - 2.1.304: a mod's `tool.check` answer accepts `decider: "person"`: only the permission dialog or a host's callback can approve the ask, and it is refused with the mod's reason where nobody can be asked. `e.isReadOnly` is set on `tool.check` when the tool call is read-only. A transcript line now names the event and the plugin when a plugin that runs first skips one of your mod's hooks.
 - 2.1.323: a `*`, namespace, or negated hook on `engine.create` now only observes; to add or withhold a `$` noun, hook `engine.create` by name.
 - 2.1.318: what a mod attaches at `prompt.submit` stays in the user's turn rather than going out as a system message.
+- 2.1.348 (changelog): `ui.offer` also fires before a prompt suggestion is generated, so a mod can decline it; match `place: "toast"` to hear only toasts.
 - Source: https://code.claude.com/docs/en/plugins/mods/events.md (retrieved 2026-11-14)
+- Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.348, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.318, 2.1.323, retrieved 2026-11-14)
 - Registering the same event twice without a matcher fails to load: `on("session.start") is registered twice without a matcher`.
 - At `tool.check` and `plugin.register` a refusal returned after `next` still holds; at `tool.call` a `deny` after `next` withholds the result. For `prompt.submit` use `{ drop }`, for `config.set` `{ deny }` in a fail-closed `.catch`.
