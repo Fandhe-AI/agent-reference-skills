@@ -8,24 +8,23 @@ Cloud agents run on isolated Ubuntu machines. Configure the environment so the a
 
 ## Signature / Usage
 
-Sample `.cursor/environment.json` referencing a `.cursor/Dockerfile` (relative path) and a `custom_script.sh` install script:
+Recommended `.cursor/environment.json` for most Node repos on the default Ubuntu image (`baseInstall` for system tools, `install` for repo dependencies):
 
 ```json
 {
-  "build": {
-    "dockerfile": "Dockerfile",
-    "context": ".."
-  },
-  "install": "pnpm install && ./custom_script.sh"
+  "baseInstall": "sudo apt-get update && sudo apt-get install -y build-essential",
+  "install": "npm ci",
+  "start": "sudo service docker start"
 }
 ```
 
-Sample `environment.json` using a snapshot-based config (the snapshot ID is accessible from the environments page of the dashboard):
+Point at a prebuilt registry image when the base OS and toolchains are already baked in:
 
 ```json
 {
-  "snapshot": "snapshot-20260212-00000000-0000-0000-0000-000000000000",
-  "install": "npm install"
+  "image": "public.ecr.aws/docker/library/node:22-bookworm",
+  "install": "npm ci",
+  "start": "sudo service docker start"
 }
 ```
 
@@ -42,7 +41,7 @@ The full schema is defined at https://www.cursor.com/schemas/environment.schema.
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/setup (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/setup (retrieved 2026-12-24)
 - This is the Grok Build Cloud Agents environment; it is unrelated to Claude Code on the web environments (skill `anthropic-claude-code-surfaces`) and OpenAI Codex cloud environments (skill `openai-codex`).
 
 ### Environment setup options
