@@ -35,11 +35,12 @@ axios.post(channelUri, payload, { headers })
 | `X-WNS-Type` | header | Must be `wns/raw` — required for every WNS raw notification request used by Resume. |
 | `X-WNS-RawNotificationType` | header | Set to `wns/raw/resume` to mark the raw notification as a Resume continuity signal. |
 | `X-WNS-ResumeMetadata` | header (JSON/dictionary) | Metadata for the resume action: `title` (display text, e.g. `"Continue call from…"`), `expiry` (lifetime in seconds, e.g. `"300"`), `type` — `"1"` new resume request, `"2"` update, `"3"` delete per the guide's code samples (the guide's prose instead states `2` = delete; see Notes). Passing any non-JSON/dictionary value throws a validation exception. |
-| Channel URI | string | The app's WNS notification channel, requested and stored client-side beforehand (see [How to request, create, and save a notification channel](https://learn.microsoft.com/en-us/windows/apps/design/shell/tiles-and-notifications/request-create-save-notification-channel)). |
+| Channel URI | string | The app's WNS notification channel, requested and stored client-side beforehand (see [How to request, create, and save a notification channel](https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/request-create-save-notification-channel)). That page's channel-creation API is for UWP apps; desktop apps using the Windows App SDK use `Microsoft.Windows.PushNotifications.PushNotificationManager.CreateChannelAsync`. |
 
 ## Notes
 
 - Resume is a **Limited Access Feature (LAF)**: access requires Microsoft approval. Request it by emailing `wincrossdeviceapi@microsoft.com` with the app's WNS registration status, Package SID, a description of the user experience, and a screenshot of the resumable action.
+- Source (channel request page): https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/request-create-save-notification-channel (ms.date 2026-12-15; fetched 2026-12-23).
 - Prerequisites before integration: register the app with WNS, obtain the Package SID and client secret from the Azure portal, and configure/store a channel URI; WNS notifications for Resume use the `wns/raw` payload type (not the XML tile/toast payload).
 - The official page's prose states `type` values as `1` = new resume request and `2` = delete (no action if missing), while its accompanying "update" and "delete" code samples instead use `type: "2"` for an update notification and `type: "3"` for delete — this inconsistency exists in the source documentation itself; confirm current numeric values with Microsoft during LAF onboarding rather than relying on either value blindly.
 - This overview page is thin by design; the implementation steps, headers, and code samples above come from the companion how-to guide "Resume for installed apps" (`integrate-app-continuity`), which the official docs present as the detailed counterpart to this overview within the same Windows-integration section.
@@ -51,4 +52,4 @@ axios.post(channelUri, payload, { headers })
 
 - [Resume with promoted install](./cross-device-resume-promoted-install.md)
 - [TaskbarManager](./taskbar-manager.md)
-- [People on Windows (cross-device People API)](./cross-device-people-api.md)
+- [Windows People](./cross-device-people-api.md)

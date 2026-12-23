@@ -122,7 +122,7 @@ Include `<zmk/behavior_queue.h>` to enqueue behaviors for deferred/sequential ex
 - Behaviors must access system state via the event manager (`#include <zmk/event_manager.h>`); see [events](./events.md).
 - Predefined behavior instances in `.dtsi` files: node names must be ≤ 8 characters if locality is not `BEHAVIOR_LOCALITY_CENTRAL`, so the node is addressable from split peripheral halves.
 - Use USB logging for hardware testing since Zephyr does not support logging over Bluetooth.
-- Run `west test` from the module root to execute virtual test suites.
+- Run `west test` from the ZMK `app` directory to execute the regular test suite; see [Tests](../local-toolchain/tests.md).
 - C source files submitted to ZMK must be formatted with `clang-format`.
 - Code from QMK/TMK may not be used as source material for ZMK due to GPL license restrictions.
 - Use MIT SPDX headers for ZMK contributions: `SPDX-License-Identifier: MIT`. Update the copyright year (`XXXX`) to the current year when adding headers.

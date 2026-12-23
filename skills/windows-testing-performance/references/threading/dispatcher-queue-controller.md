@@ -37,9 +37,12 @@ dispatcherQueueController.ShutdownQueue();
 ## Notes
 
 - Applies to WinUI 3 / Windows App SDK apps (`Microsoft.UI.Dispatching` namespace).
+- Choose by who owns the thread and its message loop. `CreateOnDedicatedThread` creates a thread and runs the event loop on it: don't call `RunEventLoop` for that queue. With `CreateOnCurrentThread`, your code must run a USER32 message pump or call `RunEventLoop` so queued work and timers can run.
+- The Win32 `CreateDispatcherQueueController` function creates the separate `Windows.System.DispatcherQueueController` type. Don't mix objects from the two API families.
 - The controller and its `DispatcherQueue` stay alive while the event loop runs; after `Shutdown` completes, the dedicated thread unwinds, but the objects themselves can outlive the thread until all references are released.
 - Only the code that owns a thread's outermost message loop should create the `DispatcherQueue` for that thread — components that merely rely on a `DispatcherQueue` must not create one themselves.
 - Shutdown raises events in order: `ShutdownStarting` → `FrameworkShutdownStarting` → `FrameworkShutdownCompleted` → `ShutdownCompleted`.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/dispatcherqueue (threading model section re-checked 2026-12-23).
 
 ## Related
 

@@ -22,6 +22,7 @@ Use `s3vectors:<Action>` in the `Action` element of an IAM policy. The tables be
 | `s3vectors:DeleteVectors` | Grants permission to delete a batch of vectors from a specified vector index | Write | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:GetIndex` | Grants permission to get the attributes of a specified vector index | Read | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:GetVectorBucket` | Grants permission to get the attributes of a specified vector bucket | Read | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
+| `s3vectors:GetVectorBucketLogging` | Grants permission to get the server access logging configuration for a vector bucket | Read | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:GetVectorBucketPolicy` | Grants permission to get the IAM resource policy for a specific vector bucket | Read | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:GetVectors` | Grants permission to get a batch of vectors by their vector keys | Read | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:ListIndexes` | Grants permission to get a paginated list of all indexes in a specified vector bucket | List | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
@@ -29,6 +30,7 @@ Use `s3vectors:<Action>` in the `Action` element of an IAM policy. The tables be
 | `s3vectors:ListVectorBuckets` | Grants permission to get a paginated list of all vector buckets in the account | List | not listed | not listed |
 | `s3vectors:ListVectors` | Grants permission to get a paginated list of all vectors in a specified vector index | List | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:PutVectorBucketDefaultIndexMode` | Grants permission to update the default index mode for a specified vector bucket | Write | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
+| `s3vectors:PutVectorBucketLogging` | Grants permission to enable, update, or disable server access logging for a vector bucket | Write | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:PutVectorBucketPolicy` | Grants permission to add an IAM resource policy to a specified vector bucket | Permissions management, Write | VectorBucket\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:PutVectors` | Grants permission to add a batch of vectors to a specified vector index | Write | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
 | `s3vectors:QueryVectors` | Grants permission to query a specified vector index using vector similarity, full-text, or hybrid search | Read | Index\* | `aws:ResourceTag/${TagKey}`, `s3vectors:VectorBucketTag/${TagKey}` |
@@ -57,10 +59,10 @@ Use `s3vectors:<Action>` in the `Action` element of an IAM policy. The tables be
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3vectors.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3vectors.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `s3vectors:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 22 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 0 entries for this prefix (the rows of "API operations and the actions they authorize"). For 24 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

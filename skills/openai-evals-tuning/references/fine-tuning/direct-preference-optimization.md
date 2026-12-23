@@ -4,6 +4,8 @@ Fine-tunes a model from prompts paired with a preferred and a non-preferred resp
 
 Supported models: `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, `gpt-4.1-nano-2025-04-14`.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ## Signature / Usage
 
 Training file (JSONL), one preference pair per line. Only single-turn conversations are supported (preferred/non-preferred are the final assistant message):

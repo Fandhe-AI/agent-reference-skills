@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service operations (sagemaker) (part 2/9)
@@ -81,7 +81,7 @@ Errors: [`ResourceInUse`](shapes-8.md#resourceinuse), [`ResourceLimitExceeded`](
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.CreateLeaderboard`
 - CLI: `aws sagemaker create-leaderboard`
 - boto3: `create_leaderboard` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:AddTags`, `sagemaker:CreateLeaderboard`
 
 Request (`CreateLeaderboardRequest`):
 
@@ -308,11 +308,11 @@ Errors: [`ResourceInUse`](shapes-8.md#resourceinuse), [`ResourceLimitExceeded`](
 
 ### `CreateModelMonitorConfig`
 
-- Creates a model monitor configuration.<br>The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.<br>Note:<br>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+- Creates a model monitor configuration.<br>The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the original request.
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.CreateModelMonitorConfig`
 - CLI: `aws sagemaker create-model-monitor-config`
 - boto3: `create_model_monitor_config` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:AddTags`, `sagemaker:CreateModelMonitorConfig`, `iam:PassRole`
 
 Request (`CreateModelMonitorConfigRequest`):
 
@@ -894,6 +894,7 @@ Request (`CreateTrainingJobRequest`):
 | `ServerlessJobConfig` | [ServerlessJobConfig](shapes-9.md#serverlessjobconfig) | no |  | The configuration for serverless training jobs. |
 | `MlflowConfig` | [MlflowConfig](shapes-6.md#mlflowconfig) | no |  | The MLflow configuration using SageMaker managed MLflow. |
 | `ModelPackageConfig` | [ModelPackageConfig](shapes-6.md#modelpackageconfig) | no |  | The configuration for the model package. |
+| `DetailedObservabilityConfig` | [DetailedObservabilityConfig](shapes-12.md#detailedobservabilityconfig) | no |  | The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify. |
 
 Response (`CreateTrainingJobResponse`):
 
@@ -905,7 +906,7 @@ Errors: [`ResourceInUse`](shapes-8.md#resourceinuse), [`ResourceLimitExceeded`](
 
 ### `CreateTrainingPlan`
 
-- Creates a new training plan in SageMaker to reserve compute capacity.<br>Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.<br>How it works<br>Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.<br>Plan creation workflow<br>- Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the `[SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html)` API operation.<br>- They create a plan that best matches their needs using the ID of the plan offering they want to use.<br>- After successful upfront payment, the plan's status becomes `Scheduled`.<br>- The plan can be used to:<br>- Queue training jobs.<br>- Allocate to an instance group of a SageMaker HyperPod cluster.<br>- When the plan start date arrives, it becomes `Active`. Based on available reserved capacity:<br>- Training jobs are launched.<br>- Instance groups are provisioned.<br>Plan composition<br>A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see `[ReservedCapacitySummary](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html)`.
+- Creates a new training plan in SageMaker to reserve compute capacity.<br>Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.<br>How it works<br>Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.<br>After you create a plan, you can associate it with more target resources by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html), so that several types of workloads can use one plan's capacity.<br>Plan creation workflow<br>- Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the `[SearchTrainingPlanOfferings](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchTrainingPlanOfferings.html)` API operation.<br>- They create a plan that best matches their needs using the ID of the plan offering they want to use.<br>- After successful upfront payment, the plan's status becomes `Scheduled`.<br>- The plan can be used to:<br>- Queue training jobs.<br>- Allocate to an instance group of a SageMaker HyperPod cluster.<br>- When the plan start date arrives, it becomes `Active`. Based on available reserved capacity:<br>- Training jobs are launched.<br>- Instance groups are provisioned.<br>Plan composition<br>A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see `[ReservedCapacitySummary](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ReservedCapacitySummary.html)`.
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.CreateTrainingPlan`
 - CLI: `aws sagemaker create-training-plan`
 - boto3: `create_training_plan` (client `sagemaker`)
@@ -1329,7 +1330,7 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.DeleteCandidate`
 - CLI: `aws sagemaker delete-candidate`
 - boto3: `delete_candidate` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:DeleteCandidate`
 
 Request (`DeleteCandidateRequest`):
 
@@ -1461,12 +1462,12 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `CreateNotebookInstance`: the model description of `AcceleratorTypes` says "This parameter is no longer supported. Elastic Inference (EI) is no longer available.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 14 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

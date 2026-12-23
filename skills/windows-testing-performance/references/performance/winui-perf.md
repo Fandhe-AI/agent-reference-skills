@@ -24,6 +24,8 @@ Using Windows Performance Recorder (WPR) and Windows Performance Analyzer (WPA),
 - Enable the plugin by adding `perf_xaml.dll` to `perfcore.ini` in the WPA install folder (e.g. `C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit`), then restart WPA.
 - Two views are available: "Interesting Xaml Frames" (heuristic-filtered) and "All Xaml Info" (every frame in every process in the trace).
 - This is a Windows Performance Toolkit-specific workflow, distinct from Visual Studio's Performance Profiler / XAML UI Responsiveness tool described in `profiling-tools.md`.
+- Workflow for a WinUI 3 app: measure a baseline (Release build, representative hardware, cold and warm startup separately), choose an optimization that matches the measured symptom (startup, UI-thread stalls, layout, list virtualization), then repeat the same scenarios and compare, checking memory and CPU use as well.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/performance/ (WinUI 3 workflow section, page ms.date 2026-09-09; re-checked 2026-12-23).
 
 ## Related
 

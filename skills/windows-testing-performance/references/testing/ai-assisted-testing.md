@@ -8,7 +8,7 @@ The `winapp ui` commands and the `winui-ui-testing` skill let an AI agent inspec
 dotnet run
 ```
 
-Then ask the agent a natural-language question, for example: "Look at the running app and tell me if the Save button is reachable when the form is empty." The agent uses `winapp ui inspect` and `winapp ui screenshot` to examine the app and respond.
+Then ask the agent a natural-language question, for example: "Look at the running app and report whether the Save button is visible and enabled when the form is empty." The agent uses `winapp ui inspect` and `winapp ui screenshot` to examine the app and respond. Tree inspection and screenshots alone don't establish keyboard reachability or screen reader usability.
 
 Starter prompt for generating a formal test:
 
@@ -29,14 +29,20 @@ Set AutomationIds so `winapp ui click` can target elements reliably:
 <TextBox AutomationProperties.AutomationId="TitleInput" />
 ```
 
-Starter prompt for a first-pass accessibility review:
+Starter prompt for a combined automated and manual accessibility check:
 
 ```text
-Run "winapp ui inspect" on the running app and identify any issues:
-- Controls without accessible names
-- Missing keyboard focus order
-- Buttons or links that aren't reachable by Tab
-Report findings as a prioritized list, most critical first.
+Check the running app's main user task:
+1. Inspect the UI Automation tree for interactive controls and meaningful
+   images without suitable accessible names.
+2. Complete the task using actual keyboard input, not UI Automation
+   invocation. Use Tab, Shift+Tab, control-specific arrow keys, and
+   activation keys as appropriate.
+3. Record the observed focus sequence, visible focus indication, task
+   outcome, and focus restoration after closing dialogs or flyouts.
+4. Report expected versus actual behavior and prioritize the findings.
+   Mark checks that weren't performed as not tested or blocked.
+   Don't infer keyboard reachability from tree inspection.
 ```
 
 CI workflow (GitHub Actions, Windows runner):
@@ -80,12 +86,28 @@ jobs:
 - The generated tests use `winapp ui` commands as the interaction layer, so they run without a separate UI automation framework.
 - `winapp ui` commands interact with the live accessibility tree of a running process. Tests must launch the app as part of the test setup (or in a `TestInitialize` step) and close it in teardown.
 - The CI tests require a graphical session; use a Windows runner with `runs-on: windows-latest`.
-- Caveat (from the winapp CLI: UI Automation page, not stated on this official page): `winapp ui click`, `hover`, `drag`, `touch`, `pen`, `scroll --wheel` and `send-keys --via send-input` inject real OS-level input and fail with `no_interactive_desktop` on a locked or non-interactive desktop. A `windows-latest` runner alone does not guarantee an unlocked interactive desktop, so for such commands use a runner configured with an interactive session, and for ordinary CI prefer the UIA-based commands (`invoke`, `wait-for`, `search`, `set-value`, `inspect`).
+- Caveat (from the winapp CLI: UI Automation page, not stated on this official page): `winapp ui click`, `hover`, `drag`, `touch`, `pen`, `scroll --wheel` / `--wheel-horizontal` and `send-keys --via send-input` inject real OS-level input and fail with `no_interactive_desktop` on a locked or non-interactive desktop; `focus` also needs an unlocked, interactive desktop. A `windows-latest` runner alone does not guarantee an unlocked interactive desktop, so for such commands use a runner configured with an interactive session, and for ordinary CI prefer the UIA-based commands (`invoke`, `wait-for`, `search`, `set-value`, `inspect`).
 - Adapted from the official docs: the CI example pins `actions/checkout` and `actions/setup-dotnet` to the commit SHAs of the v4 tags (resolved 2026-11-14) instead of the mutable `@v4` tags.
 - The WinGet ID in the official CI example is `Microsoft.WinAppCli`.
-- The inspect output works as a first-pass accessibility review before running a formal audit tool.
-- Full command reference, selectors, and exit codes are in the winapp CLI: UI Automation page; this page covers only the AI-agent workflow.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ai-assisted/testing (page ms.date 2026-10-02; fetched 2026-11-14).
+- For the keyboard step of the starter prompt, have the agent use `winapp ui send-keys --via send-input` on an unlocked, interactive desktop. The default `post-message` transport does not reach WinUI 3 / UWP controls: the keys are dropped while the command still exits 0 (from the winapp CLI documentation, not stated on this official page).
+- Use `winapp ui inspect` as a first pass over exposed names, types, states, and AutomationIds. It does not exercise Tab navigation, control-specific keyboard interaction, focus restoration, or screen reader announcements, and invoking a control through UI Automation does not prove a keyboard user can reach and activate it.
+- An `AutomationId` is a test identifier, not an accessible name. Inspect the name exposed to assistive technologies as well.
+- Also check with Accessibility Insights for Windows and test names, roles, states, and dynamic updates directly with Narrator. If the agent can't observe the assistive technology output, record that limitation and have a tester perform the check rather than marking it passed.
+- Full command reference, selectors, and exit codes are in the winapp CLI: UI Automation, UI input, and screenshot and record pages; this page covers only the AI-agent workflow.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ai-assisted/testing (page ms.date 2026-12-14; fetched 2026-12-23).
+
+### Review visual design separately
+
+Functional tests don't establish visual quality. Start with the Windows design guidelines, then review the app against the applicable guidance:
+
+| Area | What to review |
+|------|----------------|
+| Hierarchy and grouping | Typography, alignment, spacing, and primary actions; have a person review whether the design communicates the intended tasks clearly |
+| Layout and scaling | Representative narrow, default, and wide windows; text scaling separately from display scaling, including long labels and filenames |
+| Themes and interaction states | Light, Dark, and high-contrast themes, including focus, selection, disabled, and error states; custom graphics as well as standard controls |
+| Data and operation states | Empty, populated, loading, error, and canceled states; status and essential information understandable without color alone |
+
+For each check, record the app build, settings, steps, expected result, observed result, and supporting screenshot or assistive technology observation. Keep passed, failed, not tested, and blocked outcomes distinct. Screenshots, tree inspection, and automated checks complement human review; none alone establishes that the app follows every design guideline or is fully accessible.
 
 ## Related
 
