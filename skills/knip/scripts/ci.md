@@ -18,7 +18,7 @@ knip --cache
 
 デフォルトのキャッシュ保存先: `./node_modules/.cache/knip`
 
-設定や path alias の変更後に結果が stale になることがある。その場合は `--cache` なしで実行するか、キャッシュディレクトリ（`node_modules/.cache/knip`、`--cache-location` で変更可）を削除してから再実行する。
+設定・path alias・symlink・gitignore 対象ファイル・`project` パターン外のファイルの変更後に結果が stale になることがある。その場合は `--cache` なしで実行するか、キャッシュディレクトリ（`node_modules/.cache/knip`、`--cache-location` で変更可）を削除してから再実行する。
 
 ## GitHub Actions アノテーション付き出力
 

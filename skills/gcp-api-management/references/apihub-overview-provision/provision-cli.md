@@ -79,6 +79,20 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
   --project YOUR_PROJECT_ID
 ```
 
+### Step 4 alternative: CMEK with Cloud KMS Autokey
+
+Cloud KMS Autokey can create the key ring and key, and grants `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key to the API hub service identity from Step 2, so you skip the manual CMEK steps above. First enable Cloud KMS Autokey for the folder or project where you provision API hub, then request a key handle:
+
+```bash
+gcloud kms key-handles create \
+  --location=KEY_HANDLE_LOCATION \
+  --resource-type=apihub.googleapis.com/ApiHubInstance \
+  --generate-key-handle-id \
+  --project=YOUR_PROJECT_ID
+```
+
+Use the same location for `KEY_HANDLE_LOCATION` as for the API hub instance. The output ends with `The corresponding CryptoKey is: projects/KEY_PROJECT_ID/locations/KEY_HANDLE_LOCATION/keyRings/autokey/cryptoKeys/AUTOKEY_KEY_NAME`; use that key ID as `KEY_NAME` in Step 5.
+
 ### Step 5: Register the host project and create the instance
 
 Adapted (not in the official docs): quoted the URL that contains `?`, because zsh treats an unquoted `?` as a glob pattern.
@@ -148,7 +162,8 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 | Name | Required | Description |
 |---|---|---|
-| `KEY_NAME` (instance body) | CMEK only | Fully qualified name of the CMEK key. |
+| `KEY_NAME` (instance body) | CMEK only | Fully qualified name of the CMEK key, for example `projects/YOUR_PROJECT_ID/locations/KEY_LOCATION/keyRings/KEY_RING_NAME/cryptoKeys/KEY_NAME`. |
+| `disableSearch` | Optional | `false` (default) enables Semantic search; `true` disables it. |
 | `VERTEX_LOCATION` | Optional | Multi-region location for Vertex AI-based search data (Semantic Search): `us` or `eu`. If you don't specify one, omit the parameter and set `disableSearch` to `true`. |
 | `encryptionType` | CMEK: required | Must be `CMEK`; for GMEK it must be `GMEK`, which is the default if omitted. |
 | `INSTANCE_ID` | Yes | 4-40 characters; valid characters `/[a-z][A-Z][0-9]-_/`. |
@@ -163,10 +178,10 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 - Irreversible: if a CMEK key is disabled or unavailable for more than 7 days, all data in the API hub instance is permanently deleted and the instance becomes unrecoverable.
 - Permissive: step 3 grants `roles/apihub.admin` (full access to all API hub resources) and `roles/apihub.runtimeProjectServiceAgent` to the API hub service identity; step 4 grants `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key to that identity. Try the steps in a disposable project first.
 - If `kms keys add-iam-policy-binding` returns `INVALID_ARGUMENT: Role ... is not supported for this resource.`, the source says to use the project number, not the project name, in the service account email. The source's example error text spells the role `roles/cloudkms.cryptokms.cryptoKeyEncrypterDecrypter`; it is not reproduced here.
-- Source inconsistency: the source describes `KEY_NAME` as the fully qualified CMEK key name but gives the example `projects/YOUR_PROJECT_ID/locations/HOST_LOCATION/hostProjectRegistrations/HOST_ID`; Discovery's `cmekKeyName` format is `projects/([^/]+)/locations/([^/]+)/keyRings/([^/]+)/cryptoKeys/([^/]+)`, and the key ID block above uses that form.
+- CMEK encrypts regional API hub storage, but the Agent Search data store used by Semantic search is not encrypted with your CMEK key; it uses Google-owned and Google-managed encryption keys (GMEK), even when `encryptionType` is `CMEK`. To encrypt all stored API hub data exclusively with your CMEK, set `disableSearch` to `true` and omit `vertexLocation` (the CMEK request above has `"disableSearch":false`).
 - Source inconsistency: the host project registration uses `"gcpProject": "projects/YOUR_PROJECT_ID"` and the attachment uses `"runtimeProject": "projects/YOUR_PROJECT_ID"`, while the manage-project-associations source page sends a bare `RUNTIME_PROJECT_ID` (corrected to `projects/RUNTIME_PROJECT_ID` in `manage-project-associations.md`); Discovery says the field accepts `projects/abc` with a project ID or number.
 - `gcloud beta services identity create` is a `beta` command in the source. Flags checked against the gcloud 593.0.0 help for `gcloud services enable`, `gcloud beta services identity create`, `gcloud projects add-iam-policy-binding`, `gcloud kms keyrings create`, `gcloud kms keys create`, `gcloud kms keys list` and `gcloud kms keys add-iam-policy-binding`. The `gcloud services` and `gcloud kms` commands belong to `gcp-foundation` and `gcp-security`.
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-cli (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-cli (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source writes the query parameters as `host_project_registration_id` and `api_hub_instance_id`; the Discovery document names them `hostProjectRegistrationId` and `apiHubInstanceId`.
 - ID characters: the Discovery document's `apiHubInstanceId` parameter (`projects.locations.apiHubInstances.create`) says "This value should be 4-40 characters, and valid characters are `/a-z[0-9]-_/`."; the brackets around `A-Z` were lost in the Discovery document: the proto comment for `api_hub_instance_id` (googleapis commit 97f6460, `google/cloud/apihub/v1/provisioning_service.proto`) says "This value should be 4-40 characters, and valid characters are `/[a-z][A-Z][0-9]-_/`.", so uppercase letters are allowed.
 - Adapted from the official docs: the URLs that contain `?` are quoted; the source leaves them unquoted, and zsh (the macOS default shell) treats an unquoted `?` as a glob pattern and stops with `no matches found`.
