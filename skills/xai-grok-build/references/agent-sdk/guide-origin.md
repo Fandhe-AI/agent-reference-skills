@@ -14,10 +14,10 @@ Use `originChannel()` for repositories that live on Origin. Use
 Enterprise Server.
 
 At runtime, a GitHub channel receives only GitHub events, so it ignores an
-Origin repository. On Grok Build hosting, a deploy binds the same `owner/name` to
-every GitHub and Origin channel in an agent, and passing `--cursor-events-repo`
-does not change that. A `githubChannel()` bound to an Origin repository then
-fails the deploy. When the Grok Build GitHub app is not installed, the error is an
+Origin repository. On Grok Build hosting, since 0.8.0 a deploy with no
+`--cursor-events-repo` watches its GitHub or Origin source repository on that
+forge only, and the flag accepts a repository URL to watch one forge (see Notes).
+A `githubChannel()` bound to an Origin repository fails the deploy. When the Grok Build GitHub app is not installed, the error is an
 unclear `[unauthenticated] Error`. When the app is installed but cannot see the
 repository, the error is `PROVIDER_SCOPE_UNBOUND`. Keep Origin channels and
 GitHub channels in separate agents.
@@ -193,7 +193,7 @@ instead of `appId`. For calls back to Origin, set `ORIGIN_APP_ID`,
 
 ## Notes
 
-- Source inconsistency: the paragraph above says a hosted deploy binds the same `owner/name` to both GitHub and Origin channels and that `--cursor-events-repo` does not change that. The [changelog](./changelog.md) for 0.8.0 says a deploy without `--cursor-events-repo` watches its GitHub or Origin source repository on that forge only, and that the flag accepts a repository URL to watch one forge. Check the behavior of your version before relying on either.
+- Corrected from the official docs: the source page says a deploy binds the same `owner/name` to every GitHub and Origin channel and that `--cursor-events-repo` does not change that. The [changelog](./changelog.md) entry for 0.8.0 says otherwise, so the paragraph above follows the changelog. Releases before 0.8.0 watched the same `owner/name` on both forges.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/origin (retrieved 2026-12-23)
 
 ## Related
