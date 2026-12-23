@@ -23,8 +23,6 @@ onAuthStateChanged(auth, user => {
 
 ### Configuration object
 
-Corrected: the official example has backticks inside the value of `storageBucket`. They are removed here.
-
 ```javascript
 var firebaseConfig = {
   apiKey: "API_KEY",
