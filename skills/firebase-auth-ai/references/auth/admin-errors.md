@@ -44,7 +44,7 @@ getAuth()
 | `auth/invalid-claims` | The custom claim attributes provided to `setCustomUserClaims()` are invalid. |
 | `auth/invalid-continue-uri` | The continue URL must be a valid URL string. |
 | `auth/invalid-creation-time` | The creation time must be a valid UTC date string. |
-| `auth/invalid-credential` | The credential used to authenticate the Admin SDKs cannot be used to perform the desired action. Certain Authentication methods such as `createCustomToken()` and `verifyIdToken()` require the SDK to be initialized with a certificate credential as opposed to a refresh token or Application Default credential. See [Initialize the SDK](https://firebase.google.com/docs/admin/setup#initialize-sdk) for documentation on how to authenticate the Admin SDKs with a certificate credential. |
+| `auth/invalid-credential` | The credential used to authenticate the Admin SDKs cannot be used to perform the desired action. Some methods need more than a valid credential: `createCustomToken()` needs a way to sign (a certificate credential, or a service account ID, discovered or set as `serviceAccountId`, with a caller that has `iam.serviceAccounts.signBlob`), and `verifyIdToken()` needs a project ID (the `projectId` app option, the service account `project_id`, or `GOOGLE_CLOUD_PROJECT`). Application Default Credentials work when these conditions are met. See [Initialize the SDK](https://firebase.google.com/docs/admin/setup#initialize-sdk). |
 | `auth/invalid-disabled-field` | The provided value for the `disabled` user property is invalid. It must be a boolean. |
 | `auth/invalid-display-name` | The provided value for the `displayName` user property is invalid. It must be a non-empty string. |
 | `auth/invalid-dynamic-link-domain` | The provided dynamic link domain is not configured or authorized for the current project. |
@@ -95,6 +95,7 @@ getAuth()
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/errors (retrieved 2026-12-23)
+- Corrected from the official docs: the official `auth/invalid-credential` text says `createCustomToken()` and `verifyIdToken()` require a certificate credential rather than Application Default Credentials. The official pages for [custom tokens](https://firebase.google.com/docs/auth/admin/create-custom-tokens) (remote signing with Application Default Credentials and a service account ID) and [ID token verification](https://firebase.google.com/docs/auth/admin/verify-id-tokens) (project ID requirement) document the conditions stated here, and `firebase-admin` 14.7.0 behaves the same way: `lib/utils/crypto-signer.js` signs remotely through IAM when the credential is not a service account key, and `lib/auth/token-verifier.js` raises `auth/invalid-credential` when no project ID can be found. No service account key file is needed just to satisfy this error when those conditions can be met.
 - `auth/invalid-dynamic-link-domain` refers to the deprecated `dynamicLinkDomain` setting; use `linkDomain`.
 
 ## Related

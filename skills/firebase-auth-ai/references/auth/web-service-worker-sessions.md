@@ -45,7 +45,9 @@ const getIdTokenPromise = () => {
 };
 ```
 
-Intercept fetches and add the `Authorization` header for same-origin HTTPS (or `localhost`) requests only.
+Intercept fetches and add the `Authorization` header for same-origin HTTPS (or `localhost`) requests only. The check looks at the destination URL, not at which site started the request, so the server still needs CSRF protection (see Notes).
+
+Adapted (not in the official docs): `getBodyContent` copies every body as an `ArrayBuffer` without reading `Content-Type`, and no longer swallows read errors.
 
 ```javascript
 const getOriginFromUrl = (url) => {
@@ -56,25 +58,12 @@ const getOriginFromUrl = (url) => {
   return protocol + '//' + host;
 };
 
-// Get underlying body if available. Works for text and json bodies.
+// Keep the request body as raw bytes, whatever its Content-Type.
 const getBodyContent = (req) => {
   return Promise.resolve().then(() => {
-    if (req.method !== 'GET') {
-      if (req.headers.get('Content-Type').indexOf('json') !== -1) {
-        return req.json()
-          .then((json) => {
-            return JSON.stringify(json);
-          });
-      } else if (
-        req.headers.get('Content-Type').indexOf('multipart/form-data') !== -1
-      ) {
-        return req.clone().arrayBuffer();
-      } else {
-        return req.text();
-      }
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      return req.clone().arrayBuffer();
     }
-  }).catch((error) => {
-    // Ignore error.
   });
 };
 
@@ -236,7 +225,9 @@ export default async function MyServerComponent() {
 - Adapted: in `@firebase/auth` 1.13.13 (the version used by `firebase` 13.5.1), a `FirebaseServerApp` signs in the `authIdToken` user asynchronously, so `auth.currentUser` is not yet set right after `getAuth(serverApp)`.
 - `config` and `firebaseConfig` stand for your Firebase config object.
 - The Node.js example calls `verifyIdToken` without `checkRevoked`; see [Manage sessions](./admin-manage-sessions.md) to detect revoked tokens.
-- Service workers are single origin and only install on HTTPS or `localhost`. Because only your origin can invoke the worker, a different-origin site's request appears unauthenticated (no CSRF through this path). Older browsers need a fallback.
+- Service workers are single origin and only install on HTTPS or `localhost`. Older browsers need a fallback.
+- Corrected from the official docs: the official page says there is no CSRF risk because another origin cannot invoke the service worker. A navigation request is matched to a service worker registration by its request URL, not by the origin that started it (<https://w3c.github.io/ServiceWorker/#on-fetch-request-algorithm>), so a link or form submission from another site to your origin can reach this worker and get the ID token attached. On the server, require `Origin` validation or a CSRF token check on every state-changing request.
+- Adapted: the official `getBodyContent` calls `req.headers.get('Content-Type').indexOf(...)`, which throws when a request has no `Content-Type`; the ignored error then rebuilds the request without its body. If reading the body fails in the adapted version, the request fails instead of being sent without it.
 - Sample app: <https://github.com/FirebaseExtended/firebase-auth-service-worker-sessions>
 
 ## Related

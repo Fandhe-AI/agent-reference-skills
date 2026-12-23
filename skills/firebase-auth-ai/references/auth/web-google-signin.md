@@ -75,12 +75,16 @@ signInWithRedirect(auth, provider);
 
 Read the redirect result when the page loads:
 
+Adapted (not in the official docs): return early when there is no redirect result, and read `error.customData` only if it exists.
+
 ```javascript
 import { getAuth, getRedirectResult, GoogleAuthProvider } from "firebase/auth";
 
 const auth = getAuth();
 getRedirectResult(auth)
   .then((result) => {
+    if (result === null) return;
+
     // This gives you a Google Access Token. You can use it to access Google APIs.
     const credential = GoogleAuthProvider.credentialFromResult(result);
     const token = credential.accessToken;
@@ -94,7 +98,7 @@ getRedirectResult(auth)
     const errorCode = error.code;
     const errorMessage = error.message;
     // The email of the user's account used.
-    const email = error.customData.email;
+    const email = error.customData?.email;
     // The AuthCredential type that was used.
     const credential = GoogleAuthProvider.credentialFromError(error);
     // ...
@@ -222,6 +226,7 @@ By default users see `PROJECT_ID.firebaseapp.com` during the OAuth redirect. To 
 
 - Source: https://firebase.google.com/docs/auth/web/google-signin (retrieved 2026-12-23)
 - The official example of the manual flow declares `credential` again inside the `catch` handler to read the failed credential.
+- Adapted: `getRedirectResult` resolves to `null` when no redirect sign-in took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>), so the official redirect-result example throws on an ordinary page load.
 - For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
 - To sign out, call `signOut(auth)`.
 

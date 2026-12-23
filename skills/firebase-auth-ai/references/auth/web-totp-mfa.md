@@ -14,12 +14,15 @@ Prerequisites: enable a provider that supports MFA (all except phone, anonymous,
 
 With the Admin Node.js SDK (11.6.0 or later):
 
+Adapted (not in the official docs): added `multiFactorConfig.state`.
+
 ```javascript
 import { getAuth } from 'firebase-admin/auth';
 
 getAuth().projectConfigManager().updateProjectConfig(
 {
       multiFactorConfig: {
+          state: "ENABLED",
           providerConfigs: [{
               state: "ENABLED",
               totpProviderConfig: {
@@ -215,7 +218,7 @@ try {
 - Source: https://firebase.google.com/docs/auth/web/totp-mfa (retrieved 2026-12-23)
 - `case ...:`, `= // Code from user input.`, and `= // OTP typed by the user.` are placeholders in the official code; replace them before running.
 - Enrollment patterns: at registration (required or skippable), from the account page, or only when the user needs more secure features.
-- In TypeScript, `MultiFactorConfig` of `firebase-admin` 14.7.0 requires `state`, which the official example omits.
+- Corrected from the official docs: `MultiFactorConfig` of `firebase-admin` 14.7.0 declares `state` as required (`lib/auth/auth-config.d.ts`), so the official example, which omits it, does not type-check in TypeScript. The added line also writes the project-level MFA state: `ENABLED` means multi-factor authentication can be used for the project (`MultiFactorAuthConfig.state` in the [Identity Toolkit discovery document](https://identitytoolkit.googleapis.com/$discovery/rest?version=v2)), and it replaces the current value, including `MANDATORY`. The official REST example does not send `state`.
 
 ## Related
 
