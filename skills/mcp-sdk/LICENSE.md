@@ -1,6 +1,6 @@
 # Licenses
 
-The pages under `references/`, `samples/` and `scripts/` in this skill are adapted from the documentation, examples and source code of the official MCP SDKs. For the TypeScript SDK, documentation text is licensed under CC-BY-4.0, and code taken from the upstream `examples/` is licensed under Apache-2.0, or under MIT for contributions whose authors have not consented to relicensing. The Python SDK pages (`references/py-*`, `samples/py-*` and `scripts/python-cli.md`) are licensed under MIT. The full terms are reproduced below.
+The pages under `references/`, `samples/` and `scripts/` in this skill are adapted from the documentation, examples and source code of the official MCP SDKs. For the TypeScript SDK, documentation text is licensed under CC-BY-4.0, and code taken from the upstream `examples/` is licensed under Apache-2.0, or under MIT for contributions whose authors have not consented to relicensing. The Python SDK pages (`references/py-*`, `samples/py-*` and `scripts/python-cli.md`) and the Python parts of `scripts/install.md` and `scripts/inspector.md` are licensed under MIT. The full terms are reproduced below.
 
 Changes from the source: sentences were selected (some content is omitted), headings were restructured into the page template, admonitions were moved into `## Notes`, and links were rewritten. The files in `samples/` were changed from the upstream `examples/`; each changed block is marked with an `Adapted` line. Each page lists its source URL in `## Notes`.
 

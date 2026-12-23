@@ -234,7 +234,7 @@ mcp-sdk/
 
 ## 出典・ライセンス・改変
 
-- 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md`、`upgrade-to-v2-*` は `skills/mcp-typescript-sdk-upgrade-to-v2/` も使用）
+- 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md`、`upgrade-to-v2-*` は `skills/mcp-typescript-sdk-upgrade-to-v2/` も使用）、`examples/`（`samples/ts-*`）、`packages/codemod/` と `README.md`（`scripts/`）
 - 出典（Python）: [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1/docs) の `docs/`、`docs_src/`、`examples/`、`src/`
 - ライセンス: TypeScript のドキュメントは CC BY 4.0、`examples/` 由来のコードは Apache-2.0（再許諾に未同意の寄稿は MIT）。Python SDK のドキュメントとコードは MIT
 - 改変: 文の選択と省略、見出しの再構成、注記の `## Notes` への移動、リンクの書き換え

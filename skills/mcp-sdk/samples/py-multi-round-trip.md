@@ -132,7 +132,7 @@ if __name__ == "__main__":
 
 ### Run it
 
-The client runs the server in its own process, so this is also the shape of a test:
+The client connects in memory to the server object, in the same Python process, so this is also the shape of a test:
 
 Adapted (not in the official docs): commands for this page.
 
