@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/polly/service/2016-06-10/polly-2016-06-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/polly/service/2016-06-10/polly-2016-06-10.json
 ---
 
 # Amazon Polly operations (polly)
@@ -378,8 +378,8 @@ Example from the model (`smithy.api#examples` of `PutLexicon`, lines 3085-3093 o
 
 - Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection. Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available.<br>This operation serves as a bidirectional counterpart to `SynthesizeSpeech`:<br>- [SynthesizeSpeech](https://docs.aws.amazon.com/polly/latest/dg/API_SynthesizeSpeech.html)<br>To use a custom voice, specify its ID in `VoiceId`. The voice must be in `active` status. If the voice is in `pending` or `failed` status, the request fails with `ConflictException`. If no custom voice with the specified ID exists in your account and Region, the request fails with `ResourceNotFoundException`. If the custom voice uses a customer managed key, you need `kms:Decrypt` permission on the key. If you disabled the key or scheduled it for deletion, the request fails with `ValidationException`. If you don't have permission to use the key, the request fails with `AccessDeniedException`. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with `ThrottlingException`.
 - HTTP: `POST /v1/synthesisStream` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
-- boto3: not listed (botocore 1.44.15 removes the client method `start_speech_synthesis_stream` (client `polly`); see Notes)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
+- boto3: not listed (botocore 1.45.7 removes the client method `start_speech_synthesis_stream` (client `polly`); see Notes)
 - IAM actions: `polly:StartSpeechSynthesisStream`
 - Also named in the description (not mapped to this operation by the Service Authorization Reference): `kms:Decrypt`
 
@@ -571,12 +571,12 @@ Example from the model (`smithy.api#examples` of `UntagResource`, lines 4401-441
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/polly/service/2016-06-10/polly-2016-06-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_polly.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/polly/2016-06-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- boto3: `StartSpeechSynthesisStream`: botocore 1.44.15 `botocore/handlers.py` (https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/handlers.py) deletes the client method `start_speech_synthesis_stream` when the client class is created (`remove_polly_start_speech_synthesis_stream`, registered for `creating-client-class.polly`; docstring "Operation requires h2 which is currently unsupported in Python"), so the operation is in `service-2.json` but the boto3 client has no such method.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/polly/service/2016-06-10/polly-2016-06-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_polly.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/polly/2016-06-10/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- boto3: `StartSpeechSynthesisStream`: botocore 1.45.7 `botocore/handlers.py` (https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/handlers.py) deletes the client method `start_speech_synthesis_stream` when the client class is created (`remove_polly_start_speech_synthesis_stream`, registered for `creating-client-class.polly`; docstring "Operation requires h2 which is currently unsupported in Python"), so the operation is in `service-2.json` but the boto3 client has no such method.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/polly/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/polly/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
