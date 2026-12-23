@@ -50,7 +50,7 @@ Retired / deprecated models:
 
 ## Notes
 
-- Recommended: GPT-6.3 Astra (if it appears in your model picker) for demanding work across code, apps, or research; GPT-6.2 Sol for everyday coding, writing, and work across several sources (it costs fewer credits per token than GPT-6.2 Astra at Standard speed). GPT-6.2 Astra is now listed under additional models. The older entries follow: Astra suits the most demanding workflows; GPT-6.1 Sol offers near-Astra performance at a lower cost; GPT-6.1 Terra is a fast, efficient choice for writing, visual understanding, and computer use; Luna suits focused, repeatable tasks.
+- Recommended: GPT-6.3 Astra (if it appears in your model picker) for demanding work across code, apps, or research; GPT-6.2 Sol for everyday coding, writing, and work across several sources (it costs fewer credits per token than GPT-6.2 Astra at Standard speed). The official page now lists GPT-6.2 Astra among its additional models rather than its recommended ones (this table keeps it for reference). The older entries follow: Astra suits the most demanding workflows; GPT-6.1 Sol offers near-Astra performance at a lower cost; GPT-6.1 Terra is a fast, efficient choice for writing, visual understanding, and computer use; Luna suits focused, repeatable tasks.
 - Recommendations apply to ChatGPT Work and Codex. For Chat, see "models in ChatGPT" in the OpenAI Help Center.
 - `gpt-6-sol` has no model card on the page; it appears only as the replacement for `gpt-5.4`.
 - GPT-6.1 Terra: the card lists the desktop app (Work and Codex), ChatGPT Work on the web, Codex CLI, credits, and API access; it does not list the IDE extension. Requires Codex CLI 0.159.0 or later.
