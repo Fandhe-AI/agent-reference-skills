@@ -118,10 +118,12 @@ Read a message and extract its body or headers.
 
 ### Usage
 
+Adapted (not in the official docs): the `jq` filter in the last command is `.body_text`, not the official `.body`.
+
 ```bash
 gws gmail +read --id 18f1a2b3c4d
 gws gmail +read --id 18f1a2b3c4d --headers
-gws gmail +read --id 18f1a2b3c4d --format json | jq '.body'
+gws gmail +read --id 18f1a2b3c4d --format json | jq '.body_text'
 ```
 
 ### Options
@@ -186,6 +188,7 @@ gws gmail +watch --subscription projects/MY_PROJECT/subscriptions/MY_SUB
 ## Notes
 
 - `+read` converts HTML-only messages to plain text automatically.
+- `+read --format json` serializes `OriginalMessage`, which has `body_text` / `body_html` and no `body` field, so the official `jq '.body'` returns `null` (https://github.com/googleworkspace/cli/blob/v0.22.5/crates/google-workspace-cli/src/helpers/gmail/mod.rs).
 - Source (`+read`): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-gmail-read/SKILL.md
 - Threading in `+reply` and `+reply-all` is handled automatically — no need to supply thread IDs.
 - `+triage` fetches from multiple endpoints concurrently, making it a multi-API composition helper.
