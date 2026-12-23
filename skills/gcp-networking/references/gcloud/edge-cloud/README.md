@@ -31,4 +31,4 @@
 | gcloud edge-cloud projects | 7 commands (alpha, ga); edge-cloud projects describe … | [edge-cloud-projects.md](./edge-cloud-projects.md) |
 | gcloud edge-cloud service-accounts | 16 commands (alpha, ga); edge-cloud service-accounts create … | [edge-cloud-service-accounts.md](./edge-cloud-service-accounts.md) |
 | gcloud edge-cloud services | 7 commands (alpha, ga); edge-cloud services describe … | [edge-cloud-services.md](./edge-cloud-services.md) |
-| gcloud edge-cloud zones | 10 commands (alpha, ga); edge-cloud zones describe … | [edge-cloud-zones.md](./edge-cloud-zones.md) |
+| gcloud edge-cloud zones | 12 commands (alpha, ga); edge-cloud zones describe … | [edge-cloud-zones.md](./edge-cloud-zones.md) |

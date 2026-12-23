@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/mssql
+source: https://orm.drizzle.team/docs/mssql/column-types
 ---
 
 # MSSQL column types
@@ -25,7 +25,7 @@ export const table = mssqlTable('table', {
 | --- | --- |
 | `int` | Signed 4-byte integer |
 | `smallint` | Signed 2-byte integer |
-| `tinyint` | Signed 1-byte integer |
+| `tinyint` | Unsigned 1-byte integer (0 to 255) |
 | `bigint` | Signed 8-byte integer; `mode: 'number' \| 'bigint' \| 'string'` |
 | `bit` | `1`, `0`, or `NULL`; Drizzle accepts `true`/`false` |
 | `text` | Non-Unicode variable-length data, max 2^31-1 chars; supports `enum` |
@@ -53,7 +53,9 @@ export const table = mssqlTable('table', {
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime; they do not affect `drizzle-kit` migrations
 - The low-level node-mssql driver client used to connect to SQL Server is covered by the separate `mssql` skill; this page only covers Drizzle's `mssql-core` column builders
-- Source: `column-types/mssql.mdx`
+- The old route `/docs/column-types/mssql` redirects (301) to this page and `column-types/mssql.mdx` was removed from the docs repo
+- Corrected from the official docs: the official page calls `tinyint` signed; SQL Server stores 0 to 255 (https://learn.microsoft.com/en-us/sql/t-sql/data-types/int-bigint-smallint-and-tinyint-transact-sql)
+- Source: https://orm.drizzle.team/docs/mssql/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `mssql/column-types.mdx`)
 
 ## Related
 
