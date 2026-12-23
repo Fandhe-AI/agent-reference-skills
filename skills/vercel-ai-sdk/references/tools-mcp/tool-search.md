@@ -48,6 +48,8 @@ Model input: `{ "query": "weather forecast" }` (`query` required, nonempty strin
 - Results exclude schemas; no matches returns `{ tools: [] }`. Newly discovered tools can only be called on the **next** model step; a parallel call in the same response cannot use them. For code mode, finish the current execution and wait for the capability update.
 - Direct calling: the provider receives updated tool definitions. Code mode: the SDK appends a user message with the updated capability catalog while the provider-visible code mode definition stays unchanged; the latest catalog describes the complete available tool set. Code mode search requires `toolDiscovery: 'conversation'`; description discovery and provider callers are not supported. Prompt-cache reuse depends on the provider.
 - Discovered tools stay loaded for the rest of the generation (subject to `activeTools`), and discovery state is isolated between generation calls. Set a multi-step `stopWhen` with `generateText` / `streamText`.
+- When you pass conversation history to `generateText` or `streamText`, the next turn restores deferred tools listed in direct search results or used in successful direct calls with matching results. Searches and calls nested inside a `code` tool call are not restored from its result.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/tool-search (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

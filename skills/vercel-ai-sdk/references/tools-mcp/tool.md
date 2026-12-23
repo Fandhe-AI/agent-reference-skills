@@ -35,10 +35,11 @@ Import: `import { tool } from "ai"`. Returns the tool that was passed in. The `T
 | deferLoading | boolean | Optional. Keep out of model context until `toolSearch` discovers it. Supports direct calling or code mode with `toolDiscovery: 'conversation'`; discovered tools are available on the next model step. Defaults to false. |
 | title | string | Optional. Deprecated. Use `providerMetadata` for source-specific display metadata. |
 | needsApproval | `boolean \| ((input, options: { toolCallId; messages; context }) => boolean \| Promise<boolean>)` | Optional. Deprecated; use `toolApproval` on `generateText` / `streamText` / `ToolLoopAgent`. Still works as a fallback. |
-| inputSchema | Zod Schema \| JSON Schema | Input schema; used by the model and to validate. Use `jsonSchema` for JSON schema. |
+| inputSchema | Zod Schema \| JSON Schema | Input schema; used by the model and to validate. Use `jsonSchema` for JSON schema (pass `validate` to enable local validation). |
 | inputExamples | `Array<{ input: INPUT }>` | Optional. Example inputs shown to the model. |
 | contextSchema | Zod Schema \| JSON Schema | Optional. Tool-specific context; infers `context` type in `execute`, `needsApproval` and input lifecycle callbacks; value comes from the tool's `toolsContext` entry. |
-| strict | boolean | Optional. Strict mode; always produces valid inputs but may limit supported schemas. |
+| strict | boolean | Optional. Strict mode constrains generation to the provider-supported subset of `inputSchema`. Some providers strip unsupported JSON Schema constraints and rely on local validation, so it does not replace a validating schema (or `validate` on `jsonSchema()`). |
+| replay | `'never' \| 'safe'` | Optional. Whether a durable executor may run the tool again after an execution was interrupted without recording its outcome. `'never'` (default) runs it at most once per tool call and reports an interrupted execution as interrupted; `'safe'` allows running it again (read-only or idempotent tools). Only relevant for durable executors such as a HarnessAgent with a World. |
 | execute | `async (input: INPUT, options: ToolExecutionOptions<CONTEXT>) => RESULT \| Promise<RESULT> \| AsyncIterable<RESULT>` | Optional. With an iterable, all but the last result are preliminary. Without it the tool is not executed automatically. |
 | execute options: toolCallId | string | ID of the tool call. |
 | execute options: messages | ModelMessage[] | Messages sent to the model to initiate the response containing the tool call (without system prompt or the assistant tool-call response). |
@@ -62,6 +63,7 @@ Import: `import { tool } from "ai"`. Returns the tool that was passed in. The `T
 
 - Without this helper TypeScript cannot connect `inputSchema` / `contextSchema` to the callbacks, so argument types are not inferred.
 - `needsApproval` and `title` are deprecated.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/tool (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

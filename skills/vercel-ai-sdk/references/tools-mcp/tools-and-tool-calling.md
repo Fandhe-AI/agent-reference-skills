@@ -38,7 +38,7 @@ Core tool elements (function tools and dynamic tools):
 | description | string \| function | Optional. Can be a function deriving the description from the tool `context` and `experimental_sandbox`; resolved before each generation step. |
 | inputSchema | Zod schema \| JSON schema | Defines the input parameters; consumed by the LLM and used to validate tool calls. |
 | execute | async function | Optional. Called with the tool-call inputs. Optional so calls can be forwarded to the client or a queue. |
-| strict | boolean | Optional. Enables strict tool calling when supported by the provider (default disabled; ignored by unsupported providers). |
+| strict | boolean | Optional. Enables strict tool calling when supported by the provider (default disabled; ignored by unsupported providers). Constrains generated tool calls to the provider-supported subset of `inputSchema`. |
 | inputExamples | Array<{ input }> | Optional. Example inputs; only the Anthropic providers support them natively, others ignore. |
 
 Call-level settings covered by the page: `toolChoice` (`auto` default / `required` / `none` / `{ type: 'tool', toolName }`), `activeTools` (names of active tools; default all), `toolOrder` (partial list sent first, rest alphabetical; `activeTools` filters first), `toolCallConcurrency` (positive integer; default concurrent execution), `toolApproval`, `repairToolCall`, `prepareStep`, `onStepEnd`, `onToolExecutionStart` / `onToolExecutionEnd`, `toolsContext`, `runtimeContext`, `experimental_sandbox`.
@@ -131,7 +131,8 @@ repairToolCall: async ({ toolCall, tools, inputSchema, error }) => {
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling (ai@7.0.173)
+- Strict mode: not all schemas or JSON Schema keywords are supported. Some providers sanitize or drop unsupported constraints (numeric bounds, `pattern`, `propertyNames`) before sending the schema and rely on local schema validation. Do not rely on `strict: true` alone as a security boundary or substitute for local validation: use a validating schema (Zod, Standard Schema) or pass `validate` to `jsonSchema()` to enforce constraints before `execute` runs.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling (ai@7.1.19, retrieved 2026-12-24)
 - With OpenAI Responses models, editing earlier history can cause subsequent reasoning to be dropped. Pruning earlier messages or tool results (for example with `pruneMessages` in `prepareStep`) changes that history. Prefer provider compaction when supported, and preserve positioned configuration updates, including empty system messages. See https://ai-sdk.dev/providers/ai-sdk-providers/openai#preserving-reasoning-across-turns.
 - When `toolChoice` is `'none'`, the SDK prevents local tool execution even if the model returns a tool call. Such responses produce a `ToolChoiceViolationError` (https://ai-sdk.dev/docs/reference/ai-sdk-errors/ai-tool-choice-violation-error). With `streamText`, tool parts are withheld from the stream, so client-side tools are not invoked either. Tool call repair and input refinement are skipped for rejected tool calls.
 - File URLs returned by tools in multi-modal tool results are untrusted input. To validate DNS results when the provider downloads them on Node.js, pass a `guarded-fetch` transport as the provider's `fetch` option. See https://ai-sdk.dev/docs/advanced/secure-url-fetching.
