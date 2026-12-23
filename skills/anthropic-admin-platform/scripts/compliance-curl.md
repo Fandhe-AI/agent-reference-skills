@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-api, https://platform.claude.com/docs/en/manage-claude/compliance-api-access, https://platform.claude.com/docs/en/api/compliance/activities/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/delete, https://platform.claude.com/docs/en/api/compliance/apps/projects/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/delete, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete, https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/groups/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list, https://platform.claude.com/docs/en/api/compliance/apps/artifacts/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/download / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-api, https://platform.claude.com/docs/en/manage-claude/compliance-api-access, https://platform.claude.com/docs/en/api/compliance/activities/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/delete, https://platform.claude.com/docs/en/api/compliance/apps/projects/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/delete, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete, https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/groups/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list, https://platform.claude.com/docs/en/api/compliance/apps/artifacts/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/download / last verified: 2026-12-23 -->
 
 # compliance-curl
 
@@ -8,7 +8,7 @@ Copy-pasteable `curl` calls for the Compliance API (`/v1/compliance/*` on `https
 export ANTHROPIC_COMPLIANCE_ACCESS_KEY="sk-ant-api01-..."
 ```
 
-2026-10 追記分（Sessions / Organization settings・users・roles）は、公式 API リファレンスの例が `anthropic-version: 2023-06-01` と `Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY` を使っている。本ファイルでは既存の節と揃えて `x-api-key` に `ANTHROPIC_COMPLIANCE_ACCESS_KEY` を渡す形にしている。両ヘッダー形式の差異は公式ドキュメントに説明がない。2026-12 追記分（Security posture / User preferences / Chat file metadata / Project attachments・collaborators / Artifact 取得 / Code Artifact download）は公式例の `anthropic-version: 2026-10-21` をそのまま使う（security posture は `anthropic-version` が必須）。
+現行の公式 API リファレンスの例は `anthropic-version: 2026-10-21` と `Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY` を使っている。本ファイルでは `x-api-key` に `ANTHROPIC_COMPLIANCE_ACCESS_KEY` を渡す形にそろえている（両ヘッダー形式の差異は公式ドキュメントに説明がない）。`anthropic-version` を省いた例は、エンドポイントにより version `2023-06-01` として処理されるか 400 になる（security posture は必須）。
 
 ## Activity Feed の取得
 
@@ -84,7 +84,7 @@ curl --fail-with-body -sS \
 
 ## Chat の削除
 
-> **警告**: 破壊的かつ不可逆な操作。チャットと関連する全メッセージ・ファイルをハード削除する。`delete:compliance_user_data` スコープが必要。
+> **警告**: 破壊的かつ不可逆な操作。チャットと関連する全メッセージ・ファイルをハード削除する（ファイル単体の削除は `apps/chats/files/{claude_file_id}`。new projects experience の添付にも使える）。`delete:compliance_user_data` スコープが必要。
 
 ```bash
 curl --fail-with-body -sS \
@@ -103,7 +103,7 @@ curl --fail-with-body -sS \
 
 ## Project の削除
 
-> **警告**: 破壊的かつ不可逆な操作。プロジェクト配下のドキュメント・ロール・ナレッジベース・同期ソースを全てハード削除する。関連する chats が残っている場合は 409 を返す（先に apps/chats/delete で削除する）。
+> **警告**: 破壊的かつ不可逆な操作。プロジェクト配下のドキュメント・ロール・ナレッジベース・同期ソースを全てハード削除する。classic project は chats が残っていると 409 を返す（先に apps/chats/delete で削除する）。new projects experience の project（`chan_`）は、remote sessions・添付・memory ごと削除され、実行中の session は停止する。削除できない session があると 409、組織のコンプライアンス設定により 403、503 は一部だけ削除された可能性がある（`x-should-retry: false` なら再実行しない）。先に sessions と添付を export する。
 
 ```bash
 curl --fail-with-body -sS \
@@ -130,6 +130,21 @@ curl --fail-with-body -sS \
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID" \
   -X DELETE \
+  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
+```
+
+## Chats の更新分の取得（`order_by=updated_at`）
+
+組織全体の照会（`user_ids[]` なし）で `order_by=updated_at` と `updated_at.gte` を指定する。remote sessions の同じ指定は下の Remote sessions 節を参照。
+
+Adapted (not in the official docs): 公式ガイドの例の環境変数名と日時を置き換えた。
+
+```bash
+curl --fail-with-body -sS -G \
+  "https://api.anthropic.com/v1/compliance/apps/chats" \
+  --data-urlencode "order_by=updated_at" \
+  --data-urlencode "updated_at.gte=2026-12-01T00:00:00Z" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
