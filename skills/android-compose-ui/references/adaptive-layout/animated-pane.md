@@ -16,7 +16,6 @@ public fun <
     exitTransition: ExitTransition = motionDataProvider.calculateDefaultExitTransition(paneRole),
     boundsAnimationSpec: FiniteAnimationSpec<IntRect> = PaneMotionDefaults.AnimationSpec,
     dragToResizeHandle: (@Composable (DragToResizeState) -> Unit)? = null,
-    shape: Shape = RectangleShape,
     content: (@Composable AnimatedPaneScope.() -> Unit),
 )
 ```
@@ -47,7 +46,6 @@ ListDetailPaneScaffold(
 | `exitTransition` | `ExitTransition` | motion-provider default for this pane's role | Animation used when the pane disappears. |
 | `boundsAnimationSpec` | `FiniteAnimationSpec<IntRect>` | `PaneMotionDefaults.AnimationSpec` | Animation spec for bounds changes (e.g. pane resizing). |
 | `dragToResizeHandle` | `(@Composable (DragToResizeState) -> Unit)?` | `null` | Optional draggable handle rendered for resizing this pane. |
-| `shape` | `Shape` | `RectangleShape` | Clip shape applied to the pane during motion. |
 | `content` | `@Composable AnimatedPaneScope.() -> Unit` | — | Pane content. |
 
 ## Notes
@@ -55,6 +53,7 @@ ListDetailPaneScaffold(
 - `@ExperimentalMaterial3AdaptiveApi` opt-in required. Must be called from within a pane scope (`listPane`, `detailPane`, `mainPane`, `supportingPane`, `extraPane`) of a `ListDetailPaneScaffold` / `SupportingPaneScaffold`.
 - Wrapping pane content in `AnimatedPane` is what gives list-detail / supporting-pane layouts their default cross-fade and slide motion when the window size class changes.
 - Package: `androidx.compose.material3.adaptive.layout`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/adaptive/adaptive-layout-android/1.3.0/adaptive-layout-android-1.3.0-sources.jar (retrieved 2026-12-24)
 
 ## Related
 
