@@ -3469,7 +3469,8 @@ def main():
                 if old_page is not None and '```googlesql' not in old_page:
                     text = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', text, flags=re.M)
                 # twin はコード表記の中に <var> を残す
-                text = re.sub(r'`[^`\n]*</?var>[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
+                # 左から順にバッククォートを対にする（隣のコード表記との間の </var> は消さない）
+                text = re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
             for fp, old, new, note in SQL_FIXES:

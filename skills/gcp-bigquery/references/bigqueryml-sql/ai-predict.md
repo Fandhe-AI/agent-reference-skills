@@ -241,11 +241,11 @@ FROM ML.METRICS(
 The result is similar to the following:
 
 ```text
-+---+---+---+---+---+---+
++---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
 | mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |
-+---+---+---+---+---+---+
++---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
 | 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |
-+---+---+---+---+---+---+
++---------------------+--------------------+------------------------+-----------------------+---------------------+---------------------+
 ```
 
 #### Perform classification
@@ -331,6 +331,7 @@ The following limitations apply to `AI.PREDICT`:
 
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-predict (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; indented code blocks are fenced; the text of 8 of the 9 code blocks is taken from the rendered page, because the twin shortens the dashes in result-table borders (the other one has no matching block on the rendered page and is kept as in the twin); and 5 code blocks whose twin text is damaged (links expanded into URLs, `<...>` dropped, table borders shortened) are matched to the rendered page by position and similarity, and the text is taken from the page. The prose is otherwise unchanged.
+- Adapted: the border lines of the `ML.METRICS` result table are widened to the column widths (the Markdown twin shortens them).
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - The Output section says `AI.PREDICT` returns "the columns from the training table or query result"; the predictions are made for the second argument (`PREDICTION_TABLE` / `PREDICTION_QUERY`), so the returned input columns are read as those of the prediction table or query result. The source does not say this explicitly.
 

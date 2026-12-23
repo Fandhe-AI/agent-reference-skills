@@ -158,7 +158,7 @@ AI.EMBED(
   Replace the following:
   - <var translate="no">`PROJECT_ID`</var>: the project ID of the project that contains the connection.
   - <var translate="no">`LOCATION`</var>: the [location](https://docs.cloud.google.com/bigquery/docs/locations) used by the connection. The connection must be in the same region in which the query is run.
-  - <var translate="no">`CONNECTION_ID`: the connection ID---for example, `myconnection`.
+  - <var translate="no">`CONNECTION_ID`</var>: the connection ID---for example, `myconnection`.
 
     You can get this value by
     [viewing the
@@ -207,7 +207,7 @@ AI.EMBED(
   Replace the following:
   - <var translate="no">`PROJECT_ID`</var>: the project ID of the project that contains the connection.
   - <var translate="no">`LOCATION`</var>: the [location](https://docs.cloud.google.com/bigquery/docs/locations) used by the connection. The connection must be in the same region in which the query is run.
-  - <var translate="no">`CONNECTION_ID`: the connection ID---for example, `myconnection`.
+  - <var translate="no">`CONNECTION_ID`</var>: the connection ID---for example, `myconnection`.
 
     You can get this value by
     [viewing the

@@ -42,7 +42,7 @@ SKILL.md から分けた節。内容は元のまま。相対リンクは SKILL.m
 | Gemini in BigQuery の設定・data canvas・data agents・Conversational Analytics API・notebooks・BigQuery DataFrames | gemini-data-agents-notebooks | [references/gemini-data-agents-notebooks/README.md](references/gemini-data-agents-notebooks/README.md) |
 | Dataform のリポジトリ・ワークスペース・SQLX・テーブル作成（table / view / incremental）・`ref()` による依存関係・BigQuery pipelines の property graph（`graph.yaml`） | dataform | [references/dataform/README.md](references/dataform/README.md) |
 | SQL 構文（クエリ文・サブクエリ・演算子・データ型・字句構造）・DDL / DML / DCL・手続き型言語・EXPORT / LOAD 文 | googlesql-syntax | [references/googlesql-syntax/README.md](references/googlesql-syntax/README.md) |
-| SQL 関数（集計・ウィンドウ・文字列・日付時刻・JSON・配列・地理・ハッシュ・AEAD 暗号・時系列等）を名前から引きたい | googlesql-functions | [references/googlesql-functions/README.md](references/googlesql-functions/README.md) |
+| SQL 関数（集計・ウィンドウ・文字列・日付時刻・JSON・配列・地理・ハッシュ・AEAD 暗号・FPE・時系列等）を名前から引きたい | googlesql-functions | [references/googlesql-functions/README.md](references/googlesql-functions/README.md) |
 | BigQuery ML の SQL 構文（`ML.*` / `AI.*` 関数） | bigqueryml-sql | [references/bigqueryml-sql/README.md](references/bigqueryml-sql/README.md) |
 | GQL（BigQuery Graph）のクエリ・パターン・グラフスキーマ文 | graph-gql | [references/graph-gql/README.md](references/graph-gql/README.md) |
 | INFORMATION_SCHEMA のビュー（JOBS・TABLES・COLUMNS・SEARCH_INDEXES・VECTOR_INDEXES・ASSIGNMENTS 等）の列を調べたい | information-schema | [references/information-schema/README.md](references/information-schema/README.md) |
