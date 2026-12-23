@@ -1,6 +1,6 @@
 # Licenses
 
-The pages under `references/` in this skill are adapted from the documentation of the official MCP SDKs. Documentation text is licensed under CC-BY-4.0. Code taken from the upstream `examples/` is licensed under Apache-2.0, or under MIT for contributions whose authors have not consented to relicensing. The full terms are reproduced below.
+The pages under `references/` in this skill are adapted from the documentation of the official MCP SDKs. For the TypeScript SDK, documentation text is licensed under CC-BY-4.0, and code taken from the upstream `examples/` is licensed under Apache-2.0, or under MIT for contributions whose authors have not consented to relicensing. The Python SDK pages (`references/py-*`) are licensed under MIT. The full terms are reproduced below.
 
 Changes from the source: sentences were selected (some content is omitted), headings were restructured into the page template, admonitions were moved into `## Notes`, and links were rewritten. Each page lists its source URL in `## Notes`.
 
@@ -229,7 +229,7 @@ the full license text.
 
 ## Python SDK
 
-Applies to pages derived from the Python SDK. This version of the skill does not include any yet.
+Applies to the pages derived from the Python SDK (`references/py-*`).
 
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/LICENSE (tag `v2.4.1`, commit `8472c8a24364fe3015cae5948de5f58904edd708`)
 
