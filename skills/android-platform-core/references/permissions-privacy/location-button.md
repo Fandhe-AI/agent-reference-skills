@@ -42,7 +42,7 @@ fun NearMeButton(onGranted: () -> Unit, onDenied: () -> Unit) {
 - Starting with target API 37 (Android 17), Google Play policy requires apps that only need session-based location access to use this button instead of the standard runtime permission flow.
 - On Android 16 (API 36) and lower, the library falls back to a locally-rendered component that preserves the same visual layout but reverts to the standard runtime location permission prompt.
 - The library is experimental: the only release is 1.0.0-alpha01 (June 17, 2026), so the API surface may change.
-- Source (artifact coordinates and version): https://developer.android.com/jetpack/androidx/releases/core-locationbutton (fetched 2026-12-23).
+- Source: https://developer.android.com/jetpack/androidx/releases/core-locationbutton (artifact coordinates and version; fetched 2026-12-23).
 
 ## Related
 

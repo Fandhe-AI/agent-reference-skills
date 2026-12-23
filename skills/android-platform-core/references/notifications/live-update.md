@@ -69,7 +69,8 @@ Notification.Builder(context, channelId)
     .setRequestPromotedOngoing(true)
 ```
 
-- The official snippet is not terminated with `build()`, and the `SEMANTIC_STYLE_*` constants are written unqualified. Source: https://developer.android.com/about/versions/17/features (fetched 2026-12-23).
+- The official snippet is not terminated with `build()`, and the `SEMANTIC_STYLE_*` constants are written unqualified.
+- Source: https://developer.android.com/about/versions/17/features (fetched 2026-12-23).
 - Source: https://developer.android.com/develop/ui/compose/notifications/live-update (fetched 2026-12-23).
 
 ## Related

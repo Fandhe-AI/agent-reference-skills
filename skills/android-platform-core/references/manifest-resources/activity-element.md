@@ -42,7 +42,8 @@ Declares an `Activity` component within `<application>` and its window/behavior 
 - To be consistent with `screenOrientation` filtering, also declare a matching `<uses-feature android:name="android.hardware.screen.portrait"/>`.
 - Multi-window mode treats `screenOrientation` as a suggestion only; may result in letterboxing. Device manufacturers can ignore it on API 12+ to improve layout.
 
-- Android 17 (API 37) no longer restarts activities by default for some configuration changes; use `recreateOnConfigChanges` to restore recreation (see [configuration changes](../app-components/configuration-changes.md)). Source: https://developer.android.com/guide/topics/manifest/activity-element (fetched 2026-12-23).
+- Android 17 (API 37) no longer restarts activities by default for some configuration changes; use `recreateOnConfigChanges` to restore recreation (see [configuration changes](../app-components/configuration-changes.md)).
+- Source: https://developer.android.com/guide/topics/manifest/activity-element (fetched 2026-12-23).
 
 ## Related
 

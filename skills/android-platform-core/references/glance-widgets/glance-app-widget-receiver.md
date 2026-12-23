@@ -79,6 +79,7 @@ class MyAppWidgetReceiver : GlanceAppWidgetReceiver() {
 ## Notes
 
 - `onUpdate()`, `onAppWidgetOptionsChanged()`, `onDeleted()` delegate to Glance's async worker; if overridden, always call `super`.
+- The manifest example is kept as published: `android:name="MyReceiver"` does not match the `MyAppWidgetReceiver` class in the Kotlin example. Set `android:name` to your own receiver class (`MyAppWidgetReceiver` in this example, qualified with its package as needed).
 - Callback methods run under a strict 10-second background execution limit; never call `goAsync()` yourself (Glance manages this).
 - Package/artifact: `androidx.glance.appwidget` / `androidx.glance:glance-appwidget`.
 - `<receiver>` and `appwidget-provider` XML declaration are the widget-specific manifest surface; general `<receiver>` semantics are covered by the `app-components` category.

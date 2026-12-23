@@ -19,19 +19,6 @@ val canPromote = notification.hasPromotableCharacteristics()
 val allowed = notificationManager.canPostPromotedNotifications()
 ```
 
-Adapted (not in the official docs): the guide names the settings intent, extra, and exception without a code sample.
-
-```kotlin
-// Send the user to the Settings screen for this feature.
-val intent = Intent(Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS)
-    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
-try {
-    context.startActivity(intent)
-} catch (e: ActivityNotFoundException) {
-    // Not every device has a matching settings activity.
-}
-```
-
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -46,7 +33,6 @@ try {
 - `POST_PROMOTED_NOTIFICATIONS` is a normal (non-runtime) manifest permission — no runtime prompt, unlike `POST_NOTIFICATIONS`.
 - Actually requesting promotion on a given notification is done via `NotificationCompat.Builder#setRequestPromotedOngoing(true)` (or the `EXTRA_REQUEST_PROMOTED_ONGOING` extra); the full eligibility checklist lives on the Live Update page since the two features share one requirements list.
 - OEMs may layer additional eligibility criteria on top of the platform's own checks.
-- The settings-intent example is adapted: the guide names the intent action, `EXTRA_APP_PACKAGE`, and `ActivityNotFoundException` without a code sample.
 - Handle `ActivityNotFoundException`: a matching settings activity may not exist on every device.
 - Platform: `android.app.Notification` and `android.app.NotificationManager`. `androidx.core` also has `NotificationCompat.hasPromotableCharacteristics(notification)` and `NotificationManagerCompat.canPostPromotedNotifications()`.
 - Source: https://developer.android.com/develop/ui/compose/notifications/live-update (fetched 2026-12-23).

@@ -22,31 +22,6 @@ public suspend fun updateAppWidgetState(
 )
 ```
 
-Adapted (not in the official docs): a self-written example that reads and toggles widget state with the 1.2.0 APIs.
-
-```kotlin
-class MyAppWidget : GlanceAppWidget() {
-    override val stateDefinition = PreferencesGlanceStateDefinition
-
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        provideContent {
-            val prefs = currentState<Preferences>()
-            val isChecked = prefs[booleanPreferencesKey("checked")] ?: false
-            CheckBox(checked = isChecked, onCheckedChange = actionRunCallback<ToggleAction>())
-        }
-    }
-}
-
-class ToggleAction : ActionCallback {
-    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
-        updateAppWidgetState(context, glanceId) { prefs ->
-            prefs[booleanPreferencesKey("checked")] = !(prefs[booleanPreferencesKey("checked")] ?: false)
-        }
-        MyAppWidget().update(context, glanceId)
-    }
-}
-```
-
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -64,7 +39,6 @@ class ToggleAction : ActionCallback {
 - Use a distinct `GlanceStateDefinition` per widget UI variant; the definition itself should not change once set, only the stored data.
 - Package: `androidx.glance.state` (base module) with app-widget update helpers in `androidx.glance.appwidget.state`, artifacts `androidx.glance:glance` / `androidx.glance:glance-appwidget`.
 
-- The `MyAppWidget` / `ToggleAction` example is self-written against the 1.2.0 APIs, not taken from the official docs.
 - `updateAppWidgetState` alone does not redraw the widget; follow it with `update(context, glanceId)` or `updateAll(context)`.
 - Source: https://developer.android.com/develop/ui/compose/glance/glance-app-widget (fetched 2026-12-23).
 - Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).

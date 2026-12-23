@@ -67,7 +67,7 @@ dependencies {
 
 ## Notes
 
-- Platform API: Android 12 (API 31)+. Compat behavior for API 23+ requires `androidx.core:core-splashscreen:1.2.0`.
+- Platform API: Android 12 (API 31)+. The compat library `androidx.core:core-splashscreen` covers API 23+ (current stable: 1.2.0).
 - Animated icon dimensions: 432 dp container (4x adaptive icon size), 288 dp visible inner area.
 - Max delayed start for the icon animation is 166 ms.
 
