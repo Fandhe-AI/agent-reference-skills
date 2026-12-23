@@ -101,7 +101,7 @@ db.collection("restaurants").where("category", "==", "burgers")
 - Exemptions override automatic indexing per field (`*` covers all fields of a collection group); subfields inherit a map's exemption. Exempted fields can still be in manual indexes.
 - A manual index can contain at most one array field. A missing-index error message includes a link that creates it; indexes can also be managed in the console or Firebase CLI.
 - Indexes get a final sort on `__name__` (full path), in the direction of the last sorted field; other directions need their own index.
-- Index entries: a document with a string, a two-field map and a 3-element array has one entry per automatic index value (each array element separately in `array-contains`) and one manual entry per array element.
+- Index entries: a document with a string, a two-field map and a 3-element array has one entry per automatic index value (each array element separately in `array-contains`) and, for each manual index that includes the array, one entry per array element (two such indexes give 6 entries).
 - Indexes count toward storage cost. Consider exemptions for large strings, TTL fields, large arrays / maps, and sequential values: indexing a sequential field (such as a timestamp) caps the collection at 500 writes per second.
 - The snippets use the namespaced API (`db.collection(...).where(...)`), which in `firebase` 13.5.1 is provided by `firebase/compat/*`.
 - Source: https://firebase.google.com/docs/firestore/query-data/index-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

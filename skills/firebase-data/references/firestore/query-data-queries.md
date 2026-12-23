@@ -216,7 +216,7 @@ These apply only to Standard edition:
 
 ### Disjunctive normal form
 
-Firestore converts `AND` / `OR` queries to an `OR` of `AND`s by flattening (`A and (B and C)`) and distributing (`(A or B) and (C or D)` becomes four terms); `a in [1,2]` is `a = 1 OR a = 2`. Examples: two `or` filters count 2; `and(or(a, b), or(c, d))` counts 4; an `in` with 5 values and an `in` with 10 values joined by `and` counts 50 and returns an error. `AND` of several `OR` groups reaches the limit quickly.
+Firestore converts `AND` / `OR` queries to an `OR` of `AND`s by flattening (`A and (B and C)`) and distributing (`(A or B) and (C or D)` becomes four terms); `a in [1,2]` is `a = 1 OR a = 2`. Examples: `or(a, b)` counts 2; `and(or(a, b), or(c, d))` counts 4; an `in` with 5 values and an `in` with 10 values joined by `and` counts 50 and returns an error. `AND` of several `OR` groups reaches the limit quickly.
 
 ## Related
 
