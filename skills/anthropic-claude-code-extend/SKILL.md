@@ -1,10 +1,9 @@
 ---
 name: anthropic-claude-code-extend
 description: >
-  Claude Code(code.claude.com) 拡張機能リファレンス。
-  Agent Skills(SKILL.md)、slash commands、output styles、subagents、agent teams、
+  Claude Code(code.claude.com) 拡張機能リファレンス。Agent Skills(SKILL.md)、slash commands、output styles、subagents、agent teams、
   workflows、routines、scheduled tasks、hooks(PreToolUse/PostToolUse/PreSkillShellCommand)、plugins、
-  plugin marketplace(marketplace.json)、MCP設定(.mcp.json/claude mcp add)、MCP events/skills、
+  plugin marketplace(marketplace.json)、MCP 設定(.mcp.json/claude mcp add)、MCP events/skills、
   channels(--channels、webhook/telegram/discord/imessage)、tools-reference、Code Mode、advisor、ultrareview。
 user-invocable: false
 ---
