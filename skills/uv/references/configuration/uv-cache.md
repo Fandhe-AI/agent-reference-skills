@@ -52,6 +52,7 @@ uv cache [OPTIONS] <COMMAND>
 - `uv cache size` is a preview feature (`cache-size`); enabling the feature silences the preview warning. See the preview features page.
 - `uv cache clean` removes cached data and is destructive for the cache only: the next command re-downloads or rebuilds what it needs.
 - Before using `--force`, check the target directory with `uv cache dir` and make sure the cache is not in use. The cache tag check was added in 0.14.0.
+- Source: https://docs.astral.sh/uv/reference/cli/#uv-cache and https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 - This page covers uv's package cache only; it is unrelated to the application caches of upstash, turborepo, tanstack-query, or drizzle.
 
 ## Related

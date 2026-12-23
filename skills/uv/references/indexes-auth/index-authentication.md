@@ -132,6 +132,7 @@ Package-specific overrides in `[tool.uv.exclude-newer-package]` or on the comman
 
 - Migration (0.13.1 → 0.13.8): per-index `exclude-newer-package` was added to `[[tool.uv.index]]`; `false` disables `exclude-newer` for that package on this index. The field's doc comment in the uv source states: "This option is in preview and may change in any future release."
 - Source: https://docs.astral.sh/uv/concepts/indexes/ and https://github.com/astral-sh/uv/blob/0.13.8/crates/uv-distribution-types/src/index.rs (tag 0.13.8; fetched 2026-11-14)
+- Source: https://docs.astral.sh/uv/concepts/indexes/ (`ignore-file-sizes`; uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 - Credentials are never stored in the `uv.lock` file; uv must have access to the authenticated URL at installation time.
 - Providing credentials via environment variables avoids storing sensitive information in the plaintext `pyproject.toml`.
 - `hash-algorithm` requires the `index-hash-algorithm` preview feature.

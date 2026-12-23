@@ -39,6 +39,7 @@ lint = [
 - Development dependencies are not included in the `[project]` table. They can have entries in `tool.uv.sources` the same as normal dependencies.
 - The `dev` group is special-cased and is synced by default.
 - uv requires all dependency groups to be compatible with each other and resolves all groups together when creating the lockfile; incompatible groups cause a resolution error unless explicitly declared as conflicting (see conflicts-environments.md).
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (`include-group` nesting limit; tag `0.14.0`; fetched 2026-12-23).
 
 ### Nesting groups
 

@@ -49,6 +49,8 @@ build-backend = "uv_build"
 
 ## Notes
 
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
+
 ### Breaking changes
 
 **Content-addressed cache by default.** uv stores one copy of a wheel based on its contents, and can hardlink identical files across wheels. Existing cache entries are reused, and the cache can still be shared with older versions. uv now rejects wheels with multiple entries for the same output path, even if the contents are identical (on case-insensitive file systems, also names that differ only in case). There is no opt-out while ZIP validation is enabled; `UV_INSECURE_NO_ZIP_VALIDATION=1` turns validation off as a temporary measure, but it bypasses integrity checks and can let uv install potentially malicious ZIP files. Rebuild your own affected wheels without the conflicting entries, and report affected dependencies.
@@ -101,8 +103,6 @@ build-backend = "uv_build"
 
 - **Dates and datetimes without a UTC offset in `exclude-newer` / `exclude-newer-package` configuration** now warn, because the cutoff depends on the system time zone. Use the timestamp suggested in the warning; `--preview-features local-date-exclude-newer` turns the warning into an error, and a future version will error. Dates given on the command line or in `UV_EXCLUDE_NEWER` are unaffected.
 - **`UV_SYSTEM_PYTHON` is renamed to `UV_PIP_SYSTEM_PYTHON`** (for `uv pip` and `uv python find` without `--script`). To support older uv versions, set both to the same value, which does not trigger the warning. A future version will ignore `UV_SYSTEM_PYTHON`.
-
-- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

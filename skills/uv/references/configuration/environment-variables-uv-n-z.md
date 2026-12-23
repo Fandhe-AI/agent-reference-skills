@@ -47,8 +47,8 @@ $ UV_NO_CACHE=1 uv pip install ruff
 | `UV_NO_WRAP` | 0.0.5 | Disable line wrapping for diagnostics. |
 | `UV_OFFLINE` | 0.5.9 | Equivalent to `--offline`. Disable network access. |
 | `UV_OVERRIDE` | 0.2.22 | Equivalent to `--overrides`. Overrides file. Space-separated list of files. |
-| `UV_PRERELEASE` | 0.1.16 | Equivalent to `--prerelease`. E.g., `allow` allows pre-release versions for all dependencies. |
 | `UV_PIP_SYSTEM_PYTHON` | 0.14.0 | Equivalent to `--system`. If `true`, uv skips virtual environments when looking for a Python interpreter in `uv pip` and `uv python find`. WARNING: intended for CI or containerized environments; modifying the system Python can lead to unexpected behavior. |
+| `UV_PRERELEASE` | 0.1.16 | Equivalent to `--prerelease`. E.g., `allow` allows pre-release versions for all dependencies. |
 | `UV_PREVIEW` | 0.1.37 | Equivalent to `--preview`. Enables preview mode. |
 | `UV_PREVIEW_FEATURES` | 0.8.4 | Equivalent to `--preview-features`. Enables specific preview features. |
 | `UV_PROJECT` | 0.4.4 | Equivalent to `--project`. |

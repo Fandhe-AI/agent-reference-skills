@@ -125,6 +125,7 @@ Across breaking releases of uv, cache maintenance operations such as `uv cache c
 - It is never safe to modify the cache directly (e.g., by removing a file or directory).
 - The cache directory should be on the same file system as the Python environment; otherwise uv falls back to slow copy operations instead of linking.
 - The `CACHEDIR.TAG` check was added in 0.14.0 so that a mistyped `UV_CACHE_DIR` does not delete unrelated files. Content-addressed caching became the default in 0.14.0; existing entries are reused and only newly cached wheels are deduplicated. See [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md).
+- Source: https://docs.astral.sh/uv/concepts/cache/ and https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 - Distinct from application-level or build-system caches: this page covers uv's package cache only (see also upstash, turborepo, tanstack-query, drizzle for unrelated cache concepts).
 
 ## Related
