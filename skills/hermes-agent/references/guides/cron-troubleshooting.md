@@ -61,15 +61,15 @@ Delivery target requirements:
 - Jobs use the local timezone.
 - Delivery targets are case-sensitive; misconfigured targets silently drop output (job still runs). Bot needs permissions: Telegram admin in group/channel, Discord send permission, Slack `chat:write`.
 - A successful run with no output sends nothing. `[SILENT]` suppresses delivery when it is the whole reply, at its start, or on its own last line, not when it is mentioned mid-sentence; use prompts like "respond with only [SILENT] if nothing changed".
-- Relay-fronted platforms (Hermes Cloud / Team Gateway): the running gateway is the only sender. `hermes cron run <id>` forwards to the gateway via the api_server (`POST /api/jobs/{id}/run`), which needs `api_server` enabled with an `API_SERVER_KEY` (16+ characters).
+- Relay-fronted platforms (Hermes Cloud / Team Gateway): the running gateway is the only sender. `hermes cron run <id>` forwards to the gateway via the api_server (`POST /api/jobs/{id}/run`), which needs `api_server` enabled with an `API_SERVER_KEY` (16+ characters). It is a real run that may send messages: check `hermes cron runs <id>` before retrying.
 - Cron runs with `cronjob`, `messaging`, and `clarify` toolsets disabled; skills relying on them will not work.
 - Skill names are case-sensitive and must match the folder name; skills must be installed on the scheduler machine.
 - Script paths must exist (`~/.hermes/scripts/...`).
 - Inactivity timeout default 600 s (`HERMES_CRON_TIMEOUT`, `0` for unlimited).
 - File-based locking: duplicate gateway processes cause delayed or skipped jobs. Jobs live in `~/.hermes/cron/jobs.json` (`chmod 600`, user-owned).
 - Logs: `~/.hermes/logs/agent.log`, `~/.hermes/logs/errors.log`.
-- Jobs due in the same tick run sequentially; stagger schedules. Filter large script output at the script level.
-- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule and `cron run` behavior updated to v1.0.8, 2026-12-23)
+- Jobs due together can run concurrently (v1.0.8); stagger schedules or set `cron.max_parallel_jobs`. Filter large script output at the script level.
+- Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule, `cron run` behavior and concurrent execution updated to v1.0.8, 2026-12-23)
 
 ## Related
 

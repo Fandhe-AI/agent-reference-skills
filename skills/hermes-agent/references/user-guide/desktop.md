@@ -108,6 +108,14 @@ hermes logs gui -f
 - Migration (v0.22 -> v0.23): Desktop no longer launches a private `hermes serve` backend per app; it attaches to the host gateway through `hermes gateway ensure` (v0.22.2: headless `hermes serve`, with fallback to `dashboard --no-open` for older runtimes). The desktop build and dev commands move from `npm` to `pnpm`.
 - Migration (v0.22 -> v0.23): saved gateway tokens are no longer described as OS-keyring encrypted; they are plain-text owner-only files in the Hermes home.
 
+### v1.0.8 additions
+
+- Remote access: keep the Webapp on loopback `127.0.0.1:9120` behind Tailscale Serve or Cloudflare Tunnel (or a TLS reverse proxy) with Nous Portal OAuth; never port-forward `9120` without TLS. Username/password auth is a discouraged last resort for offline or isolated LANs. A signed-in remote backend can read and write `.env` and run agent commands.
+- Register the URL in **Settings → Providers** plus **Settings → Machines → Web access → My own URL**, or with `hermes auth add nous` and `hermes webapp register --public-url https://<your-hostname>`.
+- The Webapp listener also serves the host terminal to the same callers it already authorizes.
+- New UI: suggested next prompt (Tab / → to accept, never sent for you), mark chat as read/unread, Markdown report export, interactive HTML preview (isolated frame; external scripts, API requests, pop-ups and form submissions blocked), **Window…** capture attached to a prompt (Linux needs X11 or XWayland, `xprop`, `xwininfo`), Pinned split resizing, project reordering.
+- While disconnected, drafts and attachments are kept and nothing is sent automatically.
+
 ## Related
 
 - [bot-mode.md](./bot-mode.md)

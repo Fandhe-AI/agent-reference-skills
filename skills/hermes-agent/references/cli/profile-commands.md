@@ -110,6 +110,10 @@ distribution_owned:   # optional
 - v1.0: the official page now calls a profile an "agent" in prose ("Agent Commands Reference"); the `hermes profile` command, `-p` / `--profile` flag and `profile.yaml` names are unchanged.
 - Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23); `--isolated-auth` / `--no-credentials` from https://hermesagent.com/docs/reference/cli-commands.
 
+### v1.0.8 additions
+
+- `hermes profile create` flags: `--clone-channels` (also copies bot tokens; refused while a running multiplexed gateway serves the source), `--sync-imports`, `--isolated-auth`, `--no-credentials` (not combinable with `--clone*`).
+
 ## Related
 
 - [CLI Commands Reference](./commands.md)

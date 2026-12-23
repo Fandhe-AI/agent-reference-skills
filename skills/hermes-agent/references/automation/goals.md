@@ -20,7 +20,7 @@ Flow: `Goal set (250-turn budget)` -> turn runs -> judge returns `done` / `conti
 | `/goal show` | Print the active completion contract. |
 | `/goal` / `/goal status` | Show goal, status, turns used. |
 | `/goal pause` | Stop auto-continuation without clearing. |
-| `/goal resume` | Resume (resets turn counter to zero). |
+| `/goal resume` | Resume; keeps the turn count (an exhausted budget renews), `/goal resume N` starts a fresh round of N turns (v1.0.8). |
 | `/goal clear` | Drop the goal. |
 | `/goal wait <pid> [reason]` | Park the loop until a live host PID exits. |
 | `/goal unwait` | Drop the wait barrier and resume. |
@@ -85,6 +85,12 @@ A gate proves the goal is done only if the agent can't change the check itself. 
 - Only the cache directories a check regenerates on each run (`__pycache__`, `.pytest_cache`, `.mypy_cache`, `.ruff_cache`) are left out of the snapshot; a stray `.pyc` is included. A frozen gate runs with a fresh private Python bytecode cache (`PYTHONPYCACHEPREFIX`).
 - The frozen paths are checked again after the command finishes, and a pass is discarded if one is still changed. A process that swaps a file in and restores it before the command exits is not caught: the freeze is not a sandbox against an agent racing the gate on purpose.
 - Freeze every input the check reads that must not change (a root `conftest.py`, `pytest.ini` or a runner script counts too). Freezing is opt-in per gate. To change a frozen file on purpose, `/goal gate remove` the gate and add it again (this takes a new snapshot). `/goal gate list` shows each gate's frozen paths; freezes persist across `/resume` and context compression.
+
+### v1.0.8 additions
+
+- `/goal continue [N]` is an alias of `/goal resume [N]`.
+- Desktop: copy and edit the goal text on the card; **✕ Dismiss goal** on finished goals or ones idle for 6 hours (same as `/goal clear`, without confirmation).
+- At most one automatic continuation waits at a time; running subagents of the session are waited for, background terminal processes are not; in Desktop, steering, Stop, Escape and `/stop` pause continuation.
 
 ## Related
 

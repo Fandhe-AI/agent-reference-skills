@@ -170,6 +170,11 @@ model:
 
 - Migration (v0.22 -> v0.23): per-profile s6 gateway slots moved from `/run/service/gateway-<name>/` to `/run/hermes-service/gateway-<name>/` (including `/command/s6-svstat /run/hermes-service/gateway-<name>` and the `02-reconcile-profiles` reconciler); the image's browser path file moved from `/etc/hermes/agent-browser-executable-path` to `/etc/hermes/chromium-executable-path`.
 
+### v1.0.8 additions
+
+- Remote clients use the gateway Webapp (port `9120`): configure Nous Portal OAuth (recommended) and never port-forward it to the internet without TLS in front; username/password is for offline or isolated LANs only.
+- On a host without a container, `hermes gateway run --listen HOST:PORT` (or `HERMES_GATEWAY_LISTEN`) sets the listener; the image's supervised gateway reads `webapp.host` / `webapp.port` from `config.yaml`.
+
 ## Related
 
 - [profiles.md](./profiles.md)
