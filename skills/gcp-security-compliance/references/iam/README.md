@@ -14,6 +14,7 @@
 | Web Security Scanner | 5 roles, permission index: 13 rows | [cloudsecurityscanner.md](./cloudsecurityscanner.md) |
 | Compliance Scanning | 1 role | [compliancescanning.md](./compliancescanning.md) |
 | Data Security Posture Management | 3 roles, permission index: 11 rows | [dspm.md](./dspm.md) |
+| External Exposure | 3 roles, permission index: 7 rows | [externalexposure.md](./externalexposure.md) |
 | Mandiant | 12 roles, permission index: 23 rows | [mandiant.md](./mandiant.md) |
 | Model Armor | 8 roles, permission index: 17 rows | [modelarmor.md](./modelarmor.md) |
 | RISC Configuration Service | 2 roles, permission index: 3 rows | [riscconfigurationservice.md](./riscconfigurationservice.md) |
@@ -26,3 +27,5 @@
 | Security Center Management API | 13 roles, permission index: 37 rows | [securitycentermanagement.md](./securitycentermanagement.md) |
 | Security Posture API | 7 roles, permission index: 21 rows | [securityposture.md](./securityposture.md) |
 | Service Security Insights | 1 role, permission index: 8 rows | [servicesecurityinsights.md](./servicesecurityinsights.md) |
+| Google Threat Intelligence | 6 roles, permission index: 10 rows | [threatintelligence.md](./threatintelligence.md) |
+| Wiz | 5 roles | [wiz.md](./wiz.md) |

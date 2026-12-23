@@ -19,14 +19,14 @@ Google Cloud (GCP) のストレージ・データ移行・バックアップス�
 skills/gcp-storage/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                          # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
       README.md
       <group>/
         README.md
         <group>-<sub>.md             # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
                                      # 例: storage/storage-cp.md / storage/storage-sign-url.md / transfer/transfer-jobs-create.md
                                      # 大きいものは <group>-<sub>-<N>.md に分割（例: netapp/netapp-storage-pools-1.md）
-    iam/                             # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                             # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>[-<N>].md             # 例: storage.md / storagetransfer.md / file.md / lustre.md / backupdr-1.md・backupdr-2.md
     rest/                            # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
@@ -123,7 +123,7 @@ skills/gcp-storage/
 
 1. 概念・手順（バケット / オブジェクト、アクセス制御、データ保護、FUSE、Insights、転送、ファイルストレージ、バックアップ）→ 下記マッピング表でカテゴリを選び、その README.md から個別ページを引く
 2. gcloud コマンド・フラグ → `references/gcloud/README.md` でグループを選び、`references/gcloud/<group>/README.md` からページを引く。例: 署名付き URL は `gcloud/storage/storage-sign-url.md`、Anywhere Cache は `storage-buckets-anywhere-caches.md`、Storage Insights は `storage-insights-dataset-configs.md` / `storage-insights-inventory-reports.md`、batch operations は `storage-batch-operations.md`、転送ジョブは `gcloud/transfer/transfer-jobs-create.md`
-3. alpha / beta トラックのコマンドは NAME + SYNOPSIS のみ（GA は全文）。フラグの詳細は `gcloud alpha|beta <command> --help` か公式ページ（gcloud reference）を参照する。alpha のみのコマンド（`gcloud storage ftp` / `feature-configs` / `tail`、`gcloud transfer appliances`、`gcloud lustre instances mirrors` など）に注意する
+3. alpha / beta トラックのコマンドは NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（GA は全文）。フラグの詳細は `gcloud alpha|beta <command> --help` か公式ページ（gcloud reference）を参照する。alpha のみのコマンド（`gcloud storage ftp` / `feature-configs` / `tail`、`gcloud transfer appliances`、`gcloud lustre instances mirrors` など）に注意する
 4. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`
 5. IAM ロール・権限 → `references/iam/README.md` でサービスを選ぶ（ロール ID の接頭辞で引く。例: `roles/storage.*` → `storage.md`、`roles/storagetransfer.*` → `storagetransfer.md`、`roles/backupdr.*` → `backupdr-1.md` / `backupdr-2.md`）
 6. 作業例 → `samples/README.md`、コマンド集 → `scripts/README.md`
@@ -141,7 +141,7 @@ skills/gcp-storage/
 | `gcloud lustre`（instances / import-data / export-data / directory-policies）を使いたい | gcloud/lustre | [references/gcloud/lustre/README.md](references/gcloud/lustre/README.md) |
 | `gcloud netapp`（storage-pools / volumes / snapshots / replications / backup-vaults / active-directories）を使いたい | gcloud/netapp | [references/gcloud/netapp/README.md](references/gcloud/netapp/README.md) |
 | `gcloud backup-dr`（backup-vaults / backup-plans / backups / auto-protection / restore）を使いたい | gcloud/backup-dr | [references/gcloud/backup-dr/README.md](references/gcloud/backup-dr/README.md) |
-| ロール ID の権限一覧・事前定義ロールを調べたい（Cloud Storage / Transfer / Filestore / Lustre / NetApp / Backup and DR ほか 12 サービス） | iam | [references/iam/README.md](references/iam/README.md) |
+| ロール ID の権限一覧・事前定義ロールを調べたい（Cloud Storage / Transfer / Filestore / Lustre / NetApp / Backup and DR ほか 13 サービス） | iam | [references/iam/README.md](references/iam/README.md) |
 | REST のメソッド・パスを調べたい（storage / storagetransfer / storagebatchoperations / file / netapp / parallelstore / backupdr） | rest | [references/rest/README.md](references/rest/README.md) |
 | Cloud Storage JSON API（buckets / objects / ACL / notifications）のメソッドを調べたい | rest/storage | [references/rest/storage/README.md](references/rest/storage/README.md) |
 | Storage Transfer API・Storage Batch Operations API のメソッドを調べたい | rest/storagetransfer、rest/storagebatchoperations | [references/rest/storagetransfer/README.md](references/rest/storagetransfer/README.md)、[references/rest/storagebatchoperations/README.md](references/rest/storagebatchoperations/README.md) |
@@ -195,10 +195,10 @@ skills/gcp-storage/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14（gcloud 593.0.0）
+- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01（gcloud 593.0.0）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / Discovery / IAM reference、取得 2026-11-14）。上記 15 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23）。上記 15 カテゴリは公式ガイド由来の手書き
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - ガイドは主要ページの要約で、公式の全ページではない。コードサンプルは Node.js / Python のみ収録（他言語は公式ページ）
 - Dell EMC Cloud OneFS・NetApp Cloud Volumes Service は IAM ロールのみ（ガイドなし）。Parallelstore は REST のみ（gcloud グループなし）、招待制の製品
 - 料金ページ・変更ログ（Filestore / NetApp Volumes / Backup and DR などのリリースノート）は未収録
