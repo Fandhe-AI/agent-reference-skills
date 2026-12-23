@@ -32,7 +32,7 @@ sudo apt update
 
 AMD GPU Driver (amdgpu) は ROCm パッケージとは別に、AMD GPU Driver のドキュメント（Ubuntu native installation 等）の手順で導入する。互換性は Compatibility matrix を参照。
 
-Ryzen APU 向けは Ubuntu の inbox カーネルドライバーを使用する。`amdgpu-install` 31.70.317000 は Radeon / Ryzen 向けの手順でのみ記載されている。
+Instinct と Radeon では AMD GPU Driver を導入する。Ryzen APU では Ubuntu の inbox カーネルドライバーを使用する（インストールページは、Ubuntu 24.04 では OEM カーネル 6.14 以降が必要としている。Compatibility matrix の記載は 24.04.5 の HWE 7.0）。`amdgpu-install`（31.70.1.317001）による導入は Radeon / Ryzen のみが対象。
 
 ## ROCm パッケージの導入
 
@@ -48,12 +48,25 @@ sudo apt install amdrocm10.2-gfx942
 
 開発環境（ビルド用）は `amdrocm-core-dev10.2`、プロファイラーは `amdrocm-developer-tools10.2`、全部入りは `amdrocm-core-sdk10.2`（いずれも gfx 別は `-gfx942` 等を付与。RHEL 系の開発パッケージは `amdrocm-core-devel10.2`）。
 
+## GPU アクセス権の設定
+
+Adapted (not in the official docs): `$LOGNAME` に引用符を付けたもの。
+
+```sh
+# Add the current user to the render and video groups
+sudo usermod -a -G render,video "$LOGNAME"
+```
+
+設定を反映するには再起動する。グループを使わずに udev ルールで許可する方法もある（公式インストールページ）。コンテナ環境では、ホスト側で設定する。
+
 ## PATH の設定
+
+Adapted (not in the official docs): 公式の tarball 向けの例 `export ROCM_PATH=$(pwd)/install` を、パッケージ版のインストール先に変え、値に引用符を付けたもの。
 
 ```sh
 export ROCM_PATH=/opt/rocm/core-10.2
-export PATH=$PATH:$ROCM_PATH/bin
-export LD_LIBRARY_PATH=$ROCM_PATH/lib
+export PATH="$PATH:$ROCM_PATH/bin"
+export LD_LIBRARY_PATH="$ROCM_PATH/lib"
 ```
 
 パッケージ版のインストール先は `/opt/rocm/core-10.2`（ASAN 版は `/opt/rocm/core-asan-10.2`）で、`/opt/rocm` 配下に後方互換の symlink が作成される（transition guide 記載）。公式 post-install の `ROCM_PATH` 例は tarball 展開先を指すため、パッケージ版では上記のとおり読み替える。

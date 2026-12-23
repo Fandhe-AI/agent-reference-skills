@@ -4,6 +4,8 @@ AMD Instinct MI100 is the CDNA (1) generation accelerator, `gfx908`, the first C
 
 ## Signature / Usage
 
+Adapted (not in the official docs): minimal compile command for this LLVM target.
+
 ```bash
 hipcc --offload-arch=gfx908 kernel.hip -o kernel
 ```
@@ -28,6 +30,8 @@ hipcc --offload-arch=gfx908 kernel.hip -o kernel
 
 ## Notes
 
+- The compile command is adapted because the source page has no code; `--offload-arch` is the documented target option
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/reference/gpu-arch/mi100.html
 - MI100 has no dedicated hardware performance-counters guide in the current ROCm docs tree (only MI300/MI200 and MI350 have dedicated counters pages); see [mi300-mi200-performance-counters.md](./mi300-mi200-performance-counters.md) for the closest-generation counter block reference if profiling a CDNA GPU.
 - These are AMD CDNA hardware terms (compute unit, shader engine, wavefront, matrix core) and are distinct from NVIDIA SM / warp / tensor core terminology.
 

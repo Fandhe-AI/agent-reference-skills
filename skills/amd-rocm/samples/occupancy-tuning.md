@@ -2,55 +2,74 @@
 
 Use `hipOccupancyMaxPotentialBlockSize` to have the runtime suggest a block size for a kernel, and `hipOccupancyMaxActiveBlocksPerMultiprocessor` to compare the resulting theoretical occupancy against a manually-chosen block size.
 
+The kernel and the occupancy calculation:
+
 ```cpp
-#include <hip/hip_runtime.h>
-#include <iostream>
+/// \brief Performs pair-wise multiplication of two vectors and stores the
+/// result into a third vector
+__global__ void pairwise_product_kernel(float *C, const float *A,
+                                        const float *B,
+                                        const unsigned int size) {
+  const unsigned int global_thread_idx = blockDim.x * blockIdx.x + threadIdx.x;
 
-__global__ void pairwise_product_kernel(float* C, const float* A, const float* B, const unsigned int size)
-{
-    const unsigned int idx = blockDim.x * blockIdx.x + threadIdx.x;
-    if (idx < size) {
-        C[idx] = A[idx] * B[idx];
-    }
+  if (global_thread_idx < size) {
+    C[global_thread_idx] = A[global_thread_idx] * B[global_thread_idx];
+  }
 }
+```
 
-void print_occupancy(int block_size)
-{
-    // HIP-Clang always reports 0 for hipDeviceProp_t::maxThreadsPerMultiProcessor,
-    // so query the attribute instead of hipGetDeviceProperties.
-    int max_threads_per_mp = 0;
-    hipDeviceGetAttribute(&max_threads_per_mp, hipDeviceAttributeMaxThreadsPerMultiProcessor, 0);
+```cpp
+/// \brief Host function to calculate and print occupancy based on a given
+/// block size and kernel function
+void print_occupancy(const int block_size) {
+  hipDeviceProp_t dev_prop;
+  HIP_CHECK(hipGetDeviceProperties(&dev_prop, 0));
 
+  if (dev_prop.maxThreadsPerMultiProcessor) {
+    // Calculate Occupancy
     int num_blocks = 0;
-    hipOccupancyMaxActiveBlocksPerMultiprocessor(&num_blocks, pairwise_product_kernel, block_size, 0);
-    if (max_threads_per_mp > 0) {
-        double occupancy = static_cast<double>(num_blocks) * block_size / max_threads_per_mp * 100;
-        std::cout << "Theoretical occupancy: " << occupancy << "%\n";
-    } else {
-        std::cout << "Theoretical occupancy: unavailable (maxThreadsPerMultiProcessor not reported)\n";
-    }
+    HIP_CHECK(hipOccupancyMaxActiveBlocksPerMultiprocessor(
+        &num_blocks, pairwise_product_kernel, block_size, 0));
+    std::cout << "Theoretical Occupancy is "
+              << double_precision(static_cast<double>(num_blocks) * block_size /
+                                      dev_prop.maxThreadsPerMultiProcessor *
+                                      100,
+                                  3)
+              << "%" << std::endl;
+  }
 }
+```
 
-void deploy_kernel_automatic_parameters(float* d_C, const float* d_A, const float* d_B, unsigned int size)
-{
-    int min_grid_size = 0;
-    int block_size    = 0;
-    // Asks the runtime for the block size that maximizes occupancy for
-    // this specific kernel on the current device, instead of guessing.
-    hipOccupancyMaxPotentialBlockSize(&min_grid_size, &block_size, pairwise_product_kernel, 0, 0);
+Asking for a block size and launching with it, from `deploy_kernel_automatic_parameters`:
 
-    const unsigned int grid_size = (size + block_size - 1) / block_size;
-    pairwise_product_kernel<<<dim3(grid_size), dim3(block_size), 0, hipStreamDefault>>>(d_C, d_A, d_B, size);
-    hipDeviceSynchronize();
+```cpp
+  int min_grid_size = 0;
+  int block_size = 0;
+  HIP_CHECK(hipOccupancyMaxPotentialBlockSize(&min_grid_size, &block_size,
+                                              pairwise_product_kernel, 0, 0));
+  std::cout << "\nAutomatic Configuation based on "
+               "hipOccupancyMaxPotentialBlockSize \n";
+  std::cout << "Suggested Block Size is " << block_size
+            << ", Minimum Grid Size is " << min_grid_size << std::endl;
 
-    print_occupancy(block_size);
-}
+  // Round up the blocks in case size is not evenly divisible
+  const unsigned int grid_size = (size + (block_size - 1)) / block_size;
+
+  // Record the start event
+  HIP_CHECK(hipEventRecord(start, nullptr));
+
+  // Launch the kernel
+  pairwise_product_kernel<<<dim3(grid_size), dim3(block_size), 0,
+                            hipStreamDefault>>>(d_C, d_A, d_B, size);
 ```
 
 ## Notes
 
-- `hipOccupancyMaxPotentialBlockSize` returns a suggested `block_size` and the corresponding `min_grid_size` needed to fully occupy the device for a given kernel — a starting point for tuning rather than a guarantee of the fastest configuration.
-- `hipOccupancyMaxActiveBlocksPerMultiprocessor` reports how many blocks of a given size can be resident on one multiprocessor simultaneously; multiplying by `block_size` and dividing by the max threads per multiprocessor gives the theoretical occupancy percentage used to compare configurations. Query that limit via `hipDeviceGetAttribute(&v, hipDeviceAttributeMaxThreadsPerMultiProcessor, dev)` — the `hipDeviceProp_t::maxThreadsPerMultiProcessor` field is always 0 under HIP-Clang (see `references/hip/device-management.md`), which would make the division blow up.
-- Both APIs account for the kernel's actual register and shared-memory usage on the current device, so the suggested block size can differ across GPU architectures for the same kernel.
-- This is the HIP API (`hipOccupancyMaxPotentialBlockSize`, `hipOccupancyMaxActiveBlocksPerMultiprocessor`) for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent (`cudaOccupancyMaxPotentialBlockSize`) is not currently covered by a samples page in the nvidia-cuda skill.
-- Derived from the official ROCm/rocm-examples sample "HIP-Basic/occupancy" (MIT License), tag `therock-7.14`.
+- The excerpts are verbatim. They leave out the includes, input setup, and result validation of the full file, and `HIP_CHECK` and `double_precision` come from the repository's `Common/` directory, so they do not compile on their own.
+- `hipOccupancyMaxPotentialBlockSize` returns the block size for the maximum potential occupancy and the minimum grid size for it. The last two arguments are the dynamic shared memory per block and an upper limit for the block size (0 means no limit).
+- The full sample times the kernel with a manual block size of 32 and with the suggested size.
+- Keep the `if (dev_prop.maxThreadsPerMultiProcessor)` guard. The header lists as a bug that HIP-Clang always returns 0 for this field, while the log output in the HIP documentation shows 2560; without the guard a 0 would become a division by zero.
+- This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent (`cudaOccupancyMaxPotentialBlockSize`) has no dedicated samples page in the nvidia-cuda skill.
+- Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/occupancy/main.hip> (MIT License)
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h>
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/logging.rst>
