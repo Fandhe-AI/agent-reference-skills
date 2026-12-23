@@ -34,7 +34,7 @@ With the Agent Platform Gemini API, the official page passes `new AgentPlatformB
 | App, device, user | Restrict your Firebase API keys |
 | App, device, user | Consider enforcing [authenticated-users mode](./auth-mode.md) |
 | Prompts and requests | Use [server prompt templates](./server-prompt-templates-get-started.md) |
-| Prompts and requests | Consider enforcing [template-only mode](https://firebase.google.com/docs/ai-logic/server-prompt-templates/template-only-mode) |
+| Prompts and requests | Consider enforcing [template-only mode](./server-prompt-templates-template-only-mode.md) |
 | Monitoring | Set up [AI monitoring](./monitoring.md) |
 | Limits | Set per-user rate limits and manage [quotas](./quotas.md) |
 | Billing | On Blaze: monitor usage and set up budget alerts and spend caps |
