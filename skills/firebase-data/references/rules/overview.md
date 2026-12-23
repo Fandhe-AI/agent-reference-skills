@@ -55,6 +55,7 @@ Realtime Database rules are JSON:
 - You must define rules for each Firebase product you use.
 - Cloud Firestore and Cloud Storage rules build on the Common Expression Language (CEL); Realtime Database rules use a JavaScript-like syntax in a JSON document.
 - The Admin SDKs bypass Security Rules; server access is controlled with IAM.
+- The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

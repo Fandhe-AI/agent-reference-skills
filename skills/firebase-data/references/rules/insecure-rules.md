@@ -201,6 +201,7 @@ service firebase.storage {
 - Storage files may remain accessible through App Engine or Cloud Storage APIs even when rules deny all.
 - Cloud Storage buckets shared with App Engine make uploaded files public under open rules.
 - `get()` / `exists()` in Cloud Firestore rules are billed reads.
+- The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/insecure-rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

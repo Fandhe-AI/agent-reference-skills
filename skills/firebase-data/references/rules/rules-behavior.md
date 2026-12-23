@@ -187,6 +187,7 @@ Reads are atomic: reading `/records` fails even though `rec1` is readable:
 - Version 2 is required for [collection group queries](../firestore/query-data-queries.md).
 - `resource` describes the file that already exists at the request path, and `request.resource` the file to be written.
 - The official page indents the first Cloud Firestore example with non-breaking spaces; they are replaced with regular spaces here.
+- The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/rules/rules-behavior (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

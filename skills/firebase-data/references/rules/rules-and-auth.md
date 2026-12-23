@@ -145,6 +145,7 @@ service firebase.storage {
 - Adapted: `allow` statements placed directly under `/databases/{database}/documents` match no document.
 - Adapted: Cloud Storage paths are matched under `/b/{bucket}/o`.
 - Custom claim values are compared by type. The official Cloud Firestore example compares `reader` / `writer` with the string `"true"`, while the Realtime Database example compares `writer` with the boolean `true` and the Cloud Storage example compares `admin` with the boolean `true`. Set each claim with the type that your rules compare.
+- The Realtime Database rules examples keep the `//` comments as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-and-auth (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
