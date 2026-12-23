@@ -245,7 +245,7 @@ export default function AppLayout() {
 
 ## Notes
 
-- Protected routes redirect to the anchor route (usually the index screen) or the first available screen in the stack, including when a screen becomes protected while active. Deep links to protected routes redirect to sign-in.
+- A navigation to a screen whose guard fails and has no `redirectTo` does nothing. If a screen becomes protected while active, the user is redirected to the anchor route (usually the index screen) or the first available screen in the stack. Opening the app with a deep link to a protected route shows the fallback screen (sign-in in this structure). See [Protected routes](./protected-routes.md).
 - This is the current guide; the SDK 52 and earlier guide is [Authentication (redirects)](./authentication-rewrites.md).
 - Web: the official guide states Expo Router on the web only supports build-time static generation with no custom middleware or serving, and recommends client-side redirects plus a loading state. This applies to `web.output: 'static'`/`'single'`; with `web.output: 'server'` server rendering, API routes and `+middleware` are available (see App config and Notation).
 - Unlike the official snippet, read failures (unavailable localStorage, rejected `SecureStore.getItemAsync`) resolve to a signed-out state so `isLoading` cannot stay true.

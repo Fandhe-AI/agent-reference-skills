@@ -200,7 +200,8 @@ The source page also documents the following types, not reproduced here: `BaseRo
 - `useLocalSearchParams` is preferred over `useGlobalSearchParams` in stacks because it only updates when the route is focused.
 - Expo Router is file-based and built on React Navigation. Its `Link`, `useRouter`, and `Stack` are different APIs from the same-named APIs in react-router and tanstack-router.
 - The v58 API page says the `useFocusEffect` cleanup runs "not on unmount"; this page follows the focus-handling guide, which states cleanup also runs on dependency change and unmount.
-- Source: https://docs.expo.dev/versions/v58.0.0/sdk/router/ (modificationDate October 13, 2026).
+- Source inconsistency: the official page (main commit 6c77f16) gives `false` as the default of `partialRouteTypes`, while `plugin/options.json` of the published `expo-router` 58.1.2 says it defaults to `true` (the table above keeps `true`; neither `expo-router` 58.1.2 nor `@expo/cli` 58.1.27 was found to read the option).
+- Source: https://docs.expo.dev/versions/v58.0.0/sdk/router/ (main commit 6c77f16, retrieved 2026-12-23).
 
 ## Related
 

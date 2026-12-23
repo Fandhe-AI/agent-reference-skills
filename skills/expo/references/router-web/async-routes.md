@@ -63,9 +63,9 @@ npx expo export --clear
 - All routes are wrapped in a Suspense boundary. Loading errors are handled by the parent route's `ErrorBoundary` export. In development all files are treated as routes (cannot be statically analyzed); invalid routes show a fallback warning screen after loading.
 - On native production builds all Suspense boundaries are disabled and there are no loading states. Hermes apps benefit less from splitting (bytecode is memory mapped).
 - Static rendering: production web renders Suspense boundaries synchronously in Node.js and links async chunks in the HTML. All layout routes leading to the leaf route, and anchor routes (`unstable_settings = { anchor: '...' }`), are included in the initial response.
-- Granular splitting applies only to production web client exports with bundle splitting enabled; development, native and DOM component bundles use the legacy strategy; projects with React Server Components use legacy for every bundle; if a web worker or its dependency has an async import, Expo falls back to legacy for the entire graph. Enabling async routes does not opt into granular splitting.
+- Granular splitting applies only to production web client exports with bundle splitting enabled; development, native and DOM component bundles use the legacy strategy; projects with React Server Components use legacy for every bundle. Enabling async routes does not opt into granular splitting.
 - Caveat: custom `SuspenseFallback` exports do not work with async routes. In SDK 58 and later web apps use the default loading fallback unless async routes are disabled (`asyncRoutes: { web: false }`).
-- Pinned: documentation fetched 2026-10-17 (page modificationDate October 13, 2026), Expo SDK 58.
+- Pinned: documentation fetched 2026-12-23 (main commit 6c77f16), Expo SDK 58.
 
 ## Related
 

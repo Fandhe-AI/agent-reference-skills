@@ -142,7 +142,7 @@ export default function Layout() {
 
 - Stacks inside tabs: a `Link` to a URL belonging to another tab switches tabs; back then pops the stack inside that tab. With native tabs, every tab loads on mount, so a tab containing a stack already sits at its first screen (it ends up underneath the linked screen whether or not `withAnchor` is passed).
 - Shared routes: when focused on a tab, navigating to the shared page stays in that tab's group. A deep link from outside picks the first group alphabetically (here the Feed tab).
-- Protected routes: when `guard={false}` the screen is inaccessible and the next available screen opens. Guards are also checked on deep links. When the guard value changes the layout re-renders and the app navigates to the root of the accessible group.
+- Protected routes: when `guard={false}` the screen is inaccessible. Guards are also checked on deep links: opening the app with a deep link to a protected screen redirects (for example to sign-in), while in a running app the deep link does nothing (without `redirectTo`). When the guard value changes the layout re-renders and the app navigates to the root of the accessible group.
 - You can also nest tabs inside an outer stack navigator, often more useful for modals over the tabs.
 - The official login-modal example leaves isAuthenticated as a comment-only placeholder; here it is a boolean literal so the snippet is valid TSX. Wire it to your app's own auth state.
 - Expo Router is file-based and built on React Navigation; its `Stack` / `Tabs` / `Link` differ from same-named APIs in react-router and tanstack-router.
