@@ -51,6 +51,7 @@ projects/PROJECT_ID/topics/TOPIC_ID
 - The source asks for the project-level Project IAM Admin role (`roles/resourcemanager.projectIamAdmin`) for the user creating the trigger, and **Grant** gives the default service account Pub/Sub Editor (`roles/pubsub.editor`); both are kept as written in the source.
 - The SLA applies only when the trigger successfully starts the execution of an `active` integration. The trigger needs no connector; the Connectors task for Pub/Sub or Salesforce is billed (pricing not copied; see https://docs.cloud.google.com/application-integration/docs/pricing).
 - The **Publish Pub/Sub Message** task supports ordering keys for FIFO processing.
+- A service account has been required when configuring a Pub/Sub trigger since the December 01, 2023 release. Existing triggers without one keep working as before, but you must configure a service account to modify them.
 - Source: https://docs.cloud.google.com/application-integration/docs/configure-pubsub-trigger (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
