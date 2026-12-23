@@ -90,7 +90,7 @@ new OrbitControls(object: Object3D, domElement: HTMLElement)
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `cursor` | Vector3 | — | Focus point for `minTargetRadius`/`maxTargetRadius` constraint |
-| `cursorStyle` | `'auto'` \| `'grab'` | `'auto'` | CSS cursor style while interacting |
+| `cursorStyle` | `''` \| `'grab'` | `''` | CSS cursor style while interacting |
 | `minTargetRadius` | number | `0` | Min distance of `target` from `cursor` |
 | `maxTargetRadius` | number | `Infinity` | Max distance of `target` from `cursor` |
 
@@ -148,7 +148,8 @@ controls.addEventListener('change', () => renderer.render(scene, camera));
 - MapControls is a subclass of OrbitControls with mouse buttons swapped for map-style navigation
 - To restrict polar angle and prevent flipping through the pole, set `maxPolarAngle` below `Math.PI`
 - Migration (r186 → r187): no public API change. `zoomToCursor` is fixed for mouse dollying (zoom keeps targeting the position where the drag started; https://github.com/mrdoob/three.js/pull/34856), and key listeners are attached through `domElement.ownerDocument` instead of `getRootNode()` (https://github.com/mrdoob/three.js/pull/34973).
-- Source: https://threejs.org/docs/pages/OrbitControls.html (three.js r187, `examples/jsm/controls/OrbitControls.js`; GitHub raw from tag r187)
+- Source: https://threejs.org/docs/pages/OrbitControls.html (three.js r188, `examples/jsm/controls/OrbitControls.js`; JSDoc from tag r188 / commit ef8cc64)
+- Migration (r187 → r188): the default of `cursorStyle` is `''` (was `'auto'`).
 
 ## Related
 

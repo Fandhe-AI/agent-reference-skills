@@ -21,7 +21,7 @@ MCP server management over the HTTP API: list servers, add / remove / connect / 
 | POST | `/api/experimental/mcp/{server}/app/resource` | `experimental.mcp.app.resource` | Read MCP App resource |
 | POST | `/api/experimental/mcp/{server}/app/call` | `experimental.mcp.app.call` | Call MCP tool from an MCP App |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -274,6 +274,7 @@ Request body (`application/json`, required): inline
 - The MCP protocol specification is covered by the `mcp-spec` skill. MCP configuration for Claude Code (anthropic-claude-code-extend) and Codex (openai-codex) is covered by their own skills.
 - Runtime changes are not persisted: `experimental.mcp.remove` and `experimental.mcp.connect` last until restart, and `experimental.mcp.disconnect` lasts until the server is reconnected.
 - A local MCP config passed to `experimental.mcp.add` (`command`, `cwd`, `environment`) starts a command on the server host and connects it immediately; send only definitions you trust.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

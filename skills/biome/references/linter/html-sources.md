@@ -54,10 +54,12 @@ Biome rules for HTML (including Vue / Svelte / Astro templates) mapped to the ru
 | no-positive-tabindex | noPositiveTabindex |
 | no-redundant-role | noRedundantRoles |
 | require-button-type | useButtonType |
+| require-form-method | useFormMethod |
 | require-frame-title | useIframeTitle |
 | require-img-alt | useAltText |
 | require-lang | useHtmlLang |
 | require-li-container | noMisplacedListElements (inspired) |
+| svg-require-viewbox | useSvgViewBox |
 
 ### Rules from @next/eslint-plugin-next
 
@@ -274,8 +276,8 @@ Biome rules for HTML (including Vue / Svelte / Astro templates) mapped to the ru
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/html/sources/`) redirects to `/linter/rules/#html`-style anchors on the new site. The 2.6 page is a single all-language table; this page keeps only the HTML mappings, taken from the "Sources" lines of each rule page (`rules/<kebab>/html.mdx`).
-- Biome 2.6.10. 162 mappings (@eslint-react/eslint-plugin 3, @html-eslint/eslint-plugin 16, @next/eslint-plugin-next 1, @shadcn/lint 4, ESLint 2, eslint-plugin-astro 3, eslint-plugin-better-tailwindcss 7, eslint-plugin-jsx-a11y 36, eslint-plugin-qwik 2, eslint-plugin-react 2, eslint-plugin-react-dom 3, eslint-plugin-solid 1, eslint-plugin-svelte 10, eslint-plugin-tailwindcss 3, eslint-plugin-unicorn 1, eslint-plugin-vue 68); 9 Biome exclusive rules.
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/html/sources/`) redirects to `/linter/rules/#html`-style anchors on the new site. The 2.6 page is a single all-language table; this page keeps only the HTML mappings, taken from the "Sources" lines of each rule page (`rules/<kebab>/html.mdx`).
+- Biome 2.6.12. 164 mappings (@eslint-react/eslint-plugin 3, @html-eslint/eslint-plugin 18, @next/eslint-plugin-next 1, @shadcn/lint 4, ESLint 2, eslint-plugin-astro 3, eslint-plugin-better-tailwindcss 7, eslint-plugin-jsx-a11y 36, eslint-plugin-qwik 2, eslint-plugin-react 2, eslint-plugin-react-dom 3, eslint-plugin-solid 1, eslint-plugin-svelte 10, eslint-plugin-tailwindcss 3, eslint-plugin-unicorn 1, eslint-plugin-vue 68); 9 Biome exclusive rules.
 - Some Biome rules might not have options, compared to the original rule.
 - "(inspired)" marks rules inspired by, not a direct port of, the source rule ("Inspired from" on the rule page); no mark means "Same as".
 - Compared with the 2.5.15 page: 69 mappings added, 1 removed, 0 changed in the "(inspired)" mark. Added by source: eslint-plugin-vue 48, eslint-plugin-svelte 8, eslint-plugin-better-tailwindcss 6, @shadcn/lint 3, eslint-plugin-tailwindcss 2, @html-eslint/eslint-plugin 1, ESLint 1.

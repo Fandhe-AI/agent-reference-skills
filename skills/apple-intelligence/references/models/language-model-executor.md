@@ -42,11 +42,12 @@ func respond(
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - An executor is the bridge between the framework types and the system that actually generates the tokens, like a server API or a local inference engine. A `LanguageModel` pairs with exactly one executor type, and the framework instantiates the executor from the `Configuration` the model provides.
 - In `respond(to:model:streamingInto:)`, convert the transcript into the format your model expects and apply generation options, falling back when the model can't do exactly what was asked (for example, using temperature to approximate sampling options).
 - Stream incremental events through `LanguageModelExecutorGenerationChannel`. You don't return a value or close the channel explicitly; it finishes when the method returns or an error is thrown.
 - Distance: for running Core AI / Core ML models see apple-ml; for MLX-backed models see apple-silicon. This page covers only the executor protocol.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

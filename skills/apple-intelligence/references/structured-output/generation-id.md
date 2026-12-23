@@ -33,17 +33,19 @@ struct PeopleView: View {
         // to be both present and stable.
         List {
             ForEach(people) { person in
-                Text("Name: \(person.name)")
+                Text("Name: \(person.name ?? "")")
             }
         }
         .task {
             do {
-                for try! await people in stream.streamResponse(
+                let stream = session.streamResponse(
                     to: "Who were the first 3 presidents of the US?",
                     generating: [Person].self
-                ) {
+                )
+                for try await snapshot in stream {
                     withAnimation {
-                        self.people = people
+                        self.people = snapshot.content
+                    }
                 }
             } catch {
                 // Handle the thrown error.
@@ -61,10 +63,9 @@ struct PeopleView: View {
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
-- The example is copied verbatim from the source page, including its original syntax (for example `stream` is not declared and the braces are not balanced); treat it as illustrative, not compilable.
+- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - `GeneratedContent.id` is the `GenerationID?` carried by generated content.
-- Source fetched 2026-10-16 (no version in URL).
+- Source fetched 2026-12-23 (no version in URL).
 
 ## Related
 

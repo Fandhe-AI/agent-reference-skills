@@ -17,14 +17,14 @@ const interpolant = new THREE.LinearInterpolant(
 
 | Name | Type | Description |
 |------|------|-------------|
-| parameterPositions | TypedArray | The parameter positions hold the interpolation factors. |
+| parameterPositions | TypedArray | The ascending parameter positions of the samples, e.g. keyframe times. |
 | sampleValues | TypedArray | The sample values. |
 | sampleSize | number | The sample size. |
 | resultBuffer | TypedArray | The result buffer. |
 
 ## Notes
 
-- Source: `src/math/interpolants/LinearInterpolant.js`. Official docs: https://threejs.org/docs/pages/LinearInterpolant.html
+- Source: https://threejs.org/docs/pages/LinearInterpolant.html (three.js r188, `src/math/interpolants/LinearInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

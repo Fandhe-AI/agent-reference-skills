@@ -17,7 +17,7 @@ HTTP API operations for stored blobs such as generated videos: create from a raw
 | DELETE | `/api/experimental/blob/{blobID}` | `experimental.blob.remove` | Delete blob |
 | GET | `/api/experimental/blob/{blobID}/content` | `experimental.blob.content` | Read blob content |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.blob.list`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.blob.list`:
 
 ```json
   {
@@ -203,7 +203,7 @@ Request body (`application/json`, required): Blob.UpdatePayload
 
 ### experimental.blob.remove
 
-`DELETE /api/experimental/blob/{blobID}` — Delete a blob and its bytes. Experimental: may change without compatibility guarantees.
+`DELETE /api/experimental/blob/{blobID}` — Delete a blob and its bytes. Returns 409 if it is still referenced by a session. Experimental: may change without compatibility guarantees.
 
 | Parameter | In | Type | Required | Description |
 |-----------|----|------|----------|-------------|
@@ -215,6 +215,7 @@ Request body (`application/json`, required): Blob.UpdatePayload
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | BlobNotFoundError | BlobNotFoundErrorEncoded |
+| 409 | ConflictError | ConflictErrorEncoded |
 
 ### experimental.blob.content
 
@@ -235,7 +236,7 @@ Request body (`application/json`, required): Blob.UpdatePayload
 
 - Unstable API: every operation here is under `/api/experimental/` and the spec marks them as changing without compatibility guarantees.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10); added after v2.3.0.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23); added after v2.3.0.
 
 ## Related
 

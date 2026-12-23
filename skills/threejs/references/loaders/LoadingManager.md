@@ -26,7 +26,7 @@ loader.load( 'model.obj', onLoad );
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `abort()` | LoadingManager | Abort all ongoing requests |
+| `abort()` | LoadingManager | Abort ongoing requests of loaders that observe `abortController` (e.g. `FileLoader`, `ImageBitmapLoader`) |
 | `addHandler(regex, loader)` | LoadingManager | Register a loader for files matching a regex |
 | `removeHandler(regex)` | LoadingManager | Unregister a previously added handler |
 | `getHandler(file)` | Loader \| null | Get the registered loader for a given file path |
@@ -40,6 +40,7 @@ loader.load( 'model.obj', onLoad );
 
 - Use separate `LoadingManager` instances to maintain independent loading queues (e.g., separate progress bars for geometry vs. textures).
 - `addHandler` is useful for delegating specific file extensions to specialised loaders (e.g., `.tga` → `TGALoader`).
+- Source: https://threejs.org/docs/pages/LoadingManager.html (three.js r188, `src/loaders/LoadingManager.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

@@ -108,7 +108,7 @@ $env:SANDBOX_SET_UID_GID="false"  # Disable UID/GID mapping
 ### Troubleshooting
 
 - "Operation not permitted": the operation requires access outside the sandbox; try a more permissive profile or add mount points.
-- Missing commands: add them to a custom Dockerfile (automatic `BUILD_SANDBOX` builds are only available when running Gemini CLI from source; npm installs need a prebuilt image), or install via `sandbox.bashrc`.
+- Missing commands (`npm`, `npx`, or other tools): the default container sandbox image includes Node.js 22 without global `npm`/`npx` (see [Using npm or npx inside the container sandbox](./sandbox.md#using-npm-or-npx-inside-the-container-sandbox) for a custom Dockerfile and build-arg opt-in); add other required tools to a custom Dockerfile (automatic `BUILD_SANDBOX` builds are only available when running Gemini CLI from source; npm installs need a prebuilt image), or install via `sandbox.bashrc`.
 - Network issues: check the sandbox profile allows network; verify proxy configuration.
 - IDE integration does not connect: inside a container sandbox the host bridges the connection when the sandbox starts. Make sure the IDE companion extension is running, then restart Gemini CLI from the IDE's integrated terminal. Run with `DEBUG=1` and look for `[IdeBridge]` messages.
 
@@ -141,7 +141,7 @@ gemini -s -p "run shell command: mount | grep workspace"
 - By default the sandbox only has access to the current project workspace.
 - If you have `DEBUG=true` in a project's `.env` file, it does not affect gemini-cli due to automatic exclusion; use `.gemini/.env` files for gemini-cli specific debug settings.
 - Gemini CLI sandboxing is distinct from the sandbox/permission systems of Claude Code (anthropic-claude-code-admin), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- Source: https://geminicli.com/docs/cli/sandbox (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/sandbox (v0.74.1, retrieved 2026-12-23)
 
 ## Related
 

@@ -48,10 +48,19 @@ resource.labels.service="MANAGED_SERVICE"
 
 | Log | Log name suffix | Content |
 |---|---|---|
-| Request logs | `apigateway.googleapis.com%2Frequests` | Each entry represents a query served by your API Gateway: HTTP status code, latency, response reason, request/response sizes, and more. For an MCP request, also the MCP method in `jsonPayload.mcp.method` and, for a `tools/call` request, the tool name in `jsonPayload.mcp.tool`. |
+| Request logs | `apigateway.googleapis.com%2Frequests` | Each entry represents a query served by your API Gateway: HTTP status code, latency, response reason, request/response sizes, and more. For an MCP request, also the MCP method in `jsonPayload.mcp.method` and, for a `tools/call` request, the tool name in `jsonPayload.mcp.tool`. For a TLS connection to your backend, also the TLS fields below. |
 | JWKS queries logs | `apigateway.googleapis.com%2Fjwks_queries` | Successful and unsuccessful requests to the JWKS endpoint in your API config (periodic callouts when using JWT authentication). |
 | Service Control queries logs | `apigateway.googleapis.com%2Fservice_control_queries` | Populated only if a `check` (verifying quota and API keys) or a `report` (metrics and logs) call to Service Control fails. |
 | Produced API logs | `resource.type="api"` | Associated with your managed service; view logs across all API Gateways implementing a specific managed service. |
+
+### Backend TLS fields in request logs
+
+An entry can contain these fields if the gateway connects to your backend with TLS.
+
+| Field | Description |
+|---|---|
+| `jsonPayload.backendRequest.tlsVersion` | TLS version, such as `TLSv1.2` or `TLSv1.3`. |
+| `jsonPayload.backendRequest.tlsGroup` | Key exchange group name, such as `X25519` or `P-256`. `X25519MLKEM768` means that the connection uses hybrid post-quantum key exchange. |
 
 ### Query placeholders
 
@@ -64,10 +73,12 @@ resource.labels.service="MANAGED_SERVICE"
 
 ## Notes
 
+- The entry doesn't contain the backend TLS fields if the TLS handshake fails, if the request doesn't reach your backend, or if the backend uses plain HTTP. To diagnose a failed TLS handshake, see [troubleshoot.md](./troubleshoot.md).
 - The source says that for MCP request observability see the "Configure Model Context Protocol" page (`https://docs.cloud.google.com/api-gateway/docs/mcp-configure#observability`).
 - Audit logs are described on a separate page (`https://docs.cloud.google.com/api-gateway/docs/audit-logging`).
 - Distance line: Cloud Logging query language, log sinks and Cloud Audit Logs in general are covered by `gcp-observability`; Service Control is documented under Service Infrastructure (`gcp-foundation`).
-- Source: https://docs.cloud.google.com/api-gateway/docs/platform-logging (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/api-gateway/docs/platform-logging (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/api-gateway/docs/release-notes (December 14, 2026: TLS version and key exchange group in request logs; retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

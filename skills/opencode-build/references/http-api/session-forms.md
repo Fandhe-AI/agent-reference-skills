@@ -16,7 +16,7 @@ HTTP API operations of the `session` tag for listing, creating, reading, cancell
 | DELETE | `/api/session/{sessionID}/form/{formID}` | `session.form.cancel` | Cancel form |
 | POST | `/api/session/{sessionID}/form/{formID}/reply` | `session.form.reply` | Reply to form |
 
-Excerpt from openapi.json (v2.5.1), operation `session.form.cancel`:
+Excerpt from openapi.json (v2.6.7), operation `session.form.cancel`:
 
 ```json
   {
@@ -199,6 +199,7 @@ Request body (`application/json`, required): Form.Reply
 ## Notes
 
 - Request body schemas `Form.CreatePayload` and `Form.Reply` are `$ref`s into `components.schemas` of the OpenAPI document and are not expanded here.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

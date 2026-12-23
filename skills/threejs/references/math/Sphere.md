@@ -27,7 +27,7 @@ sphere2.setFromPoints(pointsArray);
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `set(center, radius)` | Sphere | Sets center and radius |
-| `setFromPoints(points, optionalCenter?)` | Sphere | Computes minimum bounding sphere from an array of Vector3 |
+| `setFromPoints(points, optionalCenter?)` | Sphere | Computes a bounding sphere from an array of Vector3 (not necessarily the minimal one) |
 | `containsPoint(point)` | boolean | Tests if a point lies inside the sphere |
 | `distanceToPoint(point)` | number | Signed distance from sphere surface to point (negative if inside) |
 | `intersectsSphere(sphere)` | boolean | Tests intersection with another sphere |
@@ -45,6 +45,7 @@ sphere2.setFromPoints(pointsArray);
 - A sphere with `radius < 0` is considered empty (`isEmpty()` returns `true`).
 - `makeEmpty()` resets radius to `-1`.
 - See official docs for full method list: https://threejs.org/docs/#api/en/math/Sphere
+- Source: https://threejs.org/docs/pages/Sphere.html (three.js r188, `src/math/Sphere.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

@@ -30,6 +30,7 @@ scene.add(mesh);
 ## Methods
 
 - `getVertexPosition(index, target): Vector3` — returns the position of vertex at `index` (including morph targets and skinning)
+- `getVertexAttribute(name, index, target): Vector2 | Vector3 | Vector4` — returns the local-space value of the given vertex attribute at `index`, taking into account the current animation state of both morph targets and skinning
 - `intersectsFrustum(frustum: Frustum | FrustumArray): boolean` — whether this mesh intersects the given frustum (used for frustum culling). Overrides `Object3D#intersectsFrustum`
 - `raycast(raycaster, intersects): void` — intersect test against raycaster
 - `updateMorphTargets(): void` — updates `morphTargetDictionary` and `morphTargetInfluences` from geometry
@@ -39,6 +40,8 @@ scene.add(mesh);
 - Pass an array of materials to apply different materials to geometry groups defined in `BufferGeometry.groups`.
 - For many identical meshes, prefer `InstancedMesh` for performance.
 - `castShadow` and `receiveShadow` must be `true` on both the mesh and the relevant light for shadows to work.
+- Migration (r187 → r188): added `getVertexAttribute()` (https://github.com/mrdoob/three.js/pull/35969).
+- Source: https://threejs.org/docs/pages/Mesh.html (three.js r188, `src/objects/Mesh.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

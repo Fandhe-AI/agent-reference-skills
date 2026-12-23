@@ -1,7 +1,7 @@
 ---
 name: threejs
 description: >
-  Three.js (three, WebGL / WebGPU 3D グラフィクス) r187 リファレンス。
+  Three.js (three, WebGL / WebGPU 3D グラフィクス) r188 リファレンス。
   Scene, PerspectiveCamera, WebGLRenderer, WebGPURenderer, BufferGeometry,
   Mesh, InstancedMesh, SkinnedMesh, MeshStandardMaterial, MeshPhysicalMaterial,
   ShaderMaterial, node-materials (TSL), DirectionalLight, PMREMGenerator,
@@ -15,8 +15,9 @@ user-invocable: false
 Three.js — ブラウザ上で WebGL / WebGPU を活用する 3D グラフィクスライブラリ。
 3D シーン構築・モデル読み込み・アニメーション・シェーダー実装時に参照する。
 
-対象バージョン: r187 / three@0.187.0（タグ `r187`、commit `7e89746`）。r186 → r187 の差分は、タグ r186 / r187 の `src/` JSDoc を diff して反映。samples / scripts は r186 時点の内容で、`webgpu_postprocessing_bloom` 例と manual は r187 で差分なしを確認済み。
+対象バージョン: r188 / three@0.188.0（タグ `r188`、commit `ef8cc64`）。r187 → r188 の差分は、タグ r187 / r188 の公式 docs・`src/` と Migration Guide を突き合わせて反映。版の記載が r187 / r186 のページは、その版で確認した記録。scripts は r186 時点の内容で、`webgpu_postprocessing_bloom` 例と manual は r188 で差分なしを確認済み。
 
+- `LightProbe` / `LightProbeGenerator` / `LightProbeHelper` は r188 で非推奨（ライティングに寄与しない）。代替は `Scene.environment` / `LightProbeGrid`。r188 で `SSAOPass` / `SAOPass` / `GTAOPass` / `SSRPass` などの addon と `ScreenNode` の export、`builtinGIContext()` を削除。AO は `GTAONode` / `SSAONode`（`WebGPURenderer`）。r188 で `MeshStandardMaterial` / `MeshPhysicalMaterial` の AO が multi-bounce になり、`AmbientLight` / `HemisphereLight` が鏡面反射も加える。GPU 時間計測は r188 追加の `GPUTimer`（`trackTimestamp` と `resolveTimestampsAsync()` は非推奨・廃止）。`Object3D.DEFAULT_MATRIX_AUTO_UPDATE` / `DEFAULT_MATRIX_WORLD_AUTO_UPDATE` は r188 で非推奨
 - `PostProcessing` は r183 で deprecated の互換ラッパー。後継は `RenderPipeline`
 - `PMREMGenerator` は r187 で cube render target ベースに変更（`CubeUVReflectionMapping` 削除）
 - `NodeMaterialInstance` は r187 で追加（node-materials.md の Notes）。`MeshPhysicalMaterial.iridescenceThicknessRange` は r187 で非推奨（`iridescenceThicknessMinimum` / `iridescenceThicknessMaximum`）
@@ -290,6 +291,7 @@ skills/threejs/
       WebXRManager.md
       WebXRDepthSensing.md
       Info.md
+      GPUTimer.md
       PostProcessing.md
       RenderPipeline.md
       DirectRenderPipeline.md
@@ -449,7 +451,7 @@ skills/threejs/
 | ShaderMaterial / RawShaderMaterial でカスタム GLSL を書きたい | materials | [references/materials/README.md](references/materials/README.md) |
 | WebGPU 向けノードマテリアルクラス (node-materials) を使いたい | materials | [references/materials/README.md](references/materials/README.md) |
 | DirectionalLight / PointLight / SpotLight でシーンを照らしたい | lights | [references/lights/README.md](references/lights/README.md) |
-| AmbientLight や LightProbe で間接光を設定したい | lights | [references/lights/README.md](references/lights/README.md) |
+| AmbientLight で間接光を設定したい（LightProbe は r188 で非推奨） | lights | [references/lights/README.md](references/lights/README.md) |
 | DirectionalLightShadow / PointLightShadow / SpotLightShadow で影の設定を調整したい | lights | [references/lights/README.md](references/lights/README.md) |
 | IESSpotLight / ProjectorLight で特殊な投光パターンを扱いたい | lights | [references/lights/README.md](references/lights/README.md) |
 | AxesHelper / GridHelper / CameraHelper でデバッグ補助を表示したい | helpers | [references/helpers/README.md](references/helpers/README.md) |
@@ -474,6 +476,7 @@ skills/threejs/
 | WebXRManager で VR / AR セッションを管理したい | renderers | [references/renderers/README.md](references/renderers/README.md) |
 | Renderer 基底クラスの共通 API を確認したい | renderers | [references/renderers/README.md](references/renderers/README.md) |
 | Info でドローコール数・メモリ使用量を統計取得したい | renderers | [references/renderers/README.md](references/renderers/README.md) |
+| GPUTimer で GPU 時間を計測したい | renderers | [references/renderers/README.md](references/renderers/README.md) |
 | RenderPipeline でエフェクトチェーンを構築したい (PostProcessing は r183 で deprecated の互換ラッパー) | renderers | [references/renderers/README.md](references/renderers/README.md) |
 | StorageBufferAttribute / StorageInstancedBufferAttribute / IndirectStorageBufferAttribute / Storage3DTexture で WebGPU コンピュート用バッファを用意したい | renderers | [references/renderers/README.md](references/renderers/README.md) |
 | WebGPURenderer 用の CubeRenderTarget / CanvasTarget / ReadbackBuffer を使いたい | renderers | [references/renderers/README.md](references/renderers/README.md) |

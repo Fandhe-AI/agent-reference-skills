@@ -19,7 +19,7 @@ HTTP API operations for paired machines: the worker link, adding and removing ma
 | GET | `/api/experimental/machine/file/read` | `experimental.machine.file.read` | Read a machine file |
 | GET | `/api/experimental/machine/file/list` | `experimental.machine.file.list` | List a machine directory |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.machine.link`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.machine.link`:
 
 ```json
   {
@@ -211,7 +211,7 @@ Request body (`application/json`, required): Machine.UpdatePayload
 - Unstable API: every operation here is under `/api/experimental/` and the spec marks them as changing without compatibility guarantees.
 - Most operations are behind the `machines` flag (see `experimental.flag.get` in [experimental.md](./experimental.md)).
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10); added after v2.3.0.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23); added after v2.3.0.
 
 ## Related
 
