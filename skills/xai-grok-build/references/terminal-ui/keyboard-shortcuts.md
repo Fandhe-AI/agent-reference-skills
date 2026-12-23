@@ -246,6 +246,7 @@ See [Terminal Support](./terminal-support.md) for fixes and diagnostics.
 
 ## Notes
 
+- `Ctrl+O` toggles always-approve. The custom keys section says `toggle_yolo` (under `[agent_screen]`) has no key and nothing runs it, so `toggle_yolo` is not the action behind `Ctrl+O`; the source does not give a `keybindings.toml` action name for it.
 - Source: https://docs.grok.com/build/keyboard-shortcuts (retrieved 2026-12-23)
 
 ## Related

@@ -14,7 +14,7 @@ GET /v1/origin/repos/_/REPO_ID
 
 ## Options / Props
 
-Path parameters are elided in the retrieved Markdown twin of the official page (for example `/v1/origin/repos///pulls//merge`); consult the OpenAPI specification (https://docs.grok.com/build/agents-window/api/origin/openapi.yaml) for parameter names and HTTP methods. Credential kinds: `app` (app JWT), `installation`, `installation_as_user`, `user` (Grok Build user credential). "IT / IUT / User" below abbreviates "Installation token, Installation user token, Grok Build user credential".
+Path parameters are elided in the retrieved Markdown twin of the official page (for example `/v1/origin/repos///pulls//merge`); consult the OpenAPI specification (https://docs.grok.com/build/agents-window/api/origin/openapi.yaml) for parameter names and HTTP methods. The `Scope / Auth` column names credential kinds in full: App JWT, Installation token, Installation user token and Grok Build user credential.
 
 ### Apps and installations
 

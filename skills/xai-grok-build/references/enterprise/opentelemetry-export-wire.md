@@ -32,8 +32,8 @@ One resource per (team, user, surface, entrypoint, surface version, Project) gro
 | `service.version` | string | Optional | Client version when source is desktop/CLI; usually absent on `cloud_agent` / `bugbot`; never on `sdk` |
 | `cursor.team.id` | int | Always | Your team id |
 | `cursor.organization.id` | int | Optional | Your organization's id. Only on [`security_events`](#cursorsecurityingress_ip_allowlistdeny) records, and only when an organization IP allowlist your team inherits made the decision. Delivered only to the team destination named by `cursor.team.id` |
-| `cursor.surface` | string | Always | `unspecified` | `desktop` | `cli` | `cloud_agent` | `bugbot` | `grok_bot` | `sdk`<br>`sdk` is the [Grok Build SDK](#sdk-records) running an agent locally. An agent the SDK launched in the cloud exports `cloud_agent` |
-| `cursor.entrypoint` | string | Always | `unspecified` | `desktop` | `cli` | `web` | `mobile` | `sdk_ts` | `sdk_py` | `api` | `automation` | `github_pr` | `sdk`<br>On `grok_bot.*` records, `automation` marks a turn a routine started (`cursor.grok_bot.initiated_by=routine`). SDK traffic exports `sdk`; `sdk_ts` and `sdk_py` are reserved and not emitted today, because the SDK doesn't report its language. See [SDK records](#sdk-records) |
+| `cursor.surface` | string | Always | `unspecified` \| `desktop` \| `cli` \| `cloud_agent` \| `bugbot` \| `grok_bot` \| `sdk`<br>`sdk` is the [Grok Build SDK](#sdk-records) running an agent locally. An agent the SDK launched in the cloud exports `cloud_agent` |
+| `cursor.entrypoint` | string | Always | `unspecified` \| `desktop` \| `cli` \| `web` \| `mobile` \| `sdk_ts` \| `sdk_py` \| `api` \| `automation` \| `github_pr` \| `sdk`<br>On `grok_bot.*` records, `automation` marks a turn a routine started (`cursor.grok_bot.initiated_by=routine`). SDK traffic exports `sdk`; `sdk_ts` and `sdk_py` are reserved and not emitted today, because the SDK doesn't report its language. See [SDK records](#sdk-records) |
 | `cursor.user.id` | int | Optional | Opaque team-scoped user id when the source has one. On `cloud_agent.*` logs it is the run's owner, except on `cloud_agent.project_invite`, where it is the person who acted, and on `cloud_agent.environment_build`, where it is the person who started, cancelled, or activated the build. A run started with a team API key or a service account has no owner and carries no user attributes. Your pipeline shouldn't require it. |
 | `cursor.user.account_id` | string | Optional | The member's `user_...` id, the value `GET /teams/members` on the [Admin API](https://docs.grok.com/build/agents-window/account/teams/admin-api#get-team-members) returns as `id`. A record carries both this and `cursor.user.id` or neither. |
 | `cursor.user.email` | string | Optional | The member's email. Present when `cursor.user.id` is present and the member has an email. Not exported for teams on Privacy Mode (Legacy). Your pipeline shouldn't require it. |
@@ -81,9 +81,9 @@ A series is the resource, the metric name, and the exact set of datapoint attrib
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.token.type` | string | Always | `input` | `output` | `cache_read` | `cache_creation` |
+| `cursor.token.type` | string | Always | `input` \| `output` \| `cache_read` \| `cache_creation` |
 | `cursor.model.name` | string | Optional | Requested public model after routed-intent collapse (`auto:` to `Auto`, `thinking:` to `Thinking`, `pro:` to `Pro`, `premium:` to `Premium`; else pass-through). Absent on bugbot or when the source had no model. |
-| `cursor.api.status` | string | Optional | `success` | `errored` | `aborted` |
+| `cursor.api.status` | string | Optional | `success` \| `errored` \| `aborted` |
 | `cursor.api.billable` | bool | Optional | |
 
 #### `cursor.tool.calls`
@@ -94,9 +94,9 @@ A series is the resource, the metric name, and the exact set of datapoint attrib
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.tool.kind` | string | Always | `builtin` | `mcp` |
+| `cursor.tool.kind` | string | Always | `builtin` \| `mcp` |
 | `cursor.tool.name` | string | Always | Builtin id (e.g. `read`, `shell`) or customer MCP tool name (open) |
-| `cursor.tool.status` | string | Always | `success` | `failure` | `aborted` (MCP never reports `aborted`) |
+| `cursor.tool.status` | string | Always | `success` \| `failure` \| `aborted` (MCP never reports `aborted`) |
 | `cursor.mcp.server.name` | string | MCP only | Customer-defined server display name (open) |
 
 #### `cursor.cost.usage`
@@ -111,7 +111,7 @@ Calls with no Grok Build-billed cost emit no datapoint rather than a zero: non-b
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.model.name` | string | Optional | Same collapse rules as `token.usage` |
-| `cursor.api.status` | string | Optional | `success` | `errored` | `aborted` |
+| `cursor.api.status` | string | Optional | `success` \| `errored` \| `aborted` |
 | `cursor.api.billable` | bool | Optional | |
 
 ### Log events
@@ -172,7 +172,7 @@ A billing finalization: Grok Build retroactively did **not** bill the usage even
 
 | Attribute | Type | Presence | Values |
 | --- | --- | --- | --- |
-| `cursor.api.correction.kind` | string | Always | `not_billed_errored` | `not_billed_aborted_before_timeout` |
+| `cursor.api.correction.kind` | string | Always | `not_billed_errored` \| `not_billed_aborted_before_timeout` |
 
 #### `cursor.skill.activated`
 
@@ -183,8 +183,8 @@ A billing finalization: Grok Build retroactively did **not** bill the usage even
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.skill.name` | string | Always | Customer-authored (open) |
-| `cursor.skill.trigger` | string | Always | `agent_read` | `manually_attached` | `skill_name_in_prompt` |
-| `cursor.skill.source` | string | Always | `unspecified` | `workspace` | `user` | `builtin` | `plugin` | `claude` |
+| `cursor.skill.trigger` | string | Always | `agent_read` \| `manually_attached` \| `skill_name_in_prompt` |
+| `cursor.skill.source` | string | Always | `unspecified` \| `workspace` \| `user` \| `builtin` \| `plugin` \| `claude` |
 | `cursor.plugin.name` | string | Optional | When the skill came from a plugin. Not exported for Grok Bot activations today |
 | `cursor.skill.path` | string | Optional | Path to the skill's `SKILL.md`, never an absolute local path. Relative to the workspace root for a workspace skill (`.cursor/skills/deploy/SKILL.md`). For a skill outside every workspace root, a key `builtin:`, `user:`, `claude:`, `plugin:<plugin>/`, or `unknown:` followed by the path below the skills folder (`user:deploy/SKILL.md`). Omitted when the path can't be made portable |
 | `cursor.skill.content_hash` | string | Optional | Lowercase hex SHA-256 of the full `SKILL.md` file, frontmatter included. Omitted when the whole file was not available at activation |
@@ -222,8 +222,8 @@ exports `cursor.skill.metadata.id=acme.deploy` and `cursor.skill.metadata.versio
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.hook.name` | string | Always | Customer-configured (open) |
-| `cursor.hook.type` | string | Always | `pre_tool_use` | `post_tool_use` | `post_tool_use_failure` | `before_submit_prompt` | `after_agent_response` | `after_agent_thought` | `stop` | `subagent_start` | `subagent_stop` |
-| `cursor.hook.outcome` | string | Always | `success` | `blocked` | `failed` | `timeout` |
+| `cursor.hook.type` | string | Always | `pre_tool_use` \| `post_tool_use` \| `post_tool_use_failure` \| `before_submit_prompt` \| `after_agent_response` \| `after_agent_thought` \| `stop` \| `subagent_start` \| `subagent_stop` |
+| `cursor.hook.outcome` | string | Always | `success` \| `blocked` \| `failed` \| `timeout` |
 | `cursor.hook.duration_ms` | int | Always | |
 | `cursor.plugin.name` | string | Optional | When the hook came from a plugin |
 
@@ -237,7 +237,7 @@ exports `cursor.skill.metadata.id=acme.deploy` and `cursor.skill.metadata.versio
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.plugin.name` | string | Always | Open |
-| `cursor.plugin.scope` | string | Always | `unspecified` | `public` | `private_marketplace` |
+| `cursor.plugin.scope` | string | Always | `unspecified` \| `public` \| `private_marketplace` |
 
 #### `cursor.cloud_agent.pull_request`
 
@@ -248,7 +248,7 @@ exports `cursor.skill.metadata.id=acme.deploy` and `cursor.skill.metadata.versio
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.cloud_agent.pull_request.kind` | string | Always | `opened` | `merged` | `closed` | `creation_failed`; see the kinds below |
+| `cursor.cloud_agent.pull_request.kind` | string | Always | `opened` \| `merged` \| `closed` \| `creation_failed`; see the kinds below |
 | `cursor.cloud_agent.pull_request.number` | int | `opened`, `merged`, `closed` | |
 | `cursor.cloud_agent.pull_request.draft` | bool | `opened` only | Draft state at creation |
 | `vcs.repository.url` | string | Optional on `opened`, `merged`, `closed`; never on `creation_failed` | The repository the pull request lives in, as `https://<host>[:port]/<path>`. For a multi-repo agent, it isn't necessarily the agent's primary repository. Credentials, query, fragment, and a trailing `.git` are stripped, the host and path are lowercased, and SSH forms (`git@host:path`, `ssh://`) are rewritten to `https`. Absent when the run has no repository URL or it does not normalize. An OpenTelemetry VCS semantic-convention name, outside the `cursor.` namespace (open) |
@@ -276,7 +276,7 @@ Kinds:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.cloud_agent.setup.kind` | string | Always | `started` | `completed` | `failed` |
+| `cursor.cloud_agent.setup.kind` | string | Always | `started` \| `completed` \| `failed` |
 | `cursor.cloud_agent.setup.duration_ms` | int | Terminal kinds when present | `completed` / `failed` |
 | `cursor.cloud_agent.setup.reason` | string | `failed` only | Open vocabulary (e.g. `install_command_failed`) |
 
@@ -343,7 +343,7 @@ No comment, review, or finding text is exported.
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.review.source` | string | Always | `github_comment` | `bugbot_autofix` | `slack` | `linear` (`slack` and `linear` are reserved, not emitted today) |
+| `cursor.review.source` | string | Always | `github_comment` \| `bugbot_autofix` \| `slack` \| `linear` (`slack` and `linear` are reserved, not emitted today) |
 | `vcs.repository.url` | string | Always | The http(s) repository URL with no credentials, query, fragment, trailing slash, or `.git` suffix, and with the host and path lowercased. An OpenTelemetry VCS semantic-convention name, outside the `cursor.` namespace (open) |
 | `vcs.change.id` | string | Always | The pull request number, in decimal. An OpenTelemetry VCS semantic-convention name |
 | `cursor.parent.conversation.id` | string | Optional | The `bc-...` id of the same team's cloud agent that opened the pull request (the earliest agent recorded against it). Absent when none is recorded, or when it is the agent in `cursor.conversation.id` |
@@ -368,8 +368,8 @@ The resource `cursor.user.*` attributes name the person who acted: the inviter o
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.cloud_agent.project_invite.kind` | string | Always | `sent` | `accepted` |
-| `cursor.cloud_agent.project_invite.via` | string | Always | `invite` | `link`. `link` means the Project's share link let the person in, with no invite of theirs. `link` appears only on `accepted` |
+| `cursor.cloud_agent.project_invite.kind` | string | Always | `sent` \| `accepted` |
+| `cursor.cloud_agent.project_invite.via` | string | Always | `invite` \| `link`. `link` means the Project's share link let the person in, with no invite of theirs. `link` appears only on `accepted` |
 | `cursor.cloud_agent.project_invite.id` | string | `via=invite` only | The invite's id, the same on its `sent` and `accepted` records. Join on it to pair them. A new invite after the person left the Project gets a new id (open) |
 | `cursor.cloud_agent.project_invite.inviter.user_id` | int | `via=invite` only | The inviting member's user id, the same value space as `cursor.user.id`. Present whenever the record carries `cursor.user.id`. The share link doesn't record who shared it, so a link join has no inviter |
 | `cursor.cloud_agent.project_invite.inviter.account_id` | string | `via=invite` only | The inviter's `user_...` Admin API id. Present exactly when `inviter.user_id` is |
@@ -399,25 +399,25 @@ Kinds:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.cloud_agent.environment_build.kind` | string | Always | `started` | `repo_clone` | `install` | `succeeded` | `failed` | `cancelled` | `activated` |
+| `cursor.cloud_agent.environment_build.kind` | string | Always | `started` \| `repo_clone` \| `install` \| `succeeded` \| `failed` \| `cancelled` \| `activated` |
 | `cursor.environment.id` | string | Always | The environment's public id (open) |
 | `cursor.cloud_agent.environment_build.id` | string | Always | The build id (open) |
-| `cursor.cloud_agent.environment_build.trigger_type` | string | Always | `manual` | `recurring` | `config_change` |
-| `cursor.cloud_agent.environment_build.trigger_source` | string | Always | `website` | `api` | `agent` | `system` |
-| `cursor.cloud_agent.environment_build.trigger_reasons` | string\[] | `config_change` only | What changed: `environment_version` | `secret` | `egress` |
-| `cursor.cloud_agent.environment_build.initiator` | string | Always | `user` | `service_account` | `system`. On `cancelled` and `activated`, who cancelled or activated the build, not who started it. A cancel with no recorded requester, or an actor that is neither a user nor a service account, reads `system` |
+| `cursor.cloud_agent.environment_build.trigger_type` | string | Always | `manual` \| `recurring` \| `config_change` |
+| `cursor.cloud_agent.environment_build.trigger_source` | string | Always | `website` \| `api` \| `agent` \| `system` |
+| `cursor.cloud_agent.environment_build.trigger_reasons` | string\[] | `config_change` only | What changed: `environment_version` \| `secret` \| `egress` |
+| `cursor.cloud_agent.environment_build.initiator` | string | Always | `user` \| `service_account` \| `system`. On `cancelled` and `activated`, who cancelled or activated the build, not who started it. A cancel with no recorded requester, or an actor that is neither a user nor a service account, reads `system` |
 | `cursor.service_account.id` | string | `initiator=service_account` only | The service account that acted (open) |
 | `cursor.cloud_agent.environment_build.draft` | bool | Always | The build was a draft when the record was emitted, so `activated` with `activation=promoted` reads `false` |
 | `cursor.cloud_agent.environment_build.ref_override` | bool | Always | The build was started with per-repository ref overrides |
 | `cursor.cloud_agent.environment_build.duration_ms` | int | `succeeded`, `failed`, `cancelled` | From the build's creation to its terminal state |
 | `cursor.cloud_agent.environment_build.active` | bool | `succeeded` only | The build became the environment's active build |
 | `cursor.cloud_agent.environment_build.failure_code` | string | `failed` only | A user-actionable code passes through, such as `install_failed`, `timed_out_install`, `git_clone_failed`, `environment_json_invalid`, `scm_auth_failed`, `privacy_mode_no_storage`, `environment_deleted`, `environment_config_empty`, `private_workers_required`, `privacy_mode_changed`, or `team_membership_revoked`. `build_timed_out` means the build ran past the in-progress limit. Every infrastructure-caused failure is `infra_error`, with no step detail. The set can grow |
-| `cursor.cloud_agent.environment_build.cancelled_by` | string | `cancelled` only | `user` (an explicit cancel request, by a person or an API key) | `system` |
-| `cursor.cloud_agent.environment_build.activation` | string | `activated` only | `promoted` | `demoted` |
+| `cursor.cloud_agent.environment_build.cancelled_by` | string | `cancelled` only | `user` (an explicit cancel request, by a person or an API key) \| `system` |
+| `cursor.cloud_agent.environment_build.activation` | string | `activated` only | `promoted` \| `demoted` |
 | `vcs.repository.url` | string | Optional on `repo_clone` | The checked-out repository, normalized as on `cloud_agent.pull_request`. Absent when the team is on Privacy Mode or Privacy Mode (Legacy), or its privacy mode couldn't be read. An OpenTelemetry VCS semantic-convention name, outside the `cursor.` namespace (open) |
 | `vcs.ref.head.revision` | string | Optional on `repo_clone` | The full commit SHA checked out. Absent under the same privacy rule as `vcs.repository.url` |
 | `cursor.cloud_agent.environment_build.step.command_index` | int | `install` only | The 0-based position of the command in the environment's install commands. The command's name and text never export |
-| `cursor.cloud_agent.environment_build.step.outcome` | string | `install` only | `success` | `tolerable_error` (a command marked failure-tolerant exited non-zero) | `failed`. A timed-out install shows up as the build's `failed` record with `failure_code=timed_out_install` |
+| `cursor.cloud_agent.environment_build.step.outcome` | string | `install` only | `success` \| `tolerable_error` (a command marked failure-tolerant exited non-zero) \| `failed`. A timed-out install shows up as the build's `failed` record with `failure_code=timed_out_install` |
 | `cursor.cloud_agent.environment_build.step.exit_code` | int | `install` only, when the command reported one | |
 | `cursor.cloud_agent.environment_build.step.duration_ms` | int | `install` only | |
 
@@ -448,7 +448,7 @@ Every `grok_bot.*` event also carries these attributes:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.provenance` | string | Always | `client` (reported by the Bot's computer; best-effort) | `server` (observed by Grok Build; cannot be skipped). On a `server` row the correlation fields (`turn.id`, `tool_call.id`, `parent_tool_call.id`, `event.sequence`) still come from the Bot's computer and carry `client` trust |
+| `cursor.grok_bot.provenance` | string | Always | `client` (reported by the Bot's computer; best-effort) \| `server` (observed by Grok Build; cannot be skipped). On a `server` row the correlation fields (`turn.id`, `tool_call.id`, `parent_tool_call.id`, `event.sequence`) still come from the Bot's computer and carry `client` trust |
 | `cursor.grok_bot.turn.id` | string | Optional | Request id of the Bot turn (or subagent request) that performed the action. The same value appears as `cursor.grok_bot.turn.id` on the turn's `api.request` and `api.error` records |
 | `cursor.grok_bot.root_turn.id` | string | Optional | Request id of the user-facing turn the action serves. Equal to `turn.id` outside subagents; for a subagent's action, the turn that spawned it. Absent on `server` provenance |
 | `cursor.grok_bot.subagent.id` | string | Optional | Conversation id of the subagent that performed the action. Absent when the top-level Bot did, and on `server` provenance |
@@ -456,7 +456,7 @@ Every `grok_bot.*` event also carries these attributes:
 | `cursor.grok_bot.event.sequence` | int | Optional | Per-turn monotonic sequence number, keyed by `turn.id`. Sort a turn's actions by it to order them without trusting client clocks. Not dense: a turn resumed after an approval wait continues above its last number, and a retry continues from its own block, so retried rows still sort after the first run. Absent from older Grok Bot versions |
 | `cursor.grok_bot.tool_call.id` | string | Optional | Tool-call id of the action. Every row one tool call produced carries the same value (its `tool_result`, its `tool_decision` rows, and its tool-specific row such as `mcp_tool_call`), so they join on it. Absent when the action is not attributed to a tool call (a browser navigation, a browser download, a shell command) |
 | `cursor.grok_bot.parent_tool_call.id` | string | Optional | When the action ran nested inside a `TS` code cell, the cell's own `cursor.grok_bot.tool_call.id`. Join on it to tie nested calls to their cell. Also on `server` provenance `mcp_tool_call` and `conversation.tool_io` rows when the MCP call ran inside a cell. Absent for top-level calls, when it would equal `tool_call.id`, and from older Grok Bot versions |
-| `cursor.grok_bot.initiated_by` | string | Optional | Who started the turn the action belongs to: `user` (a typed message or voice call) | `agent` (a peer Bot's wake, or a seat's turn in a group room) | `routine` (a routine fire; such records also carry `cursor.entrypoint=automation`) | `subagent` (a subagent's own actions inside its parent's turn). Absent on `server` provenance other than `routine_run` (always `routine`) and `voice_call` (always `user`), on system-started turns (an inbound Slack or Teams wake, onboarding), and from older Grok Bot versions |
+| `cursor.grok_bot.initiated_by` | string | Optional | Who started the turn the action belongs to: `user` (a typed message or voice call) \| `agent` (a peer Bot's wake, or a seat's turn in a group room) \| `routine` (a routine fire; such records also carry `cursor.entrypoint=automation`) \| `subagent` (a subagent's own actions inside its parent's turn). Absent on `server` provenance other than `routine_run` (always `routine`) and `voice_call` (always `user`), on system-started turns (an inbound Slack or Teams wake, onboarding), and from older Grok Bot versions |
 | `cursor.grok_bot.voice_call.id` | string | Optional | The voice call the action belongs to (opaque). Always on [`voice_call`](#cursorgrok_botvoice_call) rows. Also on the rows of a top-level turn whose user messages all came from one voice call, including after an approval resume. Absent on a subagent's rows, on `server` provenance `mcp_tool_call` rows, on rows of a turn that continues after a cloud agent or subagent finishes, and on some turns that don't record it, so don't rely on it to find every row of a call |
 
 #### `cursor.grok_bot.mcp_tool_call`
@@ -470,8 +470,8 @@ One MCP tool call made by a Bot. This row never carries tool arguments or result
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.tool.name` | string | Always | Customer-defined MCP tool name, secret-scrubbed and cut at 256 characters (open) |
-| `cursor.tool.status` | string | Always | `success` | `failure` |
-| `cursor.grok_bot.mcp.transport` | string | Always | `http` (server-observed) | `stdio` (on the computer) |
+| `cursor.tool.status` | string | Always | `success` \| `failure` |
+| `cursor.grok_bot.mcp.transport` | string | Always | `http` (server-observed) \| `stdio` (on the computer) |
 | `cursor.grok_bot.mcp.duration_ms` | int | Always | |
 | `cursor.grok_bot.mcp.server_duration_ms` | int | Optional | `http` rows only: the part of `duration_ms` during which Grok Build's `tools/call` requests to the server were in flight, retries summed. Leaves out Grok Build's own work (connecting, OAuth, listing tools, queueing) and time an elicitation card waited for a person's answer. Absent when Grok Build sent the server no `tools/call` request, on `stdio` rows, and from older records |
 | `cursor.mcp.server.name` | string | Optional | Customer-defined server display name, secret-scrubbed and cut at 256 characters (open) |
@@ -495,8 +495,8 @@ A shell command a Bot ran or was blocked from running.
 | --- | --- | --- | --- |
 | `cursor.grok_bot.shell.command` | string | Always | Secret-scrubbed command text, at most 8 KiB (open) |
 | `cursor.grok_bot.shell.command_truncated` | bool | Always | True when the source command exceeded the cap |
-| `cursor.grok_bot.shell.kind` | string | Always | `foreground` | `background` |
-| `cursor.grok_bot.shell.target` | string | Always | `box` (the Grok Bot computer) | `user_machine` |
+| `cursor.grok_bot.shell.kind` | string | Always | `foreground` \| `background` |
+| `cursor.grok_bot.shell.target` | string | Always | `box` (the Grok Bot computer) \| `user_machine` |
 | `cursor.grok_bot.shell.allowed` | bool | Always | Shell policy decision |
 | `cursor.grok_bot.shell.blocked_reason` | string | Optional | Policy reason when blocked; secret-scrubbed (open) |
 | `cursor.grok_bot.shell.classification_reasons` | string\[] | Optional | At most 10 policy classification reasons; secret-scrubbed (open) |
@@ -531,7 +531,7 @@ A file download in the Bot's browser: one record when Chrome starts the download
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.download.state` | string | Always | `started` (Chrome began the download) | `completed` (the file landed on the Bot's computer) | `cancelled` (the download ended without the file; Chrome reports a failed download as `cancelled` too) |
+| `cursor.grok_bot.download.state` | string | Always | `started` (Chrome began the download) \| `completed` (the file landed on the Bot's computer) \| `cancelled` (the download ended without the file; Chrome reports a failed download as `cancelled` too) |
 | `cursor.grok_bot.download.url` | string | Optional | Normalized like [`cursor.grok_bot.browser.url`](#cursorgrok_botbrowser_navigation): `scheme://host/path`, with the query string, fragment, and userinfo stripped and token shapes in the path redacted. Repeated on the end record. Absent when the download had no http(s) URL, such as a `blob:` or `data:` link; the record still exports (open) |
 | `cursor.grok_bot.download.received_bytes` | int | Optional | Bytes Chrome wrote. On `completed` and `cancelled` records only; `0` when none arrived |
 | `cursor.grok_bot.download.total_bytes` | int | Optional | The size the server announced for the file. Absent when it announced none |
@@ -570,7 +570,7 @@ One settled builtin tool call made by a Bot (`read`, `web_search`, `send_to_user
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
 | `cursor.tool.name` | string | Always | Builtin tool id, lowercased; the same value space as the `cursor.tool.calls` builtin `tool.name` dimension (`read`, `shell`, `web_search`, ...) |
-| `cursor.grok_bot.tool_result.outcome` | string | Always | `success` (the tool returned, including a tool that handed a refusal to the model as text; the call's `tool_decision` rows say whether the action happened) | `error` | `denied` (a policy or permission gate refused the call before it ran) | `cancelled` (the turn was interrupted or the call timed out) |
+| `cursor.grok_bot.tool_result.outcome` | string | Always | `success` (the tool returned, including a tool that handed a refusal to the model as text; the call's `tool_decision` rows say whether the action happened) \| `error` \| `denied` (a policy or permission gate refused the call before it ran) \| `cancelled` (the turn was interrupted or the call timed out) |
 | `cursor.grok_bot.tool_result.duration_ms` | int | Always | |
 | `cursor.grok_bot.tool_result.error_category` | string | Optional | Coded reason when `outcome` is not `success`: `invalid_args`, `user_rejected`, `timeout`, `provider_error`, `hook_denied`, or an error class name such as `TimeoutError` (open) |
 | `cursor.grok_bot.tool_result.target_host` | string | Optional | The bare host a tool acted on, for tools that target a site: `list_credentials` reports the site a credential lookup was scoped to, `request_virtual_card` the merchant. Lowercased, without `www.`, port, path, query, or userinfo. Absent for every other tool, when the call named no site, and when the call never ran (open) |
@@ -596,9 +596,9 @@ One decision about whether a Bot's tool call may run: who made it, through which
 | --- | --- | --- | --- |
 | `cursor.grok_bot.decision.id` | string | Always | Id minted when the decision is made, before any person sees a card. For a `human` decision it is the id of the card or permission ask the person answered, and the value a `guardrail` escalation row of the same call carries (open) |
 | `cursor.tool.name` | string | Always | Builtin tool id, lowercased; the same value as the call's `tool_result`. A connector call's decision carries `mcp` while its `mcp_tool_call` row carries the server's tool name |
-| `cursor.grok_bot.decision.source` | string | Always | `human` | `policy` (Auto-review classifier or rule) | `hook` (pre-tool hook) | `automatic` (no gate consulted) |
-| `cursor.grok_bot.decision.approval_mode` | string | Always | `auto_allow` | `ask_human` | `auto_review` | `local_tool_permission` | `hook` |
-| `cursor.grok_bot.decision.outcome` | string | Always | `allowed` | `denied` | `held` (the call waited on a person and the card was withdrawn before they answered) | `timed_out` (the wait expired unanswered) |
+| `cursor.grok_bot.decision.source` | string | Always | `human` \| `policy` (Auto-review classifier or rule) \| `hook` (pre-tool hook) \| `automatic` (no gate consulted) |
+| `cursor.grok_bot.decision.approval_mode` | string | Always | `auto_allow` \| `ask_human` \| `auto_review` \| `local_tool_permission` \| `hook` |
+| `cursor.grok_bot.decision.outcome` | string | Always | `allowed` \| `denied` \| `held` (the call waited on a person and the card was withdrawn before they answered) \| `timed_out` (the wait expired unanswered) |
 | `cursor.grok_bot.decision.rule_id` | string | Optional | Opaque id of the Auto-review rule that decided; absent until the classifier attributes its verdict to a rule (open) |
 
 What the sources mean:
@@ -640,9 +640,9 @@ Details:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.file.direction` | string | Always | Seen from the Bot's computer: `download` (bytes landed on it) | `upload` (bytes left it) | `read` (bytes reached the Bot's context from the user's machine without landing on it; always with `target` `user_machine`) |
-| `cursor.grok_bot.file.target` | string | Always | `user_machine` (the user's computer) | `cloud` (a connected cloud service account) | `box` (another Bot computer; reserved, not produced today) |
-| `cursor.grok_bot.file.outcome` | string | Always | `success` | `error` (the move failed) | `denied` (a local-tool permission, a connector review, or the machine's own filesystem refused it before any bytes left) |
+| `cursor.grok_bot.file.direction` | string | Always | Seen from the Bot's computer: `download` (bytes landed on it) \| `upload` (bytes left it) \| `read` (bytes reached the Bot's context from the user's machine without landing on it; always with `target` `user_machine`) |
+| `cursor.grok_bot.file.target` | string | Always | `user_machine` (the user's computer) \| `cloud` (a connected cloud service account) \| `box` (another Bot computer; reserved, not produced today) |
+| `cursor.grok_bot.file.outcome` | string | Always | `success` \| `error` (the move failed) \| `denied` (a local-tool permission, a connector review, or the machine's own filesystem refused it before any bytes left) |
 | `cursor.grok_bot.file.bytes` | int | Optional | Bytes moved; present when the move completed (an empty file exports `0`). On a `read`, the bytes handed to the Bot, so a ranged read counts its output, not the file's size |
 | `cursor.grok_bot.file.error_category` | string | Optional | Coded reason when `outcome` is `error`: `source_missing`, `too_large`, `read_failed`, `write_failed`, `invalid_file`, a connector outcome such as `needs_auth` or `not_found`, an errno such as `ECONNRESET`, or an error class name. One token, never a message (open) |
 | `cursor.grok_bot.file.machine_id` | string | Optional | The user machine at the far end when `target` is `user_machine`: the opaque id the Bot's machine list reports (open). Only a machine registered at turn start is named |
@@ -666,9 +666,9 @@ The row says where the message went and whether it got there. It never says what
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.message_delivery.destination_type` | string | Always | `user` (the Bot's own user, in the chat or on a voice call) | `agent` (another of the user's Bots, or a group of them) | `email` (outside recipients, from one of the user's Bot addresses) | `channel` (a Slack or Discord channel, thread, or DM reached through a connector) | `apple_messages` (the user's Mac Messages app) | `draft` (an email or Slack message drafted onto a card for the user's approval) |
+| `cursor.grok_bot.message_delivery.destination_type` | string | Always | `user` (the Bot's own user, in the chat or on a voice call) \| `agent` (another of the user's Bots, or a group of them) \| `email` (outside recipients, from one of the user's Bot addresses) \| `channel` (a Slack or Discord channel, thread, or DM reached through a connector) \| `apple_messages` (the user's Mac Messages app) \| `draft` (an email or Slack message drafted onto a card for the user's approval) |
 | `cursor.grok_bot.message_delivery.destination_id` | string | Optional | `agent`: the opaque id of the destination Bot; absent when the Bot could not resolve one. `channel`: the first 32 hex characters of the SHA-256 of `<platform>:<chat>[:<thread>]` (for example `slack:C0123ABC:1699999999.000100`), so every row to one conversation carries one value you can compute from an address you hold, while the address itself never leaves. Absent for `user`, `draft`, `email`, and `apple_messages`, so an email address, phone number, or chat id is never exported, hashed or not (open) |
-| `cursor.grok_bot.message_delivery.result` | string | Always | `sent` | `held` (accepted but not delivered yet: a low-priority peer message parked in the recipient's inbox, or a draft card awaiting the user's send) | `failed` |
+| `cursor.grok_bot.message_delivery.result` | string | Always | `sent` \| `held` (accepted but not delivered yet: a low-priority peer message parked in the recipient's inbox, or a draft card awaiting the user's send) \| `failed` |
 | `cursor.grok_bot.message_delivery.failure_category` | string | Optional | Coded reason when `result` is not `sent`, such as `awaiting_user`, `blocked`, `target_not_found`, `forbidden`, `no_inbox`, `sender_not_owned`, `not_approved`, `route_unverified`, `declined`, `permission_denied`, or an error class name (open) |
 | `cursor.conversation.message.id` | string | Optional | When present, the sent message's id on `user`, `channel`, and `draft` rows, in the shape the family's message records use: `[<sessionId>/]g<generation>/<entryId>`. The `<sessionId>/` prefix is absent for the default session (`g0/t3s1`) and present for any other (`dm:abc/g2/t3s1`). An id in any other shape is dropped. The shared shape means the delivery row joins that family's `assistant_message` record on one key. Never on `agent`, `email`, or `apple_messages` rows |
 
@@ -690,10 +690,10 @@ One finished routine run by a Bot: which routine fired, why, how it ended, and h
 | --- | --- | --- | --- |
 | `cursor.grok_bot.routine.id` | string | Always | The routine's stable id (opaque) |
 | `cursor.grok_bot.routine_run.id` | string | Always | The run's id, the same value the routine's run history shows (opaque) |
-| `cursor.grok_bot.routine_run.trigger` | string | Always | `schedule` (a cron schedule fired it) | `event` (an outside event fired it: Slack, GitHub, email, ...) | `manual` (reserved, not emitted today; a manual "Run now" reports as `schedule`) |
-| `cursor.grok_bot.routine_run.outcome` | string | Always | `success` (the turn completed or paused for the user) | `error` (the turn failed) | `cancelled` (the turn was interrupted or superseded by a new message; the run history shows it as failed) |
+| `cursor.grok_bot.routine_run.trigger` | string | Always | `schedule` (a cron schedule fired it) \| `event` (an outside event fired it: Slack, GitHub, email, ...) \| `manual` (reserved, not emitted today; a manual "Run now" reports as `schedule`) |
+| `cursor.grok_bot.routine_run.outcome` | string | Always | `success` (the turn completed or paused for the user) \| `error` (the turn failed) \| `cancelled` (the turn was interrupted or superseded by a new message; the run history shows it as failed) |
 | `cursor.grok_bot.routine_run.duration_ms` | int | Always | Fire to settle, wall time |
-| `cursor.grok_bot.routine_run.script_fire` | string | Optional | Set when the routine fire carried a saved script: `reported` (the script ran, printed output, and the model reported it) | `quiet` (the script ran, printed nothing, and ended the run without calling a model, so a `success` run has no `cursor.api.request` records) | `fallback` (the script failed or couldn't run, so the model took over). Absent on runs without a saved script and from older records |
+| `cursor.grok_bot.routine_run.script_fire` | string | Optional | Set when the routine fire carried a saved script: `reported` (the script ran, printed output, and the model reported it) \| `quiet` (the script ran, printed nothing, and ended the run without calling a model, so a `success` run has no `cursor.api.request` records) \| `fallback` (the script failed or couldn't run, so the model took over). Absent on runs without a saved script and from older records |
 
 **Not recorded:**
 
@@ -721,13 +721,13 @@ Kinds:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.voice_call.kind` | string | Always | `started` | `ended` | `tool` |
-| `cursor.grok_bot.voice_call.start_surface` | string | Optional | `started` only, when the app reported where the person started the call: `desktop_button` | `mobile_button` | `deep_link` | `siri` | `shortcut` | `onboarding_card` |
+| `cursor.grok_bot.voice_call.kind` | string | Always | `started` \| `ended` \| `tool` |
+| `cursor.grok_bot.voice_call.start_surface` | string | Optional | `started` only, when the app reported where the person started the call: `desktop_button` \| `mobile_button` \| `deep_link` \| `siri` \| `shortcut` \| `onboarding_card` |
 | `cursor.grok_bot.voice_call.duration_ms` | int | `ended` and `tool` | On `ended`, how long the call was live, as the app measured it. On `tool`, Grok Build's time serving the request |
-| `cursor.grok_bot.voice_call.ending` | string | `ended` only | `hung_up` (the person or the model hung up) | `disconnected` (the line dropped) | `failed` (the call failed) |
-| `cursor.grok_bot.voice_call.ended_by` | string | `ended` only | `model` (the call hung up after Grok Build served the model's `end_the_call` request) | `unknown` (every other ending). A person's hang-up isn't told apart, so no `user` value is emitted |
-| `cursor.tool.name` | string | `tool` only | The voice tool the call asked for: `send_task` | `recall_text_messages` | `search_conversations` | `stay_silent` | `end_the_call` | `unregistered` (any other requested name) |
-| `cursor.grok_bot.voice_call.tool_outcome` | string | `tool` only | `served` | `unknown_tool` (no voice tool has that name) | `invalid_input` (the request's input didn't parse) | `failed` (the Bot's computer was unreachable, the Bot was gone, or the tool failed) |
+| `cursor.grok_bot.voice_call.ending` | string | `ended` only | `hung_up` (the person or the model hung up) \| `disconnected` (the line dropped) \| `failed` (the call failed) |
+| `cursor.grok_bot.voice_call.ended_by` | string | `ended` only | `model` (the call hung up after Grok Build served the model's `end_the_call` request) \| `unknown` (every other ending). A person's hang-up isn't told apart, so no `user` value is emitted |
+| `cursor.tool.name` | string | `tool` only | The voice tool the call asked for: `send_task` \| `recall_text_messages` \| `search_conversations` \| `stay_silent` \| `end_the_call` \| `unregistered` (any other requested name) |
+| `cursor.grok_bot.voice_call.tool_outcome` | string | `tool` only | `served` \| `unknown_tool` (no voice tool has that name) \| `invalid_input` (the request's input didn't parse) \| `failed` (the Bot's computer was unreachable, the Bot was gone, or the tool failed) |
 
 **Not recorded:** a call Grok Build couldn't tie to the caller's Bot, a tool request refused before it reached the Bot (voice calls off for the person, a malformed request, a Bot without voice tools, a caller without access to the Bot), and calls of a personal (team-less) owner.
 
@@ -761,14 +761,14 @@ Both rows carry the escalated tool's `cursor.tool.name`, the call's `cursor.grok
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.guardrail.kind` | string | Always | `loop_detected` | `bot_blocked` | `tool_escalation` (a card was raised for a tool call) | `pause` (the wait on the card ended: answered or expired) | `interrupted` (the wait ended because a person stopped or redirected the turn) | `inference_hook` (the organization's inference hook refused the turn's model request; one row per refused turn, recorded when the turn ends) |
+| `cursor.grok_bot.guardrail.kind` | string | Always | `loop_detected` \| `bot_blocked` \| `tool_escalation` (a card was raised for a tool call) \| `pause` (the wait on the card ended: answered or expired) \| `interrupted` (the wait ended because a person stopped or redirected the turn) \| `inference_hook` (the organization's inference hook refused the turn's model request; one row per refused turn, recorded when the turn ends) |
 | `cursor.grok_bot.guardrail.detector` | string | Always | What tripped, as one `snake_case` token: a loop kind (`single_message_single_line`, `multi_message`, `multi_message_outbound_flood`, ...), a bot-block family (`cloudflare_challenge`, `recaptcha`, `datadome`, `akamai`, ...), or, on the escalation kinds, the Auto-review surface that asked (`host_shell`, `box_shell`, `mcp`, `computer`, `automation_write`, `cloud_agent`, `subagent`, `feedback`, `bot_share`), or, on `inference_hook`, the hook's outcome (`deny`: the endpoint returned a deny verdict; `unavailable`: the hook runs in Block mode and returned no verdict) (open) |
-| `cursor.grok_bot.guardrail.action` | string | Always | `warned` (the Bot was nudged and kept going) | `continued` (the guardrail only observed, or the turn went on after a `pause` `resumed`) | `stopped` (the Bot could not proceed: every `tool_escalation` and `inference_hook` row, and a `pause` or `interrupted` row whose wait ended `denied` or `abandoned`) |
-| `cursor.grok_bot.guardrail.source` | string | Always | `runtime` (a detector: `loop_detected`, `bot_blocked`) | `classifier` (the call went through Auto-review's classifier and escalated to a person; `approval_mode` `auto_review` on the joined `tool_decision`) | `policy` (a review rule sent the call to a person without classifying; `approval_mode` `ask_human`; and every `inference_hook` row, where the organization's inference hook is the policy) |
+| `cursor.grok_bot.guardrail.action` | string | Always | `warned` (the Bot was nudged and kept going) \| `continued` (the guardrail only observed, or the turn went on after a `pause` `resumed`) \| `stopped` (the Bot could not proceed: every `tool_escalation` and `inference_hook` row, and a `pause` or `interrupted` row whose wait ended `denied` or `abandoned`) |
+| `cursor.grok_bot.guardrail.source` | string | Always | `runtime` (a detector: `loop_detected`, `bot_blocked`) \| `classifier` (the call went through Auto-review's classifier and escalated to a person; `approval_mode` `auto_review` on the joined `tool_decision`) \| `policy` (a review rule sent the call to a person without classifying; `approval_mode` `ask_human`; and every `inference_hook` row, where the organization's inference hook is the policy) |
 | `cursor.grok_bot.guardrail.count` | int | Optional | The count that tripped the detector: the repetitions a `loop_detected` row saw. Absent when the detector counts nothing |
 | `cursor.grok_bot.guardrail.target_host` | string | Optional | `bot_blocked` only: the host that refused the Bot, lowercased and without `www.`, port, path, query, or userinfo (open) |
 | `cursor.tool.name` | string | Optional | Escalation kinds only: the escalated call's builtin tool id, the same value its `tool_decision` and `tool_result` rows carry |
-| `cursor.grok_bot.guardrail.resolution` | string | Optional | `pause` and `interrupted` only: `resumed` (the person allowed the action) | `denied` (the person refused it) | `abandoned` (nobody answered: the card expired, Auto-review settings changed, or the turn was interrupted or redirected) |
+| `cursor.grok_bot.guardrail.resolution` | string | Optional | `pause` and `interrupted` only: `resumed` (the person allowed the action) \| `denied` (the person refused it) \| `abandoned` (nobody answered: the card expired, Auto-review settings changed, or the turn was interrupted or redirected) |
 | `cursor.grok_bot.guardrail.duration_ms` | int | Optional | `pause` and `interrupted` only: the wait, from the card's creation to the answer or the card's retirement. Never negative |
 | `cursor.grok_bot.decision.id` | string | Optional | Escalation kinds only: the card's id, which is the `decision.id` of the `human` `tool_decision` row the same call settles with (open) |
 
@@ -794,11 +794,11 @@ Work a Bot handed to another agent, and the result coming back. The delegate is 
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.grok_bot.delegation.direction` | string | Always | `dispatched` | `completed` |
-| `cursor.grok_bot.delegation.kind` | string | Always | `cloud_agent_launch` | `cloud_agent_followup` (a reply or steer that starts the agent's next run) | `subagent_spawn` | `subagent_stop` (the Bot's own stop ending a delegation before its result came back; always `completed` with outcome `stopped`, one per subagent the stop reached) |
-| `cursor.grok_bot.delegation.target` | string | Always | `cloud_agent` | `subagent`; follows from `kind` |
+| `cursor.grok_bot.delegation.direction` | string | Always | `dispatched` \| `completed` |
+| `cursor.grok_bot.delegation.kind` | string | Always | `cloud_agent_launch` \| `cloud_agent_followup` (a reply or steer that starts the agent's next run) \| `subagent_spawn` \| `subagent_stop` (the Bot's own stop ending a delegation before its result came back; always `completed` with outcome `stopped`, one per subagent the stop reached) |
+| `cursor.grok_bot.delegation.target` | string | Always | `cloud_agent` \| `subagent`; follows from `kind` |
 | `cursor.grok_bot.delegation.target_id` | string | Always | The cloud agent's id (`bc-...`, the same value the `cloud_agents` family exports as `cursor.conversation.id`) or the subagent's conversation id (`sand-subagent-...`). Opaque |
-| `cursor.grok_bot.delegation.outcome` | string | `completed` only | `success` | `error` (aborted or expired cloud agent runs included) | `stopped` (`subagent_stop` only) |
+| `cursor.grok_bot.delegation.outcome` | string | `completed` only | `success` \| `error` (aborted or expired cloud agent runs included) \| `stopped` (`subagent_stop` only) |
 | `cursor.grok_bot.delegation.duration_ms` | int | Optional | Dispatch-to-result wall time on `completed` records. Absent when the delegate ran outside the receiving turn, and on every `dispatched` record |
 
 Known limits:
@@ -823,9 +823,9 @@ One record per request an [IP allowlist](../security/network-controls.md) refuse
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.security.ingress_ip_allowlist.disposition` | string | Always | `enforced` (the request was refused) | `shadow` (the list would have refused it, and the request was let through) |
-| `cursor.security.ingress_ip_allowlist.policy_source` | string | Always | `team` (your team's own list) | `inherited_organization` (an organization list your team inherits) |
-| `cursor.security.ingress_ip_allowlist.surface` | string | Always | What the request was: `login_poll` | `token_refresh` | `oauth_token` | `api_key_exchange` | `background_composer` | `public_api` | `web_login` | `mobile_session_upgrade` | `mobile_refresh` | `mobile_refresh_pair` | `xai_session_sign_in` | `xai_token_exchange` | `grok_build_relay_token` | `dedicated_accounts_sign_in` | `mobile_web_sign_in_link` | `support_impersonation` | `automation_webhook` | `provider_trigger` | `grok_bot` | `grok_bot_credential` | `grok_bot_box_connect` | `grok_bot_third_party` | `automations` | `customer_evals` | `ide` | `relayed_trigger` | `grok_bot_trigger` | `session_route` | `dashboard_rpc` | `team_join` | `user_content` | `auth_rpc` | `public_share` | `xai_relay_grok_bot` | `xai_relay_dashboard_rpc` | `xai_relay_background_composer` | `xai_relay_auth_rpc` | `xai_relay_session_route` | `graphite_exchange` | `route_auth` |
+| `cursor.security.ingress_ip_allowlist.disposition` | string | Always | `enforced` (the request was refused) \| `shadow` (the list would have refused it, and the request was let through) |
+| `cursor.security.ingress_ip_allowlist.policy_source` | string | Always | `team` (your team's own list) \| `inherited_organization` (an organization list your team inherits) |
+| `cursor.security.ingress_ip_allowlist.surface` | string | Always | What the request was: `login_poll` \| `token_refresh` \| `oauth_token` \| `api_key_exchange` \| `background_composer` \| `public_api` \| `web_login` \| `mobile_session_upgrade` \| `mobile_refresh` \| `mobile_refresh_pair` \| `xai_session_sign_in` \| `xai_token_exchange` \| `grok_build_relay_token` \| `dedicated_accounts_sign_in` \| `mobile_web_sign_in_link` \| `support_impersonation` \| `automation_webhook` \| `provider_trigger` \| `grok_bot` \| `grok_bot_credential` \| `grok_bot_box_connect` \| `grok_bot_third_party` \| `automations` \| `customer_evals` \| `ide` \| `relayed_trigger` \| `grok_bot_trigger` \| `session_route` \| `dashboard_rpc` \| `team_join` \| `user_content` \| `auth_rpc` \| `public_share` \| `xai_relay_grok_bot` \| `xai_relay_dashboard_rpc` \| `xai_relay_background_composer` \| `xai_relay_auth_rpc` \| `xai_relay_session_route` \| `graphite_exchange` \| `route_auth` |
 | `client.address` | string | Optional | The trusted client IP the decision judged. Absent when no address could be resolved, and always absent on `support_impersonation`, where the address belongs to the Grok Build support operator. An OpenTelemetry semantic-convention name, outside the `cursor.` namespace |
 
 #### Conversation content
@@ -915,10 +915,10 @@ All three events carry these attributes:
 
 | Attribute | Type | Presence | Values / notes |
 | --- | --- | --- | --- |
-| `cursor.conversation.tool_io.direction` | string | Always | `arguments` | `result`. `cursor.conversation.message.id` on this record is `<kind>:<tool_call_id>:<direction>`, where `<kind>` is the `cursor.tool.kind` value. |
-| `cursor.tool.kind` | string | Always | `mcp` | `builtin`, the same values as on `cursor.tool.calls` |
+| `cursor.conversation.tool_io.direction` | string | Always | `arguments` \| `result`. `cursor.conversation.message.id` on this record is `<kind>:<tool_call_id>:<direction>`, where `<kind>` is the `cursor.tool.kind` value. |
+| `cursor.tool.kind` | string | Always | `mcp` \| `builtin`, the same values as on `cursor.tool.calls` |
 | `cursor.tool.name` | string | Always | For `mcp`, the customer-defined MCP tool name, secret-scrubbed and cut at 256 characters (open). For `builtin`, the Grok Build tool id in snake case (`shell`, `read`, `edit`, `grep`, `glob`, `web_search`, `task`, ...) |
-| `cursor.tool.status` | string | Always | `success` | `failure`. The same value on both sides of one call. |
+| `cursor.tool.status` | string | Always | `success` \| `failure`. The same value on both sides of one call. |
 | `cursor.tool_call.id` | string | Always | Join key for the two sides of a call, on every surface. A call whose id is not an opaque identifier produces no `tool_io` record |
 | `cursor.mcp.server.name` | string | Optional | `mcp` only. Customer-defined server display name, secret-scrubbed and cut at 256 characters (open) |
 | `cursor.subagent.id` | string | Optional | `cloud_agent` only. The in-process subagent that made the call. Cloud Agents rarely start in-process subagents. Absent on the top-level agent's calls and on every record a `Task` subagent exports under its own conversation id |
