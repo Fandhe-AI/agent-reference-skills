@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/overview, https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/limits, https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/claude-enterprise/releases / last verified: 2026-12-23 -->
 
 # MCP tunnels in Claude Enterprise
 
@@ -77,4 +77,4 @@ An Owner (Owner or Primary Owner) creates a tunnel and its tokens under **Organi
 ## Related
 
 - [overview.md](./overview.md)
-- [security.md](./security.md)
+- [security.md](./security.md) (Claude Platform tunnels only; do not apply its steps to a Claude Enterprise tunnel)
