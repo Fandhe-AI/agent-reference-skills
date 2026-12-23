@@ -1464,6 +1464,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- In `ModelMonitorSampling.MaxRecords`, the model is inconsistent with itself: the description says "Valid values are from 1 to 5000" but the `smithy.api#range` trait of the target shape is 1..10000. Both are kept as published.
 
 ## Related
 
