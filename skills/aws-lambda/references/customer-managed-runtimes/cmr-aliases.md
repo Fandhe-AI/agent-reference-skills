@@ -30,7 +30,7 @@ For example, the `prod` alias of the `companyphp8` runtime has the ARN `arn:aws:
 
 When you point an alias to a different version, functions that use the alias in the **Auto** runtime update mode move to that version at their next cold start. You don't need to update or redeploy these functions. Functions in other runtime update modes don't move automatically. For more information, see [How alias updates reach functions](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-resolution). To roll back, you point the alias back to the previous runtime version.
 
-No function uses a new runtime version until an alias points to it. The exception is a function that a consumer pins to that version by using the **Manual** runtime update mode.
+No function uses a new runtime version until an alias points to it. The exception is a function that a consumer sets to that version by using the **Manual** runtime update mode.
 
 ### How alias updates reach functions
 
@@ -44,7 +44,7 @@ The following table shows when Lambda resolves the alias to a runtime version fo
 | --- | --- | 
 | Auto (default) | At each cold start. The function picks up an alias change the next time Lambda initializes a new execution environment. | 
 | Function update | When you create or update the function. This includes calls to CreateFunction, UpdateFunctionCode, and UpdateFunctionConfiguration. | 
-| Manual | Never. Lambda ignores the alias, and the function uses the runtime version that you pin it to. | 
+| Manual | Never. Lambda ignores the alias, and the function uses the runtime version that you specify. | 
 
 With the **Auto** mode, an alias update doesn't reach all functions at once. Lambda replaces execution environments from time to time, so the update rolls out gradually as new environments start. Environments that are already running keep the old version until Lambda replaces them.
 
@@ -319,7 +319,7 @@ To roll back a runtime alias in the console, follow the steps in [To update a ru
 
    When the rollback is complete, `State` is `ACTIVE` and `RuntimeVersion` is `v8.3.1`.
 
-Runtime consumers can also roll back an individual function. To do this, the consumer pins the function to an earlier runtime version by using the **Manual** runtime update mode. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html).
+Runtime consumers can also roll back an individual function. To do this, the consumer sets the function to an earlier runtime version by using the **Manual** runtime update mode. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html).
 
 ### View runtime aliases
 
@@ -400,7 +400,7 @@ You can't delete a runtime version while an alias points to it. After you delete
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-aliases-compatibility`, `#cmr-aliases-create`, `#cmr-aliases-resolution`, `#cmr-aliases-update`, `#cmr-aliases-update-console`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#<fragment>); the wording is unchanged.
 

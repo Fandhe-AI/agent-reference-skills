@@ -81,8 +81,11 @@ Lambda doesn't provide managed runtimes for language versions which aren't sched
 To use a language version before Lambda provides a managed runtime for it, or a version that Lambda doesn't plan to support, you can create a [customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-customer-managed.html).
 
 The following list shows the target launch month for upcoming Lambda runtimes. These dates are indicative only and subject to change.
-- **Node.js 26** - November 2026
-- **Python 3.15** - November 2026
+- **Ruby 4.1** - March 2027
+- **Java 29** - October 2027
+- **Node.js 27** - November 2027
+- **Python 3.16** - November 2027
+- **.NET 12** - December 2027
 
 For information about how Lambda deprecates runtimes and a list of deprecated runtimes, see [Runtime deprecation](https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html).
 
@@ -128,7 +131,7 @@ aws lambda list-functions --function-version ALL --region {{us-east-1}} --output
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command of the runtime deprecation page that lists the functions using a given runtime identifier is shown here, because it applies the runtime identifiers (such as `nodejs24.x`) that this page lists.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 

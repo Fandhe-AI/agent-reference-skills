@@ -26,7 +26,7 @@ You can configure runtime management settings for your Lambda Event Functions us
 1. Under **Runtime management configuration**, choose one of the following:
    - To have your function update to the latest runtime version automatically, choose **Auto**.
    - To have your function update to the latest runtime version when you change the function, choose **Function update**.
-   - To pin your function to a specific runtime version, choose **Manual**, and then enter the runtime version ARN. You can find the runtime version ARN under **Runtime management configuration**. You can also find the ARN in the `INIT_START` line of your function logs. The ARN format differs for Lambda-managed runtimes and customer-managed runtimes. For more information, see [Identifying Lambda runtime version changes](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-identify).
+   - To use a specific runtime version, choose **Manual**, and then enter the runtime version ARN. You can find the runtime version ARN under **Runtime management configuration**. You can also find the ARN in your function logs. For more information, see [Identifying Lambda runtime version changes](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-identify).
 
    For more information about these options, see [Runtime update modes](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-controls).
 
@@ -34,7 +34,7 @@ You can configure runtime management settings for your Lambda Event Functions us
 
 **To configure how Lambda updates your runtime version (AWS CLI)**
 
-To configure runtime management for a function, run the [put-runtime-management-config](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-runtime-management-config.html) AWS CLI command. When using `Manual` mode, you must also provide the runtime version ARN. For functions that use a customer-managed runtime, specify a runtime version ARN of that runtime, such as `arn:aws:lambda:us-east-1:123456789012:runtime/companyphp8/version/v8.3.1`. To pin a function to a version of a customer-managed runtime, you also need additional permissions. For more information, see [Pin your function to a runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
+To configure runtime management for a function, run the [put-runtime-management-config](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-runtime-management-config.html) AWS CLI command. When using `Manual` mode, you must also provide the runtime version ARN. For functions that use a customer-managed runtime, specify a runtime version ARN of that runtime, such as `arn:aws:lambda:us-east-1:123456789012:runtime/companyphp8/version/v8.3.1`. To set a function to use a specific version of a customer-managed runtime, you also need additional permissions. For more information, see [Set your function to a specific runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin).
 
 ```
 aws lambda put-runtime-management-config \
@@ -59,7 +59,7 @@ In the rare event that a new runtime version is incompatible with your existing 
 
 Lambda doesn't impose a time limit on how long you can use any particular runtime version. However, we strongly recommend updating to the latest runtime version as soon as possible to benefit from the latest security patches, performance improvements, and features. Lambda provides the option to roll back to an earlier runtime version only as a temporary mitigation in the rare event of a runtime update compatibility issue. Functions using an earlier runtime version for an extended period might eventually experience degraded performance or issues, such as a certificate expiry, which can cause them to stop working properly.
 
-You can roll back the runtime version for functions that use Lambda-managed runtimes and for functions that use customer-managed runtimes. To pin a function that uses a customer-managed runtime to an earlier runtime version, you need the `lambda:AssociateRuntimeVersion` permission on the runtime version ARN, in addition to `lambda:PutRuntimeManagementConfig`. For more information, see [How access to customer-managed runtimes works](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html#cmr-permissions-how) and [Pin your function to a runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin). For a customer-managed runtime, the runtime publisher can also roll back a runtime alias for all functions that use it. For more information, see [Roll back a runtime update](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-rollback).
+You can roll back the runtime version for functions that use Lambda-managed runtimes and for functions that use customer-managed runtimes. To set a function that uses a customer-managed runtime to an earlier runtime version, you need the `lambda:AssociateRuntimeVersion` permission on the runtime version ARN, in addition to `lambda:PutRuntimeManagementConfig`. For more information, see [How access to customer-managed runtimes works](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html#cmr-permissions-how) and [Set your function to a specific runtime version](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html#cmr-using-pin). For a customer-managed runtime, the runtime publisher can also roll back a runtime alias for all functions that use it. For more information, see [Roll back a runtime update](https://docs.aws.amazon.com/lambda/latest/dg/cmr-aliases.html#cmr-aliases-rollback).
 
 You can roll back a runtime version in the following ways:
 - [Using the Manual runtime update mode](https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html#runtime-management-rollback-manual)
@@ -69,10 +69,13 @@ For more information, see [Introducing AWS Lambda runtime management controls](h
 
 #### Roll back a runtime version using Manual runtime update mode
 
-If your function version uses the **Auto** or **Function update** runtime update mode, you can roll back your runtime version using the **Manual** mode. For the [function version](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) you want to roll back, change the runtime version update mode to **Manual** and specify the ARN of the previous runtime version. For more information about finding the ARN of the previous runtime version, see [Identifying Lambda runtime version changes](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-identify). For customer-managed runtimes, specify a runtime version of the same runtime. The version must support your function's architecture.
+If your function version uses the **Auto** or **Function update** runtime update mode, you can roll back your runtime version using the **Manual** mode. For the [function version](https://docs.aws.amazon.com/lambda/latest/dg/configuration-versions.html) you want to roll back, change the runtime version update mode to **Manual** and specify the ARN of the previous runtime version. For more information about finding the ARN of the previous runtime version, see [View runtime version history](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html#runtime-management-identify-history). For customer-managed runtimes, specify a runtime version of the same runtime. The version must support your function's architecture.
 
 > [!NOTE]
 > If the `$LATEST` version of your function is configured to use **Manual** mode, then you can't change the CPU architecture or runtime version that your function uses. To make these changes, you must change to **Auto** or **Function update** mode.
+
+> [!NOTE]
+> If your function uses [SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html), you can't change the runtime update mode or runtime version of a published function version. To roll back, use **Manual** mode to set `$LATEST` to the earlier runtime version, publish a new function version from `$LATEST`, and then shift traffic to the new version. To publish a new function version, you must change the function's code or configuration (such as an environment variable). A runtime-only change, such as changing the runtime update mode or runtime version, isn't enough.
 
 #### Roll back a runtime version using published function versions
 
@@ -90,7 +93,7 @@ To meet patching requirements, Lambda customers typically rely on automatic runt
 
 Denying access to this operation causes all functions to default to the **Auto** mode. You can apply this restriction across your organization by using a [service control policies (SCP)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html). If you must roll back a function to an earlier runtime version, you can grant a policy exception on a case-by-case basis.
 
-For functions that use customer-managed runtimes, pinning a function to a runtime version also requires the `lambda:AssociateRuntimeVersion` permission. You can deny this action to prevent pinning to specific runtime versions. For more information, see [How access to customer-managed runtimes works](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html#cmr-permissions-how).
+For functions that use customer-managed runtimes, setting a function to a specific runtime version also requires the `lambda:AssociateRuntimeVersion` permission. You can deny this action to prevent principals from setting functions to specific runtime versions. For more information, see [How access to customer-managed runtimes works](https://docs.aws.amazon.com/lambda/latest/dg/cmr-permissions.html#cmr-permissions-how).
 
 ### Understanding the shared responsibility model for Lambda runtime management
 
@@ -120,9 +123,9 @@ For more information about shared responsibility with AWS, see [Shared Responsib
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtime-management-configure-settings.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
-- Caution: the source says "Denying access to this operation causes all functions to default to the **Auto** mode." The same page describes `PutRuntimeManagementConfig` as the operation used to choose the runtime update mode, so denying it blocks later changes to that setting. Before applying a deny policy or SCP, check the runtime management configuration of each function version and change any that is not **Auto** (for example **Manual** or **Function update**) to **Auto**; do not assume the deny policy resets existing settings.
+- Caution: the source says "Denying access to this operation causes all functions to default to the **Auto** mode." The same page describes `PutRuntimeManagementConfig` as the operation used to choose the runtime update mode, so denying it blocks later changes to that setting. Before applying a deny policy or SCP, check the runtime management configuration of each function version and change any that is not **Auto** (for example **Manual** or **Function update**) to **Auto** (published SnapStart function versions can't be changed: change `$LATEST` and publish a new version instead); do not assume the deny policy resets existing settings.
 
 ## Related
 
