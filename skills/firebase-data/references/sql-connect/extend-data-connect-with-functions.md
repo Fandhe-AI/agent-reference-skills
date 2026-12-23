@@ -97,7 +97,7 @@ export const processNewUserData = onMutationExecuted(
 | `data.payload.data` | Result of the mutation |
 | `data.payload.errors` | Errors; empty on success |
 | `params` | Captured values |
-| `authType` | `app_user`, `admin` or `unknown` |
+| `authType` | `app_user`, `admin` or `unknown` in the types of `firebase-functions` 7.4.1. The official guide also lists `unauthenticated`, for users who are not signed in |
 | `authId` | ID of the principal, if any |
 | `id`, `time`, `type`, `source` | CloudEvent fields |
 

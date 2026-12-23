@@ -274,7 +274,7 @@ db.ref("baskets").orderByChild("owner")
 - Very deep expressions can fail deployment (`HTTP 503`, or `HTTP 400` when the compiled ruleset exceeds 250 KB). Helpers at the root `service` scope are compiled into every child `match`.
 - Recursive wildcards propagate permissive rules to all nested paths.
 - The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
-- Version: the examples without a `rules_version` line run as version 1, the default. The two functions `isAdmin` and `isAuthorOrAdmin` are an excerpt: put them in a `service cloud.firestore` block of a file with `rules_version = '2';`, because `let` needs version 2.
+- Version: the examples without a `rules_version` line run as version 1, the default. The two functions `isAdmin` and `isAuthorOrAdmin` are an excerpt: put them inside `match /databases/{database}/documents` of a `service cloud.firestore` block, because `isAdmin` uses `$(database)`, and start the file with `rules_version = '2';`, because `let` needs version 2.
 - `get` and `list` in Cloud Firestore: the official pages name no version for them. Rules for collection group queries need version 2.
 - `get` and `list` in Cloud Storage: `list` needs version 2. The official pages name no version for `get`.
 - Source: https://firebase.google.com/docs/reference/rules/rules.String (`matches`, retrieved 2026-12-23)

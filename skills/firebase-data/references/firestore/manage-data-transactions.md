@@ -167,7 +167,7 @@ service cloud.firestore {
 
 ## Notes
 
-- The Security Rules example is a simplified illustration of `getAfter()`: both `match` blocks only check `request.auth != null` for writes, so any signed-in user can overwrite those documents. Add owner or role conditions in production (see [Fix insecure Security Rules](./security-insecure-rules.md)).
+- The Security Rules example is a simplified illustration of `getAfter()`: neither `match` block checks who the user is beyond `request.auth != null`. Any signed-in user can overwrite the countries, and also the cities when the same operation updates `last_updated` of the country. Add owner or role conditions in production (see [Fix insecure Security Rules](./security-insecure-rules.md)).
 - Reads must come before writes. A transaction function can run more than once on concurrent edits (finite retries), so it must not modify application state.
 - Transactions fail when the client is offline; batched writes execute even offline.
 - A failed transaction returns an error and writes nothing; no rollback is needed.
