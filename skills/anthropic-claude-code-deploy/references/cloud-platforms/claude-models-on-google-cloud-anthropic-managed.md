@@ -48,6 +48,7 @@ Pin model IDs for a team:
 
 ## Notes
 
+- Calling the Messages API directly on this platform is covered by the anthropic-api-core skill's platforms pages; this page covers routing the Claude Code CLI through it.
 - Prerequisites: Claude Code v2.1.307+, a project with the account setup complete, the `roles/claude.user` IAM role for each account that runs Claude Code, the project ID and workspace ID, and the gcloud CLI unless you use a service account key file.
 - With a service account key file, set `GOOGLE_APPLICATION_CREDENTIALS`. While that variable is set, Claude Code uses the named file and ignores the credentials saved by `gcloud auth application-default login`.
 - Verify with `/status` (`claude auth status --text` in CI): the `API provider` line must contain `on Google Cloud`.
