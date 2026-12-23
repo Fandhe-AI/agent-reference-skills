@@ -6,9 +6,20 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-iden
 
 A deployed Agent SDK agent can mint short-lived OIDC JWTs signed by Grok Build and exchange them for temporary cloud credentials or service tokens without storing static access keys in deployment secrets.
 
+Agent SDK tokens share the `https://api.cursor.com` issuer, discovery endpoints, signing keys, 5-minute lifetime, socket path, and per-pod rate limits documented in [Cloud Agents OIDC tokens](../cloud-agents/identity-oidc.md). They differ in four ways:
+
+| Aspect | Cloud Agents | Agent SDK deployments |
+| - | - | - |
+| Audience allowlist | Any valid `aud` string | Must be declared in `hosting.oidc.audiences`; undeclared audiences return HTTP `400`. |
+| Subject (`sub`) | `cloud_agent_id:<id>` (or projected `team_id:<id>` via `sub_claim`) | Always `agent_sdk_deployment_id:<deployment-id>`. Sending `sub_claim` returns HTTP `400`. |
+| Runtime claim (`agent_runtime`) | `"managed"` or `"self_hosted"` | `"agent_sdk"`. |
+| Additional claims | Includes owner, team, repository, branch, and turn claims | See [Token claims](#token-claims). No owner, team, repository, or session claims. |
+
 ## Signature / Usage
 
-Declare allowed audiences in `hosting.oidc.audiences` in `bot/agent.ts`:
+### Declare allowed audiences
+
+A deployed agent can only mint tokens for audiences declared in `hosting.oidc.audiences` in `bot/agent.ts`. If you omit `hosting.oidc.audiences`, every mint request fails with HTTP `400`.
 
 ```typescript
 // bot/agent.ts
@@ -24,7 +35,21 @@ export default defineAgent({
 });
 ```
 
-Mint a token with `getOidcToken` inside a tool, channel handler, or callback:
+Minting talks to a local Unix socket, so minting itself needs no egress entry. Calling the relying party to exchange the token still requires its hostname in `hosting.egressDomains`, such as `sts.amazonaws.com` (and any AWS service host your agent calls afterward).
+
+Audience rules:
+
+- List exact audience strings only. Wildcards (`*`) are rejected.
+- Declare at most 8 audiences per deployment.
+- Each audience must be 1 to 512 printable ASCII characters with no spaces or control characters.
+- Grok Build-reserved audiences (such as `cursor.com` hosts) are rejected at deploy time and at mint time.
+- Grok Build saves `hosting.oidc.audiences` when you deploy. Redeploy to add or remove an audience.
+
+## Options / Props
+
+### Mint a token with `getOidcToken`
+
+Import `getOidcToken` from `@grok/agent-sdk` and call it inside a tool, channel handler, or callback when your agent needs a token.
 
 ```typescript
 // bot/tools/assume_aws_role.ts
@@ -77,7 +102,47 @@ export default defineTool({
 });
 ```
 
-Call the identity socket directly (shell scripts, non-JavaScript tools, or when you need a `nonce` claim):
+Call `getOidcToken` inside a tool, handler, or callback, not at module load time.
+
+#### Return value and caching
+
+`getOidcToken(audience: string)` returns `Promise<OidcToken>`:
+
+| Field | Type | Meaning |
+| - | - | - |
+| `token` | `string` | Compact RS256-signed JWT. Never log it. |
+| `expiresAt` | `Date` | Token expiration timestamp from the socket's `expires_at` field. |
+
+`getOidcToken` caches one token per audience in memory and refreshes it 60 seconds before `expiresAt`. Concurrent callers for the same audience share a single in-flight mint request. Each mint request times out after 20 seconds.
+
+#### Error handling
+
+`getOidcToken` throws `OidcTokenError` (a subclass of `Error` with `name === "OidcTokenError"`) on failure:
+
+| Field | Type | Meaning |
+| - | - | - |
+| `code` | `OidcTokenErrorCode` | Failure category listed below. |
+| `status` | `number \| undefined` | HTTP status code from the identity socket when an HTTP response was received. |
+| `reason` | `string \| undefined` | Machine-readable `error` string from the socket's JSON error body, when present. |
+
+`OidcTokenErrorCode` values:
+
+| `code` | Typical `status` | Cause | What to do |
+| - | - | - | - |
+| `"not_hosted"` | `undefined` | No identity socket exists (for example, during local `agent-sdk dev` or `agent-sdk serve`). | Use local credentials in development or skip OIDC locally. |
+| `"refused"` | `403` | The deployment is not running (stopped or deleted) or OIDC minting is disabled for this deployment. | Treat as non-retryable. Check deployment status. |
+| `"rate_limited"` | `429` | The per-pod mint rate limit was exceeded. | Back off and retry. Prefer `getOidcToken` caching over repeated raw calls. |
+| `"timeout"` | `undefined` | The mint request did not finish within 20 seconds. | Retry with backoff. |
+| `"malformed"` | `undefined` | The socket returned HTTP `200` with invalid JSON, missing `token` or `expires_at`, or a body larger than 64 KiB. | Retry or inspect runtime logs. |
+| `"failed"` | `400`, `5xx`, or `undefined` | Another HTTP error or socket transport failure. | Check `status`. HTTP `400` means fix the request or declare the audience in `hosting.oidc.audiences`; `5xx` errors are retryable. |
+
+When you request an audience that is not listed in `hosting.oidc.audiences`, the socket returns HTTP `400` and `getOidcToken` throws `OidcTokenError` with `code: "failed"` and `status: 400`. Branch on `code` and `status` rather than matching `reason`, which can change.
+
+### Call the identity socket directly
+
+Use the local Unix domain socket directly from shell scripts, non-JavaScript tools, or when you need a `nonce` claim (which `getOidcToken` does not accept).
+
+The socket path is in `$CURSOR_AGENT_SOCKET`, defaulting to `/run/cursor/api.sock`. Send `POST /v1/tokens/oidc` with `Content-Type: application/json` (maximum body size 4 KB):
 
 ```bash
 curl --silent --show-error --fail-with-body \
@@ -86,6 +151,11 @@ curl --silent --show-error --fail-with-body \
   -d '{"aud":"sts.amazonaws.com"}' \
   http://localhost/v1/tokens/oidc
 ```
+
+Request fields:
+
+- `aud` (required string): exact audience declared in `hosting.oidc.audiences`.
+- `nonce` (optional string): opaque printable ASCII string with no spaces, up to 512 characters, echoed into the JWT `nonce` claim.
 
 Success response (`200 OK`):
 
@@ -96,7 +166,34 @@ Success response (`200 OK`):
 }
 ```
 
-AWS IAM trust policy that pins both `api.cursor.com:aud` and `api.cursor.com:sub` with `StringEquals`:
+`expires_at` is the token expiration in Unix seconds and matches the JWT `exp` claim.
+
+An undeclared audience, a Grok Build-reserved audience, an invalid `aud`, or a `sub_claim` field returns HTTP `400` with a JSON error object whose `error` string can change.
+
+See [Cloud Agents OIDC tokens](../cloud-agents/identity-oidc.md) for the full socket HTTP status code table and per-pod rate limits.
+
+### Token claims
+
+Tokens are signed with `RS256` and include `alg`, `kid`, and `typ: "JWT"` in the header. Every Agent SDK token carries these claims:
+
+| Claim | Value | Notes |
+| - | - | - |
+| `iss` | `https://api.cursor.com` | Same issuer as Cloud Agents. |
+| `sub` | `agent_sdk_deployment_id:<deployment-id>` | `<deployment-id>` is the deployment public ID (`asd_` followed by 32 lowercase hex characters). |
+| `aud` | Requested audience string | Always a single string matching an entry in `hosting.oidc.audiences`. |
+| `iat` | Unix seconds | Issued-at time. |
+| `nbf` | `iat - 5` | Allows 5 seconds of clock skew. |
+| `exp` | `iat + 300` | Valid for 5 minutes. |
+| `jti` | UUID | Unique token ID per mint. |
+| `agent_runtime` | `"agent_sdk"` | Identifies an Agent SDK deployment token. |
+| `nonce` | Optional string | Present only when sent on a raw socket request. |
+
+### Configure an AWS IAM trust policy
+
+1. In AWS IAM, add `https://api.cursor.com` as an OpenID Connect identity provider with `sts.amazonaws.com` as an audience (if your AWS account does not already have one).
+2. Declare `"sts.amazonaws.com"` in `hosting.oidc.audiences` and `hosting.egressDomains`, then deploy your agent.
+3. Find your deployment's exact `sub` claim (`agent_sdk_deployment_id:asd_<32 hex chars>`). You can read `sub` from the JWT payload of a minted token during initial setup. Redeploying the same slug keeps the same deployment public ID; deleting and recreating a deployment generates a new one.
+4. Attach a trust policy to your IAM role that pins both `api.cursor.com:aud` and `api.cursor.com:sub` with `StringEquals`:
 
 ```json
 {
@@ -119,71 +216,52 @@ AWS IAM trust policy that pins both `api.cursor.com:aud` and `api.cursor.com:sub
 }
 ```
 
-## Options / Props
+Never replace the `sub` value with a wildcard such as `agent_sdk_deployment_id:*`. A wildcard trusts every Agent SDK deployment on Grok Build.
 
-Differences from Cloud Agents OIDC tokens:
+### Verification, rate limits, and trust model
 
-| Aspect | Cloud Agents | Agent SDK deployments |
-| - | - | - |
-| Audience allowlist | Any valid `aud` string | Must be declared in `hosting.oidc.audiences`; undeclared audiences return HTTP `400`. |
-| Subject (`sub`) | `cloud_agent_id:<id>` (or projected `team_id:<id>` via `sub_claim`) | Always `agent_sdk_deployment_id:<deployment-id>`. Sending `sub_claim` returns HTTP `400`. |
-| Runtime claim (`agent_runtime`) | `"managed"` or `"self_hosted"` | `"agent_sdk"`. |
-| Additional claims | Includes owner, team, repository, branch, and turn claims | See [Token claims](#token-claims). No owner, team, repository, or session claims. |
+For OIDC discovery (`https://api.cursor.com/.well-known/openid-configuration`), JWKS (`https://api.cursor.com/keys`), JWT signature verification steps, and per-pod rate limits, see [Cloud Agents OIDC tokens](../cloud-agents/identity-oidc.md).
 
-`getOidcToken(audience: string)` returns `Promise<OidcToken>`:
+Keep the deployment trust boundary in mind when scoping external roles:
 
-| Field | Type | Meaning |
-| - | - | - |
-| `token` | `string` | Compact RS256-signed JWT. Never log it. |
-| `expiresAt` | `Date` | Token expiration timestamp from the socket's `expires_at` field. |
+- Any code or tool running inside the deployment pod that can reach the identity socket can mint tokens for any audience declared in `hosting.oidc.audiences`.
+- The platform sets `sub` from the deployment identity, so one deployment cannot impersonate another.
+- Tokens represent the deployment as a whole, not a single session, tool, or end user. Grant the external role only the permissions that the deployment should hold.
 
-`OidcTokenError` fields:
+### Call Grok Build APIs without `CURSOR_API_KEY`
 
-| Field | Type | Meaning |
-| - | - | - |
-| `code` | `OidcTokenErrorCode` | Failure category listed below. |
-| `status` | `number \| undefined` | HTTP status code from the identity socket when an HTTP response was received. |
-| `reason` | `string \| undefined` | Machine-readable `error` string from the socket's JSON error body, when present. |
+Deployed agents do not need a static `CURSOR_API_KEY` secret to call Grok Build APIs. Use `getClient()` from `@grok/agent-sdk`:
 
-`OidcTokenErrorCode` values:
+- On a hosted pod, the client uses the Grok Build API key that Grok Build hosting binds to the pod. When the pod has no bound key, or Grok Build turns on pod tokens for the deployment, the client mints a deployment OIDC token for the built-in `https://cursor.com/agent-sdk/token-exchange` audience and exchanges it at `POST /v0/agent-sdk/federated-token` for a short-lived, deployment-scoped bearer token. You do not need to add that audience to `hosting.oidc.audiences`.
+- In local development (no pod identity socket), `getClient()` falls back to `options.apiKey`, `CURSOR_API_KEY`, `CURSOR_API_KEY_FILE`, `CURSOR_SERVICE_ACCOUNT_KEY`, `agent-sdk login`, or `Cursor.auth.login()` stored credentials.
 
-| `code` | Typical `status` | Cause | What to do |
-| - | - | - | - |
-| `"not_hosted"` | `undefined` | No identity socket exists (for example, during local `agent-sdk dev` or `agent-sdk serve`). | Use local credentials in development or skip OIDC locally. |
-| `"refused"` | `403` | The deployment is not running (stopped or deleted) or OIDC minting is disabled for this deployment. | Treat as non-retryable. Check deployment status. |
-| `"rate_limited"` | `429` | The per-pod mint rate limit was exceeded. | Back off and retry. Prefer `getOidcToken` caching over repeated raw calls. |
-| `"timeout"` | `undefined` | The mint request did not finish within 20 seconds. | Retry with backoff. |
-| `"malformed"` | `undefined` | The socket returned HTTP `200` with invalid JSON, missing `token` or `expires_at`, or a body larger than 64 KiB. | Retry or inspect runtime logs. |
-| `"failed"` | `400`, `5xx`, or `undefined` | Another HTTP error or socket transport failure. | Check `status`. HTTP `400` means fix the request or declare the audience in `hosting.oidc.audiences`; `5xx` errors are retryable. |
+#### Use `getClient` for Grok Build API calls
 
-### Token claims
+```typescript
+import { getClient } from "@grok/agent-sdk";
 
-| Claim | Value | Notes |
-| - | - | - |
-| `iss` | `https://api.cursor.com` | Same issuer as Cloud Agents. |
-| `sub` | `agent_sdk_deployment_id:<deployment-id>` | `<deployment-id>` is the deployment public ID (`asd_` followed by 32 lowercase hex characters). |
-| `aud` | Requested audience string | Always a single string matching an entry in `hosting.oidc.audiences`. |
-| `iat` | Unix seconds | Issued-at time. |
-| `nbf` | `iat - 5` | Allows 5 seconds of clock skew. |
-| `exp` | `iat + 300` | Valid for 5 minutes. |
-| `jti` | UUID | Unique token ID per mint. |
-| `agent_runtime` | `"agent_sdk"` | Identifies an Agent SDK deployment token. |
-| `nonce` | Optional string | Present only when sent on a raw socket request. |
+const cursor = getClient();
+
+// Relative API requests attach `Authorization: Bearer <token>`, refresh 60s
+// before expiry, retry once on 401 or 403, and reject redirects or cross-origin URLs:
+const response = await cursor.fetch("/v0/agents");
+const data = await response.json();
+
+// `cursor.token` is a bound function for callers that construct their own transport:
+const token = await cursor.token();
+```
+
+Each `getClient()` instance caches its exchanged token in memory, coalesces concurrent refreshes, refreshes proactively 60 seconds before expiry, falls back to the still-valid cached token if a proactive refresh fails transiently, and retries a hosted call once when the exchanged token gets `401` or `403`: with the bound key when the pod has one, otherwise with a fresh token after a `401`.
+
+#### Migrate existing agents off `CURSOR_API_KEY`
+
+1. Replace `process.env.CURSOR_API_KEY` reads with `const cursor = getClient()` (`await cursor.fetch("/v0/...")` or `await cursor.token()`).
+2. Keep `CURSOR_API_KEY`, `agent-sdk login`, or `Cursor.auth.login()` only for local development. On a hosted pod, `getClient()` picks the pod's credential.
 
 ## Notes
 
-- Agent SDK tokens share the `https://api.cursor.com` issuer, discovery endpoints, signing keys, 5-minute lifetime, socket path, and per-pod rate limits documented in Cloud Agents OIDC tokens (https://docs.grok.com/build/agents-window/cloud-agent/identity). That page also holds OIDC discovery (`https://api.cursor.com/.well-known/openid-configuration`), JWKS (`https://api.cursor.com/keys`), JWT verification steps, and the full socket status code table.
-- If you omit `hosting.oidc.audiences`, every mint request fails with HTTP `400`. Minting talks to a local Unix socket, so minting itself needs no egress entry; calling the relying party to exchange the token still requires its hostname in `hosting.egressDomains` (and any AWS service host your agent calls afterward).
-- Audience rules: list exact strings only (wildcards `*` are rejected); at most 8 audiences per deployment; each 1 to 512 printable ASCII characters with no spaces or control characters; Grok Build-reserved audiences (such as `cursor.com` hosts) are rejected at deploy and mint time. `hosting.oidc.audiences` is saved when you deploy; redeploy to add or remove an audience.
-- Call `getOidcToken` inside a tool, handler, or callback, not at module load time. It caches one token per audience in memory and refreshes it 60 seconds before `expiresAt`. Concurrent callers for the same audience share a single in-flight mint request. Each mint request times out after 20 seconds.
-- `OidcTokenError` is a subclass of `Error` with `name === "OidcTokenError"`. An undeclared audience makes the socket return HTTP `400`, so `getOidcToken` throws with `code: "failed"` and `status: 400`. Branch on `code` and `status` rather than matching `reason`, which can change.
-- Direct socket: the path is in `$CURSOR_AGENT_SOCKET`, defaulting to `/run/cursor/api.sock`. Send `POST /v1/tokens/oidc` with `Content-Type: application/json` (maximum body size 4 KB). Request fields: `aud` (required string, exact audience declared in `hosting.oidc.audiences`) and `nonce` (optional opaque printable ASCII string with no spaces, up to 512 characters, echoed into the JWT `nonce` claim). `expires_at` is the expiration in Unix seconds and matches the JWT `exp` claim. An undeclared audience, a reserved audience, an invalid `aud`, or a `sub_claim` field returns HTTP `400` with a JSON error object whose `error` string can change.
-- Tokens are signed with `RS256` and include `alg`, `kid`, and `typ: "JWT"` in the header.
-- AWS IAM setup: (1) add `https://api.cursor.com` as an OpenID Connect identity provider with `sts.amazonaws.com` as an audience if your account does not already have one; (2) declare `"sts.amazonaws.com"` in `hosting.oidc.audiences` and `hosting.egressDomains`, then deploy; (3) find your deployment's exact `sub` (`agent_sdk_deployment_id:asd_<32 hex chars>`), e.g. from the JWT payload of a minted token during initial setup. Redeploying the same slug keeps the same deployment public ID; deleting and recreating generates a new one; (4) attach a trust policy pinning both `aud` and `sub` with `StringEquals`.
-- Never replace the `sub` value with a wildcard such as `agent_sdk_deployment_id:*`; a wildcard trusts every Agent SDK deployment on Grok Build.
-- Trust boundary: any code or tool running inside the deployment pod that can reach the identity socket can mint tokens for any audience declared in `hosting.oidc.audiences`. The platform sets `sub` from the deployment identity, so one deployment cannot impersonate another. Tokens represent the deployment as a whole, not a single session, tool, or end user; grant the external role only the permissions the deployment should hold.
 - This is Grok Build Agent SDK deployment identity, distinct from Claude Code, OpenAI Codex, and OpenCode authentication.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/workload-identity (retrieved 2026-12-23)
 
 ## Related
 
