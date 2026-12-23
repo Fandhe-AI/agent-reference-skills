@@ -48,7 +48,7 @@ pnpm add bullmq
 bun add bullmq
 ```
 
-Install commands from the official quick-start (v6.7.6). Bun can also be used through Bun's built-in Redis client.
+Install commands from the official quick-start (v6.9.1). Bun can also be used through Bun's built-in Redis client.
 
 ## Starting a local development Redis (Docker)
 
@@ -66,7 +66,7 @@ From the official quick-start, adapted for local development (disposable Redis, 
 pip install bullmq
 ```
 
-To use the PostgreSQL backend, add the `postgres` extra (psycopg driver) (v6.7.6 Python introduction):
+To use the PostgreSQL backend, add the `postgres` extra (psycopg driver) (v6.9.1 Python introduction):
 
 ```sh
 pip install "bullmq[postgres]"

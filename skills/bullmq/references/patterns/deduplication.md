@@ -37,7 +37,7 @@ const worker = new Worker(
   'Paint',
   async job => {
     if (job.name === 'paint-trigger') {
-      // 90秒間の重複排除付きジョブを追加
+      // Add a job that will be deduplicated for 90 seconds.
       await myQueue.add(
         'house',
         { color: 'white' },
@@ -48,22 +48,25 @@ const worker = new Worker(
   { connection },
 );
 
-await myQueue.upsertJobScheduler('repeat', {
-  pattern: '* * * * *', // 毎分実行
-  template: {
+await myQueue.upsertJobScheduler(
+  'repeat',
+  { pattern: '* * * * *' }, // every minute
+  {
     name: 'paint-trigger',
     data: {},
   },
-});
+);
 ```
 
-## 注意点
+## Notes
 
 - `removeDeduplicationKey` を呼ばないと、同じ deduplication ID のジョブは追加されない
 - Job Scheduler の `JobSchedulerTemplateOptions` に直接 deduplication を設定することはできない
 - `ttl` を指定すると、指定時間経過後に自動的に deduplication キーが削除される
+- The scheduler template (`name`, `data`) is the third argument of `upsertJobScheduler`; the second is the repeat options.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/patterns/deduplication.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [Add Job API Reference](https://api.docs.bullmq.io/classes/v5.Queue.html#add)
 - [Remove Deduplication Key API Reference](https://api.docs.bullmq.io/classes/v5.Job.html#removededuplicationkey)

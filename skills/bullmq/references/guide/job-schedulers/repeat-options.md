@@ -9,7 +9,7 @@
 | `every` | `number` | 繰り返し間隔（ミリ秒） |
 | `pattern` | `string` | cron 式 |
 | `startDate` | `Date` | スケジュール開始日。この日以降からジョブが生成される |
-| `endDate` | `Date` | スケジュール終了日。この日以降はジョブが生成されない |
+| `endDate` | `Date` | スケジュール終了日（`every` では終了後のジョブが 1 件生成されうる。Notes 参照） |
 | `limit` | `number` | 最大繰り返し回数。この回数に達すると以降のジョブは生成されない |
 | `immediately` | `boolean` | 即時実行（非推奨: v5.19.0 以降はデフォルトで即時実行） |
 
@@ -25,8 +25,8 @@ const myQueue = new Queue('my-dated-jobs', { connection });
 await myQueue.upsertJobScheduler(
   'start-later-job',
   {
-    every: 60000, // 毎分
-    startDate: new Date('2024-10-15T00:00:00Z'),
+    every: 60000, // every minute
+    startDate: new Date(Date.now() + 24 * 60 * 60 * 1000), // start in 24 hours
   },
   {
     name: 'timed-start-job',
@@ -43,8 +43,8 @@ await myQueue.upsertJobScheduler(
 await myQueue.upsertJobScheduler(
   'end-soon-job',
   {
-    every: 60000,
-    endDate: new Date('2024-11-01T00:00:00Z'),
+    every: 60000, // every minute
+    endDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // end in 7 days
   },
   {
     name: 'timed-end-job',
@@ -89,16 +89,18 @@ await myQueue.upsertJobScheduler(
 );
 ```
 
-> **Note:** `every` オプションは固定時間間隔に基づいてスケジュールされます。例えば 2000ms の間隔を設定すると、ジョブはクロックの偶数秒（0, 2, 4, 6, 8...）にトリガーされます。`immediately` を使うと、間隔のアラインメントに関係なく最初のジョブが即座に実行されます。
+`immediately` が有用なのは `pattern` スケジューラの場合。そのままでは最初のジョブが pattern に一致する最初の時刻まで待つ。`every` スケジューラの最初のジョブは常に即時に生成される。
 
-## 注意点
+## Notes
 
 - バージョン 5.19.0 以降、`immediately` オプションは非推奨。新規挿入された Job Scheduler の最初の繰り返しは常に即時実行される（既存スケジューラの `upsertJobScheduler` は `every` 間隔に従う）
 - `startDate` と `endDate` を組み合わせることで、特定期間のみ有効なスケジュールを設定できる
 - `limit` に達した後は、そのスケジューラからジョブは生成されなくなる
-- 月次など長い間隔を設定した場合、`immediately` なしでは月初まで待機する必要があった（v5.19.0 以前）
+- With `every`, the first job is produced as soon as the job scheduler is added (or at its `startDate`), and the following ones one interval apart: the intervals are not aligned with the clock. With the `offset` option, the jobs are instead due `offset` milliseconds after each multiple of the interval, starting with the next one.
+- An `every` scheduler compares `endDate` with the current time when it schedules its next job, not with that job's due time. So it can still produce one job due after `endDate`, up to one interval later ([#5190](https://github.com/taskforcesh/bullmq/issues/5190)). The Go SDK compares the due time instead, and produces no such job.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/job-schedulers/repeat-options.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [Job Schedulers](./job-schedulers.md)
 - [Repeat Strategies](./repeat-strategies.md)
