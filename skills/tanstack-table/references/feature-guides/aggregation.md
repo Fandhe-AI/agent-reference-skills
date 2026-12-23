@@ -51,7 +51,8 @@ column.getAggregationValue<number>()
 ## Notes
 
 - Aggregation does not require a grouped row model — grand totals and row-subset totals work on ordinary tables. Register `columnGroupingFeature` + `groupedRowModel` separately only for grouped aggregation.
-- Built-in `aggregationFn`s: `sum`, `count`, `min`, `max`, `extent` (`[min, max]`), `mean`, `median`, `unique`, `uniqueCount`, `first`, `last`. `'auto'` infers `sum` for numbers, `extent` for Dates.
+- Built-in `aggregationFn`s: `sum`, `count`, `min`, `max`, `extent` (`[min, max]`), `mean`, `median`, `unique`, `uniqueCount`, `first`, `last`. `min` / `max` / `extent` ignore `NaN`; `median` ignores `NaN` and values that are not numbers.
+- `aggregationFn: 'auto'` inspects the first non-nullish core row value. Numbers resolve to a registered `sum`, valid Dates resolve to a registered `extent`, and other values do not resolve an aggregation.
 - `column.getAggregationValue({ rows, maxDepth })` runs over any explicit row model/subset; the no-argument default call is cached by row model, depth, registry, and column option.
 - Custom aggregations use `constructAggregationFn({ aggregate, merge? })`; the `aggregate` context includes `rows` (depth-selected), `getValue`, `column`, `columnId`, `maxDepth`, `table`, and (in grouped aggregation) `groupingRow`/`subRows`.
 - `cell.getIsAggregated()` belongs to `rowAggregationFeature`, not to grouping alone — a grouping-only table without aggregation does not expose it.

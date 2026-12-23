@@ -7,12 +7,12 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/header-g
 Group columns under shared headers with `columnHelper.group` and render the multi-row header with `colSpan`.
 
 ```tsx
-import * as React from 'react'
 import {
   createColumnHelper,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import * as React from 'react'
 import { makeData } from './makeData'
 import type { Person } from './makeData'
 

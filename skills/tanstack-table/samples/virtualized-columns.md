@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/virtuali
 Virtualize both columns (horizontal, with empty padding cells) and rows (dynamic height) using `@tanstack/react-virtual`.
 
 ```tsx
-import React from 'react'
 import {
   columnResizingFeature,
   columnSizingFeature,
@@ -20,6 +19,7 @@ import {
   useTable,
 } from '@tanstack/react-table'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import React from 'react'
 import { makeColumns, makeData } from './makeData'
 import type { ReactTable } from '@tanstack/react-table'
 import type { Person } from './makeData'

@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/cell-spa
 Merge adjacent cells vertically (`spanRows`) or horizontally (`spanColumns`) with `cellSpanningFeature`.
 
 ```tsx
-import * as React from 'react'
 import {
   cellSpanningFeature,
   columnVisibilityFeature,
@@ -15,6 +14,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import * as React from 'react'
 import { makeSummaryData } from './makeData'
 import type { SummaryRow } from './makeData'
 
