@@ -2,9 +2,9 @@
 name: uv
 description: >
   uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャー) のリファレンス。
-  pyproject.toml, uv.lock, uv init / add / sync / run / lock, uv pip, uv venv, uvx / uv tool,
+  pyproject.toml, uv.lock, tls-ca-store, uv init / add / sync / run / lock, uv pip, uv venv, uvx / uv tool,
   uv python install / pin, PEP 723, tool.uv.sources, uv build / publish, uv_build,
-  uv.toml, tls-ca-store, UV_* 環境変数, uv auth, proxy-index, Docker / GitHub Actions / PyTorch 連携。
+  uv.toml, UV_* 環境変数, uv auth, proxy-index, Docker / GitHub Actions / PyTorch 連携。
 user-invocable: false
 ---
 
@@ -22,10 +22,10 @@ uv 0.14.0 (GitHub tag `0.14.0` = commit `5fa93ac02c84eea0a6dd6eb672562b94d79a75a
 ### 未追従（0.14.0 の差分が未反映）
 
 - `references/build-publish/`（`uv_build>=0.14.0,<0.15`、スクリプト名検査、`--check-url` の基準、`--attestations`、`--tls-ca-store`、tar 退避策）
-- `references/projects/` の `init.md`・`workspaces.md`（`uv_build` の範囲）、`layout.md`・`run.md`・`dependencies.md`（`.venv` redirect、Ctrl-C / Ctrl-Break、PyTorch 例の `conflicts`）
+- `references/projects/` の `workspaces.md`（`uv_build` の範囲）、`layout.md`・`run.md`・`dependencies.md`（`.venv` redirect、Ctrl-C / Ctrl-Break、PyTorch 例の `conflicts`）
 - `references/pip-interface/environments.md`（Conda base）、`references/tools/tools.md`（proxy index の upgrade）、`references/getting-started/getting-help.md`（`uv -V`）
 - `references/project-commands/`（`uv-run.md` の Notes 以外）と `references/tools/uv-tool-{install,upgrade}.md` の `--no-build-package` / `--no-binary-package` オプション表
-- 版文字列 0.13.13 が残るページ: `references/getting-started/` の `installation.md`・`reproducible-examples.md`、`references/integrations/` の `aws-lambda.md`・`pre-commit.md`、`samples/docker-multistage.md`、`scripts/install.md`
+- 版文字列 0.13.13 が残るページ: `scripts/install.md`
 
 ## ディレクトリ構成
 

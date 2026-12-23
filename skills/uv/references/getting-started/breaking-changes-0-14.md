@@ -19,6 +19,8 @@ ENV UV_TLS_CA_STORE=bundled
 
 Lock a script that runs with `UV_LOCKED` or `UV_FROZEN` set, or deliberately lower a lockfile revision:
 
+Adapted (not in the official docs): assembled from commands quoted inline in the 0.14.0 CHANGELOG.
+
 ```console
 $ uv lock --script example.py
 $ uv lock --refresh
@@ -26,12 +28,16 @@ $ uv lock --refresh
 
 Check which directory is the cache before bypassing the cache tag check. `--force` also skips the wait for the cache lock, so make sure the cache is not in use:
 
+Adapted (not in the official docs): assembled from commands quoted inline in the 0.14.0 CHANGELOG.
+
 ```console
 $ uv cache dir
 $ uv cache clean --force
 ```
 
 Skip configuration discovery without the removed global `--isolated` flag:
+
+Adapted (not in the official docs): assembled from commands quoted inline in the 0.14.0 CHANGELOG.
 
 ```console
 $ uv --no-config pip install requests
@@ -50,6 +56,7 @@ build-backend = "uv_build"
 ## Notes
 
 - Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
+- The `console` examples on this page are assembled from commands that the CHANGELOG quotes inline; they are not code blocks in the official docs.
 
 ### Breaking changes
 
