@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
 # Amazon Relational Database Service operations (rds) (part 2/9)
@@ -35,7 +35,7 @@ Response (`CreateDBClusterParameterGroupResult`):
 
 Errors: [`DBParameterGroupAlreadyExistsFault`](shapes-1.md#dbparametergroupalreadyexistsfault), [`DBParameterGroupQuotaExceededFault`](shapes-1.md#dbparametergroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBClusterParameterGroup`, lines 5789-5805 of the model file, verbatim): To create a DB cluster parameter group
+Example from the model (`smithy.api#examples` of `CreateDBClusterParameterGroup`, lines 6660-6676 of the model file, verbatim): To create a DB cluster parameter group
 
 ```json
           {
@@ -81,7 +81,7 @@ Response (`CreateDBClusterSnapshotResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterSnapshotAlreadyExistsFault`](shapes-1.md#dbclustersnapshotalreadyexistsfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBClusterSnapshot`, lines 5898-5932 of the model file, verbatim): To create a DB cluster snapshot
+Example from the model (`smithy.api#examples` of `CreateDBClusterSnapshot`, lines 6769-6803 of the model file, verbatim): To create a DB cluster snapshot
 
 ```json
           {
@@ -281,7 +281,7 @@ Response (`CreateDBInstanceReadReplicaResult`):
 
 Errors: [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceAlreadyExistsFault`](shapes-1.md#dbinstancealreadyexistsfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotAllowedFault`](shapes-1.md#dbsubnetgroupnotallowedfault), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InstanceQuotaExceededFault`](shapes-2.md#instancequotaexceededfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSubnetGroupFault`](shapes-2.md#invaliddbsubnetgroupfault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`ProvisionedIopsNotAvailableInAZFault`](shapes-2.md#provisionediopsnotavailableinazfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`TenantDatabaseQuotaExceededFault`](shapes-3.md#tenantdatabasequotaexceededfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `CreateDBInstanceReadReplica`, lines 6688-6704 of the model file, verbatim): To create a DB instance read replica
+Example from the model (`smithy.api#examples` of `CreateDBInstanceReadReplica`, lines 7559-7575 of the model file, verbatim): To create a DB instance read replica
 
 ```json
           {
@@ -328,7 +328,7 @@ Response (`CreateDBParameterGroupResult`):
 
 Errors: [`DBParameterGroupAlreadyExistsFault`](shapes-1.md#dbparametergroupalreadyexistsfault), [`DBParameterGroupQuotaExceededFault`](shapes-1.md#dbparametergroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBParameterGroup`, lines 7057-7073 of the model file, verbatim): To create a DB parameter group
+Example from the model (`smithy.api#examples` of `CreateDBParameterGroup`, lines 7928-7944 of the model file, verbatim): To create a DB parameter group
 
 ```json
           {
@@ -436,7 +436,7 @@ Response (`CreateDBSecurityGroupResult`):
 
 Errors: [`DBSecurityGroupAlreadyExistsFault`](shapes-1.md#dbsecuritygroupalreadyexistsfault), [`DBSecurityGroupNotSupportedFault`](shapes-1.md#dbsecuritygroupnotsupportedfault), [`DBSecurityGroupQuotaExceededFault`](shapes-1.md#dbsecuritygroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBSecurityGroup`, lines 7376-7386 of the model file, verbatim): To create a DB security group.
+Example from the model (`smithy.api#examples` of `CreateDBSecurityGroup`, lines 8247-8257 of the model file, verbatim): To create a DB security group.
 
 ```json
           {
@@ -514,7 +514,7 @@ Response (`CreateDBSnapshotResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBSnapshotAlreadyExistsFault`](shapes-1.md#dbsnapshotalreadyexistsfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateDBSnapshot`, lines 7545-7579 of the model file, verbatim): To create a DB snapshot
+Example from the model (`smithy.api#examples` of `CreateDBSnapshot`, lines 8416-8450 of the model file, verbatim): To create a DB snapshot
 
 ```json
           {
@@ -579,7 +579,7 @@ Response (`CreateDBSubnetGroupResult`):
 
 Errors: [`DBSubnetGroupAlreadyExistsFault`](shapes-1.md#dbsubnetgroupalreadyexistsfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupQuotaExceededFault`](shapes-1.md#dbsubnetgroupquotaexceededfault), [`DBSubnetQuotaExceededFault`](shapes-1.md#dbsubnetquotaexceededfault), [`InvalidSubnet`](shapes-2.md#invalidsubnet)
 
-Example from the model (`smithy.api#examples` of `CreateDBSubnetGroup`, lines 7650-7694 of the model file, verbatim): To create a DB subnet group
+Example from the model (`smithy.api#examples` of `CreateDBSubnetGroup`, lines 8521-8565 of the model file, verbatim): To create a DB subnet group
 
 ```json
           {
@@ -657,7 +657,7 @@ Response (`CreateEventSubscriptionResult`):
 
 Errors: [`EventSubscriptionQuotaExceededFault`](shapes-1.md#eventsubscriptionquotaexceededfault), [`SNSInvalidTopicFault`](shapes-2.md#snsinvalidtopicfault), [`SNSNoAuthorizationFault`](shapes-2.md#snsnoauthorizationfault), [`SNSTopicArnNotFoundFault`](shapes-2.md#snstopicarnnotfoundfault), [`SourceNotFoundFault`](shapes-2.md#sourcenotfoundfault), [`SubscriptionAlreadyExistFault`](shapes-3.md#subscriptionalreadyexistfault), [`SubscriptionCategoryNotFoundFault`](shapes-3.md#subscriptioncategorynotfoundfault)
 
-Example from the model (`smithy.api#examples` of `CreateEventSubscription`, lines 7782-7810 of the model file, verbatim): To create an event subscription
+Example from the model (`smithy.api#examples` of `CreateEventSubscription`, lines 8799-8827 of the model file, verbatim): To create an event subscription
 
 ```json
           {
@@ -721,7 +721,7 @@ Response (`CreateGlobalClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`GlobalClusterAlreadyExistsFault`](shapes-2.md#globalclusteralreadyexistsfault), [`GlobalClusterQuotaExceededFault`](shapes-2.md#globalclusterquotaexceededfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBShardGroupStateFault`](shapes-2.md#invaliddbshardgroupstatefault), [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `CreateGlobalCluster`, lines 7908-7928 of the model file, verbatim): To create a global DB cluster
+Example from the model (`smithy.api#examples` of `CreateGlobalCluster`, lines 8925-8945 of the model file, verbatim): To create a global DB cluster
 
 ```json
           {
@@ -842,7 +842,7 @@ Response (`CreateOptionGroupResult`):
 
 Errors: [`OptionGroupAlreadyExistsFault`](shapes-2.md#optiongroupalreadyexistsfault), [`OptionGroupQuotaExceededFault`](shapes-2.md#optiongroupquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `CreateOptionGroup`, lines 8138-8158 of the model file, verbatim): To Create an Amazon RDS option group
+Example from the model (`smithy.api#examples` of `CreateOptionGroup`, lines 9161-9181 of the model file, verbatim): To Create an Amazon RDS option group
 
 ```json
           {
@@ -921,7 +921,7 @@ Response (`DeleteBlueGreenDeploymentResponse`):
 
 Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`InvalidBlueGreenDeploymentStateFault`](shapes-2.md#invalidbluegreendeploymentstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteBlueGreenDeployment`, lines 13936-13994 of the model file, verbatim): To delete resources in green environment for an RDS for MySQL DB instance
+Example from the model (`smithy.api#examples` of `DeleteBlueGreenDeployment`, lines 16392-16450 of the model file, verbatim): To delete resources in green environment for an RDS for MySQL DB instance
 
 ```json
           {
@@ -985,7 +985,7 @@ Example from the model (`smithy.api#examples` of `DeleteBlueGreenDeployment`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DeleteBlueGreenDeployment`, lines 13995-14063 of the model file, verbatim): To delete resources in green environment for an Aurora MySQL DB cluster
+Example from the model (`smithy.api#examples` of `DeleteBlueGreenDeployment`, lines 16451-16519 of the model file, verbatim): To delete resources in green environment for an Aurora MySQL DB cluster
 
 ```json
           {
@@ -1114,7 +1114,9 @@ Response (`DBEngineVersion`):
 | `SupportedCACertificateIdentifiers` | list<string> |  | A list of the supported CA certificate identifiers.<br>For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the Amazon Aurora User Guide. |
 | `SupportsLocalWriteForwarding` | boolean |  | Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean |  | Specifies whether the DB engine version supports data groups. |
 | `ServerlessV2FeaturesSupport` | [ServerlessV2FeaturesSupport](shapes-2.md#serverlessv2featuressupport) |  | Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. |
+| `SupportsDBClusterGroup` | boolean |  | Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group. |
 
 Errors: [`CustomDBEngineVersionNotFoundFault`](shapes-1.md#customdbengineversionnotfoundfault), [`InvalidCustomDBEngineVersionStateFault`](shapes-2.md#invalidcustomdbengineversionstatefault)
 
@@ -1144,7 +1146,7 @@ Response (`DeleteDBClusterResult`):
 
 Errors: [`DBClusterAutomatedBackupQuotaExceededFault`](shapes-1.md#dbclusterautomatedbackupquotaexceededfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterSnapshotAlreadyExistsFault`](shapes-1.md#dbclustersnapshotalreadyexistsfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBCluster`, lines 14181-14204 of the model file, verbatim): To delete a DB cluster
+Example from the model (`smithy.api#examples` of `DeleteDBCluster`, lines 16737-16760 of the model file, verbatim): To delete a DB cluster
 
 ```json
           {
@@ -1173,7 +1175,7 @@ Example from the model (`smithy.api#examples` of `DeleteDBCluster`, lines 14181-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DeleteDBCluster`, lines 14205-14277 of the model file, verbatim): To delete a DB cluster and all of its DB instances
+Example from the model (`smithy.api#examples` of `DeleteDBCluster`, lines 16761-16833 of the model file, verbatim): To delete a DB cluster and all of its DB instances
 
 ```json
           {
@@ -1304,7 +1306,7 @@ Response (`DBClusterEndpoint`):
 
 Errors: [`DBClusterEndpointNotFoundFault`](shapes-1.md#dbclusterendpointnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBClusterEndpoint`, lines 14350-14372 of the model file, verbatim): To delete a custom DB cluster endpoint
+Example from the model (`smithy.api#examples` of `DeleteDBClusterEndpoint`, lines 16906-16928 of the model file, verbatim): To delete a custom DB cluster endpoint
 
 ```json
           {
@@ -1350,7 +1352,7 @@ Response: none
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBClusterParameterGroup`, lines 14452-14458 of the model file, verbatim): To delete a DB cluster parameter group
+Example from the model (`smithy.api#examples` of `DeleteDBClusterParameterGroup`, lines 17250-17256 of the model file, verbatim): To delete a DB cluster parameter group
 
 ```json
           {
@@ -1384,7 +1386,7 @@ Response (`DeleteDBClusterSnapshotResult`):
 
 Errors: [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBClusterSnapshot`, lines 14509-14542 of the model file, verbatim): To delete a DB cluster snapshot
+Example from the model (`smithy.api#examples` of `DeleteDBClusterSnapshot`, lines 17307-17340 of the model file, verbatim): To delete a DB cluster snapshot
 
 ```json
           {
@@ -1448,7 +1450,7 @@ Response (`DeleteDBInstanceResult`):
 
 Errors: [`DBInstanceAutomatedBackupQuotaExceededFault`](shapes-1.md#dbinstanceautomatedbackupquotaexceededfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBSnapshotAlreadyExistsFault`](shapes-1.md#dbsnapshotalreadyexistsfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `DeleteDBInstance`, lines 14608-14622 of the model file, verbatim): To delete a DB instance
+Example from the model (`smithy.api#examples` of `DeleteDBInstance`, lines 17406-17420 of the model file, verbatim): To delete a DB instance
 
 ```json
           {
@@ -1470,14 +1472,13 @@ Example from the model (`smithy.api#examples` of `DeleteDBInstance`, lines 14608
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: output members of the operation `DeleteCustomDBEngineVersion`: the model description of `Status` says "The status of the DB engine version, either available or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the sections `CreateIntegration` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

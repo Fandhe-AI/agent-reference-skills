@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
 # Amazon Relational Database Service operations (rds) (part 8/9)
@@ -1010,7 +1010,7 @@ Response (`ExportTask`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`ExportTaskAlreadyExistsFault`](shapes-1.md#exporttaskalreadyexistsfault), [`IamRoleMissingPermissionsFault`](shapes-2.md#iamrolemissingpermissionsfault), [`IamRoleNotFoundFault`](shapes-2.md#iamrolenotfoundfault), [`InvalidExportOnlyFault`](shapes-2.md#invalidexportonlyfault), [`InvalidExportSourceStateFault`](shapes-2.md#invalidexportsourcestatefault), [`InvalidS3BucketFault`](shapes-2.md#invalids3bucketfault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
 
-Example from the model (`smithy.api#examples` of `StartExportTask`, lines 34274-34295 of the model file, verbatim): To export a snapshot to Amazon S3
+Example from the model (`smithy.api#examples` of `StartExportTask`, lines 39746-39767 of the model file, verbatim): To export a snapshot to Amazon S3
 
 ```json
           {
@@ -1062,7 +1062,7 @@ Response (`StopActivityStreamResponse`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `StopActivityStream`, lines 34387-34399 of the model file, verbatim): To stop a database activity stream
+Example from the model (`smithy.api#examples` of `StopActivityStream`, lines 39859-39871 of the model file, verbatim): To stop a database activity stream
 
 ```json
           {
@@ -1102,7 +1102,7 @@ Response (`StopDBClusterResult`):
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBShardGroupStateFault`](shapes-2.md#invaliddbshardgroupstatefault)
 
-Example from the model (`smithy.api#examples` of `StopDBCluster`, lines 34476-34495 of the model file, verbatim): To stop a DB cluster
+Example from the model (`smithy.api#examples` of `StopDBCluster`, lines 39948-39967 of the model file, verbatim): To stop a DB cluster
 
 ```json
           {
@@ -1151,7 +1151,7 @@ Response (`StopDBInstanceResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBSnapshotAlreadyExistsFault`](shapes-1.md#dbsnapshotalreadyexistsfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`SnapshotQuotaExceededFault`](shapes-2.md#snapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `StopDBInstance`, lines 34557-34568 of the model file, verbatim): To stop a DB instance
+Example from the model (`smithy.api#examples` of `StopDBInstance`, lines 40029-40040 of the model file, verbatim): To stop a DB instance
 
 ```json
           {
@@ -1190,7 +1190,7 @@ Response (`StopDBInstanceAutomatedBackupsReplicationResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `StopDBInstanceAutomatedBackupsReplication`, lines 34591-34623 of the model file, verbatim): To stop replicating automated backups
+Example from the model (`smithy.api#examples` of `StopDBInstanceAutomatedBackupsReplication`, lines 40063-40095 of the model file, verbatim): To stop replicating automated backups
 
 ```json
           {
@@ -1251,7 +1251,7 @@ Response (`SwitchoverBlueGreenDeploymentResponse`):
 
 Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`InvalidBlueGreenDeploymentStateFault`](shapes-2.md#invalidbluegreendeploymentstatefault)
 
-Example from the model (`smithy.api#examples` of `SwitchoverBlueGreenDeployment`, lines 34979-35036 of the model file, verbatim): To switch a blue/green deployment for an RDS DB instance
+Example from the model (`smithy.api#examples` of `SwitchoverBlueGreenDeployment`, lines 40461-40518 of the model file, verbatim): To switch a blue/green deployment for an RDS DB instance
 
 ```json
           {
@@ -1314,7 +1314,7 @@ Example from the model (`smithy.api#examples` of `SwitchoverBlueGreenDeployment`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `SwitchoverBlueGreenDeployment`, lines 35037-35104 of the model file, verbatim): To promote a blue/green deployment for an Aurora MySQL DB cluster
+Example from the model (`smithy.api#examples` of `SwitchoverBlueGreenDeployment`, lines 40519-40586 of the model file, verbatim): To promote a blue/green deployment for an Aurora MySQL DB cluster
 
 ```json
           {
@@ -1434,13 +1434,12 @@ Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`Inva
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Interim update: the sections `AddDBClusterToDBClusterGroup`, `CreateBranch`, `CreateDBClusterGroup`, `CreateDBClusterGroupSnapshot`, `CreateDataGroup`, `DeleteBranch`, `DeleteDBClusterGroup`, `DeleteDBClusterGroupAutomatedBackup`, `DeleteDBClusterGroupSnapshot`, `DeleteDataGroup`, `DescribeBranches`, `DescribeDBClusterGroupAutomatedBackupMembers`, `DescribeDBClusterGroupAutomatedBackups`, `DescribeDBClusterGroupSnapshots`, `DescribeDBClusterGroups` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
