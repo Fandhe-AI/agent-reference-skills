@@ -133,9 +133,7 @@ Sentry の Logging Product にログを統合する。
 
 ### 確認
 
-```bash
-supabase projects log-drains list --project-ref <project-ref>
-```
+設定済みのドレインはダッシュボードの **Project Settings > Log Drains** で確認する（CLI 3.8.0 の `supabase projects` に `log-drains` サブコマンドは無い）。
 
 ### 複数ドレインの設定
 

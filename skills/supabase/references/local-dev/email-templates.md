@@ -127,22 +127,22 @@ subject = "メールアドレスの変更確認"
 content_path = "./supabase/templates/email_change.html"
 ```
 
-## Inbucket でのローカルテスト
+## Mailpit でのローカルテスト
 
-ローカル開発環境では Inbucket がメールサーバーとして動作する。送信されたメールはすべて Inbucket でキャプチャされる。
+ローカル開発環境ではメールテスト用サーバー（Mailpit）が送信メールを受け取る。設定セクションは `[local_smtp]`。
 
-> CLI v3.0.0 では `config.toml` の `[inbucket]`（`[remotes.<name>.inbucket]` 含む）が `[local_smtp]` に、`INBUCKET_URL` / `inbucket.url` が `MAILPIT_URL` / `mailpit.url` に改名された（キーは不変。旧 `[inbucket]` が残る config は読み込めない）。以下の Inbucket UI・ポート 54324 は v2 系の記述で、v3 での UI・ポートは公式未確認。
+```toml
+[local_smtp]
+enabled = true
+port = 54324
+```
 
-### Inbucket UI
-
-- URL: http://localhost:54324
-- 送信されたすべてのメールを確認可能
-- 確認リンクのクリックテストが可能
+> CLI v3 は `config.toml` の `[inbucket]`（`[remotes.<name>.inbucket]` 含む）を読み込めない。`[local_smtp]` に改名する（中のキーは不変）。`INBUCKET_URL` / `inbucket.url` は `MAILPIT_URL` / `mailpit.url` になった。
 
 ### テスト手順
 
 1. ローカルでサインアップやパスワードリセットを実行
-2. Inbucket UI（http://localhost:54324）を開く
+2. Mailpit の UI（URL は `supabase status` で確認）を開く
 3. 送信されたメールを確認
 4. テンプレートの表示を確認
 5. リンクが正しく動作するか確認
@@ -161,7 +161,7 @@ content_path = "./supabase/templates/email_change.html"
 
 ## Notes
 
-- Source: https://github.com/supabase/cli/releases/tag/v3.0.0（取得日 2026-11-14）
+- Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 
 ## 関連
 

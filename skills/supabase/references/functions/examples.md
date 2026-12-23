@@ -507,6 +507,8 @@ Deno.serve(async (req: Request) => {
 
 GitHub Actions での自動デプロイ（deploy.md 参照）。Edge Functions のテストとデプロイを CI/CD パイプラインに組み込む。
 
+Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA and the project ref variable is quoted.
+
 ```yaml
 name: Test and Deploy Edge Functions
 on:
@@ -521,10 +523,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v1
       - run: deno test supabase/functions/tests/
-      - uses: supabase/setup-cli@v1
-      - run: supabase functions deploy --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+      - run: supabase functions deploy --remote="$PROJECT_ID" --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
 ```
 
 ---

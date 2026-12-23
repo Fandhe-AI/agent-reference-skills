@@ -132,7 +132,7 @@ supabase db reset
 
 ```bash
 supabase link --project-ref <project-ref>
-supabase db push
+supabase db push --remote
 ```
 
 ## リモートプロジェクトとのリンク
@@ -142,10 +142,10 @@ supabase db push
 supabase link --project-ref <project-ref>
 
 # リモートのマイグレーション状態を確認
-supabase migration list
+supabase migration list --remote
 
 # リモートのスキーマをプル
-supabase db pull
+supabase db pull --remote
 ```
 
 ## 設定ファイル（config.toml）
@@ -204,6 +204,8 @@ supabase db reset
 
 ## Notes
 
+- CLI v3 の DB 系コマンドはローカルが既定。リモートを対象にするには `--remote` を付ける。`[inbucket]` セクションが残る `config.toml` は読み込めないため `[local_smtp]` に改名する。設定ファイルは `config.toml` か `config.jsonc`
+- Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 - 既定のポートでは `supabase start` はマシンあたり 1 プロジェクトのみ。実験的な `supabase stack` コマンドで複数のローカルプロジェクトを同時に実行できる（[複数ローカルプロジェクトの同時実行](./running-multiple-local-projects.md)）
 - Linux と Apple silicon の macOS では、`supabase stack` により Docker なしで（プロセスとして）実行できる（[Docker とネイティブランタイム](./docker-and-native-runtimes.md)）
 
