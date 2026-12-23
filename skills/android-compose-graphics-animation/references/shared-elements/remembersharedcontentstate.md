@@ -79,9 +79,8 @@ Box(
 - For items in a list, append a unique identifier to the key (e.g. item id) so each row gets a distinct match.
 - `SharedContentConfig.isEnabled` can dynamically toggle whether a given element participates in the shared transition; `shouldKeepEnabledForOngoingAnimation` (default `true`) controls whether an already-running animation is allowed to finish after being disabled.
 - Package: `androidx.compose.animation`.
-- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
-- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 - With `permitTransformDuringDeferredTransition = false`, the element stays statically detached at its start position during the deferred phase. The property is stable since 1.13.0; no opt-in required.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 
 ## Related

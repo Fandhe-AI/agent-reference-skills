@@ -2,11 +2,10 @@
 name: android-compose-graphics-animation
 description: >
   Android Jetpack Compose (Kotlin) のアニメーション・描画リファレンス。
-  androidx.compose.animation / graphics API。
-  AnimatedVisibility, AnimatedContent, animate*AsState, Animatable,
   DeferredTransition, CapturedAnimatedVisibility, progressive blur, PolygonShape,
-  AnimationSpec, Canvas, DrawScope, Brush, Path, Color, Image,
-  SharedTransitionLayout, border。
+  AnimatedVisibility, Canvas, AnimatedContent, animate*AsState, Animatable,
+  SharedTransitionLayout, AnimationSpec, DrawScope, Brush, Path, Color, Image, border。
+  androidx.compose.animation / graphics API。
 user-invocable: false
 ---
 
