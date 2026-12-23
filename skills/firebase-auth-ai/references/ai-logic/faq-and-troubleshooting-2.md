@@ -60,7 +60,7 @@ Changed as of **November 16, 2026**:
 | Created before and upgraded to Paid before November 16, 2026 | Yes |
 | Created before and upgraded to Paid on or after November 16, 2026 | No |
 
-See [pricing](https://firebase.google.com/docs/ai-logic/pricing) and the [Free Trial FAQ](https://firebase.google.com/support/faq#pricing-free-trial).
+See [pricing](./pricing.md) and the [Free Trial FAQ](https://firebase.google.com/support/faq#pricing-free-trial).
 
 ### Deprecated or shut down models and replacements
 
@@ -130,13 +130,13 @@ The official page answers this with the two questions below.
 
 ### Where to find a model's shutdown date
 
-Google emails appropriate project members, and posts announcements and reminders in [release notes](https://firebase.google.com/support/releases#gemini-older-flash-models-deprecated), page banners, the [supported models page](https://firebase.google.com/docs/ai-logic/models#available-model-names), and the table above.
+Google emails appropriate project members, and posts announcements and reminders in [release notes](https://firebase.google.com/support/releases#gemini-older-flash-models-deprecated), page banners, the [supported models page](./models.md), and the table above.
 
 ### What to do if your model is about to be shut down
 
 Before the shutdown date (requests fail with 404 afterwards):
 
-1. Find a [supported model](https://firebase.google.com/docs/ai-logic/models) and its model name; replacements are in the tables above.
+1. Find a [supported model](./models.md) and its model name; replacements are in the tables above.
 2. Update the model name in your app, where you [create the model instance](./get-started.md) (`GenerativeModel`, `LiveModel`, or `ImagenModel`).
 3. Check whether code changes are needed (usually not for the calls themselves):
     - Gemini 4.x, Gemini 3.x, Gemini TTS, and Nano Banana models [do not support](./model-parameters.md) temperature, top-K, top-P, frequency penalty, presence penalty, and candidate count.

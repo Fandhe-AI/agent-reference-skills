@@ -30,7 +30,7 @@ const ai = getAI(firebaseApp, { backend: new AgentPlatformBackend('LOCATION') })
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/faq-and-troubleshooting (retrieved 2026-12-23)
-- Also see [error codes](./error-codes.md), [pricing](https://firebase.google.com/docs/ai-logic/pricing), and [rate limits and quotas](https://firebase.google.com/docs/ai-logic/quotas).
+- Also see [error codes](./error-codes.md), [pricing](./pricing.md), and [rate limits and quotas](./quotas.md).
 
 ### Status dashboards
 
@@ -53,7 +53,7 @@ In general, however you access them:
 1. The providers have different pay-as-you-go pricing. $300 Free Trial credits cannot be used for the Gemini Developer API, and as of November 16, 2026 their applicability changed for the Agent Platform Gemini API (see [part 2](./faq-and-troubleshooting-2.md)).
 2. The Gemini Developer API [Files API](https://ai.google.dev/api/files) is not supported through the Firebase AI Logic SDKs.
 
-With the Firebase AI Logic client SDKs, both providers support Gemini models, the [Live API](./live-api.md), [App Check](./app-check.md), [Remote Config](./solutions-remote-config.md), and [AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring#ai-monitoring-in-console).
+With the Firebase AI Logic client SDKs, both providers support Gemini models, the [Live API](./live-api.md), [App Check](./app-check.md), [Remote Config](./solutions-remote-config.md), and [AI monitoring](./monitoring.md).
 
 **Note:** with Firebase AI Logic, grounding with Google Image Search, fine-tuning, embeddings generation, and semantic retrieval are not supported.
 
@@ -109,7 +109,7 @@ To keep Firebase AI Logic but switch to the Gemini Developer API: open the Agent
 
 ### Supported models
 
-See the [list of supported models](https://firebase.google.com/docs/ai-logic/models#available-model-names).
+See the [list of supported models](./models.md).
 
 - Supported with both providers: most of the Gemini foundation models.
 - Not supported with either provider: fine-tuned models, embedding, Veo, Lyria, robotics, computer use, Gemini Omni, and Gemini Cyber models.
@@ -117,7 +117,7 @@ See the [list of supported models](https://firebase.google.com/docs/ai-logic/mod
 
 ### How to set a per-user rate limit
 
-The default is 100 requests per minute (RPM) per user. To change it, adjust the quota settings of the Firebase AI Logic API; see [quotas](https://firebase.google.com/docs/ai-logic/quotas) for how to view and edit them.
+The default is 100 requests per minute (RPM) per user. To change it, adjust the quota settings of the Firebase AI Logic API; see [quotas](./quotas.md) for how to view and edit them.
 
 ### How to reduce latency and high token usage
 
@@ -125,9 +125,9 @@ High latency or token usage is likely due to the [thinking level](./thinking.md)
 
 ### AI monitoring dashboards are not displaying data
 
-- The [AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring#ai-monitoring-in-console) dashboard shows only the last 14 days. With no monitored requests in that window it shows no data (for example **No metrics detected yet**).
+- The [AI monitoring](./monitoring.md) dashboard shows only the last 14 days. With no monitored requests in that window it shows no data (for example **No metrics detected yet**).
 - The date picker defaults to **Last 24 hours**; try **Last 7 days** or **Last 14 days**.
-- Telemetry is kept in Google Cloud Observability: 6 weeks in Cloud Monitoring, 30 days in Cloud Trace, and 30 days by default (customizable) in Cloud Logging. For data older than 14 days use the [dashboards in the Google Cloud console](https://firebase.google.com/docs/ai-logic/monitoring#ai-monitoring-outside-of-console) (Metrics, Trace, and Logs Explorer).
+- Telemetry is kept in Google Cloud Observability: 6 weeks in Cloud Monitoring, 30 days in Cloud Trace, and 30 days by default (customizable) in Cloud Logging. For data older than 14 days use the [dashboards in the Google Cloud console](./monitoring.md) (Metrics, Trace, and Logs Explorer).
 
 ### MIME type requirements for multimodal requests
 

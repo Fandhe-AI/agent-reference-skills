@@ -53,7 +53,7 @@ const text = response.text();
 
 ### Set a specific location (Agent Platform Gemini API only)
 
-- Applies if your app has location-based requirements, or if it uses the Agent Platform Gemini API and specifies a [location for accessing a model](https://firebase.google.com/docs/ai-logic/locations?api=vertex).
+- Applies if your app has location-based requirements, or if it uses the Agent Platform Gemini API and specifies a [location for accessing a model](./locations.md).
 - A template provisioned in all supported locations works with any available location in your app's request; you don't have to use `global`.
 - To restrict a template to one location, create it with the REST API and set that location (for example `europe-west4`) explicitly, not `global`.
 - The location where your app accesses the model **must** match the template's location, otherwise the request fails (regional isolation). The official step writes `eu` in parentheses although its example location is `europe-west4`.

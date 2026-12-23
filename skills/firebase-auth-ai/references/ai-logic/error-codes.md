@@ -27,7 +27,7 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Co
 | 403 `Requests to this API firebasevertexai.googleapis.com ... are blocked.` | API key restrictions block the API. In **Credentials**, edit the key and add the *Firebase AI Logic API* (`firebasevertexai.googleapis.com`) to the selected APIs; it can take up to five minutes |
 | 404 `Firebase AI Logic genai config not found` | The project is not set up for a Gemini API provider (**AI Services** > **AI Logic** > **Get started**), or the setup has not propagated yet (wait a few minutes) |
 | 404 model `was not found or your project does not have access to it` | Invalid model name, shut down model, or (Agent Platform Gemini API only) a location where the model is not available |
-| 429 `You exceeded your current quota...` / `Resource exhausted...` | Over quota or an overloaded model ([quotas](https://firebase.google.com/docs/ai-logic/quotas)), or a model or feature that needs billing while on the Spark plan |
+| 429 `You exceeded your current quota...` / `Resource exhausted...` | Over quota or an overloaded model ([quotas](./quotas.md)), or a model or feature that needs billing while on the Spark plan |
 | Timeouts or slow responses | Often a higher thinking level than the task needs; set a lower one that the model supports |
 
 ## Notes
@@ -51,7 +51,7 @@ Corrected: the official error page says that step 4 also applies to replay prote
 
 ### 404: model and location
 
-- Model names and their segment order must match the [supported models](https://firebase.google.com/docs/ai-logic/models) list, for example `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-nano-banana-3`.
+- Model names and their segment order must match the [supported models](./models.md) list, for example `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash-lite`, `gemini-nano-banana-3`.
 - Shut down models include general-use Gemini 2.5 models on the Agent Platform Gemini API, Gemini 2.0 models, and Imagen models.
 - Agent Platform Gemini API: without a location, the "Agent Platform" initialization uses `global` and the legacy "Vertex AI" initialization uses `us-central1`. Gemini preview and experimental models are only in `global`; Gemini 3.x and 4.x stable models are in `global` and often `us` and `eu`; Live API models are only in selected locations and not in `global`.
 

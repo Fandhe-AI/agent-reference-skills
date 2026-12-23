@@ -39,7 +39,7 @@ const model = getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE });
 - Benefits of a hybrid approach: a similar app experience regardless of device, and better availability regardless of internet connectivity, quota limitations, or device capabilities.
 - The snippet only creates the model. Before the first request, the Web guide also requires Chrome setup and `initializeDeviceModel()`; see [Web get started](./hybrid-web-get-started.md) for those steps, requirements, and unsupported features.
 - The snippet uses the Gemini Developer API. For the Agent Platform Gemini API, the SDK provides `AgentPlatformBackend` in place of `GoogleAIBackend`.
-- Configuration options (prefer on-device, prefer in-cloud, or restrict to one source): [Web](https://firebase.google.com/docs/ai-logic/hybrid/web/configuration-options).
+- Configuration options (prefer on-device, prefer in-cloud, or restrict to one source): [Web](./hybrid-web-configuration-options.md).
 
 ## Related
 
