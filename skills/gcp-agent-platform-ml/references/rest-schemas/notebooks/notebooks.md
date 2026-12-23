@@ -20,6 +20,21 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - An access configuration attached to an instance's network interface.
 - Version: v2
 
+### `AgentSessionStart`
+
+- An AI agent session started on the instance.
+- Version: v2
+
+### `BigQueryFeatureUse`
+
+- A use of a feature of the BigQuery JupyterLab plugin.
+- Version: v2
+
+### `BigQueryJob`
+
+- A query that the BigQuery JupyterLab plugin ran.
+- Version: v2
+
 ### `Binding`
 
 - Associates `members`, or principals, with a `role`.
@@ -30,17 +45,16 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - The definition of a boot disk.
 - Version: v2
 
-### `BootImage`
-
-- Definition of the boot image used by the Runtime. Used to facilitate runtime upgradeability.
-- Version: v1
-- Fields: none in the Discovery document (REST JSON form: `{}`)
-
 ### `CancelOperationRequest`
 
 - The request message for Operations.CancelOperation.
 - Version: v2 (same fields in v1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `CellExecution`
+
+- A notebook cell finished running.
+- Version: v2
 
 ### `CheckAuthorizationRequest`
 
@@ -92,11 +106,6 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - Request for creating a notebook instance diagnostic file.
 - Version: v2 (same fields in v1)
 
-### `DiagnoseRuntimeRequest`
-
-- Request for creating a notebook instance diagnostic file.
-- Version: v1
-
 ### `DiagnosticConfig`
 
 - Defines flags that are used to run the diagnostic tool
@@ -112,16 +121,16 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - An instance-attached disk resource.
 - Version: v1
 
+### `EditingSession`
+
+- A notebook was open in JupyterLab until the user closed it or left it idle.
+- Version: v2
+
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
 - Version: v2 (same fields in v1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
-
-### `EncryptionConfig`
-
-- Represents a custom encryption key configuration that can be applied to a resource. This will encrypt all disks in Virtual Machine.
-- Version: v1
 
 ### `Environment`
 
@@ -147,6 +156,11 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
 - Version: v2 (same fields in v1)
+
+### `ExtensionUsage`
+
+- The user used a JupyterLab extension.
+- Version: v2
 
 ### `GPUDriverConfig`
 
@@ -183,6 +197,16 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - ConfigImage represents an image release available to create a WbI
 - Version: v2
 
+### `InstalledPackage`
+
+- An installed package.
+- Version: v2
+
+### `InstalledPackages`
+
+- The packages installed in one kernel environment on the instance.
+- Version: v2
+
 ### `Instance`
 
 - The definition of a notebook instance.
@@ -207,6 +231,11 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 
 - Response for checking if a notebook instance is upgradeable.
 - Version: v1
+
+### `Kernel`
+
+- A kernel.
+- Version: v2
 
 ### `ListEnvironmentsResponse`
 
@@ -233,24 +262,9 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - The response message for Operations.ListOperations.
 - Version: v2 (same fields in v1)
 
-### `ListRuntimesResponse`
-
-- Response for listing Managed Notebook Runtimes.
-- Version: v1
-
 ### `ListSchedulesResponse`
 
 - Response for listing scheduled notebook job.
-- Version: v1
-
-### `LocalDisk`
-
-- A Local attached disk resource.
-- Version: v1
-
-### `LocalDiskInitializeParams`
-
-- Input only. Specifies the parameters for a new disk that will be created alongside the new instance. Use initialization parameters to create boot disks or local SSDs attached to the new runtime. This property is mutually exclusive with the source property; you can only define one or the other, but not both.
 - Version: v1
 
 ### `Location`
@@ -263,14 +277,19 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 - Request for migrating a User-Managed Notebook to Workbench Instances.
 - Version: v1
 
-### `MigrateRuntimeRequest`
-
-- Request for migrating a Runtime to a Workbench Instance.
-- Version: v1
-
 ### `NetworkInterface`
 
 - The definition of a network interface resource attached to a VM.
+- Version: v2
+
+### `NotebookFileAction`
+
+- A file operation on a notebook (.ipynb) file in JupyterLab.
+- Version: v2
+
+### `NotebookInventory`
+
+- Number of notebooks on the instance.
 - Version: v2
 
 ### `Operation`
@@ -340,16 +359,6 @@ etag: BwWWja0YfJA=
 version: 3
 ```
 
-### `RefreshRuntimeTokenInternalRequest`
-
-- Request for getting a new access token.
-- Version: v1
-
-### `RefreshRuntimeTokenInternalResponse`
-
-- Response with a new access token.
-- Version: v1
-
 ### `RegisterInstanceRequest`
 
 - Request for registering a notebook instance.
@@ -370,10 +379,15 @@ version: 3
 - Request for notebook instances to report information to Notebooks API.
 - Version: v2
 
-### `ReportRuntimeEventRequest`
+### `ReportInstanceTelemetryRequest`
 
-- Request for reporting a Managed Notebook Event.
-- Version: v1
+- Request for a Workbench instance to report usage events.
+- Version: v2
+
+### `ReportInstanceTelemetryResponse`
+
+- Response for a Workbench instance's report of usage events.
+- Version: v2
 
 ### `ReservationAffinity`
 
@@ -386,14 +400,14 @@ version: 3
 - Version: v2 (same fields in v1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `ResetRuntimeRequest`
-
-- Request for resetting a Managed Notebook Runtime.
-- Version: v1
-
 ### `ResizeDiskRequest`
 
 - Request for resizing the notebook instance disks
+- Version: v2
+
+### `ResourceUsage`
+
+- CPU, GPU and disk use on the instance over a window of time. Percentages are rounded to whole numbers.
 - Version: v2
 
 ### `RestoreInstanceRequest`
@@ -411,45 +425,15 @@ version: 3
 - Request for rollbacking a notebook instance
 - Version: v1
 
-### `Runtime`
+### `RuntimeSession`
 
-- The definition of a Runtime for a managed notebook instance.
-- Version: v1
+- A Jupyter Server session ended.
+- Version: v2
 
-### `RuntimeAcceleratorConfig`
+### `SaveAttempt`
 
-- Definition of the types of hardware accelerators that can be used. See Compute Engine AcceleratorTypes (https://cloud.google.com/compute/docs/reference/beta/acceleratorTypes). Examples: \* `nvidia-tesla-k80` \* `nvidia-tesla-p100` \* `nvidia-tesla-v100` \* `nvidia-tesla-p4` \* `nvidia-tesla-t4` \* `nvidia-tesla-a100`
-- Version: v1
-
-### `RuntimeAccessConfig`
-
-- Specifies the login configuration for Runtime
-- Version: v1
-
-### `RuntimeGuestOsFeature`
-
-- Optional. A list of features to enable on the guest operating system. Applicable only for bootable images. Read Enabling guest operating system features (https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features) to see a list of available options. Guest OS features for boot disk.
-- Version: v1
-
-### `RuntimeMetrics`
-
-- Contains runtime daemon metrics, such as OS and kernels and sessions stats.
-- Version: v1
-
-### `RuntimeMigrationEligibility`
-
-- RuntimeMigrationEligibility represents the feasibility information of a migration from GmN to WbI.
-- Version: v1
-
-### `RuntimeShieldedInstanceConfig`
-
-- A set of Shielded Instance options. See Images using supported Shielded VM features (https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). Not all combinations are valid.
-- Version: v1
-
-### `RuntimeSoftwareConfig`
-
-- Specifies the selection and configuration of software inside the runtime. The properties to set on runtime. Properties keys are specified in `key:value` format, for example: \* `idle_shutdown: true` \* `idle_shutdown_timeout: 180` \* `enable_health_monitoring: true`
-- Version: v1
+- JupyterLab tried to save a notebook.
+- Version: v2
 
 ### `Schedule`
 
@@ -502,11 +486,6 @@ version: 3
 - Version: v2 (same fields in v1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `StartRuntimeRequest`
-
-- Request for starting a Managed Notebook Runtime.
-- Version: v1
-
 ### `Status`
 
 - The `Status` type defines a logical error model that is suitable for different programming environments, including REST APIs and RPC APIs. It is used by gRPC (https://github.com/grpc). Each `Status` message contains three pieces of data: error code, error message, and error details. You can find out more about this error model and how to work with it in the API Design Guide (https://cloud.google.com/apis/design/errors).
@@ -518,20 +497,10 @@ version: 3
 - Version: v2 (same fields in v1)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `StopRuntimeRequest`
-
-- Request for stopping a Managed Notebook Runtime.
-- Version: v1
-
 ### `SupportedValues`
 
 - SupportedValues represents the values supported by the configuration.
 - Version: v2
-
-### `SwitchRuntimeRequest`
-
-- Request for switching a Managed Notebook Runtime.
-- Version: v1
 
 ### `TestIamPermissionsRequest`
 
@@ -599,24 +568,14 @@ version: 3
 - Request for upgrading a notebook instance from within the VM
 - Version: v2
 
-### `UpgradeRuntimeRequest`
+### `UsageEvent`
 
-- Request for upgrading a Managed Notebook Runtime to the latest version. option (google.api.message_visibility).restriction = "TRUSTED_TESTER,SPECIAL_TESTER";
-- Version: v1
+- A usage event from a Workbench instance.
+- Version: v2
 
 ### `VertexAIParameters`
 
 - Parameters used in Vertex AI JobType executions.
-- Version: v1
-
-### `VirtualMachine`
-
-- Runtime using Virtual Machine for computing.
-- Version: v1
-
-### `VirtualMachineConfig`
-
-- The config settings for virtual machine.
 - Version: v1
 
 ### `VmImage`
@@ -666,6 +625,32 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `externalIp` | string | Optional. An external IP address associated with this instance. Specify an unused static external IP address available to the project or leave this field undefined to use an IP from a shared ephemeral IP address pool. If you specify a static external IP address, it must live in the same region as the zone of the instance. |
 
+### `AgentSessionStart` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agent` | string enum | Required. The agent. Values: `AGENT_UNSPECIFIED`, `ANTIGRAVITY`. |
+| `surface` | string enum | Required. Where the user started the session. Values: `SURFACE_UNSPECIFIED`, `TERMINAL`, `NON_INTERACTIVE`, `NOTEBOOK_MAGIC`. |
+
+### `BigQueryFeatureUse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `feature` | string enum | Required. The feature that was used. Values: `FEATURE_UNSPECIFIED`, `FORMAT_SQL`, `COPY_DATAFRAME_CODE`, `COPY_TABLE_ID`, `COPY_SELECT_STATEMENT`, `SEARCH`, `TABLE_PREVIEW`, `OPEN_DETAILS`, `OPEN_HISTORY`, `GENERATE_STATS`, `OTHER_FEATURE`. |
+
+### `BigQueryJob` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cacheHit` | boolean | Whether BigQuery answered from its cache of query results. |
+| `durationMs` | string (int64) | Optional. Time from submitting the query until it ended, in milliseconds. |
+| `failureReason` | string enum | Optional. Why the query failed. Set only when it failed. Values: `FAILURE_REASON_UNSPECIFIED`, `ACCESS_DENIED`, `NOT_FOUND`, `INVALID_REQUEST`, `QUOTA_EXCEEDED`, `OTHER_FAILURE`, `RESOURCES_EXCEEDED`, `RESPONSE_TOO_LARGE`, `BILLING_NOT_ENABLED`, `POLICY_VIOLATION`, `BACKEND_ERROR`. |
+| `outcome` | string enum | Required. How the query ended. Values: `OUTCOME_UNSPECIFIED`, `SUCCEEDED`, `FAILED`, `CANCELLED`, `TIMED_OUT`. |
+| `processedBytes` | string (int64) | Bytes that BigQuery reported as processed. |
+| `ranSelection` | boolean | Whether the query editor ran only the selected text. |
+| `statementKind` | string enum | Optional. The kind of statement. Set whatever the outcome when the kind is known. Values: `STATEMENT_KIND_UNSPECIFIED`, `SELECT`, `DML`, `DDL`, `SCRIPT`, `OTHER_STATEMENT`. |
+| `surface` | string enum | Required. Where in the plugin the query ran. Values: `SURFACE_UNSPECIFIED`, `QUERY_EDITOR`, `TABLE_STATS`. |
+
 ### `Binding` fields
 
 | Field | Type | Description |
@@ -682,6 +667,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `diskSizeGb` | string (int64) | Optional. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). If not specified, this defaults to the recommended value of 150GB. |
 | `diskType` | string enum | Optional. Indicates the type of the disk. Values: `DISK_TYPE_UNSPECIFIED`, `PD_STANDARD`, `PD_SSD`, `PD_BALANCED`, `PD_EXTREME`, `HYPERDISK_BALANCED`, `HYPERDISK_EXTREME`, `HYPERDISK_THROUGHPUT`, `HYPERDISK_BALANCED_HIGH_AVAILABILITY`, `HYPERDISK_ML`. |
 | `kmsKey` | string | Optional. The KMS key used to encrypt the disks, only applicable if disk_encryption is CMEK. Format: `projects/{project_id}/locations/{location}/keyRings/{key_ring_id}/cryptoKeys/{key_id}` Learn more about using your own encryption keys. |
+
+### `CellExecution` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cellTags` | `array<string>` | Optional. Tags on the cell that are on a Google-maintained allowlist. |
+| `importedPackages` | `array<string>` | Optional. Packages that the cell imports and that are on a Google-maintained allowlist. |
 
 ### `CheckAuthorizationRequest` fields
 
@@ -757,13 +749,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `diagnosticConfig` | DiagnosticConfig (definitions by version: [`DiagnosticConfig` (v2)](#diagnosticconfig), [`DiagnosticConfig` (v1)](#diagnosticconfig-v1)) | Required. Defines flags that are used to run the diagnostic tool |
 | `timeoutMinutes` | integer (int32) | Optional. Maximum amount of time in minutes before the operation times out. |
 
-### `DiagnoseRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `diagnosticConfig` | DiagnosticConfig (definition for this version: [`DiagnosticConfig` (v1)](#diagnosticconfig-v1)) | Required. Defines flags that are used to run the diagnostic tool |
-| `timeoutMinutes` | integer (int32) | Optional. Maximum amount of time in minutes before the operation times out. |
-
 ### `DiagnosticConfig` fields
 
 | Field | Type | Description |
@@ -801,11 +786,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `source` | string | Indicates a valid partial or full URL to an existing Persistent Disk resource. |
 | `type` | string | Indicates the type of the disk, either `SCRATCH` or `PERSISTENT`. Valid values: \* `PERSISTENT` \* `SCRATCH` |
 
-### `EncryptionConfig` fields
+### `EditingSession` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `kmsKey` | string | The Cloud KMS resource identifier of the customer-managed encryption key used to protect a resource, such as a disks. It has the following format: `projects/{PROJECT_ID}/locations/{REGION}/keyRings/{KEY_RING_NAME}/cryptoKeys/{KEY_NAME}` |
+| `durationMs` | string (int64) | Optional. How long the notebook was open, in milliseconds. |
 
 ### `Environment` fields
 
@@ -869,6 +854,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `expression` | string | Textual representation of an expression in Common Expression Language syntax. |
 | `location` | string | Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
 | `title` | string | Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. |
+
+### `ExtensionUsage` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `durationMs` | string (int64) | Optional. How long the user worked in a panel that the extension adds, in milliseconds. Unset when the use was a command. |
+| `extensionName` | string | Optional. Package name of the extension, when it is on a Google-maintained allowlist. |
 
 ### `GPUDriverConfig` fields
 
@@ -937,6 +929,20 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `imageFamily` | string | Output only. The image family of the image. (ex: workbench-instances or workbench-2603) |
 | `imageName` | string | Output only. The name of the image of the form workbench-instances-vYYYYmmdd-- |
 | `releaseName` | string | Output only. The release of the image of the form m123 |
+
+### `InstalledPackage` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `manager` | string enum | Optional. The package manager that installed the package. Values: `MANAGER_UNSPECIFIED`, `PIP`, `CONDA`, `R`, `OTHER_MANAGER`. |
+| `name` | string | Optional. The package name. |
+| `version` | string | Optional. The public release version. |
+
+### `InstalledPackages` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `packages` | `array<InstalledPackage>` | Optional. Packages whose names are on a Google-maintained allowlist. |
 
 ### `Instance` fields
 
@@ -1029,6 +1035,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `upgradeVersion` | string | The version this instance will be upgraded to if calling the upgrade endpoint. This field will only be populated if field upgradeable is true. |
 | `upgradeable` | boolean | If an instance is upgradeable. |
 
+### `Kernel` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `language` | string enum | Optional. The kernel's language. Values: `LANGUAGE_UNSPECIFIED`, `PYTHON`, `R`, `SCALA`, `JULIA`, `OTHER_LANGUAGE`. |
+| `origin` | string enum | Optional. Where the kernel spec comes from. Values: `ORIGIN_UNSPECIFIED`, `IMAGE_PROVIDED`, `USER_CREATED`, `DATAPROC_CLUSTER`, `DATAPROC_SERVERLESS`, `OTHER_REMOTE`. |
+
 ### `ListEnvironmentsResponse` fields
 
 | Field | Type | Description |
@@ -1051,7 +1064,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `instances` | `array<Instance>` (definitions by version: [`Instance` (v2)](#instance), [`Instance` (v1)](#instance-v1)) | A list of returned instances. |
 | `nextPageToken` | string | Page token that can be used to continue listing from the last result in the next list call. |
-| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. For example, \['projects/{project_id}/locations/us-west1-a', 'projects/{project_id}/locations/us-central1-b'\]. A ListInstancesResponse will only contain either instances or unreachables, |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. For example, \['us-west1-a', 'us-central1-b'\]. A ListInstancesResponse will only contain either instances or unreachables, |
 
 ### `ListLocationsResponse` fields
 
@@ -1068,14 +1081,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `operations` | `array<Operation>` | A list of operations that matches the specified filter in the request. |
 | `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. For example, when attempting to list all resources across all supported locations. |
 
-### `ListRuntimesResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `nextPageToken` | string | Page token that can be used to continue listing from the last result in the next list call. |
-| `runtimes` | `array<Runtime>` | A list of returned Runtimes. |
-| `unreachable` | `array<string>` | Locations that could not be reached. For example, `['us-west1', 'us-central1']`. A ListRuntimesResponse will only contain either runtimes or unreachables, |
-
 ### `ListSchedulesResponse` fields
 
 | Field | Type | Description |
@@ -1083,33 +1088,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nextPageToken` | string | Page token that can be used to continue listing from the last result in the next list call. |
 | `schedules` | `array<Schedule>` | A list of returned instances. |
 | `unreachable` | `array<string>` | Schedules that could not be reached. For example: \['projects/{project_id}/location/{location}/schedules/monthly_digest', 'projects/{project_id}/location/{location}/schedules/weekly_sentiment'\] |
-
-### `LocalDisk` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `autoDelete` | boolean | Optional. Output only. Specifies whether the disk will be auto-deleted when the instance is deleted (but not when the disk is detached from the instance). |
-| `boot` | boolean | Optional. Output only. Indicates that this is a boot disk. The virtual machine will use the first partition of the disk for its root filesystem. |
-| `deviceName` | string | Optional. Output only. Specifies a unique device name of your choice that is reflected into the `/dev/disk/by-id/google-*` tree of a Linux operating system running within the instance. This name can be used to reference the device for mounting, resizing, and so on, from within the instance. If not specified, the server chooses a default device name to apply to this disk, in the form persistent-disk-x, where x is a number assigned by Google Compute Engine. This field is only applicable for persistent disks. |
-| `guestOsFeatures` | `array<RuntimeGuestOsFeature>` | Output only. Indicates a list of features to enable on the guest operating system. Applicable only for bootable images. Read Enabling guest operating system features to see a list of available options. |
-| `index` | integer (int32) | Output only. A zero-based index to this disk, where 0 is reserved for the boot disk. If you have many disks attached to an instance, each disk would have a unique index number. |
-| `initializeParams` | LocalDiskInitializeParams | Input only. Specifies the parameters for a new disk that will be created alongside the new instance. Use initialization parameters to create boot disks or local SSDs attached to the new instance. This property is mutually exclusive with the source property; you can only define one or the other, but not both. |
-| `interface` | string | Specifies the disk interface to use for attaching this disk, which is either SCSI or NVME. The default is SCSI. Persistent disks must always use SCSI and the request will fail if you attempt to attach a persistent disk in any other format than SCSI. Local SSDs can use either NVME or SCSI. For performance characteristics of SCSI over NVMe, see Local SSD performance. Valid values: \* `NVME` \* `SCSI` |
-| `kind` | string | Output only. Type of the resource. Always compute#attachedDisk for attached disks. |
-| `licenses` | `array<string>` | Output only. Any valid publicly visible licenses. |
-| `mode` | string | The mode in which to attach this disk, either `READ_WRITE` or `READ_ONLY`. If not specified, the default is to attach the disk in `READ_WRITE` mode. Valid values: \* `READ_ONLY` \* `READ_WRITE` |
-| `source` | string | Specifies a valid partial or full URL to an existing Persistent Disk resource. |
-| `type` | string | Specifies the type of the disk, either `SCRATCH` or `PERSISTENT`. If not specified, the default is `PERSISTENT`. Valid values: \* `PERSISTENT` \* `SCRATCH` |
-
-### `LocalDiskInitializeParams` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `description` | string | Optional. Provide this property when creating the disk. |
-| `diskName` | string | Optional. Specifies the disk name. If not specified, the default is to use the name of the instance. If the disk with the instance name exists already in the given zone/region, a new name will be automatically generated. |
-| `diskSizeGb` | string (int64) | Optional. Specifies the size of the disk in base-2 GB. If not specified, the disk will be the same size as the image (usually 10GB). If specified, the size must be equal to or larger than 10GB. Default 100 GB. |
-| `diskType` | string enum | Input only. The type of the boot disk attached to this instance, defaults to standard persistent disk (`PD_STANDARD`). Values: `DISK_TYPE_UNSPECIFIED`, `PD_STANDARD`, `PD_SSD`, `PD_BALANCED`, `PD_EXTREME`. |
-| `labels` | `map<string, string>` | Optional. Labels to apply to this disk. These can be later modified by the disks.setLabels method. This field is only applicable for persistent disks. |
 
 ### `Location` fields
 
@@ -1127,16 +1105,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `postStartupScriptOption` | string enum | Optional. Specifies the behavior of post startup script during migration. Values: `POST_STARTUP_SCRIPT_OPTION_UNSPECIFIED`, `POST_STARTUP_SCRIPT_OPTION_SKIP`, `POST_STARTUP_SCRIPT_OPTION_RERUN`. |
 
-### `MigrateRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `network` | string | Optional. Name of the VPC that the new Instance is in. This is required if the Runtime uses google-managed network. If the Runtime uses customer-owned network, it will reuse the same VPC, and this field must be empty. Format: `projects/{project_id}/global/networks/{network_id}` |
-| `postStartupScriptOption` | string enum | Optional. Specifies the behavior of post startup script during migration. Values: `POST_STARTUP_SCRIPT_OPTION_UNSPECIFIED`, `POST_STARTUP_SCRIPT_OPTION_SKIP`, `POST_STARTUP_SCRIPT_OPTION_RERUN`. |
-| `requestId` | string | Optional. Idempotent request UUID. |
-| `serviceAccount` | string | Optional. The service account to be included in the Compute Engine instance of the new Workbench Instance when the Runtime uses "single user only" mode for permission. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. When the Runtime uses service account mode for permission, it will reuse the same service account, and this field must be empty. |
-| `subnet` | string | Optional. Name of the subnet that the new Instance is in. This is required if the Runtime uses google-managed network. If the Runtime uses customer-owned network, it will reuse the same subnet, and this field must be empty. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` |
-
 ### `NetworkInterface` fields
 
 | Field | Type | Description |
@@ -1146,6 +1114,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `network` | string | Optional. The name of the VPC that this VM instance is in. Format: `projects/{project_id}/global/networks/{network_id}` |
 | `nicType` | string enum | Optional. The type of vNIC to be used on this interface. This may be gVNIC or VirtioNet. Values: `NIC_TYPE_UNSPECIFIED`, `VIRTIO_NET`, `GVNIC`. |
 | `subnet` | string | Optional. The name of the subnet that this VM instance is in. Format: `projects/{project_id}/regions/{region}/subnetworks/{subnetwork_id}` |
+
+### `NotebookFileAction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `action` | string enum | Required. The operation. Values: `ACTION_UNSPECIFIED`, `CREATE`, `UPLOAD`, `COPY`, `RENAME`, `SAVE`, `DELETE`, `OPEN`. |
+
+### `NotebookInventory` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `notebookCount` | integer (int32) | Notebook (.ipynb) files under the Jupyter root directory. |
 
 ### `Operation` fields
 
@@ -1178,19 +1158,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string (byte) | `etag` is used for optimistic concurrency control as a way to help prevent simultaneous updates of a policy from overwriting each other. It is strongly suggested that systems make use of the `etag` in the read-modify-write cycle to perform policy updates in order to avoid race conditions: An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy. \*\*Important:\*\* If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. |
 | `version` | integer (int32) | Specifies the format of the policy. Valid values are `0`, `1`, and `3`. Requests that specify an invalid value are rejected. Any operation that affects conditional role bindings must specify version `3`. This requirement applies to the following operations: \* Getting a policy that includes a conditional role binding \* Adding a conditional role binding to a policy \* Changing a conditional role binding in a policy \* Removing any role binding, with or without a condition, from a policy that includes conditions \*\*Important:\*\* If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost. If a policy does not include any conditions, operations on that policy may specify any valid version or leave the field unset. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
 
-### `RefreshRuntimeTokenInternalRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
-
-### `RefreshRuntimeTokenInternalResponse` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `accessToken` | string | The OAuth 2.0 access token. |
-| `expireTime` | string (google-datetime) | Output only. Token expiration time. |
-
 ### `RegisterInstanceRequest` fields
 
 | Field | Type | Description |
@@ -1218,12 +1185,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `event` | Event | Required. The Event to be reported. |
 | `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
 
-### `ReportRuntimeEventRequest` fields
+### `ReportInstanceTelemetryRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `event` | Event | Required. The Event to be reported. |
-| `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
+| `events` | `array<UsageEvent>` | Required. The events to report, in the order they happened. At most 1,000 per request. |
+| `vmId` | string | Required. The VM identity token (a JWT) for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
+
+### `ReportInstanceTelemetryResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nextReportDelay` | string (google-duration) | How long the instance should wait before its next report. |
 
 ### `ReservationAffinity` fields
 
@@ -1233,18 +1206,27 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `key` | string | Optional. Corresponds to the label key of a reservation resource. To target a RESERVATION_SPECIFIC by name, use compute.googleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
 | `values` | `array<string>` | Optional. Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. |
 
-### `ResetRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `requestId` | string | Idempotent request UUID. |
-
 ### `ResizeDiskRequest` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `bootDisk` | BootDisk | Required. The boot disk to be resized. Only disk_size_gb will be used. |
 | `dataDisk` | DataDisk | Required. The data disk to be resized. Only disk_size_gb will be used. |
+
+### `ResourceUsage` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `bootDiskTotalBytes` | string (int64) | Size of the boot disk's filesystem, in bytes. |
+| `bootDiskUsedPercent` | integer (int32) | Highest share of the boot disk's space in use, from 0 to 100. |
+| `cpuUtilizationMaxPercent` | integer (int32) | The highest CPU utilization over a single sample, from 0 to 100. |
+| `cpuUtilizationPercent` | integer (int32) | Share of the time that the vCPUs were busy, from 0 to 100. |
+| `dataDiskTotalBytes` | string (int64) | Size of the data disk's filesystem, in bytes. |
+| `dataDiskUsedPercent` | integer (int32) | Highest share of the data disk's space in use, from 0 to 100. |
+| `gpuCount` | integer (int32) | Number of GPUs sampled. Unset when there are none. |
+| `gpuMemoryUsedPercent` | integer (int32) | Share of GPU memory in use, from 0 to 100, averaged over the GPUs. |
+| `gpuUtilizationPercent` | integer (int32) | GPU utilization, from 0 to 100, averaged over the GPUs. |
+| `windowMs` | string (int64) | Optional. Length of the window, in milliseconds. |
 
 ### `RestoreInstanceRequest` fields
 
@@ -1265,82 +1247,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `targetSnapshot` | string | Required. The snapshot for rollback. Example: `projects/test-project/global/snapshots/krwlzipynril`. |
 
-### `Runtime` fields
+### `RuntimeSession` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `accessConfig` | RuntimeAccessConfig | The config settings for accessing runtime. |
-| `createTime` | string (google-datetime) | Output only. Runtime creation time. |
-| `healthState` | string enum | Output only. Runtime health_state. Values: `HEALTH_STATE_UNSPECIFIED`, `HEALTHY`, `UNHEALTHY`, `AGENT_NOT_INSTALLED`, `AGENT_NOT_RUNNING`. |
-| `labels` | `map<string, string>` | Optional. The labels to associate with this Managed Notebook or Runtime. Label \*\*keys\*\* must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label \*\*values\*\* may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a cluster. |
-| `metrics` | RuntimeMetrics | Output only. Contains Runtime daemon metrics such as Service status and JupyterLab stats. |
-| `migrated` | boolean | Output only. Bool indicating whether this notebook has been migrated to a Workbench Instance |
-| `name` | string | Output only. The resource name of the runtime. Format: `projects/{project}/locations/{location}/runtimes/{runtimeId}` |
-| `runtimeMigrationEligibility` | RuntimeMigrationEligibility | Output only. Checks how feasible a migration from GmN to WbI is. |
-| `softwareConfig` | RuntimeSoftwareConfig | The config settings for software inside the runtime. |
-| `state` | string enum | Output only. Runtime state. Values: `STATE_UNSPECIFIED`, `STARTING`, `PROVISIONING`, `ACTIVE`, `STOPPING`, `STOPPED`, `DELETING`, `UPGRADING`, `INITIALIZING`. |
-| `updateTime` | string (google-datetime) | Output only. Runtime update time. |
-| `virtualMachine` | VirtualMachine | Use a Compute Engine VM image to start the managed notebook instance. |
+| `durationMs` | string (int64) | Optional. How long the session lasted, in milliseconds. |
+| `endReason` | string enum | Optional. Why the session ended. Values: `END_REASON_UNSPECIFIED`, `SHUT_DOWN`, `SERVER_STOPPED`. |
+| `kernel` | Kernel | Optional. The kernel when the session ended. |
+| `type` | string enum | Optional. What the session connects to the kernel. Values: `TYPE_UNSPECIFIED`, `NOTEBOOK`, `CONSOLE`, `OTHER_TYPE`. |
 
-### `RuntimeAcceleratorConfig` fields
+### `SaveAttempt` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `coreCount` | string (int64) | Count of cores of this accelerator. |
-| `type` | string enum | Accelerator model. Values: `ACCELERATOR_TYPE_UNSPECIFIED`, `NVIDIA_TESLA_K80` (deprecated, see Notes), `NVIDIA_TESLA_P100`, `NVIDIA_TESLA_V100`, `NVIDIA_TESLA_P4`, `NVIDIA_TESLA_T4`, `NVIDIA_TESLA_A100`, `NVIDIA_L4`, `TPU_V2`, `TPU_V3`, `NVIDIA_TESLA_T4_VWS`, `NVIDIA_TESLA_P100_VWS`, `NVIDIA_TESLA_P4_VWS`. |
-
-### `RuntimeAccessConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `accessType` | string enum | The type of access mode this instance. Values: `RUNTIME_ACCESS_TYPE_UNSPECIFIED`, `SINGLE_USER`, `SERVICE_ACCOUNT`. |
-| `proxyUri` | string | Output only. The proxy endpoint that is used to access the runtime. |
-| `runtimeOwner` | string | The owner of this runtime after creation. Format: `alias@example.com` Currently supports one owner only. |
-
-### `RuntimeGuestOsFeature` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `type` | string | The ID of a supported feature. Read Enabling guest operating system features (https://cloud.google.com/compute/docs/images/create-delete-deprecate-private-images#guest-os-features) to see a list of available options. Valid values: \* `FEATURE_TYPE_UNSPECIFIED` \* `MULTI_IP_SUBNET` \* `SECURE_BOOT` \* `UEFI_COMPATIBLE` \* `VIRTIO_SCSI_MULTIQUEUE` \* `WINDOWS` |
-
-### `RuntimeMetrics` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `systemMetrics` | `map<string, string>` | Output only. The system metrics. |
-
-### `RuntimeMigrationEligibility` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `errors` | `array<string enum>` | Output only. Certain configurations make the GmN ineligible for an automatic migration. A manual migration is required. Values: `ERROR_UNSPECIFIED`, `CUSTOM_CONTAINER`. |
-| `warnings` | `array<string enum>` | Output only. Certain configurations will be defaulted during the migration. Values: `WARNING_UNSPECIFIED`, `UNSUPPORTED_ACCELERATOR_TYPE`, `UNSUPPORTED_OS`, `RESERVED_IP_RANGE`, `GOOGLE_MANAGED_NETWORK`, `POST_STARTUP_SCRIPT`, `SINGLE_USER`. |
-
-### `RuntimeShieldedInstanceConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `enableIntegrityMonitoring` | boolean | Defines whether the instance has integrity monitoring enabled. Enables monitoring and attestation of the boot integrity of the instance. The attestation is performed against the integrity policy baseline. This baseline is initially derived from the implicitly trusted boot image when the instance is created. Enabled by default. |
-| `enableSecureBoot` | boolean | Defines whether the instance has Secure Boot enabled. Secure Boot helps ensure that the system only runs authentic software by verifying the digital signature of all boot components, and halting the boot process if signature verification fails. Disabled by default. |
-| `enableVtpm` | boolean | Defines whether the instance has the vTPM enabled. Enabled by default. |
-
-### `RuntimeSoftwareConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `customGpuDriverPath` | string | Specify a custom Cloud Storage path where the GPU driver is stored. If not specified, we'll automatically choose from official GPU drivers. |
-| `disableTerminal` | boolean | Bool indicating whether JupyterLab terminal will be available or not. Default: False |
-| `enableHealthMonitoring` | boolean | Verifies core internal services are running. Default: True |
-| `idleShutdown` | boolean | Runtime will automatically shutdown after idle_shutdown_time. Default: True |
-| `idleShutdownTimeout` | integer (int32) | Time in minutes to wait before shutting down runtime. Default: 180 minutes |
-| `installGpuDriver` | boolean | Install Nvidia Driver automatically. Default: True |
-| `kernels` | `array<ContainerImage>` | Optional. Use a list of container images to use as Kernels in the notebook instance. |
-| `mixerDisabled` | boolean | Bool indicating whether mixer client should be disabled. Default: False |
-| `notebookUpgradeSchedule` | string | Cron expression in UTC timezone, used to schedule instance auto upgrade. Please follow the cron format (https://en.wikipedia.org/wiki/Cron). |
-| `postStartupScript` | string | Path to a Bash script that automatically runs after a notebook instance fully boots up. The path must be a URL or Cloud Storage path (`gs://path-to-file/file-name`). |
-| `postStartupScriptBehavior` | string enum | Behavior for the post startup script. Values: `POST_STARTUP_SCRIPT_BEHAVIOR_UNSPECIFIED`, `RUN_EVERY_START`, `DOWNLOAD_AND_RUN_EVERY_START`. |
-| `upgradeable` | boolean | Output only. Bool indicating whether an newer image is available in an image family. |
-| `version` | string | Output only. version of boot image such as M100, from release label of the image. |
+| `durationMs` | string (int64) | Optional. Time from the save request until Jupyter Server responded or the request failed, in milliseconds. |
+| `failureReason` | string enum | Optional. Why the save failed. Set only when it failed. Values: `FAILURE_REASON_UNSPECIFIED`, `NETWORK_ERROR`, `TIMEOUT`, `CONFLICT`, `PERMISSION_DENIED`, `DISK_FULL`, `OTHER_FAILURE`. |
+| `storageType` | string enum | Optional. Where the notebook is stored. Values: `STORAGE_TYPE_UNSPECIFIED`, `LOCAL_DISK`, `GCS_FUSE`, `NFS`, `OTHER_STORAGE`. |
+| `succeeded` | boolean | Whether the save succeeded. |
 
 ### `Schedule` fields
 
@@ -1411,12 +1334,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `projectId` | string | Required. The project ID of the snapshot. |
 | `snapshotId` | string | Required. The ID of the snapshot. |
 
-### `StartRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `requestId` | string | Idempotent request UUID. |
-
 ### `Status` fields
 
 | Field | Type | Description |
@@ -1425,26 +1342,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
-### `StopRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `requestId` | string | Idempotent request UUID. |
-
 ### `SupportedValues` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `acceleratorTypes` | `array<string>` | Output only. The accelerator types supported by WbI. |
 | `machineTypes` | `array<string>` | Output only. The machine types supported by WbI. |
-
-### `SwitchRuntimeRequest` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `acceleratorConfig` | RuntimeAcceleratorConfig | accelerator config. |
-| `machineType` | string | machine type. |
-| `requestId` | string | Idempotent request UUID. |
 
 ### `TestIamPermissionsRequest` fields
 
@@ -1536,11 +1439,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
 
-### `UpgradeRuntimeRequest` fields
+### `UsageEvent` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `requestId` | string | Idempotent request UUID. |
+| `agentSessionStart` | AgentSessionStart | An AI agent session started on the instance. |
+| `bigqueryFeatureUse` | BigQueryFeatureUse | The user used a feature of the BigQuery JupyterLab plugin. |
+| `bigqueryJob` | BigQueryJob | The BigQuery JupyterLab plugin ran a query. |
+| `cellExecution` | CellExecution | A notebook cell finished running. |
+| `editingSession` | EditingSession | A notebook was open in JupyterLab. |
+| `eventTime` | string (google-datetime) | Required. When the event happened on the instance. |
+| `extensionUsage` | ExtensionUsage | The user used a JupyterLab extension. |
+| `installedPackages` | InstalledPackages | The packages installed in one kernel environment. |
+| `notebookFileAction` | NotebookFileAction | A file operation on a notebook. |
+| `notebookInventory` | NotebookInventory | Number of notebooks on the instance. |
+| `resourceUsage` | ResourceUsage | CPU, GPU and disk use on the instance over a window of time. |
+| `runtimeSession` | RuntimeSession | A Jupyter Server session ended. |
+| `saveAttempt` | SaveAttempt | JupyterLab tried to save a notebook. |
 
 ### `VertexAIParameters` fields
 
@@ -1548,36 +1463,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `env` | `map<string, string>` | Environment variables. At most 100 environment variables can be specified and unique. Example: `GCP_BUCKET=gs://my-bucket/samples/` |
 | `network` | string | The full name of the Compute Engine network (https://cloud.google.com/compute/docs/networks-and-firewalls#networks) to which the Job should be peered. For example, `projects/12345/global/networks/myVPC`. Format (https://cloud.google.com/compute/docs/reference/rest/v1/networks/insert) is of the form `projects/{project}/global/networks/{network}`. Where `{project}` is a project number, as in `12345`, and `{network}` is a network name. Private services access must already be configured for the network. If left unspecified, the job is not peered with any network. |
-
-### `VirtualMachine` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `instanceId` | string | Output only. The unique identifier of the Managed Compute Engine instance. |
-| `instanceName` | string | Output only. The user-friendly name of the Managed Compute Engine instance. |
-| `virtualMachineConfig` | VirtualMachineConfig | Virtual Machine configuration settings. |
-
-### `VirtualMachineConfig` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `acceleratorConfig` | RuntimeAcceleratorConfig | Optional. The Compute Engine accelerator configuration for this runtime. |
-| `bootImage` | BootImage | Optional. Boot image metadata used for runtime upgradeability. |
-| `containerImages` | `array<ContainerImage>` | Optional. Use a list of container images to use as Kernels in the notebook instance. |
-| `dataDisk` | LocalDisk | Required. Data disk option configuration settings. |
-| `encryptionConfig` | EncryptionConfig | Optional. Encryption settings for virtual machine data disk. |
-| `guestAttributes` | `map<string, string>` | Output only. The Compute Engine guest attributes. (see Project and instance guest attributes (https://cloud.google.com/compute/docs/storing-retrieving-metadata#guest_attributes)). |
-| `internalIpOnly` | boolean | Optional. If true, runtime will only have internal IP addresses. By default, runtimes are not restricted to internal IP addresses, and will have ephemeral external IP addresses assigned to each vm. This `internal_ip_only` restriction can only be enabled for subnetwork enabled networks, and all dependencies must be configured to be accessible without external IP addresses. |
-| `labels` | `map<string, string>` | Optional. The labels to associate with this runtime. Label \*\*keys\*\* must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). Label \*\*values\*\* may be empty, but, if present, must contain 1 to 63 characters, and must conform to RFC 1035 (https://www.ietf.org/rfc/rfc1035.txt). No more than 32 labels can be associated with a cluster. |
-| `machineType` | string | Required. The Compute Engine machine type used for runtimes. Short name is valid. Examples: \* `n1-standard-2` \* `e2-standard-8` |
-| `metadata` | `map<string, string>` | Optional. The Compute Engine metadata entries to add to virtual machine. (see Project and instance metadata (https://cloud.google.com/compute/docs/storing-retrieving-metadata#project_and_instance_metadata)). |
-| `network` | string | Optional. The Compute Engine network to be used for machine communications. Cannot be specified with subnetwork. If neither `network` nor `subnet` is specified, the "default" network of the project is used, if it exists. A full URL or partial URI. Examples: \* `https://www.googleapis.com/compute/v1/projects/[project_id]/global/networks/default` \* `projects/[project_id]/global/networks/default` Runtimes are managed resources inside Google Infrastructure. Runtimes support the following network configurations: \* Google Managed Network (Network & subnet are empty) \* Consumer Project VPC (network & subnet are required). Requires configuring Private Service Access. \* Shared VPC (network & subnet are required). Requires configuring Private Service Access. |
-| `nicType` | string enum | Optional. The type of vNIC to be used on this interface. This may be gVNIC or VirtioNet. Values: `UNSPECIFIED_NIC_TYPE`, `VIRTIO_NET`, `GVNIC`. |
-| `reservedIpRange` | string | Optional. Reserved IP Range name is used for VPC Peering. The subnetwork allocation will use the range \*name\* if it's assigned. Example: managed-notebooks-range-c PEERING_RANGE_NAME_3=managed-notebooks-range-c gcloud compute addresses create $PEERING_RANGE_NAME_3 \ --global \ --prefix-length=24 \ --description="Google Cloud Managed Notebooks Range 24 c" \ --network=$NETWORK \ --addresses=192.168.0.0 \ --purpose=VPC_PEERING Field value will be: `managed-notebooks-range-c` |
-| `shieldedInstanceConfig` | RuntimeShieldedInstanceConfig | Optional. Shielded VM Instance configuration settings. |
-| `subnet` | string | Optional. The Compute Engine subnetwork to be used for machine communications. Cannot be specified with network. A full URL or partial URI are valid. Examples: \* `https://www.googleapis.com/compute/v1/projects/[project_id]/regions/us-east1/subnetworks/sub0` \* `projects/[project_id]/regions/us-east1/subnetworks/sub0` |
-| `tags` | `array<string>` | Optional. The Compute Engine network tags to add to runtime (see Add network tags (https://cloud.google.com/vpc/docs/add-remove-network-tags)). |
-| `zone` | string | Output only. The zone where the virtual machine is located. If using regional request, the notebooks service will pick a location in the corresponding runtime region. On a get request, zone will always be present. Example: \* `us-central1-b` |
 
 ### `VmImage` fields
 
@@ -1599,11 +1484,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1 of `notebooks` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/notebooks.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261006) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/notebooks.v2.json, v1 (revision 20260812) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/notebooks.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2, v1 of `notebooks` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/notebooks.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/notebooks.v2.json, v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/notebooks.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
-- Lifecycle (Vertex AI Workbench managed notebooks and user-managed notebooks only, not Workbench instances): the Agent Platform deprecations page says "On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed." and "Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.", lists user-managed notebooks with the same dates (deprecated January 16, 2024, shutdown April 14, 2025), and says "On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs)." (https://docs.cloud.google.com/vertex-ai/docs/deprecations (retrieved 2026-11-28); the page still uses the future tense after that date). The successor is Workbench instances, which continue. In the v1 Discovery document, `Runtime` is "The definition of a Runtime for a managed notebook instance." and `instances.migrate` "Migrates an existing User-Managed Notebook to Workbench Instances."; the v2 `instances` methods (Workbench instances; a method whose `Versions` line lists v2 shows the v2 URL) continue. The Discovery documents do not say which product the other v1 resources belong to.
+- Lifecycle (Vertex AI Workbench managed notebooks and user-managed notebooks only, not Workbench instances): the Agent Platform deprecations page says "On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed." and "Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.", lists user-managed notebooks with the same dates (deprecated January 16, 2024, shutdown April 14, 2025), and says "On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs)." (https://docs.cloud.google.com/vertex-ai/docs/deprecations (retrieved 2026-11-28); the page still uses the future tense after that date). The successor is Workbench instances, which continue. In the v1 Discovery document, `instances.migrate` is "Migrates an existing User-Managed Notebook to Workbench Instances."; the v2 `instances` methods (Workbench instances; a method whose `Versions` line lists v2 shows the v2 URL) continue. The Discovery documents do not say which product the other v1 resources belong to.
 - Corrected from the official docs (the Discovery text above is verbatim): the `DiagnosticConfig.gcsBucket` description (notebooks `v1` and `v2` Discovery documents) says "storage.buckets.writer: Must be given to the project's service account"; Cloud Storage has no IAM permission named `storage.buckets.writer` (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14, lists the `storage.buckets.*` and `storage.objects.*` permissions). Writing the log files to the bucket takes `storage.objects.create`, which is in, for example, Storage Object Creator (`roles/storage.objectCreator`) and Storage Legacy Bucket Writer (`roles/storage.legacyBucketWriter`); the Discovery document does not say which other permissions the diagnosis uses.
 - Corrected from the official docs (the Discovery text above is verbatim): the `ListExecutionsResponse.unreachable` description (notebooks `v1` Discovery document) gives the examples `projects/{project_id}/location/{location}/executions/imagenet_test1` and `projects/{project_id}/location/{location}/executions/classifier_train1`; the collection is `locations` (plural): the notebooks.v1 Discovery path pattern for executions is `projects/[^/]+/locations/[^/]+/executions/[^/]+`, so the value has the form `projects/{project_id}/locations/{location}/executions/{execution_id}`.
 - Corrected from the official docs (the Discovery text above is verbatim): the `ListSchedulesResponse.unreachable` description (notebooks `v1` Discovery document) gives the examples `projects/{project_id}/location/{location}/schedules/monthly_digest` and `projects/{project_id}/location/{location}/schedules/weekly_sentiment`; the collection is `locations` (plural): the notebooks.v1 Discovery path pattern for schedules is `projects/[^/]+/locations/[^/]+/schedules/[^/]+`, so the value has the form `projects/{project_id}/locations/{location}/schedules/{schedule_id}`.

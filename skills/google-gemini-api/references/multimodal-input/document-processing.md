@@ -89,12 +89,22 @@ curl -X POST "https://generativelanguage.googleapis.com/v1beta/interactions" \
 
 Upload a local document (Python):
 
+Adapted (not in the official docs): waits until the uploaded file is `ACTIVE`.
+
 ```python
+import time
 from google import genai
 
 client = genai.Client()
 
 uploaded_file = client.files.upload(file="file.pdf")
+
+while uploaded_file.state.name == "PROCESSING":
+    time.sleep(2)
+    uploaded_file = client.files.get(name=uploaded_file.name)
+
+if uploaded_file.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {uploaded_file.state.name}")
 
 interaction = client.interactions.create(
     model="gemini-helium",
@@ -148,10 +158,13 @@ print(interaction.output_text)
 
 Multiple PDFs in one request (Python):
 
+Adapted (not in the official docs): waits until both uploaded files are `ACTIVE`.
+
 ```python
 from google import genai
 import io
 import httpx
+import time
 
 client = genai.Client()
 
@@ -169,6 +182,19 @@ sample_pdf_2 = client.files.upload(
   file=doc_data_2,
   config=dict(mime_type='application/pdf')
 )
+
+
+def wait_until_active(file):
+    while file.state.name == "PROCESSING":
+        time.sleep(2)
+        file = client.files.get(name=file.name)
+    if file.state.name != "ACTIVE":
+        raise RuntimeError(f"File processing failed: {file.state.name}")
+    return file
+
+
+sample_pdf_1 = wait_until_active(sample_pdf_1)
+sample_pdf_2 = wait_until_active(sample_pdf_2)
 
 prompt = "What is the difference between each of the main benchmarks between these two papers? Output these in a table."
 
@@ -199,12 +225,22 @@ print(file_info.model_dump_json(indent=4))
 
 Slice pages and select content layers (Python):
 
+Adapted (not in the official docs): waits until the uploaded file is `ACTIVE`.
+
 ```python
+import time
 from google import genai
 
 client = genai.Client()
 
 uploaded_doc = client.files.upload(file="quarterly_report.pdf")
+
+while uploaded_doc.state.name == "PROCESSING":
+    time.sleep(2)
+    uploaded_doc = client.files.get(name=uploaded_doc.name)
+
+if uploaded_doc.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {uploaded_doc.state.name}")
 
 interaction = client.interactions.create(
     model="gemini-helium",
@@ -235,12 +271,22 @@ print(interaction.output_text)
 
 Select a spreadsheet tab, cell range, and layers (Python):
 
+Adapted (not in the official docs): waits until the uploaded file is `ACTIVE`.
+
 ```python
+import time
 from google import genai
 
 client = genai.Client()
 
 workbook = client.files.upload(file="financial_model.xlsx")
+
+while workbook.state.name == "PROCESSING":
+    time.sleep(2)
+    workbook = client.files.get(name=workbook.name)
+
+if workbook.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {workbook.state.name}")
 
 interaction = client.interactions.create(
     model="gemini-helium",
@@ -324,7 +370,10 @@ When `processing` options are omitted, Gemini ingests the full file using these 
 
 Tools can also return these files or sliced selections in a function response. Existing file size and page limits apply to the whole file.
 
+Adapted (not in the official docs): waits until the uploaded file is `ACTIVE`.
+
 ```python
+import time
 from google import genai
 
 client = genai.Client()
@@ -335,6 +384,13 @@ deck = client.files.upload(
         "mime_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
     },
 )
+
+while deck.state.name == "PROCESSING":
+    time.sleep(2)
+    deck = client.files.get(name=deck.name)
+
+if deck.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {deck.state.name}")
 
 interaction = client.interactions.create(
     model="gemini-helium",
@@ -360,6 +416,7 @@ print(interaction.output_text)
 - For large documents or slide decks, scan with `page_text` first, then request `page_image` at `high` resolution only for pages with charts or dense layouts.
 - Multiple documents can be sent in one request as long as the combined files and prompt fit within the model's context window.
 - Best practices: rotate pages to the correct orientation; avoid blurry scans or low-contrast pages; when sending a single page, place the text prompt after the document.
+- Adapted: the upload examples marked above wait for the `ACTIVE` state and raise otherwise; the official versions call the model right after the upload.
 - Adapted: the source REST sample inlines the base64 PDF in a single `-d` argument with unquoted variables; this page builds the body with `jq --rawfile` and sends it with `--data-binary @request.json` to avoid the shell argument length limit.
 - The pricing page says PDF page tokens appear under the `DOCUMENT` modality in `promptTokensDetails`, while the source page says page image tokens appear under the `image` modality in `usage.input_tokens_by_modality`; the source pages disagree.
 - Page also has Java, Go, C# and CLI examples; not reproduced here.

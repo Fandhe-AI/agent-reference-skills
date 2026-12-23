@@ -10,8 +10,6 @@ Highlights of the 1.13.0 release: content-based sizing for Compose views in Swif
 
 Enable the desktop startup optimization with the `aot {}` block:
 
-Adapted (not in the official docs): `aot` is declared on the build type (`JvmApplicationBuildType`), not directly under `application {}`, so the official `application { aot { ... } }` is replaced with `buildTypes.release.aot { ... }`.
-
 ```kotlin
 import org.jetbrains.compose.desktop.application.dsl.AotMode
 
@@ -64,10 +62,25 @@ Dependencies for this release:
 - Web, configurable font fallback: by default fallback fonts are downloaded from Google Fonts (`https://fonts.gstatic.com/s/`); set `fontFallbackUrl` in the window configuration (for example `createComposeWindow(configure = { fontFallbackUrl = "https://custom.fonts.com" }) { ... }`) to change the source, or set it to `null` to disable automatic font fallback.
 - Desktop, AppCDS and AOT: Application Class-Data Sharing and Ahead-of-Time caching reduce startup time. On a small demo application, `AotPrebuild` mode cut cold start on macOS (M1 Ultra) from 2017 ms to 424 ms and on Windows (Dell Precision 5690) from 1356 ms to 650 ms; results depend on the application and environment. The source recommends the latest JetBrains Runtime (JBR) 25 for AOT. See [native-distribution](../compose-desktop/native-distribution.md).
 - Desktop, smoother window resizing: set `skiko.rendering.macos.metalSynchronousLiveResize` (macOS with Metal) or `skiko.rendering.windows.direct3DSynchronousLiveResize` (Windows with DirectX) to `true` before showing any windows, with `System.setProperty()` or a JVM `-D` flag. Compose content must fill the entire window.
-- Source inconsistency: the page links its full list of changes to the GitHub release `v1.13.0-beta01`; the stable release is https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0 (released 2026-12-01).
 - Distance line: the underlying androidx.compose API belongs to android-compose-ui / android-compose-components and `androidx.window` to android-platform-core; this page covers org.jetbrains.compose / org.jetbrains.androidx artifacts for Compose Multiplatform.
-- Source inconsistency: the release notes write `application { aot { mode = AotMode.AotPrebuild } }`; in the Compose Gradle plugin at tag v1.13.0, `aot` (`val aot: AotConfiguration` and `fun aot(Action)`) is declared on `JvmApplicationBuildType` (`JvmApplicationBuildTypes.kt`, reached through `application.buildTypes.release`), and `JvmApplication` / `JvmApplicationDistributions` declare no `aot` (checked 2026-12-10). Adapted: the example above uses `buildTypes.release.aot { ... }`. See `compose-desktop/native-distribution.md`.
-- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/whats-new/whats-new-compose-113.md (pinned, fetched 2026-12-10)
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/whats-new/whats-new-compose-113.md (pinned, fetched 2026-12-23)
+
+### Breaking changes and migration notes
+
+- `compose.web.targets(...)`: the deprecated API is removed from the Compose Multiplatform Gradle plugin.
+- `compose.desktop.currentOs`: the dependency alias is deprecated. Declare each Compose module your code uses directly, for example for Compose UI:
+
+```kotlin
+implementation("org.jetbrains.compose.ui:ui:1.13.0")
+```
+
+- If the code also uses Foundation or Material directly, add `org.jetbrains.compose.foundation:foundation:1.13.0` or `org.jetbrains.compose.material:material:1.13.0`. The Compose artifacts include binaries for all supported desktop operating systems, and packaging removes the non-target ones.
+- Skottie is no longer bundled: add `org.jetbrains.skiko:skiko-skottie` to `commonMain` and, for desktop targets, `org.jetbrains.skiko:skiko-skottie-awt-runtime-all` to `desktopMain`.
+- `AlignedToScreen` is renamed to `AlignedToScreenAvailableBounds` and `CenteredOnScreen` to `CenteredInScreenBounds`. The new centering ignores system insets; to keep the previous placement use `WindowPositionProvider.AlignedToScreenAvailableBounds(Alignment.Center)`. See [windows-management](../compose-desktop/windows-management.md).
+- Libraries using the experimental `DragAndDropTransferAction` API must be recompiled against 1.13.0 (binary-incompatible change).
+- The minimum Android SDK version is now 24, and Android projects require `compileSdk` 37.1.
+- JRE fonts are stripped from desktop distributables by default; set `stripJreFonts = false` to keep them.
+- Kotlin requirements: Kotlin 2.4.0 or later for Kotlin/Native, 2.4.20 or later for Kotlin/JS and Kotlin/Wasm.
 
 ## Related
 

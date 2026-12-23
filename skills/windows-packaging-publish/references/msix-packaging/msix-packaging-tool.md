@@ -31,6 +31,7 @@ Conversion flow in the UI (**Application package**):
 | OS | Windows 10, version 1809 or later |
 | Privileges | Administrator |
 | Account | Valid Microsoft account (MSA) to access the Store listing |
+| Preview builds only | Enrollment in the MSIX Packaging Tool Insider Program (separate from the Windows Insider Program) |
 
 | Task | Icon in the tool |
 |------|-------------------|
@@ -40,9 +41,16 @@ Conversion flow in the UI (**Application package**):
 
 ## Notes
 
+- When choosing a packaging solution, start with the MSIX partner directory to compare tools and services; for an app you maintain, prefer build-integrated packaging over capturing an installer for each release.
+- Preview builds are installed with the Store account enrolled in the tool-specific Insider Program; enrolling in the Windows Insider Program does not enroll you in it.
+- The offline download on the source page is pinned to version 1.2024.405.0, not version-independent; check the release notes and the Microsoft Store listing for the available version.
+- Conversion does not guarantee application compatibility: validate runtime behavior and required integrations, not just whether an MSIX file can be produced.
 - App-V support is limited to App-V 5.1; for App-V 4.x, convert from the original source installer instead.
 - Signing with a SHA1 certificate is not supported.
 - Command-line conversion is also available (`MSIX Packaging Tool` CLI) for scripted/CI workflows, distinct from `makeappx.exe` which packages already-prepared file layouts rather than monitoring an installer.
+
+- Source: https://learn.microsoft.com/en-us/windows/msix/packaging-tool/tool-overview (ms.date 2026-12-03, msix-docs `d0ff3bc`; fetched 2026-12-23).
+- Source: https://learn.microsoft.com/en-us/windows/msix/packaging-tool/create-an-msix-overview (ms.date 2026-12-03, msix-docs `d0ff3bc`; fetched 2026-12-23).
 
 ## Related
 

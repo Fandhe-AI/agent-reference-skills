@@ -83,6 +83,7 @@ Platform-specific data wrapping (the modifiers are common API, the transferred d
 
 - Experimental: both `dragAndDropSource` and `dragAndDropTarget` are experimental, subject to change, and require an opt-in annotation.
 - Source steps: apply `dragAndDropSource`; optionally add `drawDragDecoration`; return a `DragAndDropTransferData` describing data, supported actions and completion handling. For the target, `shouldStartDragAndDrop` decides whether the target accepts the session.
+- Compose Multiplatform 1.13.0 changes the experimental `DragAndDropTransferAction` API in a binary-incompatible way: recompile libraries that use it against 1.13.0.
 - Distance line: the common drag-and-drop modifiers are documented by android-compose-ui (Jetpack Compose side); this page covers the platform data wrapping differences. `UIDragItem` itself belongs to apple-uikit.
 
 ## Related
