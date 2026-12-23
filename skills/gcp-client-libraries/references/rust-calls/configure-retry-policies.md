@@ -109,7 +109,7 @@ pub async fn sample(
 
 ## Options / Props
 
-Items in `google_cloud_gax::retry_policy` (google-cloud-gax 1.15.0).
+Items in `google_cloud_gax::retry_policy` (google-cloud-gax 1.16.0).
 
 | Name | Kind | Description (from the crate docs) |
 | --- | --- | --- |
@@ -128,11 +128,12 @@ Items in `google_cloud_gax::retry_policy` (google-cloud-gax 1.15.0).
 - Idempotency: retrying non-idempotent calls can duplicate side effects. The source overrides `delete_secret` only "when you know that retrying a specific operation is safe for your application", noting that "deleting a secret can succeed at most once, even though the client library treats delete operations as non-idempotent by default". `AlwaysRetry` retries all errors (crate docs: "may be useful if the service guarantees idempotency, maybe through the use of request ids"), so always bound it as shown.
 - Distinct from `polling_error_policy::Aip194Strict`: this page covers `retry_policy::Aip194Strict` (trait `RetryPolicy`, extension trait `RetryPolicyExt`, setter `with_retry_policy`), which governs retries of the RPC itself, including the request that starts a long-running operation. The wait loop of an LRO is governed by `polling_error_policy::Aip194Strict` (see `configure-polling-policies.md`).
 - The crate docs describe the client libraries as retrying when the RPC fails with a transient error and is idempotent, or failed before an RPC was started.
-- Applies to google-cloud-gax 1.15.0 (crates.io; `rust_version` 1.91.0).
+- Source inconsistency: the doc comment says the only retryable status code is `UNAVAILABLE`, while the 1.16.0 implementation (`retry_policy.rs`) also retries, for idempotent requests, I/O errors and an HTTP 502 or 503 that comes with no RPC status or with status `Unknown`.
+- Applies to google-cloud-gax 1.16.0 (crates.io; `rust_version` 1.93.0).
 - Source: https://docs.cloud.google.com/rust/docs/configure-retry-policies (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/retry_policy.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/options.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/client_builder.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/retry_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/options.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/client_builder.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
 - Code blocks above are the twin's "complete code" samples; the step-by-step fragments that duplicate them are omitted.
 
 ## Related

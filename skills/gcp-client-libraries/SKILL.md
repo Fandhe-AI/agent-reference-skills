@@ -54,11 +54,11 @@ skills/gcp-client-libraries/
 
 ## 対象バージョンと pin
 
-- npm: `node>=22`。google-gax 6.17.0、google-auth-library 11.3.4、gaxios 8.3.3、@google-cloud/common 8.2.2、google-logging-utils 2.2.0
-- PyPI: Python `>=3.10`。google-api-core 2.44.0、google-auth 2.62.2、google-cloud-core 2.8.0
-- crates: rust_version 1.91.0。google-cloud-gax 1.15.0、google-cloud-auth 1.19.0、google-cloud-lro 1.12.0、google-cloud-wkt 1.11.0
-- Rust ユーザーガイドはタグ `release-20261111` に pin
-- docs.cloud.google.com の Markdown twin の取得日は 2026-11-16
+- npm: `node>=22`。google-gax 6.18.1、google-auth-library 11.4.1、gaxios 8.4.0、@google-cloud/common 8.3.0、google-logging-utils 2.4.0
+- PyPI: Python `>=3.10`。google-api-core 2.46.2、google-auth 2.63.7、google-cloud-core 2.9.2
+- crates: rust_version 1.93.0（google-cloud-lro のみ 1.91.0）。google-cloud-gax 1.16.0、google-cloud-auth 1.20.0、google-cloud-lro 1.12.0、google-cloud-wkt 1.12.0
+- Rust ユーザーガイドは docs.cloud.google.com へ移転。google-cloud-rust のタグは `release-20261215`
+- 引用元のファイルに版間の差分が無いページは、旧 pin と旧取得日のまま（次節）
 - docs.cloud.google.com 上の各ライブラリ README は上記 pin より古いため、タグ固定の GitHub README を本文の出典にした。版数の根拠はこの節の pin を正とする
 
 ## 探索手順
@@ -111,7 +111,10 @@ skills/gcp-client-libraries/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（docs.cloud.google.com の Markdown twin）。版数は上記「対象バージョンと pin」を正とする
+- 取得日: 各ページの Notes の Source 行を正とする（2026-12-23 に再取得したページと、2026-11-16 のままのページが混在）。版数は上記「対象バージョンと pin」を正とする
+- 旧 pin のままのページ（引用元のファイルに差分なし。pin のみ未追従）: `nodejs/` の auto-pagination・call-options・client-instance・gaxios-proxy・google-cloud-common・resumable-uploads・retry-timeout、`nodejs-auth/` の external-account-custom-suppliers・proxy・workforce / workload-identity-federation、`python/` の client-info・secret-manager-readme、`python-auth/` の api-key-credentials・authenticated-requests・external-account-executable・user-credentials・workforce-identity-federation、`python-calls/` の async-retry・operation-lro・page-iterator・polling・retry・streaming-retry・timeout、`rust-calls/` の error-handling・long-running-operations・pagination、`rust-patterns-testing/` の mocking-lros・optimistic-concurrency-control・update-field-mask（`google-cloud-wkt` 1.11.0 表記）
+- `authentication/` の api-keys-use・client-libraries に残る旧版数は未追従
+- docs.cloud.google.com を出典とするページの散文は、取得日を更新していないものは 2026-12-23 版と未比較
 - Python の `python-calls` 配下は docstring 由来、`python/universe-domain.md` はソースのみが根拠
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 各ライブラリは頻繁に更新される。新しい版の挙動は各パッケージの公式 README・リリースノートで確認する

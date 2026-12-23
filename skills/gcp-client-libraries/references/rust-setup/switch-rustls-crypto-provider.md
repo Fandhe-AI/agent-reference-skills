@@ -61,11 +61,11 @@ async fn main() -> anyhow::Result<()> {
 ## Notes
 
 - Consult the rustls documentation (`https://docs.rs/rustls`) for additional providers.
-- `google-cloud-auth` 1.19.0 also defines a `default-rustls-provider` feature, part of its `default` features, which enables `rustls/aws_lc_rs` (Cargo.toml).
+- `google-cloud-auth` 1.20.0 also defines a `default-rustls-provider` feature, part of its `default` features, which enables `rustls/aws_lc_rs` (Cargo.toml).
 - Overriding the provider disables post-quantum key exchange unless the provider supports it; see `post-quantum-cryptography.md`.
 - The rustls version in the twin (`0.23`) is the version it shows; always match the version your client crate uses.
 - Source: https://docs.cloud.google.com/rust/docs/switch-rustls-crypto-provider (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-auth/1.19.0/source/Cargo.toml (retrieved 2026-11-16; google-cloud-auth 1.19.0)
+- Source: https://docs.rs/crate/google-cloud-auth/1.20.0/source/Cargo.toml (retrieved 2026-12-23; google-cloud-auth 1.20.0)
 
 ## Related
 

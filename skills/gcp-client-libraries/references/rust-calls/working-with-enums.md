@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-rust/blob/release-20261111/guide/src/working_with_enums.md
+source: https://docs.cloud.google.com/rust/docs/working-with-enums
 ---
 
 # Working with enums (Rust)
@@ -13,7 +13,7 @@ Google Cloud services use enumerations for fields with a discrete set of values,
 This guide makes no calls to Google Cloud services, so it needs no project or account. It uses the Secret Manager library.
 
 ```bash
-cargo add google-cloud-secretmanager-v1 serde_json
+cargo add google-cloud-secretmanager-v1 serde_json anyhow
 ```
 
 ### Known values
@@ -72,10 +72,13 @@ assert_eq!(state, s2);
 
 ### Preparing for upgrades
 
-Include the wildcard pattern in a `match` over these enums; this keeps your code compiling when new variants are added.
+Include the wildcard pattern in a `match` over these enums; this keeps your code compiling when new variants are added. The match examples assume the `State` enum is imported into scope:
 
 ```rust
 use google_cloud_secretmanager_v1::model::secret_version::State;
+```
+
+```rust
 fn match_with_wildcard(state: State) -> anyhow::Result<()> {
     use anyhow::Error;
     match state {
@@ -101,7 +104,6 @@ fn match_with_wildcard(state: State) -> anyhow::Result<()> {
 To get a warning when new variants appear, use the `wildcard_enum_match_arm` clippy lint:
 
 ```rust
-use google_cloud_secretmanager_v1::model::secret_version::State;
 fn match_with_warnings(state: State) -> anyhow::Result<()> {
     use anyhow::Error;
     #[warn(clippy::wildcard_enum_match_arm)]
@@ -132,12 +134,10 @@ fn match_with_warnings(state: State) -> anyhow::Result<()> {
 ## Notes
 
 - You may also consider the (currently unstable) `non_exhaustive_omitted_patterns` lint (https://github.com/rust-lang/rust/issues/89554); clippy lint reference: https://rust-lang.github.io/rust-clippy/master/#wildcard_enum_match_arm.
-- The guide's `{{#include ../samples/tests/enums.rs:<anchor>}}` directives were resolved by copying the regions between the ANCHOR markers (`known`, `unknown_string`, `unknown_integer`, `use`, `match_with_wildcard`, `match_with_warnings`) from `guide/samples/tests/enums.rs`; the only change is removing the common leading indentation (8 spaces for the first three, 4 for the rest). The `use` anchor is prepended to both match examples, as the guide does.
-- Fragments: the `known`, `unknown_string` and `unknown_integer` blocks use `?` and are meant to sit inside a function returning `Result<(), Box<dyn std::error::Error>>`; the match functions need the `anyhow` crate.
+- The guide moved from the `google-cloud-rust` repository to docs.cloud.google.com; at `release-20261215` the repository no longer has `guide/src/working_with_enums.md`.
+- Fragments: the `known`, `unknown_string` and `unknown_integer` blocks use `?` and are meant to sit inside a function returning `Result<(), Box<dyn std::error::Error>>`; the match functions need the `anyhow` crate and the `use` line above.
 - `from_value::<State>` in the samples relies on the `serde_json` dependency added above.
-- Applies to the guide at google-cloud-rust tag `release-20261111` (`rust_version` 1.91.0 for the crates).
-- Source: https://github.com/googleapis/google-cloud-rust/blob/release-20261111/guide/src/working_with_enums.md (retrieved 2026-11-16; pinned at tag release-20261111; code samples Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-rust/blob/release-20261111/guide/samples/tests/enums.rs (retrieved 2026-11-16; pinned at tag release-20261111; Apache 2.0)
+- Source: https://docs.cloud.google.com/rust/docs/working-with-enums (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
