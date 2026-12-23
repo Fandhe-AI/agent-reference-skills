@@ -49,8 +49,13 @@
 | generate-audio | Text-to-speech versus Live API | [generate-audio.md](./generate-audio.md) |
 | generate-speech | Text-to-speech: single and two speakers, streaming, styles, tags, voices (Preview) | [generate-speech.md](./generate-speech.md) |
 | server-prompt-templates-get-started | Create, test and call server prompt templates, `getTemplateGenerativeModel` (Preview) | [server-prompt-templates-get-started.md](./server-prompt-templates-get-started.md) |
+| server-prompt-templates-syntax-and-examples | Template syntax: frontmatter, Handlebars, schemas, media, tools (Preview) | [server-prompt-templates-syntax-and-examples.md](./server-prompt-templates-syntax-and-examples.md) |
+| server-prompt-templates-multi-turn-interactions | Chat and function calling with templates, `{{history}}`, `startChat` (Preview) | [server-prompt-templates-multi-turn-interactions.md](./server-prompt-templates-multi-turn-interactions.md) |
 | server-prompt-templates-manage-templates | Edit, lock, delete, version templates | [server-prompt-templates-manage-templates.md](./server-prompt-templates-manage-templates.md) |
 | server-prompt-templates-advanced-workflows | REST API, template locations | [server-prompt-templates-advanced-workflows.md](./server-prompt-templates-advanced-workflows.md) |
+| server-prompt-templates-versioning-with-remote-config | Switch the template ID with Remote Config (Preview) | [server-prompt-templates-versioning-with-remote-config.md](./server-prompt-templates-versioning-with-remote-config.md) |
+| server-prompt-templates-template-only-mode | Block requests that do not use a template (Preview) | [server-prompt-templates-template-only-mode.md](./server-prompt-templates-template-only-mode.md) |
+| server-prompt-templates-best-practices-and-considerations | Versioning, protection, features not yet supported by templates (Preview) | [server-prompt-templates-best-practices-and-considerations.md](./server-prompt-templates-best-practices-and-considerations.md) |
 | solutions-overview | Index of solutions: App Check, Remote Config, Cloud Storage | [solutions-overview.md](./solutions-overview.md) |
 | solutions-remote-config | Control request parameters with Remote Config | [solutions-remote-config.md](./solutions-remote-config.md) |
 | change-model-name-remotely | Minimal Remote Config setup for the model name | [change-model-name-remotely.md](./change-model-name-remotely.md) |

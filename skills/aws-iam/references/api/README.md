@@ -5,6 +5,8 @@
 | Access Analyzer (`accessanalyzer`) | Identity and Access Management Access Analyzer helps you to set, verify, and refine your IAM policies by providing a ... | [accessanalyzer/README.md](accessanalyzer/README.md) |
 | Account Access (`account-access`) | Account access manager enables you to manage applications and entitlements that grant IAM Identity Center principals ... | [account-access/README.md](account-access/README.md) |
 | Account Access Runtime (`account-access-runtime`) | Use the Account Access Runtime API to list the roles that you can access and retrieve temporary Amazon Web Services ... | [account-access-runtime/README.md](account-access-runtime/README.md) |
+| AWS IAM CODA (`coda`) | Amazon Web Services IAM CODA lets a service provider obtain scoped access to a customer's Amazon Web Services accounts ... | [coda/README.md](coda/README.md) |
+| AWS IAM CODA Access (`coda-access`) | Amazon Web Services IAM CODA Access provides access to the IAM role that a capability grant has in its linked account. | [coda-access/README.md](coda-access/README.md) |
 | AWS IAM CredentialBroker (`credentialbroker`) | AWS IAM CredentialBroker manages credentials that your workloads use to call non-AWS parties. | [credentialbroker/README.md](credentialbroker/README.md) |
 | AWS IAM CredentialBroker Control (`credentialbroker-control`) | AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers ... | [credentialbroker-control/README.md](credentialbroker-control/README.md) |
 | AWS Identity and Access Management (`iam`) | Identity and Access Management (IAM) is a web service for securely controlling access to Amazon Web Services services. | [iam/README.md](iam/README.md) |

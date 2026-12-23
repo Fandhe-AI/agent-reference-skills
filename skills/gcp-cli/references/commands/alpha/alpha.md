@@ -198,9 +198,6 @@ GROUPS
      api-gateway
         (ALPHA) Manage Cloud API Gateway resources.
 
-     api-registry
-        (ALPHA) Manage Cloud API Registry Command Group.
-
      apigee
         (ALPHA) Manage Apigee resources.
 
@@ -251,7 +248,8 @@ GROUPS
         (ALPHA) Manage billing accounts and associate them with projects.
 
      blockchain-node-engine
-        (ALPHA) Create and manipulate Blockchain Node Engine resources.
+        (ALPHA) (DEPRECATED) Create and manipulate Blockchain Node Engine
+        resources.
 
      blockchain-validator
         (ALPHA) (DEPRECATED) Manage blockchain validator configurations.
@@ -608,7 +606,7 @@ NOTES
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alpha (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

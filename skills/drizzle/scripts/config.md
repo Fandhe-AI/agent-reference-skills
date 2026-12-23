@@ -55,6 +55,8 @@ export default defineConfig({
 
 ## dbCredentials — 接続パラメータ
 
+Corrected: 公式例の `ssl: true` を `ssl: "verify-full"` に変更（理由は Notes）。
+
 ```ts
 import { defineConfig } from 'drizzle-kit'
 
@@ -66,7 +68,7 @@ export default defineConfig({
     user: "user",
     password: "password",
     database: "dbname",
-    ssl: true, // boolean | "require" | "allow" | "prefer" | "verify-full" | node:tls options
+    ssl: "verify-full", // boolean | "require" | "allow" | "prefer" | "verify-full" | node:tls options
   }
 });
 ```
@@ -151,5 +153,6 @@ drizzle-kit generate --config=drizzle-prod.config.ts
 
 ## Notes
 
+- `ssl: true` は使われるドライバーで意味が変わる。同梱の Drizzle Postgres（`drizzle-orm@1.0.0-rc.6`）では暗号化のみで、サーバー証明書を検証しない（`rejectUnauthorized: false`）。`"require"` / `"prefer"` / `"allow"` も Drizzle Kit 1.0.0-rc.6 は証明書を検証しない。`"verify-full"` を使い、独自 CA は `ssl: { ca }` で渡す
 - `migrations.table` / `migrations.schema` はデフォルト `__drizzle_migrations` / `drizzle`
 - `entities.roles` はデフォルト `false`（drizzle-kit はロールを管理しない）。`push` / `pull` 対象に含める場合のみ `true` または詳細オブジェクトを指定する

@@ -84,11 +84,15 @@ computer_use:
 - The overlay cursor is cosmetic and disabled automatically on macOS, headless Linux / WSL2 / containers, and Linux X11; Wayland and Windows keep it.
 - `cua-driver skills install` installs Cua's skill pack (`SKILL.md`, `MACOS.md`, `WINDOWS.md`, `LINUX.md`, `RECORDING.md`, `WEB_APPS.md`, `TESTS.md`); Hermes autodetection is a planned follow-up.
 - On attachment-capable surfaces you can ask for a screenshot; the last 20 captures are kept and never sent automatically.
-- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Screenshot eviction threshold: v0.22.2 documented a fixed limit of 20 image blocks or 24 MB per request; v0.23.1 uses 100 images when all images are at most 2000 px per side, else 20, plus the 24 MB budget.
+
+### v1.0.8 additions
+
+- macOS needs **Accessibility** and **Screen & System Audio Recording** (**Screen Recording** on macOS 14 and earlier); Hermes installs its pinned driver bundle under `~/.hermes/tools/`.
 
 ## Related
 

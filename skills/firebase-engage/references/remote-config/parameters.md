@@ -65,7 +65,7 @@ Adapted (not in the official docs): the excerpt keeps one of the two parameters,
 - Every publish stores a new template version that you can compare and roll back to; see [Templates](./templates.md).
 - Limits: 3,000 parameters, 2,000 conditions, and 1,000,000 characters across all values. This page says "per project" for parameters, while [Quotas and limits](./quotas-limits.md) says per template type.
 - Official example correction: the source JSON uses `'uk'`, but `device.country` takes ISO 3166-1 alpha-2 codes, and the condition reference uses `'gb'`.
-- Server template details: [Parameters and conditions in server templates](https://firebase.google.com/docs/remote-config/parameters/server).
+- Server template details: [Parameters and conditions in server templates](./parameters-server.md).
 - Source: https://firebase.google.com/docs/remote-config/parameters (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -83,7 +83,7 @@ firebase remoteconfig:get -o remote_config_template.json
 - With the Admin SDK for Node.js use version 13.9.0 or later, so that the managed values are preserved.
 - The REST definition (revision 20261215) also accepts the `firebase-server` namespace for server templates in get, update, list, and rollback calls, although this page lists only the console.
 - `ROLLBACK` is not named on this page; it comes from the Admin SDK 14.7.0 type definitions.
-- Client template procedures: [Manage client templates](https://firebase.google.com/docs/remote-config/templates/client). Server templates: [Manage server templates](https://firebase.google.com/docs/remote-config/templates/server).
+- Client template procedures: [Manage client templates](./templates-client.md). Server templates: [Manage server templates](./templates-server.md).
 - Source: https://firebase.google.com/docs/remote-config/templates (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

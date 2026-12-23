@@ -69,8 +69,8 @@ const text = response.text();
 - Source: https://firebase.google.com/docs/ai-logic/server-prompt-templates/get-started (retrieved 2026-12-23)
 - **Preview**: not subject to any SLA or deprecation policy, and may change in backwards-incompatible ways. `TemplateGenerativeModel` is marked beta in `@firebase/ai` 3.2.0.
 - The [context caching page](./context-caching.md) says that templates do not yet support function calling or chat; this guide links to guidance for both.
-- Works with any Gemini model that Firebase AI Logic supports, **except Gemini Live API models**. Some features are [not yet supported](https://firebase.google.com/docs/ai-logic/server-prompt-templates/best-practices-and-considerations).
-- For multi-turn interactions (chat and function calling), do this guide first, then follow the [multi-turn guidance](https://firebase.google.com/docs/ai-logic/server-prompt-templates/multi-turn-interactions).
+- Works with any Gemini model that Firebase AI Logic supports, **except Gemini Live API models**. Some features are [not yet supported](./server-prompt-templates-best-practices-and-considerations.md).
+- For multi-turn interactions (chat and function calling), do this guide first, then follow the [multi-turn guidance](./server-prompt-templates-multi-turn-interactions.md).
 - Prerequisite: the [getting started guide](./get-started.md).
 - After creating or updating a template, you may need to wait a couple of minutes for it to propagate before your code can access it.
 - The code uses the Gemini Developer API. For the Agent Platform Gemini API, use `AgentPlatformBackend`; if you have location-based requirements, see [advanced workflows](./server-prompt-templates-advanced-workflows.md).
@@ -92,4 +92,4 @@ Needed to create and manage templates; all are included in the Owner role by def
 
 - [Manage templates](./server-prompt-templates-manage-templates.md)
 - [Advanced workflows](./server-prompt-templates-advanced-workflows.md)
-- [Template format, syntax, and examples](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples)
+- [Template format, syntax, and examples](./server-prompt-templates-syntax-and-examples.md)
