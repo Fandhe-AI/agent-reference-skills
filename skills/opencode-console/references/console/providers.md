@@ -6,15 +6,15 @@ source: https://opencode.ai/docs/console/providers/
 
 Connect provider accounts you already pay for, such as Anthropic, OpenAI, or AWS Bedrock, and share their models with everyone in the workspace. Console stores the credential and serves each provider through its gateway, so members use the models without ever seeing the provider key. The same gateway is available to your own tools through the [Providers API](../api/providers.md).
 
-Owners and admins manage providers from the **Providers** tab. Members get the enabled models in OpenCode after running `/connect`.
+Owners and admins manage their own provider keys under **API › BYOK**. Members get the enabled models in OpenCode after running `/connect`.
 
 ## Signature / Usage
 
 ### Connect a provider
 
-1. Open **Providers** and click **Connect Provider**.
-2. Pick a provider from the catalog and enter its API key.
-3. Optionally click **Test connection**, then click **Save**.
+1. Open **API › BYOK** and click **Connect provider**.
+2. Click **Add** beside the provider and enter its API key.
+3. Optionally click **Test provider**, then click **Save**.
 
 The catalog includes Anthropic, OpenAI, Google, xAI, DeepSeek, Mistral, Groq, OpenRouter, and many more. Catalog providers come with their models preconfigured.
 
@@ -26,17 +26,17 @@ Members run `/connect` and choose the workspace. Each enabled provider appears a
 Acme Inc. / Anthropic
 ```
 
-Turn on **Managed providers only** in **Settings › General** to restrict OpenCode to the workspace's providers for everyone.
+To restrict OpenCode to your workspace's providers, open **API › Models** and set **External providers in OpenCode** to **Only team providers** (**Only your providers** in a solo workspace).
 
 ### OpenCode models
 
-The **Models** tab manages the [models](./models-overview.md) Console provides, which are paid from workspace credits. It works like a provider page:
+Use **API › Models** to manage the free and pay-as-you-go [OpenCode models](./models-overview.md).
 
 - Turn individual models on or off.
 - Turn **Free models** off to block free models for the workspace.
 - Turn **New models** on to enable new Console models automatically.
 
-Disable the whole provider from **⋯ › Disable** to use only your own providers.
+For models included in [Go](./go-overview.md), open **Go subscription**.
 
 ### Send identity
 
@@ -49,7 +49,7 @@ x-opencode-actor: eyJhbGciOiJFUzI1NiIsInR5cCI6Im9wZW5jb2RlLWFjdG9yK2p3dCIsImtpZC
 - It's off by default, and changing the base URL turns it off.
 - A provider still at its vendor's own API, such as `https://api.openai.com/v1`, doesn't show the setting, since the vendor ignores the header.
 - Console removes any `x-opencode-*` header a client sends, so the only `x-opencode-actor` your gateway receives is the one Console signed.
-- **Test connection** and model listing call `GET <base URL>/models` with the credential alone, so don't require the header on that route.
+- **Test provider** and model listing call `GET <base URL>/models` with the credential alone, so don't require the header on that route.
 
 #### Token
 
@@ -118,12 +118,12 @@ Set `audience` to the provider's base URL as saved in Console, without trailing 
 
 ### Disable or remove
 
-Open the provider's **⋯** menu:
+Open **API › BYOK** and select the provider.
 
-- **Disable** hides the provider and its models from members but keeps its settings.
-- **Remove...** deletes the provider and its models. The dialog shows who used it recently, and offers **Disable instead**.
+- To hide its models but keep its settings, turn off **Enabled** and confirm with **Disable**.
+- To delete the provider and its models, choose **⋯ › Remove…** and confirm with **Remove**.
 
-To rotate a key, click the credential on the provider page and enter the new one.
+To rotate a key, click **Replace** beside the credential and enter the new key. You can click **Test provider** before you confirm with **Replace**.
 
 ### Billing
 
@@ -147,7 +147,7 @@ Cloud providers need a few extra details.
 
 ### Custom providers
 
-Click **Add Custom Provider** to connect any other endpoint, then add its models with **Add Model**.
+Click **Custom provider** to connect any other endpoint, then add its models with **Add model**.
 
 | Field | Description |
 | --- | --- |
@@ -165,7 +165,7 @@ Open a provider to see its models. Only enabled models are available to members.
 
 ### Edit models
 
-Click a model to edit it. Changes are saved when you close the panel.
+Click a model to edit it. Changes are saved when you leave a field.
 
 | Section | What you can change |
 | --- | --- |
@@ -190,10 +190,11 @@ Add a **Context** tier when a model charges more above a context size, for examp
 
 ### Custom models
 
-Click **Add Model** to add a model the catalog doesn't include, with its **Display name** and **Model ID**. Use **⋯ › Duplicate...** on an existing model to start from its settings.
+Click **Add model** to add a model the catalog doesn't include, with its **Display name** and **Model ID**. Use **⋯ › Duplicate...** on an existing model to start from its settings.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/providers/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Providers here are connected to the Console gateway for a workspace; OpenCode's own local provider configuration is a separate topic (see the OpenCode providers docs).
 - The `x-opencode-actor` JWT is verified with the `jose` npm package in the official example; the example is in TypeScript.
 - Provider vendor APIs are covered by openai-api-core, anthropic-api-core and google-gemini-api.
