@@ -111,7 +111,7 @@ export default function NodeInspector() {
 
 ### ChangeLogger
 
-Code from the example repository (tag `@xyflow/react@13.0.3`); the guide page itself no longer shows the component source.
+Code from the example repository (tag `@xyflow/react@13.1.0`); the guide page itself no longer shows the component source.
 
 ```tsx
 import { useEffect, useRef, useState } from 'react';

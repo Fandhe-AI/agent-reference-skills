@@ -60,6 +60,7 @@ export default memo(ResizableNode);
 - `shouldResize` returning `false` cancels the resize for that event.
 - TypeScript users can import `ResizeControlProps` for prop type definitions.
 - Since @xyflow/react 12.12.0 (minor, [xyflow/xyflow#5998](https://github.com/xyflow/xyflow/pull/5998)): `onResizeEnd` always fires after `onResizeStart` ("Always fire onResizeEnd after onResizeStart", [CHANGELOG @xyflow/react@12.12.0](https://github.com/xyflow/xyflow/blob/%40xyflow/react%4012.12.0/packages/react/CHANGELOG.md)).
+- 13.1.0 ([xyflow/xyflow#6162](https://github.com/xyflow/xyflow/pull/6162)): the position of a child node with `expandParent` is updated when it is resized to `0` on the x or y axis with `<NodeResizer />`. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 
