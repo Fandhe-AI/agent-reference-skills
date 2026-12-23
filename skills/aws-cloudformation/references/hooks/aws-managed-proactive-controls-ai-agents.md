@@ -28,6 +28,7 @@ For installation steps for Claude Code, Kiro, and other agents, see [Agent setup
 - Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-ai-agents.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-ai-agents.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
 - Caution: the `npx skills add` command installs a third-party skill globally without a review step; inspect the skill before you run it. The `aws-cloudformation` skill from the Agent Toolkit for AWS is a different skill from this `aws-cloudformation` reference skill, and the names collide.
 - The page also mentions `cdk deploy`; for the AWS CDK see the `aws-cdk` skill.
+- As of 2026-12-24, https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-ai-agents.md returns 404 and https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-ai-agents.html redirects (302) to the start page of the Hooks User Guide; the page is not listed in that guide's llms.txt, sitemap.xml or table of contents. No removal notice was found in those files or in the guide's doc-history.md. The content above is as retrieved on the date in the Source line.
 
 ## Related
 
@@ -43,7 +44,6 @@ For installation steps for Claude Code, Kiro, and other agents, see [Agent setup
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)
