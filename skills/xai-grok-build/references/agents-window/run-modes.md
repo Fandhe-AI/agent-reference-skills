@@ -122,7 +122,7 @@ Sandbox read access in `sandbox.json`:
 - Cloud Agents do not use Run Modes; they run inside their own dedicated machine and never ask you to approve an action.
 - The source text still contains Cursor names, paths and URLs (`~/.cursor/`, `cursor-agent`, `CURSOR_*` variables, downloads.cursor.com).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode permissions and sandbox; this page describes Grok Build only.
-- Source: https://docs.grok.com/build/agents-window/agent/security/run-modes (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/agent/security/run-modes (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 
 ### Linux AppArmor setup (remote environments and legacy CLI only)
 
@@ -130,16 +130,18 @@ Local desktop installations need no setup; the desktop package ships the AppArmo
 
 Debian / Ubuntu:
 
+Adapted (not in the official docs): the `sudo dpkg -i` install command is omitted; install the downloaded package with administrator privileges.
+
 ```bash
 curl -fsSL https://downloads.cursor.com/lab/enterprise/cursor-sandbox-apparmor_0.6.0_all.deb -o cursor-sandbox-apparmor.deb
-sudo dpkg -i cursor-sandbox-apparmor.deb
 ```
 
 RHEL / Fedora:
 
+Adapted (not in the official docs): the `sudo rpm -i` install command is omitted; install the downloaded package with administrator privileges.
+
 ```bash
 curl -fsSL https://downloads.cursor.com/lab/enterprise/cursor-sandbox-apparmor-0.6.0-1.noarch.rpm -o cursor-sandbox-apparmor.rpm
-sudo rpm -i cursor-sandbox-apparmor.rpm
 ```
 
 ### Docker and container automation

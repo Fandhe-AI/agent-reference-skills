@@ -46,10 +46,10 @@ origin pr list --search 'org:acme author:@me is:merged merged:>=2026-08-01' -L 2
 ## Notes
 
 - Origin is in early beta. Run `origin pr refresh` only if `origin pr view` or `origin pr checks` still report the previous head commit; pushing normally snapshots a new version.
-- `origin pr review` files a formal review; `origin pr comment` adds a discussion comment.
+- `origin pr review` files a formal review (withdraw one with `origin pr review dismiss <review-id> -m "..."`); `origin pr comment` adds a discussion comment, or an inline one with `--path` and `--line`.
 - Search needs qualifiers (free-text words are not searchable yet) and reads one namespace at a time, so name it with `org:` or `repo:`; raise `-L` when you need every match.
 - Origin's `origin` CLI is distinct from the GitHub `gh` CLI.
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-24)
 
 ## Related
 
