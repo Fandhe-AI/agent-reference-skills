@@ -171,7 +171,7 @@ Then upgrade the `apigee-org` chart (release `ORG_NAME`) again. Encryption keys 
 
 ### Rollback (Redis and Valkey)
 
-Redis rollback upgrades `apigee-redis` then `apigee-operator`. First remove the Redis password reference from the `redis` block in `overrides.yaml`:
+Redis rollback upgrades `apigee-redis` then `apigee-operator` (in 1.17.4 and later, `apigee-valkey` first). First remove the Redis password reference from the `redis` block in `overrides.yaml`:
 
 ```yaml
 redis:
