@@ -15,9 +15,9 @@ user-invocable: false
 TanStack Query (`@tanstack/react-query`) v5 の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 @tanstack/react-query 5.108.7（TanStack/query release-2026-12-08-0832 で docs を pin、取得日 2026-12-10）。
+対象 @tanstack/react-query 5.108.9（TanStack/query release-2026-12-18-1846 で docs を pin、取得日 2026-12-23）。
 
-未追従: 5.107.1 / `release-2026-11-06-2304`（取得 2026-11-14）のまま残るページがある。2026-12-10 の更新では docs の差分があったページ（devtools・SSR の gcTime・`QueryClient#infiniteQuery` / `clear`・`MutationCache#clear`・`Query#destroy`・`QueriesObserver`・`useQuery` / `useInfiniteQuery` の status 説明）だけ再取得し、差分の無いページの Source は旧 tag のまま据え置く。
+未追従: 2026-12-23 の更新（5.108.7 からの差分）で再取得したのは `useInfiniteQuery` / `useSuspenseInfiniteQuery` / `infiniteQueryOptions` / TypeScript / prefetching / devtools のページ。他のページの Source は `release-2026-11-06-2304`（5.107.1、取得 2026-11-14）または `release-2026-12-08-0832`（5.108.7、取得 2026-12-10）のまま据え置く（公式の差分が無いか、import 順・リンク・誤字などでスキルの記述に影響しないため）。
 
 ## ディレクトリ構成
 

@@ -31,6 +31,9 @@ useInfiniteQuery(postsOptions)
 ## Notes
 
 - Options passed to this function can be shared across hooks and imperative APIs
+- The returned `queryKey` carries the types of the cached pages and page parameters, even when `select` transforms the data returned by the hook, so `getQueryData` / `setQueryData` also check the page parameter type (5.108.9)
+- While the `TExplicitData` type parameter stays at its default (`typeof unsetMarker`), `TData` defaults to `InfiniteData<TQueryFnData, TPageParam>`
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/docs/framework/react/reference/functions/infiniteQueryOptions.md (tag `release-2026-12-18-1846`, fetched 2026-12-23)
 
 ## Related
 
