@@ -6,15 +6,15 @@ An object containing information about the entire form state. It helps you keep 
 
 ```tsx
 const {
-  formState: { isDirty, dirtyFields },
-  setValue,
+  formState: { isDirty },
+  setValue
 } = useForm({ defaultValues: { test: "" } })
 
-// isDirty: true
-setValue("test", "change", { shouldDirty: true })
+// Request dirty-state tracking for programmatic updates.
+setValue('test', 'change', { shouldDirty: true }) // isDirty: true
 
-// isDirty: false because getValues() === defaultValues
-setValue("test", "", { shouldDirty: true })
+// Compare against the default again.
+setValue('test', '', { shouldDirty: true }) // isDirty: false
 ```
 
 ## Options / Props
@@ -23,7 +23,7 @@ setValue("test", "", { shouldDirty: true })
 
 | Name | Type | Description |
 |------|------|-------------|
-| `isDirty` | `boolean` | Set to `true` after the user modifies any of the inputs. Provide all inputs' `defaultValues` in `useForm` so there is a single source of truth. File-type inputs need to be managed at the app level. Does not support custom objects, classes, or File objects. |
+| `isDirty` | `boolean` | Set to `true` when current form values differ from `defaultValues`. Provide all inputs' `defaultValues` in `useForm`, so the form has a single source of truth for comparison. File-type inputs need app-level handling because file selection can be cancelled and the browser returns a `FileList`. Custom objects, classes, and File objects are not supported for dirty comparison. |
 | `dirtyFields` | `object` | An object with the user-modified fields. Provide `defaultValues` in `useForm` to compare against. Fields are marked dirty at the field level rather than the entire form; use `isDirty` for the entire form state. |
 | `touchedFields` | `object` | An object containing all the inputs the user has interacted with. |
 | `defaultValues` | `object` | Since 7.37.0. The value set at `useForm`'s `defaultValues` or updated via `reset`. |
@@ -41,7 +41,7 @@ setValue("test", "", { shouldDirty: true })
 
 ## Notes
 
-- `setValue` does not update `isDirty` unless `{ shouldDirty: true }` is passed. Adapted from the official example: the `setValue` calls above add `{ shouldDirty: true }`, which the official `isDirty` example omits.
+- `setValue` does not update `isDirty` unless `{ shouldDirty: true }` is passed.
 - Returned `formState` is wrapped with a Proxy to improve render performance and skip extra logic if a specific state is not subscribed to. Invoke or read it before a render in order to enable the state update.
 - `formState` is updated in batch. To subscribe via `useEffect`, put the entire `formState` in the dependency array:
 
@@ -65,7 +65,7 @@ setValue("test", "", { shouldDirty: true })
   ```
 
 - `isReady` example: `useEffect(() => isReady && setValue('test', 'data'), [isReady])` in a child component.
-- Source: https://react-hook-form.com/docs/useform/formstate (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/formstate (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -90,6 +90,15 @@ useForm({ defaultValues: { firstName: "" } })
 - Why: `formState` only tracks the values your component reads during render. A value you read only inside an event handler or effect is never subscribed to.
 - Fix: Destructure the value during render, as in `const { formState: { isValid } } = useForm()`. See [useForm](./useform.md) for an example.
 
+#### `isValid` is always `false`, but no error is shown
+
+- Why: A field without an input on the page is failing. With a `resolver`, the whole schema must pass, including fields you never rendered, such as an `id` or a field from a hidden section. Its error is in `errors`, but nothing displays it. The submit handler doesn't run either.
+- Fix: Submit the form once and log `errors` to find the field. Then give the field a valid value in `defaultValues`, make it optional in the schema, or remove it from the schema.
+
+```javascript
+handleSubmit(onSubmit, (errors) => console.log(errors))
+```
+
 ### Changes since v7.90
 
 From the v7.91.0 release notes:
@@ -108,6 +117,12 @@ From the v7.93.0 release notes:
 - "Fix `isValid` not stopping at the first invalid nested field (#14043)"
 - "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
 - "Fix object-valued registered fields not being tracked as a single dirty field (#14074)"
+
+From the v7.94.0 release notes:
+
+- "Fix `isValid` checks discarding form-level validation results (#14105)"
+- "Fix `setValue` splitting `File` and `Blob` values in `dirtyFields` (#14121)"
+- "Fix `useForm` not initialising `formState` from an external `formControl` (#14140)"
 
 ## Related
 
