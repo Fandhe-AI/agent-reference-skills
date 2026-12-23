@@ -48,7 +48,7 @@ DNS usage:
 - Setup steps are in https://docs.cloud.google.com/alloydb/docs/configure-private-service-connect (not in this page).
 - AlloyDB is managed PostgreSQL on Google Cloud, distinct from Supabase Postgres (`supabase`) and Cloudflare D1 / Hyperdrive (`cloudflare-storage`).
 - Source: https://docs.cloud.google.com/alloydb/docs/about-private-service-connect (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication ([connect-iam.md](./connect-iam.md)). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18`.
+- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication ([connect-iam.md](./connect-iam.md)). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18` on the GA track; `POSTGRES_19` needs `gcloud beta alloydb` during Preview (see `alloydb-overview/db-version-policies.md`).
 - Source: https://docs.cloud.google.com/alloydb/docs/cluster-create (snippet; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/connect (`--psc` flag; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

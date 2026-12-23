@@ -77,7 +77,7 @@ TCP; always publish with the `127.0.0.1` prefix. `--address 0.0.0.0` is needed o
 docker run -d \
   -v PATH_TO_KEY_FILE:/path/to/service-account-key.json \
   -p 127.0.0.1:5432:5432 \
-  gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.28.4 \
+  us-docker.pkg.dev/cloudsql-proxy/cloud-sql-proxy:2.28.4 \
   --address 0.0.0.0 --port 5432 \
   --credentials-file /path/to/service-account-key.json INSTANCE_CONNECTION_NAME
 ```
@@ -168,12 +168,12 @@ Roles with `cloudsql.instances.connect`: Cloud SQL Client (`roles/cloudsql.clien
 - Connector enforcement rejects direct database connections; confirm clients use the proxy or a connector first. On Private Service Connect instances, enforcement and read replicas cannot coexist. Port 3307 egress and shared / customer-managed CA proxy versions (2.13.0 / 2.14.3) are in [sql-proxy.md](./sql-proxy.md).
 - Private Service Connect instances need a DNS record matching the recommended DNS name. For a write endpoint, the proxy follows DNS changes after switchover or replica failover.
 - For GKE the source recommends the sidecar pattern; Cloud Run and App Engine use an embedded proxy. The proxy has no built-in Windows service support (third-party managers such as NSSM can wrap it).
-- Docker images come from the `gcr.io` domain, served from Artifact Registry per the source (Container Registry is shut down; the source's "Google Container Registry" wording is legacy). Default image is distroless (no shell); `alpine` and `buster` variants exist.
+- The source pulls the container image from Artifact Registry at `us-docker.pkg.dev/cloudsql-proxy/cloud-sql-proxy` (or `us-docker.pkg.dev/cloud-sql-connectors/cloud-sql-proxy/cloud-sql-proxy`); the repository also supports the legacy `gcr.io` domain (`gcr.io/cloud-sql-connectors/cloud-sql-proxy`). Default image is distroless (no shell); `alpine` and `buster` variants exist.
 - Exposes the instance on a public IP only when the instance has one; prefer private IP, PSC or the Auth Proxy / connectors with IAM authentication when the source offers them.
 - The source also shows Linux 32-bit, macOS 64-bit and Windows downloads, PowerShell, REST curl and PowerShell requests, a Node.js Knex TCP pool sample, Python / Java / Go / C# / Ruby / PHP samples and Unix-socket application samples, the Docker Unix-socket `docker run` block, separate `--credentials-file` / `gcloud auth application-default login` blocks (see the authentication table), and Console service-account steps; omitted.
 - Managed PostgreSQL on Google Cloud, distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle` (those skills cover client code, not the managed service). ADC and service accounts are in `gcp-foundation`; gcloud setup in `gcp-cli`; Dockerfile basics in `docker`.
 - Source: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the proxy version 2.28.4)
+- Source: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the proxy version 2.28.4 and the container image path)
 
 ## Related
 
