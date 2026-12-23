@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshoot
 
 # Troubleshooting Google Cloud's Agent for SAP: installation, permissions, startup
 
-Resolutions for issues with version 3.16 (latest) of Google Cloud's Agent for SAP: log locations, insufficient IAM permissions, access scopes, missing SAP Host Agent, failed installation, connection refused on port 18181, SLES 15 SP4 for SAP not starting, and `/usr/sap` permissions. Backint, disk snapshot, and monitoring-metric issues are in troubleshooting-backint-and-metrics.md.
+Resolutions for issues with version 3.17 (latest) of Google Cloud's Agent for SAP: log locations, insufficient IAM permissions, access scopes, missing SAP Host Agent, failed installation, connection refused on port 18181, SLES 15 SP4 for SAP not starting, and `/usr/sap` permissions. Backint, disk snapshot, and monitoring-metric issues are in troubleshooting-backint-and-metrics.md.
 
 ## Signature / Usage
 
@@ -22,7 +22,7 @@ Windows:
 C:\Program Files\Google\google-cloud-sap-agent\logs\google-cloud-sap-agent.log
 ```
 
-With the Backint feature enabled also review: the SAP HANA `backup.log`, the SAP HANA `backint.log`, the agent's Backint log `/var/log/google-cloud-sap-agent/backint.log` (when Backint was enabled, operational events, Cloud Storage communication errors, configuration or permission issues), and the Google Cloud logs in Cloud Logging (errors related to the service account used by the agent).
+With the Backint feature enabled also review: the SAP HANA `backup.log`, the SAP HANA `backint.log`, the agent's Backint log `/var/log/google-cloud-sap-agent/backint.log` (when run as `root`) or, from version 3.17, `~/.local/state/google-cloud-sap-agent/backint.log` (when run as a non-root user such as `SIDadm`), and the Google Cloud logs in Cloud Logging (errors related to the service account used by the agent). The agent's Backint log records when Backint was enabled, operational events, Cloud Storage communication errors, and configuration or permission issues.
 
 ### Issue: Insufficient IAM permissions
 
@@ -151,7 +151,7 @@ chmod +x /usr/sap
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshooting (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/troubleshooting (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - SAP Notes the source lists for troubleshooting and support from SAP (an SAP S-user login is needed): [1642148 - FAQ: SAP HANA Database Backup & Recovery](https://launchpad.support.sap.com/#/notes/1642148), [2031547 - Overview of SAP-certified 3rd party backup tools and associated support process](https://launchpad.support.sap.com/#/notes/2031547), [2705632 - Support Process for Google Cloud Storage](https://launchpad.support.sap.com/#/notes/2705632).
 - The limited-scope list opens a lot: `logging.admin` and `devstorage.full_control` are broad scopes, and `source.read_write` grants source repository access; the source's recommended alternative is the single `cloud-platform` scope with access limited by IAM roles on the service account.
 - The RHEL repository file sets `gpgcheck=1` and `repo_gpgcheck=0` (repository metadata signatures are not checked). The sed, `chmod +x`, repository, and downgrade commands change a production SAP host as root; try them on a non-production system first.

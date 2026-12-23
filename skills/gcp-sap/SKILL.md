@@ -13,7 +13,7 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - SAP HANA（planning・Terraform デプロイ・HA（Pacemaker、SLES / RHEL）・scale-out（host auto-failover）・運用・Fast Restart）
 - SAP NetWeaver（planning・デプロイ・HA（Pacemaker）・LaMa Connector・運用）
 - Google Cloud's Agent for SAP（インストール、Backint、disk snapshot、監視メトリクス、運用）
-- Bare Metal Solution 上の SAP（HANA・NetWeaver）
+- Compute Engine ベアメタル上の SAP HANA、Bare Metal Solution 上の SAP NetWeaver
 - 他のデータベース（Oracle・SAP ASE・SAP MaxDB・IBM Db2）の planning・デプロイ・MaxDB の HA
 - 運用・サポート（アラート、ホストエラー、VM 構成変更、診断情報、既知の問題、HA のトラブルシューティング）、リファレンスアーキテクチャ
 
@@ -27,12 +27,15 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - **SAP Notes は S-user のログインが必要**。ページでは SAP Note 番号と題名を引用しており、内容は要約していない。本文は SAP のサイトで確認する
 - **認定マシンタイプの表は公式の対話型表のデータから生成した**。`sap-overview/sap-certifications.md` の Notes に、データ元の JSON と取得日（2026-12-01）がある。認定の最終判断は公式の表で確認する
 - **Deployment Manager のガイドは収録していない**。Terraform 版のガイドのみ。NetWeaver HA の共有ストレージ（NFS / Filestore）の手順は Deployment Manager 版にしか無く、Notes に公式 URL を置いている
-- **Agent for SAP は 3.x が現行**（ページの記載は 3.16 が latest）。旧版（v1 / v2）と旧エージェントは下記のとおり終了・非推奨
+- **Agent for SAP は 3.x が現行**（2026-12-24 時点の公式の latest は 3.17、2026-12-15 GA、セキュリティ更新を含む）。旧版（v1 / v2）と旧エージェントは下記のとおり終了・非推奨
+- **版表記と取得日は、各ページを最後に照合した時点を示す。** 「(latest)」はその時点の公式表記。取得日が 2026-11-30 のページには、2026-12-24 に原文の差分なしを確かめて日付を据え置いたものと、再照合していないものがある
+- **3.17 で Linux の既定の出力・ログ先が変わった**。`supportbundle` / `performancediagnostics` の出力は `/tmp/google-cloud-sap-agent/` から、`root` は `/var/lib/google-cloud-sap-agent/bundles/`、非 root は `~/.local/state/google-cloud-sap-agent/bundles/` へ。非 root（`SIDadm` 等）の one-time コマンドのログは `~/.local/state/google-cloud-sap-agent/`（`root` は `/var/log/google-cloud-sap-agent/` のまま）。3.16 以前を使う環境はパスを読み替える
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
 出典は各ページの Notes と `https://docs.cloud.google.com/sap/docs/release-notes`（取得 2026-11-30）。告知ごとに対象の範囲を限る。
 
+- **設定パラメーター `fetch_latest_config`**（`agent-for-sap-install` / `agent-for-sap-monitoring`、3.17 で非推奨。`https://docs.cloud.google.com/sap/docs/agent-for-sap/whats-new`、取得 2026-12-24）: 「The `fetch_latest_config` configuration parameter (`collection_configuration.workload_validation_collection_definition.fetch_latest_config`) is deprecated and should be removed from the agent configuration file if present.」
 - **Agent for SAP v2**（`agent-for-sap-install`）: 「[September 02, 2025] Support for version 2 of Google Cloud's Agent for SAP ended on July 31, 2025.」。v1 は「[September 13, 2024] Version 1 of Google Cloud's Agent for SAP has reached the end of support.」。v3 は対象外
 - **Cloud Storage Backint agent**（`agent-for-sap-backup`）: 「[January 11, 2024] The Cloud Storage Backint agent for SAP HANA is deprecated, and is replaced by the *Backint* feature of version 3.0 of Google Cloud's Agent for SAP.」
 - **SAP HANA / SAP NetWeaver の monitoring agent**（`agent-for-sap-monitoring`）: 「[June 05, 2023] Google Cloud's monitoring agent for SAP HANA is deprecated, and is replaced by the *SAP HANA monitoring metrics collection* feature of version 2.0 of Google Cloud's Agent for SAP.」「[February 14, 2023] Google Cloud's monitoring agent for SAP NetWeaver is deprecated, and is replaced by Google Cloud's Agent for SAP.」「[March 01, 2021] Version 1.0 of the Google Cloud monitoring agent for SAP HANA is deprecated. For new installations, use the Google Cloud monitoring agent for SAP HANA V2.0.」
@@ -103,7 +106,7 @@ skills/gcp-sap/
     agent-for-sap-operations/      # configure コマンド・ヘルスメトリクス・診断情報・トラブルシューティング
       README.md
       <page>.md
-    bare-metal-solution/           # Bare Metal Solution 上の HANA / NetWeaver
+    bare-metal-solution/           # Compute Engine ベアメタル上の HANA・Bare Metal Solution 上の NetWeaver
       README.md
       <page>.md
     other-databases-planning/      # Oracle・ASE / MaxDB・Db2 の planning
@@ -154,8 +157,8 @@ skills/gcp-sap/
 | Agent for SAP の機能・料金・IAM・インストール・設定パラメーター・VM fleet への展開 | agent-for-sap-install | [references/agent-for-sap-install/README.md](references/agent-for-sap-install/README.md) |
 | Backint の設定・`PARAMETERS.json`・disk snapshot のバックアップ / `hanadiskrestore` | agent-for-sap-backup | [references/agent-for-sap-backup/README.md](references/agent-for-sap-backup/README.md) |
 | Process Monitoring・HANA 監視メトリクス・Workload Manager 評価メトリクス（Agent for SAP 側の設定） | agent-for-sap-monitoring | [references/agent-for-sap-monitoring/README.md](references/agent-for-sap-monitoring/README.md) |
-| Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
-| Bare Metal Solution 上の HANA のバックアップ・メンテナンスイベント・NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
+| Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報（サポートバンドル）・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
+| Compute Engine ベアメタル（C3 / X4 / X5）上の HANA のバックアップ・移行・メンテナンスイベント、Bare Metal Solution 上の NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
 | Oracle・SAP ASE・SAP MaxDB・IBM Db2 の planning | other-databases-planning | [references/other-databases-planning/README.md](references/other-databases-planning/README.md) |
 | Oracle・SAP ASE・IBM Db2 のデプロイ | other-databases-deployment | [references/other-databases-deployment/README.md](references/other-databases-deployment/README.md) |
 | SAP MaxDB の RHEL HA クラスターを構成したい | other-databases-ha | [references/other-databases-ha/README.md](references/other-databases-ha/README.md) |
@@ -196,10 +199,10 @@ skills/gcp-sap/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
+- 取得日: 2026-11-30（ガイド。2026-12-24 に Agent for SAP・NetWeaver・Bare Metal・チェックリスト・運用サポート等を再照合し、照合したページの出典の日付を更新。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）
 - 認定マシンタイプの JSON（`sap_certification_data.json`）: 取得 2026-12-01
 - gcloud の help の版: 593.0.0（本スキルに機械生成ページは無く、help 由来の例は各ページの出典に従う）
-- 版: Agent for SAP 3.x（ページ上の latest は 3.16）。HANA・NetWeaver の対応版は各ページ（`hana-os-support`・`netweaver-os-support`）が正
+- 版: Agent for SAP 3.x（2026-12-24 時点の latest は 3.17）。HANA・NetWeaver の対応版は各ページ（`hana-os-support`・`netweaver-os-support`）が正
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 公式の統合: SLES / RHEL の対、`checklist-sap`、RISE with SAP（`sap-overview/overview-of-sap-on-google-cloud.md` の `### RISE with SAP`）は本スキルで 1 ページにまとめた
 - 新しいフラグ・機能は公式 reference で確認する

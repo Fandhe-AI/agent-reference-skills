@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/getting-supp
 
 # Diagnostic information for support
 
-For problems with version 3.16 (latest) of Google Cloud's Agent for SAP, give Cloud Customer Care: a complete and detailed description of the problem (including the agent version and the date and time of the problem), the agent's support bundle, the most recent data collected by the agent, the agent's configuration file, and the agent's log file.
+For problems with version 3.17 (latest) of Google Cloud's Agent for SAP, give Cloud Customer Care: a complete and detailed description of the problem (including the agent version and the date and time of the problem), the agent's support bundle, the most recent data collected by the agent, the agent's configuration file, and the agent's log file.
 
 ## Signature / Usage
 
@@ -33,7 +33,7 @@ googet installed google-cloud-sap-agent
 The support bundle is available from agent version 2.1. Run on your compute instance (optional parts are in brackets, so this is a syntax template, not a command to paste as is):
 
 ```text
-sudo /usr/bin/google_cloud_sap_agent supportbundle --sid="SID" --instance-numbers="INSTANCE_NUMBERS" --hostname="HOST_NAME" [--pacemaker-diagnosis="BOOLEAN_VALUE"] [--result-bucket="BUCKET_NAME"] [--metrics] [--timestamp="TIMESTAMP"] [-before-duration=BEFORE_DURATION] [-after-duration=AFTER_DURATION]
+sudo /usr/bin/google_cloud_sap_agent supportbundle --sid="SID" --instance-numbers="INSTANCE_NUMBERS" --hostname="HOST_NAME" [--pacemaker-diagnosis="BOOLEAN_VALUE"] [--result-bucket="BUCKET_NAME"] [--support-bundle-path="SUPPORT_BUNDLE_PATH"] [--metrics] [--timestamp="TIMESTAMP"] [-before-duration=BEFORE_DURATION] [-after-duration=AFTER_DURATION]
 ```
 
 With `--metrics` the bundle (agent 3.8 or later) is organized into folders of JSON files, for example:
@@ -104,6 +104,7 @@ C:\Program Files\Google\google-cloud-sap-agent\logs\google-cloud-sap-agent.log
 | `HOST_NAME` | The name of the host on which you run the command. |
 | `BOOLEAN_VALUE` | `true` or `false`: whether the Pacemaker-related diagnosis is performed. Default `false`. |
 | `BUCKET_NAME` | Cloud Storage bucket to upload the output to (from agent version 3.4, with the `result-bucket` option). The agent's service account needs the `storage.objects.create` permission. |
+| `SUPPORT_BUNDLE_PATH` | Directory where the agent generates the support bundle; option supported from version 3.16. From version 3.17 the default is `/var/lib/google-cloud-sap-agent/bundles/` as `root` and `~/.local/state/google-cloud-sap-agent/bundles/` as a non-root user (in earlier versions, `/tmp/google-cloud-sap-agent/`). |
 | `TIMESTAMP` | `YYYY-MM-DD HH:MM:SS` around which to collect SAP event occurrences and metric value changes. Default: the time you run the command. |
 | `BEFORE_DURATION` | Seconds before `timestamp` to search. Default 3600. |
 | `AFTER_DURATION` | Seconds after `timestamp` to search. Default 1800. |
@@ -115,8 +116,8 @@ C:\Program Files\Google\google-cloud-sap-agent\logs\google-cloud-sap-agent.log
 | The agent's log and configuration files; from version 3.0 also those of the Backint and disk snapshot features | Always |
 | SAP HANA traces and topology files for the given hostname and SID | Always |
 | Cloud Storage Backint agent for SAP HANA configuration file and logs | Always |
-| RHEL HA cluster: `sosreport` output (or `crm_report` if it fails) in `/tmp/google-cloud-sap-agent/pacemaker-TIMESTAMP` | `pacemaker-diagnosis="true"` |
-| SUSE HA cluster: `hb_report` and `supportconfig` output (or `hb_report` and `crm_report` if they fail) in `/tmp/google-cloud-sap-agent/pacemaker-TIMESTAMP` | `pacemaker-diagnosis=true` |
+| RHEL HA cluster: `sosreport` output (or `crm_report` if it fails) in the `pacemaker-TIMESTAMP` subdirectory of the support bundle directory (default from version 3.17: `/var/lib/google-cloud-sap-agent/bundles/` for `root`, `~/.local/state/google-cloud-sap-agent/bundles/` for non-root users; earlier versions: `/tmp/google-cloud-sap-agent/`) | `pacemaker-diagnosis="true"` |
+| SUSE HA cluster: `hb_report` and `supportconfig` output (or `hb_report` and `crm_report` if they fail) in the `pacemaker-TIMESTAMP` subdirectory of the support bundle directory (default from version 3.17: `/var/lib/google-cloud-sap-agent/bundles/` for `root`, `~/.local/state/google-cloud-sap-agent/bundles/` for non-root users; earlier versions: `/tmp/google-cloud-sap-agent/`) | `pacemaker-diagnosis=true` |
 | `/var/log/messages` | Always |
 | `sapdiscovery.json` with the SAP products and components on the instance | Agent 3.8 or later, by default; needs `"log_to_cloud": true` and the `logging.logEntries.list` permission for the service account |
 | Occurrences of predefined SAP events (from Cloud Logging) | `--metrics`, agent 3.8 or later; needs `"log_to_cloud": true` and `logging.logEntries.list` |
@@ -125,7 +126,9 @@ C:\Program Files\Google\google-cloud-sap-agent\logs\google-cloud-sap-agent.log
 ## Notes
 
 - Adapted from the official docs: this source writes the PowerShell expression inside double quotes (`"(Invoke-WebRequest -Uri 'http://localhost:18181').RawContent"`), while the agent operations page's source writes it unquoted; the unquoted form is used here.
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/getting-support-diag-info (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/getting-support-diag-info (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- From version 3.17 the default log directory of one-time execution commands run as a non-root user (such as `SIDadm`) is `~/.local/state/google-cloud-sap-agent/`; commands run as `root` still log to `/var/log/google-cloud-sap-agent/`.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/whats-new (version 3.17 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The bundle contains logs, configuration files, SAP HANA traces and `/var/log/messages`; review them for sensitive data before you upload them to a Cloud Storage bucket or attach them to a support case. `--pacemaker-diagnosis` runs diagnostic utilities on a production HA cluster; try it on a non-production system first.
 - `storage.objects.create` is a Cloud Storage permission (gcp-storage skill); `logging.logEntries.list` and the `monitoring.*` permissions belong to gcp-observability. Predefined SAP event types are at https://docs.cloud.google.com/sap/docs/show-sap-events-on-dashboard#supported_sap_event_types.
 - The source's Backint and disk snapshot features are in category agent-for-sap-backup (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery).
