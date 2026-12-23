@@ -31,23 +31,18 @@ new Uniform(value: any)
 | Name | Type | Description |
 |------|------|-------------|
 | `value` | any | The uniform's current value |
-| `name` | string | Uniform name |
-| `boundary` | number | STD140 alignment boundary (set by derived types) |
-| `index` | number | Position index in `UniformsGroup` array |
-| `itemSize` | number | Item size (set by derived types) |
-| `offset` | number | Byte offset in `UniformsGroup` buffer |
 
 ## Methods
 
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `clone()` | Uniform | Deep clone (calls `value.clone()` if available) |
-| `getValue()` | any | Returns `value` |
-| `setValue(value)` | void | Sets `value` |
 
 ## Notes
 
 - The shorthand object literal `{ value: ... }` is also accepted by `ShaderMaterial.uniforms`; `new Uniform(...)` is equivalent but more explicit.
+- `name`, `boundary`, `index`, `itemSize`, `offset`, `getValue()` and `setValue()` belong to the same-named class on the WebGPU side, not to `THREE.Uniform`, which only has `value` and `clone()`.
+- Source: https://threejs.org/docs/pages/Uniform.html (three.js r188, `src/core/Uniform.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

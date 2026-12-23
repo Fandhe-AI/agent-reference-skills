@@ -61,11 +61,11 @@ class PassNode extends Node {
 | `setResolution(resolution)` | `PassNode` | Deprecated since r181; use `setResolutionScale()` |
 | `setScissor(x, y, width, height)` | `void` | Defines the scissor rectangle; call with `null` to return to auto-sizing |
 | `setViewport(x, y, width, height)` | `void` | Defines the viewport; call with `null` to return to auto-sizing |
-| `setSize(width, height)` | `void` | Sets the render target size, honoring the pixel ratio |
+| `setSize(width, height)` | `void` | Sets the render target size in physical pixels, multiplied by the resolution scale |
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/PassNode.html (three.js r187, `src/nodes/display/PassNode.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/PassNode.html (three.js r188, `src/nodes/display/PassNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Inheritance: EventDispatcher > Node > PassNode.
 - `getResolution()` / `setResolution()` are deprecated since r181.
 - Migration (r186 → r187): extends `Node` instead of `TempNode`; `TempNode` is deprecated in r187 ("Extend Node instead").

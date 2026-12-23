@@ -6,7 +6,7 @@ Convenience subclasses of `BufferAttribute` for specific numeric types. Each wra
 
 | Class | Typed Array | Description |
 |-------|-------------|-------------|
-| `Float16BufferAttribute` | `Uint16Array` (FP16 encoded) | 16-bit float; handles conversion automatically |
+| `Float16BufferAttribute` | `Float16Array` (falls back to `Float32Array`) | 16-bit float |
 | `Float32BufferAttribute` | `Float32Array` | 32-bit float; most common for positions/normals |
 | `Int8BufferAttribute` | `Int8Array` | Signed 8-bit integer |
 | `Int16BufferAttribute` | `Int16Array` | Signed 16-bit integer |
@@ -47,15 +47,17 @@ new Uint16BufferAttribute(array, itemSize, normalized?)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `array` | Typed array or plain `Array` | The attribute data |
+| `array` | Typed array or plain `Array` (`Float16BufferAttribute`: `Array` or `Float16Array`) | The attribute data |
 | `itemSize` | number | Components per vertex |
 | `normalized` | boolean | Normalize integer data. Default: `false` |
 
 ## Notes
 
-- `Float16BufferAttribute` automatically converts from plain `Array` or `Uint16Array` to FP16, working around incomplete `Float16Array` browser support.
+- `Float16BufferAttribute` stores its data in a `Float16Array`. If `Float16Array` is not supported, the class falls back to `Float32Array`.
+- Migration (r187 → r188): `Float16BufferAttribute` now relies on `Float16Array` instead of FP16-encoded `Uint16Array` (https://github.com/mrdoob/three.js/pull/35507).
 - Choose `Uint16BufferAttribute` for index buffers with fewer than 65 536 vertices; use `Uint32BufferAttribute` for larger meshes.
 - All inherited `BufferAttribute` update semantics apply (`needsUpdate`, `addUpdateRange`, etc.).
+- Source: https://threejs.org/docs/pages/Float16BufferAttribute.html (three.js r188, `src/core/BufferAttribute.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 
