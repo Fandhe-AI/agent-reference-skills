@@ -45,6 +45,8 @@ set NODE_EXTRA_CA_CERTS=C:\path\to\company-ca.pem
 ```
 
 To keep the setting for new sessions, add the line to your shell profile (`~/.zshrc`, `~/.bashrc`, or the PowerShell profile shown by `echo $PROFILE`); in Command Prompt, run `setx NODE_EXTRA_CA_CERTS C:\path\to\company-ca.pem` (`setx` does not change the current window). Verify with `npx wrangler whoami`. Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`: it disables certificate verification entirely.
+- wrangler 4.173.0 and later require Node.js 22.19.0 or later. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0
+- From 4.173.0 the Wrangler banner recommends `cf`, the Cloudflare CLI, in place of the major-upgrade warning; 4.173.1 shows it on each invocation in coding-agent sessions. Set `WRANGLER_HIDE_BANNER=true` to hide the banner. Sources: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0 , https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.1
 - Source: https://developers.cloudflare.com/workers/wrangler/install-and-update/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related

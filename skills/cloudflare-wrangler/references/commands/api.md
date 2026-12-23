@@ -544,7 +544,8 @@ Return type: a `Promise` resolving to:
 - Docs formatting glitch kept out of the transcription: the official page's Durable Object example caption reads `./external-do-worker/src/index.tsts`; the correct file is `src/index.ts` per the config shown.
 - `createTestHarness()` now has its integration-test guide under the test server pages (`../miniflare/test-harness-overview.md`, which also covers the `@cloudflare/test-server` package for `cloudflare.config.ts` projects). Wrangler 4.172.1 still exports `createTestHarness` and `TestHarnessOptions` / `TestHarness` (checked in the published `wrangler-dist/cli.d.ts`).
 - The remote bindings proxy API section moved here from the local development page in the 2026-12-10 revision (anchors `#startremoteproxysession`, `#unstable_convertconfigbindingstostartworkerbindings`, `#maybestartorupdateremoteproxysession`).
-- Source: https://developers.cloudflare.com/workers/wrangler/api/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- wrangler 4.176.0: if `getPlatformProxy` fails to start after opening a remote bindings session (for example, because a binding's options are invalid), the session is closed before the error is rethrown. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0
+- Source: https://developers.cloudflare.com/workers/wrangler/api/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

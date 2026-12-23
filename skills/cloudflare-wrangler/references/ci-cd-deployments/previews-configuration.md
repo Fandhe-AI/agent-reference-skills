@@ -100,6 +100,7 @@ Where each setting belongs:
 | Storage and data bindings | Add the same binding name pointed at a Preview-safe resource (KV, D1, R2, Hyperdrive, Vectorize, Analytics Engine, Pipelines, Secrets Store). |
 | D1 migrations | Configure a shared staging database on the base branch. To isolate a branch, update both its Preview binding and migration configuration to a different database; apply migrations before deploying the Preview. |
 | Workflows | Add a binding to an existing Workflow; changing the name does not create one. |
+| Federated credentials and OIDC tokens | Add `previews.federated_credentials` or `previews.oidc_tokens` pointed at a non-production role, service account, federation rule, or verifier audience that trusts the Preview subject (`worker:<WORKER_ID>:preview:<PREVIEW_ID>`). |
 | Queue producers | Add `previews.queues.producers` pointed at a Preview-safe queue. |
 | `define` | Add `previews.define`; top-level values are not inherited. |
 | `tail_consumers` | Add `previews.tail_consumers`; not inherited. |
@@ -115,7 +116,7 @@ Where each setting belongs:
 - Do not add Queue consumers, Cron Triggers, or production routes to `previews`. Service bindings from a Preview call the bound Worker's production deployment.
 - Dashboard: **Settings** has **Production** / **Previews Base** toggles for Variables and secrets, Bindings, Observability, and Runtime. You can import names/values from production (secrets must be re-entered). Copy the generated `previews` configuration into your Wrangler file to keep deployments in sync.
 - Service bindings from a Preview always call a deployed Worker and cannot target another Worker's Preview: add `previews.services` pointed at a dedicated non-production Worker such as `api-staging` (see `previews-resources.md`). Use test resources for bindings that can affect production: Previews bound to the same D1 `database_id` share data and schema changes.
-- Source: https://developers.cloudflare.com/workers/previews/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/previews/configuration/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

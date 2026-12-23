@@ -7,14 +7,15 @@
 | Automatic Provisioning | Auto-create resources on deploy without IDs | [automatic-provisioning.md](./automatic-provisioning.md) |
 | Types of Routes | Custom Domains, zone routes, simple route, workers.dev | [routes.md](./routes.md) |
 | Triggers | Cron triggers for scheduled handlers | [triggers.md](./triggers.md) |
-| Observability | observability, sampling and Issues settings | [observability.md](./observability.md) |
+| Observability | observability logs / traces, sampling, query string redaction and Issues settings | [observability.md](./observability.md) |
 | Limits | cpu_ms and subrequests limits | [limits.md](./limits.md) |
 | Storage Bindings | D1, KV, R2, Hyperdrive, Vectorize keys | [bindings-storage.md](./bindings-storage.md) |
 | Durable Objects Bindings | durable_objects, exports and legacy migrations | [bindings-durable-objects.md](./bindings-durable-objects.md) |
 | Workflows Binding | workflows binding and Workflow exports | [bindings-workflows.md](./bindings-workflows.md) |
 | Queues Bindings | Queue producers and consumers | [bindings-queues.md](./bindings-queues.md) |
 | Service and Dispatch Bindings | services and dispatch_namespaces | [bindings-services-dispatch.md](./bindings-services-dispatch.md) |
-| Other Bindings | vars, browser, email, Flagship, Images, AI, AI Search, Analytics, mTLS | [bindings-misc.md](./bindings-misc.md) |
+| Other Bindings | vars, browser, email, Flagship, Images, AI, AI Search, Analytics, mTLS, rate limit scope | [bindings-misc.md](./bindings-misc.md) |
+| Identity Bindings | federated_credentials and oidc_tokens keys | [bindings-identity.md](./bindings-identity.md) |
 | Assets | Static assets configuration | [assets.md](./assets.md) |
 | Containers | Containers default scheduling policy, instance types, SSH and authorized keys | [containers.md](./containers.md) |
 | Containers durable_object Policy | Beta scheduling policy with named images | [containers-durable-object-policy.md](./containers-durable-object-policy.md) |
