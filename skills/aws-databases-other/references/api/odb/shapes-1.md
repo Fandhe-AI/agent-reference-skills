@@ -1288,7 +1288,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ### OciOnboardingStatus
 
 - Kind: enum
-- 
 
 | Value | Description |
 |---|---|

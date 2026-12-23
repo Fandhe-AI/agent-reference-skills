@@ -18,7 +18,7 @@ AWS のその他のデータベース系スキル。16 モデルの全 operation
 - 収録済み: `neptune-graph` の 34 operation と、データ型・エラー型。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
 - 収録済み: `neptune` の 71 operation（README の `AddRoleToDBCluster` から `SwitchoverGlobalCluster` まで）と、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
 - 収録済み: `neptunedata` の 48 operation（README の `CancelGremlinQuery` から `StartMLModelTransformJob` まで）と、データ型・エラー型。`IAM actions` は全 operation が not listed（一部は `Also named in the description` 行に `neptune-db:` の権限名）
-- 収録済み: `odb` の 88 operation と、データ型・エラー型。`IAM actions` は `odb:` 接頭辞で、`ListAutonomousDatabaseRefreshableClones`・`StartAutonomousDatabaseRefresh` だけ not listed
+- 収録済み: `odb` の 88 operation と、データ型・エラー型。`IAM actions` は `odb:` 接頭辞
 - 収録済み: `simpledbv2` の 3 operation（`GetExport`・`ListExports`・`StartDomainExport`）と、データ型・エラー型。`IAM actions` は `sdb:` 接頭辞
 - 収録済み: `timestream-influxdb` の 24 operation と、データ型・エラー型。`IAM actions` は `timestream-influxdb:` 接頭辞
 - 収録済み: `timestream-query` の 15 operation と、データ型・エラー型。`IAM actions` は `timestream:` 接頭辞
