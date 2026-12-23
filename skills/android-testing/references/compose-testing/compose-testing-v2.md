@@ -46,12 +46,9 @@ fun createEmptyComposeRule(config: ComposeUiTestConfig): ComposeTestRule
 ```
 
 ```kotlin
-@get:Rule
-val composeTestRule = createComposeRule()
-
 @Test
-fun testWithCoroutines() {
-    composeTestRule.setContent {
+fun testWithCoroutines() = runComposeUiTest {
+    setContent {
         var status by remember { mutableStateOf("Loading...") }
         LaunchedEffect(Unit) {
             delay(1000)
@@ -60,16 +57,9 @@ fun testWithCoroutines() {
         Text(text = status)
     }
 
-    // NOT RECOMMENDED
-    // Fails: runTest creates a new, separate scheduler.
-    // Advancing time here does NOT advance the compose clock.
-    // To fix this without migrating, you would need to share the scheduler
-    // by passing 'composeTestRule.mainClock.scheduler' to runTest.
-    runTest {
-        composeTestRule.onNodeWithText("Loading...").assertIsDisplayed()
-        advanceTimeBy(1000)
-        composeTestRule.onNodeWithText("Done!").assertIsDisplayed()
-    }
+    onNodeWithText("Loading...").assertIsDisplayed()
+    mainClock.advanceTimeBy(1000 + 16 /* Frame buffer */)
+    onNodeWithText("Done!").assertIsDisplayed()
 }
 ```
 

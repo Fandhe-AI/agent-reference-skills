@@ -59,7 +59,7 @@ android {
 | `benchmarkRule.measureRepeated { }` | Kotlin entry point; runs the lambda repeatedly, excluding JIT warm-up from the reported result. |
 | `BenchmarkState.keepRunning()` | Java loop-condition entry point obtained via `benchmarkRule.getState()`; returns `false` once enough iterations have run. |
 | `runWithMeasurementDisabled { }` | Kotlin — excludes setup code (e.g. copying test fixtures) from all measurements. |
-| `runWithTimingDisabled { }` | Deprecated in 1.5.0 in favor of `runWithMeasurementDisabled`. |
+| `runWithTimingDisabled { }` | Deprecated in 1.4.0 in favor of `runWithMeasurementDisabled`. |
 | `benchmarkRule.measureRepeatedOnMainThread { }` | Measurement loop that runs on the main thread, for UI benchmarks. |
 | `state.pauseTiming()` / `state.resumeTiming()` | Java equivalent of `runWithMeasurementDisabled` for excluding setup from timing. |
 
