@@ -26,12 +26,13 @@ curl -X POST https://api.cursor.com/organizations/team-memberships/sync \
 
 ### Key scopes
 
-Every Organization API key carries exactly one scope. A route runs only when the key's scope covers it; broader scopes include narrower ones.
+Every legacy Organization API key carries exactly one scope. A fine-grained key carries the permissions selected when it's created (such as `organization.teams.read`). A route runs only when the key's scope or permissions cover it; broader scopes include narrower ones.
 
 | Scope | Access | Example routes |
 |-------|--------|----------------|
-| `members:read` | Read-only access to organization membership. | `GET /organizations/members` |
-| `members:*` | Read and write access to membership, groups, and member sessions. Includes everything `members:read` allows. | `GET /organizations/members`, `POST /organizations/team-memberships/sync`, all `/organizations/groups` routes, all `/organizations/members/:userId/sessions` routes |
+| `members:read` | Read-only access to organization membership and the organization's teams. | `GET /organizations/members`, `GET /organizations/teams` |
+| `members:*` | Read and write access to membership, groups, and member sessions. Includes everything `members:read` allows. | `GET /organizations/members`, `GET /organizations/teams`, `POST /organizations/team-memberships/sync`, all `/organizations/groups` routes, all `/organizations/members/:userId/sessions` routes |
+| `organization.teams.read` | Read-only access to the organization's teams; fine-grained permission shown as **View teams**. Legacy `members:read`, `members:*`, and `admin:*` keys also reach the route. | `GET /organizations/teams` |
 | `usage:*` | Read access to pooled usage and reporting. | `POST /organizations/pooled-usage`, `POST /organizations/filtered-usage-events`, `POST /organizations/daily-usage-data`, `POST /organizations/spend` |
 | `models:read` | Read-only access to model-access configuration and provider inventories. | `GET /organizations/teams/model-access/configuration`, `GET /organizations/teams/{teamId}/model-access/configuration`, `GET /organizations/teams/{teamId}/model-access/providers` |
 | `models:*` | Read and write access to model access. Includes everything `models:read` allows. | All model-access routes, including bulk provider/model toggles and bulk configuration |
@@ -45,7 +46,7 @@ Every Organization API key carries exactly one scope. A route runs only when the
 - Pick the narrowest scope for the job; scopes can be selected when creating an Organization API key in the dashboard.
 - The pages split from the single official Organization API page: members and sessions, usage, model access, groups, audit logs and Grok Bot computers (see Related).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-24)
 
 ## Related
 

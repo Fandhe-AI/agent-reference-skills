@@ -38,7 +38,7 @@ Managed deletes (TTL), PITR data, backup data, restore operations and clone oper
 | Databases per project | 100 (contact support to increase) |
 | CMEK databases per project | 0 by default (allowlist feature; request via the CMEK access request form) |
 
-### Collections, documents and fields (both editions)
+### Collections, documents and fields (both editions unless marked)
 
 | Limit | Details |
 |---|---|
@@ -46,20 +46,22 @@ Managed deletes (TTL), PITR data, backup data, restore operations and clone oper
 | Maximum depth of subcollections | 100 |
 | Document IDs | Same constraints as collection IDs; imported Datastore numeric entity IDs are exposed as `__id[0-9]+__` |
 | Maximum size for a document name | 6 KiB |
-| Maximum size for a document | 1 MiB (1,048,576 bytes) |
+| Maximum size for a document (Standard) | 1 MiB (1,048,576 bytes) |
+| Maximum size for a document (Enterprise) | 16 MiB (16,777,216 bytes) |
 | Field names | Valid UTF-8; cannot match `__.*__` |
 | Maximum size of a field name | 1,500 bytes |
 | Field paths | Field names separated by `.`; each segment is a simple name (only `a-z`, `A-Z`, `0-9`, `_`; not starting with `0-9`) or a backtick-quoted name; escape a backtick with `\`; or pass a FieldPath object |
 | Maximum size of a field path | 1,500 bytes |
-| Maximum size of a field value | 1 MiB - 89 bytes (1,048,487 bytes) |
+| Maximum size of a field value (Standard) | 1 MiB - 89 bytes (1,048,487 bytes) |
+| Maximum size of a field value (Enterprise) | 16 MiB - 89 bytes (16,777,127 bytes) |
 | Maximum depth of fields in a map or array | 20 (each map or array field adds one level) |
 
 ### Writes and transactions
 
 | Limit | Standard | Enterprise |
 |---|---|---|
-| Maximum API request size | 10 MiB | 10 MiB |
-| Memory limit for a query | 128 MiB | not listed |
+| Maximum API request size | 18 MiB | 18 MiB |
+| Memory limit for a query | 128 MiB | 128 MiB |
 | Transaction time limit | 270 seconds, 60-second idle expiration | same |
 | Field transformations per document in a `Commit` or transaction | 500 | 500 |
 
@@ -103,11 +105,11 @@ Managed deletes (TTL), PITR data, backup data, restore operations and clone oper
 
 - These are hard limits unless otherwise noted.
 - Example from the source of the 20-level depth rule: `{ nested_map: { nested_array: [ { foo: "bar" } ] } }` has a total depth of three levels.
-- Source inconsistency: the Enterprise tables use slightly different wording for index limits ("indexes", "fields in an index") and omit some Standard rows (query memory limit, single-field configurations, indexed field value size); omitted rows are marked "not listed" above rather than assumed equal.
+- Source inconsistency: the Enterprise tables use slightly different wording for index limits ("indexes", "fields in an index") and omit some Standard rows (single-field configurations, indexed field value size); omitted rows are marked "not listed" above rather than assumed equal.
 - Google Cloud's managed document database is distinct from Supabase Postgres (`supabase`) and Cloudflare KV / D1 (`cloudflare-storage`).
 - Source inconsistency: the security rules limits list "Function call depth" as 20, while the rules-conditions page says "The total call stack depth is limited to 10" (see `firestore-security/rules-conditions.md`); design for 10 to stay within both.
-- Source inconsistency: the quotas page lists a 1 MiB maximum document size for both Standard and Enterprise editions, while the editions overview and the MongoDB compatibility behavior-differences pages give 16 MiB for Firestore with MongoDB compatibility (1 MiB for Native mode). Kept as written on each page; check the limit for your database before relying on documents larger than 1 MiB.
-- Source: https://docs.cloud.google.com/firestore/quotas (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the transactions page lists a 10 MiB maximum request size among the transaction failure causes and tells Standard edition users to keep bulk-write requests under 10 MiB, while this page lists 18 MiB for both editions (see `../firestore-writes-transactions/transactions.md`); stay under 10 MiB on Standard to be within both.
+- Source: https://docs.cloud.google.com/firestore/quotas (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

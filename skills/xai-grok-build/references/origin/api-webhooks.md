@@ -116,6 +116,7 @@ Events:
 | `repository.pushed` | One or more refs change in a push. |
 | `repository.metadata.updated` | A repository's default branch changes. |
 | `repository.renamed` | A repository's name changes within its owner namespace, including a change of case only. |
+| `repository.transferred` | A repository moves to another owner namespace (one event per repository; only destination-namespace installations covering it receive it; a move that also renames delivers no `repository.renamed`). |
 | `repository.label.created` | A label definition is created, including one that `createMissing` creates. |
 | `repository.label.updated` | A label definition's name, color, or description changes. |
 | `repository.label.deleted` | A label definition is deleted. |
@@ -158,13 +159,14 @@ Events:
 - Adapted from the official docs: the verification example checks the JWKS `response.ok` before reading `keys`.
 - Adapted from the official docs: the source types the JWKS entries as `JsonWebKeyInput[]`, but in `@types/node` `JsonWebKeyInput` is the wrapper `{ key: JsonWebKey; format: "jwk" }` that `createPublicKey` takes, so `createPublicKey({ key: jwk, format: "jwk" })` does not type-check; the example types each entry as `JsonWebKeyInput["key"]` (the JWK itself).
 - Origin waits 10 seconds for response headers on every attempt. It retries transport errors, `429`, and `5xx` up to seven total attempts (waits 5 seconds, 30 seconds, 1 minute, 2 minutes, 4 minutes, 8 minutes); other `4xx` are terminal. `webhook-id` stays the same across attempts.
+- Origin doesn't send to a loopback webhook URL (`localhost`, `127.0.0.1`, `::1`): each delivery fails on the first attempt with no request and no retries, and counts toward automatic disable. Use Ping Webhook to confirm a receiver works.
 - Standard Webhooks libraries do not verify Origin deliveries: Origin signs the SHA-256 digest under a `v1ed` version tag.
 - Automatic disable: delivery is disabled when the receiver fails at least 20 delivery rounds across a 72-hour window with no success and no app change, spanning at least two installer namespaces or including the app's own. Batch Redeliver then returns `FailedPrecondition` (HTTP 400). Clearing `webhookUrl` via Update App cancels pending deliveries.
 - Recovery: `GET /app/webhook/deliveries` (app JWT; `delivered=false` lists never-acknowledged; listable for seven days); `POST /app/webhook/deliveries:batchRedeliver` queues up to 100 delivery IDs.
 - The five `installation.*` events always go to the app; every other event is a repository-scoped subscription (a new app subscribes to none). Delivery needs a subscription, webhook URL, covering installation, and the event's scope.
 - Origin does not deliver `repository.pushed` or `repository.label.*` for mirrored repositories (GitHub owns them); `repository.deleted` is delivered; mirrored repos never deliver `repository.renamed`.
 - Per-event payload field tables and sample payloads (repository, pull request, comment, review, reviewer, check run, installation families) are in the official page and OpenAPI spec (`x-origin-webhook-events`); not reproduced here.
-- Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-24)
 
 ## Related
 

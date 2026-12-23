@@ -48,7 +48,7 @@ if last_completed:
 | Location | Pick the location closest to users and compute. For availability and durability use multi-region and place critical compute in at least two regions; for lower cost, lower write latency or co-location use regional. |
 | Document IDs | Avoid `.` and `..`; avoid `/`; do not use monotonically increasing IDs (`Customer1`, `Customer2`, ...) because they cause hotspots. |
 | Field names | Avoid `.`, `[`, `]`, `*`, and backtick (they need extra escaping). |
-| Index fanout | Main contributor to write latency. Set collection-level index exemptions (an easy default is to disable Descending \& Array indexing); reduce documents per transaction; use a bulk writer instead of the atomic batch writer for many documents. |
+| Index fanout | Main contributor to write latency. Set collection-level index exemptions (an easy default is to disable Descending \& Array indexing); reduce documents per transaction; use a bulk writer instead of the atomic batch writer for many documents. For documents larger than 1 MiB, use parallelized individual writes with bounded concurrency instead of `BulkWriter`. |
 | Reads/writes | Use asynchronous calls where available. Do not use offsets (skipped documents are still read internally and billed); use cursors. |
 | Transactions | SDKs and client libraries automatically retry failed transactions. With direct REST or RPC calls, implement transaction retries yourself. |
 | Privacy | Avoid sensitive information in a Cloud Project ID (may outlive the project) and in document names and field names. |
@@ -74,7 +74,7 @@ Avoid high read, write and delete rates to lexicographically close documents. Ho
 - Migrating traffic to a new collection (or changing many document IDs) needs gradual ramp-up. The source describes "parallel reads": read the old collection first and fall back to the new one; a high rate of reads of non-existent documents can hotspot, so copy the old document to the new collection and delete the old one, and ramp up gradually (for example selecting users by a deterministic, unskewed hash of the user ID, or migrating small batches tracked by a status field). A batch job should avoid writes to sequential document IDs. Rollback is hard unless you dual-write, which increases cost.
 - The `WorkItems` examples delete documents; try them on a disposable collection first. The source notes that the second example uses a monotonically increasing field, which is an anti-pattern for high write rates. `finish_work` is not defined in the source.
 - Google Cloud's managed document database is distinct from Supabase Postgres (`supabase`) and Cloudflare KV / D1 (`cloudflare-storage`).
-- Source: https://docs.cloud.google.com/firestore/native/docs/best-practices (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/firestore/native/docs/best-practices (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

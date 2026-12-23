@@ -110,7 +110,6 @@ Without a `TARGET_NAME`, local serving and preview deploys cover every `hosting`
 
 - The official page says the default site has the same `SITE_ID` as the project ID. That is not guaranteed: see [FAQ and troubleshooting](./faq-and-troubleshooting.md) for how default site IDs are chosen.
 - Corrected: the official table says that `emulators:start --only hosting` and `hosting:channel:deploy CHANNEL_ID` without a target act on the default site only. `firebase-tools` 16.0.1 (`lib/hosting/config.js`, `lib/serve/hosting.js`, `lib/commands/hosting-channel-deploy.js`) processes every `hosting` configuration in `firebase.json`.
-- Corrected: a stray backslash in the official `hosting:channel:deploy` table cells is removed.
 - Projects with Realtime Database instances created before August 2018 may have automatically provisioned sites; deleting them does not affect the databases.
 - Source: https://firebase.google.com/docs/hosting/multisites (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

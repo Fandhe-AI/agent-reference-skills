@@ -128,9 +128,9 @@ hermes import-agent openclaw --preset full
 
 ## 注記
 
-v1.0.0 の変更: `hermes auth` 系コマンドの主要部は変更なし。エージェントの OAuth ログインは `hermes auth add nous` など（Hermes Cloud への移行には Cloud 権限付きの Nous サインインが必要）。
+v1.0.0 の変更: `hermes auth` 系コマンドの主要部は変更なし。エージェントの OAuth ログインは `hermes auth add nous` など（`hermes cloud transfer` による Hermes Cloud へのコピーには Cloud 権限付きの Nous サインインが必要）。
 
 v0.23 の変更: OpenClaw 移行は `agent-importers` プラグインの `hermes import-agent openclaw`（`hermes claw` の綴りも維持）。`hermes login` / `hermes logout` 削除と `hermes auth` 系コマンドは変更なし。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
-- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)

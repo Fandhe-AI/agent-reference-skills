@@ -29,7 +29,8 @@ initializeApp({
 | `roles/firebase.admin` | Yes | Yes | Yes | Yes | Yes | No |
 | `roles/firebasemessagingcampaigns.admin` | No | Yes, with Firebase Viewer | No | No | No | No |
 | `roles/firebasecloudmessaging.admin` | Yes | No | Yes | No | No | No |
-| `roles/viewer`, `roles/firebase.viewer`, `roles/firebasecloudmessaging.viewer`, `roles/firebasemessagingcampaigns.viewer` | No | View only | View only | No | No | No |
+| `roles/viewer`, `roles/firebase.viewer`, `roles/firebasecloudmessaging.viewer` | No | View only | View only | No | No | No |
+| `roles/firebasemessagingcampaigns.viewer` | No | View only | No | No | No | No |
 
 | Who | Roles |
 | --- | --- |

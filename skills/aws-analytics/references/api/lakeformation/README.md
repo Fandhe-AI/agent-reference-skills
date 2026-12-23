@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | `AddLFTagsToResource` | Attaches one or more LF-tags to an existing resource. | [operations-1.md](operations-1.md#addlftagstoresource) |
+| `AnalyzeAccess` | Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security ... | [operations-2.md](operations-2.md#analyzeaccess) |
 | `AssumeDecoratedRoleWithSAML` | Allows a caller to assume an IAM role decorated as the SAML user specified in the SAML assertion included in the ... | [operations-1.md](operations-1.md#assumedecoratedrolewithsaml) |
 | `AttachRLSPolicy` | Attaches a row-level security policy to a resource for a principal. | [operations-1.md](operations-1.md#attachrlspolicy) |
 | `BatchGrantPermissions` | Batch operation to grant permissions to the principal. | [operations-1.md](operations-1.md#batchgrantpermissions) |

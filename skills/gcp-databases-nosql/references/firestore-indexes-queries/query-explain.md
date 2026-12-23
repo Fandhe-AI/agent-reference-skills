@@ -104,5 +104,6 @@ the analyze output showed two single-field indexes, 16500 index entries scanned 
 ## Related
 
 - [query-explain-report-reference.md](./query-explain-report-reference.md)
+- [query-insights.md](./query-insights.md)
 - [multiple-range-optimize-indexes.md](./multiple-range-optimize-indexes.md)
 - [standard-index-overview.md](./standard-index-overview.md)
