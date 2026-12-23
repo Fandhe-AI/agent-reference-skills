@@ -2,8 +2,8 @@
 name: stripe
 description: >
   Stripe 決済プラットフォームリファレンス (API 2026-12-16.endive)。
-  PaymentIntents, Checkout, Payment Links, Elements, Link, Managed Payments,
-  Subscriptions, Invoices, Connect (Accounts v2), Radar, Signals, Terminal, Tax,
+  PaymentIntents, Checkout, Signals, Payment Links, Elements, Link, Managed Payments,
+  Subscriptions, Invoices, Connect (Accounts v2), Radar, Terminal, Tax,
   Issuing, Treasury, Capital, Financial Connections, Climate,
   Revenue Recognition, Crypto Onramp, stablecoin, Identity, Webhooks,
   Stripe CLI, idempotency, API versioning, pagination, error handling。
