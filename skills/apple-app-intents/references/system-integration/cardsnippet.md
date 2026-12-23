@@ -13,7 +13,7 @@ struct CardSnippet<Entity, Content> where Entity : AppEntity, Content : View
 ```
 
 ```swift
-init(supportedFamilies: [CardSnippetFamily], @ViewBuilder content: @escaping @MainActor (Entity, CardSnippetContext) -> Content)
+init(supportedFamilies: [CardSnippetFamily], @ViewBuilder content: @escaping @MainActor @Sendable (Entity, CardSnippetContext) -> Content)
 ```
 
 ```swift
@@ -43,7 +43,7 @@ CardSnippet(supportedFamilies: [.standard]) { recipe, context in
 
 | Name | Declaration | Description |
 | --- | --- | --- |
-| `init(supportedFamilies:content:)` | `init(supportedFamilies: [CardSnippetFamily], @ViewBuilder content: @escaping @MainActor (Entity, CardSnippetContext) -> Content)` | Creates a card snippet with the views for specific families of content. `supportedFamilies`: the families the card supports; if the needed family is not supported the system presents the entity's display representation instead. `content`: view builder that receives the entity and a `CardSnippetContext`. |
+| `init(supportedFamilies:content:)` | `init(supportedFamilies: [CardSnippetFamily], @ViewBuilder content: @escaping @MainActor @Sendable (Entity, CardSnippetContext) -> Content)` | Creates a card snippet with the views for specific families of content. `supportedFamilies`: the families the card supports; if the needed family is not supported the system presents the entity's display representation instead. `content`: view builder that receives the entity and a `CardSnippetContext`. |
 | `CardSnippetFamily` | `struct CardSnippetFamily` | The supported rendering environments for card snippets; conforms to `Equatable`, `Hashable`, `Sendable`, `SendableMetatype`. |
 | `CardSnippetFamily.standard` | `static var standard: CardSnippetFamily { get }` | A family that supports a standard amount of space; chosen for contexts such as iPhone where the display has adequate space. |
 | `CardSnippetFamily.compact` | `static var compact: CardSnippetFamily { get }` | A smaller amount of detail, for contexts with little room, such as Apple Watch. |

@@ -340,4 +340,5 @@ VStack(alignment: .leading) {
 - Source article: "Integrating your messaging app with Apple Intelligence" (https://developer.apple.com/documentation/appintents/integrating-your-messaging-app-with-apple-intelligence), a sample code article (UnicornChat) tied to WWDC26 session 240. Listings are separate fragments in article order.
 - Target OS: iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, Xcode 27.3 (article metadata, fetched 2026-12-23).
 - `IndexedEntity` conformance is not part of the schema; it is a prerequisite for Spotlight indexing. A schema entity can require supporting entity and enum types that also conform to schemas (here `CustomAttachment`).
+- Listing 10 declares the property as `some Snippet`; `Snippet` is a type alias of `SnippetRepresentableEntity` for `EntitySnippetContent<Self>`. The card symbols are iOS 27.3+.
 - The messages domain requires several intents for a consistent experience; this sample shows only `sendMessage`. See references/app-schemas/domain-messages.md for the full list.

@@ -43,13 +43,13 @@ enum VideoContent {
 | `removeFromWatchList` | Intent (`AppSchema.VideoIntent`) | An intent schema that removes a piece of video content from a person’s watchlist in the TV app. | "Remove Ted Lasso from my watchlist." / "Delete Foundation from my up next queue." |
 | `contentCreator` | Entity (`AppSchema.VideoEntity`) | An entity schema for a content creator. | — |
 | `freeformVideo` | Entity (`AppSchema.VideoEntity`) | An entity schema for a freeform video. | — |
-| `image` | Entity (`AppSchema.VideoEntity`) | An entity schema for a image. | — |
+| `image` | Entity (`AppSchema.VideoEntity`) | An entity schema for an image. | — |
 | `movie` | Entity (`AppSchema.VideoEntity`) | An entity schema for a movie. | — |
 | `person` | Entity (`AppSchema.VideoEntity`) | An entity schema for a person. | — |
 | `tvEpisode` | Entity (`AppSchema.VideoEntity`) | An entity schema for a tv episode. | — |
 | `tvSeason` | Entity (`AppSchema.VideoEntity`) | An entity schema for a tv season. | — |
 | `tvShow` | Entity (`AppSchema.VideoEntity`) | An entity schema for a tv show. | — |
-| `imageType` | Enum (`AppSchema.VideoEnum`) | An enum schema for a image type parameter. | — |
+| `imageType` | Enum (`AppSchema.VideoEnum`) | An enum schema for an image type parameter. | — |
 | `personRole` | Enum (`AppSchema.VideoEnum`) | An enum schema for a person role parameter. | — |
 | `videoContentType` | Enum (`AppSchema.VideoEnum`) | An enum schema for a video content type parameter. | — |
 
