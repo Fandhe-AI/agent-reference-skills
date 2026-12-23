@@ -4,7 +4,7 @@ description: >
   Drei (@react-three/drei v10, React Three Fiber 用ヘルパー集) のリファレンス。useGLTF, useTexture, Html, Instances, CameraControls,
   ScrollControls / useScroll, KeyboardControls, PresentationControls, PerspectiveCamera makeDefault,
   PivotControls, TransformControls, GizmoHelper, useHelper, Text, Text3D, Image, Decal, Clone,
-  Billboard, Outlines, useAnimations。
+  Billboard, Outlines, useAnimations, CurveModifier, PerformanceMonitor。
 user-invocable: false
 ---
 
