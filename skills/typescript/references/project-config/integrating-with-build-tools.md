@@ -119,7 +119,7 @@ MSBuild: include `Microsoft.TypeScript.Default.props` at the top and `Microsoft.
 - NuGet: Manage NuGet Packages, search for `Microsoft.TypeScript.MSBuild`, Install, then rebuild.
 - Svelte: consider `svelte-check` for CLI type checking. Webpack alternative listed: `awesome-typescript-loader`.
 - The Gulp example uses the `out` option, which maps to `outFile`. Deprecated (6.0) / Removed (7.0 not stated): the 6.0 release notes state `outFile` has been removed from TypeScript 6.0 in favor of external bundlers (Webpack, Rollup, esbuild, Vite, Parcel).
-- Changed (7.0): TypeScript 7.0 ships no stable programmatic API (7.1 is expected to ship a new, different API); `@typescript/typescript6` provides the 6.0 API side-by-side for tools that still need it, so loaders/plugins that call the compiler API (ts-loader, rollup plugin, gulp-typescript, etc.) may need it. Whether each specific integration works with 7.0 is not stated in the sources. Source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/.
+- TypeScript 7.0 ships no stable programmatic API; 7.1 ships a new, different API (see [TypeScript 7.1 API](../versions/typescript-7-1-api.md)). `@typescript/typescript6` provides the 6.0 API side-by-side for tools that still need it, so loaders/plugins that call the 6.0 compiler API (ts-loader, rollup plugin, gulp-typescript, etc.) may need it. Whether each specific integration works with 7.x is not stated in the sources. Sources: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ and https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/.
 - Biome formats and lints TypeScript but does not type-check; see the separate biome skill.
 
 ## Related
