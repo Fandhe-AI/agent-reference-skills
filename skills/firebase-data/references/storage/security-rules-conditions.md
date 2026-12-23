@@ -1,0 +1,142 @@
+---
+source: https://firebase.google.com/docs/storage/security/rules-conditions
+---
+
+# Conditions in Cloud Storage rules
+
+Check the user, the existing file, the uploaded file and Cloud Firestore documents.
+
+## Signature / Usage
+
+### Signed-in users
+
+```
+// Require authentication on all internal image reads
+match /internal/{imageId} {
+  allow read: if request.auth != null;
+}
+```
+
+### Owner
+
+```
+// Only a user can upload their profile picture, but anyone can view it
+match /users/{userId}/profilePicture.png {
+  allow read;
+  allow write: if request.auth.uid == userId;
+}
+```
+
+### Group
+
+```
+// Allow reads if the group ID in your token matches the file metadata's `owner` property
+// Allow writes if the group ID is in the user's custom token
+match /files/{groupId}/{fileName} {
+  allow read: if resource.metadata.owner == request.auth.token.groupId;
+  allow write: if request.auth.token.groupId == groupId;
+}
+```
+
+### Validation
+
+Adapted (not in the official docs): the rule also requires a signed-in user.
+
+```
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /images/{imageId} {
+      // Only allow uploads of any image file that's less than 5MB
+      allow write: if request.auth != null
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
+```
+
+### Cloud Firestore documents
+
+Members of a club:
+
+```
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{club}/files/{fileId} {
+      allow read: if club in
+        firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.memberships
+    }
+  }
+}
+```
+
+Friends of a user:
+
+```
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /users/{userId}/photos/{fileId} {
+      allow read: if
+        firestore.exists(/databases/(default)/documents/users/$(userId)/friends/$(request.auth.uid))
+    }
+  }
+}
+```
+
+### Custom function
+
+Adapted (not in the official docs): the function reads custom metadata from `resource.metadata`, checks `request.auth` for null and is used for reads only.
+
+```
+service firebase.storage {
+  match /b/{bucket}/o {
+    // True if the user is signed in or the requested data is 'public'
+    function signedInOrPublic() {
+      return request.auth != null || resource.metadata.visibility == 'public';
+    }
+    match /images/{imageId} {
+      allow read: if signedInOrPublic();
+    }
+    match /mp3s/{mp3Ids} {
+      allow read: if signedInOrPublic();
+    }
+  }
+}
+```
+
+## Options / Props
+
+| `request` property | Meaning |
+| --- | --- |
+| `auth` | `uid` and `token` of the user, or `null` |
+| `params` | Query parameters |
+| `path` | Path of the request |
+| `resource` | New file metadata; only on writes |
+| `time` | Server time |
+
+| `resource` property | Type |
+| --- | --- |
+| `name`, `bucket` | string |
+| `size` | int (bytes) |
+| `contentType`, `contentDisposition`, `contentEncoding`, `contentLanguage` | string |
+| `metadata` | Map of custom metadata |
+| `md5Hash`, `crc32c` | string |
+| `generation`, `metageneration` | int; not in `request.resource` |
+| `etag` | string; not in `request.resource` |
+| `timeCreated`, `updated` | timestamp; not in `request.resource` |
+
+## Notes
+
+- A rule without `request.auth` is public. The official page also has an example that lets anyone upload `.txt` files (`allow write: if imageId.matches(".*\\.txt")`). Do not use it in production: anyone could fill the bucket at your cost.
+- `allow write` also covers deletes, where there is no uploaded file to check. Use `allow create` for validation and a separate `allow delete`.
+- The group rule compares custom metadata that the uploader sets. Validate `request.resource.metadata.owner` on writes.
+- Up to two Cloud Firestore documents can be read per evaluation. These reads are billed, and only the default database is available. The console or CLI asks for the permission when you save the first such rule.
+- Functions hold `let` bindings (version 2) and one `return`. They cannot loop or recurse, and the call depth is limited to 10.
+- Corrected: the official function tests `resource.data.visibility`. `data` belongs to Cloud Firestore; the property table on the same page lists `metadata` for custom values.
+- Source: https://firebase.google.com/docs/storage/security/rules-conditions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [Core syntax](./security-core-syntax.md)
+- [Basic rules](../rules/basics.md)
+- [Data validation](../rules/data-validation.md)
