@@ -38,7 +38,15 @@ If you have a Rust toolchain, you can also install Guard with Cargo:
 cargo install cfn-guard
 ```
 
-To confirm the installation, print the installed version:
+To use Guard from a JavaScript or TypeScript application instead of the `cfn-guard` CLI, install Node.js 20 or later, and then add the [@aws/cloudformation-guard](https://www.npmjs.com/package/@aws/cloudformation-guard) package to your project:
+
+```sh
+npm install @aws/cloudformation-guard
+```
+
+The npm package runs Guard through bundled WebAssembly. It exposes a validation API but doesn't install the `cfn-guard` CLI. The API returns results in SARIF 2.1.0 format.
+
+To confirm the CLI installation, print the installed version:
 
 ```sh
 cfn-guard --version
@@ -195,7 +203,7 @@ For ready-to-use rules that cover common security and compliance controls, see t
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 - Adapted from the official docs: the `curl ... | sh` installer one-liner is split into download → inspect → run (security.md / skill-update-pitfalls.md).
 
