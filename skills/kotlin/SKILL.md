@@ -20,7 +20,7 @@ user-invocable: false
 | kotlinx.serialization | 1.13.0（2026-11-11。1.12.0 は例外ラップの挙動変更が入り 1.13.0 で巻き戻し） | `docs/v.list` の serializationVersion |
 | KSP | 2.3.15 | 公式 docs/v.list の kspVersion（GitHub の 2.3.16 は公式 docs 未追従） |
 
-- 取得日: 2026-12-23（kotlin-web-site a0c743f で data-classes・classes・command-line・compiler-reference・whatsnew25・`scripts/`（`install.md`・`ksp.md` を除く）を、twin で serialization-json-io-sources の依存版を更新。他のページは下記の取得時点のまま）
+- 取得日: 2026-12-23（kotlin-web-site a0c743f で data-classes・classes・command-line・compiler-reference・whatsnew25・`scripts/`（`install.md`・`ksp.md` を除く）を更新し、maven-set-dependencies は版の表記のみ更新、twin で serialization-json-io-sources の依存版を更新。他のページは下記の取得時点のまま）
 - 前回取得日: 2026-12-10（kotlin-web-site d37bdfc、Kotlin 2.5.0 へ更新。coroutines は master の `8de702c` で channels のみ再確認、serialization は twin を 2026-12-10 に取得して API 名を照合し、バージョン表記のみ 1.13.0 へ更新）
 - 本文の一次ソース: [kotlinlang.org/docs/llms.txt](https://kotlinlang.org/docs/llms.txt) が列挙する Markdown twin `https://kotlinlang.org/docs/_llms/<slug>.txt`（例: [basic-syntax.txt](https://kotlinlang.org/docs/_llms/basic-syntax.txt)）。URL に版が無いため取得日を記録
 - 照合用の原本

@@ -95,7 +95,7 @@ Use the base artifact name or the name with a `-jvm` suffix (check the library R
     <dependency>
         <groupId>org.jetbrains.kotlinx</groupId>
         <artifactId>kotlinx-datetime-jvm</artifactId>
-        <version>0.8.0</version>
+        <version>0.9.0</version>
     </dependency>
 </dependencies>
 ```
@@ -126,6 +126,7 @@ Use the base artifact name or the name with a `-jvm` suffix (check the library R
 
 - The official page (kotlin-web-site 0b10373) omits `<version>` for `kotlin-test-junit5`; without `dependencyManagement` (for example the `kotlin-bom` import below) Maven rejects a dependency with no version, so this page adds `${kotlin.version}`.
 - `mavenLocal()` in a Gradle project can cause problems when switching between Gradle and Maven; see [gradle-configure-project.md](./gradle-configure-project.md) (Declare repositories).
+- Source: https://kotlinlang.org/docs/maven-set-dependencies.html (`JetBrains/kotlin-web-site` commit `a0c743f34a7408bb00adfbd40f390d728e17ba93`, retrieved 2026-12-23). The page source is unchanged since `d37bdfc`; the rendered version values were re-checked against `docs/v.list` (Kotlin 2.5.0, serialization 1.13.0, coroutines 1.11.0, kotlinx-datetime 0.9.0).
 
 ## Related
 
