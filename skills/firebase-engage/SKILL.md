@@ -1,7 +1,7 @@
 ---
 name: firebase-engage
 description: >
-  Firebase の通知・設定配信・分析・品質監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、登録トークン。Remote Config の fetchAndActivate、条件式、ロールアウト、パーソナライズ、A/B Testing。Crashlytics の recordError、ソースマップ、MCP、BigQuery / Cloud Logging。Google Analytics の logEvent。Performance Monitoring。App Distribution、In-App Messaging、Test Lab（廃止予定）、AdMob。
+  Firebase の通知・設定・分析・監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、FID / 登録トークン。Remote Config の fetchAndActivate、ロールアウト、パーソナライズ、A/B Testing。Crashlytics の recordError、ソースマップ、MCP、BigQuery。Google Analytics の logEvent、DebugView。Performance Monitoring の trace。App Distribution、In-App Messaging、Test Lab、AdMob。
 user-invocable: false
 ---
 
@@ -29,7 +29,7 @@ Firebase の配信・分析・品質系のリファレンス。収録は Cloud M
 ## 収録範囲外
 
 - iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（モバイル専用の機能でも、コンソール操作、REST、BigQuery、CLI、サーバー側の配信オプションは収録）
-- In-App Messaging、App Distribution SDK、AdMob のモバイル向け実装コード（各ページから公式へ誘導）
+- モバイルアプリに組み込む実装コード（In-App Messaging、App Distribution SDK、AdMob。機能の概要とコンソール操作は収録し、コードは各ページから公式へ誘導）
 - モバイル専用の広告収益計測（`ad_impression`）のネイティブコード（概要は `measure-ecommerce`、コードは公式の [measure-ad-revenue](https://firebase.google.com/docs/analytics/measure-ad-revenue)）、ネイティブ側の WebView ブリッジのコード
 - iOS・Android・Flutter・Unity 向け Crashlytics の導入手順（公式の [get started](https://firebase.google.com/docs/crashlytics/get-started)）
 

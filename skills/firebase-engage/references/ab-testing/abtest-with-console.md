@@ -8,7 +8,7 @@ Test variants of one notification from the Notifications composer on Android and
 
 ## Signature / Usage
 
-Delete old experiments if the project reaches the limit of 300. Snippet taken from https://firebase.google.com/docs/remote-config/automate-rc
+The limit of 300 experiments is shared with Remote Config. If the project reaches it, the official page names the console or this command to delete old Remote Config experiments. Snippet taken from https://firebase.google.com/docs/remote-config/automate-rc
 
 ```bash
 firebase remoteconfig:experiments:delete EXPERIMENT_ID
@@ -35,7 +35,7 @@ firebase remoteconfig:experiments:delete EXPERIMENT_ID
 
 ## Notes
 
-- The deletion cannot be undone. The CLI asks for confirmation.
+- The CLI asks for confirmation before it deletes. The command calls the Remote Config API; whether it accepts notification experiments was not verified. Delete those in the console.
 - Validate a draft with **Manage test devices**: enter the FCM registration token of a test device and choose the variant. The examples that print the token are for mobile apps and are not copied.
 - Data after at least 7 days indicates a leader. **Roll out variant** then sends the message to the targeted users who were not part of the experiment.
 - An experiment that is too small can be expanded: raise the percentage in **Edit running experiment**.

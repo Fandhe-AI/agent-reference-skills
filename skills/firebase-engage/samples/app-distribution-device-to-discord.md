@@ -16,7 +16,7 @@ firebase functions:secrets:set DISCORD_WEBHOOK_URL
 
 ### 2. Function
 
-Adapted (not in the official docs): the webhook URL is a bound secret, the message leaves out the email address, and a failed post makes the function fail instead of being logged only.
+Adapted (not in the official docs): the webhook URL is a bound secret, the message leaves out the email address, mentions are turned off, and a failed post makes the function fail instead of being logged only.
 
 ```javascript
 const {
@@ -45,6 +45,7 @@ UDID **${testerDeviceIdentifier}** for ${testerDeviceModelName}
       body: JSON.stringify({
         content: message,
         username: "AppDistribution Bot",
+        allowed_mentions: {parse: []},
       }),
     });
     if (!response.ok) {
@@ -63,6 +64,7 @@ firebase deploy --only functions:postnewduuidtodiscord
 
 ## Notes
 
+- `allowed_mentions` with an empty `parse` list keeps text from outside, such as `@everyone` in a name or title, from notifying people ([Discord reference](https://docs.discord.com/developers/resources/message#allowed-mentions-object)).
 - The UDID and the name identify a person and a device. Use a private channel.
 - `onNewTesterIosDevicePublished` also accepts an `appId` option to limit it to one app.
 - Cloud Functions for alerts need the Blaze plan.
