@@ -5,10 +5,10 @@ Connect to a Jetson from NVIDIA Sync to open a terminal or applications, open NV
 ## Signature / Usage
 
 ```text
-Follow Adding and Connecting Devices to add your Jetson by hostname or IP address, or import an existing SSH alias.
-Select the Jetson in the Sync pop-up window and select Connect.
-Wait for the connection to finish.
+NVIDIA Sync pop-up window > select the Jetson > Connect
 ```
+
+Before the first connection, add the Jetson by hostname or IP address, or import an existing SSH alias (see Adding and Connecting Devices). Wait for the connection to finish before you open a terminal or application.
 
 ## Options / Props
 
