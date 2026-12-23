@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration / last verified: 2026-10-17 (model IDs updated 2026-12-23) -->
 
 # Coordinate Multiple Agents in One Session
 
@@ -9,7 +9,7 @@ client = Anthropic()
 
 lead_agent = client.beta.agents.create(
     name="Engineering Lead",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     system="You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent.",
     tools=[
         {"type": "agent_toolset_20260401"},
@@ -41,7 +41,7 @@ agent = client.beta.agents.create(
     system="You implement backend features end to end. Consult the advisor before major backend design decisions.",
     multiagent={
         "type": "multiagent_20261001",
-        "advisor": {"type": "enabled", "model": "claude-opus-5-5"},
+        "advisor": {"type": "enabled", "model": "claude-opus-5-6"},
     },
 )
 ```

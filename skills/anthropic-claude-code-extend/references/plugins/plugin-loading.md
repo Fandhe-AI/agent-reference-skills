@@ -87,7 +87,9 @@ Three stages: Declared (settings: `enabledPlugins`, `extraKnownMarketplaces`) > 
 - Changelog 2.1.323: for self-hosted runners under `--trust-workspace false` and VS Code sessions in an untrusted folder, the repository's settings can no longer disable your hooks or turn plugins on or off.
 - Changelog 2.1.319: `--add-dir` directories register plugin marketplaces only once that directory's own trust dialog has been accepted.
 - Changelog 2.1.321: plugin auto-updates and `/plugin` marketplace updates no longer download a plugin again for each worktree or folder of a repository.
+- Changelog 2.1.349: interactive sessions no longer load uninstalled plugins from a project's `enabledPlugins` when its `extraKnownMarketplaces` are set up; install them, or run `/reload-plugins`. Startup also no longer downloads a plugin from your own `enabledPlugins` when only the project declares its marketplace or the project sets custom environment variables; run `claude plugin install`.
 - Source: https://code.claude.com/docs/en/plugins/loading.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugins/loading.md and https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.349, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.321, 2.1.323, 2.1.325, retrieved 2026-11-14)
 
 ## Related

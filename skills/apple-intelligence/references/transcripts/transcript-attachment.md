@@ -31,7 +31,7 @@ struct ImageAttachment
 | Case | Description |
 |------|-------------|
 | image(_:) | An attached image. |
-| data(_:) | An attached data payload identified by a content type identifier. (beta) |
+| data(_:) | An attached data payload identified by a content type identifier. |
 
 ### Transcript.ImageAttachment
 
@@ -47,8 +47,9 @@ struct ImageAttachment
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, macOS 27.0+, Mac Catalyst 27.0+, visionOS 27.0+, watchOS 27.0+.
-- Beta: iOS 27.2+ for `Transcript.Attachment.data(_:)`.
+- Availability: iOS 27.0+, iPadOS 27.0+, macOS 27.0+, Mac Catalyst 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- `Transcript.Attachment.data(_:)` requires iOS 27.2+.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 

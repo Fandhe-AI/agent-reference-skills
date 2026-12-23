@@ -67,10 +67,10 @@ Member (label form only; the full signature was not available in the fetched sou
 
 ## Notes
 
-- Availability (`GenerationSchema`, `Property`, `SchemaError`): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability (`GenerationSchema`, `Property`, `SchemaError`): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - `@Generable` types get their `generationSchema` automatically; use `GenerationSchema` directly, or build one at runtime from `DynamicGenerationSchema`.
 - Distinct from JSON Schema definitions used by cloud structured-output and tool-calling APIs (openai-api-core, openai-agents, anthropic-api-tools-mcp).
-- Source fetched 2026-10-16 (no version in URL).
+- Source fetched 2026-10-16; Availability rechecked against DocC JSON 2026-12-23 (no version in URL).
 
 ## Related
 

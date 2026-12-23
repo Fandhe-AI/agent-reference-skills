@@ -2,8 +2,8 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| CLI | Targets Biome 2.6.10. Command list: version / upgrade / rage / start… | [cli.md](./cli.md) |
-| Configuration | All options of biome.json / biome.jsonc (following the Biome 2.6.10 schema). | [configuration.md](./configuration.md) |
+| CLI | Targets Biome 2.6.12. Command list: version / upgrade / rage / start… | [cli.md](./cli.md) |
+| Configuration | All options of biome.json / biome.jsonc (following the Biome 2.6.12 schema). | [configuration.md](./configuration.md) |
 | Daemon requests | Biome daemon JSON-RPC 2.0 requests, for clients such as editor extensions. | [daemon.md](./daemon.md) |
 | Diagnostics | 重大度は報告方法と CLI の挙動を決める（Error は非 0 終了）。 | [diagnostics.md](./diagnostics.md) |
 | 環境変数 | Biome の環境変数一覧（BIOME_LOG_PREFIX_NAME など）。 | [environment-variables.md](./environment-variables.md) |

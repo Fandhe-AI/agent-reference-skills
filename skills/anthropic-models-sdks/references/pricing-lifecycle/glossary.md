@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/about-claude/glossary / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/about-claude/glossary / last verified: 2026-12-23 -->
 
 # Glossary
 
@@ -18,7 +18,7 @@ Brief summary of key LLM/AI terms; these concepts are not unique to Claude.
 - **RLHF (Reinforcement Learning from Human Feedback):** trains a pretrained model to behave consistent with human preferences by ranking example texts and reinforcing outputs similar to higher-ranked ones. Claude was trained using RLHF.
 - **Temperature:** controls randomness of predictions during generation. Higher = more creative/diverse outputs; lower = more conservative/deterministic. Even at temperature 0, results are not fully deterministic — identical inputs may produce different outputs across API calls, both for Anthropic's first-party inference and third-party cloud providers.
 - **TTFT (Time to first token):** time to generate the first output token after receiving a prompt; important for interactive/real-time applications. Influenced by model size, hardware, network conditions, and prompt complexity.
-- **Tokens:** smallest individual units a language model processes (words, subwords, characters, or bytes for Unicode). For Claude, a token approximately represents 3.5 English characters (varies by language). Tokenization choice affects performance, vocabulary size, and out-of-vocabulary handling.
+- **Tokens:** smallest individual units a language model processes (words, subwords, characters, or bytes for Unicode). For Claude, the number of characters a token represents depends on the model and the language. Claude 4.7 and later models and Claude Mythos Preview use a newer tokenizer that produces approximately 30 percent more tokens for the same text than earlier models, on which a token represents approximately 3.5 English characters. To get exact counts, use token counting with the model you plan to use. Tokenization choice affects performance, vocabulary size, and out-of-vocabulary handling.
 
 ## Related
 

@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-Mapping between Biome rules and external rules (official Rule sources for Biome 2.6.10). The tables below list representative mappings only; for the full list see the source tables on the official page. Rules are enabled in `linter.rules` of `biome.json`. The following is from "How to configure" on the official rule page:
+Mapping between Biome rules and external rules (official Rule sources for Biome 2.6.12). The tables below list representative mappings only; for the full list see the source tables on the official page. Rules are enabled in `linter.rules` of `biome.json`. The following is from "How to configure" on the official rule page:
 
 ```json title="biome.json"
 {
@@ -20,11 +20,11 @@ Mapping between Biome rules and external rules (official Rule sources for Biome 
 
 ### Biome exclusive rules
 
-44 exclusive rules (those among the official Biome exclusive rules that have a JavaScript link). Examples: `noAccumulatingSpread`, `noEnum`, `noConstEnum`, `noBunModules`, `useReactCompiler`, `useTopLevelRegex`
+43 exclusive rules (those among the official Biome exclusive rules that have a JavaScript link). Examples: `noAccumulatingSpread`, `noEnum`, `noConstEnum`, `noBunModules`, `useReactCompiler`, `useTopLevelRegex`
 
 ### Rules from other sources
 
-938 mappings with a JavaScript link, from 49 sources (counts): @convex-dev/eslint-plugin 11, @e18e/eslint-plugin 7, @eslint-react/eslint-plugin 24, @html-eslint/eslint-plugin 15, @mysticatea/eslint-plugin 2, @next/eslint-plugin-next 12, @react-native/eslint-plugin 2, @shadcn/lint 5, @stylistic/eslint-plugin 2, @tanstack/eslint-plugin-query 8, @vitest/eslint-plugin 27, Clippy 18, Deno Lint 12, ESLint 188, Oxlint 17, eslint-plugin-astro 39, eslint-plugin-barrel-files 3, eslint-plugin-better-tailwindcss 8, eslint-plugin-drizzle 2, eslint-plugin-import 19, eslint-plugin-import-access 1, eslint-plugin-jest 28, eslint-plugin-jsdoc 1, eslint-plugin-jsx-a11y 37, eslint-plugin-n 8, eslint-plugin-no-secrets 1, eslint-plugin-playwright 28, eslint-plugin-promise 2, eslint-plugin-qwik 10, eslint-plugin-react 29, eslint-plugin-react-dom 9, eslint-plugin-react-hooks 4, eslint-plugin-react-jsx 4, eslint-plugin-react-naming-convention 3, eslint-plugin-react-native 4, eslint-plugin-react-prefer-function-component 2, eslint-plugin-react-refresh 1, eslint-plugin-react-rsc 1, eslint-plugin-react-x 7, eslint-plugin-regexp 2, eslint-plugin-solid 4, eslint-plugin-sonarjs 4, eslint-plugin-svelte 16, eslint-plugin-tailwindcss 4, eslint-plugin-turbo 1, eslint-plugin-unicorn 111, eslint-plugin-unused-imports 2, eslint-plugin-vue 95, typescript-eslint 98.
+960 mappings with a JavaScript link, from 49 sources (counts): @convex-dev/eslint-plugin 11, @e18e/eslint-plugin 7, @eslint-react/eslint-plugin 24, @html-eslint/eslint-plugin 17, @mysticatea/eslint-plugin 2, @next/eslint-plugin-next 12, @react-native/eslint-plugin 2, @shadcn/lint 5, @stylistic/eslint-plugin 2, @tanstack/eslint-plugin-query 8, @vitest/eslint-plugin 27, Clippy 18, Deno Lint 12, ESLint 189, Oxlint 17, eslint-plugin-astro 39, eslint-plugin-barrel-files 3, eslint-plugin-better-tailwindcss 8, eslint-plugin-drizzle 2, eslint-plugin-import 19, eslint-plugin-import-access 1, eslint-plugin-jest 28, eslint-plugin-jsdoc 1, eslint-plugin-jsx-a11y 37, eslint-plugin-n 8, eslint-plugin-no-secrets 1, eslint-plugin-playwright 29, eslint-plugin-promise 4, eslint-plugin-qwik 10, eslint-plugin-react 29, eslint-plugin-react-dom 9, eslint-plugin-react-hooks 4, eslint-plugin-react-jsx 4, eslint-plugin-react-naming-convention 3, eslint-plugin-react-native 4, eslint-plugin-react-prefer-function-component 2, eslint-plugin-react-refresh 1, eslint-plugin-react-rsc 1, eslint-plugin-react-x 7, eslint-plugin-regexp 3, eslint-plugin-solid 5, eslint-plugin-sonarjs 4, eslint-plugin-svelte 16, eslint-plugin-tailwindcss 4, eslint-plugin-turbo 1, eslint-plugin-unicorn 119, eslint-plugin-unused-imports 2, eslint-plugin-vue 96, typescript-eslint 103.
 
 ### ESLint mapping
 
@@ -111,13 +111,14 @@ Mapping between Biome rules and external rules (official Rule sources for Biome 
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/javascript/sources/`) redirects to `/linter/rules/#javascript` on the new site. The 2.6 official page is a single table shared by all languages (by source; links on the Biome rule side are `/linter/rules/<kebab>/<lang>/`)
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/javascript/sources/`) redirects to `/linter/rules/#javascript` on the new site. The 2.6 official page is a single table shared by all languages (by source; links on the Biome rule side are `/linter/rules/<kebab>/<lang>/`)
 - 一部の Biome ルールは元のルールと比べてオプションを持たない場合がある
 - (inspired) 表記のルールは元ルールから着想を得たもので、挙動が完全一致しない
-- The representative rows for ESLint / typescript-eslint / eslint-plugin-react / eslint-plugin-jsx-a11y / eslint-plugin-unicorn above and the rows of the "Other sources" table were checked against the 2.6.10 Rule sources table (the presence of `(inspired)` also matches)
-- Correction: the old page listed `noDelete` and `useStrictMode` as examples of Biome exclusive rules, but in the 2.6.10 table `noDelete` maps to ESLint `no-delete-var` and `useStrictMode` maps to ESLint `strict` (inspired)
+- The representative rows for ESLint / typescript-eslint / eslint-plugin-react / eslint-plugin-jsx-a11y / eslint-plugin-unicorn above and the rows of the "Other sources" table were checked against the 2.6.12 Rule sources table (the presence of `(inspired)` also matches)
+- Correction: the old page listed `noDelete` and `useStrictMode` as examples of Biome exclusive rules, but in the 2.6.12 table `noDelete` maps to ESLint `no-delete-var` and `useStrictMode` maps to ESLint `strict` (inspired)
 - Sources newly appearing in the table in 2.6: `@convex-dev/eslint-plugin` (11) / `@tanstack/eslint-plugin-query` (8) / Oxlint (17). Deno Lint grew from 1 entry (`no-process-global`) to 12 (`no-console` / `no-debugger` / `eqeqeq`, etc.; see the "Deno Lint mapping" table above)
 - The same sources are attached to rule pages for HTML / Vue / Svelte / Astro, but the presence of `(inspired)` differs by language (e.g. jsx-a11y is equivalent in JavaScript and inspired in HTML). For per-language mappings see [html-sources.md](./html-sources.md) and others
+- Changes in 2.6.11 / 2.6.12: 22 more mappings in total (938 to 960). `unicorn/no-for-each` and `unicorn/no-array-for-each` both map to `noForEach` (inspired), following the removal of `noArrayForEach`. `noUselessContinue` now has a source (`unicorn/no-useless-continue`), so it left the exclusive list (44 to 43)
 
 ## Related
 

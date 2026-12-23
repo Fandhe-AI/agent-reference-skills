@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect / last verified: 2026-12-23 -->
 
 # Connect to a Managed Agents session from your terminal
 
@@ -40,6 +40,8 @@ ant beta:sessions connect sesn_011CZkZAtmR3yMPDzynEDxu7 --web
 - In multiagent sessions the terminal view follows the primary thread only; the browser viewer follows every thread.
 - A `terminated` or deleted session is read-only.
 - The `--web` URL can be opened once, within two minutes of being printed; reloading that tab works, otherwise rerun the command. Credentials never leave the CLI (the page talks only to the local `ant` process). The server runs until Ctrl+C.
+- If the viewer doesn't open or a tab shows an error, on the machine running the CLI: paste the printed URL into a browser within 2 minutes (the local server accepts no connections from other machines); if that fails or time has passed, press Ctrl+C and rerun with `--no-browser` and paste the new URL; if that also fails, run without `--web` and use the terminal view.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/sessions-connect (retrieved 2026-12-23).
 - This is the CLI for the Claude API (platform.claude.com), distinct from the Claude Code CLI (see anthropic-claude-code).
 
 ## Related
