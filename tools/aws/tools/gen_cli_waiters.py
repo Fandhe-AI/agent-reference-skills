@@ -240,7 +240,7 @@ def apply_review(fn, txt):
         if f != fn:
             continue
         if txt.count(old) != cnt:
-            print(f"REVIEW-MISS waiters-review.tsv:{i}: {fn}: expected {cnt}, found {txt.count(old)}"); continue
+            raise SystemExit(f"waiters-review.tsv:{i}: {fn}: expected {cnt} occurrence(s), found {txt.count(old)}")
         txt = txt.replace(old, new)
         REVIEW_HITS[i] += 1
     return txt
@@ -380,7 +380,8 @@ def main():
             return "\n".join(L)
 
         def fits(bl):
-            trial = render(sorted(bl, key=lambda y: y["name"]), 1, 1)
+            # 分割後の見出し "(part k of n)" の分も測る（桁数の多い側で見積もる）
+            trial = render(sorted(bl, key=lambda y: y["name"]), 99, 99)
             return trial.count("\n") <= PAGE_LINES and len(trial.encode()) <= PAGE_BYTES
 
         if ns in PIN_SPLIT:

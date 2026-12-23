@@ -136,7 +136,7 @@ git show 368886548:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' >
 mkdir -p _/tools/aws/lic && cd _/tools/aws/lic
 curl -sSL --fail -o aws__mit-0__master__MIT-0 https://raw.githubusercontent.com/aws/mit-0/master/MIT-0
 curl -sSL --fail -o boto__botocore__1.45.7__NOTICE https://raw.githubusercontent.com/boto/botocore/1.45.7/NOTICE
-curl -sSL --fail -o boto__boto3__1.45.7__NOTICE https://raw.githubusercontent.com/boto/boto3/1.45.7/NOTICE
+curl -sSL --fail -o boto__boto3__1.44.15__NOTICE https://raw.githubusercontent.com/boto/boto3/1.44.15/NOTICE
 curl -sSL --fail -o aws-cdk-lib.tgz https://registry.npmjs.org/aws-cdk-lib/-/aws-cdk-lib-2.278.0.tgz
 tar -xzOf aws-cdk-lib.tgz package/NOTICE > aws-cdk-lib__2.278.0__NOTICE
 cd -

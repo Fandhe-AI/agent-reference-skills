@@ -161,7 +161,7 @@ a('aws-containers', 'ecs-mcp appmesh-preview', S)
 a('aws-eks', 'eks-mcp', S)
 a('aws-cost-billing', 'aws-portal consolidatedbilling purchase-orders bcm-data-hub finops-agent mapcredits '
                       'eventsbilltoaws', S)
-a('OUT', 'aws-marketplace-management vendor-insights partnercentral-account-management activate appmonetization cloudextensions', S)
+a('OUT', 'aws-marketplace-management vendor-insights partnercentral-account-management activate appmonetization', S)
 a('OUT', 'a2c arsenal serviceextract sms importexport apptest', S)                        # Migration
 a('OUT', 'freertos iot-device-tester iotanalytics iotfleethub monitron private-networks', S)  # IoT
 a('OUT', 'elastictranscoder elemental-activations elemental-appliances-software elemental-support-cases '
