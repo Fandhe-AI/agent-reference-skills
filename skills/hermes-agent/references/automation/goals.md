@@ -20,7 +20,7 @@ Flow: `Goal set (250-turn budget)` -> turn runs -> judge returns `done` / `conti
 | `/goal show` | Print the active completion contract. |
 | `/goal` / `/goal status` | Show goal, status, turns used. |
 | `/goal pause` | Stop auto-continuation without clearing. |
-| `/goal resume` | Resume (resets turn counter to zero). |
+| `/goal resume` | Resume; keeps the turn count (an exhausted budget renews), `/goal resume N` starts a fresh round of N turns (v1.0.8). |
 | `/goal clear` | Drop the goal. |
 | `/goal wait <pid> [reason]` | Park the loop until a live host PID exits. |
 | `/goal unwait` | Drop the wait barrier and resume. |
@@ -88,7 +88,7 @@ A gate proves the goal is done only if the agent can't change the check itself. 
 
 ### v1.0.8 additions
 
-- `/goal resume [N]` / `/goal continue [N]`: without `N` the turn count and remaining turns are kept (an exhausted budget renews); with `N` a fresh round of `N` turns starts.
+- `/goal continue [N]` is an alias of `/goal resume [N]`.
 - Desktop: copy and edit the goal text on the card; **✕ Dismiss goal** on finished goals or ones idle for 6 hours (same as `/goal clear`, without confirmation).
 - At most one automatic continuation waits at a time; running subagents of the session are waited for, background terminal processes are not; in Desktop, steering, Stop, Escape and `/stop` pause continuation.
 
