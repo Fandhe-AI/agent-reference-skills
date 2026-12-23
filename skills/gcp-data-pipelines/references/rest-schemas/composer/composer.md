@@ -15,6 +15,16 @@ Message types referenced by the methods listed under `references/rest/composer/`
 - The policy for airflow metadata database retention.
 - Version: v1 (same fields in v1beta1)
 
+### `AirflowRbacBinding`
+
+- A binding for identities to a specific Airflow role.
+- Version: v1 (same fields in v1beta1)
+
+### `AirflowRbacConfig`
+
+- Declarative configuration for Airflow RBAC. The following example: { "bindings": \[ { "role":"Admin", "members": \["group:example-group@example.com"\] }, { "role":"Viewer", "members": \["user:example-user@example.com", "group:example-group@example.com"\] } \] } would define an Airflow RBAC configuration with 2 bindings.
+- Version: v1 (same fields in v1beta1)
+
 ### `AllowedIpRange`
 
 - Allowed IP range with user-provided description.
@@ -413,6 +423,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `retentionDays` | integer (int32) | Optional. How many days data should be retained for. |
 | `retentionMode` | string enum | Optional. Retention can be either enabled or disabled. Values: `RETENTION_MODE_UNSPECIFIED`, `RETENTION_MODE_ENABLED`, `RETENTION_MODE_DISABLED`. |
 
+### `AirflowRbacBinding` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `members` | `array<string>` | Required. Specifies the identities to which the role is granted. Each identity has one of the following forms: \* `user:{email}`: the email address of a user account. For example, `user:alice@example.com`. \* `group:{email}`: the email address of a group. For example, `group:admins@example.com`. \* `serviceAccount:{email}`: the email address of a service account. For example, `serviceAccount:my-sa@my-project.iam.gserviceaccount.com`. \* `principal://iam.googleapis.com/locations/global/workforcePools/{pool_id}/subject/{subject_attribute_value}`: a single identity in a workforce identity pool. Each `user:`, `group:`, or `serviceAccount:` identity must exist when it is added, and its prefix must match its type. All bindings together can list at most 1000 members, counting repetitions, and at most 50 distinct groups. |
+| `role` | string | Required. Specifies the name of the Airflow role. |
+
+### `AirflowRbacConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `bindings` | `array<AirflowRbacBinding>` | Required. Binds the identities (users, groups, service accounts, and workforce identity pool principals) to the Airflow roles. Must contain at least one binding. |
+
 ### `AllowedIpRange` fields
 
 | Field | Type | Description |
@@ -699,6 +722,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `skipAirflowOverridesSetting` | boolean | Whether or not to skip setting Airflow overrides when loading the environment's state. |
+| `skipAirflowRbacConfigSetting` | boolean | Optional. Whether or not to skip setting Airflow RBAC configuration when loading the environment's state. |
 | `skipEnvironmentVariablesSetting` | boolean | Whether or not to skip setting environment variables when loading the environment's state. |
 | `skipGcsDataCopying` | boolean | Whether or not to skip copying Cloud Storage data when loading the environment's state. |
 | `skipPypiPackagesInstallation` | boolean | Whether or not to skip installing Pypi packages when loading the environment's state. |
@@ -874,6 +898,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `airflowConfigOverrides` | `map<string, string>` | Optional. Apache Airflow configuration properties to override. Property keys contain the section and property names, separated by a hyphen, for example "core-dags_are_paused_at_creation". Section names must not contain hyphens ("-"), opening square brackets ("\["), or closing square brackets ("\]"). The property name must not be empty and must not contain an equals sign ("=") or semicolon (";"). Section and property names must not contain a period ("."). Apache Airflow configuration property names must be written in snake_case (https://en.wikipedia.org/wiki/Snake_case). Property values can contain any character, and can be written in any lower/upper case format. Certain Apache Airflow configuration property values are blocked, and cannot be overridden. |
+| `airflowRbacConfig` | AirflowRbacConfig | Optional. The Airflow Role-Based Access Control (RBAC) configuration. |
 | `auditLogsReplicationMode` | string enum | Optional. The selected mode of audit logs replication. This field is supported for Cloud Composer environments in versions composer-3-airflow-\*.\*.\*-build.\* and newer. Values: `AUDIT_LOGS_REPLICATION_MODE_UNSPECIFIED`, `AUDIT_LOGS_REPLICATION_DISABLED`, `AUDIT_LOGS_REPLICATION_ENABLED`. |
 | `cloudDataLineageIntegration` | CloudDataLineageIntegration | Optional. The configuration for Cloud Data Lineage integration. |
 | `envVariables` | `map<string, string>` | Optional. Additional environment variables to provide to the Apache Airflow scheduler, worker, and webserver processes. Environment variable names must match the regular expression `[a-zA-Z_][a-zA-Z0-9_]*` (restored from the source proto; see Notes). They cannot specify Apache Airflow software configuration overrides (they cannot match the regular expression `AIRFLOW__[A-Z0-9_]+__[A-Z0-9_]+`), and they cannot match any of the following reserved names: \* `AIRFLOW_HOME` \* `C_FORCE_ROOT` \* `CONTAINER_NAME` \* `DAGS_FOLDER` \* `GCP_PROJECT` \* `GCS_BUCKET` \* `GKE_CLUSTER_NAME` \* `SQL_DATABASE` \* `SQL_INSTANCE` \* `SQL_PASSWORD` \* `SQL_PROJECT` \* `SQL_REGION` \* `SQL_USER` |
@@ -998,7 +1023,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `composer` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/composer.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/composer.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/composer.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `composer` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/composer.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261129) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/composer.v1.json, v1beta1 (revision 20261129) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/composer.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
 - Corrected from the source proto: the label key regular expression of `Environment.labels` lost its bracket expressions in the Discovery document (shown as `\p{Ll}\p{Lo}{0,62}`); the v1 proto comment reads "Keys must conform to regexp: `[\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}`" (backticks added) (`google/cloud/orchestration/airflow/service/v1/environments.proto`, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/cloud/orchestration/airflow/service/v1/environments.proto, commit `97f6460`, retrieved 2026-11-28; the v1beta1 Discovery document has the same text, and the v1beta1 proto was not checked).
 - Corrected from the source proto: the environment variable name regular expression of `SoftwareConfig.envVariables` lost its bracket expressions in the Discovery document (shown as `a-zA-Z_*`); the v1 proto comment reads "Environment variable names must match the regular expression `[a-zA-Z_][a-zA-Z0-9_]*`." (`google/cloud/orchestration/airflow/service/v1/environments.proto`, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/cloud/orchestration/airflow/service/v1/environments.proto, commit `97f6460`, retrieved 2026-11-28; the v1beta1 Discovery document has the same text, and the v1beta1 proto was not checked).
