@@ -595,15 +595,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances add-iam-policy-binding INSTANCE_ID \
-    --location=LOCATION \
-    --member=PRINCIPAL \
-    --role=ROLE
-```
-
 ### gcloud beta workbench instances check-instance-upgradability
 
 ```text
@@ -614,13 +605,6 @@ NAME
 SYNOPSIS
     gcloud beta workbench instances check-instance-upgradability
         (INSTANCE : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta workbench instances check-instance-upgradability INSTANCE_ID \
-    --location=LOCATION
 ```
 
 ### gcloud beta workbench instances create
@@ -670,13 +654,6 @@ SYNOPSIS
           --shielded-vtpm=SHIELDED_VTPM] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances create INSTANCE_ID \
-    --location=LOCATION
-```
-
 ### gcloud beta workbench instances delete
 
 ```text
@@ -688,13 +665,6 @@ SYNOPSIS
         [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances delete INSTANCE_ID \
-    --location=LOCATION
-```
-
 ### gcloud beta workbench instances describe
 
 ```text
@@ -704,13 +674,6 @@ NAME
 SYNOPSIS
     gcloud beta workbench instances describe (INSTANCE : --location=LOCATION)
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta workbench instances describe INSTANCE_ID \
-    --location=LOCATION
 ```
 
 ### gcloud beta workbench instances diagnose
@@ -726,14 +689,6 @@ SYNOPSIS
         [--relative-path=RELATIVE_PATH] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances diagnose INSTANCE_ID \
-    --location=LOCATION \
-    --gcs-bucket=GCS_BUCKET
-```
-
 ### gcloud beta workbench instances get-config
 
 ```text
@@ -744,12 +699,6 @@ NAME
 SYNOPSIS
     gcloud beta workbench instances get-config [--location=LOCATION]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta workbench instances get-config
 ```
 
 ### gcloud beta workbench instances get-iam-policy
@@ -765,13 +714,6 @@ SYNOPSIS
         [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta workbench instances get-iam-policy INSTANCE_ID \
-    --location=LOCATION
-```
-
 ### gcloud beta workbench instances list
 
 ```text
@@ -782,12 +724,6 @@ SYNOPSIS
     gcloud beta workbench instances list [--location=LOCATION]
         [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders.
-
-```bash
-gcloud beta workbench instances list
 ```
 
 ### gcloud beta workbench instances remove-iam-policy-binding
@@ -803,15 +739,6 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances remove-iam-policy-binding INSTANCE_ID \
-    --location=LOCATION \
-    --member=PRINCIPAL \
-    --role=ROLE
-```
-
 ### gcloud beta workbench instances reset
 
 ```text
@@ -821,13 +748,6 @@ NAME
 SYNOPSIS
     gcloud beta workbench instances reset (INSTANCE : --location=LOCATION)
         [--async] [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances reset INSTANCE_ID \
-    --location=LOCATION
 ```
 
 ### gcloud beta workbench instances resize-disk
@@ -844,14 +764,6 @@ SYNOPSIS
         [--async] [GCLOUD_WIDE_FLAG ...]
 ```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each required choice it uses the first alternative (`--boot-disk-size=BOOT_DISK_SIZE`); the flag takes an integer (GB), so `200`, the value of the help examples, is used; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances resize-disk INSTANCE_ID \
-    --location=LOCATION \
-    --boot-disk-size=200
-```
-
 ### gcloud beta workbench instances restore
 
 ```text
@@ -863,15 +775,6 @@ SYNOPSIS
     gcloud beta workbench instances restore (INSTANCE : --location=LOCATION)
         (--snapshot=SNAPSHOT --snapshot-project=SNAPSHOT_PROJECT) [--async]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders; for each group of which at least one is required it uses the first flag (`--snapshot=SNAPSHOT`); gcloud also requires `--snapshot-project` together with `--snapshot`, so both are passed; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta workbench instances restore INSTANCE_ID \
-    --location=LOCATION \
-    --snapshot=SNAPSHOT \
-    --snapshot-project=SNAPSHOT_PROJECT
 ```
 
 ### gcloud beta workbench instances rollback
@@ -993,14 +896,13 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Adapted from the official docs: the help of `gcloud beta workbench instances add-iam-policy-binding` / `gcloud beta workbench instances check-instance-upgradability` / `gcloud beta workbench instances create` / `gcloud beta workbench instances delete` / `gcloud beta workbench instances describe` / `gcloud beta workbench instances diagnose` / `gcloud beta workbench instances get-config` / `gcloud beta workbench instances get-iam-policy` / `gcloud beta workbench instances list` / `gcloud beta workbench instances remove-iam-policy-binding` / `gcloud beta workbench instances reset` / `gcloud beta workbench instances resize-disk` / `gcloud beta workbench instances restore` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud beta workbench instances add-iam-policy-binding` / `gcloud beta workbench instances create` / `gcloud beta workbench instances delete` / `gcloud beta workbench instances diagnose` / `gcloud beta workbench instances remove-iam-policy-binding` / `gcloud beta workbench instances reset` / `gcloud beta workbench instances resize-disk` / `gcloud beta workbench instances restore`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `rollback` / `start` / `stop` / `update` / `upgrade` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: the `rollback` example of `gcloud workbench instances rollback` passes `target-snapshot=projects/example-project/global/snapshots/aorlbjvpavvf` without the leading `--`; the SYNOPSIS requires `--target-snapshot=TARGET_SNAPSHOT`, and gcloud 593.0.0 rejects the example ("unrecognized arguments: target-snapshot=projects/example-project/global/snapshots/aorlbjvpavvf (did you mean '--target-snapshot'?)"). This page writes `--target-snapshot=...` in the example (Adapted).
 - Adapted (read-only example): the removed `set-iam-policy` example names the resource `my_instance`; the `gcloud workbench instances create` help says the instance name "must be 1 to 63 characters long and contain only lowercase letters, numeric characters, and dashes", so the read-only example in its place writes the `INSTANCE_ID` placeholder (replace it with the name of your instance).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
