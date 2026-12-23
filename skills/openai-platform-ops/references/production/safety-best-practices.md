@@ -23,7 +23,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.chat.completions.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     messages=[{"role": "user", "content": "This is a test"}],
     max_completion_tokens=5,
     safety_identifier="user_123456",
@@ -39,6 +39,7 @@ response = client.chat.completions.create(
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/safety-best-practices (`.md` twin retrieved 2026-12-23).
 - Hash usernames/emails before sending as `safety_identifier`; use a session ID for non-logged-in previews.
 - `safety_identifier` is recommended, not required, for products with individual end users.
 - Safety identifiers do not carry over between APIs/sessions — pass the same stable value separately in each Images API request and when you create or connect each Realtime session.

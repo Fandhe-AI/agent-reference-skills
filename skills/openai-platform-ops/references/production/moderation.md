@@ -23,7 +23,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     input=[
         {
             "role": "user",
@@ -66,6 +66,7 @@ print(output_moderation.flagged)
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/moderation (`.md` twin retrieved 2026-12-23).
 - Child safety: do not send known or suspected CSAM to the Moderation API. It is not designed for CSAM detection or handling and is not a substitute for dedicated child-safety safeguards; see OpenAI's CSAM guidance (`/api/docs/guides/csam-guidance`).
 
 - Several categories (harassment, hate speech, illicit content, among others) are text-only; image-only submissions return 0 for those categories.

@@ -73,7 +73,7 @@ With the Agent Platform Gemini API, `gemini-3.8-live` is not available in the `g
 - `startAudioConversation` must be called in response to a user gesture such as a button click (browser autoplay policy, documented in `@firebase/ai` 3.2.0).
 - `GEMINI_LIVE_API_MODEL_NAME` is a placeholder.
 - The Count Tokens API is not supported, and Firebase AI Logic does not yet return `UsageMetadata`.
-- More topics: [capabilities](https://firebase.google.com/docs/ai-logic/live-api/capabilities), [configuration](https://firebase.google.com/docs/ai-logic/live-api/configuration), [session management](https://firebase.google.com/docs/ai-logic/live-api/sessions).
+- More topics: [capabilities](./live-api-capabilities.md), [configuration](./live-api-configuration.md), [session management](./live-api-sessions.md).
 
 ## Related
 

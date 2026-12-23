@@ -1093,6 +1093,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `functionCallingConfig` | GoogleCloudAiplatformV1FunctionCallingConfig | Optional. Function calling config. |
+| `includeServerSideToolInvocations` | boolean | Optional. If true, the API response will include the server-side tool calls and responses within the `Content` message. This allows clients to observe the server's tool interactions. |
 | `retrievalConfig` | GoogleCloudAiplatformV1RetrievalConfig | Optional. Retrieval config. |
 
 ### `GoogleCloudAiplatformV1ToolExaAiSearch` fields
@@ -1808,6 +1809,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
 | `endOffset` | string (google-duration) | Optional. The end offset of the video. |
 | `fps` | number (double) | Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. |
 | `startOffset` | string (google-duration) | Optional. The start offset of the video. |
@@ -1903,9 +1905,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `metadata` | `map<string, any>` | Optional. A flexible key-value map for protocol extensions to attach custom attributes to core data structures. |
 | `name` | string | Identifier. The resource name of the task. Format: `projects/{project}/locations/{location}/taskStores/{task_store}/a2aTaskRecords/{a2a_task_record}` |
 | `purgeTime` | string (google-datetime) | Output only. The purge timestamp of the task. |
+| `sequenceNumber` | string (int64) | Output only. The task sequence number. |
 | `serviceMetadata` | `map<string, any>` | Optional. Metadata relevant to the A2ATaskRecordService, not the agent to agent communication. |
 | `status` | GoogleCloudAiplatformV1beta1A2ATaskRecordStatus | Optional. The status of the task, including the state, status message, and timestamp. |
-| `ttl` | string (google-duration) | Optional. Input only. The TTL (Time To Live) for the task. If not set, the task will expire in 24 hours by default. Valid range: \[1 second, 1000 days\], at second precision. The `nanos` component MUST be zero; sub-second TTLs are not supported because the task's expiration is persisted at second granularity. |
+| `ttl` | string (google-duration) | Optional. Input only. The TTL (Time To Live) for the task. If not set, defaults to the parent `TaskStore`'s `default_task_ttl` (which defaults to 7 days). Valid range: \[1 second, 1000 days\], at second precision. The `nanos` component MUST be zero; sub-second TTLs are not supported because the task's expiration is persisted at second granularity. |
 | `updateTime` | string (google-datetime) | Output only. The last update timestamp of the task. |
 | `userId` | string | Optional. Task owner user ID. |
 
@@ -1936,6 +1939,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `eventData` | GoogleCloudAiplatformV1beta1A2ATaskRecordEventData | Required. The data describing the change carried by this event. |
 | `generation` | string (int64) | Output only. The generation number of the task after this event is applied. |
 | `metadata` | `map<string, any>` | Optional. Additional context or parameters related to the event. Extensions can be used to strongly type metadata values for specific use cases. |
+| `sequenceNumber` | string (int64) | Output only. The sequence number of the task after this event is applied. |
 
 ### `GoogleCloudAiplatformV1beta1A2ATaskRecordEventData` fields
 
@@ -1988,7 +1992,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1Tool.googleSearchRetrieval` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1ToolParallelAiSearch.enableDataRetention` (v1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `enable_zero_data_retention` instead." "Instructs Vertex Grounding to use Parallel's Zero Data Retention Marketplace product." REST JSON field name of the replacement (a separate field with its own type; see its row): `enableZeroDataRetention` (`enable_zero_data_retention` in the description).

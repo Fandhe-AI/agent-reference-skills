@@ -129,10 +129,24 @@ export default defineConfig({
   - `coverage.ignoreNode` (v8): see [Coverage](./coverage.md).
   - `experimental.vcsProvider` accepts `'git'` (default), `'mtime'` (5.1.0; needs `experimental.recordDependencies`, no Git needed, a dependency without a record is always changed), a custom `VCSProvider`, or a module path. Custom providers receive `options.resolver.getDependencies()` (every file the run's test files depend on, as `{ file, recordedAt? }`) next to `root` and `changedSince`. The `mtime` provider compares file times with the clock of the machine that ran the tests, so a checkout or copy that sets file times in the past is not detected.
   - `experimental.recordDependencies` (default `false`): records every file a test file loads and uses the records for `--changed`, `vitest related`, and `--since-last-run`; stored in `dependencies.json` next to the results cache (no effect if `cache` is disabled). The docs list its version as 5.0.4 in the 5.0.5 tag and 5.1.0 in the 5.1.0 tag.
-  - `experimental.traceTimeline` (default `false`): records `expect.poll`, `vi.waitFor`, and `vi.waitUntil` steps and prints them as a timeline under the error of a failed test; no effect in Browser Mode (use `browser.traceView`). With `test.concurrent`, `vi.waitFor` / `vi.waitUntil` are not recorded and global-`expect` polls can land in another test's timeline; use `expect` from the test context.
+  - `experimental.traceTimeline` (default `false`): records `expect.poll`, `vi.waitFor`, and `vi.waitUntil` steps and prints them as a timeline under the error of a failed test; no effect in Browser Mode (use `browser.traceView`). Vitest UI and the HTML reporter show the same steps in the trace viewer, without DOM snapshots. `vi.waitFor`, `vi.waitUntil`, and polls from the global `expect` are attributed to the currently running test, so they are not recorded while several tests run at the same time with `test.concurrent`; use `expect` from the test context to record polls in concurrent tests (v5.1.2 docs).
   - `ui.theme` (5.0.4, experimental): `'auto' | 'light' | 'dark'`, default `'auto'`; color theme of Vitest UI and the Browser Mode UI. It does not enable Vitest UI.
   - Browser: `browser.traceView` (now `mode`-based, default `'failure-only'`), `browser.importMapMocks`, `browser.ui` default `!browser.headless && !isCI`; see Browser Config.
   - Source: https://vitest.dev/config/ (api, cache, deps, faketimers, experimental, ui pages; Vitest v5.1.0)
+
+- Vitest 5.1.2 (docs at tag `v5.1.2`):
+  - `fsModuleCache` can also be set with the `VITEST_FS_MODULE_CACHE` environment variable (5.1.1), read only when neither the config nor the CLI sets the option. `false` disables the cache without changing the project. The option does not affect Browser Mode.
+
+    ```shell
+    VITEST_FS_MODULE_CACHE=false vitest
+    ```
+
+  - `fsModuleCachePath` can likewise be set with `VITEST_FS_MODULE_CACHE_PATH` (5.1.1); a relative path is resolved from the `root`.
+  - After every test run, each project writes a `_manifest-<project>-<hash>.json` file into the cache directory (`<project>` is the project name, or the name of the project's root folder). It is grouped by Vite environment: `modules` maps the URL of every cached module to its cache file name, `externalized` maps the URL of every externalized dependency to the file that Node imports without a transform. Entries from previous runs are kept.
+  - A cache file contains the code Vitest runs, so it can be edited to debug a transform. The edited code runs until the module is transformed again (source or configuration change, or `--clearCache`). Keep the `//# vitestCache=` comment at the end of the file, otherwise the module is transformed again.
+  - `server.debug` is deprecated and has no effect; look up the module in the `fsModuleCache` manifest instead.
+  - `typecheck`: the experimental warning can be hidden with `VITEST_DISABLE_EXPERIMENTAL_LOG` (see [Type Testing](./testing-types.md)).
+  - Source: https://vitest.dev/config/fsmodulecache, https://vitest.dev/config/fsmodulecachepath, https://vitest.dev/config/server, https://vitest.dev/config/typecheck, https://vitest.dev/config/experimental (Vitest v5.1.2)
 
 - Vitest 4 pool rework (source: Migrating to Vitest 4.0 § Pool Rework and Deprecated APIs are Removed, tag `v4.1.12`):
   - `poolOptions` is removed; all previous `poolOptions` are now top-level options.

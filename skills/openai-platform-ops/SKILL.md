@@ -10,7 +10,7 @@ user-invocable: false
 
 ## 対象バージョン
 
-OpenAI 公式ドキュメント（developers.openai.com/api/docs）は版タグを持たないため取得日で pin する。初回収録 2026-10-17、更新 2026-12-10（health alerts・organization settings (profile / service tier / API key settings)・CSAM classifier を追加、API key spend limit、background completion windows と Flex 縮小、ultrafast の service tier 設定を反映）、更新 2026-11-14（CSAM guidance 追加、Private Safety Processing の OCI Object Storage / Modified Abuse Monitoring、service tier制限、12 時間 prompt caching の反映）。samples は意図的に未作成、scripts は 2026-10-17 時点のまま（organization settings の curl は `references/administration/organization-settings.md` を参照）（OCI 登録の curl は `references/administration/private-safety-processing.md` を参照）。2026-12-23 に organization webhook endpoints と text watermarking を追加（他のページは再照合していない。changelog は 12-15 の webhooks まで反映）。追跡は changelog（`/api/docs/changelog`）の新規項目で行う。
+OpenAI 公式ドキュメント（developers.openai.com/api/docs）は版タグを持たないため取得日で pin する。初回収録 2026-10-17、更新 2026-12-10（health alerts・organization settings (profile / service tier / API key settings)・CSAM classifier を追加、API key spend limit、background completion windows と Flex 縮小、ultrafast の service tier 設定を反映）、更新 2026-11-14（CSAM guidance 追加、Private Safety Processing の OCI Object Storage / Modified Abuse Monitoring、service tier制限、12 時間 prompt caching の反映）。samples は意図的に未作成、scripts は 2026-10-17 時点のまま（organization settings の curl は `references/administration/organization-settings.md` を参照）（OCI 登録の curl は `references/administration/private-safety-processing.md` を参照）。2026-12-23 に organization webhook endpoints と text watermarking を追加（他のページは再照合していない。changelog は 12-15 の webhooks まで反映）。追跡は changelog（`/api/docs/changelog`）の新規項目で行う。 2026-12-23 にはコード例のモデル ID だけを公式現行版へ揃えた（本文は再照合していない）。
 
 ## ディレクトリ構成
 

@@ -56,6 +56,18 @@ public object MultiProcessDataStoreFactory {
 }
 ```
 
+Android-only tracing variant of `DataStoreFactory` (body omitted):
+
+```kotlin
+public fun <T> createWithTracing(
+    storage: Storage<T>,
+    tracer: Tracer,
+    corruptionHandler: CorruptionHandler<T> = ReThrowCorruptionHandler(),
+    migrations: List<DataMigration<T>> = listOf(),
+    scope: CoroutineScope = CoroutineScope(ioDispatcher() + SupervisorJob()),
+): DataStore<T>
+```
+
 ```kotlin
 val dataStore: DataStore<Settings> = DataStoreFactory.create(
     serializer = SettingsSerializer,
@@ -90,11 +102,12 @@ val multiProcessDataStore = MultiProcessDataStoreFactory.create(
 - `MultiProcessDataStoreFactory` is used for DataStore instances shared across process boundaries (e.g. app + `android:process=":my_process_id"` service).
 - `createInDeviceProtectedStorage` always creates the DataStore in device encrypted storage, under the `datastore/` subdirectory. The file comes from `Context.deviceProtectedDataStoreFile(fileName)`, i.e. `File(deviceProtectedContext.filesDir, "datastore/$fileName")`; a user encrypted context is converted via `createDeviceProtectedStorageContext()`.
 - Using a regular DataStore during Direct Boot fails, and the error message points to `DataStoreFactory.createInDeviceProtectedStorage()`.
-- The common (`commonMain`, 1.2.1 source) `storage`-based `create` overload uses `ioDispatcher()`, an internal expect function that is `Dispatchers.IO` on JVM/Android, so its default scope is equivalent to `Dispatchers.IO + SupervisorJob()`.
+- The common (`commonMain`, 1.3.0 source) `storage`-based `create` overload uses `ioDispatcher()`, an internal expect function that is `Dispatchers.IO` on JVM/Android, so its default scope is equivalent to `Dispatchers.IO + SupervisorJob()`.
 - 1.2.0 added `PreferencesFileSerializer`, a `Serializer` for use with `FileStorage`.
-- 1.3.0 (2026-10-21) recommends `DataStore.Builder<T>` as the modern alternative to `DataStoreFactory` (see [DataStore.Builder](./datastore-builder.md)). The Signature above reflects the 1.2.1 sources and has not been re-derived for 1.3.0.
+- 1.3.0 (2026-10-21) recommends `DataStore.Builder<T>` as the modern alternative to `DataStoreFactory` (see [DataStore.Builder](./datastore-builder.md)). The public `create` signatures above are unchanged in the 1.3.0 sources.
 - 1.3.0-alpha06 added tracing: on Android you can provide an `androidx.tracing.Tracer` instance to `DataStoreFactory.createWithTracing()`.
-- Source: https://developer.android.com/jetpack/androidx/releases/datastore (retrieved 2026-11-14)
+- Source: https://developer.android.com/jetpack/androidx/releases/datastore (retrieved 2026-12-23)
+- Signature source: https://dl.google.com/android/maven2/androidx/datastore/datastore-core-android/1.3.0/datastore-core-android-1.3.0-sources.jar (retrieved 2026-12-23)
 - Package: `androidx.datastore.core`.
 
 ## Related

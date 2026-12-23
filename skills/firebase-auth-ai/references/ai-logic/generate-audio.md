@@ -31,7 +31,7 @@ const audioConversationController = await startAudioConversation(session);
 // await audioConversationController.stop()
 ```
 
-For TTS, see [Generate speech](https://firebase.google.com/docs/ai-logic/generate-speech).
+For TTS, see [Generate speech](./generate-speech.md).
 
 ## Options / Props
 

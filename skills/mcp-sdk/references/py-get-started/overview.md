@@ -17,12 +17,12 @@ The [Model Context Protocol](https://modelcontextprotocol.io) lets you build ser
 
 ### Features
 
-- **Schemas from type hints.** Write [tools](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/tools.md), [resources](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/resources.md) and [prompts](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/prompts.md) as Python functions. The SDK generates the schemas and validates the arguments.
-- **Works with any MCP host.** [Connect your server](./real-host.md) to Claude, Cursor, VS Code and others. Your server supports the current protocol version and [earlier versions](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md).
-- **Local or remote.** [Run your server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/index.md) over stdio or Streamable HTTP, or [add it to a FastAPI or Starlette app](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/asgi.md).
-- **A client with OAuth.** [Connect to any MCP server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/index.md). The [OAuth client](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/oauth.md) gets, stores and refreshes access tokens for you.
-- **Ready for production.** Require [authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md), trace requests with [OpenTelemetry](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/opentelemetry.md) and [run multiple workers](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md).
-- **Extensions.** Add interactive UIs with [MCP Apps](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/apps.md), serve [Skills](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/skills.md) or [write your own extension](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/writing-extensions.md).
+- **Schemas from type hints.** Write [tools](../py-servers/tools.md), [resources](../py-servers/resources.md) and [prompts](../py-servers/prompts.md) as Python functions. The SDK generates the schemas and validates the arguments.
+- **Works with any MCP host.** [Connect your server](./real-host.md) to Claude, Cursor, VS Code and others. Your server supports the current protocol version and [earlier versions](../py-run/legacy-clients.md).
+- **Local or remote.** [Run your server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/index.md) over stdio or Streamable HTTP, or [add it to a FastAPI or Starlette app](../py-run/asgi.md).
+- **A client with OAuth.** [Connect to any MCP server](../py-client/overview.md). The [OAuth client](../py-client/oauth.md) gets, stores and refreshes access tokens for you.
+- **Ready for production.** Require [authorization](../py-run/authorization.md), trace requests with [OpenTelemetry](../py-run/opentelemetry.md) and [run multiple workers](../py-run/deploy.md).
+- **Extensions.** Add interactive UIs with [MCP Apps](../py-advanced/apps.md), serve [Skills](../py-advanced/skills.md) or [write your own extension](../py-advanced/writing-extensions.md).
 - **Easy to test.** [Call your server from pytest](./testing.md) in memory, with no subprocess or port.
 
 ### Requirements

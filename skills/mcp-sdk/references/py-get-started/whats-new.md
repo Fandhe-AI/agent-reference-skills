@@ -25,7 +25,7 @@ It is also, for a decorator-built server, most of the port. `@mcp.tool()`, `@mcp
 
 #### `Resolve`: the new way to ask the user for input
 
-New in v2, a tool parameter annotated with `Resolve(fn)` is filled by a function you write instead, invisibly to the model, and that function can return `Elicit(...)` to put a question in front of the user. This is the preferred way to get anything from the client mid-call: the SDK carries the question over whichever mechanism the connection supports (a live elicitation request for a legacy client, a multi-round-trip on 2026-07-28), so one tool body serves both eras. **[Dependencies](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/dependencies.md)** is the page.
+New in v2, a tool parameter annotated with `Resolve(fn)` is filled by a function you write instead, invisibly to the model, and that function can return `Elicit(...)` to put a question in front of the user. This is the preferred way to get anything from the client mid-call: the SDK carries the question over whichever mechanism the connection supports (a live elicitation request for a legacy client, a multi-round-trip on 2026-07-28), so one tool body serves both eras. **[Dependencies](../py-handlers/dependencies.md)** is the page.
 
 #### A first-class `Client`
 
@@ -169,7 +169,7 @@ A 2026-07-28 client does not open a connection, negotiate, and then talk. Every 
 
 Over Streamable HTTP there is no `Mcp-Session-Id` on the 2026 path, which is the operational headline: **nothing ties a modern request to a worker**, so any replica behind a plain round-robin load balancer can answer it. Two honest qualifiers. Your 2025-era clients (today, that is most clients) still open sessions and still need whatever stickiness they needed on v1; nothing changes for them. And the one thing a *multi-round-trip* retry has to carry across workers is its sealed `request_state`, whose default key is minted per process, so a scaled-out deployment passes `RequestStateSecurity(keys=[...])`. (`stateless_http=True` is unrelated: it only affects how 2025-era clients are served, and 2026 traffic never reads it; if you already set it in v1, nothing changes.)
 
-**[Protocol versions](./protocol-versions.md)** is the client's side of this, **[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)** is the operator's checklist (the Host allowlist, the `request_state` key, notifications across replicas), and **[Serving legacy clients](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md)** is the both-eras-at-once story.
+**[Protocol versions](./protocol-versions.md)** is the client's side of this, **[Deploy & scale](../py-run/deploy.md)** is the operator's checklist (the Host allowlist, the `request_state` key, notifications across replicas), and **[Serving legacy clients](../py-run/legacy-clients.md)** is the both-eras-at-once story.
 
 #### The server cannot call the client: multi-round-trip requests
 
@@ -229,7 +229,7 @@ At 2026-07-28 the standalone HTTP GET stream and `resources/subscribe` are repla
 ## Notes
 
 - **v2 is the stable line**: `pip install mcp` installs 2.x, and **[Installation](./installation.md)** has the copy-paste install line.
-- Note (section: `Resolve`: the new way to ask the user for input): The other two forms remain when you need them: `ctx.elicit()` still works for clients on legacy connections (**[Elicitation](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/elicitation.md)**), and a handler can return an `InputRequiredResult` itself and drive the rounds by hand, which is also how sampling and roots requests travel at 2026-07-28 (**[Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)**).
+- Note (section: `Resolve`: the new way to ask the user for input): The other two forms remain when you need them: `ctx.elicit()` still works for clients on legacy connections (**[Elicitation](../py-handlers/elicitation.md)**), and a handler can return an `InputRequiredResult` itself and drive the rounds by hand, which is also how sampling and roots requests travel at 2026-07-28 (**[Multi-round-trip requests](../py-handlers/multi-round-trip.md)**).
 - **This is the one place a ported v1 server changes behavior** (section: The server cannot call the client: multi-round-trip requests): Your own tests hit it first: `Client(mcp)` negotiates 2026-07-28 against your v2 server by default, so a tool that calls `ctx.elicit()` fails in a test that passed on v1. Move the question into a `Resolve(...)` parameter (era-portable), or pin the test client to `mode="legacy"` if you genuinely want the push behavior.
 - The throughput table compares v1.30.0 with v2.4.0; these are the versions the official measurement used.
 - Omitted: the request for feedback; the sections "The wire types moved to `mcp-types`", "Transport configuration moved to `run()`", "Behavior that changes without an import error", "Removed outright", and "Upgrading from v1?"; and pointers or sentences that repeat other pages. Full text: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/whats-new.md.

@@ -81,6 +81,7 @@ print(httpx.get("https://example.com"))
 
 - GUI scripts: on Windows, scripts ending in `.pyw` run with `pythonw` (`uv run example.pyw`, `uv run --with PyQt5 example_pyqt.pyw`).
 - Heredoc/stdin: `echo 'print("hello world!")' | uv run -`.
+- Since 0.14.0, `uv run` of a script with inline metadata and no lockfile fails when `UV_LOCKED` or `UV_FROZEN` is set (as with `--locked` / `--frozen`). Lock the script, or override with `--no-locked` / `--no-frozen`. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
