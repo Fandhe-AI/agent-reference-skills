@@ -474,7 +474,29 @@ aws dynamodb delete-table \
     --region us-east-2
 ```
 
-If the table already exists and is `ACTIVE`, skip the create-table step in the preceding example. The table can contain data; use its table name in the `update-table` command.
+If the table already exists and is `ACTIVE`, skip the create-table step. The table can contain data.
+
+Adapted (not in the official docs): do not run the preceding script against an existing table, because its status waits, reads, writes and cleanup deletes all name `MusicTable`. Run only the following conversion and status check instead, with `TABLE_NAME` set to the existing table in US East (Ohio); if you stop the conversion, use the same name in place of `MusicTable` in the command of the next subsection.
+
+```bash
+TABLE_NAME="<your-existing-table>"
+
+# Convert the existing table: add one replica and one witness with strong consistency
+aws dynamodb update-table \
+    --table-name "$TABLE_NAME" \
+    --replica-updates '[{"Create": {"RegionName": "us-east-1"}}]' \
+    --global-table-witness-updates '[{"Create": {"RegionName": "us-west-2"}}]' \
+    --multi-region-consistency STRONG \
+    --region us-east-2
+
+# Check the status. Run this command again until the replica and the witness are ACTIVE
+aws dynamodb describe-table \
+    --table-name "$TABLE_NAME" \
+    --region us-east-2 \
+    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*].{Region:RegionName,Status:ReplicaStatus},GlobalTableWitnesses:GlobalTableWitnesses[*].{Region:RegionName,Status:WitnessStatus}}'
+```
+
+The conversion is complete when `MultiRegionConsistency` is `STRONG`, and the one new replica (`us-east-1`) and the one witness (`us-west-2`) are `ACTIVE`. `TableStatus` being `ACTIVE` alone does not indicate completion, and preparing a table that contains data can take hours.
 
 ##### Stop an in-progress conversion
 
@@ -498,6 +520,7 @@ aws dynamodb update-table \
 - The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation. The cleanup at the end of the scripts deletes `MusicTable`, the original table, so do not run it against an existing table that you converted.
 - Caution: the commands of the source script run `update-table` requests back to back; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (referenced from this skill's api/dynamodb/operations-2.md) states that while a table is `UPDATING` you can't issue another `UpdateTable` request, so wait until the table (and each replica) is `ACTIVE` again (the `wait_active` function does this) before running the next `update-table` command.
 - Adapted (not in the official docs): the MRSC CLI query read the witness status from `ReplicaStatus`; it now reads `WitnessStatus` (`GlobalTableWitnesses[*].WitnessStatus`), because `ReplicaStatus` is not a field of the witness description and the query would return null. The MRSC create and delete steps also wait with `wait_active` instead of reading the status once or using a fixed `sleep 30`. `wait_active` stops after about 15 minutes, while the source says of converting a table that contains data that "preparation can take hours", so it can stop the script before the conversion completes.
+- Adapted from the official docs: the source says "If the table already exists and is `ACTIVE`, skip the create-table step in the preceding example. The table can contain data; use its table name in the `update-table` command." Changing only the `update-table` name leaves the other commands of the script on `MusicTable`, so this page gives a separate conversion and status check for an existing table. The completion condition follows the MRSC section of global-tables-mrsc.md (`ACTIVE` table status alone does not indicate completion).
 - Source inconsistency: the cleanup of both scripts deletes the table that was used as the source of the new replicas, while this skill's globaltables-coreconcepts.md (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html, retrieved 2026-12-02) states that "You can't delete a table used to add a new global table replica until 24 hours have elapsed since the new replica was created." Run the cleanup 24 hours or more after the replicas were added.
 - Source inconsistency: the MRSC script comment says "Table must be empty when enabling MRSC", while the text of the same page says "You can convert an existing single-Region table to MRSC even when it contains data." The comment is kept as in the source.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
