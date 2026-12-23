@@ -36,6 +36,6 @@ abstract class AppDatabase : RoomDatabase() {
 
 - [Room.databaseBuilder / RoomDatabase.Builder](./room-database-builder.md)
 - [Migration](./migration.md)
-- [TypeConverter](./type-converter.md)
-- [Fts4 / DatabaseView](./fts-database-view.md)
+- [ColumnTypeConverter](./type-converter.md)
+- [Fts4 / Fts5 / DatabaseView](./fts-database-view.md)
 - [Migrating to Room 3.0 (androidx.room3)](./room3-migration.md)

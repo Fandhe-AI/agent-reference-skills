@@ -38,4 +38,4 @@ data class User(
 - [ForeignKey](./foreign-key.md)
 - [Ignore](./ignore.md)
 - [Embedded](./embedded.md)
-- [Fts4 / DatabaseView](./fts-database-view.md)
+- [Fts4 / Fts5 / DatabaseView](./fts-database-view.md)
