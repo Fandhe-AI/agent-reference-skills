@@ -90,7 +90,7 @@ const obj = sheet.object('obj', { foo: 0 })
 const obj2 = sheet.object('obj', { bar: 0 }, { reconfigure: true })
 ```
 
-`reconfigure: true` を指定すると既存オブジェクトの Props が置き換わる。
+`reconfigure: true` を指定すると既存オブジェクトの Props が置き換わる。置換も開発ビルドのみで、本番ビルドでは無視され、古い Props のオブジェクトが返る。
 
 ## オブジェクトのデタッチ
 

@@ -31,8 +31,8 @@ Use `application-transformation:<Action>` in the `Action` element of an IAM poli
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-transformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `application-transformation:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-transformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- No policy example: the AWS Microservice Extractor for .NET User Guide has one (https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.html), but it does not match the Service Authorization Reference: its ARN for `kms:DescribeKey` matches no resource type of that action. The AWS Toolkit for .NET Refactoring and Porting Assistant for .NET User Guides have none (full text retrieved 2026-12-24). The AWS App2Container User Guide, the guide of another service, has an example that names `application-transformation:`: https://docs.aws.amazon.com/app2container/latest/UserGuide/automation-runbook.html (not copied here).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

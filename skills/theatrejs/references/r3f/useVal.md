@@ -17,11 +17,15 @@ const isReady = useVal(atom.pointer.ready)
 const derived = useVal(somePrism)
 ```
 
+```ts
+export declare const useVal: typeof val;
+```
+
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
-| `pointerOrPrism` | `Pointer<T> \| Prism<T>` | A Dataverse pointer, Dataverse prism, or Theatre.js object prop pointer |
+| `input` | `Prism<any> \| PointerType<any> \| null \| undefined` | A pointer (including Theatre.js object prop pointers) or a prism; `null` / `undefined` are returned as is (same parameter type as `val` from `@theatre/dataverse`) |
 
 Returns `T` — the current value at the pointer/prism.
 
@@ -31,6 +35,7 @@ Returns `T` — the current value at the pointer/prism.
 - Component re-renders whenever the pointed-to value changes
 - Works with Theatre.js `ISheetObject` prop pointers (`obj.props.someProp`) and Dataverse atoms/prisms
 - Imported from `@theatre/react`, not `@theatre/r3f`
+- Source: https://unpkg.com/@theatre/react@0.7.2/dist/index.d.ts (fetched 2026-12-24) and https://unpkg.com/@theatre/dataverse@0.7.2/dist/val.d.ts
 
 ## Related
 

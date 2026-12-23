@@ -18,6 +18,8 @@ __hip_fp8_storage_t convert_float_to_fp8(
 
 C++ style classes:
 
+Adapted (not in the official docs): the FNUZ variable is renamed (see Notes).
+
 ```cpp
 __hip_fp8_e4m3 fp8_val(1.1f);
 __hip_fp8_e4m3_fnuz fp8_val_fnuz(1.1f); // gfx94x
@@ -51,12 +53,12 @@ Conversion functions shown on the page:
 
 | Function | Description |
 | --- | --- |
-| `__hip_cvt_float_to_fp4(in, __HIP_E2M1, sat)` | float to FP4 |
+| `__hip_cvt_float_to_fp4(in, __HIP_E2M1, hipRoundNearest)` | float to FP4; the third parameter is `const enum hipRoundMode` |
 | `__hip_cvt_fp4_to_halfraw(fp4, __HIP_E2M1)` | FP4 to half |
-| `__hip_cvt_float_to_fp6(in, interpret, sat)` | float to FP6 (`__HIP_E2M3` / `__HIP_E3M2`) |
+| `__hip_cvt_float_to_fp6(in, interpret, hipRoundNearest)` | float to FP6 (`__HIP_E2M3` / `__HIP_E3M2`); the third parameter is `const enum hipRoundMode` |
 | `__hip_cvt_fp6_to_halfraw(fp6, interpret)` | FP6 to half |
 | `__hip_cvt_float_to_fp8(in, sat, interpret)` | float to FP8 |
-| `__hip_cvt_fp8_to_float(in, interpret)` / `__hip_cvt_fp8_to_halfraw(in, interpret)` | FP8 to float / half |
+| `__hip_cvt_fp8_to_halfraw(in, interpret)` | FP8 to half (returns `__half_raw`); wrap in `__half2float(...)` to get a float |
 | `__float2half` / `__half2float` | float16 conversion |
 | `__float2bfloat16` / `__bfloat162float` | bfloat16 conversion |
 
@@ -74,12 +76,16 @@ C++ hipExt structs (exclusive to `gfx950`): `__hipext_ocp_fp8_e4m3`, `__hipext_o
 ## Notes
 
 - FP8-FNUZ supports only finite and NaN values (no Inf), gaining one extra exponent value; NaN is sign bit set with all other bits zero. FNUZ classes are available on gfx94x only; on a gfx94x GPU the type defaults to FNUZ.
+- Corrected from the official docs: the official examples pass a `__hip_saturation_t` as the third argument of `__hip_cvt_float_to_fp4` / `__hip_cvt_float_to_fp6`, but the headers declare `const enum hipRoundMode`, and C++ does not convert between the two enums, so that call does not compile. The headers also note that the rounding argument is ignored and inputs are rounded to nearest. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/include/hip/amd_detail/amd_hip_fp4.h and https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/include/hip/amd_detail/amd_hip_fp6.h
+- Corrected from the official docs: the official FP8 examples call `__hip_cvt_fp8_to_float`, which the 7.17.0 headers do not declare; `__hip_cvt_fp8_to_halfraw` is the declared conversion. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/include/hip/amd_detail/amd_hip_fp8.h
 - FP8-OCP follows the Open Compute Project 8-bit floating point specification.
 - The official FP4 / FP6 round-trip examples check `gcnArchName` for `gfx950`; the FP8 example accepts gfx94 / gfx950 / gfx12.
 - hipExt APIs are 1:1 mappings of hardware instructions where possible; `gfx950` provides hardware acceleration.
-- HIP 7.17.0 (ROCm Core SDK 10.2.0) fixed `__hip_bfloat162` comparisons that ignored the high lane (`__hbneu2`, `__hgt2`, `__hisnan2` and the `<`, `<=`, `>`, `>=` operators); code relying on the earlier results might see different values. Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (retrieved 2026-12-10)
+- HIP 7.17.0 (ROCm Core SDK 10.2.0) fixed `__hip_bfloat162` comparisons that ignored the high lane (`__hbneu2`, `__hgt2`, `__hisnan2` and the `<`, `<=`, `>`, `>=` operators); code relying on the earlier results might see different values. Source: https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html
 - The official page lists the full `__amd_cvt_*` C API table; consult it for specific format pairs rather than inferring names.
-- Source: `rocm.docs.amd.com/projects/HIP/en/latest/reference/low_fp_types.html` (rocm-systems `projects/hip/docs`, commit `d2fcac49fed8c335ba363c1a560fd29feb71039a`). Headers live in ROCm/clr `hipamd/include/hip/amd_detail/amd_hip_{fp4,fp6,fp8,fp16,bf16}.h`.
+- The hipExt C++ structs are declared through `hip/hip_ext_ocp.h`.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/low_fp_types.html
+- In the C++ class example, the official block declares `fp8_val` twice; the FNUZ variable is renamed here so that the block compiles.
 
 ## Related
 
