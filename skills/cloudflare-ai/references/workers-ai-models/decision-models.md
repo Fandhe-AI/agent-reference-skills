@@ -112,7 +112,7 @@ export default {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| model | string | clef-omni (clef-omni page only) | Required. Selector. clef page: pattern `^\s*(clef\|clef-flash)\s*$`, "clef" for `@cf/cloudflare/clef`, "clef-flash" for `@cf/cloudflare/clef-flash`. clef-omni: pattern `^\s*clef-omni\s*$`. clef-2: pattern `^\s*clef-2\s*$`, default "clef-2". |
+| model | string | clef-2 (`clef-2`), clef-omni (`clef-omni`); none for `clef` and `clef-flash` | Required. Selector. clef page: pattern `^\s*(clef\|clef-flash)\s*$`, "clef" for `@cf/cloudflare/clef`, "clef-flash" for `@cf/cloudflare/clef-flash`. clef-omni: pattern `^\s*clef-omni\s*$`. clef-2: pattern `^\s*clef-2\s*$`. |
 | state | string or object/array | — | Required. Content to evaluate: a string, or structured data such as records, chat logs, or application state. Long text state is truncated to fit the model's token limit. |
 | questions | object | — | Required, 1 to 64 properties. Map of question id to a typed question (`noul`, `choice`, or `score`). Ids may use letters, digits, `_`, `.`, `-` (max 100 chars). Answers are returned under the same ids. |
 | images | array | — | Optional embedded PNG, JPEG, or WebP images placed before the state. Remote URLs are not accepted. clef-2: maxItems 32, 16 MiB total decoded; audio and video are not supported (use clef-omni). clef, clef-flash, clef-omni: maxItems 4; 4 MiB and 16 megapixels each, 8 MiB total decoded. Whole request body max 13 MiB (clef, clef-flash). |
