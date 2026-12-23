@@ -6,7 +6,7 @@ Supervised fine-tuning (SFT) using image inputs to improve a model's understandi
 
 ## Signature / Usage
 
-Training examples are JSONL lines with the same message/content shape used for Responses/Chat Completions image inputs (`image_url` as HTTP URL or base64 data URL):
+Training examples were JSONL lines with the same message/content shape used for Responses/Chat Completions image inputs (`image_url` as HTTP URL or base64 data URL):
 
 ```json
 {
@@ -21,28 +21,28 @@ Training examples are JSONL lines with the same message/content shape used for R
 }
 ```
 
-Upload follows the same process as standard supervised fine-tuning. `model`: `gpt-4o-2024-08-06`.
+Upload followed the same process as standard supervised fine-tuning. `model` was `gpt-4o-2024-08-06`.
 
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
-| `image_url.detail` | `low` \| `high` \| `auto` | Setting `low` resizes to 512x512 and fixes cost at 85 tokens per image, reducing training cost. |
+| `image_url.detail` | `low` \| `high` \| `auto` | Setting `low` resizes to 512x512 and fixes cost at 85 tokens per image, which reduced training cost. |
 
 ## Image data requirements
 
 - Max 50,000 image-containing examples per training file (not counting text-only examples).
 - Max 10 images per example; each image ≤ 10 MB.
 - Formats: JPEG, PNG, WEBP; RGB or RGBA mode.
-- Images cannot be output from `assistant`-role messages.
+- Images could not be output from `assistant`-role messages.
 
 ## Content moderation policy
 
-Images are scanned before training; the following are excluded automatically: people, faces, children, CAPTCHAs. Also skipped: inaccessible URLs, oversized images, invalid formats.
+Images were scanned before training; the following were excluded automatically: people, faces, children, CAPTCHAs. Also skipped were inaccessible URLs, oversized images, invalid formats.
 
 ## Safety checks
 
-After training, the model is evaluated across 13 safety categories (harassment, hate, sexual/minors, violence, self-harm, etc.). Each category has a pass threshold; failing categories block deployment. Per-category results were reported as `moderation_checks` events on the fine-tuning API, which is shut down.
+After training, the model was evaluated across 13 safety categories (harassment, hate, sexual/minors, violence, self-harm, etc.). Each category had a pass threshold; failing categories blocked deployment. Per-category results were reported as `moderation_checks` events on the fine-tuning API, which is shut down.
 
 ## Notes
 
