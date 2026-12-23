@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sts/service/2011-06-15/sts-2011-06-15.json
 ---
 
 # AWS Security Token Service operations (sts)
@@ -49,7 +49,7 @@ Response (`AssumeRoleResponse`):
 
 Errors: [`ExpiredTokenException`](shapes-1.md#expiredtokenexception), [`InvalidContextAssertionException`](shapes-1.md#invalidcontextassertionexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`PackedPolicyTooLargeException`](shapes-1.md#packedpolicytoolargeexception), [`RegionDisabledException`](shapes-1.md#regiondisabledexception)
 
-Example from the model (`smithy.api#examples` of `AssumeRole`, lines 2658-2698 of the model file, verbatim): To assume a role
+Example from the model (`smithy.api#examples` of `AssumeRole`, lines 2667-2707 of the model file, verbatim): To assume a role
 
 ```json
           {
@@ -134,7 +134,7 @@ Response (`AssumeRoleWithSAMLResponse`):
 
 Errors: [`ExpiredTokenException`](shapes-1.md#expiredtokenexception), [`IDPRejectedClaimException`](shapes-1.md#idprejectedclaimexception), [`InvalidIdentityTokenException`](shapes-1.md#invalididentitytokenexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`PackedPolicyTooLargeException`](shapes-1.md#packedpolicytoolargeexception), [`RegionDisabledException`](shapes-1.md#regiondisabledexception)
 
-Example from the model (`smithy.api#examples` of `AssumeRoleWithSAML`, lines 2862-2889 of the model file, verbatim): To assume a role using a SAML assertion
+Example from the model (`smithy.api#examples` of `AssumeRoleWithSAML`, lines 2871-2898 of the model file, verbatim): To assume a role using a SAML assertion
 
 ```json
           {
@@ -179,13 +179,13 @@ Request (`AssumeRoleWithWebIdentityRequest`):
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `RoleArn` | string | yes | length 20..2048; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u0085\u00A0-\uD7FF\uE000-\uFFFD\u10000-\u10FFFF]+$` | The Amazon Resource Name (ARN) of the role that the caller is assuming.<br>Note:<br>Additional considerations apply to Amazon Cognito identity pools that assume [cross-account IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html). The trust policies of these roles must accept the `cognito-identity.amazonaws.com` service principal and must contain the `cognito-identity.amazonaws.com:aud` condition key to restrict role assumption to users from your intended identity pools. A policy that trusts Amazon Cognito identity pools without this condition creates a risk that a user from an unintended identity pool can assume the role. For more information, see [Trust policies for IAM roles in Basic (Classic) authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies) in the Amazon Cognito Developer Guide. |
-| `RoleSessionName` | string | yes | length 2..64; pattern `^[\w+=,.@-]*$` | An identifier for the assumed role session. Typically, you pass the name or identifier that is associated with the user who is using your application. That way, the temporary security credentials that your application will use are associated with that user. This session name is included as part of the ARN and assumed role ID in the `AssumedRoleUser` response element.<br>For security purposes, administrators can view this field in [CloudTrail logs](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration_signin-tempcreds) to help identify who performed an action in Amazon Web Services. Your administrator might require that you specify your user name as the session name when you assume the role. For more information, see [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).<br>The regex used to validate this parameter is a string of characters consisting of upper- and lower-case alphanumeric characters with no spaces. You can also include underscores or any of the following characters: =,.@- |
+| `RoleArn` | string | yes | length 20..2048; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u0085\u00A0-\uD7FF\uE000-\uFFFD\u10000-\u10FFFF]+$` | The Amazon Resource Name (ARN) of the role that the caller is assuming.<br>Your identity provider can limit which roles you can assume, by including the `https://aws.amazon.com/roles` claim in the identity token. When the token carries that claim, the claim's list of role ARNs must include the value of this parameter. Otherwise, STS returns `InvalidIdentityToken`. When the token does not carry the claim, only the role's trust policy limits which roles you can assume.<br>When the claim authorizes the role, STS sets the [`sts:RoleAuthorizedByIdp`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-sts) condition key to `true` for the request. A role trust policy or a resource control policy can require that value. Requiring it means you can assume the role only when your provider named the role in the token.<br>Note:<br>Additional considerations apply to Amazon Cognito identity pools that assume [cross-account IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html). The trust policies of these roles must accept the `cognito-identity.amazonaws.com` service principal and must contain the `cognito-identity.amazonaws.com:aud` condition key to restrict role assumption to users from your intended identity pools. A policy that trusts Amazon Cognito identity pools without this condition creates a risk that a user from an unintended identity pool can assume the role. For more information, see [Trust policies for IAM roles in Basic (Classic) authentication](https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html#trust-policies) in the Amazon Cognito Developer Guide. |
+| `RoleSessionName` | string | no | length 2..64; pattern `^[\w+=,.@-]*$` | An identifier for the assumed role session. Typically, you pass the name or identifier that is associated with the user who is using your application. That way, the temporary security credentials that your application will use are associated with that user. This session name is included as part of the ARN and assumed role ID in the `AssumedRoleUser` response element.<br>Your identity provider can name the session instead, by including the `https://aws.amazon.com/role_session_name` claim in the identity token. When the token carries that claim, its value names the session; otherwise the `RoleSessionName` parameter names it. You must supply one or the other, and if you supply both they must match exactly, including letter case. STS returns `ValidationError` when the request omits the `RoleSessionName` parameter and the token carries no `role_session_name` claim, or when the two disagree.<br>The `role_session_name` claim must meet the same length and character constraints as the `RoleSessionName` parameter. STS returns `InvalidIdentityToken` when the claim falls outside them.<br>For security purposes, administrators can view this field in [CloudTrail logs](https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration_signin-tempcreds) to help identify who performed an action in Amazon Web Services. Your administrator might require that you specify your user name as the session name when you assume the role. For more information, see [`sts:RoleSessionName`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname).<br>The regex used to validate this parameter is a string of characters consisting of upper- and lower-case alphanumeric characters with no spaces. You can also include underscores or any of the following characters: =,.@- |
 | `WebIdentityToken` | string | yes | length 4..20000; sensitive | The OAuth 2.0 access token or OpenID Connect ID token that is provided by the identity provider. Your application must get this token by authenticating the user who is using your application with a web identity provider before the application makes an `AssumeRoleWithWebIdentity` call. Timestamps in the token must be formatted as either an integer or a long integer. Tokens must be signed using either RSA keys (RS256, RS384, or RS512) or ECDSA keys (ES256, ES384, or ES512). |
 | `ProviderId` | string | no | length 4..2048 | The fully qualified host component of the domain name of the OAuth 2.0 identity provider. Do not specify this value for an OpenID Connect identity provider.<br>Currently `www.amazon.com` and `graph.facebook.com` are the only supported identity providers for OAuth 2.0 access tokens. Do not include URL schemes and port numbers.<br>Do not specify this value for OpenID Connect ID tokens. |
 | `PolicyArns` | list<[PolicyDescriptorType](shapes-1.md#policydescriptortype)> | no |  | The Amazon Resource Names (ARNs) of the IAM managed policies that you want to use as managed session policies. The policies must exist in the same account as the role.<br>This parameter is optional. You can provide up to 10 managed policy ARNs. However, the plaintext that you use for both inline and managed session policies can't exceed 2,048 characters. For more information about ARNs, see [Amazon Resource Names (ARNs) and Amazon Web Services Service Namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the Amazon Web Services General Reference.<br>Passing policies to this operation returns new temporary credentials. The resulting session's permissions are the intersection of the role's identity-based policy and the session policies. You can use the role's temporary credentials in subsequent Amazon Web Services API calls to access resources in the account that owns the role. You cannot use session policies to grant more permissions than those allowed by the identity-based policy of the role that is being assumed. For more information, see [Session Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session) in the IAM User Guide. |
 | `Policy` | string | no | length 1..2048; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | An IAM policy in JSON format that you want to use as an inline session policy.<br>This parameter is optional. Passing policies to this operation returns new temporary credentials. The resulting session's permissions are the intersection of the role's identity-based policy and the session policies. You can use the role's temporary credentials in subsequent Amazon Web Services API calls to access resources in the account that owns the role. You cannot use session policies to grant more permissions than those allowed by the identity-based policy of the role that is being assumed. For more information, see [Session Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session) in the IAM User Guide.<br>The plaintext that you use for both inline and managed session policies can't exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.<br>For more information about role session permissions, see [Session policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#policies_session). |
-| `DurationSeconds` | integer | no | range 900..43200 | The duration, in seconds, of the role session. The value can range from 900 seconds (15 minutes) up to the maximum session duration setting for the role. This setting can have a value from 1 hour to 12 hours. If you specify a value higher than this setting, the operation fails. For example, if you specify a session duration of 12 hours, but your administrator set the maximum session duration to 6 hours, your operation fails. To learn how to view the maximum value for your role, see [View the Maximum Session Duration Setting for a Role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html#id_roles_use_view-role-max-session) in the IAM User Guide.<br>By default, the value is set to `3600` seconds.<br>Note:<br>The `DurationSeconds` parameter is separate from the duration of a console session that you might request using the returned credentials. The request to the federation endpoint for a console sign-in token takes a `SessionDuration` parameter that specifies the maximum length of the console session. For more information, see [Creating a URL that Enables Federated Users to Access the Amazon Web Services Management Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html) in the IAM User Guide. |
+| `DurationSeconds` | integer | no | range 900..43200 | The duration, in seconds, of the role session. The value can range from 900 seconds (15 minutes) up to the maximum session duration setting for the role. This setting can have a value from 1 hour to 12 hours. If you specify a value higher than this setting, the operation fails. For example, if you specify a session duration of 12 hours, but your administrator set the maximum session duration to 6 hours, your operation fails. To learn how to view the maximum value for your role, see [View the Maximum Session Duration Setting for a Role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html#id_roles_use_view-role-max-session) in the IAM User Guide.<br>By default, the value is set to `3600` seconds.<br>Your identity provider can limit the session instead, by including the `https://aws.amazon.com/session_duration` claim in the identity token. When the token carries that claim, STS uses the lower of the claim and the duration the request asks for, so the `session_duration` claim can shorten a session but never lengthen one. Because this operation defaults to one hour, a claim above `3600` has no effect on a request that omits the `DurationSeconds` parameter.<br>The `session_duration` claim must be a whole number of seconds from 900 seconds (15 minutes) to 43200 seconds (12 hours), supplied either as a JSON number or as a numeric string. STS returns `InvalidIdentityToken` when the claim falls outside that range or is not a whole number.<br>Note:<br>The `DurationSeconds` parameter is separate from the duration of a console session that you might request using the returned credentials. The request to the federation endpoint for a console sign-in token takes a `SessionDuration` parameter that specifies the maximum length of the console session. For more information, see [Creating a URL that Enables Federated Users to Access the Amazon Web Services Management Console](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_enable-console-custom-url.html) in the IAM User Guide. |
 | `MinimumSessionTokenSize` | integer | no | range 0..4096 |  |
 
 Response (`AssumeRoleWithWebIdentityResponse`):
@@ -233,7 +233,7 @@ Response (`AssumeRootResponse`):
 
 Errors: [`ExpiredTokenException`](shapes-1.md#expiredtokenexception), [`RegionDisabledException`](shapes-1.md#regiondisabledexception)
 
-Example from the model (`smithy.api#examples` of `AssumeRoot`, lines 3232-3251 of the model file, verbatim): To launch a privileged session
+Example from the model (`smithy.api#examples` of `AssumeRoot`, lines 3240-3259 of the model file, verbatim): To launch a privileged session
 
 ```json
           {
@@ -280,7 +280,7 @@ Response (`DecodeAuthorizationMessageResponse`):
 
 Errors: [`InvalidAuthorizationMessageException`](shapes-1.md#invalidauthorizationmessageexception)
 
-Example from the model (`smithy.api#examples` of `DecodeAuthorizationMessage`, lines 3389-3398 of the model file, verbatim): To decode information about an authorization status of a request
+Example from the model (`smithy.api#examples` of `DecodeAuthorizationMessage`, lines 3397-3406 of the model file, verbatim): To decode information about an authorization status of a request
 
 ```json
           {
@@ -336,7 +336,7 @@ Response (`GetCallerIdentityResponse`):
 | `Account` | string |  | The Amazon Web Services account ID number of the account that owns or contains the calling entity. |
 | `Arn` | string | length 20..2048; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u0085\u00A0-\uD7FF\uE000-\uFFFD\u10000-\u10FFFF]+$` | The Amazon Web Services ARN associated with the calling entity. |
 
-Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3540-3548 of the model file, verbatim): To get details about a calling IAM user
+Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3548-3556 of the model file, verbatim): To get details about a calling IAM user
 
 ```json
           {
@@ -350,7 +350,7 @@ Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3540
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3549-3557 of the model file, verbatim): To get details about a calling user federated with AssumeRole
+Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3557-3565 of the model file, verbatim): To get details about a calling user federated with AssumeRole
 
 ```json
           {
@@ -364,7 +364,7 @@ Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3549
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3558-3566 of the model file, verbatim): To get details about a calling user federated with GetFederationToken
+Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3566-3574 of the model file, verbatim): To get details about a calling user federated with GetFederationToken
 
 ```json
           {
@@ -374,6 +374,54 @@ Example from the model (`smithy.api#examples` of `GetCallerIdentity`, lines 3558
               "UserId": "123456789012:my-federated-user-name",
               "Account": "123456789012",
               "Arn": "arn:aws:sts::123456789012:federated-user/my-federated-user-name"
+            }
+          }
+```
+
+### `GetCertificate`
+
+- Returns an X.509 SPIFFE Verifiable Identity Document (X509-SVID) for the workload identity of the calling session. Your workload can use the certificate to prove its identity to peers, for example in mutual TLS (mTLS). The X.509 signer of the workload identity provider that issued the workload identity of the session signs the certificate in the Amazon Web Services Region that you send the request to.<br>You can call `GetCertificate` only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. You can't call it with long-term IAM user credentials or with federated user credentials from GetFederationToken. Amazon Web Services STS denies the request if the calling session doesn't have a workload identity. Amazon Web Services STS also denies the request if the workload identity template or provider of the session no longer exists.<br>Amazon Web Services STS takes the identity in the certificate from the calling session, not from the request. Amazon Web Services STS uses only the public key from the certificate signing request (CSR) that you provide. The certificate chain in the response can include the root certificate authority (CA) certificate, so don't use it as a source of trust anchors. To verify certificates that Amazon Web Services STS issues, get trust anchors only from GetTrustBundles.<br>To call `GetCertificate`, you must have permission for the `sts:GetCertificate` action. Because Amazon Web Services STS issues the certificate on your behalf, you must also have permission for the `acm-pca:IssueCertificate` and `acm-pca:GetCertificate` actions on the certificate authority (CA) that the signer of the workload identity provider uses.<br>Amazon Web Services STS returns some errors from Amazon Web Services Private CA to you. If Amazon Web Services Private CA denies the request, the request fails with an access denied error. Check your permissions on the CA. If the account that owns the CA has exceeded its Amazon Web Services Private CA quota for issuing certificates, the request fails with a throttling error. Check the quotas for Amazon Web Services Private CA in that account.<br>Note:<br>The `GetCertificate` API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web Services Region.
+- HTTP: `POST /` with `Action=GetCertificate`
+- CLI: `aws sts get-certificate`
+- boto3: `get_certificate` (client `sts`)
+- IAM actions: `sts:GetCertificate`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `acm-pca:IssueCertificate`, `acm-pca:GetCertificate`
+
+Request (`GetCertificateRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateSigningRequest` | string | yes | length 1..32768; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | A PEM-encoded PKCS #10 certificate signing request (CSR) that contains the public key for the certificate. The CSR must be signed with the matching private key.<br>Amazon Web Services STS uses only the public key from the CSR. Amazon Web Services STS ignores the subject, subject alternative names (SANs), and requested extensions in the CSR. The signing algorithm of the certificate is set by the signer of the workload identity provider, not by the CSR.<br>The CSR can be up to 32,768 characters long. If the CSR is blank, can't be parsed, has a signature that doesn't verify, or uses a key type or key size that the signer doesn't support, the request fails with `MalformedCertificateSigningRequestException`. |
+| `MaxDurationSeconds` | integer | no | range 3600..43200 | The time, in seconds, that the certificate is valid. The value can range from 3,600 seconds (1 hour) to 43,200 seconds (12 hours). If you don't specify a value, the certificate is valid for 43,200 seconds (12 hours).<br>The expiration of the calling session doesn't limit this value. The certificate can remain valid after the session that requested it expires. This differs from `GetWebIdentityToken`, which rejects a token duration that ends after the calling session expires. |
+
+Response (`GetCertificateResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `Certificate` | string |  | The issued X.509 certificate (X509-SVID), PEM-encoded. The certificate has an empty subject distinguished name (DN) and one URI subject alternative name (SAN) that contains the SPIFFE ID of the workload. You can use the certificate for both client and server authentication. |
+| `CertificateChain` | string |  | The PEM-encoded certificate chain that links the certificate to the root certificate authority (CA), in the same format that Amazon Web Services Private CA returns. The chain can include the root CA certificate. Don't use the chain as a source of trust anchors. To get the trust anchors for the provider, call GetTrustBundles. |
+| `NotBefore` | timestamp |  | The date and time, in UTC, when the certificate becomes valid. To allow for differences between clocks, Amazon Web Services STS sets this to five minutes before it issues the certificate. |
+| `NotAfter` | timestamp |  | The date and time, in UTC, when the certificate expires. This is `MaxDurationSeconds` after Amazon Web Services STS issued the certificate, or 12 hours if you didn't specify `MaxDurationSeconds`. |
+| `Subject` | string |  | The SPIFFE ID of the workload, for example `spiffe://example.org/payments/checkout`. This is the same value as the URI subject alternative name (SAN) of the certificate, and comes from the calling session. |
+
+Errors: [`MalformedCertificateSigningRequestException`](shapes-1.md#malformedcertificatesigningrequestexception), [`RegionalSignerUnavailableException`](shapes-1.md#regionalsignerunavailableexception), [`SignerNotConfiguredException`](shapes-1.md#signernotconfiguredexception)
+
+Example from the model (`smithy.api#examples` of `GetCertificate`, lines 3634-3648 of the model file, verbatim): To get an X.509 certificate for the workload identity of the calling session
+
+```json
+          {
+            "title": "To get an X.509 certificate for the workload identity of the calling session",
+            "documentation": "",
+            "input": {
+              "CertificateSigningRequest": "-----BEGIN CERTIFICATE REQUEST-----\nMIIBETCBuAIBADAAMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEXAMPLE...\n-----END CERTIFICATE REQUEST-----",
+              "MaxDurationSeconds": 3600
+            },
+            "output": {
+              "Certificate": "-----BEGIN CERTIFICATE-----\nMIICxzCCAk2gAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+              "CertificateChain": "-----BEGIN CERTIFICATE-----\nMIICIjCCAaigAwIBAgIQEXAMPLE...\n-----END CERTIFICATE-----",
+              "NotBefore": "2026-11-12T16:55:00Z",
+              "NotAfter": "2026-11-12T18:00:00Z",
+              "Subject": "spiffe://example.org/payments/checkout"
             }
           }
 ```
@@ -433,7 +481,7 @@ Response (`GetFederationTokenResponse`):
 
 Errors: [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`PackedPolicyTooLargeException`](shapes-1.md#packedpolicytoolargeexception), [`RegionDisabledException`](shapes-1.md#regiondisabledexception)
 
-Example from the model (`smithy.api#examples` of `GetFederationToken`, lines 3691-3722 of the model file, verbatim): To get temporary credentials for a role by using GetFederationToken
+Example from the model (`smithy.api#examples` of `GetFederationToken`, lines 3799-3830 of the model file, verbatim): To get temporary credentials for a role by using GetFederationToken
 
 ```json
           {
@@ -482,7 +530,7 @@ Request (`GetScopedCredentialsRequest`):
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Policy` | string | no | length 1..2048; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | An IAM policy in JSON format that you want to use as a scope down policy.<br>A request must provide at least one of `Policy` or `DurationSeconds`. Both parameters are optional individually, but you must specify at least one of them.<br>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.<br>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.<br>Note:<br>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with `PackedPolicyTooLarge`.<br>If the document is not valid IAM policy JSON, the request fails with `MalformedPolicyDocument`. |
+| `Policy` | string | no | length 1..2048; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | An IAM policy in JSON format that you want to use as a scope down policy.<br>A request must provide at least one of `Policy` or `DurationSeconds`. Both parameters are optional individually, but you must specify at least one of them.<br>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.<br>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.<br>Note:<br>If the session token exceeds the maximum allowed size, `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce the size of the scope down policy and try again.<br>If the document is not valid IAM policy JSON, `GetScopedCredentials` returns a `MalformedPolicyDocument` error. Correct the policy document and try again. |
 | `DurationSeconds` | integer | no | range 1..129600 | The duration, in seconds, of the resulting scoped down credentials. The value can range from 1 second to 129,600 seconds (36 hours).<br>If you do not specify this value, the scoped down credentials will inherit the calling session's expiration time. |
 | `MinimumSessionTokenSize` | integer | no | range 0..4096 |  |
 | `ScopedSessionDescription` | string | no | length 2..256; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | A caller-supplied description of the scoped session. The value cannot exceed 256 characters. This description is logged to CloudTrail for the request, so you can use it to record the purpose of the scoped session. |
@@ -500,7 +548,7 @@ Response (`GetScopedCredentialsResponse`):
 
 Errors: [`InsufficientSessionLifetimeException`](shapes-1.md#insufficientsessionlifetimeexception), [`InvalidSubjectCredentialsException`](shapes-1.md#invalidsubjectcredentialsexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`PackedPolicyTooLargeException`](shapes-1.md#packedpolicytoolargeexception)
 
-Example from the model (`smithy.api#examples` of `GetScopedCredentials`, lines 3830-3851 of the model file, verbatim): To scope down existing temporary credentials
+Example from the model (`smithy.api#examples` of `GetScopedCredentials`, lines 3938-3959 of the model file, verbatim): To scope down existing temporary credentials
 
 ```json
           {
@@ -554,7 +602,7 @@ Response (`GetSessionTokenResponse`):
 
 Errors: [`RegionDisabledException`](shapes-1.md#regiondisabledexception)
 
-Example from the model (`smithy.api#examples` of `GetSessionToken`, lines 3939-3955 of the model file, verbatim): To get temporary credentials for an IAM user or an AWS account
+Example from the model (`smithy.api#examples` of `GetSessionToken`, lines 4047-4063 of the model file, verbatim): To get temporary credentials for an IAM user or an AWS account
 
 ```json
           {
@@ -576,9 +624,51 @@ Example from the model (`smithy.api#examples` of `GetSessionToken`, lines 3939-3
           }
 ```
 
+### `GetTrustBundles`
+
+- Returns the trust bundles for a workload identity provider. Relying parties use a trust bundle to verify the X509-SVIDs and JWT-SVIDs of the workloads of that provider. For more information, see GetCertificate and GetWebIdentityToken.<br>A trust bundle contains the public keys that the provider currently publishes. Amazon Web Services STS publishes the key of a new signer before the signer starts signing. After a signer stops signing, Amazon Web Services STS continues to publish its key for at least as long as any certificate or token that it signed is valid. Get the trust bundle again at the interval in its `spiffe_refresh_hint` value, and trust every key that it contains. If the provider has no signers, the trust bundle contains no keys.<br>You can get the trust bundles for a provider that your account owns. For a provider that an organization owns, you can get its trust bundles from any account in that organization. If you specify a provider that doesn't exist or that is outside that scope, the request fails with `ResourceNotFoundException`.<br>You can call `GetTrustBundles` with long-term or temporary credentials. You must have permission for the `sts:GetTrustBundles` action. The action doesn't support resource-level permissions.<br>Note:<br>The `GetTrustBundles` API is not available on the STS global endpoint. Send requests to an STS endpoint in an Amazon Web Services Region.
+- HTTP: `POST /` with `Action=GetTrustBundles`
+- CLI: `aws sts get-trust-bundles`
+- boto3: `get_trust_bundles` (client `sts`)
+- IAM actions: `sts:GetTrustBundles`
+
+Request (`GetTrustBundlesRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ProviderArn` | string | yes | length 20..2048; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u0085\u00A0-\uD7FF\uE000-\uFFFD\u10000-\u10FFFF]+$` | The Amazon Resource Name (ARN) of the workload identity provider. The ARN of a provider that an account owns contains the account ID, and the ARN of a provider that an organization owns contains the organization ID in place of the account ID. For example:<br>- `arn:aws:iam::444455556666:workload-identity-provider/provider-id`<br>- `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id`<br>If the value isn't a valid workload identity provider ARN, the request fails with a validation error. |
+
+Response (`GetTrustBundlesResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `TrustBundles` | list<[TrustBundleEntry](shapes-1.md#trustbundleentry)> |  | The trust bundles for the provider, one for each trust domain. Currently, this list contains one trust bundle, for the trust domain of the provider. |
+
+Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+
+Example from the model (`smithy.api#examples` of `GetTrustBundles`, lines 4133-4147 of the model file, verbatim): To get the trust bundles for a workload identity provider
+
+```json
+          {
+            "title": "To get the trust bundles for a workload identity provider",
+            "documentation": "",
+            "input": {
+              "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id"
+            },
+            "output": {
+              "TrustBundles": [
+                {
+                  "TrustDomain": "example.org",
+                  "Bundle": "{\"spiffe_refresh_hint\":300,\"keys\":[{\"use\":\"x509-svid\",\"kty\":\"EC\",\"crv\":\"P-256\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"x5c\":[\"MIICIjCCAaigAwIBAgIQEXAMPLE...\"]},{\"use\":\"jwt-svid\",\"kty\":\"EC\",\"crv\":\"P-384\",\"x\":\"EXAMPLE...\",\"y\":\"EXAMPLE...\",\"kid\":\"EXAMPLEKEYID\"}]}"
+                }
+              ]
+            }
+          }
+```
+
 ### `GetWebIdentityToken`
 
-- Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.<br>The `sub` (subject) claim contains the identity that `SubjectMode` selects. Whichever subject mode you use, the `principal_id` claim under the `https://sts.amazonaws.com/` namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.<br>Note:<br>The `GetWebIdentityToken` API is not available on the STS Global endpoint.
+- Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.<br>For a token of type `AWSIdentity` (the default), the `sub` (subject) claim contains the identity that `SubjectMode` selects. Whichever subject mode you use, the `principal_id` claim under the `https://sts.amazonaws.com/` namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.<br>If you set `TokenType` to `JWT_SVID`, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the workload identity provider, and signs the token with the JWT signer of the provider.<br>A JWT-SVID contains only the `sub`, `aud`, `iss`, `iat`, `exp`, and `jti` claims. You must specify exactly one audience for a JWT-SVID, and you can't specify `Tags`.<br>The `iss` claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify the token (relying parties) can verify a JWT-SVID through standard OIDC discovery from the `iss` value, in the same way as a token of type `AWSIdentity`. They can also verify it with the trust bundle that GetTrustBundles returns.<br>`TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you specify `TokenType`, with either value, you can't also specify `SubjectMode` or `Scope`.<br>Note:<br>The `GetWebIdentityToken` API is not available on the STS Global endpoint.
 - HTTP: `POST /` with `Action=GetWebIdentityToken`
 - CLI: `aws sts get-web-identity-token`
 - boto3: `get_web_identity_token` (client `sts`)
@@ -588,37 +678,95 @@ Request (`GetWebIdentityTokenRequest`):
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Audience` | list<string> | yes | length 1..10 | The intended recipient of the web identity token. This value populates the `aud` claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. |
-| `DurationSeconds` | integer | no | range 60..3600 | The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service. |
-| `SigningAlgorithm` | string | yes | length 5..5 | The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). |
-| `Scope` | string | no | length 1..256; pattern `^[\x21\x23-\x2B\x2D-\x5B\x5D-\x7E]+( [\x21\x23-\x2B\x2D-\x5B\x5D-\x7E]+)*$` | One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the value exactly as you send it into the top-level `scope` claim of the token. If you don't specify `Scope`, the token doesn't include a `scope` claim.<br>Separate multiple values with a single space, as defined in [RFC 6749, section 3.3](https://www.rfc-editor.org/rfc/rfc6749#section-3.3) on the IETF website. Don't begin or end `Scope` with a space. Each scope value can contain printable ASCII characters except spaces, double quotation marks (`"`), commas (`,`), and backslashes (`\`).<br>You can't repeat a scope value. Scope values are case sensitive. This means that `read` and `READ` are separate values.<br>You can specify `Scope` only when `SubjectMode` is `OriginIdentity` and you request exactly one audience. To specify `Scope`, the calling principal must have permission for the `sts:SetWebIdentityTokenScope` action in addition to `sts:GetWebIdentityToken`. You can use the multivalued `sts:IdentityTokenScope` condition key in a policy to control which scope values a principal can request. |
-| `SubjectMode` | [webIdentityTokenSubjectModeType](shapes-1.md#webidentitytokensubjectmodetype) | no |  | Specifies which identity STS puts in the `sub` (subject) claim of the JSON Web Token (JWT). Valid values are `AWSIdentity` and `OriginIdentity`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`.<br>- `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon Web Services principal.<br>- `OriginIdentity` – The `sub` claim contains the value of the `aws:OriginIdentity/Subject` key in the trusted identity propagation context of the calling session. For example, this can identify the human user or workload on whose behalf the calling session acts. Amazon Web Services STS also adds a `subject_mode` claim to the token.<br>To use `OriginIdentity`, the trusted identity propagation context of the calling session must contain the `aws:OriginIdentity/Subject` key and either the `aws:OriginIdentity/Issuer` key or the `aws:OriginIdentity/FederatedProviderArn` key. If it doesn't, or if the subject is blank, Amazon Web Services STS rejects the request with a validation error.<br>Amazon Web Services STS denies the request if the subject begins with the text `arn:`, in any combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject begins or ends with a space, or contains a control, format, or separator character other than a space.<br>You can use the `sts:SubjectMode` condition key in a policy to control which subject modes a principal can request. |
-| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions. |
+| `Audience` | list<string> | yes | length 1..10 | The intended recipient of the web identity token. This value populates the `aud` claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.<br>If you set `TokenType` to `JWT_SVID`, you must specify exactly one audience. |
+| `DurationSeconds` | integer | no | range 60..3600 | The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.<br>The token can't remain valid after the calling session expires. If the requested duration ends after the calling session expires, Amazon Web Services STS rejects the request with `SessionDurationEscalationException`. This applies to both token types. A certificate from GetCertificate, in contrast, can remain valid after the session that requested it expires. |
+| `SigningAlgorithm` | string | yes | length 5..5 | The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm with both token types, `AWSIdentity` and `JWT_SVID`. |
+| `Scope` | string | no | length 1..256; pattern `^[\x21\x23-\x2B\x2D-\x5B\x5D-\x7E]+( [\x21\x23-\x2B\x2D-\x5B\x5D-\x7E]+)*$` | One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the value exactly as you send it into the top-level `scope` claim of the token. If you don't specify `Scope`, the token doesn't include a `scope` claim.<br>Separate multiple values with a single space, as defined in [RFC 6749, section 3.3](https://www.rfc-editor.org/rfc/rfc6749#section-3.3) on the IETF website. Don't begin or end `Scope` with a space. Each scope value can contain printable ASCII characters except spaces, double quotation marks (`"`), commas (`,`), and backslashes (`\`).<br>You can't repeat a scope value. Scope values are case sensitive. This means that `read` and `READ` are separate values.<br>`Scope` and `TokenType` are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of `TokenType` you specify.<br>You can specify `Scope` only when `SubjectMode` is `OriginIdentity` and you request exactly one audience. To specify `Scope`, the calling principal must have permission for the `sts:SetWebIdentityTokenScope` action in addition to `sts:GetWebIdentityToken`. You can use the multivalued `sts:IdentityTokenScope` condition key in a policy to control which scope values a principal can request. |
+| `SubjectMode` | [webIdentityTokenSubjectModeType](shapes-1.md#webidentitytokensubjectmodetype) | no |  | Specifies which identity STS puts in the `sub` (subject) claim of the JSON Web Token (JWT). Valid values are `AWSIdentity` and `OriginIdentity`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`.<br>`SubjectMode` and `TokenType` are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of `TokenType` you specify.<br>- `AWSIdentity` – The `sub` claim contains the ARN of the calling Amazon Web Services principal.<br>- `OriginIdentity` – The `sub` claim contains the value of the `aws:OriginIdentity/Subject` key in the trusted identity propagation context of the calling session. For example, this can identify the human user or workload on whose behalf the calling session acts. Amazon Web Services STS also adds a `subject_mode` claim to the token.<br>To use `OriginIdentity`, the trusted identity propagation context of the calling session must contain the `aws:OriginIdentity/Subject` key and either the `aws:OriginIdentity/Issuer` key or the `aws:OriginIdentity/FederatedProviderArn` key. If it doesn't, or if the subject is blank, Amazon Web Services STS rejects the request with a validation error.<br>Amazon Web Services STS denies the request if the subject begins with the text `arn:`, in any combination of uppercase and lowercase letters. Amazon Web Services STS also denies the request if the subject begins or ends with a space, or contains a control, format, or separator character other than a space.<br>You can use the `sts:SubjectMode` condition key in a policy to control which subject modes a principal can request. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.<br>You can't specify `Tags` if you set `TokenType` to `JWT_SVID`. |
+| `TokenType` | [webIdentityTokenTypeType](shapes-1.md#webidentitytokentypetype) | no |  | The type of token to return. Valid values are `AWSIdentity` and `JWT_SVID`. If you don't specify a value, Amazon Web Services STS uses `AWSIdentity`. Each value returns the following type of token:<br>AWSIdentity<br>A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.<br>JWT_SVID<br>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the `sub` claim to the SPIFFE ID of the workload and the `iss` claim from the workload identity provider. You can't set either value in the request. You can verify a JWT-SVID through OIDC discovery from its `iss` claim, or with the trust bundle that `GetTrustBundles` returns.<br>With `JWT_SVID`, you must specify exactly one audience, and you can't specify `Tags`.<br>`TokenType` is mutually exclusive with `SubjectMode` and `Scope`. If you specify `TokenType`, with either value, and also specify `SubjectMode` or `Scope`, Amazon Web Services STS rejects the request with a validation error.<br>You can use the `sts:TokenType` condition key in a policy to control which token types a principal can request. |
 
 Response (`GetWebIdentityTokenResponse`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
-| `WebIdentityToken` | string | sensitive | A signed JSON Web Token (JWT) that represents the caller's Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The token contains standard JWT claims such as subject, audience, expiration time, and additional identity attributes added by STS as custom claims. These can include the `principal_id` claim, which contains the ARN of the principal that requested the token, whichever subject mode you use. You can also add your own custom claims to the token by passing tags as request parameters to the `GetWebIdentityToken` API. The token is signed using the specified signing algorithm and can be verified using the verification keys available at the issuer's JWKS endpoint. |
+| `WebIdentityToken` | string | sensitive | A signed JSON Web Token (JWT) that represents the caller's Amazon Web Services identity or, if you set `SubjectMode` to `OriginIdentity`, the human user or workload on whose behalf the calling session acts. The token contains standard JWT claims such as subject, audience, expiration time, and additional identity attributes added by STS as custom claims. These can include the `principal_id` claim, which contains the ARN of the principal that requested the token, whichever subject mode you use. You can also add your own custom claims to the token by passing tags as request parameters to the `GetWebIdentityToken` API. The token is signed using the specified signing algorithm and can be verified using the verification keys available at the issuer's JWKS endpoint.<br>If you set `TokenType` to `JWT_SVID`, the token is a SPIFFE JWT-SVID instead. A JWT-SVID contains only the `sub` (the SPIFFE ID of the workload), `aud`, `iss`, `iat`, `exp`, and `jti` claims. You can verify it through OIDC discovery from its `iss` claim, or with the trust bundle that `GetTrustBundles` returns. |
 | `Expiration` | timestamp |  | The date and time when the web identity token expires, in UTC. The expiration is determined by adding the `DurationSeconds` value to the time the token was issued. After this time, the token should no longer be considered valid. |
 
-Errors: [`JWTPayloadSizeExceededException`](shapes-1.md#jwtpayloadsizeexceededexception), [`OutboundWebIdentityFederationDisabledException`](shapes-1.md#outboundwebidentityfederationdisabledexception), [`SessionDurationEscalationException`](shapes-1.md#sessiondurationescalationexception)
+Errors: [`JWTPayloadSizeExceededException`](shapes-1.md#jwtpayloadsizeexceededexception), [`OutboundWebIdentityFederationDisabledException`](shapes-1.md#outboundwebidentityfederationdisabledexception), [`RegionalSignerUnavailableException`](shapes-1.md#regionalsignerunavailableexception), [`SessionDurationEscalationException`](shapes-1.md#sessiondurationescalationexception), [`SignerNotConfiguredException`](shapes-1.md#signernotconfiguredexception)
+
+### `IssueWorkloadIdentityContext`
+
+- Issues a workload identity context for a workload that an Amazon Web Services service runs for you. The service passes the context to AssumeRole in `ProvidedContexts` to get temporary security credentials for the workload. The resulting role session has the workload identity. If the workload identity provider uses the SPIFFE naming scheme, your workload can then call GetCertificate, or GetWebIdentityToken with a `TokenType` of `JWT_SVID`.<br>Amazon Web Services services that run workloads call this operation with their own service credentials. You don't call it yourself. The service describes the workload in an attestation document, and names a workload identity template in `WorkloadIdentityTemplateArn`. Amazon Web Services STS builds the identity of the workload from the template and the attested values.<br>The service must also name the account and the resource that it acts for, which Amazon Web Services STS makes available as the `aws:SourceAccount` and `aws:SourceArn` condition keys. For a template that an account owns, the source account must be that account. For one that an organization owns, the source account must be a member of that organization.<br>Amazon Web Services STS issues the context only if the template has an attestation policy, and that policy allows the calling service to issue it for the attested values. The attestation policy sees each attested value as a condition key whose name begins with `aws:WorkloadAttestation/aws/`. If the policy doesn't allow the request, or the template doesn't exist, the request fails with `AccessDenied`.<br>A context can be redeemed only by the service that requested it, with the same source account and source ARN, only for the role in `TargetRoleArn`, and only until `Expiration`. The role session that `AssumeRole` returns ends no later than `SessionExpiration`. The trust policy of the role must allow the `sts:AssumeRole` action for the calling service.<br>Note:<br>The `IssueWorkloadIdentityContext` API is not available on the STS global endpoint or in every partition. Send requests to an STS endpoint in an Amazon Web Services Region where the API is available.
+- HTTP: `POST /` with `Action=IssueWorkloadIdentityContext`
+- CLI: `aws sts issue-workload-identity-context`
+- boto3: `issue_workload_identity_context` (client `sts`)
+- IAM actions: `sts:IssueWorkloadIdentityContext`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `sts:AssumeRole`
+
+Request (`IssueWorkloadIdentityContextRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `WorkloadIdentityTemplateArn` | string | no | length 20..2048; pattern `^arn:[^:]+:iam::(\d{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[\w+=,.@/-]+$` | The Amazon Resource Name (ARN) of the workload identity template that Amazon Web Services STS uses to build the identity of the workload from the attested values. The ARN of a template that an organization owns contains the organization ID in place of the account ID.<br>If you don't specify a template, the request fails with a validation error. |
+| `AttestationDocument` | string | yes | length 1..2048 | The facts that the calling service attests about the workload, as a JSON object. The keys and value types that the document can contain are set for each calling service. The document must be a single JSON object of up to 2,048 characters, with at least one key. Each value is a non-empty string of printable characters.<br>Amazon Web Services STS records the attestation document in the CloudTrail event for the request, so don't put secrets in it. If the document isn't valid, the request fails with `InvalidAttestationDocumentException`. |
+| `TargetRoleArn` | string | no | length 20..2048; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u0085\u00A0-\uD7FF\uE000-\uFFFD\u10000-\u10FFFF]+$` | The Amazon Resource Name (ARN) of the role that the calling service assumes with the context. The role must be in the account that owns the template. For a template that an organization owns, the role must be in the source account. If the role doesn't exist or is in another account, the request fails with `AccessDenied`.<br>If you don't specify a role, the response contains only the `Subject` and the `ProviderArn`, with no context assertion to pass to `AssumeRole`. |
+| `DurationSeconds` | integer | no | range 60..300 | The time, in seconds, during which the calling service can pass the context to `AssumeRole`. The value can range from 60 seconds (1 minute) to 300 seconds (5 minutes). If you don't specify a value, the value is 60 seconds. |
+| `SessionDurationSeconds` | integer | no | range 900..43200 | The longest time, in seconds, that a role session from this context can last, counted from when Amazon Web Services STS issues the context. The value can range from 900 seconds (15 minutes) to 43,200 seconds (12 hours). The role session that `AssumeRole` returns ends at the earlier of this time and the session duration that the `AssumeRole` request sets.<br>If you don't specify a value, the context doesn't limit the session duration. |
+
+Response (`IssueWorkloadIdentityContextResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `ProvidedContext` | [ProvidedContext](shapes-1.md#providedcontext) |  | The context to pass to AssumeRole in `ProvidedContexts`. `ProviderArn` is the ARN of the workload identity provider that issued the context. `ContextAssertion` is the signed and encrypted context. It is present only if the request specified `TargetRoleArn`.<br>Pass the context as the only entry in `ProvidedContexts`. Treat the context assertion like a credential until it expires. |
+| `Subject` | string |  | The identifier of the workload, up to 256 characters. For a workload identity provider that uses the SPIFFE naming scheme, this is the SPIFFE ID of the workload, for example `spiffe://example.org/payments/checkout`. A role session from this context carries this value as the identity of the workload. |
+| `Audience` | string | length 1..255 | The Amazon Web Services service principal that can pass the context to `AssumeRole`. This is the service principal of the caller. Present only if the request specified `TargetRoleArn`. |
+| `Expiration` | timestamp |  | The date and time, in UTC, after which `AssumeRole` no longer accepts the context. Present only if the request specified `TargetRoleArn`. |
+| `SessionExpiration` | timestamp |  | The latest date and time, in UTC, at which a role session from this context can end. Present only if the request specified both `TargetRoleArn` and `SessionDurationSeconds`. |
+
+Errors: [`InvalidAttestationDocumentException`](shapes-1.md#invalidattestationdocumentexception), [`InvalidWorkloadIdentityConfigurationException`](shapes-1.md#invalidworkloadidentityconfigurationexception)
+
+Example from the model (`smithy.api#examples` of `IssueWorkloadIdentityContext`, lines 4482-4502 of the model file, verbatim): To issue a workload identity context for a workload
+
+```json
+          {
+            "title": "To issue a workload identity context for a workload",
+            "documentation": "",
+            "input": {
+              "WorkloadIdentityTemplateArn": "arn:aws:iam::444455556666:workload-identity-template/checkout",
+              "AttestationDocument": "{\"ClusterName\":\"prod-cluster\",\"Namespace\":\"payments\",\"ServiceAccount\":\"checkout\"}",
+              "TargetRoleArn": "arn:aws:iam::444455556666:role/checkout-role",
+              "DurationSeconds": 60,
+              "SessionDurationSeconds": 3600
+            },
+            "output": {
+              "ProvidedContext": {
+                "ProviderArn": "arn:aws:iam::444455556666:workload-identity-provider/provider-id",
+                "ContextAssertion": "AQoDYXdzEXAMPLE..."
+              },
+              "Subject": "spiffe://example.org/payments/checkout",
+              "Audience": "eks.amazonaws.com",
+              "Expiration": "2026-11-27T18:01:00Z",
+              "SessionExpiration": "2026-11-27T19:00:00Z"
+            }
+          }
+```
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sts/service/2011-06-15/sts-2011-06-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: output members of the operation `AssumeRole`: `PackedPolicySize` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Replaced by SessionTokenUtilization.", since "2026-06-17").
 - Deprecated: output members of the operation `AssumeRoleWithSAML`: `PackedPolicySize` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Replaced by SessionTokenUtilization.", since "2026-06-17").
 - Deprecated: output members of the operation `AssumeRoleWithWebIdentity`: `PackedPolicySize` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Replaced by SessionTokenUtilization.", since "2026-06-17").
 - Deprecated: output members of the operation `GetDelegatedAccessToken`: `PackedPolicySize` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. This field is not populated for GetDelegatedAccessToken.", since "2026-06-17").
 - Deprecated: output members of the operation `GetFederationToken`: `PackedPolicySize` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Deprecated. Replaced by SessionTokenUtilization.", since "2026-06-17").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `AssumeRoleWithSAML`: `sts:AssumeRoleWithSAML` (linked to https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithSAML.html) | `AssumeRoleWithWebIdentity`: `sts:AssumeRoleWithWebIdentity` (linked to https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sts/2011-06-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sts/2011-06-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `AssumeRoleWithWebIdentityResponse.AssumedRoleUser` says "that you specified when you called AssumeRole."; this is the response of `AssumeRoleWithWebIdentity`, and `RoleSessionName` is a request parameter of that operation; the sentence is the text of `AssumeRoleResponse.AssumedRoleUser`, and the API Reference page repeats the model text. The AWS STS API Reference (AssumeRoleWithWebIdentity, `RoleSessionName`) (https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html, retrieved 2026-12-02) states "An identifier for the assumed role session.". The table keeps the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sts/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sts/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

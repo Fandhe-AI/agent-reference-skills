@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/docs/auth.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/docs/auth.rst
 ---
 
 # Authentication overview (google-api-core)
@@ -50,10 +50,10 @@ credentials, project = google.auth.default()
 - If you accept credential JSON from an external source, validate it before use (docstring warning in `client_options.py`; https://cloud.google.com/docs/authentication/external/externally-sourced-credentials).
 - Corrected from the official docs: `$ gcloud auth application-default login` (shell prompt removed).
 - Fragments: `client = Client(credentials=credentials)` (undefined `Client`, `credentials`).
-- Source inconsistency: this page uses `gcloud auth application-default login`; `config.rst` (google-cloud-core 2.8.0) uses `gcloud beta auth application-default login`.
-- Applies to google-api-core 2.44.0.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/docs/auth.rst (retrieved 2026-11-16; pinned at tag google-api-core-v2.44.0)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/client_options.py (retrieved 2026-11-16; pinned at tag google-api-core-v2.44.0, Apache 2.0)
+- Source inconsistency: this page uses `gcloud auth application-default login`; `config.rst` (google-cloud-core 2.9.2) uses `gcloud beta auth application-default login`.
+- Applies to google-api-core 2.46.2.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/docs/auth.rst (retrieved 2026-12-23; pinned at tag google-api-core-v2.46.2)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/client_options.py (retrieved 2026-12-23; pinned at tag google-api-core-v2.46.2, Apache 2.0)
 
 ## Related
 

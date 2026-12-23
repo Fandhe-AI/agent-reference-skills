@@ -15,17 +15,33 @@ inline fun <reified A : ComponentActivity> runAndroidComposeUiTest(
     config: ComposeUiTestConfig,
     noinline block: suspend AndroidComposeUiTest<A>.() -> Unit,
 ): TestResult
+fun <A : ComponentActivity> runAndroidComposeUiTest(
+    activityClass: Class<A>,
+    block: suspend AndroidComposeUiTest<A>.() -> Unit,
+): TestResult
+fun <A : ComponentActivity> runAndroidComposeUiTest(
+    activityClass: Class<A>,
+    config: ComposeUiTestConfig,
+    block: suspend AndroidComposeUiTest<A>.() -> Unit,
+): TestResult
 fun runEmptyComposeUiTest(block: ComposeUiTest.() -> Unit): TestResult
 
 // androidx.compose.ui.test.junit4.v2
+fun createComposeRule(): ComposeContentTestRule
 fun createComposeRule(config: ComposeUiTestConfig): ComposeContentTestRule
+inline fun <reified A : ComponentActivity> createAndroidComposeRule():
+    AndroidComposeTestRule<ActivityScenarioRule<A>, A>
 inline fun <reified A : ComponentActivity> createAndroidComposeRule(
     config: ComposeUiTestConfig,
 ): AndroidComposeTestRule<ActivityScenarioRule<A>, A>
 fun <A : ComponentActivity> createAndroidComposeRule(
     activityClass: Class<A>,
+): AndroidComposeTestRule<ActivityScenarioRule<A>, A>
+fun <A : ComponentActivity> createAndroidComposeRule(
+    activityClass: Class<A>,
     config: ComposeUiTestConfig,
 ): AndroidComposeTestRule<ActivityScenarioRule<A>, A>
+fun createEmptyComposeRule(): ComposeTestRule
 fun createEmptyComposeRule(config: ComposeUiTestConfig): ComposeTestRule
 ```
 
@@ -42,8 +58,7 @@ fun testWithCoroutines() = runComposeUiTest {
     }
 
     onNodeWithText("Loading...").assertIsDisplayed()
-    // Coroutines are queued, not run eagerly: advance the clock explicitly.
-    mainClock.advanceTimeBy(1000 + 16 /* one frame */)
+    mainClock.advanceTimeBy(1000 + 16 /* Frame buffer */)
     onNodeWithText("Done!").assertIsDisplayed()
 }
 ```
@@ -77,13 +92,17 @@ val rule = createComposeRule(
 ## Options / Props
 
 | Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| `runComposeUiTest` | `(block) -> TestResult` / `(config, block) -> TestResult` | block-only overload resolves to `ComposeUiTestConfig()` defaults; `config` overload has none | Top-level, rule-free entry point (`androidx.compose.ui.test.v2`); launches a default host itself. The `config` overload must be passed explicitly. |
-| `runAndroidComposeUiTest<A>` | `inline fun <reified A : ComponentActivity>` | — | Reified Android variant of `runComposeUiTest` that launches a specific `ComponentActivity` subclass `A`; the type parameter is inferred from the call site (e.g. `runAndroidComposeUiTest<MyActivity> { ... }`), no `Class<A>` argument needed for the v2 config-based overloads. |
+|------|------|---------|-------------|
+| `runComposeUiTest` | `(block) -> TestResult` / `(config, block) -> TestResult` | block-only overload uses `ComposeUiTestConfig()` | Top-level, rule-free entry point (`androidx.compose.ui.test.v2`); launches a default host itself. |
+| `runAndroidComposeUiTest` | `<reified A>(...)` / `(activityClass: Class<A>, ...)` | — | Android variant of `runComposeUiTest` that launches a specific `ComponentActivity` subclass, given as a type argument or a `Class<A>`. |
 | `runEmptyComposeUiTest` | `(block: ComposeUiTest.() -> Unit) -> TestResult` | — | Rule-free variant with no automatic content host, for tests where content is set by something else. |
-| `createComposeRule` / `createAndroidComposeRule` (v2) | `ComposeContentTestRule` / `AndroidComposeTestRule<ActivityScenarioRule<A>, A>` | — (`config` required) | JUnit4 `@get:Rule`-style equivalents, under `androidx.compose.ui.test.junit4.v2`, replacing the deprecated v1 factories of the same name in `androidx.compose.ui.test.junit4`. `createAndroidComposeRule` has both a reified `<A>` overload (activity class inferred, e.g. `createAndroidComposeRule<MyActivity>(config)`) and a `Class<A>` overload. |
-| `createEmptyComposeRule` (v2) | `ComposeTestRule` | — (`config` required) | Rule variant with no automatic content host, for tests that set content on their own Activity/View. |
-| `ComposeUiTestConfig` | class (`effectContext`, `runTestContext`, `testTimeout`, `inputMode`) | `inputMode = InputMode.Touch` | Groups the environment settings that used to be separate parameters on each v1 factory. Set `ComposeUiTestConfig(inputMode = InputMode.Keyboard)` for keyboard-dependent tests. |
+| `createComposeRule` / `createAndroidComposeRule` (v2) | `ComposeContentTestRule` / `AndroidComposeTestRule<ActivityScenarioRule<A>, A>` | `config` optional; without it `testTimeout` is `Duration.INFINITE` | JUnit4 `@get:Rule` equivalents under `androidx.compose.ui.test.junit4.v2`, replacing the deprecated v1 factories. |
+| `createEmptyComposeRule` (v2) | `ComposeTestRule` | `config` optional; without it `testTimeout` is `Duration.INFINITE` | Rule variant with no automatic content host. |
+| `ComposeUiTestConfig.effectContext` / `runTestContext` | `CoroutineContext` | `EmptyCoroutineContext` | Contexts for composition and for `runTest`. |
+| `ComposeUiTestConfig.testTimeout` | `Duration` | `60.seconds` | Test timeout. |
+| `ComposeUiTestConfig.inputMode` | `InputMode` | `InputMode.Touch` | Input mode set at the start of each test. |
+| `ComposeUiTestConfig.failurePolicy` | `TestFailurePolicy` | `TestFailurePolicy()` | Failure artifacts and handlers; see [common-patterns](./common-patterns.md). |
+| `ComposeUiTestConfig.boundsAssertionTolerance` | `Dp` | `Dp.Unspecified` | Default tolerance for size and position assertions; see [assertions](./assertions.md). |
 
 ## Notes
 
@@ -94,6 +113,11 @@ val rule = createComposeRule(
 - Versions: the v2 testing API changes are in `androidx.compose.ui:ui-test-junit4` / `androidx.compose.ui:ui-test` 1.11.0-alpha03+. `ComposeUiTestConfig` is included starting in 1.13 (`ui-test-junit4:1.13.0-alpha01+` and `ui-test:1.13.0-alpha01+`).
 - Migrate to `ComposeUiTestConfig`: setup-function overloads that accept individual `effectContext`, `runTestContext`, or `testTimeout` parameters are deprecated; pass a single config object instead (see "Migrate to ComposeUiTestConfig" under Signature / Usage).
 - Default input mode: v2 setup functions enforce `InputMode.Touch` at the start of each test for determinism and to prevent state leakage, overriding ambient device state and pre-test instrumentation setup. Tests that rely on non-touch input (e.g. keyboard focus) can fail during migration; specify the mode in `ComposeUiTestConfig` — per class via the rule, or per test via `runComposeUiTest(ComposeUiTestConfig(inputMode = InputMode.Keyboard)) { ... }` (see "Set the input mode" under Signature / Usage).
+- The overloads without `config` exist in 1.13.1: `createComposeRule()`, `createAndroidComposeRule()` and `createEmptyComposeRule()` apply `ComposeUiTestConfig(testTimeout = Duration.INFINITE)`, while `runComposeUiTest { }` uses the 60-second default.
+- `AndroidComposeUiTestFlags.isInputModeSetForDeviceTests = false` (`@ExperimentalTestApi`, `androidx.compose.ui.test`) temporarily restores the previous behavior of the overloads without `config`, which includes not setting the initial input mode. It defaults to `true` and is documented in the sources as temporary.
+- Source: https://developer.android.com/develop/ui/compose/testing/migrate-v2 (fetched 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-android/1.13.1/ui-test-android-1.13.1-sources.jar (fetched 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-junit4-android/1.13.1/ui-test-junit4-android-1.13.1-sources.jar (fetched 2026-12-23)
 
 ## Related
 

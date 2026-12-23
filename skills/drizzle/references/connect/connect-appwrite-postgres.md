@@ -8,8 +8,12 @@ Appwrite offers dedicated, native PostgreSQL databases connected directly over T
 
 ## Signature / Usage
 
+Corrected: use `sslmode=verify-full` instead of the official `sslmode=require`, so that every driver verifies the server certificate (see Notes).
+
+Copy the connection string from the Appwrite Console into `.env` and change its `sslmode`.
+
 ```env
-DATABASE_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:5432/<database>?sslmode=require"
+DATABASE_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:5432/<database>?sslmode=verify-full"
 ```
 
 ```bash
@@ -64,10 +68,10 @@ Connection pooling for serverless (pooler on port `6432` for runtime, direct por
 
 ```env
 # Runtime: pooled, transaction mode
-DATABASE_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:6432/<database>?sslmode=require"
+DATABASE_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:6432/<database>?sslmode=verify-full"
 
 # Migrations & introspection: direct connection to the engine
-DIRECT_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:5432/<database>?sslmode=require"
+DIRECT_URL="postgresql://admin:<password>@db-<hash>.<region>.appwrite.center:5432/<database>?sslmode=verify-full"
 ```
 
 ```ts
@@ -96,7 +100,9 @@ const db = drizzle({ client: queryClient });
 ## Notes
 
 - Transcribed from `pg/connect-appwrite-postgres.mdx`.
-- Get the connection string in the Appwrite Console: open the database and click **Credentials**. The **Drizzle** tab has a ready-made snippet; **DSN** and **.env** tabs have the raw string. It can also be fetched via the Appwrite API with `postgresql.get()`. The string already includes `sslmode=require`, so no extra TLS configuration is needed.
+- Get the connection string in the Appwrite Console: open the database and click **Credentials**. The **Drizzle** tab has a ready-made snippet; **DSN** and **.env** tabs have the raw string. It can also be fetched via the Appwrite API with `postgresql.get()`. The string includes `sslmode=require`; change it to `sslmode=verify-full`.
+- Keep `.env` out of version control.
+- Corrected from the official docs: the official page says that `sslmode=require` needs no extra TLS configuration. `postgres` 4.3.0 (postgres.js) and the Drizzle Postgres driver in `drizzle-orm@1.0.0-rc.6` map it to `rejectUnauthorized: false`, which encrypts but does not verify the server. `pg` 8.23.1 currently treats `require` as `verify-full` and prints a deprecation warning. Whether the Appwrite certificate passes verification was not tested; if the connection fails with a certificate error, set the CA of the server rather than turning verification off.
 - Connection pooling for serverless: Appwrite runs a connection pooler on port `6432` of the same hostname. Route serverless/edge application traffic through it, and keep Drizzle Kit on the direct engine port `5432` because migrations issue DDL that needs a session-level connection.
 - The pooler defaults to transaction mode, which does not keep a backend connection across statements, so server-side prepared statements are unavailable. With `postgres.js`, build the client yourself with `prepare: false`.
 - If you rely on prepared statements, advisory locks, `LISTEN`/`NOTIFY`, temporary tables or `SET LOCAL`, switch the pooler to session mode or use the direct port.

@@ -42,7 +42,7 @@ skills/aws-app-integration/
       scheduler/  # README.md・operations-1.md・shapes-1.md
       schemas/  # README.md・operations-1.md・shapes-1.md
       ses/  # README.md・operations-1.md・operations-2.md・shapes-1.md
-      sesv2/  # README.md・operations-1.md・operations-2.md・shapes-1.md・shapes-2.md
+      sesv2/  # README.md・operations-1.md〜operations-3.md・shapes-1.md・shapes-2.md
       sfn/  # README.md・operations-1.md・shapes-1.md
       sns/  # README.md・operations-1.md・shapes-1.md
       sqs/  # README.md・operations-1.md・shapes-1.md
@@ -106,10 +106,10 @@ skills/aws-app-integration/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`: appflow 2020-08-23、appintegrations 2020-07-29、b2bi 2022-06-23、cloudwatch-events 2015-10-07、eventbridge 2015-10-07、eventbridgev2 2025-05-15、mailmanager 2023-10-17、mq 2017-11-27、pinpoint-email 2018-07-26、pipes 2015-10-07、scheduler 2021-06-30、schemas 2019-12-02、ses 2010-12-01、sesv2 2019-09-27、sfn 2016-11-23、sns 2010-03-31、sqs 2012-11-05、swf 2012-01-25
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`: appflow 2020-08-23、appintegrations 2020-07-29、b2bi 2022-06-23、cloudwatch-events 2015-10-07、eventbridge 2015-10-07、eventbridgev2 2025-05-15、mailmanager 2023-10-17、mq 2017-11-27、pinpoint-email 2018-07-26、pipes 2015-10-07、scheduler 2021-06-30、schemas 2019-12-02、ses 2010-12-01、sesv2 2019-09-27、sfn 2016-11-23、sns 2010-03-31、sqs 2012-11-05、swf 2012-01-25
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

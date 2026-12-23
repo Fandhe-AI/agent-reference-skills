@@ -17,12 +17,12 @@ Google Cloud (GCP) の NoSQL・インメモリデータストア系スキル。F
 skills/gcp-databases-nosql/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1
       README.md
       <group>/                    # bigtable / datastore / firestore / memcache / memorystore / redis
         README.md
         <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # サブディレクトリなし（bigtable / firestore / memcache / memorystore / redis / redisenterprisecloud）
     rest/                         # 機械生成: Discovery 由来のメソッド表
@@ -197,7 +197,7 @@ skills/gcp-databases-nosql/
 
 - 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help、IAM roles-permissions reference、`google-api-python-client` 同梱の Discovery document。取得 2026-11-14）。他の 20 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help、IAM roles-permissions reference、`google-api-python-client` 同梱の Discovery document。取得 2026-11-14 / 2026-12-23）。他の 20 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ
 - Firestore は Native mode / Datastore mode / MongoDB 互換でページの前提が異なる。機能・制限・クォータ・インデックスの扱いをモードをまたいで当てはめない（`firestore-datastore-mode` / `firestore-mongodb` の固有ページを優先する）
 - Memorystore の 4 製品は別 API・別 gcloud グループ。Valkey は `gcloud memorystore`、Redis Cluster は `gcloud redis clusters`、Redis は `gcloud redis instances`、Memcached は `gcloud memcache`。Memorystore for Valkey には Discovery document が無く、REST のメソッド表・メッセージスキーマは無い

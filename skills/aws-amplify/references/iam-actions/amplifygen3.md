@@ -213,9 +213,97 @@ Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/security
 | `aws:ResourceTag/${TagKey}` | Filters actions based on the presence of tag key-value pairs in the request | String |
 | `aws:TagKeys` | Filters access by the tag keys in a request | ArrayOfString |
 
+### API operations and the actions they authorize
+
+| Operation | SDK client | IAM actions |
+|---|---|---|
+| `AcceptForkPullRequestDeployment` | not listed | `amplifygen3:AcceptForkPullRequestDeployment` |
+| `CancelGradualRollout` | not listed | `amplifygen3:CancelGradualRollout` |
+| `CreateApp` | not listed | `amplifygen3:CreateApp`, `amplifygen3:TagResource`, `iam:PassRole` |
+| `CreateDeployment` | not listed | `amplifygen3:CreateDeployment`, `amplifygen3:TagResource` |
+| `CreateDomainAssociation` | not listed | `amplifygen3:CreateDomainAssociation`, `amplifygen3:TagResource` |
+| `CreateEnvironment` | not listed | `amplifygen3:CreateEnvironment`, `amplifygen3:TagResource`, `iam:PassRole` |
+| `CreateIntegrationConfiguration` | not listed | `amplifygen3:CreateIntegrationConfiguration`, `amplifygen3:TagResource` |
+| `CreateIntegrationConnection` | not listed | `amplifygen3:CreateIntegrationConnection` |
+| `CreateNetworkConnector` | not listed | `amplifygen3:CreateNetworkConnector`, `amplifygen3:TagResource`, `iam:PassRole` |
+| `CreateSourceUpload` | not listed | `amplifygen3:CreateSourceUpload` |
+| `DeleteAlias` | not listed | `amplifygen3:DeleteAlias` |
+| `DeleteApp` | not listed | `amplifygen3:DeleteApp` |
+| `DeleteBackendFromApp` | not listed | `amplifygen3:DeleteBackendFromApp` |
+| `DeleteBranch` | not listed | `amplifygen3:DeleteBranch` |
+| `DeleteDeployment` | not listed | `amplifygen3:DeleteDeployment` |
+| `DeleteDomainAssociation` | not listed | `amplifygen3:DeleteDomainAssociation` |
+| `DeleteEnvironment` | not listed | `amplifygen3:DeleteEnvironment` |
+| `DeleteEnvironmentVariables` | not listed | `amplifygen3:DeleteEnvironmentVariables` |
+| `DeleteGitConnection` | not listed | `amplifygen3:DeleteGitConnection` |
+| `DeleteIdentityProviderConfig` | not listed | `amplifygen3:DeleteIdentityProviderConfig` |
+| `DeleteIntegrationConfiguration` | not listed | `amplifygen3:DeleteIntegrationConfiguration` |
+| `DeleteIntegrationConnection` | not listed | `amplifygen3:DeleteIntegrationConnection` |
+| `DeleteNetworkConnector` | not listed | `amplifygen3:DeleteNetworkConnector` |
+| `DeleteSourceUpload` | not listed | `amplifygen3:DeleteSourceUpload` |
+| `DisableAccessControl` | not listed | `amplifygen3:DisableAccessControl` |
+| `EnableAccessControl` | not listed | `amplifygen3:EnableAccessControl` |
+| `GetAccessControl` | not listed | `amplifygen3:GetAccessControl` |
+| `GetAlias` | not listed | `amplifygen3:GetAlias` |
+| `GetApiKey` | not listed | `amplifygen3:GetApiKey` |
+| `GetApp` | not listed | `amplifygen3:GetApp` |
+| `GetBranch` | not listed | `amplifygen3:GetBranch` |
+| `GetDeployment` | not listed | `amplifygen3:GetDeployment` |
+| `GetDomainAssociation` | not listed | `amplifygen3:GetDomainAssociation` |
+| `GetDomainConnectUrl` | not listed | `amplifygen3:GetDomainConnectUrl` |
+| `GetEnvironment` | not listed | `amplifygen3:GetEnvironment` |
+| `GetEnvironmentsForNetworkConnector` | not listed | `amplifygen3:GetEnvironmentsForNetworkConnector` |
+| `GetFile` | not listed | `amplifygen3:GetFile` |
+| `GetFolder` | not listed | `amplifygen3:GetFolder` |
+| `GetIdentityProviderConfig` | not listed | `amplifygen3:GetIdentityProviderConfig` |
+| `GetIntegrationConfiguration` | not listed | `amplifygen3:GetIntegrationConfiguration` |
+| `GetIntegrationConnection` | not listed | `amplifygen3:GetIntegrationConnection` |
+| `GetNetworkConnector` | not listed | `amplifygen3:GetNetworkConnector` |
+| `GetRestoreWindow` | not listed | `amplifygen3:GetRestoreWindow` |
+| `GetSourceUpload` | not listed | `amplifygen3:GetSourceUpload` |
+| `ListAccessControls` | not listed | `amplifygen3:ListAccessControls` |
+| `ListAliases` | not listed | `amplifygen3:ListAliases` |
+| `ListApiKeys` | not listed | `amplifygen3:ListApiKeys` |
+| `ListApps` | not listed | `amplifygen3:ListApps` |
+| `ListBranches` | not listed | `amplifygen3:ListBranches` |
+| `ListDeploymentsForApp` | not listed | `amplifygen3:ListDeploymentsForApp` |
+| `ListDeploymentsForEnvironment` | not listed | `amplifygen3:ListDeploymentsForEnvironment` |
+| `ListDomainAssociationsForAccount` | not listed | `amplifygen3:ListDomainAssociationsForAccount` |
+| `ListDomainAssociationsForApp` | not listed | `amplifygen3:ListDomainAssociationsForApp` |
+| `ListEnvironmentVariables` | not listed | `amplifygen3:ListEnvironmentVariables` |
+| `ListEnvironments` | not listed | `amplifygen3:ListEnvironments` |
+| `ListGitBranches` | not listed | `amplifygen3:ListGitBranches` |
+| `ListGitConnections` | not listed | `amplifygen3:ListGitConnections` |
+| `ListIntegrationConfigurations` | not listed | `amplifygen3:ListIntegrationConfigurations` |
+| `ListIntegrationConnections` | not listed | `amplifygen3:ListIntegrationConnections` |
+| `ListIntegrationTypes` | not listed | `amplifygen3:ListIntegrationTypes` |
+| `ListNetworkConnectors` | not listed | `amplifygen3:ListNetworkConnectors` |
+| `ListPlanViolations` | not listed | `amplifygen3:ListPlanViolations` |
+| `ListRepositories` | not listed | `amplifygen3:ListRepositories` |
+| `ListSourceUploads` | not listed | `amplifygen3:ListSourceUploads` |
+| `ListTagsForResource` | not listed | `amplifygen3:ListTagsForResource` |
+| `PutEnvironmentVariables` | not listed | `amplifygen3:PutEnvironmentVariables` |
+| `PutIdentityProviderConfig` | not listed | `amplifygen3:PutIdentityProviderConfig` |
+| `ResetCache` | not listed | `amplifygen3:ResetCache` |
+| `RestoreBranch` | not listed | `amplifygen3:RestoreBranch` |
+| `ResumeBackend` | not listed | `amplifygen3:ResumeBackend` |
+| `RevokeApiKey` | not listed | `amplifygen3:RevokeApiKey` |
+| `RotateIdentityProviderSecret` | not listed | `amplifygen3:RotateIdentityProviderSecret` |
+| `StartAuthorizationFlow` | not listed | `amplifygen3:StartAuthorizationFlow` |
+| `StartCacheRevalidation` | not listed | `amplifygen3:StartCacheRevalidation` |
+| `TagResource` | not listed | `amplifygen3:TagResource` |
+| `UntagResource` | not listed | `amplifygen3:UntagResource` |
+| `UpdateAccessControl` | not listed | `amplifygen3:UpdateAccessControl` |
+| `UpdateAliasRouting` | not listed | `amplifygen3:UpdateAliasRouting` |
+| `UpdateApp` | not listed | `amplifygen3:UpdateApp` |
+| `UpdateDomainAssociation` | not listed | `amplifygen3:UpdateDomainAssociation` |
+| `UpdateEnvironment` | not listed | `amplifygen3:UpdateEnvironment`, `iam:PassRole` |
+| `UpdateIntegrationConfiguration` | not listed | `amplifygen3:UpdateIntegrationConfiguration` |
+| `UpdateNetworkConnector` | not listed | `amplifygen3:UpdateNetworkConnector`, `iam:PassRole` |
+
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amplifygen3.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

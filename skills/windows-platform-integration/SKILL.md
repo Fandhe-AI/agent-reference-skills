@@ -2,7 +2,7 @@
 name: windows-platform-integration
 description: >
   Windows アプリ開発 (Windows App SDK / WinRT) の OS 統合 API リファレンス。
-  DeviceInformation, センサー (Accelerometer, Gyrometer, Pedometer), Bluetooth LE, USB, Serial, HID,
+  DeviceInformation, Windows People, センサー (Accelerometer, Gyrometer, Pedometer), Bluetooth LE, USB, Serial, HID,
   HttpClient, StreamSocket, WebSocket, BackgroundDownloader, PointerInput, KeyboardInput,
   ResourceLoader, PasswordVault, OAuth2Manager, WAM / MSAL, WebAuthenticationBroker,
   Clipboard, Launcher, JumpList, StartupTask。
@@ -160,6 +160,10 @@ skills/windows-platform-integration/
       protocol-activation.md
       launcher.md
       cross-device-people-api.md
+      people-contribute-contacts.md
+      people-rank-contacts.md
+      people-communication-actions.md
+      people-contact-activities.md
       cross-device-resume-overview.md
       cross-device-resume-promoted-install.md
       connected-experiences-overview.md
@@ -200,7 +204,7 @@ skills/windows-platform-integration/
 | HttpClient / WebSocket で HTTP・双方向通信を実装したい | networking | [references/networking/README.md](references/networking/README.md) |
 | StreamSocket / DatagramSocket で TCP/UDP 通信を実装したい | networking | [references/networking/README.md](references/networking/README.md) |
 | BackgroundDownloader / BackgroundUploader でバックグラウンド転送を行いたい | networking | [references/networking/README.md](references/networking/README.md) |
-| ネットワーク技術の選択・バックグラウンド通信 (SocketActivityTrigger / ControlChannelTrigger) を設計したい | networking | [references/networking/README.md](references/networking/README.md) |
+| ネットワーク技術の選択・バックグラウンド通信 (デスクトップは直接の非同期 API、UWP は SocketActivityTrigger / ControlChannelTrigger) を設計したい | networking | [references/networking/README.md](references/networking/README.md) |
 | NetworkInformation / ConnectionProfile で接続状態を判定したい | networking | [references/networking/README.md](references/networking/README.md) |
 | ポインター・キーボード入力をハンドリングしたい | input | [references/input/README.md](references/input/README.md) |
 | FocusManager / XYFocus / タブナビゲーションでフォーカス制御したい | input | [references/input/README.md](references/input/README.md) |
@@ -218,6 +222,7 @@ skills/windows-platform-integration/
 | JumpList / TaskbarManager / SecondaryTile / スタート画面連携をしたい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | プロトコルアクティベーション・StartupTask で起動制御をしたい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Share Sheet の送信・受信・連絡先候補への表示を実装したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
+| Windows People への連絡先登録・順位付け・通信アクション・連絡先アクティビティを実装したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Widgets Board のウィジェット・Dashboard フィードを提供したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Recall 連携・Windows Search 提供元・Copilot キー・taskbar ピン留めを実装したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Connected Experiences (People / Resume / Share) 全体像を把握したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
@@ -228,4 +233,9 @@ skills/windows-platform-integration/
 コントロール・レイアウト・XAML UI は windows-winui-controls / windows-winui-ui / windows-design、グラフィックス・メディア描画は windows-graphics-media、パッケージング・配布は windows-packaging-publish が担当する。
 Smart App Control の署名手順も windows-packaging-publish が担当し、本スキルは動作・挙動の確認のみを扱う。
 リファレンス本文は learn.microsoft.com en-us を 2026-10-16 に取得した内容に準拠する。
-ただし `security-identity/age-signals.md`・`windows-integration/widget-providers.md`・`windows-integration/connected-experiences-overview.md` は 2026-11-14 に再取得して追従した。Windows App SDK の版は各ページの記述に従い、スキル全体では特定の版に pin していない。
+次のページ群は、後から再取得して追従した（取得日は各ページの Notes）。
+
+- 2026-11-14: `windows-integration/widget-providers.md`・`windows-integration/connected-experiences-overview.md`
+- 2026-12-23: networking のうち `networking-basics`・`which-networking-technology`・`background-network-communications`・`background-downloader`・`background-uploader`・`download-operation`・`syndication`・`network-capabilities`・`windows-vs-dotnet-http`・`http-client`・`dnssd`、Windows People の各ページと `share-sheet-contacts`・`cross-device-resume-overview`、`security-identity/` の `age-signals`・`password-vault`・`appcontainer`・`key-credential`、`devices-sensors/lamp-array.md`（一部の節だけを再取得したページを含む）
+
+Windows App SDK の版は各ページの記述に従い、スキル全体では特定の版に pin していない。

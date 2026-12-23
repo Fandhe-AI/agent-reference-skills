@@ -14,9 +14,9 @@ Android アプリ (Kotlin) のテストに関する公式ドキュメントを�
 
 ## 対象バージョン
 
-- 本文は developer.android.com/training/testing の各ガイド（取得日 2026-11 時点）に従い、依存関係スニペットはガイド記載の版（例: espresso-core 3.6.1、orchestrator 1.1.0）を原文のまま収録
-- AndroidX Test の最新安定版（2026-11-14 確認）: core / runner / rules 1.7.0、monitor 1.8.0、orchestrator 1.6.1、espresso 3.7.0（minSdkVersion 24）、espresso-device 1.1.0、ext:junit 1.3.0。差分は該当ページの `## Notes` に記載
-- Compose UI 1.13 系は RC のため未追従
+- 本文は developer.android.com/training/testing の各ガイドに従い（取得日は `Source:` 行に日付のあるページはその日付、日付の無いページは 2026-11。2026-12-23 は再取得して内容を反映したページのみ）、依存関係スニペットはガイド記載の版（例: espresso-core 3.6.1、orchestrator 1.1.0）を原文のまま収録
+- AndroidX Test の最新安定版（2026-12-23 確認）: core / runner / rules 1.7.0、monitor 1.8.0、orchestrator 1.6.1、espresso 3.7.0（minSdkVersion 24）、espresso-device 1.1.0、ext:junit 1.3.0。差分は該当ページの `## Notes` に記載
+- Compose UI テスト API は ui-test 1.13.1、Benchmark は 1.5.0、UI Automator は 2.4.1（いずれも 2026-12-23 確認の安定版）
 
 ## ディレクトリ構成
 
@@ -146,7 +146,7 @@ skills/android-testing/
 | `RecyclerViewActions` / `IdlingResource` で非同期・リスト UI をテストしたい | espresso | [references/espresso/README.md](references/espresso/README.md) |
 | Espresso-Intents / Espresso-Web で Intent や WebView をテストしたい | espresso | [references/espresso/README.md](references/espresso/README.md) |
 | `createComposeRule` / finder / `SemanticsMatcher` で Compose UI をテストしたい | compose-testing | [references/compose-testing/README.md](references/compose-testing/README.md) |
-| Compose のアサーション・アクション・テスト同期（`waitForIdle` 等）を制御したい | compose-testing | [references/compose-testing/README.md](references/compose-testing/README.md) |
+| Compose のアサーション・アクション・テスト同期（`waitForIdle` 等）・アニメーション検証・failure handling を制御したい | compose-testing | [references/compose-testing/README.md](references/compose-testing/README.md) |
 | Compose と Espresso/UiAutomator を相互運用したい、スクリーンショットテストを書きたい | compose-testing | [references/compose-testing/README.md](references/compose-testing/README.md) |
 | Compose テストの典型パターン（composable の分離・状態到達方法）を知りたい、semantics tree をデバッグしたい | compose-testing | [references/compose-testing/README.md](references/compose-testing/README.md) |
 | `MacrobenchmarkRule` で起動・スクロール・アニメーションの性能を計測したい | performance-testing | [references/performance-testing/README.md](references/performance-testing/README.md) |

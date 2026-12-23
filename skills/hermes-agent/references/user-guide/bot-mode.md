@@ -104,12 +104,16 @@ hermes peer stop spark run_abc123
 - Canonical Bot Chat and group-chat member sessions are kept out of ordinary session lists automatically (core hidden-session flag; older gateways may still show them).
 - A failed member turn names its cause (`builder hit an error — <first line of the error>`, secret-shaped tokens redacted); the v0.22.2 `couldn't start — too many bots running` message is no longer documented. **Manage groups** on gateway-managed rooms offers only agents on the active connection; older Desktop rooms can retain mixed-connection members. On a gateway that supports membership updates, **Manage members** (room header or **Group details**) edits a room's local agents (finish pending work first; the transcript records additions and removals; agents on other machines keep their seats). For a classic Desktop-run room, **Manage members** keeps the 2-6 agent roster rule.
 - v1.0.3: the @mention resolution note goes to the agent only; your message in the chat shows just what you typed.
-- Source: https://hermesagent.com/docs/user-guide/bot-mode (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/bot-mode (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): Settings -> Advanced -> **Warm Bot Backends** (default 3, ~60 MB each, idle reap 10 min, 30 s wait for a free slot) is removed from the docs; Desktop now uses one gateway per host with no backend pool, limit setting or idle reaper (v0.22.2 documented the pool).
 - Migration (v0.22 -> v0.23): Desktop-driven group chats ("rooms keep running only if every member lives on one gateway") are replaced by gateway-owned group chats for every new group chat, including cross-machine ones; older Desktop-driven ones are "classic group chats" kept as-is, not converted.
+
+### v1.0.8 additions
+
+- Rooms follow their agents' machines: transcript, members, picture and name are mirrored to each connected machine that runs one of the room's agents. Cross-machine delivery works only while a Desktop that knows both connections is running.
 
 ## Related
 

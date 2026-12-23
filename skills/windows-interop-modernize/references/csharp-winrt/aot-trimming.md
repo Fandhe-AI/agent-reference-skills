@@ -48,6 +48,11 @@ public sealed partial class Example
 - Prefer reflection-free techniques (statically typed serialization, `typeof()`, `AppContext.BaseDirectory`) over reflection-based code to remain AOT/trimming compatible.
 - Because the Windows App SDK invokes publishing targets during F5 deploy, enabling `PublishAot` at NuGet restore time (rather than only at publish time) avoids inconsistent builds.
 - Dependency packages that have not adopted AOT support may still exhibit runtime issues even when your own project is AOT-clean.
+- The latest stable `Microsoft.Windows.CsWinRT` release is 2.3.1 (tag `2.3.1.260716.1`); 3.0 is available only as a preview. The `Version="2.1.1"` value above is not the latest.
+- CsWinRT 2.3.1 adds a .NET 9 version of `WinRT.Runtime.dll`, which enables marshalling of non-blittable arrays under Native AOT.
+- CsWinRT 2.3.1 adds `CsWinRTAotWarningLevel = 3` for more extensive AOT warnings about casting scenarios. These warnings can be noisy and are not enabled by default.
+- AOT `partial` warnings (`CsWinRT1028`) can be suppressed for chosen interfaces with the `cswinrt_aot_warning_suppressed_interfaces` `.editorconfig` option.
+- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 and https://github.com/microsoft/CsWinRT/blob/2.3.1.260716.1/docs/aot-trimming.md (fetched 2026-12-23) and https://github.com/microsoft/CsWinRT/releases (fetched 2026-12-24)
 
 ## Related
 

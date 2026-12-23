@@ -52,7 +52,7 @@ Relative to `~/.config/NVIDIA/Sync/` (or `$XDG_CONFIG_HOME/NVIDIA/Sync/` when th
 - Resetting remote Sync files: stop running custom apps and models, then delete `~/.config/NVIDIA/Sync/` on the remote device (or the `XDG_CONFIG_HOME` location). This removes your custom app definitions, scripts, and logs, along with Model Launcher's downloads and settings. Files elsewhere, including your `~/opencode` workspace and Docker images and volumes, remain, and deleting the directory does not stop running processes. Reconnect, add your custom apps again, and set up any models you want to use.
 - Port conflicts show a clear error; release the port or stop the application using it, then retry. NVIDIA Sync uses a bash login shell, so `$PATH` (including `/usr/local/cuda/bin`) should match a manual SSH session.
 - Release 0.148.0-153: closing a custom port stops the remote processes for that port, including a cleanup that failed earlier; a custom app no longer stays stuck launching when its address check does not finish (each check stops after two seconds).
-- Source: https://docs.nvidia.com/sync/latest/applications.html (Custom Scripts and Applications section; NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- Source: https://docs.nvidia.com/sync/latest/applications.html (Custom Scripts and Applications section; NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 

@@ -41,7 +41,13 @@ vitest bench --reporter=json --outputFile=<path>
 ## 型チェックテストの実行
 
 ```sh
-vitest typecheck
+vitest --typecheck
+```
+
+experimental 機能の警告を隠す場合（5.1.1 以降）:
+
+```sh
+VITEST_DISABLE_EXPERIMENTAL_LOG=true vitest --typecheck
 ```
 
 ## マッチするテスト一覧の表示
@@ -91,6 +97,8 @@ vitest related src/utils.ts
 ```sh
 vitest related src/utils.ts --run
 ```
+
+`vitest related` は `--changed` / `--since-last-run` と併用できない（5.1.2 以降）。git の変更ファイルに関連するテストは `vitest run --changed` で実行する。
 
 ## ファイル名で絞り込み
 

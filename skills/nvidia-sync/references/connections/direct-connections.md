@@ -52,11 +52,12 @@ Settings > Devices > (device action menu) > Delete
 - Release 0.100.18: tildes are expanded when importing an SSH config; the same device can no longer be added twice under a different name.
 - Release 0.97.6: multiple concurrent connections; renaming a device also updates its SSH alias.
 - Release 0.148.0-153: a device stays disconnected after you disconnect it; adding or importing a device from Settings completes onboarding.
-- Source: https://docs.nvidia.com/sync/latest/connections.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- Source: https://docs.nvidia.com/sync/latest/connections.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 
 - [tailscale-connections](./tailscale-connections.md)
+- [Jetson](./jetson.md)
 - [Getting Started](../getting-started/README.md)
 - [Model Launcher](../models/model-launcher.md)
 - [Cluster](../cluster/README.md)

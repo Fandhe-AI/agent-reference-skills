@@ -197,6 +197,7 @@ Shows test attachments, particularly useful for visual regression testing. For s
 - **Expected** image
 - **Actual** image
 - **Diff** image with highlighted differences
+- **Blink** mode (v1.66) that alternates between expected and actual images
 - Side-by-side and overlay comparison modes with sliders
 
 ## Per-Test Trace Configuration
@@ -239,3 +240,7 @@ export default defineConfig({
 | `screenshots` | `true` | Capture screenshots during tracing |
 | `snapshots` | `true` | Capture DOM snapshots. Since v1.63 also accepts an object `{ dom, aria, screen }` to select DOM, aria, and screen captures; the trace viewer adds a **Display Aria** mode |
 | `sources` | `true` | Include test source code in the trace |
+
+## Notes
+
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

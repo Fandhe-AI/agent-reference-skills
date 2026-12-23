@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 7/8)
+# Amazon Relational Database Service operations (rds) (part 7/9)
 
 ## Signature / Usage
 
@@ -255,9 +255,9 @@ Request (`RemoveTagsFromResourceMessage`):
 
 Response: none
 
-Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
+Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`BranchNotFoundFault`](shapes-3.md#branchnotfoundfault), [`DataGroupNotFoundFault`](shapes-3.md#datagroupnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterGroupAutomatedBackupNotFoundFault`](shapes-3.md#dbclustergroupautomatedbackupnotfoundfault), [`DBClusterGroupNotFoundFault`](shapes-3.md#dbclustergroupnotfoundfault), [`DBClusterGroupSnapshotNotFoundFault`](shapes-3.md#dbclustergroupsnapshotnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 29863-29873 of the model file, verbatim): To remove tags from a resource
+Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 34674-34684 of the model file, verbatim): To remove tags from a resource
 
 ```json
           {
@@ -466,6 +466,7 @@ Request (`RestoreDBClusterFromSnapshotMessage`):
 | `EnableVPCNetworking` | boolean | no |  | Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to `false` to create a cluster without the VPC network interface (ENI).<br>This parameter must be used together with `EnableInternetAccessGateway`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `EnableInternetAccessGateway` | boolean | no |  | Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.<br>This parameter must be used together with `EnableVPCNetworking` set to `false`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `AssociatedRoles` | list<[DBClusterAssociatedRole](shapes-1.md#dbclusterassociatedrole)> | no | length 0..15 | A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored from a snapshot. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as `s3Import`, `s3Export`, or `Lambda`).<br>Valid for Cluster Type: Aurora DB clusters only |
+| `DataGroupRestoreConfigurations` | list<[DataGroupRestoreConfiguration](shapes-3.md#datagrouprestoreconfiguration)> | no | length ..100 | A list of the data groups to restore, with optional encryption settings for each one.<br>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers. |
 
 Response (`RestoreDBClusterFromSnapshotResult`):
 
@@ -475,7 +476,7 @@ Response (`RestoreDBClusterFromSnapshotResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InsufficientDBClusterCapacityFault`](shapes-2.md#insufficientdbclustercapacityfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InsufficientStorageClusterCapacityFault`](shapes-2.md#insufficientstorageclustercapacityfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30853-30909 of the model file, verbatim): To restore a DB cluster from a snapshot
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35664-35720 of the model file, verbatim): To restore a DB cluster from a snapshot
 
 ```json
           {
@@ -537,7 +538,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30910-30958 of the model file, verbatim): To restore a DB cluster from a snapshot without VPC networking
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35721-35769 of the model file, verbatim): To restore a DB cluster from a snapshot without VPC networking
 
 ```json
           {
@@ -591,7 +592,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 30959-31009 of the model file, verbatim): To restore a DB cluster from a snapshot with an associated IAM role
+Example from the model (`smithy.api#examples` of `RestoreDBClusterFromSnapshot`, lines 35770-35820 of the model file, verbatim): To restore a DB cluster from a snapshot with an associated IAM role
 
 ```json
           {
@@ -700,6 +701,7 @@ Request (`RestoreDBClusterToPointInTimeMessage`):
 | `EnableVPCNetworking` | boolean | no |  | Specifies whether to enable VPC networking for the restored DB cluster. Set this parameter to `false` to create a cluster without the VPC network interface (ENI).<br>This parameter must be used together with `EnableInternetAccessGateway`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `EnableInternetAccessGateway` | boolean | no |  | Specifies that the restored DB cluster should use internet-based connectivity through an internet access gateway. This allows clients to connect to the cluster over the internet without requiring a VPC.<br>This parameter must be used together with `EnableVPCNetworking` set to `false`. When both parameters are specified, IAM database authentication is required. You must also specify `EnableIAMDatabaseAuthentication`.<br>Valid for Cluster Type: Aurora PostgreSQL clusters |
 | `AssociatedRoles` | list<[DBClusterAssociatedRole](shapes-1.md#dbclusterassociatedrole)> | no | length 0..15 | A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored to a point in time. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as `s3Import`, `s3Export`, or `Lambda`).<br>Valid for Cluster Type: Aurora DB clusters only |
+| `DataGroupRestoreConfigurations` | list<[DataGroupRestoreConfiguration](shapes-3.md#datagrouprestoreconfiguration)> | no | length ..100 | A list of the data groups to restore, with optional encryption settings for each one.<br>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers. |
 
 Response (`RestoreDBClusterToPointInTimeResult`):
 
@@ -709,7 +711,7 @@ Response (`RestoreDBClusterToPointInTimeResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterAutomatedBackupNotFoundFault`](shapes-1.md#dbclusterautomatedbackupnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBClusterQuotaExceededFault`](shapes-1.md#dbclusterquotaexceededfault), [`DBClusterRoleQuotaExceededFault`](shapes-1.md#dbclusterrolequotaexceededfault), [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InsufficientDBClusterCapacityFault`](shapes-2.md#insufficientdbclustercapacityfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InsufficientStorageClusterCapacityFault`](shapes-2.md#insufficientstorageclustercapacityfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`InvalidRestoreFault`](shapes-2.md#invalidrestorefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 31367-31423 of the model file, verbatim): To restore a DB cluster to a specified time
+Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 36575-36631 of the model file, verbatim): To restore a DB cluster to a specified time
 
 ```json
           {
@@ -771,7 +773,7 @@ Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 31424-31472 of the model file, verbatim): To restore an Aurora DB cluster to a point in time without VPC networking
+Example from the model (`smithy.api#examples` of `RestoreDBClusterToPointInTime`, lines 36632-36680 of the model file, verbatim): To restore an Aurora DB cluster to a point in time without VPC networking
 
 ```json
           {
@@ -1380,7 +1382,7 @@ Response (`StartDBInstanceAutomatedBackupsReplicationResult`):
 
 Errors: [`DBInstanceAutomatedBackupQuotaExceededFault`](shapes-1.md#dbinstanceautomatedbackupquotaexceededfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceAutomatedBackupStateFault`](shapes-2.md#invaliddbinstanceautomatedbackupstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault)
 
-Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackupsReplication`, lines 34113-34143 of the model file, verbatim): To enable cross-Region automated backups
+Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackupsReplication`, lines 39585-39615 of the model file, verbatim): To enable cross-Region automated backups
 
 ```json
           {
@@ -1424,6 +1426,7 @@ Example from the model (`smithy.api#examples` of `StartDBInstanceAutomatedBackup
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `RemoveTagsFromResource`, `RestoreDBClusterFromSnapshot`, `RestoreDBClusterToPointInTime`, `StartDBInstanceAutomatedBackupsReplication` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

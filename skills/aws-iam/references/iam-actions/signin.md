@@ -19,7 +19,7 @@ Use `signin:<Action>` in the `Action` element of an IAM policy. The tables below
 | `signin:BatchRevokeSessions` | Grants permission to revoke one or more sign-in sessions in your account | Write | not listed | not listed |
 | `signin:CreateBearerToken` | Grants permission to exchange SigV4 credentials for a bearer token that can be used to access supported AWS services | Read | oauth2-resource-service-principal\* | `signin:OAuthClientId`, `signin:OAuthGrantType` |
 | `signin:CreateOAuth2PublicClient` | Grants permission to dynamically register an OAuth 2 public client for use with AWS Sign-In | Write | oauth2-public-client-registration\* | `signin:OAuthRedirectUri` |
-| `signin:CreateOAuth2Token` | Grants permission to exchange an authorization code, refresh token, SigV4 credentials, or JWT for OAuth 2 access token that can be used to access AWS services from developer tools and applications | Read | console\*, oauth2-public-client-localhost\*, oauth2-public-client-remote\*, oauth2-resource-service-principal\* | `signin:MaxSigninSessionDuration`, `signin:PutSignInDurationBlock`, `signin:OAuthClientAuthentication`, `signin:OAuthClientId`, `signin:OAuthGrantType`, `signin:OAuthRedirectUri` |
+| `signin:CreateOAuth2Token` | Grants permission to exchange an authorization code, refresh token, SigV4 credentials, or JWT for OAuth 2 access token that can be used to access AWS services from developer tools and applications | Read | console\*, oauth2-public-client-localhost\*, oauth2-public-client-remote\*, oauth2-resource-service-principal\* | `signin:MaxSigninSessionDuration`, `signin:OAuthClientAuthentication`, `signin:OAuthClientId`, `signin:OAuthGrantType`, `signin:OAuthRedirectUri` |
 | `signin:CreateTrustedIdentityPropagationApplicationForConsole` | Grants permission to create an Identity Center application that represents the AWS Management Console on an Identity Center organization instance | Write | not listed | not listed |
 | `signin:DeleteConsoleAuthorizationConfiguration` | Grants permission to disable console authorization configuration for an AWS account or organization | Write | not listed | not listed |
 | `signin:DeleteResourcePermissionStatement` | Grants permission to remove a permission statement from the account's SignIn Resource Based Policy | Write | not listed | not listed |
@@ -56,7 +56,6 @@ Use `signin:<Action>` in the `Action` element of an IAM policy. The tables below
 | `signin:OAuthRedirectUri` | Filters access by the redirect URI specified in the OAuth authorization request | String |
 | `signin:OAuthTokenType` | Filters access by the type of OAuth token being operated on | String |
 | `signin:PrincipalArn` | Filters access by the principal ARN during pre-authentication console sign-in | ARN |
-| `signin:PutSignInDurationBlock` | Filters access by whether the token request uses an extended sign-in session | Bool |
 
 ### API operations and the actions they authorize
 
@@ -79,7 +78,7 @@ Use `signin:<Action>` in the `Action` element of an IAM policy. The tables below
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_signin.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_signin.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `signin:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 14 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.

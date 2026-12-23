@@ -12,6 +12,7 @@
 | `CreateCustomVerificationEmailTemplate` | Creates a new custom verification email template. | [operations-1.md](operations-1.md#createcustomverificationemailtemplate) |
 | `CreateDedicatedIpPool` | Create a new pool of dedicated IP addresses. | [operations-1.md](operations-1.md#creatededicatedippool) |
 | `CreateDeliverabilityTestReport` | Create a new predictive inbox placement test. | [operations-1.md](operations-1.md#createdeliverabilitytestreport) |
+| `CreateDnsSetupUrl` | Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records ... | [operations-3.md](operations-3.md#creatednssetupurl) |
 | `CreateEmailIdentity` | Starts the process of verifying an email identity. | [operations-1.md](operations-1.md#createemailidentity) |
 | `CreateEmailIdentityPolicy` | Creates the specified sending authorization policy for the given identity (an email address or a domain). | [operations-1.md](operations-1.md#createemailidentitypolicy) |
 | `CreateEmailTemplate` | Creates an email template. | [operations-1.md](operations-1.md#createemailtemplate) |
@@ -53,14 +54,16 @@
 | `GetEmailIdentityPolicies` | Returns the requested sending authorization policies for the given identity (an email address or a domain). | [operations-1.md](operations-1.md#getemailidentitypolicies) |
 | `GetEmailTemplate` | Displays the template object (which includes the subject line, HTML part and text part) for the template you specify. | [operations-1.md](operations-1.md#getemailtemplate) |
 | `GetExportJob` | Provides information about an export job. | [operations-1.md](operations-1.md#getexportjob) |
+| `GetHealth` | Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its ... | [operations-3.md](operations-3.md#gethealth) |
 | `GetImportJob` | Provides information about an import job. | [operations-1.md](operations-1.md#getimportjob) |
 | `GetMessageInsights` | Provides information about a specific message, including the from address, the subject, the recipient address, email ... | [operations-1.md](operations-1.md#getmessageinsights) |
 | `GetMultiRegionEndpoint` | Displays the multi-region endpoint (global-endpoint) configuration. | [operations-1.md](operations-1.md#getmultiregionendpoint) |
+| `GetRecommendation` | Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region. | [operations-3.md](operations-3.md#getrecommendation) |
 | `GetReputationEntity` | Retrieve information about a specific reputation entity, including its reputation management policy, customer-managed ... | [operations-1.md](operations-1.md#getreputationentity) |
-| `GetSuppressedDestination` | Retrieves information about a specific email address that's on the suppression list for your account or for a specific ... | [operations-1.md](operations-1.md#getsuppresseddestination) |
-| `GetTenant` | Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending ... | [operations-1.md](operations-1.md#gettenant) |
-| `ListConfigurationSets` | List all of the configuration sets associated with your account in the current region. | [operations-1.md](operations-1.md#listconfigurationsets) |
-| `ListContactLists` | Lists all of the contact lists available. | [operations-1.md](operations-1.md#listcontactlists) |
+| `GetSuppressedDestination` | Retrieves information about a specific email address that's on the suppression list for your account or for a specific ... | [operations-2.md](operations-2.md#getsuppresseddestination) |
+| `GetTenant` | Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending ... | [operations-2.md](operations-2.md#gettenant) |
+| `ListConfigurationSets` | List all of the configuration sets associated with your account in the current region. | [operations-3.md](operations-3.md#listconfigurationsets) |
+| `ListContactLists` | Lists all of the contact lists available. | [operations-3.md](operations-3.md#listcontactlists) |
 | `ListContacts` | Lists the contacts present in a specific contact list. | [operations-2.md](operations-2.md#listcontacts) |
 | `ListCustomVerificationEmailTemplates` | Lists the existing custom verification email templates for your account in the current Amazon Web Services Region. | [operations-2.md](operations-2.md#listcustomverificationemailtemplates) |
 | `ListDedicatedIpPools` | List all of the dedicated IP pools that exist in your Amazon Web Services account in the current Region. | [operations-2.md](operations-2.md#listdedicatedippools) |
@@ -72,6 +75,7 @@
 | `ListExportJobs` | Lists all of the export jobs. | [operations-2.md](operations-2.md#listexportjobs) |
 | `ListImportJobs` | Lists all of the import jobs. | [operations-2.md](operations-2.md#listimportjobs) |
 | `ListMultiRegionEndpoints` | List the multi-region endpoints (global-endpoints). | [operations-2.md](operations-2.md#listmultiregionendpoints) |
+| `ListRecommendationEvents` | Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon ... | [operations-3.md](operations-3.md#listrecommendationevents) |
 | `ListRecommendations` | Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region. | [operations-2.md](operations-2.md#listrecommendations) |
 | `ListReputationEntities` | List reputation entities in your Amazon SES account in the current Amazon Web Services Region. | [operations-2.md](operations-2.md#listreputationentities) |
 | `ListResourceTenants` | List all tenants associated with a specific resource. | [operations-2.md](operations-2.md#listresourcetenants) |
@@ -87,7 +91,7 @@
 | `PutAccountSuppressionAttributes` | Change the settings for the account-level suppression list. | [operations-2.md](operations-2.md#putaccountsuppressionattributes) |
 | `PutAccountVdmAttributes` | Update your Amazon SES account VDM attributes. | [operations-2.md](operations-2.md#putaccountvdmattributes) |
 | `PutConfigurationSetArchivingOptions` | Associate the configuration set with a MailManager archive. | [operations-2.md](operations-2.md#putconfigurationsetarchivingoptions) |
-| `PutConfigurationSetDeliveryOptions` | Associate a configuration set with a dedicated IP pool. | [operations-2.md](operations-2.md#putconfigurationsetdeliveryoptions) |
+| `PutConfigurationSetDeliveryOptions` | Specify the delivery options for a configuration set. | [operations-2.md](operations-2.md#putconfigurationsetdeliveryoptions) |
 | `PutConfigurationSetReputationOptions` | Enable or disable collection of reputation metrics for emails that you send using a particular configuration set in a ... | [operations-2.md](operations-2.md#putconfigurationsetreputationoptions) |
 | `PutConfigurationSetSendingOptions` | Enable or disable email sending for messages that use a particular configuration set in a specific Amazon Web Services ... | [operations-2.md](operations-2.md#putconfigurationsetsendingoptions) |
 | `PutConfigurationSetSuppressionOptions` | Specify the suppression list preferences for a configuration set. | [operations-2.md](operations-2.md#putconfigurationsetsuppressionoptions) |
@@ -117,6 +121,7 @@
 | `UpdateCustomVerificationEmailTemplate` | Updates an existing custom verification email template. | [operations-2.md](operations-2.md#updatecustomverificationemailtemplate) |
 | `UpdateEmailIdentityPolicy` | Updates the specified sending authorization policy for the given identity (an email address or a domain). | [operations-2.md](operations-2.md#updateemailidentitypolicy) |
 | `UpdateEmailTemplate` | Updates an email template. | [operations-2.md](operations-2.md#updateemailtemplate) |
+| `UpdateRecommendation` | Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. | [operations-3.md](operations-3.md#updaterecommendation) |
 | `UpdateReputationEntityCustomerManagedStatus` | Update the customer-managed sending status for a reputation entity. | [operations-2.md](operations-2.md#updatereputationentitycustomermanagedstatus) |
 | `UpdateReputationEntityPolicy` | Update the reputation management policy for a reputation entity. | [operations-2.md](operations-2.md#updatereputationentitypolicy) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `sesv2`. | [shapes-1.md](shapes-1.md) |

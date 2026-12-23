@@ -28,10 +28,11 @@ imageBrush.Surface = loadedSurface;
 
 ## Notes
 
-- Namespace: `Windows.UI.Xaml.Media` (UWP-origin WinRT API, also usable from Windows App SDK / WinUI 3 desktop apps).
+- Namespace: `Microsoft.UI.Xaml.Media` (Windows App SDK / WinUI 3). The UWP equivalent is `Windows.UI.Xaml.Media.LoadedImageSurface`.
 - Supports JPEG, PNG, BMP, GIF (first frame only — no animated GIF), TIFF, JPEG XR, and ICO; decoding is backed by WIC (Windows Imaging Component).
 - Underlying surface starts at 0x0 and resizes once decoding completes off the UI thread; check `LoadCompleted` before relying on final dimensions.
 - Not available prior to Windows 10 version 1703 (SDK 15063).
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.loadedimagesurface (fetched 2026-12-23)
 
 ## Related
 

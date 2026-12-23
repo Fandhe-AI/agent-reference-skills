@@ -18,10 +18,10 @@
 | `codepipeline` | IAM actions of AWS CodePipeline (44 actions, 5 resource types, 3 condition keys) | [codepipeline.md](codepipeline.md) |
 | `codestar-connections` | IAM actions of AWS CodeStar Connections (38 actions, 3 resource types, 16 condition keys) | [codestar-connections.md](codestar-connections.md) |
 | `codestar-notifications` | IAM actions of AWS CodeStar Notifications (13 actions, 1 resource types, 4 condition keys) | [codestar-notifications.md](codestar-notifications.md) |
-| `codewhisperer` | IAM actions of Amazon CodeWhisperer (19 actions, 2 resource types, 3 condition keys) | [codewhisperer.md](codewhisperer.md) |
+| `codewhisperer` | IAM actions of Amazon CodeWhisperer (20 actions, 2 resource types, 3 condition keys) | [codewhisperer.md](codewhisperer.md) |
 | `devicefarm` | IAM actions of AWS Device Farm (77 actions, 17 resource types, 3 condition keys) | [devicefarm.md](devicefarm.md) |
 | `proton` | IAM actions of AWS Proton (111 actions, 15 resource types, 5 condition keys) | [proton.md](proton.md) |
-| `q` | IAM actions of Amazon Q (54 actions, 2 resource types, 5 condition keys) | [q.md](q.md) |
+| `q` | IAM actions of Amazon Q (103 actions, 2 resource types, 5 condition keys) | [q.md](q.md) |
 | `qdeveloper` | IAM actions of Amazon Q Developer (7 actions, 1 resource types, 3 condition keys) | [qdeveloper.md](qdeveloper.md) |
 | `transform` | IAM actions of AWS Transform (27 actions, 2 resource types, 3 condition keys) | [transform.md](transform.md) |
 | `transform-custom` | IAM actions of AWS Transform custom (74 actions, 11 resource types, 3 condition keys) | [transform-custom.md](transform-custom.md) |

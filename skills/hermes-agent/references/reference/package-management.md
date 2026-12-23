@@ -95,7 +95,7 @@ Network retries: probes and non-resumable transfers get at most 4 attempts, back
 - The first PM generation that replaces a pre-PM `venv/` or `.venv` also carries the extras that venv held (Matrix, FAL, ...); a carried extra that no longer builds is left out with a message, and `hermes pm install --extra NAME` adds it back once the build is fixed.
 - The pinned Linux Python records `clang`/`clang++`; when those are not on `PATH` but `gcc`/`g++` are (stock Debian, Ubuntu, WSL), PM points `CC`/`CXX` (and `LDSHARED`/`LDCXXSHARED`) at them and defaults `AR` to the host's `ar`. With no compiler at all, a source build fails with a hint to install one (`sudo apt install build-essential`).
 - Plugin snapshots keep a plugin's runtime dependencies and selected extras only; a plugin requirement naming `hermes-agent` is checked by PM against the running Hermes version (PEP 440), and a plugin that excludes the running version is refused or skipped at load. The workspace is solved only for the interpreter's platform and architecture.
-- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Changes in v1.0
 
@@ -108,6 +108,10 @@ Network retries: probes and non-resumable transfers get at most 4 attempts, back
 ### Migration (v0.22 -> v0.23)
 
 Migration (v0.22 -> v0.23): the default optional browser package is named `chromium` (was `agent-browser` and Chromium); `--without agent-browser` is still accepted and read as `chromium`. JavaScript tooling moved from npm to pnpm (`pm update --npm` became `pm update --pnpm`; developer commands use `pnpm`, and `pnpm --version` replaces `npm --version` in the environment check). `just` recipes (`just js-install`, `just desktop`, `just tui`, `just check`) wrap these developer commands.
+
+### v1.0.8 additions
+
+- After an in-app update, startup syncs plugin `python_dependencies` automatically; with `security.allow_lazy_installs: false` that sync is refused and `hermes pm repair` builds the environment.
 
 ## Related
 

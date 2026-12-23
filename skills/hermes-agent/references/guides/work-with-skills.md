@@ -91,7 +91,8 @@ Skills vs memory:
 - Skill config values are prompted on first load and stored in `config.yaml` under `skills.config.*`.
 - A dropped-in skill needs no registration. The agent can create/update skills itself via `skill_manage`.
 - Keep skills focused; organize with category subdirectories; update stale skills.
-- Source: https://hermesagent.com/docs/guides/work-with-skills (pinned to v1.0.3, retrieved 2026-12-13)
+- `ascii-art` and `excalidraw` are optional skills: install them before using those commands.
+- Source: https://hermesagent.com/docs/guides/work-with-skills (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

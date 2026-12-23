@@ -94,6 +94,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
 - Version: v1
 
+### `FailoverEvent`
+
+- Describes the most recent failover operation on a reservation, including one that is still in progress.
+- Version: v1
+
 ### `FailoverReservationRequest`
 
 - The request for ReservationService.FailoverReservation.
@@ -219,6 +224,11 @@ version: 3
 ### `SetIamPolicyRequest`
 
 - Request message for `SetIamPolicy` method.
+- Version: v1
+
+### `SoftFailoverStatus`
+
+- Status of a soft failover operation on a reservation.
 - Version: v1
 
 ### `SplitCapacityCommitmentRequest`
@@ -375,6 +385,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `location` | string | Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
 | `title` | string | Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. |
 
+### `FailoverEvent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `softFailoverStatus` | SoftFailoverStatus | Output only. Status of the most recent soft failover. Retained after completion until the next failover operation overwrites it. |
+
 ### `FailoverReservationRequest` fields
 
 | Field | Type | Description |
@@ -449,6 +465,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `concurrency` | string (int64) | Optional. Job concurrency target which sets a soft upper bound on the number of jobs that can run concurrently in this reservation. This is a soft target due to asynchronous nature of the system and various optimizations for small queries. Default value is 0 which means that concurrency target will be automatically computed by the system. NOTE: this field is exposed as target job concurrency in the Information Schema, DDL and BigQuery CLI. |
 | `creationTime` | string (google-datetime) | Output only. Creation time of the reservation. |
 | `edition` | string enum | Optional. Edition of the reservation. Values: `EDITION_UNSPECIFIED`, `STANDARD`, `ENTERPRISE`, `ENTERPRISE_PLUS`. |
+| `failoverEvent` | FailoverEvent | Output only. Information about the most recent failover operation on this reservation. |
 | `ignoreIdleSlots` | boolean | Optional. If false, any query or pipeline job using this reservation will use idle slots from other reservations within the same admin project. If true, a query or pipeline job using this reservation will execute with the slot capacity specified in the slot_capacity field at most. |
 | `labels` | `map<string, string>` | Optional. The labels associated with this reservation. You can use these to organize and group your reservations. You can set this property when you create or update a reservation. |
 | `maxSlots` | string (int64) | Optional. The overall max slots for the reservation, covering slot_capacity (baseline), idle slots (if ignore_idle_slots is false) and scaled slots. If present, the reservation won't use more than the specified number of slots, even if there is demand and supply (from idle slots). NOTE: capping a reservation's idle slot usage is best effort and its usage may exceed the max_slots value. However, in terms of autoscale.current_slots (which accounts for the additional added slots), it will never exceed the max_slots - baseline. This field must be set together with the scaling_mode enum value, otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. If the max_slots and scaling_mode are set, the autoscale or autoscale.max_slots field must be unset. Otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. However, the autoscale field may still be in the output. The autopscale.max_slots will always show as 0 and the autoscaler.current_slots will represent the current slots from autoscaler excluding idle slots. For example, if the max_slots is 1000 and scaling_mode is AUTOSCALE_ONLY, then in the output, the autoscaler.max_slots will be 0 and the autoscaler.current_slots may be any value between 0 and 1000. If the max_slots is 1000, scaling_mode is ALL_SLOTS, the baseline is 100 and idle slots usage is 200, then in the output, the autoscaler.max_slots will be 0 and the autoscaler.current_slots will not be higher than 700. If the max_slots is 1000, scaling_mode is IDLE_SLOTS_ONLY, then in the output, the autoscaler field will be null. If the max_slots and scaling_mode are set, then the ignore_idle_slots field must be aligned with the scaling_mode enum value.(See details in ScalingMode comments). Otherwise the request will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. Please note, the max_slots is for user to manage the part of slots greater than the baseline. Therefore, we don't allow users to set max_slots smaller or equal to the baseline as it will not be meaningful. If the field is present and slot_capacity>=max_slots, requests will be rejected with error code `google.rpc.Code.INVALID_ARGUMENT`. Please note that if max_slots is set to 0, we will treat it as unset. Customers can set max_slots to 0 and set scaling_mode to SCALING_MODE_UNSPECIFIED to disable the max_slots feature. |
@@ -501,6 +518,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `policy` | Policy | REQUIRED: The complete policy to be applied to the `resource`. The size of the policy is limited to a few 10s of KB. An empty policy is a valid policy but certain Google Cloud services (such as Projects) might reject them. |
 | `updateMask` | string (google-fieldmask) | OPTIONAL: A FieldMask specifying which fields of the policy to modify. Only the fields in the mask will be modified. If no mask is provided, the following default mask is used: `paths: "bindings, etag"` |
+
+### `SoftFailoverStatus` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `currentState` | string enum | Output only. The current stage of the soft failover. Values: `STATE_UNSPECIFIED`, `INITIATING_FAILOVER`, `REPLICATING_DATASET`, `ACTIVATING_RESERVATION`, `UPDATING_ROUTING`, `FINALIZING_FAILOVER`, `COMPLETED`. |
+| `lastStateChangeTime` | string (google-datetime) | Output only. The time at which the reservation entered the current stage. |
 
 ### `SplitCapacityCommitmentRequest` fields
 
@@ -560,7 +584,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `bigqueryreservation` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigqueryreservation.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261102) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigqueryreservation.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `bigqueryreservation` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/bigqueryreservation.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261203) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/bigqueryreservation.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.

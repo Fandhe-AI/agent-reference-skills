@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
 ---
 
 # Amazon Simple Email Service data types (sesv2) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sesv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json#L2687-L2693 (shape `DefaultSigningScheme`, lines 2687-2693 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json#L3555-L3561 (shape `DefaultSigningScheme`, lines 3555-3561 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sesv2#DefaultSigningScheme": {
@@ -310,6 +310,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `ContactListName` | string | yes |  | The name of the contact list. |
 | `ContactListImportAction` | [ContactListImportAction](shapes-1.md#contactlistimportaction) | yes |  | >The type of action to perform on the addresses. The following are the possible values:<br>- PUT: add the addresses to the contact list. If the record already exists, it will override it with the new value.<br>- DELETE: remove the addresses from the contact list. |
+| `EmailAddressValidation` | [EmailAddressValidation](shapes-2.md#emailaddressvalidation) | no |  | The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when `ContactListImportAction` is `PUT`. Otherwise, Amazon SES API v2 rejects the request with a `BadRequestException`. |
 
 ### ContactListImportAction
 
@@ -804,6 +805,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `OptimizedSharedDelivery` | [FeatureStatus](shapes-1.md#featurestatus) | no |  | Specifies the status of your VDM optimized shared delivery. Can be one of the following:<br>- `ENABLED` – Amazon SES enables optimized shared delivery for your account.<br>- `DISABLED` – Amazon SES disables optimized shared delivery for your account. |
+| `ActionMode` | [RecommendationActionMode](shapes-2.md#recommendationactionmode) | no |  | Eligible accounts can set the action mode for recommendations.<br>- `MANUAL` – Every change waits for you to accept it.<br>- `AUTO` – Amazon SES applies eligible changes itself.<br>The default for eligible accounts is `MANUAL`. |
 
 ### GuardianOptions
 
@@ -985,7 +987,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ListRecommendationsFilterKey
 
 - Kind: enum
-- The `ListRecommendations` filter type. This can be one of the following:<br>- `TYPE` – The recommendation type, with values like `DKIM`, `SPF`, `DMARC`, `BIMI`, or `COMPLAINT`.<br>- `IMPACT` – The recommendation impact, with values like `HIGH` or `LOW`.<br>- `STATUS` – The recommendation status, with values like `OPEN` or `FIXED`.<br>- `RESOURCE_ARN` – The resource affected by the recommendation, with values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
+- The `ListRecommendations` filter type. This can be one of the following:<br>- `TYPE` – The recommendation type, with values like `DKIM`, `SPF`, `DMARC`, `BIMI`, or `COMPLAINT`.<br>- `IMPACT` – The impact of the recommendation on your sending, such as `HIGH` or `LOW`.<br>- `STATUS` – The status of the recommendation, such as `OPEN` or `FIXED`.<br>- `RESOURCE_ARN` – The resource affected by the recommendation, with values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`.<br>- `VITAL` – The deliverability category that the recommendation concerns. The categories are `READINESS`, `DELIVERY`, and `ENGAGEMENT`.
 
 | Value | Description |
 |---|---|
@@ -993,6 +995,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IMPACT` |  |
 | `STATUS` |  |
 | `RESOURCE_ARN` |  |
+| `VITAL` |  |
 
 ### ListTenantResourcesFilterKey
 
@@ -1290,17 +1293,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Recommendation
 
 - Kind: structure
-- A recommendation generated for your account.
+- A recommendation generated for your account.<br>`RecommendationId`, `Title`, and `Vital` are optional fields.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ResourceArn` | string | no | length 1.. | The resource affected by the recommendation, with values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`. |
+| `ResourceArn` | string | no | length 1.. | The optional `ARN` of the resource affected by the recommendation, for example `arn:aws:ses:us-east-1:123456789012:identity/example.com`. |
 | `Type` | [RecommendationType](shapes-1.md#recommendationtype) | no |  | The recommendation type, with values like `DKIM`, `SPF`, `DMARC`, `BIMI`, or `COMPLAINT`. |
-| `Description` | string | no |  | The recommendation description / disambiguator - e.g. `DKIM1` and `DKIM2` are different recommendations about your DKIM setup. |
-| `Status` | [RecommendationStatus](shapes-1.md#recommendationstatus) | no |  | The recommendation status, with values like `OPEN` or `FIXED`. |
+| `Description` | string | no |  | A description of the problem or a code identifying the specific issue, such as `DKIM1` or `DKIM2`. |
+| `Status` | [RecommendationStatus](shapes-1.md#recommendationstatus) | no |  | The status of the recommendation. See `RecommendationStatus` for possible values. |
 | `CreatedTimestamp` | timestamp | no |  | The first time this issue was encountered and the recommendation was generated. |
 | `LastUpdatedTimestamp` | timestamp | no |  | The last time the recommendation was updated. |
-| `Impact` | [RecommendationImpact](shapes-1.md#recommendationimpact) | no |  | The recommendation impact, with values like `HIGH` or `LOW`. |
+| `Impact` | [RecommendationImpact](shapes-1.md#recommendationimpact) | no |  | How much the recommendation affects your sending. Possible values are `NONE`, `LOW`, `MEDIUM`, `HIGH`, and `CRITICAL`. |
+| `RecommendationId` | string | no | length 1..64 | The ID of the recommendation, when available. Use an ID returned by Amazon SES to call `GetRecommendation`, `UpdateRecommendation`, and `ListRecommendationEvents`. `GetHealth` also returns IDs for recommendations associated with a health issue. The recommendation ID is the only identifier these operations accept. |
+| `Title` | string | no | length 1..128 | A one-line summary of the recommendation. |
+| `Vital` | [HealthVitalName](shapes-2.md#healthvitalname) | no |  | The aspect of email deliverability that the recommendation concerns: `READINESS`, `DELIVERY`, or `ENGAGEMENT`. |
 
 ### RecommendationImpact
 
@@ -1310,15 +1316,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `LOW` |  |
 | `HIGH` |  |
+| `NONE` |  |
+| `MEDIUM` |  |
+| `CRITICAL` |  |
 
 ### RecommendationStatus
 
 - Kind: enum
+- The status of a recommendation. `OPEN` means the issue is outstanding. `PENDING_REVIEW` means a proposed action awaits your decision. `ACCEPTED` and `REJECTED` record your decision. `MONITORING` means that Amazon SES is checking whether the change resolves the issue. `FIXED` means the issue is resolved. `REVERTED` is reserved.
 
 | Value | Description |
 |---|---|
 | `OPEN` |  |
 | `FIXED` |  |
+| `PENDING_REVIEW` |  |
+| `ACCEPTED` |  |
+| `REJECTED` |  |
+| `MONITORING` |  |
+| `REVERTED` |  |
 
 ### RecommendationType
 
@@ -1446,20 +1461,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Region` | string | yes |  | The name of an AWS-Region to be a secondary region for the multi-region endpoint (global-endpoint). |
 
-### SOARecord
-
-- Kind: structure
-- An object that contains information about the start of authority (SOA) record associated with the identity.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `PrimaryNameServer` | string | no |  | Primary name server specified in the SOA record. |
-| `AdminEmail` | string | no |  | Administrative contact email from the SOA record. |
-| `SerialNumber` | long | no | model default `0` | Serial number from the SOA record. |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -33,8 +33,10 @@ fun AnalyticsTracker(screenName: String) {
 ## Notes
 
 - Cannot be used with `Lifecycle.Event.ON_DESTROY` — Compose disposes the composition before `ON_DESTROY` observers are invoked.
+- Best for one-shot events like logging or analytics, where neither success nor an immediate outcome is needed.
 - Use `LifecycleStartEffect` / `LifecycleResumeEffect` instead when a matching cleanup block is required.
 - Package: `androidx.lifecycle.compose` (module `lifecycle-runtime-compose`).
+- Source: https://developer.android.com/topic/libraries/architecture/compose (fetched 2026-12-23).
 
 ## Related
 

@@ -42,7 +42,7 @@ Cookie: tenantId=tenant-xyz-789
 
 ### Target endpoint and example endpoints
 
-A managed target endpoint (`ORG_NAME.mcp.apigee.internal`) is deployed using a specialized MCP Discovery proxy in your Apigee organization. Endpoints are configured per host or per environment group (example organization `cymbal`):
+A managed target endpoint (`ORG_NAME.mcp.apigee.internal`) is deployed using a specialized MCP Discovery proxy in your Apigee organization. Endpoints are configured per host or per environment group. Apigee can host several MCP servers on one hostname, each at its own basepath (see [multiple-mcp-servers.md](./multiple-mcp-servers.md)); Apigee hybrid supports a single server at `/mcp`. Example (organization `cymbal`):
 
 | Hostname and MCP basepath | MCP server target endpoint | API proxy | Environment / Environment group |
 |---|---|---|---|
@@ -93,14 +93,16 @@ In Apigee hybrid the target resolves to the in-cluster MCP data plane Service (l
 
 | Scope | Limitation |
 |---|---|
-| Apigee | Maximum 1000 MCP tools per organization. |
+| Apigee | MCP tool capacity is bounded by size, not by a fixed tool count: OpenAPI specification file size, MCP proxy bundle size and `tools/list` response size per MCP server. To estimate, deploy a representative subset, divide the `tools/list` response size by the number of tools and compare with the TargetEndpoint `response.payload.parse.limit`. |
+| Apigee | MCP tool names must be unique across all MCP servers that serve the same hostname. |
+| Apigee | Multiple MCP servers per hostname and custom MCP basepaths need runtime `1-18-0-apigee-8` or later. |
 | Apigee | Possible capacity limits in `europe-central2`, `europe-southwest1`, `europe-west9`, `me-central2`; if provisioning fails or never reaches **Deployed**, deploy to an environment in a different region. |
 | Apigee | OpenAPI versions 3.0.0, 3.0.1, 3.0.2., 3.0.3 (as written in the source). |
-| Apigee | API insights in Apigee API hub is not available for MCP APIs and tools in organizations with VPC-SC enabled. |
+| Apigee | Insights in Apigee API hub is not available for MCP APIs and tools in organizations with VPC-SC enabled. |
 | Apigee | GET calls on MCP error responses return `405` (no Server-Sent Events streams). |
-| Apigee | API insights shows MCP style APIs only after Apigee version `1-17-0-apigee-6` is rolled out to all regions. |
+| Apigee | Insights in Apigee API hub shows MCP style APIs and MCP resource traffic only on runtime `1-17-0-apigee-6` or later. |
 | Apigee | The API style attribute cannot be changed to **MCP** for an API resource that has existing API operations. |
-| Apigee hybrid | `in: header` and `in: cookie` arguments are sent in the query string (per-location routing not yet available). |
+| Apigee hybrid | A single MCP server per hostname at the fixed `/mcp` basepath. |
 | Apigee hybrid | Tool count is bounded by OpenAPI file size, MCP proxy bundle size, `tools/list` response size per hostname, and hostnames per environment group (about 10,000 tools per organization at the default response size limit for most specifications). |
 | Apigee hybrid | Enabling or disabling MCP triggers a staged canary release of Message Processor pods. |
 | Apigee hybrid | One MCP data plane per Apigee organization per cluster (version `1.17.0`). |
@@ -110,6 +112,7 @@ In Apigee hybrid the target resolves to the in-cluster MCP data plane Service (l
 ## Notes
 
 - Applies to Apigee and Apigee hybrid; MCP is available for Apigee hybrid starting with version `1.17.0`. Apigee Edge is documented separately.
+- Expanded tool capacity (release notes of December 7, 2026; Apigee X, not Apigee hybrid): "Existing deployed MCP proxies retain their previous configuration until you deploy a new proxy revision." Do not assume that the size-based capacity, which replaces the earlier fixed 1,000-tool limit, already applies to a proxy deployed before the change (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Protocol selection: Apigee selects the protocol from the request body, not from the `MCP-Protocol-Version` header. A request whose `params._meta` contains `io.modelcontextprotocol/protocolVersion` with a JSON string value is stateless (an unsupported string fails with `-32022`, no fallback); otherwise it is stateful. A request with only an `MCP-Protocol-Version: 2026-07-28` header is stateful and is rejected with HTTP `400` and `-32602`. An `initialize` request for `2026-07-28` or an unsupported version negotiates `2025-11-25`. Apigee hybrid supports the stateless protocol from version `1.17.4` (`1.17.0` through `1.17.3`: stateful only).
 - Stateless request body: `params._meta["io.modelcontextprotocol/protocolVersion"]` must be the JSON string `"2026-07-28"` and `params._meta["io.modelcontextprotocol/clientCapabilities"]` must be a JSON object (`{}` if none); `io.modelcontextprotocol/clientInfo` is optional. Send each header once; a repeated header is a mismatch. Stateless requests carry no `Mcp-Session-Id` (ignored if sent) and no `initialize`.
 - Stateless results include `"resultType": "complete"`; `tools/list` and `server/discover` results also include `"cacheScope": "public"` and `"ttlMs": 0`. Apigee does not add `x-mcp-header` annotations to tool definitions, so clients do not send `Mcp-Param-NAME` headers.
@@ -120,7 +123,9 @@ In Apigee hybrid the target resolves to the in-cluster MCP data plane Service (l
 - Security features of hosted endpoints: OAuth 2.1 and OpenID Connect authentication with Protected Resource Metadata, per-client authorization policies in the MCP Discovery proxy; MCP clients are responsible for human oversight of tool invocations.
 - API hub integration: a deployed MCP Discovery Proxy is ingested by API hub with API style **MCP**, operations mapped to tools, and **Semantic Search**. Apigee Analytics can segment MCP traffic and show `tools/list` versus `tools/call` volume.
 - Distance line: Model Context Protocol itself is specified in `mcp-spec`; Apigee API hub is covered by `gcp-api-management`; hybrid cluster-side enablement (`enableMcpServer: true`, Helm) is covered by `gcp-apigee-ops`.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- An MCP proxy deployed before per-location argument placement took effect keeps sending `in: header` and `in: cookie` arguments in the query string until its configuration is regenerated; deploy a new revision to adopt the placement above.
+- Source inconsistency: this page gives the `tools/list` response size limit per MCP server (per hostname for Apigee hybrid); the release notes entry of December 7, 2026 says per hostname for Apigee (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 
 ## Related
 

@@ -6,7 +6,7 @@ Reduces context size in long-running Responses API interactions while preserving
 
 ```python
 response = client.responses.create(
-    model="gpt-5.3-codex",
+    model="gpt-6.3-astra",
     input=conversation,
     store=False,
     context_management=[{"type": "compaction", "compact_threshold": 200000}],
@@ -22,6 +22,7 @@ conversation.extend(response.output)
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/compaction (`.md` twin retrieved 2026-12-23).
 - Server-side compaction runs inline within a normal `responses.create` call — no separate call needed; the compaction item is emitted in the same response stream. ZDR-friendly when `store=false`.
 - The compaction item is opaque/encrypted and not human-interpretable; it carries forward key prior state and reasoning using fewer tokens.
 - After appending output items (including the compaction item) to your next input array, you can drop items that came before the most recent compaction item to shrink requests — but do **not** manually prune when using `previous_response_id` chaining.

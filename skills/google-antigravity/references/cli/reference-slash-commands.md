@@ -69,7 +69,7 @@ Type `/` inside the prompt box to open the typeahead command selection menu.
 | **`/swarm`** `<task>` | Reasoning | — | Run a swarm of named workers and a verifier that coordinate on a shared message board. |
 | **`/swarm board`** | Reasoning | — | Open the live swarm board full screen (Alt+S). |
 | **`/teamwork`** `<task>` | Reasoning | — | Launch collaborative multi-agent teams for long-horizon projects (paid plans). |
-| **`/theme`** `[scheme]` | Configurations | — | Open the interactive **Color Scheme** picker, switch to a named scheme, or run `import`, `new`, and `delete` for custom color themes. |
+| **`/theme`** `[scheme]` | Configurations | — | Open the interactive **Color Scheme** picker, switch to a named scheme, or run `import`, `new`, and `delete` for custom color themes. See [Custom themes](../customize/themes-cli.md). |
 | **`/thinking [on\|off]`** | Configurations | — | Toggle streaming the model’s full thinking in the transcript while it thinks and keeping it expanded when done (saved as `showThinking` in `settings.json`). |
 | **`/title` `[on/off]`** | Configurations | — | Toggle or set terminal window title updates. |
 | **`/usage`** | Utilities | `/quota` | Display model quota usage. |

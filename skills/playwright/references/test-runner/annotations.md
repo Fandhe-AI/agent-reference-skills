@@ -166,6 +166,8 @@ test('restart the server', { lock: '-exclusive-' }, async () => {
 
 See also the Test locks section in `parallelism.md`.
 
+`testInfo.locks` (v1.66) lists the locks declared for a test, including inherited ones; it does not indicate whether a lock is currently held.
+
 Related:
 
 - `test.abort(message?)` (v1.60): "Aborts the currently running test by throwing an error. The test is immediately marked as failed and execution stops." Useful from inside a fixture or a route handler. `message` is optional and is included in the failure error.
@@ -290,3 +292,4 @@ Runtime annotations appear in the same way as static annotations in HTML reports
 - Since v1.65 the built-in lock name `-exclusive-` runs a test only when no other tests are running (see `parallelism.md`).
 - Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
 - Source: https://playwright.dev/docs/api/class-test (microsoft/playwright v1.65.1 `docs/src/test-api/class-test.md`)
+- Source: https://playwright.dev/docs/api/class-testinfo (microsoft/playwright v1.66.1 `docs/src/test-api/class-testinfo.md`)

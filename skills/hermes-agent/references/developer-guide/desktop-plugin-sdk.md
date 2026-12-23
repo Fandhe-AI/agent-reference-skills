@@ -136,7 +136,7 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - v1.0.3: an installed unified package (catalog, Git URL, `file://`) is refreshed when any file of its desktop half differs from the copy or its `plugin.yaml` version changed (v1.0.2: when the source `plugin.js` was newer), and something asks (Rescan, install/update, restart). Only the live file watch stays linked-only.
 - v1.0.3: `<SandboxedFrame src="https://app.example.com" siteOrigin />` keeps an `https:` page's own origin (adds `allow-same-origin` to the frame's tokens) for hosted web apps that need their own `localStorage` / IndexedDB; ignored for `data:`, `http:` and an `src` on the app's own origin. Give it only to a site you trust as much as your plugin; older hosts ignore the prop (check `typeof sdk.frameSandboxFor === 'function'`).
 - v1.0.3: new Helpers exports `useActiveComposerClaim` (with the `ComposerFeature` / `ComposerInsertMode` types), `useSurfaceDictation`, `DictationStrip`, `OVERLAY_SURFACE_SELECTOR`, `isEditableTarget`, `isImeComposing`, and `useI18nConfigStatus`; `useI18n` also returns `isLoadingConfig` / `configLoadError`.
-- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Two shells: classic and the redesign
 
@@ -416,6 +416,10 @@ register(ctx) {
 - One call runs your handler in at most one window: a window that returns `request.decline()` (or has no handler for the name) passes it to the next; once every window declined, the Python side gets `reason="unanswered"` at once. A window that disconnects after receiving the request may still be running it, so the call is not passed on.
 - `windowServesProfile` is true when the chat belongs to the (connection, profile) your `ctx.rest` calls go to; `windowShowsSession` is true only when it does and this window shows the chat. Decline a request whose `windowServesProfile` is false.
 - `signal` aborts when the Python side stops waiting, or when this window switches to another profile or gateway; check `signal.aborted` before each `ctx.rest` write. The request is never replayed to a window that reconnects.
+
+### v1.0.8 additions
+
+- `CHAT_OVERLAY_AREA` (`chat.overlay`) is a click-through layer per visible chat; `useChatOverlay(clearance)` returns the composer box and `busy` and reserves up to 120 px after the last message.
 
 ## Related
 

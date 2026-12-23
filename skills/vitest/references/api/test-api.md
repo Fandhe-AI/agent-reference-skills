@@ -141,8 +141,8 @@ myTest('uses fixture', ({ db }) => {
 ## Lifecycle Hooks
 
 ```ts
-beforeAll(fn: () => void | Promise<void>, timeout?: number): void
-afterAll(fn: () => void | Promise<void>, timeout?: number): void
+beforeAll(body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown, timeout?: number): void
+afterAll(body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown, timeout?: number): void
 beforeEach(fn: () => void | Promise<void>, timeout?: number): void
 afterEach(fn: () => void | Promise<void>, timeout?: number): void
 ```
@@ -185,7 +185,11 @@ aroundEach(
 ): void
 
 aroundAll(
-  body: (runSuite: () => Promise<void>, context: ModuleContext) => Promise<void>,
+  body: (
+    runSuite: () => Promise<void>,
+    context: ModuleContext,
+    task: RunnerTestSuite | RunnerTestFile,
+  ) => Promise<void>,
   timeout?: number,
 ): void
 ```
@@ -249,6 +253,7 @@ Type: `'notice' | 'warning' | 'error'` (defaults to `'notice'`)
 - `test.scoped` (3.1.0, alias `it.scoped`) is Deprecated in favor of `test.override` (above) and will be removed in a future major version.
 - Updated in Vitest 5 (`bench`): the benchmarking API has been rewritten. `bench` is no longer a top-level import from `vitest`, and `bench.skip` / `bench.only` / `bench.todo` were removed; `bench` is now a test-context fixture accessed from inside a `test()` (`test('x', async ({ bench }) => { ... })`). See the Benchmarking guide.
 - Vitest 5: `clearMocks` defaults to `true`, so `vi.clearAllMocks()` runs before each test automatically (see [Config](../guide/config.md)).
+- Source: https://vitest.dev/api/hooks (hook signatures; Vitest v5.1.2)
 
 ## Related
 

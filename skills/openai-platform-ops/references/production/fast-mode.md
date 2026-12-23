@@ -1,10 +1,10 @@
 # Fast Mode
 
-Opt-in service tier delivering up to 2.5x faster, more consistent latency for high-value, user-facing, latency-critical traffic, while keeping pay-as-you-go pricing.
+Opt-in service tier that can reduce latency for user-facing applications with steady traffic, at a higher per-token price than Standard processing. Speed gains vary by model, input length, and output length.
 
-Priority processing was renamed Fast mode on July 30, 2026. `gpt-5.6-sol` was also sped up to be up to 2.5x faster than Standard processing. Either `service_tier: "priority"` or `service_tier: "fast"` accesses this behavior.
+Priority processing was renamed Fast mode on July 30, 2026. On supported models, `service_tier: "priority"` and `service_tier: "fast"` have the same effect.
 
-For faster speeds with GPT-6 Astra or GPT-6.1 Sol, see [Ultrafast mode](./ultrafast-mode.md).
+For faster speeds with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, or GPT-6.1 Sol, see [Ultrafast mode](./ultrafast-mode.md).
 
 ## Signature / Usage
 
@@ -14,7 +14,7 @@ from openai import OpenAI
 client = OpenAI()
 
 response = client.responses.create(
-    model="gpt-6.1-sol",
+    model="gpt-6.2-sol",
     input="What does 'fit check for my napalm era' mean?",
     service_tier="fast",
 )
@@ -34,6 +34,7 @@ response = client.responses.create(
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/fast-mode (`.md` twin retrieved 2026-12-23); the introduction, GPT-5.6 Sol prices, and data residency were also re-checked against it.
 - Service tier restrictions (changelog 2026-10-21): project settings in Platform settings choose which service tiers a project can use, and organization settings can restrict service tiers for all projects (projects cannot enable tiers blocked by the organization). A request that selects or resolves to a disallowed tier fails with `400 invalid_request_error`, `error.param` = `service_tier`, message "Invalid `service_tier` argument: The requested service tier is not allowed for this project." Restrictions apply to the `default`, `flex` and `priority` tiers; the `fast` tier is evaluated as `priority`; requests that omit `service_tier` or set `auto` can also fail if they resolve to a disallowed tier; Scale Tier is outside this policy.
 - Source: https://developers.openai.com/api/docs/guides/error-codes and https://developers.openai.com/api/docs/changelog (fetched 2026-11-14).
 - The response's `service_tier` field reports the tier actually used; for GPT-5.6 and earlier it returns `priority` regardless of whether `priority` or `fast` was requested.
@@ -43,9 +44,9 @@ response = client.responses.create(
 - Compatible with data residency, Zero Data Retention, and a BAA (existing endpoint/tool/eligibility requirements still apply).
 - Fast mode supports multimodal requests, including image inputs.
 - In the usage dashboard, group by service tier to see Fast mode requests; for GPT-5.6 and earlier they appear as `priority` even when `fast` is specified.
-- GPT-5.6 Sol Fast mode costs twice the Standard rate: $8 / $40 per 1M input/output tokens (short-context), $16 / $60 (long-context). Promotional pricing is available at least through November 21, 2026.
+- GPT-5.6 Sol Fast mode costs twice the Standard rate: $10 / $60 per 1M input/output tokens (short-context), $20 / $90 (long-context).
 - Latency SLA: Fast mode for GPT-6 Astra has no latency SLA. For GPT-5.6 and earlier, Fast mode and Scale Tier receive the same SLA treatment.
-- EU data residency: supported for GPT-6.1 Sol, GPT-6 Sol and GPT-6 Luna; not available for GPT-6 Astra.
+- Data residency: GPT-6.3 Astra, GPT-6.2 Astra, and GPT-6.2 Sol support US and EU data residency with Fast mode; EU data residency is also supported for GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6 Luna, and is not available for GPT-6 Astra or GPT-6 Sol.
 - Ramp rate limits are shared across all of an organization's traffic; if they are hit routinely, consider Scale Tier quota.
 
 ## Related

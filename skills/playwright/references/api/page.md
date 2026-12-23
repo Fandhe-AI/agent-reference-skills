@@ -214,7 +214,7 @@ await page.routeFromHAR("./fixtures/api.har", { url: "**/api/**" });
 |--------|-----------|
 | `content` | `(options?: { includeShadow?: boolean }) => Promise<string>` (`includeShadow` added v1.64: serializes open shadow roots as declarative shadow DOM) |
 | `ariaSnapshot` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<string>` (v1.59; `mode: "ai"` returns a snapshot optimized for AI consumption, including element references like `[ref=e2]` and snapshots of `<iframe>`s; `depth` limits the depth; `boxes` (v1.60) appends `[box=x,y,width,height]` to each element, viewport-relative CSS pixels, default `false`) |
-| `ariaSnapshotJSON` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<Serializable>` (JS only, v1.63; same tree as `ariaSnapshot` serialized as a JSON value instead of YAML; with `boxes: true` each element gets a `box` property with `x`, `y`, `width`, `height`) |
+| `ariaSnapshotJSON` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<Serializable>` (v1.63; same tree as `ariaSnapshot` serialized as a JSON value instead of YAML; with `boxes: true` each element gets a `box` property with `x`, `y`, `width`, `height`) |
 | `consoleMessages` | `(options?: { filter?: "all" \| "since-navigation" }) => Promise<Array<ConsoleMessage>>` (up to 200 last messages; `filter` added v1.59, default `'since-navigation'` returns only messages logged after the last committed main-frame navigation) |
 | `pageErrors` | `(options?: { filter?: "all" \| "since-navigation" }) => Promise<Array<Error>>` (up to 200 last errors; `filter` added v1.59, default `'since-navigation'`) |
 | `clearConsoleMessages` | `() => Promise<void>` (v1.59; subsequent `consoleMessages()` calls only return messages logged after the clear) |
@@ -451,3 +451,13 @@ page.on("pageerror", (error) => {
   console.error(`Page error: ${error.message}`);
 });
 ```
+
+## Notes
+
+- `getByLabel` also matches labels associated with form-associated custom elements (v1.66).
+- Caps Lock state emulation is not supported: `keyboard.press('CapsLock')` dispatches keyboard events but does not make subsequent lowercase input uppercase. Pass uppercase characters to `locator.pressSequentially()` or `keyboard.type()`.
+- Without `page.on('dialog')` or `context.on('dialog')` listeners, dialogs are automatically dismissed, except `beforeunload` dialogs, which are automatically accepted.
+- Source: https://playwright.dev/docs/api/class-page (microsoft/playwright v1.66.1 `docs/src/api/class-page.md`)
+- Source: https://playwright.dev/docs/api/class-keyboard (microsoft/playwright v1.66.1 `docs/src/api/class-keyboard.md`)
+- Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

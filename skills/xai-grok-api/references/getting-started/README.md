@@ -16,6 +16,9 @@
 | Microsoft Foundry | Access Grok models through Azure AI Foundry with Microsoft Entra ID authentication, Azure-native monitoring and an OpenAI-compatible API. | [microsoft-foundry.md](./microsoft-foundry.md) |
 | FAQ - general | Frequently asked questions: live data, sales contact, and legal resources. | [faq-general.md](./faq-general.md) |
 | FAQ - security | Data retention, `safety_identifier`, Zero Data Retention (ZDR), regional processing, watermarking, compliance, audit logs and API key hygiene. | [faq-security.md](./faq-security.md) |
+| FAQ - billing | Billing questions: Indian payment cards, when you are charged, invoices, refunds and token counts. | [faq-billing.md](./faq-billing.md) |
+| FAQ - team management | Teams and roles: creating, renaming and deleting a team, managing members, and automatic joining by email domain. | [faq-team-management.md](./faq-team-management.md) |
+| FAQ - accounts | API account questions: sign-up, email and sign-in methods, MFA recovery, login alerts and account deletion. | [faq-accounts.md](./faq-accounts.md) |
 | Release notes | Grok API release history from November 2024 through December 2026: models, APIs, retirements and features. | [release-notes.md](./release-notes.md) |
 | Grok model retirement on May 15, 2026 | Retired model slugs and where requests to them are redirected. | [migration-may-15-retirement.md](./migration-may-15-retirement.md) |
 | grok-imagine-image-quality retirement on November 2, 2026 | `grok-imagine-image-2.0` covers the use cases of `grok-imagine-image-quality` at a lower price; the old slug is redirected. | [migration-imagine-image-quality-nov-2.md](./migration-imagine-image-quality-nov-2.md) |

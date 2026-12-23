@@ -78,7 +78,9 @@ curl -X POST http://your-host:9900/ \
        "params":{"message":{"messageId":"m1","role":"ROLE_USER",
                  "parts":[{"text":"What tools do you have?"}]}}}'
 ```
-- Source: https://hermesagent.com/docs/user-guide/messaging/a2a (pinned to v1.0.3, retrieved 2026-12-13)
+- `@` context references in a peer's text stay literal (no file, folder, git or URL content is attached).
+- Peer calls stay on the configured origin: an Agent Card naming another scheme, host or port than the `a2a_agents` URL is ignored with a warning.
+- Source: https://hermesagent.com/docs/user-guide/messaging/a2a (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - No-token hardening (v0.23): without a token the server also refuses browser-originated POSTs (an `Origin` header, a cross-site `Sec-Fetch-Site`, or a non-JSON `Content-Type`) and answers only requests addressed to a loopback name (`localhost`, `127.x.x.x`, `[::1]`) or the `A2A_PUBLIC_URL` host. Troubleshooting `403`s with no token: "Host must be a loopback name..." (call it by a loopback name, set `A2A_PUBLIC_URL`, or configure a token); "Content-Type must be application/json" (add `-H 'Content-Type: application/json'`, plain `curl -d` sends a form type); "browser-originated" / "cross-site request refused" (call from a local script or SDK, or configure a token); "caller runs as another OS user" (Linux: the connection came from another account, such as a reverse proxy's, or its owner could not be determined, for example `/proc/net/tcp` is unreadable in a sandbox; configure `A2A_BEARER_TOKEN` or `A2A_PEER_TOKENS` and have the caller send it).
 
 ### Forwarded agent sessions after the ownership cutover (v0.23)

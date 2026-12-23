@@ -21,10 +21,24 @@ turbo ls --filter ...ui
 
 ### turbo run (no arguments)
 
-Running `turbo run` without specifying a task shows every available task in the monorepo and the package it's defined in.
+In an interactive terminal, `turbo run` without any tasks opens a searchable task picker grouped by task or package (respecting flags like `--filter` and `--affected`).
+
+In non-interactive environments (such as CI or piped output), `turbo run` prints the list of tasks and the packages in which they are defined:
 
 ```bash
-turbo run
+> turbo run | cat
+No tasks provided, here are some potential ones
+
+  lint
+    @repo/ui, docs, web
+  build
+    docs, web
+  dev
+    docs, web
+  start
+    docs, web
+  generate:component
+    @repo/ui
 ```
 
 ### turbo query (v2.2.0+)

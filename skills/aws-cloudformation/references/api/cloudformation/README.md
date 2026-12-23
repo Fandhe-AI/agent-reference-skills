@@ -20,6 +20,7 @@
 | `DeleteStack` | Deletes a specified stack. | [operations-1.md](operations-1.md#deletestack) |
 | `DeleteStackInstances` | Deletes stack instances for the specified accounts, in the specified Amazon Web Services Regions. | [operations-1.md](operations-1.md#deletestackinstances) |
 | `DeleteStackSet` | Deletes a StackSet. | [operations-1.md](operations-1.md#deletestackset) |
+| `DeleteTypePolicy` | Deletes the type policy for a private resource type. | [operations-2.md](operations-2.md#deletetypepolicy) |
 | `DeregisterType` | Marks an extension or extension version as `DEPRECATED` in the CloudFormation registry, removing it from active use. | [operations-1.md](operations-1.md#deregistertype) |
 | `DescribeAccountLimits` | Retrieves your account's CloudFormation limits, such as the maximum number of stacks that you can create in your ... | [operations-1.md](operations-1.md#describeaccountlimits) |
 | `DescribeChangeSet` | Returns the inputs for the change set and a list of changes that CloudFormation will make if you execute the change set. | [operations-1.md](operations-1.md#describechangeset) |
@@ -52,10 +53,9 @@
 | `GetStackPolicy` | Returns the stack policy for a specified stack. | [operations-1.md](operations-1.md#getstackpolicy) |
 | `GetTemplate` | Returns the template body for a specified stack. | [operations-1.md](operations-1.md#gettemplate) |
 | `GetTemplateSummary` | Returns information about a new or existing template. | [operations-1.md](operations-1.md#gettemplatesummary) |
+| `GetTypePolicy` | Returns the type policy for a private resource type. | [operations-2.md](operations-2.md#gettypepolicy) |
 | `ImportStacksToStackSet` | Import existing stacks into a new StackSets. | [operations-1.md](operations-1.md#importstackstostackset) |
 | `ListChangeSets` | Returns the ID and status of each active change set for a stack. | [operations-1.md](operations-1.md#listchangesets) |
-| `DeleteTypePolicy` | Deletes the type policy for a private resource type. | [operations-2.md](operations-2.md#deletetypepolicy) |
-| `GetTypePolicy` | Returns the type policy for a private resource type. | [operations-2.md](operations-2.md#gettypepolicy) |
 | `ListExports` | Lists all exported output values in the account and Region in which you call this action. | [operations-2.md](operations-2.md#listexports) |
 | `ListGeneratedTemplates` | Lists your generated templates in this Region. | [operations-2.md](operations-2.md#listgeneratedtemplates) |
 | `ListHookResults` | Returns summaries of invoked Hooks. | [operations-2.md](operations-2.md#listhookresults) |

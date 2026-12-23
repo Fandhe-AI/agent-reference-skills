@@ -48,7 +48,9 @@ The stricter of the CLI `--target` flag and a group's `target` wins. A group wit
 ## Notes
 
 - Added in v15.1.1
-- All filter properties (`dependencies`, `dependencyTypes`, `packages`, `specifierTypes`, `label`) are optional; omitted properties match all values
+- All filter properties (`dependencies`, `dependencyTypes`, `packages`, `specifierTypes`, `label`) are optional; omitted properties match all values, except that no `dependencies` never selects a scoped override
+- A scoped override is only selected by a `dependencies` pattern that matches its key, such as `qar@1>zoo` or `**>zoo`. Unless an update group or `--dependencies` selects it this way, it is not offered updates and stays `IsScopedOverride`
+- Source: https://syncpack.dev/update-groups/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

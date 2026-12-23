@@ -64,10 +64,10 @@ println!("DONE");
 
 - The code blocks are fragments of one async function (`pub async fn sample(project_id: &str, region: &str) -> anyhow::Result<()>`); the function-signature blocks are omitted.
 - The regional example uses Secret Manager's regional endpoint pattern `secretmanager.{region}.rep.googleapis.com`. Other services have their own endpoint hostnames.
-- `with_endpoint` is a `ClientBuilder` method (google-cloud-gax 1.15.0). Its doc comment examples use `http://private.googleapis.com`; use `https://` for real endpoints and reserve plain `http://` for a local emulator.
+- `with_endpoint` is a `ClientBuilder` method (google-cloud-gax 1.16.0). Its doc comment examples use `http://private.googleapis.com`; use `https://` for real endpoints and reserve plain `http://` for a local emulator.
 - Related universe-domain setting: see `configure-client.md`.
 - Source: https://docs.cloud.google.com/rust/docs/override-default-endpoint (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/client_builder.rs (retrieved 2026-11-16; google-cloud-gax 1.15.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/client_builder.rs (retrieved 2026-12-23; google-cloud-gax 1.16.0)
 
 ## Related
 

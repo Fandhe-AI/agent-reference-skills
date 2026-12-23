@@ -1,3 +1,7 @@
+---
+source: https://zod.dev/basics
+---
+
 # Basic Usage
 
 Core concepts for defining schemas, parsing data, handling errors, and inferring types.
@@ -120,6 +124,8 @@ z.validate(z.string(), "hi"); // true
 
 Use `.validateAsync()` for schemas with async refinements or transforms. On a compiled schema (`z.compile()`), `.validate()` answers directly from the compiled fast path.
 
+`.validate()` never builds an error, but it does not always stop at the first failure. In 4.6.7, `z.array()` exits early on aborting failures (a type mismatch, or `abort: true`), while an uncompiled `z.record()` reads every entry, and an uncompiled array still reads the remaining elements after a failed `.min()` or default `.refine()` (see [Notes](#notes)). `.safeParse()` reports every issue in the input, so its work grows with the input: a million invalid array elements produce a million issues. Switching to `.validate()` alone therefore does not bound the work: bound large untrusted input before it reaches the schema, with a request body size limit or a length check such as `Array.isArray(x) && x.length <= N` before calling `.parse()` / `.validate()`.
+
 ## Inferring Types
 
 Zod infers a static type from your schema definitions. You can extract this type with the `z.infer<>` utility and use it however you like.
@@ -198,6 +204,9 @@ z.toZod<{ level: Level }>()(z.object({ level: z.enum(["noob", "pro"]) })); // ty
 - Since 4.6, `.safeParse()` builds its error lazily: error maps (global, locale, and per-schema `error`) run on the first read of `result.error`, not at parse time, so a `z.config()` swap between the parse and the read takes effect. An error map with a side effect never runs if nothing reads the error. `.parse()` is unaffected: it builds and throws its error immediately
 - Since 4.5, `.safeParse()` no longer captures a stack trace on failure (failure-path parses about 7.5x faster)
 - `.validate()` / `.validateAsync()` arrived in 4.6; `z.toZod<T>()` in 4.5
+- Adapted: the official page says `.validate()` stops at the first failure and offers it as an alternative to bounding the input. The early exit is conditional, so the paragraph under `.validate(data)` states the conditions and requires an input bound applied before the schema (the request body limit and length check are additions, not in the official page)
+- Scope of the early exit in 4.6.7 (measured with zod@4.6.7): in `z.array()` it applies to aborting failures (a type mismatch, or `abort: true`). An uncompiled `z.record()` reads every entry even when each value is a type mismatch (a compiled one stops at the first), so bound it with a request body limit. In arrays, after a `.min()` or default `.refine()` failure, an uncompiled array still reads the remaining elements (with a default `.refine()`, a compiled one does too), so also apply one of the bounds above. Do not rely on `.max()` for this: 4.6.7 rejects an oversized array before parsing elements only when `.max()` precedes any non-size check such as `.refine()` or `.overwrite()`; after one of those, and in 4.6.0, every element is still parsed (measured). See https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/schemas.ts#L1920 and https://github.com/colinhacks/zod/blob/v4.6.7/packages/zod/src/v4/core/schemas.ts#L1847
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/basics.mdx (fetched 2026-12-23)
 
 ## Related
 

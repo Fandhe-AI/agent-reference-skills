@@ -65,11 +65,12 @@ skills/gcp-agent-platform/
     rest-schemas/                    # 機械生成: メッセージスキーマ（5 API）
       README.md
       aiplatform/ agentregistry/ deepreview/ ml/ datalabeling/
-    iam/                             # 機械生成: IAM roles-permissions（19 ファイル）
+    iam/                             # 機械生成: IAM roles-permissions（26 ファイル）
       README.md
       aiplatform-1.md ... aiplatform-6.md
       automl.md automlrecommendations.md cloudaicompanion-1.md cloudaicompanion-2.md
       datalabeling.md geminicloudassist-1.md ... geminicloudassist-4.md
+      agentgateway.md agentidentity.md agentregistry.md businessaicode.md generativelanguage.md iamconnectors.md mcp.md
       geminicodeassistmanagement.md ml.md seclm.md vectorsearch.md
     overview-setup-sdk/              # 11 ページ
     text-generation-structured-output/  # 3 ページ
@@ -98,8 +99,8 @@ skills/gcp-agent-platform/
 手書きの 22 カテゴリが合計 158 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 56 / `agent-identity` 100 / `agent-registry` 85 / `developer-knowledge` 9 / `mldiagnostics` 14（このほか `agent-registry` に、配下のコマンドがすべて hidden のコマンドグループの見出しが 1 件。`gcloud alpha agent-registry operations`）
-- `references/rest/` `references/rest-schemas/` の API（5）: `aiplatform`（Agent Platform API。スキーマ 3859）/ `agentregistry`（75）/ `deepreview`（29）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
-- `references/iam/` は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search の事前定義ロールと権限
+- `references/rest/` `references/rest-schemas/` の API（5）: `aiplatform`（Agent Platform API。スキーマ 3994）/ `agentregistry`（75）/ `deepreview`（29）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
+- `references/iam/` は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search、Agent Gateway、Agent Identity API、Agent Registry、IAM Connectors、Google Cloud MCP servers、Gemini API、Business AI Code の事前定義ロールと権限
 
 ## 探索手順
 

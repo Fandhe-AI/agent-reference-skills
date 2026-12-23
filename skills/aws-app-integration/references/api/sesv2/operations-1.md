@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
 ---
 
-# Amazon Simple Email Service operations (sesv2) (part 1/2)
+# Amazon Simple Email Service operations (sesv2) (part 1/3)
 
 ## Signature / Usage
 
@@ -75,7 +75,7 @@ Response (`CancelExportJobResponse`):
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CancelExportJob`, lines 881-887 of the model file, verbatim): Cancel export job
+Example from the model (`smithy.api#examples` of `CancelExportJob`, lines 888-894 of the model file, verbatim): Cancel export job
 
 ```json
           {
@@ -109,6 +109,7 @@ Request (`CreateConfigurationSetRequest`):
 | `VdmOptions` | [VdmOptions](shapes-2.md#vdmoptions) | body | no |  | An object that defines the VDM options for emails that you send using the configuration set. |
 | `ArchivingOptions` | [ArchivingOptions](shapes-1.md#archivingoptions) | body | no |  | An object that defines the MailManager archiving options for emails that you send using the configuration set. |
 | `MessageSecurityOptions` | [MessageSecurityOptions](shapes-2.md#messagesecurityoptions) | body | no |  | The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set. |
+| `ContactListOptions` | [ContactListOptions](shapes-2.md#contactlistoptions) | body | no |  | An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.<br>If the contact list or the topic that you specify doesn't exist, the request fails with a `NotFoundException`.<br>When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow `ses:CreateConfigurationSet` on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an `AccessDeniedException`. |
 
 Response (`CreateConfigurationSetResponse`):
 
@@ -154,7 +155,8 @@ Request (`CreateContactRequest`):
 | `EmailAddress` | string | body | yes |  | The contact's email address. |
 | `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | body | no |  | The contact's preferences for being opted-in to or opted-out of topics. |
 | `UnsubscribeAll` | boolean | body | no | model default `false` | A boolean value status noting if the contact is unsubscribed from all contact list topics. |
-| `AttributesData` | string | body | no |  | The attribute data attached to a contact. |
+| `AttributesData` | string | body | no | length 0..1000; sensitive | The attribute data attached to a contact. The value can have a maximum of 1,000 characters.<br>If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a `BadRequestException` and doesn't create the contact in any of the following cases:<br>- The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.<br>- The attribute data has a key, at any nesting level, that isn't in the schema.<br>- A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.<br>- A nested schema attribute is sent as one dotted key, such as `{"address.city": "Seattle"}` instead of `{"address": {"city": "Seattle"}}`.<br>Schema attributes are optional, and a null value counts as an absent attribute. |
+| `DefaultSubscriptionStatus` | [DefaultContactSubscriptionStatus](shapes-2.md#defaultcontactsubscriptionstatus) | body | no |  | The default subscription status of the contact. If you don't specify a value, the contact uses `INHERIT`. |
 
 Response (`CreateContactResponse`):
 
@@ -178,6 +180,7 @@ Request (`CreateContactListRequest`):
 | `Topics` | list<[Topic](shapes-2.md#topic)> | body | no |  | An interest group, theme, or label within a list. A contact list can have multiple topics. |
 | `Description` | string | body | no |  | A description of what the contact list is about. |
 | `Tags` | list<[Tag](shapes-2.md#tag)> | body | no |  | The tags associated with a contact list. |
+| `AttributesSchema` | map<string, [ContactAttributeType](shapes-2.md#contactattributetype)> | body | no | length 0..20 | The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is `ACTIVE` as soon as the contact list is created.<br>The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with `ses:`. An attribute can't be named `*`, because `ListContacts` reserves that name in `AttributesToGet`. Each type must be `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a `BadRequestException`.<br>In an attribute name, a period (.) separates nesting levels. For example, `address.city` names the `city` value inside `address`, written as `{"address": {"city": ...}}`. A name can have at most 5 levels, a level can't be empty or contain `[`, `]`, or `\`, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as `address` together with `address.city`. |
 
 Response (`CreateContactListResponse`):
 
@@ -353,13 +356,89 @@ Response (`CreateExportJobResponse`):
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
+Example from the model (`smithy.api#examples` of `CreateExportJob`, lines 2902-2939 of the model file, verbatim): Create Metrics export job
+
+```json
+          {
+            "title": "Create Metrics export job",
+            "documentation": "Creates a new export job for Metrics data",
+            "input": {
+              "ExportDestination": {
+                "DataFormat": "CSV"
+              },
+              "ExportDataSource": {
+                "MetricsDataSource": {
+                  "Dimensions": {
+                    "ISP": [
+                      "*"
+                    ]
+                  },
+                  "StartDate": "2023-07-01T00:00:00Z",
+                  "EndDate": "2023-07-02T00:00:00Z",
+                  "Metrics": [
+                    {
+                      "Name": "SEND",
+                      "Aggregation": "VOLUME"
+                    },
+                    {
+                      "Name": "COMPLAINT",
+                      "Aggregation": "VOLUME"
+                    },
+                    {
+                      "Name": "COMPLAINT",
+                      "Aggregation": "RATE"
+                    }
+                  ],
+                  "Namespace": "VDM"
+                }
+              }
+            },
+            "output": {
+              "JobId": "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `CreateExportJob`, lines 2940-2967 of the model file, verbatim): Create Message Insights export job
+
+```json
+          {
+            "title": "Create Message Insights export job",
+            "documentation": "Creates a new export job for Message Insights data",
+            "input": {
+              "ExportDataSource": {
+                "MessageInsightsDataSource": {
+                  "StartDate": "2023-07-01T00:00:00Z",
+                  "EndDate": "2023-07-02T00:00:00Z",
+                  "Include": {
+                    "Subject": [
+                      "Hello"
+                    ]
+                  },
+                  "Exclude": {
+                    "FromEmailAddress": [
+                      "hello@example.com"
+                    ]
+                  }
+                }
+              },
+              "ExportDestination": {
+                "DataFormat": "CSV"
+              }
+            },
+            "output": {
+              "JobId": "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+            }
+          }
+```
+
 ### `CreateImportJob`
 
 - Creates an import job for a data destination.
 - HTTP: `POST /v2/email/import-jobs` (success 200)
 - CLI: `aws sesv2 create-import-job`
 - boto3: `create_import_job` (client `sesv2`)
-- IAM actions: `ses:CreateImportJob`
+- IAM actions: `ses:CreateImportJob`, `ses:GetEmailAddressInsights`, `ses:GetSuppressedDestination`
 
 Request (`CreateImportJobRequest`):
 
@@ -516,7 +595,7 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundExce
 
 ### `DeleteContactList`
 
-- Deletes a contact list and all of the contacts on that list.
+- Deletes a contact list and all of the contacts on that list.<br>While a configuration set uses the contact list in its `ContactListOptions`, the request fails.
 - HTTP: `DELETE /v2/email/contact-lists/{ContactListName}` (success 200)
 - CLI: `aws sesv2 delete-contact-list`
 - boto3: `delete_contact_list` (client `sesv2`)
@@ -819,6 +898,7 @@ Response (`GetConfigurationSetResponse`):
 | `VdmOptions` | [VdmOptions](shapes-2.md#vdmoptions) | body |  | An object that contains information about the VDM preferences for your configuration set. |
 | `ArchivingOptions` | [ArchivingOptions](shapes-1.md#archivingoptions) | body |  | An object that defines the MailManager archive where sent emails are archived that you send using the configuration set. |
 | `MessageSecurityOptions` | [MessageSecurityOptions](shapes-2.md#messagesecurityoptions) | body |  | The message security options that are applied to the configuration set, such as the signing scheme used for messages that you send with the configuration set. |
+| `ContactListOptions` | [ContactListOptions](shapes-2.md#contactlistoptions) | body |  | An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
@@ -865,12 +945,14 @@ Response (`GetContactResponse`):
 |---|---|---|---|---|
 | `ContactListName` | string | body |  | The name of the contact list to which the contact belongs. |
 | `EmailAddress` | string | body |  | The contact's email address. |
-| `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | body |  | The contact's preference for being opted-in to or opted-out of a topic.> |
-| `TopicDefaultPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | body |  | The default topic preferences applied to the contact. |
+| `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | body |  | The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`. |
+| `TopicDefaultPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | body |  | The default topic preferences applied to the contact. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`. |
 | `UnsubscribeAll` | boolean | body | model default `false` | A boolean value status noting if the contact is unsubscribed from all contact list topics. |
-| `AttributesData` | string | body |  | The attribute data attached to a contact. |
+| `AttributesData` | string | body | length 0..1000; sensitive | The attribute data attached to a contact. |
 | `CreatedTimestamp` | timestamp | body |  | A timestamp noting when the contact was created. |
 | `LastUpdatedTimestamp` | timestamp | body |  | A timestamp noting the last time the contact's information was updated. |
+| `ContactExpiryTime` | timestamp | body |  | The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set `DefaultSubscriptionStatus` to `INHERIT`. If this value is absent, Amazon SES doesn't delete the contact. |
+| `DefaultSubscriptionStatus` | [DefaultContactSubscriptionStatus](shapes-2.md#defaultcontactsubscriptionstatus) | body |  | The default subscription status of the contact. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
@@ -898,6 +980,7 @@ Response (`GetContactListResponse`):
 | `CreatedTimestamp` | timestamp | body |  | A timestamp noting when the contact list was created. |
 | `LastUpdatedTimestamp` | timestamp | body |  | A timestamp noting the last time the contact list was updated. |
 | `Tags` | list<[Tag](shapes-2.md#tag)> | body |  | The tags associated with a contact list. |
+| `AttributesSchemaDetails` | map<string, [ContactAttributesSchemaDetail](shapes-2.md#contactattributesschemadetail)> | body | length 0..20 | The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name. |
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
@@ -1118,7 +1201,7 @@ Response (`GetEmailAddressInsightsResponse`):
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetEmailAddressInsights`, lines 6275-6308 of the model file, verbatim): Get Email Address Insights
+Example from the model (`smithy.api#examples` of `GetEmailAddressInsights`, lines 7433-7466 of the model file, verbatim): Get Email Address Insights
 
 ```json
           {
@@ -1370,109 +1453,13 @@ Response (`GetReputationEntityResponse`):
 
 Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-### `GetSuppressedDestination`
-
-- Retrieves information about a specific email address that's on the suppression list for your account or for a specific tenant. To target a tenant's suppression list, specify the `TenantName` parameter. If you omit `TenantName`, the operation targets the account-level suppression list.
-- HTTP: `GET /v2/email/suppression/addresses/{EmailAddress}` (success 200)
-- CLI: `aws sesv2 get-suppressed-destination`
-- boto3: `get_suppressed_destination` (client `sesv2`)
-- IAM actions: `ses:GetSuppressedDestination`
-
-Request (`GetSuppressedDestinationRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `EmailAddress` | string | uri | yes |  | The email address that's on the suppression list for your account or for the specified tenant. |
-| `TenantName` | string | query `TenantName` | no | length 1.. | The name of the tenant whose suppression list you want to query. If you omit this parameter, the operation targets the account-level suppression list. |
-
-Response (`GetSuppressedDestinationResponse`):
-
-| Name | Type | In | Constraints | Description |
-|---|---|---|---|---|
-| `SuppressedDestination` | [SuppressedDestination](shapes-2.md#suppresseddestination) | body |  | An object containing information about the suppressed email address. |
-
-Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
-
-### `GetTenant`
-
-- Get information about a specific tenant, including the tenant's name, ID, ARN, creation timestamp, tags, sending status, and suppression attributes.
-- HTTP: `POST /v2/email/tenants/get` (success 200)
-- CLI: `aws sesv2 get-tenant`
-- boto3: `get_tenant` (client `sesv2`)
-- IAM actions: `ses:GetTenant`
-
-Request (`GetTenantRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `TenantName` | string | body | yes | length 1.. | The name of the tenant to retrieve information about. |
-
-Response (`GetTenantResponse`):
-
-| Name | Type | In | Constraints | Description |
-|---|---|---|---|---|
-| `Tenant` | [Tenant](shapes-2.md#tenant) | body |  | A structure that contains details about the tenant. |
-
-Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
-
-### `ListConfigurationSets`
-
-- List all of the configuration sets associated with your account in the current region.<br>Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
-- HTTP: `POST /v2/email/list-configuration-sets` (success 200)
-- CLI: `aws sesv2 list-configuration-sets`
-- boto3: `list_configuration_sets` (client `sesv2`)
-- IAM actions: `ses:ListConfigurationSets`
-- Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `PageSize`
-
-Request (`ListConfigurationSetsRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `Filter` | map<[ConfigurationSetFilterKey](shapes-1.md#configurationsetfilterkey), string> | body | no |  | An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name. |
-| `NextToken` | string | body | no |  | A token returned from a previous call to `ListConfigurationSets` to indicate the position in the list of configuration sets. |
-| `PageSize` | integer | body | no |  | The number of results to show in a single call to `ListConfigurationSets`. If the number of results is larger than the number you specified in this parameter, then the response includes a `NextToken` element, which you can use to obtain additional results. |
-
-Response (`ListConfigurationSetsResponse`):
-
-| Name | Type | In | Constraints | Description |
-|---|---|---|---|---|
-| `ConfigurationSets` | list<string> | body |  | An array that contains all of the configuration sets in your Amazon SES account in the current Amazon Web Services Region. |
-| `NextToken` | string | body |  | A token that indicates that there are additional configuration sets to list. To view additional configuration sets, issue another request to `ListConfigurationSets`, and pass this token in the `NextToken` parameter. |
-
-Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
-
-### `ListContactLists`
-
-- Lists all of the contact lists available.<br>If your output includes a "NextToken" field with a string value, this indicates there may be additional contacts on the filtered list - regardless of the number of contacts returned.
-- HTTP: `GET /v2/email/contact-lists` (success 200)
-- CLI: `aws sesv2 list-contact-lists`
-- boto3: `list_contact_lists` (client `sesv2`)
-- IAM actions: `ses:ListContactLists`
-- Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `PageSize`
-
-Request (`ListContactListsRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `PageSize` | integer | query `PageSize` | no |  | Maximum number of contact lists to return at once. Use this parameter to paginate results. If additional contact lists exist beyond the specified limit, the `NextToken` element is sent in the response. Use the `NextToken` value in subsequent requests to retrieve additional lists. |
-| `NextToken` | string | query `NextToken` | no |  | A string token indicating that there might be additional contact lists available to be listed. Use the token provided in the Response to use in the subsequent call to ListContactLists with the same parameters to retrieve the next page of contact lists. |
-
-Response (`ListContactListsResponse`):
-
-| Name | Type | In | Constraints | Description |
-|---|---|---|---|---|
-| `ContactLists` | list<[ContactList](shapes-1.md#contactlist)> | body |  | The available contact lists. |
-| `NextToken` | string | body |  | A string token indicating that there might be additional contact lists available to be listed. Copy this token to a subsequent call to `ListContactLists` with the same parameters to retrieve the next page of contact lists. |
-
-Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sesv2/2019-09-27/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sesv2/2019-09-27/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sesv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sesv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

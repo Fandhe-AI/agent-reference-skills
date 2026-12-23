@@ -30,9 +30,10 @@ val flow: Flow<PagingData<User>> = Pager(
 
 ## Notes
 
-- `getRefreshKey(state: PagingState<Key, Value>)` replaces the old positional/key-based refresh logic; return `state.anchorPosition` for positional keys or look up the closest item's key via `state.closestItemToPosition(...)` for item keys. (The official migration guide's own snippet spells this `getClosestItemToPosition`; the actual `PagingState` API surface has no `get`-prefixed overload — only `closestItemToPosition`.)
+- `getRefreshKey(state: PagingState<Key, Value>)` replaces the old positional/key-based refresh logic; return `state.anchorPosition` for positional keys or look up the closest item's key via `state.closestItemToPosition(...)` for item keys.
 - Partial migration is supported: migrate only `DataSource` → `PagingSource` and keep the existing `PagedListAdapter` presentation layer, migrating incrementally.
 - Gradle: `androidx.paging:paging-runtime:3.x.x` (Views) and `androidx.paging:paging-compose:3.x.x` (Compose) replace the Paging 2 artifact.
+- Source: https://developer.android.com/topic/libraries/architecture/paging/v3-migration (fetched 2026-12-23).
 - This is a migration guide, not a stable API surface — always confirm current class/method names against the linked API pages before writing migration code.
 
 ## Related

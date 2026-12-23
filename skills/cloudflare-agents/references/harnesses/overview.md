@@ -12,16 +12,16 @@ Snippet taken from https://developers.cloudflare.com/agents/harnesses/pi/
 
 ```ts
 harness = new PiHarness({
-	harness: ({ storage, context, onWake }) => {
+	harness: ({ storage, context, instrument }) => {
 		const models = createModels();
 		models.setProvider(this.ai.provider);
 		return Harness.open(
 			storage,
-			{ models, registry: this.registry, onWake },
+			instrument({ models, registry: this.registry }),
 			context,
 		);
 	},
-	defaults: { model: this.ai("@cf/zai-org/glm-5.3-flash") },
+	defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
 });
 
 lifecycle = Lifecycle.install(this).use(this.harness);
@@ -76,6 +76,8 @@ Explore the experimental [self-modifying](./self-modifying.md) example for an ag
 - Division of labor: the Agents SDK runtime answers "where does this agent live and how does it stay durable" (startup/durable jobs, routing, installed capabilities such as WebSockets, shared state, scheduling, MCP connections); the harness answers "what does this agent do on each turn".
 - Conversation storage depends on the harness: Pi and OpenCode manage their own transcripts; Claude Code and Codex keep their records in a SQLite-backed `HarnessStore`; Think and `AIChatAgent` install the SDK's `Sessions` capability.
 - Distinction: the underlying `Agent` base class and its APIs belong to the sibling agent-class category of this skill. Model providers: Workers AI belongs to the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); OpenAI / Anthropic / Gemini SDKs belong to their provider skills (by name, e.g. `openai-api-core`, `anthropic-api-core`, `google-gemini-api`). Code-execution isolation through Sandbox belongs to the cloudflare-sandbox-containers skill (sandbox; https://developers.cloudflare.com/sandbox/).
+
+- Source (snippet): https://developers.cloudflare.com/agents/harnesses/pi/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 
 ## Related
 

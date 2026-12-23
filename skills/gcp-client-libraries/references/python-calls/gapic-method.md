@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/gapic_v1/method.py
+source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/gapic_v1/method.py
 ---
 
 # gapic_v1.method: DEFAULT and per-call retry / timeout
@@ -30,6 +30,7 @@ def wrap_method(
     is_streaming=False,
     kind=_DEFAULT_TRANSPORT_KIND,
     default_host=None,
+    service_logger=None,
 ):
 ```
 
@@ -60,16 +61,17 @@ The late-wrapping order: `func` is first wrapped with the timeout, then with the
 | `is_streaming` | `bool` | `False` | Whether the RPC is streaming. Streaming methods are currently gated and do not generate Tier 3 spans. |
 | `kind` | `str` | `"grpc"` | Transport kind. Allowed values for OpenTelemetry method tracing are `"grpc"` and `"rest"`. |
 | `default_host` | `Optional[str]` | `None` | Fallback transport host when `api_endpoint` is not set on `client_options`. |
+| `service_logger` | `Optional[logging.Logger]` | `None` | Service-scoped logger of the calling client library, bound during each RPC call so downstream transport logs route to it. |
 
 ## Notes
 
-- Applies to google-api-core 2.44.0 (PyPI), Python `>=3.10`.
+- Applies to google-api-core 2.46.2 (PyPI), Python `>=3.10`.
 - Source inconsistency: the `wrap_method` docstring example constructs `default_retry = retry.Retry(deadline=60)` (the `deadline` argument is DEPRECATED, see `retry.md`) and `default_timeout = timeout.Timeout(deadline=60)`, and the `default_timeout` argument is typed `google.api_core.Timeout`, but `google/api_core/timeout.py` defines no `Timeout` class (it defines `TimeToDeadlineTimeout`, `ConstantTimeout`, `ExponentialTimeout`). The example is therefore not reproduced here. The example also omits `default_timeout` from its `wrap_method(get_topic, default_retry)` call.
 - The docstring says a numeric `default_timeout` is accepted ("Can also be specified as an int or float"); `timeout.md` describes the timeout classes.
 - Per-call `retry=` accepts a `retry.Retry` (see `retry.md`); the same keyword is documented on client methods in the `Retry` module docstring.
 - Idempotency: passing `retry=` with a broad predicate to a non-idempotent method can duplicate side effects; use request IDs where the API supports them. This note is not from the docstring.
 - This is the Google Cloud client library (`google-cloud-*`) GAPIC layer, distinct from the `google-genai` Gemini SDK (the `google-gemini-api` skill).
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/gapic_v1/method.py (retrieved 2026-11-16; pinned at tag google-api-core-v2.44.0)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/gapic_v1/method.py (retrieved 2026-12-23; pinned at tag google-api-core-v2.46.2)
 - Snippet taken from the source above (public signatures). Blocks are fragments.
 
 ## Related

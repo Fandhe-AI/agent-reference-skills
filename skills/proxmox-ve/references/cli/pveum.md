@@ -30,7 +30,7 @@ pveum help [<COMMAND>]
 | `role modify <roleid>` | Modify role privileges |
 | `role delete <roleid>` | Delete a role |
 | `role list` | List all roles |
-| `realm add <realm>` | Add an authentication realm |
+| `realm add <realm> --type <string>` | Add an authentication realm |
 | `realm modify <realm>` | Modify realm settings |
 | `realm delete <realm>` | Delete a realm |
 | `realm list` | List all realms |
@@ -39,10 +39,10 @@ pveum help [<COMMAND>]
 | `pool modify <poolid>` | Modify pool configuration |
 | `pool delete <poolid>` | Delete a resource pool |
 | `pool list` | List all resource pools |
-| `acl modify` | Add or modify an ACL entry |
-| `acl delete` | Remove an ACL entry |
+| `acl modify <path> --roles <string>` | Add or modify an ACL entry |
+| `acl delete <path> --roles <string>` | Remove an ACL entry |
 | `acl list` | List all ACL entries |
-| `ticket <userid>` | Generate an authentication ticket |
+| `ticket <username>` | Generate an authentication ticket |
 
 ## Options / Props
 
@@ -51,7 +51,7 @@ Key options for `pveum user add` / `pveum user modify`:
 | Name | Type | Description |
 |------|------|-------------|
 | `<userid>` | string | User ID in `name@realm` format |
-| `--password` | string | User password |
+| `--password` | string | `add` only: initial password |
 | `--enable` | boolean | Enable account (default: 1) |
 | `--expire` | integer | Expiry timestamp (Unix epoch, 0 = never) |
 | `--groups` | list | Group membership |
@@ -71,7 +71,7 @@ Key options for `pveum acl modify`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--path` | string | ACL path (e.g. `/`, `/vms/100`, `/storage/local`) |
+| `<path>` | string | ACL path, positional argument (e.g. `/`, `/vms/100`, `/storage/local`) |
 | `--roles` | list | Roles to assign |
 | `--users` | list | User IDs to apply ACL to |
 | `--groups` | list | Group IDs to apply ACL to |
@@ -93,8 +93,8 @@ Key options for `pveum user token add`:
 - `pveum realm sync` is available for LDAP, AD, and OpenID realms.
 - Roles are sets of privileges; built-in roles include `Administrator`, `PVEVMAdmin`, `PVEDatastoreAdmin`, etc.
 - `pveum user token modify <userid> <tokenid> --expire <timestamp> --regenerate 1` rotates a token in place when the datacenter `token-policy` sets `allow-extension-on-regenerate`; the new secret is shown once.
-- Pools can also contain SDN VNets: `pveum pool modify <poolid> --type network ...` (`--type <lxc|network|qemu|storage>`), with `--network vnet/<zone>/<vnet>[/<tag>|/*]`; all nodes must run pve-manager 9.2.34 or newer.
-- Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Pools can also contain SDN VNets: `pveum pool modify <poolid> --network vnet/<zone>/<vnet>[/<tag>|/*]` (`--type <lxc|network|qemu|storage>` is a filter of `pveum pool list` and requires `--poolid`); all nodes must run pve-manager 9.2.34 or newer.
+- Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

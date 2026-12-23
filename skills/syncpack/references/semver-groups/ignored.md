@@ -31,7 +31,7 @@ Must be set to `true` to activate this group type. Marks all matched dependencie
 
 | Type | Default |
 |------|---------|
-| string[] | matches all dependencies |
+| string[] | matches all dependencies except scoped overrides |
 
 Names of dependencies to match. Accepts exact names and glob patterns.
 
@@ -83,6 +83,8 @@ Invalid: filesystem paths, `["my-client", "!@my-repo/**"]`
 - Each dependency matches only the **first** semver group whose criteria it satisfies.
 - `isIgnored` groups do not enforce any range format — matched dependencies are silently skipped during all semver checks.
 - Use this group as a short-term workaround; prefer fixing the root cause over permanent ignore rules.
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/semver-groups/ignored/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

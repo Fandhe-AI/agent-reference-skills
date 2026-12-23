@@ -138,7 +138,7 @@ Error code prefix: N/A. The policy throws no runtime errors; fault variables and
 - The maximum size of each cached object is 256 KB.
 - With `<UseResponseCacheHeaders>` true, Apigee uses the lowest of the header-derived value and `<ExpirySettings>`; `s-maxage` takes precedence over `max-age`. Example: `max-age` 300, `Expires` in three days and `TimeoutInSeconds` 600 gives a TTL from `max-age`.
 - Cache and KVM data are always encrypted (Apigee and Apigee hybrid version 1.4 and later).
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." The hybrid 1.4 minimum version above is kept as in the source.
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." The hybrid 1.4 minimum version above is kept as in the source.
 - The source also shows a video, antipattern and best-practice links, and per-error "Fix" links (their link text is empty in the twin); the example request URLs are omitted.
 - Distance: the general purpose PopulateCache / LookupCache / InvalidateCache policies are on separate pages; this policy is for backend responses.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/response-cache-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

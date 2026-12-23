@@ -13,6 +13,14 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - An audio content block.
 - Version: v1beta1
 
+### `GenaiVertexV1beta1AudioContentAudioMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1AudioContentAudioStaticMediaProcessing`
+
+- Version: v1beta1
+
 ### `GenaiVertexV1beta1AudioData`
 
 - Audio payload used for voice creation.
@@ -125,6 +133,24 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiVertexV1beta1DocumentContent`
 
 - A document content block.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1DocumentContentDocumentMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1DocumentContentDocumentStaticMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1DocumentContentPageProcessingOptions`
+
+- Processing options for paginated documents, such as PDFs, Office documents, and presentations.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1DocumentContentSpreadsheetProcessingOptions`
+
+- Processing options for spreadsheets.
 - Version: v1beta1
 
 ### `GenaiVertexV1beta1DocumentDelta`
@@ -556,6 +582,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 - Version: v1beta1
 
+### `GenaiVertexV1beta1SmartTranscriptionMode`
+
+- Configuration for smart transcription mode.
+- Version: v1beta1
+
 ### `GenaiVertexV1beta1SpeakerConfig`
 
 - Configuration for multi-speaker and speech generation.
@@ -658,9 +689,41 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Tool result step.
 - Version: v1beta1
 
+### `GenaiVertexV1beta1ToolSearch`
+
+- A tool that allows the model to dynamically search for and load tools into the model’s context on demand. This allows clients to avoid loading all tool definitions up front and may help reduce overall token usage and cost.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1ToolSearchCallDelta`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1ToolSearchCallStep`
+
+- Tool search call step.
+- Version: v1beta1
+
+### `GenaiVertexV1beta1ToolSearchCallStepToolSearchCallStepArguments`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1ToolSearchResultDelta`
+
+- Version: v1beta1
+
+### `GenaiVertexV1beta1ToolSearchResultStep`
+
+- Tool search result step.
+- Version: v1beta1
+
 ### `GenaiVertexV1beta1TranscriptionConfig`
 
 - Configuration for speech recognition (transcription).
+- Version: v1beta1
+
+### `GenaiVertexV1beta1TranscriptionMode`
+
+- Configuration for transcription mode.
 - Version: v1beta1
 
 ### `GenaiVertexV1beta1UrlCitation`
@@ -722,6 +785,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - `Value` represents a dynamically typed value which can be either null, a number, a string, a boolean, a recursive struct value, or a list of values. A producer of value is expected to set one of these variants. Absence of any variant indicates an error.
 - Version: v1beta1
 
+### `GenaiVertexV1beta1VerbatimTranscriptionMode`
+
+- Configuration for verbatim transcription mode.
+- Version: v1beta1
+
 ### `GenaiVertexV1beta1VertexAISearchConfig`
 
 - Used to specify configuration for VertexAISearch.
@@ -756,12 +824,12 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GenaiVertexV1beta1Voice`
 
-- A voice resource representing either a custom voice (created via `CreateVoice`) or a prebuilt system voice (returned by `ListVoices`).
+- A voice resource representing either a custom voice that you create or a prebuilt system voice (returned when listing voices).
 - Version: v1beta1
 
 ### `GenaiVertexV1beta1VoicePromptedVoice`
 
-- Parameters for prompted voice generation. Required in `CreateVoice` when `type` is `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted voices.
+- Parameters for prompted voice generation. Required when creating a voice with `type` `"prompted"`. Returned when creating, getting, or listing prompted voices.
 - Version: v1beta1
 
 ### Shape of `GenaiVertexV1beta1AudioContent`
@@ -773,6 +841,8 @@ Generated from the Discovery schema (not in the official docs); values show each
   "channels": "integer (int32)",
   "data": "string (byte)",
   "mimeTypeString": "string",
+  "processingConfig": "GenaiVertexV1beta1AudioContentAudioMediaProcessing",
+  "processingType": "string enum",
   "sampleRate": "integer (int32)",
   "uri": "string"
 }
@@ -787,6 +857,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "channels": 0,
   "data": "",
   "mimeTypeString": "",
+  "processingConfig": {},
+  "processingType": "PROCESSING_UNSPECIFIED",
   "sampleRate": 0,
   "uri": ""
 }
@@ -801,8 +873,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `channels` | integer (int32) | The number of audio channels. |
 | `data` | string (byte) | The audio content. |
 | `mimeTypeString` | string | Flexible MIME type string of the audio, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `processingConfig` | GenaiVertexV1beta1AudioContentAudioMediaProcessing | — |
+| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`. |
 | `sampleRate` | integer (int32) | The sample rate of the audio. |
 | `uri` | string | The URI of the audio. |
+
+### `GenaiVertexV1beta1AudioContentAudioMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `static` | GenaiVertexV1beta1AudioContentAudioStaticMediaProcessing | — |
+
+### `GenaiVertexV1beta1AudioContentAudioStaticMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endOffset` | string (google-duration) | Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `start_offset` if `start_offset` is set. |
+| `startOffset` | string (google-duration) | Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative. |
 
 ### `GenaiVertexV1beta1AudioData` fields
 
@@ -868,6 +955,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `content` | GenaiVertexV1beta1ContentList | Multimodal output of the code execution. |
 | `isError` | boolean | Whether the code execution resulted in an error. |
 | `result` | string | Required. The output of the code execution. |
 
@@ -966,14 +1054,46 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `data` | string (byte) | The document content. |
 | `mimeTypeString` | string | Flexible MIME type string of the document, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `processingConfig` | GenaiVertexV1beta1DocumentContentDocumentMediaProcessing | — |
+| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`. |
+| `resolution` | string enum | The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `ULTRA_HIGH`. |
 | `uri` | string | The URI of the document. |
+
+### `GenaiVertexV1beta1DocumentContentDocumentMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `static` | GenaiVertexV1beta1DocumentContentDocumentStaticMediaProcessing | — |
+
+### `GenaiVertexV1beta1DocumentContentDocumentStaticMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `pageOptions` | GenaiVertexV1beta1DocumentContentPageProcessingOptions | Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations). |
+| `spreadsheetOptions` | GenaiVertexV1beta1DocumentContentSpreadsheetProcessingOptions | Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods). |
+
+### `GenaiVertexV1beta1DocumentContentPageProcessingOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE`. |
+| `endPage` | integer (int32) | Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set. |
+| `startPage` | integer (int32) | Optional. 1-indexed start page, inclusive. |
+
+### `GenaiVertexV1beta1DocumentContentSpreadsheetProcessingOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a spreadsheet. Values: `CONTENT_LAYER_UNSPECIFIED`, `VISUAL`, `DATA`, `FORMULAS`. |
+| `sheetIndex` | integer (int32) | Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted. |
+| `visibleCells` | string | Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used. |
 
 ### `GenaiVertexV1beta1DocumentDelta` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `data` | string (byte) | — |
-| `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_PDF`, `TYPE_CSV`. |
+| `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_PDF`, `TYPE_CSV`, `TYPE_PPTX`, `TYPE_PPT`, `TYPE_ODP`, `TYPE_DOCX`, `TYPE_DOC`, `TYPE_DOTX`, `TYPE_ODT`, `TYPE_XLSX`, `TYPE_XLS`, `TYPE_ODS`. |
 | `uri` | string | — |
 
 ### `GenaiVertexV1beta1DynamicAgentConfig` fields
@@ -986,7 +1106,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `environmentId` | string | Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one. |
+| `customConfig` | `map<string, any>` | Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`. |
+| `environmentId` | string | Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment. |
+| `mode` | string enum | The compute lifecycle mode for this environment. Values: `ENVIRONMENT_MODE_UNSPECIFIED`, `ON_DEMAND`, `SELF_HOSTED`. |
 | `networkAllowlist` | GenaiVertexV1beta1EnvironmentConfigEnvironmentNetworkEgressAllowlist | Allow only specific domains. |
 | `networkMode` | string enum | Network egress mode. Values: `NETWORK_MODE_UNSPECIFIED`, `DISABLED`. |
 | `sources` | `array<GenaiVertexV1beta1EnvironmentConfigSource>` | — |
@@ -1071,9 +1193,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `deferLoading` | boolean | If true, the function's loading is deferred. |
 | `description` | string | A description of the function. |
 | `name` | string | The name of the function. |
 | `parameters` | GenaiVertexV1beta1Value | The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced. |
+| `shortDescription` | string | A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true. |
 
 ### `GenaiVertexV1beta1FunctionCallStep` fields
 
@@ -1108,7 +1232,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `stopSequences` | `array<string>` | A list of character sequences that will stop output interaction. |
 | `structuredSpeechConfig` | GenaiVertexV1beta1SpeakerConfig | Speech and multi-speaker configuration. |
 | `temperature` | number (float) | Controls the randomness of the output. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
-| `thinkingLevel` | string enum | The level of thought tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `THINKING_LEVEL_MINIMAL`, `THINKING_LEVEL_LOW`, `THINKING_LEVEL_MEDIUM`, `THINKING_LEVEL_HIGH`. |
+| `thinkingLevel` | string enum | The level of thought tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `THINKING_LEVEL_MINIMAL`, `THINKING_LEVEL_LOW`, `THINKING_LEVEL_MEDIUM`, `THINKING_LEVEL_HIGH`, `THINKING_LEVEL_XHIGH`. |
 | `thinkingSummaries` | string enum | Whether to include thought summaries in the response. Values: `THINKING_SUMMARIES_UNSPECIFIED`, `THINKING_SUMMARIES_AUTO`, `THINKING_SUMMARIES_NONE`. |
 | `toolChoiceConfig` | GenaiVertexV1beta1ToolChoiceConfig | The config for the tool choice. |
 | `toolChoiceMode` | string enum | The mode of the tool choice. Values: `TOOL_CHOICE_TYPE_UNSPECIFIED`, `AUTO`, `ANY`, `NONE`, `VALIDATED`. |
@@ -1289,7 +1413,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `agentInteraction` | GenaiVertexV1beta1AgentInteraction | Interaction for generating the completion using agents. |
 | `content` | GenaiVertexV1beta1Content | The content for the interaction. |
-| `continuationToken` | string (byte) | Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged in CreateInteraction to continue decoding. |
+| `continuationToken` | string (byte) | Opaque token to resume a long decode. Output: set when status is REQUIRES_CONTINUATION and decoding can be resumed. Input: pass the latest token back unchanged when creating the next interaction to continue decoding. |
 | `created` | string | Required. Output only. The time at which the response was created in ISO 8601 format (YYYY-MM-DDThh:mm:ssZ). |
 | `envId` | string | The environment ID for the interaction. Can be 'remote' for default environment. |
 | `environmentId` | string | Output only. The environment ID for the interaction. Only populated if environment config is set in the request. |
@@ -1391,6 +1515,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `allowedTools` | `array<GenaiVertexV1beta1AllowedTools>` | The allowed tools. |
+| `deferLoading` | boolean | If true, loading of tools on this MCP server is deferred. |
 | `headers` | `map<string, string>` | Optional: Fields for authentication headers, timeouts, etc., if needed. |
 | `name` | string | The name of the MCPServer. |
 | `url` | string | The full URL for the MCPServer endpoint. Example: "https://api.example.com/mcp" |
@@ -1594,6 +1719,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingCall` | GenaiVertexV1beta1ProcessingCallDelta | — |
 | `retrievalCall` | GenaiVertexV1beta1RetrievalCallDelta | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchCall` | GenaiVertexV1beta1ToolSearchCallDelta | — |
 | `urlContextCall` | GenaiVertexV1beta1UrlContextCallDelta | — |
 
 ### `GenaiVertexV1beta1ServerToolResultDelta` fields
@@ -1608,7 +1734,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingResult` | GenaiVertexV1beta1ProcessingResultDelta | — |
 | `retrievalResult` | GenaiVertexV1beta1RetrievalResultDelta | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchResult` | GenaiVertexV1beta1ToolSearchResultDelta | — |
 | `urlContextResult` | GenaiVertexV1beta1UrlContextResultDelta | — |
+
+### `GenaiVertexV1beta1SmartTranscriptionMode` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `sourceText` | string | The source text to be edited or rewritten via voice instructions. When provided, the model performs voice-driven editing and outputs the finalized replacement text. |
 
 ### `GenaiVertexV1beta1SpeakerConfig` fields
 
@@ -1761,6 +1894,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `googleSearch` | GenaiVertexV1beta1GoogleSearch | A tool that can be used by the model to search Google. |
 | `mcpServer` | GenaiVertexV1beta1McpServer | A MCPServer is a server that can be called by the model to perform actions. |
 | `retrieval` | GenaiVertexV1beta1Retrieval | A tool that can be used by the model to retrieve files. |
+| `toolSearch` | GenaiVertexV1beta1ToolSearch | A tool that allows the model to dynamically search for and load tools into the model’s context on demand. |
 | `urlContext` | GenaiVertexV1beta1UrlContext | A tool that can be used by the model to fetch URL context. |
 
 ### `GenaiVertexV1beta1ToolCallStep` fields
@@ -1777,6 +1911,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingCall` | GenaiVertexV1beta1ProcessingCallStep | — |
 | `retrievalCall` | GenaiVertexV1beta1RetrievalCallStep | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchCall` | GenaiVertexV1beta1ToolSearchCallStep | — |
 | `urlContextCall` | GenaiVertexV1beta1UrlContextCallStep | — |
 
 ### `GenaiVertexV1beta1ToolChoiceConfig` fields
@@ -1799,7 +1934,47 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingResult` | GenaiVertexV1beta1ProcessingResultStep | — |
 | `retrievalResult` | GenaiVertexV1beta1RetrievalResultStep | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchResult` | GenaiVertexV1beta1ToolSearchResultStep | — |
 | `urlContextResult` | GenaiVertexV1beta1UrlContextResultStep | — |
+
+### `GenaiVertexV1beta1ToolSearch` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `description` | string | A description of the function. To be set only for client-side execution. |
+| `execution` | string enum | The execution mode of the tool search. Values: `EXECUTION_MODE_UNSPECIFIED`, `SERVER`, `CLIENT`. |
+| `name` | string | The name of the function. To be set only for client-side execution. |
+| `parameters` | GenaiVertexV1beta1Value | The JSON Schema for the function's parameters. To be set only for client-side execution. |
+
+### `GenaiVertexV1beta1ToolSearchCallDelta` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `arguments` | GenaiVertexV1beta1ToolSearchCallStepToolSearchCallStepArguments | — |
+
+### `GenaiVertexV1beta1ToolSearchCallStep` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `arguments` | GenaiVertexV1beta1ToolSearchCallStepToolSearchCallStepArguments | Required. The arguments for tool search. |
+
+### `GenaiVertexV1beta1ToolSearchCallStepToolSearchCallStepArguments` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `functionNames` | `array<string>` | List of function names to load explicitly. |
+
+### `GenaiVertexV1beta1ToolSearchResultDelta` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `result` | `array<GenaiVertexV1beta1Function>` | — |
+
+### `GenaiVertexV1beta1ToolSearchResultStep` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `result` | `array<GenaiVertexV1beta1Function>` | The retrieved function definitions. |
 
 ### `GenaiVertexV1beta1TranscriptionConfig` fields
 
@@ -1809,7 +1984,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `customVocabulary` | `array<string>` | Optional. A list of custom vocabulary phrases to bias the speech recognition model toward recognizing specific terms. |
 | `diarizationMode` | string | Optional. Configures speaker diarization. Supported values: "speaker". Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `languageCodes` | `array<string>` | Optional. BCP-47 language codes providing hints about the languages present in the audio. If omitted or empty, defaults to automatic language detection. |
+| `modeConfig` | GenaiVertexV1beta1TranscriptionMode | — |
+| `modeEnum` | string enum | — Values: `MODE_UNSPECIFIED`, `VERBATIM`, `SMART`. |
 | `timestampGranularities` | `array<string>` | Optional. The granularity of timestamps to include in the transcription output. Supported values: "word". If empty, no timestamps are generated. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
+
+### `GenaiVertexV1beta1TranscriptionMode` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `smart` | GenaiVertexV1beta1SmartTranscriptionMode | — |
+| `verbatim` | GenaiVertexV1beta1VerbatimTranscriptionMode | — |
 
 ### `GenaiVertexV1beta1UrlCitation` fields
 
@@ -1883,11 +2067,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `boolValue` | boolean | Represents a boolean value. |
 | `contentValue` | GenaiVertexV1beta1Content | Represents rich content (text, image, etc.). |
+| `functionValue` | GenaiVertexV1beta1Function | Represents a function schema (for client-side tool search results). |
 | `listValue` | GenaiVertexV1beta1ListValue | Represents a repeated `Value`. |
 | `nullValue` | string enum | Represents a null value. Values: `NULL_VALUE`. |
 | `numberValue` | number (double) | Represents a double value. |
 | `stringValue` | string | Represents a string value. |
 | `structValue` | GenaiVertexV1beta1Struct | Represents a structured value. |
+
+### `GenaiVertexV1beta1VerbatimTranscriptionMode` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `diarizationMode` | string | Optional. Configures speaker diarization. Supported values: "speaker". |
+| `timestampGranularities` | `array<string>` | Optional. The granularity of timestamps to include in the transcription output. Supported values: "word". If empty, no timestamps are generated. |
 
 ### `GenaiVertexV1beta1VertexAISearchConfig` fields
 
@@ -1924,6 +2116,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from the video. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
 | `endOffset` | string (google-duration) | Optional. Segment end time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be non-negative and greater than `start_offset` if `start_offset` is set. |
 | `fps` | number (double) | Optional. Video frame-rate sampling density. |
 | `startOffset` | string (google-duration) | Optional. Segment start time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative. |
@@ -1955,30 +2148,31 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `context` | string | Optional. Optimal usage context or domain (e.g. "Conversational", "Audiobook", "News"). |
 | `description` | string | Optional. Descriptive summary of vocal timbre, personality, and tone. |
 | `displayName` | string | Optional. User-provided display name for a stored voice (`store = true`), or the catalog name for a prebuilt voice. |
-| `expireTime` | string (google-datetime) | Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time is extended when the voice is used for speech synthesis or as a `base_voice` in `CreateVoice`. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire. |
+| `expireTime` | string (google-datetime) | Output only. The timestamp at which a custom stored voice (`store = true`) or replicated voice key (`store = false`) expires. For custom stored voices (`store = true`), this expiration time is extended when the voice is used for speech synthesis or as a `base_voice` when creating another voice. Unset for prebuilt catalog voices (`"prebuilt"`), which do not expire. |
 | `gender` | string | Optional. Perceived voice gender presentation (e.g. "female", "male", "neutral"). |
-| `id` | string | Output only. The unique identifier of the voice. \* For Google-managed custom voices (`store = true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass `voices/{id}` as the `name` in `GetVoice` and `DeleteVoice`, and pass `{id}` directly to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. \* For prebuilt catalog voices (`"prebuilt"` returned by `ListVoices`), this is the speaker name (for example, `Puck` or `Charon`). \* Unset when `CreateVoice` is called with `store = false`. |
-| `key` | string | Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only by `CreateVoice` when `type` is `"replicated"` and `store` is `false`. Pass this key to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. |
+| `id` | string | Output only. The unique identifier of the voice. \* For Google-managed custom voices (`store = true`), this is a generated ID with prefix `voice_` (for example, `voice_abc123def456`). Pass `voices/{id}` as the `name` when getting or deleting the voice, and pass `{id}` directly to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. \* For prebuilt catalog voices (`"prebuilt"` returned when listing voices), this is the speaker name (for example, `Puck` or `Charon`). \* Unset when the voice is created with `store = false`. |
+| `key` | string | Output only. The client-managed voice replication key (with prefix `voicekey_`). Returned only when creating a voice with `type` `"replicated"` and `store` `false`. Pass this key to `SpeechConfig.voice_config.voice` (or `SpeechConfig.voice`) during speech synthesis. |
 | `languageCode` | string | Optional. Primary BCP-47 language tag (e.g. "en-US", "fr-FR"). |
-| `model` | string | Optional. The model used to design or replicate the voice. If omitted in `CreateVoice`, defaults to the latest supported voice design model. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis model. |
+| `model` | string | Optional. The model used to design or replicate the voice. If omitted when creating a voice, defaults to the latest supported voice design model. Returned when creating, getting, or listing custom voices (`"prompted"` and `"replicated"`); unset for `"prebuilt"` voices. Created voices can be synthesized across any supported TTS synthesis model. |
 | `persona` | string | Optional. Intended persona or character archetype (e.g. "Warm, Friendly", "Narrator"). |
 | `pitch` | string enum | Optional. Voice pitch classification. Values: `PITCH_UNSPECIFIED`, `PITCH_LOW`, `PITCH_MEDIUM`, `PITCH_HIGH`. |
-| `prompted` | GenaiVertexV1beta1VoicePromptedVoice | Parameters for prompted voice generation. Required in `CreateVoice` when `type` is `"prompted"`. Returned in `CreateVoice`, `GetVoice`, and `ListVoices` responses for prompted voices. |
+| `prompted` | GenaiVertexV1beta1VoicePromptedVoice | Parameters for prompted voice generation. Required when creating a voice with `type` `"prompted"`. Returned when creating, getting, or listing prompted voices. |
 | `regionCode` | string | Optional. ISO 3166-1 alpha-2 or UN M.49 geographic region code (e.g. "US", "GB", "001"). |
 | `replicated` | GenaiVertexV1beta1VoiceReplicatedVoice | Input only. Parameters for replicated voice generation. Required on input when `type` is `"replicated"`. Not returned in responses. |
-| `sampleAudio` | GenaiVertexV1beta1AudioData | Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated only in `CreateVoice` and `GetVoice` responses when `type` is `"prompted"`; unset in `ListVoices` responses and for `"replicated"` or `"prebuilt"` voices. |
-| `type` | string enum | Required. The type of the voice. In `CreateVoice`, must be `"replicated"` or `"prompted"`. In `ListVoices` responses, may also be `"prebuilt"`. Values: `VOICE_TYPE_UNSPECIFIED`, `VOICE_TYPE_REPLICATED`, `VOICE_TYPE_PROMPTED`, `VOICE_TYPE_PREBUILT`. |
-| `usage` | GenaiVertexV1beta1InteractionUsage | Output only. Token usage statistics for the voice creation request. Populated only in the response of `CreateVoice` when `type` is `"prompted"`; unset for `"replicated"` and in `GetVoice` and `ListVoices` responses. |
+| `sampleAudio` | GenaiVertexV1beta1AudioData | Output only. Sample audio (synthesizer prompt audio) generated for a prompted voice. Populated only when creating or getting a voice with `type` `"prompted"`; unset when listing voices and for `"replicated"` or `"prebuilt"` voices. |
+| `type` | string enum | Required. The type of the voice. When creating a voice, must be `"replicated"` or `"prompted"`. When listing voices, may also be `"prebuilt"`. Values: `VOICE_TYPE_UNSPECIFIED`, `VOICE_TYPE_REPLICATED`, `VOICE_TYPE_PROMPTED`, `VOICE_TYPE_PREBUILT`. |
+| `usage` | GenaiVertexV1beta1InteractionUsage | Output only. Token usage statistics for the voice creation request. Populated only in the response when creating a voice with `type` `"prompted"`; unset for `"replicated"` and when getting or listing voices. |
 
 ### `GenaiVertexV1beta1VoicePromptedVoice` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `baseVoice` | string | Optional. The name or ID of an existing base voice to edit or remix. Use the voice name for prebuilt voices (e.g., `Puck`) or the voice ID for previously created voices (e.g., `voice_abc123`). This can be any prompted or replicated voice that the user has access to. When present, `input` describes relative alterations to make to the base voice. |
 | `input` | string | Required. The natural-language prompt describing the desired voice, e.g. "A deep, booming male voice of a massive evil ogre in his middle years." |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GenaiVertexV1beta1AudioDelta.rate` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description).

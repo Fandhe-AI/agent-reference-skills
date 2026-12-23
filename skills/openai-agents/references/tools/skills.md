@@ -6,7 +6,7 @@ Agent Skills let you upload and reuse versioned bundles of files in hosted and l
 
 ```json
 {
-  "model": "gpt-6-astra",
+  "model": "gpt-6.3-astra",
   "tools": [
     {
       "type": "shell",
@@ -88,6 +88,7 @@ Agents API sessions do not use the hosted shell's `skill_reference` attachment f
 
 ## Notes
 
+- Updated 2026-12-23: the examples use `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-skills (`.md` twin retrieved 2026-12-23).
 - Source: https://developers.openai.com/api/docs/guides/tools-skills (fetched 2026-11-14).
 - Write the skill `description` to say both what it does and when to use it; during discovery the model sees only name and description. `references/` for background, `scripts/` for repeatable actions, `assets/` for templates.
 - Local shell does not support `skill_reference`; provide skill files from local paths in the runtime you control.

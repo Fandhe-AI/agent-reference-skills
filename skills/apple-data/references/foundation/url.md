@@ -58,11 +58,11 @@ let child = url.appending(path: "detail").appending(queryItems: [URLQueryItem(na
 - Bridges to `NSURL`.
 - Prefer URL-based APIs over string paths for file-system access.
 
-### Deprecated in 27.3
+### Listed as deprecated in 27.3 (DocC)
 
-DocC `deprecatedAt` 27.3 (iOS & iPadOS 27.3 beta SDK) with the official replacement message:
+DocC gives `deprecatedAt` 27.3 for these members. Replacements as given by the official pages and the SDK declarations:
 
-| Deprecated | Use instead |
+| Listed as deprecated | Use instead |
 |------------|-------------|
 | `init(fileURLWithPath:)`, `init(fileURLWithPath:isDirectory:)`, `init(fileURLWithPath:relativeTo:)`, `init(fileURLWithPath:isDirectory:relativeTo:)` | `init(filePath:directoryHint:relativeTo:)` |
 | `host`, `path`, `user`, `password`, `query`, `fragment` (properties) | `host(percentEncoded:)`, `path(percentEncoded:)`, `user(percentEncoded:)`, `password(percentEncoded:)`, `query(percentEncoded:)`, `fragment(percentEncoded:)` |
@@ -76,9 +76,9 @@ let fileURL = URL(filePath: "/Users/me/Documents/file.txt")
 let child = fileURL.appending(path: "notes.txt", directoryHint: .notDirectory)
 ```
 
-- Related deprecations at 27.3: `URLComponents.percentEncodedHost` (use `encodedHost`) and `URLSession.streamTask(with:)` (use `nw_connection_t` in Network framework instead)
-- Adapted: the example above combines the replacement APIs listed in the table; it is not an official sample
-- Source: https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:) , https://developer.apple.com/documentation/foundation/url/appendingpathcomponent(_:) , https://developer.apple.com/documentation/foundation/url/path , https://developer.apple.com/documentation/foundation/urlcomponents/percentencodedhost , https://developer.apple.com/documentation/foundation/urlsession/streamtask(with:) (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Also listed as deprecated in 27.3 by DocC: `URLComponents.percentEncodedHost` (use `encodedHost`), `URLSession.streamTask(with:)` (use `nw_connection_t` in Network framework instead), `URLResourceValues.typeIdentifier` (use `contentType`, which needs `import UniformTypeIdentifiers`), and `URLSessionConfiguration.tlsMinimumSupportedProtocol` / `tlsMaximumSupportedProtocol` (use `tlsMinimumSupportedProtocolVersion` / `tlsMaximumSupportedProtocolVersion`)
+- The 27.3 SDK declares the Swift members above with `deprecated: 100000.0`, and `streamTask(with:)` and the TLS protocol properties with `API_TO_BE_DEPRECATED` in the C header. This announces a future deprecation; the version that deprecates them is not fixed. Use the replacements in new code
+- Source: https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:) , https://developer.apple.com/documentation/foundation/url/appendingpathcomponent(_:) , https://developer.apple.com/documentation/foundation/url/path , https://developer.apple.com/documentation/foundation/urlcomponents/percentencodedhost , https://developer.apple.com/documentation/foundation/urlsession/streamtask(with:) , https://developer.apple.com/documentation/foundation/urlresourcevalues/typeidentifier , https://developer.apple.com/documentation/foundation/urlsessionconfiguration/tlsminimumsupportedprotocol , https://developer.apple.com/documentation/foundation/urlsessionconfiguration/tlsmaximumsupportedprotocol , https://developer.apple.com/documentation/foundation/url/user , https://developer.apple.com/documentation/foundation/url/password , https://developer.apple.com/documentation/foundation/url/query , https://developer.apple.com/documentation/foundation/url/fragment , https://developer.apple.com/documentation/foundation/url/host , https://developer.apple.com/documentation/foundation/url/appendpathcomponent(_:) , https://developer.apple.com/documentation/foundation/url/appendpathcomponent(_:isdirectory:) , https://developer.apple.com/documentation/foundation/url/appendingpathcomponent(_:isdirectory:) , https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:isdirectory:) , https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:relativeto:) , https://developer.apple.com/documentation/foundation/url/init(fileurlwithpath:isdirectory:relativeto:) (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

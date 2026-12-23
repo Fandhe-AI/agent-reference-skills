@@ -222,6 +222,8 @@ Since v1.64, `APIRequestContext` has its own cookie methods: `addCookies(cookies
 
 Since v1.65 string and `URLSearchParams` values of the `params` option of request methods are appended to the query that the URL already has, instead of replacing it. Cookie matching follows RFC 6265: with a URL, `cookies()` no longer returns host-only cookies for subdomains or `Path=/api` cookies for `/apiv2`, and a `Path=/foo/` cookie does not match `/foo`. Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
 
+Since v1.65, a string `data` sent with an explicit `application/json` content type (case-insensitive, with optional parameters) is sent as is if it parses as JSON; otherwise it is JSON-encoded as a string. Pass a `Buffer` to send exact bytes. See `../api/request.md`. Source: https://playwright.dev/docs/api/class-apirequestcontext (microsoft/playwright v1.66.1 `docs/src/api/class-apirequestcontext.md`)
+
 ## Context Request vs Global Request
 
 ### Context-Associated Request (`page.request`, `context.request`)

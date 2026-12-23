@@ -36,9 +36,11 @@ Maven の `pom.xml` に追記する。
 <dependency>
   <groupId>com.openai</groupId>
   <artifactId>openai-java</artifactId>
-  <version>4.50.0</version>
+  <version>5.12.1</version>
 </dependency>
 ```
+
+v4 から v5 は破壊的変更あり（`response.id()` などが `Optional` を返す、Assistants / Threads / Evals / Videos クライアントの削除、BOM による版揃え）。移行内容は `../references/libraries/java-sdk.md` を参照。
 
 ## Go SDK のインストール
 

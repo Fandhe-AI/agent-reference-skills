@@ -287,7 +287,7 @@ Example: `pveam download local debian-12-standard_12.7-1_amd64.tar.zst`
 > **警告**: Permanently deletes the template file from storage.
 
 ```sh
-pveam remove <template-path>
+pveam remove <template_path>
 ```
 
 Example: `pveam remove local:vztmpl/debian-12-standard_12.7-1_amd64.tar.zst`

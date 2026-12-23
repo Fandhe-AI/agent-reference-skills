@@ -105,7 +105,7 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - Pip distribution: entry point group `hermes_agent.plugins`; opt-in via `plugins.enabled`; lowest precedence (bundled and `$HERMES_HOME` profiles of the same name win).
 - Testing: point `HERMES_HOME` at a scratch directory, then `hermes -z "hello" --provider my-provider -m some-model`; verify via `hermes doctor`.
 - Reference plugins: `openrouter`, `gemini`, `kimi-coding`, `qwen-oauth`, `nous`, `custom`, `bedrock`.
-- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
@@ -280,6 +280,11 @@ Every field and hook `providers/base.py` declares, in declaration order. Names e
 | `registry_auth_type` | Auth-registry row `auth_type` when credential resolution differs from the setup flow | `""` (`auth_type`) |
 | `base_url_env_var` | Env var overriding `base_url` on the registry row when not in `env_vars` | `""` |
 | `registry_after` | Registry id this row follows in priority-ordered scans | `""` (appended) |
+
+### v1.0.8 additions
+
+- Typed declarations: `ModelProvider(name=..., transport=ApiEndpoint(url, env_vars=(...)))` or `transport=ExternalProcess(command=..., args=..., login_args=...)`, then `.register()`; existing `ProviderProfile` plugins need no change.
+- Pooled CLI accounts need a `client=` factory; Desktop sign-in needs `login_dir_env_var`, `login_args` and an `auth_handler`. New fields include `prompt_cache_spec`, `login_dir_env_var` and `missing_command_hint()`.
 
 ## Related
 

@@ -38,6 +38,8 @@ Every `packages/*/pyproject.toml` becomes a member, identified by its PEP 503-no
 
 Both can be `--filter` / `--affected` targets.
 
+If other languages share the name `vercel-blob`, `vercel-blob#test` selects all matching tasks. Use [`--filter=python:vercel-blob`](https://turborepo.dev/docs/reference/run#filtering-by-toolchain) or `python:vercel-blob#test` to select only the Python project.
+
 ## Options / Props
 
 Built-in tasks:

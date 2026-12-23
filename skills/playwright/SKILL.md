@@ -1,7 +1,7 @@
 ---
 name: playwright
 description: >
-  Playwright v1.65 (E2E / コンポーネントテストフレームワーク) リファレンス。
+  Playwright v1.66 (E2E / コンポーネントテストフレームワーク) リファレンス。
   test, expect, page, locator, getByRole / getByText / getByLabel / getByTestId / getByRef、
   toBeVisible, click, fill, route, mock, fixtures、playwright.config.ts、
   auth 永続化、Credentials (passkeys / WebAuthn)、WebStorage、WebMCP、
@@ -15,7 +15,7 @@ user-invocable: false
 Playwright の全 API ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Playwright v1.65.1（出典 microsoft/playwright v1.65.1 タグの docs/src、取得 2026-11-14）。v1.65 で変更のあったページ（reporters / annotations / parallelism / sharding / cli / typescript / auto-waiting / browser-context / request / api-testing / network / aria-snapshots / authentication / navigations / assertions / timeouts / ui-mode / clock / ci / browsers / mcp）のみ v1.65.1 で再取得した。他のページの `Source:` 行は v1.64.1 のまま（v1.64.1 と v1.65.1 の docs/src を `diff -r` し、API 型注記の書式変更など内容に影響しない差分は反映していない）。未追従: samples の各ファイルは v1.64 前提のまま（v1.65 の差分は references の Notes に記載）。
+対象: Playwright v1.66.1（出典 microsoft/playwright v1.66.1 タグの docs/src、取得 2026-12-23）。v1.65.1（記録が v1.64.1 のページは v1.64.1）との差分があったページ（retries / configuration / web-server / projects / global-setup / reporters / parallelism / annotations / fixtures / browser-context / locator / page / request / screencast / tracing / locators / emulation / actions / aria-snapshots / dialogs-downloads / videos / api-testing / evaluate / browsers / ci / trace-viewer / cli / playwright-cli / mcp）のみ v1.66.1 で更新した。他のページは `Source:` 行の版のまま。samples は v1.65 / v1.66 の破壊的変更の影響が無いことを確認し、dialog-handling / configuration の Notes のみ更新した。
 
 ## ディレクトリ構成
 
@@ -139,8 +139,8 @@ skills/playwright/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | テスト作成の基本、最初のテスト、CI セットアップ、デバッグ実行 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| playwright.config.ts、fixtures、annotations、parallelism (shuffle)、sharding、retries (retryStrategy)、timeouts、test locks | test-runner | [references/test-runner/README.md](references/test-runner/README.md) |
-| locators、assertions、actions、auto-waiting、emulation、frames、isolation | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
+| playwright.config.ts、fixtures、annotations、parallelism (shuffle)、sharding、retries (retryStrategy、条件付き retries)、project webServer、timeouts、test locks | test-runner | [references/test-runner/README.md](references/test-runner/README.md) |
+| locators (locateOnlyVisible)、assertions、actions、auto-waiting、emulation、frames、isolation | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
 | 認証、ネットワークモック、API テスト、ビジュアルテスト、POM、アクセシビリティ、ベストプラクティス、クロック制御、ナビゲーション、スクリーンショット、動画録画、API モック、WebView2 | guides | [references/guides/README.md](references/guides/README.md) |
 | CLI コマンド、codegen、trace viewer、UI mode、test agents、Playwright MCP、playwright-cli (エージェント向け CLI) | tooling | [references/tooling/README.md](references/tooling/README.md) |
 | TypeScript、ブラウザ管理、Chrome 拡張、コンポーネントテスト、evaluate、service workers | advanced | [references/advanced/README.md](references/advanced/README.md) |

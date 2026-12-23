@@ -31,6 +31,10 @@ button.click()
 - `waitForStable()` waits for the accessibility tree to stop changing; it does not guarantee the app is fully idle (background work may still run).
 - Suited for cross-app functional UI tests, Macrobenchmark journeys, and Baseline Profile generation, where Espresso (single-app, same-process) is not applicable.
 - Migration from legacy: `UiDevice.getInstance(...)` → `uiAutomator { }` scope, `findObject(By...)` → `onElement { }`, `waitForIdle()` → `activeWindow().waitForStable()`.
+- Version note: the latest stable release is `androidx.test.uiautomator:uiautomator` 2.4.1 (checked 2026-12-23). The 2.4 DSL became stable in 2.4.0; the guide's dependency snippet still shows `2.4.0-alpha05`.
+- `waitForAppToBeVisible("com.example.targetapp")` waits for an element of that package to appear; `ResultsReporter` attaches artifacts such as screenshots to the test results shown in Android Studio.
+- Source: https://developer.android.com/training/testing/other-components/ui-automator (fetched 2026-12-23)
+- Source: https://developer.android.com/jetpack/androidx/releases/test-uiautomator (fetched 2026-12-23)
 
 ## Related
 

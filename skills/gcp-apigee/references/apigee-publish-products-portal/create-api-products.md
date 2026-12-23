@@ -119,11 +119,11 @@ Proxy base path `/v1/weatherapikey`; the product resource path applies to the su
 - Wildcards: `*` or `**` is allowed only as a full path segment (valid `/*/a`, `/abc/**`; invalid `/abc/*a`, `/abc*/a`). More inclusive paths take precedence (if you add `/` and `/**`, `/` wins). Resource paths on the product or its operations apply to all proxies in the product.
 - If an operation has multiple HTTP methods the quota applies to all of them; define one operation per method for distinct quotas. If both the Quota policy and the product (UI/API) set values, the product settings take precedence.
 - You cannot edit an existing API resource; delete it and add a new one. Deleted resources are removed from the product but remain usable by other products.
-- Payload operations via REST: populate `payloadOperationGroup` on the product; each entry in `payloadOperationGroup.operationConfigs` has `apiSource` (the proxy), one or more `operations` and an optional `quota`. MCP system methods `initialize`, `notifications/initialized` and `ping` bypass payload operation matching (not blocked; default quota and security settings apply); `logging/setLevel` is excluded from the bypass and must be explicitly authorized.
+- Payload operations via REST: populate `payloadOperationGroup` on the product; each entry in `payloadOperationGroup.operationConfigs` has `apiSource` (the proxy), one or more `operations` and an optional `quota`. MCP system methods `initialize`, `notifications/initialized`, `ping` and `logging/setLevel` bypass payload operation matching (if not configured they are not blocked; default quota and security settings apply). A bodyless `GET` request that opens a server-sent events stream is also allowed.
 - Deleting a product requires first removing associated developer apps (delete the apps or revoke the app API keys). Deletion is destructive; try it in a disposable organization first.
 - With Apigee Monetization enabled you can add a rate plan when editing a product.
 - The source also shows the Console steps for creating, editing and deleting products.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/publish/create-api-products (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/publish/create-api-products (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -222,7 +222,7 @@ Common configuration errors:
 
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-execution.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
 - Dropped languages: C#, Go, Java, PowerShell, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
-- Corrected from the official docs: the source says "The maximum size for a Lambda event payload is 1 MB."; the Lambda API `Invoke` operation (api/lambda/operations-2.md of this skill, built from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json, retrieved 2026-12-07) states "The maximum payload size is 6 MB for synchronous invocations and 1 MB for asynchronous invocations."
+- Corrected from the official docs: the source says "The maximum size for a Lambda event payload is 1 MB."; the Lambda API `Invoke` operation (api/lambda/operations-2.md of this skill, built from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json, retrieved 2026-12-23) states "For synchronous invocations, the maximum payload size is 6 MB" and "For asynchronous invocations, the maximum payload size is 1 MB".
 
 ## Related
 

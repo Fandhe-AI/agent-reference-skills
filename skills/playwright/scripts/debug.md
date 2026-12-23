@@ -22,18 +22,24 @@ npx playwright test example.spec.ts:10 --project=webkit --debug
 
 ## CLI デバッガーでのデバッグ（コーディングエージェント向け）
 
+Adapted (not in the official docs): 公式の `attach` / `pause-at` / `step-over` / `resume` の例はセッション指定が無いため、`--session` を付けて同じセッションを指定する。
+
 ```sh
 # attach 用のセッション名が出力される
 npx playwright test --debug=cli
 
 # 出力されたセッションにアタッチ（例: tw-87b59e）
-playwright-cli attach tw-87b59e
+playwright-cli attach tw-87b59e --session tw-87b59e
 
 # セッションを指定してステップ実行
 playwright-cli --session tw-87b59e step-over
+
+# 指定位置まで実行／テストを再開
+playwright-cli --session tw-87b59e pause-at <file>:<line>
+playwright-cli --session tw-87b59e resume
 ```
 
-`--debug [mode]` の mode は "inspector"（既定）または "cli"。"cli" は CLI 経由でのアタッチとデバッグを可能にする（test-cli-js.md）。`playwright-cli attach` の流れはリリースノート v1.59（release-notes-js.md「CLI debugger for agents」）にのみ記載。`playwright-cli` のインストールは `mcp-cli.md` を参照。
+`--debug [mode]` の mode は "inspector"（既定）または "cli"。"cli" は CLI 経由でのアタッチとデバッグを可能にする（test-cli-js.md）。`--debug=cli` から `attach` / `pause-at` / `step-over` / `resume` への流れは getting-started-cli.md（v1.66.1）の「Debugging tests」に記載。`playwright-cli` のインストールは `mcp-cli.md` を参照。
 
 ## UI モードでのデバッグ
 
@@ -126,3 +132,7 @@ npx playwright show-report
 ```
 
 レポート内のテストをクリックすると、Trace Viewer でトレースを確認できる。
+
+## Notes
+
+- Adapted: `attach`, `pause-at`, `step-over` and `resume` are run with `--session tw-87b59e` (the official examples omit it). Without it, `attach` takes its session name from `PLAYWRIGHT_CLI_SESSION` when set, and `pause-at` / `step-over` / `resume` target that session or `default`, which may not be the attached one.

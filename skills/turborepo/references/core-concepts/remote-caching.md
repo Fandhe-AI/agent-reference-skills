@@ -47,7 +47,7 @@ turbo run build
   ```bash
   turbo login --manual
   ```
-- Community implementations: `brunojppb/turbo-cache-server`, `ducktors/turborepo-remote-cache`, `Tapico/tapico-turborepo-remote-cache`.
+- Community implementations: `ducktors/turborepo-remote-cache`, `AdiRishi/turborepo-remote-cache`, `brunojppb/turbo-cache-server`, `Tapico/tapico-turborepo-remote-cache`.
 - Vercel's open-source Vercel Remote Cache SDK (`vercel/remote-cache`) integrates the managed cache with Vercel deployments.
 - Without global `turbo` installed, run login through the package manager (`pnpm dlx` / `yarn dlx` / `npx` / `bunx` / `nubx` / `aubx turbo login`).
 

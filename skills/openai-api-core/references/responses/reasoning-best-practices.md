@@ -6,7 +6,7 @@ Guidance on choosing between reasoning (o-series) models and GPT models, and how
 
 ```python
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     store=True,
     input=[{"role": "developer", "content": "Formatting re-enabled\nBe concise."}],
 )
@@ -20,6 +20,7 @@ response = client.responses.create(
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/conversation-state (`.md` twin retrieved 2026-12-23).
 - Reasoning (o-series) models excel at ambiguous tasks, large-document synthesis, multistep agentic planning, visual reasoning, code review, and evaluation/benchmarking of other model outputs. GPT models are faster/cheaper and best for well-defined, latency-sensitive execution. Most workflows combine both: reasoning model as planner, GPT model as executor.
 - Prompting reasoning models: keep prompts simple and direct, avoid "think step by step" chain-of-thought instructions (reasoning happens internally), use delimiters (markdown/XML) for structure, try zero-shot before few-shot, state constraints and end goals explicitly.
 - Since `o1-2024-12-17`, reasoning models support `developer` messages instead of `system` messages, and avoid markdown formatting in responses by default — include `Formatting re-enabled` on the first line of the developer message to opt back in.

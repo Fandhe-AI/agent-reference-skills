@@ -42,7 +42,7 @@ Specifies the semver range format to enforce for all matched dependencies.
 
 | Type | Default |
 |------|---------|
-| string[] | matches all dependencies |
+| string[] | matches all dependencies except scoped overrides |
 
 Names of dependencies to match. Accepts exact names and glob patterns.
 
@@ -93,11 +93,12 @@ Invalid: filesystem paths, mixed negation arrays
 
 ## Notes
 
-- Source: https://syncpack.dev/semver-groups/with-range/ (tag `15.5.0`, retrieved 2026-12-10)
-- Source inconsistency: the docs list eight `range` values; the `schema.json` shipped in `syncpack@15.5.0` also accepts `".x"`, which the docs do not describe
+- Source: https://syncpack.dev/semver-groups/with-range/ (tag `15.6.0`, retrieved 2026-12-23)
+- Source inconsistency: the docs list eight `range` values; the `schema.json` shipped in `syncpack@15.6.0` also accepts `".x"`, which the docs do not describe
 - Each dependency matches only the **first** semver group whose criteria it satisfies — order matters.
 - syncpack will report and optionally fix any dependency that does not match the configured `range` format.
-- When `dependencies`, `dependencyTypes`, `packages`, and `specifierTypes` are all omitted, the group matches everything — useful as a catch-all default rule at the end of the `semverGroups` array.
+- When `dependencies`, `dependencyTypes`, `packages`, and `specifierTypes` are all omitted, the group matches everything except scoped overrides — useful as a catch-all default rule at the end of the `semverGroups` array.
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
 
 ## Related
 

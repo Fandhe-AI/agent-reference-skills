@@ -20,6 +20,14 @@ await page.screencast.start({
 await page.screencast.stop();
 ```
 
+MP4 recording (v1.66, Chromium only):
+
+```js
+await page.screencast.start({ path: 'video.mp4' });
+await page.goto('https://example.com');
+await page.screencast.stop();
+```
+
 Action annotations:
 
 ```ts
@@ -51,9 +59,9 @@ await page.screencast.showActions({
 
 | Name | Type | Description |
 |------|------|-------------|
-| `path` | string | Where the video is saved on stop. When provided, video recording is started (v1.59) |
+| `path` | string | Where the video is saved on stop. When provided, video recording is started (v1.59). The extension selects the format (see Notes) |
 | `onFrame` | `(frame: ScreencastFrame) => Promise` | Receives JPEG frames: `data` (Buffer), `timestamp` (ms since Unix epoch), `viewportWidth`, `viewportHeight` (v1.59) |
-| `quality` | int | Image quality, 0-100 (v1.59) |
+| `quality` | int | Image quality, 0-100 (v1.59). Does not apply to MP4 recordings |
 | `size` | `{ width: number; height: number }` | Max frame dimensions; scaled to preserve aspect ratio. Default: viewport scaled down to fit 800x800 (v1.59) |
 | `fps` | int | Video frame rate, only used with `path`. Default `25` (v1.64) |
 
@@ -79,10 +87,11 @@ await page.screencast.showActions({
 
 ## Notes
 
+- Since v1.66 the file extension of `path` selects the video format: `.webm` records VP9 video and is supported by all browsers; `.mp4` records AV1 video with the built-in encoder of the browser, only Chromium supports it and other browsers throw an error. The MP4 video keeps the aspect ratio of the page and fits into `size`.
 - If a screencast is already active (e.g. started by tracing or video recording), the existing configuration takes precedence for `size`; frame size may exceed the bounds or the option may be ignored.
 - Firefox and WebKit currently capture up to 25 frames per second, so higher `fps` yields no extra distinct frames there. Higher `fps` costs more CPU for encoding.
 - `showActions` `fontSize` is deprecated in favor of `style.title`.
-- Source: https://playwright.dev/docs/api/class-screencast (microsoft/playwright v1.64.1 `docs/src/api/class-screencast.md`)
+- Source: https://playwright.dev/docs/api/class-screencast (microsoft/playwright v1.66.1 `docs/src/api/class-screencast.md`)
 
 ## Related
 

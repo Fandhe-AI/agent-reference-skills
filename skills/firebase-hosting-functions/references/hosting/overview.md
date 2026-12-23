@@ -36,7 +36,7 @@ Firebase automatically provisions SSL certificates for all your domains.
 2. Add your static assets to a local project directory and run `firebase init` to connect it to a Firebase project.
 3. Optionally view, test, and share changes: `firebase emulators:start` emulates locally, and `firebase hosting:channel:deploy` deploys to a temporary preview URL.
 4. Run `firebase deploy` to release. You can roll back with one click in the Firebase console.
-5. Optionally link the site to a [Firebase Web App](https://firebase.google.com/docs/web/setup) to use Google Analytics and Performance Monitoring.
+5. Optionally link the site to a [Firebase Web App](../web-setup/setup.md) to use Google Analytics and Performance Monitoring.
 
 Snippet taken from https://firebase.google.com/docs/hosting/quickstart
 ```

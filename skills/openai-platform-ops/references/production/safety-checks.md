@@ -30,7 +30,7 @@ curl https://api.openai.com/v1/responses \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-"model": "gpt-5.6-terra",
+"model": "gpt-6.1-terra",
 "input": "This is a test",
 "safety_identifier": "user_123456"
 }'
@@ -43,6 +43,7 @@ curl https://api.openai.com/v1/responses \
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/safety-checks (`.md` twin retrieved 2026-12-23).
 - Without a per-user `safety_identifier`, access may be revoked for the entire organization instead of a single user.
 - Enforcement criteria may change with real-world usage or new model releases. Currently OpenAI may restrict or block access for safety identifiers with risky or suspicious biology or chemical activity.
 - Other safeguards are documented elsewhere: computer-use user confirmation and consent, and fine-tuning safety checks.
