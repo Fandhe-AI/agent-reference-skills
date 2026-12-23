@@ -25,6 +25,22 @@ class SharedContentState internal constructor(
 }
 ```
 
+`SharedContentConfig` factories and the deferred-transition property:
+
+```kotlin
+// Members of SharedTransitionScope
+public fun SharedContentConfig(): SharedContentConfig
+
+public fun SharedContentConfig(
+    permitTransformDuringDeferredTransition: Boolean
+): SharedContentConfig
+
+// Member of SharedContentConfig
+@get:Suppress("GetterSetterNames")
+public val permitTransformDuringDeferredTransition: Boolean
+    get() = true
+```
+
 ```kotlin
 data class SnackSharedElementKey(
     val snackId: Long,
@@ -54,6 +70,7 @@ Box(
 | `key` | `Any` | — | Unique identifier used to match this element/bounds with its counterpart in the other state. Prefer a data class implementing `hashCode()`/`equals()` over a raw `String`. |
 | `config` | `SharedContentConfig` | `SharedTransitionDefaults.SharedContentConfig` | Optional hook to dynamically enable/disable the shared transition for this element (`isEnabled`) and control behavior for in-flight animations. |
 | `isMatchFound` | `Boolean` | — | (Property) Whether a counterpart with the same key currently exists, i.e. whether the transition is actually happening. |
+| `permitTransformDuringDeferredTransition` | `Boolean` | `true` | `SharedContentConfig` property and factory argument: whether the element takes part in the manual transforms applied to its container during a deferred transition. |
 
 ## Notes
 
@@ -64,9 +81,12 @@ Box(
 - Package: `androidx.compose.animation`.
 - Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- With `permitTransformDuringDeferredTransition = false`, the element stays statically detached at its start position during the deferred phase. The property is stable since 1.13.0; no opt-in required.
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 
 ## Related
 
 - [Modifier.sharedElement](./sharedelement.md)
 - [Modifier.sharedBounds](./sharedbounds.md)
 - [SharedTransitionScope](./sharedtransitionscope.md)
+- [DeferredTransitionState](../animation-apis/deferredtransition.md)

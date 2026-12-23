@@ -81,7 +81,59 @@ public inline fun <S> Transition<S>.animateColor(
 ): State<Color>
 ```
 
-`animateRect`, `animateIntOffset`, and the generic `animateValue` extension exist on `Transition<S>` following the same `(transitionSpec, label, targetValueByState)` shape, but their exact default expressions could not be confirmed verbatim — `animation-core/.../Transition.kt` is 106,966 bytes and WebFetch truncates before reaching every extension function in one pass.
+The remaining `Transition<S>` extensions:
+
+```kotlin
+@Composable
+public inline fun <S, T, V : AnimationVector> Transition<S>.animateValue(
+    typeConverter: TwoWayConverter<T, V>,
+    noinline transitionSpec: @Composable Transition.Segment<S>.() -> FiniteAnimationSpec<T> = {
+        spring()
+    },
+    label: String = "ValueAnimation",
+    targetValueByState: @Composable (state: S) -> T,
+): State<T>
+
+@Composable
+public inline fun <S> Transition<S>.animateIntOffset(
+    noinline transitionSpec:
+        @Composable
+        Transition.Segment<S>.() -> FiniteAnimationSpec<IntOffset> =
+        {
+            spring(visibilityThreshold = IntOffset(1, 1))
+        },
+    label: String = "IntOffsetAnimation",
+    targetValueByState: @Composable (state: S) -> IntOffset,
+): State<IntOffset>
+
+@Composable
+public inline fun <S> Transition<S>.animateInt(
+    noinline transitionSpec: @Composable Transition.Segment<S>.() -> FiniteAnimationSpec<Int> = {
+        spring(visibilityThreshold = 1)
+    },
+    label: String = "IntAnimation",
+    targetValueByState: @Composable (state: S) -> Int,
+): State<Int>
+
+@Composable
+public inline fun <S> Transition<S>.animateIntSize(
+    noinline transitionSpec: @Composable Transition.Segment<S>.() -> FiniteAnimationSpec<IntSize> =
+        {
+            spring(visibilityThreshold = IntSize(1, 1))
+        },
+    label: String = "IntSizeAnimation",
+    targetValueByState: @Composable (state: S) -> IntSize,
+): State<IntSize>
+
+@Composable
+public inline fun <S> Transition<S>.animateRect(
+    noinline transitionSpec: @Composable Transition.Segment<S>.() -> FiniteAnimationSpec<Rect> = {
+        spring(visibilityThreshold = Rect.VisibilityThreshold)
+    },
+    label: String = "RectAnimation",
+    targetValueByState: @Composable (state: S) -> Rect,
+): State<Rect>
+```
 
 ```kotlin
 enum class BoxState { Collapsed, Expanded }
@@ -108,12 +160,16 @@ val borderWidth by transition.animateDp(label = "border width") { state ->
 ## Notes
 
 - `updateTransition(targetState, label)` is the common entry point. `updateTransition(transitionState: MutableTransitionState<T>, label)` is `@Deprecated` in favor of `rememberTransition(transitionState: TransitionState<T>, label)` (a `MutableTransitionState` implements `TransitionState`); using `rememberTransition` with a `MutableTransitionState` lets a transition start already in-flight (e.g. animate in immediately on first composition).
-- `createChildTransition` derives a `Transition<T>` from a parent `Transition<S>`, useful for composing sub-components that only need part of the parent state.
+- `createChildTransition` derives a `Transition<T>` from a parent `Transition<S>`, useful for composing sub-components that only need part of the parent state. It is stable since 1.13.0; no opt-in required.
+- To hold a transition in a manually controlled phase first (e.g. predictive back), use `rememberDeferredTransition`; see [DeferredTransitionState](./deferredtransition.md).
 - `transition.AnimatedVisibility { ... }` and `transition.AnimatedContent { ... }` extension overloads let a `Transition` drive those composables directly instead of a plain boolean/state.
 - Most child-animation extensions (`animateFloat`, `animateDp`, `animateOffset`, `animateSize`, `animateValue`, `createChildTransition`, ...) live in `androidx.compose.animation.core`, but `animateColor` specifically lives in `androidx.compose.animation` (module `compose.animation:animation`) — the same package split as `animateColorAsState` vs. the other `animate*AsState` functions.
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/animation-core-android-1.13.1-sources.jar (`Transition.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`Transition.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 
 ## Related
 
 - [AnimatedVisibility](./animatedvisibility.md)
 - [AnimatedContent](./animatedcontent.md)
+- [DeferredTransitionState](./deferredtransition.md)
 - [rememberInfiniteTransition / InfiniteTransition](./infinitetransition.md)
