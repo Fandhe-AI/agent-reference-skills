@@ -30,7 +30,7 @@ DELETE https://api.appstoreconnect.apple.com/v1/bundleIds/{id}
 | `data.type` | `"bundleIds"` | Resource type |
 | `data.attributes.identifier` | string | Bundle identifier string (e.g., `"com.example.myapp"`) |
 | `data.attributes.name` | string | Friendly name for the bundle ID |
-| `data.attributes.platform` | `BundleIdPlatform` | `IOS` or `MAC_OS` |
+| `data.attributes.platform` | `BundleIdPlatform` | `IOS`, `MAC_OS`, `UNIVERSAL` |
 | `data.attributes.seedId` | string | (Optional) 10-character Team ID prefix |
 
 ### Key Relationship Endpoints
@@ -44,8 +44,9 @@ DELETE https://api.appstoreconnect.apple.com/v1/bundleIds/{id}
 ## Notes
 
 - Bundle IDs are prerequisites for creating provisioning profiles and assigning capabilities
-- `BundleIdPlatform` enum values: `IOS`, `MAC_OS`
+- `BundleIdPlatform` enum values: `IOS`, `MAC_OS`, `UNIVERSAL`
 - Wildcard bundle IDs (e.g., `com.example.*`) are supported for some use cases
+- Source: https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 

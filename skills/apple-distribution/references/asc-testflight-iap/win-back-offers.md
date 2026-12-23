@@ -101,7 +101,8 @@ Endpoints:
 - If a live offer has `promotionIntent` of `USE_AUTO_GENERATED_ASSETS`, delete the offer to remove it from promotion.
 - Promote by URL: `https://apps.apple.com/win-back/{Offer Apple ID}`, using the numeric `id` from the create or list response.
 - Distinct from [Promotional Offers](./promotional-offers.md), which target current or lapsed subscribers through app-side signatures.
-- Source: https://developer.apple.com/documentation/appstoreconnectapi/creating-and-configuring-win-back-offers , https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer
+- The OpenAPI specification's `WinBackOfferPriceInlineCreate` lists only `type` and `id`, without the `relationships` shown in the request example
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/creating-and-configuring-win-back-offers , https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer , https://developer.apple.com/documentation/appstoreconnectapi/post-v1-winbackoffers , https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 
