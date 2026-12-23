@@ -21,8 +21,7 @@ MIDBS = re.compile(r'\s*\\\s+(?=\S)')
 #   default   : 従来どおり（変更系の例に --project=PROJECT_ID・ID のプレースホルダー・SYNOPSIS 必須の属性を足す）
 #   noproj    : --project=PROJECT_ID を足さない（作用先を --project 以外で決めるコマンド。ID のプレースホルダー等は default と同じ）
 #   norewrite : 変更系・事前確認の例を help のまま残す（--project・ID・属性のどれも足さない。IAM の例は noproj と同じ）
-#               意図した扱い: 収録済み main の同ページはレビューのうえで公式の help の例を原文のまま載せており、表はそれを再現する。
-#               例は実行前に対象（プロジェクト・リソース名）を自分のものに書き換える前提の公式の書式例で、そのまま実行するためのものではない
+#               ただしグループ指定（末尾 `*`）の変更系の例は対象の保護を外さず、default（作用先が組織のグループは noproj）として扱う
 # 表は block_modes.json（derive_block_modes.py が main の同ページと突き合わせて作る）。キーは track を除いた見出し、末尾 `*` は前方一致（グループ単位）。
 # 環境変数 GCP_BLOCK_MODE_ALL=<mode> は表を使わず全ブロックにそのモードを当てる（derive_block_modes.py が表を作るために使う）
 import os as _os_bm
@@ -31,6 +30,9 @@ try:
 except (OSError, ValueError) as e:
     # 表が無いまま進むと、noproj / norewrite のグループに --project を足すなど、収録済み main と違う例が黙って出る
     raise SystemExit(f'block_modes.json を読めない: {e}')
+
+
+_ORG_SCOPED_GROUP = re.compile(r'gcloud network-security (?:org-address-groups|security-profile-groups|security-profiles|operations)\b')
 
 
 def _block_mode(full):
@@ -44,7 +46,14 @@ def _block_mode(full):
         b = k[:-1] if k.endswith('*') else k
         if (key == b or key.startswith(b + ' ') or (k.endswith('*') and key.startswith(b))) and len(b) > len(best.rstrip('*')):
             best = k
-    return BLOCK_MODES[best] if best else 'default'
+    mode = BLOCK_MODES[best] if best else 'default'
+    if mode == 'norewrite' and best.endswith('*'):
+        # norewrite のグループでも、変更系の例は対象の保護（プロジェクトと ID の明示）を外さない。help の原文のままだと、コピーして実行したときに
+        # core/project の同名リソースを変更・削除し得る。作用先が組織のグループは --project を足さない（noproj）
+        rest = key[len(best[:-1]):].split()
+        if rest and _mutating(rest[0]):
+            return 'noproj' if _ORG_SCOPED_GROUP.match(key) else 'default'
+    return mode
 
 
 def quote_wrapped_examples(ex):
