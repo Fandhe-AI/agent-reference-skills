@@ -46,12 +46,12 @@ Templates:
 
 ## Notes
 
-- `create-expo-app@latest` without `--template` creates a project from the latest SDK template (SDK 58 while `expo` latest is 58.x; verified: npm `expo-template-default` dist-tag `latest` = `sdk-58` = 58.0.38 on 2026-12-10). The earlier SDK 58 transition note (default was SDK 57; pass `--template default@sdk-58`) no longer applies. To create a project for another SDK, pass `--template default@sdk-<N>`.
+- `create-expo-app@latest` without `--template` creates a project from the latest SDK template (SDK 58 while `expo` latest is 58.x; verified: npm `expo-template-default` dist-tag `latest` = `sdk-58` = 58.0.41 on 2026-12-23). The earlier SDK 58 transition note (default was SDK 57; pass `--template default@sdk-58`) no longer applies. To create a project for another SDK, pass `--template default@sdk-<N>`.
 - The app name entered at the prompt is also used as the app config `name`.
 - Package managers: npm (Expo Build default if **package-lock.json**), Yarn 1 (**yarn.lock**), Yarn 2+ (uses `nodeLinker: node-modules` in **.yarnrc.yml**; on Expo Build set `corepack: true` in the build profile of **eas.json** and pin `packageManager` in **package.json**), pnpm (`nodeLinker: hoisted` by default in **pnpm-workspace.yaml**; SDK 54 and later support isolated installations, so the setting can be deleted), Bun (see the Using Bun guide).
 - Migrating between package managers requires manually carrying out the extra configuration, including for Expo Services.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
-- Source pinned by fetch date 2026-12-10 (modificationDate: November 17, 2026); `create-expo-app` 5.0.0.
+- Versions checked 2026-12-23 (`create-expo-app` 5.0.0); page content as of the 2026-12-10 fetch (modificationDate: November 17, 2026).
 
 ```yaml
 nodeLinker: node-modules

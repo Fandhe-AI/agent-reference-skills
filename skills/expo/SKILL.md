@@ -14,13 +14,13 @@ Expo SDK 58 と EAS のリファレンススキル。references は公式ドキ�
 
 ## 対象バージョン
 
-- Expo SDK 58（npm `expo` latest 58.1.2、2026-12-08。`npm view expo dist-tags` で `latest` = 58.1.2、`next` = 59.0.0 を実測）。公開済み tarball（expo 58.1.2）の `bundledNativeModules.json` 基準で expo-router ~58.0.35 / @expo/cli ^58.1.24 / expo-updates ~58.0.23 / expo-notifications ~58.1.11 / expo-file-system ~58.0.17 / expo-media-library ~58.0.15 / @expo/ui ~58.1.1 / React Native 0.88.2 / React 19.3.0
+- Expo SDK 58（npm `expo` latest 58.1.5、2026-12-22 公開。2026-12-23 に `npm view expo dist-tags` で `latest` = 58.1.5、`next` = 59.0.7 を確認）。公開済み tarball（expo 58.1.5）の `bundledNativeModules.json` と `package.json` 基準で expo-router ~58.1.2 / @expo/cli ^58.1.27 / expo-updates ~58.0.25 / expo-notifications ~58.1.12 / expo-file-system ~58.0.18 / expo-media-library ~58.0.15 / @expo/ui ~58.2.1 / expo-server ~58.1.2 / React Native 0.88.2 / React 19.3.0
 - SDK / config ページは URL `/versions/v58.0.0/` で pin（本文は `/versions/latest/` と同一、camera で差分確認済み）
 - バージョン無し URL のガイドページ（router / eas / build / eas-update / modules / config-plugins）は取得日 2026-10-17 で pin。2026-12-10 の更新で内容が変わっていたページ（45 ページ）は `expo/expo` の `main` の commit `baaa7e6` の docs（live の `docs.expo.dev/<path>.md` と一致を確認）で再照合し、各 Notes の Source に `at main commit baaa7e6 (retrieved 2026-12-10)` と併記した。それ以外のページは `expo@58.0.25` タグの docs と main で差分なし（`diff -rq` で確認）のため Source は tag 併記のまま。各ソースに `modificationDate` frontmatter あり
-- eas-cli 28.2.0（Expo SDK とは別バージョニング、npm latest 2026-12-05。`npm view eas-cli dist-tags` と `eas --version` で実測。28.0.0 の破壊的変更は `eas whoami` / `eas account:view` が `--json` / `--non-interactive` を持ち、未知のフラグと余分な引数を拒否すること。25.0.0 → 27.x の破壊的変更は 27.0.0 の「失敗理由を stderr へ出力」と 26.0.0 の内部 artifact 型の削除。コマンド一覧データ（`eas-cli-commands.json`）は 28.2.0 で再照合済みだが、公式データに載る `eas integrations:github:*` は公開版 28.2.0 に存在しないため `references/eas-submit-workflows/eas-cli.md` の Notes に不整合として記録）
-- GitHub 照合ソースは https://github.com/expo/expo/tree/baaa7e6403dbaf70c57329d5afe3a91f4536fa8b/docs/pages（`main` の commit pin、2026-12-10 取得。raw パスは `raw.githubusercontent.com/expo/expo/baaa7e6403dbaf70c57329d5afe3a91f4536fa8b/docs/pages/**.mdx`）。旧 pin は `expo@58.0.25`（commit `4697afa4df85f0f908016c415c084fa667ad747a`）。注意: タグ `expo@58.1.2`（commit `51c3769f`）の docs は release ブランチ由来で、58.0.25 タグ（main 由来）や live サイトより古い（"EAS Build" 表記への巻き戻り、Expo UI ・ SDK ページの記述欠落）ため本文の根拠にしない。main は docs が公開パッケージより先行する（例: `expo-updates` の privacy manifest、`expo-application` の PrivacyInfo のパス、`Stack.Protected` の `redirectTo` 非推奨）ため、型・同梱ファイルは公開 tarball で実測し、食い違いは各ページの Notes に `Source inconsistency` として記録した
-- npm 版: https://www.npmjs.com/package/expo/v/58.1.2
-- 監視対象（対象外）: npm `expo` の `next` dist-tag は 59.0.0（latest ではない）。`latest` が 59.x になった時点で `/update-skill expo check`。`eas-cli` の次の major（29.0.0）も同様
+- eas-cli 28.5.0（Expo SDK とは別バージョニング、npm latest 2026-12-16 公開。2026-12-23 に公開版の tarball と CHANGELOG で確認。28.0.0 の破壊的変更は `eas whoami` / `eas account:view` が `--json` / `--non-interactive` を持ち、未知のフラグと余分な引数を拒否すること。25.0.0 → 27.x の破壊的変更は 27.0.0 の「失敗理由を stderr へ出力」と 26.0.0 の内部 artifact 型の削除。コマンド一覧は 28.5.0 の公開物と照合し、28.2.0 に無かった `eas integrations:github:*` は収録済み）
+- GitHub 照合ソースは https://github.com/expo/expo/tree/6c77f1637604607146dc59a8d66f205afff6d116/docs/pages（`main` の commit pin、2026-12-23 取得。raw パスは `raw.githubusercontent.com/expo/expo/6c77f1637604607146dc59a8d66f205afff6d116/docs/pages/**.mdx`）。2026-12-23 の更新で触れていないページの Source は旧 pin（`baaa7e6403dbaf70c57329d5afe3a91f4536fa8b` または `expo@58.0.25`、commit `4697afa4df85f0f908016c415c084fa667ad747a`）のまま。注意: タグ `expo@58.1.2`（commit `51c3769f`）の docs は release ブランチ由来で、当時の 58.0.25 タグ（main 由来）や live サイトより古かった（"EAS Build" 表記への巻き戻り、Expo UI ・ SDK ページの記述欠落）ため本文の根拠にしない。main は docs が公開パッケージより先行するため、型・同梱ファイル・CLI のオプションは公開 tarball で確認し、食い違いは各ページの Notes に記録した
+- npm 版: https://www.npmjs.com/package/expo/v/58.1.5
+- 監視対象（対象外）: npm `expo` の `next` dist-tag は 59.x（latest ではない）。`latest` が 59.x になった時点で `/update-skill expo check`。`eas-cli` の次の major（29.0.0）も同様。公式 docs の SDK 59 前提の記述（Expo Modules API 2.0 など）は収録しない
 - 未収録（新設・移設された製品領域）: Expo Simulators（`eas/simulators/`、docs は main で `preview/` 配下へ移動中）・Expo Observe（`eas/observe/`、ワークフローの `on.observe.new_error` トリガーと `observe` コンテキストのみ workflows ページに記載）・Agentic workflows・Expo Hosting の個別ページ・AI エージェント向けプロンプト（`<AgentPrompt>`）。公式は EAS Build / Update / Hosting を Expo Build / Update / Hosting に改称済みで、更新したページは新名称に追従（`eas` コマンド名・`EAS_*` 環境変数は不変）
 - canary / next dist-tag と v55〜v57 のバージョン別ドキュメントは対象外
 
@@ -56,6 +56,7 @@ skills/expo/
       web.md
       server.md
       api-routes.md
+      server-runtime.md
       middleware.md
       data-loaders.md
       static-rendering.md
@@ -174,7 +175,7 @@ skills/expo/
 | Link / useRouter / Stack 等の API・型付きルート・URL パラメータを調べたい | router-reference | [references/router-reference/README.md](references/router-reference/README.md) |
 | React Navigation や SDK 57 からの移行・テスト・リダイレクトを知りたい | router-reference | [references/router-reference/README.md](references/router-reference/README.md) |
 | Web 出力・SSR・静的レンダリング・サーバー実行基盤を設定したい | router-web | [references/router-web/README.md](references/router-web/README.md) |
-| API Routes・サーバーミドルウェア・データローダー・DOM components を使いたい | router-web | [references/router-web/README.md](references/router-web/README.md) |
+| API Routes・サーバーランタイム・サーバーミドルウェア・データローダー・DOM components を使いたい | router-web | [references/router-web/README.md](references/router-web/README.md) |
 | app.json / app.config・環境変数・Metro・Babel・TypeScript を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | config plugin・mods を作りたい、モノレポ・New Architecture・React Compiler を設定したい | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | 開発フロー・Expo CLI・CNG / prebuild・development build・SDK アップグレードを知りたい | workflow | [references/workflow/README.md](references/workflow/README.md) |
