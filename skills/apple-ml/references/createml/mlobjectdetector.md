@@ -41,7 +41,7 @@ try detector.write(to: modelURL, metadata: nil)
 
 - macOS 10.15+ only (not available on iOS/iPadOS directly)
 - `annotationType` describes how to read the annotations; `MLObjectDetector.AnnotationType` has one case, `.boundingBox(units:origin:anchor:)`
-- `MLObjectDetector.DataSource` cases: `.directoryWithImagesAndJsonAnnotation(at:)`, `.directoryWithImages(at:annotationFile:)`, `.table(_:imageColumn:annotationColumn:)`, `.frame(_:imageColumn:annotationColumn:)`
+- `MLObjectDetector.DataSource` cases: `.directoryWithImagesAndJsonAnnotation(at:)`, `.directoryWithImages(at:annotationFile:)`, `.table(_:imageColumn:annotationColumn:)` (deprecated in macOS 14.0), `.frame(_:imageColumn:annotationColumn:)`
 - Use `makeTrainingSession` + `resume` for interruptible async training across app launches
 - Source: https://developer.apple.com/documentation/createml/mlobjectdetector (retrieved 2026-12-24)
 

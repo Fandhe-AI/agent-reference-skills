@@ -26,7 +26,7 @@ Declaration: `final class SpeechDetector` (conforms to `SpeechModule`, `Sendable
 | `init(detectionOptions:reportResults:)` | `SpeechDetector.DetectionOptions`, `Bool` | Creates a speech detector. |
 | `DetectionOptions` | struct | Allows clients to customize an instance of a speech detector. |
 | `SensitivityLevel` | enum | Determines how "aggressive" the VAD model is. Includes `medium`. |
-| `availableCompatibleAudioFormats` | `[AVAudioFormat] { get async }` | Audio formats this module can analyze. |
+| `availableCompatibleAudioFormats` | `[AVAudioFormat]` | Audio formats this module can analyze. |
 | `results` | `some Sendable & AsyncSequence<SpeechDetector.Result, any Error>` | The asynchronous sequence of speech detection results. |
 | `Result` | struct | A detector result; must be enabled via `init(detectionOptions:reportResults:)` and currently only supports error handling from the VAD model. |
 
