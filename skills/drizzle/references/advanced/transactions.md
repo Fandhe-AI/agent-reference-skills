@@ -98,5 +98,5 @@ await db.transaction(
 
 ## Related
 
-- [Batch API](./batch-api.md)
+- [Batch](./batch.md)
 - [Cache](./cache.md)

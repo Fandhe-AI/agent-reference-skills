@@ -8,6 +8,10 @@ source: https://orm.drizzle.team/docs/seed-overview
 
 ## Signature / Usage
 
+```bash
+npm i drizzle-seed@rc
+```
+
 ```ts
 import { pgTable, integer, text } from "drizzle-orm/pg-core";
 import { drizzle } from "drizzle-orm/node-postgres";
@@ -39,7 +43,8 @@ main();
 - `.refine((f) => ({...}))` customizes per-table generator behavior: `columns` (override/exclude a column's generator, `false` to skip), `count` (override row count for that table), `with` (generate related rows for referenced tables, optionally with weighted random distribution).
 - Weighted random distribution is supported both for column generator values and for the number of related entities created via `with`.
 - See `seed-functions` for the full list of generator functions (`f.int`, `f.fullName`, `f.valuesFromArray`, etc.) and `seed-limitations` for known constraints.
-- Transcribed from `pg/seed-overview.mdx` (dialect-specific source path; `source:` above uses the dialect-less rendered URL per this skill's pg-canonical convention).
+- On npm, the `rc` dist-tag of `drizzle-seed` points to `1.0.0-rc.5` and `latest` to `0.3.1` (checked 2026-12-23).
+- Source: https://orm.drizzle.team/docs/seed-overview (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/seed-overview.mdx`) (`source:` above uses the dialect-less rendered URL per this skill's pg-canonical convention)
 
 ## Related
 

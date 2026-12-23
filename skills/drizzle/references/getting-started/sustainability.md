@@ -11,9 +11,8 @@ Background on the Drizzle project's funding model, core team, and revenue stream
 ## Signature / Usage
 
 ```bash
-# get-started/postgresql-new.mdx: installing the open-source drizzle-orm core package
-npm i drizzle-orm pg
-npm i -D drizzle-kit @types/pg
+npm i drizzle-orm@rc dotenv
+npm i -D drizzle-kit@rc tsx
 ```
 
 ## Notes

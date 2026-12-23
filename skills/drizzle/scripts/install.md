@@ -8,6 +8,29 @@ source: https://orm.drizzle.team/docs/get-started-postgresql
 
 Package installation commands for `drizzle-orm` / `drizzle-kit` (1.0.0-rc.6) with each PostgreSQL driver.
 
+## Drizzle Postgres (bundled driver)
+
+The driver ships inside `drizzle-orm`; no separate driver package (official recommendation for new projects).
+
+```sh
+npm i drizzle-orm@rc
+npm i -D drizzle-kit@rc
+```
+
+```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle({
+  connection: {
+    url: process.env.DATABASE_URL!,
+    ssl: 'require',
+    max: 10, // pool size
+  },
+});
+
+const result = await db.execute('select 1');
+```
+
 ## node-postgres
 
 ```sh

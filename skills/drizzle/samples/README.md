@@ -19,3 +19,4 @@
 | transactions | Group multiple statements into a single atomic unit, with support for savepoints, rollback, return values, and isolation-level configuration. | [transactions.md](./transactions.md) |
 | upsert | Insert a row, updating it in place if a unique/primary-key conflict occurs, using `.onConflictDoUpdate()` (Postgres/Cockroach/SQLite) or `.onDuplicateKeyUpdate()` (MySQL). | [upsert.md](./upsert.md) |
 | upstash-cache | Opt individual `SELECT` queries into an Upstash Redis-backed cache with automatic invalidation on writes to the involved tables (rc.5 and earlier; removed in rc.6). | [upstash-cache.md](./upstash-cache.md) |
+| deploy-fly-postgres | Deploy a Node.js server to Fly.io with Managed Postgres, running Drizzle migrations from a `release_command`. | [deploy-fly-postgres.md](./deploy-fly-postgres.md) |

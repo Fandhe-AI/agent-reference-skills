@@ -3,7 +3,10 @@
 | Name | Description | Path |
 | --- | --- | --- |
 | Transactions | `db.transaction()`, nested savepoints, rollback, dialect-specific isolation config | [transactions.md](./transactions.md) |
-| Batch API | `db.batch()` / `pipeline` / `parallel` / `bulkInsert` / `bulkUpdate` on the Drizzle Postgres driver | [batch-api.md](./batch-api.md) |
+| batch | `db.batch()`: several statements in one transaction and one round trip, with transaction options and metrics | [batch.md](./batch.md) |
+| pipeline | `db.pipeline()`: several statements on one connection, each in its own transaction | [pipeline.md](./pipeline.md) |
+| parallel | `db.parallel()`: independent statements concurrently across the pool | [parallel.md](./parallel.md) |
+| bulk-inserts-updates | `db.bulkInsert()` / `db.bulkUpdate()`: chunked multi-row writes | [bulk-inserts-updates.md](./bulk-inserts-updates.md) |
 | Cache | Opt-in query caching via `upstashCache()` or a custom `Cache` implementation (removed in rc.6) | [cache.md](./cache.md) |
 | Dynamic query building | `.$dynamic()` to lift the once-per-clause restriction for shared query-building functions | [dynamic-query-building.md](./dynamic-query-building.md) |
 | Read Replicas | `withReplicas()` for read/write routing across primary and replica instances | [read-replicas.md](./read-replicas.md) |

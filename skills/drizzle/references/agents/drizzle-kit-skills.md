@@ -57,7 +57,17 @@ bun:
 bun run drizzle-kit skills
 ```
 
-Choose your agent and installation scope when prompted. Installation needs network access to run `skills@latest`, but the Drizzle instructions come from your project's installed Drizzle Kit.
+With pnpm 12.11 or later, you can approve the skill instead of running the skills command:
+
+```shell
+pnpm approve drizzle-kit
+```
+
+pnpm links the skill into the agent directories of your workspace root, such as `.claude/skills`. If there is no agent directory yet, create one and run `pnpm install`. See [agent skills in pnpm](https://pnpm.io/agent-skills).
+
+Warning: use one of the two methods. If you use both, your agent gets two copies of the skill. To switch to pnpm, first run `pnpm dlx skills@latest remove drizzle` in the directory where you ran the skills command.
+
+If you run the skills command, choose your agent and installation scope when prompted. Installation needs network access to run `skills@latest`, but the Drizzle instructions come from your project's installed Drizzle Kit.
 
 #### 3. Ask your agent to use the Drizzle skill
 
@@ -73,13 +83,13 @@ The skill guides your agent through the rename decision so the migration preserv
 
 ### Keep the installed instructions current
 
-After updating Drizzle Kit, rerun the installation command (step 2 above) to refresh the skill.
+After updating Drizzle Kit, rerun the installation command (step 2 above) to refresh the skill. If pnpm links the skill, it updates together with Drizzle Kit.
 
 See the [skill source and topic files](https://github.com/drizzle-team/drizzle-orm/blob/beta/drizzle-kit/skills/drizzle/SKILL.md) for the full instructions.
 
 ## Notes
 
-- Source: https://orm.drizzle.team/docs/drizzle-kit-skills (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Source: https://orm.drizzle.team/docs/drizzle-kit-skills (docs repo commit db7f140, retrieved 2026-12-23)
 - This is Drizzle Kit's own bundled agent skill (`drizzle-kit@rc`, installed with `drizzle-kit skills`). It is distinct from Claude Code Agent Skills and from repository skills installed with `npx skills`, and from the generic Model Context Protocol specification (see the skills `mcp-spec` and `anthropic-claude-code-extend`).
 - Admonition and step wrappers were unwrapped; the "Upgrading skills from rc4" warning is kept as a plain sentence.
 - `drizzle-kit skills` first shipped in 1.0.0-rc.4; rc.5 merged the bundled skills into the single `drizzle` skill (Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5).
