@@ -27,6 +27,8 @@ fastify.routing(req, res)
 ## Notes
 
 - `initialConfig` exposes: `connectionTimeout`, `keepAliveTimeout`, `handlerTimeout`, `bodyLimit`, `caseSensitive`, `http2`, `https` (boolean or `{ allowHTTP1 }`), `disableRequestLogging`, `onProtoPoisoning`, `onConstructorPoisoning`, `pluginTimeout`, `requestIdHeader`, `requestIdLogLabel`, `http2SessionTimeout`, and a nested `routerOptions` object (`allowUnsafeRegex`, `buildPrettyMeta`, `caseSensitive`, `compile`, `constraints`, `defaultRoute`, `ignoreDuplicateSlashes`, `ignoreTrailingSlash`, `maxParamLength`, `onBadUrl`, `querystringParser`, `useSemicolonDelimiter`).
+- When `routerOptions` is passed, `initialConfig.routerOptions` reports the value the router uses for each of these options, including a deprecated top-level router option that `routerOptions` does not set.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

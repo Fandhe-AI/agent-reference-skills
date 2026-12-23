@@ -1,6 +1,6 @@
 # typescript
 
-対象 Fastify v5.12.8。
+対象 Fastify v5.12.10。
 
 | Name | Description | Path |
 |------|-------------|------|

@@ -4,7 +4,7 @@ source: https://fastify.dev/docs/latest/Reference/Hooks/
 
 # Application Hooks
 
-Target: Fastify v5.12.8. Hooks into the application lifecycle rather than the per-request lifecycle: `onReady`, `onListen`, `onClose`, `preClose`, `onRoute`, `onRegister`.
+Target: Fastify v5.12.10. Hooks into the application lifecycle rather than the per-request lifecycle: `onReady`, `onListen`, `onClose`, `preClose`, `onRoute`, `onRegister`.
 
 ## Signature / Usage
 
@@ -111,15 +111,17 @@ Triggered when a new route is registered. Receives a `routeOptions` object; sync
 
 ```js
 fastify.addHook('onRoute', (routeOptions) => {
+  //Some code
   routeOptions.method
   routeOptions.schema
-  routeOptions.url // complete URL including prefix
-  routeOptions.path // alias of `url`
-  routeOptions.routePath // URL without the prefix
+  routeOptions.url // the complete URL of the route, it will include the prefix if any
+  routeOptions.path // `url` alias
+  routeOptions.routePath // the URL of the route without the prefix
   routeOptions.bodyLimit
   routeOptions.logLevel
   routeOptions.logSerializers
   routeOptions.prefix
+  routeOptions.isGeneratedHeadRoute // `true` only for a HEAD route generated from a GET route
 })
 ```
 
@@ -190,7 +192,7 @@ fastify.addHook('onRegister', (instance, opts) => {
 ## Notes
 
 - `onClose` also accepts a disposable object (`Symbol.asyncDispose` / `Symbol.dispose`) as of v5.12.8.
-- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.8/docs/Reference/Hooks.md (tag v5.12.8, fetched 2026-11-14)
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Hooks.md (tag v5.12.10, fetched 2026-12-23)
 - `onClose` is the only hook not affected by encapsulation scoping (see `hook-scope.md`).
 - `onListen` does not run under `fastify.inject()` / `fastify.ready()`.
 

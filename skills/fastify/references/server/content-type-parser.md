@@ -39,6 +39,7 @@ fastify.addContentTypeParser(/^image\/([\w-]+);?/, function (request, payload, d
 
 ## Notes
 
+- Since v5.12.9, `Content-Type` values with a malformed parameter section are rejected ([release v5.12.9](https://github.com/fastify/fastify/releases/tag/v5.12.9)).
 - Unsupported content types throw `FST_ERR_CTP_INVALID_MEDIA_TYPE`. `addContentTypeParser` is encapsulated in the scope where it's declared.
 - String matchers are tried before `RegExp` matchers; among overlapping string matchers, the **last** one configured wins (LIFO) — register the more general type before the more specific one to get the specific one matched.
 - `GET`/`HEAD` never parse a body. `OPTIONS`/`DELETE` parse only when a valid `content-type` header is present, and — unlike `POST`/`PUT`/`PATCH` — the catch-all (`'*'`) parser does not run for them.

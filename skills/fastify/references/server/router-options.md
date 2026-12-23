@@ -40,6 +40,7 @@ const fastify = require('fastify')({
 
 - All of these options must be nested under a top-level `routerOptions` key passed to the Fastify factory (`Fastify({ routerOptions: { ... } })`), not passed as top-level factory options.
 - `caseSensitive`, `ignoreDuplicateSlashes`, `ignoreTrailingSlash`, and `maxParamLength` are surfaced read-only on `fastify.initialConfig.routerOptions`.
+- When `routerOptions` is passed, `initialConfig.routerOptions` reports the value the router uses for each of these options, including a deprecated top-level router option that `routerOptions` does not set.
 
 - `maxParamLength` does not limit the input a route regex processes and does not protect against ReDoS attacks. To guard against ReDoS, keep `allowUnsafeRegex` disabled so that potentially catastrophic regular expressions are rejected when the route is registered.
 - `compile: true` caveats: the compiled matcher works on the raw request URL, so URLs containing percent-encoded characters fall back to the decoded path and are not faster; every route generates its own code, so applications with thousands of routes produce a large amount of JavaScript that needs to warm up per route.
@@ -52,7 +53,7 @@ const fastify = require('fastify')({
 })
 ```
 
-- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.8/docs/Reference/Server.md (tag v5.12.8, fetched 2026-11-14)
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

@@ -64,7 +64,7 @@ fastify.route({
 | `serializerCompiler({ schema, method, url, httpStatus, contentType })` | `function` | Function that builds schemas for response serialization. |
 | `schemaErrorFormatter(errors, dataVar)` | `function` | Function that formats the errors from the validation compiler. Overrides the global schema error formatter handler, and anything set by `setSchemaErrorFormatter`, for requests to the route. |
 | `bodyLimit` | `number` | Prevents the default JSON body parser from parsing request bodies larger than this number of bytes. Must be an integer. Defaults to `1048576` (1 MiB). May also be set globally when first creating the Fastify instance. |
-| `handlerTimeout` | `number` | Maximum number of milliseconds for the route's full lifecycle. Overrides the server-level `handlerTimeout`. Must be a positive integer. When the timeout fires, `request.signal` is aborted and a 503 error is sent through the (customizable) error handler. |
+| `handlerTimeout` | `number` | Maximum number of milliseconds for the route's full lifecycle. Overrides the server-level `handlerTimeout`. Must be an integer between `1` and `2147483647`, the longest delay a Node.js timer supports. When the timeout fires, `request.signal` is aborted and a 503 error is sent through the (customizable) error handler. |
 | `logLevel` | `string` | Custom log level for this route. |
 | `logSerializers` | `object` | Custom serializers to log for this route. |
 | `config` | `object` | Object used to store custom configuration. |
@@ -79,6 +79,7 @@ fastify.route({
 - The `QUERY` method (RFC 10008) requires a `Content-Type` header; without one the response is 400 `FST_ERR_ROUTE_MISSING_CONTENT_TYPE`.
 - The documentation for `onRequest`, `preParsing`, `preValidation`, `preHandler`, `preSerialization`, `onSend`, and `onResponse` is detailed in Hooks. To send a response before the request is handled by the `handler`, see "Respond to a request from a hook" in Hooks.
 - Fastify's `route` / routing here is the server-side find-my-way router, distinct from `hono` (Web Standards JS), `go-echo` (Go), `fandhe-backend` (Rust), and the client-side routers `react-router` / `tanstack-router`.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Routes.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

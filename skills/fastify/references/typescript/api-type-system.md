@@ -137,7 +137,7 @@ All hook handler types share the generics `<RawServer, RawRequest, RawReply, Req
 | `fastify.onSendHookHandler<OnSendPayload, ...>` | 6 | May only change payload to a string, Buffer, stream, `ReadableStream`, `Response`, or null |
 | `fastify.onResponseHookHandler` | 7 (last) | Runs after the response is sent; cannot send more data to the client |
 | `fastify.onErrorHookHandler` | — | For logging/headers on error only; not for changing the error; runs before the custom error handler |
-| `fastify.onRouteHookHandler` | — | Synchronous; fires when a route is registered, receives `RouteOptions & { path, prefix }` |
+| `fastify.onRouteHookHandler` | — | Synchronous; fires when a route is registered, receives `RouteOptions & { routePath, path, prefix, isGeneratedHeadRoute }` |
 | `fastify.onRegisterHookHandler` | — | Fires when a new encapsulation context is created; not called for plugins wrapped in `fastify-plugin` |
 | `fastify.onCloseHookHandler` | — | Fires on `fastify.close()`, useful for shutting down external connections |
 

@@ -4,7 +4,7 @@ source: https://fastify.dev/docs/latest/Reference/Hooks/
 
 # Request/Reply Hooks
 
-Target: Fastify v5.12.8. Ten hooks registered via `fastify.addHook` that run at fixed points of the request/response lifecycle, in order of execution: `onRequest`, `preParsing`, `preValidation`, `preHandler`, `preSerialization`, `onError`, `onSend`, `onResponse`, `onTimeout`, `onRequestAbort`.
+Target: Fastify v5.12.10. Ten hooks registered via `fastify.addHook` that run at fixed points of the request/response lifecycle, in order of execution: `onRequest`, `preParsing`, `preValidation`, `preHandler`, `preSerialization`, `onError`, `onSend`, `onResponse`, `onTimeout`, `onRequestAbort`.
 
 Hooks are affected by Fastify's encapsulation and can be scoped to selected routes — see `hook-scope.md`. The `done` callback is not available when using `async`/`await` or returning a `Promise`; invoking `done` in that situation may cause duplicate handler invocation.
 
@@ -193,7 +193,32 @@ Passing an error to `done()` makes Fastify automatically close the request and s
 
 ### Respond to a request from a hook
 
-Replying from a hook stops the hook chain — remaining hooks and handlers do not run. For callback-style hooks, call `reply.send()` and skip calling `done`. For `async` hooks, `reply.send()` must be called before the function returns/resolves, and you must `return reply` so the request is not executed further. Do not mix callbacks and `async`/`Promise` in the same hook — it causes the chain to run twice.
+If needed, you can respond to a request before you reach the route handler, for
+example when implementing an authentication hook. Replying from a hook implies
+that the hook chain is __stopped__ and the rest of the hooks and handlers are
+not executed. If the hook is using the callback approach, i.e. it is not an
+`async` function or it returns a `Promise`, it is as simple as calling
+`reply.send()` and avoiding calling the callback. If the hook is `async`, you
+__must__ `return reply`, or `await` the `send()` call, every time. This is
+required whether or not the response is sent from inside the promise chain:
+
+```js
+fastify.addHook('preHandler', async (request, reply) => {
+  return reply.code(401).send({ error: 'unauthorized' })
+})
+```
+
+Calling `reply.send()` and letting the `async` function return on its own is
+__not__ sufficient. `Reply` is a thenable that settles when the response has
+finished being written, so returning or awaiting it is what makes the hook wait
+for that; a bare `reply.send()` lets the hook settle on the next microtask tick
+instead, while the `onSend` chain is still running. The hook chain then sees a
+response that has not ended yet and continues into the route handler. Whether
+this happens depends on how many other `async` hooks are registered, so the
+bare form can appear to work and then stop working when an unrelated hook is
+added elsewhere.
+
+Do not mix callbacks and `async`/`Promise` in the same hook, otherwise the hook chain is executed twice.
 
 ```js
 fastify.addHook('onRequest', (request, reply, done) => {
@@ -234,7 +259,9 @@ fastify.addHook('onRequest', (request, reply, done) => {
 
 ## Notes
 
+- Before v5.12.9, a client disconnect during an `async` hook could let the lifecycle continue past a rejecting hook (authentication bypass, [GHSA-xf8g-mcp2-r5vm](https://github.com/fastify/fastify/security/advisories/GHSA-xf8g-mcp2-r5vm)). Since v5.12.9 `Reply.prototype.then` resolves only when the response was actually sent.
 - All ten hooks (except `onClose`, which is an application hook) are encapsulated — see `hook-scope.md`.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Hooks.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

@@ -48,8 +48,8 @@ fastify.get('/', options, function (request, reply) {
 
 ```js
 reply.writeEarlyHints({
-  Link: '</styles.css>; rel=preload; as=style'
-})
+  link: '</styles.css>; rel=preload; as=style'
+});
 ```
 
 ### Reply properties and decorators
@@ -84,7 +84,7 @@ fastify.get('/', function (request, reply) {
 })
 ```
 
-- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.8/docs/Reference/Reply.md (tag v5.12.8, fetched 2026-11-14)
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Reply.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

@@ -1,6 +1,6 @@
 # request-reply
 
-対象 Fastify v5.12.8
+対象 Fastify v5.12.10
 
 Node.js ネイティブの HTTP サーバーである Fastify の `Request` / `Reply` オブジェクトのリファレンス。`hono` / `go-echo` / `fandhe-backend` の同名概念とは別の Fastify 固有 API。
 
