@@ -79,7 +79,7 @@ Summary of the [Web Search](./web-search.md) page.
 2. `web.backend` (shared fallback)
 3. Auto-detect, only if no shared selection was ever written: Tavily, Perplexity, Exa, Parallel, Firecrawl, Nous Tool Gateway, SearXNG, Brave, DDGS, Nous identity (`web_search` only), then the keyless ring
 
-With no credentials at all, requests rotate across the keyless free tiers of Exa, Parallel, Firecrawl and Keenable. `web.keyless_fallback: false` turns that off; web tools are then unavailable until a provider is configured.
+With no credentials at all, requests rotate across the keyless free tiers of Exa, Parallel, Firecrawl and Keenable. This is on by default, so your search queries and page URLs go to those third-party services even if you never chose one. `web.keyless_fallback: false` turns that off; web tools are then unavailable until a provider is configured.
 
 | Provider | Credential | Search | Extract |
 |----------|----------|--------|---------|
