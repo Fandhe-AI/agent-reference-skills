@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json
 ---
 
 # Payment Cryptography Control Plane data types (payment-cryptography)
@@ -8,20 +8,18 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `payment-cryptography`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json#L22-L34 (shape `AccessDeniedException`, lines 22-34 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json#L3952-L3962 (shape `MpaOperation`, lines 3952-3962 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.paymentcryptography#AccessDeniedException": {
-      "type": "structure",
+    "com.amazonaws.paymentcryptography#MpaOperation": {
+      "type": "enum",
       "members": {
-        "Message": {
-          "target": "smithy.api#String"
+        "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE"
+          }
         }
-      },
-      "traits": {
-        "smithy.api#documentation": "<p>You do not have sufficient access to perform this action.</p> <p>This exception is thrown when the caller lacks the necessary IAM permissions to perform the requested operation. Verify that your IAM policy includes the required permissions for the specific Amazon Web Services Payment Cryptography action you're attempting.</p>",
-        "smithy.api#error": "client",
-        "smithy.api#httpError": 403
       }
     },
 ```
@@ -58,6 +56,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MESSAGE_AUTHENTICATION_KEY_VARIANT_24` |  |
 | `DATA_ENCRYPTION_KEY_VARIANT_22` |  |
 
+### AssociationState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ACTIVE` |  |
+| `UPDATE_PENDING` |  |
+| `DELETE_PENDING` |  |
+
 ### CertificateSubjectType
 
 - Kind: structure
@@ -65,13 +73,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `CommonName` | string | yes | length 1..64; pattern `^[^\[;\]<>]+$` | The name you provide to create the certificate signing request. |
-| `OrganizationUnit` | string | no | length 1..64; pattern `^[^\[;\]<>]+$` | The organization unit you provide to create the certificate signing request. |
-| `Organization` | string | no | length 1..64; pattern `^[^\[;\]<>]+$` | The organization you provide to create the certificate signing request. |
-| `City` | string | no | length 1..128; pattern `^[^\[;\]<>]+$` | The city you provide to create the certificate signing request. |
+| `CommonName` | string | yes | length 1..64; pattern `^[^\[;\]<>\u0080-\uFFFF]+$` | The name you provide to create the certificate signing request. |
+| `OrganizationUnit` | string | no | length 1..64; pattern `^[^\[;\]<>\u0080-\uFFFF]+$` | The organization unit you provide to create the certificate signing request. |
+| `Organization` | string | no | length 1..64; pattern `^[^\[;\]<>\u0080-\uFFFF]+$` | The organization you provide to create the certificate signing request. |
+| `City` | string | no | length 1..128; pattern `^[^\[;\]<>\u0080-\uFFFF]+$` | The city you provide to create the certificate signing request. |
 | `Country` | string | no | length 2..2; pattern `^[A-Za-z]+$` | The country you provide to create the certificate signing request. |
-| `StateOrProvince` | string | no | length 1..128; pattern `^[^\[;\]<>]+$` | The state or province you provide to create the certificate signing request. |
-| `EmailAddress` | string | no | length 1..128; pattern `` ^[a-zA-Z0-9.!#$%&’*+/=?^_`{\|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$ `` | The email address you provide to create the certificate signing request. |
+| `StateOrProvince` | string | no | length 1..128; pattern `^[^\[;\]<>\u0080-\uFFFF]+$` | The state or province you provide to create the certificate signing request. |
+| `EmailAddress` | string | no | length 1..128; pattern `` ^[a-zA-Z0-9.!#$%&'*+/=?^_`{\|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$ `` | The email address you provide to create the certificate signing request. |
 
 ### ConflictException
 
@@ -81,6 +89,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | no |  |  |
+
+### DeriveKeyUsage
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `TR31_B0_BASE_DERIVATION_KEY` |  |
+| `TR31_C0_CARD_VERIFICATION_KEY` |  |
+| `TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY` |  |
+| `TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS` |  |
+| `TR31_E1_EMV_MKEY_CONFIDENTIALITY` |  |
+| `TR31_E2_EMV_MKEY_INTEGRITY` |  |
+| `TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS` |  |
+| `TR31_E5_EMV_MKEY_CARD_PERSONALIZATION` |  |
+| `TR31_E6_EMV_MKEY_OTHER` |  |
+| `TR31_K0_KEY_ENCRYPTION_KEY` |  |
+| `TR31_K1_KEY_BLOCK_PROTECTION_KEY` |  |
+| `TR31_M3_ISO_9797_3_MAC_KEY` |  |
+| `TR31_M1_ISO_9797_1_MAC_KEY` |  |
+| `TR31_M6_ISO_9797_5_CMAC_KEY` |  |
+| `TR31_M7_HMAC_KEY` |  |
+| `TR31_P0_PIN_ENCRYPTION_KEY` |  |
+| `TR31_P1_PIN_GENERATION_KEY` |  |
+| `TR31_V1_IBM3624_PIN_VERIFICATION_KEY` |  |
+| `TR31_V2_VISA_PIN_VERIFICATION_KEY` |  |
 
 ### DiffieHellmanDerivationData
 
@@ -109,7 +143,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ExportDukptInitialKey` | [ExportDukptInitialKey](shapes-1.md#exportdukptinitialkey) | no |  | Parameter information for IPEK export. |
-| `KeyCheckValueAlgorithm` | string | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity. Specify KCV for IPEK export only.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
+| `KeyCheckValueAlgorithm` | [KeyCheckValueAlgorithm](shapes-1.md#keycheckvaluealgorithm) | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity. Specify KCV for IPEK export only.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
 
 ### ExportDiffieHellmanTr31KeyBlock
 
@@ -145,7 +179,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `CertificateAuthorityPublicKeyIdentifier` | string | yes | length 7..322; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}\|alias/[a-zA-Z0-9/_-]+)$\|^alias/[a-zA-Z0-9/_-]+$` | The `KeyARN` of the certificate chain that signs the wrapping key certificate during RSA wrap and unwrap key export. |
 | `WrappingKeyCertificate` | string | yes | length 1..32768; pattern `^[^\[;\]<>]+$` | The wrapping key certificate in PEM format (base64 encoded). Amazon Web Services Payment Cryptography uses this certificate to wrap the key under export. |
-| `WrappingSpec` | string | no |  | The wrapping spec for the key under export. |
+| `WrappingSpec` | [WrappingKeySpec](shapes-1.md#wrappingkeyspec) | no |  | The wrapping spec for the key under export. |
 
 ### ExportKeyMaterial
 
@@ -182,7 +216,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ExportToken` | string | no | pattern `^(export-token-[0-9a-zA-Z]{16,64})?$`; model default `""` | The export token to initiate key export from Amazon Web Services Payment Cryptography. It also contains the signing key certificate that will sign the wrapped key during TR-34 key block generation. Call [GetParametersForExport](https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html) to receive an export token. It expires after 30 days. You can use the same export token to export multiple keys from the same service account. |
 | `SigningKeyIdentifier` | string | no | length 7..322; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}\|alias/[a-zA-Z0-9/_-]+)$\|^alias/[a-zA-Z0-9/_-]+$` | Key Identifier used for signing the export key |
 | `SigningKeyCertificate` | string | no | length 1..32768; pattern `^[^\[;\]<>]+$` | The certificate used to sign the TR-34 key block. |
-| `KeyBlockFormat` | string | yes |  | The format of key block that Amazon Web Services Payment Cryptography will use during key export. |
+| `KeyBlockFormat` | [Tr34KeyBlockFormat](shapes-1.md#tr34keyblockformat) | yes |  | The format of key block that Amazon Web Services Payment Cryptography will use during key export. |
 | `RandomNonce` | string | no | length 16..32; pattern `^(?:[0-9a-fA-F][0-9a-fA-F])+$` | A random number value that is unique to the TR-34 key block generated using 2 pass. The operation will fail, if a random nonce value is not provided for a TR-34 key block generated using 2 pass. |
 | `KeyBlockHeaders` | [KeyBlockHeaders](shapes-1.md#keyblockheaders) | no |  | Optional metadata for export associated with the key material. This data is signed but transmitted in clear text. |
 
@@ -195,7 +229,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `As2805KeyVariant` | [As2805KeyVariant](shapes-1.md#as2805keyvariant) | yes |  | The cryptographic usage of the key under import. |
 | `KeyModesOfUse` | [KeyModesOfUse](shapes-1.md#keymodesofuse) | yes |  |  |
-| `KeyAlgorithm` | string | yes |  | The key algorithm of the key under import. |
+| `KeyAlgorithm` | [KeyAlgorithm](shapes-1.md#keyalgorithm) | yes |  | The key algorithm of the key under import. |
 | `Exportable` | boolean | yes |  | Specified whether the key is exportable. This data is immutable after the key is imported. |
 | `WrappingKeyIdentifier` | string | yes | length 7..322; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}\|alias/[a-zA-Z0-9/_-]+)$\|^alias/[a-zA-Z0-9/_-]+$` |  |
 | `WrappedKeyCryptogram` | string | yes | length 16..4096; pattern `^[0-9A-F]+$`; sensitive | The wrapped key cryptogram under import. |
@@ -227,7 +261,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Exportable` | boolean | yes |  | Specifies whether the key is exportable from the service. |
 | `WrappedKeyCryptogram` | string | yes | length 16..4096; pattern `^[0-9A-F]+$`; sensitive | The RSA wrapped key cryptogram under import. |
 | `ImportToken` | string | yes | pattern `^(import-token-[0-9a-zA-Z]{16,64})?$` | The import token that initiates key import using the asymmetric RSA wrap and unwrap key exchange method into AWS Payment Cryptography. It expires after 30 days. You can use the same import token to import multiple keys to the same service account. |
-| `WrappingSpec` | string | no |  | The wrapping spec for the wrapped key cryptogram. |
+| `WrappingSpec` | [WrappingKeySpec](shapes-1.md#wrappingkeyspec) | no |  | The wrapping spec for the wrapped key cryptogram. |
 
 ### ImportKeyMaterial
 
@@ -266,8 +300,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ImportToken` | string | no | pattern `^(import-token-[0-9a-zA-Z]{16,64})?$`; model default `""` | The import token that initiates key import using the asymmetric TR-34 key exchange method into Amazon Web Services Payment Cryptography. It expires after 30 days. You can use the same import token to import multiple keys to the same service account. |
 | `WrappingKeyIdentifier` | string | no | length 7..322; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}\|alias/[a-zA-Z0-9/_-]+)$\|^alias/[a-zA-Z0-9/_-]+$` | Key Identifier used for unwrapping the import key |
 | `WrappingKeyCertificate` | string | no | length 1..32768; pattern `^[^\[;\]<>]+$` | The certificate used to wrap the TR-34 key block. |
-| `WrappedKeyBlock` | string | yes | length 2..4096; pattern `^[0-9A-F]+$`; sensitive | The TR-34 wrapped key block to import. |
-| `KeyBlockFormat` | string | yes |  | The key block format to use during key import. The only value allowed is `X9_TR34_2012`. |
+| `WrappedKeyBlock` | string | yes | length 2..9984; pattern `^[0-9A-F]+$`; sensitive | The TR-34 wrapped key block to import. |
+| `KeyBlockFormat` | [Tr34KeyBlockFormat](shapes-1.md#tr34keyblockformat) | yes |  | The key block format to use during key import. The only value allowed is `X9_TR34_2012`. |
 | `RandomNonce` | string | no | length 16..32; pattern `^(?:[0-9a-fA-F][0-9a-fA-F])+$` | A random number value that is unique to the TR-34 key block generated using 2 pass. The operation will fail, if a random nonce value is not provided for a TR-34 key block generated using 2 pass. |
 
 ### InternalServerException
@@ -289,22 +323,44 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `KeyArn` | string | yes | length 70..150; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}$` | The Amazon Resource Name (ARN) of the key. |
 | `KeyAttributes` | [KeyAttributes](shapes-1.md#keyattributes) | yes |  | The role of the key, the algorithm it supports, and the cryptographic operations allowed with the key. This data is immutable after the key is created. |
 | `KeyCheckValue` | string | yes | length 4..16; pattern `^[0-9a-fA-F]+$` | The key check value (KCV) is used to check if all parties holding a given key have the same key or to detect that a key has changed. |
-| `KeyCheckValueAlgorithm` | string | yes |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
+| `KeyCheckValueAlgorithm` | [KeyCheckValueAlgorithm](shapes-1.md#keycheckvaluealgorithm) | yes |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
 | `Enabled` | boolean | yes |  | Specifies whether the key is enabled. |
 | `Exportable` | boolean | yes |  | Specifies whether the key is exportable. This data is immutable after the key is created. |
-| `KeyState` | string | yes |  | The state of key that is being created or deleted. |
-| `KeyOrigin` | string | yes |  | The source of the key material. For keys created within Amazon Web Services Payment Cryptography, the value is `AWS_PAYMENT_CRYPTOGRAPHY`. For keys imported into Amazon Web Services Payment Cryptography, the value is `EXTERNAL`. |
+| `KeyState` | [KeyState](shapes-1.md#keystate) | yes |  | The state of key that is being created or deleted. |
+| `KeyOrigin` | [KeyOrigin](shapes-1.md#keyorigin) | yes |  | The source of the key material. For keys created within Amazon Web Services Payment Cryptography, the value is `AWS_PAYMENT_CRYPTOGRAPHY`. For keys imported into Amazon Web Services Payment Cryptography, the value is `EXTERNAL`. |
 | `CreateTimestamp` | timestamp | yes |  | The date and time when the key was created. |
 | `UsageStartTimestamp` | timestamp | no |  | The date and time after which Amazon Web Services Payment Cryptography will start using the key material for cryptographic operations. |
 | `UsageStopTimestamp` | timestamp | no |  | The date and time after which Amazon Web Services Payment Cryptography will stop using the key material for cryptographic operations. |
 | `DeletePendingTimestamp` | timestamp | no |  | The date and time after which Amazon Web Services Payment Cryptography will delete the key. This value is present only when `KeyState` is `DELETE_PENDING` and the key is scheduled for deletion. |
 | `DeleteTimestamp` | timestamp | no |  | The date and time after which Amazon Web Services Payment Cryptography will delete the key. This value is present only when when the `KeyState` is `DELETE_COMPLETE` and the Amazon Web Services Payment Cryptography key is deleted. |
-| `DeriveKeyUsage` | string | no |  | The cryptographic usage of an ECDH derived key as deﬁned in section A.5.2 of the TR-31 spec. |
-| `MultiRegionKeyType` | string | no |  | Indicates whether this key is a Multi-Region key and its role in the Multi-Region key hierarchy.<br>Multi-Region replication keys allow the same key material to be used across multiple Amazon Web Services Regions. This field specifies whether the key is a Primary Region key (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region key (RRK) (which is a copy of a PRK in another Region). For more information, see [Multi-Region key replication](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html). |
+| `DeriveKeyUsage` | [DeriveKeyUsage](shapes-1.md#derivekeyusage) | no |  | The cryptographic usage of an ECDH derived key as deﬁned in section A.5.2 of the TR-31 spec. |
+| `MultiRegionKeyType` | [MultiRegionKeyType](shapes-1.md#multiregionkeytype) | no |  | Indicates whether this key is a Multi-Region key and its role in the Multi-Region key hierarchy.<br>Multi-Region replication keys allow the same key material to be used across multiple Amazon Web Services Regions. This field specifies whether the key is a Primary Region key (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region key (RRK) (which is a copy of a PRK in another Region). For more information, see [Multi-Region key replication](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html). |
 | `PrimaryRegion` | string | no | pattern `^[a-z]{2}-[a-z]{1,16}-[0-9]+$` |  |
 | `ReplicationStatus` | map<string, [ReplicationStatusType](shapes-1.md#replicationstatustype)> | no |  | Information about the replication status of the key across different Amazon Web Services Regions.<br>This field provides details about the current state of key replication, including any status messages or operational information. It helps track the progress and health of key replication operations. |
 | `UsingDefaultReplicationRegions` | boolean | no |  | Indicates whether this key is using the account's default replication regions configuration for [Multi-Region key replication](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html).<br>When set to `true`, the key automatically replicates to the regions specified in the account's default replication settings. When set to `false`, the key has a custom replication configuration that overrides the account defaults. |
 | `MpaStatus` | [MpaStatus](shapes-1.md#mpastatus) | no |  | The Multi-Party Approval (MPA) status for the key, if applicable. |
+
+### KeyAlgorithm
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `TDES_2KEY` |  |
+| `TDES_3KEY` |  |
+| `AES_128` |  |
+| `AES_192` |  |
+| `AES_256` |  |
+| `HMAC_SHA256` |  |
+| `HMAC_SHA384` |  |
+| `HMAC_SHA512` |  |
+| `HMAC_SHA224` |  |
+| `RSA_2048` |  |
+| `RSA_3072` |  |
+| `RSA_4096` |  |
+| `ECC_NIST_P256` |  |
+| `ECC_NIST_P384` |  |
+| `ECC_NIST_P521` |  |
 
 ### KeyAttributes
 
@@ -313,9 +369,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `KeyUsage` | string | yes |  | The cryptographic usage of an Amazon Web Services Payment Cryptography key as deﬁned in section A.5.2 of the TR-31 spec. |
-| `KeyClass` | string | yes |  | The type of Amazon Web Services Payment Cryptography key to create, which determines the classiﬁcation of the cryptographic method and whether Amazon Web Services Payment Cryptography key contains a symmetric key or an asymmetric key pair. |
-| `KeyAlgorithm` | string | yes |  | The key algorithm to be use during creation of an Amazon Web Services Payment Cryptography key.<br>For symmetric keys, Amazon Web Services Payment Cryptography supports `AES` and `TDES` algorithms. For asymmetric keys, Amazon Web Services Payment Cryptography supports `RSA` and `ECC_NIST` algorithms. |
+| `KeyUsage` | [KeyUsage](shapes-1.md#keyusage) | yes |  | The cryptographic usage of an Amazon Web Services Payment Cryptography key as deﬁned in section A.5.2 of the TR-31 spec. |
+| `KeyClass` | [KeyClass](shapes-1.md#keyclass) | yes |  | The type of Amazon Web Services Payment Cryptography key to create, which determines the classiﬁcation of the cryptographic method and whether Amazon Web Services Payment Cryptography key contains a symmetric key or an asymmetric key pair. |
+| `KeyAlgorithm` | [KeyAlgorithm](shapes-1.md#keyalgorithm) | yes |  | The key algorithm to be use during creation of an Amazon Web Services Payment Cryptography key.<br>For symmetric keys, Amazon Web Services Payment Cryptography supports `AES` and `TDES` algorithms. For asymmetric keys, Amazon Web Services Payment Cryptography supports `RSA` and `ECC_NIST` algorithms. |
 | `KeyModesOfUse` | [KeyModesOfUse](shapes-1.md#keymodesofuse) | yes |  | The list of cryptographic operations that you can perform using the key. |
 
 ### KeyBlockHeaders
@@ -326,9 +382,31 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `KeyModesOfUse` | [KeyModesOfUse](shapes-1.md#keymodesofuse) | no |  |  |
-| `KeyExportability` | string | no |  | Specifies subsequent exportability of the key within the key block after it is received by the receiving party. It can be used to further restrict exportability of the key after export from Amazon Web Services Payment Cryptography.<br>When set to `EXPORTABLE`, the key can be subsequently exported by the receiver under a KEK using TR-31 or TR-34 key block export only. When set to `NON_EXPORTABLE`, the key cannot be subsequently exported by the receiver. When set to `SENSITIVE`, the key can be exported by the receiver under a KEK using TR-31, TR-34, RSA wrap and unwrap cryptogram or using a symmetric cryptogram key export method. For further information refer to [ANSI X9.143-2022](https://webstore.ansi.org/standards/ascx9/ansix91432022). |
+| `KeyExportability` | [KeyExportability](shapes-1.md#keyexportability) | no |  | Specifies subsequent exportability of the key within the key block after it is received by the receiving party. It can be used to further restrict exportability of the key after export from Amazon Web Services Payment Cryptography.<br>When set to `EXPORTABLE`, the key can be subsequently exported by the receiver under a KEK using TR-31 or TR-34 key block export only. When set to `NON_EXPORTABLE`, the key cannot be subsequently exported by the receiver. When set to `SENSITIVE`, the key can be exported by the receiver under a KEK using TR-31, TR-34, RSA wrap and unwrap cryptogram or using a symmetric cryptogram key export method. For further information refer to [ANSI X9.143-2022](https://webstore.ansi.org/standards/ascx9/ansix91432022). |
 | `KeyVersion` | string | no | length 2..2; pattern `^[0-9A-Z]{2}+$` | Parameter used to indicate the version of the key carried in the key block or indicate the value carried in the key block is a component of a key. |
 | `OptionalBlocks` | map<string, string> | no |  | Parameter used to indicate the type of optional data in key block headers. Refer to [ANSI X9.143-2022](https://webstore.ansi.org/standards/ascx9/ansix91432022) for information on allowed data type for optional blocks.<br>Optional block character limit is 112 characters. For each optional block, 2 characters are reserved for optional block ID and 2 characters reserved for optional block length. More than one optional blocks can be included as long as the combined length does not increase 112 characters. |
+
+### KeyCheckValueAlgorithm
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `CMAC` |  |
+| `ANSI_X9_24` |  |
+| `HMAC` |  |
+| `SHA_1` |  |
+
+### KeyClass
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SYMMETRIC_KEY` |  |
+| `ASYMMETRIC_KEY_PAIR` |  |
+| `PRIVATE_KEY` |  |
+| `PUBLIC_KEY` |  |
 
 ### KeyDerivationFunction
 
@@ -349,6 +427,28 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SHA_384` |  |
 | `SHA_512` |  |
 
+### KeyExportability
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `EXPORTABLE` |  |
+| `NON_EXPORTABLE` |  |
+| `SENSITIVE` |  |
+
+### KeyMaterialType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `TR34_KEY_BLOCK` |  |
+| `TR31_KEY_BLOCK` |  |
+| `ROOT_PUBLIC_KEY_CERTIFICATE` |  |
+| `TRUSTED_PUBLIC_KEY_CERTIFICATE` |  |
+| `KEY_CRYPTOGRAM` |  |
+
 ### KeyModesOfUse
 
 - Kind: structure
@@ -366,6 +466,40 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DeriveKey` | primitiveboolean | no | model default `false` | Speciﬁes whether an Amazon Web Services Payment Cryptography key can be used to derive new keys. |
 | `NoRestrictions` | primitiveboolean | no | model default `false` | Speciﬁes whether an Amazon Web Services Payment Cryptography key has no special restrictions other than the restrictions implied by `KeyUsage`. |
 
+### KeyOrigin
+
+- Kind: enum
+- Defines the source of a key
+
+| Value | Description |
+|---|---|
+| `EXTERNAL` |  |
+| `AWS_PAYMENT_CRYPTOGRAPHY` |  |
+
+### KeyReplicationState
+
+- Kind: enum
+- Defines the replication state of a key
+
+| Value | Description |
+|---|---|
+| `IN_PROGRESS` |  |
+| `DELETE_IN_PROGRESS` |  |
+| `FAILED` |  |
+| `SYNCHRONIZED` |  |
+
+### KeyState
+
+- Kind: enum
+- Defines the state of a key
+
+| Value | Description |
+|---|---|
+| `CREATE_IN_PROGRESS` |  |
+| `CREATE_COMPLETE` |  |
+| `DELETE_PENDING` |  |
+| `DELETE_COMPLETE` |  |
+
 ### KeySummary
 
 - Kind: structure
@@ -374,13 +508,53 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `KeyArn` | string | yes | length 70..150; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}$` | The Amazon Resource Name (ARN) of the key. |
-| `KeyState` | string | yes |  | The state of an Amazon Web Services Payment Cryptography that is being created or deleted. |
+| `KeyState` | [KeyState](shapes-1.md#keystate) | yes |  | The state of an Amazon Web Services Payment Cryptography that is being created or deleted. |
 | `KeyAttributes` | [KeyAttributes](shapes-1.md#keyattributes) | yes |  | The role of the key, the algorithm it supports, and the cryptographic operations allowed with the key. This data is immutable after the key is created. |
 | `KeyCheckValue` | string | yes | length 4..16; pattern `^[0-9a-fA-F]+$` | The key check value (KCV) is used to check if all parties holding a given key have the same key or to detect that a key has changed. |
 | `Exportable` | boolean | yes |  | Specifies whether the key is exportable. This data is immutable after the key is created. |
 | `Enabled` | boolean | yes |  | Specifies whether the key is enabled. |
-| `MultiRegionKeyType` | string | no |  | Indicates whether this key is a Multi-Region key and its role in the Multi-Region key hierarchy.<br>Multi-Region replication keys allow the same key material to be used across multiple Amazon Web Services Regions. This field specifies whether the key is a Primary Region key (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region key (RRK) (which is a copy of a PRK in another Region). For more information, see [Multi-Region key replication](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html). |
+| `MultiRegionKeyType` | [MultiRegionKeyType](shapes-1.md#multiregionkeytype) | no |  | Indicates whether this key is a Multi-Region key and its role in the Multi-Region key hierarchy.<br>Multi-Region replication keys allow the same key material to be used across multiple Amazon Web Services Regions. This field specifies whether the key is a Primary Region key (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region key (RRK) (which is a copy of a PRK in another Region). For more information, see [Multi-Region key replication](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html). |
 | `PrimaryRegion` | string | no | pattern `^[a-z]{2}-[a-z]{1,16}-[0-9]+$` |  |
+
+### KeyUsage
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `TR31_B0_BASE_DERIVATION_KEY` |  |
+| `TR31_C0_CARD_VERIFICATION_KEY` |  |
+| `TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY` |  |
+| `TR31_D1_ASYMMETRIC_KEY_FOR_DATA_ENCRYPTION` |  |
+| `TR31_E0_EMV_MKEY_APP_CRYPTOGRAMS` |  |
+| `TR31_E1_EMV_MKEY_CONFIDENTIALITY` |  |
+| `TR31_E2_EMV_MKEY_INTEGRITY` |  |
+| `TR31_E4_EMV_MKEY_DYNAMIC_NUMBERS` |  |
+| `TR31_E5_EMV_MKEY_CARD_PERSONALIZATION` |  |
+| `TR31_E6_EMV_MKEY_OTHER` |  |
+| `TR31_K0_KEY_ENCRYPTION_KEY` |  |
+| `TR31_K1_KEY_BLOCK_PROTECTION_KEY` |  |
+| `TR31_K3_ASYMMETRIC_KEY_FOR_KEY_AGREEMENT` |  |
+| `TR31_M0_ISO_16609_MAC_KEY` |  |
+| `TR31_M3_ISO_9797_3_MAC_KEY` |  |
+| `TR31_M1_ISO_9797_1_MAC_KEY` |  |
+| `TR31_M6_ISO_9797_5_CMAC_KEY` |  |
+| `TR31_M7_HMAC_KEY` |  |
+| `TR31_P0_PIN_ENCRYPTION_KEY` |  |
+| `TR31_P1_PIN_GENERATION_KEY` |  |
+| `TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE` |  |
+| `TR31_V1_IBM3624_PIN_VERIFICATION_KEY` |  |
+| `TR31_V2_VISA_PIN_VERIFICATION_KEY` |  |
+| `TR31_K2_TR34_ASYMMETRIC_KEY` |  |
+| `TR31_11_ZKA_MASTER_KEY` |  |
+
+### MpaOperation
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE` |  |
 
 ### MpaStatus
 
@@ -390,7 +564,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `MpaSessionArn` | string | yes | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:session/[a-zA-Z0-9._-]+/[a-zA-Z0-9_-]+$` | The ARN of the MPA session. |
-| `Status` | string | yes |  | The current status of the MPA session. |
+| `Status` | [SessionStatus](shapes-1.md#sessionstatus) | yes |  | The current status of the MPA session. |
 | `InitiationDate` | timestamp | yes |  | The date and time when the MPA session was initiated. |
 | `StatusMessage` | string | no | length ..1000 | The message providing additional information about the MPA session status. |
 
@@ -401,10 +575,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Action` | string | yes |  | The protected operation associated with the MPA team. |
+| `Action` | [MpaOperation](shapes-1.md#mpaoperation) | yes |  | The protected operation associated with the MPA team. |
 | `MpaTeamArn` | string | yes | length 20..2048; pattern `^arn:aws(-[^:]+)?:mpa:[a-z0-9-]{1,20}:[0-9]{12}:approval-team/[a-zA-Z0-9._-]+$` | The ARN of the MPA team. |
-| `AssociationState` | string | yes |  | The state of the MPA team association. |
+| `AssociationState` | [AssociationState](shapes-1.md#associationstate) | yes |  | The state of the MPA team association. |
 | `MpaStatus` | [MpaStatus](shapes-1.md#mpastatus) | no |  | The MPA session status for the association, if applicable. |
+
+### MultiRegionKeyType
+
+- Kind: enum
+- Defines the replication type of a key
+
+| Value | Description |
+|---|---|
+| `PRIMARY` |  |
+| `REPLICA` |  |
 
 ### PublicPolicyException
 
@@ -422,7 +606,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Status` | string | yes |  | The current status of key replication in this Amazon Web Services Region.<br>This field indicates whether the key replication is in progress, completed successfully, or has encountered an error. Possible values include states such as `SYNCRHONIZED`, `IN_PROGRESS`, `DELETE_IN_PROGRESS`, or `FAILED`. This provides visibility into the replication process for monitoring and troubleshooting purposes. |
+| `Status` | [KeyReplicationState](shapes-1.md#keyreplicationstate) | yes |  | The current status of key replication in this Amazon Web Services Region.<br>This field indicates whether the key replication is in progress, completed successfully, or has encountered an error. Possible values include states such as `SYNCRHONIZED`, `IN_PROGRESS`, `DELETE_IN_PROGRESS`, or `FAILED`. This provides visibility into the replication process for monitoring and troubleshooting purposes. |
 | `StatusMessage` | string | no |  | A message that provides additional information about the current replication status of the key.<br>This field contains details about any issues or progress updates related to key replication operations. It may include information about replication failures, synchronization status, or other operational details. |
 
 ### ResourceNotFoundException
@@ -462,6 +646,29 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Message` | string | no |  |  |
 
+### SessionStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `APPROVED` |  |
+| `FAILED` |  |
+| `CANCELLED` |  |
+
+### SigningAlgorithmType
+
+- Kind: enum
+- Defines the Algorithm used to generate the certificate signing request
+
+| Value | Description |
+|---|---|
+| `SHA224` |  |
+| `SHA256` |  |
+| `SHA384` |  |
+| `SHA512` |  |
+
 ### SymmetricKeyAlgorithm
 
 - Kind: enum
@@ -497,6 +704,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Message` | string | no |  |  |
 
+### Tr34KeyBlockFormat
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `X9_TR34_2012` |  |
+
 ### TrustedCertificatePublicKey
 
 - Kind: structure
@@ -525,14 +740,33 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `WrappingKeyArn` | string | yes | length 70..150; pattern `^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:key/[0-9a-zA-Z]{16,64}$` | The `KeyARN` of the wrapped key. |
-| `WrappedKeyMaterialFormat` | string | yes |  | The key block format of a wrapped key. |
+| `WrappedKeyMaterialFormat` | [WrappedKeyMaterialFormat](shapes-1.md#wrappedkeymaterialformat) | yes |  | The key block format of a wrapped key. |
 | `KeyMaterial` | string | yes | length 32..16384; sensitive | Parameter information for generating a wrapped key using TR-31 or TR-34 skey exchange method. |
 | `KeyCheckValue` | string | no | length 4..16; pattern `^[0-9a-fA-F]+$` | The key check value (KCV) is used to check if all parties holding a given key have the same key or to detect that a key has changed. |
-| `KeyCheckValueAlgorithm` | string | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
+| `KeyCheckValueAlgorithm` | [KeyCheckValueAlgorithm](shapes-1.md#keycheckvaluealgorithm) | no |  | The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key check value (KCV). It is used to validate the key integrity.<br>For TDES keys, the KCV is computed by encrypting 8 bytes, each with value of zero, with the key to be checked and retaining the 3 highest order bytes of the encrypted result. For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, the KCV is computed using the hash selected at key creation on a zero-length message, taking the leftmost 3 bytes. |
+
+### WrappedKeyMaterialFormat
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `KEY_CRYPTOGRAM` |  |
+| `TR31_KEY_BLOCK` |  |
+| `TR34_KEY_BLOCK` |  |
+
+### WrappingKeySpec
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `RSA_OAEP_SHA_256` |  |
+| `RSA_OAEP_SHA_512` |  |
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payment-cryptography/service/2021-09-14/payment-cryptography-2021-09-14.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
