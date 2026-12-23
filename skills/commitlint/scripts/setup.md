@@ -29,7 +29,7 @@ yarn husky init
 ## Husky の初期化（pnpm）
 
 ```sh
-pnpm exec husky init
+pnpm husky init
 ```
 
 ## Husky の初期化（bun）
@@ -46,10 +46,10 @@ Husky の初期化後に実行する。
 echo "npx --no -- commitlint --edit \$1" > .husky/commit-msg
 ```
 
-## commit-msg フックの設定（Windows PowerShell）
+## commit-msg フックの設定（Windows）
 
-```powershell
-echo "npx --no -- commitlint --edit `$1" > .husky/commit-msg
+```sh
+node -e "fs.writeFileSync('.husky/commit-msg', 'npx --no -- commitlint --edit $'+'1\n')"
 ```
 
 ## commit-msg フックの設定（npm スクリプト経由）

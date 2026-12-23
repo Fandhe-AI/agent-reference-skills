@@ -26,7 +26,7 @@ npx commitlint --from HEAD~1 --to HEAD --verbose
 
 ## Notes
 
-- The hook file must be named `commit-msg`; `pre-commit` is not supported by commitlint
+- The hook file must be named `commit-msg`; commitlint runs on the `commit-msg` hook, not on git's `pre-commit` hook
 - Since v8.0.0, commitlint only outputs messages when problems are detected; use `--verbose` for positive confirmation
 - Local hooks can be bypassed with `git commit --no-verify`; pair with CI checks for reliable enforcement
 - Alternative using npm script: `npm pkg set scripts.commitlint="commitlint --edit"` then `echo "npm run commitlint \${1}" > .husky/commit-msg`

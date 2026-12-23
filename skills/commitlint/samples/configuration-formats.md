@@ -25,10 +25,9 @@ export default {
 };
 ```
 
-**JSON:**
+**JSON** (`.commitlintrc.json`):
 
 ```json
-// .commitlintrc.json
 {
   "extends": ["@commitlint/config-conventional"],
   "rules": {
@@ -62,7 +61,7 @@ rules:
 
 ## Notes
 
-- commitlint searches for config files in the order: `.commitlintrc`, `.commitlintrc.{json,yaml,yml,js,cjs,mjs,ts,cts,mts}`, `commitlint.config.{js,...}`, then `package.json`
+- commitlint searches for config in the order: the `commitlint` field of `package.json`, then of `package.yaml`, `.commitlintrc`, `.commitlintrc.{json,yaml,yml,js,cjs,mjs}`, `commitlint.config.{js,cjs,mjs}`, then the TypeScript files `.commitlintrc.{ts,cts,mts}` and `commitlint.config.{ts,cts,mts}`
 - TypeScript config requires `@commitlint/types` for the `UserConfig` type
 - Use `--config <path>` CLI flag to specify a non-standard config location
 - Run `npx commitlint --print-config` to verify the resolved configuration regardless of format

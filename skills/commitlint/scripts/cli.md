@@ -14,7 +14,7 @@ echo "feat: add feature" | npx commitlint
 npx commitlint --last --verbose
 ```
 
-## v21 以前の 1 行形式で出力
+## v21 より前の 1 行形式で出力
 
 ```sh
 npx commitlint --last --verbose --legacy-output
@@ -42,7 +42,7 @@ npx commitlint --from-last-tag --to HEAD --verbose
 npx commitlint --config commitlint.config.js
 ```
 
-設定ファイルが見つからない場合はリザルトコード 9 で終了する。
+指定したファイルが存在しない場合は `ENOENT` でリザルトコード 1 となる。rules が見つからない場合はリザルトコード 9 で終了する。
 
 ## 設定ファイルなしで組み込みデフォルト設定を使って検証
 
@@ -102,4 +102,10 @@ npx commitlint --help
 
 ```sh
 npx commitlint --from HEAD~5 --to HEAD --git-log-args "--first-parent"
+```
+
+## パスで絞り込んで検証
+
+```sh
+npx commitlint --from main --to HEAD --path packages/a
 ```

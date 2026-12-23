@@ -20,9 +20,7 @@
 
 ```
 type(scope?): subject
-
 body?
-
 footer?
 ```
 
@@ -38,17 +36,18 @@ footer?
 
 ### コミットメッセージの例
 
-```
-feat(lang): add Polish language
+Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/README.md
+
+```text
+chore: run tests on travis ci
 ```
 
+```text
+fix(server): send cors headers
 ```
-fix(middleware): ensure Range requests adhere to RFC 2616
 
-Add one new dependency, use `range-parser` (Express dependency) to compute
-range. It is tested in the determine-length case.
-
-Fixes #2310
+```text
+feat(blog): add comment section
 ```
 
 ## 複数スコープのサポート
@@ -77,12 +76,20 @@ fix(api,auth): resolve token refresh issue
 
 使用可能なデリミタのセットは `scope-delimiter-style` ルールでカスタマイズできる。
 
+Adapted (not in the official docs): the official docs have no configuration example for this rule; the value is an array of delimiters.
+
 ```javascript
 export default {
   rules: {
-    'scope-delimiter-style': [2, 'always', '/'],
+    'scope-delimiter-style': [2, 'always', ['/']],
   },
 };
 ```
 
 これにより、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
+
+## Notes
+
+- Source: https://commitlint.js.org/concepts/commit-conventions (docs of v21.3.0, retrieved 2026-12-24)
+- Blank lines before the body and the footer are checked by the `body-leading-blank` and `footer-leading-blank` rules.
+- The value of `scope-delimiter-style` is `string[]` (`@commitlint/rules/src/scope-delimiter-style.ts` at tag v21.3.0). A plain string makes the rule throw.

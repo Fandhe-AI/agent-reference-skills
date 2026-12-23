@@ -113,13 +113,8 @@ export default {
 ### テスト
 
 ```bash
-# 失敗
-echo "feat: random subject" | commitlint
-# => Your subject should contain Hello World message
-
-# 成功
-echo "feat: Hello World" | commitlint
-# => パス
+> echo "feat: random subject" | commitlint # fails
+> echo "feat: Hello World" | commitlint # passes
 ```
 
 ### 別ファイルのローカルプラグイン
@@ -175,6 +170,6 @@ export default { plugins: [myPlugin] };
 
 ## Notes
 
-- Source: https://commitlint.js.org/reference/plugins (docs of v21.3.0, retrieved 2026-12-10)
+- Source: https://commitlint.js.org/reference/plugins (docs of v21.3.0, retrieved 2026-12-24)
 - Corrected upstream in v21.3.0: the docs previously said rules are referenced as `pluginname/rulename` and that only one local plugin can be declared. v21.3.0 docs say the rule ID is used as-is and several local plugins work.
 - Type shapes (`PluginRecords`, `Rule` returning `Readonly<[boolean, string?]>`) were checked against `@commitlint/types/src/load.ts` and `rules.ts` at tag v21.3.0.
