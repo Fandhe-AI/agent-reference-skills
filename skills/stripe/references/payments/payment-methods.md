@@ -46,7 +46,7 @@ Type-specific hashes (e.g., `card`, `us_bank_account`, `sepa_debit`) contain fie
 |----------|-------|
 | Cards & wallets | `card`, `apple_pay`, `google_pay`, `link`, `paypal`, `amazon_pay`, `cashapp` |
 | Bank debits | `us_bank_account`, `sepa_debit`, `bacs_debit`, `acss_debit`, `au_becs_debit` |
-| Bank redirects | `ideal`, `bancontact`, `giropay`, `eps`, `p24`, `sofort`, `fpx` |
+| Bank redirects | `ideal`, `bancontact`, `giropay`, `eps`, `p24`, `sofort`, `fpx`, `wero` |
 | Buy Now Pay Later | `klarna`, `afterpay_clearpay`, `affirm` |
 | Voucher / cash | `boleto`, `oxxo`, `konbini`, `multibanco` |
 | Regional | `alipay`, `wechat_pay`, `paynow`, `promptpay`, `pix`, `upi`, `grabpay` |
@@ -64,6 +64,10 @@ Type-specific hashes (e.g., `card`, `us_bank_account`, `sepa_debit`) contain fie
 - BLIK recurring off-session payments in Poland (`2026-09-30.endive`): create Mandates with customers; PaymentIntents, SetupIntents and Checkout Sessions gain `payment_method_options.blik.mandate_options`, and Accounts gain the `blik_recurring_payments` capability. (Source: https://docs.stripe.com/changelog/endive/2026-09-30/blik-recurring-off-session-payments)
 - PayPay (`2026-09-30.endive`): one-time online payments for eligible Japan-based accounts, via Payment Intents, Checkout, Payment Element, Payment Links and the iOS / Android Payment Sheets. Redirect authorization; full and partial refunds. Recurring, subscriptions and Terminal are not supported in this release. (Source: https://docs.stripe.com/changelog/endive/2026-09-30/paypay-payments-japan)
 - Customer cash balance (`2026-10-28.endive`, non-breaking): `funded.bank_transfer.us_bank_transfer.network` on Cash Balance Transactions can now be `rtp` or `fednow` in addition to `ach`, `domestic_wire_us` and `swift`. It is an open enum, so handle unknown values. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/rtp-fednow-support-us-bank-transfer-network-types, retrieved 2026-11-14)
+- Wero (`2026-12-16.endive`, non-breaking): `wero` is a bank-redirect method (customer pays in their banking app or by scanning a QR code) for customers in Belgium, France, Germany, Luxembourg and the Netherlands; it supports manual capture. It can be used as PaymentMethod `type` and in `allowed_payment_method_types` on PaymentIntents. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/adds-support-for-wero-a-pan-european-payment-method, retrieved 2026-12-24)
+- The Wero guide still marks the listed business locations as "Preview", while the changelog lists the `wero` payment method type as generally available. (Source: https://docs.stripe.com/payments/wero, retrieved 2026-12-24)
+- US bank account token (`2026-12-16.endive`, non-breaking): `us_bank_account.token` creates a `us_bank_account` payment method from a bank account token obtained through manual entry in a Financial Connections Session (Payment Intent, Setup Intent, Payment Method, test Confirmation Token and Treasury v1 Outbound Payment creation). It is distinct from the preview-only `us_bank_account.external_token` (Plaid processor token). (Source: https://docs.stripe.com/changelog/endive/2026-12-16/bank-account-token-to-payment-method, retrieved 2026-12-24)
+- Bank transfer types (`2026-12-16.endive`, non-breaking): `gb_bank_transfer`, `mx_bank_transfer` and `us_bank_transfer` are now documented values of `bank_transfer.type` in customer cash balance funding instructions, alongside `eu_bank_transfer` and `jp_bank_transfer`. The API already returned them. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/additional-ga-bank-transfer-types, retrieved 2026-12-24)
 
 ## Related
 
