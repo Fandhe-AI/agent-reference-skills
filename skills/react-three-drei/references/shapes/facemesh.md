@@ -93,6 +93,8 @@ Other `group` props are passed through.
 - `depth` defaults to `1` and is applied after `width` and `height`, so pass `depth={0}` to size the mesh by `width` or `height`.
 - With `eyes` enabled and no `faceBlendshapes`, only a console warning is emitted and the eyes are skipped.
 - With React 19 types `useRef` needs an argument; the ref-api example is kept as published.
+- The official first example has an extra `},` line that is a syntax error.
+- `api` is a ref, so the official `api.meshRef` and `api.eyeRightRef` accesses need `api.current`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/Facemesh.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/shapes/facemesh.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

@@ -61,6 +61,7 @@ All other [Line](./line.md) props (`color`, `lineWidth`, `dashed`, `Line2` and `
 - `vertexColors` are not interpolated: give one color for each generated point (`segments + 1`).
 - `setPoints` ignores the `segments` prop and always uses 20 divisions (from reading the source, not run).
 - The second argument of `useFrame` is a numeric render priority, not a dependency array as in the official example.
+- The official runtime update example ends with an unmatched `}`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/QuadraticBezierLine.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Line.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/shapes/quadratic-bezier-line.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

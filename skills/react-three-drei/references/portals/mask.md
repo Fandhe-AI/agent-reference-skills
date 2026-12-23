@@ -52,7 +52,7 @@ const stencil = useMask(1, true)
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| id | `number` | required | Each mask must have an id, you can have compound masks referring to the same id |
+| id | `number` | `1` | Required by the type. Each mask must have an id, you can have compound masks referring to the same id |
 | colorWrite | `boolean` | `false` | If colors of the masks own material will leak through |
 | depthWrite | `boolean` | `false` | If depth of the masks own material will leak through |
 
