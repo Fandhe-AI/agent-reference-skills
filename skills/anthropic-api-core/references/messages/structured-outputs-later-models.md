@@ -44,7 +44,7 @@ else:
 
 | Difference | Behavior on later models |
 |---|---|
-| `schema_enforcement_failed` | 200 response, `stop_details` is `null`; `content` can be empty or the JSON cut short; a non-matching strict tool call and the calls after it are left out. Billed, with `usage` |
+| `schema_enforcement_failed` | 200 response, `stop_details` is `null`; `content` can be empty or the JSON cut short; a non-matching strict tool call and the calls after it are left out. Billed |
 | Early stops | Leave room for about twice the expected output (unreturned output can count toward `max_tokens`); run tools only when the stop reason is `tool_use` |
 | Schema keywords | Most non-JSON-Schema keywords (e.g. `nullable`, `x-order`) return 400. `example`, `ge`/`gt`/`le`/`lt`, `multiple_of`, `max_digits`, `decimal_places` return 400 only on an object or next to `anyOf` / `$ref`; elsewhere accepted but not enforced |
 | Complexity limits | 256 strict tools per request plus internal limits (Claude 5.5 and earlier: 20 strict tools, 24 optional parameters, 16 union-typed parameters) |

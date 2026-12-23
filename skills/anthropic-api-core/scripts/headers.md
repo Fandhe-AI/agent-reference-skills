@@ -1,6 +1,6 @@
 <!-- source: https://platform.claude.com/docs/en/api/versioning / last verified: 2026-11-14 -->
 <!-- source: https://platform.claude.com/docs/en/api/beta-headers / last verified: 2026-12-23 -->
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-12-23 -->
 
 # headers
 
@@ -91,7 +91,7 @@ print(response.content)
 ## オンデマンド compaction の beta ヘッダー（compact-2026-09-04）
 
 ```bash
-# max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
+# max_tokens caps the whole call, including any thinking, so leave room for a long summary.
 curl https://api.anthropic.com/v1/messages \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
@@ -99,7 +99,7 @@ curl https://api.anthropic.com/v1/messages \
   -H "content-type: application/json" \
   -d '{
     "model": "claude-opus-5-6",
-    "max_tokens": 4096,
+    "max_tokens": 16000,
     "messages": [
       {"role": "user", "content": "I am building a recipe app. Help me name the main entities in the data model."},
       {"role": "assistant", "content": "Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe."},
