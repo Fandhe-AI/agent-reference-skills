@@ -49,7 +49,7 @@ A request then references the cache by its resource name (`cached_content` in th
 
 | Context caching limits ||
 |---|---|
-| Minimum cache token count for implicit and explicit caching | - **Gemini 3 models (with exceptions):** 4,096 tokens - **Gemini 4 Argon and later models (implicit caching only):** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash:** 6,144 tokens (the source adds "implicit caching only"; see Notes) - **Gemini 2 family models:** 2,048 tokens |
+| Minimum cache token count for implicit and explicit caching | - **Gemini 3 models (with exceptions):** 4,096 tokens - **Gemini 4 Argon and later models (implicit caching only):** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash:** 6,144 tokens (explicit caching is supported too; see Notes) - **Gemini 2 family models:** 2,048 tokens |
 | Maximum size of content you can cache using a blob or text | 10 MB |
 | Minimum time before a cache expires after it's created | 1 minute |
 | Maximum time before a cache expires after it's created | There isn't a maximum cache duration |
@@ -76,7 +76,7 @@ A request then references the cache by its resource name (`cached_content` in th
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The source says "Gemini Enterprise API" for the Agent Platform API (formerly the Vertex AI API).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview (retrieved 2026-11-21; limits and supported models rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- Source inconsistency: the limits table labels Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash and 3.8 Flash "(implicit caching only)", but the same page's list of models with explicit caching has all four, and each model's own page lists "explicit context caching" as supported (https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-7-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-pro, https://docs.cloud.google.com/gemini/platform/models/gemini/3-flash, retrieved 2026-12-24). The list and the model pages are followed here, and the label is left out of the limits table above.
+- Source inconsistency: the limits table labels Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash and 3.8 Flash "(implicit caching only)", but the same page's list of models with explicit caching has all four, and each model's own page lists "explicit context caching" as supported (https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-7-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-pro, https://docs.cloud.google.com/gemini/platform/models/gemini/3-flash, retrieved 2026-12-24). The list and the model pages are followed here, so the limits table above says explicit caching is supported instead of repeating the label.
 
 ## Related
 
