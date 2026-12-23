@@ -49,7 +49,7 @@ Corrected: the value is valid JSON in single quotes. Replace the placeholders wi
 FIREBASE_WEBAPP_CONFIG='{"apiKey":"API_KEY","appId":"APP_ID","projectId":"PROJECT_ID"}' npm install firebase
 ```
 
-For SSR, `FirebaseServerApp` runs server code in the *user* context (the Admin SDK has full administrative rights), supports App Check, and continues an Auth session created in the client. See [SSR apps](https://firebase.google.com/docs/web/ssr-apps) and protect backends with [App Check](https://firebase.google.com/docs/web/ssr-apps#use-app-check).
+For SSR, `FirebaseServerApp` runs server code in the *user* context (the Admin SDK has full administrative rights), supports App Check, and continues an Auth session created in the client. See [SSR apps](../web-setup/ssr-apps.md) and protect backends with [App Check](../web-setup/ssr-apps.md).
 
 ## Notes
 

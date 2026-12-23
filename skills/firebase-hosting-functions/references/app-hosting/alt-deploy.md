@@ -41,7 +41,7 @@ Upload a `.zip` or `.tgz` during backend creation (**Upload a zip**), or through
 
 ### Terraform
 
-Terraform can manage App Hosting resources and deploy a prebuilt container image instead of building from source. See [Terraform with Firebase](https://firebase.google.com/docs/projects/terraform/get-started#resources-app-hosting).
+Terraform can manage App Hosting resources and deploy a prebuilt container image instead of building from source. See [Terraform with Firebase](../projects/terraform-get-started-2.md).
 
 A GitHub repository can be connected later under the backend's **Deployment** tab, to move from local deploys to CI/CD.
 
@@ -61,7 +61,7 @@ A GitHub repository can be connected later under the backend's **Deployment** ta
 - The source archive contains the whole directory of `firebase.json`. Keep keys and `.env` files out of it, or list them in `ignore`.
 - Corrected: the official page says to pass `--runtime` when bypassing prompts in these deployment steps (for example, in CI). In `firebase-tools` 16.0.1, [`apphosting:backends:create`](https://github.com/firebase/firebase-tools/blob/v16.0.1/src/commands/apphosting-backends-create.ts) defines `--runtime` (while the `abiu` experiment, on by default, is enabled); `firebase init` and `firebase deploy` have no such option.
 - Corrected: the official text says the source bucket is deleted after 30 days. The lifecycle rule deletes **objects** older than 30 days (`age: 30`, action `Delete` in `firebase-tools` 16.0.1); you can change it under **Cloud Storage > Buckets > Lifecycle**.
-- Corrected: the official page writes `apphosting.builds.create` and `apphosting.rollouts.create`. The [IAM permissions reference](https://firebase.google.com/docs/projects/iam/permissions) lists them with the prefix `firebaseapphosting`.
+- Corrected: the official page writes `apphosting.builds.create` and `apphosting.rollouts.create`. The [IAM permissions reference](../projects/iam-permissions.md) lists them with the prefix `firebaseapphosting`.
 - The official page's section on deploying with AI tools (Firebase Studio is being sunset on March 22, 2027) is not included.
 - Source: https://firebase.google.com/docs/app-hosting/alt-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

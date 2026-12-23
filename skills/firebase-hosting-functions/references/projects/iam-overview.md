@@ -37,7 +37,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 | Basic | Owner, Editor, Viewer for the whole project | [Basic roles](./iam-roles-basic.md) |
 | Predefined, all products | `roles/firebase.admin`, `roles/firebase.viewer` | [All products](./iam-roles-predefined-all-products.md) |
 | Predefined, category | Analytics, Develop, Quality, Grow | [Categories](./iam-roles-predefined-category.md) |
-| Predefined, product | One product | [Official page](https://firebase.google.com/docs/projects/iam/roles-predefined-product) |
+| Predefined, product | One product | [Product-level roles](./iam-roles-predefined-product.md) |
 | Custom | Permissions that you choose | [Custom roles](./iam-roles-custom.md) |
 
 ## Notes

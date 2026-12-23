@@ -25,7 +25,7 @@ firebase emulators:start
 
 ### 3. Set budgets
 
-Set [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts) on every Blaze project, and [spend caps](https://firebase.google.com/docs/projects/billing/spend-caps) for the services that support them.
+Set [budget alerts](./billing-budget-alerts.md) on every Blaze project, and [spend caps](./billing-spend-caps.md) for the services that support them.
 
 ## Options / Props
 

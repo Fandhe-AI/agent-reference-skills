@@ -25,7 +25,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 ## Notes
 
 - The roles work only in a project that already has Firebase. To [add Firebase](./use-firebase-with-existing-cloud-project.md) to a Google Cloud project, you need the Editor or Owner role.
-- For less access, use a [category role](./iam-roles-predefined-category.md) or a [product role](https://firebase.google.com/docs/projects/iam/roles-predefined-product).
+- For less access, use a [category role](./iam-roles-predefined-category.md) or a [product role](./iam-roles-predefined-product.md).
 - Source: https://firebase.google.com/docs/projects/iam/roles-predefined-all-products (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

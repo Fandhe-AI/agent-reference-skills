@@ -1,13 +1,13 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite・CLI・プロジェクト管理（料金・IAM・API キー）。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase init / deploy --only、firebase-functions-test、1st gen 移行。Cloud Run functions→gcp-run
+  Cloud Functions for Firebase 2nd gen Node.js/TS、Hosting・App Hosting・Emulator Suite・CLI・プロジェクト管理（料金・IAM・API キー・Terraform）・Web/Admin SDK。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase init / deploy、firebase-functions-test、1st gen 移行。Cloud Run 関数→gcp-run
 user-invocable: false
 ---
 
 # firebase-hosting-functions
 
-Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイ、Firebase App Hosting、Firebase Local Emulator Suite、Firebase CLI、Firebase プロジェクトの管理（料金プラン、IAM、環境の分離、API キー、データのエクスポート）を扱う。対象言語は Web（JavaScript / TypeScript）と Node.js。参照本文は英語。
+Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase と Google Cloud のイベントトリガー、callable 関数、Cloud Tasks のタスクキュー関数、設定とシークレット、デプロイと管理、テスト、ログ、クォータ、Firebase Hosting の設定・配信・デプロイ、Firebase App Hosting、Firebase Local Emulator Suite、Firebase CLI、Firebase プロジェクトの管理（料金プラン、IAM、環境の分離、API キー、データのエクスポート、Terraform）、Web SDK と Admin SDK の導入を扱う。対象言語は Web（JavaScript / TypeScript）と Node.js（Admin SDK の Go v4・Java v7 への移行ページのみ例外）。参照本文は英語。
 
 ## 対象バージョンと取得日
 
@@ -22,15 +22,14 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 ## 出典とライセンス
 
-- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)、[Firebase CLI](https://firebase.google.com/docs/cli)、[Firebase projects](https://firebase.google.com/docs/projects/learn-more)（各ページの frontmatter と `## Notes` に URL）
+- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)、[Firebase CLI](https://firebase.google.com/docs/cli)、[Firebase projects](https://firebase.google.com/docs/projects/learn-more)、[Web SDK](https://firebase.google.com/docs/web/setup)、[Admin SDK](https://firebase.google.com/docs/admin/setup)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
 - 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行か、公式の誤りを直した内容を書く `Corrected:` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
 ## 収録範囲外
 
 - Python・Dart・モバイル SDK のタブ、1st gen 専用ページ（`functions/1st-gen`）、SDK API リファレンス
-- プロジェクト管理の次の公式ページは未収録（URL を参照）: [learn-more](https://firebase.google.com/docs/projects/learn-more)、[iam/roles-predefined](https://firebase.google.com/docs/projects/iam/roles-predefined)、[iam/roles-predefined-product](https://firebase.google.com/docs/projects/iam/roles-predefined-product)、[billing/budget-alerts](https://firebase.google.com/docs/projects/billing/budget-alerts)、[billing/spend-caps](https://firebase.google.com/docs/projects/billing/spend-caps)、[terraform/get-started](https://firebase.google.com/docs/projects/terraform/get-started)、サービスアカウント、ADC、監査ログ
-- Web SDK の導入（[web/setup](https://firebase.google.com/docs/web/setup)）と Admin SDK の導入（[admin/setup](https://firebase.google.com/docs/admin/setup)）のページは未収録
+- Terraform の公式サンプルのうち、App Hosting の手動ビルド・AI Logic・拡張機能（[公式ページ](https://firebase.google.com/docs/projects/terraform/get-started)を参照）
 
 ## 他スキルとの使い分け
 
@@ -53,13 +52,18 @@ skills/firebase-hosting-functions/
     app-hosting/    # README.md（索引）+ 23 ページ
     emulator-suite/ # README.md（索引）+ 13 ページ
     cli/            # README.md（索引）+ 3 ページ
-    projects/       # README.md（索引）+ 22 ページ
+    projects/       # README.md（索引）+ 33 ページ
+    web-setup/      # README.md（索引）+ 9 ページ
+    admin-setup/    # README.md（索引）+ 3 ページ
+  samples/          # README.md（索引）+ 3 件
+  scripts/          # README.md（索引）+ 3 件
 ```
 
 ## 探索手順
 
-1. 下の表でページを選ぶ。迷う場合はカテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)、[cli](references/cli/README.md)、[projects](references/projects/README.md)）を読む
+1. 下の表でページを選ぶ。迷う場合はカテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)、[cli](references/cli/README.md)、[projects](references/projects/README.md)、[web-setup](references/web-setup/README.md)、[admin-setup](references/admin-setup/README.md)）を読む
 2. 該当ページの `## Signature / Usage` のコードを確認し、`## Notes` の訂正と注意を読む
+3. 一連の流れの実例は [samples](samples/README.md)、コマンドだけなら [scripts](scripts/README.md) を読む
 
 ## タスク → カテゴリ マッピング
 
@@ -107,10 +111,19 @@ skills/firebase-hosting-functions/
 | Firebase CLI の導入・認証・`firebase.json`・プロジェクトの切り替え | [cli](references/cli/README.md) | `overview` |
 | Firebase CLI のコマンド一覧・破壊的なコマンド | [cli](references/cli/README.md) | `commands` |
 | デプロイターゲット（Hosting・Storage・Realtime Database） | [cli](references/cli/README.md) | `targets` |
-| 料金プラン・予算・想定外の請求の防止 | [projects](references/projects/README.md) | `billing-firebase-pricing-plans`、`billing-avoid-surprise-bills`、`billing-advanced-billing-alerts-logic` |
-| プロジェクトの IAM ロール・権限 | [projects](references/projects/README.md) | `iam-overview`、`iam-roles`、`iam-roles-basic`、`iam-roles-predefined-all-products`、`iam-roles-predefined-category`、`iam-roles-custom`、`iam-permissions` |
+| 料金プラン・予算・想定外の請求の防止 | [projects](references/projects/README.md) | `billing-firebase-pricing-plans`、`billing-avoid-surprise-bills`、`billing-budget-alerts`、`billing-spend-caps`、`billing-advanced-billing-alerts-logic` |
+| プロジェクトの IAM ロール・権限 | [projects](references/projects/README.md) | `iam-overview`、`iam-roles`、`iam-roles-basic`、`iam-roles-predefined`、`iam-roles-predefined-all-products`、`iam-roles-predefined-category`、`iam-roles-predefined-product`、`iam-roles-custom`、`iam-permissions` |
 | 開発・検証・本番環境の分離、複数プロジェクト | [projects](references/projects/README.md) | `dev-workflows-overview-environments`、`dev-workflows-general-best-practices`、`dev-workflows-general-security-guidelines`、`multiprojects` |
 | 既存の Google Cloud プロジェクトへの Firebase 追加・Management REST API | [projects](references/projects/README.md) | `use-firebase-with-existing-cloud-project`、`api-workflow_set-up-and-manage-project` |
 | API キーの制限・インストール ID（FID） | [projects](references/projects/README.md) | `api-keys`、`manage-installations` |
 | ロケーションの選択 | [projects](references/projects/README.md) | `locations` |
 | Cloud Logging・BigQuery へのエクスポート、セグメントのインポート | [projects](references/projects/README.md) | `cloud-logging-export`、`bigquery-export`、`import-segments` |
+| プロジェクトの基本・識別子・上限、サービスアカウント | [projects](references/projects/README.md) | `learn-more`、`service-accounts` |
+| Terraform・Application Design Center での構築 | [projects](references/projects/README.md) | `terraform-get-started-1`、`terraform-get-started-2`、`terraform-get-started-3`、`adc-get-started` |
+| Firebase Management の監査ログ | [projects](references/projects/README.md) | `cloud-audit-logs` |
+| Web SDK の導入・CDN・バンドラー・対応環境・CSP | [web-setup](references/web-setup/README.md) | `setup`、`learn-more`、`alt-setup`、`module-bundling`、`environments-js-sdk`、`pwa` |
+| modular API への移行・Web SDK のトラブル対応 | [web-setup](references/web-setup/README.md) | `modular-upgrade`、`best-practices` |
+| SSR（`FirebaseServerApp`） | [web-setup](references/web-setup/README.md) | `ssr-apps` |
+| Admin SDK の導入・認証情報・Go / Java の移行 | [admin-setup](references/admin-setup/README.md) | `setup`、`migrate-go-v4`、`migrate-java-v7` |
+| 実例（callable、Hosting の rewrite、エミュレーターでのテスト） | [samples](samples/README.md) | `callable-with-auth`、`hosting-rewrite-to-function`、`firestore-trigger-with-emulator`（`samples/`） |
+| 導入・エミュレーター・デプロイのコマンド | [scripts](scripts/README.md) | `setup`、`emulators`、`deploy`（`scripts/`） |
