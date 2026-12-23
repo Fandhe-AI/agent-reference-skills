@@ -52,6 +52,15 @@ private fun getErrorIntent(context: Context, throwable: Throwable): PendingInten
 }
 ```
 
+Handle the intent in your `GlanceAppWidgetReceiver`:
+
+```kotlin
+override fun onReceive(context: Context, intent: Intent) {
+    super.onReceive(context, intent)
+    Log.e("ErrorOnClick", "Button was clicked.")
+}
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -64,6 +73,7 @@ private fun getErrorIntent(context: Context, throwable: Throwable): PendingInten
 - Compose does not allow `try`/`catch` directly around composable calls — perform data loading and other fallible work in plain (non-composable) code inside `provideContent`, then branch on success/failure to decide which composable tree to emit.
 - `errorUiLayout` is a last-resort static fallback for cases the app didn't catch itself (e.g. an unexpected exception during composition); it is plain `RemoteViews` XML, not a Glance composable.
 - `onCompositionError` receives the `appWidgetId` directly and can call `AppWidgetManager.updateAppWidget()` with a custom `RemoteViews` (e.g. showing the error message and a retry `PendingIntent`), giving finer control than the static `errorUiLayout`.
+- In the example, `UpgradeToHelloWorldPro` stands for your `GlanceAppWidgetReceiver` class (a `BroadcastReceiver`), which is why the guide uses `PendingIntent.getBroadcast`.
 - Artifact: `androidx.glance:glance-appwidget`.
 
 - On Android 17 the bitmap memory limit also ends in `onCompositionError`; push a lightweight `RemoteViews` with no bitmaps there. See [widget-updates](./widget-updates.md).

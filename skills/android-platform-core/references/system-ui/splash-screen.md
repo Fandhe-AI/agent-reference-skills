@@ -71,6 +71,7 @@ dependencies {
 - Animated icon dimensions: 432 dp container (4x adaptive icon size), 288 dp visible inner area.
 - Max delayed start for the icon animation is 166 ms.
 
+- The theme and manifest snippets are kept as published and are not complete files: replace `@color/...` and `@drawable/...` with your own resources and `Theme.App` with your app theme, set the starting theme on either `<application>` or `<activity>`, and close the elements.
 - Set the starting theme (parent `Theme.SplashScreen`, with `postSplashScreenTheme`) in the manifest, and call `installSplashScreen()` before `super.onCreate()`.
 - Source: https://developer.android.com/develop/ui/views/launch/splash-screen (fetched 2026-12-23).
 - Source: https://developer.android.com/develop/ui/views/launch/splash-screen/migrate (theme and manifest snippets; fetched 2026-12-23).

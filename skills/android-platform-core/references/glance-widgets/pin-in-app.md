@@ -49,6 +49,7 @@ fun AnInAppComposable() {
 |------|------|---------|-------------|
 | `receiver` | `Class<T : GlanceAppWidgetReceiver>` | — | The `GlanceAppWidgetReceiver` subclass that owns the widget being pinned. |
 | `preview` | `GlanceAppWidget?` | `null` | The widget instance to render as the pin-request preview shown to the user. |
+| `previewSize` | `DpSize?` | `null` | Second overload only. Size used for the preview; if `null`, the widget's minimum size from its `AppWidgetProviderInfo` is used. |
 | `previewState` | `Any?` | `null` | The state, as defined by `preview`'s `GlanceAppWidget.stateDefinition` (e.g. a `Preferences` instance), used to render the preview composition — not a size. |
 | `successCallback` | `PendingIntent?` | `null` | Fired only if the user accepts and the widget is actually placed on the home screen; not fired on denial or on launchers without pin support. |
 

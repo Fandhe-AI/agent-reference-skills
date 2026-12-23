@@ -45,6 +45,7 @@ Opt back in to recreation on Android 17 with `android:recreateOnConfigChanges`:
 
 - The activity stays active and receives `onConfigurationChanged()` for `CONFIG_KEYBOARD`, `CONFIG_KEYBOARD_HIDDEN`, `CONFIG_NAVIGATION`, `CONFIG_TOUCHSCREEN`, `CONFIG_COLOR_MODE`, and `CONFIG_UI_MODE` (only when changing to or from `UI_MODE_TYPE_DESK`).
 - The guide does not state whether this depends on `targetSdkVersion`.
+- The `|...` in the manifest example is the guide's placeholder, not a valid value; remove it and list only the values you need: `colorMode`, `keyboard`, `keyboardHidden`, `mcc`, `mnc`, `navigation`, `touchscreen`.
 - The guide's list includes `CONFIG_UI_MODE`, but the values listed for `android:recreateOnConfigChanges` have no `uiMode` (they include `mcc` and `mnc`).
 - Source: https://developer.android.com/guide/topics/resources/runtime-changes (fetched 2026-12-23).
 - Source: https://developer.android.com/guide/topics/manifest/activity-element (fetched 2026-12-23).

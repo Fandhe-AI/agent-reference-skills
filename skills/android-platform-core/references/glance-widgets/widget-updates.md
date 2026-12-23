@@ -82,7 +82,9 @@ class DataSyncWorker(
 - Provide a zero-bitmap fallback in `onCompositionError` (see [error-handling](./error-handling.md)).
 - Inspect the current usage with `adb shell dumpsys appwidget`.
 
-Official helper for estimating the budget:
+Official helper for estimating the budget. It is an estimate: the system caches the real ceiling once at boot, so unfolding a foldable or raising the display resolution after boot can make the result larger than the enforced ceiling. Always downsample images to the widget's viewable dimensions first.
+
+Snippet taken from https://developer.android.com/about/versions/17/behavior-changes-17
 
 ```kotlin
 private const val FALLBACK_MAX_BYTES = 15_000_000L
