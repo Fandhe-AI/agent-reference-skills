@@ -1206,7 +1206,7 @@ hermes cloud undo --agent my-cloud --transfer <the id the transfer printed>
 hermes cloud transfer --replace --new my-agent --yes
 ```
 
-This section follows v1.0.8 (retrieved 2026-12-23).
+This section follows https://hermesagent.com/docs/reference/cli-commands at v1.0.8 (retrieved 2026-12-23); the rest of the page is pinned as stated in Notes.
 
 ---
 
