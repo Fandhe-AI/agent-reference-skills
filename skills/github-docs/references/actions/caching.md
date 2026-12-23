@@ -224,3 +224,7 @@ restore-keys: |
 4. **cache-hit を利用**: キャッシュヒット時にインストールステップをスキップして時間を節約
 5. **setup-* アクションを優先**: 言語固有の `setup-*` アクションの組み込みキャッシュが最も簡単
 6. **キャッシュ使用量を監視**: ストレージ制限に近づいたら不要なキャッシュを削除
+
+## Notes
+
+- 例の `actions/checkout@v4`・`setup-node@v4`・`cache@v4`・`upload-artifact@v4`・`download-artifact@v4`・`setup-python@v5`・`github-script@v7` は `node20` を宣言する旧版。Node 20 はランナーから削除済みで、これらは Node 24 で実行される。実際のワークフローでは、入力と既定値の変更を確かめたうえで Node 24 対応の最新版を使う（Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ 、2026-12-24 取得）

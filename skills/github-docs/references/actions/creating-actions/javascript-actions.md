@@ -270,4 +270,5 @@ runs:
 ## Notes
 
 - 現行の metadata 構文が `runs.using` の JavaScript ランタイムとして挙げるのは `node24` のみ。以前は併記されていた `node20` は削除されたため、既存アクションの `using: 'node20'` は `node24` へ移行する。
+- Node 20 はランナーから削除済みで、JavaScript アクションは Node 24 で実行される。Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ （2026-12-24 取得）
 - Source: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax （2026-12-24 取得）

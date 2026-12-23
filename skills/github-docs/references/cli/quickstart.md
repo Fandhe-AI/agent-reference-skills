@@ -67,6 +67,7 @@ gh auth login --no-expiring
 - 既存のサインインは変わらない。切り替えるには `gh auth logout` の後に `gh auth login`。`gh auth refresh --expiring` / `--expiring=false` で現在のトークンの種類を切り替えることもできる
 - HTTPS の Git 操作では `gh auth setup-git` で `gh` を credential helper にする（Git 2.46 以降を推奨）
 - `gh auth token` は必要に応じて更新してから出力する（更新しない場合は `--no-refresh`）。出力を保存して再利用せず、必要なたびに実行する
+- 期限付きトークンの更新中に `gh` や git の操作を短い timeout で中断すると、資格情報を失い再ログインが必要になることがある（Source: https://cli.github.com/manual/gh_auth_token 、2026-12-24 取得）
 - `--with-token` や環境変数で渡すトークンは影響を受けない
 
 ### 認証状態の確認

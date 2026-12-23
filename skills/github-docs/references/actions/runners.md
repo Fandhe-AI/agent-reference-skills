@@ -18,12 +18,12 @@ GitHub が管理するクラウドホスト型の仮想マシン。ワークフ�
 
 | ラベル | OS | アーキテクチャ | 備考 |
 |---|---|---|---|
-| `ubuntu-latest` | Ubuntu 24.04 | x64 | |
+| `ubuntu-latest` | Ubuntu 26.04 | x64 | 2026-10-19〜11-19 に 24.04 から移行 |
 | `ubuntu-26.04` | Ubuntu 26.04 | x64 | |
 | `ubuntu-24.04` | Ubuntu 24.04 | x64 | |
 | `ubuntu-22.04` | Ubuntu 22.04 | x64 | |
 | `ubuntu-24.04-arm`, `ubuntu-22.04-arm`, `ubuntu-26.04-arm` | Ubuntu | arm64 | |
-| `ubuntu-slim` | Linux | x64 | 1 コア |
+| `ubuntu-slim` | Linux | x64 | 1 コア。非特権コンテナーで実行（Docker-in-Docker・ファイルシステムの mount は不可）。ジョブは 15 分で打ち切り |
 
 ### Windows ランナー
 
@@ -70,8 +70,8 @@ GitHub が管理するクラウドホスト型の仮想マシン。ワークフ�
 | Ubuntu 4 コア | 4 コア | 16 GB | Team / Enterprise Cloud |
 | Ubuntu 8 コア | 8 コア | 32 GB | Team / Enterprise Cloud |
 | Ubuntu 16 コア | 16 コア | 64 GB | Team / Enterprise Cloud |
-| Ubuntu 64 コア | 64 コア | 256 GB | Enterprise Cloud |
-| GPU ランナー | 4 コア + GPU | 28 GB | Enterprise Cloud |
+| Ubuntu 64 コア | 64 コア | 256 GB | Team / Enterprise Cloud |
+| GPU ランナー | 4 コア + GPU | 28 GB | Team / Enterprise Cloud |
 
 ラージランナーは `runs-on` にカスタムラベルを指定して使用する:
 
@@ -216,9 +216,14 @@ GitHub ホステッドランナーの使用には、最低 70 kbps のアップ�
 
 ## Notes
 
+### Runner images and Node versions
+
+- `ubuntu-latest` は Ubuntu 26.04 を指す。Source: https://github.com/actions/runner-images/blob/main/README.md , https://github.com/actions/runner-images/issues/14748 (fetched 2026-12-24)
+- Node 20 はランナーから削除済みで、JavaScript アクションは Node 24 で実行される。例にある `actions/setup-node@v4` / `actions/setup-python@v5` は `node20` を宣言する旧版のため、実際のワークフローでは Node 24 対応の最新版を使う。Source: https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions/ (fetched 2026-12-24)
+
 ### ARM32 job execution retirement
 
-- The announced retirement date for ARM32 job execution on Windows and Linux (December 8, 2026) has passed, following the end of support for node20 (Node 24 does not support ARM32). The supported architectures in the self-hosted runners reference are x64 and ARM64, while the default label list on the use-in-a-workflow page still reads `x64`, `ARM`, or `ARM64`
+- The announced retirement date for ARM32 job execution on GitHub-hosted Windows and Linux runners (December 8, 2026) has passed, following the end of support for node20 (Node 24 does not support ARM32). The supported architectures in the self-hosted runners reference are x64 and ARM64, while the default label list on the use-in-a-workflow page still reads `x64`, `ARM`, or `ARM64`
 - Source: https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement (fetched 2026-11-14)
 - Source: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/self-hosted-runners (fetched 2026-12-24)
 - Source: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow (fetched 2026-12-24)

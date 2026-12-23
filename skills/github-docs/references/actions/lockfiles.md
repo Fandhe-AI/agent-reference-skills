@@ -115,7 +115,7 @@ gh actions-lock --migrate-local-actions
 | 同じワークフローの lockfile エントリがあるアクション | 正常に実行 |
 | そのワークフローの lockfile エントリが無いアクション | ローカルアクションのステップでジョブが失敗（`lockfile missing pin for octo-org/setup-tool@v2.0.0` 等）。それ以前のステップは実行済み |
 
-公式は `--migrate-local-actions` を推奨する。`./` を保つ必要がある場合は、同じアクションを同じ参照で使う複合アクションを追加し、実行されないステップから呼んで lockfile エントリを作り、`gh actions-lock --ignore-local-actions` を実行する。
+公式は `--migrate-local-actions` を推奨する。`./` を保つ必要がある場合は、同じアクションを同じ参照で使う複合アクションを追加し、実行されないステップから呼んで lockfile エントリを作り、`gh actions-lock --ignore-local-actions` を実行する。ローカルアクションの依存を変えたときは、複合アクションも更新し、同じコマンドを再実行する。
 
 ```yaml
 # .github/actions/lock-local-deps/action.yml

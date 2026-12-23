@@ -51,7 +51,7 @@ curl -L \
 ## レスポンス
 
 - ai_credit / premium_request: `timePeriod`（`year` / `month` / `day`）、`organization` または `user`、`product`、`model`、`usageItems[]`（`product` / `sku` / `model` / `unitType` / `pricePerUnit` / `grossQuantity` / `grossAmount` / `discountQuantity` / `discountAmount` / `netQuantity` / `netAmount`）。premium_request は ai_credit と同一スキーマ
-- ai_credit の `usageItems[]` は token 数 6 項目（`tokenInput` / `tokenOutput` / `tokenImageInput` / `tokenImageOutput` / `tokenCacheRead` / `tokenCacheWrite`。価格・割引の調整なしの生の値）も返す
+- ai_credit の `usageItems[]` は token 数 6 項目（`tokenInput` / `tokenOutput` / `tokenImageInput` / `tokenImageOutput` / `tokenCacheRead` / `tokenCacheWrite`。価格・割引の調整なしの生の値）も返す。記録はおおむね 2026-12-01 の使用分からで、それより前の期間は 0 が返る（出典: https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/、取得 2026-12-24）
 - usage（総使用量）: `usageItems[]`（`date` / `product` / `sku` / `quantity` / `unitType` / `pricePerUnit` / `grossAmount` / `discountAmount` / `netAmount` / `organizationName`（org のみ）/ `repositoryName`）
 - usage/summary: `timePeriod`、`organization` または `user`、`repository`、`product`、`sku`、`usageItems[]`（`model` を除く上記 gross / discount / net 系フィールド）
 

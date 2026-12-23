@@ -77,6 +77,7 @@ curl -L \
 
 ## 注意事項
 
+- `prevent_further_usage` を有効にしても、Copilot・Team・Enterprise など多くのライセンス型プロダクトでは使用は止まらず、アラートだけになる（GitHub Advanced Security の SKU は例外）。予算の作成前の使用量は算入されないため、最初の請求期間は超過しうる（出典: https://docs.github.com/en/billing/concepts/budgets-and-alerts、取得 2026-12-24）
 - 1 アカウントあたりの予算数の上限は 40,000（出典: https://docs.github.com/en/billing/concepts/budgets-and-alerts、取得 2026-12-24）
 - 原文の IMPORTANT 注記: リクエストボディのスキーマには必須フィールドの記載漏れがある。`budget_scope` が `user` のとき `user` フィールド（対象 GitHub ユーザー名）も必須で、省略すると `HTTP 400: Missing required fields: budget_entity_name` が返る。`user` スコープでは `budget_entity_name` は空文字でよい
 - `user` スコープ予算の例（原文）: `budget_amount: 30` / `prevent_further_usage: true` / `budget_scope: "user"` / `budget_entity_name: ""` / `budget_type: "BundlePricing"` / `budget_product_sku: "ai_credits"` / `budget_alerting: {will_alert: false, alert_recipients: []}` / `user: "USERNAME"`（月間 Copilot AI credits を 1 ユーザー 30 USD に制限）

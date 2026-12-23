@@ -78,6 +78,7 @@ gh repo create my-project --private --hash-algorithm sha256
 ```
 
 - 作成後は変更できない。既存の SHA-1 リポジトリはその場で変換できない
+- ハッシュアルゴリズムが異なるリポジトリ間では push / fetch できない。clone と fork は元のリポジトリと同じアルゴリズムになる
 - Git 2.30 以降が必要。空の SHA-256 リポジトリの clone は Git 2.41 以降
 - object ID は 64 桁の 16 進（SHA-1 は 40 桁）。`push` Webhook の all-zero ID を含め、ID を読むツールは両方の長さに対応させる
 - 既存の Git リポジトリを取り込む場合は `git rev-parse --show-object-format` で確認し、同じアルゴリズムを選ぶ

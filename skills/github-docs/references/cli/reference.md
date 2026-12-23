@@ -181,7 +181,7 @@ gh pr merge --delete-branch
 | `gh issue develop [NUMBER]` | Issue に対するブランチを作成 |
 | `gh issue lock [NUMBER]` | Issue をロック |
 | `gh issue unlock [NUMBER]` | Issue のロック解除 |
-| `gh issue artifact` | Issue artifacts の `list` / `view` / `create` / `edit` / `download` / `delete`（v2.103.0 以降。private preview に登録済みのリポジトリのみ） |
+| `gh issue artifact` | Issue artifacts の `list` / `view` / `create` / `edit` / `download` / `delete`（v2.103.0 以降。機能は 2026-12-10 に GA で、GitHub.com の Free / Team / Enterprise Cloud が対象。GHES とデータレジデンシー付き GHEC は未対応。CLI のコマンドは preview で、予告なく変わりうる） |
 
 #### よく使うフラグ
 
@@ -324,6 +324,7 @@ gh search code "function main" --language go
 - `gh auth login` の期限付きトークンの既定化と `gh auth logout` の失効は [quickstart.md](./quickstart.md) を参照
 - Source: https://github.com/cli/cli/releases （v2.104.0〜v2.108.0 のリリースノート、2026-12-24 取得）
 - Source: https://github.com/cli/cli/releases/tag/v2.103.0 （`gh issue artifact`、2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-12-10-issue-artifacts-ga/ , https://cli.github.com/manual/gh_issue_artifact （2026-12-24 取得）
 - Source: https://docs.github.com/en/integrations/how-tos/using-github-event-streams （2026-12-24 取得）
 - Source: https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli （2026-12-24 取得）
 

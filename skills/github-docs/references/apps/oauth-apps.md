@@ -63,7 +63,7 @@ GitHub は新規開発では **GitHub Apps** の使用を推奨している。Gi
 
 ## Enterprise での例外
 
-GitHub App の enterprise installation は一般提供されており（2026-10-23）、enterprise 権限を要求する App を enterprise owner がインストールできる。enterprise installation が付与するのは enterprise 権限だけで、organization / repository の権限は含まない（必要なら organization にもインストールする）。すべての enterprise API が GitHub App に対応しているわけではないため、対象 API の対応を確認する。
+GitHub App の enterprise installation は一般提供されており（2026-10-23）、enterprise 権限を要求する App を enterprise owner がインストールできる。enterprise installation が付与するのは enterprise 権限だけで、organization / repository の権限は含まない（必要なら organization にもインストールする）。enterprise installation は Webhook を受け取れないため、イベントが要る organization / repository にもインストールする。すべての enterprise API が GitHub App に対応しているわけではないため、対象 API の対応を確認する。
 
 ## 予定されている変更
 
