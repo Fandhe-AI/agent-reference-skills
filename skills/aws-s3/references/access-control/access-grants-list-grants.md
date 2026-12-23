@@ -8,7 +8,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list
 
 S3 data owners can use S3 Access Grants to create access grants for AWS Identity and Access Management (IAM) identities or for corporate directory identities from AWS IAM Identity Center or IAM federation. For a session that carries a corporate user's identity, `ListCallerAccessGrants` returns the grants that match the IAM role, the user, the user's groups, and the user's attributes. For more information, see [Which grants match each sign-in type](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-directory-ids.html#access-grants-directory-ids-matching).
 
-For sessions from IAM federation or from an IAM Identity Center instance that's opted in to the simplified experience for trusted identity propagation, `ListCallerAccessGrants` doesn't return application-scoped grants, because those grants don't match these sessions.
+For sessions from IAM federation or from an IAM Identity Center instance that uses the simplified experience for trusted identity propagation, `ListCallerAccessGrants` doesn't return application-scoped grants, because those grants don't match these sessions.
 
 IAM identities and directory identities can in turn use the `ListCallerAccessGrants` API to list all of the Amazon S3 buckets, prefixes, and objects they can access, as defined by their S3 Access Grants. Use this API to discover all of the S3 data an IAM or directory identity can access through S3 Access Grants.
 
@@ -17,7 +17,7 @@ By default, `ListCallerAccessGrants` returns grants from the S3 Access Grants in
 You can use this feature to build applications that show the data that is accessible to specific end-users. For example, the AWS Storage Browser for S3, an open source UI component that customers use to access S3 buckets, uses this feature to present end-users with the data that they have access to in Amazon S3, based on their S3 Access Grants. Another example is when building an application for browsing, uploading, or downloading data in Amazon S3, you can use this feature to build a tree structure in your application that an end-user could then browse.
 
 > [!NOTE]
-> For corporate directory identities, `ListCallerAccessGrants` also returns the grants for the IAM role that the session uses. If your IAM identity provider is linked to an AWS IAM Identity Center directory, or your IAM Identity Center instance is opted in, and S3 Access Grants can't find the user, it denies the request.
+> For corporate directory identities, `ListCallerAccessGrants` also returns the grants for the IAM role that the session uses. If your IAM identity provider is [configured for group-based access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html), or your IAM Identity Center instance uses the simplified experience, and S3 Access Grants can't find the user, it denies the request.
 
 The grantee whether an IAM identity, or a corporate directory identity can get a list of their access grants by using the AWS Command Line Interface (AWS CLI), the Amazon S3 REST API, and the AWS SDKs.
 
@@ -65,8 +65,8 @@ For information about the Amazon S3 REST API support for getting a list of the A
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Omitted: the examples "List a caller's access grants" and "List a caller's access grants for a bucket" (requests and responses), because the requests do not run as written (the `--region` line has no line continuation, so `--max-results` and `--grant-scope` are not passed, and the `--grant-scope` value has an extra `"`; the rendered page retrieved 2026-12-08 shows the same) and the first response is not valid JSON (an empty `{` entry).
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
+- Omitted: the examples "List a caller's access grants" and "List a caller's access grants for a bucket" (requests and responses), because the requests do not run as written (the `--region` line has no line continuation, so `--max-results` and `--grant-scope` are not passed, and the `--grant-scope` value has an extra `"`; the rendered page retrieved 2026-12-08 shows the same).
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 
 ## Related

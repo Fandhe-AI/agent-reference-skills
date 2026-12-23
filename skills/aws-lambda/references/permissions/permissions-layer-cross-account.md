@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-layer-cross-acc
 
 ## Signature / Usage
 
-To share a layer with another AWS account, add a cross-account permissions statement to the layer's [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html). Run the [add-layer-version-permission](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/add-layer-version-permission.html) command and specify the account ID as the `principal`. In each statement, you can grant permission to a single account, all accounts, or an organization in [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
+To share a layer version with another AWS account, add a cross-account permissions statement to the [resource-based policy](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) of the layer version. Run the `add-layer-version-permission` command and specify the account ID as the `principal`. For the command syntax, see [add-layer-version-permission](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/add-layer-version-permission.html) in the *AWS CLI Command Reference*. In each statement, you can grant permission to a single account, all accounts, or an organization in [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
 
 The following example grants account 111122223333 access to version 2 of the `bash-runtime` layer.
 
@@ -49,9 +49,11 @@ You should see the following output:
 
 To grant permission to multiple accounts or organizations, you must add multiple statements.
 
+For more information about publisher and consumer permissions for layers, see [Controlling access to Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/layers-permissions.html).
+
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-layer-cross-account.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-layer-cross-account.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/permissions-layer-cross-account.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/permissions-layer-cross-account.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - The example uses `"Principal": "*"` (restricted by an organization condition) as in the source; it is intentionally broad / public and must be narrowed to the principals you intend for real use.
 
 ## Related

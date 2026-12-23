@@ -12,6 +12,8 @@ Tags apply at the function level, not to versions or aliases. Tags are not part 
 
 You can also use tags to control access to your functions with attribute-based access control (ABAC). For more information, see [Using attribute-based access control in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.html).
 
+You can also tag layers. For more information about tagging layers, see [Layer tags](https://docs.aws.amazon.com/lambda/latest/dg/layers-resource.html#layers-resource-tags).
+
 ### Permissions required for working with tags
 
 To allow an AWS Identity and Access Management (IAM) identity (user, group, or role) to read or set tags on a resource, grant it the corresponding permissions:
@@ -136,7 +138,7 @@ You can call this operation using the `get-resources` AWS CLI command. For examp
 ## Notes
 
 - Adapted from the official docs: the `create-function` example lacked a line continuation after the function name, a deployment package (`--zip-file`), and used `index.js` as the handler; these were corrected (the handler is `<file>.<exported function>`, here `index.handler`).
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#fxn-tags-required-permissions`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/configuration-tags.html#<fragment>); the wording is unchanged.
 

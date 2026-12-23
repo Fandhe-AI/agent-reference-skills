@@ -32,13 +32,14 @@ The same object as `useInfiniteQuery`, with these differences:
 
 | Name | Description |
 |------|-------------|
-| `data` | Guaranteed to be defined |
+| `data` | Guaranteed to be defined. By default, `data.pageParams` uses the type inferred from `initialPageParam` |
 | `isPlaceholderData` | Unavailable |
 | `status` | Resolves to `'success'` or `'error'` only, with derived flags updated accordingly |
 
 ## Notes
 
 - Cancellation does not work with this hook
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/docs/framework/react/reference/functions/useSuspenseInfiniteQuery.md (tag `release-2026-12-18-1846`, fetched 2026-12-23)
 
 ## Related
 
