@@ -15,12 +15,13 @@ Messages API を直接クラウドプラットフォームで呼ぶ場合は `an
 
 ## 対象バージョン
 
-出典は code.claude.com の各ページの `.md` twin と changelog（取得日 2026-12-23、Claude Code 2.1.357 時点。各ページ先頭コメントに `last verified` を記載）。2.1.341 より後の changelog 項目を基準に追従した。公式ドキュメントは版管理されないため旧版本文との diff ではなく、最新の twin とスキル本文の突き合わせ。ページ全文の再転記はしていない。反映の深さは次の 3 区分。
+出典は code.claude.com の各ページの `.md` twin と changelog（取得日 2026-12-23、Claude Code 2.1.357 時点。各ページ先頭コメントに `last verified` を記載）。2.1.341 より後の changelog 項目を基準に追従した。公式ドキュメントは版管理されないため旧版本文との diff ではなく、最新の twin とスキル本文の突き合わせ。ページ全文の再転記はしていない。反映の深さは次の 3 区分 (どれにも入れていない公式ページは区分の後に記す)。
 
 - **公式と突き合わせて更新**（該当節のみ）: cloud-platforms の全ページ（`claude-models-on-google-cloud-anthropic-managed` は新規）、`claude-apps-gateway` / `-config` / `-deploy`、`llm-gateway-protocol` / `-rollout`、`code-review` / `-local` / `-setup` / `-troubleshooting`、`eval-builder`（新規）、`self-hosted-environments` / `-deploy` / `-reference`、`self-hosted-agent-proxy` 系 8 ページ（新規、public beta・Linux。要点のみで、CA 作成スクリプト・systemd unit・egress ルールは公式ページ参照）。
 - **変更点の追記のみ**（`last verified` は据え置き）: `code-review-costs`、`code-review-pull-requests`、`code-review-customize`、`github-enterprise-server`、`github-actions`、`slack`、`ultrareview`、`headless`、`cloud-environments`、`self-hosted-environments-configuration`、`self-hosted-environments-identity`。
 - **未追従**: `claude-apps-gateway-on-aws` / `-on-gcp` / `-spend-limits`、`gateways`、`llm-gateway`、`llm-gateway-connect`、`code-review` 以外の CI ページ（`github-actions-cloud-providers`、`gitlab-ci-cd`）、`devcontainer`、`self-hosted-environments-quickstart` / `-testing`。
-- **未収録**: 公式の `approvals*`、`pr-steward*`、`claude-ship`、`ship-command*`（2.1.341 以降の新設とは確認できないため）と `claude-tag`（claude.com へ転送）。
+
+収録していないページは公式の `approvals*`、`pr-steward*`、`claude-ship`、`ship-command*`（2.1.341 以降の新設とは確認できないため）と `claude-tag`（claude.com へ転送）。
 
 ## ディレクトリ構成
 
