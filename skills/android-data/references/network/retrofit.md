@@ -40,6 +40,8 @@ val userService = retrofit.create(UserService::class.java)
 - The android.google.com network-ops guide recommends Retrofit (built on OkHttp) as the standard third-party HTTP client choice alongside Ktor.
 - `suspend` interface functions avoid the need for `Call<T>`/`enqueue()` boilerplate and integrate directly with coroutines.
 - Pair with a repository class to centralize network calls and keep `ViewModel`s free of networking details.
+- Current release: 3.0.0, which depends on OkHttp 4.12 and therefore has a transitive Kotlin dependency. 3.x stays binary-compatible with libraries compiled against 2.x.
+- Source: https://raw.githubusercontent.com/square/retrofit/3.0.0/CHANGELOG.md (retrieved 2026-12-23)
 
 ## Related
 

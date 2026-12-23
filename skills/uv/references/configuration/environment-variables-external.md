@@ -67,8 +67,8 @@ $ SSL_CERT_FILE=/path/to/ca-bundle.crt uv sync
 | `RUST_LOG` | 0.0.5 | Log level for uv's `--verbose` output; accepts any filter compatible with the `tracing_subscriber` crate. `RUST_LOG=uv=debug` is equivalent to `--verbose`; `RUST_LOG=trace` enables trace-level logging. |
 | `RUST_MIN_STACK` | 0.5.19 | Stack size used by uv, in bytes (4MB default when this and `UV_STACK_SIZE` are unset). Prefer `UV_STACK_SIZE`, since `RUST_MIN_STACK` also affects subprocesses such as build backends that use Rust code. |
 | `SHELL` | 0.1.16 | The standard `SHELL` posix env var. |
-| `SSL_CERT_DIR` | 0.9.10 | Path to a directory containing PEM-encoded CA certificate files for TLS connections. Multiple entries separated by `:` on Unix, `;` on Windows. Unparseable files are ignored; symlinks resolved and dangling symlinks ignored. DER-encoded files are not supported. When set, overrides the default certificate source: only certificates in this directory are trusted. |
-| `SSL_CERT_FILE` | 0.1.14 | Path to a CA certificate bundle file (PEM-encoded, e.g., `certs.pem`, `ca-bundle.crt`). DER not supported. When set, overrides the default certificate source: only certificates in this file are trusted. |
+| `SSL_CERT_DIR` | 0.9.10 | Path to a directory containing PEM-encoded CA certificate files for TLS connections. Multiple entries separated by `:` on Unix, `;` on Windows. Unparseable files are ignored; symlinks resolved and dangling symlinks ignored. DER-encoded files are not supported. A non-empty value overrides the default certificate source (bundled Mozilla roots or system certificates); if `SSL_CERT_FILE` is also set, uv trusts certificates from both. |
+| `SSL_CERT_FILE` | 0.1.14 | Path to a CA certificate bundle file (PEM-encoded, e.g., `certs.pem`, `ca-bundle.crt`). DER not supported. A non-empty value overrides the default certificate source (bundled Mozilla roots or system certificates); if `SSL_CERT_DIR` is also set, uv trusts certificates from both. |
 | `SSL_CLIENT_CERT` | 0.2.11 | File used for mTLS authentication: a single file containing both the certificate and the private key in PEM format. |
 | `SYSTEMDRIVE` | 0.4.26 | Path to system-level configuration directory on Windows systems. |
 | `TRACING_DURATIONS_FILE` | 0.0.5 | Used to create the tracing durations file via the `tracing-durations-export` feature. |
@@ -90,6 +90,7 @@ $ SSL_CERT_FILE=/path/to/ca-bundle.crt uv sync
 
 - `PYX_API_KEY` and `PYX_AUTH_TOKEN` are registry credentials; `AWS_*` variables are used only to sign requests to S3-compatible endpoints configured with `UV_S3_ENDPOINT_URL`. Neither relates to application authentication (see better-auth, supabase).
 - `GITHUB_ACTIONS` / `GITLAB_CI` only influence trusted-publishing detection in `uv publish`; for Actions syntax in general see github-docs.
+- Source: https://docs.astral.sh/uv/reference/environment/ (uv 0.14.0; fetched 2026-12-23).
 
 ## Related
 

@@ -101,9 +101,23 @@ Use the `--index-strategy` command-line option, or the `UV_INDEX_STRATEGY` envir
 ## Notes
 
 - Named indexes referenced via `tool.uv.sources` must be defined within the project's `pyproject.toml`; indexes provided via the command line, environment variables, or user-level configuration are not recognized.
+- In a workspace, a member can reference an index defined in its own `pyproject.toml` or in the workspace root's `pyproject.toml`; if both define the same name, the member's definition takes precedence. However, per-index settings such as `cache-control`, `ignore-error-codes`, and `ignore-file-sizes` are read from the workspace configuration, so define the index at the workspace root to apply them, even if only one member uses it.
 - If an index is marked as both `default = true` and `explicit = true`, it is treated as an explicit index (only usable via `tool.uv.sources`) while also removing PyPI as the default index.
 - `unsafe-best-match` is the closest to pip's behavior, but exposes users to the risk of "dependency confusion" attacks.
-- Source: https://docs.astral.sh/uv/concepts/indexes/ (uv 0.13.13, tag `0.13.13`; fetched 2026-12-10). Proxy indexes were added in 0.13.13 as a preview feature (`proxy-index`).
+- Source: https://docs.astral.sh/uv/concepts/indexes/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23). Proxy indexes were added in 0.13.13 as a preview feature (`proxy-index`).
+
+### Ignoring incorrect file sizes
+
+By default, uv stops downloading a wheel or source distribution if it exceeds the size reported by the index. If an index reports incorrect sizes, set `ignore-file-sizes = true` for that index. uv will still verify hashes, but only once the download finishes, so without the limit an index can stall uv by sending data indefinitely. Use it only for the affected index (uv 0.14.0 or later).
+
+```toml
+[[tool.uv.index]]
+name = "internal"
+url = "https://internal.example.com/simple"
+ignore-file-sizes = true
+```
+
+With `ignore-file-sizes = true`, uv omits file sizes from that index when generating a `pylock.toml` file. The setting does not affect how uv checks sizes when installing from `pylock.toml`.
 
 ### Proxy indexes
 
@@ -250,10 +264,6 @@ can also fail and `uv lock` can write the mirror URLs back.
 
 `uv add --default-index <mirror-url>` leaves the mirror out of `pyproject.toml`. Pass the option
 again on subsequent commands or keep `UV_DEFAULT_INDEX` set.
-
-If you switch back to using the mirror as an ordinary index, `uv tool upgrade` can conflict with the
-proxy saved in a tool's receipt. Reinstall the tool with `uv tool install --force` and its original
-arguments.
 
 ## Related
 

@@ -81,9 +81,10 @@ $ uvx ruff@0.3.0 --version
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in uv.md (project-commands).
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in uv.md (project-commands).
 - `--torch-backend` is documented as "in preview and may change in any future release".
 - Execution is nearly equivalent to `uv run --no-project --with <name> -- <name>` (see tools.md).
+- Since 0.14.0, names passed to `--no-build-package` / `--no-binary-package` are combined with `UV_NO_BUILD_PACKAGE` / `UV_NO_BINARY_PACKAGE` and configuration files; put `:none:` before the names to discard the other entries. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

@@ -55,6 +55,6 @@ Matrix over Python versions:
 ## Notes
 
 - `setup-uv` with `python-version` overrides the version in `pyproject.toml` or `.python-version`. Without `setup-uv`, set the `UV_PYTHON` environment variable.
-- With `uv pip`, a virtual environment is required unless `--system` or `UV_SYSTEM_PYTHON` is set.
+- With `uv pip`, a virtual environment is required unless `--system` or `UV_PIP_SYSTEM_PYTHON` is set.
 - For manual caching, use `UV_CACHE_DIR` with `actions/cache` and finish the job with `uv cache prune --ci`.
 - The official guide also covers publishing to PyPI with Trusted Publishing using separate `build` and `publish` jobs.
