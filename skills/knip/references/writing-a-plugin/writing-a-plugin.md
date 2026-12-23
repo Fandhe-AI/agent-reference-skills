@@ -74,24 +74,62 @@ export default plugin;
 
 ## Entry Pattern Customization (Mocha)
 
-```javascript
+```ts
 const entry = ['**/test/*.{js,cjs,mjs}'];
 
-const resolveConfig = localConfig => {
+const resolveConfig: ResolveConfig<MochaConfig> = localConfig => {
   const entryPatterns = localConfig.spec ? [localConfig.spec].flat() : entry;
   return entryPatterns.map(id => toEntry(id));
+};
+
+export default {
+  entry,
+  resolveConfig,
 };
 ```
 
 ## AST Processing (Astro)
 
-```javascript
-const resolveFromAST = (program) => {
+```ts
+import type { Program } from 'oxc-parser';
+import {
+  findCallArg,
+  getDefaultImportName,
+  getImportMap,
+  getPropertyValues,
+} from '../../typescript/ast-helpers.ts';
+
+const title = 'Astro';
+
+const production = [
+  'src/pages/**/*.{astro,mdx,js,ts}',
+  'src/content/**/*.mdx',
+  'src/middleware.{js,ts}',
+  'src/actions/index.{js,ts}',
+];
+
+const getComponentPaths = (program: Program) => {
+  const importMap = getImportMap(program);
+  const importName = getDefaultImportName(importMap, '@astrojs/starlight');
+  if (!importName) return new Set<string>();
+  const starlightConfig = findCallArg(program, importName);
+  return getPropertyValues(starlightConfig, 'components');
+};
+
+const resolveFromAST: ResolveFromAST = (program: Program) => {
   const componentPaths = getComponentPaths(program);
   return [...production, ...componentPaths].map(id =>
     toEntry(id, { production: true })
   );
 };
+
+const plugin: Plugin = {
+  title,
+  production,
+  resolveFromAST,
+};
+
+export default plugin;
 ```
 
 `resolveFromAST` accesses dynamic configuration values not available in parsed objects.
@@ -100,8 +138,8 @@ When `resolveFromAST` returns a plain array, including `[]`, Knip combines it wi
 
 ## Custom Resolution (Fallback)
 
-```javascript
-const resolve = async options => {
+```ts
+const resolve: Resolve = async options => {
   return toDependency('troublesome', { optional: true });
 };
 ```
