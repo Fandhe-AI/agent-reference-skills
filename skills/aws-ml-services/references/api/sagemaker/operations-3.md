@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service operations (sagemaker) (part 3/9)
@@ -490,7 +490,7 @@ Errors: [`ResourceInUse`](shapes-8.md#resourceinuse), [`ResourceNotFound`](shape
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.DeleteLeaderboard`
 - CLI: `aws sagemaker delete-leaderboard`
 - boto3: `delete_leaderboard` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:DeleteLeaderboard`
 
 Request (`DeleteLeaderboardRequest`):
 
@@ -620,11 +620,11 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
 ### `DeleteModelMonitorConfig`
 
-- Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion completes. The response is empty.<br>Note:<br>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+- Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion completes. The response is empty.
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.DeleteModelMonitorConfig`
 - CLI: `aws sagemaker delete-model-monitor-config`
 - boto3: `delete_model_monitor_config` (client `sagemaker`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `sagemaker:DeleteModelMonitorConfig`
 - Idempotent
 
 Request (`DeleteModelMonitorConfigRequest`):
@@ -1447,12 +1447,12 @@ Errors: [`ResourceNotFound`](shapes-8.md#resourcenotfound)
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `DeleteDeviceFleet`: `sagemaker:DeleteDeviceFleet` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteDeviceFleet.html) | `DeleteEdgeDeploymentPlan`: `sagemaker:DeleteEdgeDeploymentPlan` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEdgeDeploymentPlan.html) | `DeleteEdgeDeploymentStage`: `sagemaker:DeleteEdgeDeploymentStage` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEdgeDeploymentStage.html) | `DeregisterDevices`: `sagemaker:DeregisterDevices` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeregisterDevices.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 14 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

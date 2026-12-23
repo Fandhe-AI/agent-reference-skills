@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
 ---
 
 # AWS CodeDeploy data types (codedeploy) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `codedeploy`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L98-L111 (shape `Alarm`, lines 98-111 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L98-L111 (shape `Alarm`, lines 98-111 of the model file, verbatim):
 
 ```json
     "com.amazonaws.codedeploy#Alarm": {
@@ -376,7 +376,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### DeploymentLimitExceededException
 
 - Kind: structure (error, client)
-- The number of allowed deployments was exceeded.
+- The number of allowed deployments was exceeded.<br>On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already waiting, unless its `priority` is `EXPEDITED`. The error message names the waiting deployment.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -651,6 +651,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `THROTTLED` |  |
 | `TIMEOUT` |  |
 | `CLOUDFORMATION_STACK_FAILURE` |  |
+| `DEPLOYMENT_PREEMPTED` |  |
 
 ### ErrorInformation
 
@@ -659,7 +660,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `code` | [ErrorCode](shapes-1.md#errorcode) | no |  | For more information, see [Error Codes for CodeDeploy](https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.html) in the [CodeDeploy User Guide](https://docs.aws.amazon.com/codedeploy/latest/userguide).<br>The error code:<br>- APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.<br>- DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.<br>- HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.<br>- HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.<br>- IAM_ROLE_MISSING: The service role cannot be accessed.<br>- IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.<br>- INTERNAL_ERROR: There was an internal error.<br>- NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.<br>- NO_INSTANCES: No instances were specified, or no instances can be found.<br>- OVER_MAX_INSTANCES: The maximum number of instances was exceeded.<br>- THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.<br>- TIMEOUT: The deployment has timed out.<br>- REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started. |
+| `code` | [ErrorCode](shapes-1.md#errorcode) | no |  | For more information, see [Error Codes for CodeDeploy](https://docs.aws.amazon.com/codedeploy/latest/userguide/error-codes.html) in the [CodeDeploy User Guide](https://docs.aws.amazon.com/codedeploy/latest/userguide).<br>The error code:<br>- APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.<br>- DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.<br>- DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status `Stopped`. It didn't change any targets, so no rollback is needed.<br>- HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.<br>- HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.<br>- IAM_ROLE_MISSING: The service role cannot be accessed.<br>- IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.<br>- INTERNAL_ERROR: There was an internal error.<br>- NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.<br>- NO_INSTANCES: No instances were specified, or no instances can be found.<br>- OVER_MAX_INSTANCES: The maximum number of instances was exceeded.<br>- THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.<br>- TIMEOUT: The deployment has timed out.<br>- REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started. |
 | `message` | string | no |  | An accompanying error message. |
 
 ### FileExistsBehavior
@@ -1469,7 +1470,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the data type `InstanceDoesNotExistException` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This exception is deprecated, use DeploymentTargetDoesNotExistException instead.").
 - Deprecated: the data type `InstanceIdRequiredException` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This exception is deprecated, use DeploymentTargetIdRequiredException instead.").
 - Deprecated: the data type `InstanceStatus` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "InstanceStatus is deprecated, use TargetStatus instead.").
