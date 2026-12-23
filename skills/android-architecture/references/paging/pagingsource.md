@@ -18,33 +18,69 @@ public abstract class PagingSource<Key : Any, Value : Any> {
 }
 ```
 
+Adapted (not in the official docs): the guide's `catch (e: Exception)` block returns no `LoadResult`, so it is replaced with the `catch` clauses from the same page's "Handle errors" section.
+
 ```kotlin
 class ExamplePagingSource(
     val backend: ExampleBackendService,
-    val query: String,
+    val query: String
 ) : PagingSource<Int, User>() {
+    init {
+        // The data source is expected to be immutable.
+        // Invalidate PagingSource if data source
+        // has updated.
+        backend.addDatabaseOnChangedListener {
+            invalidate()
+        }
+    }
 
-    override suspend fun load(params: LoadParams<Int>): LoadResult<Int, User> {
+    override suspend fun load(
+        params: LoadParams<Int>
+    ): LoadResult<Int, User> {
         try {
+            // Start refresh at page 1 if undefined.
             val nextPageNumber = params.key ?: 1
             val response = backend.searchUsers(query, nextPageNumber)
             return LoadResult.Page(
                 data = response.users,
-                prevKey = null,
-                nextKey = nextPageNumber + 1,
+                prevKey = null, // Only paging forward.
+                nextKey = nextPageNumber + 1
             )
         } catch (e: IOException) {
+            // IOException for network failures.
             return LoadResult.Error(e)
         } catch (e: HttpException) {
+            // HttpException for any non-2xx HTTP status codes.
             return LoadResult.Error(e)
         }
     }
 
     override fun getRefreshKey(state: PagingState<Int, User>): Int? {
+        // Try to find the page key of the closest page to anchorPosition from
+        // either the prevKey or the nextKey; you need to handle nullability
+        // here.
+        //  * prevKey == null -> anchorPage is the first page.
+        //  * nextKey == null -> anchorPage is the last page.
+        //  * both prevKey and nextKey are null -> anchorPage is the
+        //    initial page, so return null.
         return state.anchorPosition?.let { anchorPosition ->
             val anchorPage = state.closestPageToPosition(anchorPosition)
             anchorPage?.prevKey?.plus(1) ?: anchorPage?.nextKey?.minus(1)
         }
+    }
+}
+```
+
+Only when `Key` is a 0-based item index (positional or offset paging), the guide computes the refresh key from `anchorPosition`:
+
+```kotlin
+// Only for positional or offset PagingSources where Key is a 0-based item index
+// rather than a page number.
+override fun getRefreshKey(state: PagingState<Int, User>): Int? {
+    // Center the refreshed load around the user's current viewport so the list
+    // does not jump back to the top on invalidation.
+    return state.anchorPosition?.let { anchorPosition ->
+        (anchorPosition - state.config.initialLoadSize / 2).coerceAtLeast(0)
     }
 }
 ```
@@ -80,6 +116,10 @@ class ExamplePagingSource(
 
 - `PagingSource<Key, Value>` has two type parameters: `Key`, the identifier used to load data (e.g. `Int` page number), and `Value`, the item type.
 - `getRefreshKey()` is called automatically by the library on invalidation/refresh to determine which page to reload around the last accessed position.
+- Return `null` for `prevKey` / `nextKey` when no more data can be loaded in that direction.
+- To differentiate load types in `load()`, check which `LoadParams` subclass was passed in: `Refresh`, `Append` or `Prepend`.
+- The first example is adapted: the guide's snippet ends with a `catch (e: Exception)` that only holds comments.
+- Source: https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data (fetched 2026-12-23).
 - Package: `androidx.paging`.
 
 ## Related

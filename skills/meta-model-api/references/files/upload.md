@@ -85,3 +85,6 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 - [Document input](./document-input.md)
 - [Vision input](../chat-completions/vision-input.md)
+- [Images edits endpoint](../images/edits.md)
+- [Create, poll, and download a video](../videos/create-poll-download.md)
+- [Segment a video (SAM)](../sam/segment-video.md)

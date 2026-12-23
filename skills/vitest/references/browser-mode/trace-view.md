@@ -74,11 +74,11 @@ browser: {
 - Each retry / repeat is a separate trace; the viewer opens the most recent attempt (switch in the Report tab).
 - Captured: DOM tree, attributes, form values, same-origin readable CSS (via CSSOM), scroll positions, viewport. Not captured: CSS background images, fonts, non-CORS cross-origin images, videos; these stay URL-backed.
 - `recordCanvas` weakens the replay iframe sandbox (the viewer allows scripts in its replay iframe for those traces, because rrweb redraws canvas data through an image load handler); enable only when canvas pixels help debugging.
-- Terminal output: when a test fails, the error is followed by a timeline of its recorded steps (truncated for long tests, no DOM snapshots). Outside browser mode, `experimental.traceTimeline` prints the same kind of timeline for `expect.poll`, `vi.waitFor`, and `vi.waitUntil` steps.
+- Terminal output: when a test fails, the error is followed by a timeline of its recorded steps (truncated for long tests, no DOM snapshots). Outside browser mode, `experimental.traceTimeline` prints the same kind of timeline for `expect.poll`, `vi.waitFor`, and `vi.waitUntil` steps; Vitest UI and the HTML reporter show the same steps in the trace viewer, without DOM snapshots.
 - Iframe content is not captured (same-origin and cross-origin iframes replay as empty frames). By default image and canvas pixels are not stored; WebGL canvases come out blank unless created with `preserveDrawingBuffer: true`. `inlineImages` rasterizes SVGs and flattens animated images; cross-origin images are inlined only when CORS-readable.
 - Use `vi.defineHelper()` so entries from reusable helpers point at the call site.
 - The previous `browser.trace` guide moved to Playwright Traces.
-- Source: https://vitest.dev/guide/browser/trace-view and https://vitest.dev/config/browser/traceview (Vitest v5.1.0)
+- Source: https://vitest.dev/guide/browser/trace-view and https://vitest.dev/config/browser/traceview, plus https://vitest.dev/config/experimental for `traceTimeline` (Vitest v5.1.2)
 
 ## Related
 

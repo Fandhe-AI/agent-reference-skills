@@ -29,7 +29,7 @@ fun LoginScreen(
     onHelp: () -> Unit, // Caller navigates to the help screen
     viewModel: LoginViewModel = viewModel()
 ) {
-    // Rest of the UI
+    // Rest of the UI.
     Button(
         onClick = dropUnlessResumed { onHelp() }
     ) {
@@ -46,7 +46,7 @@ fun LoginScreen(
 - Avoid event buses (`Channel`, reactive one-off streams) in ViewModels — they don't guarantee delivery when the producer outlives the consumer; model transient messages (e.g. Snackbar text) as UI state and have the UI notify the ViewModel once shown.
 - Frame problems as "how does this event affect UI state?" rather than "what actions does the UI perform?" — keeps events reproducible after configuration change / process death.
 - Navigation events triggered by a tap are exposed to the caller composable as a callback (`onHelp`); wrapping the click in `dropUnlessResumed { }` (Lifecycle library) runs the callback only while the lifecycle is at least `RESUMED`.
-- Source: https://developer.android.com/topic/architecture/ui-layer/events (fetched 2026-11-14).
+- Source: https://developer.android.com/topic/architecture/ui-layer/events (fetched 2026-12-23).
 
 ## Related
 

@@ -23,7 +23,7 @@ Built-in context:
 | `expect` | `expect` | `expect` bound to the current test; required for concurrent snapshot tests |
 | `skip` | `skip(note?: string): never` / `skip(condition: boolean, note?: string): void` | Skips the test (boolean form since 3.1) |
 | `annotate` | `annotate(message, attachment?)` / `annotate(message, type?, attachment?)` => `Promise<TestAnnotation>` | Adds a test annotation (3.2.0) |
-| `signal` | `AbortSignal` | Aborted on timeout, Ctrl+C, `vitest.cancelCurrentRun`, or a parallel failure with `bail` (3.2.0) |
+| `signal` | `AbortSignal` | Aborted on timeout, Ctrl+C, `vitest.cancelCurrentRun`, or a parallel failure with `bail` (3.2.0); every retry and repeat of a test gets a new signal (5.1.1) |
 | `bench` | fixture | Defines and runs benchmarks inside tests (5.0.0) |
 | `onTestFailed` | hook | `onTestFailed` bound to the current test |
 | `onTestFinished` | hook | `onTestFinished` bound to the current test |
@@ -68,7 +68,7 @@ export const test = baseTest
 - Injected fixture: `.extend('url', { injected: true }, '/default')`; override per project with `test.provide` in the project config.
 - `test.override(name, value | fn)` (4.1.0) overrides fixture values for a suite and its children; chainable, accepts an object, supports `onCleanup`, inherits options, cannot change `scope` / `auto`, cannot add new fixtures, cannot override non-test-scope fixtures inside `describe`. `test.scoped` is deprecated in favor of `test.override`.
 - Extended `test` provides type-aware `test.beforeEach` / `test.afterEach`, and (4.1.0) `test.beforeAll` / `test.afterAll` / `test.aroundAll` that can access only file- and worker-scoped fixtures (including `auto`). Global `beforeAll` etc. do not see custom fixtures.
-- Source: https://vitest.dev/guide/test-context (Vitest v5.1.0)
+- Source: https://vitest.dev/guide/test-context (Vitest v5.1.2)
 
 ## Related
 
