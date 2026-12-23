@@ -17,11 +17,11 @@ pip install transformers peft hf_transfer "datasets==4.3.0" "trl==0.26.1"
 pip install --no-deps unsloth unsloth_zoo bitsandbytes
 ```
 
-Adapted (not in the official docs): an inspect step was added before running the script downloaded from the `main` branch.
-
 ```bash
 curl -O https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-unsloth/assets/test_unsloth.py
 ```
+
+Adapted (not in the official docs): an inspect step was added before running the script downloaded from the `main` branch.
 
 ```bash
 less test_unsloth.py
