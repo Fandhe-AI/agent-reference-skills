@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/sessions / last verified: 2026-12-10 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # Start a session
 
@@ -11,7 +11,7 @@ Managed Agents API requests require the `managed-agents-2026-04-01` beta header 
 ```bash
 session=$(curl -fsSL https://api.anthropic.com/v1/sessions \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01" \
   -H "content-type: application/json" \
   -d '{"agent": "'"$AGENT_ID"'", "environment_id": "'"$ENVIRONMENT_ID"'"}')
@@ -35,7 +35,7 @@ SESSION_ID=$(jq -r '.id' <<< "$session")
 - The same replacement sets or clears the model's inference geo pin: an override that includes `inference_geo` pins the geography serving the session's model requests; one that omits it clears the agent's pin so the session follows the workspace's `default_inference_geo`. The value is validated against the workspace's `allowed_inference_geos` at creation.
 
 ```json
-{"agent": {"type": "agent_with_overrides", "id": "agent_...", "model": {"id": "claude-opus-5-5", "effort": "high", "inference_geo": "us"}}, "environment_id": "env_..."}
+{"agent": {"type": "agent_with_overrides", "id": "agent_...", "model": {"id": "claude-opus-5-6", "effort": "high", "inference_geo": "us"}}, "environment_id": "env_..."}
 ```
 
 ## Set a session budget

@@ -1,6 +1,8 @@
 # ScreenNode
 
-Provides a collection of screen related metrics. Depending on `scope`, the node represents resolution or viewport data as well as fragment or uv coordinates.
+**Removed in r188** (PR https://github.com/mrdoob/three.js/pull/35445). The `ScreenNode` class is no longer exported and its docs page is gone. Kept here as a legacy page for code written against r187 or earlier; use the TSL objects `screenUV`, `screenSize`, `screenCoordinate`, `screenDPR`, `viewport`, `viewportSize`, `viewportCoordinate` and `viewportUV` instead (see [TSL](./TSL.md)).
+
+Provided a collection of screen related metrics. Depending on `scope`, the node represented resolution or viewport data as well as fragment or uv coordinates.
 
 ## Signature / Usage
 
@@ -33,7 +35,9 @@ Scopes:
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/ScreenNode.html (three.js r186, `src/nodes/display/ScreenNode.js`)
+- Migration (r187 → r188): import the TSL objects above (from `three/tsl`) instead of referencing the `ScreenNode` class or its scope constants (https://github.com/mrdoob/three.js/pull/35445).
+- The sections above describe the class as documented at r186.
+- Source: https://github.com/mrdoob/three.js/blob/r188/src/nodes/display/ScreenNode.js (three.js r188, commit ef8cc64; only the TSL objects are exported)
 
 ## Related
 

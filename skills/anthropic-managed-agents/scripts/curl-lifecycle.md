@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/environments/create.md, https://platform.claude.com/docs/en/api/beta/sessions/create.md, https://platform.claude.com/docs/en/api/beta/sessions/events/send.md, https://platform.claude.com/docs/en/api/beta/sessions/events/stream.md, https://platform.claude.com/docs/en/managed-agents/session-operations, https://platform.claude.com/docs/en/api/beta/sessions/archive.md, https://platform.claude.com/docs/en/api/beta/sessions/delete.md, https://platform.claude.com/docs/en/managed-agents/quickstart / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/environments/create.md, https://platform.claude.com/docs/en/api/beta/sessions/create.md, https://platform.claude.com/docs/en/api/beta/sessions/events/send.md, https://platform.claude.com/docs/en/api/beta/sessions/events/stream.md, https://platform.claude.com/docs/en/managed-agents/session-operations, https://platform.claude.com/docs/en/api/beta/sessions/archive.md, https://platform.claude.com/docs/en/api/beta/sessions/delete.md, https://platform.claude.com/docs/en/managed-agents/quickstart / last verified: 2026-08-07 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # curl-lifecycle
 
@@ -9,11 +9,11 @@ Copy-pasteable `curl` calls covering the full Managed Agents lifecycle: create a
 ```bash
 curl https://api.anthropic.com/v1/agents \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d "{
-          \"model\": \"claude-sonnet-4-6\",
+          \"model\": \"claude-opus-5-5\",
           \"name\": \"My First Agent\",
           \"description\": \"A general-purpose starter agent.\",
           \"system\": \"You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.\",
@@ -30,7 +30,7 @@ curl https://api.anthropic.com/v1/agents \
 ```bash
 curl https://api.anthropic.com/v1/environments \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{
@@ -49,7 +49,7 @@ curl https://api.anthropic.com/v1/environments \
 ```bash
 curl https://api.anthropic.com/v1/sessions \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{
@@ -63,10 +63,12 @@ curl https://api.anthropic.com/v1/sessions \
 
 ## Send an Event to a Session (user.message)
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/events" \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d '{
@@ -86,9 +88,11 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events \
 
 ## Stream Session Events (SSE)
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/events/stream \
-    -H 'anthropic-version: 2023-06-01' \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/events/stream" \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -100,7 +104,7 @@ Returns a `text/event-stream` SSE connection. In practice, open this stream befo
 ```bash
 curl -fsSL "https://api.anthropic.com/v1/sessions/$SESSION_ID" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
-  -H "anthropic-version: 2023-06-01" \
+  -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: managed-agents-2026-04-01"
 ```
 
@@ -110,10 +114,12 @@ Check the `status` field: `idle` / `running` / `rescheduling` / `terminated`.
 
 > **警告**: A `running` session cannot be archived — send a `user.interrupt` event first. Archiving blocks new events while preserving history.
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}/archive" \
     -X POST \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```
@@ -122,10 +128,12 @@ curl https://api.anthropic.com/v1/sessions/$SESSION_ID/archive \
 
 > **警告**: Irreversible. Permanently removes the session's record, event history, and sandbox. A `running` session cannot be deleted. Files the session produced are deleted with the sandbox (files uploaded via the Files API are unaffected).
 
+Adapted (not in the official docs): the URL is quoted so that the shell does not split or expand the variable's value.
+
 ```bash
-curl https://api.anthropic.com/v1/sessions/$SESSION_ID \
+curl "https://api.anthropic.com/v1/sessions/${SESSION_ID}" \
     -X DELETE \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY"
 ```

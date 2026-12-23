@@ -14,7 +14,7 @@ new BundleGroup()
 |------|------|-------------|
 | isBundleGroup | boolean (readonly) | Type-test flag. Default `true`. |
 | needsUpdate | boolean | Set to `true` when the bundle group has changed. Default `false`. |
-| static | boolean | Whether the bundle is static. When `true`, the structure is assumed not to change (e.g. no new objects added). An update can still be forced with `needsUpdate = true`. Default `true`. Overrides `Group#static`. |
+| static | boolean | Whether the bundle is static. When `true`, the renderer may skip updating the transformation and material properties of the bundled objects until `needsUpdate` is set to `true`; use `false` for animated objects. Adding or removing objects always requires `needsUpdate = true`. Used only by the WebGPU backend (the WebGL 2 backend renders it like a regular group). Default `true`. Overrides `Group#static`. |
 | type | string (readonly) | Used for type detection during serialization. Default `'BundleGroup'`. |
 | version | number (readonly) | The bundle group's version. Default `0`. |
 
@@ -23,7 +23,7 @@ new BundleGroup()
 - Only renderable 3D objects are allowed in a bundle group. Lights and other types are not supported and must be added to the scene outside the group.
 - Fully supported only by `WebGPURenderer` with a WebGPU backend. With a WebGL backend the group can technically be rendered but without performance improvements.
 - Inherits from `EventDispatcher` -> `Object3D` -> `Group`.
-- Source: https://threejs.org/docs/pages/BundleGroup.html (three.js r186, `src/renderers/common/BundleGroup.js`)
+- Source: https://threejs.org/docs/pages/BundleGroup.html (three.js r188, `src/renderers/common/BundleGroup.js`)
 
 ## Related
 

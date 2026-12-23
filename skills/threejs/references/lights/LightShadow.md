@@ -25,14 +25,16 @@ Constructor: `new LightShadow( camera : Camera )` (abstract). `camera` is the li
 | `.biasNode` | `Node.<float>` | `null` | A node version of `bias`. Only supported with `WebGPURenderer`. If defined, `bias` has no effect |
 | `.blurSamples` | `number` | `8` | The amount of samples to use when blurring a VSM shadow map |
 | `.camera` | `Camera` | — | The light's view of the world |
+| `.filterNode` | `function` | `null` | A custom shadow filter function. Only supported with `WebGPURenderer`. If defined, it replaces the filter selected by the renderer's shadow map type |
 | `.intensity` | `number` | `1` | The intensity of the shadow. Valid values are in the range `[0, 1]` |
 | `.map` | `RenderTarget` | `null` | The depth map generated using the internal camera; a location beyond a pixel's depth is in shadow. Computed internally during rendering |
 | `.mapPass` | `RenderTarget` | `null` | The distribution map generated using the internal camera; an occlusion is calculated based on the distribution of depths. Computed internally during rendering |
-| `.mapSize` | `Vector2` | `(512,512)` | Width and height of the shadow map. Higher values give better quality shadows at the cost of computation time. Values must be powers of two |
-| `.mapType` | `number` | `UnsignedByteType` | The type of shadow texture |
+| `.mapSize` | `Vector2` | `(512,512)` | Width and height of the shadow map. Higher values give better quality shadows at the cost of computation time. Point light shadows only use the width |
+| `.mapType` | `number` | `UnsignedByteType` | The type of the shadow map's color texture. Only supported with `WebGPURenderer`, and not for point light shadows |
 | `.matrix` | `Matrix4` | — | Model to shadow camera space, to compute location and depth in shadow map. Computed internally during rendering |
 | `.needsUpdate` | `boolean` | `false` | When `true`, shadow maps will be updated in the next `render` call. If `autoUpdate` is `false`, set this to `true` and then make a render call to update the shadow |
 | `.normalBias` | `number` | `0` | How much the position used to query the shadow map is offset along the object normal. Increasing it can reduce shadow acne, especially in large scenes where light shines onto geometry at a shallow angle. The cost is that shadows may appear distorted |
+| `.shadowNode` | `Node` | `null` | A custom shadow node that replaces the default shadow node of the light. Only supported with `WebGPURenderer`. It is bound to its light, so `copy()` and `clone()` do not transfer it |
 | `.radius` | `number` | `1` | Values greater than 1 blur the edges of the shadow. High values cause banding; a greater map size allows a higher value. No effect when the shadow map type is `BasicShadowMap` |
 
 ## Methods
@@ -54,7 +56,8 @@ Constructor: `new LightShadow( camera : Camera )` (abstract). `camera` is the li
 
 - Abstract; instances are created automatically as `.shadow` of lights such as `DirectionalLight`, `SpotLight`, `PointLight`.
 - `copy()` copies `mapType`, and `toJSON()` serializes it (r187).
-- Source: https://threejs.org/docs/pages/LightShadow.html (three.js r187, `src/lights/LightShadow.js`; JSDoc from tag r187 / commit 7e89746)
+- `toJSON()` also serializes `autoUpdate` (r188).
+- Source: https://threejs.org/docs/pages/LightShadow.html (three.js r188, `src/lights/LightShadow.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

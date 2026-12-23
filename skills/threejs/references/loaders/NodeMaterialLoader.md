@@ -13,22 +13,21 @@ const loader = new NodeMaterialLoader( manager );
 | Name | Type | Description |
 |------|------|-------------|
 | `nodeMaterials` | Object\<string, NodeMaterial.constructor\> | Dictionary of node material types |
-| `nodes` | Object\<string, Node.constructor\> | Dictionary of node types |
+| `nodes` | Object\<string, Node\> | Deserialized node instances keyed by UUID; assigned to the node properties of the parsed material |
 
 ## Methods
 
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `new NodeMaterialLoader(manager)` | NodeMaterialLoader | Constructs a new node material loader. `manager`: a reference to a loading manager |
-| `createMaterialFromType(type)` | Node | Creates a node material from the given type (overrides `MaterialLoader#createMaterialFromType`) |
-| `parse(json)` | NodeMaterial | Parses the node material from the given JSON (overrides `MaterialLoader#parse`) |
-| `setNodeMaterials(value)` | NodeLoader | Defines the dictionary of node material types, defined as `<classname,class>` |
-| `setNodes(value)` | NodeLoader | Defines the dictionary of node types, defined as `<classname,class>` |
+| `createMaterialFromType(type)` | Material | Creates a node material from the given type (overrides `MaterialLoader#createMaterialFromType`) |
+| `parse(json)` | Material | Parses the node material from the given JSON (overrides `MaterialLoader#parse`) |
+| `setNodeMaterials(value)` | NodeMaterialLoader | Defines the dictionary of node material types, defined as `<classname,class>` |
+| `setNodes(value)` | NodeMaterialLoader | Defines the dictionary of deserialized node instances, defined as `<uuid,node>` |
 
 ## Notes
 
-- The generated docs list the return type of `createMaterialFromType()` as `Node` and of `setNodeMaterials()` / `setNodes()` as `NodeLoader`; the description says each returns "A reference to this loader".
-- Source: https://threejs.org/docs/pages/NodeMaterialLoader.html (three.js r186, `src/loaders/nodes/NodeMaterialLoader.js`)
+- Source: https://threejs.org/docs/pages/NodeMaterialLoader.html (three.js r188, `src/loaders/nodes/NodeMaterialLoader.js`)
 
 ## Related
 
