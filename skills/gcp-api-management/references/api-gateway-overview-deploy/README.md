@@ -12,3 +12,4 @@
 | secure-traffic-gcloud | Quickstart with a Cloud Run functions backend and an API key | [secure-traffic-gcloud.md](./secure-traffic-gcloud.md) |
 | api-access-and-backend-security | IAM roles and gateway service account backend permissions | [api-access-and-backend-security.md](./api-access-and-backend-security.md) |
 | using-custom-domains | Custom domain via HTTP(S) load balancer (Preview) | [using-custom-domains.md](./using-custom-domains.md) |
+| agent-skills-overview | Agent skills from google/skills for OpenAPI authoring, security, MCP and troubleshooting | [agent-skills-overview.md](./agent-skills-overview.md) |

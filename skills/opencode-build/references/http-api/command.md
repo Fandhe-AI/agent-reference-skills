@@ -12,7 +12,7 @@ List currently registered commands for a location.
 |--------|------|-------------|---------|
 | GET | `/api/command` | `command.list` | List commands |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -133,6 +133,7 @@ Retrieve currently registered commands.
 ## Notes
 
 - OpenCode commands are distinct from Claude Code slash commands (anthropic-claude-code / anthropic-claude-code-extend / anthropic-claude-code-admin).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/apihub/apis-intro
 
 # API hub resource concepts
 
-Overview of the API hub entities: API resources, versions, specifications, operations and MCP tools, and deployments. Applies to **Apigee** and **Apigee hybrid**.
+Overview of the API hub entities: API resources, versions, specifications, operations, MCP tools and A2A skills (Preview), and deployments. Applies to **Apigee** and **Apigee hybrid**.
 
 ## Signature / Usage
 
@@ -45,10 +45,10 @@ gcloud apihub deployments describe my-deployment \
 | Component | Detail |
 |---|---|
 | API version | The state of an API at a point in time; an API can have multiple versions. |
-| Specifications | Machine-readable interface descriptions: OpenAPI (REST), gRPC proto files (gRPC), MCP schema (Model Context Protocol). |
-| Operations and MCP tools | HTTP operations (REST, SOAP) and MCP tools (for AI agents). |
+| Specifications | Machine-readable interface descriptions: OpenAPI (REST), gRPC proto files (gRPC), MCP schema (Model Context Protocol), A2A agent card (Agent2Agent, Preview). |
+| Operations and MCP tools | HTTP operations (REST, SOAP), MCP tools (for AI agents) and A2A skills (Preview; agents with the `A2A` API style). |
 | Deployments | Where a specific version of an API is running. |
-| Attributes | System attributes (predefined, such as API style, Target users, Maturity level) and additional (custom) attributes. |
+| Attributes | System attributes (predefined, such as API style, Service type, Target users, Maturity level) and additional (custom) attributes. **Service type** classifies what a service is (for example `Agent` for AI agents); **API style** describes how you call it. |
 
 ### Versions
 
@@ -63,8 +63,8 @@ gcloud apihub deployments describe my-deployment \
 
 | Topic | Detail |
 |---|---|
-| Supported formats | OpenAPI (REST), Protocol Buffers (RPC), WSDL (SOAP), MCP schema files (MCP). |
-| Parsing | Only OpenAPI specifications (v2.0, v3.0 and v3.1) in JSON and YAML (REST API style) and MCP schema (MCP API style). |
+| Supported formats | OpenAPI (REST), Protocol Buffers (RPC), WSDL (SOAP), MCP schema files (MCP), A2A agent cards (A2A, Preview). |
+| Parsing | Only OpenAPI specifications (v2.0, v3.0 and v3.1) in JSON and YAML (REST API style), MCP schema (MCP API style) and A2A agent cards (A2A protocol v0.3 or v1.0; `A2A` API style, Preview). |
 | Attaching | Upload a spec when creating a version or attach one to an existing version; a version can hold multiple specs of the same or different type. |
 
 ### Operations and MCP tools
@@ -73,6 +73,7 @@ gcloud apihub deployments describe my-deployment \
 |---|---|
 | Created by | Specification parsing, the Google Cloud console (operations only; creating MCP tools in the console is not supported), or the Operations API / Specifications API. |
 | Apigee proxies | Only the OpenAPI spec from the latest deployed revision is used to generate the operations list. |
+| A2A skills (Preview) | Extracted from A2A agent cards for agents with the `A2A` API style; skills can only be created this way (see [register-agents.md](../apihub-plugins-mcp-insights/register-agents.md)). |
 | Uses | Semantic Search indexing, API exploration, function-level dependency analysis in the supply chain (not supported for MCP tools). |
 
 ### Deployments
@@ -90,10 +91,10 @@ gcloud apihub deployments describe my-deployment \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/apihub/apis/versions/describe (gcloud 593.0.0 help)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/apihub/deployments/describe (gcloud 593.0.0 help)
 - Five source pages are merged here because none of them has code of its own.
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/apis-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/apis-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/versions-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/specs-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/apigee/docs/apihub/operations-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/specs-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/operations-intro (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/deployments-intro (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

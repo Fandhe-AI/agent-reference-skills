@@ -16,7 +16,7 @@ HTTP API operations for spaces: key-value stores that clients write in transacti
 | POST | `/api/experimental/space/unsubscribe` | `experimental.space.unsubscribe` | Unsubscribe stream |
 | POST | `/api/experimental/space/reset` | `experimental.space.reset` | Reset revisions |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.space.write`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.space.write`:
 
 ```json
   {
@@ -200,7 +200,7 @@ Request body (`application/json`, required): inline
 
 - Unstable API: every operation here is under `/api/experimental/` and the spec marks them as changing without compatibility guarantees.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10); added after v2.3.0.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23); added after v2.3.0.
 
 ## Related
 

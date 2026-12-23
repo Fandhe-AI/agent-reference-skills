@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/build/api/#tag-generate
 
 # Generate and Form
 
-Stateless generation endpoints (text, images, decisions) and the pending-form listing.
+Stateless generation endpoints (text, images, speech, transcription, decisions, video) and the pending-form listing.
 
 ## Signature / Usage
 
@@ -13,12 +13,14 @@ Stateless generation endpoints (text, images, decisions) and the pending-form li
 | POST | `/api/experimental/generate/text` | `experimental.generate.text` | Generate text |
 | POST | `/api/experimental/generate` | `experimental.generate.textLegacy` | Generate text (deprecated path) |
 | POST | `/api/experimental/generate/image` | `experimental.generate.image` | Generate images |
+| POST | `/api/experimental/generate/speech` | `experimental.generate.speech` | Generate speech |
+| POST | `/api/experimental/generate/transcription` | `experimental.generate.transcription` | Transcribe audio |
 | POST | `/api/experimental/generate/decisions` | `experimental.generate.decisions` | Generate decisions |
 | GET | `/api/form` | `form.list` | List pending forms |
 | POST | `/api/experimental/generate/video` | `experimental.generate.video.create` | Create a video generation |
 | GET | `/api/experimental/generate/video/{id}` | `experimental.generate.video.get` | Read a video generation |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -119,7 +121,7 @@ Excerpt from openapi.json (v2.5.1)
 }
 ```
 
-All four generate operations share the same error responses, listed once here.
+The text, image, speech, transcription and decisions operations share the same error responses, listed once here.
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -154,6 +156,56 @@ Deprecated alias of POST /api/experimental/generate/text. Marked `"deprecated": 
 Generate or edit images with an image model using the server's base configuration and return them as base64. Stateless: nothing is stored.
 
 Request body (required, application/json): `Generate.ImageRequest`. Success: 200 `GenerateImageResponse`.
+
+### experimental.generate.speech
+
+`POST /api/experimental/generate/speech` — Speak text with a speech model using the server's base configuration and stream the audio back as the provider makes it, with the format's media type, such as audio/mpeg for mp3. Stateless: nothing is stored.
+
+Request body (`application/json`, required): Generate.SpeechRequest
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| model | Model.Ref | yes | — |
+| text | string (minLength 1) | yes | Text to speak; expressive models read inline tags such as [laughs] |
+| voice | string | no | — |
+| format | string | no | — |
+| speed | number (> 0) | no | — |
+| language | string | no | — |
+| instructions | string | no | — |
+
+Success: 200 `application/octet-stream` (binary).
+
+### experimental.generate.transcription
+
+`POST /api/experimental/generate/transcription` — Transcribe base64 audio, such as audio/wav, audio/mpeg or audio/webm, with a transcription model or an audio-capable chat model using the server's base configuration and return the text. Dedicated transcription models also accept timestamps; chat-based models do not. Optional images are accepted by audio-capable chat models that also support image input. Stateless: nothing is stored. Experimental: may change without compatibility guarantees.
+
+Request body (`application/json`, required): Generate.TranscriptionRequest
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| model | Model.Ref | yes | — |
+| audio | Generate.File | yes | — |
+| images | Generate.ImageFile[] | no | — |
+| language | string | no | — |
+| prompt | string | no | — |
+| timestamps | `segment` \| `word` | no | — |
+
+Success: 200 `GenerateTranscriptionResponse` (`{ data: Generate.TranscriptionResult }`).
+
+`Generate.TranscriptionResult`:
+
+| Field | Type | Required | Description |
+|------|------|----------|-------------|
+| text | string | yes | — |
+| language | string | no | — |
+| duration | number | no | — |
+| segments | Generate.TranscriptionTiming[] | no | — |
+| words | Generate.TranscriptionTiming[] | no | — |
+| cost | Money.USD | no | — |
+| tokens | Generate.Usage | no | — |
+| native | Generate.Native | no | — |
+
+`Generate.TranscriptionTiming`: `{ text: string, startSeconds: number, endSeconds: number }`.
 
 ### experimental.generate.decisions
 
@@ -222,6 +274,8 @@ Request body (`application/json`, required): Generate.VideoRequest
 ## Notes
 
 - The generate paths live under `/api/experimental/`; the unversioned `/api/experimental/generate` path is deprecated.
+- Added after v2.5.1: `experimental.generate.speech`, `experimental.generate.transcription`, and an optional `warnings` (string[]) on `Generate.ImageResult`.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

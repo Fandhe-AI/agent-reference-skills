@@ -26,6 +26,7 @@ I'm getting 'Error: hydration mismatch' in Next.js. Search for recent solutions.
 
 ## Notes
 
+- Since v0.74.0 one search is limited to 60 seconds, retries included (`WEB_SEARCH_TIMEOUT_MS` in `packages/core/src/tools/web-search.ts`), and retries stop on abort. Source: https://github.com/google-gemini/gemini-cli/blob/v0.74.1/packages/core/src/tools/web-search.ts and the v0.74.0 release notes (fix(core): add a time limit to web search and stop retries on abort).
 - **Grounding:** Returns a generated summary based on search results.
 - **Citations:** Includes source URIs and titles for factual grounding.
 - **Processing:** The Gemini API processes the search results before returning a synthesized response to the agent.
