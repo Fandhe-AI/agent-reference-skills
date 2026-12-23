@@ -190,8 +190,8 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://gkehub.googleapis.com/v1/{+parent}/memberships`
 - Creates a new Membership. \*\*This is currently only supported for GKE clusters on Google Cloud\*\*. To register other clusters, follow the instructions at https://cloud.google.com/anthos/multicluster-management/connect/registering-a-cluster.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only); `clusterTier` (v1, v1beta, v1alpha only). Send only the fields of the version you call.
+- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership); Response: `Operation`
+- Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `clusterTier` (v1, v1beta, v1alpha only; defined as `Output only` in the v1, v1beta, v1alpha schema, so do not send it in a request body).
 
 ### `gkehub.projects.locations.memberships.delete`
 
@@ -263,7 +263,7 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://gkehub.googleapis.com/v1/{+name}`
 - Gets the details of a Membership.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership)
+- Request: —; Response: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership)
 
 ### `gkehub.projects.locations.memberships.getIamPolicy`
 
@@ -295,8 +295,8 @@ Base URL: `https://gkehub.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://gkehub.googleapis.com/v1/{+name}`
 - Updates an existing Membership.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-1.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-1.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-1.md#membership); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only); `clusterTier` (v1, v1beta, v1alpha only). Send only the fields of the version you call.
+- Request: [`Membership` (v1)](../../rest-schemas/gkehub/gkehub-2.md#membership), [`Membership` (v1beta1)](../../rest-schemas/gkehub/gkehub-2.md#membership-v1beta1), [`Membership` (v1beta, v1alpha)](../../rest-schemas/gkehub/gkehub-2.md#membership); Response: `Operation`
+- Request body fields that not every version has (Discovery documents): `infrastructureType` (v1beta1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `clusterTier` (v1, v1beta, v1alpha only; defined as `Output only` in the v1, v1beta, v1alpha schema, so do not send it in a request body).
 
 ### `gkehub.projects.locations.memberships.rbacrolebindings.create`
 
@@ -714,7 +714,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The Feature resource name in the format `projects/*/locations/*/features/*` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/features/{featuresId}`. |
+| `name` | path | string | yes | Required. The Feature resource name in the format `projects/*/locations/*/features/*`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/features/{featuresId}`. |
 | `returnPartialSuccess` | query | boolean | no | Optional. If set to true, the response will return partial results when some regions are unreachable and the unreachable field in Feature proto will be populated. If set to false, the request will fail when some regions are unreachable. |
 
 ### `gkehub.projects.locations.features.getIamPolicy` parameters
@@ -836,7 +836,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name for the membershipbinding itself `projects/{project}/locations/{location}/memberships/{membership}/bindings/{membershipbinding}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/memberships/{membershipsId}/bindings/{bindingsId}`. |
+| `name` | path | string | yes | The resource name for the membershipbinding itself `projects/{project}/locations/{location}/memberships/{membership}/bindings/{membershipbinding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/memberships/{membershipsId}/bindings/{bindingsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The fields to be updated. |
 
 ### `gkehub.projects.locations.memberships.create` parameters
@@ -994,7 +994,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name for the rbacrolebinding `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` or `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/memberships/{membershipsId}/rbacrolebindings/{rbacrolebindingsId}`. In the text, `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` (route of `gkehub.projects.locations.scopes.rbacrolebindings.patch`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | The resource name for the rbacrolebinding `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` or `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/memberships/{membershipsId}/rbacrolebindings/{rbacrolebindingsId}`. In the text, `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` (route of `gkehub.projects.locations.scopes.rbacrolebindings.patch`) names another route, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The fields to be updated. |
 
 ### `gkehub.projects.locations.memberships.setIamPolicy` parameters
@@ -1062,13 +1062,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the rollout sequence to delete. projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. |
+| `name` | path | string | yes | Required. The name of the rollout sequence to delete. projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. |
 
 ### `gkehub.projects.locations.rolloutSequences.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the rollout sequence to retrieve. projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. |
+| `name` | path | string | yes | Required. The name of the rollout sequence to retrieve. projects/{project}/locations/{location}/rolloutSequences/{rollout_sequence}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rolloutSequences/{rolloutSequencesId}`. |
 
 ### `gkehub.projects.locations.rolloutSequences.list` parameters
 
@@ -1102,7 +1102,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the rollout to delete. projects/{project}/locations/{location}/rollouts/{rollout} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rollouts/{rolloutsId}`. |
+| `name` | path | string | yes | Required. The name of the rollout to delete. projects/{project}/locations/{location}/rollouts/{rollout}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rollouts/{rolloutsId}`. |
 | `requestId` | query | string | no | Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 
 ### `gkehub.projects.locations.rollouts.forceCompleteStage` parameters
@@ -1115,7 +1115,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the rollout to retrieve. projects/{project}/locations/{location}/rollouts/{rollout} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rollouts/{rolloutsId}`. |
+| `name` | path | string | yes | Required. The name of the rollout to retrieve. projects/{project}/locations/{location}/rollouts/{rollout}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/rollouts/{rolloutsId}`. |
 
 ### `gkehub.projects.locations.rollouts.list` parameters
 
@@ -1227,7 +1227,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name for the scope `projects/{project}/locations/{location}/scopes/{scope}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/scopes/{scopesId}`. |
+| `name` | path | string | yes | The resource name for the scope `projects/{project}/locations/{location}/scopes/{scope}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/scopes/{scopesId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The fields to be updated. |
 
 ### `gkehub.projects.locations.scopes.rbacrolebindings.create` parameters
@@ -1261,7 +1261,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | The resource name for the rbacrolebinding `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` or `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/scopes/{scopesId}/rbacrolebindings/{rbacrolebindingsId}`. In the text, `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}` (route of `gkehub.projects.locations.memberships.rbacrolebindings.patch`) names another route, not this method (see Notes). |
+| `name` | path | string | yes | The resource name for the rbacrolebinding `projects/{project}/locations/{location}/scopes/{scope}/rbacrolebindings/{rbacrolebinding}` or `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/scopes/{scopesId}/rbacrolebindings/{rbacrolebindingsId}`. In the text, `projects/{project}/locations/{location}/memberships/{membership}/rbacrolebindings/{rbacrolebinding}` (route of `gkehub.projects.locations.memberships.rbacrolebindings.patch`) names another route, not this method (see Notes). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The fields to be updated. |
 
 ### `gkehub.projects.locations.scopes.setIamPolicy` parameters
@@ -1278,15 +1278,16 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1, v2beta, v1beta1, v1beta, v2alpha, v1alpha of `gkehub` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/gkehub.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v2.json, v1 (revision 20261025) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v1.json, v2beta (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v2beta.json, v1beta1 (revision 20260511) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v1beta1.json, v1beta (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v1beta.json, v2alpha (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v2alpha.json, v1alpha (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/gkehub.v1alpha.json). Resources on this page: organizations, projects.
+- Generated from the Discovery document(s) v2, v1, v2beta, v1beta1, v1beta, v2alpha, v1alpha of `gkehub` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/gkehub.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v2.json, v1 (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v1.json, v2beta (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v2beta.json, v1beta1 (revision 20260511) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v1beta1.json, v1beta (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v1beta.json, v2alpha (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v2alpha.json, v1alpha (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/gkehub.v1alpha.json). Resources on this page: organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/gkehub/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `gkehub.projects.locations.memberships.features.list` is "Lists MembershipFeatures in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/memberships/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `gkehub.projects.locations.fleets.patch`, `name` in `gkehub.projects.locations.memberships.features.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
-- Regional endpoints: the Discovery documents (`gkehub` v2 revision 20261031, v1 revision 20261025, v2beta revision 20261017, v1beta1 revision 20260511, v1beta revision 20261031, v2alpha revision 20261031, v1alpha revision 20261031) each list 14 endpoints of the form `https://gkehub.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `asia-south2`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://gkehub.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://gkehub.asia-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`gkehub` v2 revision 20261031, v1 revision 20261031, v2beta revision 20261031, v1beta1 revision 20260511, v1beta revision 20261031, v2alpha revision 20261031, v1alpha revision 20261031) each list 14 endpoints of the form `https://gkehub.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `asia-south2`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://gkehub.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://gkehub.asia-south1.rep.googleapis.com/`) and keep the path.
+- Added to the Discovery description: the `pageToken` rows of 17 methods (`gkehub.organizations.locations.fleets.list` … `gkehub.projects.locations.scopes.rbacrolebindings.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
-- Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
+- Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb); without one, use only the format for this method.
 - Adapted from the official docs: Google-internal `go/aip/N` links in the Discovery descriptions are replaced with the public AIP pages `https://google.aip.dev/N`.
 - Source: https://gkehub.googleapis.com/$discovery/rest?version=v2, https://gkehub.googleapis.com/$discovery/rest?version=v1, https://gkehub.googleapis.com/$discovery/rest?version=v2beta, https://gkehub.googleapis.com/$discovery/rest?version=v1beta1, https://gkehub.googleapis.com/$discovery/rest?version=v1beta, https://gkehub.googleapis.com/$discovery/rest?version=v2alpha, https://gkehub.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 

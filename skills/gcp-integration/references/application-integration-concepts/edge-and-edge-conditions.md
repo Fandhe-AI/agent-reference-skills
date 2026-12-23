@@ -54,7 +54,7 @@ $productId$ > 5 AND $productId$ < 9
 - Edge conditions are useful when a task has multiple incoming edges, each checking specific conditions.
 - The option to select a service account when creating an integration is shown only if integration governance is enabled for the selected region. The **Regions** list shows only provisioned regions.
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/edge-and-edge-conditions (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/edge-and-edge-conditions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

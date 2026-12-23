@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container clusters create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` examples (in EXAMPLES and in the `--autopilot-cluster-policies` descriptions) name the target project with the `PROJECT_ID` placeholder, and the policy list in the description examples is joined onto one line; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,6 +28,7 @@ SYNOPSIS
         [--alpha-cluster-feature-gates=[FEATURE=true|false,...]]
         [--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG]
         [--async] [--auto-monitoring-scope=AUTO_MONITORING_SCOPE]
+        [--autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES]
         [--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE]
         [--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]]
         [--autopilot-workload-policies=WORKLOAD_POLICIES]
@@ -38,6 +39,7 @@ SYNOPSIS
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cloud-run-config=[load-balancer-type=EXTERNAL,...]]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -57,11 +59,12 @@ SYNOPSIS
         [--enable-autorepair] [--no-enable-autoupgrade]
         [--enable-cilium-clusterwide-network-policy] [--enable-cloud-logging]
         [--enable-cloud-monitoring] [--enable-cloud-run-alpha]
-        [--enable-confidential-nodes] [--enable-confidential-storage]
-        [--enable-cost-allocation] [--enable-dataplane-v2]
-        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
-        [--enable-fqdn-network-policy] [--enable-google-cloud-access]
-        [--enable-gvnic] [--enable-identity-service] [--enable-image-streaming]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-confidential-storage] [--enable-cost-allocation]
+        [--enable-dataplane-v2] [--enable-default-compute-class]
+        [--enable-dns-access] [--enable-fleet] [--enable-fqdn-network-policy]
+        [--enable-google-cloud-access] [--enable-granular-nat] [--enable-gvnic]
+        [--enable-identity-service] [--enable-image-streaming]
         [--enable-insecure-kubelet-readonly-port]
         [--enable-intra-node-visibility] [--enable-ip-access]
         [--enable-ip-alias] [--enable-k8s-certs-via-dns]
@@ -96,6 +99,7 @@ SYNOPSIS
         [--min-cpu-platform=PLATFORM] [--monitoring=[COMPONENT,...]]
         [--network=NETWORK]
         [--network-performance-configs=[PROPERTY1=VALUE1,...]]
+        [--network-suite=NETWORK_SUITE]
         [--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR]
         [--node-creation-mode=NODE_CREATION_MODE]
         [--node-labels=[NODE_LABEL,...]] [--node-locations=ZONE,[ZONE,...]]
@@ -315,6 +319,20 @@ FLAGS
         NONE: Disables Auto-Monitoring. AUTO_MONITORING_SCOPE must be one of:
         ALL, NONE.
 
+     --autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES
+        Add Autopilot cluster policies to the cluster.
+
+        Examples:
+
+            $ gcloud container clusters create example-cluster \
+                --autopilot-cluster-policies=no-system-mutation,no-system-impersonation \
+                --project=PROJECT_ID
+
+        The only supported policies are 'no-system-mutation',
+        'no-system-impersonation', 'no-unsafe-webhooks',
+        'no-standard-node-pools'. Policies should be specified in a
+        comma-separated list.
+
      --autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE
         Sets the Autopilot general profile for the cluster; possible values are
         none and no-performance. If none is used, the cluster will use the
@@ -491,6 +509,13 @@ FLAGS
         range for the pods must be specified with
         --cluster-secondary-range-name
 
+     --cluster-scale-to-zero-delay=DURATION
+        Additional delay before the cluster is scaled to 0 nodes when there are
+        no non-daemonset workloads (e.g. 1h, 10m). Defaults to 3h when
+        scale-to-zero is enabled without an explicit delay. The maximum allowed
+        value is 3h. For Standard clusters, cluster scale-to-zero must be
+        enabled to set this delay.
+
      --cluster-secondary-range-name=NAME
         Set the secondary range to be used as the source for pod IPs. Alias
         ranges will be allocated from this secondary range. NAME must be the
@@ -512,7 +537,7 @@ FLAGS
         Enable confidential nodes for the cluster. Enabling Confidential Nodes
         will create nodes using Confidential VM
         https://docs.cloud.google.com/compute/docs/about-confidential-vm.
-        CONFIDENTIAL_NODE_TYPE must be one of: sev, sev_snp, tdx.
+        CONFIDENTIAL_NODE_TYPE must be one of: sev, sev_snp, tdx, bmsai.
 
      --containerd-config-from-file=PATH_TO_FILE
         Path of the YAML file that contains containerd configuration entries
@@ -728,6 +753,14 @@ FLAGS
         Cloud Run alpha clusters are not covered by the Cloud Run SLA and
         should not be used for production workloads.
 
+     --[no-]enable-cluster-scale-to-zero
+        Enable cluster scale-to-zero for Standard clusters. When enabled, the
+        cluster autoscaler can scale the cluster down to zero nodes when only
+        DaemonSet Pods and system Pods are running. Cluster scale-to-zero is
+        always enabled for Autopilot clusters and can't be disabled. Use
+        --enable-cluster-scale-to-zero to enable and
+        --no-enable-cluster-scale-to-zero to disable.
+
      --enable-confidential-nodes
         Enable confidential nodes for the cluster. Enabling Confidential Nodes
         will create nodes using Confidential VM
@@ -773,6 +806,12 @@ FLAGS
         When you enable Google Cloud Access, any public IP addresses owned by
         Google Cloud can reach the public control plane endpoint of your
         cluster.
+
+     --enable-granular-nat
+        Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses
+        of outbound traffic per Kubernetes namespace. For more information, see
+        https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat.
+        Disabled by default.
 
      --enable-gvnic
         Enable the use of GVNIC for this cluster. Requires re-creation of nodes
@@ -1229,6 +1268,11 @@ FLAGS
             See
             https://cloud.google.com/compute/docs/networking/configure-vm-with-high-bandwidth-configuration
             for more information.
+
+     --network-suite=NETWORK_SUITE
+        Sets the networking suite tier for the cluster. Choices are
+        'essentials', 'standard', or 'enterprise'. NETWORK_SUITE must be one
+        of: essentials, standard, enterprise.
 
      --node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR
         Control how architecture taint should be applied to nodes in default
@@ -1871,6 +1915,7 @@ FLAGS
                                                               [512, 524288]
           net.ipv4.neigh.default.gc_thresh3                   Must be between
                                                               [1024, 1048576]
+          net.ipv6.conf.default.forwarding                    Must be {0, 1}
           net.netfilter.nf_conntrack_max                      Must be between
                                                               [65536, 4194304]
           net.netfilter.nf_conntrack_buckets                  Must be between
@@ -3004,25 +3049,29 @@ FLAGS
         userinfo.email scopes are used. If no Service Account is specified, the
         project default service account is used.
 
-     Flags for Wiz Sensor configuration:
+     Flags for Wiz Sensor configuration. On clusters update, Wiz Sensor
+     settings that you don't specify are kept from the cluster.
 
      --wiz-sensor-api-key-secret-uri=WIZ_SENSOR_API_KEY_SECRET_URI
         The Secret Manager URI for the Wiz API key secret, for example,
         projects/my-project/secrets/my-api-key/versions/1 or
         projects/my-project/secrets/my-api-key/versions/latest. Requires the
-        Wiz Sensor and Secret Sync addons to be enabled.
+        Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI
         The Secret Manager URI for the Wiz proxy configuration, for example,
         projects/my-project/secrets/my-proxy-secret/versions/1 or
         projects/my-project/secrets/my-proxy-secret/versions/latest. Requires
-        the Wiz Sensor and Secret Sync addons to be enabled.
+        the Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI
         The Secret Manager URI for the Wiz registry secret, for example,
         projects/my-project/secrets/my-registry-secret/versions/1 or
         projects/my-project/secrets/my-registry-secret/versions/latest.
-        Requires the Wiz Sensor and Secret Sync addons to be enabled.
+        Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove
+        it on update, set this flag to an empty string.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -3052,6 +3101,7 @@ NOTES
 | `gcloud container clusters create` | `--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG` | FLAGS | Enable or restrict anonymous access to the cluster. |
 | `gcloud container clusters create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud container clusters create` | `--auto-monitoring-scope=AUTO_MONITORING_SCOPE` | FLAGS | Enables Auto-Monitoring for a specific scope within the cluster. |
+| `gcloud container clusters create` | `--autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES` | FLAGS | Add Autopilot cluster policies to the cluster. |
 | `gcloud container clusters create` | `--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE` | FLAGS | Sets the Autopilot general profile for the cluster; possible values are none and no-performance. |
 | `gcloud container clusters create` | `--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]` | FLAGS | Specifies which privileged workload allowlist paths can be referenced and installed by AllowlistSynchronizers in Autopilot modes. |
 | `gcloud container clusters create` | `--autopilot-workload-policies=WORKLOAD_POLICIES` | FLAGS | Add Autopilot workload policies to the cluster. |
@@ -3062,6 +3112,7 @@ NOTES
 | `gcloud container clusters create` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | FLAGS | The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. |
 | `gcloud container clusters create` | `--cloud-run-config=[load-balancer-type=EXTERNAL,...]` | FLAGS | Configurations for Cloud Run addon, requires --addons=CloudRun for create and --update-addons=CloudRun=ENABLED for update. |
 | `gcloud container clusters create` | `--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR` | FLAGS | The IP address range for the pods in this cluster in CIDR notation (e.g. 10.0.0.0/14). |
+| `gcloud container clusters create` | `--cluster-scale-to-zero-delay=DURATION` | FLAGS | Additional delay before the cluster is scaled to 0 nodes when there are no non-daemonset workloads (e.g. 1h, 10m). |
 | `gcloud container clusters create` | `--cluster-secondary-range-name=NAME` | FLAGS | Set the secondary range to be used as the source for pod IPs. |
 | `gcloud container clusters create` | `--cluster-version=CLUSTER_VERSION` | FLAGS | The Kubernetes version to use for the master and nodes. |
 | `gcloud container clusters create` | `--confidential-node-type=CONFIDENTIAL_NODE_TYPE` | FLAGS | Enable confidential nodes for the cluster. |
@@ -3088,6 +3139,7 @@ NOTES
 | `gcloud container clusters create` | `--enable-cloud-logging` | FLAGS | (DEPRECATED) Automatically send logs from the cluster to the Google Cloud Logging API. |
 | `gcloud container clusters create` | `--enable-cloud-monitoring` | FLAGS | (DEPRECATED) Automatically send metrics from pods in the cluster to the Google Cloud Monitoring API. |
 | `gcloud container clusters create` | `--enable-cloud-run-alpha` | FLAGS | Enable Cloud Run alpha features on this cluster. |
+| `gcloud container clusters create` | `--[no-]enable-cluster-scale-to-zero` | FLAGS | Enable cluster scale-to-zero for Standard clusters. |
 | `gcloud container clusters create` | `--enable-confidential-nodes` | FLAGS | Enable confidential nodes for the cluster. |
 | `gcloud container clusters create` | `--enable-confidential-storage` | FLAGS | Enable confidential storage for the cluster. |
 | `gcloud container clusters create` | `--enable-cost-allocation` | FLAGS | Enable the cost allocation feature. |
@@ -3097,6 +3149,7 @@ NOTES
 | `gcloud container clusters create` | `--enable-fleet` | FLAGS | Set cluster project as the fleet host project. |
 | `gcloud container clusters create` | `--enable-fqdn-network-policy` | FLAGS | Enable FQDN Network Policies on the cluster. |
 | `gcloud container clusters create` | `--enable-google-cloud-access` | FLAGS | When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster. |
+| `gcloud container clusters create` | `--enable-granular-nat` | FLAGS | Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. |
 | `gcloud container clusters create` | `--enable-gvnic` | FLAGS | Enable the use of GVNIC for this cluster. |
 | `gcloud container clusters create` | `--enable-identity-service` | FLAGS | Enable Identity Service component on the cluster. |
 | `gcloud container clusters create` | `--enable-image-streaming` | FLAGS | Enable Image Streaming for the cluster, allowing nodes to stream container image data from Artifact Registry on demand to reduce container start times. |
@@ -3149,6 +3202,7 @@ NOTES
 | `gcloud container clusters create` | `--monitoring=[COMPONENT,...]` | FLAGS | Set the components that have monitoring enabled. |
 | `gcloud container clusters create` | `--network=NETWORK` | FLAGS | The Compute Engine Network that the cluster will connect to. |
 | `gcloud container clusters create` | `--network-performance-configs=[PROPERTY1=VALUE1,...]` | FLAGS | Configures network performance settings for the cluster. |
+| `gcloud container clusters create` | `--network-suite=NETWORK_SUITE` | FLAGS | Sets the networking suite tier for the cluster. |
 | `gcloud container clusters create` | `--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR` | FLAGS | Control how architecture taint should be applied to nodes in default node pool(s) in new cluster. |
 | `gcloud container clusters create` | `--node-creation-mode=NODE_CREATION_MODE` | FLAGS | Configures node creation mode for the cluster, either via kubelet or via control plane. |
 | `gcloud container clusters create` | `--node-labels=[NODE_LABEL,...]` | FLAGS | Applies the given Kubernetes labels on all nodes in the new node pool. |
@@ -3276,11 +3330,11 @@ NOTES
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container clusters create --additional-zones`: "This flag is deprecated. Use --node-locations=PRIMARY_ZONE,[ZONE,...] instead."; `gcloud container clusters create --enable-cloud-logging`: "Legacy Logging and Monitoring is deprecated. Thus, flag --enable-cloud-logging is also deprecated and will be removed in an upcoming release. Please use --logging (optionally with --monitoring). For more details, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters create --enable-cloud-monitoring`: "Legacy Logging and Monitoring is deprecated. Thus, flag --enable-cloud-monitoring is also deprecated. Please use --monitoring (optionally with --logging). For more details, please read: https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics and https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs."; `gcloud container clusters create --enable-stackdriver-kubernetes`: "The --enable-stackdriver-kubernetes flag is deprecated and will be removed in an upcoming release. Please use --logging and --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters create --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters create --enable-binauthz`: "The --enable-binauthz flag is deprecated. Please use --binauthz-evaluation-mode instead."; `gcloud container clusters create --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters create --autoprovisioning-min-cpu-platform`: "The --autoprovisioning-min-cpu-platform flag is deprecated and will be removed in an upcoming release. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#March_08_2022"; `gcloud container clusters create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
-- Corrected from the official docs (the flag descriptions above are verbatim; only the EXAMPLES block is Adapted): the `--placement-policy` example `gcloud container clusters create node-pool-1 --cluster=example-cluster --placement-policy my-placement` uses the `node-pools create` form; `clusters create` has no `--cluster` flag in its SYNOPSIS and takes the cluster name as `NAME`, so use `gcloud container clusters create example-cluster --placement-policy my-placement`; the `--autoprovisioning-standard-rollout-policy` description gives its examples as `--standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s` and `--standard-rollout-policy=batch-percent=0.05,batch-soak-duration=180s`; for node auto-provisioning on this command the flag in the SYNOPSIS is `--autoprovisioning-standard-rollout-policy` (for example `--autoprovisioning-standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s`); the `--ephemeral-storage-local-ssd` examples name the cluster `example_cluster`, but `NAME` "may contain only lowercase alphanumerics and '-'" (see `NAME` above), so use a name such as `example-cluster`; the `--system-config-from-file` YAML example sets `topologyManager` `policy: BestEffort`, while the list of supported values on the same page is `none`, `best-effort`, `single-numa-node` or `restricted`; use `policy: best-effort`; the autoscaling flag descriptions (`--enable-autoscaling`, `--max-nodes`, `--min-nodes`, `--total-max-nodes`, `--total-min-nodes`) say they apply to "the node pool specified by --node-pool (or default node pool if unspecified)"; this command has no `--node-pool` flag in its SYNOPSIS, and these flags apply to the default node pool that the command creates.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud container clusters create --additional-zones`: "This flag is deprecated. Use --node-locations=PRIMARY_ZONE,[ZONE,...] instead."; `gcloud container clusters create --enable-cloud-logging`: "Legacy Logging and Monitoring is deprecated. Thus, flag --enable-cloud-logging is also deprecated and will be removed in an upcoming release. Please use --logging (optionally with --monitoring). For more details, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters create --enable-cloud-monitoring`: "Legacy Logging and Monitoring is deprecated. Thus, flag --enable-cloud-monitoring is also deprecated. Please use --monitoring (optionally with --logging). For more details, please read: https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics and https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs."; `gcloud container clusters create --enable-stackdriver-kubernetes`: "The --enable-stackdriver-kubernetes flag is deprecated and will be removed in an upcoming release. Please use --logging and --monitoring instead. For more information, please read: https://cloud.google.com/kubernetes-engine/docs/concepts/about-logs and https://cloud.google.com/kubernetes-engine/docs/how-to/configure-metrics."; `gcloud container clusters create --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters create --enable-binauthz`: "The --enable-binauthz flag is deprecated. Please use --binauthz-evaluation-mode instead."; `gcloud container clusters create --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters create --autoprovisioning-min-cpu-platform`: "The --autoprovisioning-min-cpu-platform flag is deprecated and will be removed in an upcoming release. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#March_08_2022"; `gcloud container clusters create --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
+- Corrected from the official docs (the flag descriptions above are verbatim except the examples marked Adapted; this item concerns the EXAMPLES block): the `--placement-policy` example `gcloud container clusters create node-pool-1 --cluster=example-cluster --placement-policy my-placement` uses the `node-pools create` form; `clusters create` has no `--cluster` flag in its SYNOPSIS and takes the cluster name as `NAME`, so use `gcloud container clusters create example-cluster --placement-policy my-placement`; the `--autoprovisioning-standard-rollout-policy` description gives its examples as `--standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s` and `--standard-rollout-policy=batch-percent=0.05,batch-soak-duration=180s`; for node auto-provisioning on this command the flag in the SYNOPSIS is `--autoprovisioning-standard-rollout-policy` (for example `--autoprovisioning-standard-rollout-policy=batch-node-count=3,batch-soak-duration=60s`); the `--ephemeral-storage-local-ssd` examples name the cluster `example_cluster`, but `NAME` "may contain only lowercase alphanumerics and '-'" (see `NAME` above), so use a name such as `example-cluster`; the `--system-config-from-file` YAML example sets `topologyManager` `policy: BestEffort`, while the list of supported values on the same page is `none`, `best-effort`, `single-numa-node` or `restricted`; use `policy: best-effort`; the autoscaling flag descriptions (`--enable-autoscaling`, `--max-nodes`, `--min-nodes`, `--total-max-nodes`, `--total-min-nodes`) say they apply to "the node pool specified by --node-pool (or default node pool if unspecified)"; this command has no `--node-pool` flag in its SYNOPSIS, and these flags apply to the default node pool that the command creates.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

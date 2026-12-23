@@ -192,21 +192,21 @@ When you use the enhanced flow, the scope-down policies that Amazon Cognito appl
 | --- | --- |
 | Analytics | Amazon Data Firehose<br />Amazon Managed Service for Apache Flink |
 | Application Integration | Amazon Simple Queue Service |
-| AR & VR | Amazon Sumerian¹ |
+| AR & VR | Amazon Sumerian (subset of actions) |
 | Business Applications | Amazon Mobile Analytics<br />Amazon Simple Email Service |
 | Compute | AWS Lambda |
-| Cryptography & PKI | AWS Key Management Service¹ |
+| Cryptography & PKI | AWS Key Management Service (subset of actions) |
 | Database | Amazon DynamoDB<br />Amazon SimpleDB |
 | Front-end Web & Mobile | AWS AppSync<br />Amazon Location Service<br />Amazon Simple Notification Service<br />Amazon Pinpoint<br />Amazon Location Service |
 | Game Development | Amazon GameLift Servers |
 | Internet of Things (IoT) | AWS IoT |
-| Machine Learning | Amazon CodeWhisperer<br />Amazon Comprehend<br />Amazon Lex<br />Amazon Machine Learning<br />Amazon Personalize<br />Amazon Polly<br />Amazon Rekognition<br />Amazon SageMaker AI¹<br />Amazon Textract¹<br />Amazon Transcribe<br />Amazon Translate |
+| Machine Learning | Amazon CodeWhisperer<br />Amazon Comprehend<br />Amazon Lex<br />Amazon Machine Learning<br />Amazon Personalize<br />Amazon Polly<br />Amazon Rekognition<br />Amazon SageMaker AI (subset of actions)<br />Amazon Textract (subset of actions)<br />Amazon Transcribe<br />Amazon Translate |
 | Management & Governance | Amazon CloudWatch<br />Amazon CloudWatch Logs |
 | Networking & Content Delivery | Amazon API Gateway |
 | Security, Identity, & Compliance | Amazon Cognito user pools |
 | Storage | Amazon Simple Storage Service |
 
-¹ For the AWS services in the following table, the inline policy grants a subset of actions. The table displays the available actions in each.
+For the AWS services noted as granting a subset of actions, the inline policy grants only the actions shown in the following table.
 
 | AWS service | Maximum permissions for unauthenticated enhanced flow users |
 | --- | --- |
@@ -531,7 +531,7 @@ If you see this message, check that your identity pool and authentication type h
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/iam-roles.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors on the same page are written as absolute URLs; the wording is unchanged.
 - Distinction: this page describes the IAM roles that Amazon Cognito identity pools use to issue temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill, and for AWS Lambda functions see the `aws-lambda` skill.

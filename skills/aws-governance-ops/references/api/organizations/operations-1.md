@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/organizations/service/2016-11-28/organizations-2016-11-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/organizations/service/2016-11-28/organizations-2016-11-28.json
 ---
 
 # AWS Organizations operations (organizations) (part 1/2)
@@ -12,7 +12,7 @@ Operations of `organizations` (sdkId `Organizations`, protocol `awsJson1_1`), fr
 
 ### `AcceptHandshake`
 
-- Accepts a handshake by sending an `ACCEPTED` response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.<br>Only the management account can accept the following handshakes:<br>- Enable all features final confirmation (`APPROVE_ALL_FEATURES`)<br>- Billing transfer (`TRANSFER_RESPONSIBILITY`)<br>For more information, see [Enabling all features](https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite) and [Responding to a billing transfer invitation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_transfer_billing-respond-invitation.html) in the Organizations User Guide.<br>Only a member account can accept the following handshakes:<br>- Invitation to join (`INVITE`)<br>- Approve all features request (`ENABLE_ALL_FEATURES`)<br>For more information, see [Responding to invitations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html) and [Enabling all features](https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite) in the Organizations User Guide.<br>When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an `AccountJoinedOrganization` event is logged with `joinedMethod:INVITED` and `joinedTime` fields. If the account departed one organization and joined another, both an `AccountDepartedOrganization` event with `departureMethod:LEFT` and `departureTime` and an `AccountJoinedOrganization` event with `joinedMethod:INVITED` and `joinedTime` are logged in their respective management accounts.<br>When a billing transfer (`TRANSFER_RESPONSIBILITY`) handshake is accepted, Organizations publishes a `ResponsibilityTransferAccepted` service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see [Example log entries: AcceptResponsibilityTransfer](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_cloudtrail-integration.html#Log-entries-accept-responsibility-transfer) in the Organizations User Guide.
+- Accepts a handshake by sending an `ACCEPTED` response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.<br>Only the management account can accept the following handshakes:<br>- Enable all features final confirmation (`APPROVE_ALL_FEATURES`)<br>- Billing transfer (`TRANSFER_RESPONSIBILITY`)<br>For more information, see [Enabling all features](https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite) and [Responding to a billing transfer invitation](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_transfer_billing-respond-invitation.html) in the Organizations User Guide.<br>Only a member account can accept the following handshakes:<br>- Invitation to join (`INVITE`)<br>- Approve all features request (`ENABLE_ALL_FEATURES`)<br>For more information, see [Responding to invitations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html) and [Enabling all features](https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite) in the Organizations User Guide.<br>Some invitation handshakes require a one-time passcode to join an organization. For these invitations, the handshake's `Resources` includes a `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`, and we send a one-time passcode to the primary email address of the invited account. To accept the invitation, specify the passcode in the `OneTimePasscode` parameter. A passcode is valid for 15 minutes. To get a new passcode, call ResendOneTimePasscode.<br>When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an `AccountJoinedOrganization` event is logged with `joinedMethod:INVITED` and `joinedTime` fields. If the account departed one organization and joined another, both an `AccountDepartedOrganization` event with `departureMethod:LEFT` and `departureTime` and an `AccountJoinedOrganization` event with `joinedMethod:INVITED` and `joinedTime` are logged in their respective management accounts.<br>When a billing transfer (`TRANSFER_RESPONSIBILITY`) handshake is accepted, Organizations publishes a `ResponsibilityTransferAccepted` service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see [Example log entries: AcceptResponsibilityTransfer](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_cloudtrail-integration.html#Log-entries-accept-responsibility-transfer) in the Organizations User Guide.
 - HTTP: `POST /` with `X-Amz-Target: AWSOrganizationsV20161128.AcceptHandshake`
 - CLI: `aws organizations accept-handshake`
 - boto3: `accept_handshake` (client `organizations`)
@@ -23,6 +23,7 @@ Request (`AcceptHandshakeRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `HandshakeId` | string | yes | length 0..34; pattern `^h-[0-9a-z]{8,32}$` | ID for the handshake that you want to accept.<br>The [regex pattern](http://wikipedia.org/wiki/regex) for handshake ID string requires "h-" followed by from 8 to 32 lowercase letters or digits. |
+| `OneTimePasscode` | string | no | length 0..20; pattern `^[a-zA-Z0-9]*$`; sensitive | The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's `Resources` includes a `VERIFICATION_METHOD` entry with the value `ONE_TIME_PASSCODE`. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with `ConstraintViolationException` and the reason `ONE_TIME_PASSCODE_NOT_APPLICABLE`. |
 
 Response (`AcceptHandshakeResponse`):
 
@@ -51,7 +52,7 @@ Response: none
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`DuplicatePolicyAttachmentException`](shapes-1.md#duplicatepolicyattachmentexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyChangesInProgressException`](shapes-1.md#policychangesinprogressexception), [`PolicyNotFoundException`](shapes-1.md#policynotfoundexception), [`PolicyTypeNotEnabledException`](shapes-1.md#policytypenotenabledexception), [`ServiceException`](shapes-1.md#serviceexception), [`TargetNotFoundException`](shapes-1.md#targetnotfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `AttachPolicy`, lines 1956-1963 of the model file, verbatim): To attach a policy to an account
+Example from the model (`smithy.api#examples` of `AttachPolicy`, lines 1965-1972 of the model file, verbatim): To attach a policy to an account
 
 ```json
           {
@@ -64,7 +65,7 @@ Example from the model (`smithy.api#examples` of `AttachPolicy`, lines 1956-1963
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AttachPolicy`, lines 1964-1971 of the model file, verbatim): To attach a policy to an OU
+Example from the model (`smithy.api#examples` of `AttachPolicy`, lines 1973-1980 of the model file, verbatim): To attach a policy to an OU
 
 ```json
           {
@@ -123,7 +124,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountA
 - HTTP: `POST /` with `X-Amz-Target: AWSOrganizationsV20161128.CreateAccount`
 - CLI: `aws organizations create-account`
 - boto3: `create_account` (client `organizations`)
-- IAM actions: `organizations:CreateAccount`, `organizations:TagResource`
+- IAM actions: `organizations:CreateAccount`, `organizations:MoveAccount`, `organizations:TagResource`
 
 Request (`CreateAccountRequest`):
 
@@ -143,7 +144,7 @@ Response (`CreateAccountResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`FinalizingOrganizationException`](shapes-1.md#finalizingorganizationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `CreateAccount`, lines 2573-2586 of the model file, verbatim): To create a new account that is automatically part of the organization
+Example from the model (`smithy.api#examples` of `CreateAccount`, lines 2624-2637 of the model file, verbatim): To create a new account that is automatically part of the organization
 
 ```json
           {
@@ -210,7 +211,7 @@ Response (`CreateOrganizationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccessDeniedForDependencyException`](shapes-1.md#accessdeniedfordependencyexception), [`AlreadyInOrganizationException`](shapes-1.md#alreadyinorganizationexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CreateOrganization`, lines 2993-3012 of the model file, verbatim): To create a new organization with all features enabled
+Example from the model (`smithy.api#examples` of `CreateOrganization`, lines 3044-3063 of the model file, verbatim): To create a new organization with all features enabled
 
 ```json
           {
@@ -235,7 +236,7 @@ Example from the model (`smithy.api#examples` of `CreateOrganization`, lines 299
           },
 ```
 
-Example from the model (`smithy.api#examples` of `CreateOrganization`, lines 3013-3030 of the model file, verbatim): To create a new organization with consolidated billing features only
+Example from the model (`smithy.api#examples` of `CreateOrganization`, lines 3064-3081 of the model file, verbatim): To create a new organization with consolidated billing features only
 
 ```json
           {
@@ -282,7 +283,7 @@ Response (`CreateOrganizationalUnitResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`DuplicateOrganizationalUnitException`](shapes-1.md#duplicateorganizationalunitexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ParentNotFoundException`](shapes-1.md#parentnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `CreateOrganizationalUnit`, lines 3102-3116 of the model file, verbatim): To create a new organization unit
+Example from the model (`smithy.api#examples` of `CreateOrganizationalUnit`, lines 3153-3167 of the model file, verbatim): To create a new organization unit
 
 ```json
           {
@@ -328,7 +329,7 @@ Response (`CreatePolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`DuplicatePolicyException`](shapes-1.md#duplicatepolicyexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`PolicyTypeNotAvailableForOrganizationException`](shapes-1.md#policytypenotavailablefororganizationexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `CreatePolicy`, lines 3208-3228 of the model file, verbatim): To create a service control policy
+Example from the model (`smithy.api#examples` of `CreatePolicy`, lines 3259-3279 of the model file, verbatim): To create a service control policy
 
 ```json
           {
@@ -376,7 +377,7 @@ Response (`DeclineHandshakeResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`HandshakeAlreadyInStateException`](shapes-1.md#handshakealreadyinstateexception), [`HandshakeNotFoundException`](shapes-1.md#handshakenotfoundexception), [`InvalidHandshakeTransitionException`](shapes-1.md#invalidhandshaketransitionexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeclineHandshake`, lines 3325-3375 of the model file, verbatim): To decline a handshake sent from the master account
+Example from the model (`smithy.api#examples` of `DeclineHandshake`, lines 3376-3426 of the model file, verbatim): To decline a handshake sent from the master account
 
 ```json
           {
@@ -464,7 +465,7 @@ Response: none
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`OrganizationalUnitNotEmptyException`](shapes-1.md#organizationalunitnotemptyexception), [`OrganizationalUnitNotFoundException`](shapes-1.md#organizationalunitnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DeleteOrganizationalUnit`, lines 3577-3583 of the model file, verbatim): To delete an organization unit
+Example from the model (`smithy.api#examples` of `DeleteOrganizationalUnit`, lines 3628-3634 of the model file, verbatim): To delete an organization unit
 
 ```json
           {
@@ -494,7 +495,7 @@ Response: none
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyInUseException`](shapes-1.md#policyinuseexception), [`PolicyNotFoundException`](shapes-1.md#policynotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `DeletePolicy`, lines 3642-3648 of the model file, verbatim): To delete a policy
+Example from the model (`smithy.api#examples` of `DeletePolicy`, lines 3693-3699 of the model file, verbatim): To delete a policy
 
 ```json
           {
@@ -561,7 +562,7 @@ Response (`DescribeAccountResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountNotFoundException`](shapes-1.md#accountnotfoundexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DescribeAccount`, lines 3802-3816 of the model file, verbatim): To get the details about an account
+Example from the model (`smithy.api#examples` of `DescribeAccount`, lines 3853-3867 of the model file, verbatim): To get the details about an account
 
 ```json
           {
@@ -603,7 +604,7 @@ Response (`DescribeCreateAccountStatusResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`CreateAccountStatusNotFoundException`](shapes-1.md#createaccountstatusnotfoundexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `DescribeCreateAccountStatus`, lines 3883-3896 of the model file, verbatim): To get information about a request to create an account
+Example from the model (`smithy.api#examples` of `DescribeCreateAccountStatus`, lines 3934-3947 of the model file, verbatim): To get information about a request to create an account
 
 ```json
           {
@@ -667,7 +668,7 @@ Response (`DescribeHandshakeResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`HandshakeNotFoundException`](shapes-1.md#handshakenotfoundexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DescribeHandshake`, lines 4036-4082 of the model file, verbatim): To get information about a handshake
+Example from the model (`smithy.api#examples` of `DescribeHandshake`, lines 4087-4133 of the model file, verbatim): To get information about a handshake
 
 ```json
           {
@@ -737,7 +738,7 @@ Response (`DescribeOrganizationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DescribeOrganization`, lines 4143-4161 of the model file, verbatim): To get information about an organization
+Example from the model (`smithy.api#examples` of `DescribeOrganization`, lines 4194-4212 of the model file, verbatim): To get information about an organization
 
 ```json
           {
@@ -783,7 +784,7 @@ Response (`DescribeOrganizationalUnitResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`OrganizationalUnitNotFoundException`](shapes-1.md#organizationalunitnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `DescribeOrganizationalUnit`, lines 4210-4223 of the model file, verbatim): To get information about an organizational unit
+Example from the model (`smithy.api#examples` of `DescribeOrganizationalUnit`, lines 4261-4274 of the model file, verbatim): To get information about an organizational unit
 
 ```json
           {
@@ -824,7 +825,7 @@ Response (`DescribePolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyNotFoundException`](shapes-1.md#policynotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `DescribePolicy`, lines 4290-4309 of the model file, verbatim): To get information about a policy
+Example from the model (`smithy.api#examples` of `DescribePolicy`, lines 4341-4360 of the model file, verbatim): To get information about a policy
 
 ```json
           {
@@ -908,7 +909,7 @@ Response: none
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyChangesInProgressException`](shapes-1.md#policychangesinprogressexception), [`PolicyNotAttachedException`](shapes-1.md#policynotattachedexception), [`PolicyNotFoundException`](shapes-1.md#policynotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TargetNotFoundException`](shapes-1.md#targetnotfoundexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `DetachPolicy`, lines 4517-4524 of the model file, verbatim): To detach a policy from a root, OU, or account
+Example from the model (`smithy.api#examples` of `DetachPolicy`, lines 4568-4575 of the model file, verbatim): To detach a policy from a root, OU, or account
 
 ```json
           {
@@ -962,7 +963,7 @@ Response (`DisablePolicyTypeResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyChangesInProgressException`](shapes-1.md#policychangesinprogressexception), [`PolicyTypeNotEnabledException`](shapes-1.md#policytypenotenabledexception), [`RootNotFoundException`](shapes-1.md#rootnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `DisablePolicyType`, lines 4649-4664 of the model file, verbatim): To disable a policy type in a root
+Example from the model (`smithy.api#examples` of `DisablePolicyType`, lines 4700-4715 of the model file, verbatim): To disable a policy type in a root
 
 ```json
           {
@@ -1021,7 +1022,7 @@ Response (`EnableAllFeaturesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`HandshakeConstraintViolationException`](shapes-1.md#handshakeconstraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `EnableAllFeatures`, lines 5035-5060 of the model file, verbatim): To enable all features in an organization
+Example from the model (`smithy.api#examples` of `EnableAllFeatures`, lines 5086-5111 of the model file, verbatim): To enable all features in an organization
 
 ```json
           {
@@ -1075,7 +1076,7 @@ Response (`EnablePolicyTypeResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`PolicyChangesInProgressException`](shapes-1.md#policychangesinprogressexception), [`PolicyTypeAlreadyEnabledException`](shapes-1.md#policytypealreadyenabledexception), [`PolicyTypeNotAvailableForOrganizationException`](shapes-1.md#policytypenotavailablefororganizationexception), [`RootNotFoundException`](shapes-1.md#rootnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `EnablePolicyType`, lines 5134-5154 of the model file, verbatim): To enable a policy type in a root
+Example from the model (`smithy.api#examples` of `EnablePolicyType`, lines 5185-5205 of the model file, verbatim): To enable a policy type in a root
 
 ```json
           {
@@ -1125,7 +1126,7 @@ Response (`InviteAccountToOrganizationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountOwnerNotVerifiedException`](shapes-1.md#accountownernotverifiedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`DuplicateHandshakeException`](shapes-1.md#duplicatehandshakeexception), [`FinalizingOrganizationException`](shapes-1.md#finalizingorganizationexception), [`HandshakeConstraintViolationException`](shapes-1.md#handshakeconstraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `InviteAccountToOrganization`, lines 6089-6143 of the model file, verbatim): To invite an account to join an organization
+Example from the model (`smithy.api#examples` of `InviteAccountToOrganization`, lines 6146-6200 of the model file, verbatim): To invite an account to join an organization
 
 ```json
           {
@@ -1226,7 +1227,7 @@ Response: none
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AccountNotFoundException`](shapes-1.md#accountnotfoundexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`MasterCannotLeaveOrganizationException`](shapes-1.md#mastercannotleaveorganizationexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `LeaveOrganization`, lines 6331-6334 of the model file, verbatim): To leave an organization as a member account
+Example from the model (`smithy.api#examples` of `LeaveOrganization`, lines 6388-6391 of the model file, verbatim): To leave an organization as a member account
 
 ```json
           {
@@ -1311,7 +1312,7 @@ Response (`ListAccountsForParentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ParentNotFoundException`](shapes-1.md#parentnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListAccountsForParent`, lines 6483-6511 of the model file, verbatim): To retrieve a list of all of the accounts in a root or OU
+Example from the model (`smithy.api#examples` of `ListAccountsForParent`, lines 6540-6568 of the model file, verbatim): To retrieve a list of all of the accounts in a root or OU
 
 ```json
           {
@@ -1372,7 +1373,7 @@ Response (`ListAccountsWithInvalidEffectivePolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`ConstraintViolationException`](shapes-1.md#constraintviolationexception), [`EffectivePolicyNotFoundException`](shapes-1.md#effectivepolicynotfoundexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception), [`UnsupportedAPIEndpointException`](shapes-1.md#unsupportedapiendpointexception)
 
-Example from the model (`smithy.api#examples` of `ListAccountsWithInvalidEffectivePolicy`, lines 6644-6674 of the model file, verbatim): To list all accounts in an organization with invalid effective policy
+Example from the model (`smithy.api#examples` of `ListAccountsWithInvalidEffectivePolicy`, lines 6701-6731 of the model file, verbatim): To list all accounts in an organization with invalid effective policy
 
 ```json
           {
@@ -1435,7 +1436,7 @@ Response (`ListChildrenResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AWSOrganizationsNotInUseException`](shapes-1.md#awsorganizationsnotinuseexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`ParentNotFoundException`](shapes-1.md#parentnotfoundexception), [`ServiceException`](shapes-1.md#serviceexception), [`TooManyRequestsException`](shapes-1.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListChildren`, lines 6768-6787 of the model file, verbatim): To retrieve a list of all of the child accounts and OUs in a parent root or OU
+Example from the model (`smithy.api#examples` of `ListChildren`, lines 6825-6844 of the model file, verbatim): To retrieve a list of all of the child accounts and OUs in a parent root or OU
 
 ```json
           {
@@ -1462,12 +1463,12 @@ Example from the model (`smithy.api#examples` of `ListChildren`, lines 6768-6787
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/organizations/service/2016-11-28/organizations-2016-11-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/organizations/service/2016-11-28/organizations-2016-11-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: output members of the operation `DescribeOrganization`: the model description of `Organization` says "The AvailablePolicyTypes part of the response is deprecated, and you shouldn't use it in your apps. It doesn't include any policy type supported by Organizations other than SCPs. In the China (Ningxia) Region, no policy type is included. To determine which policy types are enabled in your organization, use the ListRoots operation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/organizations/2016-11-28/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/organizations/2016-11-28/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/organizations/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/organizations/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

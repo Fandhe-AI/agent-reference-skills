@@ -199,7 +199,3 @@
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-2.md](shapes-2.md) |
 | Data types (shapes-3) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-3.md](shapes-3.md) |
 | Data types (shapes-4) | Structures, unions, enums and errors referenced by the operations of `rds`. | [shapes-4.md](shapes-4.md) |
-
-## Notes
-
-- Interim update: this service is being updated in two steps. [operations-1.md](operations-1.md), [operations-2.md](operations-2.md), [operations-3.md](operations-3.md), [operations-5.md](operations-5.md), [operations-6.md](operations-6.md), [operations-7.md](operations-7.md), [operations-8.md](operations-8.md), [shapes-2.md](shapes-2.md), [shapes-3.md](shapes-3.md) mix two revisions: the sections named in the "Interim update" line of each page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7, and the rest of each page follows its Source lines.

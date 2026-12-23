@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json
 ---
 
 # CloudWatch Observability Admin Service data types (observabilityadmin) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `observabilityadmin`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json#L186-L192 (shape `AllSubscriptions`, lines 186-192 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json#L186-L192 (shape `AllSubscriptions`, lines 186-192 of the model file, verbatim):
 
 ```json
     "com.amazonaws.observabilityadmin#AllSubscriptions": {
@@ -798,7 +798,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### LogDeliveryParameters
 
 - Kind: structure
-- The configuration parameters for log delivery, including `logType` settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, and Elastic Load Balancing Application Load Balancers.
+- The configuration parameters for log delivery, including `logType` settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, Amazon Web Services Config configuration recorders, and Elastic Load Balancing Application Load Balancers.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -816,7 +816,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### LogType
 
 - Kind: enum
-- The following log types are supported for log delivery configuration:<br>- APPLICATION_LOGS – Application-level logs.<br>- USAGE_LOGS – Resource usage logs.<br>- SECURITY_FINDING_LOGS – Security finding logs.<br>- ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).<br>- CONNECTION_LOGS – Connection logs.<br>- S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.<br>- FLOW_LOGS – Amazon Web Services Network Firewall flow logs.<br>- ALERT_LOGS – Amazon Web Services Network Firewall alert logs.<br>- TLS_LOGS – Amazon Web Services Network Firewall TLS logs.
+- The following log types are supported for log delivery configuration:<br>- APPLICATION_LOGS – Application-level logs.<br>- USAGE_LOGS – Resource usage logs.<br>- SECURITY_FINDING_LOGS – Security finding logs.<br>- ACCESS_LOGS – Access logs (such as Elastic Load Balancing access logs).<br>- CONNECTION_LOGS – Connection logs.<br>- S3_SERVER_ACCESS_LOGS – Amazon S3 server access logs.<br>- FLOW_LOGS – Amazon Web Services Network Firewall flow logs.<br>- ALERT_LOGS – Amazon Web Services Network Firewall alert logs.<br>- TLS_LOGS – Amazon Web Services Network Firewall TLS logs.<br>- AWS_CONFIG_CONFIGURATION_ITEM_LOGS – Amazon Web Services Config configuration item logs from customer-managed configuration recorders.
 
 | Value | Description |
 |---|---|
@@ -832,6 +832,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `FLOW_LOGS` |  |
 | `ALERT_LOGS` |  |
 | `TLS_LOGS` |  |
+| `AWS_CONFIG_CONFIGURATION_ITEM_LOGS` |  |
 
 ### LoggingFilter
 
@@ -1006,6 +1007,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AWS::XRay::TransactionSearchConfig` |  |
 | `AWS::CloudWatchOmni` |  |
 | `AWS::NetworkFirewall::Firewall` |  |
+| `AWS::Config::ConfigurationRecorder` |  |
 
 ### RuleHealth
 
@@ -1437,6 +1439,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `LogFormat` | string | no |  | The format in which VPC Flow Log entries should be logged. |
 | `TrafficType` | string | no |  | The type of traffic to log (ACCEPT, REJECT, or ALL). |
 | `MaxAggregationInterval` | integer | no |  | The maximum interval in seconds between the capture of flow log records. |
+| `TagFieldSpecifications` | list<[VPCFlowLogTagFieldSpecification](shapes-2.md#vpcflowlogtagfieldspecification)> | no | length 1..3 | The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when `LogFormat` includes any of the following fields: `${interface-tag}`, `${interface-tag-2}`, `${instance-tag}`, `${instance-tag-2}`, `${asg-tag}`, or `${asg-tag-2}`.<br>Specify one entry for each resource type whose tag fields are used in `LogFormat`. Don't specify entries for resource types whose tag fields aren't used. |
 
 ### ValidationError
 
@@ -1461,7 +1464,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/observabilityadmin/service/2018-05-10/observabilityadmin-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

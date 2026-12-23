@@ -44,7 +44,7 @@ Each prefix below accepts the same forms: `<prefix>-inherit`, `<prefix>-current`
 
 Expanded, for example: `border-t-red-500` is `border-top-color: var(--color-red-500);`, `divide-current` is `& > :not(:last-child) { border-color: currentColor; }`.
 
-`<name>` is `black`, `white`, or `<family>-<shade>` for each family and shade below. The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.3; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
+`<name>` is `black`, `white`, or `<family>-<shade>` for each family and shade below. The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.5; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
 
 | Name | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |------|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|

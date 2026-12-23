@@ -59,7 +59,7 @@ curl -X POST \
 - Variables created in the trigger pane are added to that trigger; variables from the Variables pane are accessible by all elements. Changing a variable's type affects all elements that use it.
 - This page covers invoking with the v1 API; the generated OpenAPI Specification may include other versions such as v2.
 - The example call sends an OAuth access token from `gcloud auth print-access-token` in the `authorization` header. The API trigger documentation does not name the IAM permission needed to call `execute`; the test-and-publish documentation names `integrations.integrations.invoke` (Application Integration Invoker) for testing, see [test-publish-integrations.md](./test-publish-integrations.md).
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-api-trigger (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-api-trigger (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -3,7 +3,7 @@
 | Name | Description | Path |
 | --- | --- | --- |
 | Amazon DynamoDB | By following this guide, you will learn how to use the :py:class:`DynamoDB.ServiceResource` and :py:class:`DynamoDB.Table` resources in order to create tables, write items to tables, modify existing items, retrieve items, and query/filter the items in the table. | [dynamodb.md](./dynamodb.md) |
-| Code Examples | This section describes code examples that demonstrate how to use the AWS SDK for Python to call various AWS services. | [examples.md](./examples.md) |
+| Code Examples | This section describes code examples that demonstrate how to use the AWS SDK for Python (Boto3) to call various AWS services. | [examples.md](./examples.md) |
 | AWS Identity and Access Management examples | AWS Identity and Access Management (IAM) is a web service that enables Amazon Web Services (AWS) customers to manage users and user permissions in AWS. | [iam-examples.md](./iam-examples.md) |
 | Managing IAM access keys | This Python example shows you how to manage the access keys of your users. | [iam-example-managing-access-keys.md](./iam-example-managing-access-keys.md) |
 | Managing IAM account aliases | This Python example shows you how to manage aliases for your AWS account ID. | [iam-example-managing-account-aliases.md](./iam-example-managing-account-aliases.md) |
