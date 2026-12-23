@@ -76,17 +76,15 @@ fix(api,auth): resolve token refresh issue
 
 使用可能なデリミタのセットは `scope-delimiter-style` ルールでカスタマイズできる。
 
-Adapted (not in the official docs): the official docs have no configuration example for this rule; the value is an array of delimiters.
+`value` はデリミタ文字列の配列。公式の既定値は次のとおり。
 
-```javascript
-export default {
-  rules: {
-    'scope-delimiter-style': [2, 'always', ['/']],
-  },
-};
+Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/docs/reference/rules.md
+
+```text
+  ["/", "\", ","]
 ```
 
-これにより、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
+`value` の指定により、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
 
 ## Notes
 

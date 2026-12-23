@@ -76,7 +76,7 @@ export default {
 
 ### 完全な設定 (commitlint.config.ts)
 
-Adapted (not in the official docs): `headerWithEmoji` is replaced with `emojiInHeader`, the option that v21.3.0 reads.
+Adapted (not in the official docs): `headerWithEmoji` is replaced with `emojiInHeader`, the option that v21.3.0 reads. `\uFE0F?` is added after the emoji group in both header patterns so that emojis followed by the variation selector U+FE0F match.
 
 ```typescript
 import type { ParserPreset, UserConfig } from "@commitlint/types";
@@ -93,8 +93,8 @@ async function createEmojiParser(): Promise<ParserPreset> {
 
   const parserOpts = {
     // This regular expression validates commit headers with an emoji.
-    breakingHeaderPattern: new RegExp(`^(?:${emojiRegexPart})\\s+(\\w*)(?:\\((.*)\\))?!:\\s+(.*)$`),
-    headerPattern: new RegExp(`^(?:${emojiRegexPart})\\s+(\\w*)(?:\\((.*)\\))?!?:\\s+(.*)$`),
+    breakingHeaderPattern: new RegExp(`^(?:${emojiRegexPart})\\uFE0F?\\s+(\\w*)(?:\\((.*)\\))?!:\\s+(.*)$`),
+    headerPattern: new RegExp(`^(?:${emojiRegexPart})\\uFE0F?\\s+(\\w*)(?:\\((.*)\\))?!?:\\s+(.*)$`),
   };
 
   const emojiParser = merge({}, await createPreset(), {
@@ -152,3 +152,4 @@ export default {
 
 - Source: https://commitlint.js.org/reference/examples (docs of v21.3.0, retrieved 2026-12-24)
 - Source inconsistency: `docs/reference/examples.md` at tag v21.3.0 sets `headerWithEmoji`, which the implementation does not read. The option is `emojiInHeader` (`@commitlint/types/src/prompt.ts`, `@commitlint/cz-commitlint/src/services/getRuleQuestionConfig.ts`).
+- Adapted in example 3: the regular expression is built from the `config-conventional` emojis, where 🛠 and 🗑 have no variation selector (U+FE0F), while the overridden `build` / `revert` values include it. Without `\uFE0F?`, `🛠️ build(scope): short` and `🗑️ revert(scope): short` fail with `type-empty` and `subject-empty` (checked with `@commitlint/cli` 21.3.0).

@@ -119,4 +119,5 @@ format(
 - Since v21.0.0, the input message is printed on the line after `⧗   --- input ---`. `legacyOutput: true` restores the single-line `⧗   input: <msg>` (matches the implementation and tests of commit 40d7e36)
 - Source: https://commitlint.js.org/api/format (docs of v21.3.0, retrieved 2026-12-24)
 - Source inconsistency: `docs/api/format.md` declares the return type as `string[]` and shows array outputs, but `format()` in `@commitlint/format/src/format.ts` returns a `string`. Calling `format()` without arguments returns `""`, not the summary line shown in the example.
+- Adapted in `## Types`: the default values are written as comments instead of the property initializers used in docs/api/format.md, which are not valid in a TypeScript type alias.
 - `legacyOutput` is not documented in docs/api/format.md. Sources are `FormatOptions` in `@commitlint/types/src/format.ts` and commit 40d7e36
