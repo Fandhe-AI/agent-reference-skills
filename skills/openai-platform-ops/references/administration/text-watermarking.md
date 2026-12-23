@@ -16,11 +16,13 @@ curl https://api.openai.com/v1/organization/text_watermarking \
 Project settings (an empty object reads the current settings without changing them):
 
 ```bash
-curl https://api.openai.com/v1/organization/projects/$PROJECT_ID/text_watermarking \
+curl "https://api.openai.com/v1/organization/projects/${PROJECT_ID}/text_watermarking" \
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $OPENAI_ADMIN_KEY" \
     -d '{}'
 ```
+
+Adapted (not in the official docs): the project URL is quoted (the official example leaves `$PROJECT_ID` unquoted).
 
 ## Options / Props
 

@@ -1,10 +1,10 @@
 ---
 name: openai-platform-ops
 description: >
-  OpenAI API (developers.openai.com) 運用管理。Administration API, health alerts, RBAC, projects, WIF (OIDC / SPIFFE),
-  Private Safety Processing (OCI), CSAM guidance / classifier, service tier 制限, admin API keys, spend limits, audit logs,
-  usage/costs API, Terraform provider, moderation API, safety / production best practices,
-  cost / latency 最適化。rate limits・webhooks は openai-api-core、Codex は openai-codex
+  OpenAI API 運用管理。Administration API, health alerts, RBAC, projects, WIF(OIDC/SPIFFE),
+  Private Safety Processing(OCI), CSAM guidance/classifier, service tier 制限, admin API keys, spend limits, audit logs,
+  usage/costs API, organization webhooks, text watermarking, Terraform provider, moderation API,
+  safety/production best practices, cost/latency 最適化。project webhooks・rate limits は openai-api-core
 user-invocable: false
 ---
 
