@@ -250,7 +250,7 @@ firebase remoteconfig:rollouts:delete ROLLOUT_ID
 - Official text corrections: the CLI option is `--version-number` (`firebase-tools` 16.0.1), not `--version_number`; the page describes 401 as an authorization and 403 as an authentication error, which is the wrong way round; it gives 2,000 parameter keys as the limit, while [Quotas and limits](./quotas-limits.md) says 3,000 per template type.
 - `--fail-with-body` prints the error response and ends with a non-zero exit code. It needs curl 7.76.0 or later.
 - `validate_only` is the documented spelling, also used by the Admin SDK; the REST definition names the parameter `validateOnly`.
-- Omitted: Java, Python, Go, and C# examples, and the raw HTTP requests, which repeat the `curl` commands.
+- Omitted: Java and Python examples, and the raw HTTP requests, which repeat the `curl` commands.
 - Source: https://firebase.google.com/docs/remote-config/automate-rc (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

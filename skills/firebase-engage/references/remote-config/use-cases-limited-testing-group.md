@@ -30,7 +30,7 @@ setUserProperties(analytics, { is_mydomain_employee: 'true' });
 ## Notes
 
 - For tests that follow the regular release cycle, use an alpha channel on Google Play or TestFlight instead.
-- The property must be registered in Google Analytics before you can use it in a condition, and on web it can take several hours until it is available for targeting.
+- The condition builder lists the available Google Analytics user properties, and on web it can take several hours until a property is available for targeting.
 - This is targeting, not access control: the client sets the property. Protect internal data on the server.
 - Source: https://firebase.google.com/docs/remote-config/use-cases/limited-testing-group (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
