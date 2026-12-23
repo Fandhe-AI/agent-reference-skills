@@ -45,6 +45,8 @@ https://cursor.com/codebase/apps/install
 
 ## Notes
 
+- Changed on December 5, 2026 (per the [changelog](./api-changelog.md)): admins of a team's organization belong to the team's `admins` and `members` team groups whether or not they're on the team, so they hold both groups' grants on the team's namespace and its repositories.
+- The inbound IP allowlist endpoints named in the `namespace:settings:read` / `namespace:settings:write` rows were removed on December 5, 2026 (per the [changelog](./api-changelog.md); this page was retrieved earlier and the rows are not updated).
 - Requesting a `:write` scope also grants the matching `:read` scope; the reverse does not hold. An installation token can only narrow grants.
 - Mirrored repositories: only `repository:metadata:read`, `repository:members:read`, `repository:contents:read`, `repository:mirror:read`, and `repository:mirror:sync` apply; every other scope returns `403` there. Over REST, reads, comparison, and Sync Mirror work; pull requests, reviews, comments, checks, rulesets, and writes are rejected. Over Git HTTPS, clone/fetch/pull/LFS download work; push and LFS upload are rejected. Treat the `403` as authoritative rather than deciding from `mirror.status`.
 - Mirror-state changes: Transition Repo Mirror and Detach Repo Mirror take `repository:mirror:write` / `repository:mirror:delete`, which an app cannot request (user credential only; caller must also administer the upstream GitHub source).
