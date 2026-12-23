@@ -58,7 +58,7 @@ Netlify SPA redirect (**public/_redirects**, for `web.output: "single"`; not nee
 - `npx expo export -p web` writes to **dist**; **public** is copied into it. Avoid reserved paths such as `public/assets/`. `npx expo serve` serves at `http://localhost:8081` over HTTP only (camera, location, permissions may not work).
 - Global HTTP headers for `static` and `server` output are configured through the `expo-router` plugin.
 - Hosts covered in the source: Expo Hosting (recommended), Netlify, Vercel, AWS Amplify Console, Firebase Hosting, GitHub Pages. SDK 49 and earlier webpack builds use an archived guide.
-- Vercel here is a static / SPA deployment of an Expo export; see the vercel skill for the Vercel platform itself, and the API Routes page for the `expo-server/adapter/vercel` server setup.
+- Vercel here is a static / SPA deployment of an Expo export; see the vercel skill for the Vercel platform itself, and the [Server runtime](./server-runtime.md) page for the `expo-server/adapter/vercel` server setup.
 - The source labels the Vercel `rewrites` as single-page application redirects; the static-output guidance (omit `rewrites`) is an editorial clarification.
 - Source: https://docs.expo.dev/guides/publishing-websites/ (docs/pages/guides/publishing-websites.mdx at tag expo@58.0.25); the official docs now name the service Expo Hosting (previously EAS Hosting).
 - Pinned: documentation fetched 2026-10-17, Expo SDK 58.

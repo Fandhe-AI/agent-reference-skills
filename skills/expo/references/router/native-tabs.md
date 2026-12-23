@@ -250,6 +250,7 @@ const styles = StyleSheet.create({
 - On web there is no system tab bar; native tabs fall back to a basic implementation. Use headless tabs from `expo-router/ui` via `_layout.web.tsx` or a shared component with platform extensions.
 - Expo Router is file-based and built on React Navigation; its `Tabs` and `Link` differ from same-named APIs in react-router and tanstack-router.
 - In SDK 57 and earlier Android tints all image icons and `renderingMode` affects only iOS; in SDK 57 and earlier, when `renderingMode` is not set both iOS tab states must resolve to the same mode, so set a color for both states or set `renderingMode`. The former "default and selected image icons share one rendering mode on iOS" known limitation is no longer listed in the official docs for SDK 58.
+- Source inconsistency: the table above limits `sf` `renderingMode` to iOS (guide page), while the SDK 58 API reference data at main commit 6c77f16 describes `renderingMode` for `src`, `sf`, `drawable`, and `md` icons on Android and iOS (see [Native Tabs API](../router-reference/router-native-tabs.md)).
 - Source: https://docs.expo.dev/router/advanced/native-tabs/ (docs/pages/router/advanced/native-tabs.mdx at tag expo@58.0.25)
 - Page modification date: September 30, 2026. Source fetched 2026-10-17.
 

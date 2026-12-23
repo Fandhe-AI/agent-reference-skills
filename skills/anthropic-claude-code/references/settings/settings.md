@@ -117,9 +117,21 @@ Run `/status`. The **Status** tab includes a `Setting sources` line that lists e
 - **Settings Error**: a user, project, or local file has invalid JSON or a value the schema rejects. At the start of an interactive session Claude Code shows a dialog that lets you fix the file with Claude's help, exit, or continue without the broken settings.
 - **Settings Warning**: only individual entries fail, such as a malformed permission rule or an unknown hook event name. Claude Code skips those values and keeps the rest of the file in effect.
 - **Managed settings**: Claude Code keeps enforcing the rest of the file; invalid entries are dropped, and some keys fall back to a stricter value until you fix them.
-- **Configuration error**: `~/.claude.json` can't be parsed. Claude Code copies the broken file to `~/.claude/backups/.claude.json.corrupted.<timestamp>` and asks whether to exit and fix it by hand or reset to the default configuration; a `-p` run prints the error and exits. To recover, copy back one of the five most recent `.claude.json.backup.<timestamp>` files in `~/.claude/backups/`.
+- **Configuration error**: `~/.claude.json` can't be parsed. Claude Code copies the broken file to `~/.claude/backups/.claude.json.corrupted.<timestamp>` and in an interactive session asks whether to exit and fix it or reset to the default configuration; a `-p` run exits. When the file is blank and there's no backup to restore, Claude Code starts with default settings. To recover, copy back one of the five most recent `.claude.json.backup.<timestamp>` files in `~/.claude/backups/`.
 
-A `-p` run shows no dialog; after a `-p` run that ignores a setting, run `claude doctor` to see what it dropped.
+### Broken settings in a `-p` run
+
+A `-p` run shows no dialog. Unless a managed settings document can't be parsed, Claude Code skips a broken user, project, or local file (or its broken values) and continues with the rest. A file that doesn't load takes its hooks, permission rules, and sandbox settings with it, though environment variables it already set can stay. With the default `text` output format, stderr lists what didn't load or was skipped:
+
+```text
+These settings did not load, so nothing in them is in effect, including hooks, permission rules and sandbox settings, though environment variables they already set can stay:
+  /home/you/.claude/settings.json (cleanupPeriodDays): Expected number, but received string
+These settings entries were skipped; the rest of each source is in effect:
+  /home/you/app/.claude/settings.json (permissions.allow): Invalid permission rule "Bash(ls) x" was skipped: Malformed Tool(content) rule. Rules take the form Tool or Tool(content) and must end at the closing ")"; parentheses inside the content are literal
+Fix each problem listed, then start Claude Code again. For settings sent with applyFlagSettings, shown as SDK inline settings, send them again instead.
+```
+
+After a `-p` run that ignores a setting, run `claude doctor` to see what it dropped.
 
 ## Settings precedence
 
@@ -197,6 +209,7 @@ A cloud session runs in a cloud environment on a fresh clone of your repository,
 
 - The page was renamed "Settings files and precedence" in the official docs; the per-key reference (available settings, global config, worktree, permission, and attribution keys) was split out to settings-reference.md (official docs as of 2026-10).
 - `/config key=value` requires v2.1.181 or later (carried over from the previous version of this page).
+- Source: https://code.claude.com/docs/en/settings.md (retrieved 2026-12-23; the precedence-exception table and the broken-settings sections were re-checked, not the whole page, so `last verified` is unchanged)
 
 ## Related
 

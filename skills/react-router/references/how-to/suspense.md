@@ -61,7 +61,7 @@ export default function MyComponent({ loaderData }: Route.ComponentProps) {
 - Default stream timeout is **4950 ms**; configure via `export const streamTimeout = 10_000` in `entry.server.tsx`
 - With React 19, place `React.use(promise)` in a child component so the `Suspense` boundary is above it
 - `<Await unstable_promise>` (8.5.1, experimental) behaves largely like `<Await resolve>` while avoiding the legacy React Router promise tracking, and supports render-prop children, `useAsyncValue`, and `useAsyncError`. One notable difference: `errorElement` only handles promise rejections; errors thrown while rendering children bubble to the nearest React error boundary. The prop may change in minor or patch releases
-- Source: https://reactrouter.com/how-to/suspense (docs/how-to/suspense.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/how-to/suspense.md)
+- Source: https://reactrouter.com/how-to/suspense (docs/how-to/suspense.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/how-to/suspense.md)
 
 ## Related
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api / last verified: 2026-12-23 -->
 
 # Admin API
 
@@ -42,12 +42,12 @@ ant organization retrieve
 ## Notes
 
 - Unavailable for individual accounts; requires an organization set up in Console → Settings → Organization
-- Claude Enterprise (claude.ai) organizations use the Admin API too, with an Enterprise Admin API key created in claude.ai; from the Admin API page only members, invites, and organization info apply. They can also call the Usage and Cost Analytics API (beta, `read:analytics`), groups / custom-role reads, the Spend Limits API, the Plugins API, the Claude Tag API, the Claude Code Managed Settings API (Enterprise-only, beta), and the IP allowlist endpoints (beta; also available to Console organizations)
+- Claude Enterprise (claude.ai) organizations use the Admin API too, with an Enterprise Admin API key created in claude.ai; from the Admin API page only members, invites, and organization info apply. They can also call the Usage and Cost Analytics API (beta, `read:analytics`), groups / custom-role reads, Claude Academy enrollments (not for HIPAA-readiness organizations), project tags (beta), the Spend Limits API, the Plugins API, the Claude Tag API, the Claude Code Managed Settings API (Enterprise-only, beta), and the IP allowlist endpoints (beta; also available to Console organizations)
 - The Admin API is not available to claude.ai Team plan organizations
 - Admin API requests in the official examples send `anthropic-version: 2026-10-21`
 - SDK: `client.organization` (Go/C#: `client.Organization`, Java: `client.organization()`, PHP: `$client->organization`); CLI: `ant organization`
 - For CI and other non-interactive workloads, mint the `org:admin` token with Workload Identity Federation (see `wif-admin-api`) instead of logging in interactively
-- Source: https://platform.claude.com/docs/en/manage-claude/admin-api (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/admin-api (retrieved 2026-12-23)
 - Claude Platform on AWS: only workspace create/get/list/update/archive endpoints are available; members, invites, API keys, usage/cost reports, and rate limit reports are not
 - Five organization roles: `user`, `claude_code_user`, `developer`, `billing`, `admin` (owners/primary owners have all admin permissions plus can manage admins)
 - New API keys can only be created through the Claude Console, not the Admin API
@@ -59,6 +59,8 @@ ant organization retrieve
 - [admin-api-keys](./admin-api-keys.md)
 - [enterprise-admin-api-key-scopes](./enterprise-admin-api-key-scopes.md)
 - [user-management](./user-management.md)
+- [project-tags](./project-tags.md)
+- [academy-enrollments](./academy-enrollments.md)
 - [workspaces](./workspaces.md)
 - [usage-cost-api](../usage-cost/usage-cost-api.md)
 - [rate-limits-api](../usage-cost/rate-limits-api.md)

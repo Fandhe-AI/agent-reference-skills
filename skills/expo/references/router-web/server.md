@@ -57,6 +57,8 @@ Adapters (all export `createRequestHandler`; `build` is the path to the `dist/se
 | `expo-server/adapter/vercel` | Vercel Functions |
 | `expo-server/adapter/workerd` | Cloudflare Workers |
 
+Hosting examples for Bun, Express, Netlify, and Vercel are in [Server runtime](./server-runtime.md).
+
 Methods (platform: Server):
 
 | Name | Signature | Description |
@@ -98,6 +100,7 @@ Classes, interfaces and types:
 ## Related
 
 - [API Routes](./api-routes.md)
+- [Server runtime](./server-runtime.md)
 - [Data loaders](./data-loaders.md)
 - [Server middleware](./middleware.md)
 - [Server rendering](./server-rendering.md)

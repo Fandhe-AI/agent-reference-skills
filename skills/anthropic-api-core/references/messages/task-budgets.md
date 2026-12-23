@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/task-budgets / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/task-budgets / last verified: 2026-12-23 -->
 
 # Task budgets
 
@@ -7,17 +7,23 @@ Give Claude an advisory token budget for a full agentic loop (thinking, tool cal
 ## Signature / Usage
 
 ```python
+client = anthropic.Anthropic()
+
 with client.beta.messages.stream(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=128000,
     output_config={
         "effort": "high",
         "task_budget": {"type": "tokens", "total": 64000},
     },
-    messages=[{"role": "user", "content": "Review the codebase and propose a refactor plan."}],
+    messages=[
+        {"role": "user", "content": "Review the codebase and propose a refactor plan."}
+    ],
     betas=["task-budgets-2026-03-13"],
 ) as stream:
     response = stream.get_final_message()
+
+print(response.usage)
 ```
 
 Set `output_config.task_budget` with beta header `anthropic-beta: task-budgets-2026-03-13`.
@@ -30,10 +36,11 @@ Set `output_config.task_budget` with beta header `anthropic-beta: task-budgets-2
 | `total` | Tokens Claude can spend across the whole agentic loop (thinking + tool calls + tool results + output). Minimum 20,000 tokens (400 error below) |
 | `remaining` (optional) | Budget remainder carried over from a prior request/compaction; defaults to `total` if omitted |
 
-Supported models (beta, `task-budgets-2026-03-13` header): Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Opus 5, Claude Fable 5, Claude Mythos 5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 4.8, Claude Opus 4.7. Not supported: Claude Sonnet 5, Claude Opus 4.6, Claude Sonnet 4.6, Claude Haiku 4.5, Claude Code, Cowork.
+Supported models (beta, `task-budgets-2026-03-13` header): Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Sonnet 5.6, Sonnet 5.5, Haiku 5.5 (availability varies by platform). Not available in Claude Managed Agents (use session budgets), Claude Code, or Cowork.
 
 ## Notes
 
+- Source: https://platform.claude.com/docs/en/build-with-claude/task-budgets (retrieved 2026-12-23)
 - **Countdown is model-visible only** — no `task_budget` info appears in response `usage`; the server injects a budget-countdown marker into what Claude sees, updated as it generates/processes content. Track spend client-side by summing `usage.output_tokens` across loop requests.
 - The countdown reflects tokens **Claude has seen this turn**, not your full resent request payload — resent history from prior turns isn't recounted; only new content (new tool results, new generation) counts against the budget. Don't try to mirror the countdown client-side by decrementing on every resend; let the model self-regulate.
 - **Advisory, not enforced** — Claude may exceed the budget if mid-action interruption would be worse than finishing. `max_tokens` remains the hard per-request ceiling (`stop_reason: "max_tokens"`). Combine both: `task_budget` paces the whole loop, `max_tokens` caps each individual request — the two are independent (neither must be ≤ the other).

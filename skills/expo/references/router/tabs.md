@@ -58,7 +58,7 @@ export default function TabLayout() {
 }
 ```
 
-Hide a tab (the route exists but is not shown in the tab bar):
+Hide a tab. `href: null` hides only the button: the screen can still be opened within the tabs layout with a link, a call to `router.push`, or a deep link (`expo-router` 58.1.0 and later):
 
 ```tsx
 <Tabs.Screen name="index" options={{ href: null }} />
@@ -128,7 +128,7 @@ Set via `screenOptions` on `Tabs` (all tabs) or `options` on `Tabs.Screen` (one 
 - When adding a dynamic route in a tab layout, the dynamic route must be unique: two `[user]` tabs are not allowed. For multiple dynamic routes, create a custom navigator.
 - Expo Router is file-based and built on React Navigation; its `Tabs` and `Link` differ from same-named APIs in react-router and tanstack-router.
 - The official snippet defines href twice in one object; it is split into two snippets here to avoid a duplicate-property error.
-- Page modification date: September 29, 2026. Source fetched 2026-10-17.
+- Page modification date: September 29, 2026. Source fetched 2026-10-17; the `href: null` behavior was checked against main commit 6c77f16 on 2026-12-23.
 
 ## Related
 

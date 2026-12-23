@@ -13,14 +13,14 @@
 | Invites Admin API | Invite new Users to an organization. | [invites.md](./invites.md) |
 | MCP Tunnels Admin API (deprecated) | Manage org-scoped MCP Tunnels and their CA certificates. Deprecated. | [mcp-tunnels.md](./mcp-tunnels.md) |
 | Organizations Admin API | Retrieve information about the organization associated with the authenticated key. | [organizations.md](./organizations.md) |
-| Plugin Marketplaces Admin API (Beta) | List and read the plugin marketplaces that Plugins live in. | [plugin-marketplaces.md](./plugin-marketplaces.md) |
-| Plugins Admin API (Beta) | Create and manage organization-owned Plugins and their versions. | [plugins.md](./plugins.md) |
+| Plugin Marketplaces Admin API | List and read the plugin marketplaces that Plugins live in. | [plugin-marketplaces.md](./plugin-marketplaces.md) |
+| Plugins Admin API | Create and manage organization-owned Plugins and their versions. | [plugins.md](./plugins.md) |
 | Rate Limits Admin API | List Messages API rate limits for an organization. | [rate-limits.md](./rate-limits.md) |
 | RBAC Groups Admin API | Manage RBAC Groups and their membership (Beta, Claude Enterprise only). | [rbac-groups.md](./rbac-groups.md) |
 | RBAC Roles Admin API | Read-only listing of RBAC Roles and the permissions each grants. | [rbac-roles.md](./rbac-roles.md) |
 | Service Accounts Admin API | Manage non-human workload identities (service accounts) and their workspace memberships. | [service-accounts.md](./service-accounts.md) |
 | Spend Limits Admin API | List and set spend limits, and manage spend limit increase requests. | [spend-limits.md](./spend-limits.md) |
-| Telemetry Destinations Admin API (Beta) | Register OpenTelemetry (OTLP/HTTP) destinations and choose the workspaces they cover. | [telemetry-destinations.md](./telemetry-destinations.md) |
+| Telemetry Destinations Admin API | Register OpenTelemetry (OTLP/HTTP) destinations and choose the workspaces they cover. | [telemetry-destinations.md](./telemetry-destinations.md) |
 | Usage Report Admin API | Retrieve aggregated usage metrics for Claude Code and the Messages API. | [usage-report.md](./usage-report.md) |
 | User Profiles API (beta) | Create, list, retrieve, update and delete user profiles (records of end-users or reselled companies that a... | [user-profiles.md](./user-profiles.md) |
 | Users Admin API | Manage the Users in an organization. | [users.md](./users.md) |

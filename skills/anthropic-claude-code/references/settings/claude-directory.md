@@ -2,7 +2,7 @@
 
 # Explore the .claude directory
 
-Where Claude Code reads CLAUDE.md, settings.json, hooks, skills, commands, subagents, workflows, rules, and auto memory — both in a project's `.claude/` and in `~/.claude` in your home directory. Commit project files to git to share with your team; `~/.claude` is personal, applies across all projects. On Windows, `~/.claude` resolves to `%USERPROFILE%\.claude`; if `CLAUDE_CONFIG_DIR` is set, every `~/.claude` path lives under that directory instead.
+Where Claude Code reads CLAUDE.md, settings.json, hooks, skills, commands, subagents, workflows, rules, and auto memory — both in a project's `.claude/` and in `~/.claude` in your home directory. Commit project files to git to share with your team; `~/.claude` is personal, applies across all projects. On Windows, `~/.claude` resolves to `%USERPROFILE%\.claude`; if `CLAUDE_CONFIG_DIR` is set, your personal settings, session history, plugins, and `.claude.json` use that directory instead (`child-logs/` from `claude remote-control` stays in `~/.claude`; instructions in `~/.claude` stop loading in v2.1.347+, see Notes).
 
 ## Signature / Usage
 
@@ -112,6 +112,7 @@ Beyond authored config, `~/.claude` holds data Claude Code writes during session
 | `projects/<project>/<session>.jsonl` | Full conversation transcript |
 | `projects/<project>/<session>/subagents/` | Subagent transcripts |
 | `projects/<project>/<session>/tool-results/` | Large tool outputs spilled to files |
+| `projects/<project>.<hash>/connector-downloads/` | Files Claude saved from a connector (changelog 2.1.354: terminal, VS Code, desktop app; not `-p`) |
 | `file-history/<session>/` | Pre-edit snapshots for checkpoint restore (100 most recent checkpoints) |
 | `plans/` | Plan-mode plan files |
 | `debug/` | Per-session debug logs (`--debug`/`/debug` only) |
@@ -149,6 +150,11 @@ The age-based sweep is skipped in bare mode (`claude -p` with `--bare`) and in a
 `claude purge [path]` (before v2.1.288, the command was `claude project purge`) deletes transcripts/memory under `projects/`, per-session `tasks/`/`debug/`/`file-history/`, matching `history.jsonl` lines, and the project's `~/.claude.json` entry. `--dry-run` previews the plan; `--yes` skips confirmation; `--all` purges every project (deletes `history.jsonl` outright); `-i` steps through items one at a time. Never touches `shell-snapshots/` or `backups/` (not project-scoped). Images pasted or attached in the project's sessions and each session's scratchpad live under Claude Code's temp directory rather than `~/.claude`, so the purge doesn't remove them (the retention sweep still deletes the images once older than `cleanupPeriodDays`; a purged session's scratchpad stays until you delete it or your operating system clears the temp directory). If anyone ran `/heapdump` on the machine, delete the `.heapsnapshot` files it wrote too: a heap snapshot contains the full conversation and any credentials the process held, and neither the sweep nor the purge touches it. Do not manually delete `~/.claude.json`, `~/.claude/settings.json`, or `~/.claude/plugins/` — those hold auth, preferences, and installed plugins.
 
 ## Notes
+
+- If `claude purge` prints `Couldn't delete`, fix the cause or follow the instructions for each listed item, then run it again (add the project's path if you picked it from the interactive list). If the failed purge ran on a version before v2.1.339, also delete by hand any listed paths under `~/.claude/projects/`, `tasks/`, `debug/`, or `file-history/`.
+- With `CLAUDE_CONFIG_DIR` set, `~/.claude` instructions stop loading (v2.1.347+, breaking). Add `@~/.claude/CLAUDE.md` to the config directory's `CLAUDE.md` and link its `rules` to `~/.claude/rules`.
+- Source: https://code.claude.com/docs/en/claude-directory.md and https://code.claude.com/docs/en/memory.md (retrieved 2026-12-23; the items above were re-checked, not the whole page, so `last verified` is unchanged)
+- Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
 
 This page's content is authored as an interactive JS explorer component; the textual descriptions, examples, and reference tables above were extracted from its embedded data and the surrounding prose. No truncation observed.
 

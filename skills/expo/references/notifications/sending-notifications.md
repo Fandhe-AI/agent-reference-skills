@@ -18,7 +18,7 @@ curl -H "Content-Type: application/json" -X POST "https://exp.host/--/api/v2/pus
 }'
 ```
 
-Request headers: `host: exp.host`, `accept: application/json`, `accept-encoding: gzip, deflate`, `content-type: application/json`. The body is a single message object or an array of up to 100 message objects, all for the same project:
+Request headers: `host: exp.host`, `accept: application/json`, `accept-encoding: gzip, deflate`, `content-type: application/json`. The body is a single message object or an array of up to 100 message objects, all for the same project. The push service also accepts zstd- and gzip-compressed request bodies (`Content-Encoding: zstd` or `Content-Encoding: gzip`), which reduces upload bandwidth for large batches; for `zstd` the decompressed body limit is 5 MB and the maximum decoding window is 8 MB:
 
 ```json
 [
@@ -133,7 +133,7 @@ Error values:
 ## Notes
 
 - Server SDKs (each wraps the Expo Push Service API): expo-server-sdk-node (Node.js, Expo team); community or third-party: expo-server-sdk-python, expo-server-sdk-ruby, expo-push-notification-client-rust, expo-notifier (Symfony), exponent-server-sdk-php, expo-server-sdk-php, exponent-server-sdk-golang, exponent (Golang), exponent-server-sdk-elixir, expo-server-sdk-dotnet, expo-server-sdk-java, laravel-expo-notifier.
-- Reliability: the Node SDK opens a maximum of six concurrent connections, gzips requests, and throttles. Retry with exponential backoff on network errors, HTTP 429, or 5xx. HTTP 400 indicates a malformed payload and will not resolve by retrying; sending different projects in one request or having no credentials also errors.
+- Reliability: the Node SDK opens a maximum of six concurrent connections, automatically compresses large requests with `zstd` (falling back to `gzip`), and throttles. Retry with exponential backoff on network errors, HTTP 429, or 5xx. HTTP 400 indicates a malformed payload and will not resolve by retrying; sending different projects in one request or having no credentials also errors.
 - Push ticket `ok` means Expo received the message, not that the user received it. A push receipt is created after Expo hands the notification to FCM or APNs; receipt `ok` means FCM / APNs received it, not that the device did. Check receipts about 15 minutes after sending; receipts are cleared after 24 hours; no receipt after 15 minutes likely indicates an Expo-side error. `DeviceNotRegistered` in receipts appears only when Google or Apple deems the device unregistered, which takes an undefined time and is often impossible to test by uninstalling and sending shortly after.
 - The Expo push notification service has no SLA; FCM and APNs may also have outages.
 - Enhanced push security: require a valid access token for push requests (enable in the Expo dashboard access-token settings). With `expo-server-sdk-node` use at least `v3.6.0` and pass `accessToken` in the constructor; otherwise send the header `'Authorization': 'Bearer ${accessToken}'`. Without the token after enabling, requests fail with `UNAUTHORIZED`. Without it, leaked push tokens would let a malicious user impersonate your server.
@@ -143,8 +143,7 @@ Error values:
 - `sound` and `badge` on iOS apply only if the user allows them; `getPermissionsAsync()` reports `ios.allowsSound` and `ios.allowsBadge`, and top-level `status` stays `granted` when either is off.
 - Delivery guarantees: best effort with at least one delivery attempt to Google / Apple; duplicate delivery to Google or Apple is more likely than none, though both are uncommon.
 - Troubleshooting: the server needs connectivity to Google Cloud Platform services in the United States region (where the service is hosted). Diagnostics from the guide: `dig exp.host`, `traceroute exp.host`, `ping exp.host`, `curl --verbose https://exp.host/` (expect HTTP 200 headers), `openssl s_client -connect exp.host:443 -servername exp.host`. Check firewall rules on outbound 443, corporate proxies, network ACLs / security groups, and MTU fragmentation.
-- Source: https://docs.expo.dev/push-notifications/sending-notifications/ (docs/pages/push-notifications/sending-notifications.mdx at main commit baaa7e6 (retrieved 2026-12-10)); the official docs now say Expo Services / Expo Build / Expo dashboard where they previously said EAS / EAS Build / EAS Dashboard.
-- Page modificationDate: October 13, 2026 (unversioned guide, fetched 2026-12-10).
+- Source: https://docs.expo.dev/push-notifications/sending-notifications/ (docs/pages/push-notifications/sending-notifications.mdx at main commit 6c77f16 (retrieved 2026-12-23)); the official docs now say Expo Services / Expo Build / Expo dashboard where they previously said EAS / EAS Build / EAS Dashboard.
 - Distance line: APNs and FCM protocols themselves are covered by `apple-app-services` and `android-platform-core`. Server-side retry/queue patterns for your own backend are not Expo-specific.
 
 ## Related

@@ -42,6 +42,18 @@ npm install react-router@latest
 npm install react-router@latest @react-router/dev@latest @react-router/node@latest
 ```
 
+アップグレード後は `future.v8_*` フラグを削除する（v8 では既定の挙動）。Framework Mode では `react-router.config.ts` に残っているとエラーになる。`future.v8_splitRouteModules` を指定していた場合は、トップレベルの `splitRouteModules` に置き換える（既定は `true` のため、指定が要るのは `false` か `"enforce"` のみ）。
+
+```ts filename=react-router.config.ts
+import type { Config } from "@react-router/dev/config";
+
+export default {
+  splitRouteModules: "enforce",
+} satisfies Config;
+```
+
+`context` を使う custom server（`getLoadContext`）の `AppLoadContext` 移行は、[7.18.7 の middleware ガイド](https://reactrouter.com/7.18.7/how-to/middleware#migration-from-apploadcontext) を参照。
+
 ## v8 系を最新化
 
 ```sh
@@ -91,3 +103,25 @@ const router = createBrowserRouter(routes, {
 - ランキングが従来と異なる場合がある。位置ごとの specificity で判定するため、`/products/*` は `/:first/:second/:third/:fourth` より優先される（従来のマッチャーは後者を選ぶ）
 - 単独の `matchPath` / `matchRoutes` / `useMatch` は従来のマッチャーのままで、ルーターと異なる結果を返しうる
 - case-sensitive なルートは未対応
+- 同順位の解決も変わりうる。親が optional セグメントで子が動的セグメント、index ルート無しの構成では、`/about` を従来のマッチャーは `language`（`{ lang: "about" }`）、新マッチャーは `page`（`{ slug: "about" }`）で解決する
+
+```ts
+const routes = [
+  {
+    path: "/:lang?",
+    id: "language",
+    children: [{ path: ":slug", id: "page" }],
+  },
+];
+```
+
+両マッチャーで `/about` を `:lang` に入れるには、`language` 配下の `:slug` より前に index ルートを追加する:
+
+```ts
+children: [
+  { index: true, id: "home" },
+  { path: ":slug", id: "page" },
+],
+```
+
+- optional な静的セグメントの後ろに optional param を置き、param だけがある場合は未対応: `/x/a?/:p?` は従来のマッチャーでは `/x/b` にマッチするが、新マッチャーではマッチしない

@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API message schemas (discoveryengine) (part 11/12)
+# Discovery Engine API message schemas (discoveryengine) (part 11/13)
 
 ## Signature / Usage
 
@@ -1565,7 +1565,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `geoSearchDebugInfo` | `array<GoogleCloudDiscoveryengineV1betaSearchResponseGeoSearchDebugInfo>` | — |
 | `guidedSearchResult` | GoogleCloudDiscoveryengineV1betaSearchResponseGuidedSearchResult | Guided search result. |
 | `naturalLanguageQueryUnderstandingInfo` | GoogleCloudDiscoveryengineV1betaSearchResponseNaturalLanguageQueryUnderstandingInfo | Output only. Natural language query understanding information for the returned results. |
-| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | A token that can be sent as SearchRequest.page_token to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, `servingConfigs.search` and `servingConfigs.searchLite` are POST methods, so pass the value as the `pageToken` field in the JSON request body (`SearchRequest`) of the next request, not as a query parameter (`page_token` is the proto field name). |
 | `oneBoxResults` | `array<GoogleCloudDiscoveryengineV1betaSearchResponseOneBoxResult>` | A list of One Box results. There can be multiple One Box results of different types. |
 | `queryExpansionInfo` | GoogleCloudDiscoveryengineV1betaSearchResponseQueryExpansionInfo | Query expansion information for the returned results. |
 | `redirectUri` | string | The URI of a customer-defined redirect page. If redirect action is triggered, no search is performed, and only redirect_uri and attribution_token are set in the response. |

@@ -27,7 +27,9 @@ export default function Comment() {
 - Child routes inherit all params from their parent routes
 - Catchall segments are available via the `"*"` key: `const { "*": rest } = useParams()`
 - Returns a readonly object — do not mutate directly
+- Param values are URI-decoded, so `/posts/hello%20world` gives `params.postId === "hello world"`. There's no need to call `decodeURIComponent` on them yourself
 - Available in all modes: Framework, Data, and Declarative
+- Source: https://reactrouter.com/api/hooks/useParams (docs/api/hooks/useParams.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/hooks/useParams.md)
 
 ## Related
 

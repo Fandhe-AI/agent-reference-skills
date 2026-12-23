@@ -32,10 +32,11 @@ npx create-expo-module@latest my-module --name MyModule --package expo.modules.m
 | Name | Type | Description |
 | --- | --- | --- |
 | `[path]` | string | Creates the module at the provided path. If omitted, the name from the prompt is used. |
-| `--local` | flag | Creates a local module inside the current Expo project. Skips installing module dependencies and does not create an example app. |
+| `--local` | flag | Creates a local module inside the current Expo project. Uses the app's dependencies and does not include an example app. This version requires SDK 56 or later for local modules by default. |
 | `--platform` | `android` / `apple` / `web` | Platforms the module should support. Local modules: prompt preselects from app config `platforms`. Standalone: all preselected. Non-interactive: all unless provided. |
-| `--features` | list | Feature examples to include: `Constant`, `Function`, `AsyncFunction`, `Event`, `View`, `ViewEvent` (also includes `View`), `SharedObject`. Use `all` for every example. None selected gives a minimal module. |
-| `--full-example` | flag | All feature examples; same as `--features all`. |
+| `--features` | list | Feature examples to include: `Constant`, `Function`, `AsyncFunction`, `Event`, `View`, `ViewEvent` (also includes `View`), `SharedObject`, `SwiftUIView`, `SwiftUIModifier`, `ComposeView`, `ComposeModifier`. `all` includes every example except the last four (SwiftUI and Jetpack Compose); name those explicitly and omit `all`. For a local module, run `npx expo install @expo/ui` in your app before using them. None selected gives a minimal module. |
+| `--full-example` | flag | Same as `--features all`; excludes the SwiftUI and Jetpack Compose examples. |
+| `--ignore-compatibility-check` | flag | Creates a local module even if the project's Expo SDK is older than the template supports; the native code may not build. |
 | `--package-manager` | `npm` / `pnpm` / `yarn` / `bun` | Package manager for standalone modules. Detected if omitted. |
 | `--no-example` | flag | Skips creating the **example** app for a standalone module. |
 | `--barrel` | flag | Generates an **index.ts** barrel file for local modules (only with `--local`). By default none is generated. |
@@ -61,6 +62,7 @@ npx create-expo-module@latest my-module --name MyModule --package expo.modules.m
 | `--platform` | Platforms to add: `apple`, `android`, `web`. Required in non-interactive mode. |
 | `--features` | Overrides detected feature examples for the new platform files. With none detected or provided, a minimal scaffold is generated. |
 | `--source` | Local template directory instead of downloading **expo-module-template**. |
+| `--ignore-compatibility-check` | Adds platforms to a local module even if the project's Expo SDK is older than the template supports. |
 
 Standalone module scripts:
 
@@ -82,9 +84,10 @@ Environment variables: `EXPO_BETA` (use the next version of module and example a
 - `open:ios` requires macOS and Xcode; on Windows open the **android** directory in Android Studio. Rebuild the example app after native changes; JS/TS changes are picked up by the dev server (`cd example && npx expo start`).
 - Non-interactive mode applies in CI, with `EXPO_NONINTERACTIVE`, and when stdin is not a TTY; unspecified values take defaults and print warnings.
 - `add-platform-support` only adds platforms not already in expo-module.config.json and never overwrites existing **android** / **ios** directories. It needs the Expo Modules API DSL to find the module definition (older module formats unsupported); feature detection is best effort, override with `--features`. Optional path argument: `npx create-expo-module@latest add-platform-support ./packages/my-module`.
-- Template: **expo-module-template** from npm. Standalone modules use the latest template; local modules try the version matching the project's Expo SDK and fall back to latest.
+- Template: **expo-module-template** from npm. For standalone modules the template version matches the major version of `create-expo-module`; for local modules it matches the installed Expo SDK (for example the `sdk-58` tag); the command falls back to `latest` if it cannot determine the version or download that template.
+- The `--modules-api` option described on the official page (Expo Modules API 2.0, SDK 59 and later) is not in `create-expo-module` 58.0.5 (npm `latest`); it is in `next` only.
 - Distinct from apple-swift and android-architecture.
-- Source modificationDate: September 17, 2026 (unversioned guide page, fetched 2026-10-17).
+- Source: https://docs.expo.dev/more/create-expo-module/ (docs/pages/more/create-expo-module.mdx at main commit 6c77f16, retrieved 2026-12-23); options checked against the published `create-expo-module` 58.0.5.
 
 ## Related
 

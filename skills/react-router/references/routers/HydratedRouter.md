@@ -32,7 +32,7 @@ hydrateRoot(
 - `onError` runs once per error and is not subject to re-rendering, making it more reliable than `ErrorBoundary` for external reporting.
 - `unstable_fetch` is experimental and subject to breaking changes. To use changing values such as auth tokens, read current application state inside the function rather than capturing values from a component render
 - Browser-managed data prefetches from `Link`, `NavLink`, or `PrefetchPageLinks` use native `<link rel="prefetch">` elements and do not call `unstable_fetch`. If your data requests require custom headers or other request transformations, use `prefetch="none"` on links and avoid rendering `PrefetchPageLinks`
-- Source: https://reactrouter.com/api/framework-routers/HydratedRouter (docs/api/framework-routers/HydratedRouter.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/api/framework-routers/HydratedRouter.md)
+- Source: https://reactrouter.com/api/framework-routers/HydratedRouter (docs/api/framework-routers/HydratedRouter.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/framework-routers/HydratedRouter.md)
 
 ## Related
 

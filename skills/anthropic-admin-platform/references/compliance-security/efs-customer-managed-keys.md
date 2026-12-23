@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys, https://platform.claude.com/docs/en/manage-claude/access-transparency / last verified: 2026-12-23 -->
 
 # Customer-managed keys with EFS
 
@@ -29,12 +29,13 @@ Attach a key to a workspace on Claude Platform (after creating and registering t
 
 - You need to be an Organization Admin (on Claude Models on Google Cloud (Anthropic managed): `roles/claude.admin`, and no bucket is needed to use a key). Your organization also needs CMEK access, through EFS or by contacting your Anthropic account team.
 - Attaching is permanent: you can't detach or swap the key; rotating key material within the same key is supported; to use a different key create a new workspace. On Claude Platform the workspace can't switch to Legacy ZDR.
-- Attaching your first key turns on Access Transparency for the whole organization (not turned off; the organization then can't call the Claude API directly from a browser). On Claude Platform on AWS it turns on for that workspace only.
+- Attaching a key can turn on Access Transparency (it cannot be turned off): only for the attached workspace on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), and for the whole organization on Claude Enterprise (claude.ai content is not covered). If you offer EFS to your customers, it turns on one workspace at a time (see efs-overview.md and access-transparency.md).
 - Attach the key before the workspace serves traffic; it can take up to a day to take effect on a workspace already serving traffic.
 - With customer-owned storage, Sealed Safety Data is encrypted under your customer-managed key before it is written, then again under the bucket's key; Transcripts and Safety Cases are encrypted only under the bucket's key.
 - A key turns off some features; read cmek-coverage-claude-platform.md first (for example, structured outputs with Covered Models). A small set of records stays outside your key.
 - Claude Platform on AWS key setup is in cmek-claude-platform-on-aws.md; Google Cloud, AWS, and Azure setup in the cmek-* pages.
-- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/manage-claude/access-transparency (Access Transparency scope when attaching a key; retrieved 2026-12-23)
 
 ## Related
 

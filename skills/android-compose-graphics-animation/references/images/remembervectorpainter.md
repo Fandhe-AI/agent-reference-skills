@@ -44,6 +44,8 @@ Image(painter = painter, contentDescription = "Favorite")
 
 - Package: `androidx.compose.ui.graphics.vector`.
 - `painterResource()` calls this internally for `VectorDrawable` resources; call it directly only when building a vector from an in-memory `ImageVector` or a hand-authored path tree.
+- Since Compose UI 1.13.0, `VectorPainter` shares its internal graphics resources (`ImageBitmap`) when the same `ImageVector` is rendered by multiple composables; `ComposeUiFlags.isVectorDrawCacheSharingEnabled` disables this.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-ui (1.13 release notes, retrieved 2026-12-23)
 
 ## Related
 
