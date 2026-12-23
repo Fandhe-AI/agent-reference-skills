@@ -2654,11 +2654,19 @@ _IMAGE_PROJ = re.compile(r'--image-project[= ]["\']?([a-z][a-z0-9-]{4,28}[a-z0-9
 _PROJ_CTX = ['']  # 処理中の例（1 行に結合したもの）。行ごとの置換でも例全体で他プロジェクトを判定するため、_adapt_examples() が設定する
 
 
+# Google が公開イメージ・ライセンスを提供するプロジェクト。どのリソースの指定でも、利用者のプロジェクトに置き換えると指す先が無くなる
+# （2026-12-24: images create の `projects/windows-cloud/global/licenses/...` と describe-from-family の `--project=debian-cloud`）
+_PUBLIC_PROJECTS = frozenset((
+    'almalinux-cloud', 'centos-cloud', 'cos-cloud', 'debian-cloud', 'fedora-cloud', 'fedora-coreos-cloud', 'opensuse-cloud', 'oracle-linux-cloud',
+    'rhel-cloud', 'rhel-sap-cloud', 'rocky-linux-cloud', 'suse-cloud', 'suse-sap-cloud', 'ubuntu-os-cloud', 'ubuntu-os-pro-cloud',
+    'windows-cloud', 'windows-sql-cloud', 'deeplearning-platform-release', 'ml-images', 'cloud-hpc-image-public', 'google-containers'))
+
+
 def _other_projects(cmd):
     """例の中で、他のプロジェクトのリソースだけを指すプロジェクト ID の集合（_proj_sub() が置き換えない）。"""
     other = set(_OTHER_PATH.findall(cmd)) | set(_IMAGE_PROJ.findall(cmd))
     rest = _OTHER_PATH.sub('', cmd)
-    return other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))
+    return (other - (set(_PROJ_VAL.findall(rest)) | set(_PROJ_PATH.findall(rest)))) | {x for x in _PUBLIC_PROJECTS if x in cmd}
 
 
 def _proj_vals(cmd):
@@ -3619,7 +3627,8 @@ def _desc_fq(nb):
             continue
         def fix(mm):
             tok = mm.group(2)
-            new = re.sub(r'\bprojects/(?!PROJECT_ID\b|PROJECT_NUMBER\b|\{)[a-z][a-z0-9-]*/', 'projects/PROJECT_ID/', tok)
+            new = re.sub(r'\bprojects/(?!PROJECT_ID\b|PROJECT_NUMBER\b|\{)([a-z][a-z0-9-]*)/',
+                         lambda _m: _m.group(0) if _m.group(1) in _PUBLIC_PROJECTS else 'projects/PROJECT_ID/', tok)
             ids = _fq_ids(new)
             new = apply_id_replacements(new, '', [('fq',) + x for x in ids])
             if new != tok:
