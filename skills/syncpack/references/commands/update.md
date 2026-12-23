@@ -179,7 +179,7 @@ To keep `${VAR}` in a project `.npmrc`, set `NPM_CONFIG_USERCONFIG` to its path 
 - Credentials are sent only to the registry URLs their key, scope or route names. Over `http` they are sent only to `localhost`, `127.0.0.0/8` and `[::1]`; for any other `http` registry which has credentials the request is not sent, the package fails and `update` exits `1`. A token which cannot be an HTTP header value (e.g. a trailing newline) is not sent either
 - A bad registry (not a valid `http` / `https` URL, no host, an unset `${VAR}`) is an invalid route: only the packages which need it fail, and they are never looked up on `registry.npmjs.org`
 - `@jsr` packages come from `https://npm.jsr.io/` unless you configure a registry for `@jsr`; default registry credentials are never sent there
-- The dependency name is appended to the registry's path; the `/` in a scoped name is sent as `%2f`
+- The dependency name is appended to the registry's path; the `/` in a scoped name is sent as `%2f`. A name which cannot be made into a safe URL is not requested
 - A `.npmrc`, `.yarnrc.yml`, `bunfig.toml` or pnpm file which exists but cannot be read or parsed stops `update`, naming the file; a missing file is fine
 - `HTTPS_PROXY`, `HTTP_PROXY`, `ALL_PROXY` and `NO_PROXY` are honoured (proxy keys in config files are not); up to 10 redirects are followed and credentials are dropped when a redirect changes host or port; the operating system's certificate store is trusted as well as the bundled roots (`SSL_CERT_FILE` / `SSL_CERT_DIR` replace the store)
 - Not supported: `tokenHelper` (never run), `always-auth` in `.npmrc`, `cafile` / `strict-ssl` / `proxy` / `https-proxy` in config files, `NODE_EXTRA_CA_CERTS`, per-package `.npmrc`, Yarn classic `.yarnrc`, global and built-in npmrc, `.env` files, pnpm `include:`
@@ -202,7 +202,7 @@ When a package cannot be looked up, `update` still applies the other updates, th
 ✗ @d/ui: not requested, @d:registry in /repo/.npmrc is not a valid registry url
 ```
 
-The lines are errors, so `--log-levels` without `error` hides them. `update` exits `1` when a registry answers `401` or `403`; when credentials were not sent (over `http` to a non-local registry, or not a valid header value); or, with `--check`, when every lookup failed (so a registry which is down cannot pass a CI gate). With `--check` the first two apply even when nothing is outdated. Any other failure (`404`, `5xx`, network error, invalid registry URL) is listed without changing the exit code. Before 15.4.0 `update` printed `Failed to fetch <name>` and did not change the exit code.
+The lines are errors, so `--log-levels` without `error` hides them. `update` exits `1` when a registry answers `401` or `403`; when credentials were not sent (over `http` to a non-local registry, or not a valid header value); or, with `--check`, when every lookup failed (so a registry which is down cannot pass a CI gate). With `--check` the first two apply even when nothing is outdated. Any other failure (`404`, `5xx`, network error, invalid registry URL, a dependency name which cannot be made into a safe URL) is listed without changing the exit code. Before 15.4.0 `update` printed `Failed to fetch <name>` and did not change the exit code.
 
 ## Related
 

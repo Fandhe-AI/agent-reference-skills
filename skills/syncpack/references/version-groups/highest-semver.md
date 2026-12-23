@@ -86,7 +86,7 @@ The 15.6.0 page additionally lists the codes any version group can produce for l
 
 ## Notes
 
-- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0). A scoped override no group selects this way goes to the default group, where syncpack reports it as `IsScopedOverride` and leaves it unchanged
 - Source: https://syncpack.dev/version-groups/highest-semver/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ### The `catalog:` protocol

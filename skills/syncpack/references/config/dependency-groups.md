@@ -19,7 +19,7 @@ Group multiple dependencies to be treated as a single entity for version managem
 
 | Pattern | Matches |
 |---------|---------|
-| `["**"]` | Every dependency |
+| `["**"]` | Every dependency except scoped overrides |
 | `["@aws-sdk/**"]` | All scoped `@aws-sdk` packages |
 | `["react", "react-dom"]` | Exact name matches only |
 
