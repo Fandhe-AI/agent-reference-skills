@@ -60,7 +60,7 @@ for await (const event of stream) {
 - `size`, `quality`, and `background` support `auto`. `gpt-image-2` supports flexible `size` values that meet its resolution constraints.
 - If the application serves individual end users, send a stable, privacy-preserving `safety_identifier` on each top-level Responses request, including later edits; it is a request parameter, not an `image_generation` tool option.
 - Input images can be provided via file IDs or base64 data.
-- Non-deprecated mainline models with documented support (use in the top-level `model` field): `chat-latest`, `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.6-cyber`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-cyber`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`. The GPT Image model itself is not a valid top-level `model` value; check Deprecations for availability and shutdown dates.
+- Non-deprecated mainline models with documented support (use in the top-level `model` field): `chat-latest`, `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.6-cyber`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-cyber`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`. The GPT Image model itself is not a valid top-level `model` value; check Deprecations for availability and shutdown dates.
 - Source: https://developers.openai.com/api/docs/guides/tools-image-generation (fetched 2026-11-14).
 
 ## Related
