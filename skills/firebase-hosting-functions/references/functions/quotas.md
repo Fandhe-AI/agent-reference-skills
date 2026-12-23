@@ -102,6 +102,7 @@ For each function that the Firebase CLI deploys, these types of rate and time li
 - The code sample is borrowed from the manage-functions page because this page has no code of its own.
 - The official page introduces these limits as applying to projects that deploy to the Node.js 10 runtime, although that runtime is decommissioned. Check the console for the quotas of your project.
 - The CLI deployment section quotes 1st gen API limits (5000 per 100 seconds, 80 per 100 seconds); the rate-limit table lists different 2nd gen values.
+- The official pages disagree on 2nd gen memory: this page lists 32GiB, while the [version comparison](./version-comparison.md) says up to 16GiB.
 - Set budget alerts and spend caps on Cloud Run functions, which Cloud Functions relies on.
 - Quota increases: [Cloud Functions quotas page](https://console.cloud.google.com/iam-admin/quotas?service=cloudfunctions.googleapis.com).
 - Source: https://firebase.google.com/docs/functions/quotas (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

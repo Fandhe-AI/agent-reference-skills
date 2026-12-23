@@ -133,6 +133,7 @@ export const processNewUserData = onMutationExecuted(
 ## Notes
 - The function region must match the SQL Connect service location; the default is `us-central1`.
 - There is no "before" snapshot, so use event filters and make sure a mutation can never trigger itself.
+- The table uses `unauthenticated`, but the `AuthType` type for SQL Connect events in `firebase-functions` 7.4.1 is `"app_user" | "admin" | "unknown"`, so comparing `event.authType` with `"unauthenticated"` is a TypeScript error.
 - The payload of `event.data.payload.variables` can contain personal data; avoid logging it in production.
 - Source: https://firebase.google.com/docs/functions/data-connect-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

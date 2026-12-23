@@ -194,6 +194,7 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 - The HTTP sample calls `done()`, which assumes Jest's callback-style test (`test("...", (done) => { ... })`).
 - The `onCreate` and `onWrite` examples use the 1st gen API (`firebase-functions/v1`), and `wrapped(data, { params })` and `wrapped(snap)` are 1st gen calls. `firebase-functions-test` 4.0.0 routes 2nd gen functions to `wrapV2`: a wrapped event handler takes one partial CloudEvent (such as `{ data, params }`) that is merged into a generated event, and a wrapped callable takes a partial request object.
 - Corrected: the official page stubs `admin.database()`; the `firebase-admin` 14.7.0 root entry point has no `database` export, so use `getDatabase()` from `firebase-admin/database`.
+- The offline-mode stub replaces `initializeApp` on the `firebase-admin` root module only. In `firebase-admin` 14.7.0, `firebase-admin/app` exports its own `initializeApp` binding, so the stub does not affect functions code that calls `require("firebase-admin/app").initializeApp`. Mock the `firebase-admin/app` module instead (for example with `jest.mock()`).
 - Never commit the service account key used in online mode.
 - Adapted: the backquotes inside the `storageBucket` string are removed.
 - Source: https://firebase.google.com/docs/functions/unit-testing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

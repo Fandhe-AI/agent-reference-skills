@@ -124,16 +124,15 @@ gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
 
 See [Google Cloud IAM documentation](https://cloud.google.com/iam/docs/impersonating-service-accounts#impersonate-sa-%0Alevel) for instructions on how to add the App Engine default service account as a user of the App Engine default service account.
 
-- The identity used to trigger the task queue function needs `cloudfunctions.functions.invoke` permission.
+- The identity used to trigger the task queue function needs permission to invoke it: the Cloud Run Invoker role on the underlying service for 2nd gen, or `cloudfunctions.functions.invoke` for 1st gen.
 
   In the sample, this is the [App Engine default service account](https://cloud.google.com/functions/docs/securing/function-identity#runtime_service_account)
 
-Adapted (not in the official docs): shell variables are quoted.
+Adapted (not in the official docs): `add-invoker-policy-binding` replaces the 1st gen role binding, and shell variables are quoted.
 ```bash
-gcloud functions add-iam-policy-binding "${FUNCTION_NAME}" \
+gcloud functions add-invoker-policy-binding "${FUNCTION_NAME}" \
   --region=us-central1 \
-  --member="serviceAccount:${PROJECT_ID}@appspot.gserviceaccount.com" \
-  --role=roles/cloudfunctions.invoker
+  --member="serviceAccount:${PROJECT_ID}@appspot.gserviceaccount.com"
 ```
 
 ## Notes
@@ -142,6 +141,7 @@ gcloud functions add-iam-policy-binding "${FUNCTION_NAME}" \
 - The text names `rateLimits.maxConcurrentDispatch`; the option in the code is `maxConcurrentDispatches`.
 - The sample code enqueuing function is a public `onRequest` handler. Protect it (for example with IAM or your own authorization check) before production use.
 - Task queue functions can have a timeout of up to 30 minutes.
+- Corrected: the official page grants `roles/cloudfunctions.invoker` with `gcloud functions add-iam-policy-binding`. That role only covers 1st gen functions; 2nd gen functions need the Cloud Run Invoker role ([IAM roles](https://docs.cloud.google.com/functions/docs/reference/iam/roles)). [`gcloud functions add-invoker-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/functions/add-invoker-policy-binding) adds the right binding for either generation (both pages checked 2026-12-23).
 - Adapted: the broken line continuations in the `curl` command are fixed, and shell variables in the `gcloud` commands are quoted.
 - Source: https://firebase.google.com/docs/functions/task-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

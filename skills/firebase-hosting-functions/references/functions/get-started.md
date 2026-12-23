@@ -137,6 +137,7 @@ In production, you may want to optimize function performance and control costs b
 - Corrected: the official page still lists Node.js 20 (and 18) as usable versions. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
 - Corrected: the generated `package.json` example `"engines": {"node": "18"}` in the official text is shown here with `22`.
 - The sample exports `addmessage` and `makeuppercase`, while the URLs and log lines in the text say `addMessage` and `makeUppercase`. Function URLs follow the exported names, so use the names in your code.
+- The text under Deploy says the function redirects the browser to the Firebase console, but the `addmessage` sample does not redirect: it returns a JSON message with `res.json()`.
 - Console steps for creating a Firebase project are omitted.
 - Source: https://firebase.google.com/docs/functions/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

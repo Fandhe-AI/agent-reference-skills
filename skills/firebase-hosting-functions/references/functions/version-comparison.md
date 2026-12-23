@@ -51,6 +51,7 @@ Because Cloud Functions deploys functions as services on Cloud Run, Cloud Functi
 ## Notes
 - The code sample is borrowed from the upgrade guide because this page has no code of its own.
 - Cloud Functions for Firebase (2nd gen) does not support Analytics events. 1st gen and 2nd gen functions can coexist in the same source file, so Analytics triggers can stay in 1st gen.
+- The official pages disagree on 2nd gen memory: this page says up to 16GiB, while [Quotas and limits](./quotas.md) lists 32GiB as the maximum function memory.
 - For pricing, see [Firebase pricing plans](https://firebase.google.com/pricing#cloud-functions); the Cloud Billing label `goog-managed-by: cloudfunctions` filters function costs.
 - Source: https://firebase.google.com/docs/functions/version-comparison (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -52,9 +52,11 @@ The 2nd gen SDK automatically patches the event object with getters that match 1
 | **Provider** | **1st gen Arguments** | **2nd gen Patched Event Destructuring** |
 |---|---|---|
 | Pub/Sub | `(message, context)` | `({ message, context }) => { ... }` |
-| Cloud Firestore | `(snapshot, context)` | `({ snapshot, context }) => { ... }` |
+| Cloud Firestore (created, deleted) | `(snapshot, context)` | `({ snapshot, context }) => { ... }` |
+| Cloud Firestore (updated, written) | `(change, context)` | `({ change, context }) => { ... }` |
 | Cloud Storage | `(object, context)` | `({ object, context }) => { ... }` |
-| Realtime Database | `(snapshot, context)` | `({ snapshot, context }) => { ... }` |
+| Realtime Database (created, deleted) | `(snapshot, context)` | `({ snapshot, context }) => { ... }` |
+| Realtime Database (updated, written) | `(change, context)` | `({ change, context }) => { ... }` |
 | Remote Config | `(version, context)` | `({ version, context }) => { ... }` |
 | Cloud Scheduler | `(context)` | `({ context }) => { ... }` |
 | Task Queue | `(data, context)` | `({ data, context }) => { ... }` |
@@ -212,6 +214,7 @@ During the transition period, both functions will trigger on the same event. Thi
 - Corrected: the official page says to set `serviceAccountEmail`; `firebase-functions` 7.4.1 option types define `serviceAccount` only.
 - Corrected: the official sample writes `<my-project-number>@appspot.gserviceaccount.com`. The App Engine default service account is `PROJECT_ID@appspot.gserviceaccount.com` (see the version comparison table).
 - `functions.config()` was removed in `firebase-functions` 7.0.0 (the 7.4.1 types declare it as `never`), so code that calls it only runs on older SDK versions. The page states that deployments using `functions.config` fail after March 2027.
+- Corrected: the official table lists `({ snapshot, context })` for every Cloud Firestore and Realtime Database trigger. In the `firebase-functions` 7.4.1 types, the updated and written triggers (including the `WithAuthContext` variants) expose `change` instead, so the table splits those rows.
 - Corrected: the official page puts the delimiter row of the provider mapping table above its header row.
 - Omitted: the sample output of `functions:config:export` (broken code fence in the source), the 1st gen "before" samples for parameterized configuration and runtime options, and some passthrough (including the `myPubSub.run()` sample) and destructuring migration code; step 4 therefore names the `run` method instead of `myPubSub.run()`.
 - Source: https://firebase.google.com/docs/functions/2nd-gen-upgrade (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
