@@ -15,7 +15,7 @@ from openai import OpenAI
 with OpenAI() as client:
     with client.beta.agents.sessions.create(
         agent={
-            "model": "gpt-6-astra",
+            "model": "gpt-6.3-astra",
             "instructions": "Write clean code, run it, and report the actual output.",
         },
         environment={"type": "openai_hosted"},

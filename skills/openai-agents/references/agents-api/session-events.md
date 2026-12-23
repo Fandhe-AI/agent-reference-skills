@@ -59,6 +59,7 @@ Text delta and done events for one content part:
 | `agent.session.idle` | event | Session idle; not by itself a success signal |
 | `agent.session.turn.completed` / `.failed` / `.cancelled` | event | Turn outcome; `event.turn.subagent_id` is null for the root turn |
 | `agent.session.turn.output_text.delta` / `.done` | event | Streaming text; `done` carries the complete `text` |
+| `agent.session.outcome.set` / `.outcome.evaluation.completed` | event | Outcome registered / evaluator verdict (see [Outcomes](./outcomes.md)) |
 | `agent.session.requires_action` | event | Retrieve session and inspect `required_actions` |
 | `agent.session.failed` / `agent.session.environment.failed` | event | Lifecycle failure |
 | `error` | event | Error with `error.message` |
@@ -76,6 +77,7 @@ Text delta and done events for one content part:
 - Restore pending input forms from `required_actions` (match browser approvals by `request_id`); do not resend the task or earlier approvals.
 - Saved items recover completed work, not every missed intermediate event.
 - Stream events are distinct from webhooks.
+- With an outcome that has evaluations left, keep reading after the root turn completes; a loop that returns on turn completion misses `agent.session.outcome.evaluation.completed`.
 - Source: https://developers.openai.com/api/docs/guides/agents-api/sessions/events (fetched 2026-10).
 
 ## Related

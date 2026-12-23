@@ -20,7 +20,7 @@ const getWeather = tool({
 const agent = new Agent({
   name: "Weather bot",
   instructions: "You are a helpful weather bot.",
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   tools: [getWeather],
 });
 ```
@@ -28,15 +28,17 @@ const agent = new Agent({
 ```python
 from agents import Agent, function_tool
 
+
 @function_tool
 def get_weather(city: str) -> str:
     """Return the weather for a given city."""
     return f"The weather in {city} is sunny."
 
+
 agent = Agent(
     name="Weather bot",
     instructions="You are a helpful weather bot.",
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     tools=[get_weather],
 )
 ```

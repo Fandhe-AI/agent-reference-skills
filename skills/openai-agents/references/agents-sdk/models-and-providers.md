@@ -10,7 +10,7 @@ import { Agent, Runner } from "@openai/agents";
 const fastAgent = new Agent({
   name: "Fast support agent",
   instructions: "Handle routine support questions.",
-  model: "gpt-5.6-terra",
+  model: "gpt-6.1-terra",
 });
 
 const generalAgent = new Agent({
@@ -18,31 +18,49 @@ const generalAgent = new Agent({
   instructions: "Handle support questions carefully.",
 });
 
-const runner = new Runner({ model: "gpt-6-astra" });
+const runner = new Runner({
+  model: "gpt-6.3-astra",
+});
 
 await runner.run(fastAgent, "Summarize ticket 123.");
-const result = await runner.run(generalAgent, "Investigate the billing issue on account 456.");
+const result = await runner.run(
+  generalAgent,
+  "Investigate the billing issue on account 456."
+);
+
+console.log(result.finalOutput);
 ```
 
 ```python
+import asyncio
+
 from agents import Agent, RunConfig, Runner
 
 fast_agent = Agent(
     name="Fast support agent",
     instructions="Handle routine support questions.",
-    model="gpt-5.6-terra",
+    model="gpt-6.1-terra",
 )
+
 general_agent = Agent(
     name="General support agent",
     instructions="Handle support questions carefully.",
 )
 
-await Runner.run(fast_agent, "Summarize ticket 123.")
-result = await Runner.run(
-    general_agent,
-    "Investigate the billing issue on account 456.",
-    run_config=RunConfig(model="gpt-6-astra"),
-)
+
+async def main() -> None:
+    await Runner.run(fast_agent, "Summarize ticket 123.")
+
+    result = await Runner.run(
+        general_agent,
+        "Investigate the billing issue on account 456.",
+        run_config=RunConfig(model="gpt-6.3-astra"),
+    )
+    print(result.final_output)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
 ```
 
 ### Choose the simplest default strategy
@@ -54,7 +72,7 @@ result = await Runner.run(
 | One workflow-level override | A run-level default (`Runner`/`RunConfig`) | Swap models for a script/worker/environment without editing every agent |
 | Different model sizes across a workflow | Mix per-agent models | A fast triage agent and a slower deep specialist can coexist |
 
-For most new SDK workflows, start with `gpt-6-astra` and move to a smaller variant only when latency or cost matters enough to justify it.
+For most new SDK workflows, start with `gpt-6.3-astra` and move to a smaller variant only when latency or cost matters enough to justify it.
 
 ### Providers and transport
 
@@ -77,7 +95,7 @@ For most new SDK workflows, start with `gpt-6-astra` and move to a smaller varia
 
 - Source: https://developers.openai.com/api/docs/guides/agents/models (fetched 2026-11-14).
 - In production, prefer explicit model choice over whichever runtime default your SDK release ships with; if the exact default matters, set it yourself rather than relying on the SDK fallback.
-- Current guidance: for most new SDK workflows, start with `gpt-6-astra`; the platform-wide "Model guidance" page has current model-selection advice.
+- Current guidance: for most new SDK workflows, start with `gpt-6.3-astra`; the platform-wide "Model guidance" page has current model-selection advice.
 - Keep the model contract close to the agent definition when intrinsic to that specialist; move it to a workflow-level default only when a group of agents should share the same runtime choice.
 - Provider/transport detail beyond the OpenAI default path is language-specific SDK material, not duplicated here.
 

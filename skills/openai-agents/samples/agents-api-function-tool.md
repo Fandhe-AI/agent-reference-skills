@@ -8,7 +8,7 @@ Define a function in `agent.tools`:
 {
   "type": "function",
   "name": "get_customer",
-  "description": "Look up a customer by ID.",
+  "description": "Look up a customer's plan and seat count by ID.",
   "parameters": {
     "type": "object",
     "properties": { "customer_id": { "type": "string" } },
