@@ -52,11 +52,11 @@ roles:
 | Cloud Storage for Firebase | `storage.admin`, `storage.objectAdmin`, `storage.objectCreator`, `storage.objectViewer` |
 | Firebase App Distribution | `firebaseappdistro.admin`, `firebaseappdistro.viewer` |
 | Firebase Authentication | `firebaseauth.admin`, `firebaseauth.viewer` |
-| Firebase A/⁠B Testing | `firebaseabt.admin`, `firebaseabt.viewer` |
+| Firebase A/B Testing | `firebaseabt.admin`, `firebaseabt.viewer` |
 | Firebase Cloud Messaging | `firebasenotifications.admin`, `firebasenotifications.viewer` (see Notes) |
 | Firebase Crashlytics | `firebasecrashlytics.admin`, `firebasecrashlytics.viewer` |
 | Firebase Hosting | `firebasehosting.admin`, `firebasehosting.viewer` |
-| Firebase In‑App Messaging | `firebaseinappmessaging.admin`, `firebaseinappmessaging.viewer` |
+| Firebase In-App Messaging | `firebaseinappmessaging.admin`, `firebaseinappmessaging.viewer` |
 | Firebase ML | `firebaseml.admin`, `firebaseml.viewer` |
 | Firebase Performance Monitoring | `firebaseperformance.viewer`, `firebaseperformance.reader`, `firebaseperformance.writer` |
 | Firebase Realtime Database | `firebasedatabase.admin`, `firebasedatabase.viewer` |
