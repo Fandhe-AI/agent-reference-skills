@@ -167,9 +167,10 @@ gcloud secrets add-iam-policy-binding SECRET_NAME \
 
 ### Build, run, and output overrides
 
+Adapted (not in the official docs): `--no-lint` is removed from `buildCommand`, because Next.js 16 exits with an error on it.
 ```yaml
 scripts:
-  buildCommand: next build --no-lint
+  buildCommand: next build
   runCommand: node dist/index.js
 ```
 
@@ -243,7 +244,7 @@ Then remove the images in `firebaseapphosting-images` in Artifact Registry and t
 - `cpu`, `memoryMiB`, and `concurrency` have interdependent limits; for example fractional CPU requires concurrency `1`. See the Cloud Run [CPU](https://cloud.google.com/run/docs/configuring/services/cpu#cpu-memory) and [memory](https://cloud.google.com/run/docs/configuring/services/memory-limits#cpu-minimum) limits.
 - Reserved keys that must not appear in `env`: empty string, keys containing `=`, keys starting with `X_FIREBASE_`, `X_GOOGLE_`, or `CLOUD_RUN_`, `PORT`, `K_SERVICE`, `K_REVISION`, `K_CONFIGURATION`, duplicates, and the variables of the [Cloud Run runtime contract](https://cloud.google.com/run/docs/reference/container-contract#env-vars). Do not depend on variables that you did not set; prefix your own keys.
 - Viewers can read settings but cannot edit them. Users without Secret Manager permissions cannot add or change secrets in the console.
-- `next build --no-lint` in the official `scripts` example applies to Next.js 15 and earlier; Next.js 16 no longer runs linting in `next build` ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16)).
+- Adapted: the official `scripts` example runs `next build --no-lint`. Next.js 16 removed the option and `next build` exits with an error when it is passed ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16), checked against the `next` 16.5.3 CLI), so the example omits it. On Next.js 15 and earlier, add `--no-lint` to skip linting during the build.
 - The CLI commands `apphosting:backends:create` and `delete` need `firebase-tools` 13.15.4 or later.
 - Corrected: the official page repeats the "Variable hierarchy" section and writes `firebase_config json` and `firebase_webapp_config` there; the two sections are merged and use `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG`.
 - Source: https://firebase.google.com/docs/app-hosting/configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

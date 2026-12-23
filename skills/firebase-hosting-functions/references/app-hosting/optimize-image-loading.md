@@ -63,7 +63,11 @@ Commit and push to the live branch.
 
 ## Notes
 
-- The loader passes any `src` to an image-processing endpoint that is also reachable directly. Restrict the accepted source hosts in the extension configuration, so that the endpoint cannot be used to fetch arbitrary URLs.
+- The image-processing endpoint is also reachable directly, and the loader sends each `src` as a `url` input. Do not assume that the extension parameters limit which URLs it fetches:
+  - `CLOUD_STORAGE_BUCKET` (bucket for images) is described as dropping requests whose input URLs or paths are not inside the bucket. In the 0.2.1 source linked from the Extensions Hub, only the `gcs` input type checks the bucket; the `url` input type fetches the given URL without that check.
+  - `HOSTNAME` is the host prepended to `src` values that start with `/`. It is not an allowlist for full URLs.
+  - `CORS_ORIGIN_ALLOW_LIST` restricts browser origins only; it does not prevent non-browser requests.
+- Extension parameters and source: https://github.com/invertase/firebase-extensions/tree/26f6ebcd0cc6c6888c371dc5f87c7dab20504c87/extensions/image-processing-api (retrieved 2026-12-23).
 - Extensions are a beta feature.
 - Source: https://firebase.google.com/docs/app-hosting/optimize-image-loading (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

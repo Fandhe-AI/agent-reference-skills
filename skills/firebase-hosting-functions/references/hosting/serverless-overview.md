@@ -14,7 +14,7 @@ Firebase Hosting can direct HTTPS requests to Cloud Functions for Firebase or to
 A `rewrites` entry in `firebase.json` connects a URL pattern to a function.
 
 Snippet taken from https://firebase.google.com/docs/hosting/functions
-Corrected: the two missing commas in the official sample are added.
+Corrected: the missing comma after `"region": "us-central1"` in the official sample is added.
 ```json
 "hosting": {
   // ...

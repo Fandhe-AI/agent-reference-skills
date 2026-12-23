@@ -24,7 +24,7 @@ firebase init emulators
 
 Emulators that are not configured use default ports, and Firestore, Realtime Database, and Storage run with **open rules**. Configure rules and ports in `firebase.json`:
 
-Corrected: the official sample writes `port` values as strings; the CLI schema requires numbers.
+Corrected: the official sample writes `port` values as strings (the CLI schema requires numbers), has no comma after the `storage` block, and contains a stray `// ...` line; all three are fixed.
 ```json
 {
   // Existing firebase configuration ...

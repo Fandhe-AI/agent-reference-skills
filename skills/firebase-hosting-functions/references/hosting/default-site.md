@@ -28,7 +28,7 @@ firebase apps:sdkconfig web --project PROJECT_ID
 - If your project ID has not been used as a site ID, any project can take it, including one you do not control. If you choose another default site ID, consider creating an additional site that uses your project ID.
 - The `authDomain` in your codebase may have been edited by hand, so it is not the most reliable source.
 - "Not having a default Hosting site" errors are fixed by creating the default site.
-- Corrected: the official text describes the change as taking effect "starting October 15, 2026" and splits projects into before and after that date; the date has passed.
+- Adapted: the official text describes the change as taking effect "starting October 15, 2026" and splits projects into before and after that date. The date had passed at retrieval, so this page states the change as already in effect.
 - Source: https://firebase.google.com/docs/hosting/default-site (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

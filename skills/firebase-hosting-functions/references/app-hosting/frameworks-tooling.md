@@ -11,9 +11,10 @@ Framework adapters read your source and framework config, run the build (`npm ru
 To replace the inferred build and run commands, set `scripts` in `apphosting.yaml` ([details](./configure.md)):
 
 Snippet taken from https://firebase.google.com/docs/app-hosting/configure
+Adapted (not in the official docs): `--no-lint` is removed from `buildCommand`, because Next.js 16 exits with an error on it.
 ```yaml
 scripts:
-  buildCommand: next build --no-lint
+  buildCommand: next build
   runCommand: node dist/index.js
 ```
 
@@ -44,6 +45,7 @@ Runtime requirements: Next.js 13.5.x and higher, Angular 18.2.x and higher, Node
 - **ABIU** (Automatic Base Image Updates) applies security patches to the runtime without a new rollout. It is on by default for new backends and needs a versioned runtime (`nodejs22`, `nodejs24`; even versions only) that is compatible with `engines` in `package.json`, otherwise the build fails. Choosing "Not Specified" disables it. Change it in the backend's **Settings** tab.
 - Deprecated runtimes keep working with a warning. Decommissioned runtimes cannot be used for new builds, and existing deployments may stop working ([Cloud Run runtime support](https://cloud.google.com/run/docs/runtime-support)).
 - **npm** is the default and prunes non-production dependencies after the build (`engines.npm`). **Yarn** is used when `yarn.lock` exists (`engines.yarn` or `packageManager`; PnP supported). **pnpm** is used when `pnpm-lock.yaml` exists (`engines.pnpm` or `packageManager`). Other package managers are not supported.
+- Adapted: the official `scripts` example runs `next build --no-lint`. Next.js 16 removed the option and `next build` exits with an error when it is passed ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16), checked against the `next` 16.5.3 CLI), so the example omits it. On Next.js 15 and earlier, add `--no-lint` to skip linting during the build.
 - Source: https://firebase.google.com/docs/app-hosting/frameworks-tooling (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

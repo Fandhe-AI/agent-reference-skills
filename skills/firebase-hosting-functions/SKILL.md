@@ -1,7 +1,7 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase (2nd gen、Node.js JS/TS)、Firebase Hosting、App Hosting、Emulator Suite リファレンス。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、apphosting.yaml、defineSecret、httpsCallable、emulators:start、firebase-functions-test、1st gen 移行。Cloud Run functions 単体は gcp-run。
+  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite エミュレーター。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、apphosting.yaml、defineSecret、httpsCallable、firebase deploy --only functions、firebase-functions-test、1st gen 移行。Cloud Run functions は gcp-run。
 user-invocable: false
 ---
 
@@ -22,7 +22,7 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 ## 出典とライセンス
 
-- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions) 、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)（各ページの frontmatter と `## Notes` に URL）
+- 出典: [Cloud Functions for Firebase](https://firebase.google.com/docs/functions)、[Firebase Hosting](https://firebase.google.com/docs/hosting)、[Firebase App Hosting](https://firebase.google.com/docs/app-hosting)、[Firebase Local Emulator Suite](https://firebase.google.com/docs/emulator-suite)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
 - 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
@@ -56,7 +56,7 @@ skills/firebase-hosting-functions/
 
 ## 探索手順
 
-1. 下の表でページを選ぶ。迷う場合は カテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)）を読む
+1. 下の表でページを選ぶ。迷う場合はカテゴリの索引（[functions](references/functions/README.md)、[hosting](references/hosting/README.md)、[app-hosting](references/app-hosting/README.md)、[emulator-suite](references/emulator-suite/README.md)）を読む
 2. 該当ページの `## Signature / Usage` のコードを確認し、`## Notes` の訂正と注意を読む
 
 ## タスク → カテゴリ マッピング
