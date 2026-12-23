@@ -154,7 +154,7 @@ psql "postgresql://postgres:<password>@db.<ref>.supabase.co:5432/postgres" \
 - マイグレーションファイルは一度コミットしたら変更しない
 - RLS ポリシーはマイグレーションに含める
 
-## 注意点
+## Notes
 
 - CLI v3 の対象指定: ローカルが既定、リモートは `--remote`。CI のような非対話の実行で確認を通すには `--yes`
 - Source: https://supabase.com/docs/guides/deployment/database-migrations.md 、 https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）

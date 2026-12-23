@@ -61,6 +61,7 @@ supabase stack destroy --stack test --yes
 - Switching branches switches local projects (the first keeps running). Moving or renaming the app directory creates a new local project.
 - Docker is recommended for several simultaneous local projects; native is for sandboxes / CI.
 - `supabase stack logs` is deprecated in CLI 3.8.0 (removed in v4); use `supabase logs`.
+- Adapted from the official docs: `[experimental.stack] enabled = true` replaces `stack = true`, and `SUPABASE_EXPERIMENTAL_STACK_ENABLED` replaces `SUPABASE_EXPERIMENTAL_STACK`; CLI 3.8.0 deprecates both older forms.
 - Source: https://supabase.com/docs/guides/local-development/running-multiple-local-projects (fetched 2026-12-24; flags checked against `supabase@3.8.0` `-h`)
 
 ## Related

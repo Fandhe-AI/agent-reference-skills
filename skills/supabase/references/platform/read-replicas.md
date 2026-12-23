@@ -63,9 +63,6 @@ FROM pg_stat_replication;
 - 各レプリカに独立したコンピュートサイズを設定可能
 - リードレプリカには独自の接続プーラーが割り当てられる
 - リードレプリカの追加・削除はダウンタイムなしで可能
-
-## 注意点
-
 - Source: https://supabase.com/docs/guides/database/replication/read-replicas.md （取得日 2026-12-24。旧 URL `guides/platform/read-replicas` から移転）
 
 ## 関連

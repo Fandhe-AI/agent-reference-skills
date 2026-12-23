@@ -191,7 +191,7 @@ const environment = Deno.env.get('ENVIRONMENT') || 'development'
 - CI/CD でマイグレーションの適用を自動化する
 - 各環境のプロジェクト参照 ID とパスワードは GitHub Secrets 等で管理する
 
-## 注意点
+## Notes
 
 - CLI v3 では `db push` はローカルが既定で、リモートには `--remote` が必要。非対話の実行では `--yes` も必要（`secrets set` を含む）
 - Source: https://supabase.com/docs/guides/deployment/managing-environments.md 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）

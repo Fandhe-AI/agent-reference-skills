@@ -56,7 +56,7 @@ supabase start --exclude studio,imgproxy,mailpit
 enabled = true
 ```
 
-`supabase/config.toml` の既存 `[experimental]` テーブルに追記する（テーブルを重複させない）。stack コマンドは experimental でフラグ・出力が変わり得る（CLI v2.119.0 以降）。
+`supabase/config.toml` に `[experimental.stack]` テーブルとして追加する。既存の `[experimental]` テーブルの途中には貼らず、そのキーがすべて終わった後に置く。旧形式の `stack = true` があれば削除する。stack コマンドは experimental でフラグ・出力が変わり得る（CLI v2.119.0 以降）。
 
 ## 実験的 stack コマンドの有効化（環境変数）
 

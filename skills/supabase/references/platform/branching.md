@@ -175,7 +175,7 @@ supabase db reset
 - `supabase/seed.sql` がリポジトリに含まれているか確認
 - SQL の構文エラーがないか確認
 
-## 注意点
+## Notes
 
 - Source: https://supabase.com/docs/guides/deployment/branching/github-integration.md （取得日 2026-12-24）
 - Adapted workflow (Branch Status): `fountainhead/action-wait-for-check` is pinned to the commit SHA of v1.2.0 instead of the mutable tag.
