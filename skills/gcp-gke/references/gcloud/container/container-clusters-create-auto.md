@@ -29,6 +29,7 @@ SYNOPSIS
         [--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE]
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -40,8 +41,9 @@ SYNOPSIS
         [--enable-agent-sandbox] [--enable-ambient-networking]
         [--enable-authorized-networks-on-private-endpoint] [--enable-auto-ipam]
         [--enable-backup-restore] [--enable-cilium-clusterwide-network-policy]
-        [--enable-confidential-nodes] [--enable-default-compute-class]
-        [--enable-dns-access] [--enable-fleet] [--enable-google-cloud-access]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
+        [--enable-google-cloud-access] [--enable-granular-nat]
         [--enable-ip-access] [--enable-k8s-certs-via-dns]
         [--enable-k8s-tokens-via-dns]
         [--enable-kernel-module-signature-enforcement]
@@ -55,7 +57,8 @@ SYNOPSIS
         [--labels=[KEY=VALUE,...]] [--logging=[COMPONENT,...]]
         [--managed-otel-scope=MANAGED_OTEL_SCOPE]
         [--membership-type=MEMBERSHIP_TYPE] [--monitoring=[COMPONENT,...]]
-        [--network=NETWORK] [--node-creation-mode=NODE_CREATION_MODE]
+        [--network=NETWORK] [--network-suite=NETWORK_SUITE]
+        [--node-creation-mode=NODE_CREATION_MODE]
         [--private-endpoint-subnetwork=NAME] [--release-channel=CHANNEL]
         [--security-group=SECURITY_GROUP] [--security-posture=SECURITY_POSTURE]
         [--services-ipv4-cidr=CIDR] [--services-secondary-range-name=NAME]
@@ -292,6 +295,13 @@ FLAGS
         range for the pods must be specified with
         --cluster-secondary-range-name
 
+     --cluster-scale-to-zero-delay=DURATION
+        Additional delay before the cluster is scaled to 0 nodes when there are
+        no non-daemonset workloads (e.g. 1h, 10m). Defaults to 3h when
+        scale-to-zero is enabled without an explicit delay. The maximum allowed
+        value is 3h. For Standard clusters, cluster scale-to-zero must be
+        enabled to set this delay.
+
      --cluster-secondary-range-name=NAME
         Set the secondary range to be used as the source for pod IPs. Alias
         ranges will be allocated from this secondary range. NAME must be the
@@ -312,7 +322,7 @@ FLAGS
         Enable confidential nodes for the cluster. Enabling Confidential Nodes
         will create nodes using Confidential VM
         https://docs.cloud.google.com/compute/docs/about-confidential-vm.
-        CONFIDENTIAL_NODE_TYPE must be one of: sev, sev_snp, tdx.
+        CONFIDENTIAL_NODE_TYPE must be one of: sev, sev_snp, tdx, bmsai.
 
      --containerd-config-from-file=PATH_TO_FILE
         Path of the YAML file that contains containerd configuration entries
@@ -423,6 +433,14 @@ FLAGS
         Enable Cilium Clusterwide Network Policies on the cluster. Disabled by
         default.
 
+     --[no-]enable-cluster-scale-to-zero
+        Enable cluster scale-to-zero for Standard clusters. When enabled, the
+        cluster autoscaler can scale the cluster down to zero nodes when only
+        DaemonSet Pods and system Pods are running. Cluster scale-to-zero is
+        always enabled for Autopilot clusters and can't be disabled. Use
+        --enable-cluster-scale-to-zero to enable and
+        --no-enable-cluster-scale-to-zero to disable.
+
      --enable-confidential-nodes
         Enable confidential nodes for the cluster. Enabling Confidential Nodes
         will create nodes using Confidential VM
@@ -449,6 +467,12 @@ FLAGS
         When you enable Google Cloud Access, any public IP addresses owned by
         Google Cloud can reach the public control plane endpoint of your
         cluster.
+
+     --enable-granular-nat
+        Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses
+        of outbound traffic per Kubernetes namespace. For more information, see
+        https://cloud.google.com/kubernetes-engine/docs/concepts/about-granular-nat.
+        Disabled by default.
 
      --enable-ip-access
         Enable access to the cluster's control plane over private IP and public
@@ -614,6 +638,11 @@ FLAGS
         The Compute Engine Network that the cluster will connect to. Google
         Kubernetes Engine will use this network when creating routes and
         firewalls for the clusters. Defaults to the 'default' network.
+
+     --network-suite=NETWORK_SUITE
+        Sets the networking suite tier for the cluster. Choices are
+        'essentials', 'standard', or 'enterprise'. NETWORK_SUITE must be one
+        of: essentials, standard, enterprise.
 
      --node-creation-mode=NODE_CREATION_MODE
         Configures node creation mode for the cluster, either via kubelet or
@@ -1036,25 +1065,29 @@ FLAGS
         userinfo.email scopes are used. If no Service Account is specified, the
         project default service account is used.
 
-     Flags for Wiz Sensor configuration:
+     Flags for Wiz Sensor configuration. On clusters update, Wiz Sensor
+     settings that you don't specify are kept from the cluster.
 
      --wiz-sensor-api-key-secret-uri=WIZ_SENSOR_API_KEY_SECRET_URI
         The Secret Manager URI for the Wiz API key secret, for example,
         projects/my-project/secrets/my-api-key/versions/1 or
         projects/my-project/secrets/my-api-key/versions/latest. Requires the
-        Wiz Sensor and Secret Sync addons to be enabled.
+        Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI
         The Secret Manager URI for the Wiz proxy configuration, for example,
         projects/my-project/secrets/my-proxy-secret/versions/1 or
         projects/my-project/secrets/my-proxy-secret/versions/latest. Requires
-        the Wiz Sensor and Secret Sync addons to be enabled.
+        the Wiz Sensor and Secret Sync addons to be enabled. To remove it on
+        update, set this flag to an empty string.
 
      --wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI
         The Secret Manager URI for the Wiz registry secret, for example,
         projects/my-project/secrets/my-registry-secret/versions/1 or
         projects/my-project/secrets/my-registry-secret/versions/latest.
-        Requires the Wiz Sensor and Secret Sync addons to be enabled.
+        Requires the Wiz Sensor and Secret Sync addons to be enabled. To remove
+        it on update, set this flag to an empty string.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -1090,6 +1123,7 @@ SYNOPSIS
         [--autoprovisioning-resource-manager-tags=[KEY=VALUE,...]]
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -1101,8 +1135,9 @@ SYNOPSIS
         [--enable-agent-sandbox] [--enable-ambient-networking]
         [--enable-authorized-networks-on-private-endpoint] [--enable-auto-ipam]
         [--enable-backup-restore] [--enable-cilium-clusterwide-network-policy]
-        [--enable-confidential-nodes] [--enable-default-compute-class]
-        [--enable-dns-access] [--enable-fleet] [--enable-google-cloud-access]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
+        [--enable-google-cloud-access] [--enable-granular-nat]
         [--enable-ip-access] [--enable-k8s-certs-via-dns]
         [--enable-k8s-tokens-via-dns]
         [--enable-kernel-module-signature-enforcement]
@@ -1117,13 +1152,14 @@ SYNOPSIS
         [--labels=[KEY=VALUE,...]] [--logging=[COMPONENT,...]]
         [--managed-otel-scope=MANAGED_OTEL_SCOPE]
         [--membership-type=MEMBERSHIP_TYPE] [--monitoring=[COMPONENT,...]]
-        [--network=NETWORK] [--node-creation-mode=NODE_CREATION_MODE]
+        [--network=NETWORK] [--network-suite=NETWORK_SUITE]
+        [--node-creation-mode=NODE_CREATION_MODE]
         [--node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]]
         [--private-endpoint-subnetwork=NAME] [--release-channel=CHANNEL]
         [--security-group=SECURITY_GROUP] [--security-posture=SECURITY_POSTURE]
         [--services-ipv4-cidr=CIDR] [--services-secondary-range-name=NAME]
-        [--subnetwork=SUBNETWORK] [--tier=TIER]
-        [--workload-policies=WORKLOAD_POLICIES]
+        [--subnetwork=SUBNETWORK] [--target-node-version=TARGET_NODE_VERSION]
+        [--tier=TIER] [--workload-policies=WORKLOAD_POLICIES]
         [--workload-vulnerability-scanning=WORKLOAD_VULNERABILITY_SCANNING]
         [--additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN
           | --disable-additive-vpc-scope]
@@ -1176,6 +1212,7 @@ SYNOPSIS
         [--autoprovisioning-resource-manager-tags=[KEY=VALUE,...]]
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -1187,8 +1224,9 @@ SYNOPSIS
         [--enable-agent-sandbox] [--enable-ambient-networking]
         [--enable-authorized-networks-on-private-endpoint] [--enable-auto-ipam]
         [--enable-backup-restore] [--enable-cilium-clusterwide-network-policy]
-        [--enable-confidential-nodes] [--enable-default-compute-class]
-        [--enable-dns-access] [--enable-fleet] [--enable-google-cloud-access]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
+        [--enable-google-cloud-access] [--enable-granular-nat]
         [--enable-ip-access] [--enable-k8s-certs-via-dns]
         [--enable-k8s-tokens-via-dns]
         [--enable-kernel-module-signature-enforcement]
@@ -1203,13 +1241,14 @@ SYNOPSIS
         [--labels=[KEY=VALUE,...]] [--logging=[COMPONENT,...]]
         [--managed-otel-scope=MANAGED_OTEL_SCOPE]
         [--membership-type=MEMBERSHIP_TYPE] [--monitoring=[COMPONENT,...]]
-        [--network=NETWORK] [--node-creation-mode=NODE_CREATION_MODE]
+        [--network=NETWORK] [--network-suite=NETWORK_SUITE]
+        [--node-creation-mode=NODE_CREATION_MODE]
         [--node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]]
         [--private-endpoint-subnetwork=NAME] [--release-channel=CHANNEL]
         [--security-group=SECURITY_GROUP] [--security-posture=SECURITY_POSTURE]
         [--services-ipv4-cidr=CIDR] [--services-secondary-range-name=NAME]
-        [--subnetwork=SUBNETWORK] [--tier=TIER]
-        [--workload-policies=WORKLOAD_POLICIES]
+        [--subnetwork=SUBNETWORK] [--target-node-version=TARGET_NODE_VERSION]
+        [--tier=TIER] [--workload-policies=WORKLOAD_POLICIES]
         [--workload-vulnerability-scanning=WORKLOAD_VULNERABILITY_SCANNING]
         [--additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN
           | --disable-additive-vpc-scope]
@@ -1261,6 +1300,7 @@ SYNOPSIS
 | `gcloud container clusters create-auto` | `--binauthz-evaluation-mode=BINAUTHZ_EVALUATION_MODE` | FLAGS | Enable Binary Authorization for this cluster. |
 | `gcloud container clusters create-auto` | `--boot-disk-kms-key=BOOT_DISK_KMS_KEY` | FLAGS | The Customer Managed Encryption Key used to encrypt the boot disk attached to each node in the node pool. |
 | `gcloud container clusters create-auto` | `--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR` | FLAGS | The IP address range for the pods in this cluster in CIDR notation (e.g. 10.0.0.0/14). |
+| `gcloud container clusters create-auto` | `--cluster-scale-to-zero-delay=DURATION` | FLAGS | Additional delay before the cluster is scaled to 0 nodes when there are no non-daemonset workloads (e.g. 1h, 10m). |
 | `gcloud container clusters create-auto` | `--cluster-secondary-range-name=NAME` | FLAGS | Set the secondary range to be used as the source for pod IPs. |
 | `gcloud container clusters create-auto` | `--cluster-version=CLUSTER_VERSION` | FLAGS | The Kubernetes version to use for the master and nodes. |
 | `gcloud container clusters create-auto` | `--confidential-node-type=CONFIDENTIAL_NODE_TYPE` | FLAGS | Enable confidential nodes for the cluster. |
@@ -1276,11 +1316,13 @@ SYNOPSIS
 | `gcloud container clusters create-auto` | `--enable-auto-ipam` | FLAGS | Enable the Auto IP Address Management (Auto IPAM) feature for the cluster. |
 | `gcloud container clusters create-auto` | `--enable-backup-restore` | FLAGS | Enable the Backup for GKE add-on. |
 | `gcloud container clusters create-auto` | `--enable-cilium-clusterwide-network-policy` | FLAGS | Enable Cilium Clusterwide Network Policies on the cluster. |
+| `gcloud container clusters create-auto` | `--[no-]enable-cluster-scale-to-zero` | FLAGS | Enable cluster scale-to-zero for Standard clusters. |
 | `gcloud container clusters create-auto` | `--enable-confidential-nodes` | FLAGS | Enable confidential nodes for the cluster. |
 | `gcloud container clusters create-auto` | `--enable-default-compute-class` | FLAGS | Enable the default compute class to use for the cluster. |
 | `gcloud container clusters create-auto` | `--enable-dns-access` | FLAGS | Enable access to the cluster's control plane over DNS-based endpoint. |
 | `gcloud container clusters create-auto` | `--enable-fleet` | FLAGS | Set cluster project as the fleet host project. |
 | `gcloud container clusters create-auto` | `--enable-google-cloud-access` | FLAGS | When you enable Google Cloud Access, any public IP addresses owned by Google Cloud can reach the public control plane endpoint of your cluster. |
+| `gcloud container clusters create-auto` | `--enable-granular-nat` | FLAGS | Enable GKE Granular NAT to use Cloud NAT to set the source IP addresses of outbound traffic per Kubernetes namespace. |
 | `gcloud container clusters create-auto` | `--enable-ip-access` | FLAGS | Enable access to the cluster's control plane over private IP and public IP if --enable-private-endpoint is not enabled. |
 | `gcloud container clusters create-auto` | `--enable-k8s-certs-via-dns` | FLAGS | Enable K8s client certificates Authentication to the cluster's control plane over DNS-based endpoint. |
 | `gcloud container clusters create-auto` | `--enable-k8s-tokens-via-dns` | FLAGS | Enable K8s Service Account tokens Authentication to the cluster's control plane over DNS-based endpoint. |
@@ -1304,6 +1346,7 @@ SYNOPSIS
 | `gcloud container clusters create-auto` | `--membership-type=MEMBERSHIP_TYPE` | FLAGS | Specify a membership type for the cluster's fleet membership. |
 | `gcloud container clusters create-auto` | `--monitoring=[COMPONENT,...]` | FLAGS | Set the components that have monitoring enabled. |
 | `gcloud container clusters create-auto` | `--network=NETWORK` | FLAGS | The Compute Engine Network that the cluster will connect to. |
+| `gcloud container clusters create-auto` | `--network-suite=NETWORK_SUITE` | FLAGS | Sets the networking suite tier for the cluster. |
 | `gcloud container clusters create-auto` | `--node-creation-mode=NODE_CREATION_MODE` | FLAGS | Configures node creation mode for the cluster, either via kubelet or via control plane. |
 | `gcloud container clusters create-auto` | `--private-endpoint-subnetwork=NAME` | FLAGS | Sets the subnetwork GKE uses to provision the control plane's private endpoint. |
 | `gcloud container clusters create-auto` | `--release-channel=CHANNEL` | FLAGS | Release channel a cluster is subscribed to. |
@@ -1356,10 +1399,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-auto` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud container clusters create-auto --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters create-auto --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters create-auto --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud container clusters create-auto --tier`: "The --tier flag is deprecated. More info: https://cloud.google.com/kubernetes-engine/docs/release-notes#September_02_2025."; `gcloud container clusters create-auto --dataplane-v2-observability-mode`: "Flag --dataplane-v2-observability-mode has been removed."; `gcloud container clusters create-auto --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/create-auto (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

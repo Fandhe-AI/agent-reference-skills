@@ -26,6 +26,7 @@ SYNOPSIS
         [--alpha-cluster-feature-gates=[FEATURE=true|false,...]]
         [--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG]
         [--async] [--auto-monitoring-scope=AUTO_MONITORING_SCOPE]
+        [--autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES]
         [--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE]
         [--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]]
         [--autopilot-workload-policies=WORKLOAD_POLICIES]
@@ -36,6 +37,7 @@ SYNOPSIS
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cloud-run-config=[load-balancer-type=EXTERNAL,...]]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -55,13 +57,13 @@ SYNOPSIS
         [--enable-autorepair] [--no-enable-autoupgrade]
         [--enable-cilium-clusterwide-network-policy] [--enable-cloud-logging]
         [--enable-cloud-monitoring] [--enable-cloud-run-alpha]
-        [--enable-confidential-nodes] [--enable-confidential-storage]
-        [--enable-cost-allocation] [--enable-dataplane-v2]
-        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
-        [--enable-fqdn-network-policy] [--enable-gke-oidc]
-        [--enable-google-cloud-access] [--enable-gvnic]
-        [--enable-identity-service] [--enable-image-streaming]
-        [--enable-insecure-kubelet-readonly-port]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-confidential-storage] [--enable-cost-allocation]
+        [--enable-dataplane-v2] [--enable-default-compute-class]
+        [--enable-dns-access] [--enable-fleet] [--enable-fqdn-network-policy]
+        [--enable-gke-oidc] [--enable-google-cloud-access]
+        [--enable-granular-nat] [--enable-gvnic] [--enable-identity-service]
+        [--enable-image-streaming] [--enable-insecure-kubelet-readonly-port]
         [--enable-intra-node-visibility] [--enable-ip-access]
         [--enable-ip-alias] [--enable-k8s-certs-via-dns]
         [--enable-k8s-tokens-via-dns]
@@ -99,11 +101,12 @@ SYNOPSIS
         [--min-cpu-platform=PLATFORM] [--monitoring=[COMPONENT,...]]
         [--network=NETWORK]
         [--network-performance-configs=[PROPERTY1=VALUE1,...]]
+        [--network-suite=NETWORK_SUITE]
         [--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR]
         [--node-creation-mode=NODE_CREATION_MODE]
         [--node-labels=[NODE_LABEL,...]]
         [--node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]]
-        [--node-taints=[NODE_TAINT,...]] [--node-version=NODE_VERSION]
+        [--node-taints=[NODE_TAINT,...]]
         [--notification-config=[pubsub=ENABLED|DISABLED,
           pubsub-topic=TOPIC,...]] [--num-nodes=NUM_NODES; default=3]
         [--patch-update=[PATCH_UPDATE]]
@@ -184,6 +187,8 @@ SYNOPSIS
           --maintenance-window-start=TIME_STAMP
           (--maintenance-window-duration=PT1H23M45S
           | --maintenance-window-end=TIME_STAMP)]
+        [--node-version=NODE_VERSION
+          | --target-node-version=TARGET_NODE_VERSION]
         [--password=PASSWORD --enable-basic-auth
           | --username=USERNAME, -u USERNAME]
         [--reservation=RESERVATION --reservation-affinity=RESERVATION_AFFINITY]
@@ -193,13 +198,6 @@ SYNOPSIS
           --wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI
           --wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI]
         [GCLOUD_WIDE_FLAG ...]
-```
-
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help text on this page has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; check the target first with the `describe` command of the same group where it exists (see Notes).
-
-```bash
-gcloud beta container clusters create NAME_ID \
-    --project=PROJECT_ID
 ```
 
 ### gcloud alpha container clusters create
@@ -220,6 +218,7 @@ SYNOPSIS
         [--alpha-cluster-feature-gates=[FEATURE=true|false,...]]
         [--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG]
         [--async] [--auto-monitoring-scope=AUTO_MONITORING_SCOPE]
+        [--autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES]
         [--autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE]
         [--autopilot-privileged-admission=[ALLOWLIST_PATHS,...]]
         [--autopilot-workload-policies=WORKLOAD_POLICIES]
@@ -230,6 +229,7 @@ SYNOPSIS
         [--boot-disk-kms-key=BOOT_DISK_KMS_KEY]
         [--cloud-run-config=[load-balancer-type=EXTERNAL,...]]
         [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR]
+        [--cluster-scale-to-zero-delay=DURATION]
         [--cluster-secondary-range-name=NAME]
         [--cluster-version=CLUSTER_VERSION]
         [--confidential-node-type=CONFIDENTIAL_NODE_TYPE]
@@ -249,13 +249,13 @@ SYNOPSIS
         [--enable-autorepair] [--no-enable-autoupgrade]
         [--enable-cilium-clusterwide-network-policy] [--enable-cloud-logging]
         [--enable-cloud-monitoring] [--enable-cloud-run-alpha]
-        [--enable-confidential-nodes] [--enable-confidential-storage]
-        [--enable-cost-allocation] [--enable-dataplane-v2]
-        [--enable-default-compute-class] [--enable-dns-access] [--enable-fleet]
-        [--enable-fqdn-network-policy] [--enable-gke-oidc]
-        [--enable-google-cloud-access] [--enable-gvnic]
-        [--enable-identity-service] [--enable-image-streaming]
-        [--enable-insecure-kubelet-readonly-port]
+        [--[no-]enable-cluster-scale-to-zero] [--enable-confidential-nodes]
+        [--enable-confidential-storage] [--enable-cost-allocation]
+        [--enable-dataplane-v2] [--enable-default-compute-class]
+        [--enable-dns-access] [--enable-fleet] [--enable-fqdn-network-policy]
+        [--enable-gke-oidc] [--enable-google-cloud-access]
+        [--enable-granular-nat] [--enable-gvnic] [--enable-identity-service]
+        [--enable-image-streaming] [--enable-insecure-kubelet-readonly-port]
         [--enable-intra-node-visibility] [--enable-ip-access]
         [--enable-ip-alias] [--enable-k8s-certs-via-dns]
         [--enable-k8s-tokens-via-dns]
@@ -294,11 +294,12 @@ SYNOPSIS
         [--min-cpu-platform=PLATFORM] [--monitoring=[COMPONENT,...]]
         [--network=NETWORK]
         [--network-performance-configs=[PROPERTY1=VALUE1,...]]
+        [--network-suite=NETWORK_SUITE]
         [--node-architecture-taint-behavior=NODE_ARCHITECTURE_TAINT_BEHAVIOR]
         [--node-creation-mode=NODE_CREATION_MODE]
         [--node-labels=[NODE_LABEL,...]] [--node-pool-name=NODE_POOL_NAME]
         [--node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]]
-        [--node-taints=[NODE_TAINT,...]] [--node-version=NODE_VERSION]
+        [--node-taints=[NODE_TAINT,...]]
         [--notification-config=[pubsub=ENABLED|DISABLED,
           pubsub-topic=TOPIC,...]] [--num-nodes=NUM_NODES; default=3]
         [--patch-update=[PATCH_UPDATE]]
@@ -382,6 +383,8 @@ SYNOPSIS
           --maintenance-window-start=TIME_STAMP
           (--maintenance-window-duration=PT1H23M45S
           | --maintenance-window-end=TIME_STAMP)]
+        [--node-version=NODE_VERSION
+          | --target-node-version=TARGET_NODE_VERSION]
         [--password=PASSWORD --enable-basic-auth
           | --username=USERNAME, -u USERNAME]
         [--reservation=RESERVATION --reservation-affinity=RESERVATION_AFFINITY]
@@ -397,10 +400,9 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: the help of `gcloud beta container clusters create` has no EXAMPLES on this page (alpha and beta show NAME and SYNOPSIS only); this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud beta container clusters create`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-clusters-create-1.md](./container-clusters-create-1.md).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands whose help text on this page has no EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
