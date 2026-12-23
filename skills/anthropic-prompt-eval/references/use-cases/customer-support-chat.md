@@ -7,6 +7,14 @@ Guide to building a customer support chatbot with Claude that answers product qu
 ## Signature / Usage
 
 ```python
+# In your chatbot.py, import these from the config.py you wrote earlier:
+# from config import IDENTITY, TOOLS, MODEL, get_quote
+from anthropic import Anthropic
+from dotenv import load_dotenv
+
+load_dotenv()
+
+
 class ChatBot:
     def __init__(self, session_state):
         self.anthropic = Anthropic()
@@ -39,6 +47,71 @@ class ChatBot:
 
         if "error" in response_message:
             return f"An error occurred: {response_message['error']}"
+
+        if response_message.content[-1].type == "tool_use":
+            tool_use = response_message.content[-1]
+            func_name = tool_use.name
+            func_params = tool_use.input
+            tool_use_id = tool_use.id
+
+            result = self.handle_tool_use(func_name, func_params)
+            self.session_state.messages.append(
+                {"role": "assistant", "content": response_message.content}
+            )
+            self.session_state.messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": tool_use_id,
+                            "content": f"{result}",
+                        }
+                    ],
+                }
+            )
+
+            follow_up_response = self.generate_message(
+                messages=self.session_state.messages,
+                max_tokens=2048,
+            )
+
+            if "error" in follow_up_response:
+                return f"An error occurred: {follow_up_response['error']}"
+
+            response_text = next(
+                (
+                    block.text
+                    for block in follow_up_response.content
+                    if block.type == "text"
+                ),
+                None,
+            )
+            if response_text is None:
+                raise Exception("An error occurred: Unexpected response type")
+            self.session_state.messages.append(
+                {"role": "assistant", "content": response_text}
+            )
+            return response_text
+
+        text_block = next(
+            (block for block in response_message.content if block.type == "text"), None
+        )
+        if text_block is not None:
+            response_text = text_block.text
+            self.session_state.messages.append(
+                {"role": "assistant", "content": response_text}
+            )
+            return response_text
+
+        raise Exception("An error occurred: Unexpected response type")
+
+    def handle_tool_use(self, func_name, func_params):
+        if func_name == "get_quote":
+            premium = get_quote(**func_params)
+            return f"Quote generated: ${premium:.2f} per month"
+
+        raise Exception("An unexpected tool was used")
 ```
 
 ## Options / Props

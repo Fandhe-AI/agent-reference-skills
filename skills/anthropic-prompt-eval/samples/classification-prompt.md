@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing, https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5, https://platform.claude.com/docs/en/about-claude/model-deprecations / last verified: 2026-12-23 -->
 
 # Classification prompt with evaluation workflow
 
@@ -64,8 +64,9 @@ print(f"Routing accuracy: {accuracy * 100}% (needs review: {needs_review})")
 ## Notes
 
 - Adapted from the official ticket routing guide: the prompt is shortened and the evaluation loop is a small stand-in for the guide's evaluation function.
-- `effort: "low"` is the Haiku 5.5 level the official guide uses for ticket routing. `temperature` is omitted because Claude 4.7 and later models accept only the default.
+- `effort: "low"` is the Haiku 5.5 level the official guide uses for ticket routing. `temperature` is omitted: `temperature` / `top_p` / `top_k` are removed in API version `2026-10-21` and return a 400 error there; earlier API versions return it when they are set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview (model-deprecations page).
 - Thinking is on by default on Haiku 5.5 and counts toward `max_tokens`, so the text block is read by type.
 - A declined request returns `stop_reason: "refusal"`; Haiku 5.5 has no server-side fallback, so handle it in the client. As in the guide, the evaluation counts it as a wrong classification.
 - The prompt asks for a summary, not the model's reasoning, because a prompt asking a model to write its reasoning can be declined.
 - Categories must be clear and well-scoped — routing accuracy is directly proportional to how well-defined the category list is. Wire the exact-match evaluator into a held-out labeled ticket set (see `eval-rubric-workflow.md`).
+- Source: <https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing>, <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5>, <https://platform.claude.com/docs/en/about-claude/model-deprecations> (retrieved 2026-12-23).

@@ -88,6 +88,7 @@ def grade_completion(output, golden_answer):
 
 - Tips from the official page: writing hundreds of test cases by hand is hard, so get Claude to help generate more from a baseline set of example test cases; if you don't know which eval methods suit your success criteria, brainstorm with Claude.
 - This page is the prerequisite step referenced by [Prompt engineering overview](../prompt-engineering/overview.md) — establish success criteria and evals before iterating on prompts.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/develop-tests> (retrieved 2026-12-23).
 
 ## Related
 

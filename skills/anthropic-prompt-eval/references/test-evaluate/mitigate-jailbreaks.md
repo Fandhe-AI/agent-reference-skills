@@ -57,6 +57,7 @@ Combine multiple layers for robust protection — for example a financial-adviso
 
 - With the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) or the browser use tool, Anthropic runs additional classifiers on what the tools return (screenshots, page text). They scan for potential prompt injections and steer Claude to check whether the instruction really came from the user before acting; see those tool pages for details and opt-out information.
 - Structured Outputs schema mechanics are documented in anthropic-api-core; this page covers the guardrail-design pattern only.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks> (retrieved 2026-12-23).
 
 ## Related
 

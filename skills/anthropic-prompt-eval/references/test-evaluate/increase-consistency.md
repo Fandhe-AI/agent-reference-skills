@@ -33,6 +33,7 @@ For role-based applications: use the [system prompt to set the role](../prompt-e
 ## Notes
 
 - Structured Outputs (JSON schema conformance) and prefill support/removal by model generation are anthropic-api-core topics; this page covers the prompt-engineering-level techniques.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency> (retrieved 2026-12-23).
 
 ## Related
 

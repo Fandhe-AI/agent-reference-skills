@@ -45,6 +45,7 @@ print(next(block.text for block in message.content if block.type == "text"))
 ## Notes
 
 - `max_tokens` and streaming event mechanics are anthropic-api-core parameter/API topics; this page covers the latency-reduction strategy.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency> (retrieved 2026-12-23).
 
 ## Related
 

@@ -94,7 +94,7 @@ If it makes unrequested changes or sends unrequested messages, use the text abov
 Make the smallest change that fully does what the user asked. If they only ask a question, answer it without changing anything. If you think another change or a message to someone else would help, suggest it instead of doing it.
 ```
 
-Together they made unwanted changes and messages much less common on office tasks (less help on coding); the model also sometimes skipped small wanted fixes that weren't explicitly requested. Keep approval requirements for risky or irreversible actions enforced in your application.
+Together they made unwanted changes and messages much less common on office tasks (less help on coding); the model also sometimes skipped small wanted fixes that weren't explicitly requested.
 
 ## Limit long web research
 
