@@ -64,6 +64,7 @@ class ToggleAction : ActionCallback {
 - Use a distinct `GlanceStateDefinition` per widget UI variant; the definition itself should not change once set, only the stored data.
 - Package: `androidx.glance.state` (base module) with app-widget update helpers in `androidx.glance.appwidget.state`, artifacts `androidx.glance:glance` / `androidx.glance:glance-appwidget`.
 
+- The `MyAppWidget` / `ToggleAction` example is self-written against the 1.2.0 APIs, not taken from the official docs.
 - `updateAppWidgetState` alone does not redraw the widget; follow it with `update(context, glanceId)` or `updateAll(context)`.
 - Source: https://developer.android.com/develop/ui/compose/glance/glance-app-widget (fetched 2026-12-23).
 - Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).

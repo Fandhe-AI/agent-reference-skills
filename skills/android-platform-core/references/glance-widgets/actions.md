@@ -54,6 +54,18 @@ class RefreshAction : ActionCallback {
         glanceId: GlanceId,
         parameters: ActionParameters
     ) {
+        // TODO implement
+    }
+}
+```
+
+```kotlin
+class RefreshAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters
+    ) {
         // do some work but offset long-term tasks (e.g a Worker)
         MyAppWidget().update(context, glanceId)
     }

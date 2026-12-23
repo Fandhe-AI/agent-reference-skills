@@ -60,6 +60,7 @@ if (Build.VERSION.SDK_INT >= 37) {
 - Status bar chip text precedence for promoted notifications: (1) `setShortCriticalText` (an empty string forces an icon-only chip, `null` falls through), (2) the critical metric unless `METRIC_INDEX_NONE` is set, (3) the `when` timestamp or chronometer if enabled.
 - Lower Android versions: the guide and the KDoc say the notification falls back to the standard layout without metrics. The source also annotates the `MetricStyle()` constructor and the `TimeDifference` factories with `@RequiresApi(37)` (the class itself is `@RequiresApi(26)`).
 - The signatures above are those of the compat classes; platform `Notification.MetricStyle` and `Notification.Metric` sources were not checked.
+- The KDoc example uses `FORMAT_CHRONOMETER_AUTOMATIC`, which `core` 1.20.0 does not define, and omits `build()`; the example above is adapted accordingly.
 - Source: https://developer.android.com/develop/ui/views/notifications/metric-style (fetched 2026-12-23).
 - Source: `androidx.core:core:1.20.0` sources.jar, https://dl.google.com/android/maven2/androidx/core/core/1.20.0/core-1.20.0-sources.jar (fetched 2026-12-23).
 
