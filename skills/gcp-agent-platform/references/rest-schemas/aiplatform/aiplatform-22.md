@@ -2092,6 +2092,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1RuntimeArtifact.customProperties` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use RuntimeArtifact.metadata instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1RuntimeArtifact.properties` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use RuntimeArtifact.metadata instead."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
+- Formula in the table: the Discovery description of `GoogleCloudAiplatformV1beta1ReinforcementTuningHyperParameters.checkpointInterval` ends with "total_steps = epoch_count * samples_per_prompt / total_prompts_in_dataset" in triple backticks; this page writes it as inline code, with the same text.
 
 ## Related
 

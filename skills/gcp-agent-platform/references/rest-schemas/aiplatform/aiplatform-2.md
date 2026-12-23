@@ -2174,6 +2174,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GenaiVertexV1TranscriptionConfig.diarizationMode` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GenaiVertexV1TranscriptionConfig.timestampGranularities` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
+- Enum default in the table: the sentence about `CONTENT_LAYER_UNSPECIFIED` in the `GenaiVertexV1DocumentContentPageProcessingOptions.contentLayers` row comes from the `enumDescriptions` entry of that value in the Discovery document ("Default to PAGE_IMAGE when page options are configured."), not from the field description.
 
 ## Related
 

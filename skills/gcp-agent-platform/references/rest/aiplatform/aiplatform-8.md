@@ -1868,7 +1868,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format: `projects/{project}/locations/{location}/endpoints/{endpoint}` |
+| `endpoint` | path | string | yes | Required. The name of the Endpoint requested to serve the prediction. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/publishers/{publishersId}/models/{modelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `invokeId` | path | string | yes | — |
 
 ### `aiplatform.projects.locations.publishers.models.predict` parameters

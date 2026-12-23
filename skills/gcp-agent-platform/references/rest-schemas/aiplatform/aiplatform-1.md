@@ -2145,6 +2145,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GenaiAudioDelta.rate` (v1beta1) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use sample_rate instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `sampleRate` (`sample_rate` in the description).
 - Deprecated: `GenaiModelOutputStep.error` (v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
+- Enum default in the table: the sentence about `CONTENT_LAYER_UNSPECIFIED` in the `GenaiDocumentContentPageProcessingOptions.contentLayers` row comes from the `enumDescriptions` entry of that value in the Discovery document ("Default to PAGE_IMAGE when page options are configured."), not from the field description.
 
 ## Related
 
