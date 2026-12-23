@@ -29,7 +29,7 @@ abstract class AppDatabase : RoomDatabase() {
 - This is the Android Room persistence library (Kotlin, `androidx.room3`, Room 3.0+) — distinct from the same-named concept in other skills.
 - Room 3.0 (stable since July 2026) renamed the package from `androidx.room` to `androidx.room3` (artifacts `androidx.room3:room3-runtime` / `androidx.room3:room3-compiler`) to avoid clashing with Room 2.x, and dropped Java/KAPT support in favor of Kotlin-only KSP code generation. Legacy Room 2.x docs remain at `/training/data-storage/room/v2`; see the [Room 2.x → 3.0 migration guide](https://developer.android.com/training/data-storage/room/migration-2-to-3) for the full list of breaking changes.
 - Combine with `@ColumnTypeConverters` (renamed from `@TypeConverters` in Room 3.0) on the same class to register converters at the database level.
-- Instantiate via `Room.databaseBuilder<AppDatabase>(context, "database-name")`, not directly; see [Room.databaseBuilder / RoomDatabase.Builder](./room-database-builder.md) for the Room 3.0 generic builder signature and mandatory `setDriver()` call.
+- Instantiate via `Room.databaseBuilder<AppDatabase>(context, "database-name")`, not directly; see [Room.databaseBuilder / RoomDatabase.Builder](./room-database-builder.md) for the Room 3.0 generic builder signature and `setDriver()` (optional on Android, required on other targets).
 
 ## Related
 

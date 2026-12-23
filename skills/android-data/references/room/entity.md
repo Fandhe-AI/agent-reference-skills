@@ -25,7 +25,7 @@ data class User(
 
 ## Notes
 
-- This is the Android Room persistence library (Kotlin, `androidx.room`) — distinct from the same-named concept in other skills.
+- This is the Android Room persistence library (Kotlin, `androidx.room3`, Room 3.0+) — distinct from the same-named concept in other skills.
 - Table and column names are case-insensitive in SQLite.
 - Room requires public fields or getter/setter access; Kotlin data classes are recommended.
 - Composite primary key example: `@Entity(primaryKeys = ["firstName", "lastName"])`.

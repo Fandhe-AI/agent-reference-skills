@@ -5,7 +5,7 @@ Room databases are tested with JUnit tests running on an Android device, typical
 ## Signature / Usage
 
 ```kotlin
-import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import kotlinx.coroutines.test.runTest
 
 @RunWith(AndroidJUnit4::class)
 class SimpleEntityReadWriteTest {
@@ -16,8 +16,8 @@ class SimpleEntityReadWriteTest {
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder<TestDatabase>(context)
-            .setDriver(BundledSQLiteDriver())
-            .build()
+                .setDriver(BundledSQLiteDriver())
+                .build()
         userDao = db.userDao()
     }
 
@@ -28,7 +28,7 @@ class SimpleEntityReadWriteTest {
 
     @Test
     fun writeUserAndReadInList() = runTest {
-        val user = TestUtil.createUser(3).apply { setName("george") }
+        val user = User(3, "george")
         userDao.insert(user)
         val byName = userDao.findUsersByName("george")
         assertEquals(byName.single(), user)
@@ -73,6 +73,7 @@ class MigrationTest {
 - Migration tests use `MigrationTestHelper` combined with exported schema JSON files (`room3 { schemaDirectory(...) }` via the Room Gradle plugin).
 - DAOs can be mocked directly in unit tests without instantiating a full database.
 - Android Studio's Database Inspector (4.1+) supports live querying/editing of a running app's Room database.
+- Source: https://developer.android.com/training/data-storage/room/testing-db (retrieved 2026-12-23)
 
 ## Related
 
