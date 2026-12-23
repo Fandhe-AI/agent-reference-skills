@@ -66,7 +66,7 @@ const result = streamText({
 - Model requests through AI Gateway are billable and require available credits or a billing method on the Vercel account.
 - If `AI_GATEWAY_API_KEY` is present locally, the AI SDK uses it instead of OIDC.
 - The AI SDK also supports first-party, OpenAI-compatible, and community providers for a direct connection.
-- Source: https://nextjs.org/docs/app/guides/ai-models (v16.5.3). The AI SDK (`ai`) is a separate package; its signatures here come from the Next.js guide only.
+- Source: https://nextjs.org/docs/app/guides/ai-models (v16.5.3). The AI SDK (`ai`) is a separate package: `createTextStreamResponse`, `toTextStream`, and `result.stream` were checked against the `ai@7.1.18` type definitions, and both model IDs against `@ai-sdk/gateway@4.0.179`.
 
 ## Related
 
