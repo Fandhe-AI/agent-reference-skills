@@ -8,28 +8,26 @@ Returns individual field state (Since 7.25.0). Useful for retrieving nested fiel
 import { useForm } from "react-hook-form"
 
 export default function App() {
-  const {
-    register,
-    getFieldState,
-    formState: { isDirty, isValid },
-  } = useForm({
+  const { register, getFieldState, formState } = useForm({
     mode: "onChange",
+
     defaultValues: {
       firstName: "",
     },
   })
 
   // you can invoke before render or within the render function
-  const fieldState = getFieldState("firstName")
+
+  const fieldState = getFieldState("firstName", formState)
 
   return (
     <form>
       <input {...register("firstName", { required: true })} />{" "}
-      <p>{getFieldState("firstName").isDirty && "dirty"}</p>{" "}
-      <p>{getFieldState("firstName").isTouched && "touched"}</p>
+      <p>{fieldState.isDirty && "dirty"}</p>{" "}
+      <p>{fieldState.isTouched && "touched"}</p>
       <button
         type="button"
-        onClick={() => console.log(getFieldState("firstName"))}
+        onClick={() => console.log(getFieldState("firstName", formState))}
       >
         field state
       </button>
@@ -44,7 +42,7 @@ export default function App() {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `name` | `string` | Registered field name. |
+| `name` | `string` | Field path whose current state you want to read. |
 | `formState` | `object` | Optional. Only required if `formState` has not been read from or subscribed to via `useForm`, `useFormContext` or `useFormState`. |
 
 Return:
@@ -52,32 +50,46 @@ Return:
 | Name | Type | Description |
 |------|------|-------------|
 | `isDirty` | `boolean` | Field is modified. Condition: subscribe to `dirtyFields`. |
-| `isTouched` | `boolean` | Field has received a focus and blur event. Condition: subscribe to `touchedFields`. |
+| `isTouched` | `boolean` | Whether the field is marked as touched. Condition: subscribe to `touchedFields`. |
 | `invalid` | `boolean` | Field is not valid. Condition: subscribe to `errors`. |
-| `isValidating` | `boolean` | Since 7.51.0. Field is currently being validated. Condition: subscribe to `isValidating`. |
+| `isValidating` | `boolean` | Since 7.51.0. Field is currently being validated. Condition: subscribe to `validatingFields`. |
 | `error` | `undefined \| FieldError` | Field error object. Condition: subscribe to `errors`. |
 
 ## Notes
 
-- The name must match a registered field name: `getFieldState("test")` after `register("test")` returns state; `getFieldState("non-existent-name")` returns default/false state.
-- `getFieldState` works by subscribing to form state updates. Subscribe at `useForm`, `useFormContext` or `useFormState` and the second argument is no longer required:
+- Pass the field path whose state you want to read. If no state has been recorded for that path, the boolean properties are `false` and `error` is `undefined`. State can still exist for an unregistered field, for example after calling `setError` with that path.
 
   ```javascript
-  const { register, formState: { isDirty } } = useForm()
-  register("test")
-  getFieldState("test") // ✅
+  register("test") // registers the input
+  getFieldState("test") // ✅ returns state for the registered field
+  getFieldState("non-existent-name") // returns the default state if no state was recorded
+  setError("non-existent-name", { type: "server", message: "Not found" })
+  getFieldState("non-existent-name").error // the manually set error
   ```
 
-- When form state subscription is not set up, pass the entire `formState` as the second argument:
+- To keep the result current during render, subscribe to the matching form-state properties (`dirtyFields`, `touchedFields`, `errors`, or `validatingFields`) through `useForm`, `useFormContext`, or `useFormState`. For example, read `dirtyFields` for a field's `isDirty`, not the form's aggregate `isDirty`. Once the property is subscribed, `getFieldState` does not need its second argument.
 
   ```javascript
-  const { register } = useForm()
+  const {
+    register,
+    getFieldState,
+    formState: { dirtyFields },
+  } = useForm()
   register("test")
-  const { isDirty } = getFieldState("test") // ❌ formState isDirty is not subscribed at useForm
-  const { register, formState } = useForm()
-  const { isDirty } = getFieldState("test", formState) // ✅ formState.isDirty subscribed
+  const { isDirty } = getFieldState("test")
   ```
-- Source: https://react-hook-form.com/docs/useform/getfieldstate (documentation master c0511c9, fetched 2026-11-14)
+
+- You can also pass a scoped `useFormState` result as the second argument. Reading field state through that result sets up the relevant subscriptions.
+
+  ```javascript
+  const { control, register, getFieldState } = useForm()
+  const formState = useFormState({ control, name: "test", exact: true })
+  register("test")
+  const { isDirty, isTouched } = getFieldState("test", formState)
+  ```
+
+- The official troubleshooting text below still speaks of a registered field name, while the official rules above say state can also exist for an unregistered path (for example after `setError`).
+- Source: https://react-hook-form.com/docs/useform/getfieldstate (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
