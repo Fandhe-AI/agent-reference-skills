@@ -31,6 +31,7 @@ print(classifier.validationMetrics.confusionDataFrame)
 - macOS 10.14+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - For unbalanced datasets, prefer `precisionRecallDataFrame` over `classificationError` alone
 - Each trained model exposes separate `trainingMetrics` and `validationMetrics`
+- `confusionDataFrame` and `precisionRecallDataFrame` require macOS 14.0+ / iOS 17.0+ (checked against the Xcode 27.3 SDK)
 - Source: https://developer.apple.com/documentation/createml/mlclassifiermetrics (retrieved 2026-12-24)
 
 ## Related

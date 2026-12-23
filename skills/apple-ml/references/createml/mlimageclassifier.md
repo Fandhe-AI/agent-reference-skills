@@ -39,6 +39,7 @@ try classifier.write(to: modelURL, metadata: nil)
 - Use `train(trainingData:parameters:sessionParameters:)` for async training with progress and checkpointing
 - Use `makeTrainingSession` + `resume` for full session control (pause/resume across launches)
 - `prediction(from:)` returns the predicted label string; `predictionWithConfidence(from:)` is not available on this type — use `evaluation(on:)` for metrics
+- `job.result.values` requires macOS 12.0+ / iOS 15.0+ (checked against the Xcode 27.3 SDK); on earlier versions, subscribe with `sink`
 - Source: https://developer.apple.com/documentation/createml/mlimageclassifier (retrieved 2026-12-24)
 
 ## Related

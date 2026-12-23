@@ -39,6 +39,7 @@ func write(to: URL, metadata: MLModelMetadata?) throws
 - Train with tabular data that has columns for the recommendation items and the groups the items belong to; an optional rating column gives higher-rated items more weight than lesser or negative ratings
 - Save as an `.mlmodel` file and drag it into the Xcode Project navigator; recommendations then run on-device, keeping user data on the device
 - Deprecated per the source page: `recommendations(fromUsers:maxCount:restrictingToItems:excluding:excludingObserved:)`, `getSimilarItems(fromItems:maxCount:)`, and `MLIdentifier`
+- The `DataFrame`-based `init(trainingData:userColumn:itemColumn:ratingColumn:parameters:)` and `evaluation(on:userColumn:itemColumn:ratingColumn:cutoffs:excludingObserved:)` require macOS 13.0+ (checked against the Xcode 27.3 SDK)
 - Source: https://developer.apple.com/documentation/createml/mlrecommender (retrieved 2026-12-24)
 
 ## Related

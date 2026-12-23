@@ -28,7 +28,7 @@ state.withMultiArray(for: "accumulator") { stateMultiArray in
 | Name | Type | Description |
 |------|------|-------------|
 | `withMultiArray(for:_:)` | method, `rethrows` | Access a named state buffer via a closure |
-| `withMultiArray(_:)` | method `throws` | Deprecated method to access the state buffer |
+| `withMultiArray(_:)` | method, `throws` | Deprecated method to access the state buffer |
 
 ## Notes
 

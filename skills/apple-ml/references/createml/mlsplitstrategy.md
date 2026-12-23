@@ -29,6 +29,7 @@ var fixedParams = MLImageClassifier.ModelParameters(
 
 - macOS 10.15+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - `resolve(count:)` returns the concrete `(ratio: Double, seed: Int)` tuple for a given dataset size
+- The `ModelParameters` initializer used in this example (`validation:augmentation:`) requires macOS 11.0+ (checked against the Xcode 27.3 SDK)
 - Source: https://developer.apple.com/documentation/createml/mlsplitstrategy (retrieved 2026-12-24)
 
 ## Related

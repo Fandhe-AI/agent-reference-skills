@@ -96,7 +96,7 @@ Declaration: `final actor SpeechAnalyzer`.
 | `static bestAvailableAudioFormat(compatibleWith:considering:)` | `async -> AVAudioFormat?` | Same, taking the natural format of the audio into account. |
 | `prepareToAnalyze(in:)` / `prepareToAnalyze(in:withProgressReadyHandler:)` | methods | Proactively load system resources ("preheat") after setting modules. |
 | `setVolatileRangeChangedHandler(_:)` / `volatileRange` | method / property | Monitor analysis. |
-| `setContext(_:)` / `context` | method / property | Manage the `AnalysisContext`. |
+| `setContext(_:)` / `context` | method, `async throws` / property, `{ get async }` | Manage the `AnalysisContext`. |
 
 ## Notes
 
