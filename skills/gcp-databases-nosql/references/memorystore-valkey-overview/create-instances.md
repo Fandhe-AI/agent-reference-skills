@@ -117,6 +117,7 @@ gcloud memorystore instances create INSTANCE \
 | `--mode` | `cluster` or `cluster-disabled`; defaults to Cluster Mode Enabled when omitted; cannot be changed later. |
 | `--zone-distribution-config-mode` | `single-zone` or `multi-zone` (default `multi-zone`). |
 | `--zone-distribution-config` (`ZONE`) | Zone for the nodes; applies only with `single-zone`. |
+| `--zone-distribution-config-zones` (`ZONE_1,ZONE_2,ZONE_3`) | Zones of a `multi-zone` instance; specify three to require three zones; not applicable to single-zone instances; can't be changed after creation. |
 
 Console options (same for both zone types): replicas default 1 (0-5); Security: IAM Auth, Token Auth or Disabled (IAM/Token Auth turns on in-transit encryption TLS automatically); CA mode: Per-instance CA, Customer-managed CA (requires a CA pool) or Shared CA; Encryption: Google-managed key or Cloud KMS CMEK; data persistence: No persistence, AOF or Memory Snapshot; automated daily backups retained `1` to `365` days (default `35`); maintenance Default or Custom; version default 9.1.
 
