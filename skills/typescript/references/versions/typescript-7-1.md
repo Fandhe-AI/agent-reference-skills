@@ -92,6 +92,7 @@ Proposed library methods now in `--lib esnext`: `Promise.allKeyed`, `Promise.all
 
 - Source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ (retrieved 2026-12-23).
 - Imports matching these ambient declarations are not validated against files on disk. The declarations are not part of the built-in libraries; the announcement recommends that libraries not ship them and that end users declare them in their own projects.
+- **Security**: `--runExternalCode` lets content mappers, which are arbitrary executables, run during compilation. Use it only for projects and packages you trust.
 - Source imports of JavaScript files have little use so far, and many environments and tools do not support them yet.
 - With `--rewriteRelativeImportExtensions`, a dynamic path import combined with content mappers that specify `outputExtensions` and an `include` filter triggers a new error. With `--disableDynamicImportExtensionRewriting`, you are responsible for writing the correct path.
 - Performance: the announcement reports memory reductions of 26.6% to 49.2% on the projects it measured, plus build-speed optimizations.

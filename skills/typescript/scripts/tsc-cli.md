@@ -121,3 +121,7 @@ Ignores a discovered tsconfig and builds with the command-line options and files
 ```sh
 tsc --ignoreConfig foo.ts
 ```
+
+## Notes
+
+- Source: https://www.typescriptlang.org/docs/handbook/compiler-options.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`).

@@ -15,7 +15,7 @@ user-invocable: false
 - tsc 本体: TypeScript 7.1.2（npm latest、Go 製ネイティブ版）。原本は microsoft/TypeScript のタグ `v7.1.2` の [README.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/README.md) / [tsc/CHANGES.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/CHANGES.md) と公式ブログ [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)
 - `project-config`・`content-mappers`・`scripts`・`samples` のうち再取得したページ（取得日を記載したページ）: microsoft/TypeScript-Website の commit [`0f42ac73308b35e5d595f1a6d8c593e59be05054`](https://github.com/microsoft/TypeScript-Website/tree/0f42ac73308b35e5d595f1a6d8c593e59be05054)（取得日 2026-12-23）
 - `tsconfig`・`reference`・handbook 系（未追従、後続で更新）: TypeScript 6.0 記述。同リポジトリの commit [`04569788cf46f97e2f16356639bc9635c88c0a61`](https://github.com/microsoft/TypeScript-Website/tree/04569788cf46f97e2f16356639bc9635c88c0a61)（取得日 2026-10-16）
-- 7.0 の型・エラーの挙動は 6.0 と同じ（typescript-go `typescript/v7.0.2` の README）。7.1 の差は [references/versions/typescript-7-1.md](references/versions/typescript-7-1.md)
+- 7.0 の型・エラーの挙動は 6.0 と同じ（typescript-go `typescript/v7.0.2` の README）。例外は競合する宣言のエラー報告（7.x は競合に関わる全宣言でエラー、`tsc/CHANGES.md` v7.1.2）。7.1 の差は [references/versions/typescript-7-1.md](references/versions/typescript-7-1.md)
 
 ## ディレクトリ構成
 
