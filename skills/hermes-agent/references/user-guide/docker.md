@@ -45,7 +45,7 @@ docker run -d \
   nousresearch/hermes-agent gateway run
 ```
 
-Interactive sign-in inside the running container (then restart the gateway):
+A non-loopback `webapp.host` or `public_url` requires a Webapp sign-in provider, so finish setup by configuring one inside the running container, then restart the gateway:
 
 ```sh
 # Nous Portal OAuth (recommended for tunnels and public hosts)

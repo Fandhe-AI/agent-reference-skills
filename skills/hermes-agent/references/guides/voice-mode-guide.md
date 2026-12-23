@@ -97,6 +97,7 @@ tts:
 
 ## Notes
 
+- Source: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
 ### CLI Voice Workflow
 
 Press record hotkey (default `Ctrl+B`) → speak → silence auto-stops recording → transcription runs → agent responds with spoken output.
@@ -151,8 +152,6 @@ This progression keeps the debugging surface small.
 | Transcribes but no speech output | Verify TTS config, API quotas, `ffmpeg` installation |
 | Poor transcription quality | Quieter environment, raise `silence_threshold`, use larger model |
 | Server-only failures | Bot likely requires `@mention` by default |
-
-- Source: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
 
 ## Related
 
