@@ -10,7 +10,7 @@ Exchange an ID token for a session cookie, check it on each request, and revoke 
 
 Snippet taken from <https://firebase.google.com/docs/auth/admin/manage-cookies>
 
-Adapted (not in the official docs): the imports, the app setup, and the body and cookie parsers are added. The later examples use the same `app` and `getAuth`.
+Adapted (not in the official docs): the imports, the app setup, the body and cookie parsers, and the check of the request body are added. The later examples use the same `app` and `getAuth`.
 
 ```javascript
 import express from "express";
@@ -23,7 +23,14 @@ const app = express();
 app.use(express.json());
 app.use(cookieParser());
 
+const isNonEmptyString = (value) => typeof value === 'string' && value.length > 0;
+
 app.post('/sessionLogin', (req, res) => {
+  // Reject requests without the required fields.
+  if (!isNonEmptyString(req.body?.idToken) || !isNonEmptyString(req.body?.csrfToken)) {
+    res.status(400).send('BAD REQUEST');
+    return;
+  }
   // Get the ID token passed and the CSRF token.
   const idToken = req.body.idToken.toString();
   const csrfToken = req.body.csrfToken.toString();
@@ -102,6 +109,7 @@ app.post('/sessionLogout', (req, res) => {
 
 - Source: https://firebase.google.com/docs/auth/admin/manage-cookies (retrieved 2026-12-23)
 - The sign-out example revokes all sessions of the user, on every device.
+- Adapted: the official example calls `toString()` on the body fields without checking them, so a request without them throws and returns a 500 error.
 - The examples expect a JSON request body and a CSRF token that your login page sets in both the body and the `csrfToken` cookie.
 - For sensitive applications, also require a recent sign-in before creating the cookie; see the reference page.
 

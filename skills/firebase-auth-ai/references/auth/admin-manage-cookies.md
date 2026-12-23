@@ -154,6 +154,7 @@ To verify with a third-party JWT library:
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/manage-cookies (retrieved 2026-12-23)
+- The login example does not check the request body. Return a 400 error when `idToken` or `csrfToken` is missing or is not a non-empty string; otherwise `toString()` throws and the server returns a 500 error. See the [session cookie sample](../../samples/session-cookie-login.md).
 - Protect the login endpoint against CSRF and keep the cookie `httpOnly` and `secure`.
 - Session cookies cannot be used with other Firebase services; enforce permissions server side after verifying them.
 - Verification needs a project ID: a service account credential, the app option, or the `GCLOUD_PROJECT` environment variable.
