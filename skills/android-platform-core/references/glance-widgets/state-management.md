@@ -22,6 +22,74 @@ public suspend fun updateAppWidgetState(
 )
 ```
 
+Read the state in the composition, and update it from an `ActionCallback`:
+
+Adapted (not in the official docs): the imports, `providePreview`, and the receiver class are omitted from the androidx demo.
+
+Snippet taken from https://github.com/androidx/androidx/blob/e6d33dd5d0a60001a5784d84123b05308d35f410/glance/glance-appwidget/integration-tests/demos/src/main/java/androidx/glance/appwidget/demos/DefaultStateAppWidget.kt
+
+```kotlin
+// Defines a state key for [currentState]
+private val CountClicksKey = intPreferencesKey("CountClicks")
+
+// Defines an action key for [actionRunCallback]
+private val ClickValueKey = ActionParameters.Key<Int>("ClickValue")
+
+class DefaultStateAppWidget : GlanceAppWidget() {
+
+    override suspend fun provideGlance(context: Context, id: GlanceId) = provideContent {
+        // Get the current stored value for the given Key.
+        val count = currentState(CountClicksKey) ?: 0
+        Content(count)
+    }
+
+    @Composable
+    private fun Content(count: Int) {
+        Row(
+            modifier =
+                GlanceModifier.fillMaxSize()
+                    .appWidgetBackground()
+                    .padding(16.dp)
+                    .background(R.color.default_widget_background),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Button(
+                modifier = GlanceModifier.defaultWeight(),
+                text = "-",
+                style = TextStyle(textAlign = TextAlign.Center),
+                onClick = actionRunCallback<ClickAction>(actionParametersOf(ClickValueKey to -1)),
+            )
+            Text(
+                modifier = GlanceModifier.defaultWeight(),
+                text = "$count",
+                style = TextStyle(textAlign = TextAlign.Center),
+            )
+            Button(
+                modifier = GlanceModifier.defaultWeight(),
+                text = "+",
+                style = TextStyle(textAlign = TextAlign.Center),
+                onClick = actionRunCallback<ClickAction>(actionParametersOf(ClickValueKey to 1)),
+            )
+        }
+    }
+}
+
+class ClickAction : ActionCallback {
+    override suspend fun onAction(
+        context: Context,
+        glanceId: GlanceId,
+        parameters: ActionParameters,
+    ) {
+        // Get the current state of the given widget and the value provided in the ActionParameters
+        updateAppWidgetState(context, glanceId) { state ->
+            state[CountClicksKey] = (state[CountClicksKey] ?: 0) + (parameters[ClickValueKey] ?: 0)
+        }
+        // Trigger the widget update
+        DefaultStateAppWidget().update(context, glanceId)
+    }
+}
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -39,7 +107,10 @@ public suspend fun updateAppWidgetState(
 - Use a distinct `GlanceStateDefinition` per widget UI variant; the definition itself should not change once set, only the stored data.
 - Package: `androidx.glance.state` (base module) with app-widget update helpers in `androidx.glance.appwidget.state`, artifacts `androidx.glance:glance` / `androidx.glance:glance-appwidget`.
 
+- The usage example is adapted from the androidx Glance demo by omitting the imports, `providePreview`, and the receiver class. `R.color.default_widget_background` is a resource of the demo app; use your own color.
+- `currentState(key)` is an overload that reads one `Preferences.Key` value and returns `null` if it is not set.
 - `updateAppWidgetState` alone does not redraw the widget; follow it with `update(context, glanceId)` or `updateAll(context)`.
+- Source: https://github.com/androidx/androidx/blob/e6d33dd5d0a60001a5784d84123b05308d35f410/glance/glance-appwidget/integration-tests/demos/src/main/java/androidx/glance/appwidget/demos/DefaultStateAppWidget.kt (usage example; fetched 2026-12-24).
 - Source: https://developer.android.com/develop/ui/compose/glance/create-app-widget (redraw after `updateAppWidgetState`; fetched 2026-12-24).
 - Source: https://developer.android.com/develop/ui/compose/glance/glance-app-widget (fetched 2026-12-23).
 - Source: `androidx.glance:glance:1.2.0` sources.jar (`GlanceStateDefinition`, `currentState`), https://dl.google.com/android/maven2/androidx/glance/glance/1.2.0/glance-1.2.0-sources.jar (fetched 2026-12-24).
