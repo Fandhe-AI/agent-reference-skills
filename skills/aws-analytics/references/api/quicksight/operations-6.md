@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 ---
 
 # Amazon QuickSight operations (quicksight) (part 6/7)
@@ -175,7 +175,7 @@ Request (`UpdateAgentRequest`):
 | `IconId` | string | body | no | length 1..200 | The icon identifier for the agent. |
 | `StarterPrompts` | list<string> | body | no | length 0..3; sensitive | A list of starter prompts that are displayed to users when they begin interacting with the agent. |
 | `WelcomeMessage` | string | body | no | length 0..300; sensitive | The welcome message that is displayed when a user starts a conversation with the agent. |
-| `CustomPromptInput` | [CustomPromptInput](shapes-2.md#custompromptinput) | body | no | sensitive | The custom prompt configuration for the agent. |
+| `CustomPromptInput` | [CustomPromptInput](shapes-13.md#custompromptinput) | body | no | sensitive | The custom prompt configuration for the agent. |
 | `SpacesToAdd` | list<string> | body | no | length 0..10 | The Amazon Resource Names (ARNs) of the spaces to attach to the agent. |
 | `SpacesToRemove` | list<string> | body | no | length 0..10 | The Amazon Resource Names (ARNs) of the spaces to detach from the agent. |
 | `ActionConnectorsToAdd` | list<string> | body | no | length 0..10 | The Amazon Resource Names (ARNs) of the action connectors to attach to the agent. |
@@ -723,7 +723,7 @@ Response (`UpdateDataSourceResponse`):
 | `RequestId` | string | body |  | The Amazon Web Services request ID for this operation. |
 | `Status` | integer | status code | model default `0` | The HTTP status of the request. |
 
-Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-2.md#conflictexception), [`CustomerManagedKeyUnavailableException`](shapes-2.md#customermanagedkeyunavailableexception), [`InternalFailureException`](shapes-5.md#internalfailureexception), [`InvalidParameterValueException`](shapes-5.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-6.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception)
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-2.md#conflictexception), [`CustomerManagedKeyUnavailableException`](shapes-13.md#customermanagedkeyunavailableexception), [`InternalFailureException`](shapes-5.md#internalfailureexception), [`InvalidParameterValueException`](shapes-5.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-6.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception)
 
 ### `UpdateDataSourcePermissions`
 
@@ -1459,12 +1459,12 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `UpdateDataSet`: `LogicalTableMap` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Only used in the legacy data preparation experience.", since "2025-10-23"); `RowLevelPermissionDataSet` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Only used in the legacy data preparation experience.", since "2025-10-23"); `RowLevelPermissionTagConfiguration` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Only used in the legacy data preparation experience.", since "2025-10-23").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/quicksight/2018-04-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_quicksight.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/quicksight/2018-04-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/quicksight/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/quicksight/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

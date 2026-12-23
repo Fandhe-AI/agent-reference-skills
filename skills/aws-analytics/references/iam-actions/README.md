@@ -18,7 +18,7 @@
 | `emr-containers` | IAM actions of Amazon EMR on EKS (EMR Containers) (25 actions, 5 resource types, 5 condition keys) | [emr-containers.md](emr-containers.md) |
 | `emr-serverless` | IAM actions of Amazon EMR Serverless (25 actions, 3 resource types, 3 condition keys) | [emr-serverless.md](emr-serverless.md) |
 | `entityresolution` | IAM actions of AWS Entity Resolution (40 actions, 5 resource types, 3 condition keys) | [entityresolution.md](entityresolution.md) |
-| `es` | IAM actions of Amazon OpenSearch Service (138 actions, 5 resource types, 5 condition keys) | [es.md](es.md) |
+| `es` | IAM actions of Amazon OpenSearch Service (146 actions, 7 resource types, 5 condition keys) | [es.md](es.md) |
 | `firehose` | IAM actions of Amazon Kinesis Firehose (12 actions, 1 resource types, 3 condition keys) | [firehose.md](firehose.md) |
 | `glue` (part 1/2) | IAM actions of AWS Glue (350 actions, 25 resource types, 14 condition keys) | [glue-1.md](glue-1.md) |
 | `glue` (part 2/2) | IAM actions of AWS Glue (350 actions, 25 resource types, 14 condition keys) | [glue-2.md](glue-2.md) |
