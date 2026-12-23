@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
 ---
 
 # Elastic Load Balancing data types (elastic-load-balancing-v2) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `elastic-load-balancing-v2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json#L1069-L1079 (shape `ClientCertificateIdentityFilterAction`, lines 1069-1079 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json#L1069-L1079 (shape `ClientCertificateIdentityFilterAction`, lines 1069-1079 of the model file, verbatim):
 
 ```json
     "com.amazonaws.elasticloadbalancingv2#ClientCertificateIdentityFilterAction": {
@@ -1150,6 +1150,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ProtocolVersion` | string | no |  | [HTTP/HTTPS protocol] The protocol version. The possible values are `GRPC`, `HTTP1`, and `HTTP2`. |
 | `IpAddressType` | [TargetGroupIpAddressTypeEnum](shapes-1.md#targetgroupipaddresstypeenum) | no |  | The IP address type. The default value is `ipv4`. |
 | `TargetControlPort` | integer | no | range 1..65535 | The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature. |
+| `QuicCidEncryption` | [QuicCidEncryption](shapes-2.md#quiccidencryption) | no |  | The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group. |
 
 ### TargetGroupAssociationLimitException
 
@@ -1461,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

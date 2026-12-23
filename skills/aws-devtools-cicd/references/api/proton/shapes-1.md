@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/proton/service/2020-07-20/proton-2020-07-20.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json
 ---
 
 # AWS Proton data types (proton)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `proton`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/proton/service/2020-07-20/proton-2020-07-20.json#L11608-L11621 (shape `TemplateVersionSourceInput`, lines 11608-11621 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json#L11608-L11621 (shape `TemplateVersionSourceInput`, lines 11608-11621 of the model file, verbatim):
 
 ```json
     "com.amazonaws.proton#TemplateVersionSourceInput": {
@@ -903,7 +903,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/proton/service/2020-07-20/proton-2020-07-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
