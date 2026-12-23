@@ -79,9 +79,8 @@ exports.firestoreTriggerAsia = onDocumentCreated(
 2. Deploy the function, which results in temporarily running both the old and new functions.
 3. Explicitly delete the old function from production using the Firebase CLI.
 ### Set the Node.js version
+- **Node.js 24**
 - **Node.js 22**
-- **Node.js 20**
-- **Node.js 18 (deprecated)**
 
 Node.js Versions 14 and 16 were decommissioned in early 2025. Deployment with these versions is disabled. See the [support schedule](https://cloud.google.com/functions/docs/runtime-support#node.js) for important information regarding ongoing support for these versions of Node.js.
 

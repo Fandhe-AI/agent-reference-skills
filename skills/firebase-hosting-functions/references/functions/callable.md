@@ -186,8 +186,9 @@ if (!request.auth) {
 }
 ```
 ### Deploy
+Adapted (not in the official docs): the function name matches the export.
 ```
-firebase deploy --only functions:addMessage
+firebase deploy --only functions:addmessage
 ```
 ### Set up the web client
 ```bash
@@ -206,11 +207,12 @@ const functions = getFunctions(app);
 ```
 > **Note:** To call a function running in any [location](https://firebase.google.com/docs/functions/locations) other than `us-central1`, you must set the appropriate value at initialization. For example, on Android you would initialize with `getInstance(FirebaseApp app, String region)`.
 ### Call the function
+Adapted (not in the official docs): the function name matches the export.
 ```javascript
 import { getFunctions, httpsCallable } from "firebase/functions";
 
 const functions = getFunctions();
-const addMessage = httpsCallable(functions, 'addMessage');
+const addMessage = httpsCallable(functions, 'addmessage');
 addMessage({ text: messageText })
   .then((result) => {
     // Read result of the Cloud Function.
@@ -232,11 +234,12 @@ To support long-running callable functions, you must increase the timeout on **b
 
 1. Increase the server-side function timeout (see [Set timeout and memory allocation](./manage-functions.md)).
 2. Increase the client-side timeout when configuring the callable reference in your app:
+Adapted (not in the official docs): the function name matches the export.
 ```javascript
 import { getFunctions, httpsCallable } from "firebase/functions";
 
 const functions = getFunctions();
-const addMessage = httpsCallable(functions, 'addMessage', {
+const addMessage = httpsCallable(functions, 'addmessage', {
   timeout: 300000,  // 300 seconds in milliseconds (default is 70000)
 });
 const result = await addMessage({ text: messageText });
@@ -247,7 +250,7 @@ Before you launch your app, you should enable [App Check](https://firebase.googl
 ## Notes
 - By default, callable functions allow requests from all origins. Restrict `cors`, check `request.auth`, and enable App Check enforcement before launch.
 - `request.auth` is undefined for unauthenticated calls; check it before reading `request.auth.uid`.
-- The server sample exports `addmessage`, while the client samples call `addMessage`. Use the exported name.
+- Adapted: the server sample exports `addmessage`, but the official deploy and client samples use `addMessage`, which does not exist. They use `addmessage` here.
 - Omitted: the namespaced web API, Apple, Android, C++, Unity, and the experimental Dart SDK.
 - Adapted: the missing `);` is added to the server snippet, the streaming sample validates the type, number, and coordinate range of `locations` (`MAX_LOCATIONS` is an example value), and the CORS regular expression is anchored.
 - The streaming sample does not check `request.auth`, so any client that can reach the function can trigger the external API calls. Add the authentication check and App Check enforcement when the data is not public.

@@ -45,7 +45,7 @@ const contentType = event.data.contentType; // File content type.
 ```
 ### Download, transform, and upload a file
 For some cases, it may not be necessary to download files from Cloud Storage. However, to perform intensive tasks such as generating a thumbnail image from a file stored in Cloud Storage, you need to download files to the functions instance---that is, the virtual machine that runs your code.
-Adapted (not in the official docs): `contentType` is read with optional chaining, and files over a size limit are skipped before the download.
+Adapted (not in the official docs): `contentType` is read with optional chaining, files over a size limit are skipped before the download, and the download is pinned to the generation of the event.
 ```javascript
 // Example limit. Choose a value that fits the memory of your function.
 const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
@@ -77,7 +77,9 @@ exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
 
   // Download file into memory from bucket.
   const bucket = getStorage().bucket(fileBucket);
-  const downloadResponse = await bucket.file(filePath).download();
+  const downloadResponse = await bucket
+    .file(filePath, {generation: event.data.generation})
+    .download();
   const imageBuffer = downloadResponse[0];
   logger.log("Image downloaded!");
 
@@ -116,16 +118,16 @@ A mismatch between locations can result in deployment failure. Also, distance be
 | Handler | Description |
 |---|---|
 | `onObjectArchived` | Only sent when a bucket has enabled [object versioning](https://cloud.google.com/storage/docs/object-versioning). This event indicates that the live version of an object has become an archived version, either because it was archived or because it was overwritten by the upload of an object of the same name. |
-| `onObjectDeleted` | Sent when an object has been permanently deleted. This includes objects that are overwritten or are deleted as part of the bucket's [lifecycle configuration](https://cloud.google.com/storage/docs/lifecycle). For buckets with [object versioning](https://cloud.google.com/storage/docs/object-versioning) enabled, this is not sent when an object is archived (see `onArchive`), even if archival occurs via the `storage.objects.delete` method. |
+| `onObjectDeleted` | Sent when an object has been permanently deleted. This includes objects that are overwritten or are deleted as part of the bucket's [lifecycle configuration](https://cloud.google.com/storage/docs/lifecycle). For buckets with [object versioning](https://cloud.google.com/storage/docs/object-versioning) enabled, this is not sent when an object is archived (see `onObjectArchived`), even if archival occurs via the `storage.objects.delete` method. |
 | `onObjectFinalized` | Sent when a new object (or a new generation of an existing object) is successfully created in the bucket. This includes copying or rewriting an existing object. A failed upload does not trigger this event. |
 | `onObjectMetadataUpdated` | Sent when the metadata of an existing object changes. |
 
 ## Notes
 - Corrected: the official list says `onMetadataUpdated`; the export in `firebase-functions` 7.4.1 is `onObjectMetadataUpdated`.
-- The archive description mentions `onArchive`; the 2nd gen handler is `onObjectArchived`.
+- Corrected: the official handler description refers to `onArchive`; the 2nd gen handler is `onObjectArchived`.
 - Avoid writing back to the same bucket without an exit condition (the thumbnail sample checks the `thumb_` prefix).
 - Adapted: `contentType` is optional in the `firebase-functions` 7.4.1 types, and objects can be stored without it, so the thumbnail sample uses `contentType?.startsWith()` and skips such objects.
-- Adapted: the official thumbnail sample loads the whole object into memory without checking its size. The sample here compares `event.data.size` with the example `MAX_IMAGE_BYTES` limit first. A small compressed image can still expand to many pixels, so keep the `limitInputPixels` check of `sharp` enabled.
+- Adapted: the official thumbnail sample loads the whole object into memory without checking its size. The sample here compares `event.data.size` with the example `MAX_IMAGE_BYTES` limit first, and downloads the same `generation` that was checked, so an overwrite between the event and the download cannot bypass the limit. If that generation no longer exists, the download fails, and the event for the newer generation handles the file. A small compressed image can still expand to many pixels, so keep the `limitInputPixels` check of `sharp` enabled.
 - Source: https://firebase.google.com/docs/functions/gcp-storage-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

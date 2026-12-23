@@ -101,12 +101,12 @@ To disable logging execution ID in your log entries, set the [environment variab
 |---|---|
 | `console.log()` | INFO |
 | `console.info()` | INFO |
-| `console.warn()` | ERROR |
+| `console.warn()` | WARNING |
 | `console.error()` | ERROR |
 | Internal system messages | DEBUG |
 
 ## Notes
-- The official page says `console.warn()` has the ERROR level; `firebase-functions/logger/compat` in 7.4.1 maps `console.warn` to `WARNING`.
+- Corrected: the official page says `console.warn()` has the ERROR level; `firebase-functions/logger/compat` in 7.4.1 maps `console.warn` to `WARNING`.
 - Cloud Logging is billed beyond the no-cost quota.
 - Do not log secrets, tokens, or personal data.
 - Omitted: the sample that uses each log type.

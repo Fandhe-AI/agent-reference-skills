@@ -84,7 +84,7 @@ const experience = event.data.after.get('experience');
 ### Write data
 Each function invocation is associated with a specific document in your Cloud Firestore database. You can access that document in the snapshot returned to your function.
 
-The document reference includes methods like `update()`, `set()`, and `remove()` (see Notes) so you can modify the document that triggered the function.
+The document reference includes methods like `update()`, `set()`, and `delete()` so you can modify the document that triggered the function.
 ```javascript
 const {onDocumentUpdated} = require('firebase-functions/v2/firestore');
 

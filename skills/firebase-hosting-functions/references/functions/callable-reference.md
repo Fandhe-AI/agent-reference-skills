@@ -19,8 +19,6 @@ The HTTP request to a callable trigger endpoint must be a `POST` with the follow
 - Optional: `X-Firebase-AppCheck: <token>`
   - The Firebase App Check token provided by the client app making the request. The backend automatically verifies this token and decodes it, injecting the `appId` in the handler's `context`. If the token cannot be verified, the request is rejected. (Available for SDK \>=3.14.0)
 
-If any other headers are included, the request is rejected, as described in the response documentation below.
-
 Request headers:
 ```http
 Method: POST
@@ -48,10 +46,12 @@ Response headers:
 200 OK
 Content-Type: application/json; charset=utf-8
 ```
-Response body (see Notes about the key name):
+Response body:
+
+Adapted (not in the official docs): the key `response` is replaced by `result`.
 ```json
 {
-    "response": {
+    "result": {
         "aString": "some string",
         "anInt": 57,
         "aFloat": 1.23
@@ -109,9 +109,9 @@ The response has the following headers:
 - `Content-Type: application/json`
 - An optional `; charset=utf-8` is allowed.
 ### Response body
-The response from a client endpoint is always a JSON object. At a minimum it contains either `result` or `error`, along with any optional fields. If the response is not a JSON object, or does not contain `data` or `error`, the client SDK should treat the request as failed with Google error code `INTERNAL (13)`.
+The response from a client endpoint is always a JSON object. At a minimum it contains either `result` or `error`, along with any optional fields. If the response is not a JSON object, or does not contain `result` or `error`, the client SDK should treat the request as failed with Google error code `INTERNAL (13)`.
 
-- `error` - If this field is present, then the request is considered failed, regardless of the HTTP status code or whether `data` is also present. The value of this field should be a JSON object in the standard [Google Cloud HTTP Mapping](https://cloud.google.com/apis/design/errors#http_mapping) format for errors, with fields for `status`, `message`, and (optionally) `details`. The `code` field shall not be included. If the `status` field is unset, or is an invalid value, the client should treat the status as `INTERNAL`, in accordance with [code.proto](https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto#L33). If `details` is present, it is included in any user info attached to the error in the client SDK, if applicable. **Note:** The `details` field here is a user-supplied value. It is not necessarily a list of values keyed by proto type as in the Google `Status` format.
+- `error` - If this field is present, then the request is considered failed, regardless of the HTTP status code or whether `result` is also present. The value of this field should be a JSON object in the standard [Google Cloud HTTP Mapping](https://cloud.google.com/apis/design/errors#http_mapping) format for errors, with fields for `status`, `message`, and (optionally) `details`. The `code` field shall not be included. If the `status` field is unset, or is an invalid value, the client should treat the status as `INTERNAL`, in accordance with [code.proto](https://github.com/googleapis/googleapis/blob/master/google/rpc/code.proto#L33). If `details` is present, it is included in any user info attached to the error in the client SDK, if applicable. **Note:** The `details` field here is a user-supplied value. It is not necessarily a list of values keyed by proto type as in the Google `Status` format.
 - `result` - The value returned by the function. This can be any valid JSON value. The firebase-functions SDK automatically encodes the value returned by the user into this JSON format. The client SDKs automatically decode these params into native types according to the serialization format described below.
 
 If other fields are present, they should be ignored.
@@ -134,11 +134,10 @@ Because the type is not specified for simple types, some values will change type
 If a map with an unknown `@type` field is deserialized, it is left as a map. This allows developers to add fields with new types to their return values without breaking older clients.
 
 ## Notes
-- The official success example uses the key `response`, but the protocol text on the same page and `firebase-functions` 7.4.1 use `result`. Read `result` in your client.
-- The response body text on the official page mentions `data` or `error`; per the preceding sentence the success key is `result`.
+- Corrected: the official success example uses the key `response`, and the response body text mentions `data`. The same page defines the success key as `result`, and `firebase-functions` 7.4.1 sends `result`.
 - The `Authorization` header value in the example is a placeholder.
 - Omitted: the Swift call sample.
-- The page says that requests with other headers are rejected. The `firebase-functions` 7.4.1 request check only covers the method, `Content-Type`, and body fields, so extra headers alone do not cause a rejection.
+- Corrected: the official page says that requests with any other headers are rejected. The `firebase-functions` 7.4.1 request check only covers the method, `Content-Type`, and body fields, so that sentence is removed.
 - Source: https://firebase.google.com/docs/functions/callable-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

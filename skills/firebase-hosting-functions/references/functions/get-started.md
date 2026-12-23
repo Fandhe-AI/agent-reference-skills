@@ -71,7 +71,7 @@ exports.makeuppercase = onDocumentCreated("/messages/{documentId}", (event) => {
 You can emulate functions in any Firebase project, but to deploy functions, your project must be on the [Blaze pricing plan](https://firebase.google.com/pricing).
 ### Set up the CLI and initialize the project
 > [!IMPORTANT]
-> **Important:** Cloud Functions and the Firebase CLI fully support Node.js versions 20 and 22. Version 18 was deprecated in early 2025. See [Set runtime options](./manage-functions.md) for important information regarding ongoing support for these versions of Node.js.
+> **Important:** Cloud Functions and the Firebase CLI support Node.js versions 22 and 24. Versions 18 and 20 are decommissioned. See [Set runtime options](./manage-functions.md) for important information regarding ongoing support for these versions of Node.js.
 
 `npm install -g firebase-tools`
 
@@ -106,15 +106,15 @@ Braces---for example, `{documentId}`---surround "parameters," wildcards that exp
 > [!CAUTION]
 > **Caution:** Be careful to avoid any situation in which the function's result actually retriggers the function, creating an infinite loop --- for example, a function triggered by writes to a specific Cloud Firestore document that terminates by writing to that same path. Also make sure to write functions in an [idempotent](https://en.wikipedia.org/wiki/Idempotence) way, so that they produce the same result if they run multiple times for a single event.
 
-In Node.js, event-driven functions such as Cloud Firestore events are asynchronous. The callback function should return either a `null`, an Object, or a [Promise](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise). If you do not return anything, the function times out, signaling an error, and is retried. See [Sync, Async, and Promises](./terminate-functions.md).
+In Node.js, event-driven functions such as Cloud Firestore events are asynchronous. The callback function should return either a `null`, an Object, or a [Promise](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise). If you do not return the promise of asynchronous work, the function can finish before that work completes, and the work can be lost. Failed events are retried only when you enable [retries](./retries.md). See [Sync, Async, and Promises](./terminate-functions.md).
 ### Emulate
 1. Run `firebase emulators:start` and check the output for the URL of the Emulator Suite UI. It defaults to [localhost:4000](http://localhost:4000), but may be hosted on a different port on your machine. Enter that URL in your browser to open the Emulator Suite UI.
 
-2. Check the output of the `firebase emulators:start` command for the URL of the HTTP function. It will look similar to `http://localhost:5001/MY_PROJECT/us-central1/addMessage`, except that:
+2. Check the output of the `firebase emulators:start` command for the URL of the HTTP function. It will look similar to `http://localhost:5001/MY_PROJECT/us-central1/addmessage`, except that:
 
    1. `MY_PROJECT` will be replaced with your project ID.
    2. The port may be different on your local machine.
-3. Add the query string `?text=uppercaseme` to the end of the function's URL. This should look something like: `http://localhost:5001/MY_PROJECT/us-central1/addMessage?text=uppercaseme`. Optionally, you can change the message "uppercaseme" to a custom message.
+3. Add the query string `?text=uppercaseme` to the end of the function's URL. This should look something like: `http://localhost:5001/MY_PROJECT/us-central1/addmessage?text=uppercaseme`. Optionally, you can change the message "uppercaseme" to a custom message.
 
 4. Create a new message by opening the URL in a new tab in your browser.
 ### Deploy
@@ -127,8 +127,9 @@ In Node.js, event-driven functions such as Cloud Firestore events are asynchrono
 
    After you run this command, the Firebase CLI outputs the URL for any HTTP function endpoints. In your terminal, you should see a line like the following:
 
+   Adapted (not in the official docs): the function name matches the export.
    ```text
-   Function URL (addMessage): https://us-central1-MY_PROJECT.cloudfunctions.net/addMessage
+   Function URL (addmessage): https://us-central1-MY_PROJECT.cloudfunctions.net/addmessage
    ```
 
    The URL contains your project ID as well as a region for the HTTP function. Though you don't need to worry about it now, some production HTTP functions should specify a [location](https://firebase.google.com/docs/functions/locations) to minimize network latency.
@@ -136,11 +137,12 @@ In Node.js, event-driven functions such as Cloud Firestore events are asynchrono
    If you encounter access errors such as "Unable to authorize access to project," try checking your [project aliasing](https://firebase.google.com/docs/cli#project_aliases).
 2. Using the URL output by the CLI, add a text query parameter, and open it in a browser:
 
+   Adapted (not in the official docs): the function name matches the export.
    ```text
-   https://us-central1-MY_PROJECT.cloudfunctions.net/addMessage?text=uppercasemetoo
+   https://us-central1-MY_PROJECT.cloudfunctions.net/addmessage?text=uppercasemetoo
    ```
 
-   The function executes and redirects the browser to the Firebase console at the database location where the text string is stored. This write event triggers the "make uppercase" function, which writes an uppercase version of the string.
+   The function executes, stores the text string in Cloud Firestore, and returns a JSON message with the document ID. This write event triggers the "make uppercase" function, which writes an uppercase version of the string.
 
 After deploying and executing functions, you can view logs in the [Google Cloud console](https://console.cloud.google.com/functions/list). If you need to [delete functions](./manage-functions.md) in development or production, use the Firebase CLI.
 
@@ -152,8 +154,9 @@ In production, you may want to optimize function performance and control costs b
 ## Notes
 - Corrected: the official page still lists Node.js 20 (and 18) as usable versions. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
 - Corrected: the generated `package.json` example `"engines": {"node": "18"}` in the official text is shown here with `22`.
-- The sample exports `addmessage` and `makeuppercase`, while the URLs and log lines in the text say `addMessage` and `makeUppercase`. Function URLs follow the exported names, so use the names in your code.
-- The text under Deploy says the function redirects the browser to the Firebase console, but the `addmessage` sample does not redirect: it returns a JSON message with `res.json()`.
+- Corrected: the official text and URLs say `addMessage`, but the sample exports `addmessage`. Function URLs follow the exported names.
+- Corrected: the official text says the function redirects the browser to the Firebase console, but the `addmessage` sample returns a JSON message with `res.json()`.
+- Corrected: the official text says that a function that returns nothing times out and is retried. According to [Sync, async, and promises](./terminate-functions.md) and [Retry asynchronous functions](./retries.md), a function keeps running only until the returned promise settles, and retries are off by default.
 - Adapted: the official `addmessage` sample stores `req.query.text` without checking it. The value is `undefined` when the parameter is missing and an array when it is repeated, which breaks the Firestore write or `toUpperCase()` in `makeuppercase`. The endpoint is also unauthenticated; add authorization and adjust the example `MAX_TEXT_BYTES` limit to your app before production use.
 - Console steps for creating a Firebase project are omitted.
 - Adapted: the uppercase sample exits when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.

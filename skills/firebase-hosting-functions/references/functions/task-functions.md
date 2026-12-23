@@ -91,7 +91,7 @@ exports.enqueuebackuptasks = onRequest(async (_request, response) => {
   response.sendStatus(200);
 });
 ```
-- The sample code tries to spread out execution of tasks by associating a delay of Nth minutes for the Nth task. This translates to triggering \~ 1 task/minute. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
+- The sample code tries to spread out execution of tasks by delaying each batch of `HOURLY_BATCH_SIZE` tasks by one more hour than the previous batch. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
 - The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. This deadline applies to each attempt: if the function does not respond within 5 minutes, that attempt is cancelled and marked as a `DEADLINE_EXCEEDED` failure, and Cloud Tasks retries the task following the retry configuration of the queue. The total retry period is controlled by the queue, not by this deadline: when both `maxAttempts` and `maxRetrySeconds` are set in `retryConfig`, Cloud Tasks stops retrying only after both limits are met.
 ### Test task queue functions
 For most cases, the Cloud Functions emulator is the best way to test task queue functions. See the Emulator Suite documentation to learn how to [instrument your app for task queue functions emulation](./local-emulator.md).
@@ -132,22 +132,22 @@ gcloud functions add-invoker-policy-binding "${FUNCTION_NAME}" \
 ### Retry and rate limits
 | Option | Description |
 |---|---|
-| `retryConfig.maxAttempts=5` | Each task in the task queue is automatically retried up to 5 times. This helps mitigate transient errors like network errors or temporary service disruption of a dependent, external service. |
-| `retryConfig.minBackoffSeconds=60` | Each task is retried at least 60 seconds apart from each attempt. This provides a large buffer between each attempt so we don't rush to exhaust the 5 retry attempts too quickly. |
-| `rateLimits.maxConcurrentDispatch=6` | At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts. |
+| `retryConfig.maxAttempts=5` | Each task in the task queue is attempted up to 5 times, including the first attempt. This helps mitigate transient errors like network errors or temporary service disruption of a dependent, external service. |
+| `retryConfig.minBackoffSeconds=60` | Each task is retried at least 60 seconds apart from each attempt. This provides a large buffer between each attempt so we don't rush to exhaust the 5 attempts too quickly. |
+| `rateLimits.maxConcurrentDispatches=6` | At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts. |
 
 ## Notes
 - The official IAM examples use the App Engine default service account. 2nd gen functions run as the Compute Engine default service account (`PROJECT_NUMBER-compute@developer.gserviceaccount.com`) unless you set `serviceAccount`, so grant the roles to the identity your functions actually use.
 - The `onTaskDispatched` sample is a fragment: the official page also stops at `async (req) => {`, and the handler body is not included.
-- The text names `rateLimits.maxConcurrentDispatch`; the option in the code is `maxConcurrentDispatches`.
+- Corrected: the official text names `rateLimits.maxConcurrentDispatch`; the option is `maxConcurrentDispatches`.
 - The sample code enqueuing function is a public `onRequest` handler. Protect it (for example with IAM or your own authorization check) before production use.
 - Task queue functions can have a timeout of up to 30 minutes.
 - Corrected: the official page grants `roles/cloudfunctions.invoker` with `gcloud functions add-iam-policy-binding`. That role only covers 1st gen functions; 2nd gen functions need the Cloud Run Invoker role ([IAM roles](https://docs.cloud.google.com/functions/docs/reference/iam/roles)). [`gcloud functions add-invoker-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/functions/add-invoker-policy-binding) adds the right binding for either generation (both pages checked 2026-12-23).
 - Corrected: the official page says the task is cancelled if the whole process, including retries, takes more than 5 minutes. The `firebase-admin` 14.7.0 types define `dispatchDeadlineSeconds` as the deadline for each request sent to the worker, after which the attempt fails and is retried. The stop condition for retries comes from the [Cloud Tasks queue configuration](https://docs.cloud.google.com/tasks/docs/configuring-queues) page (checked 2026-12-23).
 - Corrected: the broken fragment (`#impersonate-sa-%0Alevel`) is removed from the IAM documentation link.
 - Adapted: the broken line continuations in the `curl` command are fixed, its URL is quoted, and shell variables in the `gcloud` commands are quoted.
-- `maxAttempts` includes the first attempt, so `maxAttempts: 5` means at most 4 retries, although the table says "retried up to 5 times" ([`RetryConfig`](https://docs.cloud.google.com/tasks/docs/reference/rpc/google.cloud.tasks.v2), checked 2026-12-23).
-- The text describes a delay of N minutes for the Nth task, but the sample delays each batch of `HOURLY_BATCH_SIZE` tasks by N hours. Follow the code.
+- Corrected: the official text says "retried up to 5 times". `maxAttempts` includes the first attempt, so `maxAttempts: 5` means at most 4 retries ([`RetryConfig`](https://docs.cloud.google.com/tasks/docs/reference/rpc/google.cloud.tasks.v2), checked 2026-12-23).
+- Corrected: the official text describes a delay of N minutes for the Nth task, but the sample delays batches by hours.
 - Source: https://firebase.google.com/docs/functions/task-functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
