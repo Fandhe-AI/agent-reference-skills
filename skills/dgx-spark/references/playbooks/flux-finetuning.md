@@ -34,7 +34,7 @@ sh launch_train.sh
 - On unified memory, flush buffer cache with `sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'` if you hit memory pressure
 - Changed from the earlier FLUX.1-dev 12B Dreambooth LoRA version of this playbook
 - Last Updated 10/21/2026
-- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/3088315/nvidia/playbook-flux-finetuning/README.md (commit 3088315, 2026-10-23)
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-flux-finetuning/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

@@ -6,8 +6,22 @@ Run optimized fine-tuning with Unsloth (custom kernels, up to 2x faster training
 
 ```bash
 docker pull nvcr.io/nvidia/pytorch:25.11-py3
-docker run --gpus all -it nvcr.io/nvidia/pytorch:25.11-py3
-pip install unsloth transformers peft bitsandbytes
+```
+
+```bash
+docker run --gpus all --ulimit memlock=-1 -it --ulimit stack=67108864 --entrypoint /usr/bin/bash --rm nvcr.io/nvidia/pytorch:25.11-py3
+```
+
+```bash
+pip install transformers peft hf_transfer "datasets==4.3.0" "trl==0.26.1"
+pip install --no-deps unsloth unsloth_zoo bitsandbytes
+```
+
+```bash
+curl -O https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-unsloth/assets/test_unsloth.py
+```
+
+```bash
 python test_unsloth.py
 ```
 
@@ -19,8 +33,9 @@ python test_unsloth.py
 
 ## Notes
 
-- Requires Blackwell GPU, CUDA 13.0
+- Requires Blackwell GPU and CUDA 13.0 or later (`nvcc --version`, for example 13.0 or 13.5); training runs inside the pinned PyTorch container
 - Supports 4-bit and 16-bit dynamic quantization, compatible with LLaMA/Mistral/Qwen/DeepSeek
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-unsloth/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 
