@@ -18,6 +18,7 @@ CreateWindowEx
 RegisterClassEx
 GetMessage
 DefWindowProc
+MessageBox
 ```
 
 ```csharp
@@ -28,7 +29,9 @@ using Windows.Win32.Foundation;
 PInvoke.MessageBox(default(HWND), "Hello", "Title", 0);
 ```
 
-For a `SafeHandle` owner received from another component or as a parameter, acquire a scoped reference with `Lease()` (requires C# 9 or later). Keep the lease a `using` local, and do not let `lease.Value` or `DangerousValue` escape that scope:
+For a CsWin32-generated `SafeHandle` owner received from another component or as a parameter, acquire a scoped reference with `Lease()` (requires C# 9 or later). BCL wrappers such as `SafeFileHandle` retain their existing APIs. Keep the lease a `using` local, and do not let `lease.Value` or `DangerousValue` escape that scope.
+
+The following example also needs `SHGetKnownFolderPath` and `PathFileExists` added to `NativeMethods.txt`; `SHGetKnownFolderPath` supplies the `CoTaskMemFreePWSTRSafeHandle` type:
 
 ```csharp
 using Windows.Win32;
