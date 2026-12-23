@@ -57,7 +57,7 @@ Parameters shown in legal-agent-workshop at 0e32178; not an exhaustive list.
 
 - Other response fields are not shown in the source and are not documented here.
 - The workshop client's docstring says the SDK retries rate limits (429) and overloads (503) on its own, waiting as long as the API asks.
-- `settings`, `MissingKeyError`, and `logger` are defined by the workshop project.
+- `settings` and `MissingKeyError` are defined by the workshop project.
 - Source: https://github.com/meta-models/legal-agent-workshop/blob/0e32178548680a2ec8c78b883c1d501afc33cdef/agent/scripts/preflight.py (commit 0e32178; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/legal-agent-workshop/blob/0e32178548680a2ec8c78b883c1d501afc33cdef/agent/agent_kit/client.py (commit 0e32178; retrieved 2026-12-23)
 

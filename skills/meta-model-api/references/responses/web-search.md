@@ -62,7 +62,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 | Name | Description |
 | --- | --- |
 | `tools=[{"type": "web_search"}]` | Enables search |
-| `search_context_size` | `"low"`, `"medium"`, `"high"`; more context costs latency and tokens |
+| `search_context_size` | Field on the tool, as in `tools=[{"type": "web_search", "search_context_size": "high"}]`: `"low"`, `"medium"`, `"high"`; more context costs latency and tokens |
 | `web_search_call` | Output item for each search run |
 | `url_citation` | `url`, `title`, `start_index`, `end_index` (character offsets into the block `text`) |
 

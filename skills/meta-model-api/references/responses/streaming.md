@@ -21,6 +21,42 @@ with client.responses.stream(
     final = stream.get_final_response()
 ```
 
+With `stream=True`, `create()` returns the events directly; `response.completed` carries the usage:
+
+```python
+    stream = client.responses.create(
+        model=MODEL,
+        stream=True,
+        input=[
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "input_image",
+                        "image_url": image_data_uri,
+                    },
+                    {
+                        "type": "input_text",
+                        "text": prompt,
+                    },
+                ],
+            },
+        ],
+    )
+
+    html_chunks = []
+    tokens = 0
+    for event in stream:
+        if event.type == "response.output_text.delta":
+            html_chunks.append(event.delta)
+            print(".", end="", flush=True)
+        elif event.type == "response.completed":
+            if event.response.usage:
+                tokens = event.response.usage.total_tokens
+    print()
+```
+
 An event adapter from the SAM recipe:
 
 ```python
@@ -78,9 +114,10 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - The docstring in `sam_api.py` says the API streams `response.content_part.done` but not `response.output_text.done`. That statement is about the SAM stream it consumes; do not assume it for every model.
 - `ResponsesEventLike` comes from `meta_sam_parser`, a package under the SAM License rather than MIT. Its API is not covered here.
 - The full list of event types is not given by the sources. `response.completed` is used in [Ground pixels in a photo](../../samples/ground-pixels-in-photo.md).
-- `client` and the typing imports are outside the excerpts.
+- `client`, `MODEL`, `SYSTEM_PROMPT`, `image_data_uri`, `prompt`, and the typing imports are outside the excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/10_search_grounding.ipynb (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/python/sam_api.py (commit a734562; retrieved 2026-12-23)
+- Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/10_perception_grounding/perception_grounding.py (commit a734562; retrieved 2026-12-23)
 
 ## Related
 

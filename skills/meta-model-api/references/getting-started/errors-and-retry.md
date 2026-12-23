@@ -104,7 +104,8 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Notes
 
-- Branch on `type` and `status_code`, not `code`; `code` is often `null` on validation errors. The SDK puts the envelope on `exc.body`.
+- Branch on `type` and `status_code`, not `code`; `code` is often `null` on validation errors. The SDK sets `exc.body` to the inner error object, not the whole envelope, so read `exc.body.get("type")`.
+- Corrected from the official docs: the recipe says "the envelope is on `exc.body`", but `_make_status_error` in openai-python passes `body.get("error", body)` as the exception body (https://github.com/openai/openai-python/blob/81c165b9793f72bc6d5f1d55ba318b2adde8a27f/src/openai/_client.py, retrieved 2026-12-23).
 - `complete_with_retry` and `CircuitBreaker` use names defined by the surrounding notebook (`client`, `time`, `random`, and the SDK exception imports).
 - The list of error types is not complete in the source.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/09_error_handling.ipynb (commit a734562; retrieved 2026-12-23)
