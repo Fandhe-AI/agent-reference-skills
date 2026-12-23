@@ -99,6 +99,7 @@ $ uv run --python 3.12 -- python
 - Global options are listed in uv.md (project-commands).
 - Distinct from task runners such as make: `uv run` executes a command or script inside a Python environment managed by uv (creating and syncing the project environment first); it does not read a Makefile or define targets.
 - Since 0.14.0, `UV_LOCKED` / `UV_FROZEN` require a lockfile for scripts with inline metadata, even when run inside a project; override with `--no-locked` / `--no-frozen`. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
+- Since 0.14.0, names passed to `--no-build-package` / `--no-binary-package` are combined with `UV_NO_BUILD_PACKAGE` / `UV_NO_BINARY_PACKAGE` and configuration files; put `:none:` before the names to discard the other entries. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
