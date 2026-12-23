@@ -66,7 +66,7 @@ EventInvokeConfig:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-onfailure.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-onfailure.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
 - Adapted from the official docs: the source Markdown twin wraps 2 placeholder values in the code on this page in double curly braces (for example `{{String}}`); only the braces were removed, leaving the values unchanged.
-- Adapted from the official docs: the source Markdown twin wraps 2 placeholder values in the description text in double curly braces; only the braces were removed to match the rendered page.
+- Double curly braces around 2 placeholder values in the description text (added by the Markdown twin) were removed to match the rendered page.
 
 ## Related
 

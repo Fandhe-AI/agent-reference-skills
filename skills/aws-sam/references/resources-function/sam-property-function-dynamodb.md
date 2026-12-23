@@ -101,7 +101,7 @@ Events:
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
 - Links to `docs.aws.amazon.com` that the source Markdown twin writes with `http://` are written with `https://` on this page.
 - Adapted from the official docs: the source Markdown twin wraps 16 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
-- Omitted: the "MetricsConfig event" example, and the sentence in the `MetricsConfig` description that refers to it, because the example on this DynamoDB page declares an event of `Type: Kinesis` and references a `KinesisStream` resource that the template does not define.
+- Omitted: the "MetricsConfig event" example, and the sentence in the `MetricsConfig` description that refers to it, because the example on this DynamoDB page declares an event of `Type: Kinesis`.
 
 ## Related
 

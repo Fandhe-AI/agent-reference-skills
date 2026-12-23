@@ -101,7 +101,7 @@ Resources:
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
 - Adapted from the official docs: the source Markdown twin wraps 16 placeholder values in the code on this page in double curly braces (for example `{{DeadLetterConfig}}`); only the braces were removed, leaving the values unchanged.
-- Adapted from the official docs: the source Markdown twin wraps 3 placeholder values in the description text in double curly braces; only the braces were removed to match the rendered page.
+- Double curly braces around 3 placeholder values in the description text (added by the Markdown twin) were removed to match the rendered page.
 - Adapted (not in the official docs): the example declares the `Function` resource without a `Type`; `Type: AWS::Serverless::Function` was added, the resource type that this property belongs to (https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-function.html).
 
 ## Related
