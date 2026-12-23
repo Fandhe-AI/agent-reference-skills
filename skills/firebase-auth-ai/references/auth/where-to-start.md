@@ -32,7 +32,7 @@ signInAnonymously(auth)
 | Situation | Use |
 | --- | --- |
 | You already have sign-in (custom passwords, Auth0, Okta, existing Google / Facebook / Apple integrations) | [Custom authentication](./admin-create-custom-tokens.md): sign users in yourself, mint a token on your backend, authenticate from the client |
-| New app and you want a ready-made UI | FirebaseUI Auth (open source; fork it to change the UX): <https://firebase.google.com/docs/auth/web/firebaseui> |
+| New app and you want a ready-made UI | FirebaseUI Auth (open source; fork it to change the UX): [FirebaseUI](./web-firebaseui.md) |
 | You want full control of the sign-in UX | Authentication SDK: email and password, phone, email link, Google, Facebook, Apple, GitHub, Microsoft, Twitter, Yahoo, and more |
 | Signed-in features before sign-up | [Anonymous Auth](./web-anonymous-auth.md), then link to a real account |
 | A backend that accesses Firebase services | Admin SDK with service account credentials; Firebase Authentication is not needed (it grants full project access) |

@@ -10,7 +10,7 @@ Planning your app's widget experience:
 2. Decide how many separate widgets the app should support — a single widget should focus on one specific purpose.
 3. Decide the content for each widget across its small/medium/large sizes: the purpose stays the same, but the amount of information expands with size.
 4. Design the click targets/deep links the widget exposes, so interactions navigate users directly into the app or website.
-5. Implement a widget provider — a packaged Win32 desktop app or a Progressive Web App (PWA) — to send the widget's layout and data to the Widgets Board.
+5. Choose the provider implementation and content format: a packaged Win32 desktop app can supply Adaptive Card content or use the web widget APIs to display HTML; a Progressive Web App (PWA) uses widget definitions in its web app manifest and handles events in a service worker.
 
 ## Options / Props
 
@@ -25,6 +25,9 @@ Planning your app's widget experience:
 ## Notes
 
 - Adhering to these principles helps ensure the Widgets Board provides a consistent and familiar experience across all widgets.
+- Web widgets are available only to users in the European Economic Area (EEA); check the web widget requirements before selecting HTML content.
+- The Adaptive Cards Designer's renderer and host options aren't a substitute for testing in Windows, and the Designer doesn't edit a web widget's HTML.
+- Source: https://learn.microsoft.com/en-us/windows/apps/design/widgets/ (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
 ## Related
 
