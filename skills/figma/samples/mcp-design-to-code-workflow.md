@@ -8,9 +8,9 @@ claude plugin install figma@claude-plugins-official
 
 # Or add manually
 claude mcp add --transport http figma https://mcp.figma.com/mcp
-
-# Authenticate: run /mcp in Claude Code and authorize via Figma OAuth
 ```
+
+Authenticate via Figma OAuth. After a plugin install, use `/plugin` (Installed tab, `figma`); after a manual add, use `/mcp`.
 
 ```
 # Step 2: Open target Figma file and select a frame

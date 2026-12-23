@@ -4,16 +4,15 @@ Store project-level rules in your MCP client's configuration to guide AI output,
 
 ## Signature / Usage
 
-For Claude Code, add rules to `CLAUDE.md`:
+For Claude Code, add rules to `CLAUDE.md`. The official asset rules example (for the desktop server set to serve images from a local server, which returns localhost links):
 
 ```markdown
 # MCP Servers
 ## Figma MCP server rules
-- Always use components from `/src/components/ui` when possible
-- Prioritize design fidelity; avoid hardcoding values
-- Use design tokens from Figma where available
-- Follow accessibility standards (WCAG)
-- If the Figma MCP Server returns a localhost source for an image or SVG, use that source directly
+  - The Figma MCP server provides an assets endpoint which can serve image and SVG assets
+  - IMPORTANT: If the Figma MCP server returns a localhost source for an image or an SVG, use that image or SVG source directly
+  - IMPORTANT: DO NOT import/add new icon packages, all the assets should be in the Figma payload
+  - IMPORTANT: do NOT use or create placeholders if a localhost source is provided
 ```
 
 Check your specific client's documentation for the correct configuration file and formatting.
@@ -37,6 +36,7 @@ Recommended rule categories:
 - To generate tailored rules automatically: prompt the agent to analyze your codebase and produce documentation covering design systems, component libraries, frameworks, and styling approaches
 - Avoid creating new icon packages from scratch — assets should always originate from the Figma payload
 - A structured workflow rule ensures quality: (1) fetch design context → (2) get screenshots → (3) download assets → (4) translate with project conventions → (5) reuse existing components → (6) validate against Figma
+- Source: https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/ (fetched 2026-12-24)
 
 ## Related
 

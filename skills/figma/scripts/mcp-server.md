@@ -31,6 +31,16 @@ claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
 
 手動追加では Figma の skills はインストールされない。新しいセッションで `/mcp` から figma を選び Authenticate する。
 
+### Claude Code: ツール応答のトークン上限を上げる
+
+`get_design_context` の応答が上限を超えるエラーが出る場合は、選択範囲を小さくするか、Claude Code の起動前に上限を上げる。
+
+```sh
+export MAX_MCP_OUTPUT_TOKENS=50000
+```
+
+出典: mcp-clients-issues（`developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/`）。
+
 ### Cursor: チャットで追加（推奨）
 
 Cursor のエージェントチャットで以下を入力する:

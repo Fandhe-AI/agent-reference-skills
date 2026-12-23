@@ -14,8 +14,9 @@
 | Rate Limits & Access | Who can use the server and how often, by plan and seat | [rate-limits-access.md](./rate-limits-access.md) |
 | Remote Server Installation | Cloud-hosted server setup for Claude Code, Cursor, VS Code, and Codex | [remote-server-installation.md](./remote-server-installation.md) |
 | Structure Figma File | File organization best practices for better code generation | [structure-figma-file.md](./structure-figma-file.md) |
-| Tools and Prompts | Reference for 32 MCP tools (18 read / 14 write), example prompts, and the create_design_system_rules prompt; Weave tools on a separate page | [tools-and-prompts.md](./tools-and-prompts.md) |
+| Tools and Prompts | Reference for 39 MCP tools (20 read / 19 write), example prompts, and the create_design_system_rules prompt; Weave tools on a separate page | [tools-and-prompts.md](./tools-and-prompts.md) |
 | Trigger Specific Tools | Force correct tool selection with explicit prompt phrasing | [trigger-specific-tools.md](./trigger-specific-tools.md) |
+| Troubleshooting | MCP errors, slow or incomplete results, missing tools, and unexpected output | [troubleshooting.md](./troubleshooting.md) |
 | Figma Weave Tools | Run published Weave tools or Weave models from an agent | [weave-tools.md](./weave-tools.md) |
 | Write Effective Prompts | Prompt patterns that improve output precision and consistency | [write-effective-prompts.md](./write-effective-prompts.md) |
-| Write to Canvas | Create and modify native Figma content from an MCP client (beta) | [write-to-canvas.md](./write-to-canvas.md) |
+| Write to Canvas | Create and modify native Figma content from an MCP client | [write-to-canvas.md](./write-to-canvas.md) |
