@@ -83,7 +83,9 @@ The `originalTransactionID` parameters are `UInt64`; pass the `originalID` of th
 - Group Purchases require Xcode 27.3 or later. Customers can buy multiseat subscriptions on iOS, iPadOS, and macOS; transactions that grant access arrive on every platform.
 - Presenting the invitation sheet yourself requires iOS 27.3, iPadOS 27.3, or macOS 27.3 or later. In earlier versions, the system still presents the invitation sheet after a group purchase, even with `multiSeatInvitationSheetSuppressed(true)`.
 - A group holds up to 100 people, including the group purchaser. Volume Purchasing (Apple Business / Apple School Manager) has no maximum group size.
-- Decide each person's access from their own verified, unrevoked transaction whose expiration date is in the future, not from the group purchaser's. Apple-hosted invited members and organization assignees have `ownershipType` `assigned`. For developer-hosted invitations your server is the source of truth.
+- Decide each person's access from their own verified, unrevoked transaction, not from the group purchaser's. Iterate `Transaction.currentEntitlements`: it emits the latest transaction of subscriptions whose renewal state is `subscribed` or `inGracePeriod`. Do not reject a transaction only because its `expirationDate` has passed; during a Billing Grace Period the whole group keeps access while the group purchaser's `gracePeriodExpirationDate` (`gracePeriodExpiresDate` on the server) is in the future. If billing does not recover and the subscription expires, revoke access for everyone in the group.
+- Corrected: the purchase guide describes the check only as "while its expiration date is in the future", which leaves out the grace period. The life cycle guide and the `currentEntitlements` and `RenewalState` pages include it, and this page follows them.
+- Apple-hosted invited members and organization assignees have `ownershipType` `assigned`. For developer-hosted invitations your server is the source of truth.
 - Read `invitationManagement` from the group purchaser's `multiSeatInfo` rather than relying on the app's current App Store Connect setting; existing subscriptions keep their original model.
 - No API calculates the total price for a group size. Multiply each tier's per-seat price by the seats that fall in that tier and add the results. A transaction's `price` is the average price per seat.
 - Only the group purchaser can reduce seats, in their subscription settings. A purchase with a total lower than the current seat count fails with `Product.PurchaseError.seatReductionNotAllowed`; a product that does not allow multiseat purchases fails with `multiSeatPurchaseDisabled`.
@@ -104,6 +106,8 @@ The `originalTransactionID` parameters are `UInt64`; pass the `originalID` of th
 - Source: <https://developer.apple.com/documentation/swiftui/view/multiseatdatasharingconsentsheet(ispresented:originaltransactionid:oncompletion:)> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/swiftui/view/multiseatinvitationsheet(ispresented:originaltransactionid:oncompletion:)> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/managing-the-life-cycle-of-multiseat-subscriptions> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/transaction/currententitlements> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/renewalstate> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes> (fetched 2026-12-23)
 
 ## Related
