@@ -8,7 +8,7 @@ You can enable and configure DTMF (Dual-tone multi-frequency signaling) for tele
 
 ## Signature / Usage
 
-DTMF is enabled at the agent, flow, page, or parameter level and applies to everything within that scope. For an agent: **Agent settings** > **Speech and IVR** tab > select **Enable DTMF** at the bottom > set **Finish digit**, **Interdigit timeout duration**, **Endpointing timeout duration**. Lower-level settings override upper-level ones. To enable it on a form parameter, set **`dtmf`** to **`Required`** in the parameter's settings.
+DTMF is enabled at the agent, flow, page, or parameter level and applies to everything within that scope. The advanced speech settings page also lists DTMF for playbooks and playbook handler fulfillments (see [advanced-speech.md](./advanced-speech.md)). For an agent: **Agent settings** > **Speech and IVR** tab > select **Enable DTMF** at the bottom > set **Finish digit**, **Interdigit timeout duration**, **Endpointing timeout duration**. Lower-level settings override upper-level ones. To enable it on a form parameter, set **`dtmf`** to **`Required`** in the parameter's settings.
 
 DTMF patterns (optional, separate from enabling DTMF) map keypress sequences or regular expressions to intents or entity entries: on an intent use the **DTMF pattern** box (Manage > Intents); on an entity type use the **DTMF settings** column (select **Allow DTMF pattern** under **Advanced settings** if the column is hidden).
 
@@ -57,6 +57,7 @@ For regexp entities used for numeric entry, the DTMF pattern of each entry stays
 - Test in the console simulator: **Test Agent** > **+** next to **Talk to agent** > **DTMF**, enter the pattern and finish digit, check **Send new DTMF input**, click **Send**.
 - If a `StreamingDetectIntent` client intercepts out-of-band DTMF digits, see the stream handling note in [advanced-speech.md](./advanced-speech.md).
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/dtmf (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/advanced-speech (DTMF availability by level, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-adaptation
 
 ## Related

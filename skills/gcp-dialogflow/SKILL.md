@@ -31,7 +31,7 @@ Google Cloud (GCP) の Dialogflow（CX と ES）と Agent Assist のスキル。
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-出典は https://docs.cloud.google.com/dialogflow/docs/release-notes 、https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations 、https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/release-notes （Smart compose。いずれも取得 2026-11-28。ES の Test In Slack のみ取得 2026-12-24）。範囲は機能・コンソール・モデルに限り、Dialogflow ES / CX 製品全体と Agent Assist 全体は継続している。
+出典は https://docs.cloud.google.com/dialogflow/docs/release-notes 、https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations 、https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/release-notes （Smart compose。ここまでは取得 2026-11-28）。ES の Test In Slack の出典は https://docs.cloud.google.com/dialogflow/es/docs/integrations/slack （取得 2026-12-24）。範囲は機能・コンソール・モデルに限り、Dialogflow ES / CX 製品全体と Agent Assist 全体は継続している。
 
 - **Dialogflow CX コンソール**: 「will be deprecated on **October 31, 2025** . After that date all users will be automatically routed to the Conversational Agents console」。CX のガイドのページは「The Dialogflow CX console has been replaced by the Conversational Agents console.」と書く。API は同じ Dialogflow API
 - **生成機能の `gemini-2.5-flash` / `gemini-2.5-flash-lite`**: 「will be deprecated by Dec 23, 2026. Upgrade to newer Gemini models such as `gemini-3.1-flash-lite` before the deprecation date.」
@@ -108,7 +108,7 @@ skills/gcp-dialogflow/
 | CX の flow・page・intent・handler・entity・condition・session | dialogflow-cx-flows-pages-intents | [references/dialogflow-cx-flows-pages-intents/README.md](references/dialogflow-cx-flows-pages-intents/README.md) |
 | playbook・example・tool（OpenAPI・function・Code Interpreter）・code block・data store とその tool / handler・generator | dialogflow-cx-playbooks-generative | [references/dialogflow-cx-playbooks-generative/README.md](references/dialogflow-cx-playbooks-generative/README.md) |
 | CX の fulfillment・webhook（クイックスタートを含む）・parameter・API の概要・long-running operation・intent の API 管理 | dialogflow-cx-fulfillment-api | [references/dialogflow-cx-fulfillment-api/README.md](references/dialogflow-cx-fulfillment-api/README.md) |
-| CX の連携の概要・Dialogflow CX Messenger と JavaScript 関数・SIP trunk（設定・SIP ヘッダー・トラブルシューティング）・Phone Gateway・音声モデル・speech adaptation・advanced speech と音声エージェント設計・DTMF | dialogflow-cx-integrations-voice | [references/dialogflow-cx-integrations-voice/README.md](references/dialogflow-cx-integrations-voice/README.md) |
+| CX の連携の概要・Dialogflow CX Messenger と JavaScript 関数・SIP trunk（設定・SIP ヘッダー・トラブルシューティング）・Phone Gateway・音声モデル・speech adaptation・advanced speech と音声エージェント設計・DTMF・組み込み連携の受信検証（Google Chat・Slack） | dialogflow-cx-integrations-voice | [references/dialogflow-cx-integrations-voice/README.md](references/dialogflow-cx-integrations-voice/README.md) |
 | CX のテストケース・バージョン・環境・変更履歴・実験・アクセス制御・CMEK・セキュリティ設定・redaction・VPC Service Controls・会話履歴・ログ・BigQuery export・複数プロジェクト・webhook の mTLS | dialogflow-cx-testing-security | [references/dialogflow-cx-testing-security/README.md](references/dialogflow-cx-testing-security/README.md) |
 | ES の基本・クイックスタート・エージェント設定・バージョンと環境・設計、intent（学習フレーズ・action / parameter・レスポンス・リッチメッセージ）・context・entity（custom・system・fuzzy） | dialogflow-es-agents-intents | [references/dialogflow-es-agents-intents/README.md](references/dialogflow-es-agents-intents/README.md) |
 | ES の fulfillment webhook・組み込み連携の受信検証・API の概要・音声の detect intent・knowledge base / connector・リージョン | dialogflow-es-fulfillment-api | [references/dialogflow-es-fulfillment-api/README.md](references/dialogflow-es-fulfillment-api/README.md) |

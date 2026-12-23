@@ -4,11 +4,11 @@ source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models
 
 # Dialogflow CX Speech Models
 
-Dialogflow CX voice agents use Speech-to-Text for speech recognition, which is included in Dialogflow CX pricing. Dialogflow CX automatically selects a speech recognition model, but you can optionally specify the model for an agent, flow, page, request, or conversation profile.
+Dialogflow CX voice agents use Speech-to-Text for speech recognition, which is included in Dialogflow CX pricing. Dialogflow CX automatically selects a speech recognition model, but you can optionally specify the model for an agent, playbook, flow, page, playbook handler fulfillment, request, or conversation profile.
 
 ## Signature / Usage
 
-Specify the model in the agent / flow / page **model selection** setting (see [advanced-speech.md](./advanced-speech.md)), or supply it when calling the `Sessions.detectIntent` or `Sessions.streamingDetectIntent` methods, or when configuring the `ConversationProfile` for Agent Assist. The `detectIntent` REST request line (v3):
+Specify the model in the agent / playbook / flow / page / playbook handler fulfillment **model selection** setting (see [advanced-speech.md](./advanced-speech.md)), or supply it when calling the `Sessions.detectIntent` or `Sessions.streamingDetectIntent` methods, or when configuring the `ConversationProfile` for Agent Assist. The `detectIntent` REST request line (v3):
 
 ```text
 POST https://REGION_ID-dialogflow.googleapis.com/v3/projects/PROJECT_ID/locations/LOCATION_ID/agents/AGENT_ID/sessions/SESSION_ID:detectIntent
@@ -41,6 +41,7 @@ POST https://REGION_ID-dialogflow.googleapis.com/v3/projects/PROJECT_ID/location
 - The request line is borrowed from the playbook tool page, where it starts a detect intent request with a text query; the source page has no code block.
 - Distance: Speech-to-Text itself (models, languages, request fields) is covered by `gcp-ai-apis`.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models (model selection levels, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool
 
 ## Related
