@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-operations / last verified: 2026-10-17 (`anthropic-version` header updated 2026-12-23) -->
 
 # Monitor and troubleshoot self-hosted workers
 
@@ -20,7 +20,7 @@ ant beta:environments:work stop \
 curl -sS "https://api.anthropic.com/v1/environments/$ANTHROPIC_ENVIRONMENT_ID/work/stats" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-beta: managed-agents-2026-04-01" \
-  -H "anthropic-version: 2023-06-01"
+  -H "anthropic-version: 2026-10-21"
 ```
 
 ```text

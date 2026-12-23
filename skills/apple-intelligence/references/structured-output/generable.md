@@ -39,12 +39,12 @@ struct SearchSuggestions {
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - For every `Generable` type in a request, the framework converts its type and format information to a JSON schema and provides it to the model. This contributes to the available context window size. If the `LanguageModelSession` exceeds the available context size, it throws `LanguageModelError.contextSizeExceeded(_:)`.
 - To reduce the size of your generable type: reduce the complexity by evaluating whether properties are necessary; give properties short and clear names; use `Guide(description:)` only when it improves response quality; add a `Guide(description:_:)` with `maximumCount(_:)` to reduce token usage.
 - If the type has properties with clear names the model may have all it needs, eliminating the need of `Guide(description:)`.
 - Distinct from cloud API structured outputs and tool-calling schemas (openai-api-core, openai-agents, anthropic-api-tools-mcp); this is the on-device Foundation Models guided-generation protocol.
-- Source fetched 2026-10-16 (no version in URL).
+- Source fetched 2026-10-16; Availability rechecked against DocC JSON 2026-12-23 (no version in URL).
 
 ## Related
 

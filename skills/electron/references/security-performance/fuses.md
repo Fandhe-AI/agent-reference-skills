@@ -124,6 +124,8 @@ When the fuse is disabled V8 will use explicit bound checks in the generated Web
 * In turn, these extra nodes lead to lots of extra code being generated, making WebAssembly modules bigger than they ideally should be.
 * This extra code, particularly the compare and branch before every memory reference, incurs a significant runtime cost.
 
+The fuse also applies to processes run with `ELECTRON_RUN_AS_NODE`. When it is disabled, those processes reject Node.js's `--no-disable-wasm-trap-handler` flag and exit with code 9.
+
 ## How do I flip fuses?
 
 ### The easy way
@@ -165,6 +167,8 @@ You can view the current schema in `build/fuses/fuses.json5` of the electron/ele
 ## Notes
 
 * Fuses are flipped at package time, before code signing; the OS code-signing validation then protects the flipped bits. For signing and notarization, see apple-distribution and windows-packaging-publish.
+* `wasmTrapHandlers` and `ELECTRON_RUN_AS_NODE`: this fuse is applied to those processes since v45.8.0 ([PR 56303](https://github.com/electron/electron/pull/56303)); up to v45.7.0 the fuse was ignored there.
+* Source: https://raw.githubusercontent.com/electron/electron/v45.8.2/docs/tutorial/fuses.md (tag v45.8.2, retrieved 2026-12-23).
 
 ## Related
 

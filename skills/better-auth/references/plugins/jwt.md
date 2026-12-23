@@ -253,12 +253,22 @@ jwt({
 
 ```typescript
 jwt({
-    adapter: {
-        getJwks: async (ctx) => await yourCustomStorage.getAllKeys(),
-        createJwk: async (ctx, webKey) => await yourCustomStorage.createKey(webKey)
+  adapter: {
+    getJwks: async (ctx) => {
+      // Custom implementation to get all JWKS
+      // This overrides the default database query
+      return await yourCustomStorage.getAllKeys()
+    },
+    createJwk: async (data, ctx) => {
+      // Custom implementation to create a new key
+      // This overrides the default database insert
+      return await yourCustomStorage.createKey(data)
     }
+  }
 })
 ```
+
+The plugin uses the key returned by `createJwk` immediately for signing. Both `createJwk` and `getJwks` must return `privateKey` in the same format as originally provided to `createJwk`.
 
 ## Options / Props
 
@@ -267,8 +277,8 @@ jwt({
 | EdDSA | crv: Ed25519, Ed448 | Ed25519 |
 | ES256 | N/A | - |
 | ES512 | N/A | - |
-| RS256 | modulusLength (number) | 2048 |
-| PS256 | modulusLength (number) | 2048 |
+| RS256 | modulusLength (number, at least 2048) | 3072 |
+| PS256 | modulusLength (number, at least 2048) | 3072 |
 | ECDH-ES | crv: P-256, P-384, P-521 | P-256 |
 
 ## Notes
@@ -280,7 +290,9 @@ jwt({
 - OAuth Provider mode (v1.7.30 docs): when the OAuth provider signs tokens with the JWT plugin, verifiers in the same process as the auth server (the provider's introspection, revocation, and end-session endpoints, `oauthProviderResourceClient(auth)`, and `requireMcpAuth`) read the keys directly instead of requesting `/jwks`, unless `jwks.remoteUrl` is set; the read skips the router, so hooks and rate limits on `/jwks` do not apply to it. Passing an explicit `jwksUrl` to `oauthProviderResourceClient(auth)` or `requireMcpAuth` fetches the keys over HTTP instead. Access tokens are JWTs only when the client requests a `resource` and `disableJwtPlugin` is off; otherwise they are opaque and have no signing keys to read, so verify them by introspection with `remoteVerify` in `oauthProviderResourceClient` or `createMcpProtectedRequestHandler` (`requireMcpAuth` verifies JWT access tokens only).
 - In 1.7, the provider's own endpoints recognize a JWT access token by its `azp` claim, not by its `typ` header. Introspection, UserInfo, and `requireMcpAuth` accept a JWT signed with these keys that carries `azp` and an accepted `aud` (UserInfo also requires the `openid` scope and a `sub` that names an existing user), so a JWT that your code signs with `auth.api.signJWT` and that carries `azp` can work as an access token for that client, with the `scope` its payload names. Never sign a payload that carries `azp`, and remove `azp` from any payload built from input you did not write. The gap is closed in 1.8: introspection and UserInfo require `typ: "at+jwt"`, and so does `requireMcpAuth` unless you set `jwksUrl` (with `jwksUrl` set, `requireMcpAuth` still verifies the token locally and requires only `azp`).
 - Custom adapter `getJwks`: when a verifier in the same process reads the keys, `getJwks` receives the request being verified in `ctx.request` and `ctx.headers` (introspection, revocation, end-session, and `requireMcpAuth`); `oauthProviderResourceClient(auth)` does not pass its request, so there `ctx` carries only the auth context in `ctx.context`. Because `getJwks` can return different keys for each request (such as per tenant), these verifiers do not cache its result and call it on every verification, so cache inside your store if reads are expensive, keyed by whatever your store selects keys by.
-- Source: https://www.better-auth.com/docs/plugins/jwt (better-auth v1.7.30 docs)
+- Changed in v1.7.31 (#13145): new `RS256` and `PS256` keys default to a 3072-bit modulus instead of 2048-bit. Existing keys are unchanged, and `keyPairConfig.modulusLength` still sets the size.
+- Custom adapter `createJwk`: the arguments are `(data, ctx)`. Earlier docs showed `(ctx, webKey)`, which was a documentation error; the v1.7.30 types already used `(data, ctx)`.
+- Source: https://www.better-auth.com/docs/plugins/jwt (better-auth v1.7.31 docs)
 
 ### DB schema
 
