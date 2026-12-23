@@ -52,7 +52,13 @@ type BuiltInSortFn = keyof typeof sortFns;
 - `sortFns` (the full built-in registry) is deprecated: registering it opts out of tree-shaking. Import individual `sortFn_*` functions and register them in the `sortFns` slot, or pass them directly to the `sortFn` column option. The export still works and is not going away in v9, but built-in name resolution (including `sortFn: 'auto'`) only finds functions you register yourself.
 - `constructSortFn` takes a value-level `sort` comparator plus optional `resolveDataValue`; the definition is attached to the returned function, so a variant can be made by spreading a built-in sorting function and overriding the resolver.
 - `SortFns` is a declaration-merging interface (no members in the reference).
-- Source: tanstack-table docs reference for table-core 9.3.1.
+- Since 9.3.6, `sortFn_basic` orders `NaN` last and `sortFn_datetime` orders invalid dates last. "Last" means in the ascending order the comparator returns; the sorted row model flips the sign for descending sorts (and for `invertSorting`).
+- Since 9.3.6, `sortFn_alphanumeric` / `sortFn_alphanumericCaseSensitive` sort digit runs longer than 15 digits (such as snowflake IDs) by value; they previously compared as equal once precision was lost.
+- Since 9.3.7, sorting by a function made with `constructSortFn` keeps each `resolveDataValue` result for the rest of the sort, unless that result is an object, a function, `null`, or `undefined`. Make `resolveDataValue` depend only on the value it receives.
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/sortFns.ts
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/createSortedRowModel.ts
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/docs/reference/index/variables/sortFns.md
 
 ## Related
 

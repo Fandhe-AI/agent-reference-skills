@@ -53,6 +53,10 @@ anchorEntity.addChild(entity)
 - Every `Entity` inherits `Transform` and `SynchronizationComponent` by default.
 - At most one component of each type can be attached per entity.
 - Loading from file: `Entity(named:in:)` and `Entity(contentsOf:)` are `async throws`.
+- `init(from:named:)` (loading from in-memory `Data`) is deprecated in iOS 27.3, iPadOS 27.3, macOS 27.3, tvOS 27.3, visionOS 27.3, and Mac Catalyst 27.0. Official message: "Use init(from:contentType:) instead. Specify the content type explicitly using a UTType for more reliable format handling."
+- The replacement symbol is `init(from:named:contentType:)` (27.0+): `@MainActor @preconcurrency convenience init(from data: Data, named name: String? = nil, contentType: UTType) async throws`
+- Source: https://developer.apple.com/documentation/realitykit/entity/init(from:named:) (symbol page only, fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/realitykit/entity/init(from:named:contenttype:) (symbol page only, fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 

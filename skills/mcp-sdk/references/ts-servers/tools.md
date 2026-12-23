@@ -225,7 +225,7 @@ It is off by default — leave it unset and behavior is unchanged. When it is se
 ## Notes
 
 - **Tip**: `.describe()` survives the conversion: the JSON Schema advertised for `query` carries `Substring to match against product names` as its `description` — the only documentation the model gets for that argument.
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/tools.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

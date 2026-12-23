@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/with-tan
 Drive a table with manual (server-side) sorting, global filtering and offset pagination from `useQuery`.
 
 ```tsx
-import React from 'react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import {
   columnFilteringFeature,
@@ -18,6 +17,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { fetchData } from './fetchData'
 import type { PaginationState, SortingState } from '@tanstack/react-table'
 import type { Person } from './fetchData'

@@ -3,16 +3,17 @@ model	abuse-signal	aws-governance-ops	3		新サービス。aws-governance-ops �
 model	accessanalyzer	aws-iam	39		
 model	account-access-runtime	aws-iam	2		新サービス / 認証系。aws-iam に仮置き
 model	account-access	aws-iam	11		新サービス / 認証系。aws-iam に仮置き
-model	account	aws-governance-ops	18		
-model	acm-pca	aws-security	23		
+model	account	aws-governance-ops	21		
+model	acm-pca	aws-security	29		
 model	acm	aws-security	55		
 model	agent-discovery	aws-bedrock	1		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
-model	agent-registry-control	aws-bedrock	24		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
+model	agent-registry-control	aws-bedrock	26		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
 model	agent-registry	aws-bedrock	3		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
 model	aiops	aws-observability	11		新サービス。observability / governance-ops に仮置き
 model	amp	aws-observability	44		
 model	amplify	aws-amplify	37		
 model	amplifybackend	aws-amplify	31		
+model	amplifygen3	aws-amplify	83		
 model	amplifyuibuilder	aws-amplify	28		
 model	api-gateway	aws-apis-graphql	124		
 model	apigatewaymanagementapi	aws-apis-graphql	3		
@@ -37,7 +38,8 @@ model	appsync	aws-apis-graphql	74
 model	arc-region-switch	aws-networking	22		
 model	arc-zonal-shift	aws-networking	15		
 model	artifact	aws-governance-ops	17		
-model	athena	aws-analytics	75		
+model	assurance	OUT	91		
+model	athena	aws-analytics	76		
 model	auditmanager	aws-governance-ops	62		
 model	auto-scaling-plans	aws-ec2-compute	6	scaling plans（旧）	
 model	auto-scaling	aws-ec2-compute	68		
@@ -62,7 +64,7 @@ model	bedrock	aws-bedrock	133
 model	billing	aws-cost-billing	34		
 model	billingconductor	aws-cost-billing	34		
 model	braket	OUT	17		
-model	budgets	aws-cost-billing	26		
+model	budgets	aws-cost-billing	28		
 model	chatbot	aws-governance-ops	34		
 model	chime-sdk-identity	OUT	30		
 model	chime-sdk-media-pipelines	OUT	31		
@@ -76,7 +78,7 @@ model	cloud9	aws-devtools-cicd	13	Cloud9（新規受付終了）
 model	cloudcontrol	aws-cloudformation	8		
 model	clouddirectory	aws-databases-other	66		
 model	cloudextensions	OUT	16		新サービス（ホスト上の WebAssembly 拡張）。OUT に仮置き
-model	cloudformation	aws-cloudformation	92		
+model	cloudformation	aws-cloudformation	95		
 model	cloudfront-keyvaluestore	aws-networking	6		CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
 model	cloudfront	aws-networking	167		CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
 model	cloudhsm-v2	aws-security	18		
@@ -89,6 +91,8 @@ model	cloudwatch-events	aws-app-integration	51	eventbridge の旧名モデル（
 model	cloudwatch-logs	aws-observability	118		
 model	cloudwatch	aws-observability	59		
 model	cloudwatchomni	aws-observability	90		新サービス。observability / governance-ops に仮置き
+model	coda-access	aws-iam	1		
+model	coda	aws-iam	37		
 model	codeartifact	aws-devtools-cicd	48		
 model	codebuild	aws-devtools-cicd	59		
 model	codecatalyst	aws-devtools-cicd	38		
@@ -110,14 +114,15 @@ model	compute-optimizer-automation	aws-cost-billing	27
 model	compute-optimizer	aws-cost-billing	28		
 model	config-service	aws-governance-ops	102		
 model	connect-contact-lens	OUT	1		
-model	connect	OUT	405		
+model	connect	OUT	419		
 model	connectcampaigns	OUT	22		
 model	connectcampaignsv2	OUT	37		
 model	connectcases	OUT	47		
 model	connecthealth	OUT	23		
 model	connectparticipant	OUT	11		
 model	connectscheduling	OUT	6		
-model	continuum	aws-security	33		新サービス。aws-security に仮置き
+model	context	OUT	52		
+model	continuum	aws-security	83		新サービス。aws-security に仮置き
 model	controlcatalog	aws-governance-ops	6		
 model	controltower	aws-governance-ops	28		
 model	cost-and-usage-report-service	aws-cost-billing	7		
@@ -125,7 +130,7 @@ model	cost-explorer	aws-cost-billing	47
 model	cost-optimization-hub	aws-cost-billing	8		
 model	credentialbroker-control	aws-iam	13		新サービス / 認証系。aws-iam に仮置き
 model	credentialbroker	aws-iam	4		新サービス / 認証系。aws-iam に仮置き
-model	customer-profiles	OUT	120		
+model	customer-profiles	OUT	124		
 model	data-pipeline	aws-analytics	19	Data Pipeline（新規受付終了）	
 model	database-migration-service	aws-databases-other	119		Migration 分類だが DB 寄り。aws-databases-other を提案（OUT も可）
 model	databrew	aws-analytics	44		
@@ -150,7 +155,7 @@ model	dynamodb-streams	aws-dynamodb	4
 model	dynamodb	aws-dynamodb	62		
 model	ebs	aws-ec2-compute	6		
 model	ec2-instance-connect	aws-ec2-compute	2		
-model	ec2	aws-ec2-compute	861		VPC の operation もモデル上は ec2。aws-ec2-compute が持ち aws-networking はガイドのみ（GCP の load-balancing 先例）
+model	ec2	aws-ec2-compute	869		VPC の operation もモデル上は ec2。aws-ec2-compute が持ち aws-networking はガイドのみ（GCP の load-balancing 先例）
 model	ecr-public	aws-containers	42		aws-containers（計画）。aws-eks からは距離線
 model	ecr	aws-containers	62		aws-containers（計画）。aws-eks からは距離線
 model	ecs	aws-containers	88		
@@ -167,7 +172,7 @@ model	elementalinference	OUT	37
 model	emr-containers	aws-analytics	25		
 model	emr-serverless	aws-analytics	22		
 model	emr	aws-analytics	67		
-model	endusermessaging	OUT	27		
+model	endusermessaging	OUT	34		
 model	entityresolution	aws-analytics	38		
 model	eventbridge	aws-app-integration	57		
 model	eventbridgev2	aws-app-integration	26		
@@ -195,16 +200,16 @@ model	groundstation	OUT	40
 model	guardduty	aws-security	103		
 model	health	aws-governance-ops	27		
 model	healthlake	OUT	26		
-model	iam-toolbox	aws-iam	2		新サービス / 認証系。aws-iam に仮置き
-model	iam	aws-iam	181		
+model	iam-toolbox	aws-iam	3		新サービス / 認証系。aws-iam に仮置き
+model	iam	aws-iam	210		
 model	identitystore	aws-iam	22		
 model	imagebuilder	aws-ec2-compute	77		
 model	inspector-scan	aws-security	1		
 model	inspector	aws-security	37	Inspector Classic（inspector2 が後継）	
 model	inspector2	aws-security	84		
-model	interconnect	aws-networking	13		新サービス。ネットワーク系に仮置き
+model	interconnect	aws-networking	16		新サービス。ネットワーク系に仮置き
 model	internetmonitor	aws-networking	16		
-model	invoicing	aws-cost-billing	21		
+model	invoicing	aws-cost-billing	22		
 model	iot-data-plane	OUT	11		
 model	iot-jobs-data-plane	OUT	5		
 model	iot-managed-integrations	OUT	83		
@@ -213,7 +218,7 @@ model	iot	OUT	272
 model	iotdeviceadvisor	OUT	14		
 model	iotfleetwise	OUT	57		
 model	iotsecuretunneling	OUT	8		
-model	iotsitewise	OUT	149		
+model	iotsitewise	OUT	151		
 model	iotthingsgraph	OUT	35		
 model	iottwinmaker	OUT	40		
 model	ivs-realtime	OUT	40		
@@ -234,11 +239,11 @@ model	kinesis-video-webrtc-storage	OUT	2		Kinesis Video Streams を Media とし
 model	kinesis-video	OUT	32		Kinesis Video Streams を Media として OUT にした（aws-analytics に入れる案もある）
 model	kinesis	aws-analytics	57		
 model	kms	aws-security	56		
-model	lakeformation	aws-analytics	71		
+model	lakeformation	aws-analytics	72		
 model	lambda-core	aws-lambda	22		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
 model	lambda-microvms	aws-lambda	24		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
 model	lambda-web	aws-lambda	20		新サービス（モデルの documentation のみで確認）。aws-lambda に仮置き
-model	lambda	aws-lambda	91		
+model	lambda	aws-lambda	99		
 model	launch-wizard	OUT	15		
 model	lex-model-building-service	aws-ml-services	42	Lex V1（lex-models-v2 が後継）	
 model	lex-models-v2	aws-ml-services	107		
@@ -260,10 +265,10 @@ model	marketplace-agreement	OUT	36
 model	marketplace-catalog	OUT	16		
 model	marketplace-commerce-analytics	OUT	2		
 model	marketplace-deployment	OUT	8		
-model	marketplace-discovery	OUT	10		
+model	marketplace-discovery	OUT	14		
 model	marketplace-entitlement-service	OUT	1		
 model	marketplace-metering	OUT	4		
-model	marketplace-reporting	OUT	1		
+model	marketplace-reporting	OUT	8		
 model	mediaconnect	OUT	96		
 model	mediaconvert	OUT	34		
 model	medialive	OUT	123		
@@ -292,7 +297,7 @@ model	neptunedata	aws-databases-other	48
 model	network-firewall	aws-networking	72		
 model	network-security-manager	aws-security	48		新サービス。aws-security に仮置き
 model	networkflowmonitor	aws-networking	35		
-model	networkmanager	aws-networking	122		
+model	networkmanager	aws-networking	132		
 model	networkmonitor	aws-networking	12		
 model	notifications	aws-governance-ops	40		
 model	notificationscontacts	aws-governance-ops	9		
@@ -301,13 +306,14 @@ model	oam	aws-observability	15
 model	observabilityadmin	aws-observability	58		
 model	odb	aws-databases-other	88		VMware / Oracle on AWS。仮に ec2-compute / databases-other。OUT も可
 model	omics	OUT	107		
-model	opensearch	aws-analytics	103		
+model	opensearch	aws-analytics	111		
 model	opensearchmemory	aws-analytics	20		新サービス。Agent 系を aws-bedrock、opensearchmemory を aws-analytics に仮置き
 model	opensearchserverless	aws-analytics	54		
-model	organizations	aws-governance-ops	63		計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
+model	organizations	aws-governance-ops	64		計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）
 model	osis	aws-analytics	22		
 model	outposts	OUT	45		
-model	partnercentral-account	OUT	34		
+model	partnercentral-account	OUT	61		
+model	partnercentral-analytics	OUT	7		
 model	partnercentral-benefits	OUT	17		
 model	partnercentral-channel	OUT	21		
 model	partnercentral-marketing	OUT	23		
@@ -339,14 +345,14 @@ model	quicksight	aws-analytics	327
 model	ram	aws-governance-ops	36		
 model	rbin	aws-ec2-compute	10		
 model	rds-data	aws-rds-aurora	6		
-model	rds	aws-rds-aurora	168		
+model	rds	aws-rds-aurora	193		
 model	redshift-data	aws-analytics	12		
-model	redshift-serverless	aws-analytics	65		
+model	redshift-serverless	aws-analytics	70		
 model	redshift	aws-analytics	146		
 model	rekognition	aws-ml-services	75		
 model	repostspace	OUT	19		
 model	resiliencehub	aws-governance-ops	63		
-model	resiliencehubv2	aws-governance-ops	73		
+model	resiliencehubv2	aws-governance-ops	82		
 model	resource-explorer-2	aws-governance-ops	32		
 model	resource-groups-tagging-api	aws-governance-ops	9		
 model	resource-groups	aws-governance-ops	23		
@@ -366,7 +372,7 @@ model	s3	aws-s3	115
 model	s3files	aws-s3	22		新サービス。s3files は S3 の UG にあるか未確認
 model	s3outposts	OUT	5		
 model	s3tables	aws-s3	64		
-model	s3vectors	aws-s3	22		
+model	s3vectors	aws-s3	24		
 model	sagemaker-a2i-runtime	aws-ml-services	5		
 model	sagemaker-edge	aws-ml-services	3		
 model	sagemaker-featurestore-runtime	aws-ml-services	7		
@@ -376,7 +382,7 @@ model	sagemaker-inference-router-runtime	aws-ml-services	2
 model	sagemaker-metrics	aws-ml-services	2		
 model	sagemaker-runtime-http2	aws-ml-services	1		
 model	sagemaker-runtime	aws-ml-services	3		
-model	sagemaker	aws-ml-services	453		計画どおり aws-ml-services。453 ops で単独 1 スキル級
+model	sagemaker	aws-ml-services	454		計画どおり aws-ml-services。453 ops で単独 1 スキル級
 model	sagemakerjobruntime	aws-ml-services	4		
 model	sagemakertrainingsessionruntime	aws-ml-services	6		
 model	savingsplans	aws-cost-billing	10		
@@ -385,7 +391,7 @@ model	schemas	aws-app-integration	31
 model	secrets-manager	aws-security	26		aws-security（計画の例示どおり）。Parameter Store は ssm → aws-governance-ops
 model	security-ir	aws-security	25		
 model	securityagent	aws-security	97		新サービス。aws-security に仮置き
-model	securityhub	aws-security	126		
+model	securityhub	aws-security	139		
 model	securitylake	aws-security	31		
 model	serverlessapplicationrepository	aws-sam	14		
 model	service-catalog-appregistry	aws-governance-ops	24		
@@ -393,7 +399,7 @@ model	service-catalog	aws-governance-ops	90
 model	service-quotas	aws-governance-ops	26		
 model	servicediscovery	aws-networking	30		
 model	ses	aws-app-integration	71		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
-model	sesv2	aws-app-integration	117		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
+model	sesv2	aws-app-integration	122		SES はコンソール分類では Business Applications。開発用途が多いため aws-app-integration を提案
 model	sfn	aws-app-integration	37		計画どおり aws-app-integration（Step Functions）
 model	shield	aws-security	36		
 model	signer-data	aws-security	1		
@@ -403,7 +409,7 @@ model	simpledbv2	aws-databases-other	3	SimpleDB
 model	snow-device-management	aws-storage-other	13		
 model	snowball	aws-storage-other	27		
 model	sns	aws-app-integration	42		
-model	socialmessaging	OUT	38		
+model	socialmessaging	OUT	41		
 model	sqs	aws-app-integration	23		
 model	ssm-contacts	aws-governance-ops	39		
 model	ssm-guiconnect	aws-governance-ops	3		
@@ -414,8 +420,9 @@ model	ssm	aws-governance-ops	154
 model	sso-admin	aws-iam	79		
 model	sso-oidc	aws-iam	4		
 model	sso	aws-iam	4		
-model	storage-gateway	aws-storage-other	96		
-model	sts	aws-iam	12		
+model	startups	OUT	1		
+model	storage-gateway	aws-storage-other	97		
+model	sts	aws-iam	15		
 model	supplychain	OUT	30		
 model	support-app	aws-governance-ops	10		
 model	support	aws-governance-ops	20		
@@ -441,7 +448,7 @@ model	waf-regional	aws-security	81	wafv2 の Classic 版
 model	waf	aws-security	77	wafv2 の Classic 版	
 model	wafv2	aws-security	64		
 model	wellarchitected	aws-well-architected	112		
-model	wickr	OUT	44		
+model	wickr	OUT	52		
 model	wisdom	OUT	41		
 model	workdocs	OUT	44		
 model	workmail	OUT	92		
@@ -457,6 +464,7 @@ prefix	abuse	aws-governance-ops
 prefix	access-analyzer	aws-iam			
 prefix	account	aws-governance-ops			
 prefix	account-access	aws-iam			新サービス / 認証系。aws-iam に仮置き
+prefix	account-resolution-center	aws-governance-ops			アカウントの制限解除とサポート起票の action（SAR: list_account-resolution-center）。support / account 系を持つ aws-governance-ops
 prefix	acm	aws-security			
 prefix	acm-pca	aws-security			
 prefix	aco-automation	aws-cost-billing			
@@ -488,6 +496,7 @@ prefix	application-transformation	aws-devtools-cicd
 prefix	applicationinsights	aws-observability			
 prefix	appmesh	aws-containers			
 prefix	appmesh-preview	aws-containers			
+prefix	appmonetization	OUT			新サービス。アプリ課金 / 広告取引として OUT にした
 prefix	apprunner	aws-containers			
 prefix	appstream	OUT			
 prefix	appstudio	OUT			
@@ -539,6 +548,7 @@ prefix	cleanrooms	aws-analytics
 prefix	cleanrooms-ml	aws-analytics			
 prefix	cloud9	aws-devtools-cicd			
 prefix	clouddirectory	aws-databases-other			
+prefix	cloudextensions	OUT			新サービス（ホスト上の WebAssembly 拡張）。OUT に仮置き
 prefix	cloudformation	aws-cloudformation			
 prefix	cloudfront	aws-networking			CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
 prefix	cloudfront-keyvaluestore	aws-networking			CloudFront Functions は aws-networking（計画）。Lambda@Edge は aws-lambda のガイドのみ（モデルは lambda）
@@ -548,6 +558,8 @@ prefix	cloudshell	aws-governance-ops
 prefix	cloudtrail	aws-observability			
 prefix	cloudtrail-data	aws-observability			
 prefix	cloudwatch	aws-observability			
+prefix	coda	aws-iam			
+prefix	coda-access	aws-iam			
 prefix	codeartifact	aws-devtools-cicd			
 prefix	codebuild	aws-devtools-cicd			
 prefix	codecatalyst	aws-devtools-cicd			
@@ -574,6 +586,7 @@ prefix	connect	OUT
 prefix	connect-campaigns	OUT			
 prefix	consoleapp	aws-governance-ops			
 prefix	consolidatedbilling	aws-cost-billing			
+prefix	context	OUT			
 prefix	continuum	aws-security			新サービス。aws-security に仮置き
 prefix	controlcatalog	aws-governance-ops			
 prefix	controltower	aws-governance-ops			
@@ -656,6 +669,7 @@ prefix	globalaccelerator	aws-networking
 prefix	glue	aws-analytics			
 prefix	grafana	aws-observability			
 prefix	greengrass	OUT			
+prefix	greenlight	aws-iam			ポリシーの分析・模擬評価の action（SAR: list_greenlight の AnalyzePolicies / CheckAction / SimulatePolicies）。ポリシー分析を持つ aws-iam
 prefix	groundstation	OUT			
 prefix	groundtruthlabeling	aws-ml-services			
 prefix	guardduty	aws-security			

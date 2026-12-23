@@ -62,7 +62,7 @@ let player = AVPlayer(playerItem: playerItem)
 - Export asynchronously with `AVAssetExportSession.export(to:as:isolation:)` (listed under June 2024 in the AVFoundation Updates; declared `@backDeployed(before: iOS 26.0, macOS 26.0, tvOS 26.0, visionOS 26.0)`, symbol metadata `introducedAt` iOS 13.0). Observe progress by awaiting `states(updateInterval:)`.
 - Source: https://developer.apple.com/documentation/avfoundation/avmutablecomposition/inserttimerange(_:of:at:) (DocC JSON, fetched 2026-11-14)
 - Source: https://developer.apple.com/documentation/avfoundation/avassetexportsession/export(to:as:isolation:) (DocC JSON, fetched 2026-11-14)
-- Source: https://developer.apple.com/documentation/avfoundation/updates (June 2024, fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/updates/avfoundation (June 2024, fetched 2026-12-23)
 
 ## Related
 

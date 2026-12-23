@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/basic-su
 Use `Subscribe` / `table.Subscribe` to re-render only the parts of the tree that depend on specific table state or atoms.
 
 ```tsx
-import React from 'react'
 import { useCreateAtom } from '@tanstack/react-store'
 import {
   Subscribe,
@@ -23,9 +22,10 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
-import type { Person } from './makeData'
 import type { RowSelectionState } from '@tanstack/react-table'
+import type { Person } from './makeData'
 
 const features = tableFeatures({
   rowPaginationFeature,

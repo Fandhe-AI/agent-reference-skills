@@ -48,7 +48,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: lts/*
           cache: 'npm'
@@ -59,7 +59,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           # Upload dist folder
           path: './dist'
@@ -72,4 +72,4 @@ jobs:
 
 - For `https://<USERNAME>.github.io/` or a custom domain, `base` is `'/'` (the default, so it can be omitted).
 - In the repository, set Settings -> Pages -> Build and deployment -> Source to GitHub Actions.
-- The workflow is the docs' file `static-deploy-github-pages.yaml` at the v8.4.2 tag; action versions are pinned by commit SHA there.
+- The workflow is the docs' file `static-deploy-github-pages.yaml` at the v8.4.5 tag; action versions are pinned by commit SHA there.

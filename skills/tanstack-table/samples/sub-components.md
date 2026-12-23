@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/sub-comp
 Render a custom full-width detail row under an expanded row with `getRowCanExpand` and a `renderSubComponent` prop.
 
 ```tsx
-import React, { Fragment } from 'react'
 import {
   createColumnHelper,
   createExpandedRowModel,
@@ -15,6 +14,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React, { Fragment } from 'react'
 import { makeData } from './makeData'
 import type {
   ColumnDef,

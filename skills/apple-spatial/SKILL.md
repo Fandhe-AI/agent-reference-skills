@@ -145,7 +145,7 @@ skills/apple-spatial/
       spatialpreviewsessionstate.md
 ```
 
-対象: visionOS 27 / iOS 27 SDK（developer.apple.com JSON、取得日 2026-10-16、ShaderGraph のみ 2026-11-14）。
+対象: visionOS 27 / iOS 27 SDK（27.3 正式版まで反映）。出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin）。最終照合日 2026-12-23（照合範囲は 27.3 までのリリースノートと、Source 行に 2026-12-23 と記したページの該当項目のみ）。ページ本文の取得日は各ページの Source 行を参照（記載の無いページは 2026-10-16）。
 
 ## 探索手順
 
