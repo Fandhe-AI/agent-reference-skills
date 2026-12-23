@@ -28,11 +28,9 @@ SYNOPSIS
           | --target-service-attachment=TARGET_SERVICE_ATTACHMENT
           | --target-ssl-proxy=TARGET_SSL_PROXY
           | --target-tcp-proxy=TARGET_TCP_PROXY
-          | --target-vpn-gateway=TARGET_VPN_GATEWAY) [--address=ADDRESS]
-        [--allow-global-access] [--allow-psc-global-access]
-        [--description=DESCRIPTION] [--disable-automate-dns-zone]
-        [--ip-collection=IP_COLLECTION]
-        [--ip-collection-region=IP_COLLECTION_REGION]
+          | --target-vpn-gateway=TARGET_VPN_GATEWAY) [--allow-global-access]
+        [--allow-psc-global-access] [--description=DESCRIPTION]
+        [--disable-automate-dns-zone] [--ip-collection=IP_COLLECTION]
         [--ip-protocol=IP_PROTOCOL] [--ip-version=IP_VERSION]
         [--is-mirroring-collector]
         [--load-balancing-scheme=LOAD_BALANCING_SCHEME]
@@ -47,9 +45,11 @@ SYNOPSIS
         [--target-pool-region=TARGET_POOL_REGION]
         [--target-service-attachment-region=TARGET_SERVICE_ATTACHMENT_REGION]
         [--target-vpn-gateway-region=TARGET_VPN_GATEWAY_REGION]
+        [--address=ADDRESS | --ip-addresses=IP_ADDRESSES,[...]]
         [--address-region=ADDRESS_REGION | --global-address]
         [--backend-service-region=BACKEND_SERVICE_REGION
           | --global-backend-service] [--global | --region=REGION]
+        [--global-ip-collection | --ip-collection-region=IP_COLLECTION_REGION]
         [--global-target-http-proxy
           | --target-http-proxy-region=TARGET_HTTP_PROXY_REGION]
         [--global-target-https-proxy
@@ -123,7 +123,11 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --backend-service=BACKEND_SERVICE
-          Target backend service that receives the traffic.
+          Name or fully-qualified URI of the target backend service that
+          receives the routed traffic. The specified backend service must
+          already exist and be configured with a compatible load balancing
+          scheme. If a regional backend service is used, its region must
+          exactly match the region of the forwarding rule.
 
        --target-google-apis-bundle=TARGET_GOOGLE_APIS_BUNDLE
           Target bundle of Google APIs that will receive forwarded traffic via
@@ -132,7 +136,19 @@ REQUIRED FLAGS
           Service Controls
 
        --target-grpc-proxy=TARGET_GRPC_PROXY
-          Target gRPC proxy that receives the traffic.
+          Name or full URI of the target gRPC proxy resource that receives
+          traffic routed by this forwarding rule. This value must be a string
+          representing an already existing target gRPC proxy. It is used to
+          distribute gRPC traffic through proxy-based load balancers (such as
+          Cloud Service Mesh). When specifying this flag, the forwarding rule
+          must be configured with a compatible load balancing scheme (such as
+          INTERNAL_MANAGED or EXTERNAL_MANAGED) and must use the TCP IP
+          protocol.
+
+          Example: $ gcloud compute forwarding-rules create
+          my-grpc-forwarding-rule --global --target-grpc-proxy=TARGET_GRPC_PROXY
+          --load-balancing-scheme=INTERNAL_SELF_MANAGED --address=IP_ADDRESS
+          --network=default --ports=8080 --project=PROJECT_ID
 
        --target-http-proxy=TARGET_HTTP_PROXY
           Target HTTP proxy that receives the traffic. For the acceptable
@@ -191,30 +207,6 @@ REQUIRED FLAGS
           forwarded traffic. Acceptable values for --ports flag are: 500, 4500.
 
 OPTIONAL FLAGS
-     --address=ADDRESS
-        The IP address that the forwarding rule serves. When a client sends
-        traffic to this IP address, the forwarding rule directs the traffic to
-        the target that you specify in the forwarding rule.
-
-        If you don't specify a reserved IP address, an ephemeral IP address is
-        assigned. You can specify the IP address as a literal IP address or as
-        a reference to an existing Address resource. The following examples are
-        all valid:
-        * 100.1.2.3
-        * 2600:1901::/96
-        * https://compute.googleapis.com/compute/v1/projects/project-1/regions/us-central1/addresses/address-1
-        * projects/project-1/regions/us-central1/addresses/address-1
-        * projects/project-1/global/addresses/address-1
-        * address-1
-
-        The load-balancing-scheme (EXTERNAL, EXTERNAL_MANAGED, INTERNAL,
-        INTERNAL_SELF_MANAGED, INTERNAL_MANAGED) and the target of the
-        forwarding rule determine the type of IP address that you can use. The
-        address type must be external for load-balancing-scheme EXTERNAL or
-        EXTERNAL_MANAGED. For other load-balancing-schemes, the address type
-        must be internal. For detailed information, refer to
-        https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts#ip_address_specifications.
-
      --allow-global-access
         If True, then clients from all regions can access this internal
         forwarding rule. This can only be specified for forwarding rules with
@@ -241,11 +233,6 @@ OPTIONAL FLAGS
         Resource reference to a public delegated prefix. The
         PublicDelegatedPrefix (PDP) must be a sub-prefix in
         EXTERNAL_IPV6_FORWARDING_RULE_CREATION mode.
-
-     --ip-collection-region=IP_COLLECTION_REGION
-        Region of the public delegated prefix to operate on. If not specified,
-        the region is set to the region of the forwarding rule. Overrides the
-        default compute/region property value for this command invocation.
 
      --ip-protocol=IP_PROTOCOL
         IP protocol that the rule will serve. The default is TCP.
@@ -282,6 +269,9 @@ OPTIONAL FLAGS
             Global and regional external Application Load Balancers, and
             regional external proxy Network Load Balancers, used with
             --target-http-proxy, --target-https-proxy, --target-tcp-proxy.
+         EXTERNAL_PASSTHROUGH
+            Global External Passthrough Network Load Balancers, used with
+            --backend-service.
          INTERNAL
             Internal passthrough Network Load Balancers or protocol forwarding,
             used with --backend-service.
@@ -390,6 +380,58 @@ OPTIONAL FLAGS
 
      At most one of these can be specified:
 
+       --address=ADDRESS
+          The IP address that the forwarding rule serves. When a client sends
+          traffic to this IP address, the forwarding rule directs the traffic
+          to the target that you specify in the forwarding rule.
+
+          If you don't specify a reserved IP address, an ephemeral IP address
+          is assigned. You can specify the IP address as a literal IP address
+          or as a reference to an existing Address resource. The following
+          examples are all valid:
+          + 100.1.2.3
+          + 2600:1901::/96
+          + https://compute.googleapis.com/compute/v1/projects/project-1/regions/us-central1/addresses/address-1
+          + projects/project-1/regions/us-central1/addresses/address-1
+          + projects/project-1/global/addresses/address-1
+          + address-1
+
+          The load-balancing-scheme (EXTERNAL, EXTERNAL_MANAGED, INTERNAL,
+          INTERNAL_SELF_MANAGED, INTERNAL_MANAGED) and the target of the
+          forwarding rule determine the type of IP address that you can use.
+          The address type must be external for load-balancing-scheme EXTERNAL
+          or EXTERNAL_MANAGED. For other load-balancing-schemes, the address
+          type must be internal. For detailed information, refer to
+          https://cloud.google.com/load-balancing/docs/forwarding-rule-concepts#ip_address_specifications.
+
+          For load-balancing-scheme EXTERNAL_PASSTHROUGH (used with global
+          External Passthrough Network Load Balancers), use the --ip-addresses
+          argument to specify the IP addresses instead.
+
+       --ip-addresses=IP_ADDRESSES,[...]
+          The global IP addresses that the forwarding rule serves. This flag is
+          only used for global forwarding rules with the EXTERNAL_PASSTHROUGH
+          load balancing scheme, and must be used in place of the --address
+          flag.
+
+          One or two comma-separated global IP addresses may be provided. If
+          one address is provided, the other will be auto-allocated. If two
+          addresses are provided, one must have purpose
+          PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP0 and the other must have
+          purpose PASSTHROUGH_LOAD_BALANCER_AVAILABILITY_GROUP1.
+
+          If you don't specify IP addresses, ephemeral IP addresses are
+          assigned. You can specify each IP address as a literal IP address or
+          as a reference to an existing Address resource. The following
+          examples are all valid:
+          + 100.1.2.3
+          + 2600:1901::/96
+          + https://compute.googleapis.com/compute/v1/projects/project-1/global/addresses/address-1
+          + projects/project-1/global/addresses/address-1
+          + address-1
+
+     At most one of these can be specified:
+
        --address-region=ADDRESS_REGION
           Region of the address to operate on. If not specified, you might be
           prompted to select a region (interactive mode only).
@@ -447,6 +489,17 @@ OPTIONAL FLAGS
 
           Alternatively, the region can be stored in the environment variable
           CLOUDSDK_COMPUTE_REGION.
+
+     At most one of these can be specified:
+
+       --global-ip-collection
+          If set, the public delegated prefix is global.
+
+       --ip-collection-region=IP_COLLECTION_REGION
+          Region of the public delegated prefix to operate on. If not
+          specified, the region is set to the region of the forwarding rule.
+          Overrides the default compute/region property value for this command
+          invocation.
 
      At most one of these can be specified:
 
@@ -661,9 +714,9 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute forwarding-rules create` | `NAME` | POSITIONAL ARGUMENTS | Name of the forwarding rule to create. |
-| `gcloud compute forwarding-rules create` | `--backend-service=BACKEND_SERVICE` | REQUIRED FLAGS | Target backend service that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--backend-service=BACKEND_SERVICE` | REQUIRED FLAGS | Name or fully-qualified URI of the target backend service that receives the routed traffic. |
 | `gcloud compute forwarding-rules create` | `--target-google-apis-bundle=TARGET_GOOGLE_APIS_BUNDLE` | REQUIRED FLAGS | Target bundle of Google APIs that will receive forwarded traffic via Private Service Connect. |
-| `gcloud compute forwarding-rules create` | `--target-grpc-proxy=TARGET_GRPC_PROXY` | REQUIRED FLAGS | Target gRPC proxy that receives the traffic. |
+| `gcloud compute forwarding-rules create` | `--target-grpc-proxy=TARGET_GRPC_PROXY` | REQUIRED FLAGS | Name or full URI of the target gRPC proxy resource that receives traffic routed by this forwarding rule. |
 | `gcloud compute forwarding-rules create` | `--target-http-proxy=TARGET_HTTP_PROXY` | REQUIRED FLAGS | Target HTTP proxy that receives the traffic. |
 | `gcloud compute forwarding-rules create` | `--target-https-proxy=TARGET_HTTPS_PROXY` | REQUIRED FLAGS | Target HTTPS proxy that receives the traffic. |
 | `gcloud compute forwarding-rules create` | `--target-instance=TARGET_INSTANCE` | REQUIRED FLAGS | Name of the target instance that receives the traffic. |
@@ -672,13 +725,11 @@ SYNOPSIS
 | `gcloud compute forwarding-rules create` | `--target-ssl-proxy=TARGET_SSL_PROXY` | REQUIRED FLAGS | Target SSL proxy that receives the traffic. |
 | `gcloud compute forwarding-rules create` | `--target-tcp-proxy=TARGET_TCP_PROXY` | REQUIRED FLAGS | Target TCP proxy that receives the traffic. |
 | `gcloud compute forwarding-rules create` | `--target-vpn-gateway=TARGET_VPN_GATEWAY` | REQUIRED FLAGS | Target VPN gateway (Cloud VPN Classic gateway) that receives forwarded traffic. |
-| `gcloud compute forwarding-rules create` | `--address=ADDRESS` | OPTIONAL FLAGS | The IP address that the forwarding rule serves. |
 | `gcloud compute forwarding-rules create` | `--allow-global-access` | OPTIONAL FLAGS | If True, then clients from all regions can access this internal forwarding rule. |
 | `gcloud compute forwarding-rules create` | `--allow-psc-global-access` | OPTIONAL FLAGS | If specified, clients from all regions can access this Private Service Connect forwarding rule. |
 | `gcloud compute forwarding-rules create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Optional textual description for the forwarding rule. |
 | `gcloud compute forwarding-rules create` | `--disable-automate-dns-zone` | OPTIONAL FLAGS | If specified, then a DNS zone will not be auto-generated for this Private Service Connect forwarding rule. |
 | `gcloud compute forwarding-rules create` | `--ip-collection=IP_COLLECTION` | OPTIONAL FLAGS | Resource reference to a public delegated prefix. |
-| `gcloud compute forwarding-rules create` | `--ip-collection-region=IP_COLLECTION_REGION` | OPTIONAL FLAGS | Region of the public delegated prefix to operate on. |
 | `gcloud compute forwarding-rules create` | `--ip-protocol=IP_PROTOCOL` | OPTIONAL FLAGS | IP protocol that the rule will serve. |
 | `gcloud compute forwarding-rules create` | `--ip-version=IP_VERSION` | OPTIONAL FLAGS | Version of the IP address to be allocated or assigned. |
 | `gcloud compute forwarding-rules create` | `--is-mirroring-collector` | OPTIONAL FLAGS | If set, this forwarding rule can be used as a collector for packet mirroring. |
@@ -695,12 +746,16 @@ SYNOPSIS
 | `gcloud compute forwarding-rules create` | `--target-pool-region=TARGET_POOL_REGION` | OPTIONAL FLAGS | Region of the target pool to operate on. |
 | `gcloud compute forwarding-rules create` | `--target-service-attachment-region=TARGET_SERVICE_ATTACHMENT_REGION` | OPTIONAL FLAGS | Region of the target service attachment to operate on. |
 | `gcloud compute forwarding-rules create` | `--target-vpn-gateway-region=TARGET_VPN_GATEWAY_REGION` | OPTIONAL FLAGS | Region of the VPN gateway to operate on. |
+| `gcloud compute forwarding-rules create` | `--address=ADDRESS` | OPTIONAL FLAGS | The IP address that the forwarding rule serves. |
+| `gcloud compute forwarding-rules create` | `--ip-addresses=IP_ADDRESSES,[...]` | OPTIONAL FLAGS | The global IP addresses that the forwarding rule serves. |
 | `gcloud compute forwarding-rules create` | `--address-region=ADDRESS_REGION` | OPTIONAL FLAGS | Region of the address to operate on. |
 | `gcloud compute forwarding-rules create` | `--global-address` | OPTIONAL FLAGS | If set, the address is global. |
 | `gcloud compute forwarding-rules create` | `--backend-service-region=BACKEND_SERVICE_REGION` | OPTIONAL FLAGS | Region of the backend service to operate on. |
 | `gcloud compute forwarding-rules create` | `--global-backend-service` | OPTIONAL FLAGS | If set, the backend service is global. |
 | `gcloud compute forwarding-rules create` | `--global` | OPTIONAL FLAGS | If set, the forwarding rule is global. |
 | `gcloud compute forwarding-rules create` | `--region=REGION` | OPTIONAL FLAGS | Region of the forwarding rule to create. |
+| `gcloud compute forwarding-rules create` | `--global-ip-collection` | OPTIONAL FLAGS | If set, the public delegated prefix is global. |
+| `gcloud compute forwarding-rules create` | `--ip-collection-region=IP_COLLECTION_REGION` | OPTIONAL FLAGS | Region of the public delegated prefix to operate on. |
 | `gcloud compute forwarding-rules create` | `--global-target-http-proxy` | OPTIONAL FLAGS | If set, the http proxy is global. |
 | `gcloud compute forwarding-rules create` | `--target-http-proxy-region=TARGET_HTTP_PROXY_REGION` | OPTIONAL FLAGS | Region of the http proxy to operate on. |
 | `gcloud compute forwarding-rules create` | `--global-target-https-proxy` | OPTIONAL FLAGS | If set, the https proxy is global. |
@@ -712,10 +767,12 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute forwarding-rules create --port-range`: "DEPRECATED, use --ports.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Adapted (not in the official docs): the examples inside the flag descriptions that change resources also use `--project=PROJECT_ID`, and placeholders for existing resources; replace them with your values.
+- Corrected from the official docs: the `--target-grpc-proxy` description names `INTERNAL_MANAGED` or `EXTERNAL_MANAGED`, but the `--load-balancing-scheme` description of this command lists `INTERNAL_SELF_MANAGED`, not those two, as used with `--target-grpc-proxy`. The example uses `INTERNAL_SELF_MANAGED` and adds `--address`, which the help requires for an internal self-managed forwarding rule (Adapted); the rest of the description is verbatim.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute forwarding-rules create --port-range`: "DEPRECATED, use --ports.".
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
