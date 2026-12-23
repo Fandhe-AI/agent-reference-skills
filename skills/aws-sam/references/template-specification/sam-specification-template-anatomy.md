@@ -95,6 +95,10 @@ This section is similar to the `Resources` section of CloudFormation templates. 
 The values that are returned whenever you view your stack's properties. For example, you can declare an output for an S3 bucket name, and then call the `aws cloudformation describe-stacks` AWS Command Line Interface (AWS CLI) command to view the name.  
 This section corresponds directly with the `Outputs` section of CloudFormation templates.
 
+### Next steps
+
+To download and deploy a sample serverless application that contains an AWS SAM template file, see [Getting started with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started.html) and follow the instructions in [Tutorial: Deploy a Hello World application with AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-getting-started-hello-world.html).
+
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)

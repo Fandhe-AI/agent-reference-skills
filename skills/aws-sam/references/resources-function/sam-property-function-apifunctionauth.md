@@ -107,6 +107,8 @@ Resources:
 
 To override the global authorizer, use the `OverrideApiAuth` property. The following is an example that uses `OverrideApiAuth` to override the global authorizer with the value provided for `Authorizer`:
 
+Adapted (not in the official docs): moved `MyAuthFn` and `MyFn` to the same indentation as `MyApiWithLambdaRequestAuth`, aligned `Properties` in `MyFn` with `Type`, and changed `swagger: 2-0` to `swagger: 2.0`.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
@@ -117,7 +119,7 @@ Resources:
     Properties:
       ...
       DefinitionBody:
-        swagger: 2-0
+        swagger: 2.0
         ...
         paths:
           /lambda-request:
@@ -127,25 +129,25 @@ Resources:
           MyLambdaRequestAuth:
             FunctionArn: !GetAtt MyAuthFn.Arn
         DefaultAuthorizer: MyLambdaRequestAuth
-    
-    MyAuthFn:
-      Type: AWS::Serverless::Function
+
+  MyAuthFn:
+    Type: AWS::Serverless::Function
+    ...
+
+  MyFn:
+    Type: AWS::Serverless::Function
+    Properties:
       ...
-    
-    MyFn:
-      Type: AWS::Serverless::Function
-        Properties:
-          ...
-          Events:
-            LambdaRequest:
-              Type: Api
-              Properties:
-                RestApiId: !Ref MyApiWithLambdaRequestAuth
-                Method: GET
-                Auth:
-                  Authorizer: NONE
-                  OverrideApiAuth: true
-                Path: /lambda-token
+      Events:
+        LambdaRequest:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MyApiWithLambdaRequestAuth
+            Method: GET
+            Auth:
+              Authorizer: NONE
+              OverrideApiAuth: true
+            Path: /lambda-token
 ```
 
 ## Options / Props
@@ -164,8 +166,7 @@ Resources:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
-- Source inconsistency: in the last example, `Properties` is indented under `Type` in `MyFn`, and `MyAuthFn` and `MyFn` are indented differently from `MyApiWithLambdaRequestAuth`.
-- Source inconsistency: the second `DefinitionBody` example writes `swagger: 2.0` and the third writes `swagger: 2-0`.
+- Adapted (not in the official docs): the last example indents `Properties` under `Type` in `MyFn`, which is not valid YAML, and indents `MyAuthFn` and `MyFn` deeper than `MyApiWithLambdaRequestAuth`, which places them outside the list of resources; the preceding examples on the same page write `Type` and `Properties` at the same level and resources directly under `Resources`. It also writes `swagger: 2-0`, while the second `DefinitionBody` example on the same page writes `swagger: 2.0`.
 
 ## Related
 

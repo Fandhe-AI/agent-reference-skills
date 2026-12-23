@@ -14,8 +14,8 @@ The following table summarizes resource attribute support by AWS SAM, subject to
 
 | Resource attributes | Destination generated resource(s) |
 | --- | --- |
-| ** [DependsOn](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html) **<br />** [Metadata](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-metadata.html) **<sup>1, 2</sup> | Base CloudFormation generated resource only. For information about the mapping between AWS SAM resources and base CloudFormation resources, see [Generated CloudFormation resource scenarios](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources.html#sam-specification-generated-resources-scenarios). |
-| ** [Condition](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html) **<br />** [DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-deletionpolicy.html) **<br />** [UpdateReplacePolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatereplacepolicy.html) ** | All generated CloudFormation resources from the corresponding AWS SAM resource. For information about scenarios for generated CloudFormation resources, see [Generated CloudFormation resource scenarios](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources.html#sam-specification-generated-resources-scenarios). |
+| **[DependsOn](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-dependson.html)**<br />**[Metadata](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-metadata.html)**<sup>1, 2</sup> | Base CloudFormation generated resource only. For information about the mapping between AWS SAM resources and base CloudFormation resources, see [Generated CloudFormation resource scenarios](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources.html#sam-specification-generated-resources-scenarios). |
+| **[Condition](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/conditions-section-structure.html)**<br />**[DeletionPolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-deletionpolicy.html)**<br />**[UpdateReplacePolicy](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-attribute-updatereplacepolicy.html)** | All generated CloudFormation resources from the corresponding AWS SAM resource. For information about scenarios for generated CloudFormation resources, see [Generated CloudFormation resource scenarios](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources.html#sam-specification-generated-resources-scenarios). |
 
 **Notes:**
 
@@ -64,7 +64,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resource-attributes.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resource-attributes.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/building-layers.html (retrieved 2026-12-24): it uses the `Metadata` resource attribute, one of the attributes in the table.
-<!-- markdownlint-disable-file MD037 -->
+- The spaces inside the bold markers in the table, as the Markdown twin writes them, were removed so that the names render in bold.
 
 ## Related
 
