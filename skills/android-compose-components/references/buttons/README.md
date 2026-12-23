@@ -13,6 +13,6 @@
 | IconToggleButton | Icon button that represents a binary, toggleable action (on/off),… | [icontogglebutton.md](./icontogglebutton.md) |
 | OutlinedButton | Medium-emphasis button with a border, used for secondary or… | [outlinedbutton.md](./outlinedbutton.md) |
 | SegmentedButton | Individual button within a `SingleChoiceSegmentedButtonRow` or… | [segmentedbutton.md](./segmentedbutton.md) |
-| SplitButton | Layout component that groups two buttons: a leading button for… | [splitbutton.md](./splitbutton.md) |
+| SplitButtonLayout | Layout component that groups two buttons: a leading button for… | [splitbutton.md](./splitbutton.md) |
 | TextButton | Low-emphasis button, typically used for less-pronounced or… | [textbutton.md](./textbutton.md) |
 | ToggleButton | Filled, standalone checkable button that switches between primary… | [togglebutton.md](./togglebutton.md) |
