@@ -341,18 +341,18 @@ skills/hermes-agent/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| インストール、クイックスタート、学習パス、Nix / Termux、更新、サポート対象プラットフォーム階層、公式ドメイン・フィッシング対策 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| インストール、クイックスタート、学習パス、Nix / Termux、更新、サポート対象プラットフォーム階層、公式ドメイン・フィッシング対策、初週の使い方、メモリーの平易な解説 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | CLI 起動オプション、TUI、スラッシュコマンド、profile コマンド、全 CLI コマンドリファレンス | cli | [references/cli/README.md](references/cli/README.md) |
 | config.yaml 設定、Terminal Backend (Docker/SSH/Modal 等)、モデル設定、managed scope、Remote Config、TTS/STT、Compression | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| Hermes Desktop / Webapp、Backup & Transfer（`hermes cloud` / Hermes Cloud）、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent) | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
+| Hermes Desktop / Webapp、Backup & Transfer（`hermes cloud` / Hermes Cloud）、Bot Mode、Profiles、Sessions、Docker、Git worktrees、Local Models、Windows、OpenClaw / Claude Code / Codex / Cursor からの移行 (agent-importers, import-agent)、Hermes Mobile | user-guide | [references/user-guide/README.md](references/user-guide/README.md) |
 | Tools & Toolsets、Memory、Skills、MCP、Voice Mode、Plugin Catalog、Browser、Computer Use、Agent Screen、Execution on This Computer、Webapp Authentication、Web Dashboard（非推奨）、Personality | features | [references/features/README.md](references/features/README.md) |
 | Cron、Delegation、Kanban、Goals、Hooks、Loops、Heartbeat、Batch、Code Execution | automation | [references/automation/README.md](references/automation/README.md) |
 | Messaging Gateway、各プラットフォーム個別ページ (Telegram / Discord / Slack / WhatsApp / Teams / IRC 等)、サービス管理 | messaging | [references/messaging/README.md](references/messaging/README.md) |
 | セキュリティモデル、Dangerous Command Approval、egress proxy、secrets (Bitwarden / 1Password)、Container Isolation | security | [references/security/README.md](references/security/README.md) |
 | MCP 実践ガイド、Voice Mode、Bedrock / Azure / Gemini / Vertex、OAuth、cron 運用、Tips | guides | [references/guides/README.md](references/guides/README.md) |
 | agent loop、prompt assembly、compression、gateway / session storage / provider runtime、Config Backend、gateway local sessions / classic CLI / command parity / SSH clients 内部 | architecture | [references/architecture/README.md](references/architecture/README.md) |
-| plugin 開発、provider / tool / platform adapter 追加、Desktop Plugin SDK、Subagent Lifecycle API、Public Plugin API、browser vault / delegation provider プラグイン、skill 作成 | developer-guide | [references/developer-guide/README.md](references/developer-guide/README.md) |
-| FAQ、env vars、tools / toolsets、MCP config、model catalog、skills catalog、package management | reference | [references/reference/README.md](references/reference/README.md) |
+| plugin 開発、provider / tool / platform adapter 追加、Desktop Plugin SDK、Subagent Lifecycle API、Public Plugin API、browser vault / delegation provider プラグイン、skill 作成、Desktop Rig | developer-guide | [references/developer-guide/README.md](references/developer-guide/README.md) |
+| FAQ、env vars、tools / toolsets、MCP config、model catalog、skills catalog、package management、advanced settings（既定値一覧） | reference | [references/reference/README.md](references/reference/README.md) |
 | Nous Portal、プロバイダー、provider routing、fallback、credential pools、ACP、API server、NeMo Relay（トレース出力） | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 典型的な使い方を知りたい（チャット、MCP、音声、Docker、cron、webhook、Python library、移行等） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・ゲートウェイ起動・認証・Cron 等を実行したい | scripts | [scripts/README.md](scripts/README.md) |

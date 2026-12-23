@@ -22,8 +22,8 @@ hermes [global-options] <command> [subcommand/options]
 | `--tui` | | Launch terminal UI mode |
 | `--ignore-user-config` | | Skip personal config loading; only commands that leave settings alone run (chat, `acp`, `config get`/`show`/`check`, `status`, `doctor` without `--fix`/`--ack`, `gateway run`/`status`, `logs`, `sessions list`/`browse`/`export`, ...), the rest (`dashboard` included) and any settings change attempted inside them stop with an error |
 | `--ignore-rules` | | Skip auto-injection of `AGENTS.md`, `SOUL.md`, `.cursorrules`, memory, and preloaded skills |
-| `--native`, `--tui-native` | With `--tui`: keep the conversation in your terminal's native scrollback instead of the alternate screen. Mouse tracking is turned off in this mode. `display.tui_native: true` makes it the default. |
-| `--cpu-profile <path>` | Profile this process with cProfile and write `<path>` (pstats) plus `<path>.txt` (top functions) on exit. A relative path is placed under the agent's `logs/profiles/`. Profiling adds overhead for as long as the process runs; with `--tui` it profiles the launcher, not the agent backend. |
+| `--native`, `--tui-native` | | With `--tui`: keep the conversation in your terminal's native scrollback instead of the alternate screen. Mouse tracking is turned off in this mode. `display.tui_native: true` makes it the default. |
+| `--cpu-profile <path>` | | Profile this process with cProfile and write `<path>` (pstats) plus `<path>.txt` (top functions) on exit. A relative path is placed under the agent's `logs/profiles/`. Profiling adds overhead for as long as the process runs; with `--tui` it profiles the launcher, not the agent backend. |
 | `--cli` | | Force the classic prompt_toolkit REPL (overrides `display.interface: tui` for one invocation) |
 | `--in <dir>` | | Change into `<dir>` before starting or resuming; scopes `--resume latest` / `-c` lookups to that workspace |
 | `--dev` | | With `--tui`: run TypeScript sources via `tsx` instead of the prebuilt bundle |
@@ -333,8 +333,6 @@ Manages event-driven subscriptions (requires webhook platform enabled).
 | `list` | `ls` | Display subscriptions |
 | `remove` | `rm` | Delete subscription |
 | `test` | | Verify subscription functionality |
-| `--batch-window` | With `--cron-job`: queue distinct events and fire the job once for all of them after this many quiet seconds. See Queueing several events for one run. |
-| `--batch-max` | With `--cron-job`: start the queued run as soon as this many events are waiting (default 20). |
 
 ### `hermes webhook subscribe`
 
@@ -352,6 +350,8 @@ hermes webhook subscribe <name> [options]
 | `--deliver-chat-id` | Channel/chat destination |
 | `--secret` | Custom HMAC secret (auto-generated if omitted) |
 | `--signature` | Signature scheme the route accepts: `generic` (default for new routes; `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` or Standard Webhooks), `github`, `gitlab` or `linear`; kept on update when omitted |
+| `--batch-window` | With `--cron-job`: queue distinct events and fire the job once for all of them after this many quiet seconds. See Queueing several events for one run. |
+| `--batch-max` | With `--cron-job`: start the queued run as soon as this many events are waiting (default 20). |
 
 ---
 
@@ -745,7 +745,7 @@ One-shot message delivery without invoking the agent loop.
 |------|-------|-------------|
 | `--to <target>` | `-t` | Destination platform/channel |
 | `--file <path>` | | Read message from file |
-| `--mention <PHONE_OR_JID>` | WhatsApp only: add a native participant mention. Repeat for several people; bare phone numbers are normalized to JIDs. Put each matching `@<number>` near the start of the message text, e.g. `hermes send --to whatsapp:GROUP@g.us --mention 15551234567 "@15551234567 hello"`. |
+| `--mention <PHONE_OR_JID>` | | WhatsApp only: add a native participant mention. Repeat for several people; bare phone numbers are normalized to JIDs. Put each matching `@<number>` near the start of the message text, e.g. `hermes send --to whatsapp:GROUP@g.us --mention 15551234567 "@15551234567 hello"`. |
 | `--subject <text>` | `-s` | Message subject |
 | `--list` | `-l` | List available targets |
 | `--quiet` | `-q` | Suppress output |
