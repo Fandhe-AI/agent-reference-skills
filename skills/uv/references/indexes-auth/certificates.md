@@ -77,8 +77,8 @@ Choose stores with `--tls-ca-store`, `UV_TLS_CA_STORE`, or `tls-ca-store` in `uv
 - Certificates are usually `.pem`, `.crt`, or `.cer`, but uv attempts to read a certificate from any regular file in `SSL_CERT_DIR`. Files that cannot be parsed as PEM are ignored. Symlinks are resolved and dangling symlinks ignored. DER-encoded files are not supported.
 - A non-empty `SSL_CERT_FILE` or `SSL_CERT_DIR` overrides the default certificate source. If both are set, uv combines the valid certificates from the file and all listed directories. If a path is missing or contains no valid certificates, uv does not fall back to the default roots.
 - The `native-tls` options were removed in 0.14.0; see [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md).
-- Source: https://github.com/astral-sh/uv/blob/0.14.0/docs/concepts/authentication/certificates.md (tag `0.14.0`; fetched 2026-12-23).
 - Use `allow-insecure-host` with caution and only in trusted environments; it removes certificate verification.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/docs/concepts/authentication/certificates.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
