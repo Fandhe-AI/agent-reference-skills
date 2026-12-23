@@ -17,7 +17,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - Use this method to create a connection profile in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ConnectionProfile` (v1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile), [`ConnectionProfile` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `satisfiesPzi`, `satisfiesPzs`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datastream.projects.locations.connectionProfiles.delete`
 
@@ -59,7 +59,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - Use this method to update the parameters of a connection profile.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ConnectionProfile` (v1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile), [`ConnectionProfile` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `satisfiesPzi`, `satisfiesPzs`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datastream.projects.locations.fetchStaticIps`
 
@@ -125,7 +125,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - Use this method to create a private connectivity configuration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`PrivateConnection` (v1)](../../rest-schemas/datastream/datastream-1.md#privateconnection), [`PrivateConnection` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#privateconnection-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `pscInterfaceConfig`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `pscInterfaceConfig` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datastream.projects.locations.privateConnections.delete`
 
@@ -190,7 +190,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - Use this method to create a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Stream` (v1)](../../rest-schemas/datastream/datastream-2.md#stream), [`Stream` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#stream-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `lastRecoveryTime`, `ruleSets`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `ruleSets` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `lastRecoveryTime`, `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datastream.projects.locations.streams.delete`
 
@@ -272,7 +272,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - Use this method to update the configuration of a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Stream` (v1)](../../rest-schemas/datastream/datastream-2.md#stream), [`Stream` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#stream-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `lastRecoveryTime`, `ruleSets`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `ruleSets` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `lastRecoveryTime`, `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datastream.projects.locations.streams.run`
 
