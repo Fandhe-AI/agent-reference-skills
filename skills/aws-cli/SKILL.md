@@ -83,7 +83,7 @@ skills/aws-cli/
 | AWS Agent Toolkit の AWS skills 管理（`aws agent-toolkit add-skill` / `list-available-skills` / `search-skills` / `update-skill` / `remove-skill`、`aws configure agent-toolkit`）、`aws configure get` / `set` / `list` / `list-profiles` / `import` / `export-credentials` / `mfa-login` / `sso` / `sso-session` / `add-model`、`aws ddb put` / `select`、`aws history list` / `show`、`aws importexport` のジョブ操作、`aws s3 cp` / `ls` / `mb` / `mv` / `presign` / `rb` / `rm` / `sync` / `website`、`aws sdb`（SimpleDB）の各コマンド、`aws login` / `logout` / `signup`、`aws update`、`aws cli-dev` | cli-high-level-commands | [README](references/cli-high-level-commands/README.md) |
 | 完了・検証・存在を待ちたい（`cloudformation wait stack-create-complete`、`cloudfront wait distribution-deployed`、`acm wait certificate-validated`、`cloudwatch wait alarm-exists`、`deploy wait deployment-successful`、`dynamodb wait table-exists`） | cli-waiters | [README](references/cli-waiters/README.md) |
 | EC2・コンテナ・ロードバランサーの状態を待ちたい（`ec2 wait instance-running` 等は `ec2-1.md`〜`ec2-7.md`、`ecs wait services-stable`、`eks wait cluster-active`、`ecr wait image-scan-complete`、`elbv2 wait load-balancer-available`、`elb wait instance-in-service`、`elasticache`、`elasticbeanstalk`） | cli-waiters | [README](references/cli-waiters/README.md) |
-| DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
+| DMS（`replication-task-ready` / `replication-task-running` / `replication-task-stopped` / `test-connection-succeeds` は `dms-2.md`、他は `dms-1.md`）、RDS・Neptune（`rds wait db-*` は `rds-1.md`、`branch-*`・`data-group-*`・`tenant-database-*` は `rds-2.md`、`neptune`）の状態を待ちたい | cli-waiters | [README](references/cli-waiters/README.md) |
 | IAM・Lambda・EMR・Kinesis・Lex V2・S3・SageMaker・Redshift・Route 53 の状態を待ちたい（`iam wait role-exists`、`lambda wait function-active-v2`、`lambda-web`、`lambda-core`、`emr wait cluster-running`、`kinesis`、`s3api`、`sagemaker`、`redshift`、`route53`。上記以外のサービスは README） | cli-waiters | [README](references/cli-waiters/README.md) |
 
 `samples/` `scripts/` は無い。
@@ -99,9 +99,9 @@ skills/aws-cli/
 
 出典（各ページの `source:` と Notes の `- Source:` 行に取得日を記載）:
 
-- 手書きガイド（sdkref）: AWS SDKs and Tools Reference Guide (https://docs.aws.amazon.com/sdkref/latest/guide/) の Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、Document history 最新 2026-08-14（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド（sdkref）: AWS SDKs and Tools Reference Guide (https://docs.aws.amazon.com/sdkref/latest/guide/) の Markdown twin、取得 2026-12-02、Document history 最新 2026-08-14（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（cli-service-customizations・cli-high-level-commands）: AWS CLI v2 command reference (https://docs.aws.amazon.com/cli/latest/reference/) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Command Line Interface User Guide for Version 2 (https://docs.aws.amazon.com/cli/latest/userguide/) の Markdown twin、取得 2026-12-02、Document history の最新エントリ 2025-03-20（CC BY-SA 4.0、コードは MIT-0）
 - waiter の説明・Synopsis・Options・Examples: AWS CLI v2 command reference の `aws <service> wait` ページ（`https://docs.aws.amazon.com/cli/latest/reference/`、Markdown twin、取得 2026-12-02 または 2026-12-23（ページごと）、CC BY-SA 4.0 / コードは MIT-0）
 - waiter の照合: `boto/botocore` 1.44.15 または 1.45.7（ページごと）の `waiters-2.json`（Apache-2.0）。照合のみでページに値は載せていない
 
