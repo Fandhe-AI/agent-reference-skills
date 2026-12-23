@@ -32,7 +32,7 @@ To get patches for a specific minor release while avoiding automatic updates to 
 - Breaking changes are occasionally released as a *minor* version when required for security reasons. Use a tilde range (see `## Signature / Usage`) to avoid such updates automatically, at the cost of missing security fixes.
 - HeroDevs offers commercial security maintenance for end-of-life Fastify versions through the OpenJS Ecosystem Sustainability Program.
 - CI tests run on Linux (ubuntu-latest), Windows, and macOS using Node.js 20; yarn is optionally supported and requires the `--ignore-engines` flag.
-- Migration (v5 → v6): v6 is tested on Node.js 24 and 26 (the v5.12.10 LTS page lists 20 and 22 for v5; the alpha.7 page lists 20, 22, 24, 26). (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/LTS.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): v6 is tested on Node.js 24 and 26. For v5, the v5.12.10 LTS page lists Node.js 20 and 22, while the same page at the v6.0.0-alpha.7 tag lists 20, 22, 24 and 26 for v5. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/LTS.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

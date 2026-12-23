@@ -36,7 +36,7 @@ const fastify = require('fastify')({
 
 | Change | v5 (5.12.10) | v6 (6.0.0-alpha.7) | Source | Reference page |
 | --- | --- | --- | --- | --- |
-| Node.js versions | 20, 22 (v5.12.10 LTS page) | 24, 26 | [#6904](https://github.com/fastify/fastify/pull/6904) | [lts](../getting-started/lts.md) |
+| Node.js versions | 20, 22 (v5 row of the v5.12.10 LTS page; see [lts](../getting-started/lts.md)) | 24, 26 (v6 row of the alpha.7 LTS page) | [#6904](https://github.com/fastify/fastify/pull/6904) | [lts](../getting-started/lts.md) |
 | `ajv` factory option | top-level `ajv` | removed (`FST_ERR_AJV_OPT_REMOVED`); use `schemaController.validatorOptions` | [#7273](https://github.com/fastify/fastify/pull/7273) | [factory-options](../server/factory-options.md) |
 | `disableRequestLogging` / `requestIdLogLabel` | deprecated top-level options (`FSTDEP023` / `FSTDEP024`) | removed; pass them to `LogController`. Silently ignored in alpha.7 | [#6913](https://github.com/fastify/fastify/pull/6913), [#6912](https://github.com/fastify/fastify/pull/6912) | [log-controller](../errors-logging/log-controller.md) |
 | Top-level router options | deprecated (`FSTDEP022`) | warning and TypeScript types removed; alpha.7 still reads them. Use `routerOptions` | [#6908](https://github.com/fastify/fastify/pull/6908) | [router-options](../server/router-options.md) |
