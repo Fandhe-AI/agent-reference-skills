@@ -33,7 +33,7 @@ const trees = await flow.addBulk([
 
 - `queue.addBulk()` は単一キュー専用
 - Use `FlowProducer.addBulk()` for adding jobs to several queues in one call
-- `FlowProducer.addBulk()` は全件追加か 0 件かのどちらかで、部分的な追加は発生しない
+- `FlowProducer.addBulk()` is not all-or-nothing: a job the datastore rejects (and its children) is not added while the other flows are still added, and Node.js / Python `addBulk` does not report the rejection (details in `references/guide/flows/adding-bulks.md`)
 - Bulk adding reduces roundtrips to the backend and improves throughput
-- Atomicity of `queue.addBulk()`: on PostgreSQL the TypeScript, Python and .NET SDKs add a batch in a single transaction; on Redis a failed bulk call must not be assumed to have added no jobs, so check the queue before retrying (v6.7.6 official page; details in `references/guide/queues/adding-bulks.md`). This sample previously described the call as atomic. The `FlowProducer.addBulk()` note in the official flows page still says all or none of the flows are added.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/queues/adding-bulks.md、guide/flows/adding-bulks.md (tag v6.7.6)
+- Atomicity of `queue.addBulk()`: on PostgreSQL the TypeScript, Python, .NET and Go SDKs add a batch in a single transaction; on Redis a failed bulk call must not be assumed to have added no jobs, so check the queue before retrying (v6.9.1 official page; details in `references/guide/queues/adding-bulks.md`).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/queues/adding-bulks.md、guide/flows/adding-bulks.md (tag v6.9.1, fetched 2026-12-23)

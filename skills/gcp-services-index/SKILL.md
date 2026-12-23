@@ -24,9 +24,9 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 
 ## 対象バージョン・出典
 
-- 取得時点: 2026-11-14
+- 取得時点: 2026-11-14（プロダクト一覧とロール数は 2026-12-23）
 - gcloud: 593.0.0
-- プロダクト一覧: IAM roles-permissions の 329 サービス
+- プロダクト一覧: IAM roles-permissions の 357 サービス
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 
 ## 他スキルとの使い分け

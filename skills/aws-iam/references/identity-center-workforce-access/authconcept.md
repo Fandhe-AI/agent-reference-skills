@@ -35,6 +35,11 @@ User background sessions are extended-duration sessions for jobs that run for ho
 - Amazon EMR. See [User background sessions](https://docs.aws.amazon.com/emr/latest/ManagementGuide/user-background-sessions.html) in the *Amazon EMR Management Guide*, and [User background sessions](https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/security-iam-service-trusted-prop-user-background.html) in the *Amazon EMR Serverless User Guide*.
 - AWS Glue. See [User background sessions for AWS Glue ETL](https://docs.aws.amazon.com/glue/latest/dg/user-background-sessions.html) in the *AWS Glue Developer Guide*.
 - AWS Transform. See [AWS Transform connectors](https://docs.aws.amazon.com/transform/latest/userguide/transform-user-connectors.html) in the *AWS Transform User Guide*.
+- Amazon Managed Workflows for Apache Airflow Serverless (Amazon MWAA Serverless). See [Trusted identity propagation with Amazon MWAA Serverless](https://docs.aws.amazon.com/mwaa/latest/mwaa-serverless-userguide/security-iam-trusted-identity-propagation.html) in the *Amazon MWAA Serverless User Guide*.
+
+A job that runs as a user background session acts on the user's behalf for the configured user background session duration, up to 90 days. Your IAM Identity Center instance must be available in the AWS Region where the job runs.
+
+When you end the user's session, or disable or delete the user, the job can't start new IAM role sessions with the user's identity context. Existing IAM role sessions that the job already started continue until they expire, within 12 hours or less. Duration depends on the IAM role session expiry duration. For details, see [What happens to user access when you end a session](https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html#session-behavior-tables).
 
 For information about configuring user background session duration, see [User background sessions](https://docs.aws.amazon.com/singlesignon/latest/userguide/user-background-sessions.html).
 
@@ -136,11 +141,11 @@ This table summarizes how changes to user permissions and group memberships affe
 **Understanding timing differences**
 - **Effective immediately** – IAM Identity Center evaluates group membership and permission changes in real time. The next time a user attempts to create a new session, the change is enforced.
 - **Within 30 minutes** – Existing application sessions end at their next refresh attempt, typically within 30 minutes.
-- **Within 12 hours or less** – IAM role sessions operate independently and only end when their configured duration expires.
+- **Within 12 hours or less** – IAM role sessions operate independently and only end when their configured duration expires. For jobs that run as a user background session, existing IAM role sessions also continue until they expire, but the job can't start new IAM role sessions with the user's identity context.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/authconcept-revoke-access.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; disabled or deleted users' IAM role sessions can last up to 12 hours, and the borrowed SCP shows how to deny such a user immediately.
 - Caution: the SCP is a `Deny` statement with `"Action": "*"` and `"Resource": "*"` whose scope is set only by its `Condition` on one user; it is an intentionally broad official example, so replace the `{{...}}` placeholder with the target user and check the identities it applies to before real use.
 

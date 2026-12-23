@@ -98,7 +98,7 @@ relay.on('error', err => logger.error(err, 'relay error'));
 - `close()` unregisters the node: its subscriptions stop receiving at once and no more messages are written to its inbox. Redis prunes subscription indexes in bounded batches; subsequent sweeps finish any remaining cleanup. A process that exits without closing is removed once its lease expires (30 seconds by default); on Redis, if it was the namespace's last node, the namespace expires by itself.
 - Relays only exchange messages within the same namespace (`'default'` unless set). On Redis the `prefix` option (default `bull`) also applies, as for queues.
 - `subscribe` and `publish` reject with a `RelayError` when the datastore refuses the operation (for example an invalid topic). Background problems (a listener throwing, the connection failing while reading the inbox) are emitted as `'error'` events.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/getting-started.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/getting-started
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/getting-started.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/getting-started
 
 ## Related
 
@@ -106,4 +106,4 @@ relay.on('error', err => logger.error(err, 'relay error'));
 - [messages.md](./messages.md)
 - [reference.md](./reference.md)
 - [../postgresql-backend/postgresql-backend.md](../postgresql-backend/postgresql-backend.md)
-- [Relay: getting started (official, v6.7.6)](https://docs.bullmq.io/guide/relay/getting-started)
+- [Relay: getting started (official, v6.9.1)](https://docs.bullmq.io/guide/relay/getting-started)

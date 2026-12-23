@@ -62,6 +62,14 @@ Add Regions for resilient AWS account and application access. The customer manag
 
 For instructions on enabling an organization instance, see [Enable IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html). For more information about multi-Region support, see [Using IAM Identity Center across multiple AWS Regions](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-iam-identity-center.html).
 
+### Organization instance considerations
+
+An organization instance is enabled in the management account of an organization. Consider the following before creating an organization instance:
+- If you enable IAM Identity Center from a standalone AWS account and choose an organization instance, IAM Identity Center creates a new organization with your account as the management account.
+- A management account can't join a different organization until you delete its organization. For more information, see [Deleting an organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_delete.html) in the *AWS Organizations User Guide*.
+- Deleting the organization deletes its organization instance. All data in the instance is deleted and can't be recovered, and users lose access to the AWS accounts and applications that they accessed through the instance. For the data that is deleted, see [Delete your IAM Identity Center instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/delete-config.html).
+- If a standalone account might later join a different organization, such as one that your company manages, consider an [account instance](https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html) instead. An account instance is kept when the account joins an organization.
+
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html
 
 ```json
@@ -86,7 +94,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/con
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes organization instances, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.
 

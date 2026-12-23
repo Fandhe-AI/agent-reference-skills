@@ -174,7 +174,8 @@ mutation CreateTodoInNamedList(
 | `<type>_insertMany`, `_upsertMany` | `data` list | List of keys |
 | `<type>_update` | `id`, `key` or `first`, and `data` | Key, or `null` if not found |
 | `<type>_delete` | `id`, `key` or `first` | Key, or `null` if not found |
-| `<type>_updateMany`, `_deleteMany` | `where`, or `all: true` | Number of rows |
+| `<type>_updateMany` | `where` or `all: true`, and `data` | Number of rows |
+| `<type>_deleteMany` | `where`, or `all: true` | Number of rows |
 
 | `data` field | Meaning |
 | --- | --- |

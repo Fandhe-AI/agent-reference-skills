@@ -5,7 +5,8 @@
 | `airflow` | IAM actions of Amazon Managed Workflows for Apache Airflow (13 actions, 2 resource types, 8 condition keys) | [airflow.md](airflow.md) |
 | `airflow-serverless` | IAM actions of AWS MWAA Serverless (16 actions, 1 resource types, 3 condition keys) | [airflow-serverless.md](airflow-serverless.md) |
 | `aoss` | IAM actions of Amazon OpenSearch Serverless (57 actions, 5 resource types, 8 condition keys) | [aoss.md](aoss.md) |
-| `athena` | IAM actions of Amazon Athena (86 actions, 5 resource types, 3 condition keys) | [athena.md](athena.md) |
+| `athena` | IAM actions of Amazon Athena (87 actions, 5 resource types, 3 condition keys) | [athena.md](athena.md) |
+| `aws-catalog` | IAM actions of AWS Glue Data Catalog (2 actions, 0 resource types, 0 condition keys) | [aws-catalog.md](aws-catalog.md) |
 | `cleanrooms` | IAM actions of AWS Clean Rooms (107 actions, 10 resource types, 3 condition keys) | [cleanrooms.md](cleanrooms.md) |
 | `cleanrooms-ml` | IAM actions of AWS Clean Rooms ML (59 actions, 9 resource types, 4 condition keys) | [cleanrooms-ml.md](cleanrooms-ml.md) |
 | `cloudsearch` | IAM actions of Amazon CloudSearch (32 actions, 1 resource types, 0 condition keys) | [cloudsearch.md](cloudsearch.md) |

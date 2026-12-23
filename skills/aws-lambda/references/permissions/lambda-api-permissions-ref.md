@@ -13,7 +13,7 @@ Every IAM policy statement grants permission to an action that's performed on a 
 By resource type, the general design of how to restrict the scope of an action is the following:
 - Functions–Actions that operate on a function can be restricted to a specific function by function, version, or alias ARN.
 - Event source mappings–Actions can be restricted to specific event source mapping resources by ARN. Event source mappings are always associated with a function. You can also use the `lambda:FunctionArn` condition to restrict actions by associated function.
-- Layers–Actions related to layer usage and permissions act on a version of a layer.
+- Layers–Actions related to layer usage and permissions act on a layer version. Actions that create, view, update, delete, or tag a layer, and the actions that publish and list layer versions, act on the layer. For more information about the actions and ARN formats for layers, see [Permissions reference for layers](https://docs.aws.amazon.com/lambda/latest/dg/layers-permissions.html#layers-permissions-reference).
 - Code signing configuration–Actions can be restricted to specific code signing configuration resources by ARN.
 - Tags–Use standard tag conditions. For more information, see [Using attribute-based access control in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/attribute-based-access-control.html).
 
@@ -221,7 +221,7 @@ If your policy references the function ARN with `:1/durable-execution/*`, Lambda
 **Alias patterns never match durable execution ARNs**
 Alias names never appear in durable execution ARNs. A resource pattern such as `my-function:prod/durable-execution/*` never matches any durable execution because Lambda resolves the alias to a version number when the function executes.
 
-Lambda authorizes the `lambda:ListDurableExecutionsByFunction` action against the function ARN from the request, not a durable execution ARN. The following rules apply to ARN matching:
+Lambda authorizes the `lambda:ListDurableExecutionsByFunction`, `lambda:StopDurableExecutionsByFunction`, `lambda:ListDurableExecutionJobs`, `lambda:GetDurableExecutionJob`, and `lambda:CancelDurableExecutionJob` actions against the function ARN from the request, not a durable execution ARN. The following rules apply to ARN matching:
 - A policy that grants the unqualified function ARN matches only requests that use the unqualified function name.
 - A policy that grants a qualified ARN matches only requests that use a qualified function name.
 
@@ -260,12 +260,14 @@ In addition to the resources and conditions defined in the [Service Authorizatio
 | --- | --- | --- |
 | [AddPermission](https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html)<br />[RemovePermission](https://docs.aws.amazon.com/lambda/latest/api/API_RemovePermission.html)<br />[Invoke](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html) (**Permission:** `lambda:InvokeFunction`) | Function version<br />Function alias | N/A |
 | [ListDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/api/API_ListDurableExecutionsByFunction.html) | Function version | N/A |
+| [StopDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/api/API_StopDurableExecutionsByFunction.html) | Function version | `lambda:ExecutionStatuses` | 
+| [ListDurableExecutionJobs](https://docs.aws.amazon.com/lambda/latest/api/API_ListDurableExecutionJobs.html)<br />[GetDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/api/API_GetDurableExecutionJob.html)<br />[CancelDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/api/API_CancelDurableExecutionJob.html) | Function version | N/A | 
 | [UpdateFunctionConfiguration](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateFunctionConfiguration.html) | N/A | `lambda:CodeSigningConfigArn` |
 | [CreateFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunctionUrlConfig.html)<br />[DeleteFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteFunctionUrlConfig.html)<br />[GetFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_GetFunctionUrlConfig.html)<br />[UpdateFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateFunctionUrlConfig.html) | Function alias | N/A |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Adapted from the official docs: the emphasis braces `{{...}}` around JSON elements in the policy examples are removed so the policies are valid JSON.
 - Omitted: the policy example "Example allowing invocation of any qualified or unqualified ARN" (`"Resource": "arn:aws:lambda:us-west-2:123456789012:function:myFunction*"`), because the pattern `myFunction*` also matches other functions whose names start with `myFunction`, such as `myFunctionAdmin`.
