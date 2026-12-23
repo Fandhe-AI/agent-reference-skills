@@ -40,6 +40,8 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
    du -sh -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.m2/repository" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
    ```
 
+   Adapted (not in the official docs): same guarded variable and quoted paths as the listing above.
+
    ```sh
    cs_user="${SUDO_USER:-$USER}"
    rm -rf -- "/home/${cs_user:?}/.cache" "/home/${cs_user:?}/.npm" "/home/${cs_user:?}/.m2/repository" "/home/${cs_user:?}/.gradle/caches" "/home/${cs_user:?}/.gradle/wrapper"
