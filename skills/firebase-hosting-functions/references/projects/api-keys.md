@@ -80,7 +80,8 @@ Use the key of the staging project in the staging app. Set the keys in environme
 - Firebase creates a `Browser key` with the project, an `iOS key` with an Apple app, and an `Android key` with an Android app. Since May 2024, new keys are restricted to the Firebase-related APIs. Keys that you created yourself were not changed.
 - An environment variable that a web build inserts is still visible in the browser. It separates environments; it does not hide the key.
 - With password sign-in, an attacker can use the key to try passwords. Lower the [quota](https://console.cloud.google.com/apis/api/identitytoolkit.googleapis.com/quotas) of `identitytoolkit.googleapis.com` to your normal traffic, and raise it when the traffic grows.
-- Deleting a key **cannot be undone**, and all calls with it fail. Check first that no released app uses it. A key cannot be moved to another project.
+- All calls with a deleted key fail. Check first that no released app uses it. A key cannot be moved to another project.
+- Corrected: the official Firebase page says that deleting a key is permanent. The Google Cloud page [Manage API keys](https://docs.cloud.google.com/docs/authentication/api-keys) says that you can restore the key **within 30 days**, in the console (**Restore deleted credentials**) or with `gcloud services api-keys undelete KEY_ID`. `gcloud services api-keys list --show-deleted` shows the ID. The restore can take a few minutes; after 30 days it is not possible.
 - `API_KEY_SERVICE_BLOCKED` or `403` "Requests to this API ... are blocked": the API is missing in the restrictions of the key.
 - "Failed to fetch this Firebase app's measurement ID from the server": add the Firebase Management API to the restrictions.
 - "API key is invalid": the key has restrictions that do not match the app, was deleted, or belongs to another project. Get the configuration object again.
