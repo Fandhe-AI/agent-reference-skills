@@ -16,7 +16,9 @@ pnpm --allow-build=esbuild create storybook@latest
 yarn create storybook@latest
 ```
 
-pnpm 10 以降は esbuild の postinstall が既定でブロックされるため `--allow-build=esbuild` を付ける（pnpm 10.2 以降）。Storybook 11 の公式スニペットは `@next` タグ（`npm create storybook@next`）を示している。
+pnpm 10 以降は esbuild の postinstall が既定でブロックされるため `--allow-build=esbuild` を付ける（pnpm 10.2 以降）。Storybook 11 の公式スニペットは `@next` タグ（`npm create storybook@next`）を示しているが、2026-12-23 時点の `next` はプレリリース（11.2.0-alpha.1）を指す。正式版は `@latest`。
+
+JavaScript プロジェクトでは init が `main.mjs` を作る。
 
 `create storybook` は Storybook 8.3 以降の推奨インストール方法。
 
@@ -46,7 +48,7 @@ npm create storybook@latest --features docs test a11y
 npm create storybook@latest --install-typescript
 ```
 
-プロジェクトに `typescript` が無いとき `typescript@^6` を devDependencies に確認なしで追加する（`--no-install-typescript` で追加も確認もしない）。
+プロジェクトに `typescript` が無いとき、React は `typescript@^7.1`、他の renderer は `typescript@^6` を devDependencies に確認なしで追加する。TypeScript 7.0 の React プロジェクトは `typescript@^7.1` へ上げる（`--no-install-typescript` で追加も確認もしない）。
 
 ## AI エージェントモードの強制 / 無効化
 

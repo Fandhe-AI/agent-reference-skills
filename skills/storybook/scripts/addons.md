@@ -8,7 +8,7 @@ Storybook アドオンのインストール・削除コマンド。
 storybook add @storybook/addon-a11y
 ```
 
-インストールと設定（`.storybook/main.js` への追記）を自動で行う。
+インストールと設定（`.storybook/main.js|mjs|ts` への追記）を自動で行う。
 
 ## a11y（アクセシビリティ）アドオンのインストール
 
@@ -48,4 +48,4 @@ storybook add @storybook/addon-a11y --skip-postinstall
 storybook remove @storybook/addon-a11y
 ```
 
-> **警告**: `storybook remove` はアドオンをアンインストールし、`.storybook/main.js` からの設定エントリも削除する。削除前にバックアップを確認すること。
+> **警告**: `storybook remove` はアドオンをアンインストールし、`.storybook/main.js|mjs|ts` からの設定エントリも削除する。削除前にバックアップを確認すること。
