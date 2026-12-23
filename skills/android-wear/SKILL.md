@@ -17,8 +17,9 @@ Wear OS 公式ドキュメントの主要 API を網羅したスキル。
 
 ## 対象バージョン
 
-- 取得日 2026-11-14 時点の AndroidX stable: `androidx.wear.compose:compose-material3` 1.7.1、`androidx.wear.tiles:tiles` 1.6.2、`androidx.wear.protolayout:protolayout` 1.4.2。
-- Wear Compose 1.8.0-alpha（alpha03 まで）、`glance.wear` / `wear.compose.remote` / `compose.remote` の alpha は stable 基調のため大半が未収録（wear-widgets は alpha を各ページに明記）。
+- 取得日 2026-12-23 時点の AndroidX stable: `androidx.wear.compose:compose-material3` 1.7.2、`androidx.wear.tiles:tiles` 1.6.2、`androidx.wear.protolayout:protolayout` 1.4.2、`androidx.wear:wear-ongoing` 1.1.1。
+- Wear Compose 1.8.0-beta01 の差分は各ページの `## Notes` にのみ記載（本文の例は、公式ガイドが beta / alpha の版を示す箇所を除き stable 基調）。
+- wear-widgets は stable が無いため公式ガイドの alpha に追従: `glance.wear` 1.0.0-alpha25、`compose.remote` 1.0.0-alpha26、`wear.compose.remote:remote-material3` 1.0.0-alpha18。
 - `health-services-client` と Watch Face Format の最新版は未確認。
 
 ## ディレクトリ構成
@@ -179,7 +180,7 @@ skills/android-wear/
 | Tile のアクション・更新・プラットフォームデータ連携をしたい | tiles | [references/tiles/README.md](references/tiles/README.md) |
 | Wear Widget (GlanceWearWidgetService) を実装したい | wear-widgets | [references/wear-widgets/README.md](references/wear-widgets/README.md) |
 | Remote Compose (RemoteBox/RemoteColumn/RemoteText/RemoteButton) でウィジェットのレイアウトを組みたい | wear-widgets | [references/wear-widgets/README.md](references/wear-widgets/README.md) |
-| Remote Compose の状態・アクション (rememberMutableRemote* / valueChange / pendingIntentAction) を扱いたい | wear-widgets | [references/wear-widgets/README.md](references/wear-widgets/README.md) |
+| Remote Compose の状態・アクション (MutableRemote* / valueChangeAction / rememberPendingIntentAction) を扱いたい | wear-widgets | [references/wear-widgets/README.md](references/wear-widgets/README.md) |
 | Tile から Wear Widget への移行を検討したい | wear-widgets | [references/wear-widgets/README.md](references/wear-widgets/README.md) |
 | ComplicationDataSourceService とコンプリケーションデータ型を実装したい | complications-health | [references/complications-health/README.md](references/complications-health/README.md) |
 | Health Services (MeasureClient/ExerciseClient/PassiveMonitoringClient) で運動・健康データを扱いたい | complications-health | [references/complications-health/README.md](references/complications-health/README.md) |

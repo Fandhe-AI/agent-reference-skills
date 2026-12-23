@@ -79,6 +79,8 @@ public fun OpenOnPhoneDialog(
 - `AlertDialog` has multiple overloads: with `TransformationSpec`, without dedicated button slots, and with an `EdgeButton` instead of `confirmButton`/`dismissButton` — check the source for the exact overload needed.
 - `ConfirmationDialog` also has `SuccessConfirmationDialog` / `FailureConfirmationDialog` convenience wrappers (and `*Content` variants) with preset icon/color styling in the same file.
 - Package: `androidx.wear.compose.material3` (artifact `androidx.wear.compose:compose-material3`).
+- Next version (1.8.0-beta01, API locked, not available in the stable release): `Dialog` supports predictive back gestures from API 36 onwards.
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 

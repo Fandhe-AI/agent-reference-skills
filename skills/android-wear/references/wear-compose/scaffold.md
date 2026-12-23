@@ -76,7 +76,9 @@ AppScaffold {
 - `ScreenScaffold` has many overloads keyed by scroll-state type (`ScalingLazyListState`, `TransformingLazyColumnState`, `LazyListState`, `ScrollState`, `ScrollInfoProvider`); the `ScrollState` overload does not support the `edgeButton` slot.
 - `HorizontalPagerScaffold` / `VerticalPagerScaffold` take a Wear `androidx.wear.compose.foundation.pager.PagerState`, so pair them with the Wear `HorizontalPager` / `VerticalPager` from that same package, not the mobile `androidx.compose.foundation.pager` one (incompatible `PagerState` type).
 - Package: `androidx.wear.compose.material3` (artifact `androidx.wear.compose:compose-material3`).
-- Next version (alpha, not covered here): Wear Compose 1.8.0-alpha01 adds `AppScaffold` / `ScreenScaffold` overloads without the `timeText` parameter that migrate to the System Status Bar (falling back to the default `TimeText` on builds without it), and a `StatusBarSuppression` helper composable. Existing overloads migrate to the System Status Bar by default unless an explicit custom `timeText` is provided.
+- Next version (1.8.0-beta01, API locked, not available in the stable release): adds support for the Wear OS 8 system status bar in `AppScaffold` / `ScreenScaffold`, `Modifier.suppressStatusBar()` for screens or components that hide it, and `LocalTimeSource` for overriding the `TimeText` time source in tests and previews. The app must set `targetSdk` 35 or higher; `TimeText` remains the fallback on Wear OS 7 and lower. It also adds `PullToRefreshBox`.
+- Source: https://developer.android.com/training/wearables/status-bar (retrieved 2026-12-23)
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 
