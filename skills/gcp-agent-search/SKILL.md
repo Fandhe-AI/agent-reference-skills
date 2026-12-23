@@ -143,7 +143,7 @@ skills/gcp-agent-search/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM。roles-permissions reference）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-23（IAM の機械生成ページ、roles-permissions reference。手書きページが引く出典の取得日は各ページの Notes）
 - REST・スキーマは `google-api-python-client` 同梱の Discovery document。版は v2.204.1（commit `e891d4c`、revision 20261202）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
