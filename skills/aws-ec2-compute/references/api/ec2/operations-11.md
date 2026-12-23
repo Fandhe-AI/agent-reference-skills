@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 11/19)
@@ -35,7 +35,7 @@ Response (`DescribeSpotFleetRequestsResponse`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `SpotFleetRequestConfigs` | list<[SpotFleetRequestConfig](shapes-14.md#spotfleetrequestconfig)> |  | Information about the configuration of your Spot Fleet. |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotFleetRequests`, lines 55894-55945 of the model file, verbatim): To describe a Spot fleet request
+Example from the model (`smithy.api#examples` of `DescribeSpotFleetRequests`, lines 56059-56110 of the model file, verbatim): To describe a Spot fleet request
 
 ```json
           {
@@ -109,7 +109,7 @@ Request (`DescribeSpotInstanceRequestsRequest`):
 | `MaxResults` | integer | no |  | The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination). |
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 | `SpotInstanceRequestIds` | list<string> | no |  | The IDs of the Spot Instance requests. |
-| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `availability-zone-group` - The Availability Zone group.<br>- `create-time` - The time stamp when the Spot Instance request was created.<br>- `fault-code` - The fault code related to the request.<br>- `fault-message` - The fault message related to the request.<br>- `instance-id` - The ID of the instance that fulfilled the request.<br>- `launch-group` - The Spot Instance launch group.<br>- `launch.block-device-mapping.delete-on-termination` - Indicates whether the EBS volume is deleted on instance termination.<br>- `launch.block-device-mapping.device-name` - The device name for the volume in the block device mapping (for example, `/dev/sdh` or `xvdh`).<br>- `launch.block-device-mapping.snapshot-id` - The ID of the snapshot for the EBS volume.<br>- `launch.block-device-mapping.volume-size` - The size of the EBS volume, in GiB.<br>- `launch.block-device-mapping.volume-type` - The type of EBS volume: `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.<br>- `launch.group-id` - The ID of the security group for the instance.<br>- `launch.group-name` - The name of the security group for the instance.<br>- `launch.image-id` - The ID of the AMI.<br>- `launch.instance-type` - The type of instance (for example, `m3.medium`).<br>- `launch.kernel-id` - The kernel ID.<br>- `launch.key-name` - The name of the key pair the instance launched with.<br>- `launch.monitoring-enabled` - Whether detailed monitoring is enabled for the Spot Instance.<br>- `launch.ramdisk-id` - The RAM disk ID.<br>- `launched-availability-zone` - The Availability Zone in which the request is launched.<br>- `launched-availability-zone-id` - The ID of the Availability Zone in which the request is launched.<br>- `network-interface.addresses.primary` - Indicates whether the IP address is the primary private IP address.<br>- `network-interface.delete-on-termination` - Indicates whether the network interface is deleted when the instance is terminated.<br>- `network-interface.description` - A description of the network interface.<br>- `network-interface.device-index` - The index of the device for the network interface attachment on the instance.<br>- `network-interface.group-id` - The ID of the security group associated with the network interface.<br>- `network-interface.network-interface-id` - The ID of the network interface.<br>- `network-interface.private-ip-address` - The primary private IP address of the network interface.<br>- `network-interface.subnet-id` - The ID of the subnet for the instance.<br>- `product-description` - The product description associated with the instance (`Linux/UNIX` \| `Windows`).<br>- `spot-instance-request-id` - The Spot Instance request ID.<br>- `spot-price` - The maximum hourly price for any Spot Instance launched to fulfill the request.<br>- `state` - The state of the Spot Instance request (`open` \| `active` \| `closed` \| `cancelled` \| `failed`). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see [Spot request status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html) in the Amazon EC2 User Guide.<br>- `status-code` - The short code describing the most recent evaluation of your Spot Instance request.<br>- `status-message` - The message explaining the status of the Spot Instance request.<br>- `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.<br>- `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.<br>- `type` - The type of Spot Instance request (`one-time` \| `persistent`).<br>- `valid-from` - The start date of the request.<br>- `valid-until` - The end date of the request. |
+| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `availability-zone-group` - The Availability Zone group.<br>- `create-time` - The time stamp when the Spot Instance request was created.<br>- `fault-code` - The fault code related to the request.<br>- `fault-message` - The fault message related to the request.<br>- `instance-id` - The ID of the instance that fulfilled the request.<br>- `launch-group` - The Spot Instance launch group.<br>- `launch.block-device-mapping.delete-on-termination` - Indicates whether the EBS volume is deleted on instance termination.<br>- `launch.block-device-mapping.device-name` - The device name for the volume in the block device mapping (for example, `/dev/sdh` or `xvdh`).<br>- `launch.block-device-mapping.snapshot-id` - The ID of the snapshot for the EBS volume.<br>- `launch.block-device-mapping.volume-size` - The size of the EBS volume, in GiB.<br>- `launch.block-device-mapping.volume-type` - The type of EBS volume: `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.<br>- `launch.group-id` - The ID of the security group for the instance.<br>- `launch.group-name` - The name of the security group for the instance.<br>- `launch.image-id` - The ID of the AMI.<br>- `launch.instance-type` - The type of instance (for example, `m3.medium`).<br>- `launch.kernel-id` - The kernel ID.<br>- `launch.key-name` - The name of the key pair the instance launched with.<br>- `launch.monitoring-enabled` - Whether detailed monitoring is enabled for the Spot Instance.<br>- `launch.ramdisk-id` - The RAM disk ID.<br>- `launched-availability-zone` - The Availability Zone in which the request is launched.<br>- `launched-availability-zone-id` - The ID of the Availability Zone in which the request is launched.<br>- `network-interface.addresses.primary` - Indicates whether the IP address is the primary private IP address.<br>- `network-interface.delete-on-termination` - Indicates whether the network interface is deleted when the instance is terminated.<br>- `network-interface.description` - A description of the network interface.<br>- `network-interface.device-index` - The index of the device for the network interface attachment on the instance.<br>- `network-interface.group-id` - The ID of the security group associated with the network interface.<br>- `network-interface.network-interface-id` - The ID of the network interface.<br>- `network-interface.private-ip-address` - The primary private IP address of the network interface.<br>- `network-interface.subnet-id` - The ID of the subnet for the instance.<br>- `product-description` - The product description associated with the instance (`Linux/UNIX` \| `Windows`).<br>- `spot-instance-request-id` - The Spot Instance request ID.<br>- `spot-price` - The maximum hourly price for any Spot Instance launched to fulfill the request.<br>- `state` - The state of the Spot Instance request (`open` \| `active` \| `closed` \| `cancelled` \| `failed`). Spot request status information can help you track your Amazon EC2 Spot Instance requests. For more information, see [Spot request status](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-request-status.html) in the Amazon EC2 User Guide.<br>- `status-code` - The short code describing the most recent evaluation of your Spot Instance request.<br>- `status-message` - The message explaining the status of the Spot Instance request.<br>- `tag:<key>` - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.<br>- `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.<br>- `type` - The type of Spot Instance request (`one-time` \| `persistent`).<br>- `valid-from` - The start date of the request.<br>- `valid-until` - The end date of the request. |
 
 Response (`DescribeSpotInstanceRequestsResult`):
 
@@ -118,7 +118,7 @@ Response (`DescribeSpotInstanceRequestsResult`):
 | `SpotInstanceRequests` | list<[SpotInstanceRequest](shapes-14.md#spotinstancerequest)> |  | The Spot Instance requests. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotInstanceRequests`, lines 56032-56081 of the model file, verbatim): To describe a Spot Instance request
+Example from the model (`smithy.api#examples` of `DescribeSpotInstanceRequests`, lines 56197-56246 of the model file, verbatim): To describe a Spot Instance request
 
 ```json
           {
@@ -204,7 +204,7 @@ Response (`DescribeSpotPriceHistoryResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is an empty string (`""`) or `null` when there are no more items to return. |
 | `SpotPriceHistory` | list<[SpotPrice](shapes-10.md#spotprice)> |  | The historical Spot prices. |
 
-Example from the model (`smithy.api#examples` of `DescribeSpotPriceHistory`, lines 56246-56277 of the model file, verbatim): To describe Spot price history for Linux/UNIX (Amazon VPC)
+Example from the model (`smithy.api#examples` of `DescribeSpotPriceHistory`, lines 56411-56442 of the model file, verbatim): To describe Spot price history for Linux/UNIX (Amazon VPC)
 
 ```json
           {
@@ -318,7 +318,7 @@ Response (`DescribeSubnetsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Subnets` | list<[Subnet](shapes-12.md#subnet)> |  | Information about the subnets. |
 
-Example from the model (`smithy.api#examples` of `DescribeSubnets`, lines 56629-56656 of the model file, verbatim): To describe the subnets for a VPC
+Example from the model (`smithy.api#examples` of `DescribeSubnets`, lines 56794-56821 of the model file, verbatim): To describe the subnets for a VPC
 
 ```json
           {
@@ -376,7 +376,7 @@ Response (`DescribeTagsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Tags` | list<[TagDescription](shapes-12.md#tagdescription)> |  | The tags. |
 
-Example from the model (`smithy.api#examples` of `DescribeTags`, lines 56769-56798 of the model file, verbatim): To describe the tags for a single resource
+Example from the model (`smithy.api#examples` of `DescribeTags`, lines 56934-56963 of the model file, verbatim): To describe the tags for a single resource
 
 ```json
           {
@@ -529,7 +529,7 @@ Request (`DescribeTransitGatewayAttachmentsRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `TransitGatewayAttachmentIds` | list<string> | no |  | The IDs of the attachments. |
-| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | One or more filters. The possible values are:<br>- `association.state` - The state of the association (`associating` \| `associated` \| `disassociating`).<br>- `association.transit-gateway-route-table-id` - The ID of the route table for the transit gateway.<br>- `resource-id` - The ID of the resource.<br>- `resource-owner-id` - The ID of the Amazon Web Services account that owns the resource.<br>- `resource-type` - The resource type. Valid values are `vpc` \| `vpn` \| `direct-connect-gateway` \| `peering` \| `connect`.<br>- `state` - The state of the attachment. Valid values are `available` \| `deleted` \| `deleting` \| `failed` \| `failing` \| `initiatingRequest` \| `modifying` \| `pendingAcceptance` \| `pending` \| `rollingBack` \| `rejected` \| `rejecting`.<br>- `transit-gateway-attachment-id` - The ID of the attachment.<br>- `transit-gateway-id` - The ID of the transit gateway.<br>- `transit-gateway-owner-id` - The ID of the Amazon Web Services account that owns the transit gateway. |
+| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | One or more filters. The possible values are:<br>- `association.state` - The state of the association (`associating` \| `associated` \| `disassociating`).<br>- `association.transit-gateway-route-table-id` - The ID of the route table for the transit gateway.<br>- `association.transit-gateway-policy-table-id` - The ID of the policy table for the transit gateway.<br>- `resource-id` - The ID of the resource.<br>- `resource-owner-id` - The ID of the Amazon Web Services account that owns the resource.<br>- `resource-type` - The resource type. Valid values are `vpc` \| `vpn` \| `direct-connect-gateway` \| `peering` \| `connect`.<br>- `state` - The state of the attachment. Valid values are `available` \| `deleted` \| `deleting` \| `failed` \| `failing` \| `initiatingRequest` \| `modifying` \| `pendingAcceptance` \| `pending` \| `rollingBack` \| `rejected` \| `rejecting`.<br>- `transit-gateway-attachment-id` - The ID of the attachment.<br>- `transit-gateway-id` - The ID of the transit gateway.<br>- `transit-gateway-owner-id` - The ID of the Amazon Web Services account that owns the transit gateway. |
 | `MaxResults` | integer | no | range 5..1000 | The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned `nextToken` value. |
 | `NextToken` | string | no |  | The token for the next page of results. |
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
@@ -650,7 +650,7 @@ Response (`DescribeTransitGatewayMulticastDomainsResult`):
 - HTTP: `POST /` with `Action=DescribeTransitGatewayNetworkFunctionAttachments`
 - CLI: `aws ec2 describe-transit-gateway-network-function-attachments`
 - boto3: `describe_transit_gateway_network_function_attachments` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:DescribeTransitGatewayNetworkFunctionAttachments`
 
 Request (`DescribeTransitGatewayNetworkFunctionAttachmentsRequest`):
 
@@ -1009,7 +1009,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult`):
 | `VirtualEdgeNetworkGatewayAllowedAdvertisements` | list<[VirtualEdgeNetworkGatewayAllowedAdvertisement](shapes-14.md#virtualedgenetworkgatewayallowedadvertisement)> |  | Information about the allowed advertisements. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements`, lines 58735-58771 of the model file, verbatim): To describe the allowed advertisements for a virtual edge network gateway
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements`, lines 58900-58936 of the model file, verbatim): To describe the allowed advertisements for a virtual edge network gateway
 
 ```json
           {
@@ -1077,7 +1077,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult`):
 | `VirtualEdgeNetworkGatewayRouteTableAssociations` | list<[VirtualEdgeNetworkGatewayRouteTableAssociation](shapes-14.md#virtualedgenetworkgatewayroutetableassociation)> |  | Information about the virtual edge network gateway route table associations. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableAssociations`, lines 58858-58915 of the model file, verbatim): To describe specified route table associations
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableAssociations`, lines 59023-59080 of the model file, verbatim): To describe specified route table associations
 
 ```json
           {
@@ -1166,7 +1166,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayRouteTableFibResult`):
 | `VirtualEdgeNetworkGatewayRoutes` | list<[VirtualEdgeNetworkGatewayRouteFibEntry](shapes-14.md#virtualedgenetworkgatewayroutefibentry)> |  | Information about the routes in the FIB. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableFib`, lines 59070-59096 of the model file, verbatim): To describe the FIB of a route table
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableFib`, lines 59235-59261 of the model file, verbatim): To describe the FIB of a route table
 
 ```json
           {
@@ -1224,7 +1224,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayRouteTableRibResult`):
 | `VirtualEdgeNetworkGatewayRoutes` | list<[VirtualEdgeNetworkGatewayRouteRibEntry](shapes-14.md#virtualedgenetworkgatewayrouteribentry)> |  | Information about the routes in the RIB. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableRib`, lines 59191-59230 of the model file, verbatim): To describe the RIB of a route table
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTableRib`, lines 59356-59395 of the model file, verbatim): To describe the RIB of a route table
 
 ```json
           {
@@ -1295,7 +1295,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayRouteTablesResult`):
 | `VirtualEdgeNetworkGatewayRouteTables` | list<[VirtualEdgeNetworkGatewayRouteTable](shapes-14.md#virtualedgenetworkgatewayroutetable)> |  | Information about the virtual edge network gateway route tables. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTables`, lines 59325-59370 of the model file, verbatim): To describe specified virtual edge network gateway route tables
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRouteTables`, lines 59490-59535 of the model file, verbatim): To describe specified virtual edge network gateway route tables
 
 ```json
           {
@@ -1371,7 +1371,7 @@ Response (`DescribeVirtualEdgeNetworkGatewayRoutesResult`):
 | `VirtualEdgeNetworkGatewayRoutes` | list<[VirtualEdgeNetworkGatewayRoute](shapes-14.md#virtualedgenetworkgatewayroute)> |  | Information about the routes. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRoutes`, lines 59525-59567 of the model file, verbatim): To describe the static routes in a route table
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGatewayRoutes`, lines 59690-59732 of the model file, verbatim): To describe the static routes in a route table
 
 ```json
           {
@@ -1421,11 +1421,11 @@ Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGate
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

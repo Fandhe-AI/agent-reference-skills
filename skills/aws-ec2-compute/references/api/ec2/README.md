@@ -878,3 +878,7 @@
 | Data types (shapes-13) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-13.md](shapes-13.md) |
 | Data types (shapes-14) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-14.md](shapes-14.md) |
 | Data types (shapes-15) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-15.md](shapes-15.md) |
+
+## Notes
+
+- Interim update: this service is being updated in three steps, so its pages follow two revisions; the Source lines of each page name the revision. The "Not published" line of every page is as of 2026-12-23. [operations-1.md](operations-1.md), [operations-4.md](operations-4.md), [operations-17.md](operations-17.md) mix two revisions: the sections named in the "Interim update" line of each page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7, and the rest of each page follows its Source lines. The operations and data types that the new revision adds are not listed yet.
