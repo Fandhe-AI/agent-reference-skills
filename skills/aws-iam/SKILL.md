@@ -27,7 +27,7 @@ skills/aws-iam/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      <model>/                    14 モデル
+      <model>/                    16 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
     getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
     identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
@@ -96,7 +96,7 @@ skills/aws-iam/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23）
 - 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center SCIM Implementation Developer Guide (`https://docs.aws.amazon.com/singlesignon/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
