@@ -21,7 +21,7 @@ const response = await openai.responses.create({
 | --- | --- | --- |
 | Use the Responses API | Quality, cost, latency, reliability | Start here instead of Chat Completions for newest model behavior, built-in tools, stateful workflows |
 | Keep the conversation prefix unchanged | Quality, cost, latency | Append new messages and tool results; shorten a tool result before first sending it. With GPT-6.2 Astra and Sol the Responses API can drop saved reasoning that follows an edit to earlier history. Log `input_transformations` on multi-turn runs and track the share of GPT-6.2 responses with a `prefix_mismatch` (see [keep-prefix-unchanged](./keep-prefix-unchanged.md)) |
-| Choose a model for the workload (GPT-6) | Quality, cost, latency | `gpt-6.2-sol` (start here at medium effort for most API workflows), `gpt-6.2-astra` (demanding engineering or analysis), `gpt-6.1-terra` (visual reasoning, computer use, and writing), `gpt-6-luna` (efficient, repeatable work) instead of routing everything to the top tier; preserve effective reasoning effort and use Responses for tools (GPT-6.2 Astra / GPT-6.2 Sol / GPT-6.1 Terra) |
+| Choose a model for the workload (GPT-6) | Quality, cost, latency | `gpt-6.2-sol` (start here at medium effort for most API workflows), `gpt-6.3-astra` (demanding engineering or analysis), `gpt-6.1-terra` (visual reasoning, computer use, and writing), `gpt-6-luna` (efficient, repeatable work) instead of routing everything to the top tier; preserve effective reasoning effort and use Responses for tools (GPT-6.3 Astra / GPT-6.2 Astra / GPT-6.2 Sol / GPT-6.1 Terra) |
 | `reasoning.effort` | Quality, cost, latency | `none`/`low`/`medium`(default)/`high`/`xhigh`/`max` (model-dependent); low for extraction/routing, higher for diagnosis/planning |
 | Change reasoning effort mid-conversation | Quality, cost, latency | Append a `configuration_update` input item instead of changing request-level `reasoning.effort`, preserving the prompt-cache prefix (GPT-6 family) |
 | `text.verbosity` | Quality, cost, latency | Controls output length independent of prompt instructions |
@@ -48,6 +48,9 @@ const response = await openai.responses.create({
 - Multi-agent (beta) does not support `/responses/compact`, `reasoning.summary`, or `max_tool_calls`; the server auto-compacts root and subagent contexts instead.
 - The assistant `phase` row follows this checklist page (`gpt-5.3-codex` and later); the reasoning guide separately scopes `phase` to GPT-5.5 / GPT-5.4 (see [reasoning](./reasoning.md)). The two official pages differ; check the model page.
 - On GPT-5.6+, cache writes cost 1.25x the uncached input token rate (2.5x with `prompt_cache_options.ttl: "12h"` in the Responses API) — log `cached_tokens` and `cache_write_tokens` to measure net cost.
+
+- GPT-6.3 Astra does not support Pro mode (use [persistent reasoning](./persistent-reasoning.md)) or Ultrafast mode. When moving from GPT-6.2 Astra, remove `reasoning.mode: "pro"` and change `service_tier: "ultrafast"` to `"fast"` or omit it.
+- Source for the GPT-6.3 Astra items: https://developers.openai.com/api/docs/guides/deployment-checklist and https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra (Markdown twins, retrieved 2026-12-23; only those items were re-checked).
 
 ## Related
 
