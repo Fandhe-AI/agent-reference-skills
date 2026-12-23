@@ -181,6 +181,7 @@ service firebase.storage {
 
 - Realtime Database `.validate` runs after `.write` grants access, does not cascade, and is skipped for deletes.
 - Server-side validation does not replace client-side input validation.
+- The Realtime Database examples set `".write": true` at the root, so anyone can write. They only illustrate validation; in production, restrict `.write` with authentication conditions.
 - The storage image example requires `request.resource.contentType == resource.contentType`. `resource` describes the file already at the path, so test a first-time upload in the emulator before relying on this condition.
 - Adapted: several official examples omit the `;` or a closing quote.
 - Source: https://firebase.google.com/docs/rules/rules-behavior (`resource`, retrieved 2026-12-23)

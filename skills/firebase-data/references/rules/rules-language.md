@@ -258,7 +258,7 @@ db.ref("baskets").orderByChild("owner")
 | --- | --- |
 | `.read` / `.write` | Grant read or write access |
 | `.validate` | Check structure and content after `.write` grants access |
-| `now`, `root`, `data`, `newData`, `auth` | Predefined variables: time, tree before the write, data after the write, data before, token |
+| `now`, `root`, `data`, `newData`, `auth` | Predefined variables: time, tree before the write, data before the write, data after the write, token |
 | `query.orderByKey` / `orderByPriority` / `orderByValue` | True when the query is ordered that way |
 | `query.orderByChild`, `startAt`, `endAt`, `equalTo`, `limitToFirst`, `limitToLast` | Query parameters, or null when unset |
 

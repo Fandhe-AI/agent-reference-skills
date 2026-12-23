@@ -162,7 +162,7 @@ firebase deploy --only firestore:indexes
 - Shard only for sustained rates above 500 writes per second; otherwise it is premature. If no query uses the timestamp, just do not index it.
 - Adapted: the official index files contain `//` comments and trailing commas, which are not valid JSON.
 - `MAX_IN_VALUES` is not defined in the snippet; an `in` query accepts up to 30 values.
-- `fs`, `Timestamp` and `shards` setup come from your own code. Repeat the composite index for each filtered field (`instrumentType`, `price.currency`); query errors link to the missing index.
+- `fs` and `Timestamp` setup come from your own code. Repeat the composite index for each filtered field (`instrumentType`, `price.currency`); query errors link to the missing index.
 - Index changes can also be made in the Firebase or Google Cloud console.
 - Lexicographically close index values share a tablet, which creates hot spots.
 - Source: https://firebase.google.com/docs/firestore/query-data/queries (`in` limit, retrieved 2026-12-23)
