@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/sdk/docs/authorizing
+source: https://docs.cloud.google.com/sdk/docs/authenticate
 ---
 
 # Elevate Temporarily with --impersonate-service-account
@@ -26,10 +26,10 @@ gcloud auth print-identity-token \
     --audiences="https://service-hash-uc.a.run.app"
 ```
 
-Adapted (not in the official docs): the global `--impersonate-service-account` flag is applied to `gcloud projects list`; `SERVICE_ACCT_EMAIL` is the placeholder used on the Authorize page.
+Adapted (not in the official docs): the global `--impersonate-service-account` flag is applied to `gcloud projects list`; `SERVICE_ACCOUNT_EMAIL` is the placeholder used on the Authenticate page.
 
 ```bash
-gcloud projects list --impersonate-service-account=SERVICE_ACCT_EMAIL
+gcloud projects list --impersonate-service-account=SERVICE_ACCOUNT_EMAIL
 ```
 
 ### Impersonate through a delegation chain
@@ -47,14 +47,14 @@ Adapted (not in the official docs): `--impersonate-service-account` (global flag
 
 ```bash
 gcloud auth print-access-token \
-  --impersonate-service-account=SERVICE_ACCT_EMAIL \
+  --impersonate-service-account=SERVICE_ACCOUNT_EMAIL \
   --lifetime=LIFETIME
 ```
 
 ### Impersonate by default, then stop
 
 ```bash
-gcloud config set auth/impersonate_service_account SERVICE_ACCT_EMAIL
+gcloud config set auth/impersonate_service_account SERVICE_ACCOUNT_EMAIL
 ```
 
 ```bash
@@ -74,9 +74,9 @@ gcloud config unset auth/impersonate_service_account
 
 - The impersonation is done without creating, downloading, or activating a key for the service account.
 - Extending `--lifetime` beyond 3600 seconds requires the org policy constraint `constraints/iam.allowServiceAccountCredentialLifetimeExtension`; the flag only works while impersonation is in effect.
-- If the property stays set, `gcloud auth application-default login` can also behave unexpectedly; the official fix is `gcloud config unset auth/impersonate_service_account` before logging in again.
+- The property stays set until you unset it (`gcloud config unset auth/impersonate_service_account`); the `--impersonate-service-account` flag and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` take precedence over it.
 - Granting the Token Creator role, ADC impersonation (`gcloud auth application-default login --impersonate-service-account`), and key-less design belong to the `gcp-foundation` skill. Client-library usage is in the `gcp-client-libraries` skill.
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference (Google Cloud CLI 593.0.0 help for `--impersonate-service-account`, retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-identity-token (Google Cloud CLI 593.0.0 help, retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-access-token (Google Cloud CLI 593.0.0 help, retrieved 2026-11-14)
