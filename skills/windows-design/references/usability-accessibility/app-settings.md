@@ -45,6 +45,15 @@ For a `NavigationView` layout, set `IsSettingsVisible="true"` to add a built-in 
 - Use descriptive one-word section labels (e.g. "Accounts", not "Account settings").
 - Place an **About** section (app name, icon, version, links, legal info) at the bottom using a `SettingsExpander`.
 - `SettingsCard`, `SettingsExpander`, `NavigationView`, `ToggleSwitch`, `ComboBox` referenced here are Windows Community Toolkit / `Microsoft.UI.Xaml.Controls` (WinUI 3) types, distinct from `System.Windows.Controls` (WPF), the JS `@ark-ui/react` / `@chakra-ui/react` APIs, and Jetpack Compose.
+- Source: https://learn.microsoft.com/en-us/windows/apps/design/app-settings/guidelines-for-app-settings (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
+
+### Apply and verify the theme
+
+- For a preference that takes effect while the app runs, set `FrameworkElement.RequestedTheme` on a persistent XAML root that contains the navigation and page content. Don't set `Application.RequestedTheme` after startup; it can't be changed while the app runs. Changing the XAML content theme doesn't automatically customize the window's title bar.
+- Keep the selected preference outside a settings page that is recreated during navigation. On return, initialize its control from the current preference without treating that as a new user change. If the preference is saved between sessions, load it when the app starts.
+- Use theme resources for foreground and background brushes, including the navigation pane background; inspect the entire XAML shell, not just the settings card.
+- Verify each option in the running app, navigate to another page and back, and check that the selected option and visible theme agree. Check contrast themes separately, because they override the requested light or dark theme.
+- If a feature requires a binary dark-mode switch rather than the recommended three choices, define whether **Off** means Light or the system preference, and verify that behavior.
 
 ## Related
 
