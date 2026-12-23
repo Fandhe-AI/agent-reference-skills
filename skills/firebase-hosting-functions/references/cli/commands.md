@@ -55,7 +55,7 @@ firebase apphosting:secrets:set SECRET_NAME --data-file - < /path/outside/the/re
 
 ### Commands that delete or overwrite
 
-The last column shows what happens in non-interactive mode (`--non-interactive`, `--json`, or no terminal). In both "Aborts" and "Fails", nothing changes.
+The last column shows what happens in non-interactive mode (`--non-interactive`, `--json`, no terminal, or a detected AI coding agent such as one that sets `CLAUDECODE`; `--interactive` turns it off). In both "Aborts" and "Fails", nothing changes.
 
 | Command | Effect | Prompt | Non-interactive without `--force` |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ The last column shows what happens in non-interactive mode (`--non-interactive`,
 | `database:push PATH [INFILE]` | Adds a child | **No** | Runs |
 | `database:settings:set PATH VALUE` | Changes an instance setting | **No** | Runs |
 | `firestore:delete [PATH]` | Deletes documents; `--recursive`, `--shallow`, `--all-collections` | Yes | Aborts |
-| `firestore:databases:delete DATABASE_ID` | Deletes the database (`--force` only, no `-f`) | Yes | Fails |
+| `firestore:databases:delete DATABASE_ID` | Deletes the database (`--force` only, no `-f`) | Yes | **Still prompts**: `firebase-tools` 16.0.1 skips the non-interactive check here, so it can wait for an answer, and yes deletes the database |
 | `functions:delete NAME...` | Deletes functions in **every region**, unless `--region` is set | Yes | Aborts |
 | `functions:secrets:destroy NAME[@VERSION]` | Destroys the version (default: latest) | Yes | **Runs**; refused only while functions use the secret |
 | `functions:secrets:prune` | Destroys all unused secret versions | Yes | Fails |
@@ -175,7 +175,7 @@ Realtime Database paths start with `/`. `--instance NAME` selects another instan
 - "Aborts" in the table: the prompt defaults to No, so the command ends without the change. Some of these commands then exit with code 0, for example `hosting:sites:delete`, so do not read the exit code as proof of the deletion. "Fails": the command reports an error.
 - `functions:delete NAME`: if a codebase has the same name as a function, the CLI deletes the **codebase**. The CLI prints how to select the function instead.
 - When `functions:secrets:destroy` destroys the last enabled version of a secret that the CLI manages, it also deletes the secret.
-- `firebase-tools` 16.0.1 prints for `ext:*` commands: "Firebase Extensions will shut down on March 31, 2027. We recommend migrating active instances to function kits." `ext:migrate` migrates an instance.
+- `firebase-tools` 16.0.1 prints for most `ext:*` commands (not, for example, `ext:uninstall` or `ext:migrate`): "Firebase Extensions will shut down on March 31, 2027. We recommend migrating active instances to function kits." `ext:migrate` migrates an instance.
 - The official table does not say that `logout` without an email signs out every account, or that `hosting:clone` runs without a prompt. Both come from the source of `firebase-tools` 16.0.1, as do the last two columns of the table.
 - Omitted: commands for Android and Apple apps (`apps:android:sha:*`, `crashlytics:mappingfile:*`, `crashlytics:symbols:upload`), App Distribution uploads, and the Extensions publisher commands. See the [official command reference](https://firebase.google.com/docs/cli#command-reference).
 - Source: https://firebase.google.com/docs/cli (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

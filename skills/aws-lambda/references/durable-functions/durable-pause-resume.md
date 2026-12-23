@@ -63,6 +63,8 @@ To check the status, call [GetDurableExecution](https://docs.aws.amazon.com/lamb
 
 The response includes the reason only if you set `IncludeExecutionData` to `true`, which is the default.
 
+Each execution can receive up to 1,000 pause and resume requests. After an execution reaches this quota, [PauseDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_PauseDurableExecution.html) returns a `ServiceQuotaExceededException`. You can still resume the execution if it's paused, but you can't pause it again. For more information, see [Durable functions](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html#durable-functions-quotas) in [Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html).
+
 ### Resume an execution
 
 To resume an execution, call [ResumeDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_ResumeDurableExecution.html). You can resume an execution that is `PAUSED` or `PAUSING`. In the following example, replace the execution ARN and reason with your own values:
@@ -152,7 +154,7 @@ To monitor pause and resume across your executions, use the [CloudWatch metrics]
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-pause-resume.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Caution: pausing an execution does not stop operations that are already pending, and a paused execution remains open, counts against the running-executions quota and incurs storage charges (as the page states); pausing does not prevent new executions from starting.
 
 ## Related

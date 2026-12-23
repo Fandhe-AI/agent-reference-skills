@@ -38,12 +38,14 @@ await queue.removeGlobalRateLimit();
 | `getRateLimitTtl()` | `Promise<number>` | 現在のレート制限の残り時間（TTL）を取得 |
 | `removeGlobalRateLimit()` | `Promise<void>` | レート制限を削除 |
 
-## 注意点
+## Notes
 
 - Worker レベルのレート制限はグローバル設定を上書きしない。グローバル設定が常に優先される
 - `duration` はミリ秒単位で指定する
+- Since 6.7.15 the global rate limit duration takes precedence over the worker `limiter.duration` (changelog: "use global duration over worker limiter", [#5330](https://github.com/taskforcesh/bullmq/issues/5330)).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/changelog.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [Global Concurrency](./global-concurrency.md)
 - [Rate Limiting](../rate-limiting.md)

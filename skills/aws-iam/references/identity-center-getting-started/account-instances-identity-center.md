@@ -19,6 +19,7 @@ In most cases, an [organization instance](https://docs.aws.amazon.com/singlesign
 - You don’t have plans to adopt IAM Identity Center across your organization, but you want to support one or more AWS managed applications.
 - You have an organization instance of IAM Identity Center, but you want to deploy a supported AWS managed application to an isolated set of users that are distinct from users in your organization instance.
 - You do not control the AWS organization in which you operate. For example, a third-party controls the AWS organization that manages your AWS accounts.
+- You have a standalone AWS account that might later join an organization, such as one that your company or a partner manages, and you want to keep your application users and assignments when it joins.
 
 > [!IMPORTANT]
 > If you plan to use IAM Identity Center to support applications in multiple accounts, use an organization instance. Account instances do not support this use case.
@@ -48,6 +49,7 @@ An account instance is designed for specialized use cases, and offers a subset o
 - Use account instances for isolated users that will use applications in a single account only and for the lifetime of the applications used.
 - Applications that are attached to an account instance must remain attached to the account instance until you delete the application and its resources.
 - An account instance must remain in the AWS account where it is created.
+- When an AWS account with an account instance joins an organization, the account instance is kept as a separate instance and continues to operate in the account. The account instance is then subject to the policies of the organization, such as [service control policies (SCPs)](https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html). When you set up an application in the account, you can choose the organization instance, if the organization has one, or the account instance, depending on which instance types the application supports. For the instance types that each application supports, see [AWS managed applications that you can use with IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/awsapps-that-work-with-identity-center.html).
 
 Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html
 
@@ -89,7 +91,7 @@ If you enabled IAM Identity Center before November 15, 2023, you have an [organi
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/account-instances-identity-center.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-instance-console.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-account-instance-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13): merged as "Permit account instance creation in member accounts" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/control-account-instance.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes account instances, whose creation the SCP controls, and the borrowed SCP shows the sso:CreateInstance permission that governs creating an instance.
 - Caution: the SCP is a Deny guardrail on "Resource": "*" for sso:CreateInstance; scope the allowed account IDs for real use.

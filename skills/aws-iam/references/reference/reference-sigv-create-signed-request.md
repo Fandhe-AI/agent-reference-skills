@@ -96,7 +96,7 @@ To create a canonical request, concatenate the following strings, separated by n
   ```
 
   If the URI does not include a `?`, there is no query string in the request, and you set the canonical query string to an empty string (`""`). You will still need to include the newline character (`"\n"`).
-- {{CanonicalHeaders}} – A list of request headers with their values. Individual header name and value pairs are separated by the newline character (`"\n"`). The following is an example of a CanonicalHeader:
+- {{CanonicalHeaders}} – A list of request headers with their values. Each header name and value pair is followed by the newline character (`"\n"`), including the last pair, so the `CanonicalHeaders` string ends with a newline. The canonical request template then adds a further newline before `SignedHeaders`. The following is an example of a CanonicalHeader:
 
   ```
   Lowercase({{<HeaderName1>}})+":"+Trim({{<value>}})+"\n"
@@ -183,7 +183,7 @@ To create a string to sign, concatenate the following strings, separated by newl
   - SigV4a – Use `AWS4-ECDSA-P256-SHA256` to specify the `ECDSA-P256-SHA-256` signature method. 
 - {{RequestDateTime}} – The date and time used in the credential scope. This value is the current UTC time in ISO 8601 format (for example, `20130524T000000Z`).
 - {{CredentialScope}} – The credential scope, which restricts the resulting signature to the specified Region and service.
-  - SigV4 – Credentials include your access key ID, the date in `YYYYMMDD` format, the Region code, the service code, and the `aws4_request` termination string, separated by slashes (/). The Region code, service code, and termination string must use lowercase characters. The string has the following format: `YYYYMMDD/region/service/aws4_request`.
+  - SigV4 – The credential scope includes the date in `YYYYMMDD` format, the Region code, the service code, and the `aws4_request` termination string, separated by slashes (/). The Region code, service code, and termination string must use lowercase characters. The string has the following format: `YYYYMMDD/region/service/aws4_request`. Do not include your access key ID in the credential scope when you create the string to sign. The access key ID is added only in the `Credential` value when you add the signature to the request.
   - SigV4a – Credentials include the date in `YYYYMMDD` format, the service name, and the `aws4_request` termination string, separated by slashes (/). Note that credential scope does not include the region as the region is covered in a separate header `X-Amz-Region-Set`. The string has the following format: `YYYYMMDD/service/aws4_request`.
 - {{HashedCanonicalRequest}} – The hash of the canonical request, calculated in the previous step.
 
@@ -370,7 +370,7 @@ The following table describes the functions that are used in the process of crea
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv-create-signed-request.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-01)
 - Corrected from the official docs: `X-Amz-Security-Token` is sent as its own header or query parameter, not inside the `Authorization` value; the `max-keys` example uses `2` to match the URI; an S3 `UNSIGNED-PAYLOAD` `HashedPayload` is the literal string (not hashed); the canonical-request digest is always SHA-256 and `AWS4-HMAC-SHA256` / `AWS4-ECDSA-P256-SHA256` are signature algorithm identifiers; the SigV4a key-derivation loop initializes `counter`, returns on the first valid candidate and fails only when attempts are exhausted; the signing service name is not the Pricing `ServiceCode`.
 - Adapted (not in the official docs): in the signing-key derivation fences, `kDate`, `kRegion` and `kService` were renamed to `DateKey`, `DateRegionKey` and `DateRegionServiceKey`, the names defined in the preceding steps.
 - Adapted (not in the official docs): in the SigV4 query-string example, `X-Amz-SignedHeaders` was changed from `host;x-amz-date` to `host`, because `X-Amz-Date` is passed as a query parameter (part of `CanonicalQueryString`), not as a signed header.

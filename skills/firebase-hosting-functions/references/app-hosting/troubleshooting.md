@@ -39,7 +39,7 @@ module.exports = nextConfig;
 | --- | --- |
 | Android WebView fails on a custom domain added before Q3 2025 | Remove and re-add the domain; use the new A, TXT, and `_acme-challenge` CNAME records |
 | Angular 19 to 21 returns HTTP 400 (host or proxy trust) | `npm update @angular/core @angular/ssr`, or set `trustProxyHeaders: true` after reading [trusted proxy headers](https://angular.dev/best-practices/security#configuring-trusted-proxy-headers) |
-| Angular 22 returns 400 on the first build of a new backend | Run a second build |
+| Angular 22 may return 400 on the first build of a new backend | Run a second build |
 | Slow deployments in some regions such as `us-central1` | [Known Cloud Run issue](https://docs.cloud.google.com/run/docs/known-issues#deployment-latency); try another region |
 | Next.js images not optimized | See [image loading](./optimize-image-loading.md) |
 

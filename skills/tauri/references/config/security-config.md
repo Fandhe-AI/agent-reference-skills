@@ -79,6 +79,7 @@ Required: `identifier`, `permissions`.
 - `remote` capabilities: make sure you understand the security implications of providing remote sources with local system access.
 - Isolation pattern: see the isolation reference in the getting-started category.
 - Source: `tauri-apps/tauri@tauri-v2.13.0` `crates/tauri-schema-generator/schemas/config.schema.json` (`definitions.SecurityConfig` and referenced types).
+- For when to disable the injection for individual directives (`'unsafe-inline'`), see [CSP](../security/csp.md).
 
 ## Related
 

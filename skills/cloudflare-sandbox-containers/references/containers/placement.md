@@ -101,7 +101,7 @@ jurisdiction = "fedramp"
 - The `regions` and `jurisdiction` constraints below apply to applications that use the `default` scheduling policy.
 - Limited-capacity regions (ME, OC, AFR) cannot be used exclusively: include at least one other region, or contact support for dedicated access.
 - When both `jurisdiction` and `regions` are set, the regions must be valid for that jurisdiction (`jurisdiction: "eu"` with `regions: ["ENAM"]` is invalid).
-- Source conflict: this page's jurisdiction table lists `eu`, `us`, and `fedramp`, while the Wrangler configuration key reference (cloudflare-wrangler skill) lists only `eu` and `fedramp`. Treat `us` as unconfirmed for the Wrangler key and prefer `regions: ["ENAM", "WNAM"]` for US-only placement.
+- Source conflict: this page's jurisdiction table lists `eu`, `us`, and `fedramp`, while the Wrangler configuration key reference (cloudflare-wrangler skill) lists only `eu` and `fedramp`. Treat `us` as unconfirmed for the Wrangler key and prefer `regions: ["ENAM", "WNAM"]` for US-only placement. The wrangler 4.176.0 release notes also list `us` as a `constraints.jurisdiction` value (https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0), but the key reference still lists only `eu` and `fedramp`.
 - `constraints` is a `containers` key in `cloudflare.config.ts` or the Wrangler configuration; the cloudflare-wrangler skill owns the full key table (see wrangler-configuration.md for a summary).
 - Source: https://developers.cloudflare.com/containers/concepts/placement/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 

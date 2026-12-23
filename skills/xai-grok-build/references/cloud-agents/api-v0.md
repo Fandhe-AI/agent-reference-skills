@@ -153,6 +153,9 @@ curl --request DELETE \
 | `POST /v0/agents/{id}/followup` | Add a follow-up |
 | `POST /v0/agents/{id}/stop` | Stop a running agent |
 | `DELETE /v0/agents/{id}` | Delete an agent (permanent) |
+| `GET /v0/me` | API key info (`apiKeyName`, `createdAt`, `userEmail`) |
+| `GET /v0/models` | Recommended explicit model IDs (does not include `"default"`) |
+| `GET /v0/repositories` | GitHub.com repositories from your personal GitHub connection; limit 5/minute and 30/hour; can take tens of seconds; GitHub Enterprise Server repos aren't listed and service account keys get an empty list (pass the repository URL at launch instead) |
 | `GET /v0/private-workers/pending-requests` | List pending pool requests (`limit` default 50 max 100, `pageToken`, `repository`, `pool`) |
 
 Launch request body:
@@ -161,7 +164,7 @@ Launch request body:
 | :-- | :-- | :-- |
 | `prompt` | object (required) | `prompt.text` (required) and `prompt.images` (array of base64 `data` plus `dimension`, max 5). |
 | `model` | string (optional) | Explicit model ID, or `"default"`. When omitted: user default model, then team default model, then a system default. |
-| `source` | object (required) | `source.repository` (required unless prUrl is provided), `source.ref` (branch name or full 40-character commit SHA), `source.prUrl` (when set, repository and ref are ignored). |
+| `source` | object (optional) | When omitted (or none of repository, prUrl, environmentName is set), the agent starts from your saved default environment or repository (personal first, then team; service account keys use the team default only); no saved default returns `400`. With only `ref` and a default environment, it starts from that environment's root repository at `ref`. `source.repository` (GitHub repository URL), `source.ref` (branch name or full 40-character commit SHA), `source.prUrl` (when set, repository and ref are ignored; can't be combined with environmentName), `source.environmentName` (saved environment; personal match first, then team; service account keys match team environments only; oldest wins on duplicate names). `environmentName` can't be combined with repository, ref, prUrl, inferRepository, or usePrivateWorker (`400`); `400` also if no environment has the name, it has no repositories, or you can't access one. |
 | `target.autoCreatePr` | boolean | Open a pull request on completion. Default false. |
 | `target.openAsCursorGithubApp` | boolean | Open the PR as the Cursor GitHub App; only applies if autoCreatePr is true. Default false. |
 | `target.skipReviewerRequest` | boolean | Only applies if autoCreatePr is true and the PR is opened as the Cursor GitHub App. Default false. |
@@ -172,13 +175,13 @@ Launch request body:
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/v0 (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/v0 (retrieved 2026-12-24)
 - This page documents the legacy v0 API; v0 uses Basic Authentication with a user API key from Grok Dashboard → API Keys (https://grok.com/dashboard/api-keys) or a service account API key. MCP is not yet supported by the Cloud Agents API. The webhook field uses the format in [api-webhooks.md](./api-webhooks.md). The current API is in [api-endpoints-agents-runs.md](./api-endpoints-agents-runs.md).
 - This is the Grok Build API, not the Claude API or OpenAI API (skills `anthropic-api-core`, `openai-api-core`); `api.cursor.com` hosts are kept verbatim from the source.
 - `repoUrl` omits embedded credentials when the original repository URL includes userinfo.
 - Artifacts: `absolutePath` is a filesystem path, not a URL; pass it as `path` to the download endpoint. If the agent is older than 6 months, the request returns a `400` error. Both artifact endpoints are rate limited to 300 requests per minute and 6000 requests per hour.
 - Stop pauses execution without deleting the agent; a follow-up to a stopped agent starts it running again. Delete is permanent.
-- Pending pool requests require a service account API key, return the key's team requests and exclude My Machines requests; for repository-scoped keys pass `repository` (must be in scope). Response: `requests` (id, userId, optional userEmail / serviceAccountId / repo fields, labels, createdAtMs) and `nextPageToken`. See [api-endpoints-workers-pools.md](./api-endpoints-workers-pools.md) for the full controller endpoints.
+- Pending pool requests require a service account API key, return the key's team requests and exclude My Machines requests; for repository-scoped keys pass `repository` (must be in scope). Response: `requests` (id, userId, optional userEmail / serviceAccountId / repo fields, labels, createdAtMs), `nextPageToken`, and `streamCursor` (opaque resume position for the SSE watch endpoint; expires five minutes after the list that issued it). See [api-endpoints-workers-pools.md](./api-endpoints-workers-pools.md) for the full controller endpoints.
 
 ## Related
 

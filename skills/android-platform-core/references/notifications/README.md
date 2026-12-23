@@ -8,7 +8,7 @@
 | Expandable notification styles | Five `NotificationCompat` style classes that expand collapsed notifications. | [expanded-notifications.md](./expanded-notifications.md) |
 | Heads-up and full-screen intent notifications | Time-sensitive notifications that interrupt the user immediately. | [full-screen-intent.md](./full-screen-intent.md) |
 | Live Update notifications | Android 16 notification category for ongoing, user-initiated tasks like navigation. | [live-update.md](./live-update.md) |
-| Metric style notifications | `Notification.MetricStyle` presents up to three labeled numeric metrics without body text. | [metric-style.md](./metric-style.md) |
+| Metric style notifications | `MetricStyle` (platform and `NotificationCompat`) presents up to three labeled metrics without context text. | [metric-style.md](./metric-style.md) |
 | Notification actions (addAction / RemoteInput) | Adds up to three action buttons to notifications for user response without opening the app. | [notification-actions.md](./notification-actions.md) |
 | Notification badges and conversations | Launcher icon badges (notification dots) and conversation notifications. | [notification-badges.md](./notification-badges.md) |
 | NotificationCompat.Builder | Builds a basic notification with icon, title, body text, and tap action. | [notification-builder.md](./notification-builder.md) |

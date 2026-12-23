@@ -132,6 +132,96 @@ To match requests made with either form of the function name, include both the u
 }
 ```
 
+#### Permissions for durable execution jobs
+
+Job actions are the action that starts each job type, such as `lambda:StopDurableExecutionsByFunction`, plus `lambda:ListDurableExecutionJobs`, `lambda:GetDurableExecutionJob`, and `lambda:CancelDurableExecutionJob`. Lambda authorizes them against the function ARN in the request, the same way as `lambda:ListDurableExecutionsByFunction`. For more information, see [Durable execution jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html). The following rules apply to ARN matching:
+- A policy that grants the unqualified function ARN matches only requests that use the unqualified function name.
+- A policy that grants a qualified ARN matches only requests that use a qualified function name. To start a job for one version with such a policy, include the version in the function name, for example `arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction:3`.
+
+You can't use an alias as the qualifier in a job operation. Use a version number or `$LATEST`. For a function that uses Lambda Managed Instances, you can also use `$LATEST.PUBLISHED`. Any other qualifier returns an `InvalidParameterValueException`.
+
+Lambda denies all job actions when the caller's account doesn't own the function, even if the function's resource-based policy grants access.
+
+**Permissions for stopping executions in bulk**
+
+A `StopDurableExecutionsByFunction` job stops each execution by calling [StopDurableExecution](https://docs.aws.amazon.com/lambda/latest/api/API_StopDurableExecution.html) as the principal that started the job. Lambda authorizes each call against the durable execution ARN, so that principal needs both of the following permissions:
+- `lambda:StopDurableExecutionsByFunction` on the function
+- `lambda:StopDurableExecution` on the function's durable executions
+
+The following policy allows the job operations and the `StopDurableExecution` calls that a job makes:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ManageBulkStopJobs",
+            "Effect": "Allow",
+            "Action": [
+                "lambda:StopDurableExecutionsByFunction",
+                "lambda:ListDurableExecutionJobs",
+                "lambda:GetDurableExecutionJob",
+                "lambda:CancelDurableExecutionJob"
+            ],
+            "Resource": [
+                "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction",
+                "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction:*"
+            ]
+        },
+        {
+            "Sid": "StopEachExecution",
+            "Effect": "Allow",
+            "Action": "lambda:StopDurableExecution",
+            "Resource": "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction:*"
+        }
+    ]
+}
+```
+
+Lambda checks `lambda:StopDurableExecutionsByFunction` only when you start a job, and `lambda:StopDurableExecution` at each stop that the job makes:
+- If you remove or deny `lambda:StopDurableExecutionsByFunction`, a running job continues. The change only blocks new jobs.
+- If you remove or deny `lambda:StopDurableExecution`, the job's status changes to `FAILED` at its next denied stop, and `FailureReason` shows the access denied error for that stop. Permission changes are [eventually consistent](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_general.html#troubleshoot_general_eventual-consistency), so the job can keep stopping executions before the change takes effect. Executions that the job already stopped stay stopped. For more information, see [Find out why a job failed](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-why-failed).
+
+**Restricting stop jobs by execution status**
+
+To control which executions a principal can stop in bulk, use the `lambda:ExecutionStatuses` condition key. Lambda evaluates it only for `lambda:StopDurableExecutionsByFunction`, when you start the job. Its value is the list of statuses in the request's `ExecutionStatuses`, so use a set operator such as `ForAnyValue` or `ForAllValues`.
+
+For example, to allow jobs that stop only `PAUSED` executions, use `ForAllValues:StringEquals` in an `Allow` statement:
+
+```json
+{
+    "Effect": "Allow",
+    "Action": "lambda:StopDurableExecutionsByFunction",
+    "Resource": [
+        "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction",
+        "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction:*"
+    ],
+    "Condition": {
+        "ForAllValues:StringEquals": {
+            "lambda:ExecutionStatuses": ["PAUSED"]
+        }
+    }
+}
+```
+
+To deny any job that stops `RUNNING` executions, use `ForAnyValue:StringEquals` in a `Deny` statement:
+
+```json
+{
+    "Effect": "Deny",
+    "Action": "lambda:StopDurableExecutionsByFunction",
+    "Resource": [
+        "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction",
+        "arn:aws:lambda:us-east-1:123456789012:function:myDurableFunction:*"
+    ],
+    "Condition": {
+        "ForAnyValue:StringEquals": {
+            "lambda:ExecutionStatuses": ["RUNNING"]
+        }
+    }
+}
+```
+
 #### Permissions for sending callbacks
 
 The external system that sends a callback result uses the `lambda:SendDurableExecutionCallbackSuccess`, `lambda:SendDurableExecutionCallbackFailure`, and `lambda:SendDurableExecutionCallbackHeartbeat` actions.
@@ -190,7 +280,7 @@ Durable execution operations appear in CloudTrail logs with the following event 
 - `ResumeDurableExecution` – Logged when you resume a paused execution.
 - `DeleteDurableExecution` – Logged when you call `DeleteDurableExecution`. Executions that Lambda removes when their retention period ends don't create a CloudTrail event.
 
-`GetDurableExecution`, `GetDurableExecutionHistory`, and `ListDurableExecutionsByFunction` are logged as management events.
+`GetDurableExecution`, `GetDurableExecutionHistory`, `ListDurableExecutionsByFunction`, and the job operations (`StopDurableExecutionsByFunction`, `ListDurableExecutionJobs`, `GetDurableExecutionJob`, and `CancelDurableExecutionJob`) are logged as management events. Each execution that a `StopDurableExecutionsByFunction` job stops creates a `StopDurableExecution` data event. For more information, see [Logging jobs with CloudTrail](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cloudtrail).
 
 To log only deletions, find out who deleted an execution, or get notified when someone does, see [Audit execution deletions](https://docs.aws.amazon.com/lambda/latest/dg/durable-delete.html#durable-cloudtrail-audit-deletions).
 
@@ -292,9 +382,10 @@ For detailed information about Lambda security features, see [Security in AWS La
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-security.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/durable-security.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/durable-security.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 
 ## Related
 
 - [README](./README.md)
 - [Encrypting AWS Lambda durable execution data](./durable-encryption.md)
+- [Durable execution jobs](./durable-execution-jobs.md)

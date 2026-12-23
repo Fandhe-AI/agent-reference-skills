@@ -73,6 +73,8 @@ Options:
 - Usage line normalized from `pnpm-native run build icon`; see overview for details.
 - Manifest keys named in the help text: `default`, `bg_color`, `android_bg`, `android_fg`, `android_fg_scale`, `android_monochrome`; paths are relative to the manifest file. `bg_color` overwrites `--ios-color` if set.
 - Tauri CLI only. Not the Electron toolchain; see the electron skill for Electron.
+- 2.13.1: running `tauri icon` repeatedly with the same source image generates identical `icon.icns` files.
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-cli-v2.13.1/crates/tauri-cli/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

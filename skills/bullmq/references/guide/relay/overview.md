@@ -37,7 +37,7 @@ await relay.publish('orders.42.status', { status: 'shipped' });
 - Routing logic (topic matching, subscriptions, leases, inboxes) runs in atomic Lua scripts on Redis and SQL functions on PostgreSQL, so every BullMQ runtime behaves the same.
 - Inboxes are durable across brief disconnections; a node that stops renewing its lease is removed together with its subscriptions and inbox. Only nodes with a matching subscription are written to.
 - Distinct from Redis `PUBLISH` / `SUBSCRIBE` (no inbox, messages lost while disconnected) and from `QueueEvents` (queue events only, Redis streams). Not related to the GraphQL client Relay.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/README.md (tag v6.7.6, fetched 2026-11-14). Introduced in v6.4.0 ("add support for reliable realtime messaging", https://github.com/taskforcesh/bullmq/releases/tag/v6.4.0).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/README.md (tag v6.9.1, fetched 2026-12-23). Introduced in v6.4.0 ("add support for reliable realtime messaging", https://github.com/taskforcesh/bullmq/releases/tag/v6.4.0).
 
 ## Related
 
@@ -46,4 +46,4 @@ await relay.publish('orders.42.status', { status: 'shipped' });
 - [nodes-and-failures.md](./nodes-and-failures.md)
 - [backends.md](./backends.md)
 - [relay-vs-kafka.md](./relay-vs-kafka.md)
-- [Relay: overview (official, v6.7.6)](https://docs.bullmq.io/guide/relay)
+- [Relay: overview (official, v6.9.1)](https://docs.bullmq.io/guide/relay)

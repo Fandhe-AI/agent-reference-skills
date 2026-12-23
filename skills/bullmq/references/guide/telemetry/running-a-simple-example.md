@@ -160,24 +160,29 @@ node --import consumer.inst.otlp.js consumer.js
 
 ## トレースの構造
 
-Producer の `addBulk` スパンがルートとなり、5つのジョブが追加されます。Consumer 側では concurrency が5以上なので全ジョブが同時に処理されます。初回失敗後、backoff delay を経てリトライされ、最終的に完了します:
+Producer の `addBulk myQueue` スパンがルートとなり、5つのジョブが追加されます。Consumer 側では concurrency が5以上なので全ジョブが同時に処理されます。初回失敗後、backoff delay を経てリトライされ、最終的に完了します。
+
+Adapted (not in the official docs): this text diagram replaces the Jaeger screenshots of the official page.
 
 ```
-├─ myQueue.addBulk (PRODUCER)
-│  ├─ myQueue.myJob 0 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 1 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 2 (CONSUMER) - fail → delay → process → complete
-│  ├─ myQueue.myJob 3 (CONSUMER) - fail → delay → process → complete
-│  └─ myQueue.myJob 4 (CONSUMER) - fail → delay → process → complete
+addBulk myQueue (PRODUCER)
+├─ job 0: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 1: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 2: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+├─ job 3: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
+└─ job 4: process myQueue (CONSUMER) - fail → delay myQueue → process myQueue → complete
 ```
 
-## 注意点
+## Notes
 
 - OpenTelemetry インストルメンテーションは必ずアプリケーションコードより先にロードしてください（`--import` フラグを使用）
 - Jaeger が起動している必要があります（ポート4318で待ち受け）
 - tsx または Node.js ランタイムどちらでも使用できます
+- Span names have the form `<operation> <queue name>`, such as `addBulk myQueue` and `process myQueue`. The diagram shows the order of the spans of one trace, not the exact parent-child relations; `fail` and `complete` stand for the outcome of each attempt.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/telemetry/running-a-simple-example.md (tag v6.9.1, fetched 2026-12-24).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/utils/index.ts (span names, tag v6.9.1, fetched 2026-12-24).
 
-## 関連
+## Related
 
 - [./running-jaeger.md](./running-jaeger.md) — Jaeger の起動方法
 - [./getting-started.md](./getting-started.md) — セットアップ手順

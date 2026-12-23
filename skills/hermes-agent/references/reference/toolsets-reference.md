@@ -15,13 +15,8 @@ hermes tools                            # curses UI to enable/disable per platfo
 # config.yaml
 toolsets:
   - hermes-cli
-custom_toolsets:
-  data-science:
-    - file
-    - terminal
-    - code_execution
-    - web
-    - vision
+platform_toolsets:
+  cli: [file, terminal, code_execution, web, vision]
 ```
 
 In-session: `/tools list`, `/tools disable browser`, `/tools enable discord`.
@@ -57,7 +52,7 @@ Dynamic toolsets:
 |------|-----------|
 | MCP server | Each `mcp_servers` entry creates `mcp-<server>`; the bare server name works as an alias. A server named like a built-in (`browser`, `web`) resolves to both |
 | Plugin | Registered via `ctx.register_tool()` |
-| Custom | `custom_toolsets` in `config.yaml` |
+| Custom | No `config.yaml` key defines a named bundle: list toolsets with `--toolsets` per session or under `platform_toolsets` per platform (plugins can create toolsets with `ctx.register_tool()`) |
 | Wildcard | `all` or `*` expands to every registered toolset |
 
 ## Notes
@@ -75,7 +70,7 @@ Migration (v0.22 -> v0.23): the built-in `yuanbao` toolset and the `hermes-yuanb
 
 ### v1.0.8 additions
 
-- Toolsets include `connections` (`manage_connections`) and `mobile_device` (Hermes Mobile plugin). `onboarding` is internal and not enabled by hand; custom bundles are defined under `custom_toolsets`.
+- Toolsets include `connections` (`manage_connections`) and `mobile_device` (Hermes Mobile plugin). `onboarding` is internal and not enabled by hand.
 
 ## Related
 

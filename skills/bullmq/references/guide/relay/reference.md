@@ -99,11 +99,11 @@ Events:
 - Getters read the datastore directly (one Lua script or SQL function call each), never the nodes, so they are cheap to poll; orders are stable.
 - Using a relay after `close()` throws `Error('Relay is closed')`.
 - The complete generated API reference is at https://docs.bullmq.io/api/classes/v6.Relay.html.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/reference.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/reference
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/reference.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/reference
 
 ## Related
 
 - [getting-started.md](./getting-started.md)
 - [nodes-and-failures.md](./nodes-and-failures.md)
 - [messages.md](./messages.md)
-- [Relay: reference (official, v6.7.6)](https://docs.bullmq.io/guide/relay/reference)
+- [Relay: reference (official, v6.9.1)](https://docs.bullmq.io/guide/relay/reference)

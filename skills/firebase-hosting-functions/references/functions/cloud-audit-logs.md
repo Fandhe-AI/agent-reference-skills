@@ -58,7 +58,7 @@ Methods that require an IAM permission of type `DATA_READ`, `DATA_WRITE`, or `AD
 
 ## Notes
 
-- The API column lists the service versions with the method: `v1` is `google.cloud.functions.v1.CloudFunctionsService`; `v2`, `v2alpha`, and `v2beta` are `google.cloud.functions.<version>.FunctionService`; other entries are the services `google.<name>`. `GetIamPolicy` and `SetIamPolicy` of `iam.v1.IAMPolicy` appear in filters as the bare method name.
+- The API column lists the service versions with the method: `v1` is `google.cloud.functions.v1.CloudFunctionsService`; `v2`, `v2alpha`, and `v2beta` are `google.cloud.functions.<version>.FunctionService`; other entries are the services `google.<name>`. `GetIamPolicy` (both `google.cloud.functions.v1.CloudFunctionsService` and `iam.v1.IAMPolicy`) and `SetIamPolicy` of `iam.v1.IAMPolicy` appear in filters as the bare method name.
 - The official page is internally inconsistent: the `v1` `GenerateUploadUrl` is listed as a Data access log although its permission type is `ADMIN_WRITE`, which the page's own rule maps to Admin Activity. The table keeps the per-method values as published.
 - Data Access audit logs are [not all enabled by default](https://cloud.google.com/logging/docs/audit/configure-data-access). For Cloud Audit Logs itself (configuration, routing, pricing), see the `gcp-observability` skill.
 - Source: https://firebase.google.com/docs/functions/cloud-audit-logs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
