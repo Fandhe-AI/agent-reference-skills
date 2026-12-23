@@ -25,10 +25,10 @@ supabase migration list --remote
 ## マイグレーション履歴テーブルからマイグレーションファイルを取得
 
 ```sh
-supabase migration fetch
+supabase migration fetch --remote
 ```
 
-リモートのマイグレーション履歴テーブルからファイルを取得する（フラグは `supabase migration fetch --help` で確認）。
+リモートのマイグレーション履歴テーブルからファイルを取得する。`--remote` を付けない場合の対象はローカル DB。
 
 ## マイグレーションのロールバック
 

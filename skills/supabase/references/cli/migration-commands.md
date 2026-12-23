@@ -63,7 +63,8 @@ supabase migration up
 
 | フラグ | 説明 |
 |-------|------|
-| `--include-all` | 全マイグレーションを再適用 |
+| `--include-all` | 適用先の migration history に無い migration をすべて含める |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定） |
 
 ### 使用例
 
@@ -71,7 +72,7 @@ supabase migration up
 # 未適用のマイグレーションを適用
 supabase migration up
 
-# 全マイグレーションを再適用
+# history テーブルに無いマイグレーションをすべて含めて適用
 supabase migration up --include-all
 ```
 
@@ -218,7 +219,8 @@ supabase migration squash
 | フラグ | 説明 |
 |-------|------|
 | `--version <version>` | この指定バージョンまでのマイグレーションを統合 |
-| `--password <password>` | DB パスワード |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定）。リモートのマイグレーション履歴も更新する |
+| `--password <password>` | DB パスワード（`--remote` でプロジェクトを指定する場合のみ） |
 
 ### 使用例
 
@@ -228,6 +230,9 @@ supabase migration squash
 
 # 特定バージョンまでのマイグレーションを統合
 supabase migration squash --version 20240103150000
+
+# 統合し、リモートのマイグレーション履歴も更新
+supabase migration squash --remote
 ```
 
 ### 動作
@@ -235,13 +240,14 @@ supabase migration squash --version 20240103150000
 1. 対象マイグレーションの SQL を1つのファイルにまとめる
 2. 元のマイグレーションファイルを削除
 3. 統合後のマイグレーションファイルを生成
-4. リモートのマイグレーション履歴を更新
+4. `--remote` 指定時のみ、リモートのマイグレーション履歴を統合後のマイグレーションに置き換える（確認あり。非対話では `--yes`）。既定のローカル対象はファイルの統合のみで、リモートの履歴は `supabase migration repair --status applied --remote` で修復する
 
 ### 注意事項
 
-- 統合対象のマイグレーションが全てリモートで適用済みであること
+- `--remote` はリモートの履歴を書き換えるだけで統合後の SQL は適用しないため、統合対象がリモートで適用済みであることを事前に確認する
 - 統合後はロールバックが難しくなる
 - チーム開発では他メンバーと調整の上で実行すること
+- Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/docs/supabase/migration/squash.md （取得日 2026-12-24）。フラグは `supabase@3.8.0` の `migration squash -h` で確認
 
 ## マイグレーションワークフロー
 

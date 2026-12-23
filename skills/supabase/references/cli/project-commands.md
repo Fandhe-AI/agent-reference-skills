@@ -508,6 +508,7 @@ supabase seed buckets [flags]
 
 | フラグ | 説明 |
 |-------|------|
+| `--remote[=<ref\|branch>]` | リモートを対象にする（ローカルが既定） |
 | `--linked` | リンクされたプロジェクトにシード。v3 で deprecated（v4 で削除）、`--remote` を使用 |
 | `--local` | ローカルデータベースにシード。v3 で deprecated（v4 で削除）、ローカルが既定 |
 
@@ -689,7 +690,7 @@ supabase snippets download <snippet-id>
 
 ## Notes
 
-- `storage ls` / `cp` / `mv` / `rm` と `seed buckets` はローカルが既定。リモートは `--remote`（`--remote=<ref\|branch>`）。ホストを変える操作は非対話では `--yes` が必要
+- `storage ls` / `cp` / `mv` / `rm` と `seed buckets` はローカルが既定。リモートは `--remote`（`--remote=<ref|branch>`）。ホストを変える操作は非対話では `--yes` が必要
 - `projects delete` / `api-keys` / `secrets unset` / `branches update` のフラグは `supabase@3.8.0` の `-h` で照合した（取得日 2026-12-24）。Source: https://github.com/supabase/cli/releases/tag/v3.8.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.6.0（`test db --jobs`）、https://github.com/supabase/cli/releases/tag/v3.3.0（`sso add --dedicated-scope`）。取得日 2026-12-10。フラグは npm `supabase@3.6.0` の `test db -h` / `sso add -h` で確認
 

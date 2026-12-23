@@ -9,14 +9,39 @@ Supabase Realtime は Phoenix Channel プロトコルをベースとした WebSo
 ### WebSocket 接続 URL
 
 ```
-wss://<project-ref>.supabase.co/realtime/v1/websocket?apikey=<anon-key>&vsn=1.0.0
+wss://<project-ref>.supabase.co/realtime/v1/websocket?apikey=<anon-key>&vsn=2.0.0
 ```
 
 `vsn` は `1.0.0`（既定）か `2.0.0`。`2.0.0` は text と binary の WebSocket フレームを使い、supabase-js は WebSocket で既定にしている（`persist` に必要）。
 
 ### メッセージフォーマット
 
-すべてのメッセージは以下の5つのフィールドを持つ JSON 配列として送受信される。
+メッセージの形式は `vsn` で異なる。どちらも以下の5つのフィールドを持つ。
+
+`1.0.0`（既定）はすべて text フレームで、JSON オブジェクト形式。
+
+```json
+{
+  "topic": "realtime:presence-room",
+  "event": "phx_join",
+  "payload": {
+    "config": {
+      "broadcast": {
+        "ack": false,
+        "self": false
+      },
+      "presence": {
+        "enabled": false
+      },
+      "private": false
+    }
+  },
+  "ref": "1",
+  "join_ref": "1"
+}
+```
+
+`2.0.0` の text フレームは JSON 配列で、要素の順序は固定。
 
 ```
 [join_ref, ref, topic, event, payload]
@@ -62,6 +87,8 @@ protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間
 全コードは公式の protocol ガイドを参照。
 
 ## コード例
+
+下の低レベルメッセージ例は `2.0.0` の text フレーム（配列形式）。`vsn=1.0.0` では使えない。
 
 ```typescript
 // --- 低レベルのプロトコルメッセージ例（参考用） ---
@@ -172,7 +199,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 - `join_ref` はチャネル参加ごとに一意で、再接続時にサーバーが以前のセッションと区別するために使用される
 - `ref` は各メッセージに一意で、`phx_reply` の `ref` と照合してリクエスト/レスポンスを対応付ける
 - トピック名は内部的に `realtime:` プレフィックスが付与される
-- WebSocket 接続の URL には `apikey` クエリパラメータと `vsn`（バージョン）パラメータが必要
+- WebSocket 接続の URL には `apikey` クエリパラメータが必要。`vsn`（バージョン）は省略でき、既定は `1.0.0`
 - 接続が切断された場合、supabase-js は自動的に再接続を試みる（指数バックオフ）
 - Source: https://supabase.com/docs/guides/realtime/protocol.md （取得日 2026-12-24）
 
