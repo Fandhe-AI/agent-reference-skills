@@ -56,6 +56,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 - Muse Spark reasons before answering. Reasoning tokens appear in `usage` and count as output tokens, so a one-word reply can report dozens of completion tokens.
 - The server keeps no memory between calls. For server-side state use the Responses API with `previous_response_id`.
+- In the multi-turn example, `messages` is a list the notebook defines just before this excerpt, holding the first user message.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/01_chat_completions.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

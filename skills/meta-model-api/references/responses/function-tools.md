@@ -117,7 +117,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - The source falls back to `{}` for unparsable arguments. Validate arguments against your schema before executing anything.
 - `metacua` adds a `bash` tool only when `--allow-bash` is given, and the default is off. Leave it off unless the environment is disposable.
 - This backend drops `reasoning` items from replayed history; other code in these sources replays them. See [Reasoning replay](./reasoning-replay.md).
-- `http_post_json`, `agent_tool_specs`, and `LLMToolCall` are helpers of the recipe.
+- `http_post_json`, `agent_tool_specs`, `api_reasoning_effort`, `retain_most_recent_images`, `LLMResult`, and `LLMToolCall` are helpers of the recipe; `item`, `calls`, `runs`, `items`, and `screenshot` come from the surrounding methods.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/13_macos_cua/python/metacua/muse_spark.py (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/13_macos_cua/python/README.md (commit a734562; retrieved 2026-12-23)
 

@@ -79,7 +79,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - A model can pair a correct description with a wrong id. Verify the id against the index before acting.
 - In your own application keep the index as a stable prefix so that prompt caching applies.
 - At the pinned commit the recipe README says `muse-ember-1.0` bills requests over 200K input tokens at long-context rates and `muse-ember-1.1` has no long-context premium. Pricing can change.
-- `a`, `models`, `index`, `data_url`, and `results` are defined elsewhere in the two scripts.
+- `a`, `index`, `model`, `t0`, `data_url`, and the imports are defined elsewhere in the two scripts. The `client` above is the one in `build_index.py`; the streaming excerpt is from `ask.py`, which builds its own `client` with `timeout=900`.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/08_muse_ember/03_find_the_one_photo/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/08_muse_ember/03_find_the_one_photo/build_index.py (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/08_muse_ember/03_find_the_one_photo/ask.py (commit a734562; retrieved 2026-12-23)

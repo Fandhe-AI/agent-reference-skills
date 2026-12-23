@@ -77,6 +77,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - `media_api.py` reads `KEY` from `MODEL_API_KEY` and stops if it is unset; those lines are omitted here.
 - `media_api.py` also honours `MODEL_API_BASE_URL`. Send the key only to a base URL you trust.
 - `client()` and `media_type()` are defined in `sam_api.py`, which also imports `meta_sam_parser` (SAM License, not MIT).
+- The `os`, `requests`, and `Path` imports are outside the excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/01_multi_shot_story/media_api.py (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/python/sam_api.py (commit a734562; retrieved 2026-12-23)
 

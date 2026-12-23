@@ -58,7 +58,7 @@ Parameters shown in legal-agent-workshop at 0e32178; not an exhaustive list.
 
 - `messages += response.output` replays the full output, including any reasoning items, without `include`. Other sources behave differently; see [Reasoning replay](./reasoning-replay.md).
 - `drive` also stops at a turn limit, and saves progress and pauses when the API still fails after the SDK's retries.
-- `tools`, `settings`, and `save_progress` are modules of the workshop.
+- `tools`, `settings`, `instructions`, `user`, and `save_progress` come from the workshop; `client`, `root`, `run_id`, `messages`, `turn`, and `last_turn` are set up outside the excerpts.
 - Source: https://github.com/meta-models/legal-agent-workshop/blob/0e32178548680a2ec8c78b883c1d501afc33cdef/solutions/01_session1/agent/legal_agent/loop.py (commit 0e32178; retrieved 2026-12-23)
 
 ## Related

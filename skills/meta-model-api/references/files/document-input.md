@@ -71,7 +71,7 @@ Parameters shown in legal-agent-workshop at 0e32178; not an exhaustive list.
 - `json_object` does not enforce a schema. The workshop parses the output, checks its shape, and retries with the error appended.
 - The workshop caches file ids without handling expiry; the sources do not state how long files are kept.
 - Text inside a document is untrusted input to the model.
-- `model()`, `cache()`, and `_REGISTRY_LOCK` are defined by the workshop module.
+- `model()`, `cache()`, and `_REGISTRY_LOCK` are defined by the workshop module; `prompt`, `error`, `file_id`, and the imports (including `cast` and `Response`) are outside the excerpts.
 - Source: https://github.com/meta-models/legal-agent-workshop/blob/0e32178548680a2ec8c78b883c1d501afc33cdef/agent/agent_kit/document_text.py (commit 0e32178; retrieved 2026-12-23)
 
 ## Related

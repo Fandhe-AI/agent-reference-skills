@@ -4,7 +4,7 @@ source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab8103
 
 # Models seen in the cookbook
 
-Model IDs that appear in the cookbook READMEs; this is not the list of models the API serves.
+Model IDs from three cookbook READMEs (the root, `08_muse_ember/`, and `09_muse_image_video/`); this is neither every ID in the cookbook nor the list of models the API serves.
 
 ## Signature / Usage
 
@@ -42,6 +42,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - No GA or preview status is assigned to individual models here.
 - The `body.json` in the cURL example is a request body you write yourself; see the image generation recipes for its fields.
 - To check what a key can use, call [List models](./list-models.md).
+- Other recipe READMEs name further model IDs that are not in this table.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/08_muse_ember/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/README.md (commit a734562; retrieved 2026-12-23)

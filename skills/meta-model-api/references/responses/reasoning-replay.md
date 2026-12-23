@@ -99,9 +99,11 @@ The sources handle `store: false` in three ways under different conditions. None
 | `metacua` Swift `MuseSparkBackend.swift` | `reasoning.encrypted_content` | Reasoning rebuilt as `id` + `summary` + `encrypted_content` and sent back |
 | legal-agent-workshop `loop.py` (see [Agent loop](./agent-loop.md)) | none | The whole `response.output`, reasoning included |
 
+- Python `muse_spark.py` and the workshop `loop.py` both send `store: false` without `include`, yet one drops reasoning items and the other replays them. The sources give no reason for this difference.
 - If you replay reasoning with `store: false`, the notebook and the Swift backend both request the encrypted content; verify the behavior against the API before relying on another combination.
 - The encrypted content can be replayed but not read.
 - The Swift backend also sends `reasoning.summary: "auto"`.
+- `client`, `config`, `system`, `conversation`, `tools`, `reasoningEffort`, and `output` are set up outside these excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/06_reasoning_tokens.ipynb (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/13_macos_cua/src/metacua/MuseSparkBackend.swift (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/13_macos_cua/python/metacua/muse_spark.py (commit a734562; retrieved 2026-12-23)

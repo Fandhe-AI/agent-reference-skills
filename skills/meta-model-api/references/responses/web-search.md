@@ -73,6 +73,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - When inserting footnote markers, work from the highest `end_index` down and number sources per unique URL.
 - With streaming, read citations from `stream.get_final_response()`.
 - Titles and URLs come from web pages. Treat them as untrusted when you render them.
+- In the last example, `question` is another `client.responses.create()` response from the same notebook, not a string.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/10_search_grounding.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

@@ -84,6 +84,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - Recursive schemas (a self-referencing `$ref`) return `HTTP 400` on both endpoints.
 - On the Responses API the parameter is `text.format`; sending `response_format` there returns `HTTP 400`. A `json_object` example is in [Document input](../files/document-input.md).
 - The notebook says constrained decoding guarantees conformance. Still validate values before acting on them.
+- `client`, `json`, and Pydantic's `BaseModel` are set up outside the excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/04_structured_output.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

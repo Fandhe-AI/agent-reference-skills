@@ -89,6 +89,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - Sending a `tool` result without the preceding assistant message returns `HTTP 400`.
 - Arguments come from the model. Parse and validate them before executing, and return an error string the model can recover from. The loop above trusts the `city` key for brevity.
 - `get_weather` returns canned values in the notebook.
+- In the second example the notebook sets `tool_call = choice.message.tool_calls[0]` and `result = get_weather(json.loads(tool_call.function.arguments)["city"])`. `client` and the `json` import are also outside the excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/03_tool_calling.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

@@ -94,6 +94,12 @@ def validate_plan(value: object) -> dict[str, object]:
         raise ValueError("objects must not contain duplicates.")
     if not isinstance(narration, str) or not 1 <= len(narration) <= 160:
         raise ValueError("narration must be a short, non-empty string.")
+
+    return {
+        "skill": skill,
+        "args": {"objects": list(objects)},
+        "narration": narration,
+    }
 ```
 
 ## Options / Props
@@ -109,7 +115,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 ## Notes
 
 - Keep the code-side validation: it is the gate before anything reaches the robot.
-- `SYSTEM_PROMPT`, `MODEL`, and `active_client` are defined in `planner.py`, which sends the prompt with the `system` role.
+- `ALLOWED_SKILLS`, `ALLOWED_OBJECTS`, `SYSTEM_PROMPT`, `MODEL`, `active_client`, and `request` come from `planner.py` (imports are not shown). It sends the prompt with the `system` role.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/14_muse_robotics/planner.py (commit a734562; retrieved 2026-12-23)
 
 ## Related

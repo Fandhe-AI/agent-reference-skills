@@ -84,6 +84,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - Guard every chunk: `choices` can be empty (usage-only chunk) and `delta.content` can be `None`.
 - A retry restarts the stream from the beginning. Set a timeout and catch `APITimeoutError` and `APIConnectionError`.
 - Deltas carry the answer text, not the reasoning, so a reasoning-heavy prompt can pause before content streams.
+- `APITimeoutError` and `APIConnectionError` are imported with `from openai import APIConnectionError, APITimeoutError`.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/02_streaming.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

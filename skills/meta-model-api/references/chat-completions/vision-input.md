@@ -98,6 +98,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - PDF page images count toward the same image budget.
 - Image token cost scales with resolution; measure it with [Input tokens](../responses/input-tokens.md).
 - A URL is fetched by the server, so send only URLs you are willing to have it request.
+- The `base64`, `struct`, and `zlib` imports and `client` are outside the excerpts.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/07_vision_input.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related

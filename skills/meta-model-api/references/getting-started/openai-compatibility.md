@@ -60,6 +60,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - The `logprobs` exception depends on `reasoning_effort="none"`, which the reasoning recipe says is not reliably available yet on the public endpoint.
 - `developer` is the highest-precedence role you can set and overrides conflicting `user` instructions. Prefer it over `system`.
 - `web_search` is a Responses API built-in tool; Chat Completions accepts only `function` tools.
+- `client` is set up as in [Client setup](./client-setup.md), and `BadRequestError` is imported from `openai`.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/01_chat_completions.ipynb (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/03_tool_calling.ipynb (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/09_error_handling.ipynb (commit a734562; retrieved 2026-12-23)

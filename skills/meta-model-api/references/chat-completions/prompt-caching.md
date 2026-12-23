@@ -46,6 +46,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 - The match runs from the start of the prompt, so put stable content first and per-request content (timestamps, request IDs, the question) last.
 - A unique key per user or session lowers the hit rate.
+- `DEVELOPER_PROMPT` (a long, fixed knowledge-base string) and `CACHE_KEY` (a key generated once and reused for both calls) are defined earlier in the notebook.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/01_api_fundamentals/05_prompt_caching.ipynb (commit a734562; retrieved 2026-12-23)
 
 ## Related
