@@ -193,6 +193,7 @@ Issue のイベント。
 - **GITHUB_SHA**: デフォルトブランチの最新コミット
 - **GITHUB_REF**: デフォルトブランチ
 - `status_changed` は Issue の status が変わるたびに実行される（作成・close・reopen・assign・リンクした PR の変化による変更を含む）。変更後は `github.event.status`、変更前は `github.event.changes.status.from`（無ければ `null`）
+- `types` を指定しない `on: issues` のワークフローも `status_changed` で実行される（自動の status 変更を含む）。Issue の作成・close・reopen、および assign で status が変わる場合は、`opened` / `closed` / `reopened` / `assigned` に加えて `status_changed` も送られるため、1 回余分に実行される。想定外の実行を避けるには、必要なアクティビティタイプを `types` に列挙する
 
 ```yaml
 on:

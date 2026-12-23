@@ -23,7 +23,7 @@ inputs:
   node-version:
     description: 'Node.js version to use'
     required: false
-    default: '20'
+    default: '24'
   working-directory:
     description: 'Working directory for the build'
     required: false
@@ -196,7 +196,7 @@ description: 'Run linting and tests'
 inputs:
   node-version:
     description: 'Node.js version'
-    default: '20'
+    default: '24'
 
 outputs:
   coverage:

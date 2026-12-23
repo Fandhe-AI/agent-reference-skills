@@ -123,8 +123,6 @@ GET https://github.com/login/oauth/authorize
 
 2. ユーザーが認証を承認すると、`code` パラメータ付きでコールバック URL にリダイレクトされる
 
-コールバック URL に fragment（`#...`）を含む認可リクエストは 2027-02-01 から拒否される（fragment を含むコールバック URL の登録もできなくなる）。
-
 3. `code` をアクセストークンに交換
 
 ```
@@ -139,6 +137,8 @@ POST https://github.com/login/oauth/access_token
 ```
 Authorization: token USER_ACCESS_TOKEN
 ```
+
+コールバック URL に fragment（`#...`）を含む認可リクエストは 2027-02-01 から拒否される（fragment を含むコールバック URL の登録もできなくなる）。
 
 ### デバイスフロー
 

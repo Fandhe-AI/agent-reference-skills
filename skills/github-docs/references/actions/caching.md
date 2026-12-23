@@ -198,7 +198,7 @@ restore-keys: |
 # Node.js
 - uses: actions/setup-node@v4
   with:
-    node-version: '20'
+    node-version: '24'
     cache: 'npm'  # npm, yarn, pnpm に対応
 
 # Python

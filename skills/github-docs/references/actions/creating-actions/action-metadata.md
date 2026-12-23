@@ -177,7 +177,7 @@ runs:
     - name: Setup
       uses: actions/setup-node@v4
       with:
-        node-version: '20'
+        node-version: '24'
 
     - name: Build
       run: npm run build
@@ -258,7 +258,7 @@ inputs:
   node-version:
     description: 'Node.js version'
     required: false
-    default: '20'
+    default: '24'
   working-directory:
     description: 'Working directory'
     required: false
@@ -315,7 +315,7 @@ inputs:
   node-version:
     description: 'Node.js version'
     required: false
-    default: '20'
+    default: '24'
 
 outputs:
   test-result:

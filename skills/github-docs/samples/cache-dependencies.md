@@ -22,7 +22,7 @@ jobs:
       # setup-node の cache オプションで npm キャッシュを自動管理（推奨）
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
 
       - name: Install dependencies
