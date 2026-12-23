@@ -38,8 +38,9 @@ Key options for `pveam download`:
 
 - Run `pveam update` before `pveam available` to get the latest template list.
 - The storage must be configured with content type `vztmpl` to accept templates.
-- Downloaded templates are used with `pct create` via the `--ostemplate` option.
+- Downloaded templates are passed to `pct create <vmid> <ostemplate>` as the positional `<ostemplate>` argument.
 - Template filenames follow the pattern `<distro>-<version>-standard_<ver>_<arch>.tar.zst`.
+- Source: https://pve.proxmox.com/pve-docs/pveam.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

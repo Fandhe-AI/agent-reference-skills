@@ -57,7 +57,7 @@ Key options for `pct create`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--ostemplate` | string | OS template volume (e.g. `local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.zst`) |
+| `<ostemplate>` | string | OS template or backup file, positional argument (e.g. `local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.zst`) |
 | `--hostname` | string | Container hostname |
 | `--storage` | string | Default storage for root volume |
 | `--rootfs` | string | Root filesystem volume and size (e.g. `local-lvm:8`) |
@@ -71,7 +71,7 @@ Key options for `pct create`:
 | `--mp[n]` | string | Additional mount points (up to 256) |
 | `--unprivileged` | boolean | Run as unprivileged container (recommended) |
 | `--password` | string | Root password |
-| `--ssh-public-keys` | string | SSH public keys for root |
+| `--ssh-public-keys` | filepath | File with public SSH keys for root (one key per line, OpenSSH format) |
 | `--ostype` | enum | OS type (e.g. `ubuntu`, `debian`, `alpine`) |
 | `--onboot` | boolean | Start on host boot |
 | `--start` | boolean | Start after creation |

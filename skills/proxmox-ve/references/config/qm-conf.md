@@ -43,7 +43,7 @@ onboot: 1
 | `vcpus` | integer | — | Number of hotplugged vCPUs (subset of total cores×sockets) |
 | `cpu` | complex | `cputype=kvm64` | Emulated CPU type and flags; e.g., `cputype=host,flags=+aes` |
 | `cpulimit` | float (0–128) | 0 | Hard CPU usage cap in CPU units; 0 = unlimited |
-| `cpuunits` | integer (1–262144) | 1024 | Relative CPU weight for fair scheduling |
+| `cpuunits` | integer (1–262144) | 1024 (cgv1) / 100 (cgv2) | Relative CPU weight for fair scheduling |
 | `kvm` | boolean | 1 | Enable KVM hardware virtualisation |
 | `numa` | boolean | 0 | Enable NUMA topology |
 | `numa[n]` | complex | — | NUMA node definition: `cpus=<id[-id]>,hostnodes=<...>,memory=<MiB>,policy=<preferred\|bind\|interleave>` |

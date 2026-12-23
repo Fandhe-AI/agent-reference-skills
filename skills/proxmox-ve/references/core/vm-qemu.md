@@ -46,14 +46,14 @@ qm migrate <vmid> <target-node> --online
 | `--scsi0` | SCSI disk (VirtIO SCSI controller recommended) |
 | `--ide2` | CD-ROM / ISO attachment |
 | `--scsihw` | Controller type: `virtio-scsi-pci`, `virtio-scsi-single` (with iothread) |
-| `--discard` | Enable TRIM/discard pass-through (requires thin-provisioned storage) |
+| `discard=on` | Disk sub-option (e.g. `--scsi0 <volume>,discard=on`): pass TRIM/discard through (requires thin-provisioned storage) |
 
 ### Network
 
 | Option | Description |
 |--------|-------------|
 | `--net0` | NIC config: `virtio,bridge=vmbr0` (VirtIO delivers ~3× E1000 throughput) |
-| `--queues` | Multiqueue count — set to vCPU count for high packet-rate workloads |
+| `queues=<integer>` | `--net[n]` sub-option: multiqueue count — set to vCPU count for high packet-rate workloads |
 
 ### Firmware
 

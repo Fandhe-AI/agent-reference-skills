@@ -51,7 +51,7 @@ Key options for `pveum user add` / `pveum user modify`:
 | Name | Type | Description |
 |------|------|-------------|
 | `<userid>` | string | User ID in `name@realm` format |
-| `--password` | string | User password |
+| `--password` | string | `add` only: initial password |
 | `--enable` | boolean | Enable account (default: 1) |
 | `--expire` | integer | Expiry timestamp (Unix epoch, 0 = never) |
 | `--groups` | list | Group membership |
@@ -71,7 +71,7 @@ Key options for `pveum acl modify`:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `--path` | string | ACL path (e.g. `/`, `/vms/100`, `/storage/local`) |
+| `<path>` | string | ACL path, positional argument (e.g. `/`, `/vms/100`, `/storage/local`) |
 | `--roles` | list | Roles to assign |
 | `--users` | list | User IDs to apply ACL to |
 | `--groups` | list | Group IDs to apply ACL to |
@@ -93,7 +93,7 @@ Key options for `pveum user token add`:
 - `pveum realm sync` is available for LDAP, AD, and OpenID realms.
 - Roles are sets of privileges; built-in roles include `Administrator`, `PVEVMAdmin`, `PVEDatastoreAdmin`, etc.
 - `pveum user token modify <userid> <tokenid> --expire <timestamp> --regenerate 1` rotates a token in place when the datacenter `token-policy` sets `allow-extension-on-regenerate`; the new secret is shown once.
-- Pools can also contain SDN VNets: `pveum pool modify <poolid> --type network ...` (`--type <lxc|network|qemu|storage>`), with `--network vnet/<zone>/<vnet>[/<tag>|/*]`; all nodes must run pve-manager 9.2.34 or newer.
+- Pools can also contain SDN VNets: `pveum pool modify <poolid> --network vnet/<zone>/<vnet>[/<tag>|/*]` (`--type <lxc|network|qemu|storage>` is a filter of `pveum pool list` and requires `--poolid`); all nodes must run pve-manager 9.2.34 or newer.
 - Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 
 ## Related

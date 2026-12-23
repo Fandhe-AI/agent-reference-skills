@@ -16,7 +16,7 @@ pvenode help [<COMMAND>]
 | `config get` | Retrieve node configuration settings |
 | `config set` | Modify node configuration options |
 | `cert info` | Display current certificate information |
-| `cert set <certificate> <key>` | Upload custom TLS certificate and key |
+| `cert set <certificates> [<key>]` | Upload or update custom certificate chain and key |
 | `cert delete` | Remove custom certificate |
 | `apt history` | List past APT transactions and their package changes, newest first (`--limit`, `--package`, `--since`, `--until`) |
 | `acme account register` | Register an ACME account |
@@ -26,7 +26,7 @@ pvenode help [<COMMAND>]
 | `acme cert order` | Order/renew certificate from ACME CA |
 | `acme cert revoke` | Revoke ACME certificate |
 | `acme plugin add <type> <pluginid>` | Add ACME DNS/standalone plugin |
-| `acme plugin update <pluginid>` | Update plugin configuration |
+| `acme plugin set <id>` | Update plugin configuration |
 | `acme plugin remove <pluginid>` | Remove a plugin |
 | `acme plugin list` | List configured plugins |
 | `startall` | Start all VMs and containers (onboot=1 by default) |
@@ -44,15 +44,15 @@ Key options for `pvenode startall` / `pvenode stopall`:
 | Name | Type | Description |
 |------|------|-------------|
 | `--vms` | list | Limit to specific VM/CT IDs |
-| `--force` | boolean | Start all VMs, not just those with `onboot=1` |
-| `--timeout` | integer | Timeout in seconds |
+| `--force` | boolean | `startall` only: start guests even if `onboot` is not set |
+| `--timeout` | integer | `stopall` only: timeout in seconds for each guest shutdown task (default: 180) |
 
 Key options for `pvenode migrateall`:
 
 | Name | Type | Description |
 |------|------|-------------|
 | `<target>` | string | Target node name |
-| `--maxworkers` | integer | Maximum simultaneous migrations |
+| `--max-workers` | integer | Maximum number of parallel migration jobs (falls back to `max_workers` in `datacenter.cfg`; one of both must be set) |
 | `--vms` | list | Limit to specific VM/CT IDs |
 | `--with-local-disks` | boolean | Migrate VMs with local disks |
 

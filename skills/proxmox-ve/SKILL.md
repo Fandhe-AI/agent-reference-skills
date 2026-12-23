@@ -13,6 +13,8 @@ user-invocable: false
 
 9.2.13（2026-10-16 取得）から 9.3.1 への追従で、ゲスト ID・Multipath / NVMe over Fabrics・API トークンポリシー・SDN の VRF・通知のマッチ式・`next-id` の `unique` / `enforce` 等を反映。API の新エンドポイントは `api-viewer/apidata.js` の差分で確認済み。`references/api/` の既存エンドポイント表は主要エンドポイントの抜粋で、全件の網羅ではない。
 
+2026-12-23 に再確認し、公開版は 9.3.1 のまま。CLI の引数・オプション表などの食い違いを pve-docs の公式定義に合わせて訂正（全ページの全文照合はしていない）。
+
 ## ディレクトリ構成
 
 ```text

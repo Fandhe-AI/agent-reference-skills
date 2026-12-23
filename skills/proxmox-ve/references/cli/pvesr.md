@@ -33,7 +33,7 @@ Key options for `pvesr create-local-job`:
 | Name | Type | Description |
 |------|------|-------------|
 | `<id>` | string | Job ID in `<vmid>-<jobnum>` format (e.g. `100-0`) |
-| `--target` | string | Target node name |
+| `<target>` | string | Target node name, positional argument |
 | `--schedule` | string | Replication schedule (default: `*/15` — every 15 minutes) |
 | `--rate` | number | Bandwidth limit in MB/s |
 | `--comment` | string | Descriptive comment |

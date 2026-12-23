@@ -169,7 +169,7 @@ Mount sub-options:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `lxc[n]` | key=value | Raw LXC configuration lines passed through directly (advanced use) |
+| `lxc.<key>` | key=value | Raw LXC configuration lines passed through directly (advanced use) |
 
 ## Notes
 

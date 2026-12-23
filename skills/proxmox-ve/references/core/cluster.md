@@ -25,7 +25,7 @@ pvecm delnode <nodename>
 | Option | Description |
 |--------|-------------|
 | `<IP>` | IP address of an existing cluster node |
-| `--ring0_addr` | Explicit address for ring 0 (Corosync link 0) |
+| `--link0` | Address for Corosync link 0 |
 | `--link1` | Address for a second Corosync link (redundancy) |
 
 ### Corosync requirements

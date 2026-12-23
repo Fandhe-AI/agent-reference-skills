@@ -24,7 +24,7 @@ pvesm help [<COMMAND>]
 | `scan <type>` | Discover available storage resources |
 | `prune-backups <storageid>` | Prune backups based on retention rules |
 | `export <volume> <format> <filename>` | Export a volume |
-| `import <storageid> <format> <filename>` | Import a volume |
+| `import <volume> <format> <filename>` | Import a volume |
 
 ## Options / Props
 
@@ -39,7 +39,6 @@ Key options for `pvesm add`:
 | `--format` | enum | Default image format: `raw`, `qcow2`, `vmdk`, `subvol` |
 | `--nodes` | list | Restrict storage to specific cluster nodes |
 | `--prune-backups` | string | Backup retention rules (e.g. `keep-last=3,keep-daily=7`) |
-| `--maxfiles` | integer | Maximum number of backups to keep (deprecated, use `--prune-backups`) |
 
 For `pvesm scan`:
 

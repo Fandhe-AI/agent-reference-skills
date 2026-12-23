@@ -16,8 +16,8 @@ pveceph help [<COMMAND>]
 | `init` | Initial Ceph cluster configuration |
 | `install` | Deploy Ceph packages on the node (`--version <squid\|tentacle\|umbrella>`, default `tentacle`; defaults to the newest version running on other cluster nodes, if any) |
 | `status` | Display Ceph cluster health and status |
-| `start [<service>]` | Start Ceph services |
-| `stop [<service>]` | Stop Ceph services |
+| `start` | Start Ceph services (`--service <name>`, default `ceph.target`) |
+| `stop` | Stop Ceph services (`--service <name>`, default `ceph.target`) |
 | `mon create` | Create a Ceph Monitor (and optional Manager) |
 | `mon destroy <monid>` | Remove a Monitor |
 | `mgr create` | Deploy a Ceph Manager daemon |
@@ -43,7 +43,6 @@ Key options for `pveceph init`:
 | `--cluster-network` | CIDR | Separate OSD replication/heartbeat network |
 | `--size` | integer | Target replicas per object (default: 3) |
 | `--min_size` | integer | Minimum replicas for I/O (default: 2) |
-| `--pg_num` | integer | Placement groups per pool (default: 128) |
 
 Key options for `pveceph osd create`:
 
