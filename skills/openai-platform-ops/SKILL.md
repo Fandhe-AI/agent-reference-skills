@@ -115,5 +115,5 @@ skills/openai-platform-ops/
 - rate limits・error handling・prompt caching・Batch API の実行方法は `openai-api-core` が担当（このスキルではプロダクション運用の文脈でのみ触れる）
 - Codex のワークスペース・組織管理は `openai-codex` の `administration` カテゴリが担当。本スキルの `administration` は OpenAI API プラットフォーム（developers.openai.com）の組織管理を扱う
 - Codex 向けの WIF 経路・Codex federation ルールのリファレンスは `openai-codex` が担当
-- 一般的な webhooks（署名検証など）は `openai-api-core`、GPT-Live の音声セッションコストは `openai-realtime-audio` が担当
+- organization レベルの webhook endpoint・event types の管理は本スキル（`administration`）が担当。project の webhooks（受信・署名検証など）は `openai-api-core`、GPT-Live の音声セッションコストは `openai-realtime-audio` が担当
 - クロススキルの相対リンクは張らず、スキル名のみで言及する
