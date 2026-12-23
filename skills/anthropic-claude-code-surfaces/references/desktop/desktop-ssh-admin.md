@@ -2,7 +2,7 @@
 
 # Manage SSH sessions for your organization
 
-Control Claude Desktop's SSH sessions with Claude Code's managed settings: on users' computers to limit where sessions run, on the remote machine to enforce hooks. The steps for users' computers apply to Claude account sign-ins; with a third-party provider SSH sessions are off by default and `sshHostAllowlist` can turn them on (read the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/code-tab-ssh) first).
+Control Claude Desktop's SSH sessions with Claude Code's managed settings: on users' computers to limit where sessions run, on the remote machine to enforce hooks. The steps for users' computers apply to Claude account sign-ins; with a third-party provider SSH sessions are off by default and `sshHostAllowlist` can turn them on (read the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions) first).
 
 ## Signature / Usage
 
@@ -29,9 +29,9 @@ Turn off local sessions, add one saved connection, and limit SSH sessions to tha
 | Key | Description |
 |------|-------------|
 | `sshConfigs` | Saved connections (required `id`, `name`, `sshHost`; optional `sshPort`, `sshIdentityFile`; `user@` in `sshHost` sets the login user, otherwise the SSH config's `User` or the local username). Users can still add their own in `~/.claude/settings.json` |
-| `sshHostAllowlist` | Hostname patterns (such as `*.devboxes.example.com`) matched against the `hostname` that `ssh -G` prints, including jump hosts Desktop checks. `[]` in every managed source turns SSH sessions off |
+| `sshHostAllowlist` | Hostname patterns matched against the `hostname` that `ssh -G` prints (after `~/.ssh/config` resolution), including jump hosts Desktop checks. Patterns are case-insensitive: `*` matches any host, `*.example.com` matches `example.com` itself and every subdomain, and anything else is an exact match. `[]` in every managed source turns SSH sessions off |
 | `disableDesktopLocalSessions` | JSON Boolean `true` turns off local sessions and refuses SSH back to the user's computer. Requires Claude Desktop v1.37937.0 or later. Doesn't affect the CLI, Cowork, or cloud sessions |
-| `sshHostCommands` | Connections whose host comes from a command (see below). Set in the MDM policy or file on each computer; ignored in server-managed settings |
+| `sshHostCommands` | Connections whose host comes from a command (see below; required `id`, `name`, `command`; optional `sshIdentityFile`, `startDirectory`). Set in the MDM policy or file on each computer; ignored in server-managed settings |
 
 Where to put them: Claude Code's MDM policy if the computer has one (`com.anthropic.claudecode` on macOS, `HKLM\SOFTWARE\Policies\ClaudeCode` on Windows), otherwise the managed settings file. If the MDM policy sets any policy key, Desktop by default ignores the SSH keys in the file. With server-managed settings, set the keys there and on each computer. Don't put them in Desktop's own device management policy (ignored with a Claude account).
 
@@ -131,6 +131,8 @@ With an `sshHostCommands` entry, users see **Create <name>** under **SSH** or **
 - Set the same `sshHostAllowlist` on each computer, not only in server-managed settings, or Desktop can allow any host while it lacks your organization's settings.
 - The allowlist governs which hosts Desktop connects to, not network egress: the CLI and IDE extensions don't read it, Bash `ssh` commands aren't restricted, and an allowed name permits whatever its `ProxyCommand` connects to.
 - Source: https://code.claude.com/docs/en/desktop-ssh-admin.md (fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/settings-reference.md#sshhostallowlist (fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/settings-reference.md#sshhostcommands (fetched 2026-12-23)
 
 ### SSH links
 

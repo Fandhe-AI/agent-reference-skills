@@ -2,7 +2,7 @@
 
 # SSH sessions in Claude Desktop
 
-An SSH session runs Claude Code on a remote machine, such as a dev box or a cloud VM, while you work in Claude Desktop on your computer. Use it to work with the code on that machine, or to leave a task running after you close your laptop. With Desktop on a third-party provider, such as Amazon Bedrock, follow the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/code-tab-ssh) instead.
+An SSH session runs Claude Code on a remote machine, such as a dev box or a cloud VM, while you work in Claude Desktop on your computer. Use it to work with the code on that machine, or to leave a task running after you close your laptop. With Desktop on a third-party provider, such as Amazon Bedrock, follow the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions) instead.
 
 ## Signature / Usage
 

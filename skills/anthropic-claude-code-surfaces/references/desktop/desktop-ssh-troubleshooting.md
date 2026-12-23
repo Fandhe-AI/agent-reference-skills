@@ -2,7 +2,7 @@
 
 # Troubleshoot SSH sessions
 
-Fix SSH connections that fail and SSH sessions that stop in Claude Desktop. Follow any instructions in the message first; read the full error with **View details** on the error card or **Technical details** under **Test connection**. Send `Blocked by policy` and organization-settings messages to your administrator. Third-party provider deployments also have the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/code-tab-ssh).
+Fix SSH connections that fail and SSH sessions that stop in Claude Desktop. Follow any instructions in the message first; read the full error with **View details** on the error card or **Technical details** under **Test connection**. Send `Blocked by policy` and organization-settings messages to your administrator. Third-party provider deployments also have the [third-party SSH guide](https://claude.com/docs/third-party/claude-desktop/ssh-remote-sessions).
 
 ## Signature / Usage
 
@@ -18,11 +18,12 @@ ssh -v -i ~/.ssh/id_ed25519 -p 2222 devbox
 |------|----------|
 | `Host did not respond`, `Host unreachable`, `Host name not found`, `Connection refused`, `Connection timed out`, `Network error`, `SSH handshake failed`, `Host closed the connection` | Try in a terminal; slow machines (over 30 seconds), jump hosts, and `ProxyCommand` need a longer `ConnectTimeout` |
 | `SSH key not accepted`, `Password or code not accepted`, `Sign in to <host> again` | Set **SSH host** and **SSH key (optional)** to what you pass to `ssh`, or sign in again; send the admin your username, `ssh -v` output, and key fingerprint (`ssh-keygen -l -f`) |
-| `Proxy or jump host didn’t connect`, `Change how you reach <host>’s jump host` | Replace `ProxyCommand` with `ProxyJump <jump host>`, or write it as `ssh -W %h:%p <jump host>` |
+| `Proxy or jump host didn’t connect`, `Check the proxy or jump host for <host>` | Read the jump host's or `ProxyCommand`'s output under **View details**; if it doesn't show the cause, try the connection in a terminal |
+| `Change how you reach <host>’s jump host`, or a jump host reached through a `ProxyCommand` asks for a password or code | Replace the `ProxyCommand` line with `ProxyJump <jump host>`, or write the command as `ssh -W %h:%p <jump host>` (`ssh`, not its absolute path; move options such as `-i` into the jump host's `Host` entry) |
 | `Host key changed or not trusted`, `SSH host key verification failed`, `Host denied (verification failed)` | Compare fingerprints before trusting (see Notes) |
-| `Claude may stop connecting to <host>`, `Incompatible SSH server` | Old encryption method: for `SSH key exchange` add `ecdh-sha2-nistp521` to `KexAlgorithms` lines (those not starting with `-`) and reload `sshd`; for a DSA key create an ECDSA key with `ssh-keygen -t ecdsa -b 384` (don't overwrite an existing file), `ssh-add`, add the public key to servers; for host key type, cipher, or MAC ask the admin to update the server |
+| `Claude may stop connecting to <host>`, `Incompatible SSH server` | Old encryption method: for `SSH key exchange` update OpenSSH on the server (on the jump host if the text says `jump host`), add `ecdh-sha2-nistp521` to each `KexAlgorithms` line in its `sshd_config` and `sshd_config.d/` files whose list doesn't start with `-`, and reload `sshd` if you edited any; for a DSA key create an ECDSA key with `ssh-keygen -t ecdsa -b 384` (don't overwrite an existing file), `ssh-add`, add the public key to servers; for host key type, cipher, or MAC ask the admin to update the server |
 | `Remote setup failed`, `Couldn’t set up Claude Code on <host>` | Login worked but copy or start failed: `[CLI_UNRESPONSIVE]` retry after a minute; `[LINE_NOT_RUN]` check `ForceCommand` wrappers or command filters; otherwise check remote requirements |
-| `Session was interrupted` | **Try again** or send `continue` |
+| `Session was interrupted` | **Try again** or send `continue`, unless the card says to send your message again |
 | `<host> doesn’t have this conversation` | Restore `~/.claude/projects/`; **Start fresh** can't return to the earlier conversation |
 | `Lost connection to Claude Code on <host>` | Check on the remote machine whether the work finished before **Continue here anyway**, which can repeat it |
 | `Couldn’t access this folder` (macOS remote) | Move the project out of `~/Desktop`, `~/Documents`, `~/Downloads`, or an admin enables full disk access for remote users (gives every remote user the whole disk) |
