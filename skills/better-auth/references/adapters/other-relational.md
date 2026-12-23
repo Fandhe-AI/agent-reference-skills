@@ -57,5 +57,5 @@ CLI ドキュメントを参照してデータベーススキーマの生成と�
 - Kysely がサポートする任意のダイアレクトが Better Auth で利用可能。
 - コミュニティアダプターは各 GitHub リポジトリにリンクされており、実装の詳細とインストール要件を確認できる。
 - サポートされていないデータベース用のアダプター作成が推奨されている。
-- **文字列フィルタ**: `contains` / `starts_with` / `ends_with` はフィールドの部分一致・前方一致・後方一致。値は `_`、`%`、`\` も含めて書いたとおりに照合する。SQL Server では `[` も書いたとおりに照合する（`%` と `_`、SQL Server の `[` の扱いは v1.7.31 で修正、#12935。以前は `%` と `_` が SQL `LIKE` のワイルドカードとして働いた）。
+- **String filters**: `contains` / `starts_with` / `ends_with` match a substring, prefix, or suffix of the field. The value is matched as written, including `_`, `%`, and `\`; on SQL Server, `[` is also matched as written (the handling of `%`, `_`, and SQL Server's `[` was fixed in v1.7.31, #12935; before that, `%` and `_` acted as SQL `LIKE` wildcards).
 - Source: https://www.better-auth.com/docs/adapters/other-relational-databases (better-auth v1.7.31 docs)
