@@ -89,7 +89,7 @@ Profile {
         throw MyAccessPolicyError.denied(toolCall.toolName)
     }
 }
-.onToolOutput {
+.onToolOutput { toolCall, output in
     // Runs after the tool. This is a good place to log any necessary activity.
 }
 ```

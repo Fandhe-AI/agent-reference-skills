@@ -32,7 +32,7 @@ Observing a life cycle modifier:
 Profile {
     // Custom instructions and tools for the task.
 }
-.onToolOutput {
+.onToolOutput { toolCall, output in
     // Runs after the tool to log any necessary activity.
 }
 ```
@@ -49,7 +49,8 @@ Profile {
 - `DynamicInstructions` describes the content and tools; a `LanguageModelSession.DynamicProfile` orchestrates transitions between session configurations.
 - `LanguageModelSession.Profile` conforms to `LanguageModelSession.DynamicProfile` and includes all the same modifiers used to configure a unit of work.
 - When a profile and a subprofile both register a life cycle callback, the framework calls both.
-- The official Profile page and the composing-dynamic-sessions guide examples receive `toolCall, output` in the `onToolOutput` closure, but the declared signature of `onToolOutput(perform:)` takes a zero-argument `() async throws -> Void` closure (see the onToolOutput(perform:) entry in dynamic-profile.md); the example above follows the declaration.
+- `onToolOutput(perform:)` has two overloads on separate DocC pages: a zero-argument closure and one that receives `Transcript.ToolCall` and `Transcript.ToolOutput` (see dynamic-profile.md). The example uses the latter.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 
