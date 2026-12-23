@@ -17,7 +17,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - Creates a new connection profile in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ConnectionProfile` (v1)](../../rest-schemas/datamigration/datamigration-1.md#connectionprofile), [`ConnectionProfile` (v1beta1)](../../rest-schemas/datamigration/datamigration-1.md#connectionprofile-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `alloydb`, `oracle`, `postgresql`, `role`, `satisfiesPzi`, `satisfiesPzs`, `sqlserver` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `alloydb`, `oracle`, `postgresql`, `role`, `sqlserver` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datamigration.projects.locations.connectionProfiles.delete`
 
@@ -58,7 +58,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - Update the configuration of a single connection profile.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`ConnectionProfile` (v1)](../../rest-schemas/datamigration/datamigration-1.md#connectionprofile), [`ConnectionProfile` (v1beta1)](../../rest-schemas/datamigration/datamigration-1.md#connectionprofile-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `alloydb`, `oracle`, `postgresql`, `role`, `satisfiesPzi`, `satisfiesPzs`, `sqlserver` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `alloydb`, `oracle`, `postgresql`, `role`, `sqlserver` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datamigration.projects.locations.connectionProfiles.setIamPolicy`
 
@@ -300,7 +300,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - Creates a new migration job in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`MigrationJob` (v1)](../../rest-schemas/datamigration/datamigration-1.md#migrationjob), [`MigrationJob` (v1beta1)](../../rest-schemas/datamigration/datamigration-1.md#migrationjob-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `cmekKeyName`, `conversionWorkspace`, `dumpFlags`, `dumpType`, `filter`, `mysqlHomogeneousConfig`, `objectsConfig`, `oracleToPostgresConfig`, `originalMigrationName`, `performanceConfig`, `postgresHomogeneousConfig`, `postgresToSqlserverConfig` and 5 more (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `cmekKeyName`, `conversionWorkspace`, `dumpFlags`, `dumpType`, `filter`, `mysqlHomogeneousConfig`, `objectsConfig`, `oracleToPostgresConfig`, `originalMigrationName`, `performanceConfig`, `postgresHomogeneousConfig`, `postgresToSqlserverConfig` and 2 more (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `purpose`, `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datamigration.projects.locations.migrationJobs.delete`
 
@@ -421,7 +421,7 @@ Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; th
 - Updates the parameters of a single migration job.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`MigrationJob` (v1)](../../rest-schemas/datamigration/datamigration-1.md#migrationjob), [`MigrationJob` (v1beta1)](../../rest-schemas/datamigration/datamigration-1.md#migrationjob-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `cmekKeyName`, `conversionWorkspace`, `dumpFlags`, `dumpType`, `filter`, `mysqlHomogeneousConfig`, `objectsConfig`, `oracleToPostgresConfig`, `originalMigrationName`, `performanceConfig`, `postgresHomogeneousConfig`, `postgresToSqlserverConfig` and 5 more (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `cmekKeyName`, `conversionWorkspace`, `dumpFlags`, `dumpType`, `filter`, `mysqlHomogeneousConfig`, `objectsConfig`, `oracleToPostgresConfig`, `originalMigrationName`, `performanceConfig`, `postgresHomogeneousConfig`, `postgresToSqlserverConfig` and 2 more (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `purpose`, `satisfiesPzi`, `satisfiesPzs` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `datamigration.projects.locations.migrationJobs.promote`
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 2/19)
@@ -41,7 +41,7 @@ Response (`AuthorizeSecurityGroupIngressResult`):
 | `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, returns an error. |
 | `SecurityGroupRules` | list<[SecurityGroupRule](shapes-11.md#securitygrouprule)> |  | Information about the inbound (ingress) security group rules that were added. |
 
-Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11407-11427 of the model file, verbatim): To add a rule that allows inbound HTTP traffic from another security group
+Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11431-11451 of the model file, verbatim): To add a rule that allows inbound HTTP traffic from another security group
 
 ```json
           {
@@ -67,7 +67,7 @@ Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11428-11448 of the model file, verbatim): To add a rule that allows inbound SSH traffic from an IPv4 address range
+Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11452-11472 of the model file, verbatim): To add a rule that allows inbound SSH traffic from an IPv4 address range
 
 ```json
           {
@@ -93,7 +93,7 @@ Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11449-11469 of the model file, verbatim): To add a rule that allows inbound RDP traffic from an IPv6 address range
+Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupIngress`, lines 11473-11493 of the model file, verbatim): To add a rule that allows inbound RDP traffic from an IPv6 address range
 
 ```json
           {
@@ -374,7 +374,7 @@ Response (`CancelSpotFleetRequestsResponse`):
 | `SuccessfulFleetRequests` | list<[CancelSpotFleetRequestsSuccessItem](shapes-1.md#cancelspotfleetrequestssuccessitem)> |  | Information about the Spot Fleet requests that are successfully canceled. |
 | `UnsuccessfulFleetRequests` | list<[CancelSpotFleetRequestsErrorItem](shapes-1.md#cancelspotfleetrequestserroritem)> |  | Information about the Spot Fleet requests that are not successfully canceled. |
 
-Example from the model (`smithy.api#examples` of `CancelSpotFleetRequests`, lines 13557-13575 of the model file, verbatim): To cancel a Spot fleet request
+Example from the model (`smithy.api#examples` of `CancelSpotFleetRequests`, lines 13618-13636 of the model file, verbatim): To cancel a Spot fleet request
 
 ```json
           {
@@ -398,7 +398,7 @@ Example from the model (`smithy.api#examples` of `CancelSpotFleetRequests`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `CancelSpotFleetRequests`, lines 13576-13594 of the model file, verbatim): To cancel a Spot fleet request without terminating its Spot Instances
+Example from the model (`smithy.api#examples` of `CancelSpotFleetRequests`, lines 13637-13655 of the model file, verbatim): To cancel a Spot fleet request without terminating its Spot Instances
 
 ```json
           {
@@ -443,7 +443,7 @@ Response (`CancelSpotInstanceRequestsResult`):
 |---|---|---|---|
 | `CancelledSpotInstanceRequests` | list<[CancelledSpotInstanceRequest](shapes-1.md#cancelledspotinstancerequest)> |  | The Spot Instance requests. |
 
-Example from the model (`smithy.api#examples` of `CancelSpotInstanceRequests`, lines 13804-13820 of the model file, verbatim): To cancel Spot Instance requests
+Example from the model (`smithy.api#examples` of `CancelSpotInstanceRequests`, lines 13865-13881 of the model file, verbatim): To cancel Spot Instance requests
 
 ```json
           {
@@ -488,7 +488,7 @@ Response (`ConfirmProductInstanceResult`):
 | `Return` | boolean |  | The return value of the request. Returns `true` if the specified product code is owned by the requester and associated with the specified instance. |
 | `OwnerId` | string |  | The Amazon Web Services account ID of the instance owner. This is only present if the product code is attached to the instance. |
 
-Example from the model (`smithy.api#examples` of `ConfirmProductInstance`, lines 18968-18978 of the model file, verbatim): To confirm the product instance
+Example from the model (`smithy.api#examples` of `ConfirmProductInstance`, lines 19038-19048 of the model file, verbatim): To confirm the product instance
 
 ```json
           {
@@ -562,7 +562,7 @@ Response (`CopyImageResult`):
 |---|---|---|---|
 | `ImageId` | string |  | The ID of the new AMI. |
 
-Example from the model (`smithy.api#examples` of `CopyImage`, lines 19577-19589 of the model file, verbatim): To copy an AMI to another region
+Example from the model (`smithy.api#examples` of `CopyImage`, lines 19647-19659 of the model file, verbatim): To copy an AMI to another region
 
 ```json
           {
@@ -612,7 +612,7 @@ Response (`CopySnapshotResult`):
 | `Tags` | list<[Tag](shapes-10.md#tag)> |  | Any tags applied to the new snapshot. |
 | `SnapshotId` | string |  | The ID of the new snapshot. |
 
-Example from the model (`smithy.api#examples` of `CopySnapshot`, lines 19737-19749 of the model file, verbatim): To copy a snapshot
+Example from the model (`smithy.api#examples` of `CopySnapshot`, lines 19807-19819 of the model file, verbatim): To copy a snapshot
 
 ```json
           {
@@ -643,13 +643,13 @@ Request (`CopyVolumesRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `SourceVolumeId` | string | yes |  | The ID of the source EBS volume to copy. |
-| `Iops` | integer | no |  | The number of I/O operations per second (IOPS) to provision for the volume copy. Required for `io1` and `io2` volumes. Optional for `gp3` volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.<br>Valid ranges:<br>- gp3: `3,000`(default)`- 80,000` IOPS<br>- io1: `100 - 64,000` IOPS<br>- io2: `100 - 256,000` IOPS<br>Note:<br>[Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS. |
-| `Size` | integer | no |  | The size of the volume copy, in GiBs. The size must be equal to or greater than the size of the source volume. If not specified, the size defaults to the size of the source volume.<br>Maximum supported sizes:<br>- gp2: `16,384` GiB<br>- gp3: `65,536` GiB<br>- io1: `16,384` GiB<br>- io2: `65,536` GiB<br>- st1 and sc1: `16,384` GiB<br>- standard: `1024` GiB |
+| `Iops` | integer | no |  | The number of I/O operations per second (IOPS) to provision for the volume copy. Required for `io1`, `io2`, and `io2a` volumes. Optional for `gp3` and `gp3a` volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.<br>Valid ranges:<br>- gp3: `3,000`(default)`- 80,000` IOPS<br>- gp3a: `1,000 - 80,000` IOPS. Default: `3,000`<br>- io1: `100 - 64,000` IOPS<br>- io2: `100 - 256,000` IOPS<br>- io2a: `100 - 256,000` IOPS<br>Note:<br>[Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS. |
+| `Size` | integer | no |  | The size of the volume copy, in GiBs. The size must be equal to or greater than the size of the source volume. If not specified, the size defaults to the size of the source volume.<br>Maximum supported sizes:<br>- gp2: `16,384` GiB<br>- gp3: `65,536` GiB<br>- gp3a: `65,536` GiB<br>- io1: `16,384` GiB<br>- io2: `65,536` GiB<br>- io2a: `65,536` GiB<br>- st1 and sc1: `16,384` GiB<br>- standard: `1024` GiB |
 | `VolumeType` | [VolumeType](shapes-14.md#volumetype) | no |  | The volume type for the volume copy. If not specified, the volume type defaults to `gp2`. |
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 | `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to apply to the volume copy during creation. |
-| `MultiAttachEnabled` | boolean | no |  | Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with `io1` and `io2` volumes only. For more information, see [Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html). |
-| `Throughput` | integer | no |  | The throughput to provision for the volume copy, in MiB/s. Supported for `gp3` volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.<br>Valid Range: `125 - 2000` MiB/s |
+| `MultiAttachEnabled` | boolean | no |  | Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html). |
+| `Throughput` | integer | no |  | The throughput to provision for the volume copy, in MiB/s. Supported for `gp3` and `gp3a` volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.<br>Valid Range: `125 - 2000` MiB/s |
 | `ClientToken` | string | no |  | Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html). |
 | `Encrypted` | boolean | no |  | Indicates whether to encrypt the volume copy. If the source volume is encrypted, the service always encrypts the copy regardless of this value. Set to `true` to encrypt a copy of an unencrypted source volume during the copy operation. If you set `Encrypted` to `true` but do not specify `KmsKeyId`, the service uses the default KMS key for EBS encryption in your account. |
 | `KmsKeyId` | string | no |  | The identifier of the KMS key to use for encryption of the volume copy. Specify a symmetric encryption KMS key. You can specify a KMS key using the key ID, key ARN, alias name, or alias ARN. If you set `Encrypted` to `true` but do not specify this parameter, the service uses the default KMS key for EBS encryption in your account. For cross-account volume copies, this must be a KMS key in the calling account. |
@@ -696,7 +696,7 @@ Response (`CreateApplicationStatusCheckResult`):
 |---|---|---|---|
 | `ApplicationStatusCheck` | [ApplicationStatusCheckResponseObject](shapes-11.md#applicationstatuscheckresponseobject) |  | Information about the application status check. |
 
-Example from the model (`smithy.api#examples` of `CreateApplicationStatusCheck`, lines 20165-20187 of the model file, verbatim): To create an application status check
+Example from the model (`smithy.api#examples` of `CreateApplicationStatusCheck`, lines 20235-20257 of the model file, verbatim): To create an application status check
 
 ```json
           {
@@ -1067,7 +1067,7 @@ Response (`CreateCustomerGatewayResult`):
 |---|---|---|---|
 | `CustomerGateway` | [CustomerGateway](shapes-11.md#customergateway) |  | Information about the customer gateway. |
 
-Example from the model (`smithy.api#examples` of `CreateCustomerGateway`, lines 21456-21473 of the model file, verbatim): To create a customer gateway
+Example from the model (`smithy.api#examples` of `CreateCustomerGateway`, lines 21526-21543 of the model file, verbatim): To create a customer gateway
 
 ```json
           {
@@ -1179,7 +1179,7 @@ Response (`CreateDhcpOptionsResult`):
 |---|---|---|---|
 | `DhcpOptions` | [DhcpOptions](shapes-11.md#dhcpoptions) |  | A set of DHCP options. |
 
-Example from the model (`smithy.api#examples` of `CreateDhcpOptions`, lines 21747-21779 of the model file, verbatim): To create a DHCP options set
+Example from the model (`smithy.api#examples` of `CreateDhcpOptions`, lines 21817-21849 of the model file, verbatim): To create a DHCP options set
 
 ```json
           {
@@ -1470,17 +1470,17 @@ Response (`CreateInstanceExportTaskResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `BundleInstance` says "BundleInstance is no longer supported. To create an AMI, use CreateImage instead. For more information about creating an Amazon EBS-backed AMI, see Create an Amazon EBS-backed AMI in the Amazon EC2 User Guide.".
 - Deprecated: the model description of the operation `CancelBundleTask` says "CancelBundleTask is no longer supported because BundleInstance, the operation it cancels, is no longer supported.".
 - Deprecated: input members of the operation `CopySnapshot`: the model description of `DestinationRegion` says "Deprecated."; the model description of `PresignedUrl` says "Deprecated.".
 - Deprecated: input members of the operation `CreateCapacityReservation`: the model description of `EphemeralStorage` says "Deprecated.".
 - Deprecated: input members of the operation `CreateCustomerGateway`: the model description of `PublicIp` says "This member has been deprecated. The Internet-routable IP address for the customer gateway's outside interface. The address must be static.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Source inconsistency: the two `smithy.api#examples` of `CancelSpotFleetRequests` (lines 13557-13575 and 13576-13594 of the model file) pair `TerminateInstances` with `CurrentSpotFleetRequestState` the opposite way round from the operation description, which says that a request that terminates its instances enters the `cancelled_terminating` state and otherwise the `cancelled_running` state: the example with `"TerminateInstances": true` shows `cancelled_running` and the example with `"TerminateInstances": false` shows `cancelled_terminating`. The examples are kept verbatim.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source inconsistency: the two `smithy.api#examples` of `CancelSpotFleetRequests` (lines 13618-13636 and 13637-13655 of the model file) pair `TerminateInstances` with `CurrentSpotFleetRequestState` the opposite way round from the operation description, which says that a request that terminates its instances enters the `cancelled_terminating` state and otherwise the `cancelled_running` state: the example with `"TerminateInstances": true` shows `cancelled_running` and the example with `"TerminateInstances": false` shows `cancelled_terminating`. The examples are kept verbatim.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
