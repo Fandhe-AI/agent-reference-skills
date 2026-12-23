@@ -6,7 +6,7 @@
 | Configuration files | Persistent project- and user-level configuration files (`pyproject.toml` / `uv.toml`). | [configuration-files.md](./configuration-files.md) |
 | Externally defined environment variables | Externally defined environment variables that uv also reads, such as `HTTPS_PROXY`. | [environment-variables-external.md](./environment-variables-external.md) |
 | Environment variables (UV_A-UV_M) | Environment variables from `UV_ASTRAL_MIRROR_URL` through `UV_MANAGED_PYTHON`. | [environment-variables-uv-a-m.md](./environment-variables-uv-a-m.md) |
-| Environment variables (UV_N-UV_Z) | Environment variables from `UV_NATIVE_TLS` through `UV_WORKING_DIR`. | [environment-variables-uv-n-z.md](./environment-variables-uv-n-z.md) |
+| Environment variables (UV_N-UV_Z) | Environment variables from `UV_NO_BINARY` through `UV_WORKING_DIR`. | [environment-variables-uv-n-z.md](./environment-variables-uv-n-z.md) |
 | Preview features | Opt-in preview features for community feedback before they are enabled for everyone. | [preview-features.md](./preview-features.md) |
 | Settings: build and install | Caching, build, and installation settings from the uv settings reference. | [settings-build-install.md](./settings-build-install.md) |
 | Settings: indexes and network | Index, network, TLS, and publishing settings from the uv settings reference. | [settings-index-network.md](./settings-index-network.md) |

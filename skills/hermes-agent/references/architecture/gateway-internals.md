@@ -66,7 +66,7 @@ Gateway: "Paired! You're now authorized."
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/gateway-internals (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-internals (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - v0.23 adds a large canonical-session (session authority) section to this page; the items below are condensed.
 - Canonical groups / agent discovery: authenticated canonical WebSocket exposes `groups.capabilities`, `groups.list`, `groups.state`, `groups.log` (`session:read`) and `groups.create`, `groups.rename`, `groups.disband` (`session:control`); metadata management only (reports `driver: false`, no send/retry/approval/peer-grant). `profiles.list` (`session:read`) returns the authenticated agent first, then served siblings and hosted-room destinations; `include_sessions` defaults true (`canonical_session` = exact `Bot Chat` title, `last_session` = newest visible local conversation); discovery never creates, restores or unarchives sessions or runs inference.
 - Canonical ancillary reads: `session.control.read`, `process.list`, `subagent.list`, `subagent.tail` (with `session_id`, `session:read`) never restore a cold session (use `session.resume` first); a retired route binding returns `stale_generation`; subagent tails are bounded to 16 KiB, `subagent.list` rows carry `child_session_id`; managed-worker policies return `unsupported_projection`; these are reads, not steering or stop controls.
@@ -102,6 +102,11 @@ Gateway: "Paired! You're now authorized."
 
 - `gateway/builtin_hooks/` removed; `gateway/platforms/signal.py`, `weixin.py`, `bluebubbles.py`, `qqbot/` and `yuanbao.py` are no longer there (moved to plugins; Yuanbao is the `yuanbao` Hermes Labs plugin).
 - `/login` no longer "supersedes" via `wait_for_promotion`; the same identity's second `/login` cancels the first and the token poll checks `attempt.cancelled` on a <=1 s tick (a shutdown-cancelled attempt no longer persists an already-completed transfer).
+
+### v1.0.8 additions
+
+- A messaging user's own turn lost in a crash is settled `interrupted`: it is never re-run, the chat is told it may have partly run, and queued messages continue. A lost Desktop, TUI or API turn keeps the session paused until `/discard` or `/reset`.
+- Warm-pool gateways start the Webapp listener before they have an owner (`POST /api/pool/claim`); initialise owner-dependent services in `gateway/pool_claim/apply.py` as well as at cold start.
 
 ## Related
 

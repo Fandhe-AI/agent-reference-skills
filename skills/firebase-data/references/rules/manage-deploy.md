@@ -130,7 +130,7 @@ curl -X POST -d '{
 
 ## Notes
 
-- `firebase deploy` overwrites rules edited in the console; keep the local files up to date.
+- `firebase deploy` overwrites rules edited in the console; keep the local files up to date. `releaseFirestoreRulesetFromSource()`, `releaseStorageRulesetFromSource()` and `setRules()` of the Admin SDK also apply the given source as the complete rules. Save the current rules first with `getFirestoreRuleset()`, `getStorageRuleset()` or `getRules()`.
 - Releases take several minutes to propagate.
 - Limits: rules under 256 KiB of UTF-8 text; at most 2500 deployed rulesets per project. Delete old rulesets before creating new ones; a ruleset referenced by a release cannot be deleted.
 - The console and Admin SDK deploy only to the default database; use the CLI for additional databases.
@@ -142,6 +142,8 @@ curl -X POST -d '{
 - Adapted: `admin.securityRules()` and `admin.database()` are not exported by the root of `firebase-admin` 14.7.0. For Storage rules use `releaseStorageRulesetFromSource()`; the official text names the Firestore method.
 - Adapted: the official Admin SDK snippets have no module setup; the `import` lines are added here and the examples are ES modules, so top-level `await` works.
 - Before these calls, run `initializeApp()` from `firebase-admin/app` once; for Realtime Database, pass `databaseURL` in its options.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line.
+- Source: https://www.npmjs.com/package/firebase-admin/v/14.7.0 (type definitions of the rules methods, retrieved 2026-12-23)
 - Source: https://firebaserules.googleapis.com/$discovery/rest?version=v1 (`Ruleset.attachmentPoint`, `releases.patch`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/manage-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

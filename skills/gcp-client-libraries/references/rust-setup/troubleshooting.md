@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-rust/blob/release-20261111/guide/src/troubleshooting.md
+source: https://docs.cloud.google.com/rust/docs/troubleshooting
 ---
 
 # Troubleshoot the Rust client libraries
@@ -8,13 +8,19 @@ Start with debug logging. For gRPC issues, raise the `tonic` and `h2` log filter
 
 ## Signature / Usage
 
+### Debug logging
+
+To diagnose request and response issues, enable client library logging. See [enable-logging.md](./enable-logging.md).
+
 ### Trace gRPC issues
 
-Clients that use gRPC use `tonic` as the transport. Initialize a `tracing_subscriber` first (the `tracing` crate requires it), then include `tonic=debug` or `h2=debug` in `RUST_LOG` to dump details of the gRPC and HTTP/2 layers.
+Clients that use gRPC rely on `tonic` for the underlying transport. Use `tracing` subscriber filters to inspect specific gRPC and HTTP/2 crates. For `RUST_LOG` filters to take effect, initialize a `tracing_subscriber` with an `EnvFilter` (for example `tracing_subscriber::fmt::init()` with the `env-filter` feature enabled).
 
 ```sh
-RUST_LOG=debug,tonic=debug,h2=debug cargo run --example your_program
+RUST_LOG=tonic=debug,h2=debug cargo run --example EXAMPLE_NAME
 ```
+
+Replace `EXAMPLE_NAME` with the name of your Cargo example.
 
 ### Diagnose proxy issues
 
@@ -22,13 +28,13 @@ See `configure-client.md` (section "Configure a proxy"): the clients use the sta
 
 ### Report a problem
 
-- With a Google support contract: create an issue in the support console (`https://cloud.google.com/support/`) for a timely response.
-- Otherwise: file an issue at `https://github.com/googleapis/google-cloud-rust`. Maintainers may move it to another repository and notify you by the email on your GitHub account.
+- With a Google Cloud support contract: create a case through Google Cloud Support (`https://cloud.google.com/support/`) instead of filing an issue on GitHub. A support case ensures a timely response.
+- Without a support contract: file an issue in `https://github.com/googleapis/google-cloud-rust`. File Rust issues there unless you are certain the issue belongs elsewhere. Maintainers might move it to another repository, and GitHub notifies the email address associated with your account.
 
 ## Notes
 
-- The `debug` level in the example dumps a lot of output and, with request/response logging enabled, may include sensitive data; see the warning in `enable-logging.md`.
-- Source: https://github.com/googleapis/google-cloud-rust/blob/release-20261111/guide/src/troubleshooting.md (retrieved 2026-11-16; pinned at tag release-20261111; Apache-2.0)
+- Debug output, with request/response logging enabled, may include sensitive data; see the warning in `enable-logging.md`.
+- Source: https://docs.cloud.google.com/rust/docs/troubleshooting (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0; read from the HTML page, which has no Markdown twin)
 
 ## Related
 

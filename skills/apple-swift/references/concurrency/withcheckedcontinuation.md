@@ -21,7 +21,7 @@ nonisolated(nonsending) func withCheckedThrowingContinuation<T>(
 nonisolated(nonsending) func withCheckedThrowingContinuation<T, E>(
     function: String = #function,
     _ body: (CheckedContinuation<T, E>) -> Void
-) async throws(E) -> sending T
+) async throws(E) -> sending T where E : Error
 ```
 
 ## Usage
@@ -52,6 +52,7 @@ func download(_ url: URL) async throws -> Data {
 - **Deprecated:** the `withCheckedContinuation(isolation:function:_:)` / `withCheckedThrowingContinuation(isolation:function:_:)` overloads carry the deprecation text "Replaced by nonisolated(nonsending) overload". Apple describes them as source-compatibility overloads, declared with `@backDeployed(before: macOS 15.0, iOS 18.0, watchOS 11.0, tvOS 18.0, visionOS 2.0)`.
 - iOS 27.0+ adds a noncopyable `Continuation` and `withContinuation(of:_:)` / `withContinuation(of:throwing:_:)` as an alternative (see [Continuation](./continuation.md)).
 - For performance-sensitive paths where checks are not needed, use `withUnsafeContinuation` / `withUnsafeThrowingContinuation`.
+- Source: https://developer.apple.com/documentation/swift/withcheckedthrowingcontinuation(function:_:)-2k46m (fetched 2026-12-23)
 
 ## Related
 

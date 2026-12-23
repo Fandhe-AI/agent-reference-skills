@@ -43,10 +43,11 @@ print(user.name)  // "Alice"
 
 ## Notes
 
-- Available iOS 8.0+, macOS 10.12+.
+- Available iOS 8.0+, macOS 10.10+.
 - Reusable across multiple `decode` calls.
 - Conforms to `TopLevelDecoder`.
 - Throws `DecodingError` on failure (`.keyNotFound`, `.typeMismatch`, `.valueNotFound`, `.dataCorrupted`).
+- Source: https://developer.apple.com/documentation/foundation/jsondecoder (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

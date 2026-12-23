@@ -75,11 +75,16 @@ terminal:
 - Sharing: export file (`/export`, `/import`) or git distribution (`hermes profile install` / `update`). PM state (`installs/`, `tools/`, `cache/`) is excluded from export/import/distribution.
 - Memory providers get a hook when a profile that selects them is created or renamed. Honcho (1.2.0 and later) uses it to give a cloned profile its own AI peer in the same user workspace and keeps that peer on rename; for an imported profile, run `hermes honcho sync`.
 - Inside the official Docker image, `hermes profile create <name>` registers an s6 service slot at `/run/hermes-service/gateway-<name>/` (v0.22.2 documented `/run/service/gateway-<name>/`).
-- Source: https://hermesagent.com/docs/user-guide/profiles (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/profiles (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): the s6 per-profile service slot path in the Docker image moved from `/run/service/gateway-<name>/` to `/run/hermes-service/gateway-<name>/`.
+
+### v1.0.8 additions
+
+- One gateway per machine serves every agent: install and start it from the default agent. `coder gateway install` / `start` is refused; a separate `hermes-gateway-<name>` service is only for fleets split across UNIX users or a `HERMES_HOME` outside `profiles/`.
+
 ## Related
 
 - [profile-distributions.md](./profile-distributions.md)

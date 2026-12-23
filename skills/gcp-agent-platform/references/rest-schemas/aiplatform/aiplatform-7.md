@@ -78,9 +78,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - URI based data for function response.
 - Version: v1
 
+### `GoogleCloudAiplatformV1FunctionResponseMediaResolution`
+
+- Media resolution for the input media of a `FunctionResponsePart`.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1FunctionResponsePart`
 
 - A datatype containing media that is part of a `FunctionResponse` message. A `FunctionResponsePart` consists of data which has an associated datatype. A `FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`. A `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the media if the `inline_data` field is filled with raw bytes.
+- Version: v1
+
+### `GoogleCloudAiplatformV1FunctionResponseVideoMetadata`
+
+- Metadata describes the input video content of a `FunctionResponsePart`. Set this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data` contains video to configure static video preprocessing.
 - Version: v1
 
 ### `GoogleCloudAiplatformV1GatewayConfig`
@@ -307,7 +317,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GoogleCloudAiplatformV1GoogleMapsRouting`
 
-- Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+- Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). Also enabled by default for Gemini 4 and later models when no grounding type is specified.
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
@@ -604,7 +614,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GoogleCloudAiplatformV1KeepAliveProbe`
 
-- Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings.
+- Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. For `ContainerSpec` or Dockerfile (`SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and optionally `max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`agent_framework = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp`), pass an empty `KeepAliveProbe` (`{}`) to enable the default keep-alive probe with `max_seconds = 3600` (other managed frameworks do not support the default probe).
 - Version: v1
 
 ### `GoogleCloudAiplatformV1KeepAliveProbeHttpGet`
@@ -627,9 +637,29 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - A subgraph of the overall lineage graph. Event edges connect Artifact and Execution nodes.
 - Version: v1
 
+### `GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse`
+
+- Response message for AgentAnomalyDetectionService.ListAgentAnomalyDetectionScopes.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1ListAgentsResponse`
 
 - Response message for AgentService.ListAgents.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse`
+
+- Response to list analyzed invocations.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListAnalyzedSessionsResponse`
+
+- Response to list analyzed sessions.
+- Version: v1
+
+### `GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary`
+
+- The view summary.
 - Version: v1
 
 ### `GoogleCloudAiplatformV1ListAnnotationsResponse`
@@ -855,23 +885,44 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `data` | string (byte) | Required. Raw bytes. |
-| `displayName` | string | Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs. This field is only returned in PromptMessage for prompt management. It is currently used in the Gemini GenerateContent calls only when server side tools (code_execution, google_search, and url_context) are enabled. |
+| `displayName` | string | Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs, and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": ""}`). |
 | `mimeType` | string | Required. The IANA standard MIME type of the source data. |
 
 ### `GoogleCloudAiplatformV1FunctionResponseFileData` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Optional. Display name of the file data. Used to provide a label or filename to distinguish file datas. This field is only returned in PromptMessage for prompt management. It is currently used in the Gemini GenerateContent calls only when server side tools (code_execution, google_search, and url_context) are enabled. |
+| `displayName` | string | Optional. Display name of the file. Used to provide a label or filename to distinguish file data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref": ""}`). |
 | `fileUri` | string | Required. URI. |
 | `mimeType` | string | Required. The IANA standard MIME type of the source data. |
+
+### `GoogleCloudAiplatformV1FunctionResponseMediaResolution` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `level` | string enum | The tokenization quality used for given media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH`, `MEDIA_RESOLUTION_ULTRA_HIGH`. |
 
 ### `GoogleCloudAiplatformV1FunctionResponsePart` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `audioMetadata` | GoogleCloudAiplatformV1AudioMetadata | Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data. |
+| `documentMetadata` | GoogleCloudAiplatformV1DocumentMediaMetadata | Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data. |
 | `fileData` | GoogleCloudAiplatformV1FunctionResponseFileData | URI based data. |
 | `inlineData` | GoogleCloudAiplatformV1FunctionResponseBlob | Inline media bytes. |
+| `mediaProcessing` | string enum | Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field. Values: `MEDIA_PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
+| `mediaResolution` | GoogleCloudAiplatformV1FunctionResponseMediaResolution | Optional. Media resolution for the input media. |
+| `spreadsheetMetadata` | GoogleCloudAiplatformV1SpreadsheetMetadata | Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data. |
+| `videoMetadata` | GoogleCloudAiplatformV1FunctionResponseVideoMetadata | Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. |
+
+### `GoogleCloudAiplatformV1FunctionResponseVideoMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
+| `endOffset` | string (google-duration) | Optional. The end offset of the video. |
+| `fps` | number (double) | Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. |
+| `startOffset` | string (google-duration) | Optional. The start offset of the video. |
 
 ### `GoogleCloudAiplatformV1GatewayConfig` fields
 
@@ -1005,6 +1056,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agentConfig` | GoogleCloudAiplatformV1EvaluationInstanceDeprecatedAgentConfig | Optional. Agent configuration, required for agent-based rubric generation. |
+| `allowCrossRegionModel` | boolean | Optional. Allows judge models to be called outside the data residency jurisdiction of the request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where to call each judge model as follows: 1. Fully-qualified model name (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If `{location}` is outside the request location's jurisdiction, this flag must be true or the request fails. 2. Gemini model given by ID, or chosen by the service (for example, for predefined metrics): called in the request location. If the model isn't served there, it's called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't served in the jurisdiction either, it's called on the `global` endpoint when this flag is true; otherwise the request fails. 3. Partner model given by ID: called in the model's default region. If that region is outside the request location's jurisdiction, this flag must be true or the request fails. |
 | `contents` | `array<GoogleCloudAiplatformV1Content>` | Required. The prompt to generate rubrics from. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history + latest request. |
 | `location` | string | Required. The resource name of the Location to generate rubrics from. Format: `projects/{project}/locations/{location}` |
 | `metricResourceName` | string | Optional. The resource name of a registered metric. Rubric generation using predefined metric spec or LLMBasedMetricSpec is supported. If this field is set, the configuration provided in this field is used for rubric generation. The `predefined_rubric_generation_spec` and `rubric_generation_spec` fields will be ignored. |
@@ -1185,7 +1237,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `includeThoughts` | boolean | Optional. If true, the model will include its thoughts in the response. "Thoughts" are the intermediate steps the model takes to arrive at the final response. They can provide insights into the model's reasoning process and help with debugging. If this is true, thoughts are returned only when available. |
 | `thinkingBudget` | integer (int32) | Optional. The token budget for the model's thinking process. The model will make a best effort to stay within this budget. This can be used to control the trade-off between response quality and latency. |
-| `thinkingLevel` | string enum | Optional. The number of thoughts tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`. |
+| `thinkingLevel` | string enum | Optional. The number of thoughts tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`, `XHIGH`. |
 
 ### `GoogleCloudAiplatformV1GenericOperationMetadata` fields
 
@@ -1219,14 +1271,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `enableWidget` | boolean | Optional. Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and no longer has any effect once removed. If true, include the widget context token in the response. |
-| `groundingTypes` | GoogleCloudAiplatformV1GoogleMapsGroundingTypes | Optional. Specifies the types of Google Maps grounding to enable. Defaults to `places` when unset. |
+| `groundingTypes` | GoogleCloudAiplatformV1GoogleMapsGroundingTypes | Optional. Specifies the types of Google Maps grounding to enable. Defaults to `places` when unset, and to `places` and `routing` for Gemini 4 and later models. When set, only the listed types are enabled; for example, setting only `places` disables routing. |
 
 ### `GoogleCloudAiplatformV1GoogleMapsGroundingTypes` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `places` | GoogleCloudAiplatformV1GoogleMapsPlaces | Optional. Enables grounding with Google Maps Places. This is the default grounding type when no `GroundingTypes` are specified. |
-| `routing` | GoogleCloudAiplatformV1GoogleMapsRouting | Optional. Enables grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). |
+| `routing` | GoogleCloudAiplatformV1GoogleMapsRouting | Optional. Enables grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). Also enabled by default for Gemini 4 and later models when no `GroundingTypes` are specified. |
 
 ### `GoogleCloudAiplatformV1GoogleSearchRetrieval` fields
 
@@ -1766,7 +1818,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `httpGet` | GoogleCloudAiplatformV1KeepAliveProbeHttpGet | Optional. Specifies the HTTP GET configuration for the probe. |
-| `maxSeconds` | integer (int32) | Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe. Can be a maximum of 3600 seconds (1 hour). |
+| `maxSeconds` | integer (int32) | Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty `KeepAliveProbe` (`{}`) is used. |
 
 ### `GoogleCloudAiplatformV1KeepAliveProbeHttpGet` fields
 
@@ -1802,12 +1854,44 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `events` | `array<GoogleCloudAiplatformV1Event>` | The Event edges between Artifacts and Executions in the subgraph. |
 | `executions` | `array<GoogleCloudAiplatformV1Execution>` | The Execution nodes in the subgraph. |
 
+### `GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentAnomalyDetectionScopes` | `array<GoogleCloudAiplatformV1AgentAnomalyDetectionScope>` | A list of AgentAnomalyDetectionScopes that matches the specified filter in the request. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
 ### `GoogleCloudAiplatformV1ListAgentsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `agents` | `array<GoogleCloudAiplatformV1Agent>` | The agents matching the request. |
 | `nextPageToken` | string | A token to retrieve the next page of results. Pass this value as ListAgentsRequest.page_token in a subsequent call. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `analyzedInvocations` | `array<GoogleCloudAiplatformV1AnalyzedInvocation>` | The list of analyzed invocations. |
+| `nextPageToken` | string | A token to retrieve the next page of results. |
+
+### `GoogleCloudAiplatformV1ListAnalyzedSessionsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `analyzedSessions` | `array<GoogleCloudAiplatformV1AnalyzedSession>` | The list of analyzed sessions. |
+| `nextPageToken` | string | A token to retrieve the next page of results. |
+| `summary` | GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary | Summary statistics computed across the sessions on the current page only. For statistics across the entire result set, use AggregateAnalyzedSessions. |
+
+### `GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `anomalousAgentsCount` | integer (int32) | Output only. The number of distinct agents in the request scope with at least one anomalous session in the time window. On `AggregateAnalyzedSessionsResponse.summary` this is a global count; it is not populated on `ListAnalyzedSessionsResponse.summary`. |
+| `anomalousSessionsCount` | integer (int32) | Number of anomalous sessions. |
+| `llmScannedSessionsCount` | integer (int32) | Output only. The number of distinct sessions in the time window that were scanned by the LLM judge. |
+| `severities` | `map<string, GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>` | The list of severity summaries for the analyzed sessions. The key is the string representation of Severity enum: "SEVERITY_UNSPECIFIED", "SEVERITY_CRITICAL", "SEVERITY_HIGH", "SEVERITY_MEDIUM", "SEVERITY_LOW". |
+| `totalSessionsCount` | integer (int32) | Total number of sessions. |
 
 ### `GoogleCloudAiplatformV1ListAnnotationsResponse` fields
 
@@ -1951,7 +2035,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of 13 types (`GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse` … `GoogleCloudAiplatformV1ListFeatureGroupsResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAiplatformV1GenerationConfig.imageConfig`, `GoogleCloudAiplatformV1GenerationConfig.responseJsonSchema`, `GoogleCloudAiplatformV1GenerationConfig.responseMimeType`, `GoogleCloudAiplatformV1GenerationConfig.responseSchema` and `GoogleCloudAiplatformV1ImportRagFilesConfig.partialFailureGcsSink` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Corrected from the Discovery document: the `bigqueryDestination` description of `InputDataConfig` gives the dataset name as `dataset___` and the environment variables as "bigquery_destination.dataset___.training", "...validation" and "...test", with the placeholders dropped; the proto comment (`InputDataConfig.bigquery_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset_<dataset-id>_<annotation-type>_<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "bigquery_destination.dataset_<dataset-id>_<annotation-type>_<time>.training" (`.validation` and `.test` for the other two).
 - Corrected from the Discovery document: the `gcsDestination` description of `InputDataConfig` gives the directory name as `dataset---` and the environment variables as "gcs_destination/dataset---/training-*.${AIP_DATA_FORMAT}" and so on, with the placeholders dropped; the proto comment (`InputDataConfig.gcs_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset-<dataset-id>-<annotation-type>-<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "gcs_destination/dataset-<dataset-id>-<annotation-type>-<time>/training-*.${AIP_DATA_FORMAT}" (`validation-*` and `test-*` for the other two).
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.

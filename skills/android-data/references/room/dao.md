@@ -8,20 +8,22 @@ Marks an interface or abstract class as a Data Access Object, providing methods 
 @Dao
 interface UserDao {
     @Insert
-    fun insertAll(vararg users: User)
+    suspend fun insertAll(vararg users: User)
 
     @Delete
-    fun delete(user: User)
+    suspend fun delete(user: User)
 
     @Query("SELECT * FROM user")
-    fun getAll(): List<User>
+    suspend fun getAll(): List<User>
 }
 ```
 
 ## Notes
 
 - Room generates the implementation of the annotated interface/abstract class at compile time.
+- In Room 3.0, one-shot DAO functions must be `suspend`; see [Async Queries](./async-queries.md).
 - Can be mocked directly in tests since DAOs don't leak database implementation details.
+- Source: https://developer.android.com/training/data-storage/room/accessing-data (retrieved 2026-12-23)
 
 ## Related
 

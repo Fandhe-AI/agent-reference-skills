@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # Application Default Credentials: google.auth.default()
@@ -68,6 +68,7 @@ The docstring says the active gcloud project (returned as the project ID) "can b
 | `GCLOUD_PROJECT` | Legacy project variable, used instead in some situations such as App Engine |
 | `GOOGLE_CLOUD_QUOTA_PROJECT` | Project used for quota and billing |
 | `CLOUDSDK_CONFIG` | Replaces `~/.config` for Cloud SDK config files if set |
+| `GOOGLE_SDK_EXPERIMENTAL_PYTHON_REGIONAL_ACCESS_BOUNDARY_LOOKUP_ENABLED` | Experimental. Enables Regional Access Boundary lookup when set to a truthy value such as `true` or `1`; disabled by default |
 
 ## Notes
 
@@ -77,12 +78,12 @@ The docstring says the active gcloud project (returned as the project ID) "can b
 - Validate any credential configuration that comes from an external source before use (see [credential-types.md](./credential-types.md)).
 - `gcloud`-side ADC setup belongs to `gcp-foundation`; this page covers the Python side only.
 - Never print or log `credentials.token`.
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
 - This is the Google Cloud client-library auth layer, distinct from the `google-genai` Gemini SDK (the `google-gemini-api` skill).
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/_default.py (the `default()` signature).
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/_default.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/environment_vars.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/_default.py (the `default()` signature).
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/_default.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/environment_vars.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 

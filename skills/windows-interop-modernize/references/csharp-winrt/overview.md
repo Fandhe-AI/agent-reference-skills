@@ -20,6 +20,9 @@ The **cswinrt.exe** compiler (shipped in the `Microsoft.Windows.CsWinRT` NuGet p
 - WinRT type activation for third-party components in a desktop app requires registration-free WinRT activation (Windows 10, version 1903+), or C#/WinRT's DLL-name fallback probing (for example `Contoso.Controls.Widget.dll` → `Contoso.Controls.dll` → `Contoso.dll`).
 - Common error: `CS0246: The type or namespace name 'Windows' could not be found` — fix by setting a Windows-version-specific `<TargetFramework>`, e.g. `net8.0-windows10.0.19041.0`.
 - Common error: `InvalidCastException` when casting to a `[ComImport]`-attributed interface — use the `.As<T>()` operator instead of a C# cast expression.
+- The latest stable `Microsoft.Windows.CsWinRT` release is 2.3.1 (tag `2.3.1.260716.1`); 3.0 is available only as a preview. The `Version="2.1.1"` value above is not the latest.
+- CsWinRT 2.3.1 dropped support for .NET 6 and .NET 7.
+- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 (fetched 2026-12-23) and https://github.com/microsoft/CsWinRT/releases (fetched 2026-12-24)
 
 ## Related
 

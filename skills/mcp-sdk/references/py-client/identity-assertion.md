@@ -8,13 +8,13 @@ An ordinary OAuth provider (**[OAuth](./oauth.md)**) starts by asking the MCP se
 
 An enterprise wants neither decided per server. It already runs an identity provider (Okta, Microsoft Entra ID, your own); the user already signed in to it this morning; and it is the one place the security team wants to decide who may reach what. [SEP-990](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/990), the **Enterprise-Managed Authorization** extension, moves the decision there. The IdP signs a short-lived JWT, an **Identity Assertion JWT Authorization Grant**, the **ID-JAG**: a statement that *this user*, through *this client*, may reach *this MCP server*. The client trades it for an ordinary access token. No browser, no consent screen, no dynamic registration.
 
-This page is both ends of that trade. The MCP server itself never changes: it is still the resource server from **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**, checking whatever token shows up.
+This page is both ends of that trade. The MCP server itself never changes: it is still the resource server from **[Authorization](../py-run/authorization.md)**, checking whatever token shows up.
 
 ## Signature / Usage
 
 ### Two token requests
 
-Two different authorities are in play, and naming them apart is most of understanding this page. The **enterprise IdP** is your organization's identity provider: it knows who the employee is, it is where policy lives, and it issues the ID-JAG. The SDK never talks to it. The **MCP authorization server** is the same party it was in **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**: the issuer named in the MCP server's metadata, the thing that mints the tokens that MCP server accepts. In an ordinary OAuth flow, those two roles are usually one box. Here they are two, and the whole grant is the second agreeing to trust the first.
+Two different authorities are in play, and naming them apart is most of understanding this page. The **enterprise IdP** is your organization's identity provider: it knows who the employee is, it is where policy lives, and it issues the ID-JAG. The SDK never talks to it. The **MCP authorization server** is the same party it was in **[Authorization](../py-run/authorization.md)**: the issuer named in the MCP server's metadata, the thing that mints the tokens that MCP server accepts. In an ordinary OAuth flow, those two roles are usually one box. Here they are two, and the whole grant is the second agreeing to trust the first.
 
 The client makes one token request to each.
 
@@ -273,7 +273,7 @@ And notice what the returned `OAuthToken` does not carry: a refresh token. The I
 - The authorization server is never discovered from the resource server. Configure `issuer` to exactly the string its metadata document serves; the comparison is character for character.
 - Server side, `identity_assertion_enabled=True` plus `exchange_identity_assertion`. The SDK authenticates the client and gates the grant; validating the ID-JAG is entirely yours, and the issued token is bound to the ID-JAG's `resource`, not the request's.
 
-The one party this page never touched is the MCP server. What it does with the token you just minted, it was already doing in **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**.
+The one party this page never touched is the MCP server. What it does with the token you just minted, it was already doing in **[Authorization](../py-run/authorization.md)**.
 
 ## Notes
 
@@ -282,7 +282,7 @@ The one party this page never touched is the MCP server. What it does with the t
 - Warning (section: The issuer is configuration): The configured `issuer` is compared to the metadata document's `issuer` field by RFC 8414 §3.3 simple string comparison: character for character, trailing slash included, no normalization. Do not guess it. Fetch `/.well-known/oauth-authorization-server` from your authorization server and copy the `issuer` value it returns. For the authorization server on this page that is `https://auth.example.com/`, with the slash, because its issuer was built from a pydantic URL object. A mismatch stops the flow at `OAuthFlowError: Authorization server metadata issuer mismatch` before a single credential or assertion is sent.
 - Tip (section: A confidential client): Read `client_secret` from the environment or a secret manager, never from source control.
 - Warning (section: The authorization server): The SDK never decodes the assertion: only your deployment knows which IdP it trusts and which keys that IdP publishes, so everything inside `exchange_identity_assertion` is load-bearing. Verify the signature against the IdP's published keys (its JWKS; the shared secret here is the demo's), and `iss` and `exp`, per [RFC 7523](https://datatracker.ietf.org/doc/html/rfc7523) §3. Require the JWT header's `typ` to be `oauth-id-jag+jwt`, the profile's guard against some other JWT being replayed as a grant. Require `aud` to be your own issuer. Require the ID-JAG's `client_id` claim to equal the client the handler authenticated, and its `resource` claim to name a resource you actually serve. Track `jti` until the assertion's `exp` so it is accepted once. And take the granted scopes and, above all, the issued token's `resource` from the validated ID-JAG, never from the request: `params.resource` is whatever the client typed. The full processing rules are in the [Enterprise-Managed Authorization specification](https://modelcontextprotocol.io/extensions/auth/enterprise-managed-authorization).
-- Info (section: The authorization server): A server that still embeds its authorization server with `auth_server_provider=` reaches the same code through `AuthSettings(identity_assertion_enabled=True)`. **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)** explains why new servers should not start there.
+- Info (section: The authorization server): A server that still embeds its authorization server with `auth_server_provider=` reaches the same code through `AuthSettings(identity_assertion_enabled=True)`. **[Authorization](../py-run/authorization.md)** explains why new servers should not start there.
 - Check (section: The authorization server): Wire the two files on this page together and the whole grant is one `POST /token`:
 
   Adapted (not in the official docs): the truncated JWT is replaced with `<ID-JAG>`.
@@ -308,7 +308,7 @@ The one party this page never touched is the MCP server. What it does with the t
 ## Related
 
 - [OAuth](./oauth.md)
-- [Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)
+- [Authorization](../py-run/authorization.md)
 - [OAuthClientProvider](./oauth-clients.md)
 - [Customising OAuth](./oauth-customising.md)
 - [Migrating from OAuthClientProvider](./oauth-migration.md)

@@ -156,7 +156,7 @@ sudo loginctl enable-linger "$USER"
 | `/btw <question>` | Ask a side question without interrupting the conversation |
 | `/whoami` | Show your slash command access on this scope (admin / user / unrestricted) |
 | `/resume [all] [full] [search <query>]` | List previous named sessions (v1.0: replaces `/sessions`; `/resume <number, name or id>` resumes one; `full` adds unnamed sessions; `all` is admin-only) |
-| `/platform list\|pause <name>\|resume <name>` | Inspect and steer individual adapters without restarting the gateway |
+| `/platforms list\|pause <name>\|resume <name>` | Inspect and steer individual adapters without restarting the gateway |
 | `/reload mcp` | Refresh MCP servers (v1.0 spelling; v0.23 `/reload-mcp`) |
 | `/update` | Upgrade to the latest version |
 | `/help` | Display the command list |
@@ -292,8 +292,13 @@ The task runs `wscript.exe` on a generated `.vbs` launcher under `%USERPROFILE%\
 - Restart notifications (v1.0): the "shutting down" and "online" home-channel notices come as a pair, whatever stopped the gateway; a `--replace` takeover sends neither; in a restart loop at most `gateway.restart_loop_guard.max_restarts` (default 3) shutdown notices are sent. Set the destination with a `home_channel` object holding both `platform` and `chat_id` (v0.23 docs showed `home_chat_id`), opt out with `gateway_restart_notification: false`. A notice that cannot go out yet is kept until the platform reconnects; a `/restart` reply still undelivered after 30 minutes is discarded.
 - `hermes gateway restart` (v1.0) asks the gateway to restart when idle: it keeps serving, exits at the first moment no work is in flight (warning every `agent.restart_after_turn_timeout` seconds, default 1800, with what it is still waiting on), and lets the supervisor relaunch it.
 - Circuit breakers automatically pause platform adapters during sustained outages and resume when the platform recovers.
-- Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - v1.0.3 (system service owned by another account): when `hermes gateway` commands act on a system unit whose `User=` is not the invoking account, they skip some writes into that account's tree and print a note for each. `stop` writes no planned-stop marker (units installed by current Hermes write it themselves from the `ExecStop=` hook; `hermes gateway install --system --force` adds the hook to an older unit). `restart --all` writes no restart marker, so that gateway comes back without its online notice to home channels. A stale `gateway.pid` is left for the gateway to replace on start. If stopping such a unit fails or times out, `stop`, `stop --all` and `restart --all` exit with an error and leave the gateway to systemd; there is no safe manual stop from the command. The unit's account comes from `systemctl show` (`User=`, with drop-ins; empty means root). A `--system` install does not publish the launcher into a checkout that account can change: the note names the command that publishes it as that account (`sudo -u <user> -- <python> -I <checkout>/hermes_cli/_launchers.py <checkout>/.hermes/bin`), and the install stops when no launcher is there yet. An installed system unit without `User=` is refreshed as root's only when its `[Service]` section holds nothing but keys Hermes writes (with `PrivateUsers=` and `DynamicUser=` absent or set to a false value); any other key or value leaves the unit untouched and `install --system` exits 1, so follow the printed repair instructions (a forced reinstall needs the intended account and, for a non-default unit, the same service home).
+
+### v1.0.8 additions
+
+- `/platforms list|pause <name>|resume <name>`; missing platform dependencies install in the background at startup while other platforms connect.
+- `hermes gateway install` tries `loginctl enable-linger` without sudo first.
 
 ## Related
 

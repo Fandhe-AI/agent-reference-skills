@@ -151,11 +151,11 @@ uv cache clean
 
 ## Using `uv pip`
 
-`uv pip` requires a virtual environment by default. Use `--system` on all invocations or set `UV_SYSTEM_PYTHON` (workflow, job, or step scope); opt out with `--no-system`. With `uv pip`, use `requirements.txt` instead of `uv.lock` in the cache key.
+`uv pip` requires a virtual environment by default. Use `--system` when invoking `uv pip` or set `UV_PIP_SYSTEM_PYTHON` (workflow, job, or step scope); opt out for a single invocation with `--no-system`. With `uv pip`, use `requirements.txt` instead of `uv.lock` in the cache key.
 
 ```yaml
 env:
-  UV_SYSTEM_PYTHON: 1
+  UV_PIP_SYSTEM_PYTHON: 1
 
 jobs: ...
 ```
@@ -260,7 +260,7 @@ $ git push --tags
 
 - This page covers `setup-uv` and uv-side configuration only; for GitHub Actions syntax in general, see the github-docs skill.
 - The `UV_PROJECT_ENVIRONMENT` setting can install to the system Python environment instead of creating a virtual environment.
-- Source: https://docs.astral.sh/uv/guides/integration/github/ (uv 0.13.13, tag `0.13.13`; fetched 2026-12-10). The 0.13.13 guide uses `astral-sh/setup-uv` v10.4.0 (commit `1db35dd8eee11c5894872e0b383ae6c406cf738d`, tag ref confirmed via the GitHub API) with `version: latest-known` and `require-checksums: true`; its pinned-version example uses `0.13.9`.
+- Source: https://docs.astral.sh/uv/guides/integration/github/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23). The guide uses `astral-sh/setup-uv` v10.4.0 (commit `1db35dd8eee11c5894872e0b383ae6c406cf738d`, tag ref confirmed via the GitHub API) with `version: latest-known` and `require-checksums: true`; its pinned-version example uses `0.13.9`.
 - Standalone publishing example: `astral-sh/trusted-publishing-examples`.
 
 ## Related

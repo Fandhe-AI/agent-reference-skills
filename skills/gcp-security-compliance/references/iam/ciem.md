@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/ciem
 
 ## Signature / Usage
 
-Predefined roles of `ciem` (role ID, description, included permissions).
+Predefined roles of `ciem` (role ID, description, included permissions). The official page lists no permissions of the `ciem` namespace, so this page has no permissions table; the role below contains only permissions of other services.
 
 ### Roles
 
@@ -27,7 +27,7 @@ gcloud iam roles describe roles/ciem.serviceAgent
 ## Notes
 
 - Roles and permissions of the `ciem` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
-- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
+- This service has no permissions table on the official page; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/ciem (CC BY 4.0; https://developers.google.com/site-policies)
 
 ## Related

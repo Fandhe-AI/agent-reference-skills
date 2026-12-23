@@ -1,13 +1,13 @@
 # License
 
-The pages under `references/` and `samples/` are adapted from the following MIT-licensed repositories by Meta:
+The pages under `references/`, `samples/`, and `scripts/` are adapted from the following MIT-licensed repositories by Meta:
 
 | Repository | Commit |
 | --- | --- |
 | <https://github.com/meta-models/meta-model-cookbook> | `a734562c09ab810319e6d0f8eb132d208de42923` |
 | <https://github.com/meta-models/legal-agent-workshop> | `0e32178548680a2ec8c78b883c1d501afc33cdef` |
 
-The material has been modified: excerpts were selected, rearranged into reference pages, and summarized, with notes added. Code blocks are contiguous excerpts of the original files.
+The material has been modified: excerpts were selected, rearranged into reference pages, and summarized, with notes added. Code blocks are contiguous excerpts of the original files, except where a page marks one as adapted.
 
 Both repositories carry the same license text.
 

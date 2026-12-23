@@ -59,7 +59,7 @@ export class ImportAgent extends DurableObject<Env> {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | Max concurrent (running) Agents per account | limit | — | Tens of millions+ (each Agent is a unique Durable Object). |
-| Max definitions per account | limit | — | ~250,000+ (up to 500 scripts per account; each script can define multiple Agents; a deployed script can be up to 10 MB on the Workers Paid plan). |
+| Max definitions per account | limit | — | ~250,000+ (up to 500 scripts per account; each script can define multiple Agents; a deployed script can be up to 64 MiB (uncompressed) on both the Workers Free and Paid plans; see Worker size limits: https://developers.cloudflare.com/workers/platform/limits/#worker-size). |
 | Max state stored per unique Agent | limit | — | 10 GB on Workers Paid (refer to Durable Objects limits). |
 | Max size of one SQLite row or stored value | limit | — | 8 MB. |
 | Max compute time per Agent | limit | — | 30 seconds, refreshed per HTTP request, scheduled task, or incoming WebSocket message. |
@@ -68,10 +68,11 @@ export class ImportAgent extends DurableObject<Env> {
 ## Notes
 
 - Compute (CPU) time is limited to 30 seconds per Agent but is refreshed when the Agent receives a new HTTP request, runs a scheduled task, or receives a WebSocket message.
-- To request a higher limit use the Cloudflare Limit Increase Request Form; Cloudflare contacts you if the limit can be increased.
+- To request a higher limit, open Limits in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage, or **Settings** > **Limits** under **Manage account**), select **Request increase**, then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit. If Cloudflare can increase the limit, they contact you with next steps.
+- For a higher limit on an Agent, select **Workers** or **Durable Objects** according to which product sets the limit.
 - Workers and Durable Object limits themselves: cloudflare-workers and cloudflare-stateful.
 - Changed since the 2026-11-14 pin: the per-Agent state limit was 1 GB and is now 10 GB on Workers Paid; the 8 MB single-row limit is new.
-- Source: https://developers.cloudflare.com/agents/platform/limits/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/platform/limits/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 
 ## Related
 

@@ -41,10 +41,11 @@ print(String(data: data, encoding: .utf8)!)
 
 ## Notes
 
-- Available iOS 8.0+, macOS 10.12+.
+- Available iOS 8.0+, macOS 10.10+.
 - Reusable; create once and call `encode` multiple times.
 - Conforms to `TopLevelEncoder`.
 - Throws `EncodingError` on failure.
+- Source: https://developer.apple.com/documentation/foundation/jsonencoder (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

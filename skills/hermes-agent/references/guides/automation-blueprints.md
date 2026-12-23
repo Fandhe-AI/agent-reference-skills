@@ -23,7 +23,7 @@ hermes webhook subscribe github-pr-review \
   --events "pull_request" \
   --signature github \
   --prompt "Review PR #{pull_request.number}: {pull_request.title} Diff URL: {pull_request.diff_url}" \
-  --skills github-code-review \
+  --skills requesting-code-review \
   --deliver github_comment
 ```
 
@@ -46,7 +46,7 @@ platforms:
             Author: {pull_request.user.login}
             Diff URL: {pull_request.diff_url}
             Review for security, performance, and code quality.
-          skills: ["github-code-review"]
+          skills: ["requesting-code-review"]
           deliver: "github_comment"
           deliver_extra:
             repo: "{repository.full_name}"
@@ -112,12 +112,12 @@ Cron schedule syntax: `every 30m`, `every 2h`, `0 2 * * *` (daily 2:00), `0 9 * 
 ## Notes
 
 - All three triggers can deliver to Telegram, Discord, Slack, SMS, email, GitHub comments, or local files; blueprints work with any model.
-- A response containing `[SILENT]` suppresses delivery.
+- `[SILENT]` suppresses delivery when it is the whole reply, at its start, or on its own last line, not when it is mentioned mid-sentence.
 - Dependency audit blueprint: do not activate or mutate Hermes's dependency environment; use an independently installed scanner and distinguish findings from failed scans.
 - The default `hermes-webhook` toolset has no terminal; the static PR-review route relies on fetching `{pull_request.diff_url}` with web tools. To run `gh pr diff` instead, grant `toolsets: ["terminal", "web"]` on the route (see webhook-github-pr-review).
 - Adapted: the upstream curl example sends no event type, so a route subscribed with `--events "deployment"` would ignore it; the event type is read from `X-GitHub-Event`, `X-GitLab-Event`, or `event_type` in the payload (user-guide/messaging/webhooks).
 - A parameterized form-based catalog exists in the reference docs (Automation Blueprints Catalog).
-- Source: https://hermesagent.com/docs/guides/automation-blueprints (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/automation-blueprints (v1.0.3, retrieved 2026-12-13; skill names and `[SILENT]` rule updated to v1.0.8, 2026-12-23)
 
 ## Related
 

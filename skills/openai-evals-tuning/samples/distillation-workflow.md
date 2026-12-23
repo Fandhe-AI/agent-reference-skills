@@ -97,6 +97,7 @@ if finetune_job.status == 'succeeded':
 else:
     print('finetuned job status: ' + finetune_job.status)
 ```
+
 ## Notes
 
 - The CSV `winemag-data-130k-v2.csv` is the Kaggle wine-reviews dataset (`zynicide/wine-reviews`); download it to `data/winemag/` beforehand. `OPENAI_API_KEY` must be set; `pandas`, `numpy` and `openai` must be installed. The job ID in the second snippet is the cookbook's example; use your own.

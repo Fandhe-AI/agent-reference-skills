@@ -22,9 +22,11 @@ val callFactory: Call.Factory = OkHttpClient.Builder()
 
 ## Notes
 
-- Third-party library (`google/cronet-transport-for-okhttp`, published by Google), layered on top of OkHttp/Retrofit — not part of the core Android SDK. (Note: the mandated third-party phrasing names Square; this library is Google's, so the wording is adapted here.)
+- Third-party library (`google/cronet-transport-for-okhttp`, published by Google), layered on top of OkHttp/Retrofit — not part of the core Android SDK.
+- Gradle coordinates: `com.google.net.cronet:cronet-okhttp:0.1.2` (latest on Google Maven), plus OkHttp and a Cronet dependency.
 - Add the Cronet interceptor **last** in the interceptor chain; interceptors added after it are skipped.
 - Gains Cronet features (HTTP/3-QUIC, connection migration) while keeping the existing OkHttp/Retrofit call-building code.
+- Source: https://raw.githubusercontent.com/google/cronet-transport-for-okhttp/41d108fce0b05ddf052ae03de02ce2ce553aff88/README.md (retrieved 2026-12-23)
 
 ## Related
 

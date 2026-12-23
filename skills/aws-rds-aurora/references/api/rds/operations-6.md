@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 6/8)
+# Amazon Relational Database Service operations (rds) (part 6/9)
 
 ## Signature / Usage
 
@@ -1168,6 +1168,7 @@ Request (`ModifyIntegrationMessage`):
 | `IntegrationName` | string | no | length 1..63; pattern `^[a-zA-Z](?:-?[a-zA-Z0-9]+)*$` | A new name for the integration. |
 | `DataFilter` | string | no | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | A new data filter for the integration. For more information, see [Data filtering for Aurora zero-ETL integrations with Amazon Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Zero_ETL_Filtering.html) or [Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html). |
 | `Description` | string | no | length 0..1000; pattern `.*` | A new description for the integration. |
+| `DataRules` | string | no | length 1..2097152 | New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration. |
 
 Response (`Integration`):
 
@@ -1181,14 +1182,18 @@ Response (`Integration`):
 | `AdditionalEncryptionContext` | map<string, string> |  | The encryption context for the integration. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
 | `Status` | [IntegrationStatus](shapes-2.md#integrationstatus) |  | The current status of the integration. |
 | `Tags` | list<[Tag](shapes-3.md#tag)> |  |  |
+| `ErrorMessage` | string |  | A message describing any error that occurred for the integration. |
+| `IntegrationCreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `DataFilter` | string | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. |
 | `Description` | string | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | length 1..2097152 | Data rules for the integration, provided as a JSON string. |
 | `CreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `Errors` | list<[IntegrationError](shapes-2.md#integrationerror)> |  | Any errors associated with the integration. |
+| `Statistics` | [IntegrationStatistics](shapes-3.md#integrationstatistics) |  | Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration. |
 
 Errors: [`IntegrationConflictOperationFault`](shapes-2.md#integrationconflictoperationfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidIntegrationStateFault`](shapes-2.md#invalidintegrationstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyIntegration`, lines 27047-27065 of the model file, verbatim): To modify a zero-ETL integration
+Example from the model (`smithy.api#examples` of `ModifyIntegration`, lines 31640-31658 of the model file, verbatim): To modify a zero-ETL integration
 
 ```json
           {
@@ -1463,6 +1468,7 @@ Example from the model (`smithy.api#examples` of `RebootDBInstance`, lines 29154
 - Corrected from the official docs: the model documentation of `ModifyDBClusterMessage.DatabaseInsightsMode` says "you must set the PerformanceInsightsEnabled parameter to true"; the request of `ModifyDBCluster` (`ModifyDBClusterMessage`) has no `PerformanceInsightsEnabled` member, and the request parameter that turns on Performance Insights is `EnablePerformanceInsights` (`PerformanceInsightsEnabled` is a member of the `DBCluster` response structure); the same applies to the second sentence about changing from `advanced` to `standard`. The API Reference page repeats the model text under `DatabaseInsightsMode`. The Amazon RDS API Reference (ModifyDBCluster, request parameter `EnablePerformanceInsights`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBCluster.html, retrieved 2026-12-13) states "Specifies whether to turn on Performance Insights for the DB cluster.". The table shows the corrected text "Specifies the mode of Database Insights to enable for the DB cluster.<br>If you change the value from `standard` to `advanced`, you must set the `EnablePerformanceInsights` parameter to `true` and the `PerformanceInsightsRetentionPeriod` parameter to 465.<br>If you change the value from `advanced` to `standard`, you can set the `EnablePerformanceInsights` parameter to `true` to collect detailed database counter and per-query metrics.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters" instead of the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `ModifyIntegration` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

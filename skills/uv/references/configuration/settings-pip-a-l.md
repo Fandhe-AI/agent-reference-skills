@@ -75,6 +75,7 @@ link-mode = "copy"
 
 - There is no `uv.pip` equivalent to a top-level setting unless listed here; many keys have top-level corollaries that apply to `uv pip` unless overridden in this table.
 - `emit-*` settings and `annotation-style` only affect the output file of `uv pip compile`.
+- uv warns about dates and datetimes without a UTC offset in `exclude-newer` / `exclude-newer-package` (0.14.0 deprecation); enabling the `local-date-exclude-newer` preview feature turns the warning into an error. Source: https://docs.astral.sh/uv/reference/settings/ (uv 0.14.0; fetched 2026-12-23).
 
 ## Related
 

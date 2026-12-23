@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/identityplatfor
 
 ## Signature / Usage
 
-Predefined roles of `identityplatform` (role ID, description, included permissions).
+Predefined roles of `identityplatform` (role ID, description, included permissions). The official page lists no permissions of the `identityplatform` namespace, so this page has no permissions table; the roles below contain only permissions of other services.
 
 ### Roles
 
@@ -35,7 +35,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 ## Notes
 
 - Roles and permissions of the `identityplatform` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
-- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
+- This service has no permissions table on the official page; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/identityplatform (CC BY 4.0; https://developers.google.com/site-policies)
 
 ## Related

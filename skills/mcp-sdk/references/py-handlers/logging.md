@@ -93,7 +93,7 @@ Telling connected clients that something on your server changed (the tool list, 
 - Tip (section: Where it goes): Don't `print()` in a stdio server. `print` writes to **stdout**, and stdout belongs to the protocol. While serving, the SDK diverts stdout that is actually *flushed* to stderr, so it can't corrupt the wire, but a `print()` in a block-buffered process usually sits unflushed in `sys.stdout`'s buffer until the interpreter drains it at exit, straight onto the protocol stream. Even when it is diverted, the line lands raw among the log output, with no level, no logger name, and no way to filter it.
 
   `logger.debug("got here")` is the same one line of effort and goes to the right place.
-- Info (section: Try it): If what you actually want is *tracing* (every request, how long it took, whether it failed), you don't want log lines, you want spans. Your server already emits them: the SDK traces every message with OpenTelemetry out of the box. See **[OpenTelemetry](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/opentelemetry.md)**.
+- Info (section: Try it): If what you actually want is *tracing* (every request, how long it took, whether it failed), you don't want log lines, you want spans. Your server already emits them: the SDK traces every message with OpenTelemetry out of the box. See **[OpenTelemetry](../py-run/opentelemetry.md)**.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/logging.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/logging/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)
 

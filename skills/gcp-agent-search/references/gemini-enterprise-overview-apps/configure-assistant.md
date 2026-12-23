@@ -23,7 +23,7 @@ List the resources as an unordered list
 - **Default web search state**: on enables web search by default for new queries, off disables it by default. Users can always change this setting manually for each search.
 - **Enable location context**: on allows the app to use location data to improve the quality of responses; off disables it.
 - **Enable Model Armor**: configure Model Armor and set up the Model Armor templates (see "Configure Model Armor").
-- **Enable Knowledge Catalog**: turns the Knowledge Catalog integration on or off. It is automatically enabled when you attach a BigQuery, Spanner, Cloud SQL or AlloyDB for PostgreSQL data store in federated query mode, or you can turn it on or off manually at any time.
+- **Enable Knowledge Catalog**: turns the Knowledge Catalog integration on or off. The integration lets the assistant discover accessible data assets and fetch relevant business and personal context (Preview). It is automatically enabled when you attach a BigQuery, Spanner, Cloud SQL or AlloyDB for PostgreSQL data store in federated query mode, or you can turn it on or off manually at any time.
 - **Banned phrases**: click **Add banned phrase**, enter the phrase and choose the match type. **Simple string match** is a substring match (if **Hello** is banned, both **Hello world** and **Helloworld** are rejected). **Word boundary string match** blocks the phrase as a whole word (**Hello world** is rejected, **Helloworld** is accepted). With multiple phrases, the query is blocked if any configured banned phrase is present in the input.
 - **Chat history retention period**: 1, 30, 60, 90, 120 or 180 days (the default is 60 days). Chat sessions older than the selected period are automatically deleted.
 
@@ -52,12 +52,13 @@ Finish with **Save and publish**.
 
 ### Chat with files in connectors
 
-| Connectors | Supported files | Required connector actions |
+| Connectors | Supported files and data | Required connector actions |
 |---|---|---|
 | Google Drive | CSV, PDF, PPTX, XLSX | Download document |
 | Microsoft SharePoint | CSV, PDF, PPTX, XLSX | Download document |
 | Microsoft Outlook | Email attachments | Download attachment |
 | Box | CSV, PDF, PPTX, XLSX | Download file |
+| BigQuery | BigQuery tables | Execute SQL (Read-Only), Get Table Info (requires federated query mode; include the fully qualified table name `PROJECT_ID.DATASET_NAME.TABLE_NAME` in the prompt) |
 
 ### Limitations by data source
 
@@ -86,8 +87,12 @@ Finish with **Save and publish**.
 - Faster responses: turn on only the connectors, custom MCP servers and Google Search you need; start a new chat when you change topics; attach only needed files (for large XLSX and CSV files keep only needed sheets, columns and rows, split workbooks, or store the data in BigQuery and connect a BigQuery data store); ask specific questions; choose the model if the administrator enabled the model selector (**Auto** by default, Flash models for low latency, Pro models for complex reasoning, coding and multi-document synthesis); prefer ingested data stores over live federated connectors for large or frequently used data.
 - Transparent thinking in a language other than English might initially appear in English. The **Sources** button appears only under the most recent response containing grounding metadata; inline citation chips in older responses remain visible.
 - Usage limit reached: shown when the project reached its monthly spend cap, or exceeds its pooled quota limit for a feature and the administrator hasn't enabled overages; only that feature is affected.
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-assistant (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Skill sharing (admin, **Configurations**, **Feature Management** tab; the skills feature is off by default and the tasks need the Gemini Enterprise Admin role): **Enable skills** lets users create and use skills; **Enable skill sharing** (needs **Enable skills**) lets users share them, with administrator review of pending share requests unless **Enable skill sharing without admin approval** (needs both other toggles) is also on. Review requests on the app's **Skills** page (**Review share request**, then **Approve** or **Deny**).
+- Skill sharing (users): in the web app, **Skills**, **Share**, then enter comma-separated email addresses. No email notification is sent; recipients find the skill under **Shared with me** in **Browse skills**, and if approval is required they can't use it until the administrator approves. This is not the sharing of the new version of Gemini, which is documented separately under https://docs.cloud.google.com/gemini-enterprise/client.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-assistant (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/skills (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/manage-skills (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/assistant-chat (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

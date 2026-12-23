@@ -68,10 +68,12 @@ Snippet taken from https://docs.aws.amazon.com/aurora-dsql/latest/userguide/secu
 | `dsql:UpdateStream` | Grants permission to modify Change Stream attributes | Write | Stream\* | `aws:ResourceTag/${TagKey}` |
 | `dsql:AddPeerCluster` | Grants permission to add a peer cluster to a multi-Region cluster | Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
 | `dsql:AllowVendedLogDeliveryForResource` | Grants permission to configure vended log delivery for an Aurora DSQL cluster | Permissions management, Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
+| `dsql:CreateClusterFromSource` | Grants permission to create a cluster from a source cluster's data at a specific point in time | Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
 | `dsql:InjectError` | Grants permission to inject errors in targeted clusters | Write | not listed | `dsql:FisActionId`, `dsql:FisTargetArns` |
 | `dsql:PutMultiRegionProperties` | Grants permission to update multi-Region properties of a cluster | Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
 | `dsql:PutWitnessRegion` | Grants permission to configure and update the witness Region of a multi-Region cluster | Write | Cluster\* | `aws:ResourceTag/${TagKey}`, `dsql:WitnessRegion` |
 | `dsql:RemovePeerCluster` | Grants permission to remove a peer cluster from a multi-Region cluster | Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
+| `dsql:UpdateClusterRecoveryConfiguration` | Grants permission to set the point-in-time recovery period of a cluster | Write | Cluster\* | `aws:ResourceTag/${TagKey}` |
 
 ### Resource types
 
@@ -95,7 +97,7 @@ Snippet taken from https://docs.aws.amazon.com/aurora-dsql/latest/userguide/secu
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
-| `CreateCluster` | not listed | `dsql:AddPeerCluster`, `dsql:CreateCluster`, `dsql:DeleteClusterPolicy`, `dsql:PutClusterPolicy`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:TagResource` |
+| `CreateCluster` | not listed | `dsql:AddPeerCluster`, `dsql:CreateCluster`, `dsql:CreateClusterFromSource`, `dsql:DeleteClusterPolicy`, `dsql:PutClusterPolicy`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:TagResource`, `dsql:UpdateClusterRecoveryConfiguration` |
 | `CreateStream` | not listed | `dsql:CreateStream`, `dsql:TagResource`, `iam:PassRole` |
 | `DeleteCluster` | not listed | `dsql:DeleteCluster` |
 | `DeleteClusterPolicy` | not listed | `dsql:DeleteClusterPolicy` |
@@ -110,11 +112,11 @@ Snippet taken from https://docs.aws.amazon.com/aurora-dsql/latest/userguide/secu
 | `PutClusterPolicy` | not listed | `dsql:DeleteClusterPolicy`, `dsql:PutClusterPolicy` |
 | `TagResource` | not listed | `dsql:TagResource` |
 | `UntagResource` | not listed | `dsql:UntagResource` |
-| `UpdateCluster` | not listed | `dsql:AddPeerCluster`, `dsql:GetCluster`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:RemovePeerCluster`, `dsql:UpdateCluster` |
+| `UpdateCluster` | not listed | `dsql:AddPeerCluster`, `dsql:GetCluster`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:RemovePeerCluster`, `dsql:UpdateCluster`, `dsql:UpdateClusterRecoveryConfiguration` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/aurora-dsql/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

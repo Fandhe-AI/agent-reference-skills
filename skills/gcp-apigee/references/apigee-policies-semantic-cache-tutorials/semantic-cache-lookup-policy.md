@@ -208,6 +208,7 @@ Adapted (not in the official docs): the conditions use the `semanticcachelookup.
 - Renamed: Vertex AI is now Agent Platform (Gemini Enterprise Agent Platform), covered by `gcp-agent-platform` (see `gcp-services-index`), and `roles/aiplatform.user` is titled "Agent Platform User" on https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform (retrieved 2026-11-14): "Grants access to use all resource in Agent Platform." The "Vertex AI" and "AI Platform User" names on this page are kept as in the source.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/semantic-cache-lookup-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the fault variables table's `fault.name` example is `fault.name Matches "UnresolvedVariable"`, but `UnresolvedVariable` is not in this page's runtime errors table; the example uses `FailedToExtractUserPrompt`, which is.
+- Composite cache key: release notes say both semantic cache policies support a configurable composite `<CacheKey>` that isolates cache partitions across tenants, users and models (Apigee `1-18-0-apigee-11`; Apigee hybrid 1.16.16 and 1.17.7). The policy reference pages do not document its syntax (checked 2026-12-23), so none is shown here. Source: https://docs.cloud.google.com/apigee/docs/release-notes (retrieved 2026-12-23).
 
 ## Related
 

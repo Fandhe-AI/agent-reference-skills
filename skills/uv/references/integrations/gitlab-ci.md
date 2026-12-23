@@ -10,7 +10,7 @@ Using uv in GitLab CI/CD: the uv Docker image, cache persistence, and the `uv pi
 
 ```yaml
 variables:
-  UV_VERSION: "0.13.13"
+  UV_VERSION: "0.14.0"
   PYTHON_VERSION: "3.12"
   BASE_LAYER: trixie-slim
   # GitLab CI creates a separate mountpoint for the build directory,
@@ -45,11 +45,11 @@ uv-install:
 
 ## Using `uv pip`
 
-`uv pip` requires a virtual environment by default. Use `--system` on all invocations or set `UV_SYSTEM_PYTHON`; opt out with `--no-system`.
+`uv pip` requires a virtual environment by default. Use `--system` when invoking `uv pip` or set `UV_PIP_SYSTEM_PYTHON`; opt out for a single invocation with `--no-system`.
 
 ```yaml
 variables:
-  UV_SYSTEM_PYTHON: 1
+  UV_PIP_SYSTEM_PYTHON: 1
 
 # [...]
 ```
@@ -59,7 +59,7 @@ variables:
 - Use a derived image with a shell, such as the Debian-based image above, so GitLab Runner can execute the job's `script`. Distroless images contain nothing but the uv binaries (see [Docker](./docker.md)).
 - Migration (0.13.1 → 0.13.8): the 0.13.1 guide documented an empty-entrypoint override (`entrypoint: [""]`) for distroless images; the 0.13.8 guide removed that note and instead documents the shell requirement (CHANGELOG 0.13.8: "Document the shell requirement for GitLab CI job images").
 - When persisting the cache with `uv pip`, you may want `requirements.txt` or `pyproject.toml` as cache key files instead of `uv.lock`.
-- Source: https://github.com/astral-sh/uv/blob/0.13.8/docs/guides/integration/gitlab.md (tag 0.13.8; fetched 2026-11-14)
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/docs/guides/integration/gitlab.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

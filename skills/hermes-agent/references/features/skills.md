@@ -26,7 +26,7 @@ All paths write a `.no-bundled-skills` marker into the profile directory. `--rem
 
 ## Using Skills
 
-Every installed skill is a slash command (`/excalidraw sketch the request flow for our API`; bare `/excalidraw` loads it and lets the agent ask). Up to 5 leading `/skill` tokens are loaded in one message (`/github-pr-workflow /test-driven-development fix issue #123`); parsing stops at the first token that is not an installed skill. `/plan [request]` is a built-in command that writes a markdown plan under `.hermes/plans/`.
+Every installed skill is a slash command (`/excalidraw sketch the request flow for our API`; bare `/excalidraw` loads it and lets the agent ask). Up to 5 leading `/skill` tokens are loaded in one message (`/github /test-driven-development fix issue #123`); parsing stops at the first token that is not an installed skill. `/plan [request]` is a built-in command that writes a markdown plan under `.hermes/plans/`.
 
 ## Learning a skill from sources (`/learn`)
 
@@ -158,7 +158,7 @@ Group multiple skills under a single slash command for recurring task combinatio
 ```bash
 # Create a bundle
 hermes bundles create backend-dev \
-  --skill github-code-review \
+  --skill requesting-code-review \
   --skill test-driven-development
 ```
 
@@ -246,8 +246,12 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 - Locking one skill: `hermes curator lock <skill>` (or the lock switch in Desktop) keeps it readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal` all refuse to change it in every kind of session; your own edits still work. See the curator page, "Locking a skill". `skills.guard_agent_created` is a content scanner, independent of the write-approval gate.
 - Conditional activation example (v0.23.1): a curl-based search skill declaring `fallback_for_toolsets: [web]` stays hidden while the web toolset is available and appears only when it is disabled (the v0.22.2 example used the built-in `duckduckgo-search` skill).
 - Vendor skill repos listed in v0.23.1 as install sources and `trusted`: `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`. Official optional skill identifiers are now exemplified by `official/security/1password` and `official/mcp/fastmcp`.
-- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23)
 - v1.0.3: the official `hermes skills reset` examples use `himalaya` instead of `google-workspace` (v1.0.2 used `google-workspace`), because `google-workspace` is no longer a bundled skill in v1.0.3 (it moved to the optional skills; `hermes skills install official/productivity/google-workspace`). The reset commands themselves are unchanged. The `/skills reset himalaya` slash form is the same command in chat.
+
+### v1.0.8 additions
+
+- `skills.index_desc_limit` (default 60, range 60-1024) limits each skill's description in the model's index; it does not truncate the skill's instructions.
 
 ## Related
 

@@ -121,7 +121,7 @@ Groups the `default` package already ships (naming one in `extraDependencyGroups
 - Dev shell: `nix develop` provides an editable Python venv with the `dev` group on the interpreter `pm/lock.json` pins; `HERMES_PYTHON` and `VIRTUAL_ENV` point at it (no `PYTHONPATH` needed) and the shell hook uses pnpm. `nix flake check` runs the flake checks.
 - v1.0.3: MCP OAuth state persists across restarts and Nix rebuilds as long as the Hermes home directory is preserved (v1.0.2 said tokens are stored in `$HERMES_HOME/mcp-tokens/<server-name>.json`). It lives in the active profile's `$HERMES_HOME/mcp-tokens/` (`~/.hermes/mcp-tokens/` for the default profile): `<server>.json` holds tokens, `<server>.client.json` the client registration, `<server>.meta.json` the discovered authorization-server metadata. For a headless server, authorize with `hermes mcp add <name> --url <url> --auth oauth` followed by `hermes mcp login <name>` (in the container via `docker exec -it hermes-agent`, natively via `sudo -u hermes HERMES_HOME=... hermes mcp login <name>`); or complete authorization on a workstation, stop Hermes processes using that server, and `scp` the existing JSON state files (`<server>.json`, `.client`, `.meta`, `.client-binding`) into the server's `mcp-tokens/` directory (owner `hermes`, mode 0600).
 - `services.hermes-agent.installPackage` was removed in favor of `programs.hermes-agent` (Home Manager).
-- Source: https://hermesagent.com/docs/getting-started/nix-setup (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/getting-started/nix-setup (pinned to v1.0.3, retrieved 2026-12-13; the dashboard migration preview command updated to v1.0.8, 2026-12-23)
 
 ### Changes in v0.23 (from v0.22.2)
 
@@ -171,7 +171,7 @@ home-manager switch
 launchctl kickstart -k gui/$(id -u)/org.nix-community.home.hermes-agent
 ```
 
-Check it with `hermes webapp --status` (a gateway that has just restarted takes a few seconds to serve the address: if it prints "The gateway is not running", wait 5 seconds and run it again) and `hermes gateway migrate --backends --dry-run` (no backend left), then open the old address in a browser (the public `https://` one when there is one) and sign in.
+Check it with `hermes webapp --status` (a gateway that has just restarted takes a few seconds to serve the address: if it prints "The gateway is not running", wait 5 seconds and run it again) and `hermes gateway migrate --backends` (no backend left; v1.0.8), then open the old address in a browser (the public `https://` one when there is one) and sign in.
 
 - **A public address.** A backend reached through a proxy or tunnel at its own `https://` hostname has that address in `HERMES_DASHBOARD_PUBLIC_URL` or `settings.dashboard.public_url`. The Webapp reads neither: it builds its sign-in callback on `webapp.public_url`. When `settings.webapp.public_url` is unset, set it to the address the backend actually used, the first of these that is an `http://` or `https://` URL (a blank or malformed value is skipped): `HERMES_DASHBOARD_PUBLIC_URL` (from `environment` or `environmentFiles`, which the module writes into the Hermes home's `.env`), then `settings.dashboard.public_url`. `settings.dashboard.trusted_proxies` already applies to the Webapp.
 
@@ -180,6 +180,11 @@ Check it with `hermes webapp --status` (a gateway that has just restarted takes 
 - **Desktop.** With `backend.mode = "none"`, the `programs.hermes-agent.desktop` wrapper no longer points the app at the backend (`HERMES_DESKTOP_REMOTE_URL`), and `backend.sessionTokenFile` has no effect. The app attaches to the gateway on this machine instead.
 
 See "What clients notice after the move" on the Web Dashboard page.
+
+### v1.0.8 additions
+
+- New deployments should enable the gateway's Webapp (port `9120`); `backend.mode` (`serve` / `dashboard` on `9119`) is legacy.
+- The service account now merges `settings` on activation and needs read access to `config.yaml`; use absolute `stateDir` / `workingDirectory` paths without `.` or `..`. Before upgrading, check that nested document directories created by older versions are writable by the service user (back them up before changing ownership).
 
 ## Related
 

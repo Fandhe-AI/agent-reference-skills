@@ -8,8 +8,8 @@ Marks a class as a Room entity, representing a table in the database.
 @Entity(tableName = "users")
 data class User(
     @PrimaryKey val id: Int,
-    @ColumnInfo(name = "first_name") val firstName: String?,
-    @ColumnInfo(name = "last_name") val lastName: String?
+    @ColumnInfo(name = "first_name") val firstName: String,
+    @ColumnInfo(name = "last_name") val lastName: String
 )
 ```
 
@@ -25,10 +25,11 @@ data class User(
 
 ## Notes
 
-- This is the Android Room persistence library (Kotlin, `androidx.room`) — distinct from the same-named concept in other skills.
+- This is the Android Room persistence library (Kotlin, `androidx.room3`, Room 3.0+) — distinct from the same-named concept in other skills.
 - Table and column names are case-insensitive in SQLite.
 - Room requires public fields or getter/setter access; Kotlin data classes are recommended.
 - Composite primary key example: `@Entity(primaryKeys = ["firstName", "lastName"])`.
+- Source: https://developer.android.com/training/data-storage/room/defining-data (retrieved 2026-12-23)
 
 ## Related
 
@@ -37,4 +38,4 @@ data class User(
 - [ForeignKey](./foreign-key.md)
 - [Ignore](./ignore.md)
 - [Embedded](./embedded.md)
-- [Fts4 / DatabaseView](./fts-database-view.md)
+- [Fts4 / Fts5 / DatabaseView](./fts-database-view.md)

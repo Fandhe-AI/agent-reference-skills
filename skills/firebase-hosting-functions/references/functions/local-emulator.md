@@ -51,7 +51,7 @@ firebase emulators:start
 set GOOGLE_APPLICATION_CREDENTIALS=path\to\key.json
 firebase emulators:start
 ```
-After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](https://firebase.google.com/docs/admin/setup). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
+After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](../admin-setup/setup.md). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
 ### Supported triggers
 - HTTPS functions
 - Callable functions
@@ -72,7 +72,7 @@ To trigger background events, modify back-end resources using the Emulator Suite
 
 To test custom event handlers for extensions that emit events, you must install the Cloud Functions and Eventarc emulators.
 
-The Cloud Functions runtime sets the `EVENTARC_EMULATOR` environment variable to `localhost:9299` in the current process if the Eventarc emulator is running. The Firebase Admin SDKs automatically connect to the Eventarc emulator when the `EVENTARC_EMULATOR` environment variable is set. You can modify the default port as discussed under [Configure Local Emulator Suite](../emulator-suite/install_and_configure.md).
+The Cloud Functions runtime sets the `CLOUD_EVENTARC_EMULATOR_HOST` environment variable (by default to `http://127.0.0.1:9299`) in the current process if the Eventarc emulator is running. The Firebase Admin SDKs automatically connect to the Eventarc emulator when this variable is set. You can modify the default port as discussed under [Configure Local Emulator Suite](../emulator-suite/install_and_configure.md).
 
 When environment variables are properly configured, the Firebase Admin SDK automatically sends events to the Eventarc emulator. In turn, the Eventarc emulator makes a call back to the Cloud Functions emulator to trigger any registered handlers.
 ### Cross-emulator behavior
@@ -104,6 +104,7 @@ Note that emulator output simulates deployment of functions by default in a spec
 ## Notes
 - Admin credentials come from a service account key. Do not commit the key file, and prefer least privilege over the App Engine default service account.
 - Corrected: the official page calls `admin.auth()`; the `firebase-admin` 14.7.0 root entry point has no `auth` export, so use `getAuth()` from `firebase-admin/auth`.
+- Corrected: the official page names the Eventarc variable `EVENTARC_EMULATOR`; `firebase-tools` 16.0.1 sets, and `firebase-admin` 14.7.0 reads, `CLOUD_EVENTARC_EMULATOR_HOST`.
 - Omitted: the `.runtimeconfig.json` steps, which apply to `functions.config()` (removed in `firebase-functions` 7.0.0), and the namespaced web API.
 - Emulated triggers default to `us-central1`, which may differ from your production region.
 - Adapted: the `helloWorld` emulator URL uses `http` instead of `https`.
