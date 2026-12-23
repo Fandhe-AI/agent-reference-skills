@@ -102,7 +102,19 @@ serve({ fetch: app.fetch, port: 3001 }, (info) => {
 });
 ```
 
+For Express and Hono, add the `dev` script from the [Vite quickstart](../redis/quickstart-vite.md) so `npm run dev` starts Vite and `server/index.ts` together; `--env-file=.env` loads the credentials:
+
+```json package.json
+{
+  "scripts": {
+    "dev": "concurrently \"vite\" \"tsx watch --env-file=.env server/index.ts\""
+  }
+}
+```
+
 ### Cloudflare Worker
+
+Set up the Cloudflare Vite plugin and `cloudflare.config.ts` as in the [Vite quickstart](../redis/quickstart-vite.md); `npm run dev` then runs both.
 
 ```shell Cloudflare Worker
 npm install @upstash/ratelimit @upstash/redis
@@ -240,3 +252,4 @@ const { success } = await tokenLimit.limit("user_123", { rate: promptTokens });
 - [Algorithms](./algorithms.md)
 - [Features](./features.md)
 - [Methods](./methods.md)
+- [Redis Quickstart: Vite](../redis/quickstart-vite.md)

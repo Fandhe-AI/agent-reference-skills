@@ -23,6 +23,8 @@ npm install @upstash/redis hono @hono/node-server
 npm install -D tsx concurrently
 ```
 
+Create the server in `server/index.ts`. `Redis.fromEnv()` reads the two variables from `process.env`:
+
 ```ts Express
 import express from "express";
 import { Redis } from "@upstash/redis";

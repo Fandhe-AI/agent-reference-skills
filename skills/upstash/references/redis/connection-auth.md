@@ -41,6 +41,7 @@ redis = Redis.from_env()
 - Two token types are available per database: **standard** (full privileges) and **read-only**
 - Credentials can also be passed as a query parameter: `?_token=TOKEN`
 - TCP connection string (Go, Rust, ioredis): `rediss://default:YOUR_TOKEN@YOUR_ENDPOINT:YOUR_PORT`; the token is the password (see Connect a TCP Client)
+- redis-py: pass `ssl=True` with the token as `password`. Jedis: `new Jedis(endpoint, port, true)` (the third argument turns on TLS), then `auth` with the token
 - IP allowlisting is available but has limitations in serverless environments where IPs are dynamic
 - Store credentials via environment variables or a secret management system — never hardcode them
 - ACL users can restrict access to specific commands and key patterns; available on paid plans
