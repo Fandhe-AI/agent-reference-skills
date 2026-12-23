@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/opus-5-5/migration-guide / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/opus-5-5/migration-guide (now redirects) ; current: https://platform.claude.com/docs/en/models/opus-5-6/migration-guide / last verified: 2026-10-17 -->
 
 # Claude Opus 5.5 migration guide
 
@@ -41,6 +41,7 @@ for block in response.content:
 - **From Sonnet 5:** mid-conversation system messages not available on Sonnet 5; minimum cacheable prompt 512 tokens (1,024 on Sonnet 5); none of the Opus 4.x required changes apply.
 - **Safety:** `stop_details.category` can include `"bio"`, `"cyber"`, `"reasoning_extraction"`; server-side fallback does not retry `reasoning_extraction`.
 - Claude Code: `/claude-api migrate this project to claude-opus-5-5` automates the model ID swap and parameter changes.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (checked 2026-12-23); this page keeps the earlier content. For the successor see `migration-opus-5-6.md`.
 
 ## Related
 
