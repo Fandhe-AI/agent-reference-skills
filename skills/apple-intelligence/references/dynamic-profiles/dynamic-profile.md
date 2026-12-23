@@ -1,5 +1,5 @@
 ---
-source: https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofile, https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofilebuilder
+source: https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofile, https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofilebuilder, https://developer.apple.com/documentation/foundationmodels/languagemodelsession/dynamicprofile/ondataentry(perform:)
 ---
 
 # LanguageModelSession.DynamicProfile
@@ -61,14 +61,23 @@ A type that represents a dynamic profile builder.
 | DynamicProfile | `typealias DynamicProfile = LanguageModelSession.DynamicProfile` | The dynamic profile type that a dynamic profile's body composes. |
 | Profile | `typealias Profile = LanguageModelSession.Profile` | The profile type that a dynamic profile activates. |
 | SessionProperty | `typealias SessionProperty = LanguageModelSession.SessionProperty` | A property wrapper that provides access to a session property from within a dynamic profile. |
+| SessionState | `typealias SessionState = LanguageModelSession.SessionState` | A property wrapper that stores session state. |
+| SessionBinding | `typealias SessionBinding = LanguageModelSession.SessionBinding` | A property wrapper that provides a binding to session state from a parent scope. |
 | historyTransform(_:) | `func historyTransform(_ transform: @escaping ([Transcript.Entry]) -> [Transcript.Entry]) -> some LanguageModelSession.DynamicProfile` | Applies a transformation to the history prior to invoking the model. |
 | onActivate(perform:) | `func onActivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action when this dynamic profile becomes active. |
 | onDeactivate(perform:) | `func onDeactivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action when this dynamic profile becomes inactive. |
 | onPrompt(perform:) | `@export(implementation) func onPrompt(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action before the model is invoked for this dynamic profile. |
+| onPrompt(perform:) | `func onPrompt(perform action: nonisolated(nonsending) sending @escaping (Transcript.Prompt) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action before the model is invoked for this dynamic profile. The closure receives the value. |
 | onReasoning(perform:) | `@export(implementation) func onReasoning(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever this dynamic profile produces reasoning. |
+| onReasoning(perform:) | `func onReasoning(perform action: nonisolated(nonsending) sending @escaping (Transcript.Reasoning) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever this dynamic profile produces reasoning. The closure receives the value. |
 | onResponse(perform:) | `@export(implementation) func onResponse(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action after this dynamic profile produces a response. |
+| onResponse(perform:) | `func onResponse(perform action: nonisolated(nonsending) sending @escaping (Transcript.Response) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action after this dynamic profile produces a response. The closure receives the value. |
 | onToolCall(perform:) | `@export(implementation) func onToolCall(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever a tool is called within this dynamic profile. |
+| onToolCall(perform:) | `func onToolCall(perform action: nonisolated(nonsending) sending @escaping (Transcript.ToolCall) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever a tool is called within this dynamic profile. The closure receives the value. |
 | onToolOutput(perform:) | `@export(implementation) func onToolOutput(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever a tool call output is received within this dynamic profile. |
+| onToolOutput(perform:) | `func onToolOutput(perform action: nonisolated(nonsending) sending @escaping (Transcript.ToolCall, Transcript.ToolOutput) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever a tool call output is received within this dynamic profile. The closure receives the value. |
+| onDataEntry(perform:) | `@export(implementation) func onDataEntry(perform action: nonisolated(nonsending) sending @escaping () async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action whenever this dynamic profile produces a data entry (iOS 27.3+). |
+| onDataEntry(perform:) | `func onDataEntry(perform action: nonisolated(nonsending) sending @escaping (Transcript.DataEntry) async throws -> Void) -> some LanguageModelSession.DynamicProfile` | Same, and the closure receives the data entry (iOS 27.3+). |
 | toolCallingMode(_:) | `func toolCallingMode(_ toolCallingMode: GenerationOptions.ToolCallingMode?) -> some LanguageModelSession.DynamicProfile` | Sets the tool-calling mode. |
 | model(_:) | `func model(_ model: any LanguageModel) -> some LanguageModelSession.DynamicProfile` | Sets the model. |
 | temperature(_:) | `func temperature(_ temperature: Double?) -> some LanguageModelSession.DynamicProfile` | Sets the model temperature. |
@@ -89,10 +98,13 @@ A type that represents a dynamic profile builder.
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicProfile` and `DynamicProfileBuilder`).
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicProfile` and `DynamicProfileBuilder`).
 - `DynamicInstructions` declares what content and tools the model sees; `LanguageModelSession.DynamicProfile.Profile` binds that content to how a single configuration runs (model, temperature, reasoning level, and so on).
 - A session is created from a dynamic profile with `init(profile:history:)`, or from dynamic instructions with `init(model:dynamicInstructions:history:)` (both listed under "Creating a session with a dynamic profile" in the official pages; see the sessions category for `LanguageModelSession`).
 - Official signature text keeps the typo "samping" in the `samplingMode(_:)` abstract.
+- `onDataEntry(perform:)` requires iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+. Data entries are only produced by models that accept the entry's content type through `supportsDataEntryType(_:)`; an error thrown in the closure propagates to the caller's `respond` or `response`.
+- `onPrompt`, `onReasoning`, `onResponse`, `onToolCall`, and `onToolOutput` each have two overloads on the same DocC page (the parameterized form is listed in `otherDeclarations`): a closure without parameters and one that receives the value(s).
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 
@@ -100,3 +112,4 @@ A type that represents a dynamic profile builder.
 - [LanguageModelSession.DynamicProfileModifier](./dynamic-profile-modifier.md)
 - [Dynamic profile helper types](./dynamic-profile-types.md)
 - [DynamicInstructions](./dynamic-instructions.md)
+- [SessionState / SessionBinding](../sessions/session-state.md)

@@ -1,5 +1,5 @@
 ---
-source: https://developer.apple.com/documentation/evaluations/evaluation, https://developer.apple.com/documentation/evaluations/evaluation/evaluators-swift.typealias, https://developer.apple.com/documentation/evaluations/evaluatorsbuilder
+source: https://developer.apple.com/documentation/evaluations/evaluation, https://developer.apple.com/documentation/evaluations/evaluation/evaluators-swift.typealias, https://developer.apple.com/documentation/evaluations/evaluatorsbuilder, https://developer.apple.com/documentation/evaluations/evaluation/computesirimetrics(into:)
 ---
 
 # Evaluation
@@ -73,6 +73,7 @@ func buildEvaluators() -> [any EvaluatorProtocol<ModelSample<String>, ModelSubje
 | name | The evaluation's name in results. Defaults to the type name; override for a custom one. |
 | evaluators | The evaluators to apply to each sample and its corresponding subject. |
 | aggregateMetrics(using:) | Aggregates the collected metric results. |
+| computeSiriMetrics(into:) | Adds the Siri report summary cards to a `MetricsAggregator` (27.3+). Declared as `static func computeSiriMetrics(into aggregator: inout MetricsAggregator)`. |
 | run(info:) | Runs the evaluation against the dataset and computes metric results. |
 | inputColumn | A typed column descriptor for the input samples in the detailed DataFrame. |
 | responseColumn | A typed column descriptor for the model responses in the detailed DataFrame. |
@@ -82,9 +83,10 @@ func buildEvaluators() -> [any EvaluatorProtocol<ModelSample<String>, ModelSubje
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+, Xcode 27.0+. Source: DocC JSON fetched 2026-10-16.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+, Xcode 27.0+. Source: DocC JSON fetched 2026-12-23.
 - Apple's Evaluations framework runs on-device in the Apple toolchain with Swift types (`Evaluation`, `Metric`, `Evaluator`). It is distinct from cloud evals APIs; for OpenAI Evals / graders see openai-evals-tuning, and for Claude prompt evaluation see anthropic-prompt-eval.
 - Related Apple articles: "Evaluating language model responses", "Designing effective evaluations", sample "Book Tracker: Using Evaluations to evaluate an intelligent feature", "Evaluating a Core AI model".
+- `computeSiriMetrics(into:)` requires iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+. Call it from `aggregateMetrics(using:)` to keep the standard report, for example before adding cards of your own.
 
 ## Related
 

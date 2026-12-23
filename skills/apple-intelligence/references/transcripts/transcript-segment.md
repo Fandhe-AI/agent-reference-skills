@@ -77,9 +77,10 @@ struct AttachmentSegment
 
 ## Notes
 
-- Availability, `Segment` / `TextSegment` / `StructuredSegment`: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+.
-- Availability, `AttachmentSegment`: iOS 27.0+, iPadOS 27.0+, macOS 27.0+, Mac Catalyst 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability, `Segment` / `TextSegment` / `StructuredSegment`: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability, `AttachmentSegment`: iOS 27.0+, iPadOS 27.0+, macOS 27.0+, Mac Catalyst 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - `StructuredSegment.init(id:source:content:)` and `StructuredSegment.source` are deprecated; use `schemaName` instead.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

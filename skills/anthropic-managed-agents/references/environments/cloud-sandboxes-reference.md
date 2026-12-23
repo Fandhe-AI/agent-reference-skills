@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference / last verified: 2026-10-17 (network row updated 2026-12-23) -->
 
 # Cloud sandbox reference
 
@@ -53,7 +53,7 @@ Common Python data and document libraries (NumPy, pandas, Matplotlib, openpyxl, 
 | Architecture | x86_64 (amd64) |
 | Memory | Up to 8 GB |
 | Disk space | Up to 10 GB |
-| Network | API-created environments default to `unrestricted` networking; sandboxes provisioned through Claude Studio default to `limited` |
+| Network | `unrestricted` or `limited`, set on each environment (default when created through the API: `unrestricted`) |
 
 ## Notes
 

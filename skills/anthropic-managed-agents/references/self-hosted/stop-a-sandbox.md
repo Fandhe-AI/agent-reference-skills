@@ -1,12 +1,12 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox / last verified: 2026-12-23 -->
 
 # Stop a sandbox on your server
 
-Stop a sandbox by hand on a self-hosted Claude Managed Agents server when you suspect it is compromised (code can freeze its worker and keep running with the sandbox's network access) or its session is still `pausing` after a minute. Covers the same releases as the pause page.
+Stop a sandbox by hand on a self-hosted Claude Managed Agents server when you suspect it is compromised (code can freeze its worker and keep running with the sandbox's network access) or its session is still `pausing` after a minute.
 
 ## Signature / Usage
 
-Stop the sandbox with your session's ID. Docker Compose:
+**First pause the session's own agent** (which can be a coordinator; see `./pause-an-agent.md`), or a new sandbox can repeat the tool call. If the session has ended, stopping its sandbox can delete its files, so decide whether to copy them first. Then stop the sandbox with your session's ID, and continue with steps 2 and 3 below. Docker Compose:
 
 ```bash
 docker kill $(docker ps -q \
@@ -105,8 +105,8 @@ After step 7, skip steps 2 and 3 of "Stop a sandbox".
 ## Notes
 
 - Access to self-hosted Claude Managed Agents is requested through your Anthropic account team.
-- The official page also shows the force-stop request in Python, TypeScript, C#, Go, Java, PHP, and Ruby (`environments.work.stop` with `force` set); the cURL and CLI forms are kept here.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox.md (fetched 2026-12-10)
+- The official page also shows the force-stop request in Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust (`environments.work.stop` with `force` set); the cURL and CLI forms are kept here.
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/stop-a-sandbox.md (fetched 2026-12-23)
 
 ## Related
 

@@ -39,7 +39,7 @@ npx @biomejs/biome init
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
   "files": { "ignoreUnknown": false },
   "formatter": { "enabled": true, "indentStyle": "tab" },
@@ -85,5 +85,5 @@ biome ci
 ## Notes
 
 - 公式の `/guides/getting-started` は `/installation/quick-start` へリダイレクトされる
-- The output of `biome init` (`$schema` is 2.6.10) was confirmed by running the 2.6.10 CLI. The message shown after running still displays the old URL `https://biomejs.dev/guides/getting-started/` in 2.6.10
+- The output of `biome init` (`$schema` is 2.6.12) was confirmed by running the 2.6.12 CLI (2026-12-23). The message shown after running still displays the old URL `https://biomejs.dev/guides/getting-started/` in 2.6.12
 - Source: https://biomejs.dev/installation/quick-start/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)

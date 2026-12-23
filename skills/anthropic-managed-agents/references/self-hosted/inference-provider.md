@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 (feature support by provider, short-lived token settings: 2026-12-23) -->
 
 # Inference provider
 
@@ -16,7 +16,7 @@ inference:
   region: us-east-1
   #model_id_prefix: global.anthropic.
   #model_id_overrides:
-  #  claude-opus-5-5: us.anthropic.claude-opus-5-5
+  #  claude-opus-5-6: us.anthropic.claude-opus-5-6
 ```
 
 Claude Models on Google Cloud (Google managed):
@@ -38,7 +38,7 @@ inference:
   foundry:
     resource: my-resource
   #model_id_overrides:
-  #  claude-opus-5-5: team-a-opus
+  #  claude-opus-5-6: team-a-opus
 ```
 
 Model gateway, `format: bedrock-invoke` with one long-lived key (name the environment variable, never the value):
@@ -51,7 +51,7 @@ inference:
     format: bedrock-invoke
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "us.anthropic.claude-opus-5-5"
+      claude-opus-5-6: "us.anthropic.claude-opus-5-6"
       claude-sonnet-5: "us.anthropic.claude-sonnet-5"
   credentials:
     supplier: env
@@ -68,7 +68,7 @@ inference:
     format: anthropic-messages
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "corp-claude-opus"
+      claude-opus-5-6: "corp-claude-opus"
       claude-sonnet-5: "corp-claude-sonnet"
 ```
 
@@ -81,7 +81,7 @@ inference:
     format: vertex-raw-predict
     # Quote every model_map value.
     model_map:
-      claude-opus-5-5: "claude-opus-5-5"
+      claude-opus-5-6: "claude-opus-5-6"
       claude-sonnet-5: "claude-sonnet-5"
 ```
 
@@ -189,26 +189,40 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 |---------|-------------|
 | `assertion.url` | HTTP callback you build; returns an assertion (usually a JWT) |
 | `assertion.auth` | How the server authenticates to the callback: `{ type: mtls, cert_file, key_file }` or `{ type: bearer_file, token_file: /etc/callback/token }` |
-| `exchange` | Your OAuth token endpoint; the server sends only `grant_type` and the assertion, with no client ID or secret. Leave it out if your endpoint needs more, and have the callback return the access token in `assertion` |
+| `exchange` | Your OAuth token endpoint. By default the server sends it only `grant_type` and the assertion. If it requires more, add `client_id`, `scope`, `params`, or `auth` (see "Short-lived gateway tokens" in [Configuration reference](./configuration-reference.md)). If those aren't enough, leave out `exchange` and have the callback return the access token itself in `assertion` |
 | callback `reuse` | `session` (default; only the requesting session) or `deployment` (shared; only for a token naming your organization and no person) |
 | callback `principal` | Caller that created the session; for single sign-on `issuer` is the caller's `issuer_url` and `subject` the caller's subject; for the server API key `{"issuer": "cma", "subject": "server"}` |
 | `azure.scope` | Application ID URI or application ID of the gateway's own app registration, followed by `/.default` |
+
+### Feature support by provider
+
+| Feature | Supported with |
+| --- | --- |
+| `web_search` | `anthropic`, `vertex`, `foundry`, `gateway` with `anthropic-messages` |
+| `web_fetch` | `anthropic`, `foundry`, `gateway` with `anthropic-messages` |
+| `inference_geo` | `anthropic` only (other providers refuse requests that set it; existing agents keep running and still show their region, but the server ignores it without warning, so before you switch from `anthropic` check that the new provider runs in the region that your agents pin) |
+| Server-side model fallback (on by default, except region-pinned agents) | `anthropic` only; set `inference.model_fallback: false` to allow only the models your agents name |
+| Fast mode | `anthropic` and `anthropic-messages` gateways accept it by default for Claude Fable 5.2, Opus 5.5, Opus 5; off by default with `bedrock` and other gateway formats (set `fast_supported` in the model entry); not on `vertex` |
+| Async tools | `anthropic`, `bedrock`, `vertex`, `foundry` (not `gateway` or AWS GovCloud) |
+
+With an unsupported provider, web tools are silently missing (the agent definition still lists them). Custom tools, MCP tools, and worker tools work with every provider. On Microsoft Foundry, fast mode is the separate model `claude-opus-5-5-fast` (deploy it under that name, add it under `models.settings`, leave out `speed`); don't set `fast_supported` on standard `claude-opus-5-5`.
 
 ## Notes
 
 - This is the self-hosted Claude Managed Agents server (you host the whole service). It is not a `self_hosted` environment / self-hosted sandbox (see `../environments/self-hosted-sandboxes.md` and the `../environments/self-hosted-sandboxes*.md` pages): there Anthropic hosts the service and you host only the tool-execution worker.
 - Access to self-hosted Claude Managed Agents requires contacting your Anthropic account team.
 - Under every provider except `anthropic`, the server needs no Claude API key and ignores `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, and `ANTHROPIC_BASE_URL`; the exception is a model gateway whose key you tell the server to read from one of those variables.
-- Agents name models by Claude API IDs such as `claude-opus-5-5`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. Some tools and agent settings depend on the provider (see the differences page).
+- Agents name models by Claude API IDs such as `claude-opus-5-6`; the server translates the ID, so an agent definition works unchanged under any provider that serves that model. Some tools and agent settings depend on the provider (see the differences page).
 - Cloud credentials: on Docker Compose, pass each variable and file to the server (configuration reference). On Kubernetes the server chart passes no AWS, Google Cloud, or Azure variables, so use workload identity: create a service account with your cloud's workload identity annotation (named in the chart's `values.yaml`) and set `server.serviceAccountName`; on AKS also set `server.azureWorkloadIdentity: true`.
 - Bedrock: the server reads Bedrock's model lists so agents can use a model newer than the server's release.
 - Foundry: a request names a deployment and the server sends the model ID as the deployment name; map differently named deployments with `model_id_overrides`. Both IDs in an override must name the same model.
-- Gateway on Kubernetes: the chart cannot pass a variable of your own but does pass `ANTHROPIC_AUTH_TOKEN` read from the `cma-server-upstream` Secret, so set `env: { var: ANTHROPIC_AUTH_TOKEN }` and put the key in that Secret under that name. With `earlierNames: true` the Secret has another name (see the upgrade page's object names table). For callback certificate files, put them in a Secret named in `server.extensionFiles.secretName` and point `cert_file` / `key_file` at `/run/cma-server/extension-files/`.
+- Gateway on Kubernetes: the chart cannot pass a variable of your own but does pass `ANTHROPIC_AUTH_TOKEN` read from the `cma-server-upstream` Secret, so set `env: { var: ANTHROPIC_AUTH_TOKEN }` and put the key in that Secret under that name. With `earlierNames: true` the Secret has another name (see the upgrade page's object names table). For short-lived tokens, put the certificate files and any client secret in a Secret, name it in `server.extensionFiles.secretName`, and point `cert_file`, `key_file`, and `secret_file` at their paths under `/run/cma-server/extension-files/`.
 - With `format: vertex-raw-predict` the `credentials` block stays as is; the server sends your gateway's own credential and no Google credential.
 - If the callback or token endpoint fails, the turn ends with a `session.error` of type `model_request_failed_error` and the session stays usable; the reason is in the server log on a line containing `credential supplier failed`. If the token endpoint reply has no `expires_in` and the token has no `exp` claim, the server sends the token but does not store it and asks again on every model call. Other settings such as `renew_before`, `ca_file`, and `streaming`, and `inference.headers`, are in the configuration reference.
 - `azure` supplier: name only the gateway's own registration (a token for another resource would let whoever runs the gateway act as the server there). The token is issued to the server's own Azure identity and names no person; a gateway that must know the caller needs `oauth_exchange`. Assign any required app role before starting the server (a later assignment takes effect only when the server gets another token). Run a turn through your gateway before relying on this supplier.
 - Check the provider: the `upstream credential resolved` log line says only that a credential was found, not that the account has a model enabled; a missing model shows up as a `session.error` on the first turn using it.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider.md (fetched 2026-11-14)
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider.md (fetched 2026-11-14; short-lived token settings updated 2026-12-23)
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support.md (fetched 2026-12-23).
 
 ## Related
 
