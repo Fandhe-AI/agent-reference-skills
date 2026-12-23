@@ -57,7 +57,7 @@ gcloud memorystore instances create my-instance \
 
 ### Create an IPv6 instance (Preview)
 
-To specify the IP version of a multi-zone instance's endpoint (`ipVersion` is `IPV4` or `IPV6`; default `IPV4`; it can't be changed after creation), use `gcloud beta memorystore instances create`. Requires internal IPv6 on the VPC network and a service connection policy with `IPV4_IPV6` or `IPV6_ONLY` subnetworks (see [networking](../memorystore-valkey-security/networking.md)).
+To specify the IP version of a multi-zone or single-zone instance's endpoint (`ipVersion` is `IPV4` or `IPV6`; default `IPV4`; it can't be changed after creation), use `gcloud beta memorystore instances create`. Requires internal IPv6 on the VPC network and a service connection policy with `IPV4_IPV6` or `IPV6_ONLY` subnetworks (see [networking](../memorystore-valkey-security/networking.md)).
 
 ```bash
 gcloud beta memorystore instances create my-instance \

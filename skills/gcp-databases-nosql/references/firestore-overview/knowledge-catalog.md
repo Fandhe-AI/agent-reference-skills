@@ -16,7 +16,7 @@ system=Firestore AND type=Database
 
 Query a specific asset type, where `QUERY_STRING` is `firestore-database` or `firestore-schema`:
 
-```bash
+```text
 type="projects/dataplex-types/locations/global/entryTypes/QUERY_STRING"
 ```
 
