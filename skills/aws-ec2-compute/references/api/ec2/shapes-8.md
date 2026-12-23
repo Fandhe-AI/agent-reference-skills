@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 8/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L123048-L123058 (shape `PayerResponsibility`, lines 123048-123058 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L124360-L124370 (shape `PayerResponsibility`, lines 124360-124370 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#PayerResponsibility": {
@@ -199,6 +199,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VolumeOwnerId` | string | no |  | The ID of the Amazon Web Services account that owns the volume.<br>This parameter is returned only for volumes that are attached to Amazon Web Services-managed resources. |
 | `Operator` | [OperatorResponse](shapes-8.md#operatorresponse) | no |  | The service provider that manages the EBS volume. |
 | `EbsCardIndex` | integer | no |  | The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0. |
+| `MultiAvailabilityZoneConfiguration` | [MultiAvailabilityZoneVolumeConfiguration](shapes-15.md#multiavailabilityzonevolumeconfiguration) | no |  | Reserved for future use. |
+| `TrimState` | [TrimState](shapes-15.md#trimstate) | no |  | A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.<br>Valid values:<br>- `enabled`: The volume reports TRIM support to the operating system.<br>- `disabled`: The volume does not report TRIM support to the operating system. |
 
 ### FirewallStatefulRule
 
@@ -289,16 +291,6 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `InstanceId` | string | no |  | The ID of the instance. |
 | `Platform` | [PlatformValues](shapes-8.md#platformvalues) | no |  | The instance operating system. |
 | `Volumes` | list<[ImportInstanceVolumeDetailItem](shapes-4.md#importinstancevolumedetailitem)> | no |  | The volumes. |
-
-### InstanceBlockDeviceMapping
-
-- Kind: structure
-- Describes a block device mapping.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DeviceName` | string | no |  | The device name. |
-| `Ebs` | [EbsInstanceBlockDevice](shapes-8.md#ebsinstanceblockdevice) | no |  | Parameters used to automatically set up EBS volumes when the instance is launched. |
 
 ### InstanceNetworkInterface
 
@@ -1468,7 +1460,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `PeeringConnectionOptions`: the model description of `AllowEgressFromLocalClassicLinkToRemoteVpc` says "Deprecated."; the model description of `AllowEgressFromLocalVpcToRemoteClassicLink` says "Deprecated.".
 - Deprecated: members of the data type `PeeringConnectionOptionsRequest`: the model description of `AllowEgressFromLocalClassicLinkToRemoteVpc` says "Deprecated."; the model description of `AllowEgressFromLocalVpcToRemoteClassicLink` says "Deprecated.".
 

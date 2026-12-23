@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
 ---
 
 # AWS Storage Gateway operations (storage-gateway) (part 2/3)
@@ -196,6 +196,7 @@ Response (`DescribeSMBSettingsOutput`):
 | `SMBSecurityStrategy` | [SMBSecurityStrategy](shapes-1.md#smbsecuritystrategy) |  | The type of security strategy that was specified for file gateway.<br>- `ClientSpecified`: If you choose this option, requests are established based on what is negotiated by the client. This option is recommended when you want to maximize compatibility across different clients in your environment. Supported only for S3 File Gateway.<br>- `MandatorySigning`: If you choose this option, File Gateway only allows connections from SMBv2 or SMBv3 clients that have signing turned on. This option works with SMB clients on Microsoft Windows Vista, Windows Server 2008, or later.<br>- `MandatoryEncryption`: If you choose this option, File Gateway only allows connections from SMBv3 clients that have encryption turned on. Both 256-bit and 128-bit algorithms are allowed. This option is recommended for environments that handle sensitive data. It works with SMB clients on Microsoft Windows 8, Windows Server 2012, or later.<br>- `MandatoryEncryptionNoAes128`: If you choose this option, File Gateway only allows connections from SMBv3 clients that use 256-bit AES encryption algorithms. 128-bit algorithms are not allowed. This option is recommended for environments that handle sensitive data. It works with SMB clients on Microsoft Windows 8, Windows Server 2012, or later. |
 | `FileSharesVisible` | boolean |  | The shares on this gateway appear when listing shares. Only supported for S3 File Gateways. |
 | `SMBLocalGroups` | [SMBLocalGroups](shapes-1.md#smblocalgroups) |  | A list of Active Directory users and groups that have special permissions for SMB file shares on the gateway. |
+| `SMBLdapsSettings` | [SMBLdapsSettings](shapes-1.md#smbldapssettings) |  | The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways. |
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
@@ -226,7 +227,7 @@ Response (`DescribeSnapshotScheduleOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeSnapshotSchedule`, lines 4457-4470 of the model file, verbatim): To describe snapshot schedule for gateway volume
+Example from the model (`smithy.api#examples` of `DescribeSnapshotSchedule`, lines 4463-4476 of the model file, verbatim): To describe snapshot schedule for gateway volume
 
 ```json
           {
@@ -267,7 +268,7 @@ Response (`DescribeStorediSCSIVolumesOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeStorediSCSIVolumes`, lines 4553-4580 of the model file, verbatim): To describe the volumes of a gateway
+Example from the model (`smithy.api#examples` of `DescribeStorediSCSIVolumes`, lines 4559-4586 of the model file, verbatim): To describe the volumes of a gateway
 
 ```json
           {
@@ -380,7 +381,7 @@ Response (`DescribeTapesOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeTapes`, lines 4784-4813 of the model file, verbatim): To describe virtual tape(s) associated with gateway
+Example from the model (`smithy.api#examples` of `DescribeTapes`, lines 4790-4819 of the model file, verbatim): To describe virtual tape(s) associated with gateway
 
 ```json
           {
@@ -440,7 +441,7 @@ Response (`DescribeUploadBufferOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeUploadBuffer`, lines 4896-4911 of the model file, verbatim): To describe upload buffer of a gateway
+Example from the model (`smithy.api#examples` of `DescribeUploadBuffer`, lines 4902-4917 of the model file, verbatim): To describe upload buffer of a gateway
 
 ```json
           {
@@ -461,7 +462,7 @@ Example from the model (`smithy.api#examples` of `DescribeUploadBuffer`, lines 4
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeUploadBuffer`, lines 4912-4927 of the model file, verbatim): To describe upload buffer of gateway
+Example from the model (`smithy.api#examples` of `DescribeUploadBuffer`, lines 4918-4933 of the model file, verbatim): To describe upload buffer of gateway
 
 ```json
           {
@@ -510,7 +511,7 @@ Response (`DescribeVTLDevicesOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeVTLDevices`, lines 4995-5046 of the model file, verbatim): To describe virtual tape library (VTL) devices of a single gateway
+Example from the model (`smithy.api#examples` of `DescribeVTLDevices`, lines 5001-5052 of the model file, verbatim): To describe virtual tape library (VTL) devices of a single gateway
 
 ```json
           {
@@ -592,7 +593,7 @@ Response (`DescribeWorkingStorageOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DescribeWorkingStorage`, lines 5132-5147 of the model file, verbatim): To describe the working storage of a gateway [Depreciated]
+Example from the model (`smithy.api#examples` of `DescribeWorkingStorage`, lines 5138-5153 of the model file, verbatim): To describe the working storage of a gateway [Depreciated]
 
 ```json
           {
@@ -658,7 +659,7 @@ Response (`DisableGatewayOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `DisableGateway`, lines 5326-5335 of the model file, verbatim): To disable a gateway when it is no longer functioning
+Example from the model (`smithy.api#examples` of `DisableGateway`, lines 5332-5341 of the model file, verbatim): To disable a gateway when it is no longer functioning
 
 ```json
           {
@@ -873,7 +874,7 @@ Response (`ListGatewaysOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ListGateways`, lines 7091-7109 of the model file, verbatim): To lists region specific gateways per AWS account
+Example from the model (`smithy.api#examples` of `ListGateways`, lines 7142-7160 of the model file, verbatim): To lists region specific gateways per AWS account
 
 ```json
           {
@@ -920,7 +921,7 @@ Response (`ListLocalDisksOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ListLocalDisks`, lines 7179-7207 of the model file, verbatim): To list the gateway's local disks
+Example from the model (`smithy.api#examples` of `ListLocalDisks`, lines 7230-7258 of the model file, verbatim): To list the gateway's local disks
 
 ```json
           {
@@ -981,7 +982,7 @@ Response (`ListTagsForResourceOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 7262-7280 of the model file, verbatim): To list tags that have been added to a resource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 7313-7331 of the model file, verbatim): To list tags that have been added to a resource
 
 ```json
           {
@@ -1102,7 +1103,7 @@ Response (`ListVolumeRecoveryPointsOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ListVolumeRecoveryPoints`, lines 7555-7571 of the model file, verbatim): To list recovery points for a gateway
+Example from the model (`smithy.api#examples` of `ListVolumeRecoveryPoints`, lines 7606-7622 of the model file, verbatim): To list recovery points for a gateway
 
 ```json
           {
@@ -1151,7 +1152,7 @@ Response (`ListVolumesOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ListVolumes`, lines 7625-7655 of the model file, verbatim): To list the iSCSI stored volumes of a gateway
+Example from the model (`smithy.api#examples` of `ListVolumes`, lines 7676-7706 of the model file, verbatim): To list the iSCSI stored volumes of a gateway
 
 ```json
           {
@@ -1258,7 +1259,7 @@ Response (`RemoveTagsFromResourceOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 8343-8356 of the model file, verbatim): To remove tags from a resource
+Example from the model (`smithy.api#examples` of `RemoveTagsFromResource`, lines 8394-8407 of the model file, verbatim): To remove tags from a resource
 
 ```json
           {
@@ -1299,7 +1300,7 @@ Response (`ResetCacheOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `ResetCache`, lines 8426-8435 of the model file, verbatim): To reset cache disks in error status
+Example from the model (`smithy.api#examples` of `ResetCache`, lines 8477-8486 of the model file, verbatim): To reset cache disks in error status
 
 ```json
           {
@@ -1337,7 +1338,7 @@ Response (`RetrieveTapeArchiveOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `RetrieveTapeArchive`, lines 8524-8534 of the model file, verbatim): To retrieve an archived tape from the VTS
+Example from the model (`smithy.api#examples` of `RetrieveTapeArchive`, lines 8575-8585 of the model file, verbatim): To retrieve an archived tape from the VTS
 
 ```json
           {
@@ -1376,7 +1377,7 @@ Response (`RetrieveTapeRecoveryPointOutput`):
 
 Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatewayRequestException`](shapes-1.md#invalidgatewayrequestexception)
 
-Example from the model (`smithy.api#examples` of `RetrieveTapeRecoveryPoint`, lines 8595-8605 of the model file, verbatim): To retrieve the recovery point of a virtual tape
+Example from the model (`smithy.api#examples` of `RetrieveTapeRecoveryPoint`, lines 8646-8656 of the model file, verbatim): To retrieve the recovery point of a virtual tape
 
 ```json
           {
@@ -1441,13 +1442,13 @@ Errors: [`InternalServerError`](shapes-1.md#internalservererror), [`InvalidGatew
 ## Notes
 
 - Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/).".
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `DescribeWorkingStorage` says "Returns information about the working storage of a gateway. This operation is only supported in the stored volumes gateway type. This operation is deprecated in cached volumes API version (20120630). Use DescribeUploadBuffer instead.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/storagegateway/2013-06-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/storagegateway/2013-06-30/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/storagegateway/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/storagegateway/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
