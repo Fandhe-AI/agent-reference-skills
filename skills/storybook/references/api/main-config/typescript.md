@@ -8,8 +8,8 @@ Manages how Storybook processes TypeScript files, including type checking and Re
 {
   check?: boolean;
   checkOptions?: CheckOptions;
-  docgenSpecifier?: string; // React / Angular / Svelte only
-  docgenTsconfig?: 'auto' | 'full' | string; // React / Angular / Vue / Web Components / Svelte
+  docgenSpecifier?: string;
+  docgenTsconfig?: 'auto' | 'full' | string;
   reactDocgen?: 'react-docgen' | 'react-docgen-typescript' | false;
   reactDocgenTypescriptOptions?: ReactDocgenTypescriptOptions;
   skipCompiler?: boolean;
@@ -75,7 +75,7 @@ export default defineMain({
 | `check` | `boolean` | — | Runs `fork-ts-checker-webpack-plugin` (Webpack only) |
 | `checkOptions` | `CheckOptions` | — | Options passed to `fork-ts-checker-webpack-plugin` |
 | `docgenSpecifier` | `string` | `'typescript'` | (React / Angular / Svelte) The TypeScript package Storybook loads to read component types for Controls and the Docs args table. A package name, a `file:` URL, or a path to the package's folder (absolute or relative to the config directory), without a subpath such as `/sync`. `@storybook/angular-vite` reads it. Only server-side docgen reads it |
-| `docgenTsconfig` | `'auto' \| 'full' \| string` | `'auto'` | (React / Angular / Vue / Web Components / Svelte) Chooses the files the TypeScript program of server-side docgen is built from. Builder docgen ignores it. See [docgenTsconfig](#docgentsconfig) |
+| `docgenTsconfig` | `'auto' \| 'full' \| string` | `'auto'` | (React / Angular / Vue / Web Components / Svelte) Chooses the files the TypeScript program of server-side docgen is built from. Builder docgen ignores it. For Angular, `@storybook/angular-vite` reads it. See [docgenTsconfig](#docgentsconfig) |
 | `reactDocgen` | `'react-docgen' \| 'react-docgen-typescript' \| false` | `'react-docgen'` (if `@storybook/react` installed and `docgenServer` is off) | (Deprecated) Selects which library parses React component props on the legacy builder-based path |
 | `reactDocgenTypescriptOptions` | `ReactDocgenTypescriptOptions` | — | (Deprecated) Options passed to the react-docgen-typescript-plugin when `react-docgen-typescript` is enabled and `docgenServer` is off |
 | `skipCompiler` | `boolean` | — | Disables TypeScript compiler processing for Webpack5 builds |
@@ -92,7 +92,7 @@ export default defineMain({
 
 ### docgenTsconfig
 
-The program is always built from your preview file (`.storybook/preview.ts`) as well, so whatever it imports is seen, with the program's compiler options. Next to it:
+The program is always built from your preview file (`.storybook/preview.ts`) as well, so whatever it imports is seen, with the program's compiler options. Next to it (for Angular, `@storybook/angular-vite` reads this option):
 
 - `'auto'` (default): Storybook uses the closest `tsconfig.json` that includes each file, with all its compiler options, but builds the program from that tsconfig's story files (the files your `stories` entries match) and its `.d.ts` files outside `node_modules`. Your components and the files they use come in through the imports of the stories and the preview file.
 - `'full'`: Storybook uses the closest `tsconfig.json` that includes each file, and builds the program from every file that tsconfig includes, as your editor does.
