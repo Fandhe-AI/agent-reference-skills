@@ -160,7 +160,7 @@ The same rule applies to anything else JSON-serialisable: a list, a Pydantic mod
 
 `mime_type` is yours to declare, and it defaults to `text/plain`. The SDK never inspects what you return to guess it, so a `dict` resource you don't label is still advertised as plain text.
 
-A client can also **subscribe** to a resource and be notified when it changes; that's the client's half of the story and it lives in **[The Client](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/index.md)**.
+A client can also **subscribe** to a resource and be notified when it changes; that's the client's half of the story and it lives in **[The Client](../py-client/overview.md)**.
 
 ### Recap
 

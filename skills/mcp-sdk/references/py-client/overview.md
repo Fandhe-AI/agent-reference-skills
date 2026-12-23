@@ -380,7 +380,7 @@ if __name__ == "__main__":
     anyio.run(main)
 ```
 
-`list_all_tools` is correct against every server. `MCPServer` returns everything in one page, so `next_cursor` is `None` and the loop runs once, which is why most code never writes it. Servers that genuinely page, and the rules cursors obey, are in **[Pagination](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/pagination.md)**.
+`list_all_tools` is correct against every server. `MCPServer` returns everything in one page, so `next_cursor` is `None` and the loop runs once, which is why most code never writes it. Servers that genuinely page, and the rules cursors obey, are in **[Pagination](../py-advanced/pagination.md)**.
 
 ### Timeouts
 

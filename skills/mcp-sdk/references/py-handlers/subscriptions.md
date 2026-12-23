@@ -122,9 +122,9 @@ def file(name: str) -> str:
 - `ctx.params` is the raw request, so the middleware validates it into `SubscriptionsListenRequestParams` itself and reads the filter the client asked for.
 - Refusal is a raised `MCPError` before `call_next(ctx)`: the client gets that error and no stream, and the connection carries on. Keep the message uniform, naming no URI, so a refusal never confirms which URIs are protected.
 - One `can_access(user, uri)` answers both questions. The resource handler asks it on `resources/read`; the middleware asks it on `subscriptions/listen`. Swap the table for a database or your RBAC system and both stay in step.
-- The decision holds for the stream's lifetime. If a caller's permissions can change while it is open, [check each notification too](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/middleware.md#stopping-notifications-when-a-user-loses-access). If their token expires, end their connection.
+- The decision holds for the stream's lifetime. If a caller's permissions can change while it is open, [check each notification too](../py-advanced/middleware.md#stopping-notifications-when-a-user-loses-access). If their token expires, end their connection.
 
-The full middleware contract, including what else it wraps and why it is marked provisional, is on **[Middleware](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/middleware.md)**.
+The full middleware contract, including what else it wraps and why it is marked provisional, is on **[Middleware](../py-advanced/middleware.md)**.
 
 ### The client end
 
@@ -164,7 +164,7 @@ async def main() -> None:
         await follow_board(client)
 ```
 
-Entering `client.listen(...)` sends the request and waits for your acknowledgment, so the stream is live when the block starts, and each typed event is a cue to refetch, never a payload. That is the whole contract in one screen. Everything else about the client end lives on its own page: watching beside a main flow, stream endings, and re-listening. See **[Subscriptions](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/subscriptions.md)** under *Clients*.
+Entering `client.listen(...)` sends the request and waits for your acknowledgment, so the stream is live when the block starts, and each typed event is a cue to refetch, never a payload. That is the whole contract in one screen. Everything else about the client end lives on its own page: watching beside a main flow, stream endings, and re-listening. See **[Subscriptions](../py-client/subscriptions.md)** under *Clients*.
 
 ### Scaling past one process
 
@@ -334,12 +334,12 @@ server = Server(
 - A client opts in with one `subscriptions/listen` request, and the response is the stream. Serving it is built in.
 - You publish with `ctx.notify_*`, and the SDK does the stamping, filtering, and lifecycle work.
 - Events are cues, not payloads. Both ends refetch.
-- The client end is `async with client.listen(...)`: **[Subscriptions](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/subscriptions.md)** under *Clients* is that story.
+- The client end is `async with client.listen(...)`: **[Subscriptions](../py-client/subscriptions.md)** under *Clients* is that story.
 - On the low-level `Server` you assemble the same parts yourself: a bus, `ListenHandler(bus)`, the `on_subscriptions_listen` slot.
 - Scaling out means implementing `SubscriptionBus`, two methods, and passing it as `MCPServer(subscriptions=...)`.
 - Nothing to publish, or replicas with no shared bus: `MCPServer(subscriptions=False)` advertises no change notifications and holds no stream.
 
-Running the server that serves all this, behind one replica or twenty, is **[Deploy & scale](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/deploy.md)**.
+Running the server that serves all this, behind one replica or twenty, is **[Deploy & scale](../py-run/deploy.md)**.
 
 ## Notes
 

@@ -10,7 +10,7 @@ user-invocable: false
 
 # MCP SDK
 
-Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行、サーバー実装（tools / resources / prompts とハンドラー内の機能）、クライアント（接続、transport、OAuth、コールバック、購読、キャッシュ、middleware、複数サーバー）、公開と認可、低レベル API と拡張。
+Model Context Protocol の公式 SDK の利用法リファレンス。収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行、サーバー実装（tools / resources / prompts とハンドラー内の機能）、クライアント（接続、transport、OAuth、コールバック、購読、キャッシュ、middleware、複数サーバー）、公開と認可、低レベル API と拡張。
 
 ## 対象バージョン
 
@@ -33,144 +33,159 @@ v1（TypeScript の `@modelcontextprotocol/sdk`、Python の `mcp` 1.x）の API
 mcp-sdk/
 ├── SKILL.md
 ├── LICENSE.md
-└── references/
-    ├── ts-get-started/
-    │   ├── README.md
-    │   ├── overview.md
-    │   ├── first-server.md
-    │   ├── real-host.md
-    │   ├── first-client.md
-    │   └── packages.md
-    ├── ts-servers/
-    │   ├── README.md
-    │   ├── tools.md
-    │   ├── resources.md
-    │   ├── skills.md
-    │   ├── events.md
-    │   ├── events-webhooks.md
-    │   ├── prompts.md
-    │   ├── completion.md
-    │   ├── logging-progress-cancellation.md
-    │   ├── elicitation.md
-    │   ├── sampling.md
-    │   ├── input-required.md
-    │   ├── tasks.md
-    │   ├── notifications.md
-    │   └── errors.md
-    ├── ts-serving/
-    │   ├── README.md
-    │   ├── stdio.md
-    │   ├── http.md
-    │   ├── express.md
-    │   ├── hono.md
-    │   ├── fastify.md
-    │   ├── web-standard.md
-    │   ├── sessions-state-scaling.md
-    │   ├── authorization.md
-    │   └── legacy-clients.md
-    ├── ts-clients/
-    │   ├── README.md
-    │   ├── connect.md
-    │   ├── calling.md
-    │   ├── server-requests.md
-    │   ├── roots.md
-    │   ├── subscriptions.md
-    │   ├── tasks.md
-    │   ├── oauth.md
-    │   ├── machine-auth.md
-    │   ├── middleware.md
-    │   ├── caching.md
-    │   ├── skills.md
-    │   └── events.md
-    ├── ts-advanced/
-    │   ├── README.md
-    │   ├── protocol-versions.md
-    │   ├── low-level-server.md
-    │   ├── custom-methods.md
-    │   ├── extensions.md
-    │   ├── schema-libraries.md
-    │   ├── custom-transports.md
-    │   ├── wire-schemas.md
-    │   ├── gateway.md
-    │   ├── opentelemetry.md
-    │   ├── testing.md
-    │   └── troubleshooting.md
-    ├── ts-migration/
-    │   ├── README.md
-    │   ├── overview.md
-    │   ├── upgrade-to-v2-1.md
-    │   ├── upgrade-to-v2-2.md
-    │   └── support-2026-07-28.md
-    ├── py-get-started/
-    │   ├── README.md
-    │   ├── overview.md
-    │   ├── installation.md
-    │   ├── first-steps.md
-    │   ├── real-host.md
-    │   ├── testing.md
-    │   ├── whats-new.md
-    │   ├── protocol-versions.md
-    │   ├── deprecated.md
-    │   ├── fastmcp.md
-    │   ├── troubleshooting.md
-    │   ├── migration-1.md
-    │   ├── migration-2.md
-    │   └── migration-3.md
-    ├── py-servers/
-    │   ├── README.md
-    │   ├── tools.md
-    │   ├── structured-output.md
-    │   ├── resources.md
-    │   ├── uri-templates.md
-    │   ├── prompts.md
-    │   ├── completions.md
-    │   ├── media.md
-    │   └── handling-errors.md
-    ├── py-handlers/
-    │   ├── README.md
-    │   ├── context.md
-    │   ├── dependencies.md
-    │   ├── lifespan.md
-    │   ├── elicitation.md
-    │   ├── multi-round-trip.md
-    │   ├── sampling-and-roots.md
-    │   ├── progress.md
-    │   ├── cancellation.md
-    │   ├── logging.md
-    │   └── subscriptions.md
-    ├── py-run/
-    │   ├── README.md
-    │   ├── asgi.md
-    │   ├── deploy.md
-    │   ├── authorization.md
-    │   ├── legacy-clients.md
-    │   └── opentelemetry.md
-    ├── py-client/
-    │   ├── README.md
-    │   ├── overview.md
-    │   ├── transports.md
-    │   ├── oauth.md
-    │   ├── oauth-many-users.md
-    │   ├── oauth-customising.md
-    │   ├── oauth-migration.md
-    │   ├── oauth-clients.md
-    │   ├── identity-assertion.md
-    │   ├── callbacks.md
-    │   ├── subscriptions.md
-    │   ├── caching.md
-    │   ├── middleware.md
-    │   └── session-groups.md
-    └── py-advanced/
-        ├── README.md
-        ├── low-level-server.md
-        ├── middleware.md
-        ├── pagination.md
-        ├── header-parameters.md
-        ├── extensions.md
-        ├── writing-extensions.md
-        ├── extension-points.md
-        ├── apps.md
-        └── skills.md
+├── references/
+│   ├── ts-get-started/
+│   │   ├── README.md
+│   │   ├── overview.md
+│   │   ├── first-server.md
+│   │   ├── real-host.md
+│   │   ├── first-client.md
+│   │   └── packages.md
+│   ├── ts-servers/
+│   │   ├── README.md
+│   │   ├── tools.md
+│   │   ├── resources.md
+│   │   ├── skills.md
+│   │   ├── events.md
+│   │   ├── events-webhooks.md
+│   │   ├── prompts.md
+│   │   ├── completion.md
+│   │   ├── logging-progress-cancellation.md
+│   │   ├── elicitation.md
+│   │   ├── sampling.md
+│   │   ├── input-required.md
+│   │   ├── tasks.md
+│   │   ├── notifications.md
+│   │   └── errors.md
+│   ├── ts-serving/
+│   │   ├── README.md
+│   │   ├── stdio.md
+│   │   ├── http.md
+│   │   ├── express.md
+│   │   ├── hono.md
+│   │   ├── fastify.md
+│   │   ├── web-standard.md
+│   │   ├── sessions-state-scaling.md
+│   │   ├── authorization.md
+│   │   └── legacy-clients.md
+│   ├── ts-clients/
+│   │   ├── README.md
+│   │   ├── connect.md
+│   │   ├── calling.md
+│   │   ├── server-requests.md
+│   │   ├── roots.md
+│   │   ├── subscriptions.md
+│   │   ├── tasks.md
+│   │   ├── oauth.md
+│   │   ├── machine-auth.md
+│   │   ├── middleware.md
+│   │   ├── caching.md
+│   │   ├── skills.md
+│   │   └── events.md
+│   ├── ts-advanced/
+│   │   ├── README.md
+│   │   ├── protocol-versions.md
+│   │   ├── low-level-server.md
+│   │   ├── custom-methods.md
+│   │   ├── extensions.md
+│   │   ├── schema-libraries.md
+│   │   ├── custom-transports.md
+│   │   ├── wire-schemas.md
+│   │   ├── gateway.md
+│   │   ├── opentelemetry.md
+│   │   ├── testing.md
+│   │   └── troubleshooting.md
+│   ├── ts-migration/
+│   │   ├── README.md
+│   │   ├── overview.md
+│   │   ├── upgrade-to-v2-1.md
+│   │   ├── upgrade-to-v2-2.md
+│   │   └── support-2026-07-28.md
+│   ├── py-get-started/
+│   │   ├── README.md
+│   │   ├── overview.md
+│   │   ├── installation.md
+│   │   ├── first-steps.md
+│   │   ├── real-host.md
+│   │   ├── testing.md
+│   │   ├── whats-new.md
+│   │   ├── protocol-versions.md
+│   │   ├── deprecated.md
+│   │   ├── fastmcp.md
+│   │   ├── troubleshooting.md
+│   │   ├── migration-1.md
+│   │   ├── migration-2.md
+│   │   └── migration-3.md
+│   ├── py-servers/
+│   │   ├── README.md
+│   │   ├── tools.md
+│   │   ├── structured-output.md
+│   │   ├── resources.md
+│   │   ├── uri-templates.md
+│   │   ├── prompts.md
+│   │   ├── completions.md
+│   │   ├── media.md
+│   │   └── handling-errors.md
+│   ├── py-handlers/
+│   │   ├── README.md
+│   │   ├── context.md
+│   │   ├── dependencies.md
+│   │   ├── lifespan.md
+│   │   ├── elicitation.md
+│   │   ├── multi-round-trip.md
+│   │   ├── sampling-and-roots.md
+│   │   ├── progress.md
+│   │   ├── cancellation.md
+│   │   ├── logging.md
+│   │   └── subscriptions.md
+│   ├── py-run/
+│   │   ├── README.md
+│   │   ├── asgi.md
+│   │   ├── deploy.md
+│   │   ├── authorization.md
+│   │   ├── legacy-clients.md
+│   │   └── opentelemetry.md
+│   ├── py-client/
+│   │   ├── README.md
+│   │   ├── overview.md
+│   │   ├── transports.md
+│   │   ├── oauth.md
+│   │   ├── oauth-many-users.md
+│   │   ├── oauth-customising.md
+│   │   ├── oauth-migration.md
+│   │   ├── oauth-clients.md
+│   │   ├── identity-assertion.md
+│   │   ├── callbacks.md
+│   │   ├── subscriptions.md
+│   │   ├── caching.md
+│   │   ├── middleware.md
+│   │   └── session-groups.md
+│   └── py-advanced/
+│       ├── README.md
+│       ├── low-level-server.md
+│       ├── middleware.md
+│       ├── pagination.md
+│       ├── header-parameters.md
+│       ├── extensions.md
+│       ├── writing-extensions.md
+│       ├── extension-points.md
+│       ├── apps.md
+│       └── skills.md
+├── samples/
+│   ├── README.md
+│   ├── ts-tools.md
+│   ├── ts-bearer-auth.md
+│   ├── ts-multi-round-trip.md
+│   ├── ts-client-credentials.md
+│   ├── py-tools.md
+│   ├── py-multi-round-trip.md
+│   └── py-bearer-auth.md
+└── scripts/
+    ├── README.md
+    ├── install.md
+    ├── codemod.md
+    ├── inspector.md
+    └── python-cli.md
 ```
 
 ## 探索手順
@@ -214,11 +229,13 @@ mcp-sdk/
 | Python のクライアントの OAuth（`BrowserAuth`、`OAuthApp`、`OAuthClientProvider` からの移行、ID-JAG） | py-client | [references/py-client/README.md](references/py-client/README.md) |
 | Python の低レベル `Server`、middleware、ページング、ヘッダー引数 | py-advanced | [references/py-advanced/README.md](references/py-advanced/README.md) |
 | Python の拡張（利用、自作、MCP Apps、Agent Skills） | py-advanced | [references/py-advanced/README.md](references/py-advanced/README.md) |
+| 動く実例（tools、bearer 認証、複数往復、client credentials） | samples | [samples/README.md](samples/README.md) |
+| インストール、codemod、Inspector、`mcp` コマンド | scripts | [scripts/README.md](scripts/README.md) |
 
 ## 出典・ライセンス・改変
 
 - 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md`、`upgrade-to-v2-*` は `skills/mcp-typescript-sdk-upgrade-to-v2/` も使用）
-- 出典（Python）: [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1/docs) の `docs/` と `docs_src/`
+- 出典（Python）: [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1/docs) の `docs/`、`docs_src/`、`examples/`、`src/`
 - ライセンス: TypeScript のドキュメントは CC BY 4.0、`examples/` 由来のコードは Apache-2.0（再許諾に未同意の寄稿は MIT）。Python SDK のドキュメントとコードは MIT
 - 改変: 文の選択と省略、見出しの再構成、注記の `## Notes` への移動、リンクの書き換え
 - 全文: [LICENSE.md](LICENSE.md)
