@@ -63,7 +63,7 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
 | `external_user_details` | `optional object` | `account_status` (`active` / `suspended` / `blocked`), `country`, `email_hash`, `entity_type` (`individual` / `business` / `non_profit` / `government`), `name_hash`, `onboarded_at`, `reference_id`. Stated by the platform; not verified by Anthropic. |
 | `metadata` | `optional map[string]` | Max 16 keys (≤64 chars), values ≤512 chars and non-empty. |
 | `name` | `optional string \| null` (1-255) | Real-world name of the entity (for `passthrough`, the company's name where known). |
-| `policy_attestations` | `optional map` | Entries are a list match (`eligibility_list_id`) or a policy definition. |
+| `policy_attestations` | `optional map` | Keyed by an attestation key that Anthropic has published (for example `efs_edc_20261119`); any other key is rejected. Each entry is `{"type": "list", "eligibility_list_id": "elst_..."}` or `{"type": "policy"}` (only platforms approved to apply the definition themselves). Needs the `platform-efs-attestation-2026-11-05` beta header, and only platforms that Anthropic has approved can send it. |
 
 ### Query parameters (List)
 
@@ -77,11 +77,11 @@ curl https://api.anthropic.com/v1/user_profiles/$USER_PROFILE_ID/action_urls \
 
 ### Body parameters (Update)
 
-`POST /v1/user_profiles/{user_profile_id}` changes only what you send. `access_type`, `name`, and each field of `external_user_details` replace the stored value when present (a set `external_user_details` value cannot be cleared). `policy_attestations` entries replace the stored value whole, a key sent with `null` is withdrawn, and keys not provided are left unchanged. `metadata` is merged into the stored map: provided keys overwrite existing values, a key set to an empty string is removed, and keys not provided are left unchanged (maximum 16 keys, keys up to 64 characters, values up to 512 characters).
+`POST /v1/user_profiles/{user_profile_id}` changes only what you send. `access_type`, `name`, and each field of `external_user_details` replace the stored value when present (a set `external_user_details` value cannot be cleared). `policy_attestations` needs the same beta header and approval as on Create; its entries replace the stored value whole, a key sent with `null` is withdrawn, and keys not provided are left unchanged. `metadata` is merged into the stored map: provided keys overwrite existing values, a key set to an empty string is removed, and keys not provided are left unchanged (maximum 16 keys, keys up to 64 characters, values up to 512 characters).
 
 ### Response object `BetaUserProfile`
 
-`id` (`uprof_`), `type` (`user_profile`), `access_type`, `name`, `metadata`, `external_user_details`, `policy_attestations`, `programs`, `enforcement_status`, `enforcement_actions`, `created_at`, `updated_at`.
+`id` (`uprof_`), `type` (`user_profile`), `access_type`, `name`, `metadata`, `external_user_details`, `policy_attestations`, `programs`, `enforcement_status`, `enforcement_actions`, `created_at`, `updated_at`. Without the `platform-efs-attestation-2026-11-05` beta header, `policy_attestations` can be `{}` whatever the profile holds.
 
 ### URL objects
 
