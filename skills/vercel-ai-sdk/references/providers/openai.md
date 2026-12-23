@@ -73,7 +73,7 @@ Responses provider options (`providerOptions.openai`, validate with `OpenAILangu
 | reasoningSummary | `'auto' \| 'detailed' \| null` | Whether the model returns its reasoning. Defaults to `'detailed'` when `reasoningEffort` is not `'none'`; `null` omits summaries. |
 | strictJsonSchema | boolean | Strict JSON schema validation. Defaults to `true`. |
 | textFormat | object | Overrides the request-level `text.format` while keeping `Output` parsing and validation unchanged: `{ type: 'text' }` or `{ type: 'json_schema', name, schema, description?, strict? }`. Keep the original format unchanged when replaying message-level `textFormatUpdate` controls. |
-| serviceTier | `'auto' \| 'flex' \| 'priority' \| 'fast' \| 'ultrafast' \| 'default'` | Service tier. Defaults to `'auto'`. `'flex'` 50% cheaper at higher latency; `'fast'` is the newer name for `'priority'`; `'ultrafast'` access-controlled (`gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra`, `gpt-6.2-sol`; `gpt-5.6-sol` does not accept it). |
+| serviceTier | `'auto' \| 'flex' \| 'priority' \| 'fast' \| 'ultrafast' \| 'default'` | Service tier. Defaults to `'auto'`. `'flex'` 50% cheaper at higher latency; `'fast'` is the newer name for `'priority'`; `'ultrafast'` access-controlled (`gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra`, `gpt-6.2-sol`; `gpt-5.6-sol` does not accept it; GPT-6.3 Astra supports `'fast'` but not `'ultrafast'`). |
 | textVerbosity | `'low' \| 'medium' \| 'high'` | Response verbosity. Defaults to `'medium'`. GPT-4.1, GPT-4.1 mini/nano, GPT-4o and GPT-4o mini accept only `'medium'`. |
 | include | `Array<string>` | Extra content: `['file_search_call.results']`, `['message.output_text.logprobs']`, `['reasoning.encrypted_content']`. |
 | truncation | string | `auto` drops items from the start when over context; `disabled` (default) fails with 400. |
@@ -112,7 +112,7 @@ const result = await generateText({
 
 | Tool | Notes |
 | --- | --- |
-| `openai.tools.webSearch` | `openai.tools.webSearchPreview()` is deprecated; use `webSearch()` (the `searchContextSize` and `userLocation` options are supported by both). Options: `externalWebAccess` (default `true`), `searchContextSize` (`'low' \| 'medium' \| 'high'`), `userLocation` (`type: 'approximate'`, country, city, region, timezone), `filters.allowedDomains` / `blockedDomains` (up to 100 each, no HTTP/HTTPS prefix). `result.sources` exposes URLs; inline citations on `text.citations`. |
+| `openai.tools.webSearch` | `openai.tools.webSearchPreview()` is deprecated; use `webSearch()` (the `searchContextSize` and `userLocation` options are supported by both). Options: `externalWebAccess` (default `true`), `searchContextSize` (`'low' \| 'medium' \| 'high'`), `searchContentTypes` (`('text' \| 'image')[]`; `'image'` returns structured image results), `imageSettings` (`maxResults` at least 1, `caption`), `userLocation` (`type: 'approximate'`, country, city, region, timezone), `filters.allowedDomains` / `blockedDomains` (up to 100 each, no HTTP/HTTPS prefix). `result.sources` exposes URLs; inline citations on `text.citations`. |
 | `openai.tools.fileSearch` | `vectorStoreIds`, `maxNumResults`, `filters` (comparison `eq/ne/gt/gte/lt/lte/in/nin`, compound `and`/`or`), `ranking` (`ranker`, `scoreThreshold`); `include: ['file_search_call.results']`. |
 | `openai.tools.imageGeneration` | e.g. `{ outputFormat: 'webp', quality: 'low' }`; `store: false` makes earlier generated images inaccessible. `gpt-image-2.5-flare` / `gpt-image-2.5-sunburst` needed for `xhigh` / `max` quality. |
 | `openai.tools.codeInterpreter` | `container`: a container ID string to reuse an existing container, or a configuration object to create a new one: `fileIds` (string[]), `memoryLimit` (`'1g' \| '4g' \| '16g' \| '64g'`), `networkPolicy` (`{ type: 'disabled' }` or `{ type: 'allowlist', allowedDomains, domainSecrets? }`). The organization's hosted tool settings must permit the requested network policy; an allowlist request cannot enable networking when the organization disables it. |
@@ -264,13 +264,197 @@ await generateText({
 - Prompt cache breakpoints on Responses models can set their own `ttl` (for example `{ mode: 'explicit', ttl: '12h' }`) to override the request-level `promptCacheOptions.ttl`.
 - Image detail: `providerOptions.openai.imageDetail` (`'low' \| 'high' \| 'auto' \| 'original'`) on a file part.
 
+### Image search results
+
+```ts
+const result = await generateText({
+  model: openai('gpt-6-luna'),
+  prompt: 'Search for photos of the Golden Gate Bridge at sunset.',
+  tools: {
+    web_search: openai.tools.webSearch({
+      searchContentTypes: ['image', 'text'],
+      imageSettings: {
+        maxResults: 3,
+        caption: true,
+      },
+    }),
+  },
+});
+
+for (const toolResult of result.toolResults) {
+  if (!toolResult.dynamic && toolResult.toolName === 'web_search') {
+    const images = toolResult.output.results?.filter(
+      item => item.type === 'imageResult',
+    );
+    console.log(images);
+  }
+}
+```
+
+When `web_search_call.results` is included (automatically with `'image'`, or through `providerOptions.openai.include`), `toolResult.output.results` contains `imageResult` entries (`imageUrl`, `sourceWebsiteUrl`, optional `thumbnailUrl`, `caption`, dimensions) and/or `textResult` entries (`url`, `title`, `snippet`).
+
+### Video understanding
+
+`gpt-6.3-astra` only, Responses API only (other models and Chat Completions reject it). Use `openai.tools.videoRead` with `video/*` file parts.
+
+- Hosted (`execution: 'server'`): upload with `purpose: 'user_data'`, pass the `providerReference` as a `video/*` file part, include `openai.tools.videoRead({ execution: 'server' })`; for a follow-up on a stored response pass `previousResponseId` and send only the new question.
+- Client (`execution: 'client'`): defaults to `store: false` when `conversation` is omitted; omit `previousResponseId`; the file part passes a client `video_id` that you choose (`reference: { openai: 'checkout' }`), not a Files API ID; `execute` must handle both `metadata` (duration, frame dimensions, source fps, audio flag) and `read` requests:
+
+Adapted (not in the official docs): the official example uses `stepCountIs`, which v7 renamed to `isStepCount`; the import and call below use the new name.
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { generateText, isStepCount } from 'ai';
+
+const result = await generateText({
+  model: openai('gpt-6.3-astra'),
+  stopWhen: isStepCount(5),
+  tools: {
+    video_read: openai.tools.videoRead({
+      execution: 'client',
+      execute: async input => {
+        if (input.type === 'metadata') {
+          return {
+            type: 'metadata',
+            output: {
+              durationSeconds: 12,
+              width: 1920,
+              height: 1080,
+              sourceFps: 30,
+              hasAudio: true,
+            },
+          };
+        }
+
+        return {
+          type: 'read',
+          output: {
+            frames: [
+              {
+                timestampSeconds: input.startSeconds ?? 0,
+                imageUrl: 'data:image/jpeg;base64,...',
+              },
+            ],
+          },
+        };
+      },
+    }),
+  },
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          mediaType: 'video/mp4',
+          data: { type: 'reference', reference: { openai: 'checkout' } },
+          providerOptions: { openai: { execution: 'client' } },
+        },
+        { type: 'text', text: 'What happens between 0:01 and 0:03?' },
+      ],
+    },
+  ],
+});
+```
+
+### Audio understanding
+
+`gpt-6.3-astra` only, Responses API, `audio/*` file parts: `audio/wav`, `audio/mpeg`, `audio/mp4` (.m4a), `audio/webm`, `audio/ogg`, raw mono 16-bit little-endian `audio/pcm`. Remote audio URLs are not supported; send inline bytes / base64 or a Files API reference (`purpose: 'user_data'`). For raw PCM set `providerOptions.openai.audioFormat` with an integer `sampleRate` between 8,000 and 48,000 Hz; to cache a recording across follow-ups set `promptCacheOptions: { mode: 'explicit' }` on the request and `promptCacheBreakpoint` on the audio part:
+
+```ts
+const pcmResult = await generateText({
+  model: openai('gpt-6.3-astra'),
+  providerOptions: {
+    openai: {
+      promptCacheOptions: { mode: 'explicit' },
+    },
+  },
+  messages: [
+    {
+      role: 'user',
+      content: [
+        {
+          type: 'file',
+          mediaType: 'audio/pcm',
+          data: await readFile('./clip.pcm'),
+          providerOptions: {
+            openai: {
+              audioFormat: { type: 'audio/pcm', sampleRate: 16000 },
+              promptCacheBreakpoint: { mode: 'explicit' },
+            },
+          },
+        },
+        { type: 'text', text: 'What interrupted the speaker?' },
+      ],
+    },
+  ],
+});
+```
+
+### Prompt cache breakpoints on system messages
+
+Earlier models than GPT-5.6 reject breakpoints, so the provider leaves them out and returns a warning. A breakpoint on a system message marks the end of the whole message; to cache instructions that stay the same while others change, pass them as separate system messages and set the breakpoint on the stable one:
+
+```ts
+import {
+  openai,
+  type OpenAILanguageModelResponsesOptions,
+} from '@ai-sdk/openai';
+import { generateText } from 'ai';
+
+const { usage } = await generateText({
+  model: openai('gpt-6-astra'),
+  providerOptions: {
+    openai: {
+      promptCacheKey: 'tenant:acme:support-v1',
+      promptCacheOptions: { mode: 'explicit', ttl: '30m' },
+    } satisfies OpenAILanguageModelResponsesOptions,
+  },
+  instructions: [
+    {
+      role: 'system',
+      content: `Stable instructions of at least 1024 tokens...`,
+      providerOptions: {
+        openai: {
+          promptCacheBreakpoint: { mode: 'explicit' },
+        },
+      },
+    },
+    { role: 'system', content: `Today is ${new Date().toDateString()}.` },
+  ],
+  prompt: 'What should I do next?',
+});
+
+console.log('Cache reads:', usage.inputTokenDetails.cacheReadTokens);
+console.log('Cache writes:', usage.inputTokenDetails.cacheWriteTokens);
+```
+
+### SVG image output
+
+`outputFormat: 'svg'` (generation and editing; `gpt-image-2.6-flare` / `-sunburst`) returns `image/svg+xml`. Edits require raster inputs (PNG, JPEG, WebP); only `n: 1` per request (pass `maxImagesPerCall: 1` for several). With SVG model selection enabled on the project, `svg` (`{ model, reasoning?: { effort } }`) configures the author model. Metadata `outputFormat` can be `png`, `webp`, `jpeg`, `gif` or `svg`, and `svgUsage` reports authoring tokens.
+
+```ts
+const { image } = await generateImage({
+  model: openai.image('gpt-image-2.6-flare'),
+  prompt: 'A minimalist bakery logo for "Field & Flour"',
+  providerOptions: {
+    openai: {
+      outputFormat: 'svg',
+    } satisfies OpenAIImageModelGenerationOptions,
+  },
+});
+
+console.log(image.mediaType); // 'image/svg+xml'
+console.log(image.text); // '<svg ...>...</svg>'
+```
+
 ### Other model types
 
 - Batch (experimental): pass the OpenAI provider to the Batch API; every text request must use the same model; batch-level `providerOptions.openai` accepts `inputFileExpiresAfter` (seconds, 3600 to 2592000, default 48 hours, time to live of the uploaded input file) and `outputFileExpiresAfter` (seconds, 3600 to 2592000, measured from when each output / error file is created; OpenAI's default retention applies when omitted); the start result includes `providerMetadata.openai.inputFileId` and, when reported, `inputFileExpiresAt`, while `experimental_getBatchStatus` results and each item of `experimental_listBatches` `batches` include `outputFileId` and `errorFileId` once created (a reported file ID does not mean the file can still be downloaded); the OpenAI Batch API does not support per-batch webhooks (an unsupported warning is returned when `webhookUrl` is given).
-- Realtime (experimental): `openai.experimental_realtime('gpt-realtime')` or `'gpt-live-1'` (`gpt-live-1`: continuous conversation, websocket and webrtc transports; `gpt-realtime`: turn-based, websocket); trusted server-owned connections via `getServerWebSocketConfig({ intent })` with conversation and transcription intents and normalized completion usage (use the same intent for connection setup and event serialization; OpenAI Live retains its conversation-only server connection API and duration snapshots); for Live, `await liveModel.getServerWebSocketConfig()` because connection settings resolve asynchronously when using an asynchronous API key supplier; `api: 'live' | 'realtime'` overrides model-ID selection; Realtime tokens via `openai.experimental_realtime.getToken({ model })`; Live does not use client-secret minting (calling `getToken` for Live rejects) and authenticates on a trusted server (browser WSS through an application-owned relay, or WebRTC SDP exchange via `liveModel.doCreateWebRTCSession`). Live options via `sessionConfig.providerOptions.openai` (`Experimental_OpenAIRealtimeModelLiveOptions`: `delegation`, `input`, `voice`, `store`, `client.dataChannel`).
+- Realtime (experimental): `openai.experimental_realtime('gpt-realtime')` or `'gpt-live-1.2'` (`gpt-live-1`, `gpt-live-1.1`, `gpt-live-1.2`, which use Live by default: continuous conversation, websocket and webrtc transports; `gpt-realtime`: turn-based, websocket); trusted server-owned connections via `getServerWebSocketConfig({ intent })` with conversation and transcription intents and normalized completion usage (use the same intent for connection setup and event serialization; OpenAI Live retains its conversation-only server connection API and duration snapshots); for Live, `await liveModel.getServerWebSocketConfig()` because connection settings resolve asynchronously when using an asynchronous API key supplier; `api: 'live' | 'realtime'` overrides model-ID selection; Realtime tokens via `openai.experimental_realtime.getToken({ model })`; Live does not use client-secret minting (calling `getToken` for Live rejects) and authenticates on a trusted server (browser WSS through an application-owned relay, or WebRTC SDP exchange via `liveModel.doCreateWebRTCSession`). Live options via `sessionConfig.providerOptions.openai` (`Experimental_OpenAIRealtimeModelLiveOptions`: `delegation`, `input`, `speechEagerness` (`'low' | 'medium' | 'high'`, OpenAI default `'medium'`), `voice`, `store`, `client.dataChannel`). `session-usage` may carry `active_seconds` / `paused_seconds` only on the event's `raw` usage.
 - Embeddings: `openai.embedding('text-embedding-3-large')` (3072 default dimensions), `text-embedding-3-small` (1536), `text-embedding-ada-002` (1536, no custom dimensions).
 - Images: `openai.image('gpt-image-2.5-sunburst')` (also `gpt-image-2.6-flare` and `gpt-image-2.6-sunburst`, which add `complexity` (`'low' \| 'medium' \| 'high'`, API default `high`), `outputFormat: 'gif'` for generation with `frameCount` (2-64, API default 9) and `frameDurationMs` (20-2000, API default 200), and `markup` for editing: a transparent PNG (HTTPS URL or base64 data URL) overlaid on the first input image; supported by `gpt-image-2.5-*` and `gpt-image-2.6-*`, cannot be combined with `mask`); GPT Image models accept `moderation` (`auto` default, `low` less restrictive) on edits as well as generations; all image options also accept `safetyIdentifier` (max 128 characters); editing with `prompt: { text, images, mask }`; `gpt-image-*` models accept up to 16 input images (png / webp / jpg under 50MB). Metadata under `providerMetadata.openai.images`. Option types: `OpenAIImageModelGenerationOptions`, `OpenAIImageModelEditOptions`.
-- Transcription: `gpt-4o-transcribe`, `whisper-1` (defaults to `verbose_json`), `gpt-4o-transcribe-diarize` (defaults to `diarized_json`), `gpt-transcribe` (transcription and streaming; use `languages` and `keywords` for REST transcription, sent as repeated `languages[]` and `keywords[]` multipart fields; use `languages` instead of `language`, not both; both options currently apply to REST transcription only and produce unsupported-option warnings with `streamTranscription`), `gpt-live-transcribe` (streaming only; `language` is sent as a single-entry `languages` list), `gpt-realtime-whisper` (streaming only). The shared `timestampGranularities: ['word', 'segment']` setting of `transcribe` works with `verbose_json` models such as Whisper; `providerOptions.openai.timestampGranularities` takes precedence, and if neither is set `verbose_json` defaults to segment timings. `timestamp_granularities` is sent only for `verbose_json`; `diarized_json` provides segment timings but no word timings; if the response has words but no segments, `segments` also contains those words.
+- Transcription: `gpt-4o-transcribe`, `whisper-1` (defaults to `verbose_json`), `gpt-4o-transcribe-diarize` (defaults to `diarized_json`), `gpt-transcribe` (transcription and streaming; use `languages` and `keywords`, sent for REST as repeated `languages[]` and `keywords[]` multipart fields; use `languages` instead of `language`, not both; streaming supports `keywords` with `gpt-live-transcribe` and `gpt-transcribe`, and `prompt` with `gpt-live-transcribe`, `gpt-transcribe`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and `whisper-1`), `gpt-live-transcribe` (streaming only; `language` is sent as a single-entry `languages` list), `gpt-realtime-whisper` (streaming only). The shared `timestampGranularities: ['word', 'segment']` setting of `transcribe` works with `verbose_json` models such as Whisper; `providerOptions.openai.timestampGranularities` takes precedence, and if neither is set `verbose_json` defaults to segment timings. `timestamp_granularities` is sent only for `verbose_json`; `diarized_json` provides segment timings but no word timings; if the response has words but no segments, `segments` also contains those words.
 - Speech translation: `openai.speechTranslation('gpt-realtime-translate')` (streaming only, renamed from `openai.translation`; the deprecated alias still exists in the package) with `streamSpeechTranslation`; source language is auto-detected; 24kHz 16-bit PCM in and out.
 - Speech: `openai.speech('gpt-4o-mini-tts')` with voices `alloy`, `ash`, `coral`, `echo`, `fable`, `onyx`, `nova`, `sage`, `shimmer`.
 - Decision models (experimental): `openai.decisionModel('gpt-6-luna')` with `experimental_decide` (Choice, Score, Boolean questions); `OpenAIDecisionModelOptions` supports `safetyIdentifier` (up to 128 characters) and `promptCacheKey` (partitions prompt cache reuse across requests sharing `state`); JSON state parts holding an object or an array of objects are sent as native `input_json` parts when they fit its limits (32 container levels, 10,000 values, 256 KiB of compact UTF-8 JSON); refusals throw `InvalidResponseDataError`.
@@ -308,7 +492,7 @@ const { answers } = await experimental_extract({
 - With non-streaming JSON output from `generateText`, when a response contains messages marked `phase: 'final_answer'`, only the last such message is parsed into `result.output` (`text`, `content`, response messages and usage still include the complete response).
 - Chat Completions message names: set `providerOptions.openai.name` on a system, developer, user or assistant message (not on content parts or call-level options); non-string values are rejected, tool messages do not support names (omitted with an `unsupported` warning), and the default Responses model does not support them. Use pseudonyms rather than personal identifiers.
 - Realtime, decision models and batch are experimental and may change in patch releases.
-- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/openai` 4.0.133.
+- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/openai` 4.0.144.
 - Speech `instructions` are supported by `gpt-4o-mini-tts` only; the official capability table now marks `tts-1` and `tts-1-hd` as not supporting `instructions`.
 - The AI SDK uses AI Gateway by default for model strings (`AI_GATEWAY_API_KEY`); AI Gateway does not expose every API in `@ai-sdk/openai`, so use the direct provider for provider-specific APIs or custom connection settings. Gateway feature and provider-option support depends on the model and the provider serving the request.
 - Preserved reasoning: to check whether reasoning was dropped, read `providerMetadata.openai.inputTransformations` (each removed reasoning item is listed with its `id` and a `reason` such as `prefix_mismatch`, `model_mismatch` or `end_user_mismatch`; an empty array when nothing was removed; for streams await `result.providerMetadata` after consuming the stream).
@@ -326,9 +510,12 @@ console.log(result.providerMetadata?.openai?.inputTransformations);
 - `additionalTools` entries only select a tool registered in `tools`: the provider sends the definition derived from that tool (function and namespace entries use its description, input schema, `strict` setting and `deferLoading` option; custom entries use its `description` and `format`), and the `description`, `parameters`, `strict`, `defer_loading` and `format` inside an entry are not sent. Entries for unregistered tools are dropped with a warning; a namespace entry loads only the registered tools it lists; an entry may name a tool already in the request tools (its definition is sent again at the named position); tools that set `allowedCallers` cannot be loaded from history (dropped with a warning); when the request sets `allowedTools`, history can only load tools in that set and namespace entries are not loaded. Register every tool you load this way, usually with `omitFromRequestTools: true`, and give it a `description`. `omitFromRequestTools` only affects serialization: decide which tools a user may run with `activeTools` or by choosing which tools to register on the server.
 - Model lookup: `openaiModelCapabilities(modelId)` (exported from `@ai-sdk/openai`) returns a model's capabilities and provider options by endpoint without an API call (`undefined` for unknown IDs); e.g. `openaiModelCapabilities('gpt-5.6')?.endpoints.responses`.
 - Capability tables (ai@7.1.4): `gpt-6.2-astra` and `gpt-6.2-sol` are added (Image Input, Object Generation, Tool Usage; reasoning efforts `low`, `medium`, `high`, `xhigh`, `max`; temperature and top P not supported). The request-capabilities table now lists the efforts for models previously "Not declared" (`gpt-5.4-pro` `medium`/`high`/`xhigh` with temperature and top P not supported; `gpt-5.3-chat-latest`, `gpt-5.2-chat-latest`, `gpt-5.1-chat-latest` `medium`; `gpt-5.2-pro` `medium`/`high`/`xhigh`; `gpt-5.1-codex` and `gpt-5.1-codex-mini` `none`/`low`/`medium`/`high`; `gpt-5-pro` `high`; `gpt-5-codex` `low`/`medium`/`high`); "Not declared" now means the model does not reason. GPT-5 Pro, GPT-5.2 Pro and GPT-5.4 Pro use the Responses API; GPT-5 Pro and GPT-5.4 Pro do not support flex processing. For GPT-5.1, GPT-5.2, GPT-5.4 (including mini/nano), GPT-5.5 and GPT-5.6 models logprobs require reasoning effort `'none'`; GPT-5, GPT-5 mini/nano, GPT-5 Pro, GPT-5.2 Pro and GPT-5.4 Pro do not support logprobs (removed with a warning). `gpt-image-2` now lists "Standard presets and custom dimensions". Transcription table: `whisper-1`, `gpt-4o-mini-transcribe` and `gpt-4o-transcribe` now show Streaming supported, and `gpt-transcribe` shows Duration supported.
-- Source inconsistency: the official page says `'ultrafast'` is available on `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra` and `gpt-6.2-sol` and not on `gpt-5.6-sol`, while the JSDoc of the chat options in `@ai-sdk/openai` 4.0.133 (`openai-chat-language-model-options.ts`) still reads "Only available for gpt-5.6-sol"; the model catalog in the same package marks `ultrafast` unsupported for the earlier models (`withoutUltrafast`). This page follows the official page.
+- Capability tables (ai@7.1.19): a Video Input column is added; `gpt-6.3-astra` is added with Image Input, Object Generation and Tool Usage, Audio and Video Input conditional (Responses API only), reasoning efforts `low`, `medium`, `high`, `xhigh`, `max`, temperature and top P not supported. Image models: only `gpt-image-2.6-flare` / `-sunburst` list `gif` and `svg` generation formats and complexity; `dall-e-*` list `png` only.
+- Source inconsistency: the official transcription prose still says `languages` and `keywords` apply to REST transcription only and warn with `streamTranscription`, while the option list on the same page says streaming supports `keywords` with `gpt-live-transcribe` and `gpt-transcribe`. This page follows the option list for `keywords`; `languages` is REST only.
+- Source inconsistency: the official page says `'ultrafast'` is available on `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra` and `gpt-6.2-sol` and not on `gpt-5.6-sol`, while the JSDoc of the chat options in `@ai-sdk/openai` 4.0.144 (`openai-chat-language-model-options.ts`) still reads "Only available for gpt-5.6-sol"; the model catalog in the same package marks `ultrafast` unsupported for the earlier models (`withoutUltrafast`). This page follows the official page.
 - Prompt caching with stored messages: if cached tokens drop after loading history from a database, see https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/openai (ai@7.1.4, retrieved 2026-12-10)
+- Adapted from the official docs: the client video example uses `isStepCount` (v7 name) instead of the official `stepCountIs`, which is a deprecated alias.
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/openai (ai@7.1.19, retrieved 2026-12-24)
 - This is the AI SDK provider package; the raw OpenAI APIs are covered by openai-api-core, openai-realtime-audio and openai-images-video.
 
 ## Related
