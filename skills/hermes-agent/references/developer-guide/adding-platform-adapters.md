@@ -185,7 +185,7 @@ These names are public: `hermes plugins validate` raises no private-import warni
 ```python
 from gateway.platforms.helpers import platform_http_client
 
-async def connect(self) -> bool:
+async def connect(self, *, is_reconnect: bool = False) -> bool:
     # timeout=30.0 and follow_redirects=True by default; any other httpx.AsyncClient kwarg passes through.
     self._http = platform_http_client(headers={"User-Agent": "my-chat-bot/1.0"})
     ...
