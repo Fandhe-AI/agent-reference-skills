@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API REST API (discoveryengine) (part 2/5)
+# Discovery Engine API REST API (discoveryengine) (part 2/4)
 
 ## Signature / Usage
 
@@ -64,7 +64,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/card`
 - GetAgentCard returns the agent card for the agent.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `A2aV1AgentCard`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.send`
@@ -72,7 +72,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `POST https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/message:send`
 - Send a message to the agent. This is a blocking call that will return the task once it is completed, or a LRO if requested.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `A2aV1SendMessageRequest`; Response: `A2aV1SendMessageResponse`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.stream`
@@ -80,7 +80,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `POST https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/message:stream`
 - SendStreamingMessage is a streaming call that will return a stream of task update events until the Task is in an interrupted or terminal state.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `A2aV1SendMessageRequest`; Response: `A2aV1StreamResponse`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.cancel`
@@ -88,7 +88,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `POST https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+name}:cancel`
 - Cancel a task from the agent. If supported one should expect no more task updates for the task.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `A2aV1CancelTaskRequest`; Response: `A2aV1Task`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.get`
@@ -96,7 +96,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+name}`
 - Get the current state of a task from the agent.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `A2aV1Task`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.create`
@@ -104,7 +104,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `POST https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+parent}`
 - Set a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `A2aV1TaskPushNotificationConfig`; Response: `A2aV1TaskPushNotificationConfig`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.delete`
@@ -112,7 +112,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `DELETE https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+name}`
 - Delete a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleProtobufEmpty`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.get`
@@ -120,7 +120,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+name}`
 - Get a push notification config for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `A2aV1TaskPushNotificationConfig`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.list`
@@ -128,7 +128,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+parent}/pushNotificationConfigs`
 - Get a list of push notifications configured for a task.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `A2aV1ListTaskPushNotificationConfigResponse`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.subscribe`
@@ -136,7 +136,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Versions: v1
 - `GET https://discoveryengine.googleapis.com/v1/{+tenant}/a2a/v1/{+name}:subscribe`
 - TaskSubscription is a streaming call that will return a stream of task update events. This attaches the stream to an existing in process task. If the task is complete the stream will return the completed task (like GetTask) and close the stream.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `A2aV1StreamResponse`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.create`
@@ -194,6 +194,14 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates an Agent
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudDiscoveryengineV1alphaAgent`; Response: `GoogleCloudDiscoveryengineV1alphaAgent`
+
+### `discoveryengine.projects.locations.collections.engines.assistants.agents.transferAgentOwner`
+
+- Versions: v1alpha
+- `POST https://discoveryengine.googleapis.com/v1alpha/{+name}:transferAgentOwner`
+- Transfers ownership of an Agent to a new owner. The new owner becomes the agent's only owner. The previous owner loses access unless `previous_owner_disposition` keeps them as a user. The previous owner's schedules and event triggers on the agent are disabled (their configuration stays on the agent), and the new owner is notified. Requires the `discoveryengine.agents.manage` permission on the agent. Private agents cannot be transferred. A failed call can be retried with the same request; the retry completes the transfer.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerRequest`; Response: `GoogleCloudDiscoveryengineV1alphaTransferAgentOwnerResponse`
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.cannedQueries.create`
 
@@ -748,6 +756,14 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession); Response: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession)
 
+### `discoveryengine.projects.locations.collections.engines.sessions.validateUserAuthorization`
+
+- Versions: v1alpha
+- `POST https://discoveryengine.googleapis.com/v1alpha/{+session}:validateUserAuthorization`
+- Validates an A2A 3-legged-OAuth (3LO) downstream-auth consent flow after the user returns from the third-party consent screen, and finalizes the downstream credential with Auth Manager.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationRequest`; Response: `GoogleCloudDiscoveryengineV1alphaValidateUserAuthorizationResponse`
+
 ### `discoveryengine.projects.locations.collections.engines.setIamPolicy`
 
 - Versions: v1, v1beta, v1alpha
@@ -1191,6 +1207,12 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name of the agent. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}/agents/{agent}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. |
+
+### `discoveryengine.projects.locations.collections.engines.assistants.agents.transferAgentOwner` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the Agent whose ownership is being transferred. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}/agents/{agent}` |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.cannedQueries.create` parameters
 
@@ -1650,6 +1672,12 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/engines/{engine}/sessions/*` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/sessions/{sessionsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Indicates which fields in the provided Session to update. The following are NOT supported: \* Session.name If not set or empty, all supported fields are updated. |
 
+### `discoveryengine.projects.locations.collections.engines.sessions.validateUserAuthorization` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `session` | path | string | yes | Required. The resource name of the assist Session that initiated the consent flow. Used together with `downstream_connector` to recover the server-stored `consent_nonce`. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}` |
+
 ### `discoveryengine.projects.locations.collections.engines.setIamPolicy` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1898,7 +1926,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/discoveryengine/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.getCard`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.send`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.stream`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.cancel`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.get`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.create`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.delete`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.get`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.list`, `tenant` in `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.subscribe`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
@@ -1916,7 +1944,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.engines.widgetConfigs.get` gives the resource name format `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/widgetConfigs/{widget_config_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/widgetConfigs/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.engines.widgetConfigs.patch` gives the resource name format `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/widgetConfigs/{widget_config_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/engines/[^/]+/widgetConfigs/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.dataStores.branches.documents.patch` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}/documents/{document_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/dataStores/[^/]+/branches/[^/]+/documents/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`discoveryengine` v1 revision 20261106, v1beta revision 20261106, v1alpha revision 20261106) each list 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`discoveryengine` v1 revision 20261202, v1beta revision 20261202, v1alpha revision 20261202) each list 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
 - Corrected from the Discovery document: the `chunks.get` description says "Gets a Document.", but the response is `GoogleCloudDiscoveryengineV1alphaChunk` and the `name` path pattern ends in `/documents/[^/]+/chunks/[^/]+$` (v1alpha), so the method gets one chunk of a document.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
