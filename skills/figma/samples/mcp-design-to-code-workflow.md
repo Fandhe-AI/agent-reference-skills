@@ -45,6 +45,6 @@ Authenticate via Figma OAuth. After a plugin install, use `/plugin` (Installed t
 
 - The remote server (`https://mcp.figma.com/mcp`) supports all tools including `use_figma`, `generate_diagram`, and `create_new_file`; the desktop server (`http://127.0.0.1:3845/mcp`) omits remote-only tools.
 - `get_design_context` outputs React + Tailwind by default; specify a framework in the prompt to override.
-- Write-to-canvas operations (e.g., `use_figma`, `generate_figma_design`) require the remote server, and a Full seat to write outside your drafts.
+- Write-to-canvas operations (e.g., `use_figma`) require the remote server, and a Full seat to write outside your drafts. `generate_figma_design` also requires the remote server; your seat type determines what you can create or edit.
 - `download_assets` exports up to 20 nodes per call (PNG / JPG / SVG / PDF plus original source images); `get_motion_context` returns keyframe tracks with CSS `@keyframes` and Motion snippets (`recursive: true` covers all animated layers).
 - Adding Code Connect mappings before prompting significantly improves generated code accuracy.

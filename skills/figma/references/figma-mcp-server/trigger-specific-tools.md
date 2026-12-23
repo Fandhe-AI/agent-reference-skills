@@ -1,6 +1,6 @@
 # Trigger Specific Tools
 
-AI assistants don't always select the right MCP tool automatically. Explicitly naming the desired tool or describing its output in your prompt forces correct tool selection.
+Your agent usually chooses the right MCP tool, but not always, especially as more tools become available. If the output seems off or incomplete, try naming the tool or describing exactly what you want.
 
 ## Signature / Usage
 
@@ -31,9 +31,8 @@ Key tools to trigger explicitly:
 
 ## Notes
 
-- If output seems incomplete or inaccurate, rephrasing to name the tool explicitly is the first troubleshooting step
+- Some people who asked for variable values got code instead; rephrasing the prompt to "Get the variable names and values used in this frame" made the agent use the right tool
 - `get_design_context` serves as a foundation for any framework — pair it with framework instructions in your prompt
-- As the MCP server adds more tools, explicit tool references in prompts become increasingly important
 - The `get_comments` prompt is taken from the Tools and prompts page
 - Source: https://developers.figma.com/docs/figma-mcp-server/trigger-specific-tools/ (fetched 2026-12-24)
 - Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (fetched 2026-12-24)

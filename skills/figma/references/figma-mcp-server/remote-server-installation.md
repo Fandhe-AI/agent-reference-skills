@@ -4,7 +4,7 @@ Cloud-hosted Figma MCP server setup. Recommended for the broadest feature set in
 
 ## Signature / Usage
 
-Server URL: `https://mcp.figma.com/mcp` (HTTP/SSE transport)
+Server URL: `https://mcp.figma.com/mcp` (HTTP transport)
 
 ### Claude Code
 
@@ -39,7 +39,7 @@ Caution: if `claude plugin install` fails, your organization may have blocked pl
 /add-plugin figma
 ```
 
-Or use the deep-link installer, then authenticate when prompted.
+Or use the deep-link installer, then authenticate when prompted. This doesn't install Figma's skills or rules.
 
 If the link does not open Cursor, add a custom MCP server in Cursor Settings → Tools & MCP, save, then click Connect next to Figma:
 

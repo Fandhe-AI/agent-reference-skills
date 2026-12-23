@@ -23,9 +23,9 @@ Recommended rule categories:
 
 | Category | Example rule |
 |----------|--------------|
-| Component library path | "Always use components from `/path/to/design-system`" |
+| Component library path | "Always use components from `/path/to/design-system` when possible" |
 | Design tokens | "Use Figma variables for spacing, color, and typography" |
-| Asset handling | "Use localhost image/SVG sources directly from the Figma payload" |
+| Asset handling | "Use localhost image/SVG sources directly from the Figma payload" (desktop server set to serve images from a local server) |
 | Accessibility | "Follow WCAG accessibility standards" |
 | Workflow | "Fetch design context first, then screenshots, then translate" |
 
@@ -34,7 +34,7 @@ Recommended rule categories:
 - The MCP server includes a `create_design_system_rules` prompt that drafts a rules file based on your codebase
 - Rules act as documented best practices that persist across sessions
 - To generate tailored rules automatically: prompt the agent to analyze your codebase and produce documentation covering design systems, component libraries, frameworks, and styling approaches
-- Avoid creating new icon packages from scratch — assets should always originate from the Figma payload
+- When the desktop server is set to serve images from a local server, tell the agent to use the localhost links instead of placeholders or new icon packages
 - A structured workflow rule ensures quality: (1) fetch design context → (2) get screenshots → (3) download assets → (4) translate with project conventions → (5) reuse existing components → (6) validate against Figma
 - Source: https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/ (fetched 2026-12-24)
 

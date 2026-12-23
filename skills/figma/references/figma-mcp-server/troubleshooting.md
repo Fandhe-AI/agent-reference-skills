@@ -22,7 +22,7 @@ export MAX_MCP_OUTPUT_TOKENS=50000
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | 500 error | Usually the MCP client: a temporary problem with the request to the AI model, or a client bug | Retry with a smaller selection or simpler prompt; restart the client or its plugin; check client logs; report to the client's support. If it keeps happening, contact Figma support with a screenshot or the error message |
-| Images stopped loading | Image links hosted by the MCP server expire | Ask the agent for the code again to get new links, or download the images into the codebase. Images made with `generate_image` are saved in the Figma file; use `download_assets` with the returned file key and node ID |
+| Images stopped loading | Image links hosted by the MCP server expire | Ask the agent for the code again to get new links, or download the images into the codebase. Images made with `generate_image` are saved in the Figma file; use `download_assets` with the returned file key and node ID (URLs returned by asset tools can still expire) |
 | `get_design_context` response exceeds maximum allowed tokens (Claude Code) | The response is larger than Claude Code accepts by default | Select a smaller part of the design or set `MAX_MCP_OUTPUT_TOKENS` |
 | Tool calls fail in Cursor | Often expired or corrupted sign-in tokens | Command Palette → Clear All MCP Tokens → sign in again; restart Cursor if it still fails |
 | Figma plugin or tools missing in Codex | Third-party plugins or Figma tools may not be allowed | Ask the Codex administrator to check both |

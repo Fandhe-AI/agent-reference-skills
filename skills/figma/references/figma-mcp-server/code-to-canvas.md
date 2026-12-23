@@ -21,7 +21,7 @@ After prompting, use the browser toolbar to select **Entire screen** or **Select
 | Plan | Starter, Professional, Education, Organization, and Enterprise |
 | File type | Figma Design |
 | Server | Remote Figma MCP server with a supported MCP client |
-| Figma seat | Full seat required for files outside your drafts |
+| Figma seat | Your seat type determines what you can create or edit |
 | File permission | Edit permission required to modify existing files |
 
 ## Notes
@@ -33,6 +33,7 @@ After prompting, use the browser toolbar to select **Entire screen** or **Select
 - For live web apps, use tools like Playwright to inject the required capture scripts
 - Supports capturing a single screen or an entire multi-step flow in one session
 - Source: https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (`generate_figma_design` section, for the seat requirement; fetched 2026-12-24)
 
 ### Supported Clients
 

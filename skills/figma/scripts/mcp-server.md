@@ -4,9 +4,9 @@ Figma MCP サーバー（リモート・デスクトップ）の各 MCP クラ�
 
 ## リモートサーバー（推奨）
 
-サーバー URL: `https://mcp.figma.com/mcp`（HTTP/SSE トランスポート）
+サーバー URL: `https://mcp.figma.com/mcp`（HTTP トランスポート）
 
-出典: remote-server-installation（`developers.figma.com/docs/figma-mcp-server/remote-server-installation/`）。
+出典: remote-server-installation（https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/ 、取得 2026-12-24）。
 
 ### Claude Code: プラグインインストール（推奨）
 
@@ -39,7 +39,7 @@ claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
 export MAX_MCP_OUTPUT_TOKENS=50000
 ```
 
-出典: mcp-clients-issues（`developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/`）。
+出典: mcp-clients-issues（https://developers.figma.com/docs/figma-mcp-server/mcp-clients-issues/ 、取得 2026-12-24）。
 
 ### Cursor: チャットで追加（推奨）
 
@@ -98,7 +98,7 @@ https://github.com/figma/mcp-server-guide
 
 サーバー URL: `http://127.0.0.1:3845/mcp`（HTTP トランスポート、ローカルのみ）
 
-事前に Figma デスクトップアプリを起動し、Design ファイルで Dev Mode（`Shift+D`）を開いて **Enable desktop MCP server** を有効にしておく。Dev または Full シートが必要。
+事前に Figma デスクトップアプリを起動し、Design ファイルで Dev Mode（`Shift+D`）を開いて **Enable desktop MCP server** を有効にしておく。Professional / Education / Organization / Government / Enterprise プランの Dev または Full シートが必要。
 
 ### Claude Code: 手動追加
 

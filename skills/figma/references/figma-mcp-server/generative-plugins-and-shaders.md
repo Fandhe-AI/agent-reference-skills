@@ -1,6 +1,6 @@
 # Generative Plugins and Shaders
 
-Read and write the source code behind generative plugins and shaders (fills and effects) through the remote Figma MCP server. Available on all plans in Figma Design; shaders are in open beta.
+Read and write the source code behind generative plugins and shaders (fills and effects) through the remote Figma MCP server. Available on Starter, Professional, Education, Organization, and Enterprise plans in Figma Design; shaders are in open beta.
 
 ## Signature / Usage
 
