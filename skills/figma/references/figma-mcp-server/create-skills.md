@@ -12,15 +12,33 @@ metadata:
   mcp-server: figma
 ```
 
-Body of the example skill creates styles via `use_figma`:
+Step 3 of the example skill creates the paint styles in a single `use_figma` call:
 
 ```js
 (async () => {
   try {
-    const style = figma.createPaintStyle();
-    style.name = "Brand/Blue";
-    style.paints = [{ type: "SOLID", color: { r: 0.23, g: 0.51, b: 0.96 }, opacity: 1 }];
-    figma.closePlugin(JSON.stringify({ created: [{ id: style.id, name: style.name }] }));
+    const palette = [
+      { name: "Brand/Blue", hex: "#3B82F6" },
+      // ... populate from user input
+    ];
+
+    function hexToRgb(hex) {
+      return {
+        r: parseInt(hex.slice(1, 3), 16) / 255,
+        g: parseInt(hex.slice(3, 5), 16) / 255,
+        b: parseInt(hex.slice(5, 7), 16) / 255,
+      };
+    }
+
+    const created = [];
+    for (const { name, hex } of palette) {
+      const style = figma.createPaintStyle();
+      style.name = name;
+      style.paints = [{ type: "SOLID", color: hexToRgb(hex), opacity: 1 }];
+      created.push({ id: style.id, name: style.name });
+    }
+
+    figma.closePlugin(JSON.stringify({ created }));
   } catch(e) { figma.closePluginWithFailure(e.toString()); }
 })()
 ```
@@ -45,7 +63,7 @@ Body of the example skill creates styles via `use_figma`:
 - Best practices: write descriptions like routing rules (say when to use and when not to); keep `SKILL.md` focused and move detail to supporting files; make high-risk skills manual only via the client's option such as `disable-model-invocation`.
 - Test on a duplicate or example file. Run with `/<skill-name>` in Claude Code, `/skills` or `$` in Codex, `/` in Cursor Agent chat.
 - Browse shared skills in the Figma Community (`figma.com/community/skills`) and the `figma/community-resources` GitHub repo (`agent_skills`).
-- Source: https://developers.figma.com/docs/figma-mcp-server/create-skills/ (fetched 2026-10-17)
+- Source: https://developers.figma.com/docs/figma-mcp-server/create-skills/ (fetched 2026-12-24)
 
 ## Related
 

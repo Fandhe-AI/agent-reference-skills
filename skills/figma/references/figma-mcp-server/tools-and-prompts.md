@@ -1,6 +1,6 @@
 # Tools and Prompts
 
-Complete reference for the tools and example prompts exposed by the Figma MCP Server: 18 read tools, 14 write tools, plus Weave tools (separate page) and one MCP prompt.
+Complete reference for the tools and example prompts exposed by the Figma MCP Server: 20 read tools, 19 write tools, plus Weave tools (separate page) and one MCP prompt.
 
 ## Options / Props
 
@@ -11,8 +11,10 @@ Tools marked Remote only are unavailable on the desktop server.
 | Tool | What it does | Group | Remote only |
 | --- | --- | --- | --- |
 | `download_assets` | Downloads exports and original source images | Design to code | Yes |
+| `export_video` | Exports an animated frame as an MP4 video | Design to code | Yes |
 | `get_code_connect_map` | Gets Code Connect mappings for selected instances | Design systems and Code Connect | No |
 | `get_code_connect_suggestions` | Suggests Code Connect mappings (Figma-prompted) | Design systems and Code Connect | No |
+| `get_comments` | Reads comment threads and feedback from a file | Design to code | Yes |
 | `get_context_for_code_connect` | Gets component metadata for Code Connect templates (Figma-prompted) | Design systems and Code Connect | Yes |
 | `get_design_context` | Gets design context and code for a layer or selection | Design to code | No |
 | `get_figjam` | Converts FigJam diagrams to XML | Design to code | No |
@@ -34,15 +36,20 @@ Tools marked Remote only are unavailable on the desktop server.
 | Tool | What it does | Group | Remote only |
 | --- | --- | --- | --- |
 | `add_code_connect_map` | Maps a Figma component to a code component | Design systems and Code Connect | No |
+| `create_branch` | Creates a branch in a Figma Design file | Code to design | Yes |
 | `create_generative_plugin` | Creates a generative plugin starter | Generative plugins and shaders | Yes |
 | `create_new_file` | Creates a blank Figma Design, FigJam, or Figma Slides file | Code to design | Yes |
 | `create_shader` | Creates a shader effect or fill starter | Generative plugins and shaders | Yes |
 | `generate_diagram` | Generates a FigJam diagram from a description or Mermaid syntax | Code to design | Yes |
 | `generate_figma_design` | Turns live web UI into design layers | Code to design | Yes |
-| `generate_image` | Generates an image from a text prompt | Code to design | Yes |
+| `generate_image` | Generates and places an image in a Figma file | Code to design | Yes |
+| `generate_vector_illustration` | Generates and places editable vector graphics in a Figma file | Code to design | Yes |
 | `html_to_figma` | Converts an HTML document into design layers | Code to design | Yes |
+| `save_file_version` | Saves a named version in a Figma Design file's version history | Code to design | Yes |
 | `send_code_to_figma` | Imports a local project into Figma as a Make file or code layer | Figma Make and code layers | Yes |
 | `send_code_connect_mappings` | Confirms suggested Code Connect mappings (Figma-prompted) | Design systems and Code Connect | No |
+| `send_feedback` | Sends feedback about the MCP server to Figma | Feedback | Yes |
+| `set_comment_resolved_state` | Resolves or reopens a comment thread in a file | Code to design | Yes |
 | `update_generative_plugin` | Updates a generative plugin's source | Generative plugins and shaders | Yes |
 | `update_shader` | Updates a shader's source | Generative plugins and shaders | Yes |
 | `upload_assets` | Uploads images and SVGs into a Figma file | Code to design | Yes |
@@ -67,7 +74,14 @@ Figma-prompted tools are used by Figma or by the `figma-code-connect` skill as p
 | `upload_assets` | Figma Design, FigJam, Figma Slides | PNG, JPG, GIF, WebP, SVG; up to 10 MB each, up to 60 files per call. Image with layer link becomes that layer's fill, otherwise new frames. SVG is added as editable vector layers |
 | `generate_diagram` | None | Flowcharts, Gantt, state, sequence, architecture, ERD; from description or Mermaid |
 | `html_to_figma` | Figma Design | Self-contained HTML (CSS and images inline; external links not loaded), up to 50 MB; chosen elements become frames, up to 20 per call. Plain layers: does not use components, libraries, or variables (use `use_figma` for that). Does not run an app (use `generate_figma_design`) or capture external sites (use the Figma Chrome extension). Without a target, layers go to a new page |
-| `generate_image` | None | Uses Figma AI credits; returns a PNG or JPEG link that expires after 7 days; requested width/height set only the aspect ratio. Add to a file with `upload_assets` |
+| `generate_image` | Figma Design, FigJam, Figma Slides | Uses Figma AI credits from the destination file's plan (cost depends on the image model). Places the image in the file given by `fileKey`: without `nodeId` it creates a new image-filled frame, with `nodeId` it replaces the existing image fill without resizing the node. Returns the file key, placed node ID, model, width, and height; download with `download_assets`. Requested width/height set only the aspect ratio. Use `create_new_file` first if you need a new file |
+| `get_comments` | Figma Design, FigJam, Figma Slides, Figma Make | Comments and replies with comment links, reactions, image attachment URLs (temporary), and read/unread status; reading does not mark them as read. Filter by page, author, mentioned user, unread, resolved status, or thread. In Figma Design, FigJam, and Figma Slides, a layer link returns unresolved threads overlapping it and cannot be combined with other filters. For preview comments in a Design code layer, use the parent Design file's link |
+| `export_video` | Figma Design | MP4 of a frame's keyframe animation (no GIF or animated SVG). Requires access to Figma's keyframe animation features; the frame must have a non-empty timeline. Start with `fileKey` + `nodeId` (top-level frame); if it is still rendering, poll with `fileKey` + `jobId` after 10–15 seconds (passing both `nodeId` and `jobId` is an error). Returns `downloadUrl` and `availableUntil`. Export length limit 5 minutes; `fps` 5–60, `quality` (`low` / `medium` / `high`), `constraint` (`SCALE` / `WIDTH` / `HEIGHT`), `ttlSeconds` 30 seconds to 7 days (default 1 hour). Exports on Starter plans, in personal drafts, or with a View seat are limited to 30 fps and a 1,920 × 1,080 bounding box (in either orientation) |
+| `create_branch` | Figma Design | Organization and Enterprise plans only. Creates a named branch from the latest checkpoint of a main file |
+| `save_file_version` | Figma Design | Needs edit access. Title up to 255 characters, description up to 2,500 |
+| `set_comment_resolved_state` | Figma Design, FigJam, Figma Slides, Figma Make, Figma Specs | Needs comment access plus edit access or participation in the thread. The agent changes a thread's state only when you ask; name the file and thread |
+| `generate_vector_illustration` | Figma Design, Figma Slides | Editable vector layers (icons, logos, illustrations); uses Figma AI credits. `kind` `icon` or `illustration` (default); width/height integers 16 to 2048 (default 256 for icons, 1024 for illustrations); `currentPageId` / `parentNodeId` choose the placement. Export as SVG with `download_assets` |
+| `send_feedback` | Any Figma file | Sends Figma a short report about the MCP server: what the agent tried, what went wrong, what it did instead, and the file it was working in. The agent may call it on its own, so reports can be sent without a request. The agent is asked not to include source code, file contents, secrets, credentials, or personal information |
 | `get_libraries` | Figma Design | Libraries already added and libraries you can add (name, key, description, source) |
 | `search_design_system` | Figma Design | Components, variables, styles; several searches in one call |
 | `get_code_connect_map` | Figma Design | See below |
@@ -139,6 +153,31 @@ With the remote server, `clientFrameworks` and `clientLanguages` choose which ma
 "Create a color variable collection from design tokens"
 ```
 
+**Comments and versions:**
+
+```text
+"Summarize the unread comments in this Figma file: [file link]."
+"Review the unresolved feedback on this layer and use it when implementing the design: [layer link]."
+"Resolve the comment thread about button spacing in <Figma file URL>."
+"Save a new version of this Figma file titled 'Updated checkout flow' with a summary of the changes."
+```
+
+**Video and vector graphics:**
+
+```text
+"Export this animated frame as an MP4."
+"Export this frame's animation as a high-quality video at 30 fps."
+"Generate a flat vector illustration of a fox jumping over a fence and add it to <Figma file URL>."
+"Create a simple leaf icon that stays legible at small sizes and add it to <link to selection>."
+```
+
+**Branching and feedback:**
+
+```text
+"Create a branch named 'Homepage exploration' from this file: <main file URL>."
+"Tell Figma that the design context for this layer was missing its background image."
+```
+
 ### MCP prompt
 
 | Prompt | Purpose |
@@ -151,10 +190,13 @@ With the remote server, `clientFrameworks` and `clientLanguages` choose which ma
 - `list_shaders` and `get_shader` are not Remote only
 - `list_shader_effects`, `list_shader_fills`, `get_shader_effect`, and `get_shader_fill` are deprecated; replaced by `list_shaders` and `get_shader`
 - The 9 Weave tools are documented on a separate page (see [Weave Tools](./weave-tools.md))
-- `send_prompt` (mentioned in rate-limits-access) and `get_figma_skill` (mentioned in generative-plugins-and-shaders) were not in the official tool index as of 2026-10-17, so they are not listed in the tool tables
+- `send_prompt` (mentioned in rate-limits-access) and `get_figma_skill` (mentioned in generative-plugins-and-shaders) were not in the official tool index as of 2026-12-24, so they are not listed in the tool tables
 - `get_design_context` prompting with your current selection only works with the desktop server; with the remote server, include a link to a frame or layer
-- `use_figma` is the general write tool; prefer explicit prompt phrasing over relying on automatic tool selection (see [Trigger Specific Tools](./trigger-specific-tools.md)). Skills work best: `figma-use` (Design), `figma-use-figjam` (FigJam), `figma-use-slides` (Slides)
+- `use_figma` is the general write tool. You don't need to name a tool in your prompt; if the output seems off or incomplete, try naming the tool or describing exactly what you want (see [Trigger Specific Tools](./trigger-specific-tools.md)). For more reliable results, use Figma's skills: `figma-use` (Design), `figma-use-figjam` (FigJam), `figma-use-slides` (Slides)
 - `get_screenshot` vs `download_assets`: screenshot to see a design (1 node, PNG only, always re-renders); `download_assets` to save, deliver, or transfer assets (up to 20 nodes, URLs only, exact original files)
+- The `create_branch` prompt is taken from the Trigger specific tools page
+- Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/trigger-specific-tools/ (fetched 2026-12-24)
 
 ## Related
 
