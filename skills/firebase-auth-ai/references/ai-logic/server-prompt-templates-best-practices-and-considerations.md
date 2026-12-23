@@ -8,7 +8,14 @@ Recommendations for versioning, protecting and validating server prompt template
 
 ## Signature / Usage
 
-Strong input validation is one of the recommended protections: it can help protect against prompt injection and can help ensure that requests succeed and responses are as expected.
+Before you use a template in production:
+
+1. Append a semantic version to the template ID, and control the ID with [Remote Config](./server-prompt-templates-versioning-with-remote-config.md).
+2. [Lock the template](./server-prompt-templates-manage-templates.md).
+3. Enforce [template-only mode](./server-prompt-templates-template-only-mode.md).
+4. Write strong input validation in the template frontmatter, as in the example below.
+
+Input validation can help protect against prompt injection and can help ensure that requests succeed and responses are as expected.
 
 Snippet taken from <https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples>
 

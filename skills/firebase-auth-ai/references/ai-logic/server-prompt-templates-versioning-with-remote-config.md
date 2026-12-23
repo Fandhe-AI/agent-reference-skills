@@ -102,7 +102,7 @@ const result = await model.generateContent({
 - **Preview**: server prompt templates are not subject to any SLA or deprecation policy and may change in backwards-incompatible ways.
 - Changes to a template are used by requests from your app nearly immediately, so be cautious about edits that could break the app or change its behavior.
 - **Caution:** implementing Remote Config as early as possible, even during development, is strongly recommended, so that you can update the template ID remotely in every version of your app.
-- The example sets a fetch interval of 3600 seconds, but a relatively low minimum fetch interval is recommended in code during development.
+- The initialization code on the [Remote Config solutions page](./solutions-remote-config.md) sets a fetch interval of 3600 seconds, but a relatively low minimum fetch interval is recommended in code during development.
 - Adapted: the official listener uses `onConfigUpdate` and `activate` without importing them, and reacts only to `welcome_message` (calling `showWelcomeMessage()`), which is not a parameter of this guide. The official page also links the listener to the iOS real-time guide.
 - The official snippets use both `app` (initialization) and `firebaseApp` (request); use the variable that holds your initialized app.
 - For the Agent Platform Gemini API, use `new AgentPlatformBackend()` in step 6.
