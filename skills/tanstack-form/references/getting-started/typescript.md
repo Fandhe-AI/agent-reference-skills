@@ -8,13 +8,15 @@ TanStack Form is written in TypeScript and infers form types from your runtime v
 
 ## Signature / Usage
 
-Inference instead of generics:
+Types are inferred from runtime defaults. Instead of passing a generic:
 
 Snippet taken from https://tanstack.com/form/latest/docs/philosophy
 
 ```ts
 useForm<MyForm>()
 ```
+
+type the default values:
 
 Snippet taken from https://tanstack.com/form/latest/docs/philosophy
 
