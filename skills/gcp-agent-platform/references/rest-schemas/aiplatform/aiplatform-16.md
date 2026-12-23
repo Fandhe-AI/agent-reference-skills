@@ -43,11 +43,6 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - The model config to use for the deployment.
 - Version: v1beta1
 
-### `GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata`
-
-- Runtime operation information for SolverService.DeploySolver.
-- Version: v1beta1
-
 ### `GoogleCloudAiplatformV1beta1DeployedIndex`
 
 - A deployment of an Index. IndexEndpoints contain one or more DeployedIndexes.
@@ -175,6 +170,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - DNS peering configuration. These configurations are used to create DNS peering zones in the Vertex tenant project VPC, enabling resolution of records within the specified domain hosted in the target network's Cloud DNS.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1DocumentMediaMetadata`
+
+- Metadata describes the input document content. Set this in `Part.document_metadata` or `FunctionResponsePart.document_metadata` when `inline_data` or `file_data` contains a document to configure static document preprocessing.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1DoubleArray`
 
 - A list of double values.
@@ -265,6 +265,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1EnvVar`
 
 - Represents an environment variable present in a Container or Python Module.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1EnvironmentControl`
+
+- Who controls the browser in a task's computer-use environment.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1ErrorAnalysisAnnotation`
@@ -765,12 +770,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `modelDisplayName` | string | Optional. The user-specified display name of the uploaded model. If not set, a default name will be used. |
 | `modelUserId` | string | Optional. The ID to use for the uploaded Model, which will become the final component of the model resource name. When not provided, Vertex AI will generate a value for this ID. When Model Registry model is provided, this field will be ignored. This value may be up to 63 characters, and valid characters are `[a-z0-9_-]`. The first character cannot be a number or hyphen. |
 
-### `GoogleCloudAiplatformV1beta1DeploySolverOperationMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The generic operation information. |
-
 ### `GoogleCloudAiplatformV1beta1DeployedIndex` fields
 
 | Field | Type | Description |
@@ -980,6 +979,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `targetNetwork` | string | Required. The VPC network name in the target_project where the DNS zone specified by 'domain' is visible. |
 | `targetProject` | string | Required. The project ID hosting the Cloud DNS managed zone that contains the 'domain'. The Vertex AI Service Agent requires the dns.peer role on this project. |
 
+### `GoogleCloudAiplatformV1beta1DocumentMediaMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[PAGE_IMAGE\] when DocumentMediaMetadata is set. When DocumentMediaMetadata is not set, default document processing is used (for example, page images for PDFs). Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. |
+| `endPage` | integer (int32) | Optional. 1-indexed inclusive end page. |
+| `startPage` | integer (int32) | Optional. 1-indexed inclusive start page. |
+
 ### `GoogleCloudAiplatformV1beta1DoubleArray` fields
 
 | Field | Type | Description |
@@ -1048,6 +1055,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `enablementState` | string enum | Output only. The result of the model enablement. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLEMENT_STATE_SUCCEEDED`, `ENABLEMENT_STATE_FAILED`. |
 | `publisherEndpoint` | string | Output only. The publisher endpoint that the project is enabled for. Format: `projects/{project}/locations/{location}/publishers/{publisher}/models/{publisher_model}` |
+| `regionalEnableModelResponses` | `array<GoogleCloudAiplatformV1beta1RegionalEnableModelResponse>` | Output only. List of all per- sub region responses for enable model. If non-empty: - The publisher model is the multi-regional/global publisher model resource. - The enablement state is successful if all sub-regions succeeded; failure otherwise. This list is only populated for publisher models where enablement was delegated to sub-regions. |
 
 ### `GoogleCloudAiplatformV1beta1EnableXmanagerOperationMetadata` fields
 
@@ -1126,6 +1134,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Required. Name of the environment variable. Must be a valid C identifier. |
 | `value` | string | Required. Variables that reference a $(VAR_NAME) are expanded using the previous defined environment variables in the container and any service environment variables. If a variable cannot be resolved, the reference in the input string will be unchanged. The $(VAR_NAME) syntax can be escaped with a double $$, ie: $$(VAR_NAME). Escaped references will never be expanded, regardless of whether the variable exists or not. |
 
+### `GoogleCloudAiplatformV1beta1EnvironmentControl` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `holder` | string enum | Output only. Who controls the browser now. Values: `HOLDER_UNSPECIFIED`, `AGENT`, `USER`. |
+
 ### `GoogleCloudAiplatformV1beta1ErrorAnalysisAnnotation` fields
 
 | Field | Type | Description |
@@ -1173,7 +1187,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `allowCrossRegionModel` | boolean | Optional. Allows the evaluation run to use cross region models. When this flag is set, the service may route traffic to other regions if a model is unavailable in the current region (e.g., to a `global` endpoint). If a fully-qualified model endpoint resource name with a different region than the request location is provided elsewhere in the request, this flag must be set to true or the request will fail. |
+| `allowCrossRegionModel` | boolean | Optional. Allows judge models to be called outside the data residency jurisdiction of the request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where to call each judge model as follows: 1. Fully-qualified model name (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If `{location}` is outside the request location's jurisdiction, this flag must be true or the request fails. 2. Gemini model given by ID, or chosen by the service (for example, for predefined metrics): called in the request location. If the model isn't served there, it's called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't served in the jurisdiction either, it's called on the `global` endpoint when this flag is true; otherwise the request fails. 3. Partner model given by ID: called in the model's default region. If that region is outside the request location's jurisdiction, this flag must be true or the request fails. |
 | `autoraterConfig` | GoogleCloudAiplatformV1beta1AutoraterConfig | Optional. Autorater config used for evaluation. Not applicable for predefined metrics (PredefinedMetricSpec); the server uses its own model configuration for predefined metrics and this field is ignored. |
 | `bleuInput` | GoogleCloudAiplatformV1beta1BleuInput | Instances and metric spec for bleu metric. |
 | `coherenceInput` | GoogleCloudAiplatformV1beta1CoherenceInput | Input for coherence metric. |
@@ -1488,6 +1502,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `evaluationRequest` | string | Required. The request item that was evaluated. Format: projects/{project}/locations/{location}/evaluationItems/{evaluation_item} |
 | `evaluationRequestRevision` | string | Output only. The EvaluationItemRevision that was evaluated, set when the evaluation run's data source is an EvaluationSetRevision. Format: `projects/{project}/locations/{location}/evaluationItems/{evaluation_item}/revisions/{revision}`. |
 | `evaluationRun` | string | Required. The evaluation run that was used to generate the result. Format: projects/{project}/locations/{location}/evaluationRuns/{evaluation_run} |
+| `harborTask` | GoogleCloudAiplatformV1beta1HarborTask | Output only. The Harbor task that was run. Set for results of evaluation runs over HARBOR_TASK items. |
 | `metadata` | any | Optional. Metadata about the evaluation result. |
 | `metric` | string | Required. The metric that was evaluated. |
 | `request` | GoogleCloudAiplatformV1beta1EvaluationRequest | Required. The request that was evaluated. |
@@ -1541,7 +1556,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `allowCrossRegionModel` | boolean | Optional. Allows the evaluation run to use cross region models. When this flag is set, the service may route traffic to other regions if a model is unavailable in the current region (e.g., to a `global` endpoint). If a fully-qualified model endpoint resource name with a different region than the run location is provided elsewhere in the run config, this flag must be set to true or the request will fail. |
+| `allowCrossRegionModel` | boolean | Optional. Allows judge models to be called outside the data residency jurisdiction of the run location (for example, on the `global` endpoint). A jurisdiction is the boundary ML processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where to call each judge model as follows: 1. Fully-qualified model name (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If `{location}` is outside the run location's jurisdiction, this flag must be true or the request fails. 2. Gemini model given by ID, or chosen by the service (for example, for predefined metrics): called in the run location. If the model isn't served there, it's called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't served in the jurisdiction either, it's called on the `global` endpoint when this flag is true; otherwise the request fails. 3. Partner model given by ID: called in the model's default region. If that region is outside the run location's jurisdiction, this flag must be true or the request fails. |
 | `autoraterConfig` | GoogleCloudAiplatformV1beta1EvaluationRunEvaluationConfigAutoraterConfig | Optional. The autorater config for the evaluation run. |
 | `cloudLoggingConfig` | GoogleCloudAiplatformV1beta1CloudLoggingConfig | Optional. Configuration for exporting evaluation results to Cloud Logging. |
 | `datasetCustomMetrics` | `array<GoogleCloudAiplatformV1beta1DatasetCustomMetric>` | Optional. Specifications for custom dataset-level aggregations. |
@@ -1595,6 +1610,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dataAgentConfig` | GoogleCloudAiplatformV1beta1DataAgentConfig | Optional. Config for scraping a Gemini Data Analytics data agent. The scraping service runs the agent via the DataChatService Chat API and returns the resulting trajectory for evaluation. |
 | `discoveryEngineAssistantConfig` | GoogleCloudAiplatformV1beta1DiscoveryEngineAssistantConfig | Optional. Config for scraping a Discovery Engine Assistant. The scraping service runs the assistant via the Discovery Engine AssistantService and returns the resulting trajectory for evaluation. |
 | `geminiAgentConfig` | GoogleCloudAiplatformV1beta1GeminiAgentConfig | Optional. Config for scraping a Gemini Agent via the Interactions API. The scraping service creates interactions against the agent and returns the resulting interaction traces for evaluation. |
+| `runtimeRevision` | string | Optional. The resource name of an Agent Engine runtime revision to run the agent on. All session and query calls go to this revision and bypass the traffic configuration of its Agent Engine. Format: projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/runtimeRevisions/{runtime_revision} For example: projects/123/locations/us-central1/reasoningEngines/456/runtimeRevisions/7 |
 | `sessionInput` | GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigSessionInput | Optional. The session input to get agent running results. |
 | `userSimulatorConfig` | GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfigAgentRunConfigUserSimulatorConfig | The configuration for a user simulator that uses an LLM to generate messages on behalf of the user. |
 
@@ -1703,6 +1719,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Optional. Customer-managed encryption key spec for this EvaluationSet. If set, this EvaluationSet and its sub-resources will be secured by this key. |
 | `evaluationItems` | `array<string>` | Required. The EvaluationItems that are part of this dataset. |
 | `harborDataset` | GoogleCloudAiplatformV1beta1HarborDataset | Output only. Set when the items were imported from a Harbor dataset. |
+| `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize your EvaluationSets. An EvaluationSet can have at most 64 labels. Label keys must be 1 to 63 characters (Unicode code points) long and must start with a lowercase letter. Label values can be empty and can be at most 63 characters long. Keys and values can each be at most 128 bytes when encoded in UTF-8, and can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. |
 | `metadata` | any | Optional. Metadata for the EvaluationSet. |
 | `name` | string | Identifier. The resource name of the EvaluationSet. Format: `projects/{project}/locations/{location}/evaluationSets/{evaluation_set}` |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when this item was last updated. |
@@ -1754,7 +1771,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `eventSource` | string | Required. Identifier of a registered event source / webhook subscription whose events fire the task. |
+| `eventSource` | string | Optional. Deprecated: the identifier of a legacy webhook subscription. Unused when `channel_monitors` is set. |
 
 ### `GoogleCloudAiplatformV1beta1ExactMatchInput` fields
 
@@ -1914,7 +1931,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1beta1DeployRequestCustomModel.modelId` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use ModelConfig.model_user_id instead."
@@ -1939,6 +1956,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataTools` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use `agent_eval_data` instead."
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentDataTools.tool` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1EvaluationRunInferenceConfig.agentConfig` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `agents` instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1EventSchedule.eventSource` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Unused when `channel_monitors` is set."
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related

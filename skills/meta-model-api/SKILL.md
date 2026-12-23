@@ -1,8 +1,8 @@
 ---
 name: meta-model-api
 description: >
-  Meta Model API (api.meta.ai/v1、Muse Spark / Muse Ember) を OpenAI SDK の Chat Completions / Responses API で使うリファレンス。
-  streaming、tool calling、構造化出力、reasoning_effort、prompt_cache_key、web_search、vision、input_tokens、Files / input_file、エラー再試行。
+  Meta Model API (api.meta.ai/v1、Muse Spark / Ember / Image / Video、SAM 3.1) を OpenAI SDK の Chat Completions / Responses API と HTTP で使うリファレンス。
+  streaming、tool calling、構造化出力、reasoning_effort、prompt_cache_key、web_search、vision、input_tokens、Files / input_file、画像の生成・編集、動画生成 (reference_images / previous_video)、画像・動画の分割、エラー再試行。
   公式 cookbook の例にある項目だけ。Muse Code CLI・OpenAI API とは別。
 user-invocable: false
 ---
@@ -33,7 +33,10 @@ meta-model-api/
     chat-completions/   README + 8 ページ
     responses/          README + 7 ページ
     files/              README + 2 ページ
-  samples/              README + 3 例
+    images/             README + 6 ページ
+    videos/             README + 3 ページ
+    sam/                README + 2 ページ
+  samples/              README + 4 例
 ```
 
 ## 探索手順
@@ -50,7 +53,10 @@ meta-model-api/
 | Chat Completions の基本、streaming、tool calling、構造化出力、prompt caching、`reasoning_effort`、画像入力、長文脈 | chat-completions | [references/chat-completions/README.md](references/chat-completions/README.md) |
 | Responses API の状態管理、streaming、Web 検索、function tool、reasoning の再送、入力トークン計数、エージェントループ | responses | [references/responses/README.md](references/responses/README.md) |
 | ファイルのアップロード、PDF・文書の入力 | files | [references/files/README.md](references/files/README.md) |
-| 写真ライブラリの検索、JSON schema による計画、画像内の位置指定 | samples | [samples/README.md](samples/README.md) |
+| 画像の生成・編集（`/v1/images/*` と Responses API）、参照画像、サイズ、連作、Web 検索に基づく生成 | images | [references/images/README.md](references/images/README.md) |
+| 動画の生成（ジョブ作成・ポーリング・ダウンロード）、参照画像・キーフレーム、続きの生成 | videos | [references/videos/README.md](references/videos/README.md) |
+| 画像・動画から名詞句で対象を切り出す（SAM、box / mask / track） | sam | [references/sam/README.md](references/sam/README.md) |
+| 写真ライブラリの検索、JSON schema による計画、画像内の位置指定、キャラクターシートからの動画 | samples | [samples/README.md](samples/README.md) |
 
 ## 対象外
 
@@ -62,8 +68,11 @@ meta-model-api/
 - Containers / code execution、組み込みの computer use、Responses の MCP ツール
 - batch、embeddings、moderation、fine-tuning、background
 - 料金表、全項目のスキーマ、レスポンスの取得・取消・削除、ファイルの一覧・取得・削除・保存期限
+- 動画の一覧・取消・削除
 
-画像・動画の生成、画像と動画の分割（SAM）、文字起こし、リアルタイム音声は本スキルに未収録。
+SAM の parser パッケージ（`meta_sam_parser` / `@meta-sam/parser`）は SAM License で、出典の MIT とは別ライセンスのため、API を解説しない。
+
+文字起こし、リアルタイム音声は本スキルに未収録。
 
 ## 他スキルとの使い分け
 

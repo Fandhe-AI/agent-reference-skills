@@ -37,7 +37,7 @@ Comparison of the three tiers, from fastest/least durable to slowest/most durabl
 - See `SavedStateHandle` for the API used to read/write saved state from within a `ViewModel`.
 - In Compose, saved state for composables is `rememberSerializable` (KotlinX Serialization, for `@Serializable` types) or `rememberSaveable` (primitives or when `@Serializable` is not used); in a `ViewModel` it is `SavedStateHandle`. Both appear in the "saved state" column above and share the serialization cost.
 - To reload data after process death, the guide suggests `SavedStateHandle` for `ViewModel` state, and `rememberSerializable` for UI-related data that does not need to live in the `ViewModel`.
-- Source: https://developer.android.com/topic/libraries/architecture/saving-states (fetched 2026-11-14).
+- Source: https://developer.android.com/topic/libraries/architecture/saving-states (fetched 2026-12-23).
 
 ## Related
 

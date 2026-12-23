@@ -14,10 +14,30 @@ public class Pager<Key : Any, Value : Any> @JvmOverloads constructor(
 ```
 
 ```kotlin
-val userPagingFlow: Flow<PagingData<User>> = Pager(
-    config = PagingConfig(pageSize = 20, enablePlaceholders = true),
-    pagingSourceFactory = { ExamplePagingSource(backend, query) }
-).flow.cachedIn(viewModelScope)
+class UserViewModel(
+    private val backend: ExampleBackendService,
+    private val query: String
+) : ViewModel() {
+
+    val userPagingFlow: Flow<PagingData<User>> = Pager(
+        config = PagingConfig(
+            pageSize = 20,
+            // Load 3 pages initially so the user can scroll immediately without
+            // hitting a loading state.
+            initialLoadSize = 60,
+            // Fetch the next page far enough ahead of the scroll position to
+            // avoid visible pauses.
+            prefetchDistance = 20,
+            enablePlaceholders = true
+        ),
+        initialKey = 1,
+        pagingSourceFactory = {
+            ExamplePagingSource(backend, query)
+        }
+    )
+        .flow
+        .cachedIn(viewModelScope)
+}
 ```
 
 ## Options / Props
@@ -41,6 +61,8 @@ val userPagingFlow: Flow<PagingData<User>> = Pager(
 
 ## Notes
 
+- `initialKey` is optional; the guide suggests e.g. `1` for 1-based page numbers or `0` for offset-based paging.
+- Source (example): https://developer.android.com/topic/libraries/architecture/paging/v3-paged-data (fetched 2026-12-23).
 - `append()` / `prepend()` / `refresh()` / `refresh(item)` / `retry()` were added in Paging 3.5.0 (May 06, 2026; first in 3.5.0-alpha01, March 11, 2026). In the 3.5.3 source they are member functions of `Pager`, and `refresh` also has a `refresh(item: Value)` overload.
 - With `asItemSnapshotListFlow`, `append()` / `prepend()` are the only way to load more data. With paging-runtime / paging-compose they are an alternative to scrolling.
 - Since Paging 3.5.2 (October 07, 2026), calling `append()` before the initial refresh completes is a no-op and no longer throws `NoSuchElementException`.

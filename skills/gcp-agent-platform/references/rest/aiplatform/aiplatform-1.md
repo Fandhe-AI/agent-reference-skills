@@ -31,7 +31,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.agents.operations.list`
@@ -71,7 +71,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.apps.operations.list`
@@ -136,7 +136,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.collaborativeProjects.operations.wait`
@@ -168,7 +168,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.customJobs.operations.list`
@@ -208,7 +208,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.dataLabelingJobs.operations.list`
@@ -248,7 +248,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.datasets.annotationSpecs.operations.list`
@@ -296,7 +296,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.datasets.dataItems.annotations.operations.list`
@@ -336,7 +336,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.datasets.dataItems.operations.list`
@@ -448,7 +448,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.datasets.operations.list`
@@ -496,7 +496,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.datasets.savedQueries.operations.list`
@@ -536,7 +536,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.deploymentResourcePools.operations.list`
@@ -576,7 +576,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.edgeDevices.operations.list`
@@ -656,7 +656,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.endpoints.operations.list`
@@ -699,6 +699,14 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
 - Request: [`GoogleCloudAiplatformV1GenerateContentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentrequest), [`GoogleCloudAiplatformV1beta1GenerateContentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatecontentrequest); Response: [`GoogleCloudAiplatformV1GenerateContentResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentresponse), [`GoogleCloudAiplatformV1beta1GenerateContentResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatecontentresponse)
 
+### `aiplatform.environments.operations.get`
+
+- Versions: v1beta1
+- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: —; Response: `GoogleLongrunningOperation`
+
 ### `aiplatform.evaluationItems.operations.delete`
 
 - Versions: v1beta1
@@ -712,7 +720,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.evaluationItems.operations.list`
@@ -744,7 +752,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.evaluationMetrics.operations.list`
@@ -768,7 +776,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.evaluationRuns.operations.list`
@@ -800,7 +808,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.evaluationSets.operations.list`
@@ -840,7 +848,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.exampleStores.operations.list`
@@ -880,7 +888,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.extensionControllers.operations.list`
@@ -920,7 +928,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.extensions.operations.list`
@@ -952,7 +960,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.featureGroups.featureMonitors.operations.list`
@@ -984,7 +992,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.featureGroups.features.operations.list`
@@ -1610,6 +1618,12 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `model` | path | string | yes | Required. The fully qualified name of the publisher model or tuned model endpoint to use. Format for this method (from its `flatPath`): `endpoints/{endpointsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
+### `aiplatform.environments.operations.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | The name of the operation resource. Format for this method (from its `flatPath`): `environments/{environmentsId}/operations/{operationsId}`. |
+
 ### `aiplatform.evaluationItems.operations.delete` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1887,7 +1901,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: agents, apps, batchPredictionJobs, collaborativeProjects, customJobs, dataLabelingJobs, datasets, deploymentResourcePools, edgeDevices, endpoints, evaluationItems, evaluationMetrics, evaluationRuns, evaluationSets, exampleStores, extensionControllers, extensions, featureGroups.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: agents, apps, batchPredictionJobs, collaborativeProjects, customJobs, dataLabelingJobs, datasets, deploymentResourcePools, edgeDevices, endpoints, environments, evaluationItems, evaluationMetrics, evaluationRuns, evaluationSets, exampleStores, extensionControllers, extensions, featureGroups.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `aiplatform.datasets.datasetVersions.patch`, `name` in `aiplatform.datasets.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
@@ -1907,7 +1921,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.endpoints.predict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^endpoints/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.endpoints.predictLongRunning` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^endpoints/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `model` in `aiplatform.endpoints.streamGenerateContent` gives the resource name format `projects/{project}/locations/{location}/publishers/*/models/*`, but the path pattern of `model` is `^endpoints/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261106, v1beta1 revision 20261106) each list 50 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261201, v1beta1 revision 20261201) each list 52 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".

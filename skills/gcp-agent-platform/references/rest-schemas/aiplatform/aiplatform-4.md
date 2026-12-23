@@ -111,6 +111,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - A Vertex agent contains instructions and configurations for the LLM to execute a certain task.
 - Version: v1
 
+### `GoogleCloudAiplatformV1AgentAnomalyDetectionScope`
+
+- Represents an Agent Anomaly Detection Scope.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1AgentConfig`
 
 - Represents configuration for an Agent.
@@ -141,6 +146,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Selects the model configuration for an agent. Starts with just the model id/alias; extensible with further model parameters without a breaking change.
 - Version: v1
 
+### `GoogleCloudAiplatformV1AgentResource`
+
+- Defines the identity of an agent being monitored.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1AgentResponseCustomization`
 
 - Customizes the agent's response to the end user when a `SemanticGovernancePolicy` is evaluated (for example, with a custom message shown on denial).
@@ -161,6 +171,16 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - A tool provides a list of actions available to the Agent during the process of executing a task. Example JSON for an MCP server tool: { "type": "mcp_server", "name": "my-mcp-server", "url": "https://api.example.com/mcp", "headers": { "Authorization": "Bearer token123" } }
 - Version: v1
 
+### `GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse`
+
+- Contains aggregated AnalyzedSession statistics, grouped by MonitoredAgent.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate`
+
+- Contains aggregated statistics for one MonitoredAgent.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1AggregationOutput`
 
 - The aggregation result for the entire dataset and all metrics.
@@ -174,6 +194,21 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1AllowedTeammates`
 
 - The set of identities an agent is allowed to contact outbound -- who the agent may talk to, not who may talk to the agent (that is IAM's job). The membership is stored on the agent, so the Agents API is authoritative for what this field reports.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AnalyzedInvocation`
+
+- Represents an analyzed invocation for a monitored agent's session.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AnalyzedSession`
+
+- Represents an analyzed session for a monitored agent.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary`
+
+- Breaks down anomalies by severity.
 - Version: v1
 
 ### `GoogleCloudAiplatformV1Annotation`
@@ -217,6 +252,16 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response message for VertexRagService.AskContexts.
 - Version: v1
 
+### `GoogleCloudAiplatformV1Assessment`
+
+- Contains the detailed assessment for an analyzed session.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AssessmentDetectorFinding`
+
+- The details of a detector's assessment within an analyzed session.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1AssignNotebookRuntimeOperationMetadata`
 
 - Metadata information for NotebookService.AssignNotebookRuntime.
@@ -240,6 +285,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1Attribution`
 
 - Attribution that explains a particular prediction output.
+- Version: v1
+
+### `GoogleCloudAiplatformV1AudioMetadata`
+
+- Metadata describes the input audio content. Set this in `Part.audio_metadata` or `FunctionResponsePart.audio_metadata` when `inline_data` or `file_data` contains audio to configure static audio preprocessing.
 - Version: v1
 
 ### `GoogleCloudAiplatformV1AudioResponseFormat`
@@ -717,6 +767,12 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - A file that can be referenced by ID from subsequent Claude model requests. The JSON representation of this message matches the Claude Files API File object field-for-field, so that code written against that API parses these responses unchanged.
 - Version: v1
 
+### `GoogleCloudAiplatformV1ClearTrainingDataRequest`
+
+- Request message for AgentAnomalyDetectionService.ClearTrainingData.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
 ### `GoogleCloudAiplatformV1ClientConnectionConfig`
 
 - Configurations (e.g. inference timeout) that are applied on your endpoints.
@@ -879,6 +935,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from the video. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
 | `endOffset` | string (google-duration) | Optional. Segment end time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be non-negative and greater than `start_offset` if `start_offset` is set. |
 | `fps` | number (double) | Optional. Video frame-rate sampling density. |
 | `startOffset` | string (google-duration) | Optional. Segment start time. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative. |
@@ -981,10 +1038,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `observabilityConfig` | GoogleCloudAiplatformV1ObservabilityConfig | Optional. Observability settings for this agent's sessions. |
 | `owner` | GoogleCloudAiplatformV1Principal | Optional. The human owner (principal) the agent acts on behalf of (A1 Personal). Mutable by design: ownership is meant to be reassignable (e.g. by an admin). On create an A1 (Personal) agent may omit it and the control plane defaults it to the caller; an A2 (CoWorker) agent must set it explicitly. `owner.id` must be an \*obfuscated\* Gaia id. A raw Gaia id is rejected with INVALID_ARGUMENT naming the rule -- both forms are strings of decimal digits, so the surface would otherwise have two indistinguishable spellings of one identity. Not yet: `UpdateAgent` currently rejects a change to this field. The control plane authorizes every agent method against the owner Gaia id it persists internally at create time, and the update path does not maintain that copy — so a field write here would move the reported owner without moving the one access control uses. The guard comes out once reassignment moves both, along with the Workspace identity provisioned under the owner. |
 | `persona` | GoogleCloudAiplatformV1Persona | Optional. The persona (presentation) of the agent. Mutable: presentation only, not an archetype-derivation signal. |
-| `status` | GoogleCloudAiplatformV1AgentStatus | Output only. The current operational state of the agent. |
+| `status` | GoogleCloudAiplatformV1AgentStatus | Optional. The current operational state of the agent. |
 | `system_instruction` | string | Optional. The instructions for the agent to follow. These instructions are passed to the LLM as a system instruction. |
 | `tools` | `array<GoogleCloudAiplatformV1AgentTool>` | Optional. The tools available to the agent. |
 | `updated` | string (google-datetime) | Output only. The time the agent was last updated. |
+
+### `GoogleCloudAiplatformV1AgentAnomalyDetectionScope` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `autoEnroll` | boolean | Optional. When `true`, newly discovered agents that share log and observability buckets with this scope are automatically enrolled as `ACTIVE` MonitoredAgents, up to the project's monitored agent quota. When `false`, newly discovered agents are added as `DISABLED` MonitoredAgents, and you must enable them explicitly through MonitoredAgent operations. |
+| `displayName` | string | Optional. User-provided display name of the AgentAnomalyDetectionScope. |
+| `encryptionSpec` | GoogleCloudAiplatformV1EncryptionSpec | Optional. Immutable. Specifies the customer-managed encryption key spec for a Scope. If set, this Scope and all sub-resources will be secured by this key. The key is immutable after the Scope is created and must be a multi-region (`us` or `eu`) key in the same region as the Scope. |
+| `logBuckets` | `array<string>` | Required. Customer-owned Cloud Logging bucket resource names attached to this scope. Specify exactly one bucket, in the same project as this scope. Format: `projects/{project}/locations/{location}/buckets/{bucket}`. |
+| `name` | string | Identifier. The resource name of the AgentAnomalyDetectionScope. Format: `projects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}` |
+| `observabilityBuckets` | `array<string>` | Required. Customer-owned Cloud Observability datasets attached to this scope. Each value is the resource name of a dataset in an Observability bucket, such as the `Spans` dataset in the `_Trace` bucket. Specify exactly one dataset, in the same project as this scope. Format: `projects/{project}/locations/{location}/buckets/{bucket}/datasets/{dataset}`. |
+| `state` | string enum | Output only. The lifecycle state of the scope. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `DELETING`, `FAILED`, `UPDATING`. |
 
 ### `GoogleCloudAiplatformV1AgentConfig` fields
 
@@ -1035,6 +1104,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `model` | string | Optional. Publisher model resource name (an `aiplatform.googleapis.com/PublisherModel`) of the form "publishers/{publisher}/models/{model}", e.g. "publishers/anthropic/models/claude-opus-4-8" or "publishers/google/models/gemini-3-flash". Empty means the agent's default gemini model. |
 | `temperature` | number (float) | Optional. Sampling temperature for the model's generation config (valid range (0.0, 2.0\]); a value outside that range leaves the backend default standing. |
 
+### `GoogleCloudAiplatformV1AgentResource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agent` | string | Required. The resource name or identifier of the agent to monitor. The format depends on `agent_type`: \* `REASONING_ENGINE`: `//aiplatform.googleapis.com/projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` \* `CLOUD_RUN_SERVICE`: the full resource name of the Cloud Run service, `//run.googleapis.com/projects/{project}/locations/{location}/services/{service}` \* `GKE_WORKLOAD`: the full resource name of the Google Kubernetes Engine cluster followed by the agent's OpenTelemetry `service.name`, `//container.googleapis.com/projects/{project}/locations/{location}/clusters/{cluster}/{service}`. For a zonal cluster, `zones/{zone}` replaces `locations/{location}`. Some names end in `k8s/namespaces/{namespace}/apps/deployments/{deployment}` instead of `{service}`. \* `GCE_INSTANCE`: the full resource name of the Compute Engine instance followed by the agent's OpenTelemetry `service.name`, `//compute.googleapis.com/projects/{project}/zones/{zone}/instances/{instance}/{service}`, where `{instance}` is the numeric instance ID. \* `AWS` and `AZURE`: an identifier built from the agent's OpenTelemetry resource attributes, usually `{platform}:{account}:{region}:{name}`. `{platform}` is the `cloud.platform` value. `{account}` is `cloud.account.id`, or the ID of the Google Cloud project that receives the telemetry if `cloud.account.id` isn't set. `{region}` is `cloud.region`. `{name}` is `faas.name`, or the Kubernetes cluster name followed by `/k8s/namespaces/{namespace}/apps/deployments/{deployment}` or `/{service}`. For example, `aws_lambda:123456789012:us-east-2:inventory-agent`. \* `AGENT_TYPE_OTHER`: a stable identifier for the agent, such as the full resource name of its runtime or its OpenTelemetry `service.name`. |
+| `agentFramework` | string enum | Optional. The framework used to build the agent, orthogonal to the runtime `agent_type`. Values: `AGENT_FRAMEWORK_UNSPECIFIED`, `ADK`. |
+| `agentType` | string enum | Required. The runtime type of the agent. Values: `AGENT_TYPE_UNSPECIFIED`, `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AGENT_TYPE_OTHER`, `AWS`, `AZURE`. |
+| `location` | string | Output only. The region of the agent resource: a Google Cloud location (for example, `us-central1`), or for an `AWS` or `AZURE` agent, the region in that cloud (for example, `us-east-2`). |
+
 ### `GoogleCloudAiplatformV1AgentResponseCustomization` fields
 
 | Field | Type | Description |
@@ -1046,7 +1124,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `deleteTime` | string (google-datetime) | Output only. The time at which the agent was soft-deleted. |
-| `state` | string enum | Output only. The current state of the agent. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `SUSPENDED`, `ARCHIVED`, `DELETED`. |
+| `state` | string enum | Optional. The current state of the agent. Values: `STATE_UNSPECIFIED`, `ACTIVE`, `SUSPENDED`, `ARCHIVED`, `DELETED`, `PROVISIONING`. |
 | `suspensionReason` | GoogleCloudAiplatformV1AgentStatusSuspensionReason | Output only. Context about the current active suspension. |
 
 ### `GoogleCloudAiplatformV1AgentStatusSuspensionReason` fields
@@ -1060,10 +1138,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `headers` | `map<string, string>` | Optional. The headers for the MCP server, such as for authentication. Only applicable when `type` is `mcp_server`. |
+| `headers` | `map<string, string>` | Optional. Not used; the tool is resolved from `name` via Agent Registry. |
 | `name` | string | Optional. The tool's Google Cloud resource name, used to resolve the tool. Applicable when `type` is `mcp_server` or `endpoint` (a tool registered in Agent Registry), for example `projects/{project}/locations/{location}/.../mcpServers/{id}` or `projects/{project}/locations/{location}/.../endpoints/{id}`. |
-| `type` | string | Required. The type of the tool. Supported types: \* `audio_generation` \* `code_execution` \* `endpoint` \* `filesystem` \* `google_search` \* `image_generation` \* `mcp_server` \* `speech_generation` \* `url_context` \* `video_generation` |
-| `url` | string | Optional. Fallback for the tool's runtime reference, consumed by `CreateAgent` to create the downstream AI App. Applicable when `type` is `mcp_server` or `endpoint`, and optional: the Agent service derives the runtime reference from `name` via Agent Registry (`GetMcpServer` / `GetEndpoint`), and reads this only when that lookup yields none. |
+| `type` | string | Required. The type of the tool. Supported types: \* `audio_generation` \* `endpoint` \* `google_search` \* `image_generation` \* `mcp_server` \* `speech_generation` \* `url_context` \* `video_generation` |
+| `url` | string | Optional. The runtime reference is resolved from `name` via Agent Registry (`GetMcpServer` / `GetEndpoint`), so this is not required. |
+
+### `GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentAggregates` | `array<GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate>` | Aggregated statistics — exactly one entry per unique MonitoredAgent matched by the request. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `summary` | GoogleCloudAiplatformV1ListAnalyzedSessionsResponseViewSummary | Overall summary across every MonitoredAgent included in the response. |
+
+### `GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponseAgentAggregate` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentDisplayName` | string | Output only. The human-readable display name of the MonitoredAgent. |
+| `agentResourceName` | string | The resource name or identifier of the agent. Matches `AgentResource.agent` on the corresponding `MonitoredAgent`, so the format depends on that agent's `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent. |
+| `agentStatus` | string enum | Output only. The enablement state of the MonitoredAgent (for example, ACTIVE, DISABLED, or ENABLING). Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ACTIVE`, `ENABLING`, `DISABLED`. |
+| `agentType` | string enum | Output only. The runtime the agent is hosted on (for example, `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service, which is distinct from `AGENT_TYPE_OTHER` (known, and not one of the other enumerated runtimes). Values: `AGENT_TYPE_UNSPECIFIED`, `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AGENT_TYPE_OTHER`, `AWS`, `AZURE`. |
+| `anomalousSessionsCount` | integer (int32) | The number of anomalous (SESSION_STATE_FLAGGED) sessions for this agent. |
+| `latestSessionTime` | string (google-datetime) | The latest session update_time observed for this agent. |
+| `location` | string | Output only. The region of the agent, in the same form as `AgentResource.location` (for example, `us-central1`). Empty when the agent is not enrolled or its location is unknown. |
+| `monitoredAgent` | string | The MonitoredAgent resource name. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` |
+| `severities` | `map<string, GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>` | Map of severity level (string representation of Severity) to detector summaries aggregated across all sessions for this agent. The key is the string representation of Severity enum: "SEVERITY_UNSPECIFIED", "SEVERITY_CRITICAL", "SEVERITY_HIGH", "SEVERITY_MEDIUM", "SEVERITY_LOW". |
+| `totalSessionsCount` | integer (int32) | The number of analyzed sessions for this agent matched by the request. |
 
 ### `GoogleCloudAiplatformV1AggregationOutput` fields
 
@@ -1089,6 +1190,41 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `teammates` | `array<GoogleCloudAiplatformV1Teammate>` | Optional. The teammates the agent is permitted to contact. At most 500. OUTPUT: always returned. An empty list means the agent has no teammates, not that the field went unread. INPUT: the complete desired set, not a delta -- teammates absent from it are removed. The backing roster is updated asynchronously and best-effort after the write returns, so it may briefly lag what `GetAgent` reports. What the agent is actually able to reach follows the roster, not this field, until the two converge. |
+
+### `GoogleCloudAiplatformV1AnalyzedInvocation` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assessment` | GoogleCloudAiplatformV1Assessment | Output only. The assessment of the invocation. |
+| `invocationId` | string | Output only. The invocation ID. |
+| `invocationState` | string enum | Output only. The state of the invocation. Values: `INVOCATION_STATE_UNSPECIFIED`, `INVOCATION_STATE_ANOMALOUS`, `INVOCATION_STATE_NOT_ANOMALOUS`. |
+| `name` | string | Identifier. The resource name of the AnalyzedInvocation. |
+
+### `GoogleCloudAiplatformV1AnalyzedSession` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentDisplayName` | string | Output only. The human-readable display name of the MonitoredAgent that owns this session. May be empty when the session's agent is not enrolled as a MonitoredAgent; the `agent_resource_name` is always present and can be used as a fallback identifier. |
+| `agentResourceName` | string | Output only. The resource name or identifier of the agent that ran this session. Matches `AgentResource.agent` on the corresponding `MonitoredAgent`, so the format depends on that agent's `AgentResource.agent_type`. For the format of each agent type, see AgentResource.agent. |
+| `agentState` | string enum | Output only. The current enablement state of the MonitoredAgent that owns this session (for example, ACTIVE, DISABLED, or ENABLING). Defaults to ENABLEMENT_STATE_UNSPECIFIED when the agent is not enrolled or its state is unknown. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ACTIVE`, `ENABLING`, `DISABLED`. |
+| `agentType` | string enum | Output only. The runtime that the agent which ran this session is hosted on (for example, `CLOUD_RUN_SERVICE`). `AGENT_TYPE_UNSPECIFIED` means the runtime is unknown to this service -- the agent is not enrolled as a `MonitoredAgent`, or was enrolled before its runtime was recorded. That is distinct from `AGENT_TYPE_OTHER`, which means the runtime is known and is not one of the other enumerated runtimes. Values: `AGENT_TYPE_UNSPECIFIED`, `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AGENT_TYPE_OTHER`, `AWS`, `AZURE`. |
+| `assessment` | GoogleCloudAiplatformV1Assessment | Output only. Overall security assessment. Populated only in FULL view. |
+| `createTime` | string (google-datetime) | Output only. The creation time of the session. |
+| `latestAnalyzedTime` | string (google-datetime) | Output only. The latest analyzed time of the session. |
+| `location` | string | Output only. The region of the agent that ran this session, in the same form as `AgentResource.location` (for example, `us-central1`). Empty when the agent is not enrolled or its location is unknown. |
+| `name` | string | Identifier. The resource name of the AnalyzedSession. |
+| `sessionId` | string | Output only. The session ID. |
+| `sessionState` | string enum | Output only. The state of the session. Values: `SESSION_STATE_UNSPECIFIED`, `SESSION_STATE_UNANALYZED`, `SESSION_STATE_NOT_FLAGGED`, `SESSION_STATE_FLAGGED`, `SESSION_STATE_LLM_UNFLAGGED`. |
+| `severities` | `map<string, GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary>` | Output only. Map of the detectors that flagged this session, grouped by severity. The key is the string representation of `Severity`. Populated only for flagged sessions, in both views. In AgentAnomalyDetectionService.ListAnalyzedSessions responses, the map holds only the session's highest severity. |
+| `userId` | string | Output only. The user ID. |
+
+### `GoogleCloudAiplatformV1AnalyzedSessionSeveritySummary` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `detectorIds` | `array<string>` | The list of detectors summaries for this severity level. |
+| `sessionsCount` | integer (int32) | Output only. The number of distinct sessions whose maximum severity equals `severity_level`. Each session is counted in exactly one bucket (its highest severity). Scope depends on where this appears: a global count on `AggregateAnalyzedSessionsResponse.summary`, per-agent on `agent_aggregates` entries, and page-scoped on `ListAnalyzedSessionsResponse`. |
+| `severityLevel` | string enum | The severity level of the detector. Values: `SEVERITY_UNSPECIFIED`, `SEVERITY_LOW`, `SEVERITY_MEDIUM`, `SEVERITY_HIGH`, `SEVERITY_CRITICAL`. |
 
 ### `GoogleCloudAiplatformV1Annotation` fields
 
@@ -1157,6 +1293,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `contexts` | GoogleCloudAiplatformV1RagContexts | The contexts of the query. |
 | `response` | string | The Retrieval Response. |
 
+### `GoogleCloudAiplatformV1Assessment` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `detectorFindings` | `array<GoogleCloudAiplatformV1AssessmentDetectorFinding>` | The list of detector findings. |
+
+### `GoogleCloudAiplatformV1AssessmentDetectorFinding` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `detectorId` | string | The detector ID. |
+| `displayName` | string | The detector display name. |
+| `explanation` | string | The explanation of the finding. |
+| `probability` | number (double) | The probability that this finding is an anomaly, in the range \[0.0, 1.0\]. |
+| `recommendations` | `array<string>` | The list of recommendations for this detector finding. |
+| `severity` | string enum | The severity of the finding. Values: `SEVERITY_UNSPECIFIED`, `SEVERITY_LOW`, `SEVERITY_MEDIUM`, `SEVERITY_HIGH`, `SEVERITY_CRITICAL`. |
+
 ### `GoogleCloudAiplatformV1AssignNotebookRuntimeOperationMetadata` fields
 
 | Field | Type | Description |
@@ -1197,6 +1350,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `outputDisplayName` | string | Output only. The display name of the output identified by output_index. For example, the predicted class name by a multi-classification Model. This field is only populated iff the Model predicts display names as a separate field along with the explained output. The predicted display name must has the same shape of the explained output, and can be located using output_index. |
 | `outputIndex` | `array<integer (int32)>` | Output only. The index that locates the explained prediction output. If the prediction output is a scalar value, output_index is not populated. If the prediction output has multiple dimensions, the length of the output_index list is the same as the number of dimensions of the output. The i-th element in output_index is the element index of the i-th dimension of the output vector. Indices start from 0. |
 | `outputName` | string | Output only. Name of the explain output. Specified as the key in ExplanationMetadata.outputs. |
+
+### `GoogleCloudAiplatformV1AudioMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endOffset` | string (google-duration) | Optional. The end offset of the audio, relative to the start of the audio stream. |
+| `startOffset` | string (google-duration) | Optional. The start offset of the audio, relative to the start of the audio stream. |
 
 ### `GoogleCloudAiplatformV1AudioResponseFormat` fields
 
@@ -1962,7 +2122,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` row of `GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse` ends with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery description does not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAiplatformV1AudioTranscriptionConfig.adaptationPhrases`, `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageAuto` and `GoogleCloudAiplatformV1AudioTranscriptionConfig.languageHints` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1BatchPredictionJobInstanceConfig.instanceType`, `GoogleCloudAiplatformV1BatchPredictionJobOutputConfig.gcsDestination`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

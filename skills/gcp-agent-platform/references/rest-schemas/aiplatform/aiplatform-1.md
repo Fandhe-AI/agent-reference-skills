@@ -258,6 +258,14 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - An audio content block.
 - Version: v1beta1
 
+### `GenaiAudioContentAudioMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiAudioContentAudioStaticMediaProcessing`
+
+- Version: v1beta1
+
 ### `GenaiAudioDelta`
 
 - Version: v1beta1
@@ -265,6 +273,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiAudioResponseFormat`
 
 - Configuration for audio output format.
+- Version: v1beta1
+
+### `GenaiAudioTiming`
+
+- Compact utterance-level timing pointer linking a finalized speech transcript inside a `TextContent` block back to its archived audio step.
 - Version: v1beta1
 
 ### `GenaiCodeExecutionCallContentCodeExecutionCallArguments`
@@ -308,6 +321,24 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GenaiDocumentContent`
 
 - A document content block.
+- Version: v1beta1
+
+### `GenaiDocumentContentDocumentMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiDocumentContentDocumentStaticMediaProcessing`
+
+- Version: v1beta1
+
+### `GenaiDocumentContentPageProcessingOptions`
+
+- Processing options for paginated documents, such as PDFs, Office documents, and presentations.
+- Version: v1beta1
+
+### `GenaiDocumentContentSpreadsheetProcessingOptions`
+
+- Processing options for spreadsheets.
 - Version: v1beta1
 
 ### `GenaiDocumentDelta`
@@ -380,6 +411,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - File Search result step.
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GenaiFunction`
+
+- A tool that can be used by the model.
+- Version: v1beta1
 
 ### `GenaiFunctionCallStep`
 
@@ -710,6 +746,28 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Tool result step.
 - Version: v1beta1
 
+### `GenaiToolSearchCallDelta`
+
+- Version: v1beta1
+
+### `GenaiToolSearchCallStep`
+
+- Tool search call step.
+- Version: v1beta1
+
+### `GenaiToolSearchCallStepToolSearchCallStepArguments`
+
+- Version: v1beta1
+
+### `GenaiToolSearchResultDelta`
+
+- Version: v1beta1
+
+### `GenaiToolSearchResultStep`
+
+- Tool search result step.
+- Version: v1beta1
+
 ### `GenaiUrlCitation`
 
 - A URL citation annotation.
@@ -871,7 +929,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `sourceBoundingBox` | CloudAiLargeModelsVisionGenerateVideoExperimentsBoundingBox | Required. The bounding box of the object in the source video. |
 | `sourceVideo` | CloudAiLargeModelsVisionGenerateVideoRequestVideo | Required. The source video for the 3D estimation. |
 | `targetCharacterReferences` | `array<CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfigCharacterReference>` | Optional. The character reference images/videos. |
-| `temporalSmoothness` | number (float) | Optional. |
+| `temporalSmoothness` | number (float) | Optional. How much to temporally smooth the 3D fitting optimization (the fitting server's `temporal_weight`). Must be finite and >= 0. Defaults to the fitting server's default (10) if unset. |
 
 ### `CloudAiLargeModelsVisionGenerateVideoExperimentsPerfEstimationConfigCharacterReference` fields
 
@@ -1238,8 +1296,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `channels` | integer (int32) | The number of audio channels. |
 | `data` | string (byte) | The audio content. |
 | `mimeTypeString` | string | Flexible MIME type string of the audio, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `processingConfig` | GenaiAudioContentAudioMediaProcessing | — |
+| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`. |
 | `sampleRate` | integer (int32) | The sample rate of the audio. |
 | `uri` | string | The URI of the audio. |
+
+### `GenaiAudioContentAudioMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `static` | GenaiAudioContentAudioStaticMediaProcessing | — |
+
+### `GenaiAudioContentAudioStaticMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endOffset` | string (google-duration) | Optional. Segment end time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "30s". Must be positive and greater than `start_offset` if `start_offset` is set. |
+| `startOffset` | string (google-duration) | Optional. Segment start time, relative to the start of the audio stream. Specified as a decimal number of seconds followed by an 's' suffix, e.g., "10.5s". Must be non-negative. |
 
 ### `GenaiAudioDelta` fields
 
@@ -1260,6 +1333,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `delivery` | string enum | The delivery mode for the audio output. Values: `DELIVERY_UNSPECIFIED`, `INLINE`, `URI`. |
 | `mimeType` | string enum | The MIME type of the audio output. Values: `TYPE_UNSPECIFIED`, `TYPE_MP3`, `TYPE_OGG_OPUS`, `TYPE_L16`, `TYPE_WAV`, `TYPE_ALAW`, `TYPE_MULAW`. |
 | `sampleRate` | integer (int32) | Sample rate in Hz. |
+
+### `GenaiAudioTiming` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `endOffset` | string (google-duration) | End offset in time of the utterance relative to the start of the audio. |
+| `startOffset` | string (google-duration) | Start offset in time of the utterance relative to the start of the audio. |
+| `stepIndex` | integer (int32) | 0-based index into `Interaction.steps[]` for the archived audio step (`user_input` or `model_output`). `stream_id` is used only on live wire events. |
 
 ### `GenaiCodeExecutionCallContentCodeExecutionCallArguments` fields
 
@@ -1298,6 +1379,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `content` | GenaiContentList | Multimodal output of the code execution. |
 | `isError` | boolean | Whether the code execution resulted in an error. |
 | `result` | string | Required. The output of the code execution. |
 
@@ -1323,23 +1405,57 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `data` | string (byte) | The document content. |
 | `mimeTypeString` | string | Flexible MIME type string of the document, superseding mime_type = 1. Note: Bespoke logic in the GAOS parser/serializer maps this to the "mime_type" JSON key. |
+| `processingConfig` | GenaiDocumentContentDocumentMediaProcessing | — |
+| `processingType` | string enum | — Values: `PROCESSING_UNSPECIFIED`, `STATIC`. |
+| `resolution` | string enum | The resolution of the media. Applicable when PAGE_IMAGE is selected in content_layers. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `ULTRA_HIGH`. |
 | `uri` | string | The URI of the document. |
+
+### `GenaiDocumentContentDocumentMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `static` | GenaiDocumentContentDocumentStaticMediaProcessing | — |
+
+### `GenaiDocumentContentDocumentStaticMediaProcessing` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `pageOptions` | GenaiDocumentContentPageProcessingOptions | Options for paginated documents. Only valid for paginated document MIME types (e.g. PDF, Office documents, and presentations). |
+| `spreadsheetOptions` | GenaiDocumentContentSpreadsheetProcessingOptions | Options for spreadsheets. Only valid for spreadsheet MIME types (.xlsx, .xls, .ods). |
+
+### `GenaiDocumentContentPageProcessingOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a paginated document. Values: `CONTENT_LAYER_UNSPECIFIED`, `PAGE_IMAGE`, `PAGE_TEXT`. `CONTENT_LAYER_UNSPECIFIED` defaults to `PAGE_IMAGE`. |
+| `endPage` | integer (int32) | Optional. 1-indexed end page, inclusive. Must be >= `start_page` if `start_page` is set. |
+| `startPage` | integer (int32) | Optional. 1-indexed start page, inclusive. |
+
+### `GenaiDocumentContentSpreadsheetProcessingOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to extract from a spreadsheet. Values: `CONTENT_LAYER_UNSPECIFIED`, `VISUAL`, `DATA`, `FORMULAS`. |
+| `sheetIndex` | integer (int32) | Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted. |
+| `visibleCells` | string | Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used. |
 
 ### `GenaiDocumentDelta` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `data` | string (byte) | — |
-| `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_PDF`, `TYPE_CSV`. |
+| `mimeType` | string enum | — Values: `TYPE_UNSPECIFIED`, `TYPE_PDF`, `TYPE_CSV`, `TYPE_PPTX`, `TYPE_PPT`, `TYPE_ODP`, `TYPE_DOCX`, `TYPE_DOC`, `TYPE_DOTX`, `TYPE_ODT`, `TYPE_XLSX`, `TYPE_XLS`, `TYPE_ODS`. |
 | `uri` | string | — |
 
 ### `GenaiEnvironmentConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `customConfig` | `map<string, any>` | Optional. Arbitrary customer-defined JSON configuration passed through to the self-hosted environment poller. Only supported when `mode` is `SELF_HOSTED`. |
 | `env` | `map<string, GenaiEnvironmentConfigEnvVar>` | Environment variables to set in the sandbox environment. |
-| `environmentId` | string | Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one. |
+| `environmentId` | string | Optional. The environment ID for the interaction. If specified, the request will update the existing environment instead of creating a new one; creation-only fields (`env` and `sources`) cannot be updated when resuming an existing environment. |
 | `memoryMounts` | `array<GenaiEnvironmentConfigMemoryMount>` | Optional. Memory stores mounted into the environment under `/memory/`. When merged with an agent or base environment configuration, non-conflicting mounts are preserved and request mounts take precedence on store ID or dir_name collisions. |
+| `mode` | string enum | The compute lifecycle mode for this environment. Values: `ENVIRONMENT_MODE_UNSPECIFIED`, `ON_DEMAND`, `SELF_HOSTED`. |
 | `networkAllowlist` | GenaiEnvironmentConfigEnvironmentNetworkEgressAllowlist | Allow only specific domains. |
 | `networkMode` | string enum | Network egress mode. Values: `NETWORK_MODE_UNSPECIFIED`, `DISABLED`. |
 | `sources` | `array<GenaiEnvironmentConfigSource>` | — |
@@ -1408,6 +1524,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `result` | `array<GenaiFileSearchResultContentFileSearchResult>` | — |
+
+### `GenaiFunction` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `behavior` | string enum | Specifies the function Behavior. Values: `UNSPECIFIED`, `BLOCKING`, `NON_BLOCKING`. |
+| `deferLoading` | boolean | If true, the function's loading is deferred. |
+| `description` | string | A description of the function. |
+| `name` | string | The name of the function. |
+| `parameters` | GenaiValue | The JSON Schema for the function's parameters. Supports a subset of JSON Schema. `minLength`, `maxLength`, `minProperties`, `maxProperties`, `uniqueItems`, `contains`, `minContains`, and `maxContains` are ignored and not enforced. |
+| `shortDescription` | string | A brief description of the function, shown to the model as a short summary of functions with `defer_loading` set to true. |
 
 ### `GenaiFunctionCallStep` fields
 
@@ -1575,13 +1702,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `aspectRatio` | string enum | The aspect ratio for the image output. Values: `ASPECT_RATIO_UNSPECIFIED`, `ASPECT_RATIO_ONE_BY_ONE`, `ASPECT_RATIO_TWO_BY_THREE`, `ASPECT_RATIO_THREE_BY_TWO`, `ASPECT_RATIO_THREE_BY_FOUR`, `ASPECT_RATIO_FOUR_BY_THREE`, `ASPECT_RATIO_FOUR_BY_FIVE`, `ASPECT_RATIO_FIVE_BY_FOUR`, `ASPECT_RATIO_NINE_BY_SIXTEEN`, `ASPECT_RATIO_SIXTEEN_BY_NINE`, `ASPECT_RATIO_TWENTY_ONE_BY_NINE`, `ASPECT_RATIO_ONE_BY_EIGHT`, `ASPECT_RATIO_EIGHT_BY_ONE`, `ASPECT_RATIO_ONE_BY_FOUR`, `ASPECT_RATIO_FOUR_BY_ONE`. |
 | `delivery` | string enum | The delivery mode for the image output. Values: `DELIVERY_UNSPECIFIED`, `INLINE`, `URI`. |
-| `imageSize` | string enum | The size of the image output. Values: `IMAGE_SIZE_UNSPECIFIED`, `IMAGE_SIZE_FIVE_TWELVE`, `IMAGE_SIZE_ONE_K`, `IMAGE_SIZE_TWO_K`, `IMAGE_SIZE_FOUR_K`. |
+| `imageSize` | string enum | The size of the image output. Values: `IMAGE_SIZE_UNSPECIFIED`, `IMAGE_SIZE_FIVE_TWELVE`, `IMAGE_SIZE_ONE_K`, `IMAGE_SIZE_TWO_K`, `IMAGE_SIZE_FOUR_K`, `IMAGE_SIZE_EIGHT_K`. |
 | `mimeType` | string enum | The MIME type of the image output. Values: `TYPE_UNSPECIFIED`, `TYPE_JPEG`. |
 
 ### `GenaiInteractionUsage` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `auxModelInvocationTokenCounts` | `array<GenaiInteractionUsageModelInvocationTokenCounts>` | Per-invocation token count breakdown for auxiliary model invocations (such as audio transcription calls). |
 | `billableUsage` | GenaiInteractionUsageBillableUsage | Accumulated billable token usage across all continuation calls. |
 | `cachedTokensByModality` | `array<GenaiInteractionUsageModalityTokens>` | A breakdown of cached token usage by modality. |
 | `compactionUsageMetadata` | GenaiInteractionUsageCompactionUsageMetadata | Token usage metadata for context compaction. |
@@ -1771,6 +1899,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingCall` | GenaiProcessingCallDelta | — |
 | `retrievalCall` | GenaiRetrievalCallDelta | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchCall` | GenaiToolSearchCallDelta | — |
 | `urlContextCall` | GenaiUrlContextCallDelta | — |
 
 ### `GenaiServerToolResultDelta` fields
@@ -1785,6 +1914,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingResult` | GenaiProcessingResultDelta | — |
 | `retrievalResult` | GenaiRetrievalResultDelta | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchResult` | GenaiToolSearchResultDelta | — |
 | `urlContextResult` | GenaiUrlContextResultDelta | — |
 
 ### `GenaiSpeechAnnotation` fields
@@ -1866,6 +1996,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `audioTiming` | GenaiAudioTiming | Compact utterance-level timing pointer linking a finalized speech transcript back to its archived audio step. |
 | `endIndex` | integer (int32) | End of the attributed segment, exclusive. |
 | `fileCitation` | GenaiFileCitation | A file citation annotation. |
 | `placeCitation` | GenaiPlaceCitation | A place citation annotation. |
@@ -1920,6 +2051,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingCall` | GenaiProcessingCallStep | — |
 | `retrievalCall` | GenaiRetrievalCallStep | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchCall` | GenaiToolSearchCallStep | — |
 | `urlContextCall` | GenaiUrlContextCallStep | — |
 
 ### `GenaiToolResultStep` fields
@@ -1936,7 +2068,38 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `processingResult` | GenaiProcessingResultStep | — |
 | `retrievalResult` | GenaiRetrievalResultStep | — |
 | `signature` | string (byte) | A signature hash for backend validation. |
+| `toolSearchResult` | GenaiToolSearchResultStep | — |
 | `urlContextResult` | GenaiUrlContextResultStep | — |
+
+### `GenaiToolSearchCallDelta` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `arguments` | GenaiToolSearchCallStepToolSearchCallStepArguments | — |
+
+### `GenaiToolSearchCallStep` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `arguments` | GenaiToolSearchCallStepToolSearchCallStepArguments | Required. The arguments for tool search. |
+
+### `GenaiToolSearchCallStepToolSearchCallStepArguments` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `functionNames` | `array<string>` | List of function names to load explicitly. |
+
+### `GenaiToolSearchResultDelta` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `result` | `array<GenaiFunction>` | — |
+
+### `GenaiToolSearchResultStep` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `result` | `array<GenaiFunction>` | The retrieved function definitions. |
 
 ### `GenaiUrlCitation` fields
 
@@ -1965,7 +2128,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoExperiments.videoTransformMaskGcsUri` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.

@@ -84,6 +84,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Tuning job metadata.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest`
+
+- Request message for CollaborativeProjectService.UndeleteCollaborativeProjectMemory.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1UndeployIndexOperationMetadata`
 
 - Runtime operation information for IndexEndpointService.UndeployIndex.
@@ -116,14 +121,14 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
-### `GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata`
-
-- Runtime operation information for SolverService.UndeploySolver.
-- Version: v1beta1
-
 ### `GoogleCloudAiplatformV1beta1UnmanagedContainerModel`
 
 - Contains model information necessary to perform batch prediction without requiring a full model import.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1UpdateCollaborativeProjectMemoryRequest`
+
+- Request message for CollaborativeProjectService.UpdateCollaborativeProjectMemory.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1UpdateDeploymentResourcePoolOperationMetadata`
@@ -313,6 +318,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1UserActionReference`
 
 - References an API call. It contains more information about long running operation and Jobs that are triggered by the API call.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1UserContext`
+
+- Context about the end user who produced a TaskClientEvent. Every field is optional and independent; leave unknown fields unset rather than guessing. When present, the user context is appended to the harness model input for the turn this input starts, so the model can take it into account when interpreting the input and writing its reply. It is not echoed back on TaskServerEvents. The user's device type is intentionally omitted to keep this first version simple; it can be added later if agents need it.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1UserScenario`
@@ -585,25 +595,46 @@ version: 3
 - Response message for `TestIamPermissions` method.
 - Version: v1 (same fields in v1beta1)
 
+### `GoogleLearningVertexApiInteractionsV1CreateVoiceHttpTranscoderRequest`
+
+- Request for creating a voice.
+- Version: v1
+
+### `GoogleLearningVertexApiInteractionsV1CreateVoiceRequest`
+
+- Request for creating a voice.
+- Version: v1
+
+### `GoogleLearningVertexApiInteractionsV1DeleteVoiceResponse`
+
+- Response for deleting a voice.
+- Version: v1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleLearningVertexApiInteractionsV1ListVoicesResponse`
+
+- Response for listing voices.
+- Version: v1
+
 ### `GoogleLearningVertexApiInteractionsV1beta1CreateVoiceHttpTranscoderRequest`
 
-- Request message for `VoicesHttpService.CreateVoiceHttp`.
+- Request for creating a voice.
 - Version: v1beta1
 
 ### `GoogleLearningVertexApiInteractionsV1beta1CreateVoiceRequest`
 
-- Request message for `VoicesService.CreateVoice`.
+- Request for creating a voice.
 - Version: v1beta1
 
 ### `GoogleLearningVertexApiInteractionsV1beta1DeleteVoiceResponse`
 
-- Response message for `VoicesService.DeleteVoice`.
+- Response for deleting a voice.
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse`
 
-- Response message for `VoicesService.ListVoices`.
+- Response for listing voices.
 - Version: v1beta1
 
 ### `GoogleLongrunningListOperationsResponse`
@@ -801,6 +832,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `gcsMetricsUri` | string | Output only. The Cloud Storage metrics URI associated with this TuningJob. |
 | `labels` | `map<string, string>` | Optional. The labels with user-defined metadata to organize TuningJob and generated resources such as Model and Endpoint. Label keys and values can be no longer than 64 characters (Unicode codepoints), can only contain lowercase letters, numeric characters, underscores and dashes. International characters are allowed. See https://goo.gl/xmQnxf for more information and examples of labels. |
 | `name` | string | Output only. Identifier. Resource name of a TuningJob. Format: `projects/{project}/locations/{location}/tuningJobs/{tuning_job}` |
+| `omniLoraTuningSpec` | GoogleCloudAiplatformV1beta1OmniLoraTuningSpec | Optional. Tuning Spec for Omni LoRA Tuning. |
 | `outputUri` | string | Optional. Cloud Storage path to the directory where tuning job outputs are written to. This field is only available and required for open source models. |
 | `partnerModelTuningSpec` | GoogleCloudAiplatformV1beta1PartnerModelTuningSpec | Tuning Spec for open sourced and third party Partner models. |
 | `pipelineJob` | string | Output only. The resource name of the PipelineJob associated with the TuningJob. Format: `projects/{project}/locations/{location}/pipelineJobs/{pipeline_job}`. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
@@ -829,6 +861,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `completedEpochCount` | string (int64) | Output only. The number of epochs that have been completed. |
 | `completedStepCount` | string (int64) | Output only. The number of steps that have been completed. Set for Multi-Step RL. |
 
+### `GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `etag` | string | Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's `etag`. |
+
 ### `GoogleCloudAiplatformV1beta1UndeployIndexOperationMetadata` fields
 
 | Field | Type | Description |
@@ -854,12 +892,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deployedModelId` | string | Required. The ID of the DeployedModel to be undeployed from the Endpoint. |
 | `trafficSplit` | `map<string, integer (int32)>` | If this field is provided, then the Endpoint's traffic_split will be overwritten with it. If last DeployedModel is being undeployed from the Endpoint, the \[Endpoint.traffic_split\] will always end up empty when this call returns. A DeployedModel will be successfully undeployed only if it doesn't have any traffic assigned to it when this method executes, or if this field unassigns any traffic to it. |
 
-### `GoogleCloudAiplatformV1beta1UndeploySolverOperationMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The generic operation information. |
-
 ### `GoogleCloudAiplatformV1beta1UnmanagedContainerModel` fields
 
 | Field | Type | Description |
@@ -867,6 +899,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `artifactUri` | string | The path to the directory containing the Model artifact and any of its supporting files. |
 | `containerSpec` | GoogleCloudAiplatformV1beta1ModelContainerSpec | Input only. The specification of the container that is to be used when deploying this Model. |
 | `predictSchemata` | GoogleCloudAiplatformV1beta1PredictSchemata | Contains the schemata used in Model's predictions and explanations |
+
+### `GoogleCloudAiplatformV1beta1UpdateCollaborativeProjectMemoryRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `collaborativeProjectMemory` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemory | Required. The memory to update. Its `name` selects the memory. Only `content`, `title` and `summary` can be updated. If `etag` is set, the update fails with `ABORTED` unless it matches the stored memory's `etag`. |
+| `updateMask` | string (google-fieldmask) | Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to replace all three. If not set, every mutable field populated on `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A path naming `category` or `path` is ignored if the value is unchanged and fails with `INVALID_ARGUMENT` otherwise; output-only paths are ignored. |
 
 ### `GoogleCloudAiplatformV1beta1UpdateDeploymentResourcePoolOperationMetadata` fields
 
@@ -1095,6 +1134,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `method` | string | The method name of the API RPC call. For example, "/google.cloud.aiplatform.{apiVersion}.DatasetService.CreateDataset" |
 | `operation` | string | For API calls that return a long running operation. Resource name of the long running operation. Format: `projects/{project}/locations/{location}/operations/{operation}` |
 
+### `GoogleCloudAiplatformV1beta1UserContext` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `channel` | string enum | Optional. How the user's input reached the agent. Leave unset when the user talks to the agent directly in an AI-native interface. Values: `CHANNEL_UNSPECIFIED`, `CHAT`, `EMAIL`. |
+| `location` | string | Optional. The user's coarse, human-readable location, e.g. "Mountain View, CA, US". Must be no more precise than city level; never send street addresses, postal codes, or coordinates. The agent uses it for location-dependent requests, e.g. weather or nearby places. |
+| `timeZone` | string | Optional. The user's IANA time zone name, e.g. "America/Los_Angeles". The agent uses it to interpret and present dates and times, e.g. to resolve "tomorrow morning". |
+
 ### `GoogleCloudAiplatformV1beta1UserScenario` fields
 
 | Field | Type | Description |
@@ -1242,6 +1289,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
 | `endOffset` | string (google-duration) | Optional. The end offset of the video. |
 | `fps` | number (double) | Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. |
 | `startOffset` | string (google-duration) | Optional. The start offset of the video. |
@@ -1333,6 +1381,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. Creation timestamp. |
 | `name` | string | Output only. Identifier. The resource name of the XmanagerInstance. Format: projects/{project}/locations/{location}/xmanagerInstances/{xmanager_instance} |
 | `network` | string | Required. Immutable. The VPC network in the consumer project. Format: projects/{project}/global/networks/{network} |
+| `pscEndpointSubnetwork` | string | Optional. Immutable. An existing subnetwork in `network` and in the cluster's region where the Private Service Connect (PSC) endpoints for this instance will be created. Must be a regular subnet (purpose `PRIVATE`, `PRIVATE_RFC_1918`, or unset). If omitted, a dedicated subnet is created in `network`. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork} |
 | `registeredClusters` | `array<string>` | Output only. The resource names of the ModelDevelopmentClusters registered with this instance. A maximum of 100 clusters can be registered. |
 | `state` | string enum | Output only. The current state of the XmanagerInstance. Values: `STATE_UNSPECIFIED`, `STATE_PROVISIONING`, `STATE_RUNNING`, `STATE_DELETING`, `STATE_ERROR`. |
 | `subnetwork` | string | Required. Immutable. A subnet in `network`. Format: projects/{project}/regions/{region}/subnetworks/{subnetwork} |
@@ -1417,6 +1466,26 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `permissions` | `array<string>` | A subset of `TestIamPermissionsRequest.permissions` that the caller is allowed (request type name corrected; see Notes). |
 
+### `GoogleLearningVertexApiInteractionsV1CreateVoiceHttpTranscoderRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `httpBody` | GoogleApiHttpBody | Required. The request body containing the `CreateVoiceRequest` payload. |
+
+### `GoogleLearningVertexApiInteractionsV1CreateVoiceRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `store` | boolean | Optional. Whether the created voice is persisted and managed by Google. \* When `true`, Google stores the voice and returns `Voice.id` (for example, `voice_abc123def456`), which you can get, list, and delete, and reference by ID in synthesis requests. Stored voices expire after 1 year of inactivity; using a stored voice in speech synthesis or as a `base_voice` when creating another voice extends its `expire_time`. Projects are subject to a maximum active stored voice quota; exceeding the quota returns `RESOURCE_EXHAUSTED`. \* When `false` (default), the voice is not stored by Google and `Voice.key` (for example, `voicekey_...`) is returned for client-side storage and synthesis. Optional discovery metadata fields on `voice` are not persisted or returned when `store` is `false`. \* Required to be `true` when `voice.type` is `"prompted"` (otherwise fails with `INVALID_ARGUMENT`). |
+| `voice` | GenaiVertexV1Voice | Required. The voice to create. `voice.model` is optional; if omitted, the service selects the default voice creation model. Output-only fields on `Voice` (`id`, `key`, `expire_time`, `usage`) are ignored if set. |
+
+### `GoogleLearningVertexApiInteractionsV1ListVoicesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nextPageToken` | string | A token that can be sent as `page_token` to retrieve the next page. If empty, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `voices` | `array<GenaiVertexV1Voice>` | The voices from the specified collection. |
+
 ### `GoogleLearningVertexApiInteractionsV1beta1CreateVoiceHttpTranscoderRequest` fields
 
 | Field | Type | Description |
@@ -1427,7 +1496,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `store` | boolean | Optional. Whether the created voice is persisted and managed by Google. \* When `true`, Google stores the voice and returns `Voice.id` (for example, `voice_abc123def456`), which can be managed via `GetVoice`, `ListVoices`, and `DeleteVoice` and referenced by ID in synthesis requests. Stored voices expire after 1 year of inactivity; using a stored voice in speech synthesis or as a `base_voice` in `CreateVoice` extends its `expire_time`. Projects are subject to a maximum active stored voice quota; exceeding the quota returns `RESOURCE_EXHAUSTED`. \* When `false` (default), the voice is not stored by Google and `Voice.key` (for example, `voicekey_...`) is returned for client-side storage and synthesis. Optional discovery metadata fields on `voice` are not persisted or returned when `store` is `false`. \* Required to be `true` when `voice.type` is `"prompted"` (otherwise fails with `INVALID_ARGUMENT`). |
+| `store` | boolean | Optional. Whether the created voice is persisted and managed by Google. \* When `true`, Google stores the voice and returns `Voice.id` (for example, `voice_abc123def456`), which you can get, list, and delete, and reference by ID in synthesis requests. Stored voices expire after 1 year of inactivity; using a stored voice in speech synthesis or as a `base_voice` when creating another voice extends its `expire_time`. Projects are subject to a maximum active stored voice quota; exceeding the quota returns `RESOURCE_EXHAUSTED`. \* When `false` (default), the voice is not stored by Google and `Voice.key` (for example, `voicekey_...`) is returned for client-side storage and synthesis. Optional discovery metadata fields on `voice` are not persisted or returned when `store` is `false`. \* Required to be `true` when `voice.type` is `"prompted"` (otherwise fails with `INVALID_ARGUMENT`). |
 | `voice` | GenaiVertexV1beta1Voice | Required. The voice to create. `voice.model` is optional; if omitted, the service selects the default voice creation model. Output-only fields on `Voice` (`id`, `key`, `expire_time`, `usage`) are ignored if set. |
 
 ### `GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse` fields
@@ -1513,7 +1582,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleLearningVertexApiInteractionsV1ListVoicesResponse` and `GoogleLearningVertexApiInteractionsV1beta1ListVoicesResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.error`, `GoogleCloudAiplatformV1beta1ValidateReinforcementTuningRewardResponse.rewardDetails` and `GoogleCloudAiplatformV1beta1VertexRagStore.ragCorpora` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).

@@ -20,19 +20,50 @@ fun interface SavedStateProvider {
 
 ```kotlin
 class SearchManager(registryOwner: SavedStateRegistryOwner) : SavedStateRegistry.SavedStateProvider {
+    companion object {
+        private const val PROVIDER = "search_manager"
+        private const val QUERY = "query"
+    }
+
     private var query: String? = null
 
     init {
-        registryOwner.lifecycle.addObserver(LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_CREATE) {
-                val registry = registryOwner.savedStateRegistry
-                registry.registerSavedStateProvider("search_manager", this)
-                query = registry.consumeRestoredStateForKey("search_manager")?.getString("query")
+        // Register a LifecycleObserver for when the Lifecycle hits ON_CREATE.
+        registryOwner.lifecycle.addObserver(
+            LifecycleEventObserver { _, event ->
+                if (event == Lifecycle.Event.ON_CREATE) {
+                    val registry = registryOwner.savedStateRegistry
+
+                    // Register this object for future calls to saveState().
+                    registry.registerSavedStateProvider(PROVIDER, this)
+
+                    // Get the previously saved state and restore it.
+                    val state = registry.consumeRestoredStateForKey(PROVIDER)
+
+                    // Apply the previously saved state.
+                    query = state?.getString(QUERY)
+                }
             }
-        })
+        )
     }
 
-    override fun saveState() = bundleOf("query" to query)
+    override fun saveState(): Bundle {
+        return Bundle().apply { putString(QUERY, query) }
+    }
+
+    // ...
+}
+
+class SearchActivity : ComponentActivity() {
+    private var searchManager = SearchManager(this)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Set up your Compose UI here.
+        setContent {
+            // ...
+        }
+    }
 }
 ```
 
@@ -52,6 +83,7 @@ class SearchManager(registryOwner: SavedStateRegistryOwner) : SavedStateRegistry
 - `rememberSaveable` internally uses `SavedStateRegistry` and shares the same `Bundle`/size limitations (primitives and small objects only).
 - Registry lifetime matches its owning component; a fresh instance is created on Activity/Fragment recreation.
 - Package: `androidx.savedstate` (module `savedstate`).
+- Source: https://developer.android.com/topic/libraries/architecture/saving-states (fetched 2026-12-23).
 
 ## Related
 
