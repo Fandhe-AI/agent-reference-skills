@@ -168,6 +168,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response message for MemoryBankService.ListMemories.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1ListMemoryBanksResponse`
+
+- Response message for MemoryBankAdminService.ListMemoryBanks.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ListMemoryRevisionsResponse`
 
 - Response message for MemoryBankService.ListMemoryRevisions.
@@ -379,6 +384,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response for TaskService.ListTaskArtifacts.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1ListTaskEventsResponse`
+
+- Response for TaskService.ListTaskEvents.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ListTasksResponse`
 
 - Response for TaskService.ListTasks.
@@ -479,6 +489,31 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Specification of a single machine.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfig`
+
+- Represents configuration for managed memories in Memory Bank.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigGenerationConfig`
+
+- Represents configuration for LLMs calls.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigSimilaritySearchConfig`
+
+- Represents configuration for similarity search.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfig`
+
+- Represents configuration for TTL.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig`
+
+- Configuration for TTL of the memories in the Memory Bank based on the action that created or updated the memory.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ManualBatchTuningParameters`
 
 - Manual batch tuning parameters.
@@ -497,6 +532,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1Memory`
 
 - A memory.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1MemoryBank`
+
+- A Memory Bank, which generates and manages agentic memories.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1MemoryBankCustomizationConfig`
@@ -542,6 +582,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1MemoryBankCustomizationConfigMemoryTopicManagedMemoryTopic`
 
 - A managed memory topic defined by the system.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1MemoryBankScope`
+
+- A scope stored in the Memory Bank.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1MemoryConjunctionFilter`
@@ -1017,6 +1062,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `memories` | `array<GoogleCloudAiplatformV1beta1Memory>` | List of Memories in the requested page. |
 | `nextPageToken` | string | A token to retrieve the next page of results. Pass to ListMemoriesRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
+### `GoogleCloudAiplatformV1beta1ListMemoryBanksResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `memoryBanks` | `array<GoogleCloudAiplatformV1beta1MemoryBank>` | — |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
 ### `GoogleCloudAiplatformV1beta1ListMemoryRevisionsResponse` fields
 
 | Field | Type | Description |
@@ -1304,6 +1356,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `artifacts` | `array<GoogleCloudAiplatformV1beta1TaskArtifactFile>` | The entries under the requested directory. |
 | `nextPageToken` | string | A token to retrieve the next page; empty if there are no more pages. |
 
+### `GoogleCloudAiplatformV1beta1ListTaskEventsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assignedAgentIdentity` | string | The resolved Agent Identity (SPIFFE ID) of the `Agent` this task is assigned to, as StreamTask reports on its first message. |
+| `events` | `array<GoogleCloudAiplatformV1beta1TaskServerEvent>` | The task's events, in the order they were delivered. A page starts after the last event of the page that returned `page_token`, or at the task's first event when `page_token` is empty. `seq_num` counts from 1 on each page. Each event also carries a `continuation_token` wherever StreamTask issues one. A page carries a `status_changed` event only where the status changed, so the status in effect when the page starts is not repeated on it; read the current status of a task that is not over with GetTask. How a task that is over ended is in `task_completed`. |
+| `nextPageToken` | string | A token to retrieve the next page. Empty only when the task is in a terminal state and every stored event has been returned. While the task can still produce events it is set even when `events` is empty, so a caller can poll with it for events stored later. |
+| `taskCompleted` | GoogleCloudAiplatformV1beta1TaskCompletedEvent | How the task ended. Set only on the last page, the one whose `next_page_token` is empty: the end signal that StreamTask ends with. It is a field of the response, not one of `events`, so the events listed are the same as the stream's. |
+
 ### `GoogleCloudAiplatformV1beta1ListTasksResponse` fields
 
 | Field | Type | Description |
@@ -1456,6 +1517,46 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `reservationAffinity` | GoogleCloudAiplatformV1beta1ReservationAffinity | Optional. Immutable. Configuration controlling how this resource pool consumes reservation. |
 | `tpuTopology` | string | Immutable. The topology of the TPUs. Corresponds to the TPU topologies available from GKE. (Example: tpu_topology: "2x2x1"). |
 
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `disableMemoryRevisions` | boolean | If true, no memory revisions will be created for any requests to Memory Bank. |
+| `generationConfig` | GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigGenerationConfig | Optional. Represents configuration for LLMs calls. |
+| `similaritySearchConfig` | GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigSimilaritySearchConfig | Optional. Configuration for how to perform similarity search on memories. If not set, Memory Bank will use the default embedding model `text-embedding-005`. |
+| `structuredMemoryConfigs` | `array<GoogleCloudAiplatformV1beta1StructuredMemoryConfig>` | Optional. Configuration for organizing structured memories for a particular scope. |
+| `ttlConfig` | GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfig | Optional. Configuration for automatic TTL ("time-to-live") of the memories in the Memory Bank. If not set, TTL will not be applied automatically. The TTL can be explicitly set by modifying the `expire_time` of each Memory resource. |
+| `unstructuredMemoryConfigs` | `array<GoogleCloudAiplatformV1beta1MemoryBankCustomizationConfig>` | Optional. Configuration for how to customize Memory Bank behavior for a particular scope for unstructured memories. |
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigGenerationConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `generationTriggerConfig` | GoogleCloudAiplatformV1beta1MemoryGenerationTriggerConfig | Optional. Specifies the default trigger configuration for generating memories using `IngestEvents`. |
+| `model` | string | Optional. The model used to generate memories. Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`. |
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigSimilaritySearchConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `embeddingModel` | string | Required. The model used to generate embeddings to look up similar memories. Format: `projects/{project}/locations/{location}/publishers/google/models/{model}`. |
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `defaultTtl` | string (google-duration) | Optional. The default TTL duration of the memories in the Memory Bank. This applies to all operations that create or update a memory. |
+| `granularTtlConfig` | GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig | Optional. The granular TTL configuration of the memories in the Memory Bank. |
+| `memoryRevisionDefaultTtl` | string (google-duration) | Optional. The default TTL duration of the memory revisions in the Memory Bank. This applies to all operations that create a memory revision. If not set, a default TTL of 365 days will be used. |
+
+### `GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfigTtlConfigGranularTtlConfig` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTtl` | string (google-duration) | Optional. The TTL duration for memories uploaded via CreateMemory. |
+| `generateCreatedTtl` | string (google-duration) | Optional. The TTL duration for memories newly generated via GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.CREATED). |
+| `generateUpdatedTtl` | string (google-duration) | Optional. The TTL duration for memories updated via GenerateMemories (GenerateMemoriesResponse.GeneratedMemory.Action.UPDATED). In the case of an UPDATE action, the `expire_time` of the existing memory will be updated to the new value (now + TTL). |
+
 ### `GoogleCloudAiplatformV1beta1ManualBatchTuningParameters` fields
 
 | Field | Type | Description |
@@ -1499,6 +1600,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `topics` | `array<GoogleCloudAiplatformV1beta1MemoryTopicId>` | Optional. Represents the Topics of the Memory. |
 | `ttl` | string (google-duration) | Optional. Input only. Represents the TTL for this resource. The expiration time is computed: now + TTL. |
 | `updateTime` | string (google-datetime) | Output only. Represents the timestamp when this Memory was most recently updated. |
+
+### `GoogleCloudAiplatformV1beta1MemoryBank` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The timestamp when this Memory Bank was created. |
+| `description` | string | Optional. The description of the Memory Bank. |
+| `displayName` | string | Optional. The display name of the Memory Bank. |
+| `encryptionSpec` | GoogleCloudAiplatformV1beta1EncryptionSpec | Optional. Customer-managed encryption key spec for a MemoryBank. If set, this MemoryBank and all sub-resources of this MemoryBank will be secured by this key. |
+| `labels` | `map<string, string>` | Optional. Labels for the Memory Bank. These labels are not propagated to billing usage records. |
+| `managedSemanticMemoryConfig` | GoogleCloudAiplatformV1beta1ManagedSemanticMemoryConfig | Optional. The configuration for managed memories in Memory Bank. If not set, then the default configuration will be used. |
+| `name` | string | Identifier. The resource name of the Memory Bank. Format: `projects/{project}/locations/{location}/memoryBanks/{memory_bank}` |
+| `updateTime` | string (google-datetime) | Output only. The timestamp when this Memory Bank was most recently updated. |
 
 ### `GoogleCloudAiplatformV1beta1MemoryBankCustomizationConfig` fields
 
@@ -1562,6 +1676,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `managedTopicEnum` | string enum | Required. Represents the managed topic. Values: `MANAGED_TOPIC_ENUM_UNSPECIFIED`, `USER_PERSONAL_INFO`, `USER_PREFERENCES`, `KEY_CONVERSATION_DETAILS`, `EXPLICIT_INSTRUCTIONS`. |
+
+### `GoogleCloudAiplatformV1beta1MemoryBankScope` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `scope` | `map<string, string>` | The scope key-value pairs. |
 
 ### `GoogleCloudAiplatformV1beta1MemoryConjunctionFilter` fields
 
@@ -1968,7 +2088,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of 58 types (`GoogleCloudAiplatformV1beta1ListDeploymentResourcePoolsResponse` … `GoogleCloudAiplatformV1beta1ListTrialsResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `bigqueryTablePath` description of `ModelDeploymentMonitoringBigQueryTable` gives the format `bq://.model_deployment_monitoring_._`, with the placeholders dropped; the proto comment (`ModelDeploymentMonitoringBigQueryTable.bigquery_table_path` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_deployment_monitoring_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_deployment_monitoring_job.proto) gives `bq://<project_id>.model_deployment_monitoring_<endpoint_id>.<tolower(log_source)>_<tolower(log_type)>`.
 - Source inconsistency: the `memoryType` description of `Memory` says "If `STRUCTURED_COLLECTION` or `STRUCTURED_PROFILE` is used, then `structured_data` must be provided.", but the `MemoryType` enum has only `MEMORY_TYPE_UNSPECIFIED`, `NATURAL_LANGUAGE_COLLECTION` and `STRUCTURED_PROFILE` (the Values in the table), and `Memory` has no `structured_data` field; its structured field is `structuredContent` (`structured_content` in the proto). The proto comment (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/memory_bank.proto) has the same sentence, and its `MemoryType` enum has the same three values; `structured_data` there is an output-only field of `MemoryRevision` and `IntermediateExtractedMemory`. Use the enum values in the table and `structuredContent`. The description in the table is verbatim.

@@ -247,7 +247,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GoogleCloudAiplatformV1beta1GoogleMapsRouting`
 
-- Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute).
+- Grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). Also enabled by default for Gemini 4 and later models when no grounding type is specified.
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
@@ -359,6 +359,16 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1HyperparameterTuningJob`
 
 - Represents a HyperparameterTuningJob. A HyperparameterTuningJob has a Study specification and multiple CustomJobs with identical CustomJob specification.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1IceCandidate`
+
+- An ICE candidate: the W3C `RTCIceCandidateInit` dictionary.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1IceServer`
+
+- A STUN or TURN server: the W3C `RTCIceServer` dictionary.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1IdMatcher`
@@ -614,7 +624,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GoogleCloudAiplatformV1beta1KeepAliveProbe`
 
-- Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings.
+- Represents the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. For `ContainerSpec` or Dockerfile (`SourceCodeSpec.ImageSpec`) deployments, specify `http_get` (and optionally `max_seconds`, which defaults to 900 seconds). For managed `AdkApp` (`agent_framework = "google-adk"`) deployments (or `SourceCodeSpec.ImageSpec` deployments running `AdkApp`), pass an empty `KeepAliveProbe` (`{}`) to enable the default keep-alive probe with `max_seconds = 3600` (other managed frameworks do not support the default probe).
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1KeepAliveProbeHttpGet`
@@ -710,6 +720,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1ListCachedContentsResponse`
 
 - Response with a list of CachedContents.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse`
+
+- Response message for CollaborativeProjectService.ListCollaborativeProjectMemories.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1ListCollaborativeProjectsResponse`
@@ -880,6 +895,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agentConfig` | GoogleCloudAiplatformV1beta1EvaluationInstanceDeprecatedAgentConfig | Optional. Agent configuration, required for agent-based rubric generation. |
+| `allowCrossRegionModel` | boolean | Optional. Allows judge models to be called outside the data residency jurisdiction of the request location (for example, on the `global` endpoint). A jurisdiction is the boundary ML processing is guaranteed to stay in, such as the US for `us-central1`. The service picks where to call each judge model as follows: 1. Fully-qualified model name (`projects/{project}/locations/{location}/publishers/{publisher}/models/{model}` or `projects/{project}/locations/{location}/endpoints/{endpoint}`): called in `{location}`. If `{location}` is outside the request location's jurisdiction, this flag must be true or the request fails. 2. Gemini model given by ID, or chosen by the service (for example, for predefined metrics): called in the request location. If the model isn't served there, it's called on the jurisdiction's multi-region endpoint (`us` for `us-*` regions). If it isn't served in the jurisdiction either, it's called on the `global` endpoint when this flag is true; otherwise the request fails. 3. Partner model given by ID: called in the model's default region. If that region is outside the request location's jurisdiction, this flag must be true or the request fails. |
 | `contents` | `array<GoogleCloudAiplatformV1beta1Content>` | Required. The prompt to generate rubrics from. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history + latest request. |
 | `location` | string | Required. The resource name of the Location to generate rubrics from. Format: `projects/{project}/locations/{location}` |
 | `metricResourceName` | string | Optional. The resource name of a registered metric. Rubric generation using predefined metric spec or LLMBasedMetricSpec is supported. If this field is set, the configuration provided in this field is used for rubric generation. The `predefined_rubric_generation_spec` and `rubric_generation_spec` fields will be ignored. |
@@ -1080,7 +1096,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `includeThoughts` | boolean | Optional. If true, the model will include its thoughts in the response. "Thoughts" are the intermediate steps the model takes to arrive at the final response. They can provide insights into the model's reasoning process and help with debugging. If this is true, thoughts are returned only when available. |
 | `thinkingBudget` | integer (int32) | Optional. The token budget for the model's thinking process. The model will make a best effort to stay within this budget. This can be used to control the trade-off between response quality and latency. |
-| `thinkingLevel` | string enum | Optional. The number of thoughts tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`. |
+| `thinkingLevel` | string enum | Optional. The number of thoughts tokens that the model should generate. Values: `THINKING_LEVEL_UNSPECIFIED`, `LOW`, `MEDIUM`, `HIGH`, `MINIMAL`, `XHIGH`. |
 
 ### `GoogleCloudAiplatformV1beta1GenericOperationMetadata` fields
 
@@ -1124,14 +1140,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `enableWidget` | boolean | Optional. Deprecated: The Google Maps contextual widget behavior in Grounding with Google Maps is being deprecated; this field is planned for removal and no longer has any effect once removed. If true, include the widget context token in the response. |
-| `groundingTypes` | GoogleCloudAiplatformV1beta1GoogleMapsGroundingTypes | Optional. Specifies the types of Google Maps grounding to enable. Defaults to `places` when unset. |
+| `groundingTypes` | GoogleCloudAiplatformV1beta1GoogleMapsGroundingTypes | Optional. Specifies the types of Google Maps grounding to enable. Defaults to `places` when unset, and to `places` and `routing` for Gemini 4 and later models. When set, only the listed types are enabled; for example, setting only `places` disables routing. |
 
 ### `GoogleCloudAiplatformV1beta1GoogleMapsGroundingTypes` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `places` | GoogleCloudAiplatformV1beta1GoogleMapsPlaces | Optional. Enables grounding with Google Maps Places. This is the default grounding type when no `GroundingTypes` are specified. |
-| `routing` | GoogleCloudAiplatformV1beta1GoogleMapsRouting | Optional. Enables grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). |
+| `routing` | GoogleCloudAiplatformV1beta1GoogleMapsRouting | Optional. Enables grounding with Google Maps Routing APIs (ComputeRoutes and SearchAlongRoute). Also enabled by default for Gemini 4 and later models when no `GroundingTypes` are specified. |
 
 ### `GoogleCloudAiplatformV1beta1GoogleSearchRetrieval` fields
 
@@ -1290,8 +1306,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agent` | string | The coding agent to run, e.g. "antigravity-cli". |
-| `agentModel` | string | Optional. The Vertex AI model the coding agent calls. Only Gemini based Vertex AI models are supported. Accepts the full Vertex AI model resource name of the form projects/{project}/locations/{location}/publishers/{publisher}/models/{model} |
-| `agentModelConfig` | GoogleCloudAiplatformV1beta1GenerationConfig | Optional. Generation settings of the model that the coding agent calls. If you do not set this field, the coding agent uses its default settings. Only `thinking_config.thinking_level` is supported. The valid levels are `MINIMAL`, `LOW`, `MEDIUM` and `HIGH`. `antigravity-cli` does not accept a level for Gemini 2.5 models. It accepts `MINIMAL` and `MEDIUM` only for Gemini Flash models. If you set a level that is not valid for the coding agent and the model, inference fails for the candidate. |
+| `agentModel` | string | Required. The Vertex AI model the coding agent calls. Accepts the full Vertex AI model resource name of the form projects/{project}/locations/{location}/publishers/{publisher}/models/{model} The supported models include: \* Publisher `google`: `gemini-4-hydrogen`, `gemini-4-carbon`, `gemini-4-argon`, and `gemini-3.8-flash`, etc. \* Publisher `anthropic`: `claude-opus-5-5` and `claude-sonnet-5-5`. To use a Claude model, enable it in Model Garden for the project of the evaluation run. If the model is not supported, the evaluation run is not created. The error lists the supported models. |
+| `agentModelConfig` | GoogleCloudAiplatformV1beta1GenerationConfig | Required. Generation settings of the model that the coding agent calls. For a model that does not accept a thinking level, set an empty `agent_model_config`. Only `thinking_config.thinking_level` is supported. The models `gemini-4-carbon`, `gemini-4-argon`, `gemini-3.8-flash`, `claude-opus-5-5`, and `claude-sonnet-5-5` accept `LOW`, `MEDIUM`, and `HIGH`. The model `gemini-4-hydrogen` accepts `LOW`, `MEDIUM`, `HIGH`, and `XHIGH`. Set a level that the model accepts, or no level for a model that does not accept a level. Otherwise, the evaluation run is not created. The error lists the levels that the model accepts. |
 
 ### `GoogleCloudAiplatformV1beta1HarborTask` fields
 
@@ -1323,6 +1339,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `trialJobSpec` | GoogleCloudAiplatformV1beta1CustomJobSpec | Required. The spec of a trial job. The same spec applies to the CustomJobs created in all the trials. |
 | `trials` | `array<GoogleCloudAiplatformV1beta1Trial>` | Output only. Trials of the HyperparameterTuningJob. |
 | `updateTime` | string (google-datetime) | Output only. Time when the HyperparameterTuningJob was most recently updated. |
+
+### `GoogleCloudAiplatformV1beta1IceCandidate` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `candidate` | string | Required. The candidate attribute, e.g. "candidate:1 1 udp 41885439 203.0.113.7 3478 typ relay raddr 0.0.0.0 ...". |
+| `sdpMLineIndex` | integer (int32) | Optional. The index of the media description the candidate belongs to. |
+| `sdpMid` | string | Optional. The identification tag (`a=mid`) of the media description the candidate belongs to. |
+
+### `GoogleCloudAiplatformV1beta1IceServer` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `credential` | string | A short-lived TURN credential. Empty for a STUN server. |
+| `uris` | `array<string>` | The server's URIs, e.g. "turn:turn.example.com:3478?transport=udp". The client passes them to its RTCPeerConnection as `urls`. |
+| `username` | string | A short-lived TURN username. Empty for a STUN server. |
 
 ### `GoogleCloudAiplatformV1beta1IdMatcher` fields
 
@@ -1776,7 +1808,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `httpGet` | GoogleCloudAiplatformV1beta1KeepAliveProbeHttpGet | Optional. Specifies the HTTP GET configuration for the probe. |
-| `maxSeconds` | integer (int32) | Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe. Can be a maximum of 3600 seconds (1 hour). |
+| `maxSeconds` | integer (int32) | Optional. Specifies the maximum duration (in seconds) to keep the instance alive via this probe after the last request completes. Can be between 900 and 3600 seconds (15 minutes to 1 hour). Defaults to 900 seconds when `http_get` is specified, or 3600 seconds when an empty `KeepAliveProbe` (`{}`) is used. |
 
 ### `GoogleCloudAiplatformV1beta1KeepAliveProbeHttpGet` fields
 
@@ -1829,6 +1861,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `path` | string | Output only. Absolute path of the link file in the workspace, e.g. `/workspace/userdata/{artifact_id}.link.json` in a task or `/workspace/project/{artifact_id}.link.json` in a collaborative project. Always under `/workspace` and never contains `..`. Set by `ArtifactService.ListWorkspaceArtifacts`. `ArtifactService.AddArtifact` clears it from a request, so it is never written to the link file. |
 | `provider` | string enum | Required. The store that holds the entity. Values: `PROVIDER_UNSPECIFIED`, `GOOGLE_DRIVE`, `ONEDRIVE`, `SHAREPOINT`, `OUTLOOK`, `TEAMS`, `GMAIL`, `GOOGLE_CALENDAR`, `GOOGLE_CHAT`, `CONFLUENCE`, `JIRA`, `GITHUB`, `SALESFORCE`, `SERVICENOW`, `SLACK`. |
 | `sourceArtifactId` | string | Optional. The entity's ID in its store, unique within `provider`: a Drive file ID, a Jira issue ID, or, for OneDrive and SharePoint, whose item IDs are unique only within a drive, the drive ID and the drive item ID, e.g. "{drive-id}/{item-id}". At most 1024 characters. With `provider`, it identifies the entity: it names the link file and is the idempotency key for `AddArtifact`. When it is unset, `uri` takes its place, so two URIs of one entity, such as a Drive file's /view and /edit URIs, are two entities. |
+| `title` | string | Optional. The entity's title in its store, e.g. a GitHub issue's title, an email's subject or a file's name. At most 1024 characters. |
 | `updateTime` | string (google-datetime) | Output only. Last modification time of the link file at `path`, as `ArtifactService.ListWorkspaceArtifacts` read it. Not part of a link file. It is what tells two listings of one entity apart after the entity was updated in place. Such an update leaves every other field alone -- the entity keeps its `uri` and its `source_artifact_id`, so the link file keeps its name -- and it leaves the link file's bytes alone too, because a link file records WHICH entity is linked and not what state that entity is in. The time the file was rewritten is the only thing that moves. |
 | `uri` | string | Required. URI of the entity, e.g. "https://drive.google.com/file/d/FILE_ID/view". At most 2048 characters. |
 
@@ -1928,6 +1961,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `cachedContents` | `array<GoogleCloudAiplatformV1beta1CachedContent>` | List of cached contents. |
 | `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
+### `GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `collaborativeProjectMemories` | `array<GoogleCloudAiplatformV1beta1CollaborativeProjectMemory>` | The memories matching the request. |
+| `nextPageToken` | string | A token for the next page. Empty if there are no more pages. |
+
 ### `GoogleCloudAiplatformV1beta1ListCollaborativeProjectsResponse` fields
 
 | Field | Type | Description |
@@ -1958,7 +1998,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the `tablePath` description of `ImportIndexRequest.ConnectorConfig.BigQuerySourceConfig` gives the format `bq://..`, with the placeholders dropped; the proto comment (`BigQuerySourceConfig.table_path` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/index_service.proto) gives `bq://<project_id>.<dataset_id>.<table>`.
 - Corrected from the Discovery document: the `bigqueryDestination` description of `InputDataConfig` gives the dataset name as `dataset___` and the environment variables as "bigquery_destination.dataset___.training", "...validation" and "...test", with the placeholders dropped; the proto comment (`InputDataConfig.bigquery_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset_<dataset-id>_<annotation-type>_<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "bigquery_destination.dataset_<dataset-id>_<annotation-type>_<time>.training" (`.validation` and `.test` for the other two).
 - Corrected from the Discovery document: the `gcsDestination` description of `InputDataConfig` gives the directory name as `dataset---` and the environment variables as "gcs_destination/dataset---/training-*.${AIP_DATA_FORMAT}" and so on, with the placeholders dropped; the proto comment (`InputDataConfig.gcs_destination` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/training_pipeline.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/training_pipeline.proto) gives the name `dataset-<dataset-id>-<annotation-type>-<timestamp-of-training-call>` and AIP_TRAINING_DATA_URI = "gcs_destination/dataset-<dataset-id>-<annotation-type>-<time>/training-*.${AIP_DATA_FORMAT}" (`validation-*` and `test-*` for the other two).

@@ -89,9 +89,12 @@ z.compile(Schema, { strict: true }); // throws ZodCompileAsyncError
 
 - The official snippet uses `{ ... }` as a placeholder; replaced with a concrete object so the example runs.
 - Fetched from tag v4.6.7: https://github.com/colinhacks/zod/blob/v4.6.7/packages/docs/content/compile.mdx
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/compile.mdx (fetched 2026-12-23)
 - How it works: `z.compile()` walks the schema once and produces flat, loop-free JavaScript executed via `new Function()` as a fast-path validator. Schemas "fast check" validity and fall back to the regular runtime logic on failure to produce granular errors.
 - On invalid input the fallback runs the uncompiled schema, so the error is the uncompiled schema's error. Invalid inputs pay for both the fast path and the fallback, so compilation barely speeds up failures.
 - Refinements and transforms run once on valid input, and at most twice on invalid input.
+- When you only need a boolean, use [`.validate()`](../getting-started/basic-usage.md#handling-errors). It skips the fallback's error-building: it answers from the compiled check where it can, and otherwise runs the uncompiled schema, which exits early only in some cases. Compilation doesn't change what `.safeParse()` reports, so a compiled `.safeParse()` still builds one issue per invalid element. Against 10 million invalid array elements, a compiled `.validate()` returns `false` with no measurable heap growth.
+- In 4.6.7 a compiled `.validate()` stops at the first invalid element for a type mismatch or a `.min()` failure, but a default `.refine()` (without `abort: true`) still reads every element; bound large untrusted input as well. See the Notes in [Basic Usage](../getting-started/basic-usage.md#notes).
 - Unsupported schemas make `z.compile()` return the original schema unchanged (e.g. `z.string().refine(async (val) => isAvailable(val))`):
   - `async` refinements, transforms, and checks
   - `z.xor()`

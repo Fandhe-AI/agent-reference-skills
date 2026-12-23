@@ -39,7 +39,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.models.operations.list`
@@ -101,83 +101,83 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.aggregate`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/analyzedSessions:aggregate`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/analyzedSessions:aggregate`
 - Aggregates AnalyzedSessions across MonitoredAgents. To aggregate across all MonitoredAgents in a location, use the following format for the parent field: `projects/{project}/locations/{location}/monitoredAgents/-`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse`
+- Request: —; Response: [`GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1aggregateanalyzedsessionsresponse), [`GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1aggregateanalyzedsessionsresponse)
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.analyzedInvocations.get`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the details of a specific AnalyzedInvocation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1AnalyzedInvocation`
+- Request: —; Response: [`GoogleCloudAiplatformV1AnalyzedInvocation` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1analyzedinvocation), [`GoogleCloudAiplatformV1beta1AnalyzedInvocation` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1analyzedinvocation)
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.analyzedInvocations.list`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/analyzedInvocations`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/analyzedInvocations`
 - Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1ListAnalyzedInvocationsResponse`
+- Request: —; Response: [`GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listanalyzedinvocationsresponse), [`GoogleCloudAiplatformV1beta1ListAnalyzedInvocationsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listanalyzedinvocationsresponse)
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.get`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the details of a specific AnalyzedSession.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1AnalyzedSession`
+- Request: —; Response: [`GoogleCloudAiplatformV1AnalyzedSession` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1analyzedsession), [`GoogleCloudAiplatformV1beta1AnalyzedSession` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1analyzedsession)
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.list`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/analyzedSessions`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/analyzedSessions`
 - Lists AnalyzedSessions in a MonitoredAgent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1ListAnalyzedSessionsResponse`
+- Request: —; Response: [`GoogleCloudAiplatformV1ListAnalyzedSessionsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listanalyzedsessionsresponse), [`GoogleCloudAiplatformV1beta1ListAnalyzedSessionsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listanalyzedsessionsresponse)
 
 ### `aiplatform.projects.locations.monitoredAgents.clearTrainingData`
 
-- Versions: v1beta1
-- `POST https://aiplatform.googleapis.com/v1beta1/{+name}:clearTrainingData`
-- Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged model is rebuilt by the next scheduled training run. To clear every MonitoredAgent in a location's scope, use the `-` wildcard agent segment for the name field: `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion path for customers who have deleted the underlying logs / observability data a model was trained on. It deletes only the derived model artifacts in the tenant project (it does NOT delete the scope, tenant project, or monitoring). To stop monitoring an agent entirely, disable it via DisableMonitoredAgent. See (internal link).
+- Versions: v1, v1beta1
+- `POST https://aiplatform.googleapis.com/v1/{+name}:clearTrainingData`
+- Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged model is rebuilt by the next scheduled training run. To clear every MonitoredAgent in a location's scope, use the `-` wildcard agent segment for the name field: `projects/{project}/locations/{location}/monitoredAgents/-` This is the on-demand data-deletion path for customers who have deleted the underlying logs / observability data a model was trained on. It deletes only the derived model artifacts (it does NOT delete the scope or stop monitoring). To stop monitoring an agent entirely, disable it via DisableMonitoredAgent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1beta1ClearTrainingDataRequest`; Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1ClearTrainingDataRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cleartrainingdatarequest), [`GoogleCloudAiplatformV1beta1ClearTrainingDataRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1cleartrainingdatarequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.monitoredAgents.disable`
 
-- Versions: v1beta1
-- `POST https://aiplatform.googleapis.com/v1beta1/{+name}:disable`
+- Versions: v1, v1beta1
+- `POST https://aiplatform.googleapis.com/v1/{+name}:disable`
 - Disables a specific MonitoredAgent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1beta1DisableMonitoredAgentRequest`; Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1DisableMonitoredAgentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1disablemonitoredagentrequest), [`GoogleCloudAiplatformV1beta1DisableMonitoredAgentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1disablemonitoredagentrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.monitoredAgents.enable`
 
-- Versions: v1beta1
-- `POST https://aiplatform.googleapis.com/v1beta1/{+name}:enable`
+- Versions: v1, v1beta1
+- `POST https://aiplatform.googleapis.com/v1/{+name}:enable`
 - Enables a specific MonitoredAgent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1beta1EnableMonitoredAgentRequest`; Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1EnableMonitoredAgentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1enablemonitoredagentrequest), [`GoogleCloudAiplatformV1beta1EnableMonitoredAgentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1enablemonitoredagentrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.monitoredAgents.get`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the details of a specific MonitoredAgent.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1MonitoredAgent`
+- Request: —; Response: [`GoogleCloudAiplatformV1MonitoredAgent` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1monitoredagent), [`GoogleCloudAiplatformV1beta1MonitoredAgent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-20.md#googlecloudaiplatformv1beta1monitoredagent)
 
 ### `aiplatform.projects.locations.monitoredAgents.list`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/monitoredAgents`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/monitoredAgents`
 - Lists MonitoredAgents in a specific Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1ListMonitoredAgentsResponse`
+- Request: —; Response: [`GoogleCloudAiplatformV1ListMonitoredAgentsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listmonitoredagentsresponse), [`GoogleCloudAiplatformV1beta1ListMonitoredAgentsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listmonitoredagentsresponse)
 
 ### `aiplatform.projects.locations.nasJobs.cancel`
 
@@ -296,7 +296,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.notebookExecutionJobs.operations.list`
@@ -384,7 +384,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.notebookRuntimeTemplates.operations.list`
@@ -496,7 +496,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.notebookRuntimes.operations.list`
@@ -608,7 +608,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.onlineEvaluators.operations.list`
@@ -664,7 +664,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.operations.list`
@@ -736,7 +736,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.persistentResources.operations.list`
@@ -849,7 +849,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.pipelineJobs.operations.list`
@@ -1114,7 +1114,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The parent MonitoredAgent resource. Use the `-` wildcard for the monitored_agent segment to aggregate across multiple agents in the location. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` |
 | `filter` | query | string | no | Optional. Filter expression restricting which AnalyzedSessions are included in the aggregation. Supports a subset of the `ListAnalyzedSessionsRequest.filter` grammar: a closed `detection_time` window with both bounds required. The `severity` clause is not supported here. If empty, the aggregation covers the last 3 days. Example: detection_time >= "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned. |
-| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1AggregateAnalyzedSessionsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1AggregateAnalyzedSessionsResponse`); pass its value as `pageToken`. |
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.analyzedInvocations.get` parameters
 
@@ -1128,7 +1128,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent AnalyzedSession resource. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}/analyzedSessions/{analyzed_session}` |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of analyzed invocations to return. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAnalyzedInvocations` call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListAnalyzedInvocationsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAnalyzedInvocations` call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListAnalyzedInvocationsResponse`); pass its value as `pageToken`. |
 
 ### `aiplatform.projects.locations.monitoredAgents.analyzedSessions.get` parameters
 
@@ -1142,10 +1142,10 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent MonitoredAgent resource. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` |
-| `filter` | query | string | no | Optional. Filter expression restricting which AnalyzedSessions are returned. Supports a subset of AIP-160: a closed `detection_time` window (both bounds required), an equality on `severity`, an equality on `agent_type`, and an equality on `session_id`, joined by `AND`. Each clause is optional, may appear at most once, and may appear in any order. The `severity` value is the \*\*canonical\*\* `Severity` enum name -- `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `SEVERITY_MEDIUM` or `SEVERITY_LOW`. Short forms such as `"CRITICAL"` are rejected, as is `SEVERITY_UNSPECIFIED`. It matches sessions whose \*maximum\* severity equals that bucket: a session that fires at both LOW and CRITICAL matches `severity = "SEVERITY_CRITICAL"`, not `severity = "SEVERITY_LOW"`. The `agent_type` value is the canonical `AgentResource.AgentType` enum name -- `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AGENT_TYPE_OTHER` or `AGENT_TYPE_UNSPECIFIED` -- and matches sessions run by an agent on that runtime. Unlike `severity`, `agent_type` accepts its `UNSPECIFIED` value. The two are not analogous: a session always has a computed severity bucket, so `SEVERITY_UNSPECIFIED` is never returned and filtering on it could only match nothing. `AGENT_TYPE_UNSPECIFIED` \*is\* returned -- it is what `AnalyzedSession.agent_type` reports for an agent whose runtime was never recorded -- so it must remain filterable. The `session_id` value is a case-sensitive exact match (no substring or prefix matching) on `AnalyzedSession.session_id`. Unlike `severity` and `agent_type` it is not a closed enum, so any non-empty value is accepted; an empty value (`session_id = ""`) is rejected rather than treated as "no filter". Example (time window, severity and runtime): detection_time >= "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" AND severity = "SEVERITY_CRITICAL" AND agent_type = "CLOUD_RUN_SERVICE" If empty, results are restricted to the last 7 days with no severity, runtime, or session restriction. Other fields, additional operators, set membership (`IN`), and boolean combinations (`OR`, `NOT`, parentheses) are not yet supported. |
+| `filter` | query | string | no | Optional. Filter expression restricting which AnalyzedSessions are returned. Supports a subset of AIP-160: a closed `detection_time` window (both bounds required), an equality on `severity`, an equality on `agent_type`, and an equality on `session_id`, joined by `AND`. Each clause is optional, may appear at most once, and may appear in any order. The `severity` value is the \*\*canonical\*\* `Severity` enum name -- `SEVERITY_CRITICAL`, `SEVERITY_HIGH`, `SEVERITY_MEDIUM` or `SEVERITY_LOW`. Short forms such as `"CRITICAL"` are rejected, as is `SEVERITY_UNSPECIFIED`. It matches sessions whose \*maximum\* severity equals that bucket: a session that fires at both LOW and CRITICAL matches `severity = "SEVERITY_CRITICAL"`, not `severity = "SEVERITY_LOW"`. The `agent_type` value is the canonical `AgentResource.AgentType` enum name -- `REASONING_ENGINE`, `CLOUD_RUN_SERVICE`, `GKE_WORKLOAD`, `GCE_INSTANCE`, `AWS`, `AZURE`, `AGENT_TYPE_OTHER` or `AGENT_TYPE_UNSPECIFIED` -- and matches sessions run by an agent on that runtime. Unlike `severity`, `agent_type` accepts its `UNSPECIFIED` value. The two are not analogous: a session always has a computed severity bucket, so `SEVERITY_UNSPECIFIED` is never returned and filtering on it could only match nothing. `AGENT_TYPE_UNSPECIFIED` \*is\* returned -- it is what `AnalyzedSession.agent_type` reports for an agent whose runtime was never recorded -- so it must remain filterable. The `session_id` value is a case-sensitive exact match (no substring or prefix matching) on `AnalyzedSession.session_id`. Unlike `severity` and `agent_type` it is not a closed enum, so any non-empty value is accepted; an empty value (`session_id = ""`) is rejected rather than treated as "no filter". Example (time window, severity and runtime): detection_time >= "2024-01-01T00:00:00Z" AND detection_time <= "2024-01-08T00:00:00Z" AND severity = "SEVERITY_CRITICAL" AND agent_type = "CLOUD_RUN_SERVICE" If empty, results are restricted to the last 7 days with no severity, runtime, or session restriction. Other fields, additional operators, set membership (`IN`), and boolean combinations (`OR`, `NOT`, parentheses) are not yet supported. |
 | `orderBy` | query | string | no | Optional. Comma-separated list of fields to sort by, following AIP-132 syntax. The default sort direction is ascending; append " desc" to a field to sort descending. Supported fields (any other field yields INVALID_ARGUMENT): \* `latest_detection_time` - the session's most-recent flagged detection time. `latest_detection_time desc` puts the newest sessions first. \* `max_severity_rank` - the session's bucketed maximum severity, ranked LOW=1 < MEDIUM=2 < HIGH=3 < CRITICAL=4. `max_severity_rank desc` puts the most-severe sessions first. \* `agent_display_name` - the MonitoredAgent's display name. Sorted as a STRING (case-sensitive, code-point order). If empty, defaults to `latest_detection_time desc`. Multi-field sort (for example, `max_severity_rank desc, latest_detection_time desc`) is supported. The `order_by` value MUST match the value used on the call that minted any supplied `page_token` (AIP-158). Mismatches yield INVALID_ARGUMENT. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of analyzed sessions to return. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAnalyzedSessions` call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListAnalyzedSessionsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAnalyzedSessions` call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListAnalyzedSessionsResponse`); pass its value as `pageToken`. |
 | `view` | query | string enum | no | Optional. Resource view to control which fields are returned. Values: `ANALYZED_SESSION_VIEW_UNSPECIFIED`, `ANALYZED_SESSION_VIEW_BASIC`, `ANALYZED_SESSION_VIEW_FULL`. |
 
 ### `aiplatform.projects.locations.monitoredAgents.clearTrainingData` parameters
@@ -1158,13 +1158,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the MonitoredAgent resource to be disabled. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/monitoredAgents/{monitoredAgentsId}`. |
+| `name` | path | string | yes | Required. The name of the MonitoredAgent resource to be disabled. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` |
 
 ### `aiplatform.projects.locations.monitoredAgents.enable` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the MonitoredAgent resource to be enabled. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/monitoredAgents/{monitoredAgentsId}`. |
+| `name` | path | string | yes | Required. The name of the MonitoredAgent resource to be enabled. Format: `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}` |
 
 ### `aiplatform.projects.locations.monitoredAgents.get` parameters
 
@@ -1179,7 +1179,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The resource name of the Location to list the MonitoredAgents from. Format: `projects/{project}/locations/{location}` |
 | `filter` | query | string | no | Optional. An AIP-160 filter, currently restricted to a single equality predicate on `state`. The value must be the exact, case-sensitive name of a `MonitoredAgent.EnablementState` value: `ACTIVE`, `DISABLED`, `ENABLING`, or `ENABLEMENT_STATE_UNSPECIFIED`. A blank or absent filter returns every MonitoredAgent in the parent regardless of state; any other value returns `INVALID_ARGUMENT`. Example: state = ACTIVE |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced to 100. If unspecified, at most 10 MonitoredAgents will be returned. |
-| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListMonitoredAgentsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListMonitoredAgentsResponse`); pass its value as `pageToken`. |
 
 ### `aiplatform.projects.locations.nasJobs.cancel` parameters
 
@@ -1897,7 +1897,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.countTokens` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
@@ -1905,7 +1905,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.predict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.rawPredict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.models.serverStreamingPredict` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+/models/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261106, v1beta1 revision 20261106) each list 50 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261201, v1beta1 revision 20261201) each list 52 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 

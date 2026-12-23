@@ -36,11 +36,11 @@ no-build-package = ["ruff"]
 | `extra-build-variables` | `dict[str, dict[str, str]]` | `{}` | Extra environment variables to set when building certain packages. |
 | `link-mode` | `"clone" \| "copy" \| "hardlink" \| "symlink"` | `"clone"` (macOS, Linux) or `"hardlink"` (Windows) | Method to use when installing packages from the global cache. WARNING: symlink mode is discouraged; `uv cache clean` would break all installed packages by removing the underlying source files. |
 | `no-binary` | `bool` | `false` | Do not install pre-built wheels; build and install from source. The resolver still uses pre-built wheels to extract metadata. |
-| `no-binary-package` | `list[str]` | `[]` | Do not install pre-built wheels for specific packages. |
+| `no-binary-package` | `list[str]` | `[]` | Do not install pre-built wheels for specific packages. Combined with names from the command line and environment. |
 | `no-build` | `bool` | `false` | Do not build source distributions. Cached wheels from previously built sdists are reused; operations that require a build exit with an error. First-party packages (workspace projects) and editable requirements are still built, and their backends may run arbitrary Python code. |
 | `no-build-isolation` | `bool` | `false` | Disable isolation when building source distributions; assumes PEP 518 build dependencies are already installed. |
 | `no-build-isolation-package` | `list[str]` | `[]` | Disable build isolation for specific packages. |
-| `no-build-package` | `list[str]` | `[]` | Do not build source distributions for specific packages. First-party packages are still built. |
+| `no-build-package` | `list[str]` | `[]` | Do not build source distributions for specific packages. First-party packages are still built. Combined with names from the command line and environment. |
 | `no-cache` | `bool` | `false` | Avoid reading from or writing to the cache, using a temporary directory for the duration of the operation. |
 | `reinstall` | `bool` | `false` | Reinstall all packages regardless of whether they are already installed. Implies `refresh`. |
 | `reinstall-package` | `list[str]` | `[]` | Reinstall a specific package. Implies `refresh-package`. |
@@ -102,6 +102,7 @@ reinstall-package = ["ruff"]
 
 - `require-build-hashes` has the environment variable `UV_REQUIRE_BUILD_HASHES` (added in 0.13.0); the `build-dependency-hashes` preview feature documents the related `--require-build-hashes` option.
 - `cache-dir` and `cache-keys` configure uv's package cache only; see the caching page. Unrelated to application caches in upstash, turborepo, tanstack-query, or drizzle.
+- Changed in 0.14.0: uv combines `--no-build-package` / `--no-binary-package` names from the command line, environment (`UV_NO_BUILD_PACKAGE` / `UV_NO_BINARY_PACKAGE`), and configuration files instead of replacing lower-priority lists. Passing `:none:` before the names (e.g. `--no-binary-package :none:,scipy`) discards the other entries. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

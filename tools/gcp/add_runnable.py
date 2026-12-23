@@ -17,6 +17,52 @@ import os as _os_mode
 NARROW = _os_mode.environ.get('GCP_REFLECT_NARROW') == '1'
 MIDBS = re.compile(r'\s*\\\s+(?=\S)')
 
+# 収録済み main（gcp-foundation / gcp-networking の再生成 PR をレビューで直した版）に合わせた、ブロック単位の書き換えモード。
+#   default   : 従来どおり（変更系の例に --project=PROJECT_ID・ID のプレースホルダー・SYNOPSIS 必須の属性を足す）
+#   noproj    : --project=PROJECT_ID を足さない（作用先を --project 以外で決めるコマンド。ID のプレースホルダー等は default と同じ）
+#   norewrite : 変更系・事前確認の例を help のまま残す（--project・ID・属性のどれも足さない。IAM の例は noproj と同じ）
+#               ただしグループ指定（末尾 `*`）の変更系の例は対象の保護を外さず、default（作用先が組織のグループは noproj）として扱う
+# 表は block_modes.json（derive_block_modes.py が main の同ページと突き合わせて作る）。キーは track を除いた見出し、末尾 `*` は前方一致（グループ単位）。
+# 環境変数 GCP_BLOCK_MODE_ALL=<mode> は表を使わず全ブロックにそのモードを当てる（derive_block_modes.py が表を作るために使う）
+import os as _os_bm
+try:
+    BLOCK_MODES = json.load(open(_os_bm.path.join(_os_bm.path.dirname(_os_bm.path.abspath(__file__)), 'block_modes.json')))
+except (OSError, ValueError) as e:
+    # 表が無いまま進むと、noproj / norewrite のグループに --project を足すなど、収録済み main と違う例が黙って出る
+    raise SystemExit(f'block_modes.json を読めない: {e}')
+
+
+_ORG_SCOPED_GROUP = re.compile(r'gcloud network-security (?:org-address-groups|security-profile-groups|security-profiles|operations)\b')
+
+
+_PROJECT_SCOPED_GROUP = re.compile(r'gcloud (?:network-security (?:address-groups|intercept-deployments|intercept-endpoint-groups|mirroring-deployments|'
+                                   r'mirroring-endpoint-groups)|network-connectivity transports|network-management vpc-flow-logs-configs)\b')
+
+
+def _block_mode(full):
+    env = _os_bm.environ.get('GCP_BLOCK_MODE_ALL')
+    if env:
+        return env
+    # full は見出しのコマンド（`gcloud iam workforce-pools set-iam-policy`）か、位置引数・フラグの続く例のコマンド行。後者でも前方一致で引ける
+    key = ' '.join(w for w in (full or '').split() if w not in ('alpha', 'beta'))
+    best = ''
+    for k in BLOCK_MODES:
+        b = k[:-1] if k.endswith('*') else k
+        if (key == b or key.startswith(b + ' ') or (k.endswith('*') and key.startswith(b))) and len(b) > len(best.rstrip('*')):
+            best = k
+    mode = BLOCK_MODES[best] if best else 'default'
+    if mode == 'noproj' and _PROJECT_SCOPED_GROUP.match(key):
+        rest = key[len(best[:-1]):].split()
+        if rest and _mutating(rest[0]):
+            return 'default'  # 作用先がプロジェクトのグループは、変更系の例の --project を外さない
+    if mode == 'norewrite' and best.endswith('*'):
+        # norewrite のグループでも、変更系の例は対象の保護（プロジェクトと ID の明示）を外さない。help の原文のままだと、コピーして実行したときに
+        # core/project の同名リソースを変更・削除し得る。作用先が組織のグループは --project を足さない（noproj）
+        rest = key[len(best[:-1]):].split()
+        if rest and _mutating(rest[0]):
+            return 'noproj' if _ORG_SCOPED_GROUP.match(key) else 'default'
+    return mode
+
 
 def quote_wrapped_examples(ex):
     """EXAMPLES 節の例のうち、引用符の中で `\\` 無しに改行された例（`--log-filter='... AND` + 次の行の `timestamp...'`）の、結合した形の集合。
@@ -981,14 +1027,12 @@ FILE_FIXES += [
     (re.compile(r'^dns-response-policies\.md$'), re.compile(r'^gcloud dns response-policies create beta '), 'gcloud dns response-policies create ',
      'the GKE-scoped `create` example, introduced with "run (alpha/beta)", is written `gcloud dns response-policies create beta myresponsepolicy`; gcloud 593.0.0 rejects it '
      '("unrecognized arguments: myresponsepolicy"). The GA SYNOPSIS lists `--gkeclusters` and `--location`, and the GA command parses without `beta`, so the runnable form drops `beta`'),
-    (re.compile(r'^dns-response-policies\.md$'), re.compile(r' # pylint: disable=line-too-long$'), '',
-     'the first `rules update` example ends with `# pylint: disable=line-too-long`, which is not part of the command; the runnable form omits it'),
     (re.compile(r'^edge-cloud-networking-subnets\.md$'), re.compile(r'^gcloud edge-cloud networking subnets create (?=.*--bonding-type=)'), 'gcloud alpha edge-cloud networking subnets create ',
      'the `create` example passes `--bonding-type=bonded`, which the GA SYNOPSIS does not list (gcloud 593.0.0: "--bonding-type flag is available in one or more alternate release tracks. '
      'Try: gcloud alpha edge-cloud networking subnets create --bonding-type"); the `gcloud alpha edge-cloud networking subnets create` SYNOPSIS on this page lists '
      '`[--bonding-type=BONDING_TYPE]`, so the runnable form runs the alpha command'),
     (re.compile(r'^network-connectivity-hubs-groups\.md$'), re.compile(r'^(gcloud network-connectivity hubs groups describe my-group)$'), r'\1 --hub=my-hub',
-     _net_req('`describe`', '--hub=my-hub', 'hub', 'the hub of the other examples on this page')),
+     _net_req('`describe`', '--hub=HUB_ID', 'hub', 'the hub placeholder of the other examples on this page')),
     (re.compile(r'^network-connectivity-hubs-route-tables\.md$'), re.compile(r'^(gcloud network-connectivity hubs route-tables describe my-route-table)$'), r'\1 --hub=my-hub',
      _net_req('route table `describe`', '--hub=my-hub', 'hub', 'the hub of the `list` examples on this page')),
     (re.compile(r'^network-connectivity-hubs-route-tables\.md$'), re.compile(r'^(gcloud network-connectivity hubs route-tables routes describe my-route)$'), r'\1 --hub=my-hub --route_table=my-route-table',
@@ -998,8 +1042,8 @@ FILE_FIXES += [
      'but a Compute Engine network URL has no `locations/` segment (`https://www.googleapis.com/compute/v1/projects/PROJECT/global/networks/NETWORK`); the runnable form passes `my-network`, '
      'the network ID form the flag description also lists'),
     (re.compile(r'^network-connectivity-hubs-(?:accept|reject)-spoke-update\.md$'), re.compile(r'--spoke="projects/spoke-project/locations/global/hubs/my-spoke"'), '--spoke="projects/spoke-project/locations/global/spokes/my-spoke"',
-     'the example passes `--spoke="projects/spoke-project/locations/global/hubs/my-spoke"`, a hub path, although `--spoke` is the "URI of the spoke" (`projects/PROJECT/locations/LOCATION/spokes/SPOKE`, '
-     'the form the `accept-spoke` / `reject-spoke` examples use); the runnable form uses `projects/spoke-project/locations/global/spokes/my-spoke`'),
+     'the example passes `--spoke="projects/spoke-project/locations/global/hubs/my-spoke"` (shown in the help text as `.../hubs/SPOKE_ID` after the placeholder adaptation), a hub path, although `--spoke` is the "URI of the spoke" (`projects/PROJECT/locations/LOCATION/spokes/SPOKE`, '
+     'the form the `accept-spoke` / `reject-spoke` examples use); the runnable form uses `projects/PROJECT_ID/locations/global/spokes/SPOKE_ID`'),
     (re.compile(r'^network-connectivity-policy-based-routes\.md$'), re.compile(r'^(gcloud network-connectivity policy-based-routes list) my-pbr$'), r'\1',
      'the `list` example repeats the description and argument of the `describe` example ("To display details about a policy-based route named my-pbr"), but the `list` SYNOPSIS '
      'takes no positional arguments (gcloud 593.0.0: "unrecognized arguments: my-pbr"); the runnable form drops `my-pbr` (to show one route, run '
@@ -1270,9 +1314,6 @@ _SEC_NEW = {
             '"argument --policy: AUTHORIZED_ORGS_DESC must be specified."). Add the required arguments (see FLAGS on this page)',
         'access-context-manager-perimeters-create.md': 'Incomplete example: the `gcloud access-context-manager perimeters create` example omits the `PERIMETER` positional argument, '
             'which the SYNOPSIS requires (`(PERIMETER : --policy=POLICY)`; gcloud 593.0.0: "argument --policy: PERIMETER must be specified."). Add the perimeter ID',
-        'assured-workloads-create.md': 'Example error: the `--new-project-config` example passes `project_id=custom-id` ("provisioning a new project with ID custom-id"), but gcloud 593.0.0 '
-            'rejects the key ("argument --new-project-config: valid keys are [billing_account, display_name, parent]; received: project_id"); the flag description '
-            '("JSON/YAML specification for provisioning a new project (V2).") does not list the keys',
         'iap-oauth-clients.md': 'Incomplete example: the first `describe` and `reset-secret` examples pass only `NAME`; the brand is set only by "the argument `name` on the command line '
             'with a fully specified name" or `--brand` (no property sets it), and gcloud 593.0.0 fails with "Failed to find attribute [brand]" when `NAME` is an ID. '
             'Pass the fully qualified identifier or add `--brand`, as in the second examples',
@@ -1766,6 +1807,12 @@ def process(path, check=False):
     dep = DEPRECATED.get(path.rsplit('/', 1)[-1])
     # DESCRIPTION / フラグ説明の DEPRECATED は dep_note() が別途（冪等に）Notes へ書く
     warn = WARN.get(path.rsplit('/', 1)[-1])
+    if warn and warn.startswith('Not in the help text: '):
+        # help の版が上がって DESCRIPTION が同じ文を持つようになった警告は、書き出しを合わせる（機械照合。先頭の動詞は活用が違うので除く）
+        _body = re.sub(r'\s+', ' ', ns.split('\n## Notes')[0]).lower()
+        _q = [re.sub(r'\s+', ' ', q).lower().split('. ')[0].rstrip('.').split(' ', 1)[-1] for q in re.findall(r'"([^"]{20,})"', warn)]
+        if _q and all(q in _body for q in _q):
+            warn = 'Same as the DESCRIPTION in the help text above: ' + warn[len('Not in the help text: '):]
     if changed or prose or dep or warn:
         note = '' if not changed else ('- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves '
                 '`$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted '
@@ -1797,7 +1844,7 @@ def process(path, check=False):
 
 
 GA_BLOCK = re.compile(r'^### (gcloud (?!alpha |beta )[^\n]+)\n\n```text\n(.*?)\n```\n', re.S | re.M)
-AUTO_DEP = re.compile(r'^- Deprecated(?: \(quoted from the 593\.0\.0 help[^)]*\))?: (?:the 593\.0\.0 help marks th(?:is|ese) command|`).*\n', re.M)
+AUTO_DEP = re.compile(r'^- Deprecated(?: \(quoted from the 59[36]\.0\.[01] help[^)]*\))?: (?:the 59[36]\.0\.[01] help marks th(?:is|ese) command|`).*\n', re.M)
 
 
 # dep_note の行に足すページ固有の補足（同梱 gcloud 593.0.0 で確認した事実）。ファイル名 → 文
@@ -2016,12 +2063,12 @@ def dep_note(path, check=False):
                 items.append(it)
     if not items:
         return False
-    line = ('- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): '
+    line = ('- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): '
             + '; '.join(items))
-    old = [v for v in re.findall(r'removed (?:by release|in version) (\d+)\.\d+\.\d+', ' '.join(items)) if int(v) < 593]
+    old = [v for v in re.findall(r'removed (?:by release|in version) (\d+)\.\d+\.\d+', ' '.join(items)) if int(v) < 596]
     if old:
-        line += ('; the removal release named in the help is older than 593.0.0, but '
-                 + ('it is' if len(items) == 1 else 'they are') + ' still in the 593.0.0 help')
+        line += ('; the removal release named in the help is older than 596.0.1, but '
+                 + ('it is' if len(items) == 1 else 'they are') + ' still in the 596.0.1 help')
     if b in DEP_EXTRA:
         line += '; ' + DEP_EXTRA[b]
     line += '.\n'
@@ -2081,8 +2128,6 @@ FILE_FIXES += [
 ]
 # gcp-bigquery / gcp-knowledge-catalog: help の例の誤り（gcloud 593.0.0 のパース検査で確認）
 FILE_FIXES += [
-    (re.compile(r'^data-catalog-tag-templates-create\.md$'), re.compile(r'^gcloud data-catalog tag-templates create TEMPLATE '), 'gcloud data-catalog tag-templates create TEMPLATE --location=us-central1 ',
-     'the examples omit the location that the SYNOPSIS requires (`(TAG_TEMPLATE : --location=LOCATION)`); gcloud 593.0.0 rejects them with "Failed to find attribute [location]", so the runnable form adds `--location=us-central1`'),
     (re.compile(r'^dataplex-entries-1\.md$'), re.compile(r'--entry_group='), '--entry-group=',
      'the `create` examples use `--entry_group=my-entry-group`; the flag is `--entry-group` (SYNOPSIS: `(ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)`) and gcloud 593.0.0 rejects the underscore form with "unrecognized arguments: --entry_group=my-entry-group (did you mean \'--entry-group\'?)"'),
     (re.compile(r'^dataplex-metadata-jobs\.md$'), re.compile(r'", "projects/'), '","projects/',
@@ -2090,30 +2135,9 @@ FILE_FIXES += [
     (re.compile(r'^dataplex-metadata-jobs\.md$'), re.compile(r'--location=us-central '), '--location=us-central1 ',
      'the `create` examples say "in location us-central1" and use entry groups in `locations/us-central1`, but pass `--location=us-central`; the runnable form uses `--location=us-central1`'),
 ]
-# gcp-bigquery: data-catalog の help 例（SYNOPSIS の必須属性が欠けている。gcloud 593.0.0 のパース検査で確認）
-FILE_FIXES += [
-    (re.compile(r'^data-catalog-tag-templates-(delete|describe|update)\.md$'), re.compile(r'^(gcloud data-catalog tag-templates (?:delete|describe|update) TEMPLATE)(?!.*--location)'), r'\1 --location=us-central1',
-     'the examples give only the `TEMPLATE` placeholder; the SYNOPSIS requires `(TAG_TEMPLATE : --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [tag_template]", so the runnable form adds `--location=us-central1`'),
-    (re.compile(r'^data-catalog-tag-templates-fields\.md$'), re.compile(r'^gcloud data-catalog tag-templates fields create create FIELD'), 'gcloud data-catalog tag-templates fields create FIELD',
-     'the first `create` example repeats the word `create` (`fields create create FIELD`); gcloud 593.0.0 rejects it with "unrecognized arguments: FIELD", so the runnable form drops the second `create`'),
-    (re.compile(r'^data-catalog-tag-templates-fields\.md$'), re.compile(r'^(gcloud data-catalog tag-templates fields (?:create|delete|rename|update) FIELD)(?!.*--tag-template)'), r'\1 --tag-template=TEMPLATE --location=us-central1',
-     'the examples give only the `FIELD` placeholder; the SYNOPSIS requires `(FIELD : --location=LOCATION --tag-template=TAG_TEMPLATE)` and gcloud 593.0.0 rejects the example with "Error parsing [field]", so the runnable form adds `--tag-template=TEMPLATE --location=us-central1`'),
-    (re.compile(r'^data-catalog-tag-templates-fields\.md$'), re.compile(r'^(gcloud data-catalog tag-templates fields enum-values rename +ENUM_VALUE)(?!.*--field)'), r'\1 --field=FIELD --tag-template=TEMPLATE --location=us-central1',
-     'the examples give only the `ENUM_VALUE` placeholder; the SYNOPSIS requires `(ENUM_VALUE : --field=FIELD --location=LOCATION --tag-template=TAG_TEMPLATE)` and gcloud 593.0.0 rejects the example with "Error parsing [enum_value]", so the runnable form adds `--field=FIELD --tag-template=TEMPLATE --location=us-central1`'),
-    (re.compile(r'^data-catalog-tags\.md$'), re.compile(r'^(gcloud data-catalog tags (?:create|list) --entry=ENTRY)(?!.*--entry-group)'), r'\1 --entry-group=ENTRY_GROUP --location=us-central1',
-     'the examples give only the `--entry=ENTRY` placeholder; the SYNOPSIS requires `(--entry=ENTRY : --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [entry]", so the runnable form adds `--entry-group=ENTRY_GROUP --location=us-central1`'),
-    (re.compile(r'^data-catalog-tags\.md$'), re.compile(r'^(gcloud data-catalog tags (?:delete|update) TAG)(?!.*--entry=)'), r'\1 --entry=ENTRY --entry-group=ENTRY_GROUP --location=us-central1',
-     'the examples give only the `TAG` placeholder; the SYNOPSIS requires `(TAG : --entry=ENTRY --entry-group=ENTRY_GROUP --location=LOCATION)` and gcloud 593.0.0 rejects the example with "Error parsing [tag]", so the runnable form adds `--entry=ENTRY --entry-group=ENTRY_GROUP --location=us-central1`'),
-    (re.compile(r'^data-catalog-entries\.md$'), re.compile(r'^(gcloud data-catalog entries create entry1 .*--gcs-file-patterns=\S+)(?!.*--type)(.*)$'), r'\1\2 --type=FILESET',
-     'the first `create` example passes `--gcs-file-patterns` without `--type`; the SYNOPSIS groups them (`[--type=TYPE : --gcs-file-patterns=[GCS_FILE_PATTERNS,...]]`) and gcloud 593.0.0 rejects it with "argument --gcs-file-patterns: --type must be specified.", so the runnable form adds `--type=FILESET` as the second example does'),
-]
 # Data Catalog: 検索・カタログ機能は廃止（2026-06-01 停止）、Policy Tag Manager（taxonomies）は存続
 _DC_Q = 'the Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says "This deprecation applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates). The Policy Tag Manager service (taxonomies and policy tags), which is used for column-level access control and dynamic data masking in BigQuery, isn\'t deprecated and continues to be served under the `datacatalog.googleapis.com` API endpoint. The `datacatalog.googleapis.com` API must remain enabled for projects that use BigQuery policy tags."; for metadata search and cataloging it points to Knowledge Catalog (https://docs.cloud.google.com/dataplex/docs/transition-to-dataplex-catalog) (https://docs.cloud.google.com/data-catalog/docs/deprecations, retrieved 2026-11-19)'
-for _p in ('data-catalog-crawler-runs.md', 'data-catalog-crawlers.md', 'data-catalog-entries.md', 'data-catalog-entry-groups.md', 'data-catalog-search.md',
-           'data-catalog-tag-templates-add-iam-policy-binding.md', 'data-catalog-tag-templates-create.md', 'data-catalog-tag-templates-delete.md',
-           'data-catalog-tag-templates-describe.md', 'data-catalog-tag-templates-fields.md', 'data-catalog-tag-templates-get-iam-policy.md',
-           'data-catalog-tag-templates-remove-iam-policy-binding.md', 'data-catalog-tag-templates-set-iam-policy.md', 'data-catalog-tag-templates-update.md',
-           'data-catalog-tags.md'):
+for _p in ('data-catalog-crawler-runs.md', 'data-catalog-crawlers.md'):
     WARN[_p] = 'Deprecated: ' + _DC_Q + '. The commands on this page belong to the deprecated metadata search and cataloging features; they are still in the gcloud 593.0.0 help'
 for _p in ('data-catalog-taxonomies-add-iam-policy-binding.md', 'data-catalog-taxonomies-describe.md', 'data-catalog-taxonomies-export.md',
            'data-catalog-taxonomies-get-iam-policy.md', 'data-catalog-taxonomies-import.md', 'data-catalog-taxonomies-list.md',
@@ -2317,16 +2341,59 @@ def _role_sub(t):
 _DASHDASH = re.compile(r'(?<!\S)--(?!\S)')
 
 
+_SCOPE_RX = re.compile(r'(?<![\w-])--(?:folder|organization|billing-account)(?:[= ]|$)')
+
+
 def _add_flag(cmd, flag):
     """1 行に結合済みのコマンドにフラグを足す。単独の `--` があればその前に入れる（後ろに入れると gcloud ではなくアプリケーションの
     引数になる。#1267 の Codex P1 / Bugbot: local-run の `-- --my-arg bar` の後ろに --project=PROJECT_ID が入っていた）。"""
+    if flag.startswith('--project=') and _SCOPE_RX.search(cmd):
+        return cmd  # `--folder` / `--organization` と排他のコマンドに --project を足さない（gcloud が拒否する）
+    if flag.startswith('--project=') and _block_mode(cmd) in ('noproj', 'norewrite'):
+        return cmd  # block_modes.json（収録済み main が --project を足していないグループ）
     m = _DASHDASH.search(cmd)
     return (cmd[:m.start()] + flag + ' ' + cmd[m.start():]) if m else cmd + ' ' + flag
+
+
+_SCOPE_CTX = {'full': '', 'syn': '', 'help': ''}  # 処理中のコマンド名と SYNOPSIS（_adapt_examples が設定）。_insert_flag_lines が `--project` を足してよいか決めるために使う
+
+
+def _no_project_scope(cmd, full, syn):
+    """例が、`--project` ではない対象（組織・フォルダー・access policy）で作用先を決めるか。そうなら `--project=PROJECT_ID` を足さない
+    （`--folder` / `--organization` と排他のコマンドに併用すると gcloud が拒否し、`organizations/...` の完全修飾名や access policy で対象が決まるコマンドでは
+    project は作用先ではない。#2372〜#2420 の再生成で、レビューが直した型が戻った: scc・assured・access-approval・access-context-manager）。"""
+    if re.match(r'gcloud (?:(?:alpha|beta) )?access-context-manager\b', full or ''):
+        return True
+    if _block_mode(full) in ('noproj', 'norewrite'):
+        return True
+    toks = tokens(cmd)
+    for t in toks:
+        if t == '--':
+            break
+        if re.match(r'--(?:organization|folder)(?:=|$)', t):
+            return True
+        # 位置引数が `organizations/...` / `folders/...` の完全修飾名のとき、作用先は組織・フォルダーで、project ではない
+        # （assured workloads の `describe organizations/123/locations/.../workloads/456`。収録済み main の Notes は「--project を足さない」と書く）
+        # 収録済み main で `--project` を足していないのは assured workloads だけ（scc の `describe folders/456/assets/...` は `--project=PROJECT_ID` を足している）
+        if re.match(r'gcloud (?:(?:alpha|beta) )?assured\b', full or '') and re.match(r'''["']?(?:organizations|folders)/''', t):
+            return True
+        # 値が `organizations/...` / `folders/...` で始まる例（network-security firewall-endpoints delete の
+        # `organizations/1234/locations/us-central1-a/firewallEndpoints/ID`、`--parent=organizations/...` 等）は、作用先が組織・フォルダーで、
+        # `--project` を足すと名前の指す対象と食い違う（組織の完全修飾名に project は属性として使われない）。位置引数・`--flag=値` のどちらも対象
+        # ただし help が「このリソースは複数の型のどれか」と書き、その型に組織・フォルダー版がある（`networksecurity.organizations.locations.firewallEndpoints` と
+        # `networksecurity.projects.locations.firewallEndpoints`）ときだけ。単一の型のコマンド（scc の `describe organizations/123/...`）は、収録済み main が
+        # `--project` を足している例と足していない例が混在するため、ここでは変えない（block_modes.json の表と従来の規則に任せる）
+        if (re.match(r'''(?:--[a-z][a-z0-9-]*=)?["']?(?:organizations|folders)/''', t) and 'can be one of the following types' in ' '.join(_SCOPE_CTX.get('help', '').split())
+                and re.search(r'\.(?:organizations|folders)\.', _SCOPE_CTX.get('help', ''))):
+            return True
+    return _excl_scope(cmd, syn)
 
 
 def _insert_flag_lines(lines, i, j, flag):
     """help の EXAMPLES の lines[i..j]（1 例）にフラグを足し、新しい j を返す。単独の `--` がある行ではその前に入れ、
     無ければ末尾に `\\` で続く行として足す。"""
+    if flag.startswith('--project=') and _no_project_scope(_joined(lines, i, j), _SCOPE_CTX['full'], _SCOPE_CTX['syn']):
+        return j
     for q in range(i, j + 1):
         m = _DASHDASH.search(lines[q])
         if m:
@@ -2358,6 +2425,10 @@ def _names_project(cmd):
         if t == '--':  # 以降はアプリケーションへ渡す引数
             break
         if t == '--project' or t.startswith('--project='):
+            return True
+        # help が任意の指定として書く `[--project=my-project]`（network-connectivity regional-endpoints describe）も、すでに project を名指している
+        # （足すと `[--project=PROJECT_ID] --project=PROJECT_ID` の重複になる。ブラケットは HELP_TEXT_FIXES で外す）
+        if re.match(r'\[--project(?:=|\])', t):
             return True
         if re.match(r"--(?:location|region|zone|parent)=['\"]?projects/", t):
             return True
@@ -2410,7 +2481,7 @@ READONLY_NAME_FIXES = {
 }
 
 
-def _readonly_get_pf(cmd, full, syn, helptext, kinds):
+def _readonly_get_pf(cmd, full, syn, helptext, kinds, gsyn=''):
     """_readonly_get の結果に、事前確認の例の規則（変更系の例があるグループでは PROJECT_ID と既存リソースのプレースホルダー）を当てる（#1272 r1）。"""
     c = _readonly_get(cmd)
     if not NARROW:
@@ -2426,6 +2497,9 @@ def _readonly_get_pf(cmd, full, syn, helptext, kinds):
         for _o in _ob:
             kinds.add('optbracket:' + _o)
     gfull = full.replace(' set-iam-policy', ' get-iam-policy')
+    # set-iam-policy が主リソースを `--zone=ZONE` のフラグで取り、get-iam-policy は位置引数 `ZONE` で取るコマンド（edge-cloud zones）は、
+    # 値を位置引数に戻す。存在しないフラグ（`get-iam-policy --zone=...`）を残すと、実行できない例になる
+    c = _flag_to_positional(c, gfull, gsyn)
     c2 = _syn_positionals(c, gfull, (syn or '').replace(full, gfull))
     if c2 != c:
         c = c2
@@ -2444,7 +2518,37 @@ def _readonly_get_pf(cmd, full, syn, helptext, kinds):
             c = _add_flag(c, a)
             kinds.add('iamattr:' + a)
             kinds.add('iamattrcmd:' + gfull + '\t' + a)
+    if any(x.startswith('preflight:') for x in kinds) and re.search(r'--project=PROJECT_ID\b|projects/PROJECT_ID/', c):
+        kinds.add('pfproj')
     return c
+
+
+def _page_get_syn(page, full):
+    """ページにある、`full`（set-iam-policy）と同じグループの get-iam-policy のブロックの SYNOPSIS（無ければ ''）。"""
+    gfull = full.replace(' set-iam-policy', ' get-iam-policy')
+    for mm in ANY_BLOCK.finditer(page):
+        if mm.group(1) == gfull:
+            sy = re.search(r'^SYNOPSIS\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', mm.group(2), re.S | re.M)
+            if sy:
+                return sy.group(1)
+    return ''
+
+
+def _flag_to_positional(cmd, gfull, gsyn):
+    """get-iam-policy の SYNOPSIS（ページの get-iam-policy のブロックから取る）が最初の位置引数 `NAME`（`(ZONE : --location=LOCATION)` の ZONE）を取り、
+    例がそれを `--name=値` のフラグで渡しているときは、値を位置引数にする。get-iam-policy の SYNOPSIS が無ければ変えない。"""
+    t = ' '.join((gsyn or '').split())
+    t = t[len(gfull):].strip() if t.startswith(gfull) else ''
+    m = re.match(r'\(?([A-Z][A-Z0-9_]*)(?= :|\)|$| )', t)
+    if not m or m.group(1) in ('GCLOUD_WIDE_FLAG', 'POLICY_FILE') or not cmd.startswith(gfull):
+        return cmd
+    fl = '--' + m.group(1).lower().replace('_', '-')
+    mf = re.search(r'(?<!\S)' + re.escape(fl) + r'=(\S+)', cmd)
+    if not mf:
+        return cmd
+    rest = (cmd[len(gfull):mf.start()] + cmd[mf.end():])
+    rest = re.sub(r'\s+', ' ', rest).strip()
+    return gfull + ' ' + mf.group(1) + (' ' + rest if rest else '')
 
 
 def _syn_positionals(cmd, full, syn):
@@ -2482,8 +2586,15 @@ def _readonly_get(cmd):
 # #1269 r13: `list-version` / `list-deployment-config` / `fetch-available` / `answer-query` が変更系に入っていたため、`list-*` / `describe-*` /
 # `fetch-*` と `answer-query` も読み取り専用にした
 READONLY_VERB = re.compile(r'^(describe(?:-[a-z-]+)?|list(?:-[a-z-]+)?|fetch-[a-z-]+|answer-query|get-[a-z-]+|search[a-z-]*|batch-search|query[a-z-]*|lookup|print-[a-z-]+|read|tail|wait|show[a-z-]*|check[a-z-]*|validate[a-z-]*|test-iam-permissions|stream-logs|explain|(?:stream-)?(?:direct-)?(?:raw-)?predict)$')
-_PROJ_VAL = re.compile(r'--project[= ](?!PROJECT_ID\b)([a-z][a-z0-9-]{4,28}[a-z0-9])\b')
-_PROJ_PATH = re.compile(r'\bprojects/(?!PROJECT_ID\b|\{)([a-z][a-z0-9-]{4,28}[a-z0-9])/')
+# `--project=projects/123`（scc の例）は `projects/` を残して値だけ置き換える。`projects` 自体を ID とみなして `PROJECT_ID/123` にしない（#2372 〜 の再生成の後退）。
+# 数値の ID は `--project=projects/<数値>` の形だけを置き換える（収録済み main は `--project=123` / `--project=789` / `projects/12345/...`（audit-manager・access-approval・
+# scc muteconfigs・settings・bqexports）を help のまま残している）
+_PROJ_VAL = re.compile(r'--project[= ](?:projects/(?=\d{2,30}\b)|(?:projects/)?(?=[a-z]))(?!PROJECT_ID\b)([a-z][a-z0-9-]{4,28}[a-z0-9]|\d{2,30}|p\d{1,3})\b(?!/)')
+_PROJ_PATH = re.compile(r'\bprojects/(?!PROJECT_ID\b|\{)([a-z][a-z0-9-]{4,28}[a-z0-9]|p\d{1,3})/')
+# 数値のプロジェクトの完全修飾名は、例が `--project=` を持たず、フラグの値（`--repository="projects/1234/locations/..."`）として渡すときだけ対象のプロジェクトとして置き換える
+# （`--project=789` を持つ例の `--dataset=projects/234/datasets/abc` は別のプロジェクト、位置引数の完全修飾名（`approve projects/12345/approvalRequests/abc`）は help のまま。
+# 収録済み main は builds triggers create だけ置き換えている）
+_PROJ_PATH_NUM = re.compile(r'(?<==)(["\']?)projects/(\d{2,30})/')
 
 
 # クラウドのプロジェクトを使わず、手元で完結するコマンドの動詞。`--project=PROJECT_ID` を足さない（#1267 r3 の Codex P1）。
@@ -2552,13 +2663,18 @@ def _other_projects(cmd):
 
 def _proj_vals(cmd):
     """例の対象プロジェクトとして置き換える値（説明文の同じ値もそろえる）。他プロジェクトのリソースの値は含めない。"""
-    return (set(_PROJ_VAL.findall(cmd)) | set(_PROJ_PATH.findall(cmd))) - _other_projects(cmd)
+    _num = set() if ('--project' in cmd or _SCOPE_RX.search(cmd)) else {m.group(2) for m in _PROJ_PATH_NUM.finditer(cmd)}
+    return (set(_PROJ_VAL.findall(cmd)) | set(_PROJ_PATH.findall(cmd)) | _num) - _other_projects(cmd)
 
 
 def _proj_sub(t, ctx=None):
     keep = _other_projects(t) | _other_projects(ctx if ctx is not None else _PROJ_CTX[0])
-    t = _PROJ_VAL.sub(lambda m: m.group(0) if m.group(1) in keep else m.group(0)[:len('--project=')] + 'PROJECT_ID', t)
-    return _PROJ_PATH.sub(lambda m: m.group(0) if m.group(1) in keep else 'projects/PROJECT_ID/', t)
+    t = _PROJ_VAL.sub(lambda m: m.group(0) if m.group(1) in keep else m.group(0)[:m.start(1) - m.start(0)] + 'PROJECT_ID', t)
+    t = _PROJ_PATH.sub(lambda m: m.group(0) if m.group(1) in keep else 'projects/PROJECT_ID/', t)
+    _cx = (ctx if ctx is not None else _PROJ_CTX[0]) + t
+    if '--project' not in _cx and not _SCOPE_RX.search(_cx):
+        t = _PROJ_PATH_NUM.sub(lambda m: m.group(0) if m.group(2) in keep else m.group(1) + 'projects/PROJECT_ID/', t)
+    return t
 
 
 # 変更系の例がある（=`PROJECT_ID` を使う）コマンドグループ。__main__ で、渡されたページ全体から集める（#1271 r8 の Codex P1、ユーザー判断）
@@ -2602,7 +2718,7 @@ def _preflight_rewrite(lines, i, j, full, verb, syn, helptext, kinds):
     vals = _proj_vals(cmd)
     for q in range(i, j + 1):
         lines[q] = _proj_sub(lines[q])
-    if not _names_project(_joined(lines, i, j)) and not _quote_blocks(lines, i, j) and not _excl_scope(_joined(lines, i, j), syn):
+    if not _names_project(_joined(lines, i, j)) and not _quote_blocks(lines, i, j) and not _no_project_scope(_joined(lines, i, j), _SCOPE_CTX['full'], syn):
         j = _insert_flag_lines(lines, i, j, '--project=PROJECT_ID')
     reps = id_replacements(re.sub(r'/ (?=\d)', '/', _joined(lines, i, j)), full, verb, syn, helptext)
     if reps:
@@ -2616,9 +2732,11 @@ def _preflight_rewrite(lines, i, j, full, verb, syn, helptext, kinds):
         for v in vals:
             lines[q] = lines[q].replace(f"'{v}'", "'PROJECT_ID'")
             # 「project named my-proj」「project called ...」も揃える（#1466 r2: apigee organizations provision）
-            lines[q] = re.sub(r'\b(project (?:named |called )?)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q])
+            # 「project ID my-project」「in my-project project」も揃える（2026-12 の gcp-networking 再生成のレビュー）
+            lines[q] = re.sub(r'\b(project (?:named |called |ID )?)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q])
+            lines[q] = re.sub(r'\b(in )' + re.escape(v) + r'( project)\b', r'\1PROJECT_ID\2', lines[q])
             # 「project」と値の間で折り返した説明文（"... and project" / "my-project:"、#1271 r9）
-            if q + 1 < i and re.search(r'\bproject$', lines[q].rstrip()):
+            if q + 1 < i and re.search(r'\bproject(?: ID)?$', lines[q].rstrip()):
                 lines[q + 1] = re.sub(r'^(\s*)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q + 1])
         # 説明文に書かれた同じ完全修飾名（`'projects/my-project/locations/my-location/...'`）も、例と同じ名前にする（#1272 r1）
         if any(f'projects/{v}/' in lines[q] for v in vals):
@@ -2626,14 +2744,16 @@ def _preflight_rewrite(lines, i, j, full, verb, syn, helptext, kinds):
         for r in reps:
             if '@' in r[-1]:
                 continue
-            lines[q] = re.sub(r"(\b[A-Za-z][A-Za-z-]* )'" + re.escape(str(r[-2])) + "'", r"\g<1>'" + r[-1] + "'", lines[q])
+            lines[q] = re.sub(r"(\b[A-Za-z][A-Za-z-]* )(['\"])" + re.escape(str(r[-2])) + r"\2", r"\g<1>\g<2>" + r[-1] + r"\g<2>", lines[q])
             lines[q] = re.sub(r'(\b[A-Za-z][A-Za-z-]* )' + re.escape(str(r[-2])) + r'\b', r'\g<1>' + r[-1], lines[q])
             # 値の直前で折り返した説明（"... in private cloud\n    my-private-cloud ..."）。変更系の例と同じ規則（_linestart_ok）（#1466 r2）
             if _linestart_ok(lines, q, p0, r):
-                lines[q] = re.sub(r"^(\s+)'" + re.escape(str(r[-2])) + "'", r"\g<1>'" + r[-1] + "'", lines[q])
+                lines[q] = re.sub(r"^(\s+)(['\"])" + re.escape(str(r[-2])) + r"\2", r"\g<1>\g<2>" + r[-1] + r"\g<2>", lines[q])
                 lines[q] = re.sub(r'^(\s+)' + re.escape(str(r[-2])) + r'\b', r'\g<1>' + r[-1], lines[q])
     if _joined(lines, i, j) != cmd:
         kinds.add('preflight:' + verb)
+        if re.search(r'--project=PROJECT_ID\b|projects/PROJECT_ID/', _joined(lines, i, j)):
+            kinds.add('pfproj')
         for r in reps:
             if r[0] != 'desc' and '@' not in r[-1]:
                 kinds.add('pfid:' + r[-1])
@@ -2647,7 +2767,7 @@ def _mutate_rewrite(c, verb, kinds, syn=''):
         return c, set()
     vals = _proj_vals(c)
     n = _proj_sub(c)
-    if not _names_project(n) and not _excl_scope(n, syn):
+    if not _names_project(n) and not _no_project_scope(n, _SCOPE_CTX['full'], syn):
         n = _add_flag(n, '--project=PROJECT_ID')
     if n != c:
         kinds.add('mutate:' + verb)
@@ -2764,7 +2884,10 @@ def _optional_groups(t):
 
 
 # 更新フラグに選ばない任意フラグ（操作の挙動を変えるだけで、リソースのフィールドを変えない）
-_NOT_UPDATE_FIELD = {'--request-id', '--async', '--etag', '--validate-only', '--allow-missing', '--update-mask'}
+# `--project` / `--folder` / `--organization` / `--billing-account` / `--location` / `--region` / `--zone` はリソースの属性・対象の指定で、更新するフィールドではない
+# （trace sinks update の `--project=PROJECT` を「更新するフィールド」として足していた型の修正）
+_NOT_UPDATE_FIELD = {'--request-id', '--async', '--etag', '--validate-only', '--allow-missing', '--update-mask',
+                     '--project', '--folder', '--organization', '--billing-account', '--location', '--region', '--zone'}
 # SYNOPSIS の選択肢から選んだ値のうち、コマンドラインに置くとシェル履歴・プロセス一覧に残る秘密値。flags file から読む形にする
 APIKEY_FLAGS_FILE = '--flags-file=api-key-flags.yaml'
 
@@ -2834,6 +2957,16 @@ def synopsis_complete(full, syn, helptext=''):
         req = req[:m.start()] + alts[0] + req[m.end():]
     if not req or '|' in req or '[' in req:
         return None
+    # 別名つきのフラグ（SYNOPSIS の `--zone=ZONE, -z ZONE`）は主形だけにする（dns record-sets changes list。別名まで例に写すと
+    # `--zone=ZONE, -z ZONE` という実行できない例になる）
+    # 主リソースの属性の組（`(ACCESS_POLICY : --folder=FOLDER --location=LOCATION --organization=ORGANIZATION)`）に `--folder` と `--organization` が並ぶのは、
+    # プロジェクトを含む親の択一（missing_resource_attrs と同じ）。どれか 1 つに決められないので、例には入れない（両方を入れると排他の併用で gcloud が拒否する）
+    def _drop_parents(mm):
+        g = mm.group(0)
+        return re.sub(r' --(?:folder=FOLDER|organization=ORGANIZATION)(?=\s|\))', '', g) if ' --folder=' in g and ' --organization=' in g else g
+    req = re.sub(r'\([A-Z][A-Z0-9_]* :[^()]*\)', _drop_parents, req)
+    req = re.sub(r'(--[a-z][a-z0-9-]*=[A-Z][A-Z0-9_]*),\s+-[a-zA-Z]\s+[A-Z][A-Z0-9_]*', r'\1', req)
+    req = re.sub(r'(?<!\S)(--[a-z][a-z0-9-]*),\s+-[a-zA-Z](?=\s|$)', r'\1', req)
     args = ' '.join(req.replace('(', ' ').replace(')', ' ').replace(' : ', ' ').split())
     # 値の検証がある引数は、解析を通る形にする（_shape_value。help の説明が無いときは metavar のまま）
     args = re.sub(r'(?<!\S)(--[a-z][a-z0-9-]*)=([A-Z][A-Z0-9_]*)(?=\s|$)',
@@ -3009,7 +3142,7 @@ def _clear_labels_fix(body, full):
     first = args.split()[0]
     if pos and not first.startswith('-') and _id_name(pos).startswith(first):
         args = _id_name(pos) + args[len(first):]
-    if '--project' not in args:
+    if '--project' not in args and not _no_project_scope(args, full, syn.group(1) if syn else ''):
         args += ' --project=PROJECT_ID'
     nb, nd = rx.subn(lambda mm: mm.group(1) + ' ' + args + mm.group(2), body)
     return nb, args, nd, _clear_labels_left(nb, full)
@@ -3206,7 +3339,11 @@ def id_replacements(cmd, full, verb, syn, helptext):
     creates = bool(_CREATES.match(verb or '')) or _submit
     if ph and (not creates or parent):
         # 数値の ID に加えて、`my-` で始まる固定の名前（`delete my-policy`）も置き換える（#1271 r8 の Codex P0、ユーザー判断）
-        mp = re.match(re.escape(full) + r' (\d+|' + _FIXED_NAME + r')(?= |$)', cmd)
+        mp = re.match(re.escape(full) + r' (\d+|' + _FIXED_NAME_POS + r')(?= |$)', cmd)
+        if not mp:
+            # 位置引数がフラグ（`--location=global`）の後に来る例（`dns-threat-detectors delete --location=global my-dns-threat-detector`。
+            # 2026-12 の gcp-networking 再生成のレビューで、説明文とコマンドの名前が食い違った）。`--flag=value` の形のフラグだけを飛ばす
+            mp = re.match(re.escape(full) + r'(?: --[a-z][a-z0-9-]*=\S+)+ (\d+|' + _FIXED_NAME_POS + r')(?= |$)', cmd)
         mv = re.match(re.escape(full) + r' (\d+)@(\d+)(?= |$)', cmd)
         if mp:
             out.append(('pos', mp.group(1), _id_name(ph)))
@@ -3238,8 +3375,8 @@ def id_replacements(cmd, full, verb, syn, helptext):
                 _mv = re.search(r'(?<!\S)' + re.escape(mf.group(1)) + r'=([A-Z][A-Z0-9_]*)', _ga.group(1))
                 ph = _id_name(_mv.group(1)) if _mv else None
         # 作る側の動詞で、作るリソース自身の ID のフラグ（`tensorboard-runs create --tensorboard-run-id=...`）は新しい名前なので置き換えない
-        if ph and creates and noun and ph.startswith(noun):
-            ph = None
+        if ph and creates and ((noun and ph.startswith(noun)) or mf.group(1) in ('--id', '--name')):
+            ph = None  # `--id` / `--name` は作るリソース自身の名前（logging saved-queries create --id=my-saved-query。ID_ID にしない）
         if ph and _shape_value(helptext, mf.group(1), ph) == ph.lower().replace('_', '-'):
             ph = ph.lower().replace('_', '-')  # help が小文字だけを受け付けると書く ID（大文字のプレースホルダーは gcloud が拒否する）
         if ph:
@@ -3286,6 +3423,8 @@ def id_replacements(cmd, full, verb, syn, helptext):
     # （#1269 r3: `models copy --source-model=.../models/123`。r9 で、位置引数・カンマ区切りの値・名前の途中の数値
     # （`tensorboards/12345/experiments/...`）と、同じコレクションの別の ID の番号付け（`CHANNEL_ID_1` / `_2`）に広げた）
     fqs = _fq_ids(cmd) + _fq_ids(cmd, names=True)
+    if re.match(r'gcloud (?:(?:alpha|beta) )?assured\b', full or ''):
+        fqs += [x for x in _fq_ids(cmd, orgs=True) if x not in fqs]
     # 位置引数の完全修飾名の末尾の ID は、SYNOPSIS の位置引数の名前（`TENSORBOARD_TIME_SERIES_ID` 等）にそろえる（同じブロックの
     # 「Or with flags」の例の短い ID と同じ名前になるように）。作る側の動詞で位置引数が作るリソース自身なら、その末尾は新しい名前なので置き換えない
     pos_tok = cmd[len(full):].split()[0].strip('\'"') if cmd[len(full):].split() else ''
@@ -3304,12 +3443,31 @@ def id_replacements(cmd, full, verb, syn, helptext):
     # 数値の ID（`models/123` → `MODEL_ID`）は従来の名前のまま。固定の名前（`my-*`）にだけ当てる
     fqs = [(pre, num, _align(nm) if re.fullmatch(_FIXED_NAME, num) else nm) for pre, num, nm in fqs]
     out += [('fq',) + x for x in fqs]
-    return out
+    # 異なる元の名前を同じプレースホルダーに写さない（network-connectivity hubs accept-spoke-update: 位置引数の `my-hub` → `HUB_ID` と、
+    # `--spoke=.../hubs/my-spoke` の `hubs/` の末尾の `my-spoke` → `HUB_ID` が同名になり、説明文の "a spoke named my-spoke" まで `HUB_ID` になる）。
+    # コレクション名から作った名前が、別の元の名前の置き換え先と同じなら、元の名前（`my-spoke` → `SPOKE_ID`）から作る
+    _used = {}
+    for r in out:
+        if r[0] == 'pos':
+            _used.setdefault(r[2], set()).add(r[1])
+        elif r[0] in ('flag', 'gflag'):
+            _used.setdefault(r[3], set()).add(r[2])
+    _res = []
+    for r in out:
+        if r[0] == 'fq' and re.fullmatch(_FIXED_NAME, r[2]) and r[3] in _used and r[2] not in _used[r[3]]:
+            # 完全修飾名が `--flag=...` の値なら、フラグの名前（`--peer-autonomous-database` → `PEER_AUTONOMOUS_DATABASE_ID`、`--spoke` → `SPOKE_ID`）
+            _fm = re.search(r'(--[a-z][a-z0-9-]*)=["\']?' + re.escape(r[1] + r[2]) + r'(?![\w-])', cmd)
+            r = (r[0], r[1], r[2], _id_name(_fm.group(1)[2:].replace('-', '_').upper()) if _fm
+                 else _id_name(re.sub(r'^my[-_]', '', r[2]).replace('-', '_').upper()))
+        _res.append(r)
+    return _res
 
 
 _FQ_SEG = re.compile(r'/([a-z][A-Za-z]*)/(\d+)(?=[/\s,\'"\\\]}]|$)')
 # 変更系の例で既存リソースを指す固定の名前（`my-policy` / `my-tensorboard-experiment`、#1271 r8）
 _FIXED_NAME = r'my-[a-z0-9-]*[a-z0-9]'
+# 位置引数の固定名だけは `my_table`（biglake hive tables）のようにアンダースコア区切りも置き換える。完全修飾名・ArgDict の値（`datasets/my_dataset` 等の宛先）は従来どおりハイフンのみ
+_FIXED_NAME_POS = r'my[-_][a-z0-9_-]*[a-z0-9]'
 # ArgDict のキーの値の固定名（`dns-zone-name=my-zone.example.com.` のように `.` を含むものも、#1271 r12）
 _KV_NAME = r'my-[a-z0-9.-]*[a-z0-9.]'
 # Discovery の説明が URI の書式を示すキー（`GoogleCloudAiplatformV1GatewayConfig` の network / subnetwork:
@@ -3317,18 +3475,24 @@ _KV_NAME = r'my-[a-z0-9.-]*[a-z0-9.]'
 _KV_URI = {('--gateway-config', 'network'): 'projects/PROJECT_ID/global/networks/NETWORK',
            ('--gateway-config', 'subnetwork'): 'projects/PROJECT_ID/regions/{region}/subnetworks/SUBNETWORK'}
 _FQ_NAME_SEG = re.compile(r'/([a-z][A-Za-z]*)/(' + _FIXED_NAME + r')(?=[/\s,\'"\\\]}]|$)')
+# assured の例の `organizations/<数値>`（収録済み main は ORGANIZATION_ID にしている）
+_FQ_TOP_ORG = re.compile(r'(?<![\w/.-])(organizations)/(\d+)(?=[/\s,\'"\\\]}]|$)')
 
 
-def _fq_ids(text, names=False):
+def _fq_ids(text, names=False, orgs=False):
     """text の中の完全修飾名にある数値 ID を [(コレクションまでの接頭辞, 数値, プレースホルダー), ...] で返す。
     接頭辞は、同じ名前（空白・引用符・カンマで区切られた 1 語）の `projects/` から数値の直前まで。
     バージョン番号（`versions/1`・`cryptoKeyVersions/1`）と、複数形でない区切り（`subnetworks/default/1`）は対象外。
     同じコレクションに別の数値が複数あるときは、出てくる順に `_1`、`_2` を付ける。"""
     found = []
-    for m in (_FQ_NAME_SEG if names else _FQ_SEG).finditer(text):
+    _ms = list((_FQ_NAME_SEG if names else _FQ_SEG).finditer(text)) + (list(_FQ_TOP_ORG.finditer(text)) if orgs and not names else [])
+    for m in sorted(_ms, key=lambda x: x.start()):
         coll = m.group(1)
-        start = text.rfind('projects/', 0, m.start())
-        if start < 0 or re.search(r'[\s,\'"]', text[start:m.start()]):
+        # 同じ名前（空白・引用符・カンマ・`=` で区切られた 1 語）の先頭が `projects/` / `organizations/` / `folders/` のときだけ対象にする
+        # （assured / compliance-manager / scc の `organizations/123/locations/.../workloads/456` も、レビューが直した形のプレースホルダーにする）
+        # 数値の ID は projects/ だけを対象にする（`organizations/123` `folders/456` は公式の例のまま。レビューが残した形）。`my-*` の固定名は organizations/ folders/ も対象
+        start = max(text.rfind(_pre, 0, m.start(2)) for _pre in (('projects/', 'organizations/', 'folders/') if (names or orgs) else ('projects/',)))
+        if start < 0 or re.search(r'[\s,\'"=]', text[start:m.start()]) or (start > 0 and text[start - 1] not in ' \t\n\'"=,/'):
             continue
         if coll.endswith('s') and not re.search(r'(?:^v|V)ersions$', coll):
             found.append((text[start:m.start(2)], m.group(2), coll))
@@ -3343,6 +3507,23 @@ def _fq_ids(text, names=False):
         if (pre, num, ph) not in out:
             out.append((pre, num, ph))
     return out
+
+
+def _split_midline_bs(ex):
+    """`$ gcloud` で始まる行の途中の `\\` + 空白を、`\\` + 改行 + 字下げ（`$` の位置 + 4）にする。(新しい本文, 分けた行数)"""
+    out, n = [], 0
+    for ln in ex.split('\n'):
+        if ln.lstrip().startswith('$ gcloud') and MIDBS.search(ln):
+            ind = ' ' * (len(ln) - len(ln.lstrip()) + 4)
+            parts = re.split(r'\s*\\\s+(?=\S)', ln)
+            out.append(parts[0] + ' \\')
+            for p in parts[1:-1]:
+                out.append(ind + p + ' \\')
+            out.append(ind + parts[-1])
+            n += 1
+            continue
+        out.append(ln)
+    return '\n'.join(out), n
 
 
 def _join_midtoken(ex):
@@ -3471,6 +3652,7 @@ def _attr_has_default(full, attr, helptext):
     texts = [helptext or '']
     w = full.split()
     if len(w) > 2 and w[1] in ('alpha', 'beta'):
+        texts.append(_prevhelp(full))  # GCP_PREVHELP（スキルごとのキャッシュ）の `--help`。無ければ ''
         here = _os.path.dirname(_os.path.abspath(__file__))
         for f in _g.glob(_os.path.join(here, 'durable', 'prevhelp-*', f'{w[1]}_{"_".join(w[2:])}.txt')):
             texts.append(re.sub(r'\x1b\[[0-9;]*m', '', open(f, encoding='utf-8', errors='replace').read()))
@@ -3479,6 +3661,11 @@ def _attr_has_default(full, attr, helptext):
             m = re.search(r'To set the ' + re.escape(_n) + r' attribute:\n((?:[^\n]*\n){1,8})', t)
             if m and 'The default is' in m.group(1):
                 return True
+            # `+ use global location.` / `+ use default global location .` は、フラグも完全修飾名も無いとき global を使う既定（edge-cache・
+            # service-extensions・secure-access-connect）。省略できるので足さない（足すと Notes の「無いと失敗する」が偽になる）
+            # （`use default global location .`（internal-ranges）/ `default value of location is [global]` / `global is the only supported location` の形は、収録済み main が `--location` を足したままなので対象外）
+            if m and re.search(r'\+ (?:use global (?:location|region)|(?:location|region) is global by default)', ' '.join(m.group(1).split())):
+                return True
             # --region / --location 以外の親の属性は、"defaults to ..." の既定（Cloud Run の --namespace の "Otherwise, defaults to project ID." 等）も
             # 省略できる印とみなす（#1350 で親の属性に広げたとき、既定のある属性まで足さないため。--region / --location の扱いは従来どおり）
             if m and attr not in ('--region', '--location') and re.search(r'\bdefaults? to\b', ' '.join(m.group(1).split()), re.I):
@@ -3486,13 +3673,13 @@ def _attr_has_default(full, attr, helptext):
     return False
 
 
-_FQNAME = re.compile(r'''^['"]?(?:projects|organizations|folders)/''')
+_FQNAME = re.compile(r'''^['"]?/?(?:projects|organizations|folders)/''')
 
 
 def _is_fq(tok):
     """位置引数・フラグの値が、属性（project / location 等）を名前から決める完全修飾名か。`projects/...` は従来どおり、`organizations/...` / `folders/...` は
     名前に `/locations/` を含むものだけ。"""
-    t = tok.strip('\'"')
+    t = tok.strip('\'"').lstrip('/')  # help は `/projects/myproject/datasets/...` のように先頭に `/` を付けた形も書く（bq tables）
     return bool(_FQNAME.match(tok)) and (t.startswith('projects/') or '/locations/' in t)
 
 
@@ -3502,7 +3689,8 @@ def missing_resource_attrs(cmd, full, syn, helptext=''):
     位置引数が完全修飾名（`projects/...`）なら属性は名前から決まるので足さない。"""
     # 主リソースが複数を取る位置引数（`(ENVIRONMENTS [ENVIRONMENTS ...] : --location=LOCATION)`、composer environments delete・operations delete）も
     # 同じグループとして扱う（#1342 の Codex P2: 短い ID の delete の例に --location が足されていなかった）
-    m = re.search(r'\(((?:--[a-z][a-z0-9-]*=)?[A-Z][A-Z0-9_]*)(?: \[[A-Z][A-Z0-9_]* \.\.\.\])? :((?: --[a-z][a-z0-9-]*=[A-Z][A-Z0-9_]*)+)\)',
+    # `([TABLE : --dataset=DATASET] --all)` のように、主リソースの引数グループが `[...]` で括られた形（bq tables config export）も同じ
+    m = re.search(r'[(\[]((?:--[a-z][a-z0-9-]*=)?[A-Z][A-Z0-9_]*)(?: \[[A-Z][A-Z0-9_]* \.\.\.\])? :((?: --[a-z][a-z0-9-]*=[A-Z][A-Z0-9_]*)+)[)\]]',
                   ' '.join((syn or '').split()))
     if not m or not full or not cmd.startswith(full):
         return []
@@ -3530,11 +3718,62 @@ def missing_resource_attrs(cmd, full, syn, helptext=''):
     # 足す（#1350 の Codex P1: 短い ID の routes delete の例に --private-connection が無く、gcloud 593.0.0 は "Error parsing [route]." で止まる）。
     # 複数の型の親を取るリソース（dataflow config-store-settings の `(SETTING : --folder=FOLDER --location=LOCATION --organization=ORGANIZATION)`）の
     # --folder / --organization はプロジェクトとの択一なので足さない（--project だけで解析できることを確認済み）
+    # 複数の型のうちの 1 つを取るリソース（network-services route-views の `This resource can be one of the following types: [...meshes.routeViews,
+    # ...gateways.routeViews]`、SYNOPSIS は `(--route-view=ROUTE_VIEW : --gateway=GATEWAY --location=LOCATION --mesh=MESH)`）の、型ごとの親
+    # （--gateway / --mesh）は択一で、例がどちらの型かは help の例の文からしか決まらない。例にどちらかがあれば他方は足さず、どちらも無ければどちらも足さない
+    # （両方を足すと `--mesh` と `--gateway` を同時に指定する、実行できない例になる）。--location / --region は型に依らないので従来どおり足す
+    # 択一の親は、型の一覧（`[...meshes.routeViews, ...gateways.routeViews]`）の一部の型にだけ現れるコレクション名の属性。全部の型に現れる属性
+    # （pam grants の `--entitlement`）は択一ではないので、従来どおり足す
+    _tm = re.search(r'can be one of the following types:\s*\[([^\]]+)\]', ' '.join((helptext or '').split()))
+    _types = [x.strip() for x in _tm.group(1).split(',')] if _tm else []
+
+    def _alt(attr):
+        n = attr[2:].replace('-', '_')
+        cands = {n + 's', n + 'es'} | {re.sub(r'_(\w)', lambda x: x.group(1).upper(), n) + 's', re.sub(r'_(\w)', lambda x: x.group(1).upper(), n) + 'es'}
+        k = sum(1 for t in _types if any(f'.{c}.' in t + '.' for c in cands))
+        return 0 < k < len(_types)
+    # 組織だけを親に取る単一の型のリソース（number-registry org-number-registries の `(ORG_NUMBER_REGISTRY : --location=LOCATION
+    # --organization=ORGANIZATION)`）の --organization は、プロジェクトとの択一ではなく必須の属性なので足す（2026-12 の gcp-networking
+    # 再生成のレビュー: alpha の EXAMPLES が --organization を欠いていた）。型の一覧（"can be one of the following types"）がある
+    # リソースと、グループに --project / --folder があるものは従来どおり足さない
+    _grp = re.findall(r'(--[a-z][a-z0-9-]*)=', m.group(2))
+    _orgonly = ('--organization' in _grp and '--project' not in _grp and '--folder' not in _grp and not _types
+                and 'can be one of the following types' not in ' '.join((_prevhelp(full) or '').split())
+                # プロパティで省略できる属性（access-context-manager の `set the property access_context_manager/organization`）は足さない
+                and not any(re.search(r'To set the organization attribute:\n(?:[^\n]*\n){0,8}?[^\n]*(?i:property)', t or '') for t in (helptext, _prevhelp(full))))
     for a in re.findall(r'(--[a-z][a-z0-9-]*)=([A-Z][A-Z0-9_]*)', m.group(2)):
-        if a[0] in ('--folder', '--organization', '--project', '--billing-account'):
+        if a[0] in ('--folder', '--organization', '--project', '--billing-account') and not (a[0] == '--organization' and _orgonly):
+            continue
+        if _types and a[0] not in ('--location', '--region') and _alt(a[0]):
             continue
         if not re.search(r'(?<!\S)' + re.escape(a[0]) + r'(?:=|\s)', cmd.split(' -- ')[0]) and not _attr_has_default(full, a[0], helptext):
             out.append(f'{a[0]}={a[1]}')
+    return out
+
+
+def missing_required_flags(cmd, full, syn):
+    """alpha / beta のコマンドの例が、SYNOPSIS の必須のフラグ（角括弧・丸括弧の外の `--flag=METAVAR`）を欠くとき、足すフラグを返す
+    （2026-12 の gcp-networking 再生成のレビュー: number-registry org-number-registries create の `--admin-project` / `--target-scopes`、
+    service-extensions extension-bindings）。択一の組（丸括弧の中）と任意のフラグ（角括弧の中）は足さない。"""
+    if not full or not re.match(r'gcloud (?:alpha|beta) ', full) or not cmd.startswith(full):
+        return []
+    t = ' '.join((syn or '').split())
+    t = t[t.find(full) + len(full):] if full in t else t
+    # 位置引数の要る SYNOPSIS で例が位置引数を欠く（コマンド名だけの）例は、フラグだけ足しても実行できない（Incomplete example の行が扱う）
+    rest = cmd[len(full):].split()
+    if re.search(r'[(\[]?[A-Z][A-Z0-9_]* :', t) and (not rest or rest[0].startswith('-')):
+        return []
+    # リストの値の `--target-scopes=[TARGET_SCOPES,...]` は、角括弧を外す前に `--target-scopes=TARGET_SCOPES` にする
+    t = re.sub(r'(--[a-z][a-z0-9-]*)=\[([A-Z][A-Z0-9_]*),\.\.\.\]', r'\1=\2', t)
+    prev = None
+    while prev != t:
+        prev = t
+        t = re.sub(r'\[[^\[\]]*\]', ' ', t)
+        t = re.sub(r'\([^()]*\)', ' ', t)
+    out = []
+    for fl, mv in re.findall(r'(?<!\S)(--[a-z][a-z0-9-]*)=([A-Z][A-Z0-9_]*)', t):
+        if not re.search(r'(?<!\S)' + re.escape(fl) + r'(?:=|\s|$)', cmd.split(' -- ')[0]):
+            out.append(f'{fl}={mv}')
     return out
 
 
@@ -3549,10 +3788,12 @@ def apply_id_replacements(text, full, reps):
             # 位置引数が次の行に折り返された例（`resolve-authorization \\` の次の行に `my-auth-provider`）も対象にする
             # help がコマンド名の語の間で折り返した例（`repository-groups \\` の次の行に `get-iam-policy my-repository-group`）も対象にする
             _fullp = r'(?: \\\n\s*| )'.join(re.escape(w) for w in full.split())
-            text = re.sub(r'((?:^|\$ )' + _fullp + r'(?: \\\n\s*| ))' + re.escape(r[1]) + r'(?= |\\|$)', r'\g<1>' + r[2], text, count=1, flags=re.M)
+            # 位置引数の前に `--flag=value` が来る例（`delete --location=global my-dns-threat-detector`）も対象にする
+            _flg = r'(?:(?: \\\n\s*| )--[a-z][a-z0-9-]*=[^\s\\]+)*'
+            text = re.sub(r'((?:^|\$ )' + _fullp + _flg + r'(?: \\\n\s*| ))' + re.escape(r[1]) + r'(?= |\\|$)', r'\g<1>' + r[2], text, count=1, flags=re.M)
         elif r[0] == 'fq':
             # 接頭辞（コレクションまで）の直後の数値だけを置き換える。help の折り返し（`\` と改行・字下げ）は、照合の前に結合している
-            text = re.sub(re.escape(r[1]) + re.escape(r[2]) + r'(?=[/\s,\'"\\\]}]|$)', lambda m_: r[1] + r[3], text)
+            text = re.sub(re.escape(r[1]) + re.escape(r[2]) + r'(?=[/\s,\'"\\\]}]|:(?:\s|$)|$)', lambda m_: r[1] + r[3], text)
         elif r[0] == 'kv':
             # フラグの値（空白まで）の中の `key=value` だけを置き換える
             text = re.sub(r'((?<!\S)' + re.escape(r[1]) + r'=(?:[^\s]*?[,\'"])?' + re.escape(r[2]) + r'=)' + re.escape(r[4]) + r'(?=[,\s\\\'"]|$)',
@@ -3696,6 +3937,7 @@ def _prop_sentences(nb):
 def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext=''):
     """help の EXAMPLES 節の本文のうち IAM 変更例だけを書き換える（行の折り返しと字下げは保つ）。
     `$ gcloud ...` から行末のバックスラッシュが続く行までを 1 例とし、principal の置換と `--project=PROJECT_ID` の追記を行う。"""
+    _SCOPE_CTX['full'], _SCOPE_CTX['syn'], _SCOPE_CTX['help'] = full or '', syn or '', helptext or ''
     lines = ex.split('\n')
     i = 0
     prev_fq = None  # 直前の例の完全修飾名のプロジェクトとロケーション（"Or with flags" の対、#1271 r9）
@@ -3740,20 +3982,22 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
         _PROJ_CTX[0] = cmd
         # GA の help の例がコマンド名だけ（SYNOPSIS の必須のリソース名・--location 等が無い）なら、SYNOPSIS のプレースホルダーと
         # 対象プロジェクトを足す（#1266 の Codex P2。alpha / beta の例は add_preview_examples.py が同じ規則で足している）
-        if (not NARROW and full and not full.startswith(('gcloud alpha ', 'gcloud beta ')) and full not in SYNOPSIS_SKIP
+        if (not NARROW and _block_mode(full) != 'norewrite' and full and not full.startswith(('gcloud alpha ', 'gcloud beta ')) and full not in SYNOPSIS_SKIP
                 and re.fullmatch(re.escape(full) + r'(?: --project=\S+)?', cmd)):
             info = synopsis_complete(full, syn, helptext)
+            if info and re.search(r'--project=\S+', cmd) and re.search(r'(?<![\w-])--(?:folder|organization|billing-account)\b', info['args']):
+                info = None  # 例が選択肢の 1 つ（--project）を既に名指す。別の選択肢（--folder 等）を足すと排他の併用になる
             if info:
                 pm = re.search(r'--project=\S+', cmd)
-                proj = pm.group(0) if pm else '--project=PROJECT_ID'
+                proj = pm.group(0) if pm else ('' if _no_project_scope(info['args'], full, syn) else '--project=PROJECT_ID')
                 # help が `$ gcloud ... setting-bindings \` + `create` のようにコマンド名の途中で折り返した例もあるため、
                 # lines[i..j] を 1 行の完全な例に置き換える（#1266 r2 で、先頭行だけを置換して引数が入らない例を見つけた）
                 ind = len(lines[i]) - len(lines[i].lstrip())
-                lines[i:j + 1] = [' ' * ind + '$ ' + full + ' ' + info['args'] + ' ' + proj]
+                lines[i:j + 1] = [' ' * ind + '$ ' + full + ' ' + info['args'] + (' ' + proj if proj else '')]
                 j = i
                 desc, sh = _scope_paragraph(lines, i, full, info)
                 i, j = i - sh, j - sh
-                kinds.add('synopsis:' + full + '\t' + info['args'] + '\t' + ('' if pm else 'p') + '\t'
+                kinds.add('synopsis:' + full + '\t' + info['args'] + '\t' + ('' if (pm or not proj) else 'p') + '\t'
                           + json.dumps({'choice': info['choice'], 'update': info['update'], 'apikey': info['apikey'], 'desc': desc,
                                         'added': info.get('added', '')} | ({'updatechoice': True} if info.get('updatechoice') else {})
                                        | ({'enum': info['enum']} if info.get('enum') else {})))
@@ -3806,11 +4050,11 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
                 for _r in _ireps:
                     kinds.add('iamid:' + _r[-1])
                     for q in range(p0, i):
-                        nl = re.sub(r"(\b[A-Za-z][A-Za-z-]* )'" + re.escape(str(_r[-2])) + "'", r"\g<1>'" + _r[-1] + "'", lines[q])
+                        nl = re.sub(r"(\b[A-Za-z][A-Za-z-]* )(['\"])" + re.escape(str(_r[-2])) + r"\2", r"\g<1>\g<2>" + _r[-1] + r"\g<2>", lines[q])
                         nl = re.sub(r'(\b[A-Za-z][A-Za-z-]* )' + re.escape(str(_r[-2])) + r'\b', r'\g<1>' + _r[-1], nl)
                         # 値の直前で折り返した説明（"... on the service\n    'my-service', run:"、#1466 r2 の Codex P2）
                         if _linestart_ok(lines, q, p0, _r):
-                            nl = re.sub(r"^(\s+)'" + re.escape(str(_r[-2])) + "'", r"\g<1>'" + _r[-1] + "'", nl)
+                            nl = re.sub(r"^(\s+)(['\"])" + re.escape(str(_r[-2])) + r"\2", r"\g<1>\g<2>" + _r[-1] + r"\g<2>", nl)
                             nl = re.sub(r'^(\s+)' + re.escape(str(_r[-2])) + r'\b', r'\g<1>' + _r[-1], nl)
                         lines[q] = nl
                 # 完全修飾名（`projects/my-project/locations/...`）で対象を指す変更系の IAM の例は、名前の中のプロジェクトも PROJECT_ID にし、
@@ -3837,12 +4081,12 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
                     j = _insert_flag_lines(lines, i, j, a)
                     kinds.add('iamattr:' + a)
                     kinds.add('iamattrcmd:' + (full or '') + '\t' + a)
-            if not NARROW and _preflight(verb, full):
+            if not NARROW and _block_mode(full) != 'norewrite' and _preflight(verb, full):
                 j = _preflight_rewrite(lines, i, j, full, verb, syn, helptext, kinds)
             if not _proj0 and _names_project(_joined(lines, i, j)):
                 kinds.add('project:' + k.group(1))
-        elif NARROW:
-            pass  # narrow モード: IAM 以外の例は help のまま
+        elif NARROW or _block_mode(full) == 'norewrite':
+            pass  # narrow モード・norewrite: IAM 以外の例は help のまま
         elif _mutating(verb, cmd):
             n, vals = _mutate_rewrite(cmd, verb, kinds, syn)
             # 既存リソースを指す固定の数値 ID（位置引数・ID を取るフラグ）は、SYNOPSIS / metavar の名前のプレースホルダーにする（#1268 r6）
@@ -3879,11 +4123,14 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
                         # 引用符の無い値（"under project example"）も揃える。#1268 では送信系と ID を置き換えた例だけだったが、#1269 r6 の Codex P2 で
                         # コマンドを PROJECT_ID にした変更系の例すべてに広げた（読み取り専用の例はこの分岐に来ないので説明文もそのまま）
                         # 「project named my-proj」「project called ...」も揃える（#1466 r2: apigee organizations provision）
-                        nl = re.sub(r'\b(project (?:named |called )?)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q])
+                        # 「project ID my-project」「in my-project project」も揃える（2026-12 の gcp-networking 再生成のレビュー: network-security の
+                        # intercept / mirroring の例、zone-management services enable）
+                        nl = re.sub(r'\b(project (?:named |called |ID )?)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q])
+                        nl = re.sub(r'\b(in )' + re.escape(v) + r'( project)\b', r'\1PROJECT_ID\2', nl)
                         # RST のバッククォートで囲んだ値（"for the project ``my-project`` using ..."）も揃える（#2194 のレビュー: datalineage config update）
                         nl = re.sub(r'\b(project (?:named |called )?)(`{1,2})' + re.escape(v) + r'\2', r'\1\2PROJECT_ID\2', nl)
                         # help が「project」と値の間で折り返した説明（"... under project\n    example in region ..."）
-                        if q + 1 < i and re.search(r'\bproject$', nl.rstrip()):
+                        if q + 1 < i and re.search(r'\bproject(?: ID)?$', nl.rstrip()):
                             nx = re.sub(r'^(\s*)' + re.escape(v) + r'\b', r'\1PROJECT_ID', lines[q + 1])
                             if nx != lines[q + 1]:
                                 lines[q + 1] = nx
@@ -3910,20 +4157,20 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
                             # 汎用の名前（`version`）は説明文のふつうの語と同じ綴りになるので、引用符で囲んだ値（"the version 'version'"）だけを置き換える
                             nl = lines[q] if lit in _gen else re.sub(r'(\b[A-Za-z][A-Za-z-]* )' + lit + r'\b', r'\g<1>' + next(iter(names)), lines[q])
                             # 引用符で囲んだ値（"for client user 'my-user'"）も同じ名前にする（#1271 r8）
-                            nl = re.sub(r"(\b[A-Za-z][A-Za-z-]* )'" + re.escape(lit) + "'", r"\g<1>'" + next(iter(names)) + "'", nl)
-                            if q > p0 and re.search(r'[a-z]$', lines[q - 1].rstrip()) and lit not in _gen:
+                            nl = re.sub(r"(\b[A-Za-z][A-Za-z-]* )(['\"])" + re.escape(lit) + r"\2", r"\g<1>\g<2>" + next(iter(names)) + r"\g<2>", nl)
+                            if q > p0 and re.search(r'[A-Za-z]$', lines[q - 1].rstrip()) and lit not in _gen:
                                 nl = re.sub(r'^(\s+)' + lit + r'\b', r'\g<1>' + next(iter(names)), nl)
                             # 折り返した行の先頭の引用符で囲んだ汎用の名前（"with the version\n    'version' and ..."）
-                            if q > p0 and lit in _gen and re.search(r'[a-z]$', lines[q - 1].rstrip()):
-                                nl = re.sub(r"^(\s+)'" + re.escape(lit) + "'", r"\g<1>'" + next(iter(names)) + "'", nl)
+                            if q > p0 and lit in _gen and re.search(r'[A-Za-z]$', lines[q - 1].rstrip()):
+                                nl = re.sub(r"^(\s+)(['\"])" + re.escape(lit) + r"\2", r"\g<1>\g<2>" + next(iter(names)) + r"\g<2>", nl)
                             # 汎用でない名前の引用値が折り返しの行頭に来る説明（"... under run 'RUN_ID', process\n    'my-process' in location ..."、
                             # #2194 のレビュー: datalineage lineage-events delete）
-                            elif q > p0 and lit not in _gen and re.search(r'[a-z]$', lines[q - 1].rstrip()):
-                                nl = re.sub(r"^(\s+)'" + re.escape(lit) + "'", r"\g<1>'" + next(iter(names)) + "'", nl)
+                            elif q > p0 and lit not in _gen and re.search(r'[A-Za-z]$', lines[q - 1].rstrip()):
+                                nl = re.sub(r"^(\s+)(['\"])" + re.escape(lit) + r"\2", r"\g<1>\g<2>" + next(iter(names)) + r"\g<2>", nl)
                             if nl != lines[q]:
                                 lines[q] = nl
                                 kinds.add('mutatedesc')
-                if not _names_project(_joined(lines, i, j)) and not _quote_blocks(lines, i, j) and not _excl_scope(_joined(lines, i, j), syn):
+                if not _names_project(_joined(lines, i, j)) and not _quote_blocks(lines, i, j) and not _no_project_scope(_joined(lines, i, j), _SCOPE_CTX['full'], syn):
                     j = _insert_flag_lines(lines, i, j, '--project=PROJECT_ID')
             # 主リソースに要る --region / --location が無い例は、SYNOPSIS のプレースホルダーで足す（`--` の前。_insert_flag_lines）
             if not _quote_blocks(lines, i, j):
@@ -3931,6 +4178,10 @@ def _adapt_examples(ex, mails, kinds, verb=None, full=None, syn='', helptext='')
                     a = _attr_val(a)
                     j = _insert_flag_lines(lines, i, j, a)
                     kinds.add('attr:' + a)
+                if not NARROW:
+                    for a in missing_required_flags(_joined(lines, i, j), full, syn):
+                        j = _insert_flag_lines(lines, i, j, a)
+                        kinds.add('reqflag:' + a)
         elif full and not _quote_blocks(lines, i, j):
             # 変更系の例があるグループの describe の例は、変更の前の確認に使えるよう PROJECT_ID と同じ ID にする（#1271 r8、ユーザー判断）。
             # それ以外の読み取り専用の例のプロジェクト（`--project=example` 等）は help のまま
@@ -4104,6 +4355,18 @@ def _update_nofield_fix(body, full):
                 j += 1
             cmd = ' '.join(ln.strip().rstrip('\\').strip() for ln in lines[i:j + 1])[2 + len(full):]
             flags = re.findall(r'(?<![\w-])(--[a-z][a-z0-9-]*)', cmd)
+            # 位置引数が 2 つ以上ある例（`trace sinks update SINK_NAME DESTINATION`）は、2 つ目以降の位置引数が更新する値なので、更新するフィールドを渡している
+            _pos, _pv = [], ''
+            for _t in tokens(cmd):
+                if _t.startswith('-'):
+                    _pv = _t if '=' not in _t else ''
+                    continue
+                if not _pv:
+                    _pos.append(_t)
+                _pv = ''
+            if len(_pos) >= 2:
+                i = j + 1
+                continue
             if flags and all(f in _UPD_LOCATORS or f in _NOT_UPDATE_FIELD or _is_fallback_flag(body, f) for f in flags):
                 u, _uc = _update_pick(t, body)
                 if u:
@@ -4150,7 +4413,15 @@ def iam_note(path, check=False):
         bk = set()  # このブロックで行った書き換えの種類（Adapted 行はブロックごとに書くため、ページ全体の kinds と分ける）
         if ex:
             syn = re.search(r'^SYNOPSIS\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', body, re.S | re.M)
-            exj, joined = (ex.group(1), False) if NARROW else _join_midtoken(ex.group(1))
+            exj = ex.group(1)
+            if not NARROW:
+                # `$ gcloud` の行の途中にある `\` + 空白（`associations \        create ...`）は、help の折り返しで改行が失われたもの。
+                # そのままでは `\` が空白をエスケープし、次の語が同じ行に残る（2026-12 の gcp-networking 再生成のレビュー）。`\` の後で改行し、
+                # 続きを `$` の位置 + 4 の字下げで次の行に置く（`$ gcloud` で始まる行だけ。scc remediation-intents の `{command} ... \` の散文は対象外）
+                exj, _nbs = _split_midline_bs(exj)
+                if _nbs:
+                    bk.add('bssplit')
+            exj, joined = (exj, False) if NARROW else _join_midtoken(exj)
             if joined:
                 bk.add('midjoin')
             exj, _jj = (exj, False) if NARROW else _join_json_strings(exj)
@@ -4169,6 +4440,9 @@ def iam_note(path, check=False):
                 exj, _ns = _split_see(exj)
                 if _ns:
                     bk.add('seesplit')
+                exj, _nor = _split_or_prose(exj)
+                if _nor:
+                    bk.add('orsplit:' + m.group(1))
             else:
                 # narrow モードでも、前の文と同じ行にある set-iam-policy の例だけは独立した行に分け、規則 3（例の除去）を当てる
                 # （gcp-data-pipelines の反映で見つかった、gcp-knowledge-catalog の dataplex-glossaries-set-iam-policy.md に残っていた例）。
@@ -4184,6 +4458,19 @@ def iam_note(path, check=False):
                     bk.add('prefix')
             nb = body[:ex.start(1)] + _adapt_examples(exj, mails, bk, _eff_verb(m.group(1)),
                                                       full=m.group(1), syn=syn.group(1) if syn else '', helptext=body) + body[ex.end(1):]
+        # 同じブロックの例で `--organization=1234` を ORGANIZATION_ID にしたときは、別の例（「OR」の後の完全修飾名
+        # `organizations/1234/locations/...`）の同じ組織 ID もそろえる（2026-12 の gcp-networking 再生成のレビュー: firewall-endpoints の delete / describe）
+        if ex and not NARROW:
+            _exn = re.search(r'^EXAMPLES\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', nb, re.S | re.M)
+            if _exn and '--organization=ORGANIZATION_ID' in _exn.group(1):
+                _seg = _exn.group(1)
+                for _ov in sorted(set(re.findall(r'--organization=(\d+)\b', ex.group(1)))):
+                    if f'--organization={_ov}' not in _seg:
+                        _seg = re.sub(r'(?<![\w/.-])organizations/' + _ov + r'(?=/)', 'organizations/ORGANIZATION_ID', _seg)
+                if _seg != _exn.group(1):
+                    nb = nb[:_exn.start(1)] + _seg + nb[_exn.end(1):]
+                    if not any(x.endswith(':ORGANIZATION_ID') for x in bk if x.startswith(('idph:', 'pfid:'))):
+                        bk.add('idph:ORGANIZATION_ID')
         if _mutating(_eff_verb(m.group(1)), m.group(1) + ' --x') and not NARROW:
             nb, dfq = _desc_fq(nb)
             for fl, phs in dfq:
@@ -4270,7 +4557,7 @@ def iam_note(path, check=False):
                 parts.append('the `set-iam-policy` example' + ('s are' if len(_REMOVED_SET) > 1 else ' is') + ' removed because '
                              + ('they replace' if len(_REMOVED_SET) > 1 else 'it replaces') + ' the whole IAM policy')
             for x, _nd, _nl in sorted(x[12:].split('\t') for x in bk if x.startswith('clearlabels:')):
-                _what = ('the arguments that the SYNOPSIS requires' + ('' if NARROW else ' and the target project')
+                _what = ('the arguments that the SYNOPSIS requires' + ('' if NARROW or '--project=' not in x else ' and the target project')
                          + (' and the parent resource flag that a short resource ID needs'
                             if any(x.endswith(' ' + v) or (' ' + v + ' ') in x for v in CLEAR_LABELS_PARENT.values()) else ''))
                 if _nl == '0':
@@ -4289,17 +4576,27 @@ def iam_note(path, check=False):
                 parts.append(synopsis_part(*_syn_item(x)))
             dv = sorted(x[7:] for x in bk if x.startswith('mutate:'))
             if dv:
-                sp = sorted(x[5:] for x in bk if x.startswith('idph:'))
+                sp = sorted(x[5:] for x in bk if x.startswith('idph:') and x[5:] != 'PROJECT_ID')  # `PROJECT_ID` は直前の「target project」で書いているため重ねない
                 sa = sorted(x[5:] for x in bk if x.startswith('attr:'))
-                parts.append('the `' + '` / `'.join(dict.fromkeys(dv)) + '` example names the target project with the `PROJECT_ID` placeholder'
-                             + (' and the existing resources with placeholders (`' + '`, `'.join(sp) + '`)' if sp else '')
-                             + (', and adds `' + '`, `'.join(sa) + '`, which the SYNOPSIS requires' if sa else '')
-                             + (', also in its description' if 'mutatedesc' in bk else ''))
+                # noproj の区分（block_modes.json）では `--project` を足さないため、「target project」を書くのは例に `--project=PROJECT_ID` があるときだけにする
+                # （2026-12 の gcp-networking 再生成のレビュー: Adapted 行が PROJECT_ID を宣言するのに例にプロジェクト指定が無い）
+                _exs = re.search(r'^EXAMPLES\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', nb, re.S | re.M)
+                _tp = bool(re.search(r'\bPROJECT_ID\b', _exs.group(1) if _exs else nb))
+                _sp = sorted(x[5:] for x in bk if x.startswith('idph:') and (x[5:] != 'PROJECT_ID' or not _tp))
+                _nm = (('the target project with the `PROJECT_ID` placeholder' + (' and ' if _sp else '') if _tp else '')
+                       + ('the existing resources with placeholders (`' + '`, `'.join(_sp) + '`)' if _sp else ''))
+                if _nm or sa:
+                    parts.append('the `' + '` / `'.join(dict.fromkeys(dv)) + '` example ' + ('names ' + _nm if _nm else '')
+                                 + ((', and adds `' if _nm else 'adds `') + '`, `'.join(sa) + '`, which the SYNOPSIS requires' if sa else '')
+                                 + (', also in its description' if 'mutatedesc' in bk and _nm else ''))
             elif any(x.startswith('attr:') for x in bk):
                 parts.append('the `' + m.group(1).split()[-1] + '` example adds `' + '`, `'.join(sorted(x[5:] for x in bk if x.startswith('attr:')))
                              + '`, which the SYNOPSIS requires' + (', also in its description' if 'propsent' in bk else ''))
             elif 'propsent' in bk:
                 parts.append('the description of the `' + m.group(1).split()[-1] + '` example names the --project / --location flags that the example passes (Notes)')
+            if any(x.startswith('reqflag:') for x in bk):
+                parts.append('the `' + m.group(1).split()[-1] + '` example adds the flags that the SYNOPSIS requires as its placeholders (`'
+                             + '`, `'.join(sorted(x[8:] for x in bk if x.startswith('reqflag:'))) + '`)')
             if not dv and any(x.startswith('idph:') for x in bk):
                 # 例が完全修飾名（`projects/p1/locations/...`）で対象のプロジェクトを自分で決めているときは、`--project` を足さず（mutate: が付かず）
                 # 既存リソースの名前だけをプレースホルダーにする。Adapted 行が空（`in this help text, ;`）にならないよう、その書き換えを書く（#2175）
@@ -4308,8 +4605,10 @@ def iam_note(path, check=False):
                              + (', also in its description' if 'mutatedesc' in bk else ''))
             if any(x.startswith('preflight:') for x in bk):
                 _pfi = sorted({x[5:] for x in bk if x.startswith('pfid:')})
-                parts.append('the `' + m.group(1).split()[-1] + '` example names the target project with the `PROJECT_ID` placeholder'
-                             + (' and the existing resources with placeholders (`' + '`, `'.join(_pfi) + '`)' if _pfi else '')
+                _exs = re.search(r'^EXAMPLES\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', nb, re.S | re.M)
+                _tp = bool(re.search(r'\bPROJECT_ID\b', _exs.group(1) if _exs else nb))
+                parts.append('the `' + m.group(1).split()[-1] + '` example names ' + ('the target project with the `PROJECT_ID` placeholder' + (' and ' if _pfi else '') if _tp else '')
+                             + ('the existing resources with placeholders (`' + '`, `'.join(_pfi) + '`)' if _pfi else '')
                              + (', and adds `' + '`, `'.join(sorted({x[7:] for x in bk if x.startswith('pfattr:')})) + '`, which the SYNOPSIS requires with the short ID'
                                 if any(x.startswith('pfattr:') for x in bk) else '')
                              + ', for checking a resource before a change (give it the same project, location and ID as the change; Notes)')
@@ -4334,10 +4633,14 @@ def iam_note(path, check=False):
             if _msp:
                 parts.append(f'the example starts on its own line instead of after "{_msp[0][1]}" (Notes)' if len(_msp) == 1 else
                              'the examples start on their own lines instead of after the sentences before them (Notes)')
+            if any(x.startswith('orsplit:') for x in bk):
+                parts.append('the example sentences and commands are separated onto their own lines (the alternatives are separated by a line `OR`, and no prose stays on a command line)')
             if 'yamlsplit' in bk:
                 parts.append('the YAML example starts on its own line after its heading (Notes)')
             if 'seesplit' in bk:
                 parts.append('the closing "See ..." sentence is a separate paragraph, not a continuation of the command (Notes)')
+            if 'bssplit' in bk:
+                parts.append('example lines that `gcloud help` writes with a backslash followed by spaces in the middle of the line are split after the backslash (Notes)')
             if 'midjoin' in bk:
                 parts.append('example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes)')
             if 'jsonjoin' in bk:
@@ -4361,7 +4664,7 @@ def iam_note(path, check=False):
                 block += ('\nAdapted (not in the official docs): ' + ('read-only examples in place of the removed `set-iam-policy` examples; they show'
                           if _pl else 'read-only example in place of the removed `set-iam-policy` example; it shows') + ' the current '
                           'IAM policy of the same resource and change' + ('' if _pl else 's') + ' nothing (see Notes).\n\n```bash\n'
-                          + '\n\n'.join(render(_readonly_get_pf(c, m.group(1), syn.group(1) if syn else '', body, kinds)) for c in _REMOVED_SET) + '\n```\n')
+                          + '\n\n'.join(render(_readonly_get_pf(c, m.group(1), syn.group(1) if syn else '', body, kinds, _page_get_syn(s, m.group(1)))) for c in _REMOVED_SET) + '\n```\n')
                 kinds.add('readonly')
         cau = None if NARROW else (BLOCK_CAUTION.get((path.rsplit('/', 1)[-1], m.group(1))) or PAGE_CAUTION.get(path.rsplit('/', 1)[-1]))
         # get-iam-policy の DESCRIPTION の "The "etag" field should be removed to be used as set-iam-policy input"（#1351 の Codex P0）。
@@ -4392,9 +4695,15 @@ def iam_note(path, check=False):
                     pass  # narrow モード: principal・ロール ID（_iam_rewrite）とメールアドレス（_mail_fix）だけを当てる
                 elif (r := _mutate_rewrite(r, _vb, kinds)[0]) and _mutating(_vb, r):
                     _sy = re.search(r'^SYNOPSIS\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', body, re.S | re.M)
-                    _reps = id_replacements(r, m.group(1), _vb, _sy.group(1) if _sy else '', body)
+                    # FILE_FIXES が GA のコマンドを alpha / beta に替えた runnable form（`gcloud alpha edge-cloud networking subnets create ...`）も、
+                    # GA の完全名（m.group(1)）の置き換えを当てる（接頭辞が合わないと `--vlan-id=100` のような数値が残る）
+                    _fr = m.group(1)
+                    _mt = re.match(r'gcloud (alpha|beta) ', r)
+                    if _mt and not r.startswith(_fr) and r.startswith('gcloud ' + _mt.group(1) + ' ' + _fr[len('gcloud '):]):
+                        _fr = 'gcloud ' + _mt.group(1) + ' ' + _fr[len('gcloud '):]
+                    _reps = id_replacements(r, _fr, _vb, _sy.group(1) if _sy else '', body)
                     if _reps:
-                        r = apply_id_replacements(r, m.group(1), _reps)
+                        r = apply_id_replacements(r, _fr, _reps)
                         for _r in _reps:
                             if '@' not in _r[-1]:
                                 kinds.add('idph:' + _r[-1])
@@ -4420,6 +4729,8 @@ def iam_note(path, check=False):
                             r = apply_id_replacements(r, m.group(1), _reps)
                         if r != r0:
                             kinds.add('preflight:' + _vb)
+                            if re.search(r'--project=PROJECT_ID\b|projects/PROJECT_ID/', r):
+                                kinds.add('pfproj')
                             for _r in _reps:
                                 if _r[0] != 'desc' and '@' not in _r[-1]:
                                     kinds.add('pfid:' + _r[-1])
@@ -4450,7 +4761,9 @@ def iam_note(path, check=False):
             _hb = re.search(r'```text\n(.*?)\n```', block, re.S)
             _hx = re.search(r'^EXAMPLES\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', _hb.group(1), re.S | re.M) if _hb else None
             _hc = ({' '.join(c.split()) for c, _ in parse_examples(_hx.group(1))} - quote_wrapped_examples(_hx.group(1))) if _hx else set()
-            if new and all(' '.join(c.split()) in _hc for c in new) and not NARROW:
+            # help の行の途中の `\` + 空白を分けたブロック（bssplit）は、runnable form を残す（分ける前は help の例がそのまま実行できなかったため、
+            # 収録済み main の network-security の intercept / mirroring endpoint group associations と同じ形）
+            if new and all(' '.join(c.split()) in _hc for c in new) and not NARROW and 'bssplit' not in bk:
                 pos = run.end()
                 kinds.add('rundup')
             elif new != cmds and not new:
@@ -4533,6 +4846,16 @@ def iam_note(path, check=False):
         note += ('- Corrected from the official docs: examples that omit the ' + ' / '.join(f'`{x.split("=")[0]}`' for x in _attrs)
                  + ' of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add '
                  + ' / '.join(f'`{x}`' for x in _attrs) + '.\n')
+    _idph_new = {y[5:] for y in kinds if y.startswith('idph:')} - {y[6:] for y in kinds if y.startswith('iamid:')}
+    if (not dv and _idph_new and not NARROW
+            and not any('placeholder' in h for h in list(PAGE_NOTES.get(path.rsplit('/', 1)[-1], [])) + hnotes)):
+        # `--project` を足さないページ（作用先が組織の完全修飾名・`--organization` のコマンド等）でも、Adapted 行が「既存のリソースをプレースホルダーにした」と
+        # 書くなら、Notes にその Corrected 行が要る（Adapted 行と Notes の 1 対 1。network-security firewall-endpoints create / delete / describe）
+        note += ('- Corrected from the official docs: existing resources that the examples name with fixed numeric IDs (such as `123`)'
+                 + ((', ' if 'idgeneric' in kinds else ' or ') + 'fixed names (such as `my-policy`; a name that the example creates is left as it is)' if 'idname' in kinds else '')
+                 + (' or generic names (' + ', '.join(f'`{y[6:]}`' for y in sorted(y for y in kinds if y.startswith('idgen:'))) + ')' if 'idgeneric' in kinds else '')
+                 + ' are written as placeholders (' + ', '.join(f'`{x}`' for x in sorted(_idph_new))
+                 + '), also in their descriptions; replace them with your values.\n')
     if dv:
         note += ('- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the '
                  + ' / '.join(f'`{x}`' for x in dv)
@@ -4563,6 +4886,11 @@ def iam_note(path, check=False):
                     + _attr_list({y[5:] for y in kinds if y.startswith('attr:')})[1] + '.'
                     if any(y.startswith('attr:') for y in kinds) else '')
                  + '\n')
+    if any(y.startswith('reqflag:') for y in kinds):
+        _rf = sorted({y[8:] for y in kinds if y.startswith('reqflag:')})
+        note += ('- Corrected from the official docs: alpha / beta examples that omit flags that the SYNOPSIS requires (' + ', '.join(f'`{x.split("=")[0]}`' for x in _rf)
+                 + '; gcloud 593.0.0 otherwise rejects the command) add them with the SYNOPSIS placeholders (' + ', '.join(f'`{x}`' for x in _rf)
+                 + '); replace them with your values.\n')
     if 'apikey' in kinds:
         note += ('- Corrected from the official docs: the example in `gcloud help` passes the API key on the command line (`--api-key=...`), where a real key '
                  'stays in the shell history and is visible in the process list; the example here reads it from a YAML flags file (`' + API_KEY_FILE + '`, '
@@ -4583,7 +4911,8 @@ def iam_note(path, check=False):
                  + ('the examples here add them' if not _left else
                     'this page adds them to the examples that `gcloud help` writes on one line with the command,')
                  + ' as the SYNOPSIS placeholders'
-                 + ('' if NARROW else ', plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property')
+                 + ('' if NARROW or not any('--project=' in a for c, a, nd, nl in cls) else
+                    ', plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property')
                  + '. Replace them with your values.'
                  + ''.join(f' For `{c}`, the examples also add `{CLEAR_LABELS_PARENT[c]}`: the SYNOPSIS lists it as optional, but a short resource ID '
                            'takes its parent from it (POSITIONAL ARGUMENTS).' for c, a, nd, nl in cls if c in CLEAR_LABELS_PARENT)
@@ -4619,8 +4948,9 @@ def iam_note(path, check=False):
     pf = sorted({x[10:] for x in kinds if x.startswith('preflight:')})
     if pf:
         note += ('- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the '
-                 + ' / '.join(f'`{x}`' for x in pf) + ' examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before '
-                 'a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for '
+                 + ' / '.join(f'`{x}`' for x in pf) + (' examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before '
+                                                         if 'pfproj' in kinds else ' examples here use placeholders for resource IDs, for checking a resource before ')
+                 + 'a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for '
                  'that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.'
                  + (' Those that omit the ' + _attr_list({x[7:] for x in kinds if x.startswith('pfattr:')})[0] + ' that the SYNOPSIS requires with the short ID '
                     '(gcloud 593.0.0 otherwise fails with "Error parsing [...]") add ' + _attr_list({x[7:] for x in kinds if x.startswith('pfattr:')})[1] + '.'
@@ -4706,6 +5036,11 @@ def iam_note(path, check=False):
                  + ' on the same line as the sentence before ' + ('it' if len(_ws) == 1 else 'each') + f' ("... {_w}{_sp}$ {_f} ..."); this page starts '
                  + ('the example on its own line' if len(_ws) == 1 else 'each example on its own line')
                  + ', so that it is shown and adapted as the other examples are (Adapted).\n')
+    _ors = sorted(x[8:] for x in kinds if x.startswith('orsplit:'))
+    if _ors:
+        note += ('- Corrected from the official docs: the help of the ' + ', '.join(f'`{x}`' for x in _ors) + ' command' + ('s' if len(_ors) > 1 else '')
+                 + ' puts an example command on the same line as the sentence before it, or joins the alternatives with a prose `OR` (or a sentence such as "To list ...") on a command line; '
+                 'this page puts the sentences, the `OR` separators and each command on separate lines, so a copied command does not carry prose as extra arguments (Adapted).\n')
     if 'yamlsplit' in kinds:
         note += ('- Corrected from the official docs: the help puts the first line of the YAML example on the same line as its heading ("Example of ... file:" '
                  'followed by spaces and `- name: ...`); this page starts the YAML on its own line after the heading (Adapted).\n')
@@ -4725,6 +5060,10 @@ def iam_note(path, check=False):
                  '`"title":"Batched Movie` and `1"` on the next line). Inside single quotes the shell keeps the line break and the indentation, so the JSON '
                  'string would contain a raw line break, which JSON does not allow; this page writes the line break and the indentation inside those JSON '
                  'strings as one space (Adapted). Line breaks between JSON values, outside the strings, are valid JSON whitespace and are kept.\n')
+    if 'bssplit' in kinds:
+        note += ('- Corrected from the official docs: `gcloud help` writes some example command lines with a backslash followed by spaces in the middle of '
+                 'the line (such as `... \\        create ...`), where the line break after the backslash was lost; a shell would take the backslash as '
+                 'escaping the space that follows it. This page breaks the line after the backslash and indents the rest on the next line (Adapted).\n')
     if 'midjoin' in kinds:
         note += ('- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a '
                  'character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break '
@@ -4749,11 +5088,11 @@ def iam_note(path, check=False):
     corr, rem = 'Corrected from the official docs' in ns, 'Removed from the official examples' in ns
     lbl = 'Corrected and Removed lines' if corr and rem else ('Removed line' if rem else 'Corrected lines')
     what = 'IAM policy examples' if not (rem or 'apikey' in kinds or rmails or 'helpfix_ex' in kinds
-                                         or 'midjoin' in kinds or 'prefix' in kinds or any(x.startswith('midsplit:') for x in kinds)
+                                         or 'midjoin' in kinds or 'bssplit' in kinds or 'prefix' in kinds or any(x.startswith(('midsplit:', 'orsplit:')) for x in kinds)
                                          or 'yamlsplit' in kinds or 'seesplit' in kinds
                                          # IAM 以外の例に --region / --location を足したページ（読み取り専用の例の rattr: など）も「examples」にする
                                          # （#1342 r3: fetch-database-properties 等に「except the IAM policy examples marked Adapted」が付いた）
-                                         or any(x.startswith(('mutate:', 'synopsis:', 'rattr:', 'attr:', 'pfattr:', 'pfid:', 'mergeflag:')) for x in kinds)
+                                         or any(x.startswith(('mutate:', 'synopsis:', 'rattr:', 'attr:', 'reqflag:', 'pfattr:', 'pfid:', 'mergeflag:', 'idph:')) for x in kinds)
                                          # IAM 以外の describe の事前確認の例（PROJECT_ID にそろえた例。`preflight:describe`）も「examples」にする
                                          # （#2195 / #2196 のレビュー: IAM の例が無い assets / data-products / datascans の describe に「IAM policy examples」が付いた）
                                          or any(x.startswith('preflight:') and 'iam-policy' not in x for x in kinds)) else 'examples'
@@ -5004,11 +5343,52 @@ def _etag_source(full):
             f'"{q3}" ')
 
 
+def _split_or_prose(ex):
+    """EXAMPLES の中で、コマンドの最後の引数の行に連結された ` OR`（別の書式の例との区切り）と、次の文（`To list connectors for ...`）を、
+    独立した行に分ける。(新しい本文, 分けたか)。help は `        $ gcloud ... \\` と `            <引数> OR` / `            <引数> To list ... for \\` の
+    ように、散文をコマンドの行に連結する（そのままコピーすると `OR` や文がコマンドの引数になる。#2372〜#2420 でレビューが分けた形）。"""
+    lines = ex.split('\n')
+    out, changed, i = [], False, 0
+    in_cmd = False
+    while i < len(lines):
+        ln = lines[i]
+        st = ln.strip()
+        if st.startswith('$ gcloud'):
+            in_cmd = True
+        elif not st:
+            in_cmd = False
+        if in_cmd and not st.startswith(('$', '-')) and out and out[-1].rstrip().endswith('\\'):
+            m = re.match(r'^(\s{8,}\S+(?: \S+)*?) OR$', ln)
+            if m:
+                out += [m.group(1), '', '    OR', '']
+                in_cmd = False
+                changed = True
+                i += 1
+                continue
+            m = re.match(r'^(\s{8,}\S+) ((?:To|For|If|Run|Use|The|Alternatively)\b[^\\]*?)(?: \\)?$', ln)
+            if m and ' ' in m.group(2):
+                prose = [m.group(2).rstrip()]
+                j = i
+                while not prose[-1].rstrip().endswith(':') and j + 1 < len(lines) and not lines[j + 1].strip().startswith('$'):
+                    j += 1
+                    prose.append(lines[j].strip().rstrip('\\').rstrip())
+                if prose[-1].endswith(':'):
+                    out += [m.group(1), '', '    ' + prose[0]] + ['    ' + x for x in prose[1:]] + ['']
+                    in_cmd = False
+                    changed = True
+                    i = j + 1
+                    continue
+        out.append(ln)
+        i += 1
+    # コマンドの最後の行の直前の行が `\` で終わる（引数の行を分けた）ため、分けた行の直前の行末の `\` は残す（続く引数の行が前にある）
+    return '\n'.join(out), changed
+
+
 # --clear-labels の例を外す理由に引くフラグの説明（help の文の一部）
 LABEL_DROP_QUOTE = {
     '--clear-backends': 'Clear existing metastore backends. --clear-backends must be used with --update-backends.',
 }
-MIDLINE_EX = re.compile(r'(?m)^(    (?:\S.*? )?)(\S+:)( {2,})(\$ gcloud )')
+MIDLINE_EX = re.compile(r'(?m)^(    (?:\S.*? )?)(\S+[:,])( {2,})(\$ gcloud )')
 # 見出し（`Example of entry_references.yaml file:`）と YAML の先頭行（`- name: ...`）が同じ行に連結された help（dataplex entry-links create）
 MIDLINE_YAML = re.compile(r'(?m)^(    Example of [^\n]*?:)( {2,})(- \S+:)')
 
@@ -5908,6 +6288,11 @@ def _prevhelp(full):
     for f in [_os.path.join(x, f'{w[1]}_{"_".join(w[2:])}.txt') for x in _env if _os.path.exists(_os.path.join(x, f'{w[1]}_{"_".join(w[2:])}.txt'))] + \
             _g.glob(_os.path.join(here, 'durable', 'prevhelp-*', f'{w[1]}_{"_".join(w[2:])}.txt')):
         return re.sub(r'\x1b\[[0-9;]*m', '', open(f, encoding='utf-8', errors='replace').read())
+    # キャッシュに無いときは HELP（`--help-text-dir` の出力）の alpha / beta を読む。読み漏らすと、EXAMPLES を持つ
+    # コマンドに「the help has no EXAMPLES」の最小例を作ってしまう（AGENTS.md の gcp-* 例外 (4) の範囲外）
+    f = _os.path.join(_os.environ.get('HELP', ''), *w[1:])
+    if _os.environ.get('HELP') and _os.path.isfile(f):
+        return re.sub(r'\x1b\[[0-9;]*m', '', open(f, encoding='utf-8', errors='replace').read())
     return ''
 
 
@@ -6019,8 +6404,8 @@ def minimal_example(full, syn, helptext):
             out.append(upd)
     # SYNOPSIS が必須として持つ `--project=PROJECT` は PROJECT_ID にし、一律の `--project=PROJECT_ID` を重ねない（#2197 のレビュー: entries search に二重）
     out = ['--project=PROJECT_ID' if re.fullmatch(r'--project=\[?PROJECT\]?', x) else x for x in out]
-    if not _is_local_cmd(full) and '--project=PROJECT_ID' not in out:
-        out.append('--project=PROJECT_ID')  # ローカルのコマンド（config / components / auth revoke 等）は対象のプロジェクトを持たない
+    # AGENTS.md の gcp-* 例外 (4): SYNOPSIS が必須とする引数・フラグだけを渡す。SYNOPSIS が必須としない `--project` は足さない
+    # （組織・フォルダー・排他フラグで対象を決めるコマンドでは gcloud が拒否する。収録済み main の最小例にも `--project` は無い）
     return (full + ' ' + ' '.join(out)).strip(), choice, first, upd
 
 
@@ -6045,6 +6430,14 @@ def _deprecated_cmds(s):
         if re.search(r'^DESCRIPTION\n +(?:\([A-Z]+\) )*\(DEPRECATED\) ', m.group(2), re.M):
             out.add(m.group(1).strip())
     return out
+
+
+# SYNOPSIS の metavar のままでは gcloud の解析を通らない最小の例の値（596.0.1 のパース検査で確認）。値は入れず（AGENTS.md の gcp-* 例外 (4)）、足すのは必須フラグのプレースホルダーだけ。
+# キーは track を除いたコマンド、値は (置き換える引数, 置き換え後, Adapted 行に足す句)
+MINEX_VALUE = {
+    'gcloud workbench instances restore': ('--snapshot=SNAPSHOT', '--snapshot=SNAPSHOT --snapshot-project=SNAPSHOT_PROJECT',
+        'gcloud also requires `--snapshot-project` together with `--snapshot`, so both are passed'),
+}
 
 
 def minex(path, check=False):
@@ -6092,9 +6485,13 @@ def minex(path, check=False):
         if not r:
             continue
         cmd, choice, first, upd = r
+        _mv = MINEX_VALUE.get(' '.join(x for x in m.group(1).split() if x not in ('alpha', 'beta')))
+        if _mv and _mv[0] in cmd:
+            cmd = cmd.replace(_mv[0], _mv[1])
+        else:
+            _mv = None
         verb = m.group(1).split()[-1]
-        what = ('it passes only the arguments and flags that the SYNOPSIS requires, with placeholders'
-                + ('' if _is_local_cmd(m.group(1)) else ', and `--project=PROJECT_ID`'))
+        what = 'it passes only the arguments and flags that the SYNOPSIS requires, with placeholders'
         for _q in _NONID_POS:
             if re.search(r'(?<!\S)' + _q + r'(?!\S)', cmd):
                 what += f'; `{_q}` is a search query string, not a resource ID, so it is not written as `{_q}_ID`'
@@ -6102,6 +6499,8 @@ def minex(path, check=False):
             what += '; for each required choice it uses the first alternative (`' + '`, `'.join(choice) + '`)'
         if first:
             what += '; for each group of which at least one is required it uses the first flag (`' + '`, `'.join(first) + '`)'
+        if _mv:
+            what += '; ' + _mv[2]
         if upd:
             what += f'; it also passes `{upd}`, the first update flag in the SYNOPSIS that takes a single value, as the field to change'
             upds.append((m.group(1), upd))
@@ -6124,8 +6523,6 @@ def minex(path, check=False):
                 + (' has' if len(added) == 1 else ' have') + ' no EXAMPLES in any release track on this page; this page adds a minimal example after '
                 + ('its' if len(added) == 1 else 'each') + ' help text, built from the SYNOPSIS: the required positional arguments and flags only, with '
                 'placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values)'
-                + ('' if all(_is_local_cmd(x) for x in added) else (', and `--project=PROJECT_ID` (not for the commands that work on the local gcloud installation)'
-                                                                   if any(_is_local_cmd(x) for x in added) else ', and `--project=PROJECT_ID`'))
                 + '; optional arguments are left out.'
                 + (' Before running ' + ' / '.join(f'`{x}`' for x in sorted(mut)) + ', which change resources or send a request, check the target with '
                    'the `describe` command of the same group where it exists, with the same project, location and ID as the change.' if mut else '')
@@ -6529,8 +6926,7 @@ HELP_TEXT_FIXES.setdefault('colab-executions.md', []).append((
 # roles-permissions に無い。オブジェクトの書き込みは storage.objects.create）。そのまま権限を探すと設定できない（#1370 r2 の Codex P0）
 _GCSB_OLD = 'stored. storage.buckets.writer permissions'
 _GCSB_NEW = 'stored. Permission to write objects to the bucket (storage.objects.create)'
-for _pg, _cmds in (('workbench-instances-1.md', '`gcloud workbench instances diagnose`'), ('notebooks-instances-1.md', '`gcloud notebooks instances diagnose`'),
-                   ('notebooks-runtimes.md', '`gcloud notebooks runtimes diagnose`')):
+for _pg, _cmds in (('workbench-instances-1.md', '`gcloud workbench instances diagnose`'),):
     HELP_TEXT_FIXES.setdefault(_pg, []).append((
         _GCSB_OLD, _GCSB_NEW,
         'the `--gcs-bucket` description of `diagnose` names the Cloud Storage permission `storage.objects.create` (Notes)',
@@ -6554,7 +6950,7 @@ for _g in ('colab', 'workbench'):
         'and one `*` is lost when the help is rendered. A four-field expression is not a valid cron schedule, so this page writes the five-field '
         'form of the source (Adapted)'))
 # notebooks / workbench instances rollback の例は `--` の無い `target-snapshot=...` を渡す（位置引数として扱われ、拒否される）
-for _g in ('notebooks', 'workbench'):
+for _g in ('workbench',):
     _why = (f'Corrected from the official docs: the `rollback` example of `gcloud {_g} instances rollback` passes '
             '`target-snapshot=projects/example-project/global/snapshots/aorlbjvpavvf` without the leading `--`; the SYNOPSIS requires '
             '`--target-snapshot=TARGET_SNAPSHOT`, and gcloud 593.0.0 rejects the example ("unrecognized arguments: '
@@ -6743,6 +7139,14 @@ _APIMIG_EAR = ('Corrected from the official docs: the `--format` example of `gcl
                '("To list custom set of fields of external access firewall rules in a project") passes no network policy, but the SYNOPSIS requires '
                '`(--network-policy=NETWORK_POLICY : --location=LOCATION)` and gcloud 593.0.0 rejects the example ("argument (--network-policy : --location): '
                'Must be specified."). This page adds `--network-policy=my-network-policy --location=us-west2`, the values of the first `list` example (Adapted)')
+# 収録済み main の gcp-networking: dns response-policies rules update の最初の例は `# pylint: disable=line-too-long` を行末に持つ。後ろに `--project=PROJECT_ID` を
+# 足すと、シェルではコメントに巻き込まれて --project が効かないため、help 本文と runnable form の両方からコメントを外す（#2551 のレビューで直した型）
+HELP_TEXT_FIXES.setdefault('dns-response-policies.md', []).append((
+    '--dns-name="www.newzone.com." # pylint: disable=line-too-long \\\n', '--dns-name="www.newzone.com." \\\n',
+    'the `# pylint: disable=line-too-long` comment, which would make the next line (`--project=PROJECT_ID`) part of the comment, is removed',
+    'Corrected from the official docs (the first `rules update` example): the example in `gcloud help` has a `# pylint: disable=line-too-long` comment line between the '
+    'continued lines, which is not part of the command and, in a shell, would turn the following `--project=PROJECT_ID` line into part of the comment; the help '
+    'text above omits the comment (Adapted)'))
 HELP_TEXT_FIXES.setdefault('vmware-network-policies.md', []).append((
     'external-access-rules list \\\n            --format="table(',
     'external-access-rules list \\\n            --network-policy=my-network-policy --location=us-west2 \\\n            --format="table(',
@@ -7024,6 +7428,118 @@ PAGE_NOTES['apihub-addons.md'] = PAGE_NOTES.get('apihub-addons.md', []) + [(
     'google/cloud/apihub/v1/addon_service.proto at googleapis commit `0b7370eb7343b2d55212f420624b832955c09594` (retrieved 2026-11-30) gives the same '
     '`.../plugins/{plugin}/instances/{instance}` format. The `manage-config` example on this page uses `instances`, as in `gcloud help`')]
 
+# `--project` が作用先を決めない（リソースが自分の ID で決まる）グループの文面。収録済み main の gcp-foundation（resource-manager の tags / folders /
+# boundaries / capabilities / capability-configs）は、レビューで「--project は quota と billing のプロジェクトで、作用先を選ばない」と直している。
+# 生成した Adapted 行と Notes の Corrected 行を、その文面に置き換える（block_modes.json の noproj とは別で、`--project=PROJECT_ID` は足したまま）
+QUOTA_PAGE = re.compile(r'/gcloud/resource-manager/resource-manager-(?:tags|folders|boundaries|capabilities|capability-configs|semantic-tags|org-policies)[^/]*\.md$')
+QUOTA_OWN_ID = ('These resources are identified by their own ID (a numeric folder or organization ID, `tagKeys/...`, `tagValues/...` or a full resource name), '
+                'so `--project` does not select the target: it sets only the project that gcloud uses for the request (quota and billing).')
+QUOTA_SUBS = [
+    ('example names the target project with the `PROJECT_ID` placeholder',
+     'example adds `--project=PROJECT_ID` as the project that gcloud uses for the request (quota and billing; it does not select the target)'),
+    ('the IAM policy examples name the target project (`--project=PROJECT_ID`)',
+     'the IAM policy examples name the project that gcloud uses for the request (`--project=PROJECT_ID`; quota and billing, not the target)'),
+    ('examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named '
+     'resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the '
+     'fully qualified resource name).',
+     'examples in `gcloud help` pass a short resource ID without `--project`, the examples here add `--project=PROJECT_ID` (replace it with your project). '
+     + QUOTA_OWN_ID + ' Check the target resource by its ID before changing the binding.'),
+    ('examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the '
+     'policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or '
+     'use the fully qualified resource name).',
+     'examples in `gcloud help` pass a short resource ID without `--project`, the examples here add `--project=PROJECT_ID` (replace it with your project). '
+     + QUOTA_OWN_ID),
+    ('or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use '
+     '`--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the '
+     'same group where it exists, with the same project, location and ID as the change.',
+     'or leave it to the `core/project` property; the examples here use `--project=PROJECT_ID` (replace it with your project). ' + QUOTA_OWN_ID
+     + ' Replace the resource IDs in the example with your values, and check the target first by its ID and parent with the `describe` command of the same '
+     'group where it exists.'),
+    ('(and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check '
+     'than in the change, so when you use one for that, give it the same project, location and ID as the change.',
+     '(resource IDs are written as placeholders only where the Adapted line of the example says so; otherwise they are kept as the help gives them), for '
+     'checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one '
+     'for that, give it the same resource ID (and, where the command takes one, location) as the change.'),
+]
+
+
+# ---- gcp-networking の help 本文の訂正（収録済み main の同ページが直している型。runnable form ではなく help の例そのものを直す）----
+HELP_TEXT_FIXES.setdefault('ids-operations.md', []).append((
+    'projects/PROJECT_ID/locations/us-central1-a/endpoints/OPERATION_ID',
+    'projects/PROJECT_ID/locations/us-central1-a/operations/OPERATION_ID',
+    'the fully qualified example uses `operations/OPERATION_ID` in place of `endpoints/OPERATION_ID` (see Notes)',
+    'Corrected from the official docs: the fully qualified `gcloud alpha ids operations cancel` example in `gcloud help` (alpha, retrieved 2026-12-01) names the '
+    'resource `projects/PROJECT_ID/locations/us-central1-a/endpoints/OPERATION_ID`; an operation is `.../operations/OPERATION_ID`, as in the `describe` and '
+    '`wait` examples on this page, so the example here uses `operations`'))
+for _pg, _grp in (('edge-cloud-identity-providers.md', 'edge-cloud'), ('zone-management-identity-providers.md', 'zone-management')):
+    HELP_TEXT_FIXES.setdefault(_pg, []).append((
+        'identity-providers delete delete \\\n',
+        'identity-providers delete \\\n',
+        'the `delete` example drops the duplicated `delete` before the positional argument (see Notes)',
+        f'Corrected from the official docs: the `gcloud alpha {_grp} identity-providers delete` example in `gcloud help` (alpha, retrieved 2026-12-01) repeats '
+        '`delete` (`... identity-providers delete delete sample-identity-provider ...`), which passes `delete` as a second positional argument; the SYNOPSIS takes a '
+        'single `IDENTITY_PROVIDER`, so the example here has one `delete`'))
+HELP_TEXT_FIXES.setdefault('network-connectivity-spokes-create.md', []).append((
+    '--region=us-central1 \\\n            --project=PROJECT_ID',
+    '--region=us-central1 \\\n            --vpn-tunnel=VPN_TUNNEL \\\n            --project=PROJECT_ID',
+    'the `create` example adds `--vpn-tunnel=VPN_TUNNEL`, one of the connection-type flags that the SYNOPSIS requires (Notes)',
+    'Corrected from the official docs: the `create` example passes `--hub` and `--region` but none of `--interconnect-attachment`, `--router-appliance` and '
+    '`--vpn-tunnel`, one of which the SYNOPSIS requires (REQUIRED FLAGS group), so the command fails as written; the example here adds '
+    '`--vpn-tunnel=VPN_TUNNEL` as a placeholder, and you can use `--interconnect-attachment` or `--router-appliance` instead'))
+HELP_TEXT_FIXES.setdefault('network-connectivity-regional-endpoints.md', []).append((
+    '[--project=PROJECT_ID]',
+    '--project=PROJECT_ID',
+    'the `describe` example writes the target project without the square brackets that mark it as optional (Notes)',
+    'Corrected from the official docs: the `describe` example in `gcloud help` writes `[--project=my-project]` in square brackets, which a shell passes as one '
+    'literal argument (`unrecognized arguments`); the example here passes `--project=PROJECT_ID` without brackets, so the command names its target project'))
+
+
+def quota_wording(path, check=False):
+    if not QUOTA_PAGE.search(path):
+        return False
+    s = open(path).read()
+    ns = s
+    for old, new in QUOTA_SUBS:
+        ns = ns.replace(old, new)
+    if ns != s and not check:
+        open(path, 'w').write(ns)
+    return ns != s
+
+
+def placeholder_refs(path, check=False):
+    """Adapted 行が `X_ID` への置き換えを述べたブロックで、同じ EXAMPLES の別コマンド（作成後の確認の `describe` など）に
+    同じフラグの元の値が残っていれば、同じプレースホルダーにする（冪等）。"""
+    s = open(path).read()
+    body, sep, notes = s.partition('\n## Notes\n')
+    secs = re.split(r'(?m)^(?=### )', body)
+    for i, sec in enumerate(secs):
+        head = sec.split('```', 1)[0]
+        # EXAMPLES 節だけ（次の節見出しか囲みの終わりまで）。FLAGS 節などの help 本文は書き換えない
+        ex = re.search(r'(?ms)^EXAMPLES\n.*?(?=^[A-Z][A-Z /-]+$|^```)', sec)
+        if not ex or 'with placeholders (' not in head:
+            continue
+        new = ex.group(0)
+        for ph in re.findall(r'`([A-Z][A-Z0-9_]*)_ID`', head.split('with placeholders (', 1)[1].split(')', 1)[0]):
+            flag = '--' + ph.lower().replace('_', '-')
+            if re.search(re.escape(flag) + '=' + ph + r'_ID(?![A-Z_])', new):
+                # 値が完全修飾名（`projects/.../networks/x`）なら ID の部分（末尾の要素）だけを置き換え、接頭辞と引用符は保つ。
+                # 末尾がすでにプレースホルダーなら何も変えない
+                def _sub(m, flag=flag, ph=ph):
+                    q, v = m[1], m[2]
+                    if '/' in v:
+                        head_, _, last = v.rpartition('/')
+                        v = head_ + '/' + (last if re.fullmatch(r'[A-Z][A-Z0-9_]*', last) else ph + '_ID')
+                    else:
+                        v = ph + '_ID'
+                    return f'{flag}={q}{v}{q}'
+                new = re.sub(re.escape(flag) + r'''=(?!["']?''' + ph + r'''(?:_ID)?(?![A-Z_]))(["']?)([^\s\\"']+)\1(?=\s|\\|$)''', _sub, new)
+        secs[i] = sec[:ex.start()] + new + sec[ex.end():]
+    ns = ''.join(secs) + sep + notes
+    if ns != s and not check:
+        open(path, 'w').write(ns)
+    return ns != s
+
+
 if __name__ == '__main__' and NARROW:
     # narrow モード: runnable form の新設・Deprecated の Notes・最小例・旧 Notes 行の掃除はせず、iam_note() の 4 種類の書き換えだけを当てる
     check = '--check' in sys.argv
@@ -7037,5 +7553,7 @@ elif __name__ == '__main__':
     collect_preflight_groups([p for p in sys.argv[1:] if p != '--check'])
     n += sum(iam_note(p, check) for p in sys.argv[1:] if p != '--check')
     n += sum(minex(p, check) for p in sys.argv[1:] if p != '--check')
+    n += sum(placeholder_refs(p, check) for p in sys.argv[1:] if p != '--check')
     n += sum(runnable_refs(p, check) for p in sys.argv[1:] if p != '--check')
+    n += sum(quota_wording(p, check) for p in sys.argv[1:] if p != '--check')
     print(f'changed: {n}', file=sys.stderr)

@@ -44,34 +44,33 @@ Not in the official docs: `dataStores.create` returns a long-running operation. 
 
 ### Generally Available data sources
 
-- Connect to BigQuery (ingestion mode)
+- Connect to BigQuery using ingestion
 - Import from Cloud Storage
 - Sync from Google Drive
 - Sync from Gmail
 - Sync from Google Calendar
 - Connect to Google Sites
 - Sync people data
-- Connect to Cloud SQL (ingestion mode)
-- Connect to Spanner (ingestion mode)
+- Connect to Cloud SQL using ingestion
+- Connect to Spanner using ingestion
 - Import from Firestore
 - Import from Bigtable
-- Connect to AlloyDB for PostgreSQL (ingestion mode)
+- Connect to AlloyDB for PostgreSQL using ingestion
+- Connect Compute Engine with data federation
+- Connect Google Stitch with data federation
 - Create a data store using Terraform
 
 ### Public Preview data sources
 
 - Sync from Google Chat (Preview)
-- Import from Compute Engine (Preview)
-- Connect Google Stitch with data federation (Preview)
 - Sync from Google Groups (Preview)
 - Import people data from a custom source (Preview)
-- Enable Gemini Notebook Enterprise as a search source (Preview)
-- Connect to data from AlloyDB for PostgreSQL (Preview) (see Notes: Source inconsistency, AlloyDB for PostgreSQL)
-- Connect to data from BigQuery using federated query (Preview)
-- Connect to data from Spanner using federated query (Preview)
-- Connect to data from Cloud SQL using federated query (Preview)
-- Connect to data from AlloyDB for PostgreSQL using federated query (Preview) (see Notes: Source inconsistency, AlloyDB for PostgreSQL)
-- Use Knowledge Catalog with federated query connectors (Preview)
+- Enable Gemini Notebook for business (formerly Gemini Notebook Enterprise) as a search source (Preview)
+- Connect to data from AlloyDB for PostgreSQL using federated query mode (Preview)
+- Connect to data from BigQuery using federated query mode (Preview)
+- Connect to data from Cloud SQL using federated query mode (Preview)
+- Connect to data from Spanner using federated query mode (Preview)
+- Use Knowledge Catalog with federated query mode connectors (Preview)
 
 ## Options / Props
 
@@ -121,7 +120,7 @@ Not in the official docs: `dataStores.create` returns a long-running operation. 
 | 9/1/26 | Delete filter | Deletes an existing Gmail filter. |
 | 9/1/26 | Delete label | Deletes an existing Gmail label. |
 | 9/1/26 | Forward | Forwards an existing Gmail message. |
-| 9/1/26 | Get message attachment | Fetches metadata for an attachment on a Gmail message. |
+| 9/1/26 | Get message attachment | Fetches the content of an attachment on a Gmail message. |
 | 9/1/26 | Get thread | Fetches the full contents of a Gmail thread. |
 | 9/1/26 | Label message | Adds one or more existing labels to a specific Gmail message. |
 | 9/1/26 | Label thread | Adds one or more existing labels to a specific Gmail thread. |
@@ -188,13 +187,12 @@ Not in the official docs: `dataStores.create` returns a long-running operation. 
 - Not in the official docs: the paragraph that limits the `dataStores.create` example to unstructured documents with content and points structured data to a data store without `contentConfig` (default `NO_CONTENT`) is added here; the `contentConfig` description and enum values are from the `discoveryengine.v1` Discovery document, and the body without `contentConfig` is from https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema.
 - Not in the official docs: the step after the `dataStores.create` example (poll the returned operation until `"done": true` without `error`) is added here, as on connect-cloud-storage.md.
 - Not in the official docs: the access warning before the create example (no `aclEnabled`, so no per-document access; `aclEnabled` is immutable) is added here because the example is copied from connect-cloud-storage.md without its caution; the caution is quoted from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage and the `aclEnabled` description from the `discoveryengine.v1` Discovery document.
-- Source inconsistency (AlloyDB for PostgreSQL in Public Preview): the source lists two Preview items, "Connect to data from AlloyDB for PostgreSQL" (linked to https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-alloydb-data) and "Connect to data from AlloyDB for PostgreSQL using federated query" (linked to https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-alloydb, the same page as the generally available "Connect toAlloyDB for PostgreSQL" (ingestion mode) item). Both are kept as written; the source does not say how the first item connects, and these pages were not fetched.
 - Not in the official docs: the CMEK troubleshooting line is kept as written and followed by the Agent Search CMEK page's prerequisite on the Cloud Storage service agent (the key is the data store's CMEK key, used for the temporary import bucket); the source links the Gemini Enterprise CMEK page (https://docs.cloud.google.com/gemini/enterprise/docs/cmek), which was not fetched.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Not in the official docs: the sentence before each REST example says that it is written for the `global` location and that for `us` or `eu` the host and `locations/...` change together; the source examples use `global` only.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/docs/quotas/set-quota-project (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)

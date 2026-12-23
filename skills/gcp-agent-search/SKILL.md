@@ -10,7 +10,7 @@ user-invocable: false
 Google Cloud (GCP) の検索・アンサー生成・社内エージェント基盤スキル。Agent Search（旧 Vertex AI Search。API は引き続き Discovery Engine、`discoveryengine.googleapis.com`）と Gemini Enterprise（旧 Agentspace）を扱う。
 
 - Agent Search: app（engine）・data store・取り込み（website / 非構造化 / 構造化 / FHIR）・スキーマ・parse と chunk・ドメイン検証・search / `searchLite`・filter・boost・`streamAnswer`・check grounding・`summarySpec`・snippets・ranking API・custom ranking・serving controls（one-way synonyms を含む）・Knowledge Graph による query 拡張（Preview）・user events・autocomplete・CMEK・データソースのアクセス制御・VPC Service Controls・Organization Policy
-- Gemini Enterprise: エディションとライセンス・app 作成・Assistant 設定・コネクタと data store（Cloud Storage・BigQuery・Knowledge Catalog・custom MCP server）・ADK / A2A agent の登録と共有・`streamAssist` による agent 呼び出し（登録した ADK / A2A agent は非対応）・Agent Registry からの取り込み・app 単位の IAM policy・identity provider（Workforce Identity Federation）
+- Gemini Enterprise: エディションとライセンス・app 作成・Assistant 設定・コネクタと data store（Cloud Storage・BigQuery・Knowledge Catalog・custom MCP server）・ADK / A2A agent の登録と共有・`streamAssist` による agent 呼び出し（登録した ADK / A2A agent の headless 呼び出しは A2A エンドポイント）・Agent Registry からの取り込み・app 単位の IAM policy・identity provider（Workforce Identity Federation）
 - 機械生成: REST（Discovery）`discoveryengine` 1 API、メッセージスキーマ 1692 件、IAM（`roles/discoveryengine.*`）
 
 参照本文は英語（公式ドキュメントの原語）。**製品専用の gcloud グループはこれらのプロダクトに無い**ため本スキルは gcloud のカテゴリを持たず、手順の正は REST・クライアントライブラリ・コンソール。認証（ADC・サービスアカウント）・IAM・組織ポリシー・VPC Service Controls などの共通の gcloud コマンドは、使う手順のページに例として収録する（探索手順 2）。REST を `curl` で呼ぶ例は、`gcloud auth print-access-token` で得た bearer token を変数 `TOKEN` に入れ、`-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN")` で渡し、コマンド全体を `( set +x; set +a; ... )` のサブシェルで実行する（呼び出し元の `set -a`（allexport）を `set +a` で切り、サブシェル内で代入した値を自動 export させない。token を curl の引数に載せず、`set -x` のトレースにも出さず、`TOKEN` を呼び出し元のシェルに残さない。サブシェル先頭の `unset` で、代入する変数（`TOKEN`・入力・本文）の呼び出し元の `export` も外し、`curl` などの環境変数に token や本文を入れない。`curl` の第 1 引数は `-q` にして `.curlrc` を読ませない（`trace` / `trace-ascii` の設定で送信ヘッダーの token がファイルに記録されないため。curl のマニュアルは `-q, --disable` について「If used as the first parameter on the command line, the curlrc config file is not read or used.」と書く）。`-H @file` は curl 7.55.0 以降、HTTP 4xx/5xx で非ゼロ終了にする `--fail-with-body` は 7.76.0 以降、`<(...)` は bash / zsh が必要）。
@@ -110,7 +110,7 @@ skills/gcp-agent-search/
 | agent の種類・Agent Gallery・Assistant の設定とチャット | gemini-enterprise-overview-apps | [references/gemini-enterprise-overview-apps/README.md](references/gemini-enterprise-overview-apps/README.md) |
 | コネクタと data store の概念・同期の種類とスケジュール・Cloud Storage / BigQuery / Knowledge Catalog の接続・custom MCP server | gemini-enterprise-connectors-data-stores | [references/gemini-enterprise-connectors-data-stores/README.md](references/gemini-enterprise-connectors-data-stores/README.md) |
 | ADK agent・A2A agent の登録と管理・Agent Registry からの取り込み・agent の共有と所有権の移転 | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
-| `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent は非対応）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
+| `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent の headless 呼び出しは A2A エンドポイント）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -137,13 +137,14 @@ skills/gcp-agent-search/
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
 - Gemini Enterprise のコネクタ別ページ（331 件）。ただし個別ガイドとして収録したものがあり、`gemini-enterprise-connectors-data-stores/` の Cloud Storage（`connect-cloud-storage.md`）・BigQuery（`connect-bigquery.md`）・Knowledge Catalog（`connect-knowledge-catalog.md`）・custom MCP server（`set-up-custom-mcp-server.md`）の 4 件。Google Drive・Gmail・Google Calendar などの Google データソースと、Jira Cloud・Confluence Cloud・ServiceNow などのサードパーティコネクタの個別ページは未収録で、提供段階と一覧は `create-data-store.md`（Google データソース）と `introduction-to-connectors-and-data-stores.md`（サードパーティ）にある。まずカテゴリの README.md を確認する
+- 新しい版の Gemini（Gemini Team などのプラン、`gemini-enterprise/client` 配下の docs）。本スキルの Gemini Enterprise は公式が "Gemini Enterprise (Classic)" と呼ぶ側
 - Retail API / AI Commerce Search（`gcp-ai-apis` の担当）
 - 料金（取得していない。公式の料金ページを確認する）
 - Console の操作手順の細部（各ページの Notes に省略した形式を記載）
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。更新したページは 2026-12-23 で、`.md.txt` が HTML より古いページは HTML 版が根拠。取得日は各ページの Notes）、2026-12-23（IAM の機械生成ページ、roles-permissions reference。手書きページが引く出典の取得日は各ページの Notes）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。更新したページは 2026-12-23 で、`.md.txt` が HTML より古いページは HTML 版が根拠。取得日は各ページの Notes）、2026-12-23（IAM の機械生成ページ、roles-permissions reference。手書きページが引く出典の取得日は各ページの Notes。`gemini-enterprise-*/` の一部は 2026-12-23 に再取得）
 - REST・スキーマは `google-api-python-client` 同梱の Discovery document。版は v2.204.1（commit `e891d4c`、revision 20261202）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き

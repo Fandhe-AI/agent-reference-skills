@@ -28,6 +28,8 @@ val retrofit = Retrofit.Builder()
 - Third-party library (Square), not part of the Android SDK or Jetpack. Ships from the `retrofit-converters/kotlinx-serialization` module in the Retrofit project.
 - If mixing with another converter factory, add this one **last** so other converters get first chance to handle their types.
 - Requires model classes to be annotated `@Serializable`; plain data classes without the annotation will fail to convert.
+- Maven coordinates: `com.squareup.retrofit2:converter-kotlinx-serialization` (added in Retrofit 2.10.0; current release 3.0.0).
+- Source: https://raw.githubusercontent.com/square/retrofit/3.0.0/CHANGELOG.md (retrieved 2026-12-23)
 
 ## Related
 

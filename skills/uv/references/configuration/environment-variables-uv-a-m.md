@@ -64,9 +64,8 @@ $ UV_INDEX_FOO_USERNAME=user UV_INDEX_FOO_PASSWORD=pass uv sync
 | `UV_INSTALLER_GHE_BASE_URL` | 0.5.0 | URL from which to download uv using the standalone installer and `self update`, in lieu of the default GitHub Enterprise URL. Takes precedence over `UV_ASTRAL_MIRROR_URL` for `uv self update`. |
 | `UV_INSTALLER_GITHUB_BASE_URL` | 0.5.0 | URL from which to download uv using the standalone installer and `self update`, in lieu of the default GitHub URL. Takes precedence over `UV_ASTRAL_MIRROR_URL` for `uv self update`. |
 | `UV_INSTALL_DIR` | 0.5.0 | Directory in which to install uv using the standalone installer and `self update`. Defaults to `~/.local/bin`. |
-| `UV_ISOLATED` | 0.8.14 | Equivalent to `--isolated`. Avoid discovering a `pyproject.toml` or `uv.toml` file. |
+| `UV_ISOLATED` | 0.8.14 | Use an isolated virtual environment for commands that support `--isolated`, such as `uv run`, `uv check`, and `uv tool run`. |
 | `UV_KEYRING_PROVIDER` | 0.1.19 | Equivalent to `--keyring-provider`. |
-| `UV_LEGACY_TAR_BACKEND` | 0.13.0 | Use the legacy backend to read and write tar archives. Set to a true value (e.g., `1`) to enable this compatibility fallback. |
 | `UV_LIBC` | 0.7.22 | Overrides the environment-determined libc on Linux when filling in the current platform within Python version requests. Options: `gnu`, `gnueabi`, `gnueabihf`, `musl`, `musleabi`, `musleabihf`, `none`. |
 | `UV_LINK_MODE` | 0.1.40 | Equivalent to `--link-mode`. |
 | `UV_LOCKED` | 0.4.25 | Equivalent to `--locked`. Assert that the `uv.lock` remains unchanged. |
@@ -79,9 +78,10 @@ $ UV_INDEX_FOO_USERNAME=user UV_INDEX_FOO_PASSWORD=pass uv sync
 ## Notes
 
 - `UV_INDEX_{name}_USERNAME` / `UV_INDEX_{name}_PASSWORD` provide registry credentials for named indexes; this is package-registry authentication, not application authentication (see better-auth, supabase for app auth).
-- The timing of the malware check is inconsistent in the official docs: the environment-variable reference says it runs after `uv sync` (after every lockfile sync), while the preview-features page (`malware-check`) says installation commands check packages before installing. The check is a preview feature; verify the behavior against the pinned 0.13.13 release before relying on it as a pre-install gate.
+- The timing of the malware check is inconsistent in the official docs: the environment-variable reference says it runs after `uv sync` (after every lockfile sync), while the preview-features page (`malware-check`) says installation commands check packages before installing. The check is a preview feature; verify the behavior against the pinned 0.14.0 release before relying on it as a pre-install gate.
 - Proxy index variables (`UV_PROXY_INDEX`, `UV_PROXY_INDEX_{name}_PROXY_FOR`, `UV_PROXY_INDEX_{name}_ARTIFACT_BASE_URL`, `UV_DEFAULT_INDEX_IS_PROXY`) were added in 0.13.13 for the `proxy-index` preview feature; see the package indexes page (`indexes-auth/indexes.md`). Source: https://docs.astral.sh/uv/reference/environment/ (fetched 2026-12-10).
-- Changed in 0.13.0: `UV_LEGACY_TAR_BACKEND` was added as the compatibility fallback for the new default tar backend (`tar-codec`).
+- Changed in 0.14.0: `UV_LEGACY_TAR_BACKEND` (added in 0.13.0 as a tar backend fallback) was removed; uv ignores it and always uses `tar-codec`.
+- Source: https://docs.astral.sh/uv/reference/environment/ (uv 0.14.0; fetched 2026-12-23).
 
 ## Related
 
