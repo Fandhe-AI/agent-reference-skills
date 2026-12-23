@@ -162,17 +162,16 @@ Use `cognito-idp:<Action>` in the `Action` element of an IAM policy. The tables 
 | `cognito-idp:UpdateUserPoolReplica` | Grants permission to update a replica of a user pool | Write | userpool\* | `aws:ResourceTag/${TagKey}` |
 | `cognito-idp:VerifySoftwareToken` | Grants permission to register a user's entered TOTP code and mark the user's software token MFA status as verified if successful | Write | not listed | not listed |
 | `cognito-idp:VerifyUserAttribute` | Grants permission to verify a user attribute using a one time verification code | Write | not listed | not listed |
-| `cognito-idp:AssociateWebACL` | Grants permission to associate the user pool with an AWS WAF web ACL | Write | userpool\*, webacl\* | `aws:ResourceTag/${TagKey}` |
+| `cognito-idp:AssociateWebACL` | Grants permission to associate the user pool with an AWS WAF web ACL | Write | userpool\* | `aws:ResourceTag/${TagKey}` |
 | `cognito-idp:DisassociateWebACL` | Grants permission to disassociate the user pool with an AWS WAF web ACL | Write | userpool\* | `aws:ResourceTag/${TagKey}` |
 | `cognito-idp:GetWebACLForResource` | Grants permission to get the AWS WAF web ACL that is associated with an Amazon Cognito user pool | Read | userpool\* | `aws:ResourceTag/${TagKey}` |
-| `cognito-idp:ListResourcesForWebACL` | Grants permission to list the user pools that are associated with an AWS WAF web ACL | List | webacl\* | not listed |
+| `cognito-idp:ListResourcesForWebACL` | Grants permission to list the user pools that are associated with an AWS WAF web ACL | List | not listed | not listed |
 
 ### Resource types
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
 | `userpool` | `arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId}` | `aws:ResourceTag/${TagKey}` |
-| `webacl` | `arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id}` | not listed |
 
 ### Condition keys
 
@@ -337,7 +336,7 @@ Use `cognito-idp:<Action>` in the `Action` element of an IAM policy. The tables 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `cognito-idp:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
