@@ -161,7 +161,7 @@ firebase deploy --only dataconnect
 - `IVFFLAT` builds faster on loaded rows and uses less memory. `HNSW` gives good recall on an empty table too.
 - `@unique` allows several `NULL` rows and does not work on arrays. `_upsert` looks only at the primary key, not at `@unique` fields.
 - `@index` does not work on `@view` types. On views, `@unique` creates no SQL index.
-- Names longer than 63 bytes are shortened, and all index names of a schema share one namespace.
+- Default names longer than 63 bytes are shortened. A longer custom name fails the compilation. All index names of a schema share one namespace.
 - Partial, expression, covering, `BRIN` and `HASH` indexes need SQL. A `COMPATIBLE` migration keeps non-unique indexes made in SQL, a `STRICT` migration drops them. Both drop unique ones.
 - For busy tables, create the index in PostgreSQL first with `CREATE INDEX CONCURRENTLY`, matching the output of `dataconnect:sql:diff`. A failed build leaves an invalid index that SQL Connect takes as present; check with `SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;`.
 - `dataconnect:sql:migrate --non-interactive` applies a change with the same name without `--force`. Read the diff first.

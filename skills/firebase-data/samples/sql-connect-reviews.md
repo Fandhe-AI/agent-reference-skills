@@ -17,6 +17,8 @@ type User @table {
 }
 
 type Movie @table {
+  # Every table has an implicit primary key field that looks something like:
+  #  id: UUID! @default(expr: "uuidV4()")
   title: String!
   imageUrl: String!
   genre: String

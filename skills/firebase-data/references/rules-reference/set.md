@@ -51,7 +51,7 @@ Unordered collection without duplicates. There is no literal; create a set with 
 
 ## Notes
 
-- Without a match, `difference()` and `intersection()` return an empty set (`size() == 0`).
+- `intersection()` returns an empty set (`size() == 0`) when the sets have no common items. `difference()` returns an empty set when all items of the calling set are in the argument, for example when the sets are identical. Without common items, it returns all items of the calling set.
 - Corrected: the return text of `difference()` on the official page swaps the two sets. Its example shows that the result has the items of the calling set.
 - Source: https://firebase.google.com/docs/reference/rules/rules.Set (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
