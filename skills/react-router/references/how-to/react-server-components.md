@@ -188,6 +188,8 @@ export async function subscribe(formData: FormData) {
 }
 ```
 
+### Client Properties
+
 `clientLoader`, `clientAction`, and `shouldRevalidate` are provided via a `"use client"` module and re-exported from the lazy-loaded route module:
 
 ```tsx
@@ -197,6 +199,8 @@ export function clientLoader() {}
 export function clientAction() {}
 export function shouldRevalidate() {}
 ```
+
+### Bundler Configuration
 
 Key APIs for wiring a custom RSC-compatible bundler:
 
