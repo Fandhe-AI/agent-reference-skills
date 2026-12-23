@@ -48,3 +48,8 @@
 | Incremental builds | Builds that restore from an earlier successful Build and rerun only install, with the full build interval and the rules for when a full Build runs | [builds-incremental.md](./builds-incremental.md) |
 | HTTP secrets | Credentials kept off the Cloud Agent VM and injected by the egress proxy for one exact host | [http-secrets.md](./http-secrets.md) |
 | Windows Cloud Agents | Cloud Agents on Windows VMs, the platform and shell settings, scripts, builds, and feature support | [windows.md](./windows.md) |
+| Docker image setup | Defining a Cloud Agent environment with a Dockerfile | [docker-image.md](./docker-image.md) |
+| macOS Cloud Agents | Cloud Agents on macOS VMs: setup, tools and limits | [macos.md](./macos.md) |
+| Mobile development | Building and testing mobile apps in Cloud Agents | [mobile-development.md](./mobile-development.md) |
+| Nested virtualization | Running nested VMs inside Cloud Agents | [nested-virtualization.md](./nested-virtualization.md) |
+| VPN | Connecting Cloud Agent VMs to a VPN | [vpn.md](./vpn.md) |

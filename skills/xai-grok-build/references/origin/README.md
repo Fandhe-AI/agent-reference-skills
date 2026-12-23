@@ -35,3 +35,14 @@
 | Origin MCP server | The Origin MCP server endpoint and behavior for repositories and pull requests | [api-mcp.md](./api-mcp.md) |
 | Origin MCP tool reference | The tools the Origin MCP server lists, with their JSON Schema parameters | [api-mcp-tools.md](./api-mcp-tools.md) |
 | Origin API changelog | Recent changes to the Origin public API, labeled Breaking, Deprecated, Added, Changed, or Removed | [api-changelog.md](./api-changelog.md) |
+| Origin CI | Running checks for Origin repositories with origin.ci.ts | [ci.md](./ci.md) |
+| Origin CI: get started | A first origin.ci.ts, triggers, checking it and finding results | [ci-getting-started.md](./ci-getting-started.md) |
+| Origin CI: choosing jobs | Path-scoped inputs, needs, conditional jobs, packages and concurrency | [ci-choosing-jobs.md](./ci-choosing-jobs.md) |
+| Origin CI: inside a job | Images, git checkout, shell semantics, resources and timeouts | [ci-job-environment.md](./ci-job-environment.md) |
+| Origin CI: network access | The egress allow list and raw TCP | [ci-network-access.md](./ci-network-access.md) |
+| Origin CI: OIDC | Short-lived cloud credentials with OIDC | [ci-oidc.md](./ci-oidc.md) |
+| Origin CI: caching and outputs | Caching, outputs, Cloud Agent environments and language version | [ci-caching-and-outputs.md](./ci-caching-and-outputs.md) |
+| Origin CI: results and reruns | Checks, logs, reruns | [ci-results-and-reruns.md](./ci-results-and-reruns.md) |
+| Origin CI: config reference | Every key an origin.ci.ts can set | [ci-config-reference.md](./ci-config-reference.md) |
+| Origin CI: limits | Refused jobs, Docker and size and duration limits | [ci-limits.md](./ci-limits.md) |
+| Origin gt CLI | Using the gt CLI with Origin | [gt-cli.md](./gt-cli.md) |

@@ -22,3 +22,5 @@
 | OpenTelemetry export wire reference | Every exported metric, log event, attribute, enum value, and presence rule | [opentelemetry-export-wire.md](./opentelemetry-export-wire.md) |
 | Per-repository controls | Where each control lives (repository, repository group, team, device, organization) and how scopes combine | [per-repository-controls.md](./per-repository-controls.md) |
 | Teams vs Enterprise | Side-by-side comparison of the Teams and Enterprise plans across usage, identity, data controls, audit, and marketplace | [teams-vs-enterprise.md](./teams-vs-enterprise.md) |
+| Controls by surface | Where each enterprise control lives in the Agents Window and the Grok Build TUI | [controls-by-surface.md](./controls-by-surface.md) |
+| Custom roles | Custom roles and their permissions | [custom-roles.md](./custom-roles.md) |
