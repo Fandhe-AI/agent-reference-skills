@@ -68,8 +68,6 @@ npm install @types/uuid
 npm install uuid @types/uuid
 ```
 Type dependencies should be the same kind as the library dependency. For example, you should not save `uuid` as a normal dependency and `@types/uuid` as a dev dependency or peer dependency.
-
-## Options / Props
 ### Private modules
 You can use a [private npm module](https://docs.npmjs.com/private-modules/intro) by providing settings for authenticating with the registry in a `.npmrc` file in the function's directory. If you're using Yarn v2 or higher as your package manager, this file is named `.yarnrc.yml`.
 #### Artifact Registry

@@ -67,21 +67,6 @@ firebase functions:log --only <FUNCTION_NAME>
 ```bash
 firebase help functions:log
 ```
-
-## Options / Props
-### Logger severity
-- `logger.log()` commands have the **INFO** log level.
-- `logger.info()` commands have the **INFO** log level.
-- `logger.warn()` commands have the **WARNING** log level.
-- `logger.error()` commands have the **ERROR** log level.
-- `logger.debug()` commands have the **DEBUG** log level.
-- Internal system messages have the **DEBUG** log level.
-### `console` severity
-- `console.log()` commands have the **INFO** log level.
-- `console.info()` commands have the **INFO** log level.
-- `console.warn()` commands have the **ERROR** log level.
-- `console.error()` commands have the **ERROR** log level.
-- Internal system messages have the **DEBUG** log level.
 ### Where to view
 Logs for Cloud Functions are viewable either in the [Google Cloud console](https://console.cloud.google.com/functions/list), Cloud Logging UI, or via the `firebase` command-line tool.
 
@@ -99,6 +84,25 @@ To disable logging execution ID in your log entries, set the [environment variab
 
 1. Expand the log entry from your function. The execution ID is located within the structured log data, nested under labels as `labels.execution_id`.
 2. Click the value of the `execution_id` and select "Show matching entries" from the drop-down menu to see all other logs associated with that same function execution.
+
+## Options / Props
+### Logger severity
+| Output | Log level |
+|---|---|
+| `logger.log()` | INFO |
+| `logger.info()` | INFO |
+| `logger.warn()` | WARNING |
+| `logger.error()` | ERROR |
+| `logger.debug()` | DEBUG |
+| Internal system messages | DEBUG |
+### `console` severity
+| Output | Log level |
+|---|---|
+| `console.log()` | INFO |
+| `console.info()` | INFO |
+| `console.warn()` | ERROR |
+| `console.error()` | ERROR |
+| Internal system messages | DEBUG |
 
 ## Notes
 - The official page says `console.warn()` has the ERROR level; `firebase-functions/logger/compat` in 7.4.1 maps `console.warn` to `WARNING`.

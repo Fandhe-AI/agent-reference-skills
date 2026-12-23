@@ -93,15 +93,8 @@ exports.enqueuebackuptasks = onRequest(async (_request, response) => {
 ```
 - The sample code tries to spread out execution of tasks by associating a delay of Nth minutes for the Nth task. This translates to triggering \~ 1 task/minute. Note that you can also use `scheduleTime` (Node.js) or `schedule_time` (Python) if you want Cloud Tasks to trigger a task at a specific time.
 - The sample code sets the maximum amount of time Cloud Tasks will wait for a task to complete. This deadline applies to each attempt: if the function does not respond within 5 minutes, that attempt is cancelled and marked as a `DEADLINE_EXCEEDED` failure, and Cloud Tasks retries the task following the retry configuration of the queue. The total retry period is controlled by the queue, not by this deadline: Cloud Tasks stops retrying only after both the `maxAttempts` and the `maxRetrySeconds` limits in `retryConfig` are met.
-
-## Options / Props
-### Retry and rate limits
-- `retryConfig.maxAttempts=5`: Each task in the task queue is automatically retried up to 5 times. This helps mitigate transient errors like network errors or temporary service disruption of a dependent, external service.
-- `retryConfig.minBackoffSeconds=60`: Each task is retried at least 60 seconds apart from each attempt. This provides a large buffer between each attempt so we don't rush to exhaust the 5 retry attempts too quickly.
-- `rateLimits.maxConcurrentDispatch=6`: At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts.
-#### Test task queue functions
+### Test task queue functions
 For most cases, the Cloud Functions emulator is the best way to test task queue functions. See the Emulator Suite documentation to learn how to [instrument your app for task queue functions emulation](./local-emulator.md).
-
 > **Important:** Note that this configuration set in the Admin SDK is applied on a per-task basis, unlike retry and rate limit configuration, which are applied per-queue. You can enqueue multiple tasks with the Admin SDK for the same function with different configurations (`scheduleTime`) and so on.
 ### Logging
 Logs from Cloud Tasks contain useful diagnostic information like the status of the request associated with a task. By default, logs from Cloud Tasks are turned off due to the large volume of logs it can potentially generate on your project. We recommend you turn on the debug logs while you are actively developing and debugging your task queue functions. See [Turning on logging](https://cloud.google.com/tasks/docs/logging#turning_on_logging).
@@ -134,6 +127,14 @@ gcloud functions add-invoker-policy-binding "${FUNCTION_NAME}" \
   --region=us-central1 \
   --member="serviceAccount:${PROJECT_ID}@appspot.gserviceaccount.com"
 ```
+
+## Options / Props
+### Retry and rate limits
+| Option | Description |
+|---|---|
+| `retryConfig.maxAttempts=5` | Each task in the task queue is automatically retried up to 5 times. This helps mitigate transient errors like network errors or temporary service disruption of a dependent, external service. |
+| `retryConfig.minBackoffSeconds=60` | Each task is retried at least 60 seconds apart from each attempt. This provides a large buffer between each attempt so we don't rush to exhaust the 5 retry attempts too quickly. |
+| `rateLimits.maxConcurrentDispatch=6` | At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts. |
 
 ## Notes
 - The official IAM examples use the App Engine default service account. 2nd gen functions run as the Compute Engine default service account (`PROJECT_NUMBER-compute@developer.gserviceaccount.com`) unless you set `serviceAccount`, so grant the roles to the identity your functions actually use.

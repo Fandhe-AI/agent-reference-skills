@@ -33,8 +33,6 @@ The `error` function from the Cloud Functions [logger](https://firebase.google.c
  // Attach an error object as the second argument
  error("Unable to read quote from Firestore, sending default instead", err);
 ```
-
-## Options / Props
 ### Behavior
 You can view the reported errors in [Error Reporting](https://console.cloud.google.com/errors) in the Google Cloud console. You can also see the errors reported from a particular function when you select it from the [list of functions](https://console.cloud.google.com/functions) in the Google Cloud console.
 

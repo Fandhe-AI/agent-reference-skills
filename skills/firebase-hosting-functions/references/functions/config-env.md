@@ -224,20 +224,6 @@ Then bind the new secret with `defineJsonSecret` (see [Upgrade 1st gen Node.js f
 `process.env.FIREBASE_CONFIG` provides the Firebase project config info.
 
 This configuration is applied automatically when you initialize the Firebase Admin SDK with no arguments.
-
-## Options / Props
-### Parameter types
-- Secret
-- String
-- Boolean
-- Integer
-- Float
-- List (Node.js)
-- JSON Secret (Node.js)
-### Built-in parameters
-- `projectID` --- the Cloud project in which the function is running.
-- `databaseURL` --- the URL of the Realtime Database instance associated with the function (if enabled on the Firebase project).
-- `storageBucket` --- the Cloud Storage bucket associated with the function (if enabled on the Firebase project).
 ### Reserved environment variables
 Some environment variable keys are reserved for internal use. Do not use any of these keys in your `.env` files:
 
@@ -289,6 +275,24 @@ The Cloud Functions emulator supports the use of secrets to [store and access se
 
 Similar to Cloud Functions emulator support for environment variables, you can override secrets values by setting up a `.secret.local` file. This makes it straightforward for you to test your functions locally, especially if you don't have access to the secret value.
 
+## Options / Props
+### Parameter types
+| Type | Function |
+|---|---|
+| Secret | `defineSecret` |
+| String | `defineString` |
+| Boolean | `defineBoolean` |
+| Integer | `defineInt` |
+| Float | `defineFloat` (see Notes) |
+| List (Node.js) | `defineList` |
+| JSON Secret (Node.js) | `defineJsonSecret` |
+### Built-in parameters
+| Name | Description |
+|---|---|
+| `projectID` | the Cloud project in which the function is running. |
+| `databaseURL` | the URL of the Realtime Database instance associated with the function (if enabled on the Firebase project). |
+| `storageBucket` | the Cloud Storage bucket associated with the function (if enabled on the Firebase project). |
+
 ## Notes
 - `functions.config()` was deprecated in `firebase-functions` 6.0.0 and removed in 7.0.0; the official page still describes removal as upcoming and says new deployments using it fail after March 2027.
 - `functions:secrets:destroy` and `functions:secrets:prune` delete secret versions permanently. Check the target project and that no deployed function references the secret.
@@ -297,6 +301,7 @@ Similar to Cloud Functions emulator support for environment variables, you can o
 - Corrected: some official JavaScript samples use `export const` together with `require`, which fails in both CommonJS (syntax error) and ES modules (`require` is not defined); they use `exports.` here.
 - Omitted: the TypeScript and service account file initialization samples, and the `FIREBASE_CONFIG` and multi-environment output listings.
 - Adapted: missing `params` and `define*` imports are added, split strings are joined, `params.PICK_STORAGE_BUCKET` becomes `params.BUCKET_PICKER`, `export const` becomes `exports.`, and the missing `firebase` command name is added to the Secret Manager commands.
+- The function names in the parameter type table come from the `firebase-functions` 7.4.1 `params` module. `defineFloat` is exported at runtime but marked `@internal` and missing from the type definitions, so calling it is a TypeScript error.
 - Source: https://firebase.google.com/docs/functions/config-env (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

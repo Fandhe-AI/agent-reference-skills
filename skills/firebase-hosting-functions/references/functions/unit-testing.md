@@ -174,12 +174,6 @@ myFunctions.addMessage(req, res);
 ```javascript
 test.cleanup();
 ```
-
-## Options / Props
-### `wrapped` parameters
-These parameters apply to 1st gen functions only.
-1. **data** (required): the data to send to `makeUppercase`. This directly corresponds to the first parameter sent to the function handler that you wrote. `firebase-functions-test` provides methods for constructing custom data or example data.
-2. **eventContextOptions** (optional): fields of the event context that you'd like to specify. The event context is the second parameter sent to the function handler that you wrote. If you do not include an `eventContextOptions` parameter when calling `wrapped`, an event context is still generated with sensible fields. You can override some of the generated fields by specifying them here. Note that you only have to include the fields that you'd like to override. Any fields that you did not override are generated.
 ### Test SDK modes
 1. **Online mode (recommended):** Write tests that interact with a Firebase project dedicated to testing so that database writes, user creates, etc. would actually happen, and your test code can inspect the results. This also means that other Google SDKs used in your functions will work as well.
 2. **Offline mode:** Write siloed and offline unit tests with no side effects. This means that any method calls that interact with a Firebase product (e.g. writing to the database or creating a user) need to be stubbed. Using offline mode is generally not recommended if you have Cloud Firestore or Realtime Database functions, since it greatly increases the complexity of your test code.
@@ -188,6 +182,13 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 
 > [!WARNING]
 > **Warning:** Use extra caution when handling service account credentials in your code. Do not commit them to a public repository, deploy them in a client app, or expose them in any way that could compromise the security of your Firebase project.
+
+## Options / Props
+### `wrapped` parameters (1st gen)
+| Name | Required | Description |
+|---|---|---|
+| `data` | Yes | the data to send to `makeUppercase`. This directly corresponds to the first parameter sent to the function handler that you wrote. `firebase-functions-test` provides methods for constructing custom data or example data. |
+| `eventContextOptions` | No | fields of the event context that you'd like to specify. The event context is the second parameter sent to the function handler that you wrote. If you do not include an `eventContextOptions` parameter when calling `wrapped`, an event context is still generated with sensible fields. You can override some of the generated fields by specifying them here. Note that you only have to include the fields that you'd like to override. Any fields that you did not override are generated. |
 
 ## Notes
 - `firebase-functions-test` 4.0.0 throws from `mockConfig()` with `firebase-functions` 7 or later because `functions.config()` was removed. The mocking section of the official page is omitted; use params (see [Configure your environment](./config-env.md)).

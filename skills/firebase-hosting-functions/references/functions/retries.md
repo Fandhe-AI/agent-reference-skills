@@ -77,8 +77,6 @@ return doFooAsync().catch((err) => {
     return Promise.reject(err);
 });
 ```
-
-## Options / Props
 ### Behavior
 On rare occasions, a function might exit prematurely due to an internal error, and by default the function might or might not be automatically retried.
 

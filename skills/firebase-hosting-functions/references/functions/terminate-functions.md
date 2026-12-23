@@ -35,8 +35,6 @@ exports.makeuppercase = onValueCreated(
 
 > [!CAUTION]
 > **Caution:** In all cases, be careful to avoid any situation in which the function's result actually retriggers the function --- for example, a function triggered by writes to a specific Realtime Database path that concludes by writing to that same path.
-
-## Options / Props
 ### Promises
 Promises are a modern alternative to callbacks for asynchronous code. A promise represents an operation and the future value it may return. It also lets you propagate errors similar to try/catch in synchronous code. You can read about promises in the Firebase SDK on [The Firebase Blog](https://firebase.googleblog.com/2016/01/keeping-our-promises-and-callbacks_76.html), and promises in general on [MDN](https://developer.mozilla.org/en/docs/Web/JavaScript/Reference/Global_Objects/Promise).
 

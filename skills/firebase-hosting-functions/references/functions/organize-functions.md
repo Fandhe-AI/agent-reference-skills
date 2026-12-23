@@ -110,8 +110,6 @@ When deploying functions you can limit the action to a single group:
 
 firebase deploy --only functions:metrics
 ```
-
-## Options / Props
 ### When to split codebases
 This setup fits the following use cases:
 

@@ -79,8 +79,6 @@ Content-Type: application/json; charset=utf-8
     }
 }
 ```
-
-## Options / Props
 ### CORS preflight
 **Note:** In JavaScript clients, these requests trigger a CORS `OPTIONS` preflight, because:
 

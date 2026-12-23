@@ -132,19 +132,6 @@ exports.writetofirestore = onDocumentWritten('users/{userId}', (event) => {
   });
 ```
 > **Note:** Reads and writes performed in Cloud Functions are not controlled by your security rules, they can access any part of your database.
-
-## Options / Props
-### Event types
-| Event Type | Trigger |
-|---|---|
-| `onDocumentCreated` | Triggered when a document is written to for the first time. |
-| `onDocumentUpdated` | Triggered when a document already exists and has any value changed. |
-| `onDocumentDeleted` | Triggered when a document is deleted. |
-| `onDocumentWritten` | Triggered when `onDocumentCreated`, `onDocumentUpdated` or `onDocumentDeleted` is triggered. |
-| `onDocumentCreatedWithAuthContext` | `onDocumentCreated` with additional authentication information |
-| `onDocumentWrittenWithAuthContext` | `onDocumentWritten` with additional authentication information |
-| `onDocumentDeletedWithAuthContext` | `onDocumentDeleted` with additional authentication information |
-| `onDocumentUpdatedWithAuthContext` | `onDocumentUpdated` with additional authentication information |
 ### Authentication context
 If you use one of the of the following event types, you can access user authentication information about the principal that triggered the event. This information is in addition to the information returned in the base event.
 
@@ -164,6 +151,19 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
 - Deleting a database does not automatically delete any triggers for that database. The trigger stops delivering events but continues to exist until you [delete the trigger](https://cloud.google.com/eventarc/docs/managing-triggers#trigger-delete).
 - If a matched event exceeds the [maximum request size](https://cloud.google.com/functions/quotas#resource_limits), the event might not be delivered to Cloud Functions (1st gen).
   - Events not delivered because of request size are logged in [platform logs](https://cloud.google.com/logging/docs/api/platform-logs) and count towards the log usage for the project.
+
+## Options / Props
+### Event types
+| Event Type | Trigger |
+|---|---|
+| `onDocumentCreated` | Triggered when a document is written to for the first time. |
+| `onDocumentUpdated` | Triggered when a document already exists and has any value changed. |
+| `onDocumentDeleted` | Triggered when a document is deleted. |
+| `onDocumentWritten` | Triggered when `onDocumentCreated`, `onDocumentUpdated` or `onDocumentDeleted` is triggered. |
+| `onDocumentCreatedWithAuthContext` | `onDocumentCreated` with additional authentication information |
+| `onDocumentWrittenWithAuthContext` | `onDocumentWritten` with additional authentication information |
+| `onDocumentDeletedWithAuthContext` | `onDocumentDeleted` with additional authentication information |
+| `onDocumentUpdatedWithAuthContext` | `onDocumentUpdated` with additional authentication information |
 
 ## Notes
 - Corrected: the text says the document reference has `remove()`; the Admin SDK `DocumentReference` method is `delete()`.

@@ -160,16 +160,6 @@ provider.setCustomParameters({
 });
 signInWithPopup(auth, provider);
 ```
-
-## Options / Props
-### Events
-- **Before the user is created** : Triggers before a new user is saved to the Firebase Authentication database, and before a token is returned to your client app.
-
-- **Before the user is signed in** : Triggers after a user's credentials are verified, but before Firebase Authentication returns an ID token to your client app. If your app uses multi-factor authentication, the function triggers after the user verifies their second factor. Note that creating a new user also triggers both these events.
-
-- **Before sending an email (Node.js only)**: Triggers before an email (for example, a sign-in or password reset email) is sent to a user.
-
-- **Before sending an SMS message (Node.js only)**: Triggers before an SMS Message is sent to a user, for cases such as multifactor authentication.
 ### Constraints
 - Your function must respond within 7 seconds. After 7 seconds, Firebase Authentication returns an error, and the client operation fails.
 
@@ -183,19 +173,6 @@ signInWithPopup(auth, provider);
 
 > [!WARNING]
 > **Warning:** If you delete a function, you must also unregister the triggers with Firebase Authentication. Failure to do so will prevent all users from authenticating with your app.
-### `AuthBlockingEvent` properties
-| Name | Description | Example |
-|---|---|---|
-| `locale` | The application locale. You can set the locale using the client SDK, or by passing the locale header in the REST API. | `fr` or `sv-SE` |
-| `ipAddress` / `ip_address` | The IP address of the device the end user is registering or signing in from. | `114.14.200.1` |
-| `userAgent` / `user_agent` | The user agent triggering the blocking function. | `Mozilla/5.0 (X11; Linux x86_64)` |
-| `eventId` / `event_id` | The event's unique identifier. | `rWsyPtolplG2TBFoOkkgyg` |
-| `eventType` / `event_type` | The event type. This provides information on the event name, such as `beforeSignIn` or `beforeCreate`, and the associated sign-in method used, like Google or email/password. | `providers/cloud.auth/eventTypes/user.beforeSignIn:password` |
-| `authType` / `auth_type` | Always `USER`. | `USER` |
-| `resource` | The Firebase Authentication project or tenant. In Python, this is an `AuthBlockingResource` object with `service` and `name` (`name` is the `projects/.../tenants/...` value in the example column). | `projects/project-id/tenants/tenant-id` |
-| `timestamp` | The time the event was triggered, formatted as an [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) string in Node.js, or a timezone-aware UTC `datetime` in Python. | `Tue, 23 Jul 2019 21:10:57 GMT` |
-| `additionalUserInfo` / `additional_user_info` | An object containing information about the user. | [`AdditionalUserInfo`](https://cloud.google.com/identity-platform/docs/reference/gcip-cloud-functions#additional-user-info) |
-| `credential` | An object containing information about the user's credential. | [`AuthCredential`](https://cloud.google.com/identity-platform/docs/reference/gcip-cloud-functions#auth-credential) |
 ### Modifiable fields
 If you register an event handler for both `beforeUserCreated` and `beforeUserSignedIn`, note that `beforeUserSignedIn` executes after `beforeUserCreated`. User fields updated in `beforeUserCreated` are visible in `beforeUserSignedIn`. If you set a field other than `sessionClaims` in both event handlers, the value set in `beforeUserSignedIn` overwrites the value set in `beforeUserCreated`. For `sessionClaims` only, they are propagated to the current session's token claims, but are not persisted or stored in the database.
 
@@ -227,6 +204,28 @@ When a user signs in with Google, the following credentials will be passed:
 - **Refresh token** : Only provided if the following custom parameters are requested:
   - `access_type=offline`
   - `prompt=consent`, if the user previously consented and no new scope was requested
+
+## Options / Props
+### Events
+| Event | Description |
+|---|---|
+| Before the user is created | Triggers before a new user is saved to the Firebase Authentication database, and before a token is returned to your client app. |
+| Before the user is signed in | Triggers after a user's credentials are verified, but before Firebase Authentication returns an ID token to your client app. If your app uses multi-factor authentication, the function triggers after the user verifies their second factor. Note that creating a new user also triggers both these events. |
+| Before sending an email (Node.js only) | Triggers before an email (for example, a sign-in or password reset email) is sent to a user. |
+| Before sending an SMS message (Node.js only) | Triggers before an SMS Message is sent to a user, for cases such as multifactor authentication. |
+### `AuthBlockingEvent` properties
+| Name | Description | Example |
+|---|---|---|
+| `locale` | The application locale. You can set the locale using the client SDK, or by passing the locale header in the REST API. | `fr` or `sv-SE` |
+| `ipAddress` / `ip_address` | The IP address of the device the end user is registering or signing in from. | `114.14.200.1` |
+| `userAgent` / `user_agent` | The user agent triggering the blocking function. | `Mozilla/5.0 (X11; Linux x86_64)` |
+| `eventId` / `event_id` | The event's unique identifier. | `rWsyPtolplG2TBFoOkkgyg` |
+| `eventType` / `event_type` | The event type. This provides information on the event name, such as `beforeSignIn` or `beforeCreate`, and the associated sign-in method used, like Google or email/password. | `providers/cloud.auth/eventTypes/user.beforeSignIn:password` |
+| `authType` / `auth_type` | Always `USER`. | `USER` |
+| `resource` | The Firebase Authentication project or tenant. In Python, this is an `AuthBlockingResource` object with `service` and `name` (`name` is the `projects/.../tenants/...` value in the example column). | `projects/project-id/tenants/tenant-id` |
+| `timestamp` | The time the event was triggered, formatted as an [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) string in Node.js, or a timezone-aware UTC `datetime` in Python. | `Tue, 23 Jul 2019 21:10:57 GMT` |
+| `additionalUserInfo` / `additional_user_info` | An object containing information about the user. | [`AdditionalUserInfo`](https://cloud.google.com/identity-platform/docs/reference/gcip-cloud-functions#additional-user-info) |
+| `credential` | An object containing information about the user's credential. | [`AuthCredential`](https://cloud.google.com/identity-platform/docs/reference/gcip-cloud-functions#auth-credential) |
 
 ## Notes
 - Blocking functions require Firebase Authentication with Identity Platform (see also the `gcp-security` skill).

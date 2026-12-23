@@ -152,13 +152,6 @@ exports.dbtrigger = onValueWritten("/messages/{pushId}/original", async (event) 
   return event.data.after.ref.parent.child("uppercase").set(uppercase);
 });
 ```
-
-## Options / Props
-### Handlers
-- `onValueWritten()` Triggered when data is created, updated, or deleted in Realtime Database.
-- `onValueCreated()` Only triggered when data is created in Realtime Database.
-- `onValueUpdated()` Only triggered when data is updated in Realtime Database.
-- `onValueDeleted()` Only triggered when data is deleted in Realtime Database.
 ### Function location
 Distance between the location of a Realtime Database instance and the location of the function can create significant network latency. Also, a mismatch between regions can result in deployment failure. To avoid these situations, specify the [function location](./manage-functions.md) so that it matches the [database instance location](https://firebase.google.com/docs/projects/locations#rtdb-locations).
 ### Wildcard and capture
@@ -205,6 +198,15 @@ For functions triggered by RTDB eventarc events, authentication context is inclu
 - **authid** : The unique identifier of the principal.
   - If `authtype` is `app_user`, this is the user's UID.
   - If `authtype` is `admin`, this is the service account or IAM user email.
+
+## Options / Props
+### Handlers
+| Handler | Description |
+|---|---|
+| `onValueWritten()` | Triggered when data is created, updated, or deleted in Realtime Database. |
+| `onValueCreated()` | Only triggered when data is created in Realtime Database. |
+| `onValueUpdated()` | Only triggered when data is updated in Realtime Database. |
+| `onValueDeleted()` | Only triggered when data is deleted in Realtime Database. |
 
 ## Notes
 - Realtime Database triggers are labeled public preview on the official page.

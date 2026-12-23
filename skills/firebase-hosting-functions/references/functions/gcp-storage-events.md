@@ -95,19 +95,21 @@ exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
 });
 ```
 Download the file to a temporary directory on your Cloud Functions instance. In this location, you can process the file as needed and then upload to Cloud Storage. When performing asynchronous tasks, make sure you return a JavaScript promise in your callback.
-
-## Options / Props
-### Handlers
-- `onObjectArchived` Only sent when a bucket has enabled [object versioning](https://cloud.google.com/storage/docs/object-versioning). This event indicates that the live version of an object has become an archived version, either because it was archived or because it was overwritten by the upload of an object of the same name.
-- `onObjectDeleted` Sent when an object has been permanently deleted. This includes objects that are overwritten or are deleted as part of the bucket's [lifecycle configuration](https://cloud.google.com/storage/docs/lifecycle). For buckets with [object versioning](https://cloud.google.com/storage/docs/object-versioning) enabled, this is not sent when an object is archived (see `onArchive`), even if archival occurs via the `storage.objects.delete` method.
-- `onObjectFinalized` Sent when a new object (or a new generation of an existing object) is successfully created in the bucket. This includes copying or rewriting an existing object. A failed upload does not trigger this event.
-- `onObjectMetadataUpdated` Sent when the metadata of an existing object changes.
 ### Function location
 A mismatch between locations can result in deployment failure. Also, distance between the location of a Cloud Storage bucket and the location of the function can create significant network latency. To avoid these situations, specify the [function location](https://firebase.google.com/docs/functions/locations) so that it matches the bucket/trigger location in one of these ways:
 
 - Function location is the same as the trigger location
 - Function location is inside the trigger location (when the trigger region is dual/multi region)
 - Function may be in any location if the trigger region is set to `us-central1`
+
+## Options / Props
+### Handlers
+| Handler | Description |
+|---|---|
+| `onObjectArchived` | Only sent when a bucket has enabled [object versioning](https://cloud.google.com/storage/docs/object-versioning). This event indicates that the live version of an object has become an archived version, either because it was archived or because it was overwritten by the upload of an object of the same name. |
+| `onObjectDeleted` | Sent when an object has been permanently deleted. This includes objects that are overwritten or are deleted as part of the bucket's [lifecycle configuration](https://cloud.google.com/storage/docs/lifecycle). For buckets with [object versioning](https://cloud.google.com/storage/docs/object-versioning) enabled, this is not sent when an object is archived (see `onArchive`), even if archival occurs via the `storage.objects.delete` method. |
+| `onObjectFinalized` | Sent when a new object (or a new generation of an existing object) is successfully created in the bucket. This includes copying or rewriting an existing object. A failed upload does not trigger this event. |
+| `onObjectMetadataUpdated` | Sent when the metadata of an existing object changes. |
 
 ## Notes
 - Corrected: the official list says `onMetadataUpdated`; the export in `firebase-functions` 7.4.1 is `onObjectMetadataUpdated`.

@@ -61,8 +61,6 @@ export const func = onCustomEventPublished(
     },
     (event) => { ... });
 ```
-
-## Options / Props
 ### Channels
 Eventarc events are published into [channels](https://cloud.google.com/eventarc/docs/third-parties/create-channels). Channels are a way to group related events and manage access permissions. When you install an extension or deploy a function that consumes custom events, Firebase automatically creates a default channel named `firebase` in the `us-central1` region. The Firebase Admin SDK provides an `eventarc` subpackage for publishing to channels.
 

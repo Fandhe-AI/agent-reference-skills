@@ -171,12 +171,6 @@ export const analyzeImage = onObjectFinalized({ cpu: 2 }, (event) => {
   // computer vision goes here
 });
 ```
-
-## Options / Props
-### Timeout limits
-- HTTP and callable functions: 3600 seconds (60 minutes)
-- Scheduled/Task queue functions: 1800 seconds (30 minutes)
-- Other event-driven functions: 540 seconds (9 minutes)
 ### Default CPU by memory
 Up to 2GB of memory allocated, each function in Cloud Functions for Firebase (2nd gen) defaults to one CPU, and then increases to 2 CPU for 4 and 8GB. Note that *this is significantly different from 1st gen default behavior* in ways that could lead to slightly higher costs for low-memory functions as expressed in the following table:
 
@@ -197,9 +191,6 @@ Functions with higher concurrency settings can absorb spikes of traffic without 
 
 > [!IMPORTANT]
 > **Important:** Concurrency is available only to functions with at least 1 full CPU. Setting a function's CPU to a fractional value or setting CPU to `gcf_gen1` for a function with less than 2GB RAM will disable concurrency. See [Override CPU defaults](#cpu).
-### Default service accounts
-- **2nd gen functions:** PROJECT_NUMBER-compute@developer.gserviceaccount.com (named *Compute Engine default service account*)
-- **1st gen functions:** PROJECT_ID@appspot.gserviceaccount.com (named *App Engine default service account*)
 ### `preserveExternalChanges`
 As a best practice, these options (except for Node.js version) should be set on a configuration object inside the function code. This [`RuntimeOptions`](https://firebase.google.com/docs/reference/functions/firebase-functions.runtimeoptions) object is the source of truth for your function's runtime options, and will override options that were set using any other method (such as the Google Cloud console or gcloud CLI).
 
@@ -223,6 +214,19 @@ $ firebase functions:artifacts:setpolicy --none
 ```
 ### Client timeout for callables
 > **Note:** For [HTTP callable functions](./callable.md), the client SDKs enforce a separate default request timeout of 70 seconds (or 60 seconds on Flutter). If you increase a callable function's server-side timeout beyond 70 seconds, you must also [increase the client-side timeout](./callable.md) in your client app to avoid `DEADLINE_EXCEEDED` (`deadline-exceeded`) errors.
+
+## Options / Props
+### Timeout limits
+| Function type | Maximum timeout |
+|---|---|
+| HTTP and callable functions | 3600 seconds (60 minutes) |
+| Scheduled/Task queue functions | 1800 seconds (30 minutes) |
+| Other event-driven functions | 540 seconds (9 minutes) |
+### Default service accounts
+| Generation | Default service account |
+|---|---|
+| 2nd gen functions | PROJECT_NUMBER-compute@developer.gserviceaccount.com (named *Compute Engine default service account*) |
+| 1st gen functions | PROJECT_ID@appspot.gserviceaccount.com (named *App Engine default service account*) |
 
 ## Notes
 - Corrected: the official page lists Node.js 22, 20, and 18 (deprecated). The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later. The `engines` and `firebase.json` samples use 22 for that reason.

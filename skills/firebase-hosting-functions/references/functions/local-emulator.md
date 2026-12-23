@@ -52,16 +52,11 @@ set GOOGLE_APPLICATION_CREDENTIALS=path\to\key.json
 firebase emulators:start
 ```
 After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](https://firebase.google.com/docs/admin/setup). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
-
-## Options / Props
 ### Supported triggers
 - HTTPS functions
 - Callable functions
 - Task queue functions
 - Background functions triggered from Firebase Authentication, Realtime Database, Cloud Firestore, Cloud Storage, supported Firebase alerts, and Cloud Pub/Sub.
-### Requirements
-- `firebase-admin` version `8.0.0` or higher.
-- `firebase-functions` version `3.0.0` or higher.
 ### Task queue functions
 The emulator automatically sets up emulated task queues based on trigger definitions, and the Admin SDK reroutes enqueued requests to the emulator if it detects that it is running via the `CLOUD_TASKS_EMULATOR_HOST` environment variable.
 
@@ -98,6 +93,13 @@ In any project that includes at least one supported Firebase alert trigger, the 
 After startup, the emulator streams logs from your functions to the terminal window where it runs. It displays all output from `console.log()`, `console.info()`, `console.error()`, and `console.warn()` statements inside your functions.
 
 Note that emulator output simulates deployment of functions by default in a specific region (`us-central1`) that may not match the actual production deployment default region. See [Cloud Functions locations](https://firebase.google.com/docs/functions/locations) for more information about regions.
+
+## Options / Props
+### Requirements
+| Package | Version |
+|---|---|
+| `firebase-admin` | `8.0.0` or higher |
+| `firebase-functions` | `3.0.0` or higher |
 
 ## Notes
 - Admin credentials come from a service account key. Do not commit the key file, and prefer least privilege over the App Engine default service account.
