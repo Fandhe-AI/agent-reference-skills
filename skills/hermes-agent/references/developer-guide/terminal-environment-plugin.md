@@ -10,14 +10,17 @@ from agent.terminal_env_provider import TerminalEnvironmentProvider
 
 
 class AcmeBoxEnvironment:
-    """Must satisfy the BaseEnvironment duck-typed contract."""
+    """A provider with its own command runner."""
 
     def __init__(self, cwd, timeout, task_id):
         self.cwd, self.timeout, self.task_id = cwd, timeout, task_id
 
-    def execute(self, command, timeout=None, **kwargs):
+    def get_temp_dir(self):
+        return "/sandbox/scratch"  # inside the remote sandbox
+
+    def execute(self, command, cwd="", *, timeout=None, **kwargs):
         ...  # run the command in the sandbox
-        return {"output": "...", "exit_code": 0}
+        return {"output": "...", "returncode": 0}
 
     def cleanup(self):
         ...  # tear down / detach
