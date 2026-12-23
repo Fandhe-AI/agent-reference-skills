@@ -63,6 +63,33 @@ The `authuser` parameter lets you specify a user account to use with Cloud Shell
 
 Cloud Shell uses `tmux`, which improves persistence across browser tab sessions: if you refresh the Google Cloud console in a tab or connect to your Cloud Shell from a different machine, the session state is not lost. Cloud Shell supports the default `tmux` key bindings; for example, pressing **Ctrl+b** and then **%** splits the current session window into left and right panes.
 
+### Startup failures
+
+Syntax errors or explicit exit commands in your configured files can cause Cloud Shell to terminate at startup. When a session closes before the initial prompt, the error dialog offers a restart in Safe mode (see [how-cloud-shell-works.md](./how-cloud-shell-works.md)). Once logged in as root in Safe mode:
+
+1. Move your `.bashrc` to a temporary backup, replace it with the default one, and restore its ownership.
+
+   Adapted (not in the official docs): the three commands are chained and run only if no `.bashrc.bak` exists yet, so an existing backup is never followed by overwriting the current `.bashrc`.
+
+   ```sh
+   [ ! -e "/home/$SUDO_USER/.bashrc.bak" ] &&
+     mv -n "/home/$SUDO_USER/.bashrc" "/home/$SUDO_USER/.bashrc.bak" &&
+     cp /etc/skel/.bashrc "/home/$SUDO_USER/.bashrc" &&
+     chown "$SUDO_USER:$SUDO_USER" "/home/$SUDO_USER/.bashrc"
+   ```
+
+2. Move your other personal dotfiles, if they exist, to temporary backups.
+
+   Adapted (not in the official docs): `-n` is added so an existing backup is not overwritten, and the paths are quoted.
+
+   ```sh
+   mv -n "/home/$SUDO_USER/.bash_profile" "/home/$SUDO_USER/.bash_profile.bak"
+   mv -n "/home/$SUDO_USER/.tmux.conf" "/home/$SUDO_USER/.tmux.conf.bak"
+   mv -n "/home/$SUDO_USER/.customize_environment" "/home/$SUDO_USER/.customize_environment.bak"
+   ```
+
+3. Click **More**, click **Default Mode**, and then click **Restart**. If Cloud Shell starts normally, one of the dotfiles is likely the cause and should be investigated.
+
 ### Usage statistics
 
 Cloud Shell collects anonymized usage statistics on commands run inside the terminal, only on commands that come pre-installed. These metrics can't be tied back to your account and don't include personally identifiable information such as arguments. To change preferences, select **Terminal Usage Statistics** in the **Settings** menu; a change takes effect on the next session (close your tab and open another).
@@ -79,7 +106,8 @@ gcloud config set disable_usage_reporting true
 - The `authuser` example URL in the fetched source is truncated (it shows only a stray backtick and `shell.cloud.google.com`), so no example URL is reproduced here.
 - If you want a specific package included with Cloud Shell by default, the page asks you to submit your suggestion as feedback.
 - Distance line: gcloud properties and named configurations in general are in the `config-auth` category of this skill.
-- Source: https://docs.cloud.google.com/shell/docs/configuring-cloud-shell (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the startup-failure commands skip the `.bashrc` replacement when `.bashrc.bak` already exists, and use `mv -n` with quoted paths for the other dotfiles.
+- Source: https://docs.cloud.google.com/shell/docs/configuring-cloud-shell (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

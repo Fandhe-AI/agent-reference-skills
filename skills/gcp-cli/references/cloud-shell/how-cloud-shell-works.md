@@ -8,7 +8,7 @@ Cloud Shell lets you manage Google Cloud resources and develop applications from
 
 ## Signature / Usage
 
-Cloud Shell instances are provisioned per-user, per-session. The instance persists while your session is active; after an hour of inactivity, your session terminates and its VM is discarded. With the default experience you get an ephemeral, pre-configured VM and the environment you work with is a Docker container running on that VM. You can also customize your environment automatically on VM boot.
+Cloud Shell instances are provisioned per-user, per-session. The instance persists while your session is active; after 40 minutes of inactivity, your session terminates and its VM is discarded. With the default experience you get an ephemeral, pre-configured VM and the environment you work with is a Docker container running on that VM. You can also customize your environment automatically on VM boot.
 
 ### Persistent disk storage
 
@@ -54,6 +54,8 @@ You get a regular Unix user account with a username based on your email address,
 | Source control tools | Git Mercurial |
 | Additional tools | Docker iPython MySQL client gRPC compiler TensorFlow |
 
+Cloud Shell no longer includes `minikube` (since 2026-12-14) or the Terraform CLI (since 2026-06-20) by default. Install them on environment startup, or put the binary in your home directory so that it persists between sessions.
+
 Additional software installs do not persist after the instance terminates unless installed in your `$HOME` directory or provided through a custom environment.
 
 ### Language support
@@ -90,17 +92,21 @@ sudo update-java-alternatives -s java-1.17.0-openjdk-amd64 && export JAVA_HOME=/
 
 ### Safe mode
 
-If there's a problem in your `.bashrc` or `.tmux.conf` files, Cloud Shell immediately closes after connection. Safe mode restarts your instance and logs you in as root, allowing you to fix the files. To open Cloud Shell in safe mode, append `cloudshellsafemode=true` to the URL, or use the **Safe Mode** option and click **Restart**. To permanently delete all files in your home directory and restore it to a clean state, reset your Cloud Shell VM (see [resetting-cloud-shell.md](./resetting-cloud-shell.md)).
+If there's a problem in your `.bashrc` or `.tmux.conf` files, Cloud Shell immediately closes after connection. Safe mode signs you in as root, bypassing your personal configuration files, so you can fix them. In the Cloud Shell window, click **More**, click **Safe Mode**, and then click **Restart**. Alternatively, append the query parameter `cloudshellsafemode=true` to the URL:
+
+```
+https://console.cloud.google.com/?cloudshell=true&cloudshellsafemode=true
+```
+ To permanently delete all files in your home directory and restore it to a clean state, reset your Cloud Shell VM (see [resetting-cloud-shell.md](./resetting-cloud-shell.md)).
 
 ## Notes
 
 - Adapted from the official docs: the page shows the region example as `curl metadata/computeMetadata/v1/instance/zone`, without the `Metadata-Flavor: Google` header that the metadata server requires for `computeMetadata/v1` requests; the fence adds the header and the full `http://metadata.google.internal/` URL.
 - Warning (verbatim): If you delete your `$HOME` directory, or if you don't access Cloud Shell for 120 days, Cloud Shell automatically deletes your `$HOME` directory and can't recover your files. You'll receive an email notification before this occurs. Starting a Cloud Shell session prevents the `$HOME` directory persistent storage from being recycled.
 - While `GOOGLE_CLOUD_PROJECT` inherits the active project from the console, your Cloud Shell instance is not directly associated with or managed by this project.
-- Inactivity timeout: this page says the session terminates "after an hour of inactivity", whereas [quotas-limits.md](./quotas-limits.md) says the VM "terminates if your session is inactive for 40 minutes". Both are kept as written in the official pages.
 - Language versions might change; you can install different versions with the environment customization script. Corrected from the official docs: the Java 17 command sets `JAVA_HOME` to `/usr/lib/jvm/java-17-openjdk-amd64/jre`, but OpenJDK 17 ships no separate `jre` directory; the JDK root `/usr/lib/jvm/java-17-openjdk-amd64` is used, matching the Java 11 and 21 commands.
-- The Safe Mode bullet in the source reads "click , click **Safe Mode**" (the name of the first button is missing in the fetched twin); it is not guessed here.
-- Source: https://docs.cloud.google.com/shell/docs/how-cloud-shell-works (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Default tools: https://docs.cloud.google.com/shell/docs/release-notes (entries of 2026-12-14 for `minikube` and 2026-06-20 for the Terraform CLI; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/shell/docs/how-cloud-shell-works (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
