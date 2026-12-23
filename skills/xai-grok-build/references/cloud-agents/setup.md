@@ -8,13 +8,11 @@ Cloud agents run on isolated Ubuntu machines. Configure the environment so the a
 
 ## Signature / Usage
 
-Recommended `.cursor/environment.json` for most Node repos on the default Ubuntu image (`baseInstall` for system tools, `install` for repo dependencies):
+Minimal `.cursor/environment.json` for a Node repo on the default Ubuntu image (`install` for repo dependencies):
 
 ```json
 {
-  "baseInstall": "sudo apt-get update && sudo apt-get install -y build-essential",
-  "install": "npm ci",
-  "start": "sudo service docker start"
+  "install": "npm ci"
 }
 ```
 
@@ -27,7 +25,7 @@ Point at a prebuilt registry image when the base OS and toolchains are already b
 }
 ```
 
-Adapted (not in the official docs): the official example also sets `"start": "sudo service docker start"`; it is omitted here because that registry image ships neither `sudo` nor a Docker service. Add `start` only for an image that has them.
+Adapted (not in the official docs): the official examples also set `baseInstall` and `start` commands that run `sudo` (installing system packages, starting Docker); they are omitted here. Prefer an image that already has the system tools, and add `start` only for an image that has the service.
 
 Repository dependencies (git access to extra repos without cloning them):
 
