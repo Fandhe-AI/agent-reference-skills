@@ -42,7 +42,7 @@ gcloud workbench instances update example-instance \
 - The base container named above (`gcr.io/deeplearning-platform-release/workbench-container:latest`) belongs to the `workbench-container` family (Python 3.10), which reached end of support on December 15, 2026. The successor listed on the custom container page is the Python 3.12 image `us-docker.pkg.dev/workbench-images/gcr.io/workbench-container-2606:latest` (see [image-versioning.md](./image-versioning.md)).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container (retrieved 2026-12-24)
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/update (gcloud 593.0.0 help)
 
 ## Related
