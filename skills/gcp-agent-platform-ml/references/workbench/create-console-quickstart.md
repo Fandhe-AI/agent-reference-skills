@@ -22,7 +22,7 @@ gcloud workbench instances create INSTANCE_NAME \
     --metadata=METADATA
 ```
 
-The source also manages an existing instance with the Python client library (`notebooks_v2`; authenticate with Application Default Credentials). The stop sample is in [shut-down.md](./shut-down.md).
+The source also manages an existing instance with the Python client library (`notebooks_v2`; authenticate with Application Default Credentials). The stop and delete samples are in [shut-down.md](./shut-down.md).
 
 Start a stopped instance:
 
