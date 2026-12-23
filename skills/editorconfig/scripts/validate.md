@@ -157,6 +157,7 @@ editorconfig-checker -format github-actions
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/fix/fix.go (fetched 2026-12-23)
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/validation/validation.go (fetched 2026-12-23)
 - Source: https://github.com/editorconfig-checker/editorconfig-checker.javascript/blob/master/README.md (fetched 2026-12-23)
+- Source: https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties (fetched 2026-12-23)
 
 ### Changes in v4.1.0
 
@@ -164,7 +165,7 @@ editorconfig-checker -format github-actions
 - A `max_line_length` value that is not a whole number (other than empty, `off` or `unset`) is now an error, once per file, with exit status 1. It used to turn the check off silently, so CI can start failing after the upgrade. `off` is accepted by the checker; the EditorConfig wiki lists `unset`.
 - Property values are matched case-insensitively (`TRUE`, `LF`).
 - With `end_of_line = cr`, each line is checked separately. In other files, a lone CR inside an LF line is no longer treated as a line break.
-- Default excludes now come from `binary-extensions.json` (matched case-sensitively) plus the project rules, so more binary extensions are skipped; `.github/workflows/actions.lock`, `.ansible/` and files ending in `~` are excluded too.
+- Default excludes now come from `binary-extensions.json` (matched case-sensitively) plus the project rules, so more binary extensions are skipped; `.github/workflows/actions.lock` and `.ansible/` are excluded too.
 - git-managed files with non-ASCII names are now checked.
 - Content after a line longer than 64 KiB is now checked, and an unreadable file is reported as an error instead of panicking.
 - The `github-actions` output format escapes file paths and messages.
