@@ -10,7 +10,7 @@ This page applies to Apigee hybrid v1.17 (Helm-managed). To roll back, use the o
 
 ### Roll back to the previous version (1.16.x charts)
 
-The following commands assume you are using the charts from the previous version (v1.16.x), as the source says. Run them from a directory that holds the 1.16 charts (for example your 1.16 charts directory, which upgrade.md leaves unchanged by pulling the 1.17.5 charts into a new directory, or the backup copy of it from upgrade.md, restored into a separate directory), not from the directory with the 1.17.5 charts, because the chart paths (`apigee-virtualhost/` and so on) and the CRD path are relative.
+The following commands assume you are using the charts from the previous version (v1.16.x), as the source says. Run them from a directory that holds the 1.16 charts (for example your 1.16 charts directory, which upgrade.md leaves unchanged by pulling the 1.17.8 charts into a new directory, or the backup copy of it from upgrade.md, restored into a separate directory), not from the directory with the 1.17.8 charts, because the chart paths (`apigee-virtualhost/` and so on) and the CRD path are relative.
 
 Revert the charts in this order: `apigee-virtualhost` (each environment group), `apigee-env` (each environment), `apigee-org`, `apigee-ingress-manager`, `apigee-redis`, `apigee-telemetry`, `apigee-datastore`, `apigee-operator`.
 
@@ -130,14 +130,14 @@ helm uninstall valkey --namespace APIGEE_NAMESPACE
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Caution from the source: "Don't use the `helm rollback` command to roll back version 1.17.4 to an earlier version. The `valkey` release has no earlier revision, and you uninstall it only after all runtime pods use `ApigeeRedis` again." For other rollbacks, if you know the last release version, you can use `helm rollback` instead of the `helm upgrade` commands.
 - Skipping the conversion webhook removal makes the CRD step fail with `spec.conversion.strategy: Required value`; the 1.17 CRDs add a conversion webhook to these CRDs and the 1.16 CRDs do not have one. The three `kubectl patch crd` commands change cluster-scoped resources.
 - The commands of the omitted charts (`apigee-org`, `apigee-ingress-manager`, `apigee-redis`, `apigee-telemetry`, `apigee-datastore`) use the same `helm upgrade ... --install --namespace APIGEE_NAMESPACE --atomic -f 1.16_OVERRIDES_FILE` form as the operator command; the source shows each one.
 - Moving the runtime back to `ApigeeRedis` resets the rate-limit counters to zero; while the runtime pods restart, old and new pods keep separate counters.
 - 1.17.4 to 1.17.3: if the `ApigeeRedis` state is not `running`, do not continue and contact Google Cloud Customer Care. If your Apigee namespace is not `apigee`, edit `apigee-operator/etc/crds/default/kustomization.yaml` and replace the `namespace` value. Order: revert each environment group, each environment and the organization first; after the organization is reverted it no longer names the `ApigeeValkey` resource, the operator moves the runtime back to `ApigeeRedis` and the runtime pods restart. Each runtime pod must list the init container `apigee-redis-envoy-readiness`; wait until all pods restarted before continuing. Version 1.17.3 runs the operator with `ao.args.valkeyBackend` set to `false`.
 - `helm uninstall valkey` removes the Valkey release; run it only after every runtime pod uses `ApigeeRedis` again. Try rollbacks in a disposable cluster first.
-- Adapted from the official docs: the source pulls the 1.17.3 charts with `mkdir -p PREVIOUS_CHARTS_DIR` and goes on to `helm upgrade ... -f PREVIOUS_OVERRIDES_FILE` without copying any file into the new directory. The overrides refer to TLS files in `apigee-virtualhost/` and to service account files in the chart directories with chart-relative paths (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides, retrieved 2026-11-30), so this page uses `mkdir` without `-p` and copies these files first, as upgrade.md does for the 1.17.5 charts.
+- Adapted from the official docs: the source pulls the 1.17.3 charts with `mkdir -p PREVIOUS_CHARTS_DIR` and goes on to `helm upgrade ... -f PREVIOUS_OVERRIDES_FILE` without copying any file into the new directory. The overrides refer to TLS files in `apigee-virtualhost/` and to service account files in the chart directories with chart-relative paths (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides, retrieved 2026-11-30), so this page uses `mkdir` without `-p` and copies these files first, as upgrade.md does for the 1.17.8 charts.
 - Cassandra backups are not interchangeable across mixed hybrid versions until all clusters run the same version (see the preparation page).
 
 ## Related

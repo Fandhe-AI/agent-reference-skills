@@ -103,7 +103,7 @@ kubectl --context RUNTIME_CLUSTER -n APIGEE_NAMESPACE get apigeedatastore defaul
 | cert-manager | Yes | Yes |
 | Apigee CRDs and the `apigee-operator` chart | Yes | Yes |
 | `apigee-datastore` chart | Yes, with the Cassandra pods | Yes, with `replicaCount: 0` and no Cassandra pods |
-| All other hybrid charts (`apigee-telemetry`, `apigee-redis`, `apigee-ingress-manager`, `apigee-org`, `apigee-env`, `apigee-virtualhost`) | No | Yes |
+| All other hybrid charts (`apigee-telemetry`, `apigee-redis`, `apigee-valkey` (version 1.17.4 and later), `apigee-ingress-manager`, `apigee-org`, `apigee-env`, `apigee-virtualhost`) | No | Yes |
 
 ### Sync signals
 
@@ -127,7 +127,7 @@ Alert expressions from the source: `time() - external_endpoint_sync_last_success
 - Destructive warning: scale the ring in the Cassandra cluster in multiples of three, ensure node capacity, and do not run `nodetool decommission` manually before decreasing the number of pods (the StatefulSet and operator become inconsistent and the decrease stops). Try scaling in a disposable project first.
 - All clusters and regions of one organization must use one Cassandra ring.
 - Distance line: shared VPC and Private Service Connect are in `gcp-networking`; Secret Manager and cert-manager integrations in `gcp-security`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-external (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-external (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
