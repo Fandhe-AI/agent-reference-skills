@@ -1,6 +1,6 @@
 # AWS Lambda Event Functions
 
-Deploy Hono to AWS Lambda (Node.js 18+). Use the `@hono/aws-lambda` adapter and CDK for infrastructure.
+Deploy Hono to AWS Lambda Event Functions (Node.js 18+). Use the `@hono/aws-lambda` adapter and CDK for infrastructure.
 
 ## Signature / Usage
 

@@ -37,4 +37,4 @@ app.get('/', async (c, next) => {
 ## Related
 
 - [Basic](./basic.md)
-- [AWS Lambda](./aws-lambda.md)
+- [AWS Lambda Event Functions](./aws-lambda.md)
