@@ -6,7 +6,7 @@ Dynamic font loading and fallback font configuration for the Rive web runtime.
 
 Register the fallback callback before Rive begins rendering.
 
-```javascript
+```ts
 import { RiveFont, decodeFont, Rive } from "@rive-app/webgl2";
 
 const THAI_FALLBACK_FONT_URL =
@@ -97,6 +97,7 @@ How fonts are chosen and loaded:
 - Fetched Noto fonts are requested from `cdn.jsdelivr.net` by default, so the page needs network access to that host. If your page uses a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP), allow the host in `connect-src`.
 - In the `@rive-app/webgl2` 2.61.0 type definitions, `setFallbackFontFetch()` is marked experimental and also accepts `false` / `null` to stop, or `{ url }` to fetch the font packages from another host; `setSystemLanguages()` takes BCP 47 tags, and passing nothing follows `navigator.languages`.
 - Since 2.60.0, fallback glyphs from a variable fallback font draw at the text's weight (https://github.com/rive-app/rive-wasm/releases/tag/2.60.0).
+- The official page labels the fallback callback example `javascript`, but the callback parameters carry TypeScript type annotations, which are a syntax error in plain JavaScript. It is labeled `ts` here with the code unchanged.
 - Source: https://rive.app/docs/runtimes/web/fonts.md (fetched 2026-12-23)
 
 ## Related
