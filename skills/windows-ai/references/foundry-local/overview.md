@@ -6,7 +6,10 @@ Foundry Local is an end-to-end local AI solution for shipping applications that 
 
 ```bash
 winget install Microsoft.FoundryLocal
-foundry model run qwen2.5-0.5b
+```
+
+```bash
+foundry run qwen2.5-0.5b
 ```
 
 ## Options / Props
@@ -22,6 +25,7 @@ foundry model run qwen2.5-0.5b
 
 ## Notes
 
+- CLI source: https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli (retrieved 2026-12-23; page updated 2026-10-19)
 - Runs entirely on-device. Prompts and model outputs never leave the device during inference; the network is only used to download models/execution providers and for optional diagnostics.
 - Supported platforms: Windows, macOS (Apple silicon), and Linux. No Azure subscription is required.
 - Not designed as a multi-user server inference stack (no request queuing, continuous batching, or GPU sharing across concurrent clients). For that, use a dedicated server framework (for example vLLM, Triton).

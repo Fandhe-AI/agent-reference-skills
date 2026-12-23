@@ -4,6 +4,7 @@
 |------|-------------|------|
 | Windows ML APIs | Overview of the API surface behind Windows ML, shipped in… | [api-reference.md](./api-reference.md) |
 | Bring your own execution providers | An alternative to Windows ML's ExecutionProviderCatalog… | [bring-your-own-eps.md](./bring-your-own-eps.md) |
+| CGC backend (experimental) | Windows-native GPU backend that compiles models for Direct3D 12; validated models, compiled forms, deployment… | [cgc-backend.md](./cgc-backend.md) |
 | Check execution provider versions in Windows ML | Check which version of an execution provider is installed… | [check-ep-versions.md](./check-ep-versions.md) |
 | Install and deploy Windows ML | Two deployment modes for the Windows ML Runtime… | [deployment-bootstrap.md](./deployment-bootstrap.md) |
 | Efficiency tips for Windows ML inference | Reduce power, memory, and background overhead of inference… | [efficiency-tips.md](./efficiency-tips.md) |
@@ -29,6 +30,7 @@
 | Use multiple versions of ONNX Runtime in an app | Run Windows ML's ONNX Runtime alongside another in a separate process… | [multiple-onnx-versions.md](./multiple-onnx-versions.md) |
 | ONNX Runtime inference in Windows ML | Windows ML ships a shared ONNX Runtime; same APIs as standalone… | [onnx-runtime-inference.md](./onnx-runtime-inference.md) |
 | ONNX Runtime versions in Windows ML | Which ORT version ships with each Windows ML release… | [onnx-versions.md](./onnx-versions.md) |
+| Distribute models with optional MSIX packages | Content-only optional package holding model files: manifest, pack, sign, verify, install, load, remove… | [optional-msix-models.md](./optional-msix-models.md) |
 | What is Windows ML | Unified, high-performance local AI inferencing framework… | [overview.md](./overview.md) |
 | Register Windows ML execution providers | Register installed execution providers with ONNX Runtime… | [register-execution-providers.md](./register-execution-providers.md) |
 | Run generative AI models with Windows ML (Preview) | Run LLMs and generative models with ONNX Runtime GenAI… | [run-genai-onnx-models.md](./run-genai-onnx-models.md) |
@@ -41,14 +43,23 @@
 | Windows ML samples | Samples for using Windows ML across languages and frameworks… | [samples.md](./samples.md) |
 | Select execution providers | Two ways to configure which EP and device ONNX Runtime uses… | [select-execution-providers.md](./select-execution-providers.md) |
 | Windows ML execution providers | Execution providers included or downloadable for ONNX Runtime… | [supported-execution-providers.md](./supported-execution-providers.md) |
+| Chat completion Task (experimental) | Chat template, message history, streaming events, prefix reuse, threading rules… | [tasks-chat-completion.md](./tasks-chat-completion.md) |
+| Choose how a Task runs your model (experimental) | Load call decides the engine; CGC, llama.cpp, exported graphs, program cache, speculative decoding… | [tasks-choose-model-path.md](./tasks-choose-model-path.md) |
+| Decision Task (experimental) | Typed questions (choice, score, yes/no) over a state with per-option probabilities… | [tasks-decision.md](./tasks-decision.md) |
+| Windows ML Task APIs overview (experimental) | Text generation, chat completion, speech recognition, and decision Tasks over your own model… | [tasks-overview.md](./tasks-overview.md) |
 | Windows ML third-party notices | License terms for the optional, dynamically downloaded third-party components of Windows ML:… | [third-party-notices.md](./third-party-notices.md) |
 | Windows ML walkthrough | End-to-end walkthrough of running ResNet-50 image classification… | [tutorial.md](./tutorial.md) |
 | Update execution providers in Windows ML | Compatible EP updates are installed automatically by Windows ML… | [update-eps.md](./update-eps.md) |
 | WebGPU execution provider | GPU execution provider using WebGPU (DirectX 12); no longer experimental from Windows ML 2.5.96… | [webgpu-ep.md](./webgpu-ep.md) |
 | Use Windows ML CLI (winml-cli) with AI Agents | The `microsoft/winml-cli` repository ships three agent skills (`use-winml-cli`,… | [winml-cli-agent-skill.md](./winml-cli-agent-skill.md) |
+| CGC GPU memory and timing measurement (experimental) | DXGI + ETW steady GPU memory and GPU timing capture, CPU-fallback policy… | [winml-cli-cgc-gpu-measurement.md](./winml-cli-cgc-gpu-measurement.md) |
+| CGC samples with winml-cli (experimental) | ResNet-50 PyTorch to CGIR and YOLO11 ONNX to CGIR walkthroughs… | [winml-cli-cgc-samples.md](./winml-cli-cgc-samples.md) |
+| CGC setup with winml-cli (experimental) | Wheel install, MLIR export, and perf commands per input format… | [winml-cli-cgc-setup.md](./winml-cli-cgc-setup.md) |
+| CGC text generation benchmark (experimental) | `winml perf --backend cgc` for GGUF / safetensors: options, GPU selection, capacity, program cache, report… | [winml-cli-cgc-text-generation.md](./winml-cli-cgc-text-generation.md) |
 | winml analyze | Inspect ONNX operator and pattern support for a target execution provider before runtime… | [winml-cli-cmd-analyze.md](./winml-cli-cmd-analyze.md) |
 | winml build | Run the entire Windows ML CLI pipeline (export → optimize → quantize → compile) in one command.… | [winml-cli-cmd-build.md](./winml-cli-cmd-build.md) |
 | winml catalog | Browse the curated Windows ML CLI catalog of validated models and benchmarks. It lists… | [winml-cli-cmd-catalog.md](./winml-cli-cmd-catalog.md) |
+| winml cgc (experimental) | Inspect D3D12 adapters and driver-declared MLIR patterns, dumps, redist search order… | [winml-cli-cmd-cgc.md](./winml-cli-cmd-cgc.md) |
 | winml compile | Compile an ONNX model to an EP-specific format for fast runtime loading. Use it as the final… | [winml-cli-cmd-compile.md](./winml-cli-cmd-compile.md) |
 | winml config | Generate a reusable build configuration for a Hugging Face model or ONNX file. It produces a… | [winml-cli-cmd-config.md](./winml-cli-cmd-config.md) |
 | winml eval | Evaluate task quality or compare outputs with a reference, using supported ONNX and PyTorch… | [winml-cli-cmd-eval.md](./winml-cli-cmd-eval.md) |
