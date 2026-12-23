@@ -1240,7 +1240,7 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; `hermes cloud` and the dashboard migration preview updated to v1.0.8, 2026-12-23)
 - v1.0.3: the Desktop and dashboard System pages have a **Debug share** button that sends the private `--nous` bundle (always redacted); the v1.0.2 page described a dashboard "Share debug report" button that uploaded the public summary, and the gateway `/debug upload` command alone now uploads that summary.
 
 ### Migration (v0.23 -> v1.0)

@@ -85,7 +85,7 @@ Comparison:
 
 | Approach | When to use |
 |----------|-------------|
-| `cronjob --no-agent` | Recurring watchdogs / alerts / metrics that need no reasoning |
+| `cronjob_manage` with `no_agent` | Recurring watchdogs / alerts / metrics that need no reasoning |
 | `cronjob_manage` (LLM) | Message content requires reasoning |
 | OS cron + `curl` to a webhook subscription | Hermes itself might be unhealthy |
 
