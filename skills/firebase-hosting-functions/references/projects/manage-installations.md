@@ -4,7 +4,7 @@ source: https://firebase.google.com/docs/projects/manage-installations
 
 # Manage Firebase installations
 
-The Firebase installations service gives each installation of an app a Firebase installation ID (FID). Cloud Messaging, Remote Config, Performance Monitoring, and other services use it. You usually do not call the SDK directly; you can, for example to target, authenticate, or delete installations.
+The Firebase installations service gives each installation of an app a Firebase installation ID (FID). Cloud Messaging, Remote Config, Performance Monitoring, and other services use it. You usually do not need to call the SDK directly; you do, for example, to target, authenticate, or delete installations.
 
 ## Signature / Usage
 
