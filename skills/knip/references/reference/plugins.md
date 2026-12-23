@@ -25,4 +25,5 @@ Individual plugin pages: `https://knip.dev/reference/plugins/[name]`
 ## Notes
 
 - Plugin list regenerated from the knip@6.55.0 docs (223 plugins; the knip@6.45.1 docs listed 207; added since 6.45.1: electron-builder, Ember, ember-template-lint, env, env-cmd, Firebase, git-hooks, Maestro, oxc-node, Remotion, Rslint, Rspress, start-server-and-test, Trigger.dev, ts-node-dev, vite-node; the knip@6.41.0 docs listed 177 and the previous version of this page 155). Plugins added since 6.41.0: @solidjs/vite-plugin, AWS CDK, Borp, Buf, Electron Forge, Evalite, Expo Router (split from the Expo plugin per the 6.41.0 release), filesystem-routing, Flue, Jasmine, kysely-codegen, Lingui, Marko, Mastra, MCP, MikroORM, mise, OpenClaw, osls, pre-commit, PurgeCSS, Railway, retry-cli, textlint, tsd, tsrs, Turborepo, TypeScript Content Mapper, Varlock, Web Test Runner
-- Source: https://knip.dev/reference/plugins (knip@6.55.0 docs, retrieved 2026-12-10)
+- The knip@6.57.0 docs still list 223 plugins, while the source (`packages/knip/src/plugins/`) and `schema.json` at the same tag also contain `@babel/node`, `Cloudflare` (added in 6.57.0, #2639) and `Supabase`, which are not on the list
+- Source: https://knip.dev/reference/plugins (knip@6.57.0 docs, retrieved 2026-12-23)
