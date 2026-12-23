@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | `CreateCluster` | The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. | [operations-1.md](operations-1.md#createcluster) |
-| `CreateStream` | Creates a new change data capture (CDC) stream for a cluster. | [operations-1.md](operations-1.md#createstream) |
+| `CreateStream` | Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. | [operations-1.md](operations-1.md#createstream) |
 | `DeleteCluster` | Deletes a cluster in Amazon Aurora DSQL. | [operations-1.md](operations-1.md#deletecluster) |
 | `DeleteClusterPolicy` | Deletes the resource-based policy attached to a cluster. | [operations-1.md](operations-1.md#deleteclusterpolicy) |
 | `DeleteStream` | Deletes a stream from a cluster. | [operations-1.md](operations-1.md#deletestream) |
