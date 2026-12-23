@@ -24,10 +24,19 @@ Wizard: **Proxy development > API proxies > Create**, **LLM** template, select p
 
 Gemini (Agent Platform OpenAI-compatible endpoint; put the model, for example `google/gemini-2.5-flash`, in the request body):
 
+Adapted (not in the official docs): the official Gemini target has no `<Authentication>` element; `<GoogleAccessToken>` is added so that the hand-authored bundle sends the deployment service account's token.
+
 ```xml
 <!-- apiproxy/targets/default.xml -->
 <TargetEndpoint name="default">
   <HTTPTargetConnection>
+    <Authentication>
+      <GoogleAccessToken>
+        <Scopes>
+          <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+        </Scopes>
+      </GoogleAccessToken>
+    </Authentication>
     <URL>https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/openapi/chat/completions</URL>
   </HTTPTargetConnection>
 </TargetEndpoint>
@@ -35,10 +44,19 @@ Gemini (Agent Platform OpenAI-compatible endpoint; put the model, for example `g
 
 Claude (native Agent Platform endpoint):
 
+Adapted (not in the official docs): the official Claude target has no `<Authentication>` element; `<GoogleAccessToken>` is added so that the hand-authored bundle sends the deployment service account's token.
+
 ```xml
 <!-- apiproxy/targets/default.xml -->
 <TargetEndpoint name="default">
   <HTTPTargetConnection>
+    <Authentication>
+      <GoogleAccessToken>
+        <Scopes>
+          <Scope>https://www.googleapis.com/auth/cloud-platform</Scope>
+        </Scopes>
+      </GoogleAccessToken>
+    </Authentication>
     <URL>https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/anthropic/models/claude-opus-4:rawPredict</URL>
   </HTTPTargetConnection>
 </TargetEndpoint>
@@ -75,7 +93,7 @@ curl -X POST \
 
 ### Caller authentication (before deploying)
 
-Adapted (not in the official docs): the official bundle does not authenticate callers; a VerifyAPIKey policy and a ProxyEndpoint that attaches it to the request PreFlow are added.
+Adapted (not in the official docs): the official bundle does not authenticate callers; a VerifyAPIKey policy, an AssignMessage policy that removes the caller's `x-api-key` header so that it is not forwarded to the provider, and a ProxyEndpoint that attaches both to the request PreFlow are added.
 
 ```xml
 <!-- apiproxy/policies/VA-VerifyAPIKey.xml -->
@@ -85,11 +103,24 @@ Adapted (not in the official docs): the official bundle does not authenticate ca
 ```
 
 ```xml
+<!-- apiproxy/policies/AM-RemoveApiKey.xml -->
+<AssignMessage name="AM-RemoveApiKey">
+  <AssignTo createNew="false" transport="http" type="request"/>
+  <Remove>
+    <Headers>
+      <Header name="x-api-key"/>
+    </Headers>
+  </Remove>
+</AssignMessage>
+```
+
+```xml
 <!-- apiproxy/proxies/default.xml -->
 <ProxyEndpoint name="default">
   <PreFlow name="PreFlow">
     <Request>
       <Step><Name>VA-VerifyAPIKey</Name></Step>
+      <Step><Name>AM-RemoveApiKey</Name></Step>
     </Request>
   </PreFlow>
   <HTTPProxyConnection>
@@ -210,8 +241,9 @@ Set `<StatusCode>` to `400` or higher to return the provider's error envelope:
 
 ## Notes
 
-- **Add caller authentication.** The official bundle examples authenticate Apigee to the provider but not the caller, so anyone who can reach the proxy can send billable requests. Attach a VerifyAPIKey (or OAuthV2) policy to the request PreFlow before deploying; do not deploy a wizard-created proxy before the policy is attached.
-- Adapted from the official docs: the VerifyAPIKey policy, the ProxyEndpoint PreFlow and the `x-api-key` header in the OpenAI test request are not in the source. Send the same header in Gemini and Claude requests.
+- **Add caller authentication.** The official bundle examples do not authenticate the caller, so anyone who can reach the proxy can send billable requests. Attach a VerifyAPIKey (or OAuthV2) policy to the request PreFlow before deploying; do not deploy a wizard-created proxy before the policy is attached.
+- Adapted from the official docs: the `<Authentication>` element in the Gemini and Claude targets, the VerifyAPIKey and AssignMessage (header removal) policies, the ProxyEndpoint PreFlow and the `x-api-key` header in the OpenAI test request are not in the source. Send the same header in Gemini and Claude requests.
+- Outbound authentication for Gemini and Claude: the source says to configure it, but its target XML shows only `<URL>`. The added `<Authentication>` element follows the Google authentication overview, which lists TargetEndpoint as a supported context (https://docs.cloud.google.com/apigee/docs/api-platform/security/google-auth/overview, retrieved 2026-12-23); deploy with a service account.
 - The source says the OpenAI proxy reads the key from the KVM but shows no policy that does so. A hand-authored bundle needs its own policies for this (for example KeyValueMapOperations to read `api-key` and AssignMessage to set the outbound `Authorization` header).
 - Do not leave a real OpenAI key in shell history: the `OPENAI_API_KEY` in the KVM command is a placeholder.
 - Set `defaultFormat` on `<ProxyOperationMode>` so that request-path faults (Quota, VerifyAPIKey, OAuth, SpikeArrest) use the provider's format.
