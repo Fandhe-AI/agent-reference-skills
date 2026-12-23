@@ -39,7 +39,7 @@ distributionUrl = https\://services.gradle.org/distributions/gradle-9.6.0-bin.zi
 - Minimum Android Studio / AGP versions by Android API level (about-agp): API 37.2 needs Android Studio Quail 4 (2026.1.4) / AGP 9.4.0; 37.1 needs Quail 4 (2026.1.4) / AGP 9.3.1; API 37.0 needs Android Studio Panda 3 (2025.3.3 Patch 1) / AGP 9.1.1; 36.1 needs Narwhal 3 Feature Drop (2025.1.3) / AGP 8.13.0; 36 needs Meerkat (2024.3.1 Patch 1) / AGP 8.9.1; 35 needs Koala Feature Drop (2024.2.1) / AGP 8.6.0; 34 needs Hedgehog (2023.1.1) / AGP 8.1.1; 33 needs Flamingo (2022.2.1) / AGP 7.2.
 - Table values are current as of AGP 9.5; check `developer.android.com/build/releases/gradle-plugin` for the latest release's table before relying on older entries.
 - Source: https://developer.android.com/build/releases/about-agp (fetched 2026-12-23; page last updated 2026-12-22 UTC).
-- Source: https://developer.android.com/build/releases/gradle-plugin (not re-checked on 2026-12-23).
+- Source: https://developer.android.com/build/releases/gradle-plugin (earlier fetch date not recorded; not re-checked on 2026-12-23).
 
 ## Related
 
