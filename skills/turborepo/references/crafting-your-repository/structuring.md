@@ -73,7 +73,7 @@ Avoids barrel files and allows conditional exports. IDE autocomplete works corre
 
 ## Notes
 
-- Nested packages are not supported (`apps/**` is invalid).
+- Nested packages like `apps/**` or `packages/**` are not supported. Putting a package at `apps/a` and another at `apps/a/b` results in the package at `apps/a` using all child directories, including `apps/a/b/**`.
 - Group packages by directory with globs like `packages/*` and `packages/group/*` and do not create `packages/group/package.json`.
 - A lockfile is required; without one `turbo` may behave unpredictably (it uses the lockfile to understand dependencies between Internal Packages).
 - `create-turbo` starts from a valid structure (`pnpm dlx` / `yarn dlx` / `npx` / `bunx` / `nubx` / `aubx create-turbo@latest`).

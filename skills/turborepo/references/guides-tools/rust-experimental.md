@@ -47,6 +47,8 @@ turbo run build --filter=my-cargo-binary
 turbo run test --affected
 ```
 
+If other languages share the name `vercel-blob`, `vercel-blob#test` selects all matching tasks. Use [`--filter=rust:vercel-blob`](https://turborepo.dev/docs/reference/run#filtering-by-toolchain) or `rust:vercel-blob#test` to select only the Rust crate.
+
 ## Options / Props
 
 Built-in tasks:
@@ -95,6 +97,22 @@ Your own tasks: enable `experimentalTaskCommand` and set the task's `command` (a
 }
 ```
 
+### Affected tests
+
+On macOS, Linux, and Windows, the workspace package's `test` task uses [Cargo's unit graph](https://doc.rust-lang.org/cargo/reference/unstable.html#unit-graph) to select affected crates. This requires nightly Cargo with `--unit-graph` support. Turborepo uses the active toolchain and does not install or switch to nightly for test selection.
+
+Turborepo adds `--exclude <crate>` for every unaffected crate. If only integration test binaries are affected, Turborepo also adds `--test <name>` for each selected target. If no tests are affected, the task does not run. On stable Cargo or when the graph or changes are unavailable, the task runs the full workspace suite. A clean checkout without changes also runs the full suite.
+
+```bash
+turbo run test
+```
+
+```txt
+affected tests: acme-rust#test runs the tests of 2 of 14 crates
+```
+
+The output line is printed to stderr. See the [`turbo trace` page](../cli/trace.md) for how the tests are selected.
+
 ## Notes
 
 - The official built-in tasks table lists the `run` row as `turbo run`, meaning the `run` task; invoke it as `turbo run run` (bare `turbo run` is the run subcommand with no task).
@@ -111,3 +129,4 @@ Your own tasks: enable `experimentalTaskCommand` and set the task's `command` (a
 - [Python (experimental support)](./python-experimental.md)
 - [Go (experimental support)](./go-experimental.md)
 - [Multi-language support](../guides/multi-language.md)
+- [turbo trace](../cli/trace.md)

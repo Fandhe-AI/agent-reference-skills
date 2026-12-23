@@ -15,6 +15,14 @@ turbo <task>        # run は省略可能
 turbo run build test lint check-types
 ```
 
+## タスク未指定（task picker）
+
+```sh
+turbo run
+```
+
+対話端末では検索可能な task picker が開く。`--filter` / `--affected` / `--dry` で表示を絞り込める。CI・非対話・リダイレクト・`TERM=dumb`・設定済みの実行可能タスクが無い場合は、一覧を出力して終了コード `1`。
+
 ## turbo run のフィルタリング
 
 ```sh
@@ -43,6 +51,16 @@ turbo run web#build docs#lint
 
 # 除外
 turbo run build --filter=./apps/* --filter=!./apps/admin
+```
+
+## toolchain によるフィルター
+
+接頭辞（`javascript:` / `rust:` / `python:` / `go:`）で toolchain を限定する。接頭辞なしの名前は有効な全 toolchain に一致。
+
+```sh
+turbo run build --filter=rust:vercel-blob
+turbo run python:vercel-blob#build
+turbo run build --filter='go:*'
 ```
 
 ## タグによるフィルター
@@ -158,6 +176,14 @@ turbo query affected --packages my-app --exit-code
 
 `--exit-code` は影響なしで `0`、影響ありで `1`、エラーで `2` を返す（JSON は引き続き stdout に出力）。チェックアウトが浅いと全パッケージが変更扱いになる。
 
+## テスト影響分析（turbo trace、実験的）
+
+```sh
+TURBO_EXPERIMENTAL_TRACE=1 turbo trace affected
+```
+
+実験的機能で `turbo --help` に出ない。単体コマンドは Windows 非対応。詳細は `references/cli/trace.md`。
+
 ## デバッグ情報（turbo info）
 
 ```sh
@@ -189,6 +215,6 @@ turbo telemetry disable   # テレメトリーを無効化
 | フラグ | 説明 |
 |---|---|
 | `--color` | カラー出力を強制 |
-| `--no-color` | カラー出力を無効化 |
+| `--no-color` | カラー出力を無効化。タスク出力（実行中・キャッシュ再生）の色も除く。ログファイルは元のまま。環境変数 `NO_COLOR` でも可 |
 | `--no-update-notifier` | バージョン更新通知を無効化 |
 | `--cwd <path>` | 作業ディレクトリを指定 |

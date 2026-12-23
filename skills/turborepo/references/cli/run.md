@@ -8,7 +8,7 @@ turbo run [tasks] [options] [-- [args passed to tasks]]
 
 - `turbo run` is aliased to `turbo` (`turbo run build lint` = `turbo build lint`). Using `turbo run` in CI and `turbo` with global `turbo` locally is recommended.
 - Arguments after `--` are passed to the underlying scripts of **all** tasks named in the command.
-- With no tasks, `turbo run` lists the tasks available for the packages in the repository.
+- With no tasks in an interactive terminal, `turbo run` opens a searchable task picker (see Notes); elsewhere it prints the available tasks and exits with status `1`.
 - Yarn v1 consumes the first `--`, so use `-- --` (e.g. `yarn turbo run build -- -- --sourcemap`).
 
 ## Options / Props
@@ -79,10 +79,26 @@ turbo run [tasks] [options] [-- [args passed to tasks]]
 
   | Target type | Description | Example |
   |---|---|---|
-  | Package | Select a package by its `package.json` name | `turbo run build --filter=ui` |
+  | Package | Select packages by name or by toolchain and name | `turbo run build --filter=ui` |
   | Directory | Select by directory; **wrapped in `{}` when used with other filters** | `turbo run build --filter=./apps/*` |
   | Git commits | Packages with source control changes; **wrapped in `[]`** | `turbo run build --filter=[HEAD^1]` |
 
+- Filtering by toolchain: a package name matches every enabled toolchain (if Rust and Python both have `vercel-blob`, `turbo run build --filter=vercel-blob` and `turbo run vercel-blob#build` select both builds). Use `javascript:`, `rust:`, `python:`, or `go:` to select one toolchain; the prefixes work even when the package name is unique.
+  ```bash
+  turbo run build --filter=rust:vercel-blob
+  turbo run python:vercel-blob#build
+  turbo run build --filter='go:*'
+  ```
+- Task picker: in an interactive terminal, `turbo run` without tasks opens a searchable picker for the configured tasks in scope:
+  ```bash
+  turbo run
+  ```
+  - Type to filter by task or package name (`Tab` to clear, `Backspace` to edit).
+  - Group by **Tasks** or **Packages** with `←` / `→`.
+  - Move with `↑` / `↓`; toggle individual tasks or entire groups with `Space`.
+  - Run the focused or selected tasks with `Enter` (cancel with `Esc` / `Ctrl+C`).
+  - `--filter`, `--affected`, and `--dry` narrow the tasks shown and are preserved when the selected tasks run.
+  - In CI, non-interactive or redirected output, `TERM=dumb`, or repositories with no configured executable tasks, `turbo run` prints the available tasks and exits with status `1`.
 - Microsyntaxes:
 
   | Syntax | Meaning |
@@ -107,8 +123,8 @@ turbo run [tasks] [options] [-- [args passed to tasks]]
   turbo run build --affected --filter=!docs
   TURBO_SCM_BASE=development turbo run build --affected
   ```
-- Official docs (v2.11.11): a blobless clone with full history (`git clone --filter=blob:none`, without `--depth`) gives the comparison the history it needs. With `actions/checkout`, set `filter: blob:none` and `fetch-depth: 0`. (Earlier v2.11.8 docs suggested `--filter=blob:none --depth=0`, which Git rejects with `fatal: depth 0 is not a positive number`.) To get full history on an existing shallow checkout, run `git fetch --unshallow`.
-- Source: https://turborepo.dev/docs/reference/run (vercel/turborepo tag v2.11.11, fetched 2026-11-14).
+- Official docs (v2.11.17): a blobless clone with full history (`git clone --filter=blob:none`, without `--depth`) gives the comparison the history it needs. With `actions/checkout`, set `filter: blob:none` and `fetch-depth: 0`. (Earlier v2.11.8 docs suggested `--filter=blob:none --depth=0`, which Git rejects with `fatal: depth 0 is not a positive number`.) To get full history on an existing shallow checkout, run `git fetch --unshallow`.
+- Source: https://turborepo.dev/docs/reference/run (vercel/turborepo tag v2.11.17, fetched 2026-12-23).
 - Advanced filter examples:
   ```bash
   turbo run build --filter={./apps/*}[HEAD^1]      # changed packages in apps

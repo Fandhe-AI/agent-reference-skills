@@ -35,7 +35,6 @@ TURBO_CACHE_DIR=.cache/turbo turbo run build --cache-dir=./my-cache   # flag win
 | Behavior | Flag | Environment variable | turbo.json |
 |---|---|---|---|
 | Disable version print | - | `TURBO_PRINT_VERSION_DISABLED` | - |
-| Disable telemetry message | - | `TURBO_TELEMETRY_MESSAGE_DISABLED` | - |
 | Disable global `turbo` warning | - | `TURBO_GLOBAL_WARNING_DISABLED` | - |
 | No update notifier | - | `TURBO_NO_UPDATE_NOTIFIER` | `noUpdateNotifier` |
 

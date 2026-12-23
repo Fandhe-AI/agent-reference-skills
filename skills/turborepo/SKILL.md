@@ -2,7 +2,7 @@
 name: turborepo
 description: >
   Turborepo (高速モノレポビルドシステム) リファレンス。
-  turbo.json、turbo run、dependsOn、task tags、キャッシュ (local / remote)、
+  turbo.json、turbo run、turbo trace、dependsOn、task tags、キャッシュ (local / remote)、
   workspaces (pnpm / npm / yarn / bun / nub / aube)、
   --filter、turbo query affected、turbo prune、turbo gen、watch、parallel 実行、
   Remote Cache (Vercel / 自前ホスト Remote Cache API)、devEngines.packageManager、
@@ -15,7 +15,7 @@ user-invocable: false
 Turborepo — JavaScript / TypeScript モノレポ向け高性能ビルドシステム。
 turbo.json の設定、タスク管理、キャッシュ、各種ツール統合時に参照する。
 
-対象: Turborepo v2.11.11 (source: vercel/turborepo apps/docs/content/docs @ v2.11.11)
+対象: Turborepo v2.11.17 (source: vercel/turborepo apps/docs/content/docs @ v2.11.17)
 
 ## ディレクトリ構成
 
@@ -108,6 +108,7 @@ skills/turborepo/
       prune.md
       query.md
       run.md
+      trace.md
       watch.md
     remote-cache-api/
       README.md
@@ -164,8 +165,8 @@ skills/turborepo/
 | Next.js、Nuxt、SvelteKit、Vite、Rsbuild、フレームワークバインディング | guides-frameworks | [references/guides-frameworks/README.md](references/guides-frameworks/README.md) |
 | GitHub Actions、Vercel、GitLab CI、CircleCI、Buildkite、Travis CI | guides-ci-vendors | [references/guides-ci-vendors/README.md](references/guides-ci-vendors/README.md) |
 | TypeScript、ESLint、Biome、Oxc、Tailwind CSS、Jest、Vitest、Playwright、Storybook、Prisma、Docker、shadcn/ui、Rust / Python / Go (実験的なネイティブワークスペース) | guides-tools | [references/guides-tools/README.md](references/guides-tools/README.md) |
-| turbo.json 設定、タスク tags、deferred input hashing、futureFlags、パッケージ設定 (extends)、システム環境変数 (TURBO_*)、グロブ仕様 | configuration | [references/configuration/README.md](references/configuration/README.md) |
-| turbo run、turbo watch、turbo gen、turbo prune、turbo query (affected の理由 reasons を含む)、turbo boundaries、その他 CLI コマンド、フラグ一覧 | cli | [references/cli/README.md](references/cli/README.md) |
+| turbo.json 設定、タスク tags、deferred input hashing、futureFlags、パッケージ設定 (extends)、システム環境変数 (TURBO_*, NO_COLOR)、グロブ仕様 | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| turbo run、turbo watch、turbo gen、turbo prune、turbo query (affected の理由 reasons を含む)、turbo boundaries、turbo trace (実験的、変更が影響するテストの選択)、toolchain 接頭辞 filter、その他 CLI コマンド、フラグ一覧 | cli | [references/cli/README.md](references/cli/README.md) |
 | セルフホスト Remote Cache サーバー実装、Remote Cache API (OpenAPI)、artifacts / events エンドポイント | remote-cache-api | [references/remote-cache-api/README.md](references/remote-cache-api/README.md) |
 | エラーメッセージの原因・対処法を調べる | messages-error-docs | [references/messages-error-docs/README.md](references/messages-error-docs/README.md) |
 | モノレポセットアップ、タスクパイプライン、フィルタリング、Remote Cache、内部パッケージの典型的な使い方 | samples | [samples/README.md](samples/README.md) |
