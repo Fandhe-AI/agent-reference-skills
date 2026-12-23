@@ -92,7 +92,9 @@ export default defineMain({
 
 ### docgenTsconfig
 
-The program is always built from your preview file (`.storybook/preview.ts`) as well, so whatever it imports is seen, with the program's compiler options. Next to it (for Angular, `@storybook/angular-vite` reads this option):
+For Angular, `@storybook/angular-vite` reads this option.
+
+The program is always built from your preview file (`.storybook/preview.ts`) as well, so whatever it imports is seen, with the program's compiler options. Next to it:
 
 - `'auto'` (default): Storybook uses the closest `tsconfig.json` that includes each file, with all its compiler options, but builds the program from that tsconfig's story files (the files your `stories` entries match) and its `.d.ts` files outside `node_modules`. Your components and the files they use come in through the imports of the stories and the preview file.
 - `'full'`: Storybook uses the closest `tsconfig.json` that includes each file, and builds the program from every file that tsconfig includes, as your editor does.
