@@ -34,9 +34,9 @@ https://storage.googleapis.com/cloud-samples-data/gen-app-builder/search/cymbal-
 
 ### User journey in the web app (Get started)
 
-- Experiences: the web app (query company data, create documents in Canvas, build skills or agents) and the mobile app (access company data, chat with agents, use voice and camera multimodal inputs, manage tasks on the go; guide `use-the-mobile-app`).
+- Experiences: the web app (query company data, create documents in Canvas, build skills or agents) and the mobile app (access company data, chat with agents, use voice and camera multimodal inputs, manage tasks on the go; guide `use-the-mobile-app`). In the Google Play Store and the App Store for iPhone the app is named Google Gemini Business (renamed from Google Gemini Enterprise; it shows as Gemini Business on the device). The package and bundle IDs are unchanged, so existing Mobile Device Management (MDM) configurations keep working.
 - Discover: chat with the assistant (`assistant-chat`, `assistant-organize`); tailor appearance and personalization (`configure-appearance`, `configure-personalization`); assistant actions on Google Workspace and approved third-party apps such as Jira or Microsoft, and connector files (`assistant-use-actions`); Agent Gallery, Deep Research and Co-Scientist (`agent-gallery`, `research-assistant`, `co-scientist`); browse, install and invoke domain-specific skills (`skills`).
-- Create: documents and presentations in Canvas (`assistant-canvas`); custom images and visual media (`assistant-analyze`); Gemini Notebook Enterprise private notebooks grounded in uploaded documents, Google Drive files and web links, with audio overviews (`notebooklm-enterprise/docs/overview`, `access-notebooklm`); no-code single or multi-step agents in Workflow Builder using natural language prompts, data connectors and scheduled tasks (`workflow-builder`, `workflow-builder/edit-chat-agent`); custom skills defined as reusable instructions in a `SKILL.md` file with optional context files (`skills`).
+- Create: documents and presentations in Canvas (`assistant-canvas`); custom images and visual media (`assistant-analyze`); Gemini Notebook for business (formerly Gemini Notebook Enterprise) private notebooks grounded in uploaded documents, Google Drive files and web links, with audio overviews (`notebooklm-enterprise/docs/overview`, `access-notebooklm`); no-code single or multi-step agents in Workflow Builder using natural language prompts, data connectors and scheduled tasks (`workflow-builder`, `workflow-builder/edit-chat-agent`); custom skills defined as reusable instructions in a `SKILL.md` file with optional context files (`skills`).
 - Share: share conversations, research responses and assistant outputs (`share-conversations`); share custom agents with team members, specific Google groups or the organization-wide gallery (`workflow-builder/share-chat-agent`); import and export custom skill definitions (`skills`).
 
 ## Notes
@@ -48,8 +48,10 @@ https://storage.googleapis.com/cloud-samples-data/gen-app-builder/search/cymbal-
 - Guide names in the user journey are relative to `https://docs.cloud.google.com/gemini/enterprise/docs/`; the assistant chat, Agent Gallery and app pages of this category are agents-overview.md, configure-assistant.md and create-app.md.
 - Gemini Enterprise skills (a `SKILL.md` file that teaches the Gemini Enterprise assistant) are a feature of this product; they are not Claude Code Agent Skills.
 - The quickstart source also shows an "Intro to Gemini Enterprise" notebook and a Guide me console tour; the Get started source also links an overview video and example use cases by role (finance, HR, legal, marketing, sales, support).
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/get-started (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/use-the-mobile-app (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/release-notes (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/security-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
