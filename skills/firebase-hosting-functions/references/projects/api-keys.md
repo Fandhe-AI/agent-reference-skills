@@ -64,14 +64,14 @@ Use the key of the staging project in the staging app. Set the keys in environme
 | Performance Monitoring | `firebaseinstallations.googleapis.com`, `firebaseremoteconfig.googleapis.com`, `firebaseremoteconfigrealtime.googleapis.com`, `mobilecrashreporting.googleapis.com`, `play.googleapis.com` |
 | AI Logic | `firebasevertexai.googleapis.com` |
 
-### Is the key safe in public code?
+### Conditions for a key in public code (all are required)
 
-| Condition | Required |
+| Condition | Details |
 | --- | --- |
-| Used only for Firebase services | Yes |
-| API restrictions contain the APIs of the table above | Yes |
-| API restrictions contain any other API, especially the Generative Language API | **No** |
-| Data protected by Security Rules and App Check | Yes |
+| Used only for Firebase services | No other product or API uses the key |
+| API restrictions contain the necessary APIs | The APIs of the table above |
+| API restrictions contain **no other API** | Especially not the Generative Language API |
+| Data is protected | Security Rules and App Check |
 
 ## Notes
 

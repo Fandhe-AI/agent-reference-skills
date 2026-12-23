@@ -1,4 +1,4 @@
-# Projects, billing, and IAM
+# projects
 
 Set up and manage Firebase projects: billing, IAM roles, environments, API keys, locations, and data export.
 
