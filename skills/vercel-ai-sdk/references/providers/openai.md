@@ -431,7 +431,7 @@ console.log('Cache writes:', usage.inputTokenDetails.cacheWriteTokens);
 
 ### SVG image output
 
-`outputFormat: 'svg'` (generation and editing; `gpt-image-2.6-flare` / `-sunburst`) returns `image/svg+xml`. Edits require raster inputs (PNG, JPEG, WebP); only `n: 1` per request (pass `maxImagesPerCall: 1` for several). With SVG model selection enabled on the project, `svg` (`{ model, reasoning?: { effort } }`) configures the author model. Metadata `outputFormat` can be `png`, `webp`, `jpeg`, `gif` or `svg`, and `svgUsage` reports authoring tokens.
+`outputFormat: 'svg'` (generation and editing; `gpt-image-2.6-flare` / `-sunburst`) returns `image/svg+xml`. Edits require raster inputs (PNG, JPEG, WebP); only `n: 1` per request (pass `maxImagesPerCall: 1` for several). With SVG model selection enabled on the project, `svg` (`{ model, reasoning?: { effort } }`) configures the author model. Metadata `outputFormat` can be `png`, `webp`, `jpeg`, `gif` or `svg`, and `svgUsage` reports authoring tokens. The example uses `openai` and the type `OpenAIImageModelGenerationOptions` from `@ai-sdk/openai`, and `generateImage` from `ai`.
 
 ```ts
 const { image } = await generateImage({

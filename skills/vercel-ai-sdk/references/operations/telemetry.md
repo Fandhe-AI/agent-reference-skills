@@ -293,7 +293,7 @@ Root `invoke_agent` span attributes: `gen_ai.operation.name` (`"invoke_agent"`),
 
 `execute_tool` span attributes: `gen_ai.operation.name` (`"execute_tool"`), `gen_ai.tool.name`, `gen_ai.tool.call.id`, `gen_ai.tool.type` (`"function"`), `gen_ai.tool.call.arguments` (when `recordInputs`), `gen_ai.execute_tool.duration` (seconds), `gen_ai.tool.call.result` (when `recordOutputs`, only on success).
 
-GenAI messages are JSON arrays of objects with `role` and a `parts` array; part types are `text`, `reasoning`, `tool_call`, `tool_call_response`, `blob` (base64), `uri`. Output messages also include `finish_reason`.
+GenAI messages are JSON arrays of objects with `role` and a `parts` array; part types are `text`, `reasoning`, `tool_call`, `tool_call_response`, `blob` (base64), `uri`. Output messages also include `finish_reason`. A text part that holds an Anthropic context-compaction summary keeps the text part shape and gains a marker: `{ type: "text", content: "...", providerMetadata: { anthropic: { type: "compaction" } } }`. The marker carries only the provider and type discriminator (no signatures, cache control or other provider metadata) and is recorded in the producing output and in the input of later steps.
 
 #### Inference duration metric
 
@@ -326,7 +326,7 @@ Emits `ai.*` prefixed attributes: `ai.generateText` / `ai.generateText.doGenerat
 - Custom integrations for durable workflows normally receive recorded events after the run ends. Events can include `timestamp` (Unix milliseconds); use it for span start and end times. Integrations that can reconstruct traces across processes can implement the experimental `experimental_durable.captureContext(event)` hook, which runs in the run's first model step, before any model call (or in the reporting step when the run ends before its first model step), and returns a serializable `DurableTelemetryContext`; live model-start events then carry it in `event.durableContext` with `phase: 'live'` and the recorded operation-start event carries it with `phase: 'replay'`. Such integrations should skip replayed model events to avoid duplicate spans. Returning `undefined` selects live per-model operations instead, with no deferred replay to that integration.
 - With `generateObject` / `streamObject` (deprecated) there is no `step {n}` span; the `chat {modelId}` span is nested directly under the root span, and the `chat` spans carry `gen_ai.output.type: "json"`.
 - Tracing-channel messages are now typed by operation (`telemetryMessage.type` is `'generateText'` / `'streamText'` etc., not a lifecycle-method name) and `event.aiVersion` is available.
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/telemetry (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/telemetry (ai@7.1.19, retrieved 2026-12-24)
 - Streaming transcription: `experimental_streamTranscribe` is renamed `streamTranscription` (7.1; the `experimental_` name is deprecated, warning code `AISDK_DEP_EXPERIMENTAL_STREAM_TRANSCRIBE`); its lifecycle is still reported through the experimental `experimental_onStreamTranscriptionStart` / `experimental_onStreamTranscriptionEnd` callbacks.
 - `LegacyOpenTelemetry` is the legacy format; the page recommends migrating to `OpenTelemetry`.
 - The `@ai-sdk/otel` package is separate from `ai`; install it explicitly.
