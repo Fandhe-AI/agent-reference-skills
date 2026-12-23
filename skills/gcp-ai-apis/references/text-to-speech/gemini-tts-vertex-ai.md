@@ -103,7 +103,7 @@ curl -X POST \
 - The Vertex AI API output is PCM 16bit 24k audio data without WAV headers; the samples write a WAV file (Python `wave`) or convert with `ffmpeg -f s16le -ar 24k -ac 1`.
 - In the Vertex AI API, streaming is unidirectional: the client sends a single request and receives a stream of responses.
 - Corrected from the official docs: the request URL is `https://aiplatform.googleapis.com/v1beta1/projects/$PROJECT_ID/locations/global/publishers/google/models/gemini-3.1-flash-tts-preview:generateContent`, unquoted; the page puts it in double quotes so the expanded `PROJECT_ID` is not split into words or globbed.
-- Omitted: the Vertex AI streaming (single- and multi-speaker) and multi-speaker Python samples, and the Vertex AI multi-speaker `curl` sample (its request also has a trailing comma).
+- Omitted: the Vertex AI streaming (single- and multi-speaker) and multi-speaker Python samples, and the Vertex AI multi-speaker `curl` sample (its request has a trailing comma).
 - Gemini models and the Gen AI SDK on the Agent Platform are covered by the `gcp-agent-platform` skill; the Gemini Developer API is the `google-gemini-api` skill.
 - Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

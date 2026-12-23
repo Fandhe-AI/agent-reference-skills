@@ -166,6 +166,9 @@ The API supports multiple-request multiple-response streaming. Send a `Streaming
 | Prompt field | Less than or equal to 4,000 bytes. | Input |
 | Text and prompt fields | Less than or equal to 8,000 bytes. | Input |
 | Duration for the output audio | Approximately 655 seconds. If the input text results in the audio exceeding 655 seconds, the audio is truncated. | Output |
+| Request timeout | 240 seconds on `texttospeech.googleapis.com` and 60 seconds on `REGION-texttospeech.googleapis.com`. These limits can't be increased. | Request |
+
+The request timeouts apply to both `SynthesizeSpeech` and `StreamingSynthesize` across global, multi-regional, and regional endpoints. For `StreamingSynthesize`, the request timeout starts after the client finishes sending input (half-close). Send all input within 60 seconds of opening the stream, with no more than 5 seconds between input chunks, on all endpoints.
 
 ## Notes
 
