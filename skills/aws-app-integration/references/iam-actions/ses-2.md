@@ -28,14 +28,27 @@ Snippet taken from https://docs.aws.amazon.com/ses/latest/dg/control-user-access
 
 ## Options / Props
 
-### Resource types (continued)
+### Actions (continued)
 
-#### Amazon Pinpoint Email Service (`list_pinpoint-email`) (continued)
+#### Amazon Simple Email Service v2 (`list_sesv2`) (continued)
+
+Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html
+
+| Action | Description | Access level | Resource types (*required) | Condition keys |
+|---|---|---|---|---|
+| `ses:UpdateReputationEntityPolicy` | Grants permission to assign a reputation policy | Write | reputation-policy\*, tenant\* | `aws:ResourceTag/${TagKey}`, `ses:ApiVersion` |
+| `ses:ApplyTrackingConfigurationOverrides` | Grants permission to apply tracking configuration overrides when sending email | Permissions management, Write | not listed | `ses:ClickTrackingEnabled`, `ses:OpenTrackingEnabled` |
+| `ses:ReplicateEmailIdentityDkimSigningKey` | Grants permission to replicate email identity DKIM signing key | Permissions management, Write | identity\* | `aws:ResourceTag/${TagKey}`, `ses:ReplicaRegion` |
+
+### Resource types
+
+#### Amazon Pinpoint Email Service (`list_pinpoint-email`)
 
 Section of the Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html
 
 | Resource type | ARN | Condition keys |
 |---|---|---|
+| `configuration-set` | `arn:${Partition}:ses:${Region}:${Account}:configuration-set/${ConfigurationSetName}` | `aws:ResourceTag/${TagKey}` |
 | `dedicated-ip-pool` | `arn:${Partition}:ses:${Region}:${Account}:dedicated-ip-pool/${DedicatedIPPool}` | `aws:ResourceTag/${TagKey}` |
 | `deliverability-test-report` | `arn:${Partition}:ses:${Region}:${Account}:deliverability-test-report/${ReportId}` | `aws:ResourceTag/${TagKey}` |
 | `identity` | `arn:${Partition}:ses:${Region}:${Account}:identity/${IdentityName}` | `aws:ResourceTag/${TagKey}` |
@@ -81,7 +94,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `identity` | `arn:${Partition}:ses:${Region}:${Account}:identity/${IdentityName}` | `aws:ResourceTag/${TagKey}` |
 | `import-job` | `arn:${Partition}:ses:${Region}:${Account}:import-job/${ImportJobId}` | not listed |
 | `mailmanager-archive` | `arn:${Partition}:ses:${Region}:${Account}:mailmanager-archive/${ArchiveId}` | `aws:ResourceTag/${TagKey}` |
-| `multi-region-endpoint` | `arn:${Partition}:ses:${Region}:${Account}:multi-region-endpoint/${EndpointName}` | not listed |
+| `multi-region-endpoint` | `arn:${Partition}:ses:${Region}:${Account}:multi-region-endpoint/${EndpointName}` | `aws:ResourceTag/${TagKey}` |
 | `reputation-policy` | `arn:${Partition}:ses:${Region}:aws:reputation-policy/${ReputationPolicyName}` | not listed |
 | `template` | `arn:${Partition}:ses:${Region}:${Account}:template/${TemplateName}` | `aws:ResourceTag/${TagKey}` |
 | `tenant` | `arn:${Partition}:ses:${Region}:${Account}:tenant/${TenantName}/${TenantId}` | `aws:ResourceTag/${TagKey}` |
@@ -360,11 +373,12 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `CreateCustomVerificationEmailTemplate` | not listed | `ses:CreateCustomVerificationEmailTemplate`, `ses:TagResource` (differs by API; see Notes) |
 | `CreateDedicatedIpPool` | not listed | `ses:CreateDedicatedIpPool`, `ses:TagResource` |
 | `CreateDeliverabilityTestReport` | not listed | `ses:CreateDeliverabilityTestReport`, `ses:TagResource` |
+| `CreateDnsSetupUrl` | not listed | `ses:CreateDnsSetupUrl` |
 | `CreateEmailIdentity` | not listed | `ses:CreateEmailIdentity`, `ses:TagResource` |
 | `CreateEmailIdentityPolicy` | not listed | `ses:CreateEmailIdentityPolicy` |
 | `CreateEmailTemplate` | not listed | `ses:CreateEmailTemplate`, `ses:TagResource` |
 | `CreateExportJob` | not listed | `ses:CreateExportJob` |
-| `CreateImportJob` | not listed | `ses:CreateImportJob` |
+| `CreateImportJob` | not listed | `ses:CreateImportJob`, `ses:GetEmailAddressInsights`, `ses:GetSuppressedDestination` |
 | `CreateMultiRegionEndpoint` | not listed | `ses:CreateMultiRegionEndpoint`, `ses:TagResource` |
 | `CreateTenant` | not listed | `ses:CreateTenant`, `ses:TagResource` |
 | `CreateTenantResourceAssociation` | not listed | `ses:CreateTenantResourceAssociation` |
@@ -401,15 +415,17 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `GetEmailIdentityPolicies` | not listed | `ses:GetEmailIdentityPolicies` |
 | `GetEmailTemplate` | not listed | `ses:GetEmailTemplate` |
 | `GetExportJob` | not listed | `ses:GetExportJob` |
+| `GetHealth` | not listed | `ses:GetHealth` |
 | `GetImportJob` | not listed | `ses:GetImportJob` |
 | `GetMessageInsights` | not listed | `ses:GetMessageInsights` |
 | `GetMultiRegionEndpoint` | not listed | `ses:GetMultiRegionEndpoint` |
+| `GetRecommendation` | not listed | `ses:GetRecommendation` |
 | `GetReputationEntity` | not listed | `ses:GetReputationEntity` |
 | `GetSuppressedDestination` | not listed | `ses:GetSuppressedDestination` |
 | `GetTenant` | not listed | `ses:GetTenant` |
 | `ListConfigurationSets` | not listed | `ses:ListConfigurationSets` |
 | `ListContactLists` | not listed | `ses:ListContactLists` |
-| `ListContacts` | not listed | `ses:ListContacts` |
+| `ListContacts` | not listed | `ses:GetContact`, `ses:ListContacts` |
 | `ListCustomVerificationEmailTemplates` | not listed | `ses:ListCustomVerificationEmailTemplates` |
 | `ListDedicatedIpPools` | not listed | `ses:ListDedicatedIpPools` |
 | `ListDeliverabilityTestReports` | not listed | `ses:ListDeliverabilityTestReports` |
@@ -420,6 +436,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `ListExportJobs` | not listed | `ses:ListExportJobs` |
 | `ListImportJobs` | not listed | `ses:ListImportJobs` |
 | `ListMultiRegionEndpoints` | not listed | `ses:ListMultiRegionEndpoints` |
+| `ListRecommendationEvents` | not listed | `ses:ListRecommendationEvents` |
 | `ListRecommendations` | not listed | `ses:ListRecommendations` |
 | `ListReputationEntities` | not listed | `ses:ListReputationEntities` |
 | `ListResourceTenants` | not listed | `ses:ListResourceTenants` |
@@ -465,17 +482,18 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `UpdateCustomVerificationEmailTemplate` | not listed | `ses:UpdateCustomVerificationEmailTemplate` |
 | `UpdateEmailIdentityPolicy` | not listed | `ses:UpdateEmailIdentityPolicy` |
 | `UpdateEmailTemplate` | not listed | `ses:UpdateEmailTemplate` |
+| `UpdateRecommendation` | not listed | `ses:UpdateRecommendation` |
 | `UpdateReputationEntityCustomerManagedStatus` | not listed | `ses:UpdateReputationEntityCustomerManagedStatus` |
 | `UpdateReputationEntityPolicy` | not listed | `ses:UpdateReputationEntityPolicy` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/ses/latest/dg/control-user-access.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/ses/latest/dg/control-user-access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - The documentation lists this prefix in 4 sections (separate pages of the Service Authorization Reference). This page does not merge them: each table has one sub-table per section, headed by the section title and followed by the URL of its page, so an action, resource type or condition key that appears in several sections has one row per section with that section's own description, access level, resource types and condition keys.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the rows marked "differs by API" are copied as written because the entry applies to several APIs whose actions differ; the actions table links some of the listed actions to an operation of another API. `CreateConfigurationSet` (SDK client not listed) applies to the APIs `pinpoint-email`, `ses`, `sesv2`; checked mapping: `ses`: `ses:CreateConfigurationSet`; `pinpoint-email`, `sesv2`: as written | `CreateCustomVerificationEmailTemplate` (SDK client not listed) applies to the APIs `ses`, `sesv2`; checked mapping: `ses`: `ses:CreateCustomVerificationEmailTemplate`; `sesv2`: as written | `SendEmail` (SDK client not listed) applies to the APIs `pinpoint-email`, `ses`, `sesv2`; checked mapping: `ses`: `ses:SendEmail`; `sesv2`: `ses:SendEmail`; `pinpoint-email`: as written. The API reference pages generated from the service models show the checked mapping for each API.
-- API operations without an entry: the "API operations defined by" section of the reference has 287 entries for this prefix (the rows of "API operations and the actions they authorize"). For 3 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 292 entries for this prefix (the rows of "API operations and the actions they authorize"). For 3 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [ses-1.md](ses-1.md).
 
 ## Related
