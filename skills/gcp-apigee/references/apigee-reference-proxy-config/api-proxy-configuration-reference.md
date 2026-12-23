@@ -202,6 +202,7 @@ Conditional flows run top to bottom; only the first whose condition is true runs
 | `Description` | Description shown in the Apigee UI | N/A | No |
 | `DisplayName` | User-friendly name that can differ from `name` | N/A | No |
 | `Policies` | Manifest of policies in `/policies` (normally present when created in the UI) | N/A | No |
+| `ProxyOperationMode` | `LLM` or `MCP`; validated at create / import and stored per revision. Omitted: standard REST proxy. `LLM` turns on LLM response formatting (`defaultFormat` attribute: `OPENAI_CHAT_COMPLETIONS`, `GEMINI_GENERATE_CONTENT`, `GEMINI_CHAT_COMPLETIONS`, `ANTHROPIC_MESSAGES`); `LLM` proxies need Apigee runtime `1-18-0-apigee-11` or later. `MCP` marks an MCP server; a custom basepath needs Apigee runtime `1-18-0-apigee-8` or later, and hybrid supports only `/mcp`. | N/A | No |
 | `ProxyEndpoints` | Manifest of proxy endpoints in `/proxies` | N/A | No |
 | `Resources` | Manifest of resources (JavaScript, Python, Java, XSLT) in `/resources` | N/A | No |
 | `Spec` | OpenAPI Specification associated with the proxy: a URL or a path in the specification store | N/A | No |
@@ -301,11 +302,12 @@ Configure only one of HTTPTargetConnection, LocalTargetConnection (proxy chainin
 ## Notes
 
 - Applies to Apigee and Apigee hybrid; Apigee Edge is documented separately.
+- LLM API proxies: runtime version from the release notes of December 3, 2026, announced for Apigee X (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-12-23).
 - Request pipeline order: Proxy Request PreFlow, conditional flows, PostFlow, then Target Request PreFlow, conditional flows, PostFlow. Response pipeline: Target Response PreFlow, conditional flows, PostFlow, Proxy Response PreFlow, conditional flows, PostFlow, then the optional PostClientFlow. PreFlow and PostFlow run regardless of where they appear in the endpoint file; policies in a flow run in attachment order.
 - PostClientFlow runs after the response is returned to the client and reduces latency; it exposes `client.sent.start.timestamp` and `client.sent.end.timestamp`.
 - Resources (scripts, JAR files, XSLT) can be stored in an API proxy, an environment or an organization; a name is resolved from proxy to environment to organization.
 - Source inconsistency: this page says "Resources can be stored in an API proxy, an environment, or an organization.", while the Apigee resource files page (https://docs.cloud.google.com/apigee/docs/api-platform/develop/resource-files, retrieved 2026-11-30) says "You can't store resource files in an **organization**." See [resource-files.md](../apigee-proxy-development/resource-files.md).
-- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." The hybrid 1.8 minimum version for `useTargetUrl` is kept as in the source.
+- Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23) says "The official EOL dates for Apigee hybrid versions 1.14 and older have been reached." The hybrid 1.8 minimum version for `useTargetUrl` is kept as in the source.
 - Corrected from the official docs: the create-reference `curl` sends an XML `<ResourceReference>` body without a `Content-Type` header. The Apigee API Discovery document describes a reference (`GoogleCloudApigeeV1Reference`) with the JSON fields `name` ("Required. The resource id of this reference. Values must match the regular expression [\w\s\-.]+."), `refers` ("Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resource_type."), `resourceType` ("Valid values are 'KeyStore' or 'TrustStore'.") and `description` (optional). The REST method is `organizations.environments.references.create`. The page sends that JSON body with `Content-Type: application/json`.
 - Corrected from the official docs: the environment `PUT` uses `curl -Ss -v`, which prints the request headers including the `Authorization` bearer token, and the literal `Bearer TOKEN` while the create-reference call uses `$TOKEN`. `-v` is dropped and both calls use `$TOKEN`.
 - Direct URL RouteRules use plain `http://` targets in the source examples; use `https://` for real backends.
@@ -319,7 +321,7 @@ Configure only one of HTTPTargetConnection, LocalTargetConnection (proxy chainin
 - `<Authentication>` behaves like the one in the ServiceCallout policy (errors are listed in that policy reference). Cloud Run itself is covered by `gcp-run`; keystores and environment administration by `gcp-apigee-ops`.
 - The source's `Ciphers` example lists `TLS_RSA_WITH_3DES_EDE_CBC_SHA` and `TLS_RSA_WITH_DES_CBC_SHA` (legacy ciphers); it is not copied here. The Secret Manager `GoogleAccessToken` example, the `AsyncExecution` `true` example and the two-step policy attachment example are also omitted. The source also shows the Console steps.
 - Omitted code blocks: the TargetEndpoint skeleton, the `request.payload.parse.limit` property sample, the `useTargetUrl` TargetEndpoint sample, the `<Step><Name>MyPolicy</Name></Step>` attachment sample, the `charset` property sample, the direct-URL, `X-DoNothing` and cache-based RouteRule samples, the `X-Serverless-Authorization` header sample, the dynamic `{myvars.ssl.*}` SSLInfo sample, the reference GET / PUT calls and the environment-flag output, the ProxyEndpoint that routes to an IntegrationEndpoint, the PostClientFlow sample (with a MessageLogging step) and the first conditional-flow (`/accesstoken`) example.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-configuration-reference (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/api-proxy-configuration-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -141,6 +141,20 @@ Adapted (not in the official docs): changed the closing tag `<PostFlow>` to `</P
 | Update | `PUT /organizations/$ORG/environments/$ENV/resourcefiles/$TYPE/$NAME` |
 | Delete | `DELETE /organizations/$ORG/environments/$ENV/resourcefiles/$TYPE/$NAME` |
 
+### OpenAPI 3.1 validation
+
+Uploading an API proxy or shared flow bundle with an OpenAPI 3.1 specification (`.json`, `.yml` or `.yaml` under `resources/oas`) validates the specification. OpenAPI 3.0 and Swagger 2.0 upload validation is unchanged. Not available for organizations in `northamerica-northeast1` (Montréal).
+
+- By default any finding (`ERROR` or `WARNING`) rejects the upload with HTTP `400` (`INVALID_ARGUMENT`), with `BadBundle` details and a `google.rpc.ErrorInfo` reason `RESOURCE_FILE_VALIDATION_FAILED`.
+- Set the query parameter `treatResourceFileValidationErrorsAsWarnings=true` on Create API proxy, Update API proxy revision, Create shared flow or Update shared flow revision to upload successfully and save the findings on the revision. Other bundle errors and some specification errors still reject the upload; if validation cannot run, the upload fails.
+
+| Item | Behavior |
+|---|---|
+| `resourceFileValidationErrors` | Output-only `google.rpc.Status` findings returned on `Get`; at most 100, `ERROR` before `WARNING`; `ErrorInfo` `metadata` has `file`, `location` (JSON Pointer) and `severity`. |
+| `resourceFileValidationErrorCount` | Output-only total, including findings over the cap. |
+| YAML specification size limit | 3 MiB (3,145,728 code points) per file. |
+| JSON specification size limit | 15 MiB per file. |
+
 ## Notes
 
 - You cannot store resource files in an organization. Locations are an API proxy revision (available only to that revision) or an environment (available to any proxy deployed there).
@@ -158,8 +172,9 @@ Adapted (not in the official docs): changed the closing tag `<PostFlow>` to `</P
 - Suspected error left as written: the proxy-revision delete steps are introduced in the source as "With hybrid, to delete a resource that is scoped to an API proxy using the API".
 - Deleting a resource is destructive: try it in a disposable environment first.
 - The `-d` create and update variants (`-H "Content-type:application/octet-stream" -d 'request.headers["RequestPath"] = context.getVariable("proxy.basepath");'`), the listing response and the UI steps for proxy-level and environment-level resources are in the source but omitted here.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/resource-files (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/resource-files (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source uses `$ORG`, `$ENV` and `$TOKEN` without setting them, then the literal organization `myorg` (create, list, view, update) and `my-organization` (delete) with the environment `test`. The page sets `ORG`, `ENV` and `TOKEN` once and uses `${ORG}` / `${ENV}` in every command.
+- Upload validation is separate from runtime validation: the OASValidation policy supports OpenAPI 3.1 at runtime from Apigee `1-18-0-apigee-11` and Apigee hybrid 1.17.8, and MCP servers accept OpenAPI 3.0.0 to 3.0.3 only. Source for runtime support: https://docs.cloud.google.com/apigee/docs/release-notes (retrieved 2026-12-23).
 
 ## Related
 
