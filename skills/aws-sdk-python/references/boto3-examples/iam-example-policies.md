@@ -184,7 +184,7 @@ iam.detach_role_policy(
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-policies.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-example-policies.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-policies.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/iam-example-policies.rst, tag 1.45.7; retrieved 2026-12-24)
 - `detach_role_policy` in the example detaches the managed policy from the role; run it only against an attachment you intend to remove.
 - The `AmazonDynamoDBFullAccess` managed policy used in the attach and detach examples grants broad DynamoDB permissions; use a policy scoped to what the role needs in real use.
 
