@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers-ai/models/bge-base-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-large-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-small-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-m3/, https://developers.cloudflare.com/workers-ai/models/embeddinggemma-2/, https://developers.cloudflare.com/workers-ai/models/embeddinggemma-300m/, https://developers.cloudflare.com/workers-ai/models/plamo-embedding-1b/, https://developers.cloudflare.com/workers-ai/models/qwen3-embedding-0.6b/
+source: https://developers.cloudflare.com/workers-ai/models/bge-base-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-large-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-small-en-v1.5/, https://developers.cloudflare.com/workers-ai/models/bge-m3/, https://developers.cloudflare.com/workers-ai/models/embeddinggemma-2/, https://developers.cloudflare.com/workers-ai/models/plamo-embedding-1b/, https://developers.cloudflare.com/workers-ai/models/qwen3-embedding-0.6b/
 ---
 
 # Text Embedding Models
@@ -77,7 +77,6 @@ export default {
 | `@cf/baai/bge-small-en-v1.5` | BAAI | — | 512 / 384 | Batch, Zero data retention | $0.0202 per M input tokens |
 | `@cf/baai/bge-m3` | BAAI | 60,000 tokens | — / — | Zero data retention | $0.0118 per M input tokens |
 | `@cf/google/embeddinggemma-2` | Google | 8,192 tokens | — / 768 (128, 256, 512 via `dimensions`) | Multimodal (text, image, video, audio) | $0.0017 per M input tokens |
-| `@cf/google/embeddinggemma-300m` | Google | — | — / — | Beta, Zero data retention; Planned deprecation 2026-11-20 | — |
 | `@cf/pfnet/plamo-embedding-1b` | pfnet | — | — / — | Zero data retention (Japanese text embedding model) | $0.0186 per M input tokens |
 | `@cf/qwen/qwen3-embedding-0.6b` | Qwen | 8,192 tokens | — / — | Zero data retention | $0.0118 per M input tokens |
 
@@ -85,7 +84,7 @@ export default {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| text | one of (string or array of strings) | — | Required (bge-base/large/small, embeddinggemma, plamo, per their pages); also the field the qwen3-embedding-0.6b example sends. bge-m3 also accepts it (typed in `@cloudflare/workers-types`, see Notes). The text(s) to embed. |
+| text | one of (string or array of strings) | — | Required (bge-base/large/small, plamo, per their pages); also the field the qwen3-embedding-0.6b example sends. bge-m3 also accepts it (typed in `@cloudflare/workers-types`, see Notes). The text(s) to embed. |
 | pooling | string | mean | bge-base/large/small only. enum: mean, cls. `cls` pooling generates more accurate embeddings on larger inputs but is not compatible with embeddings generated with `mean` pooling. |
 | query | string | — | bge-m3 only (optional), minLength 1. A query to perform against the provided contexts. If no query is provided the model responds with embeddings for contexts. |
 | contexts | array | — | bge-m3 only. Required in the `query` / `contexts` form. List of provided contexts; the index in this array matters, as the response refers to it. Item fields are not expanded on the docs page; `@cloudflare/workers-types` types each item as `{ text?: string }`. |
@@ -141,8 +140,8 @@ Output of the other models: `shape` (array) and `data` (array of embeddings, one
 - `@cf/qwen/qwen3-embedding-0.6b` lists `queries`/`documents`/`text` as `one of` alternatives in its Parameters section and its example sends `text`; the bge-base snippet's `{ text }` shape therefore applies to it, but the `queries`/`documents` item shapes are not expanded in the source.
 - The bge-base snippet keeps a stray `]` in the comment `// Can be a string or array of strings]` exactly as the official page prints it.
 - Pages note that Workers AI also supports an OpenAI-compatible `/v1/embeddings` endpoint: [openai-compatibility.md](../workers-ai/openai-compatibility.md).
-- `@cf/google/embeddinggemma-2` is a different model from `@cf/google/embeddinggemma-300m`: it is multimodal, uses the `input` / `messages` request shape, and returns an OpenAI-style `data[].embedding` list rather than `shape` / `data` arrays of vectors. Pricing $0.0017 per M input tokens (154 neurons per M). Source: https://developers.cloudflare.com/workers-ai/models/embeddinggemma-2/ (pin 34d908a / fetched 2026-11-14).
-- `@cf/google/embeddinggemma-300m` (Beta) is flagged for planned deprecation on 2026-11-20; after that date requests fail with HTTP `410` / error code `5028` (see [errors.md](../workers-ai/errors.md)). `@cf/google/embeddinggemma-2` is the newer EmbeddingGemma model. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (pin 34d908a / fetched 2026-11-14).
+- `@cf/google/embeddinggemma-2` is a different model from the retired `@cf/google/embeddinggemma-300m`: it is multimodal, uses the `input` / `messages` request shape, and returns an OpenAI-style `data[].embedding` list rather than `shape` / `data` arrays of vectors. Pricing $0.0017 per M input tokens (154 neurons per M). Source: https://developers.cloudflare.com/workers-ai/models/embeddinggemma-2/ (pin 34d908a / fetched 2026-11-14).
+- Retired on 2026-11-20: `@cf/google/embeddinggemma-300m`. Requests fail with HTTP `410 Gone` and error code `5028` (see [errors.md](../workers-ai/errors.md)). `@cf/google/embeddinggemma-2` is the announced replacement. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
 - For relevance scoring of query/passage pairs rather than embeddings, see the reranker in [text-classification.md](./text-classification.md).
 
 ## Related

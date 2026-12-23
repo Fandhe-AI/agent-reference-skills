@@ -42,59 +42,57 @@ const worker = new Worker(
 
 | Operation | Span Name | Span Kind | Description |
 |-----------|-----------|-----------|-------------|
-| `add` | `{queueName}.add` | PRODUCER | 単一ジョブの追加 |
-| `addBulk` | `{queueName}.addBulk` | PRODUCER | 複数ジョブの一括追加 |
-| `pause` | `{queueName}.pause` | INTERNAL | キューの一時停止 |
-| `resume` | `{queueName}.resume` | INTERNAL | キューの再開 |
-| `close` | `{queueName}.close` | INTERNAL | キュー接続のクローズ |
-| `rateLimit` | `{queueName}.rateLimit` | INTERNAL | レートリミットの設定 |
-| `removeRepeatable` | `{queueName}.removeRepeatable` | INTERNAL | リピータブルジョブの削除（オプション指定） |
-| `removeRepeatableByKey` | `{queueName}.removeRepeatableByKey` | INTERNAL | リピータブルジョブの削除（キー指定） |
-| `removeDebounceKey` | `{queueName}.removeDebounceKey` | INTERNAL | デバウンスキーの削除 |
-| `removeDeduplicationKey` | `{queueName}.removeDeduplicationKey` | INTERNAL | 重複排除キーの削除 |
-| `remove` | `{queueName}.remove` | INTERNAL | ジョブの削除 |
-| `updateJobProgress` | `{queueName}.updateJobProgress` | INTERNAL | ジョブ進捗の更新 |
-| `drain` | `{queueName}.drain` | INTERNAL | キューのドレイン |
-| `clean` | `{queueName}.clean` | INTERNAL | ジョブのクリーン |
-| `obliterate` | `{queueName}.obliterate` | INTERNAL | キュー全データの消去 |
-| `retryJobs` | `{queueName}.retryJobs` | PRODUCER | 失敗ジョブのリトライ |
-| `promoteJobs` | `{queueName}.promoteJobs` | INTERNAL | 遅延ジョブのプロモート |
-| `trimEvents` | `{queueName}.trimEvents` | INTERNAL | イベントのトリミング |
+| `add` | `add {queueName}.{jobName}` | PRODUCER | 単一ジョブの追加 |
+| `addBulk` | `addBulk {queueName}` | PRODUCER | 複数ジョブの一括追加 |
+| `pause` | `pause {queueName}` | INTERNAL | キューの一時停止 |
+| `resume` | `resume {queueName}` | INTERNAL | キューの再開 |
+| `close` | `close {queueName}` | INTERNAL | キュー接続のクローズ |
+| `rateLimit` | `rateLimit {queueName}` | INTERNAL | レートリミットの設定 |
+| `removeDebounceKey` | `removeDebounceKey {queueName}` | INTERNAL | デバウンスキーの削除 |
+| `removeDeduplicationKey` | `removeDeduplicationKey {queueName}` | INTERNAL | 重複排除キーの削除 |
+| `remove` | `remove {queueName}` | INTERNAL | ジョブの削除 |
+| `updateJobProgress` | `updateJobProgress {queueName}` | INTERNAL | ジョブ進捗の更新 |
+| `drain` | `drain {queueName}` | INTERNAL | キューのドレイン |
+| `clean` | `clean {queueName}` | INTERNAL | ジョブのクリーン |
+| `obliterate` | `obliterate {queueName}` | INTERNAL | キュー全データの消去 |
+| `retryJobs` | `retryJobs {queueName}` | PRODUCER | 失敗ジョブのリトライ |
+| `promoteJobs` | `promoteJobs {queueName}` | INTERNAL | 遅延ジョブのプロモート |
+| `trimEvents` | `trimEvents {queueName}` | INTERNAL | イベントのトリミング |
 
 ## Worker クラスのトレース
 
 | Operation | Span Name | Span Kind | Description |
 |-----------|-----------|-----------|-------------|
-| `getNextJob` | `{queueName}.getNextJob` | INTERNAL | 次のジョブの取得 |
-| `rateLimit` | `{queueName}.rateLimit` | INTERNAL | Worker レートリミット |
-| `processJob` | `{queueName}.{jobName}` | CONSUMER | ジョブの処理（メインスパン） |
-| `pause` | `{queueName}.pause` | INTERNAL | Worker の一時停止 |
-| `resume` | `{queueName}.resume` | INTERNAL | Worker の再開 |
-| `close` | `{queueName}.close` | INTERNAL | Worker のクローズ |
-| `startStalledCheckTimer` | `{queueName}.startStalledCheckTimer` | INTERNAL | stalled ジョブチェックタイマーの開始 |
-| `moveStalledJobsToWait` | `{queueName}.moveStalledJobsToWait` | INTERNAL | stalled ジョブの waiting 状態への移動 |
-| `extendLocks` | `{queueName}.extendLocks` | INTERNAL | アクティブジョブのロック延長 |
+| `getNextJob` | `getNextJob {queueName}` | INTERNAL | 次のジョブの取得 |
+| `rateLimit` | `rateLimit {queueName}` | INTERNAL | Worker レートリミット |
+| `processJob` | `process {queueName}` | CONSUMER | ジョブの処理（メインスパン） |
+| `pause` | `pause {queueName}` | INTERNAL | Worker の一時停止 |
+| `resume` | `resume {queueName}` | INTERNAL | Worker の再開 |
+| `close` | `close {queueName}` | INTERNAL | Worker のクローズ |
+| `startStalledCheckTimer` | `startStalledCheckTimer {queueName}` | INTERNAL | stalled ジョブチェックタイマーの開始 |
+| `moveStalledJobsToWait` | `moveStalledJobsToWait {queueName}` | INTERNAL | stalled ジョブの waiting 状態への移動 |
+| `extendLocks` | `extendLocks {queueName}` | INTERNAL | アクティブジョブのロック延長 |
 
 ## Job クラスのトレース
 
 | Operation | Span Name | Span Kind | Description |
 |-----------|-----------|-----------|-------------|
-| `moveToCompleted` | `{queueName}.complete` | INTERNAL | ジョブの正常完了 |
-| `moveToFailed` | `{queueName}.{state}` | INTERNAL | ジョブの失敗処理（state: fail, delay, retry） |
+| `moveToCompleted` | `complete {queueName}` | INTERNAL | ジョブの正常完了 |
+| `moveToFailed` | `{state} {queueName}` | INTERNAL | ジョブの失敗処理（state: fail, delay, retry） |
 
 ## JobScheduler クラスのトレース
 
 | Operation | Span Name | Span Kind | Description |
 |-----------|-----------|-----------|-------------|
-| `add` | `{queueName}.upsertJobScheduler` | PRODUCER | ジョブスケジューラの upsert |
+| `add` | `add {queueName}.{jobName}` | PRODUCER | ジョブスケジューラの upsert |
 
 ## FlowProducer クラスのトレース
 
 | Operation | Span Name | Span Kind | Description |
 |-----------|-----------|-----------|-------------|
-| `add` | `{queueName}.addFlow` | PRODUCER | フロー（ジョブツリー）の追加 |
+| `add` | `addFlow {queueName}` | PRODUCER | フロー（ジョブツリー）の追加 |
 | `addBulk` | `addBulkFlows` | PRODUCER | 複数フローの一括追加 |
-| `addNode` | `{queueName}.addNode` | PRODUCER | フロー内ノードの追加（内部） |
+| `addNode` | `addNode {queueName}` | PRODUCER | フロー内ノードの追加（内部） |
 
 ## トレース属性
 
@@ -214,33 +212,14 @@ provider.addSpanProcessor(new SimpleSpanProcessor(traceExporter));
 provider.register();
 ```
 
-## トレース可視化の例
-
-```
-├─ myQueue.add (PRODUCER)
-│  └─ myQueue.myJob (CONSUMER)
-│     └─ myQueue.complete (INTERNAL)
-```
-
-フローの親子関係:
-
-```
-├─ myQueue.addFlow (PRODUCER)
-│  ├─ childQueue.addNode (PRODUCER)
-│  │  └─ childQueue.childJob (CONSUMER)
-│  │     └─ childQueue.complete (INTERNAL)
-│  └─ parentQueue.addNode (PRODUCER)
-│     └─ parentQueue.parentJob (CONSUMER)
-│        └─ parentQueue.complete (INTERNAL)
-```
-
-## 注意点
+## Notes
 
 - BullMQ はジョブ追加・処理時にトレースコンテキストを自動的に伝播します
 - `telemetry.omitContext: true` で新しいトレースとして処理を開始できます
 - トレースエクスポーターは BullMQ インスタンス作成前に設定してください
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/telemetry/traces.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [./telemetry.md](./telemetry.md) — テレメトリの概要
 - [./metrics.md](./metrics.md) — テレメトリメトリクスの収集

@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/models/claude-opus-5-6
 
 # Claude Opus 5.6
 
-Claude Opus 5.6 is Anthropic's latest Opus model and the successor to [Claude Opus 5.5](./claude-opus-5-5.md). It keeps Opus 5.5's per-token pricing and supports a 300k default context window, up to 1M tokens in Max Mode, up to 128k output tokens per response, and image inputs (including images returned by tools). For lower per-token cost on everyday work, use [Claude Sonnet 5.6](./claude-sonnet-5-6.md).
+Claude Opus 5.6 is Anthropic's latest Opus model and the successor to Claude Opus 5.5. It keeps Opus 5.5's per-token pricing and supports a 300k default context window, up to 1M tokens in Max Mode, up to 128k output tokens per response, and image inputs (including images returned by tools). For lower per-token cost on everyday work, use [Claude Sonnet 5.6](./claude-sonnet-5-6.md).
 
 ## Signature / Usage
 

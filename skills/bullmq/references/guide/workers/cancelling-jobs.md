@@ -89,7 +89,8 @@ worker.on('lockRenewalFailed', (jobIds: string[]) => {
 - `cancelJob` only has an effect when the Worker is currently processing that job.
 - Use `UnrecoverableError` to fail the job immediately without retrying.
 - `worker.cancelJob()` only reaches the jobs run by that `Worker` instance. To cancel a job from another process (typically the API server where a user clicked "cancel"), whichever worker runs it, use the Relay (see example-cancelling-jobs-on-other-workers.md in the relay category).
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/workers/cancelling-jobs.md (tag v6.7.6, fetched 2026-11-14).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/workers/cancelling-jobs.md (tag v6.9.1, fetched 2026-12-23).
+- In Go, there is no need to call `CancelJob`: the worker cancels the job's context itself when it loses the lock, with `bullmq.ErrLockLost` as `context.Cause(ctx)`.
 
 ## Related
 
