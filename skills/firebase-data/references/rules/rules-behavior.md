@@ -14,16 +14,16 @@ Rules apply only at the matched path, so write explicit rules for subcollections
 
 ```
 service cloud.firestore {
-  match /databases/{database}/documents {
-    match /cities/{city} {
-      allow read, write: if <condition>;
+  match /databases/{database}/documents {
+    match /cities/{city} {
+      allow read, write: if <condition>;
 
       // Explicitly define rules for the 'landmarks' subcollection
-      match /landmarks/{landmark} {
-        allow read, write: if <condition>;
-      }
-    }
-  }
+      match /landmarks/{landmark} {
+        allow read, write: if <condition>;
+      }
+    }
+  }
 }
 ```
 
@@ -91,6 +91,8 @@ service cloud.firestore {
 ```
 
 ### Matching file paths (Cloud Storage)
+
+This excerpt shows matching only. In a deployable file, nest it under `service firebase.storage` and `match /b/{bucket}/o`:
 
 ```
 // Partial match for files that start with "images"
@@ -184,6 +186,7 @@ Reads are atomic: reading `/records` fails even though `rec1` is readable:
 - A Realtime Database read or write fails when no rule at the location or a parent grants it, even if every child is accessible.
 - Version 2 is required for [collection group queries](../firestore/query-data-queries.md).
 - `resource` describes the file that already exists at the request path, and `request.resource` the file to be written.
+- The official page indents the first Cloud Firestore example with non-breaking spaces; they are replaced with regular spaces here.
 - Source: https://firebase.google.com/docs/rules/rules-behavior (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
