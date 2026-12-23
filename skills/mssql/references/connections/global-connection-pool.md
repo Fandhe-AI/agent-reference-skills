@@ -31,7 +31,7 @@ function runQuery(userId) {
 - Do not close the global pool by calling `sql.close()` after a query is executed, because other queries may need to be run against this pool and closing it will add additional overhead. Only close the global pool if you're certain the application is finished (e.g. a CLI tool or a CRON job).
 - `ConnectionPool` / `Pool` / `Connection` here are TDS connection pools to SQL Server — unrelated to the HTTP servers in the `fastify` / `hono` skills or the Redis connections in `upstash` / `bullmq`.
 - The upstream README example accepts a raw SQL string; it is shown here parameterised via `request().input()` to avoid propagating an injection-prone helper. See `sql-injection.md`.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

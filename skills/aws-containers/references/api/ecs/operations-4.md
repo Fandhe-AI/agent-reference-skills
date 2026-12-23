@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json
 ---
 
 # Amazon EC2 Container Service operations (ecs) (part 4/5)
@@ -34,7 +34,7 @@ Response (`PutClusterCapacityProvidersResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ResourceInUseException`](shapes-2.md#resourceinuseexception), [`ServerException`](shapes-3.md#serverexception), [`UpdateInProgressException`](shapes-3.md#updateinprogressexception)
 
-Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20525-20613 of the model file, verbatim): To add an existing capacity provider to a cluuster
+Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20549-20637 of the model file, verbatim): To add an existing capacity provider to a cluuster
 
 ```json
           {
@@ -128,7 +128,7 @@ Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20614-20692 of the model file, verbatim): To remove a capacity provider from a cluster
+Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20638-20716 of the model file, verbatim): To remove a capacity provider from a cluster
 
 ```json
           {
@@ -212,7 +212,7 @@ Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20693-20755 of the model file, verbatim): To remove all capacity providers from a cluster
+Example from the model (`smithy.api#examples` of `PutClusterCapacityProviders`, lines 20717-20779 of the model file, verbatim): To remove all capacity providers from a cluster
 
 ```json
           {
@@ -341,7 +341,7 @@ Response (`RegisterDaemonTaskDefinitionResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`LimitExceededException`](shapes-2.md#limitexceededexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `RegisterDaemonTaskDefinition`, lines 20982-21018 of the model file, verbatim): To register a daemon task definition
+Example from the model (`smithy.api#examples` of `RegisterDaemonTaskDefinition`, lines 21006-21042 of the model file, verbatim): To register a daemon task definition
 
 ```json
           {
@@ -424,7 +424,7 @@ Response (`RegisterTaskDefinitionResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`LimitExceededException`](shapes-2.md#limitexceededexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `RegisterTaskDefinition`, lines 21159-21205 of the model file, verbatim): To register a task definition
+Example from the model (`smithy.api#examples` of `RegisterTaskDefinition`, lines 21183-21229 of the model file, verbatim): To register a task definition
 
 ```json
           {
@@ -517,7 +517,7 @@ Response (`RunTaskResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BlockedException`](shapes-1.md#blockedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`ConflictException`](shapes-1.md#conflictexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`PlatformTaskDefinitionIncompatibilityException`](shapes-2.md#platformtaskdefinitionincompatibilityexception), [`PlatformUnknownException`](shapes-2.md#platformunknownexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `RunTask`, lines 21660-21693 of the model file, verbatim): To run a task on your default cluster
+Example from the model (`smithy.api#examples` of `RunTask`, lines 21684-21717 of the model file, verbatim): To run a task on your default cluster
 
 ```json
           {
@@ -591,7 +591,7 @@ Response (`StartTaskResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`NamespaceNotFoundException`](shapes-2.md#namespacenotfoundexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `StartTask`, lines 23967-24016 of the model file, verbatim): To start a new task
+Example from the model (`smithy.api#examples` of `StartTask`, lines 23991-24040 of the model file, verbatim): To start a new task
 
 ```json
           {
@@ -669,7 +669,7 @@ Response (`StopServiceDeploymentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ConflictException`](shapes-1.md#conflictexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`ServiceDeploymentNotFoundException`](shapes-3.md#servicedeploymentnotfoundexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `StopServiceDeployment`, lines 24195-24205 of the model file, verbatim): To stop a service deployment
+Example from the model (`smithy.api#examples` of `StopServiceDeployment`, lines 24219-24229 of the model file, verbatim): To stop a service deployment
 
 ```json
           {
@@ -709,7 +709,7 @@ Response (`StopTaskResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `StopTask`, lines 24303-24359 of the model file, verbatim): To stop a task
+Example from the model (`smithy.api#examples` of `StopTask`, lines 24327-24383 of the model file, verbatim): To stop a task
 
 ```json
           {
@@ -875,7 +875,7 @@ Response (`TagResourceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`LimitExceededException`](shapes-2.md#limitexceededexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 24865-24878 of the model file, verbatim): To tag a cluster.
+Example from the model (`smithy.api#examples` of `TagResource`, lines 24889-24902 of the model file, verbatim): To tag a cluster.
 
 ```json
           {
@@ -915,7 +915,7 @@ Response (`UntagResourceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 26507-26517 of the model file, verbatim): To untag a cluster.
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 26531-26541 of the model file, verbatim): To untag a cluster.
 
 ```json
           {
@@ -956,7 +956,7 @@ Response (`UpdateCapacityProviderResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateCapacityProvider`, lines 26595-26628 of the model file, verbatim): To update a capacity provider's parameters
+Example from the model (`smithy.api#examples` of `UpdateCapacityProvider`, lines 26619-26652 of the model file, verbatim): To update a capacity provider's parameters
 
 ```json
           {
@@ -1020,7 +1020,7 @@ Response (`UpdateClusterResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`NamespaceNotFoundException`](shapes-2.md#namespacenotfoundexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 26728-26811 of the model file, verbatim): To update a cluster's observability settings.
+Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 26752-26835 of the model file, verbatim): To update a cluster's observability settings.
 
 ```json
           {
@@ -1109,7 +1109,7 @@ Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 26728-26
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 26812-26904 of the model file, verbatim): To update a cluster's Service Connect defaults.
+Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 26836-26928 of the model file, verbatim): To update a cluster's Service Connect defaults.
 
 ```json
           {
@@ -1230,7 +1230,7 @@ Response (`UpdateClusterSettingsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`UpdateInProgressException`](shapes-3.md#updateinprogressexception)
 
-Example from the model (`smithy.api#examples` of `UpdateClusterSettings`, lines 27001-27032 of the model file, verbatim): To update a cluster's settings
+Example from the model (`smithy.api#examples` of `UpdateClusterSettings`, lines 27025-27056 of the model file, verbatim): To update a cluster's settings
 
 ```json
           {
@@ -1290,7 +1290,7 @@ Response (`UpdateContainerAgentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`MissingVersionException`](shapes-2.md#missingversionexception), [`NoUpdateAvailableException`](shapes-2.md#noupdateavailableexception), [`ServerException`](shapes-3.md#serverexception), [`UpdateInProgressException`](shapes-3.md#updateinprogressexception)
 
-Example from the model (`smithy.api#examples` of `UpdateContainerAgent`, lines 27124-27142 of the model file, verbatim): To update the container agent version on a container instance
+Example from the model (`smithy.api#examples` of `UpdateContainerAgent`, lines 27148-27166 of the model file, verbatim): To update the container agent version on a container instance
 
 ```json
           {
@@ -1316,12 +1316,12 @@ Example from the model (`smithy.api#examples` of `UpdateContainerAgent`, lines 2
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `RegisterTaskDefinition`: `inferenceAccelerators` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This feature is no longer available.", since "2023-04-15").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

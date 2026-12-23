@@ -46,10 +46,10 @@ ps.prepare('select @param as value', err => {
 - Prepared statements can also be created in transactions (`new sql.PreparedStatement(transaction)`), but no other requests can run in the transaction until `unprepare` is called
 - A prepared statement does not take the `stream` or `arrayRowMode` setting of the pool config. To stream its results or get its rows as arrays, set `ps.stream = true` or `ps.arrayRowMode = true` before you call `execute()`.
 - If the server rolls back a transaction that has a prepared statement (for example, when `abortTransactionOnError` is on and a statement fails), the transaction gives its connection back to the pool, and the pool can lend it to another caller, or to the same transaction when it begins again. From then on, `execute` rejects with `EABORT` and doesn't use the connection. Still call `unprepare`: it releases the statement without sending anything to the server. The server keeps the statement's handle on that connection until the connection closes. The msnodesqlv8 driver can't tell when the server rolls a transaction back (see `transaction.md`), so with msnodesqlv8 the statement keeps its connection.
-- Source inconsistency: `@types/mssql` 12.3.2 declares `stream: any` on `PreparedStatement` but not `arrayRowMode`; the runtime `lib/base/prepared-statement.js` of mssql 12.8.4 supports both properties as the README states.
+- Source inconsistency: `@types/mssql` 12.3.2 declares `stream: any` on `PreparedStatement` but not `arrayRowMode`; the runtime `lib/base/prepared-statement.js` of mssql 12.8.9 supports both properties as the README states.
 - This is a SQL Server / TDS prepared statement, unrelated to Redis (`upstash`) or Stripe (`stripe`) transaction concepts
 - Migration (v3 → v4): `PreparedStatement` internal queues were removed.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 
