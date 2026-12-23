@@ -172,7 +172,9 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-Mint and revoke a token:
+Mint and revoke a token.
+
+Adapted (not in the official docs): the official example also prints the token value; only the expiry is printed here.
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -186,7 +188,7 @@ token = client.interactions.auth_tokens.create(
     expire_time=datetime.now(timezone.utc) + timedelta(hours=1),
     api_version="v1beta",
 )
-print("Token:", token.auth_token, "Expires:", token.expires_at)
+print("Expires:", token.expires_at)
 
 # Revoke the token when no longer needed.
 client.interactions.auth_tokens.delete(
@@ -294,6 +296,7 @@ WebRTC (browser and mobile; native audio / video tracks plus the `"events"` Data
 - Inline `input` turns on `gemini-live-1` accept text and base64 media only (no File API URIs). Video frames faster than 1 FPS per `stream_id` are dropped silently.
 - For `BidiGenerateContent` tokens (`/v1beta/auth_tokens`) see [Ephemeral tokens](./ephemeral-tokens.md); they are a different mechanism.
 - Full wire event schemas are on the source page and not reproduced here.
+- The token example does not print `auth_token`, because it is a credential that would end up in logs (adapted from the official example).
 - Source: https://aistudio.google.com/docs/live-api/live-interactions (fetched 2026-12-23).
 
 ## Related

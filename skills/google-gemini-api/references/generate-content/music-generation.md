@@ -39,47 +39,47 @@ for part in response.parts:
 30-second clip (JavaScript):
 
 ```javascript
-  import { GoogleGenAI } from "@google/genai";
-  import * as fs from "node:fs";
+import { GoogleGenAI } from "@google/genai";
+import * as fs from "node:fs";
 
-  const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
+const ai = new GoogleGenAI({ httpOptions: { apiVersion: "v1beta" } });
 
-  async function main() {
-    const response = await ai.models.generateContent({
-      model: "lyria-3-clip-preview",
-      contents: "Create a 30-second cheerful acoustic folk song with " +
-                "guitar and harmonica.",
+async function main() {
+  const response = await ai.models.generateContent({
+    model: "lyria-3-clip-preview",
+    contents: "Create a 30-second cheerful acoustic folk song with " +
+              "guitar and harmonica.",
 
-    });
+  });
 
-    for (const part of response.candidates[0].content.parts) {
-      if (part.text) {
-        console.log(part.text);
-      } else if (part.inlineData) {
-        const buffer = Buffer.from(part.inlineData.data, "base64");
-        fs.writeFileSync("clip.mp3", buffer);
-        console.log("Audio saved to clip.mp3");
-      }
+  for (const part of response.candidates[0].content.parts) {
+    if (part.text) {
+      console.log(part.text);
+    } else if (part.inlineData) {
+      const buffer = Buffer.from(part.inlineData.data, "base64");
+      fs.writeFileSync("clip.mp3", buffer);
+      console.log("Audio saved to clip.mp3");
     }
   }
+}
 
-  await main();
+await main();
 ```
 
 30-second clip (REST):
 
 ```bash
-  curl -s -X POST \
-    "https://generativelanguage.googleapis.com/v1beta/models/lyria-3-clip-preview:generateContent" \
-    -H "x-goog-api-key: $GEMINI_API_KEY" \
-    -H "Content-Type: application/json" \
-    -d '{
-      "contents": [{
-        "parts": [
-          {"text": "Create a 30-second cheerful acoustic folk song with guitar and harmonica."}
-        ]
-      }]
-    }'
+curl -s -X POST \
+  "https://generativelanguage.googleapis.com/v1beta/models/lyria-3-clip-preview:generateContent" \
+  -H "x-goog-api-key: $GEMINI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "contents": [{
+      "parts": [
+        {"text": "Create a 30-second cheerful acoustic folk song with guitar and harmonica."}
+      ]
+    }]
+  }'
 ```
 
 Multi-turn editing (pass back the audio `Part` with its `thought_signature`):
@@ -140,57 +140,57 @@ for part in turn3.parts:
 Image input (`lyria-3.5`):
 
 ```python
-  from PIL import Image
+from PIL import Image
 
-  image = Image.open("desert_sunset.jpg")
+image = Image.open("desert_sunset.jpg")
 
-  response = client.models.generate_content(
-      model="lyria-3.5",
-      contents=[
-          "An atmospheric ambient track inspired by the mood and "
-          "colors in this image.",
-          image,
-      ],
-  )
+response = client.models.generate_content(
+    model="lyria-3.5",
+    contents=[
+        "An atmospheric ambient track inspired by the mood and "
+        "colors in this image.",
+        image,
+    ],
+)
 ```
 
 Timestamps to control structure:
 
 ```python
-    prompt = """
-    [0:00 - 0:10] Intro: Begin with a soft lo-fi beat and muffled
-                  vinyl crackle.
-    [0:10 - 0:30] Verse 1: Add a warm Fender Rhodes piano melody
-                  and gentle vocals singing about a rainy morning.
-    [0:30 - 0:50] Chorus: Full band with upbeat drums and soaring
-                  synth leads. The lyrics are hopeful and uplifting.
-    [0:50 - 1:00] Outro: Fade out with the piano melody alone.
-    """
+prompt = """
+[0:00 - 0:10] Intro: Begin with a soft lo-fi beat and muffled
+              vinyl crackle.
+[0:10 - 0:30] Verse 1: Add a warm Fender Rhodes piano melody
+              and gentle vocals singing about a rainy morning.
+[0:30 - 0:50] Chorus: Full band with upbeat drums and soaring
+              synth leads. The lyrics are hopeful and uplifting.
+[0:50 - 1:00] Outro: Fade out with the piano melody alone.
+"""
 
-    response = client.models.generate_content(
-        model="lyria-4",
-        contents=prompt,
-    )
+response = client.models.generate_content(
+    model="lyria-4",
+    contents=prompt,
+)
 ```
 
 Parse all parts (do not assume lyrics come first):
 
 ```python
-  lyrics = []
-  audio_data = None
+lyrics = []
+audio_data = None
 
-  for part in response.parts:
-      if part.text is not None:
-          lyrics.append(part.text)
-      elif part.inline_data is not None:
-          audio_data = part.inline_data.data
+for part in response.parts:
+    if part.text is not None:
+        lyrics.append(part.text)
+    elif part.inline_data is not None:
+        audio_data = part.inline_data.data
 
-  if lyrics:
-      print("Lyrics:\n" + "\n".join(lyrics))
+if lyrics:
+    print("Lyrics:\n" + "\n".join(lyrics))
 
-  if audio_data:
-      with open("output.mp3", "wb") as f:
-          f.write(audio_data)
+if audio_data:
+    with open("output.mp3", "wb") as f:
+        f.write(audio_data)
 ```
 
 ## Options / Props
