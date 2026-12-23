@@ -68,12 +68,12 @@ Delivery target requirements:
 - Inactivity timeout default 600 s (`HERMES_CRON_TIMEOUT`, `0` for unlimited).
 - File-based locking: duplicate gateway processes cause delayed or skipped jobs. Jobs live in `~/.hermes/cron/jobs.json` (`chmod 600`, user-owned).
 - Logs: `~/.hermes/logs/agent.log`, `~/.hermes/logs/errors.log`.
-- Jobs due in the same tick run sequentially; stagger schedules. Filter large script output at the script level.
+- Jobs due together can run concurrently (v1.0.8); stagger schedules or set `cron.max_parallel_jobs`. Filter large script output at the script level.
 - Source: https://hermesagent.com/docs/guides/cron-troubleshooting (v1.0.3, retrieved 2026-12-13; `[SILENT]` rule and `cron run` behavior updated to v1.0.8, 2026-12-23)
 
 ### v1.0.8 additions
 
-- `[SILENT]` alone suppresses a routine update. `hermes cron run <id>` is a real run that may send messages: check `hermes cron runs <id>` before retrying. `cron.max_parallel_jobs` limits concurrent jobs.
+- `[SILENT]` alone suppresses a routine update. `hermes cron run <id>` is a real run that may send messages: check `hermes cron runs <id>` before retrying.
 
 ## Related
 

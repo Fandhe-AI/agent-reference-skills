@@ -23,8 +23,7 @@ image_gen:
 | `fal-ai/flux-2-pro` | ~6s | Studio photorealism | $0.03/MP |
 | `fal-ai/z-image/turbo` | ~2s | Bilingual EN/CN, 6B params | $0.005/MP |
 | `fal-ai/nano-banana-pro` | ~8s | Gemini 3 Pro, reasoning depth, text rendering | $0.15/image (1K) |
-| `fal-ai/gpt-image-1.5` | ~15s | Prompt adherence | $0.034/image |
-| `fal-ai/gpt-image-2` | ~20s | SOTA text rendering + CJK, photorealism | $0.04-0.06/image |
+| `fal-ai/gpt-image-2` | ~20s | SOTA text rendering + CJK, photorealism; runs at `medium` quality | $0.04-0.06/image |
 | `fal-ai/ideogram/v3` | ~5s | Best typography | $0.03-0.09/image |
 | `fal-ai/recraft/v4/pro/text-to-image` | ~8s | Design, brand systems | $0.25/image |
 | `fal-ai/qwen-image` | ~12s | LLM-based, complex text | $0.02/MP |
@@ -57,18 +56,15 @@ Tool inputs: `image_url` (primary source image to edit), `reference_image_urls` 
 - `gpt-image-1.5` and `gpt-image-2` quality is pinned to `medium`. GPT Image 2 maps to 4:3 presets because its minimum pixel count is 655,360.
 - GPT Image 2.6 on FAL (November 2026): `openai/gpt-image-2.6/flare/text-to-image` and `openai/gpt-image-2.6/sunburst/text-to-image` (listed under `hermes tools` -> Image Generation -> FAL.ai as GPT Image 2.6 Flare / Sunburst). Same as 2.5 in Hermes: reference images route to the matching `openai/gpt-image-2.6/<variant>/edit` endpoint (up to 16), quality is pinned to `medium`, token pricing matches 2.5; the 2.6 GIF/SVG output formats are not exposed (raster PNG only).
 - GPT Image 2.5 on FAL: `openai/gpt-image-2.5/flare/text-to-image` and `openai/gpt-image-2.5/sunburst/text-to-image` (edit endpoints chosen automatically, up to 16 source images). The OpenAI (Codex auth) provider does not offer 2.5; use the direct OpenAI API provider or FAL.
+- v1.0.8: `google/nano-banana-3` is added; saved selections of `fal-ai/gpt-image-1.5` (retired) and `fal-ai/gpt-image-2` (renamed to `openai/gpt-image-2`) run on the new id without a config change. On OpenRouter, `openai/gpt-image-1-mini` now selects `openai/gpt-image-2.5-flare`.
 - Meta Model API: `image_gen.provider: meta-ai`, model `muse-image-1.0` (~10s, $0.01/image), key `MODEL_API_KEY` (aliases `META_API_KEY`, `META_MODEL_API_KEY`), base URL override `META_BASE_URL`; text-to-image only.
 - OpenRouter lists its live Image API catalog (40+ ids) fetched from `GET /images/models` and `GET /models`.
-- Editing backends: FAL edit-capable models (`flux-2/klein/9b`, `flux-2-pro`, `nano-banana-pro`, `gpt-image-1.5`, `gpt-image-2`, `ideogram/v3`, `qwen-image`, GPT Image 2.5), OpenAI (up to 16 references), xAI Grok Imagine (1 reference), Krea 3 (up to 4; instruction-following edit via `image_urls`, local files embedded in the request up to 3 MB in total), Krea 2 (up to 10; reference-guided generation via `image_style_references`), OpenAI Codex auth (up to 16; backend treats quality and size as advisory), OpenRouter. Text-only FAL models (`z-image/turbo`, `recraft`, `krea/*`) reject image inputs.
+- Editing backends: FAL edit-capable models (`flux-2/klein/9b`, `flux-2-pro`, `nano-banana-pro`, `gpt-image-2`, `ideogram/v3`, `qwen-image`, GPT Image 2.5), OpenAI (up to 16 references), xAI Grok Imagine (1 reference), Krea 3 (up to 4; instruction-following edit via `image_urls`, local files embedded in the request up to 3 MB in total), Krea 2 (up to 10; reference-guided generation via `image_style_references`), OpenAI Codex auth (up to 16; backend treats quality and size as advisory), OpenRouter. Text-only FAL models (`z-image/turbo`, `recraft`, `krea/*`) reject image inputs.
 - Upscaling is opt-in per call (`upscale: true`): FAL uses Clarity Upscaler (2x, +$0.03/MP; creativity 0.35, resemblance 0.6, guidance 4, steps 18), Krea uses Krea Enhance; other backends return native resolution. If upscaling fails the original is returned and `upscaled: false` is reported. `video_generate` on FAL can chain SeedVR2 (2x, $0.001/MP).
 - Resolution of the FAL model: `image_gen.model`, then `FAL_IMAGE_MODEL`, then `fal-ai/flux-2/klein/9b`. Returned URLs are temporary; Hermes materializes them to the local cache and delivers via `MEDIA:<url>`.
 - Token-billed image models (OpenRouter, OpenAI `gpt-image`) are recorded in `session_model_usage` as task `image_generation`; per-image backends are not.
 - Delivery: CLI prints markdown `![](url)`; Telegram photo with caption; Discord embed; Slack unfurl; WhatsApp media; others plain URL.
 - Source: https://hermesagent.com/docs/user-guide/features/image-generation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
-
-### v1.0.8 additions
-
-- Adds `google/nano-banana-3`; `openai/gpt-image-2` runs at `medium` quality on FAL, and saved selections of `fal-ai/gpt-image-1.5` (retired) and `fal-ai/gpt-image-2` (renamed) run on it without a config change. On OpenRouter, `openai/gpt-image-1-mini` now selects `openai/gpt-image-2.5-flare`.
 
 ## Related
 
