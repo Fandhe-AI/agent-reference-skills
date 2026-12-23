@@ -227,6 +227,10 @@ hermes cron edit <job_id> --inherit-wrap-response                       # follow
 
 - `cron.bot_chat_delivery_timeout_seconds` (v0.22 default 600) is retired; there is no cron-side turn left to time out. Config migration v51 removes the key with a one-time note. See the Bot Chat delivery note above and the Updating page's gateway-owned session runtime section for legacy `cron/bot_chat_pending/*.json` records.
 
+### v1.0.8 additions
+
+- Job notepad: `hermes cron notepad <job_id> set|get|list|delete` (16 KiB per value, 64 KiB per job; no secrets; advance a cursor only after processing succeeds; removing the job clears it).
+
 ## Related
 
 - [Delegation](./delegation.md)
