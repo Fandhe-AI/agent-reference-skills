@@ -13,8 +13,11 @@ interface MainTestClock {
     fun advanceTimeUntil(timeoutMillis: Long = 1_000L, condition: () -> Boolean)
 }
 
-fun <T> ComposeTestRule.runWithoutImplicitWait(block: () -> T): T
-fun ComposeTestRule.hasPendingWork(): Boolean
+interface ComposeTestRule {
+    fun <T> runWithoutImplicitWait(block: () -> T): T
+    fun hasPendingWork(): Boolean
+}
+
 fun ComposeTestRule.waitForIdle()
 fun ComposeTestRule.waitUntil(timeoutMillis: Long = 1_000, condition: () -> Boolean)
 fun ComposeTestRule.waitUntil(conditionDescription: String, timeoutMillis: Long = 1_000, condition: () -> Boolean)

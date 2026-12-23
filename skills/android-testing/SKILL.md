@@ -14,7 +14,7 @@ Android アプリ (Kotlin) のテストに関する公式ドキュメントを�
 
 ## 対象バージョン
 
-- 本文は developer.android.com/training/testing の各ガイドに従い（取得日は各ページの `Source:` 行。2026-12-23 は再取得して内容を反映したページのみ）、依存関係スニペットはガイド記載の版（例: espresso-core 3.6.1、orchestrator 1.1.0）を原文のまま収録
+- 本文は developer.android.com/training/testing の各ガイドに従い（取得日は `Source:` 行に日付のあるページはその日付、日付の無いページは 2026-11。2026-12-23 は再取得して内容を反映したページのみ）、依存関係スニペットはガイド記載の版（例: espresso-core 3.6.1、orchestrator 1.1.0）を原文のまま収録
 - AndroidX Test の最新安定版（2026-12-23 確認）: core / runner / rules 1.7.0、monitor 1.8.0、orchestrator 1.6.1、espresso 3.7.0（minSdkVersion 24）、espresso-device 1.1.0、ext:junit 1.3.0。差分は該当ページの `## Notes` に記載
 - Compose UI テスト API は ui-test 1.13.1、Benchmark は 1.5.0、UI Automator は 2.4.1（いずれも 2026-12-23 確認の安定版）
 
