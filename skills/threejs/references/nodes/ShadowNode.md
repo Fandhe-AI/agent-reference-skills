@@ -35,14 +35,15 @@ class ShadowNode extends ShadowBaseNode {
 | `setupShadow(builder)` | `Node<vec3>` | Sets up the shadow output node |
 | `setupShadowCoord(builder, shadowPosition)` | `Node<vec3>` | Sets up the shadow coordinates |
 | `setupShadowFilter(builder, inputs)` | `Node<float>` | Sets up shadow filtering; `inputs` has `filterFn`, `depthTexture`, `shadowCoord`, `shadow` |
-| `updateBefore(frame)` | `void` | Updates the shadow map if necessary |
 | `updateShadow(frame)` | `void` | Updates the shadow |
 | `vsmPass(renderer)` | `void` | Additional render passes required for VSM |
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/ShadowNode.html (three.js r187, `src/nodes/lighting/ShadowNode.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/ShadowNode.html (three.js r188, `src/nodes/lighting/ShadowNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Inheritance: EventDispatcher > Node > ShadowBaseNode > ShadowNode.
+- `shadow` and `updateBefore(frame)` (which updates the shadow map if necessary) are defined on the base class `ShadowBaseNode`; `updateShadow()` overrides it.
+- Migration (r187 → r188): `shadow` and `updateBefore()` moved to `ShadowBaseNode`.
 
 ## Related
 

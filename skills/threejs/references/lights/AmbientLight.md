@@ -28,9 +28,11 @@ Inherits `.color` and `.intensity` from [Light](./Light.md).
 
 - Has no direction, so it cannot cast shadows.
 - Affects all objects uniformly regardless of position or orientation.
+- Migration (r187 → r188): `AmbientLight` and `HemisphereLight` now also add specular reflections to `MeshStandardMaterial` and `MeshPhysicalMaterial`. Without an environment map, metals no longer render black and rough surfaces get brighter at grazing angles. If a scene uses an environment map together with one of these lights as a fill, the fill now reflects too, so consider lowering its `intensity` (https://github.com/mrdoob/three.js/pull/35580).
+- Source: https://threejs.org/docs/pages/AmbientLight.html (three.js r188, `src/lights/AmbientLight.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 
 - [Light](./Light.md)
 - [HemisphereLight](./HemisphereLight.md)
-- [AmbientLightProbe](./AmbientLightProbe.md)
+- [AmbientLightProbe](./AmbientLightProbe.md) (removed in r157)

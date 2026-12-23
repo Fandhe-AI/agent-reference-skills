@@ -1,6 +1,6 @@
 # SphericalHarmonics3
 
-Third-order spherical harmonics (SH) representation used by `LightProbe` to encode low-frequency environmental lighting. Stores 9 `Vector3` coefficients (one per color channel).
+Third-order spherical harmonics (SH) representation used by `LightProbe` (deprecated since r188, no longer evaluated by the renderers) to encode low-frequency environmental lighting. Stores 9 `Vector3` coefficients (one per color channel).
 
 ## Signature / Usage
 
@@ -43,6 +43,7 @@ sh.lerp(otherSH, 0.5);
 - `getIrradianceAt` is the typical call for diffuse lighting; `getAt` gives the raw radiance.
 - `SphericalHarmonics3.getBasisAt(normal, shBasis)` evaluates the 9 SH basis functions (static utility).
 - See official docs: https://threejs.org/docs/#api/en/math/SphericalHarmonics3
+- Migration (r187 → r188): `LightProbe` is deprecated; use `Scene.environment` or a `LightProbeGrid` for lighting (https://github.com/mrdoob/three.js/pull/35615).
 
 ## Related
 
