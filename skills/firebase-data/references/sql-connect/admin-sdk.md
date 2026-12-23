@@ -54,8 +54,19 @@ const songs = await getSongs(
 
 A callable function verifies the token for you:
 
+Adapted (not in the official docs): the first argument is `adminDc` instead of `undefined`, so that `impersonate` is not lost. See Notes.
+
 ```ts
+import { initializeApp } from "firebase-admin/app";
+import { getDataConnect } from "firebase-admin/data-connect";
 import { HttpsError, onCall } from "firebase-functions/https";
+import {
+  connectorConfig,
+  getMyFavoriteSongs,
+} from "@dataconnect/admin-generated";
+
+initializeApp();
+const adminDc = getDataConnect(connectorConfig);
 
 export const callableExample = onCall(async (req) => {
     const authClaims = req.auth?.token;
@@ -64,7 +75,7 @@ export const callableExample = onCall(async (req) => {
     }
 
     const favoriteSongs = await getMyFavoriteSongs(
-        undefined,
+        adminDc,
         { impersonate: { authClaims } }
     );
 
@@ -74,11 +85,21 @@ export const callableExample = onCall(async (req) => {
 
 In a plain HTTP function, verify it yourself:
 
-```ts
-import { getAuth } from "firebase-admin/auth";
-import { onRequest } from "firebase-functions/https";
+Adapted (not in the official docs): the first argument is `adminDc` instead of `undefined`, so that `impersonate` is not lost. See Notes.
 
+```ts
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getDataConnect } from "firebase-admin/data-connect";
+import { onRequest } from "firebase-functions/https";
+import {
+  connectorConfig,
+  getMyFavoriteSongs,
+} from "@dataconnect/admin-generated";
+
+initializeApp();
 const auth = getAuth();
+const adminDc = getDataConnect(connectorConfig);
 
 export const httpExample = onRequest(async (req, res) => {
     const token = req.header("authorization")?.replace(/^bearer\s+/i, "");
@@ -95,7 +116,7 @@ export const httpExample = onRequest(async (req, res) => {
     }
 
     const favoriteSongs = await getMyFavoriteSongs(
-        undefined,
+        adminDc,
         { impersonate: { authClaims } }
     );
 
@@ -191,6 +212,11 @@ await dc.upsertMany("movie" /*table name*/, data);
 | `executeQuery(name, variables?, options?)` / `executeMutation(...)` | Deployed operations by name |
 | `insert`, `insertMany`, `upsert`, `upsertMany` | Bulk writes to a table |
 
+| Operation | Call that keeps `impersonate` |
+| --- | --- |
+| Without variables | `operation(adminDc, { impersonate })` |
+| With variables | `operation(adminDc, variables, { impersonate })` |
+
 | `impersonate` | Effect |
 | --- | --- |
 | Omitted | Full access; `@auth` is ignored, also `NO_ACCESS` |
@@ -200,6 +226,8 @@ await dc.upsertMany("movie" /*table name*/, data);
 ## Notes
 
 - Impersonate whenever a request comes from a user. **Only pass claims from a verified token.** Claims from a request body would let a caller act as any user.
+- Corrected: the official examples call `getMyFavoriteSongs(undefined, { impersonate })`. For an operation without variables, `validateAdminArgs()` of `firebase-admin` 14.7.0 then reads `undefined` as the options and drops `impersonate`, so the operation runs with full access. This was measured with that function alone, without a connection to Firebase. `(adminDc, variables, { impersonate })` loses it as well if the operation has no variables. For an operation with variables, `(undefined, { impersonate })` keeps it. Whether the types of a generated SDK reject the wrong form was not checked.
+- The two examples assume that `getMyFavoriteSongs` has no variables and filters by `auth.uid`. If an operation gains or loses its variables, check the position of the options in every call.
 - Mark administrative operations `@auth(level: NO_ACCESS)` so that clients cannot run them.
 - In nested data, leave out the foreign key of the parent (`movieId`); it is filled in. Use an array for one-to-many and an object for one-to-one relations.
 - Every request is one round trip to Cloud SQL, so batches are faster. Very large batches exceed the length limit of an SQL statement.

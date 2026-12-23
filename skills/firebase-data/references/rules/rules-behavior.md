@@ -161,7 +161,7 @@ Reads are atomic: reading `/records` fails even though `rec1` is readable:
 | Nested `match` depth | 10 |
 | Path length in nested `match` statements | 100 segments |
 | Path capture variables | 20 |
-| Function call depth | 20 |
+| Function call depth | 20; the rules conditions page says 10 |
 | Function arguments | 7 |
 | `let` bindings per function | 10 |
 | Recursive or cyclical calls | 0 |
