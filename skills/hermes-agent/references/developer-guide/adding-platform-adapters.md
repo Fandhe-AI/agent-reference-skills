@@ -93,7 +93,7 @@ await self.handle_message(event)
 | `disconnect()` | abstract | Clean shutdown |
 | `send()` | abstract | Send a text message to a chat |
 | `send_typing()` | optional | Typing indicator |
-| `get_chat_info()` | optional | Chat metadata |
+| `get_chat_info()` | abstract | Chat metadata |
 
 `ctx.register_platform(...)` fields shown in the guide:
 
