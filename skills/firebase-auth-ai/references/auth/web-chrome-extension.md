@@ -267,7 +267,7 @@ Calling `firebaseAuth()` in the service worker creates the offscreen document, l
 - Source: https://firebase.google.com/docs/auth/web/chrome-extension (retrieved 2026-12-23)
 - `CHROME_EXTENSION_ID` and `https://example.com/signInWithPopupExample` are placeholders.
 - Enable every provider that you use in the Firebase console; `auth/operation-not-allowed` means none is enabled for the flow.
-- The result posted to the extension contains user data and tokens. Don't post it to `*` and don't log it.
+- The result posted to the extension contains user data and tokens. Don't post it to `*`. The official service worker sample logs it with `console.log('User Authenticated', auth)`; remove that line in production.
 - Adapted: the official iframe script acts on any `message` event and replies to whatever origin embedded the page, and the offscreen script does not check the sender. Both now verify the origin and source.
 - Adapted: the official manifest is not valid JSON without the colon, and the official service worker script has a duplicate `getAuth` declaration and assigns the undeclared `creating` variable.
 

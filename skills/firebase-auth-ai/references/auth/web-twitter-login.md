@@ -145,9 +145,8 @@ signInWithCredential(auth, credential)
 - Source: https://firebase.google.com/docs/auth/web/twitter-login (retrieved 2026-12-23)
 - The official page gives the manual-flow credential only with the namespaced API (`firebase/compat/auth`). In the modular API the class is `TwitterAuthProvider` from `firebase/auth`.
 - The access token secret is sensitive; use it only server side with your app's credentials, and do not log it.
-- `userSelectedProvider` and `retrievePendingCred()` are placeholders you implement.
 - Custom redirect domains work as described in [Google Sign-In](./web-google-signin.md); for Chrome extensions use [offscreen documents](./web-chrome-extension.md#use-offscreen-documents).
-- Adapted: the official manual-flow example on this Twitter page imports and calls `FacebookAuthProvider`, which returns no credential for a Twitter sign-in.
+- Adapted: the official manual-flow example on this Twitter page imports and calls `FacebookAuthProvider`, the wrong provider class for a Twitter sign-in.
 - Adapted: `getRedirectResult` resolves to `null` when no redirect sign-in took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>), so the official redirect-result example throws on an ordinary page load.
 - Adapted: the `catch` handlers read `error.customData?.email` instead of `error.customData.email`, so that an error without `customData` (for example one thrown by your own code in `then`) does not raise a `TypeError` inside the handler.
 

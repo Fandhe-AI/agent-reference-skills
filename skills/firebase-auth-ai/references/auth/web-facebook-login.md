@@ -234,7 +234,7 @@ signInWithCredential(auth, credential)
 - Source: https://firebase.google.com/docs/auth/web/facebook-login (retrieved 2026-12-23)
 - Facebook enforces HTTPS. With an `http://localhost` origin, development mode must be on for the Facebook app, and only Facebook test accounts can sign in.
 - `auth.languageCode` or `auth.useDeviceLanguage()` localizes the provider's OAuth flow.
-- `userSelectedProvider` and `retrievePendingCred()` are placeholders you implement. `<YOUR_FACEBOOK_APP_ID>` is your app ID; use a current Graph API version instead of the one in the example.
+- `<YOUR_FACEBOOK_APP_ID>` is your app ID; use a current Graph API version instead of the one in the example.
 - To show your own domain during the redirect, configure a custom domain as described in [Google Sign-In](./web-google-signin.md), with the callback URL registered in the Facebook developer console.
 - For Chrome extensions, use [offscreen documents](./web-chrome-extension.md#use-offscreen-documents).
 - To sign out, call `signOut(auth)`.
