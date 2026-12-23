@@ -47,7 +47,7 @@ AWS (Amazon Web Services) 全サービスの索引スキル。サービス名・
 - サービス一覧・概要文・sdkId・API version・`aws.api#service` trait: `aws/api-models-aws` commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと。後者は 2026-11-30）
 - IAM prefix: Service Authorization Reference の Markdown twin `full.md`（取得 2026-12-01 または 2026-12-23。ページごと）
 - CLI 名前空間: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）
-- 公式ガイド URL: docs.aws.amazon.com の各ガイドの `llms.txt`（取得 2026-12-01）
+- 公式ガイド URL: docs.aws.amazon.com の各ガイドの `llms.txt`（取得 2026-12-01 または 2026-12-23（ページごと））
 
 ## ディレクトリ構成
 
@@ -97,7 +97,7 @@ skills/aws-services-index/
 - サービス一覧・概要文・sdkId・API version・fence の `aws.api#service` trait: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（版はページごと。Apache-2.0）
 - IAM prefix: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - CLI 名前空間: AWS CLI v2 command reference 2.44.7（取得 2026-12-23）または 2.42.7（取得 2026-12-01。ページごと、`https://docs.aws.amazon.com/cli/latest/reference/`）
-- 公式ガイド URL: docs.aws.amazon.com の各ガイドの `llms.txt`（取得 2026-12-01）
+- 公式ガイド URL: docs.aws.amazon.com の各ガイドの `llms.txt`（取得 2026-12-01 または 2026-12-23（ページごと））
 - 担当スキル: 本リポジトリの割り当て表（計画の Phase 0-5）と、収録済みスキルの有無
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
