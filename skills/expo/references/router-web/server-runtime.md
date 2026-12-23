@@ -222,6 +222,8 @@ export default createRequestHandler({
 
 Create **netlify.toml** at the root of the project:
 
+Adapted (not in the official docs): the redirect `status` is changed from `404` to `200`.
+
 ```toml
 [build]
   command = "expo export -p web"
@@ -231,7 +233,7 @@ Create **netlify.toml** at the root of the project:
 [[redirects]]
   from = "/*"
   to = "/.netlify/functions/server"
-  status = 404
+  status = 200
 
 [functions]
   # Include everything to ensure dynamic routes can be used.
@@ -299,6 +301,8 @@ Run `vercel build`, then `vercel deploy --prebuilt`. The legacy v2 form uses `bu
 - The `origin()` example is kept as published: it builds `target` only to show how to resolve a URL against the request origin, and redirects to a fixed URL. The official file is **src/app/help+api.ts**, which serves `/help` itself, so redirecting to `target` there would loop. In another route, pass `target` to `Response.redirect()`.
 - The Bun example is adapted from the official one: the undefined `websocket` property passed to `Bun.serve` is removed. The official example also returns `await file.arrayBuffer()`, which has no MIME type, so the response has no `Content-Type` and browsers can reject stylesheets and module scripts. Bun sets `Content-Type` from the file extension when a `Bun.file()` is passed to `Response`.
 - Source: https://bun.sh/docs/guides/http/stream-file (`Content-Type` of a `Bun.file()` response, retrieved 2026-12-23)
+- The Netlify example is adapted: the official one sets `status = 404` on the rule that sends every request to the server function. Netlify documents `200` as the code that makes a rule a rewrite, and `404` as the code for presenting a custom 404 page on paths that do not exist.
+- Source: https://docs.netlify.com/manage/routing/redirects/redirect-options/ and https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/ (redirect status codes, retrieved 2026-12-23)
 - `expo-server` does not load environment variables from **.env** files. If your hosting provider does not load them, load them in your server code.
 - Third-party adapters are subject to breaking changes. Older SDKs use `@expo/server`.
 - Distinct from other frameworks and hosts: `expo-server` runs Expo Router server exports only. It is not the Next.js, hono or fastify server API, and the Netlify and Vercel steps cover only the Expo adapters (see the nextjs-app, hono, fastify and vercel skills).
