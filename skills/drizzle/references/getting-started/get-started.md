@@ -1,5 +1,7 @@
 ---
-source: https://orm.drizzle.team/docs/get-started/postgresql-new
+source:
+  - https://orm.drizzle.team/docs/get-started/postgresql-new
+  - https://orm.drizzle.team/docs/get-started/postgresql-existing
 ---
 
 # Get Started with Drizzle (PostgreSQL)
@@ -17,7 +19,7 @@ npm i -D drizzle-kit@rc tsx
 DATABASE_URL=
 ```
 
-Connect (connection URL, with config, or with an existing pool).
+Connect (connection URL, with config, or with an existing pool). For a remote database, end the URL with `?sslmode=verify-full`: a URL without `sslmode` connects without TLS, and `sslmode=require` does not verify the server certificate.
 
 Corrected: the config example uses `ssl: 'verify-full'` instead of `ssl: 'require'`, so that the server certificate is verified (see Notes).
 
