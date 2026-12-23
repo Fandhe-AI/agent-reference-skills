@@ -51,7 +51,8 @@ turbo run api#test
 - `gopkg.in/yaml.v3` becomes `yaml.v3`. `api` and `api/v2` are distinct packages.
 - `--filter=./apps/api` selects by directory; `--filter=api` selects by name. A slash in a name such as `api/v2` does not make it a directory filter.
 - Keep full module paths in `go.mod`, `require` / `replace` directives, and imports. Package-name overrides are not supported.
-- Package identities must be unique across the whole Package Graph, including other languages (`example.com/api` and `example.org/api` collide; so does a JS package named `api`).
+- Go modules must have distinct package names (`example.com/api` and `example.org/api` both derive `api` and cannot coexist in one Go workspace).
+- If other languages share the name `api`, `api#test` selects all matching tasks. Use [`--filter=go:api`](https://turborepo.dev/docs/reference/run#filtering-by-toolchain) or `go:api#test` to select only the Go module.
 - `go-workspace` is a reserved synthetic scope that depends on every member.
 
 ### Built-in tasks
@@ -140,7 +141,7 @@ go test ./...
 - Go reports normal output-name conflicts (a main package in `./server` cannot produce `./server`); use an explicit `-o` command override.
 - Affectedness: source changes affect the owning module and internal dependents; `go.mod` / `go.work` changes trigger rediscovery; `go.sum` / `go.work.sum` changes invalidate resolution. `--affected`, dependency filters, `^task`, `turbo query`, and `turbo watch` use the same relationships.
 - Prune rewrites `go.work` with deterministic explicit members, preserves `go`, `toolchain`, and applicable replacement directives, and copies `go.work.sum` plus retained module directories.
-- Source: turborepo v2.11.11 docs, https://turborepo.dev/docs/guides/tools/go
+- Source: turborepo v2.11.17 docs, https://turborepo.dev/docs/guides/tools/go
 
 ## Related
 

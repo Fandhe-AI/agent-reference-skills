@@ -9,8 +9,8 @@ Turborepo restores the results of a cacheable task from cache using a fingerprin
 | Input | Example |
 | --- | --- |
 | Resolved task definition from root `turbo.json` and package `turbo.json` | Changing `outputs` in the root `turbo.json` or a Package Configuration |
-| Lockfile changes that affect the Workspace root | Updating dependencies in root `package.json` causes **all** tasks to miss cache |
-| Source files in internal packages used by the Workspace root | If root `package.json` depends on `@repo/tooling`, changing `packages/tooling/src/index.ts` causes **all** tasks to miss cache |
+| Lockfile changes that affect the Workspace root | Updating dependencies in root `package.json` causes **all** JavaScript and root tasks to miss cache |
+| Source files in internal packages used by the Workspace root | If root `package.json` depends on `@repo/tooling`, changing `packages/tooling/src/index.ts` causes **all** JavaScript and root tasks to miss cache |
 | `globalDependencies` file contents | Changing `./.env` when listed in `globalDependencies` |
 | Values of variables listed in `globalEnv` | Changing the value of `GITHUB_TOKEN` when listed in `globalEnv` |
 | Flag values that affect task runtime | Behavior-changing flags like `--cache-dir`, `--framework-inference`, `--env-mode` |
@@ -18,7 +18,13 @@ Turborepo restores the results of a cacheable task from cache using a fingerprin
 
 ### Root workspace dependencies
 
-Source files of every internal workspace package that the root `package.json` depends on, directly or transitively, are included in the global hash. If the root depends on `@repo/tooling`, changing a source file there makes every cacheable task miss cache; a change to an internal package outside this closure only changes the relevant package and task hashes. When comparing Git revisions, `turbo query affected --packages` reports this repository-wide result with the `RootInternalDepChanged` reason.
+Turborepo includes the source files of every internal workspace package that the root `package.json` depends on, directly or transitively, in the global hash of JavaScript tasks and root (`//#`) tasks. The root package's external dependencies from the lockfile are part of the same global hash.
+
+For example, if the root package depends on `@repo/tooling`, changing a source file in `@repo/tooling` causes every cacheable JavaScript task and root task to miss cache. A change to an internal package outside this root dependency closure only changes the relevant package and task hashes.
+
+Tasks in Rust, Python, and Go packages don't include the root package's internal or external dependencies, because those tasks don't run root `package.json` tooling. Changing `@repo/tooling` or bumping a root `devDependency` keeps their cache. A task in one of those packages still misses cache when it depends on a changed JavaScript task, for example through `^build`. The `globalCacheInputs` section of `--dry=json` describes the global hash of JavaScript tasks and root tasks.
+
+`--affected` and `turbo query affected` select the same tasks that hashing invalidates. When comparing Git revisions, `turbo query affected --packages` reports the JavaScript packages and the root with the `RootInternalDepChanged` reason.
 
 ### Package hash inputs
 

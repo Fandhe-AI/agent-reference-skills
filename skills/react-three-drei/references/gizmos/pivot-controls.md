@@ -39,7 +39,7 @@ return (
 | offset | `[number, number, number]` | `[0, 0, 0]` | Pivot does not act as a group, it won't shift contents but can offset in position |
 | rotation | `[number, number, number]` | `[0, 0, 0]` | Starting rotation |
 | matrix | `THREE.Matrix4` | — | Starting matrix |
-| anchor | `[number, number, number]` | — | Anchor point, like BBAnchor, each axis can be between -1/0/+1 |
+| anchor | `[number, number, number]` | — | Anchor point, like [BBAnchor](../staging/bb-anchor.md), each axis can be between -1/0/+1 |
 | autoTransform | `boolean` | `true` | Automatically apply the local transform on drag |
 | activeAxes | `[boolean, boolean, boolean]` | `[true, true, true]` | Allows you to switch individual axes off |
 | disableAxes | `boolean` | `false` | Disable translation via axes arrows |

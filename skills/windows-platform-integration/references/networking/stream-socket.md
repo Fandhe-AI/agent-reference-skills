@@ -33,7 +33,7 @@ using (var writer = new Windows.Storage.Streams.DataWriter(socket.OutputStream))
 
 ## Notes
 
-- Namespace: `Windows.Networking.Sockets` (WinRT). Requires the `internetClient` and `privateNetworkClientServer` app capabilities (plus `bluetooth.rfcomm` for Bluetooth RFCOMM use).
+- Namespace: `Windows.Networking.Sockets` (WinRT). AppContainer apps require the `internetClient` and `privateNetworkClientServer` app capabilities (plus `bluetooth.rfcomm` for Bluetooth RFCOMM use). Full-trust desktop apps (including MSIX-packaged ones) don't need network capabilities for ordinary network access; see [Networking basics](./networking-basics.md). The official pages disagree about packaged desktop apps; see the notes in [Network capability declarations](./network-capabilities.md).
 - Distinct from the `System.Net.Sockets.Socket` (.NET) API; this is the WinRT socket surface used by UWP/WinUI apps.
 - Used together with `StreamSocketListener` on the server/receiving side: a connected `StreamSocket` is delivered via `StreamSocketListenerConnectionReceivedEventArgs.Socket`.
 - Supports transparent proxy traversal (including authenticating proxies previously authenticated via Internet Explorer or `HttpClient`); connecting through proxies is disabled when a specific network adapter or local address is specified.

@@ -41,7 +41,7 @@ Since v1.63, request methods accept a type argument that types the response `jso
 
 | Option | Type | Description |
 |--------|------|-------------|
-| `data` | `string \| Buffer \| Serializable` | Request body (sets `application/json` for objects) |
+| `data` | `string \| Buffer \| Serializable` | Request body (sets `application/json` for objects; see Notes for string encoding) |
 | `form` | `Record<string, string \| number \| boolean>` | Form data (`application/x-www-form-urlencoded`) |
 | `multipart` | `FormData \| Record<string, string \| { name: string; mimeType: string; buffer: Buffer }>` | Multipart form data |
 | `headers` | `Record<string, string>` | Request headers |
@@ -381,5 +381,7 @@ await page.route("**/api/**", async (route) => {
 ## Notes
 
 - Since v1.65, string and `URLSearchParams` values of the `params` option are appended to the query that the URL already has, instead of replacing it.
+- `data`: an object other than a `Buffer` is serialized to JSON and `content-type` is set to `application/json` if not explicitly set. Since v1.65, a string sent with an explicit `application/json` content type (case-insensitive, with optional parameters such as `charset=utf-8`) is sent as is if it parses as JSON; otherwise it is JSON-encoded as a string, including quotes and escaping. Strings with other content types are sent as is. Pass a `Buffer`, such as `Buffer.from(body, 'utf8')`, to send exact bytes (for example deliberately malformed JSON, or a body used to compute a signature). For strings and buffers, `content-type` defaults to `application/octet-stream`.
 - Since v1.65, cookie matching follows RFC 6265 (see `browser-context.md` Notes): `cookies(urls)` no longer returns host-only cookies for subdomains or `Path=/api` cookies for `/apiv2`.
-- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/api/class-apirequestcontext (microsoft/playwright v1.66.1 `docs/src/api/class-apirequestcontext.md`)

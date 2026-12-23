@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
 ---
 
 # AWS Network Manager data types (networkmanager) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `networkmanager`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json#L15245-L15255 (shape `PeeringType`, lines 15245-15255 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json#L18535-L18545 (shape `PeeringType`, lines 18535-18545 of the model file, verbatim):
 
 ```json
     "com.amazonaws.networkmanager#PeeringType": {
@@ -44,6 +44,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Message` | string | yes | length 0..10000000; pattern `^[\s\S]*$` |  |
+| `ReasonCode` | [ErrorReasonCode](shapes-2.md#errorreasoncode) | no |  | A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way. |
 
 ### AccountStatus
 
@@ -559,6 +560,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ChangeSetState` | [ChangeSetState](shapes-1.md#changesetstate) | no |  | The state of a core network policy. |
 | `PolicyErrors` | list<[CoreNetworkPolicyError](shapes-1.md#corenetworkpolicyerror)> | no |  | Describes any errors in a core network policy. |
 | `PolicyDocument` | string | no | length 0..10000000; pattern `^[\s\S]*$` | Describes a core network policy. |
+| `DryRunState` | [DryRunState](shapes-2.md#dryrunstate) | no |  | The state of the dry run for the policy version.<br>Possible values:<br>`PENDING` - The dry run is in progress.<br>`AVAILABLE` - The dry run results are ready.<br>`STALE` - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.<br>`FAILED` - The dry run failed. For the reason, see `DryRunFailureReason`. |
+| `DryRunUpdatedAt` | timestamp | no |  | The timestamp when the dry run state of the policy version was last updated. |
+| `DryRunFailureReason` | string | no | length 0..10000000; pattern `^[\s\S]*$` | The reason that the dry run failed. The service returns this value only when `DryRunState` is `FAILED`. |
 
 ### CoreNetworkPolicyAlias
 
@@ -908,8 +912,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DestinationCidrBlock` | string | no | length 0..256; pattern `^[\s\S]*$` | A unique identifier for the route, such as a CIDR block. |
 | `Destinations` | list<[NetworkRouteDestination](shapes-1.md#networkroutedestination)> | no |  | The destinations. |
 | `PrefixListId` | string | no | length 0..256; pattern `^[\s\S]*$` | The ID of the prefix list. |
-| `State` | [RouteState](shapes-1.md#routestate) | no |  | The route state. The possible values are `active` and `blackhole`. |
+| `State` | [RouteState](shapes-1.md#routestate) | no |  | The route state. The possible values are `ACTIVE`, `BLACKHOLE`, and `PENDING_DEPLOYMENT`.<br>`PENDING_DEPLOYMENT` - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only `ListCoreNetworkDryRunRoutes` returns this value. |
 | `Type` | [RouteType](shapes-1.md#routetype) | no |  | The route type. The possible values are `PROPAGATED`, `STATIC`, and `SYSTEM`. A `SYSTEM` route is installed by the core network for the NAT CIDR block of an attachment's NAT rule. |
+| `IsOverlappingRoute` | boolean | no | model default `false` | Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only `ListCoreNetworkDryRunRoutes` returns this value. |
+| `DryRunChangeState` | [DryRunChangeState](shapes-2.md#dryrunchangestate) | no |  | How the route changes when the policy version is applied, compared to the current routes of the core network. Only `ListCoreNetworkDryRunRoutes` returns this value.<br>Possible values:<br>`ADDED` - The policy version adds the route.<br>`REMOVED` - The policy version removes the route.<br>`UPDATED` - The policy version changes the route.<br>`NO_CHANGES` - The policy version doesn't change the route. |
 
 ### NetworkRouteDestination
 
@@ -1162,6 +1168,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `ACTIVE` |  |
 | `BLACKHOLE` |  |
+| `PENDING_DEPLOYMENT` |  |
 
 ### RouteTableIdentifier
 
@@ -1453,7 +1460,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -279,3 +279,8 @@ export default globalTeardown;
 | Environment variables | Via fixtures or storage | `process.env` |
 | Selective execution | Automatic with `--grep` | Always runs |
 | Skip with `--no-deps` | Yes | No |
+
+## Notes
+
+- Project-specific web servers (`TestProject.webServer`, v1.66) are not available during `globalSetup` or `globalTeardown`; top-level `webServer` entries start before `globalSetup`.
+- Source: https://playwright.dev/docs/api/class-testproject (microsoft/playwright v1.66.1 `docs/src/test-api/class-testproject.md`)

@@ -18,7 +18,7 @@ ws.socket.on("open", () => {
     type: "session.start",
     event_id: "event_start",
     session: {
-      model: "gpt-live-1.1",
+      model: "gpt-live-1.2",
       instructions:
         "Be concise. Delegate requests needing current information to the backend, which can search the web.",
       audio: {
@@ -28,7 +28,7 @@ ws.socket.on("open", () => {
       delegation: {
         type: "responses",
         responses: {
-          model: "gpt-5.6-luna",
+          model: "gpt-6-luna",
           tools: [{ type: "web_search" }],
           tool_choice: "auto",
         },
@@ -106,6 +106,7 @@ Events:
 
 ## Notes
 
+- Updated 2026-12-23: the example uses `gpt-live-1.2` with the `gpt-6-luna` backend, following the current official guides.
 - Connect to `wss://api.openai.com/v1/live/sessions` with no query parameters; authenticate with `Authorization: Bearer $OPENAI_API_KEY`; keep the key on the trusted server.
 - Base64-encode raw bytes without a WAV or other container header. PCM chunks must contain complete 16-bit samples (even byte length); otherwise chunk boundaries are arbitrary but order must be preserved.
 - Resample when the source rate differs from the configured rate; the format setting does not convert input bytes. A matching G.711 stream can pass through without conversion to PCM.

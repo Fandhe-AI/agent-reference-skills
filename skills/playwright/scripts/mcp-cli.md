@@ -2,7 +2,7 @@
 
 コーディングエージェント向けの `playwright-cli` と Playwright MCP サーバーのセットアップ・起動コマンド。
 
-`@playwright/cli` と `@playwright/mcp` は `@playwright/test` とは別の npm パッケージで、`@latest` を使う（v1.64.1 には固定されない）。どちらも Node.js 20 以上が前提（出典は末尾 `## Notes` の getting-started-cli / getting-started-mcp の Source 行）。
+`@playwright/cli` と `@playwright/mcp` は `@playwright/test` とは別の npm パッケージで、`@latest` を使う（本スキルの pin には固定されない）。どちらも Node.js 20 以上が前提（出典は末尾 `## Notes` の getting-started-cli / getting-started-mcp の Source 行）。
 
 ## playwright-cli のインストール（グローバル）
 
@@ -11,10 +11,9 @@ npm install -g @playwright/cli@latest
 playwright-cli --help
 ```
 
-## playwright-cli のインストール（ローカル依存）
+## 同梱 CLI の利用（Playwright 1.59 以降）
 
 ```sh
-npm install -D @playwright/cli@latest
 npx playwright cli --help
 ```
 
@@ -23,11 +22,14 @@ npx playwright cli --help
 ```sh
 playwright-cli install --skills
 
+# .agents/skills へインストール（他のエージェント向け）
+playwright-cli install --skills=agents
+
 # ホームディレクトリへ全プロジェクト共通でインストール
-playwright-cli install --skills -g
+playwright-cli install --skills --global
 ```
 
-`-g` は `~/.claude/skills`（`--skills=agents` では `~/.agents/skills`）へインストールする。
+`--skills` は `.claude/skills`、`--skills=agents` は `.agents/skills`、`--global` はホームディレクトリへインストールする。
 
 ## ブラウザの起動と基本操作
 
@@ -72,7 +74,7 @@ PLAYWRIGHT_CLI_SESSION=todo-app claude .
 
 > **警告**: `playwright-cli -s=<name> delete-data` は名前付きセッションのユーザーデータを削除する。`kill-all` はブラウザプロセスを強制終了する。
 
-セッションの状態確認用ダッシュボードは `playwright-cli show`。既存ブラウザのタブへ接続するには `playwright-cli attach --extension`（Playwright Extension が必要）。
+セッションの状態確認用ダッシュボードは `playwright-cli show`。既存ブラウザのタブへ接続するには `playwright-cli attach --extension=chrome`（または `msedge`。Playwright Extension が必要）。セッション指定（`-s` / `--session` / `PLAYWRIGHT_CLI_SESSION`）が無ければ、接続したセッション名はチャネル名になる。切断は `playwright-cli -s=chrome detach`（msedge の場合は `-s=msedge`）。後続の操作にも同じ `-s` を付ける。
 
 ## Playwright MCP サーバーの追加（Claude Code）
 
@@ -102,6 +104,26 @@ npx @playwright/mcp@latest --port 8931
 
 ディスプレイの無い環境や IDE ワーカープロセスからヘッドモードのブラウザを使う場合に HTTP トランスポートで起動する。クライアント側の接続先は `http://localhost:8931/mcp`。HTTP セッションのハートビートタイムアウトは 5 秒で、延長は環境変数 `PLAYWRIGHT_MCP_PING_TIMEOUT_MS`（ミリ秒、`0` で無効）で指定する。
 
+## ツールグループの追加（opt-in）
+
+MCP クライアント設定の `args` に `--caps` を追加する。
+
+```json
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--caps=network,storage"
+      ]
+    }
+  }
+}
+```
+
+ネットワークモックと storage 操作は既定では無効で、`--caps` で有効にする（`network` / `storage` / `devtools` / `testing` / `vision` / `pdf`）。
+
 ## WebMCP の無効化
 
 ```sh
@@ -112,6 +134,7 @@ Playwright MCP は v1.64 から WebMCP を既定でサポートし、ページ�
 
 ## Notes
 
-- Source: https://playwright.dev/docs/getting-started-cli (microsoft/playwright v1.64.1 `docs/src/getting-started-cli.md`)
-- Source: https://playwright.dev/docs/getting-started-mcp (microsoft/playwright v1.64.1 `docs/src/getting-started-mcp.md`)
-- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.64.1 `docs/src/release-notes-js.md`, v1.64 section, for --no-webmcp)
+- Source: https://playwright.dev/docs/getting-started-cli (microsoft/playwright v1.66.1 `docs/src/getting-started-cli.md`)
+- Source: https://playwright.dev/docs/getting-started-mcp (microsoft/playwright v1.66.1 `docs/src/getting-started-mcp.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- 拡張接続のセッション名の決まり方と `detach` の対象（指定が無ければ `default`）の Source: https://github.com/microsoft/playwright/tree/v1.66.1/packages/playwright-core/src/tools/cli-client (`program.ts`, `registry.ts`)

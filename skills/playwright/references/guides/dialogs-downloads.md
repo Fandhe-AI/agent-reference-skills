@@ -6,7 +6,7 @@ Playwright handles browser dialogs (alert, confirm, prompt), file downloads, and
 
 ### Auto-Dismiss Behavior
 
-By default, Playwright automatically dismisses all dialogs. No explicit handling is required for tests that do not depend on dialog content.
+If there is no listener for the `dialog` event, all dialogs are automatically dismissed, except `beforeunload` dialogs, which are automatically accepted. No explicit handling is required for tests that do not depend on dialog content.
 
 ### Handling Dialogs with Events
 
@@ -60,6 +60,8 @@ await page.getByRole("button", { name: "Set year" }).click();
 | Beforeunload | `"beforeunload"` | Triggered on page close |
 
 ### Beforeunload Dialog
+
+If there is no listener for `page.on('dialog')`, `beforeunload` dialogs are automatically accepted, so navigating away from a page with a `beforeunload` handler, for example with `page.goto()`, proceeds.
 
 Triggered when closing a page that has unsaved changes. Must pass `runBeforeUnload: true`:
 
@@ -244,6 +246,10 @@ const path = await page.video()?.path();
 ```
 
 Videos are only fully written after the browser context is closed.
+
+## Notes
+
+- Source: https://playwright.dev/docs/dialogs (microsoft/playwright v1.66.1 `docs/src/dialogs.md`)
 
 ## Related
 

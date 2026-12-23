@@ -13,7 +13,7 @@
 | `network-firewall` | IAM actions of AWS Network Firewall (91 actions, 13 resource types, 3 condition keys) | [network-firewall.md](network-firewall.md) |
 | `network-security-director` | IAM actions of AWS Shield network security director (8 actions, 0 resource types, 0 condition keys) | [network-security-director.md](network-security-director.md) |
 | `networkflowmonitor` | IAM actions of Network Flow Monitor (36 actions, 3 resource types, 3 condition keys) | [networkflowmonitor.md](networkflowmonitor.md) |
-| `networkmanager` | IAM actions of AWS Network Manager (109 actions, 11 resource types, 13 condition keys) | [networkmanager.md](networkmanager.md) |
+| `networkmanager` | IAM actions of AWS Network Manager (134 actions, 13 resource types, 13 condition keys) | [networkmanager.md](networkmanager.md) |
 | `networkmanager-chat` | IAM actions of AWS Network Manager Chat (7 actions, 0 resource types, 0 condition keys) | [networkmanager-chat.md](networkmanager-chat.md) |
 | `networkmonitor` | IAM actions of Amazon CloudWatch Network Synthetic Monitor (12 actions, 2 resource types, 3 condition keys) | [networkmonitor.md](networkmonitor.md) |
 | `route53` | IAM actions of Amazon Route 53 (87 actions, 10 resource types, 7 condition keys) | [route53.md](route53.md) |

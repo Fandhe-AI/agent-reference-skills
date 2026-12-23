@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
 ---
 
 # AWS Network Manager operations (networkmanager) (part 1/3)
@@ -491,7 +491,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /sse-connects` (success 200)
 - CLI: `aws networkmanager create-sse-connect`
 - boto3: `create_sse_connect` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:CreateSseConnect`, `networkmanager:TagResource`
 
 Request (`CreateSseConnectRequest`):
 
@@ -513,7 +513,7 @@ Response (`CreateSseConnectResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DryRunOperation`](shapes-1.md#dryrunoperation), [`InternalServerException`](shapes-1.md#internalserverexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateSseConnect`, lines 4418-4460 of the model file, verbatim): To create an SSE connect
+Example from the model (`smithy.api#examples` of `CreateSseConnect`, lines 4697-4739 of the model file, verbatim): To create an SSE connect
 
 ```json
           {
@@ -567,7 +567,7 @@ Example from the model (`smithy.api#examples` of `CreateSseConnect`, lines 4418-
 - HTTP: `POST /sse-connect-attachments` (success 200)
 - CLI: `aws networkmanager create-sse-connect-attachment`
 - boto3: `create_sse_connect_attachment` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:CreateSseConnectAttachment`
 
 Request (`CreateSseConnectAttachmentRequest`):
 
@@ -586,7 +586,7 @@ Response (`CreateSseConnectAttachmentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateSseConnectAttachment`, lines 4500-4518 of the model file, verbatim): To attach a core network to an SSE connect
+Example from the model (`smithy.api#examples` of `CreateSseConnectAttachment`, lines 4779-4797 of the model file, verbatim): To attach a core network to an SSE connect
 
 ```json
           {
@@ -616,7 +616,7 @@ Example from the model (`smithy.api#examples` of `CreateSseConnectAttachment`, l
 - HTTP: `POST /sse-connect-tgw-attachments` (success 200)
 - CLI: `aws networkmanager create-sse-connect-transit-gateway-attachment`
 - boto3: `create_sse_connect_transit_gateway_attachment` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:CreateSseConnectTransitGatewayAttachment`, `networkmanager:TagResource`
 
 Request (`CreateSseConnectTransitGatewayAttachmentRequest`):
 
@@ -636,7 +636,7 @@ Response (`CreateSseConnectTransitGatewayAttachmentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DryRunOperation`](shapes-1.md#dryrunoperation), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateSseConnectTransitGatewayAttachment`, lines 4681-4698 of the model file, verbatim): To attach a transit gateway to an SSE connect
+Example from the model (`smithy.api#examples` of `CreateSseConnectTransitGatewayAttachment`, lines 4960-4977 of the model file, verbatim): To attach a transit gateway to an SSE connect
 
 ```json
           {
@@ -1037,7 +1037,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `DELETE /sse-connects/{SseConnectId}` (success 200)
 - CLI: `aws networkmanager delete-sse-connect`
 - boto3: `delete_sse_connect` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:DeleteSseConnect`
 
 Request (`DeleteSseConnectRequest`):
 
@@ -1054,7 +1054,7 @@ Response (`DeleteSseConnectResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DryRunOperation`](shapes-1.md#dryrunoperation), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteSseConnect`, lines 6102-6117 of the model file, verbatim): To delete an SSE connect
+Example from the model (`smithy.api#examples` of `DeleteSseConnect`, lines 6477-6492 of the model file, verbatim): To delete an SSE connect
 
 ```json
           {
@@ -1081,7 +1081,7 @@ Example from the model (`smithy.api#examples` of `DeleteSseConnect`, lines 6102-
 - HTTP: `DELETE /sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}` (success 200)
 - CLI: `aws networkmanager delete-sse-connect-transit-gateway-attachment`
 - boto3: `delete_sse_connect_transit_gateway_attachment` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:DeleteSseConnectTransitGatewayAttachment`
 
 Request (`DeleteSseConnectTransitGatewayAttachmentRequest`):
 
@@ -1098,7 +1098,7 @@ Response (`DeleteSseConnectTransitGatewayAttachmentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DryRunOperation`](shapes-1.md#dryrunoperation), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteSseConnectTransitGatewayAttachment`, lines 6198-6215 of the model file, verbatim): To delete an SSE connect transit gateway attachment
+Example from the model (`smithy.api#examples` of `DeleteSseConnectTransitGatewayAttachment`, lines 6573-6590 of the model file, verbatim): To delete an SSE connect transit gateway attachment
 
 ```json
           {
@@ -1453,11 +1453,12 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 13 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `CreateSseConnectAttachment`: `networkmanager:CreateSseConnectAttachment` (linked to https://docs.aws.amazon.com/networkmanager/latest/APIReference/API_CreateSseConnectAttachment.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

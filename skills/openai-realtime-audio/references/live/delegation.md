@@ -126,7 +126,7 @@ Acknowledgements: `session.instructions.appended`, `session.thinking.appended`, 
 
 - Choose the mode at session creation; to switch, start a new session. Updating `delegation` to `null` selects client mode, so sending it to a running Responses session fails with `immutable_field_update`.
 - `session.update` with changes in `session.delegation.responses` updates backend model, instructions, tools, `tool_choice`, and other supported settings; omitted settings keep their values. Fast mode, when available, is selected with `delegation.responses.service_tier: "priority"`.
-- This page recommends starting with `gpt-6-luna` and trying `gpt-6-sol` for complex backend tasks; the WebRTC and WebSocket guides use `gpt-5.6-terra` / `gpt-5.6-luna` in their examples. Confirm current model IDs before use.
+- This page recommends starting with `gpt-6-luna` and trying `gpt-6-sol` for complex backend tasks, and the current WebRTC and WebSocket examples use `gpt-6-luna`. Confirm current model IDs before use.
 - Live supports a subset of the standalone Responses API; the Live `response.create` command uses the session's backend configuration and does not accept a standalone Responses request body. Both `response.item.create` and `response.create` require Responses delegation.
 - MCP `authorization` and `headers` are passed to Responses but not echoed in the session configuration; resend them if you replace `delegation.responses.tools`.
 - Responses settings are validated asynchronously; `session.started` / `session.updated` do not wait. Listen for `error` code `responses_validation_failed`; the session stays open and settings are not rolled back. Fix with `session.update`.

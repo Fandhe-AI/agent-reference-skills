@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
 ---
 
 # MailManager operations (mailmanager) (part 1/2)
@@ -170,7 +170,7 @@ Response (`CreateIngressPointResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateIngressPoint`, lines 1349-1366 of the model file, verbatim): Create Open IngressPoint
+Example from the model (`smithy.api#examples` of `CreateIngressPoint`, lines 1597-1614 of the model file, verbatim): Create Open IngressPoint
 
 ```json
           {
@@ -193,7 +193,7 @@ Example from the model (`smithy.api#examples` of `CreateIngressPoint`, lines 134
           },
 ```
 
-Example from the model (`smithy.api#examples` of `CreateIngressPoint`, lines 1388-1408 of the model file, verbatim): Create Auth IngressPoint with SecretsManager Secret
+Example from the model (`smithy.api#examples` of `CreateIngressPoint`, lines 1636-1656 of the model file, verbatim): Create Auth IngressPoint with SecretsManager Secret
 
 ```json
           {
@@ -301,7 +301,7 @@ Response (`CreateTrafficPolicyResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateTrafficPolicy`, lines 1679-1706 of the model file, verbatim): Create TrafficPolicy
+Example from the model (`smithy.api#examples` of `CreateTrafficPolicy`, lines 1927-1954 of the model file, verbatim): Create TrafficPolicy
 
 ```json
           {
@@ -439,7 +439,7 @@ Response (`DeleteIngressPointResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteIngressPoint`, lines 1993-1999 of the model file, verbatim): Delete IngressPoint
+Example from the model (`smithy.api#examples` of `DeleteIngressPoint`, lines 2241-2247 of the model file, verbatim): Delete IngressPoint
 
 ```json
           {
@@ -514,7 +514,7 @@ Response (`DeleteTrafficPolicyResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteTrafficPolicy`, lines 2137-2143 of the model file, verbatim): Delete TrafficPolicy
+Example from the model (`smithy.api#examples` of `DeleteTrafficPolicy`, lines 2385-2391 of the model file, verbatim): Delete TrafficPolicy
 
 ```json
           {
@@ -740,6 +740,7 @@ Response (`GetArchiveMessageResponse`):
 | `MessageDownloadLink` | string |  | A pre-signed URL to temporarily download the full message content. |
 | `Metadata` | [Metadata](shapes-1.md#metadata) |  | The metadata about the email. |
 | `Envelope` | [Envelope](shapes-1.md#envelope) |  | The SMTP envelope information of the email. |
+| `Thread` | [ArchiveMessageThread](shapes-2.md#archivemessagethread) |  | The conversation of the message in this archive. This member is absent when the message has no conversation. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
@@ -830,7 +831,7 @@ Request (`GetIngressPointRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `IngressPointId` | string | yes | length 1..100 | The identifier of an ingress endpoint. |
-| `IncludeTrustStoreContents` | [TrustStoreResponseOption](shapes-1.md#truststoreresponseoption) | no |  | Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents. |
+| `IncludeTrustStoreContents` | [TrustStoreResponseOption](shapes-2.md#truststoreresponseoption) | no |  | Whether to include the trust store contents in the response. Use INCLUDE to retrieve trust store certificate and CRL contents. |
 
 Response (`GetIngressPointResponse`):
 
@@ -852,7 +853,7 @@ Response (`GetIngressPointResponse`):
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetIngressPoint`, lines 3303-3316 of the model file, verbatim): Get Open IngressPoint
+Example from the model (`smithy.api#examples` of `GetIngressPoint`, lines 3579-3592 of the model file, verbatim): Get Open IngressPoint
 
 ```json
           {
@@ -871,7 +872,7 @@ Example from the model (`smithy.api#examples` of `GetIngressPoint`, lines 3303-3
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetIngressPoint`, lines 3317-3333 of the model file, verbatim): Get Auth IngressPoint
+Example from the model (`smithy.api#examples` of `GetIngressPoint`, lines 3593-3609 of the model file, verbatim): Get Auth IngressPoint
 
 ```json
           {
@@ -1006,7 +1007,7 @@ Response (`GetTrafficPolicyResponse`):
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetTrafficPolicy`, lines 3716-3747 of the model file, verbatim): Get TrafficPolicy
+Example from the model (`smithy.api#examples` of `GetTrafficPolicy`, lines 3992-4023 of the model file, verbatim): Get TrafficPolicy
 
 ```json
           {
@@ -1254,7 +1255,7 @@ Response (`ListIngressPointsResponse`):
 
 Errors: [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5436-5450 of the model file, verbatim): List IngressPoints
+Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5739-5755 of the model file, verbatim): List IngressPoints
 
 ```json
           {
@@ -1267,14 +1268,16 @@ Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5436
                   "IngressPointName": "ingressPointName",
                   "Status": "ACTIVE",
                   "Type": "OPEN",
-                  "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com"
+                  "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
+                  "RuleSetId": "rs-12345",
+                  "TrafficPolicyId": "tp-12345"
                 }
               ]
             }
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5451-5467 of the model file, verbatim): List IngressPoints with PageSize
+Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5756-5774 of the model file, verbatim): List IngressPoints with PageSize
 
 ```json
           {
@@ -1289,7 +1292,9 @@ Example from the model (`smithy.api#examples` of `ListIngressPoints`, lines 5451
                   "IngressPointName": "ingressPointName",
                   "Status": "ACTIVE",
                   "Type": "OPEN",
-                  "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com"
+                  "ARecord": "abcde123.prod.us-east-1.email-border.ses.aws.a2z.com",
+                  "RuleSetId": "rs-12345",
+                  "TrafficPolicyId": "tp-12345"
                 }
               ]
             }
@@ -1364,6 +1369,7 @@ Request (`ListRuleSetsRequest`):
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
+| `Filter` | map<[RuleSetFilterKey](shapes-2.md#rulesetfilterkey), string> | no |  | The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is `CONTAINS_ACTION_TYPE`. For example, the key `CONTAINS_ACTION_TYPE` with the value `REPLY` returns only the rule sets that contain at least one Reply action. |
 | `NextToken` | string | no | length 1..2048 | If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results. |
 | `PageSize` | integer | no | range 1..50 | The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets. |
 
@@ -1425,7 +1431,7 @@ Response (`ListTrafficPoliciesResponse`):
 
 Errors: [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 5819-5831 of the model file, verbatim): List TrafficPolicies
+Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 6134-6146 of the model file, verbatim): List TrafficPolicies
 
 ```json
           {
@@ -1443,7 +1449,7 @@ Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 58
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 5832-5846 of the model file, verbatim): List TrafficPolicies with PageSize
+Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 6147-6161 of the model file, verbatim): List TrafficPolicies with PageSize
 
 ```json
           {
@@ -1465,12 +1471,12 @@ Example from the model (`smithy.api#examples` of `ListTrafficPolicies`, lines 58
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/mailmanager/2023-10-17/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/mailmanager/2023-10-17/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 3 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/mailmanager/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/mailmanager/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

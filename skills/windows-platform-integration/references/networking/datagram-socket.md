@@ -33,7 +33,7 @@ await socket.ConnectAsync(new HostName("contoso.com"), "1234");
 
 ## Notes
 
-- Namespace: `Windows.Networking.Sockets` (WinRT). Requires `internetClient` and `privateNetworkClientServer` app capabilities.
+- Namespace: `Windows.Networking.Sockets` (WinRT). AppContainer apps require `internetClient` and `privateNetworkClientServer` app capabilities. Full-trust desktop apps (including MSIX-packaged ones) don't need network capabilities for ordinary network access; see [Networking basics](./networking-basics.md). The official pages disagree about packaged desktop apps; see the notes in [Network capability declarations](./network-capabilities.md).
 - The `MessageReceived` event handler must be set before calling any bind or connect method, or an error occurs.
 - On Windows Server 2012 / 2012 R2, the Media Foundation feature must be enabled or the sockets namespace fails to load.
 
