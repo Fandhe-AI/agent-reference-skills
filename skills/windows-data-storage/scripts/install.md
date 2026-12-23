@@ -25,12 +25,11 @@ dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 
 **11.0 以降**: `SQLitePCLRaw.provider.winsqlite3` の 3.x を併せて参照し、SQLite を使う前に provider を設定する。
 
+Adapted (not in the official docs): Custom SQLite versions の `sqlite3` provider の導入コマンドから `SQLitePCLRaw.core` の行を省き、provider 名を `winsqlite3` へ置き換えた形。
 ```sh
 dotnet add package Microsoft.Data.Sqlite.Core
 dotnet add package SQLitePCLRaw.provider.winsqlite3
 ```
-
-Adapted: Custom SQLite versions の `sqlite3` provider の導入コマンドを基に、provider 名を `winsqlite3` へ置き換えた形。
 
 csproj に直接書く場合の公式の記述（`3.x.x` はプレースホルダーのため、実際の 3.x の版に置き換える）:
 
