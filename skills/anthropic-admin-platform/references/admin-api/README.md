@@ -21,3 +21,5 @@
 | Send an End Customer a Link to the Verification Portal | エンドカスタマー向け Verification Portal リンク（enrollment URL）の発行 | [user-profiles-verification-portal.md](./user-profiles-verification-portal.md) |
 | User Profiles for End-Customer Attribution | User profiles（uprof_）によるエンドカスタマー帰属と enforcement 状態 | [user-profiles.md](./user-profiles.md) |
 | Workspaces | API キー・チームアクセス・コスト管理のためのワークスペース整理 | [workspaces.md](./workspaces.md) |
+| Project tags (beta) | claude.ai プロジェクトへのタグ付け（Claude Enterprise・beta）: endpoint・上限・エラー | [project-tags.md](./project-tags.md) |
+| Claude Academy enrollments | Claude Academy の受講記録の取得（Claude Enterprise） | [academy-enrollments.md](./academy-enrollments.md) |
