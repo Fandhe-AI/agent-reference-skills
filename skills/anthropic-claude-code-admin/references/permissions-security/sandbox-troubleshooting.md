@@ -25,16 +25,17 @@ EOF
 | Symptom | Fix |
 | --- | --- |
 | `CONNECT tunnel failed, response 403`, `Connection blocked by network allowlist` | Add the host to `sandbox.network.allowedDomains`; for `host is on the deny list` remove it from `deniedDomains` or the `WebFetch` deny rule; `only managed settings can add it` needs an admin |
-| Git over SSH fails, `Permission denied (publickey)` | Allow the host with no port; check the corporate proxy permits port 22; add the key and `~/.ssh/config` to `filesystem.allowRead`; use a key file (the agent socket is blocked); or switch to HTTPS or exclude `git fetch *` etc. |
+| Git over SSH fails, `Permission denied (publickey)` | Allow the host with no port; check the corporate proxy permits port 22; add the key and `~/.ssh/config` to `filesystem.allowRead` (any sandboxed command can then read that key); use a key file (the agent socket is blocked). If it still fails, remove those `allowRead` entries, then switch to HTTPS or exclude `git fetch *` etc. (excluded git commands can reach any host) |
 | `ssh`, `dig`, database clients can't reach an allowed host | They ignore the proxy: add the command to `excludedCommands` |
-| Can't reach a server on localhost | macOS: `sandbox.network.allowLocalBinding: true`; Linux/WSL2: exclude the command |
+| Can't reach a server on localhost | macOS: `sandbox.network.allowLocalBinding: true` (opens every localhost port to sandboxed commands); Linux/WSL2: exclude the command |
 | `resolved to a loopback address` | Add the IP address and port beside the hostname in `allowedDomains` |
 | `gh`, `gcloud`, `terraform` fail TLS verification on macOS | Exclude them (`enableWeakerNetworkIsolation` exists for custom TLS proxies, but can let data leave) |
-| `aws`, `gcloud`, `az`, `vault` report missing credentials | The location is hidden by default: add it to `filesystem.allowRead`, or exclude the command |
+| `aws`, `vault` report missing credentials | The location is hidden by default: add it to `filesystem.allowRead` (any sandboxed command can then read it), or exclude the command |
+| `gcloud`, `az` report missing credentials | Add the commands you need, such as `gcloud projects list` or `az account show`, to `excludedCommands` (they run with your full access) |
 | `gpg: signing failed: No secret key` | Commit in your own terminal or approve an unsandboxed retry |
 | `jest` hangs | Run `jest --no-watchman` |
 | `docker` commands fail | Add a narrow pattern such as `docker compose *` to `excludedCommands` |
-| `No usable sandbox!` (Chromium), `cannot clone` (Podman), `unshare: unshare failed` | `--no-sandbox` for Chromium; exclude Podman commands; see `allowNestedUserNamespaces` (can let code escape the sandbox) |
+| `No usable sandbox!` (Chromium), `cannot clone` (Podman), `unshare: unshare failed` | `--no-sandbox` for Chromium (turns off Chromium's sandbox for web content); exclude Podman commands; see `allowNestedUserNamespaces` (can let code escape the sandbox) |
 | `Read-only file system`, `Device or resource busy`, `Operation not permitted` on write | Add the folder to `filesystem.allowWrite` (create it first on Linux); edit protected paths and hidden credential folders outside Claude Code |
 | `Sandboxed commands can't write through your symlinked home folder` | Add the real paths beside `~/` entries, deny entries first (v2.1.341+ warns) |
 | `unable to unlink old` | Finish the merge or checkout in a terminal outside Claude Code |

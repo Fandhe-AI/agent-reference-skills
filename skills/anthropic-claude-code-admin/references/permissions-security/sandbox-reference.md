@@ -81,7 +81,7 @@ New hosts and unsandboxed commands while sandboxing is on:
 
 ### Carried over from earlier releases
 
-The following come from earlier fetches and the changelog; they were not found on the sandbox pages as of 2026-12-23.
+The following come from earlier fetches and the changelog. The current sandbox pages cover some of these topics, but not every detail here was found on them as of 2026-12-23.
 
 - Hostnames that resolve only to loopback, link-local (e.g. the `169.254.169.254` metadata endpoint) or the machine's own addresses are refused by the proxy (v2.1.284+; before that it connected to whatever address a name resolved to). `localhost` / `*.localhost` may resolve to loopback; add an IP such as `"127.0.0.1:8080"` to `allowedDomains` to permit one. Hostnames sent through an upstream corporate proxy skip the check.
 - Per-command allowed domains in auto mode (v2.1.271+): a Bash / PowerShell / Monitor command can carry a host list (domain, wildcard, or IP, optional `:port`) that the classifier reviews with the command; approved hosts open for that one command only. Refused when `strictAllowlist` or `allowManagedDomainsOnly` locks the allowlist; `deniedDomains` still block.

@@ -57,7 +57,7 @@ Locking developer settings (keys relative to `sandbox`):
 | --- | --- |
 | `network.allowedDomains`, `WebFetch(domain:...)` allow rules, `network.httpProxyPort`, `network.socksProxyPort` | `network.allowManagedDomainsOnly: true` |
 | `filesystem.allowRead` | `filesystem.allowManagedReadPathsOnly: true` |
-| `credentials.preset` | `"standard"` (v2.1.341+; developers can still open a hidden location, for example with `allowRead`) |
+| `credentials.preset` | `"standard"` (v2.1.341+; developers can still open a hidden location, for example with `allowRead`; some Claude Desktop sessions ignore the key, so add managed `deny` entries for the locations to hide there) |
 | `filesystem.disabled`, `enableWeakerNestedSandbox`, `enableWeakerNetworkIsolation`, `allowAppleEvents`, `allowNestedUserNamespaces`, `allowNewRepositories`, `network.allowAllUnixSockets`, `network.allowLocalBinding` | `false` |
 
 Developers can still add entries to `excludedCommands`, `filesystem.allowWrite`, `filesystem.ask`, `network.allowUnixSockets`, `network.allowMachLookup` and `ignoreViolations`, and add write paths with `Edit` allow rules, `permissions.additionalDirectories` and `--add-dir`.
@@ -65,6 +65,7 @@ Developers can still add entries to `excludedCommands`, `filesystem.allowWrite`,
 ## Notes
 
 - Sandboxing is not a security boundary. Some tools and commands run unsandboxed under the policy, and developers can exclude more commands with `excludedCommands`.
+- A path in `network.allowUnixSockets` can grant broad access: allowing `/var/run/docker.sock`, for example, lets a sandboxed command control the Docker daemon.
 - Linux and WSL2 need `bubblewrap` and `socat`; on Ubuntu check whether an AppArmor profile is needed ([troubleshooting](./sandbox-troubleshooting.md)).
 - Windows: set `wslInheritsWindowsSettings` to `true` (HKLM or the Windows managed settings file) so WSL2 reads the policy. With `enabled` and `failIfUnavailable`, Claude Code exits on native Windows: move developers to WSL2, or deliver the policy through MDM or `managed-settings.json` to macOS and Linux only. With `failIfUnavailable` off, native Windows runs Bash unsandboxed, and PowerShell commands don't run when `allowUnsandboxedCommands` is `false` (apart from some excluded commands).
 - On Claude Desktop v5.1231.0+ the example policy also turns off the iOS Simulator tools; `allowMobileSimulatorToolsOutsideSandbox` keeps them, and builds started with them run unsandboxed.
@@ -86,7 +87,7 @@ Developers can still add entries to `excludedCommands`, `filesystem.allowWrite`,
 - v2.1.345 (changelog only; not on the live page as of 2026-12-23): added the managed setting `sandbox.allowManagedExcludedCommandsOnly` so that only admins can exclude commands.
 - v2.1.352 (changelog only; not on the live page as of 2026-12-23): added `sandbox.network.allowLocalPorts` to let sandboxed commands on macOS connect to specific localhost ports.
 - Managed `sandbox` settings with an invalid value are no longer ignored and can restrict commands or stop startup (v2.1.283+, noted in the v2.1.345 changelog); `claude doctor` lists most such values.
-- Source: https://code.claude.com/docs/en/sandbox-admin-config.md, https://code.claude.com/docs/en/changelog.md (2.1.345, 2.1.352) (fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/sandbox-admin-config.md, https://code.claude.com/docs/en/settings-reference.md, https://code.claude.com/docs/en/changelog.md (2.1.345, 2.1.352) (fetched 2026-12-23)
 
 ## Related
 
