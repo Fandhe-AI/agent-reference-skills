@@ -170,6 +170,7 @@ npx drizzle-kit studio
 - Managed Postgres is billed monthly. Check the Postgres line in the launch summary before you confirm. The Basic plan costs $38 a month, and the Developer plan costs $4. Storage on Basic and larger plans is extra, and you are billed while the cluster exists, including when it is paused (https://docs.fly.io/postgres/developer-plan).
 - Omitted: the official page's placeholder connection string for `.env`.
 - Adapted: `<cluster-id>` is quoted in the proxy command; replace it with an ID from `fly mpg list`.
+- `drizzle.config.ts` needs no `dotenv` import: the `drizzle-kit` 1.0.0-rc.6 CLI bundles `dotenv` and loads `.env` from the current directory when it starts (`bin.js`). `migrate.ts` and `server.ts` do not load `.env`; on Fly.io they get `DATABASE_URL` from the app secrets.
 - `fly launch` prints the `DATABASE_URL` value. Do not store it in a file tracked by git: add `.env` to `.gitignore` so the password stays out of git.
 - `tsx` is a regular dependency because the production image runs the TypeScript files with it; Drizzle Kit is a dev dependency and stays out of the image.
 - The fixed `id` with `onConflictDoNothing()` keeps later deploys from inserting the example row again. A failed migration stops the deploy and the running version stays up.
