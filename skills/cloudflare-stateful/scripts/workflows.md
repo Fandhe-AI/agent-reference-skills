@@ -168,7 +168,7 @@ cf workflows instances batch delete my-workflow --instances <INSTANCE_ID> --inst
 
 - Adapted from the official docs: the official guide runs `npx wrangler@latest workflows trigger ...` and `npx wrangler@latest dev|deploy` for Python; these use `npx wrangler`, the version installed in the project. `wrangler workflows` needs Wrangler 3.83.0 or greater, and `--local` needs 4.79.0 or greater.
 - Without `--local`, these commands act on the deployed Workflow in your account; `terminate`, `restart`, and `delete` change or remove real instance state.
-- The `cf` commands above come from the official CLI commands page (retrieved 2026-12-10); `cf` is in beta and was not installed to confirm the spellings with `--help`.
+- The `cf` commands above come from the official CLI commands page (retrieved 2026-12-10); `cf` was not installed to confirm the spellings with `--help`.
 - `send-event` payloads reach the instance's `waitForEvent` step; send only data your Workflow validates.
 
 ## Related

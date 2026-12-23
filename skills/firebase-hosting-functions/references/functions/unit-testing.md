@@ -20,7 +20,6 @@ npm install --save-dev jest
 ### Initialize the SDK
 Online mode (recommended):
 
-Adapted (not in the official docs): the backquotes inside the `storageBucket` string are removed.
 ```javascript
 // At the top of test/index.test.js
 // Make sure to use values from your actual Firebase configuration
@@ -197,7 +196,6 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 - Corrected: the official page stubs `admin.database()`; the `firebase-admin` 14.7.0 root entry point has no `database` export, so use `getDatabase()` from `firebase-admin/database`.
 - The offline-mode stub replaces `initializeApp` on the `firebase-admin` root module only. In `firebase-admin` 14.7.0, `firebase-admin/app` exports its own `initializeApp` binding, so the stub does not affect functions code that calls `require("firebase-admin/app").initializeApp`. Mock the `firebase-admin/app` module instead (for example with `jest.mock()`).
 - Never commit the service account key used in online mode.
-- Adapted: the backquotes inside the `storageBucket` string are removed.
 - Source: https://firebase.google.com/docs/functions/unit-testing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

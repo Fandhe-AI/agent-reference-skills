@@ -141,6 +141,15 @@ cursor-agent worker --computer-use --name "my-mac" start
 cursor-agent worker --pool my-pool --computer-use start
 ```
 
+x64 Windows, from PowerShell on the signed-in desktop (not as administrator; add `--pool <name>` for a pool worker), then check readiness:
+
+```powershell
+cursor-agent.cmd worker --computer-use --name "win-desktop-01" start --verbose
+cursor-agent.cmd worker --computer-use debug
+```
+
+Turn computer use off on a worker with `--no-computer-use`.
+
 Linux computer-use desktop packages:
 
 ```bash
@@ -227,15 +236,15 @@ cursor-agent worker --pool gpu --worker-dir /workspace start
 
 - Adapted from the official docs: the source starts a worker with the service account key as `cursor-agent worker --api-key ... start`, which starts a personal (My Machines) worker; pool workers need `--pool`, so the example adds it.
 - Adapted from the official docs: the source spawn hooks run `cursor-agent worker ... start` in the foreground, but the controller option table says the hook "must exit 0 within 60 seconds, so start the worker in the background"; the hooks here start the worker with `nohup ... &` (the session-token hook also sets `umask 077`, creates `/run/cursor` with `install -d -m 700` because `/run` is cleared at boot and the source does not create the directory, and creates the token file with `install -m 600 /dev/null`, which also resets the mode of an existing file, before writing the token). The source hooks also start every worker with the default data directory and write every session token to `/run/cursor/token`; the worker reference says `--wait` waits "for another worker using the same data directory to stop", and a session token serves one claim and is re-read from its file on reconnect, so with several claims or `--warm-idle` the examples give each worker its own `--data-dir` (`/var/lib/cursor-workers/<worker id>`) and token file (`/run/cursor/<worker id>.token`). Remove both when the worker exits.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/account/enterprise/service-accounts (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/worker-reference (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/my-machines (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/account/enterprise/service-accounts (retrieved 2026-12-24)
 - `--api-key` on the command line (including the pool example above) is visible in the process list; prefer the `CURSOR_API_KEY` environment variable or `--auth-token-file`.
 - My Machines needs a personal credential; pools need a Grok Build Enterprise plan and a service account API key. Personal logins and other key types can't start pool workers.
-- Live workspace requires Linux and Grok Build 3.25 or later. On macOS the first `--computer-use` start installs the Cursor Computer Use helper app (grant Accessibility and Screen Recording).
+- Live workspace requires Linux and Grok Build 3.25 or later. On macOS the first `--computer-use` start installs the Cursor Computer Use helper app (grant Accessibility and Screen Recording). x64 Windows needs no permissions (Windows 10 version 2004 or later; `cursor-agent` `2026.12.04` or later).
 - Not listed here: the Kubernetes manifests (`cursor-agent worker \` with many flags in the Kubernetes page), the management-address, label-file, and `--identity-audience` forms; see the reference pages below.
 - Grok Build self-hosted workers are unrelated to Claude Code self-hosted runners, OpenAI Codex local environments, and OpenCode (see the anthropic-claude-code-deploy, openai-codex and opencode-usage skills).
 

@@ -54,6 +54,15 @@ cpu_ms = 300_000
 | Arguments per SQL function | limit | — | 32 |
 | `LIKE` / `GLOB` pattern | limit | — | 50 bytes |
 
+### Database export limits
+
+Shared across all namespaces and objects in an account (see [export-database.md](./export-database.md)).
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| Concurrent database exports | limit | — | 2 per account. |
+| Database export starts | rate | — | 10 per account in any rolling 60-second window. |
+
 ### Key-value backed general limits
 
 | Name | Type | Default | Description |
@@ -91,12 +100,13 @@ cpu_ms = 300_000
 - CPU time is active processing time, excluding waiting on network, storage or other I/O. If you consume more than 30 s of compute between incoming network requests, the object has a heightened chance of eviction and reset.
 - Storage exceeded: writes fail with `database or disk is full: SQLITE_FULL`; reads and `DELETE` still work. The FAQ and this page's footnotes differ on the per-object cap for the Free plan: the FAQ says 1 GB per object on Free and 10 GB on Paid, while the table above states 10 GB per object with Free accounts limited to 5 GB total. Treat the Free-plan per-object figure as ambiguous.
 - Outbound body limit applies to each request body, including encoding and multipart fields; it does not limit the total uploaded across separate requests. The "Maximum Upload Size" setting for a custom domain does not control it. Streaming, chunked transfer encoding and `multipart/form-data` do not bypass it; use a multipart/resumable upload API or smaller parts. Increases are via account team or Cloudflare Support (state that it concerns outbound uploads from Containers or Durable Objects, with account ID, Worker name, object ID, destination host, body size, timestamps and logs).
-- Increase requests for other limits use the Limit Increase Request Form: https://forms.gle/eX6pXvit1wBv77Yw5
+- Database export requests exceeding either limit return HTTP `429` with a `Retry-After` header. Failed requests can also count toward the start-rate limit.
+- Request a limit increase from Limits in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage; **Settings** > **Limits** under **Manage account**). Select **Request increase**, then choose the product and limit; if the product is listed but the limit is missing, select **Other** and describe the limit. If Cloudflare can increase the limit, they contact you with next steps.
 - Free plan: the key-value backend is not available; delete all key-value namespaces before downgrading from Paid.
 - `limits.cpu_ms` is Wrangler configuration (see the cloudflare-wrangler skill); Workers-wide limits are in cloudflare-workers.
 - Spending limits are separate from the resource and Free plan limits on this page; see the spend-management page for effects on SQL queries, WebSockets and pending alarms.
 - The SQLite-backed key/value and string/`BLOB`/row size limits are 8 MB (previously 2 MB in the 2026-11-03 snapshot).
-- Source: https://developers.cloudflare.com/durable-objects/platform/limits/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/durable-objects/platform/limits/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 
@@ -104,4 +114,5 @@ cpu_ms = 300_000
 - [Pricing](./pricing.md)
 - [Spending limits](./spend-management.md)
 - [Troubleshooting](./troubleshooting.md)
+- [Export a SQLite database](./export-database.md)
 - [Rules of Durable Objects](./rules-of-durable-objects.md)

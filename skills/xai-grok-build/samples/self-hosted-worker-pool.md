@@ -84,10 +84,11 @@ curl --request POST \
 - `--pool` without a name joins `default`. `--idle-release-timeout` defaults to `3600` seconds.
 - Adapted: the official install uses `curl ... | bash` and `irm ... | iex`; they are split into download, inspect, run here.
 - Adapted from the official docs: the API request in the source sends the agent to a pool named `sandbox`; here it targets `my-pool` so that it matches the workers started above.
-- Windows workers need Git for Windows, including Git Bash.
+- Windows workers need Git for Windows, including Git Bash. On an x64 Windows worker, start computer use from PowerShell on the signed-in desktop with `cursor-agent.cmd worker --pool my-pool --computer-use start`.
+- The request omits `repos`, which the API reference describes as targeting an any-repo pool; a repo-backed pool takes one repository in `repos`. A restricted pool returns `403 pool_access_denied` when the caller isn't on its list.
 - Self-hosted workers are Grok Build infrastructure, unrelated to Claude Code, OpenAI Codex, or OpenCode runners.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-24)
 
 ## Related
 

@@ -51,14 +51,24 @@ A `.js` input requires `--allowJs`, and `allowJs` in `tsconfig.json` is not read
 tsc index.js --allowJs --declaration --emitDeclarationOnly
 ```
 
-## Emit a single file with string-valued options
+## Emit to a specific directory with string-valued options
 
 ```sh
-# Emit a single .js file from two files via compiler options which take string arguments
-tsc app.ts util.ts --target esnext --outfile index.js
+# Emit files to a specific output directory via compiler options which take string arguments
+tsc app.ts util.ts --target esnext --outDir dist
 ```
 
-> **Deprecated / removed**: `--outFile` was removed in TypeScript 6.0 and is not available in TypeScript 7.0. The sample above applies to TypeScript 5.x and earlier only. Per the TypeScript 6.0 announcement, migrate to an external bundler (Webpack, Rollup, esbuild, Vite, Parcel, etc.).
+> Note: `--outFile` was removed (TS5102 in 7.1.2); the TypeScript 6.0 announcement recommends an external bundler instead.
+
+## Run content mappers
+
+> **Warning**: content mappers are arbitrary executables that run during compilation. Use this flag only for projects and packages you trust.
+
+```sh
+tsc --runExternalCode
+```
+
+Required for TypeScript 7.1 to execute content mappers (https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/, retrieved 2026-12-23).
 
 ## Generate tsconfig.json
 
@@ -111,3 +121,7 @@ Ignores a discovered tsconfig and builds with the command-line options and files
 ```sh
 tsc --ignoreConfig foo.ts
 ```
+
+## Notes
+
+- Source: https://www.typescriptlang.org/docs/handbook/compiler-options.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`).

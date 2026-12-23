@@ -59,6 +59,12 @@ cursor-agent worker --pool my-pool --idle-release-timeout 600 start
 cursor-agent worker --pool my-pool --computer-use start
 ```
 
+On an x64 Windows machine, start it from PowerShell in a signed-in desktop session, on a physical machine or VM, not in a container:
+
+```powershell
+cursor-agent.cmd worker --pool my-pool --computer-use start
+```
+
 ```bash
 cursor-agent worker --pool my-pool --connect-workspace start
 ```
@@ -205,7 +211,8 @@ cursor-agent worker --pool my-pool start
 | `--label <key=value>` | Add a label. Repeatable. Mutually exclusive with `--labels-file`. |
 | `--labels-file <path>` | Path to JSON or TOML labels file. Mutually exclusive with `--label`. Env var: `CURSOR_WORKER_LABELS_FILE`. |
 | `--idle-release-timeout <sec>` | Seconds to stay connected after a session ends. Default: `3600`. Pass `0` to disable idle-based release. Env var: `CURSOR_WORKER_IDLE_RELEASE_TIMEOUT`. |
-| `--computer-use` | Let claimed agents drive this machine's desktop. On macOS, installs Cursor Computer Use if needed; grant it Accessibility and Screen Recording. |
+| `--computer-use` | Let claimed agents drive this machine's desktop. On macOS, installs Cursor Computer Use if needed; grant it Accessibility and Screen Recording. On x64 Windows, installs it if needed and drives the signed-in session's primary monitor. |
+| `--no-computer-use` | Turn computer use off on this worker. |
 | `--display <display>` | Linux only. Existing X11 display to require for `--computer-use`, for example `:0`. When omitted, a reachable `DISPLAY` is reused or a managed desktop is started. |
 | `--share-desktop [mode]` | Linux and macOS. Let authorized viewers watch or control the worker's desktop: `view` (watch only) or `view_and_control`. Defaults to `view_and_control` on Linux, which shares an isolated agent desktop, and to `view` on macOS, which shares the real login session. Separate from computer use. |
 | `--connect-workspace` | Linux only. Let the Grok Build desktop app open a live workspace (files, changes, terminal, forwarded ports) for this worker's agents, as the worker's OS user. Requires Grok Build 3.25 or later. Off by default. |
@@ -217,7 +224,7 @@ cursor-agent worker --pool my-pool start
 | `--auth-token-file <path>` | File containing an access token, such as a session token. The CLI re-reads this file when reconnecting after an auth failure or disconnect, which lets a controller rotate the mounted token without restarting the pod. |
 | `--clone-git-repos` | On claim, check out the agent's GitHub repos in the workspace: reuse a clean checkout of the same repo already in the worker directory, and clone the rest. Any-repo named pools only (not `default`, and not a bound repo or named machine). Implies `--mint-scm-token`. Requires `git` on `PATH`. Default: off. |
 | `--mint-scm-token` | Receive short-lived SCM tokens during claimed runs. Pool workers only. A team admin must turn on **SCM token minting** in Cloud Agents → Self-hosted Machines. The flag and the setting are both required. At most one credential-enabled worker per OS user or container. |
-| `--sync-dashboard-secrets` | Receive team and user Cloud Agent secrets for the run's repositories, plus API `envVars`, as environment variables during claimed runs. Any-repo pools get only secrets not limited to a repository. With `--clone-git-repos`, a user's runs also get the secrets limited to the repos the worker clones, as long as that user can read every one of them and each is a private GitHub repository. Environment-scoped secrets and Build Secrets aren't sent. Pool workers only. Requires team-admin enablement (**Secret sync**). Same one-worker-per-user rule. |
+| `--sync-dashboard-secrets` | Receive team and user Cloud Agent secrets for the run's repositories, plus API `envVars`, as environment variables during claimed runs. Any-repo pools get only secrets not limited to a repository. With `--clone-git-repos`, a user's runs also get the secrets limited to the repos the worker clones, as long as that user can read every one of them and each is a private GitHub repository. Environment-scoped secrets, Build Secrets, and HTTP secrets aren't sent. Pool workers only. Requires team-admin enablement (**Secret sync**). Same one-worker-per-user rule. |
 | `--on-session-start <command>` | Run a `sessionStart` command after each claim, in addition to hooks from `.cursor/hooks.json`. Pool workers only. |
 | `--on-session-end <command>` | Run a `sessionEnd` command before each claim is torn down. Pool workers only. |
 | `--identity-socket` | Serve a per-claim OIDC token socket to claimed agents. Sets `CURSOR_AGENT_SOCKET` to the socket's path in their shells. Off by default. |
@@ -226,6 +233,7 @@ cursor-agent worker --pool my-pool start
 
 ## Notes
 
+- A Windows pool worker with `--computer-use` waits for the helper app before it connects. If it can't download the helper from `downloads.cursor.com`, it gives up after about 10 minutes at most and connects without computer use.
 - Adapted from the official docs: the source shows `cursor-agent worker --api-key "your-service-account-api-key" start` under the service-account authentication step without `--pool`, while the same page says service account keys are for pool workers and user / personal keys run personal workers on My Machines; the example adds `--pool`.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 - These pools are Grok Build self-hosted worker pools, not Claude Code, Codex, or OpenCode features (skills `anthropic-claude-code-deploy`, `openai-codex`, `opencode-usage`).
