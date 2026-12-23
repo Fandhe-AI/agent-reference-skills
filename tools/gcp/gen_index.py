@@ -5,10 +5,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from product_map import P, D, skill_for_api
 from group_map import M
 out = sys.argv[1]; data = os.path.join(HERE, 'data')
-DATE = '2026-11-14'; GCLOUD = '593.0.0'; DISC = 'googleapis/google-api-python-client@ff2498706a01'
+DATE = '2026-11-14'; IAM_DATE = '2026-12-23'; GCLOUD = '593.0.0'; DISC = 'googleapis/google-api-python-client@ff2498706a01'
 OLD = {'cloudfunctions':'Cloud Functions','dataplex':'Dataplex Universal Catalog','dataproc':'Dataproc','composer':'Cloud Composer',
  'recaptchaenterprise':'reCAPTCHA Enterprise','discoveryengine':'Vertex AI Search','biglake':'BigLake','datastudio':'Looker Studio',
- 'aiplatform':'Vertex AI','cloudaicompanion':'Duet AI in Google Cloud','geminicloudassist':'Duet AI in Google Cloud'}
+ 'ces':'Gemini Enterprise for Customer Experience','aiplatform':'Vertex AI','cloudaicompanion':'Duet AI in Google Cloud','geminicloudassist':'Duet AI in Google Cloud'}
 def cell(s): return re.sub(r'\s+', ' ', (s or '—').replace('|', '\\|')).strip() or '—'
 def w(path, text):
     p = os.path.join(out, path); os.makedirs(os.path.dirname(p), exist_ok=True); open(p, 'w', encoding='utf-8').write(text)
@@ -121,7 +121,7 @@ for skill, svcs in sorted(cats.items()):
     L += ['', '```bash', 'gcloud --help', *([f'gcloud {ex_g[0]} --help'] if ex_g and skill != 'OUT' else []), '```', '',
           ('The first command shows the top-level help, which lists the GA command groups; the second lists the commands of one group (replace `' + ex_g[0] + '` with another group in the list above; a group without GA commands needs `gcloud alpha` or `gcloud beta` before its name).' if ex_g and skill != 'OUT' else 'The command shows the top-level help, which lists the GA command groups.')
           + ' Every top-level group, including the alpha- and beta-only groups, is listed with its owner skill in `../gcloud-groups/assignment.md` (from `gcloud meta list-commands`).', '',
-          '## Notes', '', f'- Product list: IAM roles-permissions service pages (329 services) as of {DATE}.',
+          '## Notes', '', f'- Product list: IAM roles-permissions service pages ({len(prod)} services) as of {IAM_DATE}.',
           f'- REST service, version list, Overview and Docs come from Discovery documents ({DISC}); products without a Discovery document show "—".',
           f'- gcloud groups from `gcloud meta list-commands` ({GCLOUD}); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.',
           *[f'- Deprecation ({prod[v]["title"]}): {DEPR[v]}' for v in svcs if v in DEPR],
@@ -130,7 +130,7 @@ for skill, svcs in sorted(cats.items()):
           *[f'- Out-of-scope reason ({n}): {r}.' for n, r in EXTRA_OUT if skill == 'OUT'],
           *[f'- Lifecycle ({prod[v]["title"]}): {life_label(LIFE[v])}. Dates: {LIFE[v]["dates"]}.' + (f' Successor: {LIFE[v]["successor"]}.' if LIFE[v].get("successor") else '') + f' Source: {LIFE[v]["url"]} (retrieved {LIFE[v].get("retrieved", DATE)}).' for v in svcs if v in LIFE],
           f'- Lifecycle information covers only products confirmed against official pages as of {DATE}' + ''.join(f' ({prod[v]["title"]}: {LIFE[v]["retrieved"]})' for v in sorted(svcs) if v in LIFE and LIFE[v].get('retrieved')) + ' (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.',
-          f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved {DATE}; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).',
+          f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved {IAM_DATE}; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).',
           '', '## Related', '', '- [assignment.md](../gcloud-groups/assignment.md)', '- [renamed-products.md](../renames/renamed-products.md)', '']
     w(f'references/products/{name}.md', '\n'.join(L))
 # README for products
@@ -169,8 +169,8 @@ rows_index.sort(key=lambda r: r[0].lower())
 L = ['---\nsource: https://docs.cloud.google.com/iam/docs/roles-permissions\n---\n', '# Product name to owner skill', '', '## Signature / Usage', '',
      '| Product | Owner skill | IAM service id |', '|---|---|---|']
 for t, s, svc in rows_index: L.append(f'| {cell(t)} | {"対象外" if s=="OUT" else "`"+s+"`"} | {"—" if svc is None else "`"+svc+"`"} |')
-L += ['', '```bash', 'grep -i "<product>" references/lookup/product-to-skill.md', '```', '', '## Notes', '', f'- 329 IAM service ids as of {DATE}.', '- `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) and SAP solution guides that have no IAM service.',
-      f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved {DATE})', '', '## Related', '', '- [products/README.md](../products/README.md)', '']
+L += ['', '```bash', 'grep -i "<product>" references/lookup/product-to-skill.md', '```', '', '## Notes', '', f'- {len(prod)} IAM service ids as of {IAM_DATE}.', '- `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) and SAP solution guides that have no IAM service.',
+      f'- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved {IAM_DATE})', '', '## Related', '', '- [products/README.md](../products/README.md)', '']
 w('references/lookup/product-to-skill.md', '\n'.join(L))
 w('references/lookup/README.md', '# Lookup\n\n| Name | Description | Path |\n|---|---|---|\n| product-to-skill | Product name to owner skill | [product-to-skill.md](./product-to-skill.md) |\n')
 # gcloud groups

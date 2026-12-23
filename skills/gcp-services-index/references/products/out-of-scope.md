@@ -15,7 +15,6 @@ These products are not covered by any gcp-* skill (status: 対象外). Use the o
 | Android Management | `androidmanagement.googleapis.com` (v1) | The Android Management API provides remote enterprise management of Android devices and apps. | — | `androidmanagement.` | 2 | — | — | https://developers.google.com/android/management | 対象外 |
 | Blockchain Node Engine | `blockchainnodeengine.googleapis.com` (v1) | — | — | `blockchainnodeengine.` | 3 | — | — | https://cloud.google.com/blockchain-node-engine | 対象外 |
 | Blockchain Validator Manager | — | — | — | `blockchainvalidatormanager.` | 2 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/blockchainvalidatormanager | 対象外 |
-| Browser | — | — | — | `browser.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/browser | 対象外 |
 | Care Studio | — | — | — | `carestudio.` | 2 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/carestudio | 対象外 |
 | Cloud Endpoints Portal | — | — | — | `endpointsportal.` | 1 | — | Shut down | https://docs.cloud.google.com/iam/docs/roles-permissions/endpointsportal | 対象外 |
 | Cloud Healthcare API | `healthcare.googleapis.com` (v1, v1beta1) | Manage, store, and access healthcare data in Google Cloud Platform. | `healthcare` | `healthcare.` | 32 | — | — | https://cloud.google.com/healthcare | 対象外 |
@@ -90,7 +89,7 @@ The command shows the top-level help, which lists the GA command groups. Every t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (329 services) as of 2026-11-14.
+- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Out-of-scope reason (Cloud Endpoints Portal, `endpointsportal`): deprecated on March 21, 2022 and shut down on March 21, 2023 (the `endpointsportal` row of `../lifecycle/shutdown-and-deprecated.md`); the IAM page has only the Endpoints Portal Service Agent role. Cloud Endpoints itself (OpenAPI / gRPC with ESP / ESPv2) is in `gcp-api-management`.
@@ -112,7 +111,7 @@ The command shows the top-level help, which lists the GA command groups. Every t
 - Lifecycle (Rapid Migration Assessment): Shut down. Dates: end of sale July 30, 2024; shut down June 30, 2025. Source: https://docs.cloud.google.com/migration-center/docs/deprecations.md.txt (retrieved 2026-11-14).
 - Lifecycle (Game Servers): Shut down. Dates: date not stated on official pages found. Source: https://status.cloud.google.com/summary (retrieved 2026-11-14).
 - Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (Cloud IoT: 2026-11-28) (Content Warehouse: 2026-11-28) (Cloud Endpoints Portal: 2026-11-30) (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
 
 ## Related
 
