@@ -189,17 +189,93 @@ npx @openai/codex-security export /path/to/scan --export-format sarif --source-r
 
 Comparison classes: new, persisting, reopened, not observed, resolved, unknown (unknown when a path is excluded or the match is uncertain; not observed when the later scan doesn't find it in scanned code; resolved only when explicitly closed as already fixed). `findings list` shows findings seen in the latest scan and earlier findings not confirmed there (they remain open until resolved or dismissed). A false-positive reason must not be empty; it is saved as repository context for future scans and doesn't suppress a rule, path, or vulnerability class. `export`: `--scan SCAN_ID` (ID, unique prefix of at least eight characters, or `latest`), `--artifact {findings,threat-model}`, `--export-format {csv,json,sarif,md,servicenow-avit}` (default `sarif`; threat models only `md`; `servicenow-avit` needs `--avit-template FILE`), `--output FILE|-`, `--source-root PATH` (SARIF only; adds source-line fingerprints), `--python PATH`; default files `results.sarif`, `findings.json`, `findings.csv`, `servicenow-avit.csv`, `threatmodel.md` in the current directory; JSON preserves the sealed findings document, CSV has portable columns without local workbench triage state. Exports can contain source excerpts, so write outside the repository.
 
+## `scan import` and `import`
+
+Save existing findings as a completed scan without security analysis or model calls (`--csv FILE` or `--json FILE`; here `--json` selects the input, use `--format json` for JSON output; `--archive-existing` requires `--output-dir`):
+
+```bash
+npx @openai/codex-security scan import --csv findings.csv --dry-run --format json
+npx @openai/codex-security scan import --csv findings.csv --format json
+```
+
+`import continuum ENVIRONMENT_ID` collects AWS Continuum findings (AWS CLI v2.38.5 or later). `import github` reads code scanning alerts without changing GitHub:
+
+```bash
+npx @openai/codex-security import github example/repository --format json > /path/outside/repository/alerts.json
+npx @openai/codex-security import github example/repository \
+  --github-alert 12 --github-alert 18 --format json
+```
+
+Save the output outside the checkout. `--github-ref` selects a Git reference and `--github-state` selects `open` (default), `closed`, `dismissed`, `fixed`, or `all`.
+
+## `policy` and `scan-components`
+
+```bash
+npx @openai/codex-security policy .
+npx @openai/codex-security policy . --headless --json
+```
+
+`policy` saves a draft outside the repository; review it before copying `SECURITY.md` to the target. `scan-components` scans services or packages separately; the output directory must be new or empty and outside the Git worktree. `--max-cost USD` limits each component scan, not planning or cross-component matching.
+
+```bash
+npx @openai/codex-security scan-components . --auto --plan-only \
+  --output-dir /path/outside/repository/component-plan
+```
+
+```bash
+npx @openai/codex-security scan-components . \
+  --components-file /path/outside/repository/component-plan/components.json \
+  --output-dir /path/outside/repository/components
+```
+
 ## `publish scan`
 
 ```text
 usage: codex-security publish scan [SCAN_DIR] --to linear
-                                   [--linear-team TEAM_ID] [--project PROJECT_ID]
+                                   [--linear-team TEAM_ID]
+                                   [--project PROJECT_ID]
                                    [--linear-api-key KEY]
                                    [--linear-assignee EMAIL_OR_USER_ID]
                                    [--dry-run] [--json]
 ```
 
-Publishes every finding from a completed, sealed scan to Linear (`CODEX_SECURITY_LINEAR_TEAM`, `CODEX_SECURITY_LINEAR_PROJECT`, `CODEX_SECURITY_LINEAR_API_KEY` env fallbacks; `--linear-assignee` requires an API key; issues stay unassigned when omitted). Without an API key the command starts Codex with your connected Linear app (run `login` first); with `--linear-api-key` / `CODEX_SECURITY_LINEAR_API_KEY` it publishes directly via the Linear API (prefer the env var over the flag). `--dry-run` prepares payloads without contacting Linear. Each non-dry-run invocation creates a new issue per finding (re-publishing doesn't reuse issues); if some findings fail it preserves created issues and exits `2` (review `created` / `failed` with `--json` before retrying). Issue descriptions can include source snippets and vulnerability details; check who can view the destination.
+Publishes selected findings from a completed, sealed scan to Linear or a custom findings service; repeat `--finding-id ID` to select a subset for Linear. `--linear-team` (or `CODEX_SECURITY_LINEAR_TEAM`) is required, `--project` and `--linear-api-key` fall back to `CODEX_SECURITY_LINEAR_PROJECT` / `CODEX_SECURITY_LINEAR_API_KEY`, and `--linear-assignee` requires an API key. Without an API key the command starts Codex with your connected Linear app (run `login` first); prefer the environment variable over the flag. Each non-dry-run invocation attempts a new issue for every selected finding unless `--skip-existing` finds a recorded success for that occurrence, team, and project; it does not inspect remote issues. Failures keep created issues and exit `2` (review `--json` results before retrying). Issue descriptions and dry-run output can include source snippets and vulnerability details, so check who can view the destination.
+
+```bash
+npx @openai/codex-security publish scan --scan latest \
+  --to custom --findings-url http://localhost:3000
+```
+
+A custom service receives the complete sealed findings and repository target ID. Use HTTPS for services outside your local machine and inspect the payload with `--dry-run --json` first; the CLI does not send model credentials to it.
+
+## `publish findings`
+
+Save scanner findings locally or publish them to Daybreak. Preview first:
+
+```bash
+npx @openai/codex-security publish findings /path/to/dependabot.jsonl \
+  --to local --repository ./project --provider github \
+  --source-key github.com/OWNER/REPO/dependabot --dry-run --format json
+
+npx @openai/codex-security publish findings /path/to/dependabot.jsonl \
+  --to local --repository ./project --provider github \
+  --source-key github.com/OWNER/REPO/dependabot
+
+npx @openai/codex-security findings imported ./project --format json
+```
+
+For providers that support Cloud, keep the same file, provider, and source key, set `--to cloud`, pass the connected repository URL or Cloud ID to `--repository`, preview with `--dry-run --format json`, then rerun without `--dry-run` and confirm.
+
+## Finding review and feedback
+
+`classify-severity`, `suggest-owners`, `dedupe`, and `verify-fix` work with existing findings (`suggest-owners` does not assign tickets). `feedback` sends a problem description to OpenAI:
+
+```bash
+npx @openai/codex-security feedback SCAN_ID \
+  --reason "The scan stopped before it finished" --json
+```
+
+Logs are excluded by default; add `--include-logs` only when you can share the included source, prompts, findings, and tool output with OpenAI.
 
 ## `validate` and `patch`
 
@@ -255,7 +331,7 @@ printenv CODEX_ACCESS_TOKEN | npx @openai/codex-security login --with-access-tok
 - Exit codes: `0` scan or bulk campaign completed and passed its severity policy, publication completed without failures, or another command succeeded; `1` a completed scan or bulk campaign meets the severity threshold, `verify-fix` reports an unfixed finding (none inconclusive), or a confirmed import excludes local records or returns a partial Cloud result; `2` input, execution, result-integrity, required-output, or export failure, a publication with failed findings, or an inconclusive `verify-fix`; `130` Ctrl-C; `143` SIGTERM. Coverage gaps don't change a completed scan's exit code or bypass its severity policy; exit `0` doesn't mean every file was reviewed. With structured output, completed scans and partial publications still write available results to stdout.
 - Local scan permissions: CLI and SDK scans run with your local OS permissions; the scan profile permits reading the local filesystem and writing to workspace roots. Execution approvals are reviewed automatically and **may grant extra permissions** for an operation; use `--codex 'approval_policy="never"'` (SDK: `codexOverrides.approval_policy: "never"`) to deny permission requests. Host and network restrictions still apply. Scan and workbench processes can inherit your environment (unrelated API tokens, cloud credentials), so remove them first.
 - Prerequisites: Node.js 24 or 26, or 22.13.0 or later; scans, bulk scans, exports, scan history, and saved findings also need Python 3.10+ (3.10 needs `tomli`); use `--python` with `scan`, `bulk-scan`, or `export`, or set `PYTHON`. For CI keep the API key scoped to the scan step in a trusted workflow. Set `OPENAI_API_KEY` or `CODEX_API_KEY`, sign in with `login`, or use an existing file-backed Codex sign-in.
-- Updated 2026-12-23 against the current reference: `--max-time-hours` is now `--max-time` (minutes), deep-scan defaults moved from `config.toml` to a project configuration file, and `coverage.json` is no longer listed among the artifacts.
+- Updated 2026-12-23 against the current reference (`scan`, subcommand sections, and publish commands; option tables are summarized, not exhaustive): `--max-time-hours` is now `--max-time` (minutes), deep-scan defaults moved from `config.toml` to a project configuration file, and `coverage.json` is no longer listed among the artifacts.
 - Source: https://learn.chatgpt.com/docs/security/cli/reference (`.md` twin retrieved 2026-12-23).
 
 ## Related
