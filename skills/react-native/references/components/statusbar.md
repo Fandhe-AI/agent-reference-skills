@@ -255,6 +255,18 @@ static setBarStyle(style: StatusBarStyle, animated?: boolean);
 static setHidden(hidden: boolean, animation?: StatusBarAnimation);
 ```
 
+`getVerticalBarEdgeIOS()` (iOS):
+
+```tsx
+static getVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
+```
+
+`useVerticalBarEdgeIOS()` (iOS):
+
+```tsx
+function useVerticalBarEdgeIOS(): 'leading' | 'trailing' | null;
+```
+
 | Method | Parameters | Description |
 | --- | --- | --- |
 | popStackEntry | `entry` (any, required): entry returned from `pushStackEntry` | Get and remove the last StatusBar entry from the stack. |
@@ -262,6 +274,8 @@ static setHidden(hidden: boolean, animation?: StatusBarAnimation);
 | replaceStackEntry | `entry` (any, required): entry returned from `pushStackEntry` to replace; `props` (any, required): props for the replacement stack entry | Replace an existing StatusBar stack entry with new props. |
 | setBarStyle | `style` (StatusBarStyle, required): status bar style to set; `animated` (boolean): animate the style change | Set the status bar style. |
 | setHidden | `hidden` (boolean, required): hide the status bar; `animation` (StatusBarAnimation, iOS): animation when changing the hidden property | Show or hide the status bar. |
+| getVerticalBarEdgeIOS (iOS) | — | The edge of the vertical bar that holds the status bar. Returns `'leading'`, `'trailing'`, or `null` when there is no vertical bar, on other platforms, or before iOS 27.1. |
+| useVerticalBarEdgeIOS (iOS, hook) | — | The edge of the vertical bar that holds the status bar, updated when it changes. Returns `'leading'`, `'trailing'`, or `null` when there is no vertical bar, on other platforms, or before iOS 27.1. |
 
 ### Type Definitions
 
@@ -290,7 +304,7 @@ Status bar style type (enum).
 
 - It is not recommended to use the static API and the component for the same prop, because any value set by the static API will get overridden by the one set by the component in the next render.
 - This is a React Native core component (imported from `react-native`, rendered as a native view). It is distinct from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
-- 0.89 (iOS, iPhone Duo): `StatusBar.getVerticalBarEdgeIOS()` and the `useVerticalBarEdgeIOS()` hook (exported from `react-native`) report the edge of the vertical rail: `'leading'` or `'trailing'`, or `null` when the system places no vertical bar (other devices, orientations that keep the status bar at the top, or before iOS 27.1). It is not a device detection API; an iPhone Duo can report `null` (for example when unfolded in portrait). The 0.89 docs page does not list these; signatures follow react-native 0.89.0 `StatusBar.d.ts` and `useVerticalBarEdgeIOS.d.ts` ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
+- 0.89 (iOS, iPhone Duo): `useVerticalBarEdgeIOS` is exported from `react-native`. It is not a device detection API; an iPhone Duo can report `null` (for example when unfolded in portrait). react-native 0.89.1 `StatusBar.d.ts` and `useVerticalBarEdgeIOS.d.ts` also include `undefined` in the return type ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
 
 ## Related
 
