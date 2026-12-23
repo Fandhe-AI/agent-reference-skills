@@ -4,11 +4,19 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/guides/jev
 
 # Use Jev in review tools
 
-Use Jev when a review workflow needs a typed decision instead of prose. Jev returns a choice, a score, or a probability, and your TypeScript decides what happens next.
+> [!WARNING]
+> Experimental. `@grok/agent-sdk/extensions/jev` is experimental. Its
+> exports and behavior can change in any release, without a deprecation
+> period.
+
+Use Jev when a review workflow needs a typed decision instead of prose. Jev
+returns a choice, a score, or a probability, and your TypeScript decides what
+happens next.
+
+Set `TYPESAFE_API_KEY`, then mount the extension. The default model is
+`jev-latest`.
 
 ## Signature / Usage
-
-Set `TYPESAFE_API_KEY`, then mount the extension. The default model is `jev-latest`.
 
 ```typescript
 // bot/extensions/jev.ts
@@ -17,9 +25,19 @@ import jev from "@grok/agent-sdk/extensions/jev";
 export default jev();
 ```
 
+On Grok Build hosting, the mount adds `api.typesafe.ai` to egress and
+`TYPESAFE_API_KEY` to the expected secrets. Without the mount,
+[add `api.typesafe.ai`](./deployment.md) to
+`hosting.egressDomains` yourself.
+
+## Options / Props
+
 ### Start only the review turns you need
 
-Call Jev from a channel hook before a model turn starts. This hook asks Jev whether a new pull request needs security review, based on its title, body, and file names. Below the threshold, the hook returns `null`, so the agent doesn't run or post anything.
+Call Jev from a channel hook before a model turn starts. This hook asks Jev
+whether a new pull request needs security review, based on its title, body, and
+file names. Below the threshold, the hook returns `null`, so the agent doesn't
+run or post anything.
 
 ```typescript
 // bot/channels/github.ts
@@ -66,7 +84,8 @@ export default githubChannel({
 
 ### Filter findings before you post them
 
-Let the model draft a finding, then ask Jev whether it's a real bug in the new code. The tool posts only the drafts that clear your threshold.
+Let the model draft a finding, then ask Jev whether it's a real bug in the new
+code. The tool posts only the drafts that clear your threshold.
 
 ```typescript
 // bot/tools/post_finding.ts
@@ -148,33 +167,45 @@ if (needsHuman(answers.risk) || tier === "medium" || tier === "high") {
 return { verdict: "approve", tier };
 ```
 
+Your tool resolves the pull request from the session and posts that verdict, as the [Agentic Owners template](./template-agentic-owners.md) does.
+
+### Write tools with Jev
+
+Call `decide` to get the answer map, or `evaluate` to get `{ answers }`. Use a
+boolean for a yes-or-no gate, a choice for a closed set such as risk tiers, and
+a score for an ordered rubric. `above` returns `true` when a probability or
+score meets your threshold. `needsHuman` returns `true` when the answer's
+confidence falls below `0.7` by default. Calibrate both on pull requests you've
+already labeled.
+
+Ask Jev one question per call, and write the rule that combines the answers in
+your own code.
+
+### Let the agent ask Jev
+
+The mount also gives the model a read-only tool named `<namespace>__evaluate`,
+which is `jev__evaluate` with the mount shown earlier. The model can call it
+during a turn, and it never posts or approves anything. When the answer and the
+write belong together, call `decide` inside a project tool instead.
+
 ### Choose what to mount
+
+Mounting Jev also adds two skills. `jev__questions` teaches the model to write
+atomic questions and read the answers, and `jev__gated-write` teaches it to put
+`decide` and the write in one server tool. Set `harnessTools: false` to keep Jev
+inside your own tools, or `skills: false` if your agent has its own Jev
+instructions.
 
 ```typescript
 export default jev({ harnessTools: false, skills: true });
 ```
 
-## Options / Props
-
-| Name | Description |
-| - | - |
-| `decide` | Returns the answer map. |
-| `evaluate` | Returns `{ answers }`. |
-| `above` | Returns `true` when a probability or score meets your threshold. |
-| `needsHuman` | Returns `true` when the answer's confidence falls below `0.7` by default. |
-| `harnessTools: false` | Keeps Jev inside your own tools (no `<namespace>__evaluate` model tool). |
-| `skills: false` | Use if your agent has its own Jev instructions. |
+Neither switch removes the exported helpers, so project tools can still import
+`decide`, `above`, and `needsHuman`.
 
 ## Notes
 
-- Experimental: `@grok/agent-sdk/extensions/jev` exports and behavior can change in any release, without a deprecation period.
-- On Grok Build hosting, the mount adds `api.typesafe.ai` to egress and `TYPESAFE_API_KEY` to the expected secrets. Without the mount, add `api.typesafe.ai` to `hosting.egressDomains` yourself.
-- Use a boolean for a yes-or-no gate, a choice for a closed set such as risk tiers, and a score for an ordered rubric. Calibrate thresholds on pull requests you've already labeled. Ask Jev one question per call, and write the rule that combines the answers in your own code.
-- The mount also gives the model a read-only tool named `<namespace>__evaluate` (`jev__evaluate` with the mount above); it never posts or approves anything. When the answer and the write belong together, call `decide` inside a project tool instead.
-- Mounting Jev also adds two skills: `jev__questions` (teaches the model to write atomic questions and read the answers) and `jev__gated-write` (teaches it to put `decide` and the write in one server tool).
-- Neither switch removes the exported helpers, so project tools can still import `decide`, `above`, and `needsHuman`.
-- The risk-tier tool resolves the pull request from the session and posts the verdict, as the Agentic Owners template does.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/jev (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/jev (retrieved 2026-12-23)
 
 ## Related
 

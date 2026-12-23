@@ -4,27 +4,15 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting
 
 # Fix common agent problems
 
-Symptom-to-fix tables for Agent SDK serve, turns, HTTP errors, hosted deployments, GitHub, Slack, Teams, MCP authorization, and schedules.
-
-## Signature / Usage
-
 Start with three checks:
 
 1. Run `agent-sdk validate --dir .`.
-2. Confirm the expected agent and connections in `agent-sdk info --dir . --json`.
-3. Reproduce the problem once, then read the serve log or the session trace.
+2. Confirm the expected agent and connections in
+   `agent-sdk info --dir . --json`.
+3. Reproduce the problem once, then read the serve log or the
+   [session trace](#read-the-session-trace).
 
-### Read the session trace
-
-```bash
-agent-sdk session list --prod --slug <slug>
-agent-sdk session get <sessionId> --prod --slug <slug> --view events
-agent-sdk session get --file <trace-path>
-```
-
-Find a hosted session with `session list`, then print its events with `--view events`. For a local run, pass the trace path from `agent-sdk run` to `--file`. Pair each `actions.requested` event with its `action.result` to find the call that failed.
-
-## Options / Props
+## Signature / Usage
 
 ### Serve or the playground won't work
 
@@ -62,13 +50,14 @@ Find a hosted session with `session list`, then print its events with `--view ev
 
 | What you see | What to do |
 | - | - |
-| `validate` or `deploy` reports `architecture "v2" requires a named secret` | Replace the literal or getter with a named secret (see [Deployment](./deployment.md)), and set its value with `agent-sdk secret set <slug> NAME`. |
+| `validate` or `deploy` reports `architecture "v2" requires a named secret` | Replace the literal or getter with a [named secret](./deployment.md), and set its value with `agent-sdk secret set <slug> NAME`. |
 | Local changes don't appear after deploy | `deploy` builds the pushed ref, so commit and push your changes, then deploy again. |
 | The deployment never reaches `running` | Run `agent-sdk deployment get <slug>`, and fix the error it reports. |
 | A secret or egress change has no effect | Confirm the name with `secret list`, check that the `hosting` block is on the pushed ref, and redeploy. |
 | A hosted schedule doesn't fire | Check that the deployment is running and that the schedule is in `bot/schedules/` on the deployed ref. |
-| The startup log shows `requires CURSOR_API_KEY` | This is expected. See "Startup runs before secrets are available" in [Deployment](./deployment.md). |
+| The startup log shows `requires CURSOR_API_KEY` | This is expected. See [Startup runs before secrets are available](./deployment.md). |
 | A custom route returns `429` | Wait for the time in `Retry-After`, then send it again. |
+| A custom route answers `202`, but from the second request with the same `continuationToken` the turn never runs and the session is `failed` | Send the same `X-BDK-Session-Key` on every request that reuses the token. See [Keep one hosted session per thread](./guide-webhooks.md). |
 
 ### GitHub deliveries fail
 
@@ -84,7 +73,7 @@ Find a hosted session with `session list`, then print its events with `--view ev
 | What you see | What to do |
 | - | - |
 | Logs say `channel idle ... missing credentials` | Run `agent-sdk slack create --dir <agent>`, then check the prefix with `agent-sdk slack doctor`. |
-| `slack create` waits for workspace approval | Keep the CLI running and open the **Request approval** link it prints. After an admin approves, select **Retry** in the Deployed Agents (https://grok.com/dashboard/cloud-agents/deployed-agents) **Add Slack** wizard. |
+| `slack create` waits for workspace approval | Keep the CLI running and open the **Request approval** link it prints. After an admin approves, select **Retry** in the [Deployed Agents](https://grok.com/dashboard/cloud-agents/deployed-agents) **Add Slack** wizard. |
 | The bot ignores ordinary channel posts | Configure `engagement.channelPosts`, create the app with `--channel-posts`, and invite it to each allowed channel. |
 
 ### Teams does not respond
@@ -105,13 +94,15 @@ Find a hosted session with `session list`, then print its events with `--view ev
 | The bot stops answering after you restart `dev` | The cloudflared URL changed. Set the endpoint that `dev` printed on the Azure Bot again, or start `dev` with `--tunnel devtunnel` to keep one URL. |
 | The bot cannot be added to a team or group chat | Upload the app package: run `agent-sdk channels teams package`, then in Teams select **Apps**, **Manage your apps**, **Upload an app**. |
 
+See [Configure Microsoft Teams](./reference-cli.md) for the commands.
+
 ### MCP authorization fails
 
 | What you see | What to do |
 | - | - |
 | `must be defineConnection({ url, oauth: true })` | Add `oauth: true` to the connection, or fix the filename you passed to `mcp oauth`. |
-| Local auth works but hosted calls return unauthorized | Your local OAuth tokens don't reach a deployment. Use a `cursorAccount: true` connection, as described in Host MCP OAuth ([guide-mcp-oauth.md](./guide-mcp-oauth.md)). |
-| An individual `cursorAccount: true` connection refuses calls or asks to connect | Confirm the turn came from a linked user rather than a schedule, webhook, or service-account API key, and follow Per-user MCP connections ([guide-per-user-connections.md](./guide-per-user-connections.md)). |
+| Local auth works but hosted calls return unauthorized | Your local OAuth tokens don't reach a deployment. Use a `cursorAccount: true` connection, as described in [Host MCP OAuth](./guide-mcp-oauth.md). |
+| An individual `cursorAccount: true` connection refuses calls or asks to connect | Confirm the turn came from a linked user rather than a schedule, webhook, or service-account API key, and follow [Per-user MCP connections](./guide-per-user-connections.md). |
 | The model invents `mcp_auth` instead of calling the server | Set `advertiseTools: true` for named local tools, or expose a wrapper through `ctx.host.mcp`. |
 
 ### Schedules or reminders stall
@@ -122,10 +113,22 @@ Find a hosted session with `session list`, then print its events with `--view ev
 | A reminder is disarmed with `handler_lost_on_restart` | Recreate handler-form reminders after a restart, or use a prompt-form reminder. |
 | One schedule fires on several self-hosted processes | Pass `--no-schedules` to every serving process but one. |
 
+### Read the session trace
+
+```bash
+agent-sdk session list --prod --slug <slug>
+agent-sdk session get <sessionId> --prod --slug <slug> --view events
+agent-sdk session get --file <trace-path>
+```
+
+Find a hosted session with `session list`, then print its events with
+`--view events`. For a local run, pass the trace path from `agent-sdk run`
+to `--file`. Pair each `actions.requested` event with its `action.result`
+to find the call that failed.
+
 ## Notes
 
-- See "Configure Microsoft Teams" in [CLI: channel helpers](./reference-cli-channels.md) for the Teams commands.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/troubleshooting (retrieved 2026-12-23)
 
 ## Related
 

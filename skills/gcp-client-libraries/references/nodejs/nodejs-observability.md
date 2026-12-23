@@ -52,12 +52,12 @@ Standard attributes include `http.response.status_code` and `rpc.system.name`; g
 - Source inconsistency: the page says "a single method call in the client struct" and "a single method in the client struct"; Node.js client libraries have no struct. The wording appears to be carried over from the Rust observability page; read "client struct" as the client class.
 - Source inconsistency: the page tags the exporter example `bash` and omits imports; the block is a JS fragment.
 - The configuration sample referenced by the page is `core/packages/gax/samples/observability.js` in `googleapis/google-cloud-node`.
-- Option names and the env-var override are confirmed in `clientInterface.d.ts` and `observability/util.d.ts` (`checkTracingEnabled`) of `google-gax` 6.17.0.
-- Applies to `google-gax` 6.17.0 (npm). Log-trace correlation fields are in `logging-backends.md`.
+- Option names and the env-var override are confirmed in `clientInterface.d.ts` and `observability/util.d.ts` (`checkTracingEnabled`) of `google-gax` 6.18.1.
+- Applies to `google-gax` 6.18.1 (npm). Log-trace correlation fields are in `logging-backends.md`.
 - Source: https://docs.cloud.google.com/nodejs/docs/observability (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/clientInterface.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/observability/util.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/observability/TracerHelper.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/clientInterface.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/observability/util.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/observability/TracerHelper.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
 
 ## Related
 

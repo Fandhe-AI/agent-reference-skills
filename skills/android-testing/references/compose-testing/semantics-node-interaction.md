@@ -49,6 +49,8 @@ composeTestRule
 - `fetchSemanticsNode` / `fetchSemanticsNodes` resolve the node(s) immediately and throw if the expected cardinality is not met; most tests instead use `assert*` / `perform*`, which call these internally.
 - `filterToOne` is equivalent to `filter(matcher)` followed by an implicit single-node assertion.
 - Package: `androidx.compose.ui.test`.
+- `onDescendants()` was added in Compose UI 1.13; it is not in the 1.12.1 sources.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-android/1.13.1/ui-test-android-1.13.1-sources.jar (fetched 2026-12-23)
 
 ## Related
 

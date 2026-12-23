@@ -3382,7 +3382,9 @@ def gen_rest():
                             # `vpcFlowLogsConfig` を送る経路として挙げていた）
                             _rqs = re.sub(r'(?<!^)([A-Z])', lambda _m: '_' + _m.group(1).lower(), (m.get('request') or {}).get('$ref') or '').lower()
                             if _rqs:
-                                _self |= {x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', p.get('description') or '') if x == _rqs or x.startswith(_rqs + '.')}
+                                # 型名に `google_cloud_<api>_v1_` の接頭辞がある API は、末尾が一致する名前（`collaborative_project_memory`）もラッパー名
+                                _self |= {x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', p.get('description') or '')
+                                          if x == _rqs or x.startswith(_rqs + '.') or ('_' in x.split('.')[0] and _rqs.startswith('google_') and _rqs.endswith('_' + x.split('.')[0]))}
                             _fd = p.get('description') or ''
                             # 説明に `updateMask=output_config` のような例があれば、その経路だけを挙げる（`trace_sink` のようなラッパー名・更新できない `writer_identity` を並べない）
                             _ex = [x.strip() for e in re.findall(r'`updateMask=([^`\s]+)`', _fd) for x in e.split(',')]

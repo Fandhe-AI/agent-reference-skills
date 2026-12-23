@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md
+source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md
 ---
 
 # Streaming methods
@@ -78,11 +78,11 @@ const stream = client.sampleClientStreamingMethod(options, callback);
 - Server streaming retry: `CallOptions.retryRequestOptions` is "only relevant to server streaming calls" and will be deprecated; `RetryOptions.getResumptionRequestFn` is "only used with server streaming retries"; `gaxServerStreamingRetries` is a `ClientOptions` flag with no docstring. See `retry-timeout.md`.
 - Paginated `*Stream` methods are covered in `auto-pagination.md`.
 - Blocks are fragments using placeholder method names.
-- Applies to `google-gax` 6.17.0 (npm).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/streamingCalls/streaming.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/gax.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/clientInterface.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
+- Applies to `google-gax` 6.18.1 (npm).
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/streamingCalls/streaming.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/gax.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/clientInterface.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
 
 ## Related
 

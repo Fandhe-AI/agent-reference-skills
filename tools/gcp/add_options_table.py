@@ -36,7 +36,7 @@ POS_EXT_HEAD = re.compile(r'^( +)([A-Z][A-Z0-9_]*[-/][A-Za-z0-9_/-]*(?:[ .\[].*)
 # 最初の 1 文だけでは省略時の挙動（delete では全件削除）が表から消えるので、該当する文を help のまま括弧で足す（#1342 の Codex P2）
 _OMIT = re.compile(r'(?:^|(?<=[.!?] ))(If (?:not specified|omitted|not provided|not given|no [A-Za-z_ ]+ is (?:specified|provided|given))\b[^.!?]*[.!?])')
 NOTE = ('- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of '
-        f'Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved {HELP_DATE}); '
+        f'Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved {HELP_DATE}); '
         f'for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved {PREVHELP_DATE}) of the track that carries '
         'the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked '
         'Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a '
@@ -67,13 +67,27 @@ _ABBR = re.compile(r'(?:\b(?:e\.g|i\.e|etc|vs|cf|approx|incl|resp)\.)$', re.I)
 
 def first_sentence(lines):
     t = ' '.join(x.strip() for x in lines)
+    # 末尾が「X must be one of:」のように値の一覧を導く文なら、その文を切る（一覧は表に出さない。コロンで終わる説明にしない）
+    if t.rstrip().endswith(':'):
+        k = max(t.rfind('. '), t.rfind('! '), t.rfind('? '))
+        if k > 0:
+            t = t[:k + 1]
+        else:
+            t = t.rstrip(':').rstrip()
+    ends = []
     for m in re.finditer(r'(?<=[.!?])\s+(?=[A-Z(`"\'])', t):
         if not _ABBR.search(t[:m.start()]):
-            return t[:m.start()]
-    return t
+            ends.append(m.start())
+    if not ends:
+        return t
+    # 「Optional.」「Required.」だけの 1 文目は意味を持たないので、次の文まで含める
+    if re.fullmatch(r'(?:Optional|Required|Output only|Immutable)\.', t[:ends[0]].strip()):
+        return t[:ends[1]] if len(ends) > 1 else t
+    return t[:ends[0]]
 
 
 def esc(t):
+    t = t.replace("\\'", "'")  # help の `customer\'s` は RST の名残のエスケープ（収録済み main は `customer's`）
     return re.sub(r'([\\|*<>\[\]_`])', r'\\\1', t)
 
 
@@ -144,7 +158,7 @@ def _dep_row_note(row, page, syn_of):
     if not q or not fl or re.search(r'deprecated', d, re.I):
         return row  # 説明の最初の文が既に非推奨と書くときは足さない
     name = fl.group(1).replace('[no-]', '')
-    dl = re.search(r'^- Deprecated \(quoted from the 593\.0\.0 help[^\n]*', page, re.M)
+    dl = re.search(r'^- Deprecated \(quoted from the 596\.0\.1 help[^\n]*', page, re.M)
     if not dl or f'`{c} {name}`' not in dl.group(0):
         return row
     n = f' (Deprecated in the help: "{q}"'
@@ -224,7 +238,7 @@ def process(cache, path, check=False):
     for c in blocks:
         sm = re.search(r'^SYNOPSIS\n(.*?)(?=^[A-Z][A-Z /-]+\n|\Z)', blocks[c], re.S | re.M)
         syn_of[f'gcloud {c}'] = ' '.join(sm.group(1).split()) if sm else ''
-    tbl += [f'| `{c}` | `{a}` | {sec} | {esc(d)} |' for c, a, sec, d in
+    tbl += [f'| `{c}` | `{a.replace("|", chr(92) + "|")}` | {sec} | {esc(d)} |' for c, a, sec, d in
             (_dep_row_note(r, s, syn_of) for r in map(_row_note, map(_split_default, rows)))]
     s = s.replace('\n## Notes\n', '\n' + '\n'.join(tbl) + '\n\n## Notes\n', 1)
     if NOTE not in s:

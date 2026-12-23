@@ -58,7 +58,7 @@ let data = try JSONEncoder().encode(model.persistentModelID)
 ```
 
 - A temporary identifier is assigned when a model is first initialized; after `save()` the model receives a permanent identifier. Do not persist temporary identifiers or build durable maps from them
-- Source: https://developer.apple.com/documentation/swiftdata/persistentidentifier/istemporary (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Source: https://developer.apple.com/documentation/swiftdata/persistentidentifier/istemporary (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

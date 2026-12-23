@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-logging-utils-v2.2.0/core/packages/logging-utils/README.md
+source: https://github.com/googleapis/google-cloud-node/blob/google-logging-utils-v2.4.0/core/packages/logging-utils/README.md
 ---
 
 # Logging backends and severity filtering
@@ -52,7 +52,7 @@ logging.setBackend({
 
 ### Forward to a custom logger
 
-When tracing is also enabled (`GOOGLE_SDK_NODE_ENABLE_TRACING=true`), failed RPC logs include `fields.telemetryTraceId` and `fields.telemetrySpanId`:
+Structured OpenTelemetry attributes (such as `error.type`, `rpc.method` and `exception.*`) are at the top level of `fields`. When OpenTelemetry tracing is active (`GOOGLE_SDK_NODE_ENABLE_TRACING=true` or an active application span), failed RPC logs also include `fields.trace_id`, `fields.span_id` and `fields.trace_sampled`:
 
 ```js
 const util = require('util');
@@ -72,17 +72,12 @@ logging.setBackend({
     if (namespace === 'auth') {
       return;
     }
+    const {severity, ...attributes} = fields;
     const entry = {
+      ...attributes,
       namespace,
-      severity: fields.severity,
+      severity,
       message: util.format(...args),
-      ...(fields.telemetryTraceId
-        ? {telemetryTraceId: fields.telemetryTraceId}
-        : {}),
-      ...(fields.telemetrySpanId
-        ? {telemetrySpanId: fields.telemetrySpanId}
-        : {}),
-      ...(fields.other || {}),
     };
     // Export `entry` to your preferred logger (e.g. pinoLogger.info(entry), winstonLogger.log(entry)):
     console.log(JSON.stringify(entry));
@@ -111,16 +106,18 @@ loggingFunc.on('log', (fields: LogFields, args: unknown[]) => {
 |---------|-------------|
 | `getNodeBackend()` | Default when the env var is set. Detects terminal coloration and formats with `util.format()`; writes to stderr. |
 | `getDebugBackend(debugpkg)` | Interfaces with the `debug` npm package: `setBackend(getDebugBackend(require('debug')))`. |
-| `getStructuredBackend(upstream?)` | Structured log JSON for Cloud Logging; optional `upstream` funnels output through another backend instead of `console.log`. |
+| `getStructuredBackend(upstream?)` | Structured log JSON for Cloud Logging; maps `trace_id`, `span_id` and `trace_sampled` to `logging.googleapis.com/trace`, `logging.googleapis.com/spanId` and `logging.googleapis.com/trace_sampled`; optional `upstream` funnels output through another backend instead of `console.log`. |
 | `setBackend(undefined)` / `setBackend(null)` | `undefined` resets to defaults; `null` disables logging. |
+| `getBackend()` | The currently active backend (`null` if explicitly disabled, `undefined` if none has been initialized yet). |
 
 ## Notes
 
 - Payloads logged at `DEBUG` can contain sensitive data. The custom-logger example above forwards every entry except `auth`; drop or redact sensitive entries in the process before they are written (for example with the severity check in the second example). A Cloud Logging Log Router sink filter only controls which entries that sink routes after ingestion; it does not stop the output to stdout/stderr or storage by other sinks such as `_Default`. Per-attempt errors are also `DEBUG`; keep those that carry an `error.type` or `gcp.errors.domain` attribute if you need them.
 - `Hook logs` does not prevent normal output; identifiers are cached so logs of the same name reach the same handlers. The block is a fragment (`loggingFunc` and `LogFields` are not imported).
 - The "Drop DEBUG payloads" block is a fragment (it only installs a backend).
-- Applies to `google-logging-utils` 2.2.0 (npm).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-logging-utils-v2.2.0/core/packages/logging-utils/README.md (retrieved 2026-11-16; pinned at tag google-logging-utils-v2.2.0, Apache 2.0)
+- Leaving `GOOGLE_SDK_NODE_LOGGING` unset when calling `setBackend(getStructuredBackend())` defaults the backend filters to `['*']`, enabling all namespaces. When pairing it with `{enableTelemetryLogging: true}`, set `GOOGLE_SDK_NODE_LOGGING` to the target service (for example `'secretmanager'`) or `''` to keep `auth` debug logs disabled (logging README).
+- Applies to `google-logging-utils` 2.4.0 (npm).
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-logging-utils-v2.4.0/core/packages/logging-utils/README.md (retrieved 2026-12-23; pinned at tag google-logging-utils-v2.4.0, Apache 2.0)
 
 ## Related
 

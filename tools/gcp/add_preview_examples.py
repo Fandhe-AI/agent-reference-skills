@@ -31,9 +31,9 @@ HEADER_NEW = ('GA commands show the full `gcloud help` text; alpha and beta comm
               'that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; '
               'use `gcloud alpha|beta <command> --help` for the rest).')
 NOTE = ('- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` '
-        f'of Google Cloud CLI 593.0.0 (retrieved {PREVHELP_DATE}).\n')
+        f'of Google Cloud CLI 596.0.1 (retrieved {PREVHELP_DATE}).\n')
 NOTE_ADAPTED = ('- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` '
-                f'of Google Cloud CLI 593.0.0 (retrieved {PREVHELP_DATE}), except the examples marked Adapted '
+                f'of Google Cloud CLI 596.0.1 (retrieved {PREVHELP_DATE}), except the examples marked Adapted '
                 '(see the Corrected lines above).\n')
 
 
@@ -100,7 +100,7 @@ def process(cache, path, check=False):
                 # SYNOPSIS のプレースホルダーを足す（#1265 の Codex P1: Notes の注意だけでは実行時に効かない。#1266 r2 で選択肢・update に拡張）
                 args = info['args']
                 # 対象プロジェクトも明示する（core/project の別プロジェクトを操作しないように。IAM の例と同じ扱い）
-                proj = '' if '--project' in args else ' --project=PROJECT_ID'
+                proj = '' if ('--project' in args or AR._no_project_scope(args, full, sec['SYNOPSIS'])) else ' --project=PROJECT_ID'
                 ls = exs.split('\n')
                 k = next(n for n, ln in enumerate(ls) if ln.strip() == '$ ' + full)
                 ls[k] = ls[k].replace('$ ' + full, '$ ' + full + ' ' + args + proj)
@@ -190,7 +190,7 @@ def split_example(cache, path, check=False):
     s = s[:mm.start(2)] + mm.group(2).rstrip('\n') + '\n\nEXAMPLES\n' + sec['EXAMPLES'].strip('\n') + s[mm.end(2):]
     s = s.replace(HEADER_OLD, SPLIT_HEADER, 1)
     note = (f'- So that this split page has a code example, the EXAMPLES of `gcloud {pick}` (a read-only command) are verbatim from `gcloud {pick} --help` '
-            f'of Google Cloud CLI 593.0.0 (retrieved {PREVHELP_DATE}); the other alpha / beta commands on this page show NAME and SYNOPSIS only.\n')
+            f'of Google Cloud CLI 596.0.1 (retrieved {PREVHELP_DATE}); the other alpha / beta commands on this page show NAME and SYNOPSIS only.\n')
     s = re.sub(r'(- Text taken verbatim[^\n]*? from `gcloud meta generate-help-docs` of Google Cloud CLI [0-9.]+ \(retrieved [0-9-]+\))\. ',
                lambda x: x.group(1) + f': the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud {pick}` come from its `--help` '
                '(see the line on the split page above). ', s, count=1)
