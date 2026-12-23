@@ -57,7 +57,7 @@ const __require = _createRequire(import.meta.url);
 const x = __require("mod");
 ```
 
-- Implied and enforced: `nodenext` implies and enforces `moduleResolution nodenext`; `node18` / `node16` imply and enforce `moduleResolution node16`; `nodenext` implies `target esnext`; `node18` / `node16` imply `target es2022`; all three imply `esModuleInterop`.
+- Implied and enforced: `nodenext` implies and enforces `moduleResolution nodenext`; `node18` / `node16` imply and enforce `moduleResolution node16`; `nodenext` implies `target esnext`; `node18` / `node16` imply `target es2022`; all three imply `esModuleInterop`. The implied `target` values are what the official pages state; in the 7.1.2 source an unset `target` is `es2026` regardless of `module` (https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/core/compileroptions.go).
 
 ### `preserve`
 
@@ -89,7 +89,7 @@ export default "default export";
 
 ### `commonjs`
 
-- Dynamic `import()` is transformed to a Promise of a `require()` call; `esModuleInterop` affects output for default and namespace imports. Emit shown with `esModuleInterop: false`:
+- Dynamic `import()` is transformed to a Promise of a `require()` call; `esModuleInterop` affects output for default and namespace imports. Emit shown with `esModuleInterop: false` (not available in 7.0 and later):
 
 ```js
 "use strict";
