@@ -144,7 +144,7 @@ See [gpu-canvas.md](./gpu-canvas.md) for the opt-in example.
 
 | Export | Members | Description |
 |--------|---------|-------------|
-| `RuntimeLoader` | `getInstance(cb)`, `awaitInstance()`, `setWasmUrl(url)` / `getWasmUrl()`, `setWasmFallbackUrl(url \| null)` / `getWasmFallbackUrl()`, `setWasmBinary(buf \| null)` / `getWasmBinary()`, `setScriptFetch(options \| boolean)` / `getScriptFetch()`, `setCloud(options \| null)`, `enablePerfMarks` | Singleton managing loading/caching of the WASM binary. Call setters before any `Rive` / `RiveFile` is constructed. Script fetch (off by default, experimental) works in `@rive-app/webgl2` `2.60.0+`; options `allowedHosts`, `proxyUrl`, `maxResponseBytes` (default 16 MiB); see [script-fetch.md](./script-fetch.md). Rive Cloud (`setCloud`, off by default) lets scripts use `rive/cloud`: main-thread scripts only, in `@rive-app/webgl2` `2.60.0+`, `@rive-app/webgl2-threads` or `@rive-app/webgpu`; options `url`, `namespace`, `signInUrl` (experimental). Default URL is UNPKG for the installed version, fallback is jsdelivr |
+| `RuntimeLoader` | `getInstance(cb)`, `awaitInstance()`, `setWasmUrl(url)` / `getWasmUrl()`, `setWasmFallbackUrl(url \| null)` / `getWasmFallbackUrl()`, `setWasmBinary(buf \| null)` / `getWasmBinary()`, `setScriptFetch(options \| boolean)` / `getScriptFetch()`, `setCloud(options \| null)`, `enablePerfMarks` | Singleton managing loading/caching of the WASM binary. Call setters before any `Rive` / `RiveFile` is constructed. Script fetch (off by default, experimental) works in `@rive-app/webgl2` `2.60.0+`, `@rive-app/webgl2-threads` or `@rive-app/webgpu`; options `allowedHosts`, `proxyUrl`, `maxResponseBytes` (default 16 MiB); see [script-fetch.md](./script-fetch.md). Rive Cloud (`setCloud`, off by default) lets scripts use `rive/cloud`: main-thread scripts only, in `@rive-app/webgl2` `2.60.0+`, `@rive-app/webgl2-threads` or `@rive-app/webgpu`; options `url`, `namespace`, `signInUrl` (experimental). Default URL is UNPKG for the installed version, fallback is jsdelivr |
 | `RiveFont` | `setFallbackFontCallback(cb \| null)`, `setFallbackFontFetch(options \| boolean \| null)`, `setSystemLanguages(languages?)` | Static-only fallback fonts utility; see [fonts.md](./fonts.md) |
 | `XRUnavailableError` / `XRMode` | error class; type `"vr" \| "room"` | WebXR (2.61.0+, experimental): why `enterXR` could not start a session (`cause` holds the browser's error, if any); what the session shows around the file |
 | `decodeImage` / `decodeFont` / `decodeAudio` | `(bytes: Uint8Array) => Promise<ImageWrapper \| FontWrapper \| AudioWrapper>` | Decode raw bytes into asset wrappers for `assetLoader` |
@@ -157,7 +157,7 @@ See [gpu-canvas.md](./gpu-canvas.md) for the opt-in example.
 - Always call `cleanup()` when removing a Rive component to prevent WASM memory leaks.
 - `isSettled` and `inkbleed` getters, the fallback font statics and the WebXR members were verified against `@rive-app/webgl2` 2.61.0 type definitions. The WebXR members are not on a docs page; see https://github.com/rive-app/rive-wasm/releases/tag/2.61.0.
 - Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-23)
-- `setCloud` is not on a docs page: it comes from the 2.61.0 type definitions (`runtimeLoader.d.ts`) and https://github.com/rive-app/rive-wasm/releases/tag/2.60.0.
+- `setCloud` is not on a docs page: it, and the package list for `setScriptFetch`, come from the 2.61.0 type definitions (`runtimeLoader.d.ts`) and https://github.com/rive-app/rive-wasm/releases/tag/2.60.0.
 
 ## Related
 
