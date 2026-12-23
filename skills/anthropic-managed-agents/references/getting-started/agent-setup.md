@@ -40,7 +40,7 @@ The response echoes your configuration and adds `id`, `type`, `version` (starts 
 ```python
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model={"id": "claude-opus-5-5", "inference_geo": "us"},
+    model={"id": "claude-opus-5-6", "inference_geo": "us"},
     tools=[{"type": "agent_toolset_20260401"}],
 )
 ```
