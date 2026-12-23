@@ -117,16 +117,19 @@ Roles: Essential Contacts Viewer (`roles/essentialcontacts.viewer`) to view; Ess
 ## Notes
 
 - Without custom contacts for a category, IAM principals act as fallback contacts. Services may also notify other principals with relevant IAM roles; each product governs its own notification channels and opt-ins.
-- Contacts are inherited down the hierarchy: organization-level contacts receive notifications for the organization and all folders / projects.
+- Required categories: organizations and standalone projects (projects that don't belong to an organization) that are older than 90 days must have valid contacts for at least the Security and Technical categories. New ones have a 90-day grace period. One contact on All also meets the requirement.
+- Contacts are inherited down the hierarchy: organization-level contacts receive notifications for the organization and all folders / projects. Inherited contacts also satisfy the required categories.
+- For an organization or standalone project older than 90 days, if neither the selected resource nor a parent has valid contacts for the required categories, the Google Cloud console shows a banner and a dialog to users who can view contacts across the hierarchy and manage contacts on the resource or its organization (both included in `roles/essentialcontacts.admin`). The dialog can be dismissed but reappears after 24 hours until the contacts are configured or inherited.
 - Use group aliases or mailing lists (for example `security-team@yourcompany.com`) rather than individuals; review at least annually. Console may prompt for yearly verification; an unvalidated contact still receives notifications unless its address is invalid.
 - Test email: from the console, Category view > Send; at most one test email per contact per category and resource every 24 hours; sender `gcp-essential-contacts-noreply@google.com`. Notification emails come from `@google.com` addresses.
 - Each contact has a preferred language (set automatically from the creator's console language; set manually via API with a language code).
 - Limit contact domains with the organization policy constraints `constraints/essentialcontacts.allowedContactDomains` (legacy) or `essentialcontacts.managed.allowedContactDomains` (managed); existing contacts are unaffected. A custom-constraint variant is documented under Essential Contacts custom organization policies.
-- Resource Manager audit logs exist for Essential Contacts under `essentialcontacts.googleapis.com`.
+- Essential Contacts audit logs use the service name `essentialcontacts.googleapis.com`. According to the November 13, 2026 release note, the `v1` write operations (`CreateContact`, `UpdateContact`, `DeleteContact`, `SendTestMessage`) generate Admin Activity audit logs (`ADMIN_WRITE`) in addition to Data Access audit logs (`DATA_WRITE`), so with Data Access audit logs enabled each operation produces both entries.
 - Adapted from the official docs: the `essential-contacts update` example specifies the parent (`--RESOURCE_TYPE="RESOURCE_ID"`), since `CONTACT_ID` is only unique per parent.
 - Source: https://docs.cloud.google.com/resource-manager/docs/managing-notification-contacts
 - Source: https://docs.cloud.google.com/resource-manager/docs/manage-essential-contacts
-- Retrieved 2026-11-14. Content is CC BY 4.0; code examples are Apache 2.0.
+- Source: https://docs.cloud.google.com/resource-manager/docs/release-notes (November 13 and December 22, 2026 entries)
+- Retrieved 2026-11-14; the required categories, the console prompt, and the audit log behavior were checked on 2026-12-24. Content is CC BY 4.0; code examples are Apache 2.0.
 
 ## Related
 
