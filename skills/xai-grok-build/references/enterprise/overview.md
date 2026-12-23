@@ -61,7 +61,7 @@ All traffic is HTTPS on port 443. Exclude these hosts from TLS inspection, or st
 - Agents Window administration starts with the admin setup guide and the security hardening checklist. For a security review, see the Trust Center (https://trust.cursor.com/) and the Data Processing Agreement (https://cursor.com/terms/dpa).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Grok Build TUI deployment details are at https://docs.grok.com/build/enterprise (covered outside this category).
-- Source: https://docs.grok.com/build/agents-window/enterprise (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/enterprise, https://docs.grok.com/build/agents-window/enterprise/controls-by-surface and https://docs.grok.com/build/agents-window/enterprise/network-configuration (retrieved 2026-12-24)
 
 ## Related
 

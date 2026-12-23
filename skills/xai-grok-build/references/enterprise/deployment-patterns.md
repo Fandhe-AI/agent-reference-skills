@@ -64,7 +64,7 @@ Grok Build maintains two minimum version floors:
 
 As a general rule of thumb, a release becomes eligible to be the minimum supported version about 2 months after its GA date, and eligible to be the minimum allowed version about 3 months after its GA date. Bumps also depend on adoption of newer releases. You can estimate when a release will age out by combining this guidance with Grok Build's published GA and changelog dates.
 
-When managing Grok Build deployments for your organization, Grok Build recommends updating it regularly (for example, via MDM) so users stay on supported versions. Version `3.32.10` is the last release prior to the Grok Build packaging changes; IT teams that need time to adjust deployment systems can temporarily stay on it using the `UpdateMode` policy (see [Editor deployment with MDM](./mdm-deployment.md)). For what users see when their version ages out and how they update, see Minimum version policy (https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version).
+When managing Grok Build deployments for your organization, Grok Build recommends updating it regularly (for example, via MDM) so users stay on supported versions.
 
 ### Troubleshooting
 
@@ -81,6 +81,7 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ## Notes
 
+- Version `3.32.10` is the last release prior to the Grok Build packaging changes; IT teams that need time to adjust deployment systems can temporarily stay on it using the `UpdateMode` policy (see [Editor deployment with MDM](./mdm-deployment.md)). For what users see when their version ages out and how they update, see Minimum version policy (https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version).
 - Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](./mdm-deployment.md), which this skill split out of the same official page (its MDM sections), so both pages carry the same `source:` URL.
 - The `cursor-agent` command and `cursor.com` URLs are kept verbatim from the source.
 - Grok Build deployment is separate from Claude Code deployment (anthropic-claude-code-deploy), OpenAI Codex (openai-codex), and OpenCode (opencode-usage); the `grok` TUI is a different product from those CLIs.
