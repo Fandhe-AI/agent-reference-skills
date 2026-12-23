@@ -148,11 +148,10 @@ getAuth()
 | `PBKDF_SHA1`, `PBKDF2_SHA256` | `rounds` 0 to 120000 |
 | `BCRYPT` | No parameters and no per-user salt |
 
-Argon2 hashes are currently supported only by the Admin Java SDK.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/import-users (retrieved 2026-12-23)
+- Argon2 hashes are currently supported only by the Admin Java SDK.
 - No duplicate checking is done for speed. Importing an existing `uid` **replaces** that user; a duplicated `email` or other field creates an additional user. Ensure unique fields are unique.
 - The whole list is attempted even if some users fail.
 - In `providerData`, `uid` is the ID at the provider (for example Google), not the Firebase `uid`.

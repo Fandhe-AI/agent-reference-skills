@@ -40,8 +40,6 @@ getAuth()
 
 ## Options / Props
 
-To verify with a third-party JWT library (languages without an Admin SDK), check the header and payload, then the signature against the public keys at `https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com`, refreshing them according to the `max-age` of the `Cache-Control` response header.
-
 | Claim | Constraint |
 | --- | --- |
 | `alg` (header) | `RS256` |
@@ -56,6 +54,7 @@ To verify with a third-party JWT library (languages without an Admin SDK), check
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/verify-id-tokens (retrieved 2026-12-23)
+- The table lists the checks for third-party libraries. To verify with a third-party JWT library (languages without an Admin SDK), check the header and payload, then the signature against the public keys at `https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com`, refreshing them according to the `max-age` of the `Cache-Control` response header.
 - `verifyIdToken()` does not check revocation; see [Manage sessions](./admin-manage-sessions.md).
 - It verifies ID tokens from client SDKs, not custom tokens created by the Admin SDK.
 - Verification needs a project ID: the `projectId` app option, the service account `project_id`, or the `GOOGLE_CLOUD_PROJECT` environment variable. Initialize the Admin SDK with a service account.

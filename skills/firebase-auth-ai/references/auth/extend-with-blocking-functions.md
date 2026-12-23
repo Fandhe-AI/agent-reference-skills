@@ -251,7 +251,13 @@ exports.beforesmssentv2 = beforeSmsSent((event) => {
 
 ## Options / Props
 
-`AuthBlockingEvent` fields: `locale`, `ipAddress`, `userAgent`, `eventId`, `eventType` (for example `providers/cloud.auth/eventTypes/user.beforeSignIn:password`), `authType` (always `USER`), `resource` (project or tenant), `timestamp` (RFC 3339), `additionalUserInfo`, `credential`. The user is `event.data`.
+| `AuthBlockingEvent` field | Description |
+| --- | --- |
+| `data` | The user |
+| `locale`, `ipAddress`, `userAgent` | Locale, client IP address, user agent |
+| `eventId`, `eventType`, `authType` | Event ID; type such as `providers/cloud.auth/eventTypes/user.beforeSignIn:password`; always `USER` |
+| `resource`, `timestamp` | Project or tenant; RFC 3339 time |
+| `additionalUserInfo`, `credential` | User and credential information |
 
 | Returned field | Effect |
 | --- | --- |

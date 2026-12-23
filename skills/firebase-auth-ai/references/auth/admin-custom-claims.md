@@ -199,7 +199,7 @@ The same flow upgrades a paid subscriber after payment succeeds.
 - Source: https://firebase.google.com/docs/auth/admin/custom-claims (retrieved 2026-12-23)
 - Use custom claims for access control only, not for profile data: they are in every authenticated request.
 - Do not send claims to the backend separately from the token; they cannot be trusted outside it.
-- `userRecord.customClaims` is optional. The official read and incremental examples index it directly and fail for a user without claims.
+- `userRecord.customClaims` is optional. The official read example indexes it directly and fails for a user without claims.
 - Custom claims are not the same as custom authentication; they apply to users signed in with any supported provider.
 - Adapted: in `firebase-functions` 7.4.1 the root export is the 2nd-gen API; the package exports the 1st-gen `auth` triggers at `firebase-functions/v1`.
 

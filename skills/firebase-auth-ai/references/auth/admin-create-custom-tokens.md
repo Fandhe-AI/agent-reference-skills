@@ -128,13 +128,10 @@ Claims of a custom token made with a third-party JWT library:
 | `uid` | User ID | String of 1 to 128 characters |
 | `claims` (optional) | Custom claims | Available in Security Rules |
 
-Reserved names that cannot be used as additional claims: `acr`, `amr`, `at_hash`, `aud`, `auth_time`, `azp`, `cnf`, `c_hash`, `exp`, `iat`, `iss`, `jti`, `nbf`, `nonce`, `sub`, `firebase`, `user_id`.
-
-Without a local key you can have Google sign the payload with the IAM Credentials [`signJwt`](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signJwt) method (requires Service Account Token Creator).
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/admin/create-custom-tokens (retrieved 2026-12-23)
+- Reserved names that cannot be used as additional claims: `acr`, `amr`, `at_hash`, `aud`, `auth_time`, `azp`, `cnf`, `c_hash`, `exp`, `iat`, `iss`, `jti`, `nbf`, `nonce`, `sub`, `firebase`, `user_id`. Without a local key you can have Google sign the payload with the IAM Credentials [`signJwt`](https://cloud.google.com/iam/docs/reference/credentials/rest/v1/projects.serviceAccounts/signJwt) method (requires Service Account Token Creator).
 - **Any active service account in the project can mint custom tokens for any UID, even with zero IAM roles.** Anyone holding an exported key of any service account, or `iam.serviceAccounts.signBlob` / `signJwt` on one, can impersonate any user, bypass MFA and blocking functions, and override stored claims. Mitigations: disable service account key creation and upload with the `iam.managed.disableServiceAccountKeyCreation` / `KeyUpload` organization policy constraints, delete exported keys, grant signing roles on specific service accounts only (never project-wide), or isolate Authentication in a dedicated project.
 - Never commit key files to version control. Local signing is not recorded in IAM audit logs; consider Workload Identity Federation instead of keys.
 - A service account ID is not sensitive, but the identity that calls the signing service (for example `{project-name}@appspot.gserviceaccount.com`, or your user account locally) needs `iam.serviceAccounts.signBlob`. The ID is discovered at the first token creation and cached.
