@@ -4,8 +4,9 @@ Pairs a long-running foreground notification (workout, timer, navigation) with a
 
 ## Signature / Usage
 
+`build.gradle`:
+
 ```kotlin
-// build.gradle
 dependencies {
     implementation "androidx.wear:wear-ongoing:1.1.1"
     implementation "androidx.core:core:1.20.0"

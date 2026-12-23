@@ -31,6 +31,8 @@ fun previewWithResources(context: Context) = TilePreviewData(
 
 Dependencies:
 
+Adapted (not in the official docs): `wear-tooling-preview` is pinned to the stable 1.0.0 instead of the guide's 1.1.0-alpha01.
+
 ```kotlin
 dependencies {
     implementation("androidx.wear.tiles:tiles-tooling-preview:1.6.2")

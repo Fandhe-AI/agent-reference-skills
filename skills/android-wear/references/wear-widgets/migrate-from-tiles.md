@@ -1,6 +1,6 @@
 # Migrating from Tiles to Widgets
 
-Wear Widgets are positioned as the next step in the evolution of full-screen tiles: same carousel surface, but partial-height (2x1/2x2) and built on Remote Compose instead of ProtoLayout. A single service class can serve both, letting the system pick a tile or a widget depending on OS version and renderer support.
+Wear Widgets are positioned as the next step in the evolution of full-screen tiles: same carousel surface, but partial-height (2x1/2x2) and built on Remote Compose instead of ProtoLayout. Apps with an existing tile are recommended to ship both a tile service and a widget service; a single widget service that is adapted into a tile is the alternative.
 
 ## Signature / Usage
 
