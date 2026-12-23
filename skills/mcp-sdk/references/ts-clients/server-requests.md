@@ -97,7 +97,7 @@ Past `maxRounds` (default 10) the call rejects with an `SdkError` coded `INPUT_R
 - **Tip**: An empty `elicitation: {}` declares form mode only — `url` must be listed explicitly. `getSupportedElicitationModes`, exported from `@modelcontextprotocol/client`, turns any `elicitation` capability object into `{ supportsFormMode, supportsUrlMode }`.
 - **Tip**: Form requests sent before `mode` existed omit it entirely — branch on `'url'` and treat everything else as a form, never on `mode === 'form'`.
 - **Warning (Deprecated — SEP-2577)**: Servers should call their LLM provider directly instead of sampling — see [Sampling](../ts-servers/sampling.md). Keep this handler (the `sampling/createMessage` handler) to support servers that have not migrated yet.
-- **Info** (Register each handler once): Which of those two delivery paths a connection uses depends on its protocol version — see [Protocol versions](../ts-advanced/protocol-versions.md).
+- **Info (Register each handler once)**: Which of those two delivery paths a connection uses depends on its protocol version — see [Protocol versions](../ts-advanced/protocol-versions.md).
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/server-requests.md (pinned to v2.6.0, retrieved 2026-12-23)
 

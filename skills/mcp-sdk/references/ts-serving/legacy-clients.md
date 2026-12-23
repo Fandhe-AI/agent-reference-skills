@@ -124,7 +124,8 @@ Each `GET /sse` connects a fresh instance from `buildServer` and answers with an
 ## Notes
 
 - **Tip**: A strict endpoint still acknowledges legacy-classified notification POSTs with `202` — and then drops them. Legacy `GET` and `DELETE` answer `405` there too.
-- **Tip** (`isLegacyRequest` routing): Behind an Express body parser the Node stream is already drained: build the `Request` the predicate takes with `toWebRequest(req, req.body)` from `@modelcontextprotocol/node`.
+- **Tip (`isLegacyRequest` routing)**: Behind an Express body parser the Node stream is already drained: build the `Request` the predicate takes with `toWebRequest(req, req.body)` from `@modelcontextprotocol/node`.
+- Editorial note: the SSE example under "Know where SSE went" mounts no authentication. On a host others can reach, verify the caller before both routes; see [Require authorization](./authorization.md).
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/legacy-clients.md (pinned to v2.6.0, retrieved 2026-12-23)
 

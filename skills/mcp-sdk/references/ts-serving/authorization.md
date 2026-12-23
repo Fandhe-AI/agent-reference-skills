@@ -158,8 +158,8 @@ Scope interpretation belongs to your callback; the SDK does not infer hierarchie
 ## Notes
 
 - **Warning**: `requireBearerAuth` also answers `401 invalid_token` for a token whose `expiresAt` is unset. Always populate it — from the JWT `exp` claim or the introspection response's `exp` field.
-- **Tip** (Read the caller in your handlers): The per-request factory itself receives the same value as `ctx.authInfo`, so it can register a different tool set per caller before any handler runs.
-- **Warning** (Enforce per-operation scopes, `scopeChallenge`): The callback runs before the primitive's input schema is validated or transformed. Its `request` contains the JSON-parsed wire values, so dynamic authorization should validate or canonicalize any value whose schema changes its meaning before handler invocation. Scope names must follow the OAuth `scope-token` grammar; `errorDescription`, when provided, must follow RFC 6750's `error-description` grammar.
+- **Tip (Read the caller in your handlers)**: The per-request factory itself receives the same value as `ctx.authInfo`, so it can register a different tool set per caller before any handler runs.
+- **Warning (Enforce per-operation scopes, `scopeChallenge`)**: The callback runs before the primitive's input schema is validated or transformed. Its `request` contains the JSON-parsed wire values, so dynamic authorization should validate or canonicalize any value whose schema changes its meaning before handler invocation. Scope names must follow the OAuth `scope-token` grammar; `errorDescription`, when provided, must follow RFC 6750's `error-description` grammar.
 - Omitted: the Recap section; the "Coming from v1?" note.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/authorization.md (pinned to v2.6.0, retrieved 2026-12-23)
 

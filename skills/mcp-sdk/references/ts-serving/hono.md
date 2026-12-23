@@ -82,7 +82,7 @@ data: {"result":{"tools":[{"name":"add-note","description":"Append a note","inpu
 ## Notes
 
 - **Tip**: Keep the explicit `c: Context` annotation: on an inferred callback context `c.get`'s key parameter narrows to `never` and `c.get('parsedBody')` does not compile.
-- Added note: the `curl` request under "Run it and verify" carries no per-request `_meta` envelope, so `createMcpHandler` serves it through its default 2025-era path (`legacy: 'stateless'`), which answers over SSE. The single JSON body and `responseMode` described in [Serve over HTTP](./http.md#shape-the-response-stream) do not apply to that path (checked in `packages/server/src/server/createMcpHandler.ts` at v2.6.0).
+- Editorial note: the `curl` request under "Run it and verify" carries no per-request `_meta` envelope, so `createMcpHandler` serves it through its default 2025-era path (`legacy: 'stateless'`), which answers over SSE. The single JSON body and `responseMode` described in [Serve over HTTP](./http.md#shape-the-response-stream) do not apply to that path (checked in `packages/server/src/server/createMcpHandler.ts` and `packages/core-internal/src/shared/inboundClassification.ts` at v2.6.0).
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/hono.md (pinned to v2.6.0, retrieved 2026-12-23)
 

@@ -122,7 +122,7 @@ process.on('SIGINT', async () => {
 ## Notes
 
 - **Info**: The handler serves 2025-era clients statelessly from the same factory by default. The `legacy` option — and where the SSE transport went — is on [Support legacy clients](./legacy-clients.md).
-- Added note: the response shape under "Shape the response stream", including `responseMode`, applies to 2026-07-28 requests. 2025-era requests take the `legacy: 'stateless'` path, which answers requests over SSE (checked in `packages/server/src/server/createMcpHandler.ts` at v2.6.0).
+- Editorial note: the response shape under "Shape the response stream", including `responseMode`, applies to 2026-07-28 requests. 2025-era requests take the `legacy: 'stateless'` path, which answers requests over SSE (checked in `packages/server/src/server/createMcpHandler.ts` and `packages/core-internal/src/shared/inboundClassification.ts` at v2.6.0).
 - Omitted: the Recap section; the "Coming from v1?" note.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/http.md (pinned to v2.6.0, retrieved 2026-12-23)
 
