@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Authentication overview (ABAP SDK for Google Cloud)
 
-Applications built with ABAP SDK for Google Cloud must authenticate to Google Cloud APIs. The SDK mainly uses tokens and also supports API keys for the few APIs that use them. This page covers the on-premises or any cloud edition (v1.15) and the SAP BTP edition (v1.1).
+Applications built with ABAP SDK for Google Cloud must authenticate to Google Cloud APIs. The SDK mainly uses tokens and also supports API keys for the few APIs that use them. This page covers the on-premises or any cloud edition (v1.16) and the SAP BTP edition (v1.1).
 
 ## Signature / Usage
 
@@ -58,7 +58,8 @@ The SAP BTP edition supports two methods, both configured with the XSUAA service
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/authentication (SAP BTP edition v1.1), retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/authentication (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help); replace `service1 service2 service3` with the API service names above. The source enables the APIs in the Google Cloud console only. The source also shows console click-paths (omitted).
 - The class names in the "Authentication class by method" table are collected from the per-method pages of the same source; the overview page itself does not list them.
 - Enabling and IAM details live in other skills: `gcp-foundation` (IAM, service accounts, Workload Identity Federation, Service Usage) and `gcp-security` (Secret Manager).

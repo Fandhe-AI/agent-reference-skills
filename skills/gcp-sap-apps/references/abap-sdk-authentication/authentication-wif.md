@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Authenticate with tokens through Workload Identity Federation
 
-Workload Identity Federation (WIF) lets on-premises or multicloud SAP workloads call Google Cloud APIs without a service account key (on-premises or any cloud edition v1.15). WIF follows the OAuth 2.0 token exchange specification: a credential from your identity provider (IdP) is exchanged at the Security Token Service for a federated access token, which the SDK uses to impersonate a service account and obtain a short-lived access token. Two variants: VM metadata (SAP hosted on Google Cloud but managed by SAP) and external IdPs (AWS, Azure, any OIDC IdP, SAML 2.0).
+Workload Identity Federation (WIF) lets on-premises or multicloud SAP workloads call Google Cloud APIs without a service account key (on-premises or any cloud edition v1.16). WIF follows the OAuth 2.0 token exchange specification: a credential from your identity provider (IdP) is exchanged at the Security Token Service for a federated access token, which the SDK uses to impersonate a service account and obtain a short-lived access token. Two variants: VM metadata (SAP hosted on Google Cloud but managed by SAP) and external IdPs (AWS, Azure, any OIDC IdP, SAML 2.0).
 
 ## Signature / Usage
 
@@ -101,7 +101,7 @@ ENDCLASS.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Granting IAM roles directly to a federated principal (`principal://`) is the recommended WIF practice, but the SDK requires IAM service account impersonation because its client key needs a service account email and exchanges federated tokens through the IAM Service Account Credentials API (source note).
 - `roles/iam.workloadIdentityPoolAdmin` and `roles/iam.serviceAccountAdmin` are admin roles that let the holder create pools and service accounts; the source says to ask your administrator for them.
 - The full AWS sample (`GET_EXT_IDP_TOKEN` request signing and `FETCH_DYNAMIC_AWS_CREDS`) and the Azure sample are in `authentication-wif-idp-samples.md`. The source also shows the console click-paths (omitted).
