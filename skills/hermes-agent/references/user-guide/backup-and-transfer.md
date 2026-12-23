@@ -83,6 +83,9 @@ hermes import <undo point> --force --keep-host   # undo
 
 ## Notes
 
+- Replacing (`--replace`, or `hermes import --keep-host`) is not a merge: in the root home and in every agent the backup carries, a file the backup does not have is removed. Databases, logs and the gateway's runtime records stay, and an agent that only the cloud side has is left as it is.
+- A job that arrived paused resumes at its next scheduled time; runs it missed while paused are not caught up, and a one-shot whose time passed stays paused.
+- The two points above are from https://hermesagent.com/docs/reference/cli-commands (`--keep-host`; v1.0.8, retrieved 2026-12-23).
 - Source: https://hermesagent.com/docs/user-guide/backup-and-transfer (v1.0.8, retrieved 2026-12-23)
 
 ## Related
