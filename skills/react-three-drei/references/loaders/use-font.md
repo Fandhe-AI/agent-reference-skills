@@ -8,9 +8,11 @@ Uses THREE.FontLoader to load a font and returns a `THREE.Font` object. It also 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `Text3D` receives `font.data` instead of the `Font` instance.
+
 ```jsx
 const font = useFont('/fonts/helvetiker_regular.typeface.json')
-return <Text3D font={font} />
+return <Text3D font={font.data} />
 ```
 
 In order to preload you do this:
@@ -29,6 +31,7 @@ useFont.preload('/fonts/helvetiker_regular.typeface.json')
 
 - Suspends while loading; wrap it in `<Suspense>`.
 - The `FontLoader` used here comes from `three-stdlib`; a string is loaded with `fetch`.
+- The published example passes the returned `Font` instance to `Text3D`. In v10.7.9 `Text3D` takes a URL or the typeface JSON and calls `useFont` on it, so an instance would be parsed as if it were the JSON and drawing any text would fail; the instance keeps the JSON in `data`. Passing the same URL to `Text3D` also works and reuses the cached font. See <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Text3D.tsx>.
 - `useFont.preload(font)` and `useFont.clear(font)` are also available.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/useFont.tsx>
