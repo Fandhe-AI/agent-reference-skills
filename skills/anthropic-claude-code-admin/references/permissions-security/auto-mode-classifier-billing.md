@@ -12,12 +12,6 @@ Notice text:
 We're changing auto mode to no longer charge for classifier requests in Claude Code. However, this session isn't eligible.
 ```
 
-Opt out of asking the server for checks (classifier requests are then always Claude Code's own, billed as before, and the notice doesn't appear; from February 16, 2027 at 18:00 UTC, v2.1.345+ no longer sends its own classifier requests with `0`); set before starting the session, in the shell or in the `env` settings key:
-
-```bash
-export CLAUDE_CODE_AUTO_MODE_SERVER=0
-```
-
 ## Options / Props
 
 Responding to the notice:
@@ -29,6 +23,7 @@ Responding to the notice:
 
 ## Notes
 
+- `CLAUDE_CODE_AUTO_MODE_SERVER=0` stops asking the server (set it in the shell or the `env` settings key; classifier requests are then Claude Code's own, billed as before). The live page says to remove it when stopping gateway approval prompts, and from February 16, 2027 v2.1.345+ ignores it outside cloud sessions.
 - Approval prompts behind a gateway: when server checks don't reach the session and the API has stopped accepting Claude Code's fallback requests, you approve most actions auto mode would check, or they are denied (`Auto mode can't check actions in this session, so this one needs your approval`). Pressing Enter at the charge notice does not stop this. v2.1.337+ denies instead of asking in `-p`, background sessions, split panes, Desktop routines, the Agent SDK by default, and when `autoMode.soft_deny` / `hard_deny` come from managed settings or `--settings`.
 - To stop those prompts (v2.1.337+): have the gateway pass the checks through, remove `CLAUDE_CODE_AUTO_MODE_SERVER=0` and, if not needed, `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, then restart Claude Code (`/clear` is not enough).
 - From February 16, 2027, 18:00 UTC: with `CLAUDE_CODE_AUTO_MODE_SERVER=0`, v2.1.345+ sends no classifier requests of its own on any provider, and outside cloud sessions ignores the `0`; on the Anthropic API the server checks also stay on with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`. To keep checks, update to v2.1.345+. Sessions without server checks (non-Claude models, gateways that don't forward the fields, regions without checks) get prompts or denials, also in plan mode where it uses those checks.

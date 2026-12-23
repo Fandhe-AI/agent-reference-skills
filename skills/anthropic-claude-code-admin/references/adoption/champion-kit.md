@@ -42,6 +42,20 @@ Playbook:
 | Team skills library | Shared CLAUDE.md with test commands and three conventions |
 | Hackathon | Two hours with one team; every project checks its own work |
 
+Plugin commands (none need arguments):
+
+| Command | Purpose |
+| --- | --- |
+| `/champion-kit:hackathon` | Plan a hack day around the backlog or starter ideas |
+| `/champion-kit:office-hours` | Set up office hours, agenda and answer write-up |
+| `/champion-kit:patterns` | Find repeats worth turning into rules or skills |
+| `/champion-kit:climb` | Find which step a person or team is on and what to try next |
+| `/champion-kit:faq` | Turn repeat questions into one findable answer |
+| `/champion-kit:maturity` | Score the organization with evidence and write an HTML report |
+| `/champion-kit:routines` | Give `/schedule` lines for recurring checks |
+
+Routines are scheduled tasks that run unattended in the cloud on your claude.ai account and usage: weekly patterns digest, monthly stale-guidance check, weekly question digest, quarterly maturity check, and a monthly lead update draft. Their prompts ask for report-only output, but these are instructions only, and a new task includes all your connectors by default, so remove those it does not need.
+
 ## Notes
 
 - Signs it is working include open questions, others sharing examples, teammates helping each other, and a lead raising it unprompted.

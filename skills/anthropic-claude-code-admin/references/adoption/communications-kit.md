@@ -50,6 +50,7 @@ First tasks to suggest:
 
 ## Notes
 
+- Adapted (not in the official docs): the install step downloads the script for inspection instead of piping it into `bash`.
 - The "where does my code go" copy assumes a direct connection to Anthropic's API on an Enterprise plan; rewrite it for cloud providers or gateways (see [data-usage](../permissions-security/data-usage.md)).
 - In auto mode, the default for new terminal and VS Code sessions, Claude works without routine prompts and a classifier checks actions such as shell commands and network requests.
 - Four habits in the final drip post: start in plan mode for multi-file changes, run `/init` early, review diffs before committing, verify changes on critical paths.

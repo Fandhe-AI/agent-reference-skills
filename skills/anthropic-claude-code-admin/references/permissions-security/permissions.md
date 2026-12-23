@@ -92,6 +92,7 @@ Read/Edit path patterns use gitignore syntax with four anchor types: `//path` (f
 - v2.1.349+: skills, commands and subagents load from a `permissions.additionalDirectories` directory listed in `.claude/settings.local.json`.
 - v2.1.349 (changelog only; not on the live page as of 2026-12-23): Claude's `git status`, `diff` and `log` ask first, except in auto mode, where you trust only a folder inside the repository; trust its top folder.
 - v2.1.339: on Windows, temp paths use long names where `%TEMP%` has a short (8.3) name; hooks and permission rules that name the short path should name the long one.
+- v2.1.345 (changelog only; not on the live page as of 2026-12-23): added `permissions.webFetchAllowRulesSkipAsk` to managed settings, so Claude fetches allowed sites without asking even if a rule makes it ask about all others.
 - Source: https://code.claude.com/docs/en/permissions.md (fetched 2026-12-23); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.356, fetched 2026-12-23)
 
 ## Related
