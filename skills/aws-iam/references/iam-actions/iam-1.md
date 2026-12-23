@@ -41,11 +41,11 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:CreateDelegationRequest` | Creates an IAM delegation request resource for temporary access delegation | Write | delegation-request\* | `iam:DelegationDuration`, `iam:NotificationChannel`, `iam:TemplateArn` |
 | `iam:CreateGroup` | Grants permission to create a new group | Write | group\* | not listed |
 | `iam:CreateInstanceProfile` | Grants permission to create a new instance profile | Write | instance-profile\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `iam:CreateLoginProfile` | Grants permission to create a password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `iam:CreateLoginProfile` | Grants permission to create a password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:RequestSigninSessionDuration`, `iam:ResourceTag/${TagKey}` |
 | `iam:CreateOpenIDConnectProvider` | Grants permission to create an IAM resource that describes an identity provider (IdP) that supports OpenID Connect (OIDC) | Write | oidc-provider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:EnableIdentityCenterAssociation`, `iam:EnableIdentityPropagation`, `iam:RequestIdentityCenterInstanceArn`, `iam:RequestIdentityProviderIssuers`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:CreatePolicy` | Grants permission to create a new managed policy | Permissions management, Write | policy\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `iam:CreatePolicyVersion` | Grants permission to create a new version of the specified managed policy | Permissions management, Write | policy\* | `aws:ResourceTag/${TagKey}` |
-| `iam:CreateRole` | Grants permission to create a new role | Write | role\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}`, `iam:RoleTemplateARN` |
+| `iam:CreateRole` | Grants permission to create a new role | Write | role\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:PermissionsBoundary`, `iam:RequestSigninSessionDuration`, `iam:ResourceTag/${TagKey}`, `iam:RoleTemplateARN` |
 | `iam:CreateSAMLProvider` | Grants permission to create an IAM resource that describes an identity provider (IdP) that supports SAML 2.0 | Write | saml-provider\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `iam:EnableIdentityCenterAssociation`, `iam:EnableIdentityPropagation`, `iam:RequestIdentityCenterInstanceArn`, `iam:RequestIdentityProviderIssuers`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:CreateServiceLinkedRole` | Grants permission to create an IAM role that allows an AWS service to perform actions on your behalf | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:AWSServiceName`, `iam:ResourceTag/${TagKey}` |
 | `iam:CreateServiceSpecificCredential` | Grants permission to create a new service-specific credential for an IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}`, `iam:ServiceSpecificCredentialAgeDays`, `iam:ServiceSpecificCredentialServiceName` |
@@ -115,7 +115,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:GetDelegationRequest` | Retrieves information about a specific delegation request | Read | delegation-request\* | `iam:DelegationRequestOwner` |
 | `iam:GetGroup` | Grants permission to retrieve a list of IAM users in the specified IAM group | Read | group\* | not listed |
 | `iam:GetGroupPolicy` | Grants permission to retrieve an inline policy document that is embedded in the specified IAM group | Read | group\* | not listed |
-| `iam:GetHumanReadableSummary` | Retrieves a human readable summary for a given entity. At this time, only delegation request are supported | Read | delegation-request\* | `iam:DelegationRequestOwner` |
+| `iam:GetHumanReadableSummary` | Retrieves a human readable summary for a given entity. At this time, only delegation request are supported | Read | delegation-request\* | not listed |
 | `iam:GetInstanceProfile` | Grants permission to retrieve information about the specified instance profile, including the instance profile's path, GUID, ARN, and role | Read | instance-profile\* | `aws:ResourceTag/${TagKey}` |
 | `iam:GetLoginProfile` | Grants permission to retrieve the user name and password creation date for the specified IAM user | List | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
 | `iam:GetMFADevice` | Grants permission to retrieve information about an MFA device for the specified user | Read | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
@@ -234,10 +234,10 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:UpdateCloudFrontPublicKey` | Grants permission to update an existing CloudFront public key | Write | not listed | not listed |
 | `iam:UpdateDelegationRequest` | Updates an existing delegation request with additional information | Write | delegation-request\* | `iam:DelegationRequestOwner` |
 | `iam:UpdateGroup` | Grants permission to update the name or path of the specified IAM group | Write | group\* | not listed |
-| `iam:UpdateLoginProfile` | Grants permission to change the password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `iam:UpdateLoginProfile` | Grants permission to change the password for the specified IAM user | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:RequestSigninSessionDuration`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateOpenIDConnectProvider` | Grants permission to update the context provider and IAM Identity Center configuration of an existing IAM OpenID Connect (OIDC) provider resource | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}`, `iam:EnableIdentityCenterAssociation`, `iam:EnableIdentityPropagation`, `iam:RequestIdentityCenterInstanceArn`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:UpdateOpenIDConnectProviderThumbprint` | Grants permission to update the entire list of server certificate thumbprints that are associated with an OpenID Connect (OIDC) provider resource | Write | oidc-provider\* | `aws:ResourceTag/${TagKey}` |
-| `iam:UpdateRole` | Grants permission to update the description or maximum session duration setting of a role | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
+| `iam:UpdateRole` | Grants permission to update the description or maximum session duration setting of a role | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:RequestSigninSessionDuration`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateRoleDescription` | Grants permission to update only the description of a role | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:PermissionsBoundary`, `iam:ResourceTag/${TagKey}` |
 | `iam:UpdateSAMLProvider` | Grants permission to update the SAML metadata document, context provider, and IAM Identity Center configuration of an existing IAM SAML provider resource | Write | saml-provider\* | `aws:ResourceTag/${TagKey}`, `iam:EnableIdentityCenterAssociation`, `iam:EnableIdentityPropagation`, `iam:RequestIdentityCenterInstanceArn`, `iam:RequestIdentityProviderIssuers`, `iam:ResourceIdentityCenterInstanceArn`, `iam:ResourceIdentityProviderIssuers` |
 | `iam:UpdateSSHPublicKey` | Grants permission to update the status of an IAM user's SSH public key to active or inactive | Write | user\* | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
@@ -261,7 +261,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 |---|---|---|
 | `access-report` | `arn:${Partition}:iam::${Account}:access-report/${EntityPath}` | not listed |
 | `assumed-role` | `arn:${Partition}:sts::${Account}:assumed-role/${RoleName}/${RoleSessionName}` | not listed |
-| `delegation-request` | `arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}` | `iam:DelegationRequestOwner` |
+| `delegation-request` | `arn:${Partition}:iam::${Account}:delegation-request/${DelegationRequestId}` | not listed |
 | `federated-user` | `arn:${Partition}:sts::${Account}:federated-user/${UserName}` | not listed |
 | `group` | `arn:${Partition}:iam::${Account}:group/${GroupNameWithPath}` | not listed |
 | `instance-profile` | `arn:${Partition}:iam::${Account}:instance-profile/${InstanceProfileNameWithPath}` | `aws:ResourceTag/${TagKey}` |
@@ -370,7 +370,6 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 208 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [iam-2.md](iam-2.md).
-- Interim update: the rows for `iam:CreateLoginProfile`, `iam:CreateRole`, `iam:GetHumanReadableSummary`, `iam:UpdateLoginProfile`, `iam:UpdateRole`, `delegation-request` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
 
 ## Related
 

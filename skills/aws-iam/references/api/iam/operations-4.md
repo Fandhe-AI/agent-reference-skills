@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
 # AWS Identity and Access Management operations (iam) (part 4/5)
@@ -175,7 +175,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `PutUserPolicy`, lines 16161-16169 of the model file, verbatim): To attach a policy to an IAM user
+Example from the model (`smithy.api#examples` of `PutUserPolicy`, lines 18033-18041 of the model file, verbatim): To attach a policy to an IAM user
 
 ```json
           {
@@ -246,7 +246,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `RemoveRoleFromInstanceProfile`, lines 16340-16347 of the model file, verbatim): To remove a role from an instance profile
+Example from the model (`smithy.api#examples` of `RemoveRoleFromInstanceProfile`, lines 18334-18341 of the model file, verbatim): To remove a role from an instance profile
 
 ```json
           {
@@ -278,7 +278,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `RemoveUserFromGroup`, lines 16395-16402 of the model file, verbatim): To remove a user from an IAM group
+Example from the model (`smithy.api#examples` of `RemoveUserFromGroup`, lines 18389-18396 of the model file, verbatim): To remove a user from an IAM group
 
 ```json
           {
@@ -390,7 +390,7 @@ Response: none
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `SetSecurityTokenServicePreferences`, lines 17735-17741 of the model file, verbatim): To delete an access key for an IAM user
+Example from the model (`smithy.api#examples` of `SetSecurityTokenServicePreferences`, lines 19729-19735 of the model file, verbatim): To delete an access key for an IAM user
 
 ```json
           {
@@ -766,7 +766,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UntagRole`, lines 18893-18902 of the model file, verbatim): To remove a tag from an IAM role
+Example from the model (`smithy.api#examples` of `UntagRole`, lines 20989-20998 of the model file, verbatim): To remove a tag from an IAM role
 
 ```json
           {
@@ -838,7 +838,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UntagUser`, lines 19046-19055 of the model file, verbatim): To remove a tag from an IAM user
+Example from the model (`smithy.api#examples` of `UntagUser`, lines 21142-21151 of the model file, verbatim): To remove a tag from an IAM user
 
 ```json
           {
@@ -873,7 +873,7 @@ Response: none
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateAccessKey`, lines 19106-19114 of the model file, verbatim): To activate or deactivate an access key for an IAM user
+Example from the model (`smithy.api#examples` of `UpdateAccessKey`, lines 21298-21306 of the model file, verbatim): To activate or deactivate an access key for an IAM user
 
 ```json
           {
@@ -913,7 +913,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateAccountPasswordPolicy`, lines 19171-19178 of the model file, verbatim): To set or change the current account password policy
+Example from the model (`smithy.api#examples` of `UpdateAccountPasswordPolicy`, lines 21363-21370 of the model file, verbatim): To set or change the current account password policy
 
 ```json
           {
@@ -945,7 +945,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `UpdateAssumeRolePolicy`, lines 19277-19284 of the model file, verbatim): To update the trust policy for an IAM role
+Example from the model (`smithy.api#examples` of `UpdateAssumeRolePolicy`, lines 21469-21476 of the model file, verbatim): To update the trust policy for an IAM role
 
 ```json
           {
@@ -997,7 +997,7 @@ Response: none
 
 Errors: [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateGroup`, lines 19382-19389 of the model file, verbatim): To rename an IAM group
+Example from the model (`smithy.api#examples` of `UpdateGroup`, lines 21574-21581 of the model file, verbatim): To rename an IAM group
 
 ```json
           {
@@ -1025,8 +1025,8 @@ Request (`UpdateLoginProfileRequest`):
 | `UserName` | string | yes | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the user whose password you want to update.<br>This parameter allows (through its [regex pattern](http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: \_+=,.@- |
 | `Password` | string | no | length 1..128; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$`; sensitive | The new password for the specified IAM user.<br>The [regex pattern](http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:<br>- Any printable ASCII character ranging from the space character (`\u0020`) through the end of the ASCII character range<br>- The printable characters in the Basic Latin and Latin-1 Supplement character set (through `\u00FF`)<br>- The special characters tab (`\u0009`), line feed (`\u000A`), and carriage return (`\u000D`)<br>However, the format can be further restricted by the account administrator by setting a password policy on the Amazon Web Services account. For more information, see [UpdateAccountPasswordPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateAccountPasswordPolicy.html). |
 | `PasswordResetRequired` | boolean | no |  | Allows this new password to be used only once by requiring the specified IAM user to set a new password on next sign-in. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for the specified IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the user.<br>If you omit both this parameter and `ResetMaxSigninSessionDuration`, the current setting is unchanged. You cannot specify this parameter and set `ResetMaxSigninSessionDuration` to `true` in the same request. If you update only the sign-in session duration, the user's password and `PasswordResetRequired` setting do not change.<br>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.<br>Note:<br>This setting is not supported for the root user. |
-| `ResetMaxSigninSessionDuration` | boolean | no |  | Specifies whether to clear the maximum sign-in session duration for the specified IAM user. Set this value to `true` to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the user's `MaxSigninSessionDuration` is omitted from responses.<br>If you set this value to `false` or omit it, the current setting is not cleared. You cannot set this value to `true` and specify `MaxSigninSessionDuration` in the same request. Clearing a setting that is already unset has no effect. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses the specified IAM user's login profile (user name and password). This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive.<br>This setting applies only to sessions created through OAuth-based flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.<br>If you omit both this parameter and `ResetMaxSigninSessionDuration`, the current setting is unchanged. You cannot specify this parameter and set `ResetMaxSigninSessionDuration` to `true` in the same request. If you update only the sign-in session duration, the user's password and `PasswordResetRequired` setting do not change.<br>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.<br>Note:<br>This setting is not supported for the root user. |
+| `ResetMaxSigninSessionDuration` | boolean | no |  | Specifies whether to clear the maximum sign-in session duration on the specified IAM user's login profile. Set this value to `true` to return the setting to its unset state, so that the existing sign-in session behavior applies.<br>If you set this value to `false` or omit it, the current setting is not cleared. You cannot set this value to `true` and specify `MaxSigninSessionDuration` in the same request. Clearing a setting that is already unset has no effect. |
 
 Response: none
 
@@ -1046,7 +1046,7 @@ Request (`UpdateOpenIDConnectProviderRequest`):
 |---|---|---|---|---|
 | `OpenIDConnectProviderArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the IAM OIDC provider resource object to update. You can get a list of OIDC provider resource ARNs by using the [ListOpenIDConnectProviders](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListOpenIDConnectProviders.html) operation.<br>For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the Amazon Web Services General Reference. |
 | `ContextProvider` | [ContextProvider](shapes-1.md#contextprovider) | no |  | The trusted identity propagation context provider configuration to set on the OIDC provider. This configuration defines the subject mapping and the source-to-target key mappings that are used when trusted context is injected. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).<br>To remove the existing context provider instead of replacing it, use `RemoveContextProvider`. Do not specify both `ContextProvider` and `RemoveContextProvider` in the same request. |
-| `IdentityCenterInstanceArn` | string | no | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>To disassociate the currently associated instance instead of changing it, use `RemoveIdentityCenterInstance`. Do not specify both `IdentityCenterInstanceArn` and `RemoveIdentityCenterInstance` in the same request. |
+| `IdentityCenterInstanceArn` | string | no | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference.<br>To disassociate the currently associated instance instead of changing it, use `RemoveIdentityCenterInstance`. Do not specify both `IdentityCenterInstanceArn` and `RemoveIdentityCenterInstance` in the same request. |
 | `RemoveContextProvider` | boolean | no | model default `false` | Specifies whether to remove the existing context provider configuration from the OIDC provider. Set this value to `true` to remove the context provider.<br>This parameter is mutually exclusive with `ContextProvider`. In a single request, specify either a new `ContextProvider` value or `RemoveContextProvider`, but not both. |
 | `RemoveIdentityCenterInstance` | boolean | no | model default `false` | Specifies whether to disassociate the IAM Identity Center instance from the OIDC provider. Set this value to `true` to remove the association.<br>This parameter is mutually exclusive with `IdentityCenterInstanceArn`. In a single request, specify either a new `IdentityCenterInstanceArn` value or `RemoveIdentityCenterInstance`, but not both. |
 
@@ -1054,7 +1054,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateOpenIDConnectProvider`, lines 19526-19543 of the model file, verbatim): To set the context provider for an OIDC provider
+Example from the model (`smithy.api#examples` of `UpdateOpenIDConnectProvider`, lines 21718-21735 of the model file, verbatim): To set the context provider for an OIDC provider
 
 ```json
           {
@@ -1077,7 +1077,7 @@ Example from the model (`smithy.api#examples` of `UpdateOpenIDConnectProvider`, 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateOpenIDConnectProvider`, lines 19544-19552 of the model file, verbatim): To associate an IAM Identity Center instance with an OIDC provider
+Example from the model (`smithy.api#examples` of `UpdateOpenIDConnectProvider`, lines 21736-21744 of the model file, verbatim): To associate an IAM Identity Center instance with an OIDC provider
 
 ```json
           {
@@ -1125,8 +1125,8 @@ Request (`UpdateRoleRequest`):
 | `RoleName` | string | yes | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the role that you want to modify. |
 | `Description` | string | no | length 0..1000; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | The new description that you want to apply to the specified role. |
 | `MaxSessionDuration` | integer | no | range 3600..43200 | The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.<br>Anyone who assumes the role from the CLI or API can use the `DurationSeconds` API parameter or the `duration-seconds` CLI parameter to request a longer session. The `MaxSessionDuration` setting determines the maximum duration that can be requested using the `DurationSeconds` parameter. If users don't specify a value for the `DurationSeconds` parameter, their security credentials are valid for one hour by default. This applies when you use the `AssumeRole*` API operations or the `assume-role*` CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the IAM User Guide.<br>Note:<br>IAM role credentials provided by Amazon EC2 instances assigned to the role are not subject to the specified maximum session duration. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with the specified role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any value currently configured for the role. This setting is independent of `MaxSessionDuration`.<br>If you omit both this parameter and `ResetMaxSigninSessionDuration`, the current setting is unchanged. You cannot specify this parameter and set `ResetMaxSigninSessionDuration` to `true` in the same request.<br>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.<br>Note:<br>You cannot set this value on a service-linked role. |
-| `ResetMaxSigninSessionDuration` | boolean | no |  | Specifies whether to clear the role's maximum sign-in session duration. Set this value to `true` to return the setting to its unset state, so that the existing sign-in session behavior applies. When the setting is unset, the role's `MaxSigninSessionDuration` is omitted from responses.<br>If you set this value to `false` or omit it, the current setting is not cleared. You cannot set this value to `true` and specify `MaxSigninSessionDuration` in the same request. Clearing a setting that is already unset has no effect.<br>Note:<br>You cannot reset this value on a service-linked role. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and overrides any value currently configured for the role. This setting is independent of `MaxSessionDuration`. If this parameter is not set, the default session duration equals the role's `MaxSessionDuration`.<br>If you omit both this parameter and `ResetMaxSigninSessionDuration`, the current setting is unchanged. You cannot specify this parameter and set `ResetMaxSigninSessionDuration` to `true` in the same request.<br>Changes to this setting apply to new sign-in sessions. Sessions that are already established are not affected.<br>Note:<br>You cannot set this value on a service-linked role. |
+| `ResetMaxSigninSessionDuration` | boolean | no |  | Specifies whether to clear the role's maximum sign-in session duration. Set this value to `true` to return the setting to its unset state, so that the existing sign-in session behavior applies.<br>If you set this value to `false` or omit it, the current setting is not cleared. You cannot set this value to `true` and specify `MaxSigninSessionDuration` in the same request. Clearing a setting that is already unset has no effect.<br>Note:<br>You cannot reset this value on a service-linked role. |
 
 Response (`UpdateRoleResponse`):
 
@@ -1175,7 +1175,7 @@ Request (`UpdateSAMLProviderRequest`):
 | `AddPrivateKey` | string | no | length 1..16384; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$`; sensitive | Specifies the new private key from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions. |
 | `RemovePrivateKey` | string | no | length 22..64; pattern `^[A-Z0-9]+$` | The Key ID of the private key to remove. |
 | `ContextProvider` | [ContextProvider](shapes-1.md#contextprovider) | no |  | The trusted identity propagation context provider configuration to associate with the SAML provider. This replaces the existing context provider configuration. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html). |
-| `IdentityCenterInstanceArn` | string | no | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
+| `IdentityCenterInstanceArn` | string | no | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
 | `RemoveContextProvider` | boolean | no | model default `false` | Specifies whether to remove the existing trusted identity propagation context provider configuration from the SAML provider. When set to `true`, the context provider is removed. This parameter is mutually exclusive with `ContextProvider`. |
 | `RemoveIdentityCenterInstance` | boolean | no | model default `false` | Specifies whether to disassociate the IAM Identity Center instance from the SAML provider. When set to `true`, the instance is disassociated. This parameter is mutually exclusive with `IdentityCenterInstanceArn`. |
 
@@ -1187,7 +1187,7 @@ Response (`UpdateSAMLProviderResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSAMLProvider`, lines 19804-19823 of the model file, verbatim): To set the context provider for a SAML provider
+Example from the model (`smithy.api#examples` of `UpdateSAMLProvider`, lines 21996-22015 of the model file, verbatim): To set the context provider for a SAML provider
 
 ```json
           {
@@ -1212,7 +1212,7 @@ Example from the model (`smithy.api#examples` of `UpdateSAMLProvider`, lines 198
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateSAMLProvider`, lines 19824-19834 of the model file, verbatim): To associate an IAM Identity Center instance with a SAML provider
+Example from the model (`smithy.api#examples` of `UpdateSAMLProvider`, lines 22016-22026 of the model file, verbatim): To associate an IAM Identity Center instance with a SAML provider
 
 ```json
           {
@@ -1308,7 +1308,7 @@ Response: none
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSigningCertificate`, lines 20090-20098 of the model file, verbatim): To change the active status of a signing certificate for an IAM user
+Example from the model (`smithy.api#examples` of `UpdateSigningCertificate`, lines 22282-22290 of the model file, verbatim): To change the active status of a signing certificate for an IAM user
 
 ```json
           {
@@ -1342,7 +1342,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`EntityTemporarilyUnmodifiableException`](shapes-1.md#entitytemporarilyunmodifiableexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateUser`, lines 20161-20168 of the model file, verbatim): To change an IAM user's name
+Example from the model (`smithy.api#examples` of `UpdateUser`, lines 22353-22360 of the model file, verbatim): To change an IAM user's name
 
 ```json
           {
@@ -1429,7 +1429,7 @@ Response (`UploadSigningCertificateResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DuplicateCertificateException`](shapes-1.md#duplicatecertificateexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidCertificateException`](shapes-1.md#invalidcertificateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedCertificateException`](shapes-1.md#malformedcertificateexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `UploadSigningCertificate`, lines 20427-20443 of the model file, verbatim): To upload a signing certificate for an IAM user
+Example from the model (`smithy.api#examples` of `UploadSigningCertificate`, lines 22683-22699 of the model file, verbatim): To upload a signing certificate for an IAM user
 
 ```json
           {
@@ -1453,13 +1453,12 @@ Example from the model (`smithy.api#examples` of `UploadSigningCertificate`, lin
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/iam/2010-05-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/iam/2010-05-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the sections `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `TagRole`, `TagUser`, `UpdateDelegationRequest` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
