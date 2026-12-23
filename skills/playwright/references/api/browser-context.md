@@ -32,7 +32,7 @@ test("example", async ({ context, page }) => {
 | `exposeFunction` | `(name: string, callback: Function) => Promise<void>` |
 | `grantPermissions` | `(permissions: string[], options?: { origin?: string }) => Promise<void>` |
 | `newCDPSession` | `(page: Page \| Frame) => Promise<CDPSession>` |
-| `newPage` | `() => Promise<Page>` |
+| `newPage` | `(options?: { background?: boolean }) => Promise<Page>` (`background` v1.66: open the page in the background, without selecting it and bringing it to front; default `false`) |
 | `pages` | `() => Array<Page>` |
 | `removeAllListeners` | `(type?: string, options?: { behavior?: "wait" \| "ignoreErrors" \| "default" }) => Promise<void>` |
 | `route` | `(url: string \| RegExp \| ((url: URL) => boolean), handler: (route: Route, request: Request) => void, options?: { times?: number }) => Promise<void>` |
@@ -252,13 +252,15 @@ const page = await browser.newPage({ locale: "fr-FR" });
 
 | Method | Signature |
 |--------|-----------|
-| `connect` | `(wsEndpoint: string, options?: { exposeNetwork?: string; headers?: Record<string, string>; slowMo?: number; timeout?: number }) => Promise<Browser>` |
+| `connect` | `(wsEndpoint: string, options?: { exposeNetwork?: string; headers?: Record<string, string>; launchOptions?: ConnectLaunchOptions; slowMo?: number; timeout?: number }) => Promise<Browser>` (`launchOptions` v1.66) |
 | `connectOverCDP` | `(endpointURL: string, options?: { headers?: Record<string, string>; slowMo?: number; timeout?: number; artifactsDir?: string; noDefaults?: boolean }) => Promise<Browser>` |
 | `executablePath` | `() => string` |
 | `launch` | `(options?: LaunchOptions) => Promise<Browser>` |
 | `launchPersistentContext` | `(userDataDir: string, options?: LaunchOptions & BrowserContextOptions) => Promise<BrowserContext>` |
-| `launchServer` | `(options?: LaunchOptions & { port?: number }) => Promise<BrowserServer>` |
+| `launchServer` | `(options?: LaunchOptions & { allowedHosts?: string[]; host?: string; port?: number; wsPath?: string }) => Promise<BrowserServer>` (`allowedHosts` v1.66) |
 | `name` | `() => string` |
+
+`ConnectLaunchOptions` is the name of the object type in the API docs; `types.d.ts` (v1.66.1) has no type with this name, so do not import it.
 
 ### Key Launch Options
 
@@ -274,6 +276,8 @@ const page = await browser.newPage({ locale: "fr-FR" });
 | `executablePath` | `string` | Path to a browser executable |
 | `timeout` | `number` | Launch timeout in ms (default: 30000) |
 | `tracesDir` | `string` | Directory for traces |
+
+`locateOnlyVisible` (v1.66, `boolean`, default `false`) is accepted by `Browser.newContext`, `Browser.newPage` and `BrowserType.launchPersistentContext`: locators in the context find only visible elements (see `../core-concepts/locators.md`).
 
 ```ts
 import { chromium, firefox, webkit } from "@playwright/test";
@@ -301,7 +305,45 @@ console.log(chromium.name()); // "chromium"
 console.log(chromium.executablePath());
 ```
 
+### Connecting to a running browser or server (v1.66)
+
+`connect` `launchOptions` passes browser launch options (`args`, `channel`, `headless`, `proxy`, `slowMo`, `timeout` and others) to a server that launches a browser for each connection. The server ignores the options that it does not allow.
+
+`connectOverCDP` also accepts these URLs:
+
+- `remote-debugging://<channel>`: a browser with remote debugging enabled, for example `remote-debugging://msedge`. A bare channel name such as `chrome` is the same as `remote-debugging://chrome`.
+- `extension://<channel>/<profile directory>`: the tabs of a browser profile, through the Playwright Extension, for example `extension://chrome/Profile 1`. Playwright opens the connect page of the extension in that profile, and the user selects the tabs to share. Without the profile directory, Playwright uses the `Default` profile.
+
+```js
+const browser = await chromium.connectOverCDP('extension://chrome', {
+  timeout: 120_000,
+});
+const context = browser.contexts()[0];
+console.log(context.pages().map(page => page.url()));
+```
+
+Both forms accept a URL-encoded `userDataDir` parameter; `extension://` also accepts `executablePath` (URL-encode the values, for example with `encodeURIComponent` or `URLSearchParams`). With an extension URL the `headers` option is not sent; it carries the options of the connection:
+
+| Header | Description |
+| --- | --- |
+| `x-playwright-extension-token` | Token of the extension. With it, the user does not have to approve the connection. Without it, the user must approve before `timeout` expires |
+| `x-playwright-extension-client-name` | Client name that the extension shows to the user |
+| `x-playwright-extension-tab-group` | Pass `false` to keep the tabs out of a tab group |
+| `x-playwright-extension-tab-group-title` | Title of the tab group |
+| `x-playwright-extension-tab-group-color` | `green`, `blue`, `purple`, `orange`, `pink`, `cyan`, `yellow` or `red` |
+| `x-playwright-extension-background` | Pass `true` to keep the tabs from becoming active |
+| `x-playwright-extension-close-tabs-on-disconnect` | Pass `true` to close the tabs of the connection, including the ones the user picked, on disconnect |
+
+### launchServer access control
+
+`launchServer` `host` defaults to `localhost`, accepting connections only from the loopback interface. `allowedHosts` (v1.66) lists the `Host` header values that the server accepts, for example `['playwright:3000']` behind a reverse proxy; each value must match exactly (with the port when the header has one) and `['*']` accepts any value. The list replaces the default one: by default a server on a loopback address accepts only `localhost`, `127.0.0.1` and `[::1]` with any port, to protect it from DNS rebinding, and a server on another address accepts any value.
+
+> **Warning**: The Browser Server has no authentication. A client that can reach the listening port and knows the `wsPath` gets full control of the browser and can act as the OS user that started the server. When you pass an explicit `host`, restrict access to the port with your network configuration (firewall, private network or authenticating proxy). Do not rely on the `wsPath` alone; it is sent in plain text over `ws://`.
+
 ## Notes
+
+- Without `page.on('dialog')` or `context.on('dialog')` listeners, dialogs are automatically dismissed, except `beforeunload` dialogs, which are automatically accepted.
+- `setOffline` affects HTTP requests. WebSocket behavior while offline depends on the browser and on whether the connection is already established; see `../core-concepts/emulation.md`.
 
 Removed in v1.60 (release notes "Breaking changes"):
 
@@ -313,12 +355,19 @@ Removed in v1.60 (release notes "Breaking changes"):
 `recordVideo` object fields (`recordVideo` context option, JS): `dir?` (defaults to `artifactsDir`), `size?`, `fps?` (default `25`), `showActions?` (`duration`, `position`, `fontSize` (deprecated, use `style.title`), `cursor`, `style` with `point` / `highlight` / `title` CSS declarations). In Python / Java / C# the flat options are `recordVideoDir`, `recordVideoSize` and `recordVideoFps` (also accepted by `launchPersistentContext`). Make sure to await `BrowserContext.close()` for videos to be saved.
 
 Added in v1.59–v1.60: `BrowserType.launch` `artifactsDir` (v1.59), `connectOverCDP` `noDefaults` (v1.60) and `artifactsDir` (v1.61), `Browser` `context` event (v1.60), `Tracing.startHar` / `stopHar` (v1.60).
+
+- Source: https://playwright.dev/docs/api/class-cdpsession (microsoft/playwright v1.65.1 `docs/src/api/class-cdpsession.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- Source: https://playwright.dev/docs/api/class-browsertype (microsoft/playwright v1.66.1 `docs/src/api/class-browsertype.md`)
+- Source: https://playwright.dev/docs/api/class-browsercontext (microsoft/playwright v1.66.1 `docs/src/api/class-browsercontext.md`)
+
 ### Changes in v1.65
 
 - `CDPSession.send()` accepts `timeout` (milliseconds to wait for the response, default `0` = no timeout) and, in JavaScript, `signal` (an `AbortSignal` that cancels the operation and makes it throw).
 - Cookie matching follows RFC 6265. With a URL, `browserContext.cookies()` and `apiRequestContext.cookies()` no longer return host-only cookies for subdomains or `Path=/api` cookies for `/apiv2`, and a `Path=/foo/` cookie does not match `/foo`. `APIRequestContext` sends a cookie without a name as `Cookie: x` instead of `Cookie: =x`, and stores `Set-Cookie: token` as a cookie without a name.
 - The credentials in the `proxy` launch / context option now answer only proxy challenges and are no longer sent to websites. To authenticate on a website, use `httpCredentials`.
 - `BrowserType.connectOverCDP` `endpointURL` may also be a browser channel name such as `chrome` or `msedge`, to connect to a browser with remote debugging enabled in its default user data directory. On Linux, Playwright uses `CHROME_USER_DATA_DIR` when set; otherwise it uses `CHROME_CONFIG_HOME`, then `XDG_CONFIG_HOME`, then `~/.config`.
-- Source: https://playwright.dev/docs/api/class-cdpsession (microsoft/playwright v1.65.1 `docs/src/api/class-cdpsession.md`)
-- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.65.1 `docs/src/release-notes-js.md`)
-- Source: https://playwright.dev/docs/api/class-browsertype (microsoft/playwright v1.65.1 `docs/src/api/class-browsertype.md`)
+
+### Changes in v1.66
+
+- Cookies added with a `url` use the RFC 6265 default path, without its final slash: `https://example.com/api/login` produces a cookie with path `/api` instead of `/api/`. Set `path` and `domain` explicitly if you need a specific scope (breaking change).

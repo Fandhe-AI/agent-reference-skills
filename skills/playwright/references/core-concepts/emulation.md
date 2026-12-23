@@ -380,6 +380,12 @@ test("offline mode", async ({ page }) => {
 });
 ```
 
+Offline emulation affects HTTP requests, such as page navigations, `fetch()` and `XMLHttpRequest`.
+
+WebSocket behavior depends on the browser and whether the connection is already established. Chromium and Firefox fail new WebSocket connections while offline, but do not close already-open connections. Chromium can defer incoming messages until the context goes back online, rather than lose them; Firefox can continue delivering messages while offline. WebKit can allow both new WebSocket connections and traffic on established connections while offline. Do not rely on offline emulation to test WebSocket message loss or connection closure.
+
+Offline emulation does not affect WebRTC traffic: established `RTCPeerConnection`s keep sending and receiving media over UDP. To test WebRTC connection loss, interrupt the connection outside the browser, for example by stopping the TURN server or using an OS-level firewall.
+
 ## JavaScript Enabled/Disabled
 
 Test behavior when JavaScript is disabled.
@@ -404,3 +410,7 @@ test("disable JS via context", async ({ browser }) => {
   await context.close();
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/emulation (microsoft/playwright v1.66.1 `docs/src/emulation.md`)
