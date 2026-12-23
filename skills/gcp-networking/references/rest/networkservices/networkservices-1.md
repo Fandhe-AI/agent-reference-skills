@@ -132,43 +132,43 @@ Base URL: `https://networkservices.googleapis.com`. Methods are listed by `id`; 
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.create`
 
-- Versions: v1beta1
-- `POST https://networkservices.googleapis.com/v1beta1/{+parent}/cdnEdgeExtensions`
+- Versions: v1, v1beta1
+- `POST https://networkservices.googleapis.com/v1/{+parent}/cdnEdgeExtensions`
 - Creates a new `CdnEdgeExtension` resource in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CdnEdgeExtension`; Response: `Operation`
+- Request: [`CdnEdgeExtension`](../../rest-schemas/networkservices/networkservices-1.md#cdnedgeextension) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.delete`
 
-- Versions: v1beta1
-- `DELETE https://networkservices.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `DELETE https://networkservices.googleapis.com/v1/{+name}`
 - Deletes the specified `CdnEdgeExtension` resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.get`
 
-- Versions: v1beta1
-- `GET https://networkservices.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://networkservices.googleapis.com/v1/{+name}`
 - Gets details of the specified `CdnEdgeExtension` resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `CdnEdgeExtension`
+- Request: —; Response: [`CdnEdgeExtension`](../../rest-schemas/networkservices/networkservices-1.md#cdnedgeextension) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.list`
 
-- Versions: v1beta1
-- `GET https://networkservices.googleapis.com/v1beta1/{+parent}/cdnEdgeExtensions`
-- Lists `CdnEdgeExtensions` resources in a given project and location.
+- Versions: v1, v1beta1
+- `GET https://networkservices.googleapis.com/v1/{+parent}/cdnEdgeExtensions`
+- Lists `CdnEdgeExtension` resources in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListCdnEdgeExtensionsResponse`
+- Request: —; Response: [`ListCdnEdgeExtensionsResponse`](../../rest-schemas/networkservices/networkservices-1.md#listcdnedgeextensionsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.patch`
 
-- Versions: v1beta1
-- `PATCH https://networkservices.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `PATCH https://networkservices.googleapis.com/v1/{+name}`
 - Updates the parameters of the specified `CdnEdgeExtension` resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CdnEdgeExtension`; Response: `Operation`
+- Request: [`CdnEdgeExtension`](../../rest-schemas/networkservices/networkservices-1.md#cdnedgeextension) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `networkservices.projects.locations.edgeCacheKeysets.getIamPolicy`
 
@@ -1111,28 +1111,28 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the `CdnEdgeExtension` resource. Must be in the format `projects/{project}/locations/{location}`. |
 | `cdnEdgeExtensionId` | query | string | yes | Required. User-provided ID of the `CdnEdgeExtension` resource to be created. |
-| `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `requestId` | query | string | no | Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). |
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the `CdnEdgeExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cdnEdgeExtensions/{cdnEdgeExtensionsId}`. |
-| `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `requestId` | query | string | no | Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). |
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the `CdnEdgeExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cdnEdgeExtensions/{cdnEdgeExtensionsId}`. |
+| `name` | path | string | yes | Required. The name of the `CdnEdgeExtension` resource to get. It must be in the `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}` format. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cdnEdgeExtensions/{cdnEdgeExtensionsId}`. |
 
 ### `networkservices.projects.locations.cdnEdgeExtensions.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The project and location from which the `CdnEdgeExtension` resources are listed. These values are specified in the following format: `projects/{project}/locations/{location}`. |
-| `filter` | query | string | no | Optional. Filtering results. |
-| `orderBy` | query | string | no | Optional. Hint about how to order the results. |
+| `filter` | query | string | no | Optional. Specifies a filter expression that restricts the resources listed in the response. The expression must be of the form ` `, where \`\` is a field name (in `snake_case` or `camelCase`) and \`\` is one of `<`, `>`, `<=`, `>=`, `!=`, `=`, or `:` (the `HAS` operator). Multiple expressions can be combined using `AND`, `OR`, and `NOT`. For example, `extension_chains.name = "my-chain"` or `labels.env = "prod"`. |
+| `orderBy` | query | string | no | Optional. Comma-separated list of fields by which you can sort the results. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. The server might return fewer items than requested. If unspecified, the server picks an appropriate default. |
 | `pageToken` | query | string | no | Optional. A token identifying a page of results that the server returns. In the REST JSON response the field is `nextPageToken` (`ListCdnEdgeExtensionsResponse`); pass its value as `pageToken`. |
 
@@ -1141,7 +1141,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. Identifier. Name of the `CdnEdgeExtension` resource in the following format: `projects/{project}/locations/{location}/cdnEdgeExtensions/{cdn_edge_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/cdnEdgeExtensions/{cdnEdgeExtensionsId}`. |
-| `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees that for 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `requestId` | query | string | no | Optional. An ID to identify requests. Specify a unique request ID so that if you must retry your request, the server can ignore the request if it has already been completed. The server guarantees this behavior for at least 60 minutes after the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that the zero UUID isn't supported (`00000000-0000-0000-0000-000000000000`). |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Used to specify the fields to be overwritten in the `CdnEdgeExtension` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not specify a mask, then all fields are overwritten. |
 
 ### `networkservices.projects.locations.edgeCacheKeysets.getIamPolicy` parameters
@@ -1284,14 +1284,14 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the `ExtensionBinding` resource to delete. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/extensionBindings/{extensionBindingsId}`. |
-| `etag` | query | string | no | Optional. The etag of the ExtensionBinding to delete. |
+| `name` | path | string | yes | Required. The name of the `ExtensionBinding` resource to delete. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/extensionBindings/{extensionBindingsId}`. |
+| `etag` | query | string | no | Optional. The ETag of the `ExtensionBinding` to delete. |
 
 ### `networkservices.projects.locations.extensionBindings.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the `ExtensionBinding` resource to get. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/extensionBindings/{extensionBindingsId}`. |
+| `name` | path | string | yes | Required. The name of the `ExtensionBinding` resource to get. Must be in the format `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/extensionBindings/{extensionBindingsId}`. |
 
 ### `networkservices.projects.locations.extensionBindings.list` parameters
 
@@ -1299,14 +1299,14 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The project and location from which the `ExtensionBinding` resources should be listed, specified in the format `projects/{project}/locations/{location}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of `ExtensionBinding` resources to return per call. |
-| `pageToken` | query | string | no | Optional. The value returned by the last `ListExtensionBindingsResponse` Indicates that this is a continuation of a prior `ListExtensionBindings` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListExtensionBindingsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. The value returned by the last `ListExtensionBindingsResponse`. Indicates that this is a continuation of a prior `ListExtensionBindings` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListExtensionBindingsResponse`); pass its value as `pageToken`. |
 
 ### `networkservices.projects.locations.extensionBindings.patch` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Name of the `ExtensionBinding` resource in the following format: `projects/{project}/locations/{location}/extensionBindings/{extension_binding}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/extensionBindings/{extensionBindingsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the `ExtensionBinding` resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the `ExtensionBinding` resource by the update. The fields specified in the `update_mask` are relative to the resource, not the full request. A field is overwritten if it is in the mask. If the user does not provide a mask then all fields are overwritten. |
 
 ### `networkservices.projects.locations.gateways.create` parameters
 
@@ -1760,28 +1760,28 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the `ProducerExtension` resource. Must be in the format `projects/{project}/locations/{location}`. |
-| `producerExtensionId` | query | string | yes | Required. Short name of the `ProducerExtension` resource to be created. |
+| `producerExtensionId` | query | string | yes | Required. The short name of the `ProducerExtension` resource to be created. |
 
 ### `networkservices.projects.locations.producerExtensions.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the `ProducerExtension` resource to delete. Must be in the format `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/producerExtensions/{producerExtensionsId}`. |
-| `etag` | query | string | no | Optional. The etag of the ProducerExtension to delete. |
+| `name` | path | string | yes | Required. The name of the `ProducerExtension` resource to delete. It must be in this format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/producerExtensions/{producerExtensionsId}`. |
+| `etag` | query | string | no | Optional. The ETag of the `ProducerExtension` to delete. |
 
 ### `networkservices.projects.locations.producerExtensions.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. A name of the `ProducerExtension` resource to get. Must be in the format `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/producerExtensions/{producerExtensionsId}`. |
+| `name` | path | string | yes | Required. The name of the `ProducerExtension` resource to get. It must be in this format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/producerExtensions/{producerExtensionsId}`. |
 
 ### `networkservices.projects.locations.producerExtensions.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The project and location from which the `ProducerExtension` resources should be listed, specified in the format `projects/{project}/locations/{location}`. |
+| `parent` | path | string | yes | Required. The project and location from which the `ProducerExtension` resources should be listed, specified in this format: `projects/{project}/locations/{location}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of `ProducerExtension` resources to return per call. |
-| `pageToken` | query | string | no | Optional. The value returned by the last `ListProducerExtensionsResponse` Indicates that this is a continuation of a prior `ListProducerExtensions` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListProducerExtensionsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. The value returned by the last `ListProducerExtensionsResponse`. It indicates that this is a continuation of a prior `ListProducerExtensions` call, and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`ListProducerExtensionsResponse`); pass its value as `pageToken`. |
 
 ### `networkservices.projects.locations.serviceBindings.create` parameters
 
@@ -1875,17 +1875,17 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261027) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261101) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/networkservices/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `name` in `networkservices.projects.locations.lbTcpExtensions.delete` gives the resource name format `projects/{project}/locations/{location}/LbTcpExtensions/{lb_tcp_extension}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/lbTcpExtensions/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `networkservices.projects.locations.lbTcpExtensions.get` gives the resource name format `projects/{project}/locations/{location}/LbTcpExtensions/{lb_tcp_extension}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/lbTcpExtensions/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `networkservices.projects.locations.lbTcpExtensions.patch` gives the resource name format `projects/{project}/locations/{location}/LbTcpExtension/{lb_tcp_extension}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/lbTcpExtensions/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`networkservices` v1 revision 20261027, v1beta1 revision 20261101) each list 12 endpoints of the form `https://networkservices.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://networkservices.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://networkservices.us-central1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`networkservices` v1 revision 20261130, v1beta1 revision 20261130) each list 12 endpoints of the form `https://networkservices.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://networkservices.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://networkservices.us-central1.rep.googleapis.com/`) and keep the path.
 - Corrected from the official docs (the Discovery text above is verbatim): `name` descriptions that read "It matches pattern `projects/*/locations/*/<collection>/`" (for `gateways`, `meshes`, `grpcRoutes`, `serviceBindings`, `agentGateways`, `agentConnectivityTemplates` and `expressLinks`) lack the resource ID; the Discovery path patterns of the corresponding `patch` methods end with `/<collection>/[^/]+` (for example `projects/[^/]+/locations/[^/]+/gateways/[^/]+`), so the name is `projects/{project}/locations/{location}/<collection>/{id}`.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `networkservices.projects.locations.agentConnectivityTemplates.patch.name`, `networkservices.projects.locations.agentGateways.patch.name`, `networkservices.projects.locations.expressLinks.patch.name`, `networkservices.projects.locations.gateways.patch.name`, `networkservices.projects.locations.grpcRoutes.patch.name`, `networkservices.projects.locations.meshes.patch.name`, `networkservices.projects.locations.serviceBindings.patch.name`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `networkservices.projects.locations.agentConnectivityTemplates.patch.name`, `networkservices.projects.locations.agentGateways.patch.name`, `networkservices.projects.locations.cdnEdgeExtensions.list.filter`, `networkservices.projects.locations.expressLinks.patch.name`, `networkservices.projects.locations.gateways.patch.name`, `networkservices.projects.locations.grpcRoutes.patch.name`, `networkservices.projects.locations.meshes.patch.name`, `networkservices.projects.locations.serviceBindings.patch.name`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Source: https://networkservices.googleapis.com/$discovery/rest?version=v1, https://networkservices.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
