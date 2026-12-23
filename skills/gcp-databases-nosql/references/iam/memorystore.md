@@ -56,8 +56,8 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `memorystore.aclPolicyRevisions.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/memorystore.admin`, `roles/memorystore.viewer`, `roles/iam.dataScientist`, `roles/iam.databasesAdmin`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `memorystore.authTokens.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/memorystore.admin`, `roles/iam.databasesAdmin` |
 | `memorystore.authTokens.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/memorystore.admin`, `roles/iam.databasesAdmin` |
-| `memorystore.authTokens.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/memorystore.admin`, `roles/iam.databasesAdmin`, `roles/iam.supportUser` |
-| `memorystore.authTokens.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/memorystore.admin`, `roles/iam.databasesAdmin`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
+| `memorystore.authTokens.get` | `roles/admin`, `roles/owner`, `roles/memorystore.admin`, `roles/iam.databasesAdmin` |
+| `memorystore.authTokens.list` | `roles/admin`, `roles/owner`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/memorystore.admin`, `roles/iam.databasesAdmin`, `roles/iam.securityAuditor` |
 | `memorystore.backupCollections.createTagBinding` | `roles/admin`, `roles/owner`, `roles/memorystore.admin`, `roles/resourcemanager.tagUser`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver`, `roles/iam.databasesAdmin` |
 | `memorystore.backupCollections.deleteTagBinding` | `roles/admin`, `roles/owner`, `roles/memorystore.admin`, `roles/resourcemanager.tagUser`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver`, `roles/iam.databasesAdmin` |
 | `memorystore.backupCollections.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/memorystore.admin`, `roles/memorystore.viewer`, `roles/iam.dataScientist`, `roles/iam.databasesAdmin`, `roles/iam.supportUser` |
@@ -94,7 +94,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `memorystore` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `memorystore` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/memorystore (CC BY 4.0; https://developers.google.com/site-policies)
 
