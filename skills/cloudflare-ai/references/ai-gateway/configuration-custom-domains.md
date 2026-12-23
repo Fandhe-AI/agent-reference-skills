@@ -85,6 +85,25 @@ curl "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/dns_records" \
 | `POST /ai/v1/responses`        | `https://ai.example.com/v1/responses`        | OpenAI Responses API    |
 | `POST /ai/v1/messages`         | `https://ai.example.com/v1/messages`         | Anthropic Messages API  |
 
+### Management API (base `https://api.cloudflare.com/client/v4`)
+
+| Operation | Method and path |
+| --- | --- |
+| Create | `POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains` |
+| List | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains` |
+| Get | `GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}` |
+| Delete | `DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/custom-domains/{hostname}` |
+
+Create body:
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| domain | string | — | Required. Custom hostname that you own, such as `ai.example.com` |
+| zone_id | string | — | Required. ID of the Cloudflare zone that contains the custom hostname |
+| minTLS | string | — | `1.0`, `1.1`, `1.2`, or `1.3` |
+
+The create response returns `hostname`, `gateway_id`, `status` (`initializing`, `pending_dcv`, `active`, `blocked`, or `error`), `cname_target`, `created_at`, and `modified_at` (epoch milliseconds).
+
 ## Notes
 
 - Source: https://developers.cloudflare.com/ai-gateway/configuration/custom-domains/ and https://developers.cloudflare.com/changelog/post/2026-12-15-custom-domains-rest-api/ (pin 41582ade / fetched 2026-12-23).
@@ -92,7 +111,7 @@ curl "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/dns_records" \
 - Provider-native routes and OpenAI-compatible `compat` routes also work (e.g. `https://ai.example.com/compat/chat/completions`).
 - If the gateway requires authentication, pass the AI Gateway token in the `Authorization` header or the `cf-aig-authorization` header. If the domain is protected by Cloudflare Access, the request must also include a valid Access token.
 - Corrected from the official docs: `%7Bzone_id%7D` replaced with a shell variable (see Signature / Usage).
-- Custom domains can also be created, listed, fetched, and deleted through the Cloudflare API (https://developers.cloudflare.com/api/ai-gateway/custom-domains/).
+- Source of the management API tables: the `custom-domains` paths of https://github.com/cloudflare/api-schemas/blob/main/openapi.json (fetched 2026-12-24). Reference: https://developers.cloudflare.com/api/ai-gateway/custom-domains/
 - Dashboard: AI > AI Gateway > gateway > **Domains** tab > **Add Domain**; the DNS record is created automatically.
 - Status stays `pending_dcv` until domain control validation completes.
 

@@ -47,7 +47,7 @@ curl "https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/openai/ch
 
 A spend cap with alert thresholds (API `action` object):
 
-```json
+```jsonc
 // Spend cap with alert thresholds
 {
 	"type": "limit",
