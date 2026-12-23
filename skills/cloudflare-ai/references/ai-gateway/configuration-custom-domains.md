@@ -87,7 +87,7 @@ curl "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/dns_records" \
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/configuration/custom-domains/ and https://developers.cloudflare.com/changelog/post/custom-domains-rest-api/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/ai-gateway/configuration/custom-domains/ and https://developers.cloudflare.com/changelog/post/2026-12-15-custom-domains-rest-api/ (pin 41582ade / fetched 2026-12-23).
 - Request bodies and model names are the same as on the REST API. Because the hostname identifies the gateway, you do not need the `cf-aig-gateway-id` header. You can point the OpenAI or Anthropic SDKs at the custom domain by setting the base URL to `https://ai.example.com/v1`.
 - Provider-native routes and OpenAI-compatible `compat` routes also work (e.g. `https://ai.example.com/compat/chat/completions`).
 - If the gateway requires authentication, pass the AI Gateway token in the `Authorization` header or the `cf-aig-authorization` header. If the domain is protected by Cloudflare Access, the request must also include a valid Access token.
