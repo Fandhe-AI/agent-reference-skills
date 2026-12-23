@@ -19,7 +19,7 @@ gcloud vmware capacity-allocations list --location=us-west1-a \
 
 ### BYOL license management
 
-New capacity already requires BYOL, and BYOL becomes mandatory for all usage on June 30, 2027 (license-included CUDs run to the end of their term). Deadlines, quota restrictions and the licenses needed per node type are in [vcf-license-management.md](./vcf-license-management.md).
+New capacity already requires BYOL except under CUDs for new nodes purchased on or before October 15, 2025, and BYOL becomes mandatory for all usage on June 30, 2027 (license-included CUDs run to the end of their term). Deadlines, quota restrictions and the licenses needed per node type are in [vcf-license-management.md](./vcf-license-management.md).
 
 Register and manage Bring Your Own License (BYOL) license keys in the Google Cloud console to apply VMware Cloud Foundation (VCF) portable licenses, acquired from Broadcom or an authorized reseller, to VMware Engine. Registering keys tracks node CPU core capacity in entitlement usage reports. You manage licenses at the Cloud Billing account level, not per project; entitlements cover node CPU core capacity across all projects linked to that Cloud Billing account. For node options and pricing see the VMware Engine pricing page.
 

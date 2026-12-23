@@ -118,6 +118,7 @@ A cluster can have a mix of HCI and storage-only node types from the same node f
 
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-node-types (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-storage-only-nodes (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vmware-engine/docs/vcf-license-management (June 30, 2027 date; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/cud (CUD types without VCF licenses) (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/node-types/list (gcloud 593.0.0 help)
 - The node type names in the tables above are display names. Commands and requests take the node type ID: the Discovery document (`vmwareengine` v1) gives `standard-72` as the example of `NodeType.nodeTypeId` and `ve1-standard-72` as the example of `NodeType.displayName`, and the gcloud help examples pass `type=standard-72`. The source does not list the IDs of the `ve2` node types; get them from the `nodeTypeId` field of `gcloud vmware node-types list` output for your zone.

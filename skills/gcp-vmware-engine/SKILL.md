@@ -27,7 +27,7 @@ Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は
 ## 重要な注意
 
 - **VMware Engine（マネージドサービス）と VMware solution（セルフマネージドの VCF）は別の構成**（VCF のライセンスはどちらも BYOL）。後者は `references/vmware-solution-vcf/` に分けてあり、モデルの違いは `overview.md` の比較で確認する
-- **2027-06-30 から VMware Engine も VCF の BYOL が必須**（2026-11-24 の告知）。新規の容量は 2025-11-01 からすでに BYOL のみで、オンデマンドのクォータは既存の使用量までに制限されている。期限・node type ごとの必要ライセンス数・不足時の扱いは `vmware-engine-private-clouds/vcf-license-management.md` を確認する。ライセンス込みの CUD は原則として新規販売を終了している
+- **2027-06-30 から VMware Engine も VCF の BYOL が必須**（2026-11-24 の告知）。新規の容量は 2025-11-01 からすでに BYOL のみ（2025-10-15 以前に購入した新規ノード分の CUD を除く）で、オンデマンドのクォータは告知時点の使用量までに制限された。期限・node type ごとの必要ライセンス数・不足時の扱いは `vmware-engine-private-clouds/vcf-license-management.md` を確認する。ライセンス込みの CUD は原則として新規販売を終了している
 - **ve1 と ve2 の node types を取り違えない**。`node-types.md` でリージョン・課金を確認する
 - **VMware Engine network は standard（global）と legacy（regional）で挙動が異なる**（DNS を含む）。`vmware-engine-networking/` の各ページで前提を確認する
 - **Preview 機能がある**（capacity allocations / placement groups、JetStream DR 等）。各ページの表記を確認する

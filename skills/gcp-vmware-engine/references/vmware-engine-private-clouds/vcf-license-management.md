@@ -32,7 +32,7 @@ gcloud vmware private-clouds clusters list --location=us-west2-a \
 | New capacity | Already BYOL: license-included usage can't be added after October 15, 2025, and nodes must use VCF Portable licenses since November 1, 2025 (existing usage and unexpired license-included CUDs aside) |
 | New CUD purchases | Portable License commitment only (nodes without VCF licenses); Fully licensed, Fully licensed convertible and Legacy License commitments are no longer available for sale (see Notes) |
 
-To enforce this, Google Cloud set the node quota of each project to its current usage in each region (October 31, 2025 announcement; `ve1` and `ve2`, all node types). In a region with no usage, the quota for a hardware SKU is zero. To expand with CUDs for new nodes purchased on or before October 15, 2025, submit a Quota Increase Request, which Google takes three days to review and approve.
+Google Cloud also restricted on-demand usage to the usage at that time: it set each project's node quota in each region to the then-current usage (October 31, 2025 announcement; `ve1` and `ve2`, all node types). In a region with no usage, the quota for a hardware SKU was set to zero. To expand with CUDs for new nodes purchased on or before October 15, 2025, submit a Quota Increase Request, which Google takes three days to review and approve.
 
 ### Licensing options
 

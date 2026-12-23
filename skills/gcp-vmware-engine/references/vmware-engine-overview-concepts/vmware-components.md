@@ -55,7 +55,7 @@ gcloud vmware private-clouds nsx credentials describe \
 - VMware infrastructure maintenance can occur every 1-2 months (frequency expected to decline) and usually doesn't interrupt the VMware management plane and applications, vCenter access, all networking and storage, or all cloud traffic.
 - You can install a VM with any guest operating system supported by VMware for the ESXi version in your private cloud (VMware Compatibility Guide for Guest OS).
 - External storage can scale storage independently of compute; contact Google Support or your sales representative.
-- Licensing: bring your own VCF licenses. New capacity already requires BYOL, and license-included on-demand usage ends on June 30, 2027. Committed use discount (CUD) types that include licenses are generally no longer sold; existing ones run to the end of their term. See [vcf-license-management.md](../vmware-engine-private-clouds/vcf-license-management.md).
+- Licensing: bring your own VCF licenses. New capacity already requires BYOL except under CUDs for new nodes purchased on or before October 15, 2025, and license-included on-demand usage ends on June 30, 2027. Committed use discount (CUD) types that include licenses are generally no longer sold; existing ones run to the end of their term. See [vcf-license-management.md](../vmware-engine-private-clouds/vcf-license-management.md).
 
 ## Options / Props
 
