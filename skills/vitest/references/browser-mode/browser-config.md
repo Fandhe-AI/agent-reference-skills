@@ -137,7 +137,7 @@ Playwright provider options:
 |--------|---------|-------------|
 | launchOptions | | Passed to `playwright[browser].launch`; `launch.headless` is ignored (use `browser.headless`); `channel: 'chromium'` opts into new Chromium headless mode |
 | connectOptions | | Passed to `playwright[browser].connect`; `wsEndpoint` connects to an existing Playwright server (e.g. `playwright run-server`) |
-| contextOptions | | Passed to `browser.newContext()` (one context per test file); `ignoreHTTPSErrors: true` and `serviceWorkers: 'allow'` are always set |
+| contextOptions | | Passed to `browser.newContext()`. A context can be reused by several test files; `ignoreHTTPSErrors: true` is always set |
 | actionTimeout | no timeout | Default wait for accessibility checks and the action; per action via `{ timeout }` |
 | persistentContext (4.1.0) | `false` | `boolean \| string`; `true` stores user data in `./node_modules/.cache/vitest-playwright-user-data`, a string is a custom directory; ignored when running in parallel |
 
@@ -145,13 +145,13 @@ Playwright provider options:
 
 - Every instance inherits root config options (e.g. `setupFile` arrays are combined; `testerHtmlPath` is inherited). `globalSetup` of the config defining `instances` runs once for all instances; those defined in an instance run only for it. Instances become separate test projects sharing one Vite server. Available instance `browser` options: `browser`, `headless`, `locators`, `viewport`, `testerHtmlPath`, `screenshotDirectory`, `screenshotFailures`, `provider`.
 - Provider options on an instance override the parent and are NOT merged.
-- Playwright: Vitest opens a single page for all tests in a file, so isolation is per test file. Prefer `browser.viewport` over `contextOptions.viewport` (lost in headless). `connectOptions` forwards `launchOptions` via the `x-playwright-launch-options` header (works with `playwright run-server`).
+- Playwright: unlike Playwright Test, Vitest does not create a new browser context for every test or for every test file. Tests in the same file share browser state, and test files can reuse a context, so cookies, `localStorage`, and other browser storage that one test file sets can be visible in test files that run later. `ignoreHTTPSErrors` is always `true` so that tests can run when the server uses an untrusted (for example self-signed) HTTPS certificate. Prefer `browser.viewport` over `contextOptions.viewport` (lost in headless). `connectOptions` forwards `launchOptions` via the `x-playwright-launch-options` header (works with `playwright run-server`).
 - WebdriverIO provider (`@vitest/browser-webdriverio`) is community-maintained (vitest-community). It accepts the `remote` function parameters; test runner options and nested capabilities are ignored; `capabilities.browserName` is ignored (use `instances.browser`). Headful Chrome on Linux CI needs a display: `xvfb-run npm test`, otherwise a misleading `session not created: probably user data directory is already in use` can appear.
 - Preview provider: no headless mode, no multiple instances of the same browser, only the browser name can be specified, no CDP; `userEvent` is re-exported from `@testing-library/user-event`.
 - `browser.trace` is Playwright only and `'on'` is performance heavy; `'retain-on-failure'` deletes traces of passing tests.
 - `browser.dependencySourcemaps: false` speeds up runs if you do not debug into dependencies; reported test errors are unaffected.
 - Custom commands run in the Vitest Node process and must validate browser-provided input themselves.
-- Source: https://vitest.dev/config/browser/enabled and sibling pages `instances`, `headless`, `provider`, `playwright`, `webdriverio`, `preview`, `locators`, `viewport`, `screenshotdirectory`, `screenshotfailures`, `expect`, `trace`, `traceview`, `importmapmocks`, `ui`, `commands`, `connecttimeout`, `dependencysourcemaps`, `detailspanelposition`, `orchestratorscripts`, `testerhtmlpath`, `trackunhandlederrors` (Vitest v5.1.0)
+- Source: https://vitest.dev/config/browser/enabled and sibling pages `instances`, `headless`, `provider`, `playwright`, `webdriverio`, `preview`, `locators`, `viewport`, `screenshotdirectory`, `screenshotfailures`, `expect`, `trace`, `traceview`, `importmapmocks`, `ui`, `commands`, `connecttimeout`, `dependencysourcemaps`, `detailspanelposition`, `orchestratorscripts`, `testerhtmlpath`, `trackunhandlederrors` (Vitest v5.1.2)
 
 ## Related
 

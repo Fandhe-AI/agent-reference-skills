@@ -7,8 +7,8 @@ Lifecycle hooks for setup and teardown, including the wrapping hooks `aroundEach
 ```ts
 function beforeEach(body: (context: TestContext) => unknown, timeout?: number): void
 function afterEach(body: (context: TestContext) => unknown, timeout?: number): void
-function beforeAll(body: (context: ModuleContext) => unknown, timeout?: number): void
-function afterAll(body: (context: ModuleContext) => unknown, timeout?: number): void
+function beforeAll(body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown, timeout?: number): void
+function afterAll(body: (context: ModuleContext, task: RunnerTestSuite | RunnerTestFile) => unknown, timeout?: number): void
 ```
 
 ```ts
@@ -25,6 +25,19 @@ beforeEach(async () => {
   return async () => {
     await resetSomething()
   }
+})
+```
+
+The second argument of `beforeAll` / `afterAll`, `task`, is the current suite, or the file if the hook is at the top level of the file:
+
+```ts
+import { beforeAll, describe } from 'vitest'
+
+describe('checkout', () => {
+  beforeAll(async ({}, task) => {
+    // 'src/orders.test.ts > checkout'
+    await seedDatabase(task.fullName)
+  })
 })
 ```
 
@@ -65,11 +78,15 @@ test('insert user', async ({ db, user }) => {
 
 ## aroundAll
 
-Wraps the entire suite execution. Receives a `runSuite` function that must be called; suite-level tracing/transaction management is a typical use case.
+Wraps the entire suite execution. Receives a `runSuite` function that must be called; suite-level tracing/transaction management is a typical use case. The third argument, `task`, is the current suite, or the file if the hook is at the top level of the file.
 
 ```ts
 function aroundAll(
-  body: (runSuite: () => Promise<void>, context: ModuleContext) => Promise<void>,
+  body: (
+    runSuite: () => Promise<void>,
+    context: ModuleContext,
+    task: RunnerTestSuite | RunnerTestFile,
+  ) => Promise<void>,
   timeout?: number,
 ): void
 ```
@@ -173,6 +190,7 @@ test.concurrent('performs a query', ({ onTestFailed }) => {
 - Hooks execute in "stack order" by default, configurable via `sequence.hooks`
 - `onTestFinished` / `onTestFailed` throw an error if called outside a test body
 - `beforeEach` / `afterEach` / `beforeAll` / `afterAll` basics are also summarized in [Test API](./test-api.md) under "Lifecycle Hooks"; this page is the dedicated hooks reference (`aroundEach`, `aroundAll`, `onTestFinished`, `onTestFailed`)
+- Source: https://vitest.dev/api/hooks (Vitest v5.1.2)
 
 ## Related
 
