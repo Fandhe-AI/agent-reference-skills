@@ -14,12 +14,14 @@ Apple Intelligence の開発者向け API を扱うリファレンススキル�
 
 ## 対象バージョン
 
-- 出典: https://developer.apple.com/documentation/foundationmodels 、https://developer.apple.com/documentation/evaluations 。取得経路は DocC JSON (`/tutorials/data/documentation/<path>.json`)、取得日 2026-10-16（URL に版数なし）
-- 現行 SDK は iOS 27。27.0 のシンボルに beta フラグなし
-- Foundation Models: iOS / iPadOS / macOS / Mac Catalyst / visionOS 26.0+、watchOS 27.0+
+- 出典: https://developer.apple.com/documentation/foundationmodels 、https://developer.apple.com/documentation/evaluations 。取得経路は DocC JSON (`/tutorials/data/documentation/<path>.json`)、取得日 2026-10-16、2026-12-23 に再取得して差分のあったページを更新（URL に版数なし。更新したページの取得日は各ページの Notes）
+- 現行 SDK は iOS 27。2026-12-23 の取得分（27.3 まで）に beta フラグなし
+- Foundation Models: iOS / iPadOS / macOS / Mac Catalyst / visionOS 26.0+、watchOS 27.0+。多くのシンボルは tvOS 27.0+ にも対応（`SystemLanguageModel` 系・`PrivateCloudComputeLanguageModel`・`OCRTool` 等は対象外。各ページの Availability を参照）
+- tvOS の未追従: `structured-output/` の `convertible-generated-content` / `dynamic-generation-schema` / `generable-macro` / `generable` / `generated-content` / `generation-guide` / `generation-schema` の Availability 行
 - Evaluations: 27.0+（Xcode 27.0+）
-- `Data*Representable`: Beta（iOS 27.2+）
+- `Data*Representable`: iOS 27.2+（正式）
 - `ImageCreator`: 27.0 で deprecated
+- 未収録: Evaluations のサンプルコードページ `evaluating-multimodal-prompts`（GrubGander、https://developer.apple.com/documentation/evaluations/evaluating-multimodal-prompts ）
 - Foundation Models SDK for Python: https://github.com/apple/python-apple-fm-sdk のタグ v0.2.3（https://github.com/apple/python-apple-fm-sdk/releases/tag/v0.2.3 、2026-12-08 リリース、commit 715d7e1、取得 2026-12-10）。PyPI 最新 `apple-fm-sdk` 0.2.3（https://pypi.org/project/apple-fm-sdk/ ）と一致
 - `foundation-models-utilities`（https://github.com/apple/foundation-models-utilities ）は非 beta タグ 1.1.0（commit 6c5a04c、2026-11-02）が存在するが、本スキルでは未収録（README の導入例は 1.0.0-beta6 のまま）
 
@@ -51,7 +53,7 @@ skills/apple-intelligence/
       README.md
     python-sdk/           # Foundation Models SDK for Python (8 ページ)
       README.md
-    guides/               # 公式ガイド記事 (25 ページ)
+    guides/               # 公式ガイド記事 (26 ページ)
       README.md
   samples/
     README.md
@@ -113,6 +115,6 @@ skills/apple-intelligence/
 | Evaluation 定義・データセット読込・評価結果・合成サンプル生成・テスト実行 | evaluations | [references/evaluations/README.md](references/evaluations/README.md) |
 | Image Playground シート・ViewController・スタイル・コンセプト指定 | image-playground | [references/image-playground/README.md](references/image-playground/README.md) |
 | Python から Foundation Models を使う（セッション・Tool・generable） | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
-| プロンプト設計・コンテキストウィンドウ管理・安全性・性能・評価設計の公式ガイド | guides | [references/guides/README.md](references/guides/README.md) |
+| プロンプト設計・コンテキストウィンドウ管理・安全性・性能・評価設計・モデル判定（対応デバイス・コンテキスト長）の公式ガイド | guides | [references/guides/README.md](references/guides/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
