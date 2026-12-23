@@ -8,22 +8,21 @@ The steps: learn the language, set up Authentication, design data and rules toge
 
 ## Signature / Usage
 
-Start with content-owner rules:
+Start with content-owner rules (Cloud Storage shown):
 
 Snippet taken from https://firebase.google.com/docs/rules/basics
 
 ```
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Allow only authenticated content owners access
-    match /some_collection/{userId}/{document} {
-      allow read, write: if request.auth != null && request.auth.uid == userId
+// Grants a user access to a node matching their user ID
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Files look like: "user/<UID>/file.txt"
+    match /user/{userId}/{fileName} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
 ```
-
-The `;` after this `allow` statement is omitted in the official example; add it before editing further.
 
 ## Options / Props
 

@@ -53,6 +53,7 @@ Choose the simulation type (for example get), a path, and an authentication prov
 ## Notes
 
 - To validate behavior fully, run unit tests against the [emulators](./emulator-setup.md).
+- Adapted: the official Cloud Storage sample renders `<UID>` as literal HTML entities in its comment.
 - The official Cloud Firestore sample (`allow read, write` comparing `request.resource.data.author_uid`) lacks a `;` and reads `request.resource` for reads, so it is not shown.
 - Source: https://firebase.google.com/docs/rules/simulator (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

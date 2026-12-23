@@ -136,6 +136,8 @@ curl -X POST -d '{
 - REST tests run against production databases and buckets and can incur charges; prefer the emulator.
 - The official REST payloads for creating and testing a ruleset are not valid JSON (they read `storage.rules`, put `attachment_point` inside `files`, and embed raw line breaks) and are not shown.
 - Cross-service Storage rules that read Cloud Firestore need an IAM permission prompted by the console or CLI. Remove those rule statements before disabling the "Firebase Rules Firestore Service Agent" role.
+- Adapted: the `//` annotation lines in the CLI examples are not shell comments and are removed.
+- Adapted: `listRulesetMetadata(pageToken: pageToken)` is a syntax error; the method takes `(pageSize?, nextPageToken?)`.
 - Adapted: `admin.securityRules()` and `admin.database()` are not exported by the root of `firebase-admin` 14.7.0. For Storage rules use `releaseStorageRulesetFromSource()`; the official text names the Firestore method.
 - Source: https://firebaserules.googleapis.com/$discovery/rest?version=v1 (`Ruleset.attachmentPoint`, `releases.patch`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/manage-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

@@ -58,7 +58,7 @@ await assertSucceeds(deleteObject(desertRef));
 
 | API | Purpose |
 | --- | --- |
-| `initializeTestEnvironment(config?)` | Creates the test environment; emulators must be running |
+| `initializeTestEnvironment(config)` | Creates the test environment; emulators must be running |
 | `authenticatedContext(user_id, tokenOptions?)` | Context behaving as a signed-in user with mock claims |
 | `unauthenticatedContext()` | Context without a token |
 | `withSecurityRulesDisabled(callback)` | Set up data while bypassing rules |
@@ -70,6 +70,7 @@ await assertSucceeds(deleteObject(desertRef));
 ## Notes
 
 - `@firebase/rules-unit-testing` 6.0.0 requires Node.js `>=24.12.0` and peer `firebase` `^13.0.0`.
+- Adapted: the official `setDoc(alice.firestore().doc(...), ...)` call has misplaced arguments; the modular form is `setDoc(doc(firestore, path), data)`.
 - Without `firestore.rules` / `storage.rules` in `firebase.json` and without loading rules, the emulators treat projects as open.
 - A new Realtime Database emulator instance starts closed to non-admin users. The emulator applies Spark limits (100 concurrent connections) and accepts `"owner"` as an admin token.
 - Emulator data persists between test runs; clear it between tests. Timeouts or `ECONNREFUSED` mean the emulator is not running.

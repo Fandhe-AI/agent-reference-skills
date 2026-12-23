@@ -45,6 +45,7 @@ await updateDoc(docRef, "field", 'value');
 
 - Lite also omits latency compensation, offline caching and query resumption.
 - Use it when the app needs no live updates, is connected, and bundle size matters.
+- Adapted: the second official example imports from `@firebase/firestore/lite`; applications import `firebase/firestore/lite`, as the first example does.
 - The official page spells one helper `enableIndexedDBPersistence`; the exported name is `enableIndexedDbPersistence`.
 - Source: https://firebase.google.com/docs/firestore/solutions/firestore-lite (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

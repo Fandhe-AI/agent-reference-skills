@@ -82,7 +82,7 @@ Adapted (not in the official docs): the `allow` statements outside a document pa
 ```
 service cloud.firestore {
   match /databases/{database}/documents {
-    // For role-based access, assign specific roles to users
+    // Alterntatively, for role-based access, assign specific roles to users
     match /some_collection/{document} {
      allow read: if request.auth.token.reader == "true";
      allow write: if request.auth.token.writer == "true";

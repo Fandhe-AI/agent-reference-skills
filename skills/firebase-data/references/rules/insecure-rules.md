@@ -112,31 +112,6 @@ Content owner only:
 }
 ```
 
-Path-delineated public and private data:
-
-Adapted (not in the official docs): `"some_path/$uid"` is written as nested `some_path` and `$uid` keys.
-
-```json
-{
-  "rules": {
-    "some_path": {
-      "$uid": {
-        ".write": "auth.uid === $uid",
-        // Create a "public" subpath in your dataset
-        "public": {
-          ".read": true
-          // or ".read": "auth.uid !== null"
-        },
-        // Create a "private" subpath in your dataset
-        "private": {
-          ".read": "auth.uid === $uid"
-        }
-      }
-    }
-  }
-}
-```
-
 ### Fix: Cloud Storage
 
 Adapted (not in the official docs): the group-based `match` statement is nested in a `service firebase.storage` block and `match /b/{bucket}/o`.
@@ -220,10 +195,13 @@ service firebase.storage {
 ## Notes
 
 - The official "mixed public and private access" rule `allow write: if request.auth.uid == request.resource.data.author_uid` lets a user overwrite another user's document and is not shown; use separate `create`, `update` and `delete` conditions, as in [the Firestore page](../firestore/security-insecure-rules.md).
+- The official Realtime Database "path-delineated" and "mixed public and private" examples use a `"some_path/$uid"` key and are not shown; see the nested form in [Basic rules](./basics.md).
+- Adapted: the official group-based Storage example is a bare `match` block; Storage rules are declared in `service firebase.storage` under `match /b/{bucket}/o`.
 - The Admin SDKs and Cloud Functions can still access a database that is closed to clients.
 - Storage files may remain accessible through App Engine or Cloud Storage APIs even when rules deny all.
 - Cloud Storage buckets shared with App Engine make uploaded files public under open rules.
 - `get()` / `exists()` in Cloud Firestore rules are billed reads.
+- Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/insecure-rules (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

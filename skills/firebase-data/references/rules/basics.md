@@ -55,16 +55,9 @@ Update these rules before deploying to production.
 
 ### Content owner only
 
-```
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Allow only authenticated content owners access
-    match /some_collection/{userId}/{document} {
-      allow read, write: if request.auth != null && request.auth.uid == userId
-    }
-  }
-}
-```
+For Cloud Firestore, see the owner-only rules in [Fix insecure Security Rules](../firestore/security-insecure-rules.md).
+
+Realtime Database:
 
 ```json
 {
@@ -79,6 +72,8 @@ service cloud.firestore {
   }
 }
 ```
+
+Cloud Storage:
 
 ```
 // Grants a user access to a node matching their user ID
@@ -198,7 +193,7 @@ service firebase.storage {
 
 ### Tenancy (Identity Platform)
 
-Adapted (not in the official docs): the missing closing quote of `.read` is added.
+Adapted (not in the official docs): the unterminated `.read` string is closed and the same tenant condition as `.write` is added to it.
 
 ```json
 {
@@ -227,9 +222,13 @@ Adapted (not in the official docs): the missing closing quote of `.read` is adde
 - Test mode lets anyone read and write. A deployed app is public even before launch, and rules are the only barrier for direct client access.
 - The default locked rules deny all users in Cloud Firestore and Realtime Database. The official page says the Cloud Storage default allows authenticated users only; check the rules the console actually created.
 - Storage rules have no database `get()`, but they can call `firestore.get()` / `firestore.exists()`.
-- Adapted: `allow` statements directly under `/databases/{database}/documents` do not match any individual document.
+- Adapted: the official public-read example lacks the `;` after `allow read: if true`.
+- Adapted: `allow` statements directly under `/databases/{database}/documents` do not match any individual document, so they are removed and the remaining statements are terminated with `;`.
+- Adapted: a Realtime Database path variable is written `$name`, not `${name}`.
+- The official Cloud Firestore content-owner example matches `/some_collection/{userId}/{document}`, an odd number of segments that names no document, and is not shown.
 - Adapted: Cloud Storage paths are matched under `/b/{bucket}/o`.
-- Multi-tenancy needs Identity Platform. The Realtime Database tenant example is completed here so that `.read` checks the same tenant as `.write`.
+- Multi-tenancy needs Identity Platform.
+- Adapted: the official Realtime Database tenant example leaves the `.read` string unterminated; its comment limits reads and writes to the tenant, so `.read` checks the same tenant as `.write`.
 - Source: https://firebase.google.com/docs/storage/security/rules-conditions (`firestore.get`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/basics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
