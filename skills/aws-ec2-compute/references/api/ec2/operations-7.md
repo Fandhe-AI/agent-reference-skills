@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 7/19)
@@ -243,7 +243,7 @@ Response (`DescribeAccountAttributesResult`):
 |---|---|---|---|
 | `AccountAttributes` | list<[AccountAttribute](shapes-1.md#accountattribute)> |  | Information about the account attributes. |
 
-Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 40315-40338 of the model file, verbatim): To describe a single attribute for your AWS account
+Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 40480-40503 of the model file, verbatim): To describe a single attribute for your AWS account
 
 ```json
           {
@@ -272,7 +272,7 @@ Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 40339-40397 of the model file, verbatim): To describe all attributes for your AWS account
+Example from the model (`smithy.api#examples` of `DescribeAccountAttributes`, lines 40504-40562 of the model file, verbatim): To describe all attributes for your AWS account
 
 ```json
           {
@@ -404,7 +404,7 @@ Response (`DescribeAddressesResult`):
 |---|---|---|---|
 | `Addresses` | list<[Address](shapes-10.md#address)> |  | Information about the Elastic IP addresses. |
 
-Example from the model (`smithy.api#examples` of `DescribeAddresses`, lines 40578-40600 of the model file, verbatim): To describe your Elastic IP addresses
+Example from the model (`smithy.api#examples` of `DescribeAddresses`, lines 40743-40765 of the model file, verbatim): To describe your Elastic IP addresses
 
 ```json
           {
@@ -504,7 +504,7 @@ Response (`DescribeApplicationStatusResult`):
 | `ApplicationStatuses` | [ApplicationStatusesResponseType](shapes-11.md#applicationstatusesresponsetype) |  | The application statuses for the specified instances. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeApplicationStatus`, lines 40799-40831 of the model file, verbatim): To describe application status for instances
+Example from the model (`smithy.api#examples` of `DescribeApplicationStatus`, lines 40964-40996 of the model file, verbatim): To describe application status for instances
 
 ```json
           {
@@ -542,7 +542,7 @@ Example from the model (`smithy.api#examples` of `DescribeApplicationStatus`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeApplicationStatus`, lines 40832-40874 of the model file, verbatim): To describe application status using filters
+Example from the model (`smithy.api#examples` of `DescribeApplicationStatus`, lines 40997-41039 of the model file, verbatim): To describe application status using filters
 
 ```json
           {
@@ -616,7 +616,7 @@ Response (`DescribeApplicationStatusCheckAssociationsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Tags` | list<[Tag](shapes-10.md#tag)> |  | The tags associated with the application status checks. |
 
-Example from the model (`smithy.api#examples` of `DescribeApplicationStatusCheckAssociations`, lines 40889-40914 of the model file, verbatim): To describe application status check associations
+Example from the model (`smithy.api#examples` of `DescribeApplicationStatusCheckAssociations`, lines 41054-41079 of the model file, verbatim): To describe application status check associations
 
 ```json
           {
@@ -673,7 +673,7 @@ Response (`DescribeApplicationStatusChecksResult`):
 | `ApplicationStatusChecks` | list<[ApplicationStatusCheckResponseObject](shapes-11.md#applicationstatuscheckresponseobject)> |  | Information about the application status checks. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeApplicationStatusChecks`, lines 41010-41033 of the model file, verbatim): To describe application status checks
+Example from the model (`smithy.api#examples` of `DescribeApplicationStatusChecks`, lines 41175-41198 of the model file, verbatim): To describe application status checks
 
 ```json
           {
@@ -702,7 +702,7 @@ Example from the model (`smithy.api#examples` of `DescribeApplicationStatusCheck
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeApplicationStatusChecks`, lines 41034-41063 of the model file, verbatim): To describe application status checks using filters
+Example from the model (`smithy.api#examples` of `DescribeApplicationStatusChecks`, lines 41199-41228 of the model file, verbatim): To describe application status checks using filters
 
 ```json
           {
@@ -761,7 +761,7 @@ Response (`DescribeAvailabilityZonesResult`):
 |---|---|---|---|
 | `AvailabilityZones` | list<[AvailabilityZone](shapes-1.md#availabilityzone)> |  | Information about the Availability Zones, Local Zones, and Wavelength Zones. |
 
-Example from the model (`smithy.api#examples` of `DescribeAvailabilityZones`, lines 41230-41261 of the model file, verbatim): To describe your Availability Zones
+Example from the model (`smithy.api#examples` of `DescribeAvailabilityZones`, lines 41395-41426 of the model file, verbatim): To describe your Availability Zones
 
 ```json
           {
@@ -1439,7 +1439,7 @@ Response (`DescribeCustomerGatewaysResult`):
 |---|---|---|---|
 | `CustomerGateways` | list<[CustomerGateway](shapes-11.md#customergateway)> |  | Information about one or more customer gateways. |
 
-Example from the model (`smithy.api#examples` of `DescribeCustomerGateways`, lines 43552-43571 of the model file, verbatim): To describe a customer gateway
+Example from the model (`smithy.api#examples` of `DescribeCustomerGateways`, lines 43717-43736 of the model file, verbatim): To describe a customer gateway
 
 ```json
           {
@@ -1466,13 +1466,13 @@ Example from the model (`smithy.api#examples` of `DescribeCustomerGateways`, lin
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: the model description of the operation `DescribeAccountAttributes` says "supported-platforms: This attribute is deprecated." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 - Deprecated: the model description of the operation `DescribeClassicLinkInstances` says "This action is deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 data types (resiliencehubv2) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `resiliencehubv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L11180-L11186 (shape `ServiceCreatedMetadata`, lines 11180-11186 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L12576-L12582 (shape `ServiceCreatedMetadata`, lines 12576-12582 of the model file, verbatim):
 
 ```json
     "com.amazonaws.resiliencehubv2#ServiceCreatedMetadata": {
@@ -1151,6 +1151,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `availabilitySlo` | string | no |  | The updated achievability status of the availability SLO. |
 | `multiAzRtoRpo` | string | no |  | The updated achievability status of the multi-AZ RTO and RPO targets. |
 | `multiRegionRtoRpo` | string | no |  | The updated achievability status of the multi-Region RTO and RPO targets. |
+| `dataRecoveryTimeBetweenBackups` | string | no |  | Specifies the updated achievability status of the data recovery time between backups. |
 
 ### ServiceCreatedMetadata
 
@@ -1404,6 +1405,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `organizationId` | string | no | length 12..34; pattern `^o-[a-z0-9]{10,32}$` | Displayed only if caller has access. |
 | `ouId` | string | no | length 16..68; pattern `^ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}$` | Displayed only if caller has access. |
 | `accountId` | string | no | length 12..12; pattern `^[0-9]{12}$` | Displayed only if caller has access. |
+| `resilienceScore` | [ResilienceScoreSummary](shapes-2.md#resiliencescoresummary) | no |  | The resilience score of the service, without its signals. |
 | `createdAt` | timestamp | no |  | The timestamp when the service was created. |
 | `updatedAt` | timestamp | no |  | The timestamp when the service was last updated. |
 
@@ -1440,7 +1442,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

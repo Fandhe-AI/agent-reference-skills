@@ -116,11 +116,11 @@ if '--skills' in sys.argv:
 # だけが違う。diff -w で確認）なので再掲せず、NOTICE だけを取得したファイルから verbatim で載せる。
 EXTRA = {
     'aws-sdk-python': """
-## 6. boto3 user guide from boto/boto3 1.44.15: Apache-2.0
+## 6. boto3 user guide from boto/boto3 1.45.7: Apache-2.0
 
 Pages whose `source:` is a `docs.aws.amazon.com/boto3/latest/guide/` URL are transcribed from the reStructuredText
-source of that guide, `docs/source/guide/*.rst` in https://github.com/boto/boto3 at tag `1.44.15` (commit
-`2719a1a0ab33c4ce0f0578704cae704e29f53994`), licensed under the Apache License, Version 2.0 (its `LICENSE` file at that
+source of that guide, `docs/source/guide/*.rst` in https://github.com/boto/boto3 at tag `1.45.7` (commit
+`56c98f4d4d2b58384431b994961ebec242596796`), licensed under the Apache License, Version 2.0 (its `LICENSE` file at that
 commit is the license text in section 3; the two files differ only in whitespace).
 
 - Changes: the reStructuredText was converted to Markdown, excerpted and reorganized into per-topic pages. Code that
@@ -152,7 +152,7 @@ section 3; the two files differ only in whitespace and the license's APPENDIX).
 }
 if '--extra' in sys.argv:
     vals = {
-        'boto3_notice': open(os.path.join(lic, 'boto__boto3__1.44.15__NOTICE'), encoding='utf-8').read().rstrip('\n'),
+        'boto3_notice': open(os.path.join(lic, 'boto__boto3__1.45.7__NOTICE'), encoding='utf-8').read().rstrip('\n'),
         'cdk_notice': open(os.path.join(lic, 'aws-cdk-lib__2.278.0__NOTICE'), encoding='utf-8').read().rstrip('\n'),
     }
     for sk, ch in EXTRA.items():

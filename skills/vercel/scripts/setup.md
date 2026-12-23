@@ -153,3 +153,13 @@ vercel project inspect [project-name]
 ```sh
 vercel project delete <name>
 ```
+
+確認なしで削除（プロジェクト名を `--confirm-name`、チームを `--scope` で指定して承認。`--yes` は非推奨で、エージェントは使用不可）。
+
+```sh
+vercel project delete my-app --confirm-name my-app --scope my-team
+```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/project （`delete` は last verified 2026-12-24）

@@ -24,7 +24,7 @@ Common use cases for similarity search with S3 Vectors include:
 - **Copyright infringement** - Identify potentially derivative content across large media libraries
 - **Image deduplication** - Detect and remove duplicate or near-duplicate images from large image collections
 - **Video understanding** - Search for specific scenes or content within video assets
-- **Enterprise document search** - Enable semantic search across corporate documents to find relevant information based on meaning
+- **Enterprise document search** - Enable semantic search across corporate documents to find relevant information based on meaning. For application-managed tenant access, retention, and deletion, see the [document search pattern](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html#s3-vectors-source-document-alignment).
 - **Personalization** - Deliver tailored recommendations by finding similar items
 
 You should use S3 Vectors if you want to build cost-effective vector search and agentic AI applications with sub-second search times. With vector buckets, you only pay for what you use, and could save costs for uploading, storing, and querying vector embeddings. For more information about pricing, see [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/).
@@ -71,7 +71,7 @@ aws s3vectors create-vector-bucket \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-buckets-create.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces S3 Vectors and vector buckets, and the borrowed command creates a vector bucket.
 - Adapted (not in the official docs): the source says "Vectors **"; the space before the closing emphasis marker is removed so that the emphasis renders and passes the Markdown lint.
 

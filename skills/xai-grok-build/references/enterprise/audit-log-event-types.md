@@ -41,10 +41,13 @@ Snippet taken from https://docs.grok.com/build/agents-window/enterprise/complian
 | `remove_user` | A member is removed | `user_email` |
 | `credentials_revoked` | Emitted with `remove_user`; records what happened to the removed member's access | `user_email`, `sessions` (`revoked`, `retained`, `revoke_failed`), `repo_grants` (`cleared`, `retained`), `cloud_agent_git_tokens` (`denied_on_next_use`, `retained`), `personal_api_keys` (`retained`) |
 | `update_user_role` | A member's role changes | `old_role`, `new_role` (`OWNER`, `MEMBER`, `FREE_OWNER`; lowercase when Grok Build Support made the change), `user_email` |
+| `authz_write` | A role or permission changes, including custom role create/update/delete and assign/clear | `rpc`, `actor_type`, `actor_id`, `custom_role_id`, `custom_role_name`, `custom_role_scopes`, `previous_custom_role_id`, `previous_custom_role_name`, `previous_custom_role_scopes`, `deleted`, `owner_type`, `owner_id`, `principal_type`, `principal_id`, `resource_type`, `resource_id`, `role`, `previous_role` |
 | `invite_link` | An admin creates or revokes an invite link | `action` (`create`, `revoke`), `role`, `expires_in_seconds`, `invite_id`, `creator_email` |
 | `invite_email_sent` | An invite email is sent | `recipient_email`, `role`, `invite_id`, `sender_email` |
 | `privacy_mode` | Privacy Mode changes for a member or the team | `old_privacy_mode`, `new_privacy_mode`, `scope` (`user`, `team`) |
 | `user_spend_limit` | A member's spending limit changes | `target_user_email`, `old_limit_cents`, `new_limit_cents` |
+
+Custom role changes are `authz_write` events with `rpc` `create_custom_role`, `update_custom_role`, `delete_custom_role` (one event per holder, then one for the role with `deleted: true`), `assign_custom_role`, `assign_member_roles` (one per member), or `clear_custom_role`. They are organization-level (empty `team_id`), `user_email` and `ip_address` are `unknown`; `actor_type` / `actor_id` and `principal_type` / `principal_id` identify who changed whom.
 
 ### API keys and service accounts
 
@@ -74,7 +77,7 @@ Snippet taken from https://docs.grok.com/build/agents-window/enterprise/complian
 | `team_marketplace` | An admin creates, updates, or deletes a plugin marketplace, or adds, removes, pins, links, or reconfigures its plugins | `action`, `marketplace_id`, `marketplace_name`, `plugin_id`, `plugin_name`, plus before and after values for the changed install mode, access groups, or source repository |
 | `team_data_export_download` | An admin requests a download link for a team data export. The request is recorded, not the download | `task_handle`, `url_ttl_seconds` |
 
-`setting_name` on `team_settings` names the setting. Common names, not an exhaustive list, include spending limits (`team_hard_limit_dollars`, `team_hard_limit_per_user_dollars`, `per_user_monthly_limit_dollars`, `admin_only_usage_pricing`), `team_admin_settings`, `team_name`, `default_member_billing_tier`, access controls (`scim_require_user_directory`, `domain_join`, `require_private_workers`, `dashboard_analytics_requires_admin`, `mcp_allowlist_import`, `no_zdr_model_consent`), network egress (`network_allowlist`, `network_denylist`, `cloud_agent_egress_allowlist`, `mirror_sandbox_allowlist_for_egress`, `cloud_agent_egress_protection_mode`, `lock_egress_protection_mode`, `sandbox_networking`, `mcp_server_network_allowlists`), Origin (`origin_disabled`), and Slack defaults (`slack_default_repo`, `slack_default_branch`, `slack_default_model`, `slack_share_summary`, `slack_share_summary_in_external_channel`). SSO and organization-level domain join changes are `organization_identity_provider` events.
+`setting_name` on `team_settings` names the setting. Common names, not an exhaustive list, include spending limits (`team_hard_limit_dollars`, `team_hard_limit_per_user_dollars`, `per_user_monthly_limit_dollars`, `admin_only_usage_pricing`), `team_admin_settings`, `team_name`, `default_member_billing_tier`, access controls (`scim_require_user_directory`, `domain_join`, `require_private_workers`, `dashboard_analytics_requires_admin`, `mcp_allowlist_import`, `no_zdr_model_consent`), network egress (`network_allowlist`, `network_denylist`, `cloud_agent_egress_allowlist`, `mirror_sandbox_allowlist_for_egress`, `cloud_agent_egress_protection_mode`, `lock_egress_protection_mode`, `sandbox_networking`, `mcp_server_network_allowlists`), Origin (`origin_disabled`), and Slack defaults (`slack_default_repo`, `slack_default_branch`, `slack_default_model`, `slack_share_summary`, `slack_share_summary_in_external_channel`). SSO and organization-level domain join changes are `organization_identity_provider` events. Setting changes applied through Agentic settings carry a `(Cloud Agent)` qualifier and approval metadata.
 
 ### Directory groups and organizations
 
@@ -88,12 +91,14 @@ Snippet taken from https://docs.grok.com/build/agents-window/enterprise/complian
 | `remove_user_from_directory_group` | A member is removed from a directory group, including by SCIM | `directory_group_id`, `user_email` |
 | `organization_group` | An organization group is created or deleted | `action` (`create`, `delete`), `organization_group_id`, `organization_group_name` |
 | `organization_group_settings` | An organization group's name, visibility, spending limit, or admin settings change | `organization_group_id`, `organization_group_name`, `setting_name`, `old_value`, `new_value` |
+| `organization_group_anthropic_cyber` | An organization group's Anthropic Cyber Verification Program application starts or its status changes (status changes have actor `System`) | `action` (`enrollment_started`, `status_changed`), `organization_group_id`, `organization_group_name`, `previous_status`, `status` (`none`, `pending`, `active`, `rejected`) |
+| `cyber_model_access` | A model settings change turns Cyber on or off for one or more models (team or organization group) | `organization_group_id`, `organization_group_name` (empty for the team's own settings), `enabled_models`, `disabled_models` |
 | `organization_identity_provider` | SSO or domain join is turned on or off, or a domain is added or removed | `action` (`update_sso_settings`, `set_allow_domain_join`, `add_domain_join`, `remove_domain_join`), `organization_id`, `identity_provider_public_id`, `setting_name` (`allow_sso`, `allow_domain_join`; empty for per-domain changes), `old_value`, `new_value`, `domain` |
 | `organization_team_settings_copy` | Selected settings are copied into a newly created organization team | `source_team_id`, `target_team_id`, `categories`, `outcomes` |
 | `xai_team_link` | A SpaceXSI team link is confirmed | `action` (`confirm`), `organization_id`, `xai_team_id` |
 | `xai_credit_transfer` | A SpaceXSI credit transfer completes | `action` (`complete`), `transfer_id`, `organization_id`, `xai_team_id`, `amount_cents` |
 
-`organization_group`, `organization_group_settings`, `organization_team_settings_copy`, `xai_team_link`, and `xai_credit_transfer` are organization-level events. They have an empty `team_id` and appear in the organization feed, not in a team's feed.
+`organization_group`, `organization_group_settings`, `organization_group_anthropic_cyber`, `organization_team_settings_copy`, `xai_team_link`, and `xai_credit_transfer` are organization-level events, and so is `cyber_model_access` when it names an organization group. They have an empty `team_id` and appear in the organization feed, not in a team's feed.
 
 ### Telemetry export and LLM gateway
 
@@ -127,6 +132,14 @@ Snippet taken from https://docs.grok.com/build/agents-window/enterprise/complian
 | `protected_git_scope` | A protected Git scope is created or deleted. `git_org_owner` is hashed | `action` (`create`, `delete`), `scope_id`, `git_org_owner`, `git_provider`, `user_id` |
 | `protected_git_scope_access_check` | A member's access to a protected Git scope is allowed. `git_org_owner` is hashed | `git_org_owner`, `git_provider`, `result` (`allowed`), `reason`, `user_id` |
 
+### Remote Control
+
+| `event_type` | When it fires | Fields |
+|---|---|---|
+| `remote_control` | A computer or device gains or loses Remote Control access | `action` (`computer_registered`, `computer_unregistered`, `controller_paired`, `controller_unpaired`, `controller_revoked`), `computer_id`, `computer_name`, `controller_id`, `controller_name`, `trigger` (`automatic`, `manual`), `target_user_id`, `target_user_email` |
+
+`controller_id` is the thumbprint of the device's key. `target_user_*` name the member when an admin revokes, and are empty when members act on their own devices. Admin changes to Remote Control settings are `team_settings` events with `setting_name` `remote_control_v2`.
+
 ### Grok Bot
 
 Grok Bot payloads carry identifiers and changed field names, never content such as instructions, template bodies, Group Rule or Setup Script text, MCP URLs, or credentials.
@@ -140,12 +153,15 @@ Grok Bot payloads carry identifiers and changed field names, never content such 
 | `grok_bot_team_setup_manifest` | A Team Setup manifest is saved or deleted | `action` (`save`, `delete`), `manifest_id`, `revision`, `entry_count`, `entry_ids` |
 | `grok_bot_group_settings` | A group-owned Grok Bot setting changes | `group_id`, `group_name`, `setting_name`, `old_value`, `new_value` |
 | `grok_bot_group_resource` | A Group Rule is created, updated, or deleted, or a Group Setup Script is saved or deleted | `group_id`, `group_name`, `resource` (`rule`, `setup_manifest`), `action` (`create`, `update`, `delete`, `save`), `resource_id`, `resource_name` |
-| `grok_bot_resource` | A Bot template or room is created, published, deleted, or changes visibility or membership | `resource_type` (`room`, `template`), `resource_id`, `action` (`create`, `delete`, `membership_changed`, `publish`, `visibility_changed`), `visibility` (`TEAM`, `PUBLIC`), `previous_visibility` |
+| `grok_bot_resource` | A Bot template, room, or setup file is created, published, deleted, or changes visibility or membership; a Bot's secret is saved or deleted; or a file is uploaded to a Bot (for a secret `resource_id` is its name, never its value) | `resource_type` (`room`, `template`, `setup_file`, `secret`, `bot_file`), `resource_id`, `action` (`create`, `delete`, `membership_changed`, `publish`, `visibility_changed`, `save`, `upload`), `visibility` (`TEAM`, `PUBLIC`), `previous_visibility`, `agent_id` (secrets and Bot files) |
+| `grok_bot_sharing` | Who a Team Bot is shared with changes (access list, or Slack channels and workspaces) | `agent_id`, `action` (`access_list_updated`, `slack_sharing_updated`), `changes` (each `principal_type` `team`, `user`, `group`, `other_team`, `organization`, `slack_channel`, `slack_workspace`; `principal_id`, `user_email`, `previous_role`, `role` `user` or `manager`) |
+| `grok_bot_app` | A Bot's own Slack or Microsoft Teams app is installed, updated, removed, or waits for admin approval | `agent_id`, `platform` (`slack`, `teams`), `action` (`install`, `install_requested`, `reinstall`, `reinstall_requested`, `uninstall`, `uninstall_unconfirmed`), `workspace_id`, `workspace_name` |
+| `grok_bot_user_settings` | A member changes their own Auto-review approval mode or rules, links or unlinks a phone, or toggles **Route traffic through this computer** (`provenance` `client` for the last); rule text and phone numbers aren't recorded | `setting` (`auto_review`, `phone`, `local_egress`), `action` (`update`, `link`, `unlink`, `on`, `off`), `previous_approval_mode`, `approval_mode` (`auto_review`, `read_only`, `run_everything`), `previous_allow_rule_count`, `allow_rule_count`, `previous_block_rule_count`, `block_rule_count`, `phone_last_four`, `provenance` |
 | `grok_bot_skill` | A skill is added to, updated on, or removed from a shared Bot | `action` (`add`, `update`, `remove`), `agent_id`, `skill_slug` |
 | `grok_bot_machine` | A local computer is registered or renamed | `action` (`register`, `rename`), `machine_id` |
 | `grok_bot_vm` | A Grok Bot Computer is reset, recreated, upgraded, or killed. `target_user_*` name the member whose computer an admin acted on; empty for self-service | `action` (`image_update_completed`, `reset`, `force_recreate`, `upgrade_scheduled`, `upgrade_rescheduled`, `upgrade_cancelled`, `upgrade_completed`, `kill`), `operation_id`, `schedule_id`, `target_user_id`, `target_user_email`, `deleted_count` |
 | `grok_bot_vm_bulk` | A bulk computer operation completes. Its child operations emit no rows | `action` (`bulk_recreate`, `bulk_kill`, `bulk_permanent_delete`, `bulk_delete_grok_bot_data`), `operation_id`, `target_count`, `succeeded_count`, `skipped_count`, `failed_count` |
-| `grok_bot_routine` | A routine is created, updated, enabled, disabled, or deleted | `action` (`create`, `update`, `enable`, `disable`, `delete`), `automation_id`, `name`, `sand_agent_id`, `trigger_type`, `creation_source`, `enabled` |
+| `grok_bot_routine` | A routine is created, updated, enabled, disabled, or deleted | `action` (`create`, `update`, `enable`, `disable`, `delete`), `automation_id`, `name`, `sand_agent_id`, `trigger_type`, `creation_source`, `enabled`, `previous_schedules`, `schedules` (cron expressions including any `CRON_TZ` prefix) |
 
 Inference hook settings changes, denials, and failed checks have their own `inference_hooks_*` events, listed at https://docs.grok.com/build/grok-bot/inference-hooks (see the Grok Bot docs).
 
@@ -184,7 +200,7 @@ On the access-change events, the form of `principal_id` depends on `principal_ki
 - Rows written before Grok Build switched to public IDs keep a numeric `principal_id` for users and groups, and aren't rewritten. Handle both forms when you read older events.
 - To review one key's activity, use **View audit logs** from the menu on the key's row or the service account's row on the API Keys page.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring (retrieved 2026-12-24)
 
 ## Related
 

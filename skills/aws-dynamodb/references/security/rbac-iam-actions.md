@@ -113,6 +113,7 @@ The following table lists the API-level support of DynamoDB Streams APIs for res
 |  [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html)  | Yes | Yes |
 |  [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html)  | Yes | Yes |
 |  [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html)  | Yes | Yes |
+|  [SearchVectors](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_SearchVectors.html)  | Yes | Yes |
 |  [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html)  | Yes | Yes |
 |  [TransactGetItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactGetItems.html)  | Yes | Yes |
 |  [TransactWriteItems](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html)  | Yes | Yes |
@@ -247,7 +248,7 @@ The following table lists the API-level support of DynamoDB Streams APIs for res
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-iam-actions.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Source inconsistency: the intro of the "Contributor Insights API operations" section repeats the PITR section's sentence ("related to [Continuous Backup/Restore (PITR)]"); the table under it lists the Contributor Insights APIs. The sentence is kept as written in the source.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/rbac-examples.html (retrieved 2026-12-02): a resource-based policy for a stream, one of the resource types whose API operations this page lists.
 

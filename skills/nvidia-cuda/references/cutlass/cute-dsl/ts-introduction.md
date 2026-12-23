@@ -79,6 +79,7 @@ task_manager.print_and_verify()
 - The module is `cutlass.experimental.task_scheduling` (experimental).
 - The overview snippet is abbreviated: a `@consumer_work` method whose result is unpacked in a schedule (here `coord_k, coord_m, coord_n = gmem_a.compute_coords()`) must declare one `TaskLocalVariable` slot per returned value (class attribute `TaskLocalVariable.uninitialized()`, bound in `__post_init__` / `__init__`) and be decorated `@consumer_work(returns=...)`; the schedule never executes the method body, so a bare `return` cannot supply the output contract. See [Resources](./ts-resources.md) for the full task-local variable pattern.
 - Document version: CUTLASS v4.8.0 — [Introduction](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_general/ts_introduction.html) (source: [ts_introduction.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_general/ts_introduction.rst))
+- The v4.9.0 prose guide calls the object returned by a `@schedule` function `ScheduleResult`; the source at the same tag names the class `Schedule` (see [task](./ts-api-task.md)).
 
 ## Related
 

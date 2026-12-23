@@ -14,7 +14,6 @@ tma_atom_a, tma_tensor_a = nvgpu.make_tiled_tma_atom_A(...)
 | Category | Symbols |
 | --- | --- |
 | Enums | `OperandMajorMode`, `OutputMajorMode` (M=column-major, N=row-major), `MemoryOrder`, `MemoryScope`, `L2PrefetchSize`, `CacheEvictionPriority`, `LoadCacheMode`, `StoreCacheMode`, `SharedSpace` |
-| Exception | `OpError` — raised on operation-construction errors |
 | Utility | `normalize_field_to_ir_name()` — normalizes a field specifier (enum or exact IR string) to its IR logical name |
 | MMA | `MmaUniversalOp` (shared A/B operand + accumulator dtypes), `MmaUniversalTrait` |
 | Copy | `CopyUniversalOp` (plain assignment, no memory attrs), `CopyG2ROp`, `CopyR2GOp`, `CopyS2ROp`, `CopyR2SOp`, and their `*Trait` counterparts |

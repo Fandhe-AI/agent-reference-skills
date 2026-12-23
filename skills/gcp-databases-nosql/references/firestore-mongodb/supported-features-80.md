@@ -39,7 +39,7 @@ All supported: array (`$`, `$[]`, `$[<identifier>]`, `$addToSet`, `$pop`, `$pull
 | --- | --- | --- |
 | Accumulators | `$addToSet`, `$avg`, `$count`, `$first`, `$last`, `$max`, `$mergeObjects`, `$min`, `$push`, `$sum` | `$accumulator`, `$bottom`, `$bottomN`, `$firstN`, `$lastN`, `$maxN`, `$median`, `$minN`, `$percentile`, `$stdDevPop`, `$stdDevSamp`, `$top`, `$topN` |
 | Accumulator expressions | `$avg`, `$first`, `$last`, `$max`, `$median`, `$min`, `$percentile`, `$sum` | `$stdDevPop`, `$stdDevSamp` |
-| Arithmetic (no `decimal128`) | `$abs`, `$add`, `$ceil`, `$divide`, `$exp`, `$floor`, `$ln`, `$log`, `$log10`, `$mod`, `$multiply`, `$pow`, `$round`, `$sqrt`, `$subtract`, `$trunc` | |
+| Arithmetic (`decimal128`: `$abs`, `$add`, `$divide`, `$mod`, `$multiply`, `$subtract` only) | `$abs`, `$add`, `$ceil`, `$divide`, `$exp`, `$floor`, `$ln`, `$log`, `$log10`, `$mod`, `$multiply`, `$pow`, `$round`, `$sqrt`, `$subtract`, `$trunc` | |
 | Array | `$arrayElemAt`, `$arrayToObject`, `$concatArrays`, `$filter`, `$firstN`, `$in`, `$indexOfArray`, `$isArray`, `$lastN`, `$map`, `$maxN`, `$minN`, `$objectToArray`, `$range`, `$reduce`, `$reverseArray`, `$size`, `$slice`, `$sortArray`, `$zip` | |
 | Bitwise / Boolean / Comparison | `$bitAnd`, `$bitNot`, `$bitOr`, `$bitXor`; `$and`, `$not`, `$or`; `$cmp`, `$eq`, `$gt`, `$gte`, `$lt`, `$lte`, `$ne` | |
 | Conditional / Data size / Literal / Variable | `$cond`, `$ifNull`, `$switch`; `$binarySize`, `$bsonSize`; `$literal`; `$let` | |
@@ -84,7 +84,7 @@ Supported selector: `$near`. Not supported: `$box`, `$center`, `$centerSphere`, 
 - Source inconsistency: the source's update-operator table also lists `$percentile` among the array update operators, but `$percentile` is an aggregation accumulator / expression, not a MongoDB update operator, so it is left out of the list above. The source also lists `$percentile` as unsupported for the `$group` accumulator but supported as an accumulator expression.
 - Pages for MongoDB 7.0, 6.0 and 5.0 exist at the same path pattern (`supported-features-70`, `-60`, `-50`).
 - Source inconsistency: the command table marks `dropIndexes` as not supported, while the behavior-differences page lists `dropIndexes` among commands with no unsupported fields. Delete indexes with `dropIndex` (supported; see `indexing.md`).
-- Source: https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-features-80 (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/supported-features-80 (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/firestore/mongodb-compatibility/docs/indexing (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

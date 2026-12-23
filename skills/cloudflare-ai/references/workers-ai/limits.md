@@ -57,6 +57,7 @@ const response = await env.AI.run(
 - Exceeding a limit returns an error; see Errors (`429`).
 - Custom requirements (private custom models or higher limits): Custom Requirements Form https://forms.gle/axnnpGDb6xrmR31T6
 - Batch payloads must be under 10 MB (see Batch API); LoRA constraints are on the LoRA page.
+- `@cf/runwayml/stable-diffusion-v1-5-img2img` is still named in the official limits page but is not in the model catalog (pin 41582ade); no retirement date was found. Current text-to-image models are in the model catalog category.
 
 ## Related
 

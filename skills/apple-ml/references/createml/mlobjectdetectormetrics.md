@@ -5,7 +5,7 @@ A struct providing intersection-over-union (IoU) based metrics to evaluate an ob
 ## Signature / Usage
 
 ```swift
-let detector = try MLObjectDetector(trainingData: source, parameters: .init(), annotationType: .boundingBox)
+let detector = try MLObjectDetector(trainingData: source, parameters: .init(), annotationType: .boundingBox(units: .pixel, origin: .topLeft, anchor: .center))
 
 let metrics = detector.validationMetrics
 print(metrics.meanAveragePrecision.IoU50)      // mAP at IoU threshold 0.5
@@ -29,6 +29,7 @@ let perClass = metrics.averagePrecision.IoU50  // [String: Double]
 - macOS 10.15+ only
 - IoU = 1.0 means perfect bounding box overlap; IoU = 0.0 means no overlap
 - `variedIoU` averages precision from IoU thresholds 0.5 through 0.95 (COCO-style mAP)
+- Source: https://developer.apple.com/documentation/createml/mlobjectdetectormetrics (retrieved 2026-12-24)
 
 ## Related
 

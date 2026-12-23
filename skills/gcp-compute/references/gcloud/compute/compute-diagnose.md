@@ -158,13 +158,13 @@ FLAGS
         traceroute to. This will override all obtained ips.
 
      --force-key-file-overwrite
-        If enabled, the gcloud command-line tool will regenerate and overwrite
-        the files associated with a broken SSH key without asking for
-        confirmation in both interactive and non-interactive environments.
+        If set, regenerates and overwrites the files associated with a broken
+        SSH key without asking for confirmation in both interactive and
+        non-interactive environments.
 
-        If disabled, the files associated with a broken SSH key will not be
-        regenerated and will fail in both interactive and non-interactive
-        environments.
+        If disabled using --no-force-key-file-overwrite, the files associated
+        with a broken SSH key are not regenerated and the command fails in both
+        interactive and non-interactive environments.
 
      --plain
         Suppress the automatic addition of ssh(1)/scp(1) flags. This flag is
@@ -305,6 +305,35 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+### gcloud alpha compute diagnose restarts
+
+Adapted (not in the official docs): in this help text, the `restarts` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud alpha compute diagnose restarts - list the stops, resets and
+        terminations of a VM with their causes
+
+SYNOPSIS
+    gcloud alpha compute diagnose restarts INSTANCE_NAME
+        [--endpoint-mode=ENDPOINT_MODE] [--freshness=FRESHNESS; default="7d"]
+        [--zone=ZONE] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To list the stops, resets and terminations of an instance named 'INSTANCE_NAME_ID' in
+    zone 'us-central1-a' over the default window of the last 7 days, run:
+
+        $ gcloud alpha compute diagnose restarts INSTANCE_NAME_ID --zone=us-central1-a \
+            --project=PROJECT_ID
+
+    To list the events of the last 30 days as JSON, including the user agent,
+    insert ID and confidence of each event, run:
+
+        $ gcloud alpha compute diagnose restarts INSTANCE_NAME_ID \
+            --zone=us-central1-a --freshness=30d --format=json \
+            --project=PROJECT_ID
+```
+
 ### gcloud alpha compute diagnose routes
 
 ```text
@@ -325,6 +354,40 @@ SYNOPSIS
         [-- TRACEROUTE_ARGS ...]
 ```
 
+### gcloud alpha compute diagnose ssh
+
+Adapted (not in the official docs): in this help text, the `ssh` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud alpha compute diagnose ssh - diagnose SSH access issues for a VM
+        without connecting
+
+SYNOPSIS
+    gcloud alpha compute diagnose ssh INSTANCE_NAME [--tunnel-through-iap]
+        [--zone=ZONE] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To diagnose SSH access issues for an instance named INSTANCE_NAME_ID in zone
+    us-central1-a, run:
+
+        $ gcloud alpha compute diagnose ssh INSTANCE_NAME_ID --zone=us-central1-a \
+            --project=PROJECT_ID
+
+    To view the diagnostic findings in JSON format, run:
+
+        $ gcloud alpha compute diagnose ssh INSTANCE_NAME_ID \
+            --zone=us-central1-a --format=json \
+            --project=PROJECT_ID
+
+    To check IAP permissions and firewall rules as if connecting through
+    Identity-Aware Proxy TCP forwarding, run:
+
+        $ gcloud alpha compute diagnose ssh INSTANCE_NAME_ID \
+            --zone=us-central1-a --tunnel-through-iap \
+            --project=PROJECT_ID
+```
+
 ## Options / Props
 
 | Command | Argument | Help section | Description |
@@ -337,7 +400,7 @@ SYNOPSIS
 | `gcloud compute diagnose routes` | `--container=CONTAINER` | FLAGS | The name or ID of a container inside of the virtual machine instance to connect to. |
 | `gcloud compute diagnose routes` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
 | `gcloud compute diagnose routes` | `--external-route-ip=EXTERNAL_ROUTE_IP` | FLAGS | For reverse traceroute, this will be the ip given to the VM instance to traceroute to. |
-| `gcloud compute diagnose routes` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud compute diagnose routes` | `--force-key-file-overwrite` | FLAGS | If set, regenerates and overwrites the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
 | `gcloud compute diagnose routes` | `--plain` | FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
 | `gcloud compute diagnose routes` | `--regexp=REGEXP, -r REGEXP` | FLAGS | Regular expression to filter the names of the results on. |
 | `gcloud compute diagnose routes` | `--reverse-traceroute` | FLAGS | If enabled, will also run traceroute from the VM to the host |
@@ -350,15 +413,22 @@ SYNOPSIS
 | `gcloud compute diagnose routes` | `--ssh-key-expire-after=SSH_KEY_EXPIRE_AFTER` | FLAGS | The maximum length of time an SSH key is valid for once created and installed, e.g. 2m for 2 minutes. |
 | `gcloud alpha compute diagnose boot` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to operate on. |
 | `gcloud alpha compute diagnose boot` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
+| `gcloud alpha compute diagnose restarts` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to operate on. |
+| `gcloud alpha compute diagnose restarts` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud alpha compute diagnose restarts` | `--freshness=FRESHNESS` | FLAGS | Return events that are not older than this value. Default: "7d". |
+| `gcloud alpha compute diagnose restarts` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
+| `gcloud alpha compute diagnose ssh` | `INSTANCE_NAME` | POSITIONAL ARGUMENTS | Name of the instance to operate on. |
+| `gcloud alpha compute diagnose ssh` | `--tunnel-through-iap` | FLAGS | Check the IAP permission and firewall rule as if connecting through IAP; this is also assumed when the instance has no external IP address. |
+| `gcloud alpha compute diagnose ssh` | `--zone=ZONE` | FLAGS | Zone of the instance to operate on. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `boot` / `export-logs` / `routes` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_NAME_ID`), also in their descriptions. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `boot` / `export-logs` / `restarts` / `routes` / `ssh` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_NAME_ID`), also in their descriptions. The `$ gcloud` examples inside the flag descriptions and the command descriptions of the help text do not name the project (this page does not add `--project` to them); add `--project` with the ID of the target project (and your resource IDs) when you run one.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `export-logs` example passes `--zone=us-central1`, which is a region, not a zone (`--zone=ZONE` is the zone of the instance); the runnable form uses `--zone=us-central1-a` (use the zone of your VM).
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/diagnose (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

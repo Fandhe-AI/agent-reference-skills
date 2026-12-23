@@ -132,7 +132,7 @@ The following example shows a bucket policy that uses the `s3:object-lock-remain
 > [!NOTE]
 > If your bucket is the destination bucket for a replication configuration, you can set up minimum and maximum allowable retention periods for object replicas that are created by using replication. To do so, you must allow the `s3:ReplicateObject` action in your bucket policy. For more information about replication permissions, see [Setting up permissions for live replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/setting-repl-config-perm-overview.html).
 
-For variable retention, you can control event holds and durations with the following condition keys. Amazon S3 evaluates these keys against the values in a request. They don't apply to an event hold or duration that Amazon S3 applies from a bucket's default retention configuration. For more information, see [Set or modify a default variable retention period on an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html#object-lock-configure-set-variable-retention-bucket). To restrict bucket defaults, deny the `s3:PutBucketObjectLockConfiguration` action.
+For variable retention, you can control event holds and durations with the following condition keys. For `PutObjectRetention` requests, Amazon S3 evaluates these keys against the values that the request supplies, so they don't apply to an event hold or duration that Amazon S3 applies from a bucket's default retention configuration. For `PutObject`, `POST Object`, `CopyObject`, and `CreateMultipartUpload` requests to a bucket that has a `DefaultEventHold` in its default retention configuration, Amazon S3 applies the default only when the request doesn't include any Object Lock headers. In that case, Amazon S3 populates these condition keys with the default values. As a result, a bucket policy that uses these keys evaluates the default values when you create the object. If the request includes any Object Lock header, Amazon S3 doesn't apply the bucket default, and these keys contain only the values from the request. For more information, see [Set or modify a default variable retention period on an S3 bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html#object-lock-configure-set-variable-retention-bucket). To restrict bucket defaults, deny the `s3:PutBucketObjectLockConfiguration` action.
 - `s3:object-lock-event-hold` – Restricts who can set or release event holds. Values: `ON`, `OFF`.
 - `s3:object-lock-event-hold-duration-days` – Lets you enforce a minimum or maximum event hold duration, in days.
 
@@ -184,6 +184,9 @@ The following example denies any request that sets an event hold on this bucket:
 ```
 
 > [!NOTE]
+> On a bucket that has a `DefaultEventHold` in its default retention configuration, the preceding example also denies `PutObject`, `POST Object`, `CopyObject`, and `CreateMultipartUpload` requests that don't include any Object Lock headers, because those requests inherit the default event hold. To deny only requests that explicitly set an event hold, scope the `Action` to `s3:PutObjectRetention`.
+
+> [!NOTE]
 > A bucket policy that uses the `s3:object-lock-remaining-retention-days` condition key denies a `PutObjectRetention` request when the retention period that you specify exceeds your limit. While an event hold is active, Amazon S3 recalculates the retain-until-date on the service side. The date can move past a limit that the policy enforces at request time. If you don't want this behavior, also restrict the `s3:object-lock-event-hold` condition key to control who can enable event holds.
 
 For more information about bucket policies, see the following topics:
@@ -218,7 +221,7 @@ While an event hold is active, Amazon S3 dynamically computes the retain-until-d
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-managing.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Omitted: the **Topics** list, which only links to headings of this page, and the tab separators and the empty `****` line around the single JSON tab of the first bucket policy.
 - The source marks user input placeholders with `{{...}}` (and `{{{{...}}}}` where the value sits inside another placeholder); they are kept verbatim.
 - Distance: this page is about S3 Object Lock; for Cloudflare R2 see cloudflare-storage, for Google Cloud Storage see gcp-storage, and for Supabase Storage see supabase.

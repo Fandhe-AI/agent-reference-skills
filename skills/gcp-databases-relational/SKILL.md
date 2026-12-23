@@ -17,7 +17,7 @@ Google Cloud (GCP) のリレーショナルデータベース系スキル。Clou
 skills/gcp-databases-relational/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14 / 2026-12-01
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1、取得 2026-11-14 / 2026-12-01 / 2026-12-23
       README.md
       <group>/
         README.md
@@ -26,12 +26,12 @@ skills/gcp-databases-relational/
     iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14 / 2026-12-23
       README.md
       <service>.md                # サブディレクトリなし（alloydb / cloudsql / databaseinsights / databasesconsole / datamigration / mcptoolbox / spanner）
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
@@ -106,9 +106,9 @@ skills/gcp-databases-relational/
 
 `references/gcloud/` が担当する gcloud グループ（4）:
 
-- `sql`（253 コマンド。GA サブグループ: backups / databases / export / flags / import / instances / operations / ssl / ssl-certs / tiers / users。GA コマンド: connect / generate-login-token / reschedule-maintenance。beta / alpha のみ: blue-green-deployments / workload-captures）
+- `sql`（258 コマンド。GA サブグループ: backups / blue-green-deployments / databases / export / flags / import / instances / operations / ssl / ssl-certs / tiers / users。GA コマンド: connect / generate-login-token / reschedule-maintenance。beta / alpha のみ: workload-captures）
 - `alloydb`（120 コマンド。GA サブグループ: backups / clusters / instances / operations / users。beta / alpha のみ: connect / endpoints）
-- `spanner`（221 コマンド。GA サブグループ: backup-schedules / backups / databases / instance-configs / instance-partitions / instances / operations / rows / samples。GA コマンド: cli。alpha のみ: migrate / ssd-caches）
+- `spanner`（222 コマンド。GA サブグループ: backup-schedules / backups / databases / instance-configs / instance-partitions / instances / operations / rows / samples。GA コマンド: cli。alpha のみ: migrate / ssd-caches）
 - `database-migration`（73 コマンド。サブグループ: connection-profiles / conversion-workspaces / migration-jobs / objects / operations / private-connections）
 
 `references/iam/` のサービス（7 ファイル）: `cloudsql`（Cloud SQL）/ `alloydb` / `spanner` / `datamigration`（Database Migration Service）/ `databaseinsights`（Database Center / Database Insights）/ `databasesconsole`（Studio Query）/ `mcptoolbox`（MCP Toolbox）。
@@ -200,9 +200,9 @@ skills/gcp-databases-relational/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0
+- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM reference / Discovery、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。他の 22 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - Cloud SQL の 3 エンジンで共通のページは PostgreSQL 版から 1 度だけ収録している。MySQL / SQL Server に固有の差分は `cloud-sql-mysql` / `cloud-sql-sqlserver`。共通ページ内の PostgreSQL 固有の記述（`psql`・`pg_*`・PostgreSQL のロールなど）をそのまま他エンジンへ当てはめない
 - Database Migration Service は PostgreSQL → Cloud SQL の移行を中心に収録（他ソース・Oracle 変換などの詳細は gcloud / REST の機械生成分を参照）

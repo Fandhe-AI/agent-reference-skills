@@ -10,12 +10,12 @@ skills/gcp-bigquery/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0 の help（3 グループ）
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1 の help（3 グループ）
       README.md
       biglake/                    # Lakehouse（旧 BigLake。グループ名は biglake のまま）
         README.md
-        biglake-<sub>.md          # 8 ファイル（data-product-sharing / delta-sharing / hive catalogs・databases・tables /
-                                  # iceberg catalogs・namespaces・tables）
+        biglake-<sub>.md          # ファイル: data-product-sharing / delta-sharing / hive catalogs・databases・tables /
+                                  # iceberg catalogs・namespaces・tables・views
       bq/                         # bq グループ（alpha 中心）
         README.md
         bq-<sub>.md               # 6 ファイル（datasets / jobs / migration / migration-workflows / query / tables）
@@ -130,7 +130,7 @@ skills/gcp-bigquery/
       <page>.md
 ```
 
-`references/gcloud/` のグループ（3）: `biglake` / `bq` / `data-catalog`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。`bq` グループは `migration-workflows` を除いて alpha のみ、`data-catalog` の `crawlers` と `crawler-runs` は alpha のみ、`biglake` の `data-product-sharing` と `delta-sharing` は alpha と GA（beta なし）、`hive` と `iceberg` は alpha・beta・GA（gcloud 593.0.0 の生成ページで確認）。
+`references/gcloud/` のグループ（3）: `biglake` / `bq` / `data-catalog`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。`bq` グループは `migration-workflows` を除いて alpha のみ、`data-catalog` の `crawlers` と `crawler-runs` は alpha のみ、`biglake` の `data-product-sharing` と `delta-sharing` は alpha と GA（beta なし）、`hive` と `iceberg` は alpha・beta・GA（ただし `iceberg views` は alpha・beta のみ）（gcloud 593.0.0 / 596.0.1 の生成ページで確認）。
 
 `references/rest/` `references/rest-schemas/` の API（9）: `analyticshub` / `biglake` / `bigquery` / `bigqueryconnection` / `bigquerydatapolicy` / `bigquerydatatransfer` / `bigqueryreservation` / `datacatalog` / `dataform`。
 

@@ -167,6 +167,40 @@ Per-environment migrations:
 - Migrations are atomic and cannot be gradually deployed; new Worker versions containing new migrations cannot be uploaded (`wrangler versions upload`).
 - TOML inline tables do not allow line breaks, though the surrounding inline array may.
 - To move to the declarative flow, see the exports migration page. Wrangler configuration details are in the cloudflare-wrangler skill.
+- Source: https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
+
+### REST API migrations format
+
+Unlike Wrangler's `migrations` array, the Workers script upload endpoint (`PUT /accounts/{account_id}/workers/scripts/{script_name}`) accepts `migrations` as a single object in the upload `metadata` JSON.
+
+For a single-step migration, place migration directives directly on the object:
+
+```json
+{
+	"migrations": {
+		"new_tag": "v1",
+		"new_sqlite_classes": ["MyDO"]
+	}
+}
+```
+
+For multiple steps in one upload, pass a `steps` array inside the object:
+
+```json
+{
+	"migrations": {
+		"new_tag": "v2",
+		"old_tag": "v1",
+		"steps": [
+			{
+				"new_sqlite_classes": ["AnotherDO"]
+			}
+		]
+	}
+}
+```
+
+On a first-time deploy, omit `old_tag` or set it to `""`. Passing a non-empty `old_tag` when no prior migration tag exists fails with HTTP `412` (error `10079`). On later migrations, set `old_tag` to the currently deployed tag and `new_tag` to the new tag.
 
 ## Related
 

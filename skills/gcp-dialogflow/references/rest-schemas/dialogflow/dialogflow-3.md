@@ -919,7 +919,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `currentPage` | GoogleCloudDialogflowCxV3beta1Page | — |
 | `diagnosticInfo` | `map<string, any>` | — |
-| `differences` | `array<GoogleCloudDialogflowCxV3beta1TestRunDifference>` | — |
+| `differences` | `array<GoogleCloudDialogflowCxV3beta1TestRunDifference>` | Output only. |
 | `sessionParameters` | `map<string, any>` | — |
 | `status` | GoogleRpcStatus | — |
 | `textResponses` | `array<GoogleCloudDialogflowCxV3beta1ResponseMessageText>` | — |
@@ -1106,7 +1106,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `name` | string | — |
 | `testCasesConfig` | GoogleCloudDialogflowCxV3beta1EnvironmentTestCasesConfig | — |
-| `updateTime` | string (google-datetime) | — |
+| `updateTime` | string (google-datetime) | Output only. |
 | `versionConfigs` | `array<GoogleCloudDialogflowCxV3beta1EnvironmentVersionConfig>` | — |
 | `webhookConfig` | GoogleCloudDialogflowCxV3beta1EnvironmentWebhookConfig | — |
 
@@ -1142,7 +1142,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `event` | string | — |
-| `name` | string | — |
+| `name` | string | Output only. |
 | `targetFlow` | string | — |
 | `targetPage` | string | — |
 | `targetPlaybook` | string | — |
@@ -1160,15 +1160,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `actions` | `array<GoogleCloudDialogflowCxV3beta1Action>` | — |
 | `conversationState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `description` | string | — |
 | `displayName` | string | — |
 | `languageCode` | string | — |
 | `name` | string | — |
 | `playbookInput` | GoogleCloudDialogflowCxV3beta1PlaybookInput | — |
 | `playbookOutput` | GoogleCloudDialogflowCxV3beta1PlaybookOutput | — |
-| `tokenCount` | string (int64) | — |
-| `updateTime` | string (google-datetime) | — |
+| `tokenCount` | string (int64) | Output only. |
+| `updateTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3beta1ExceptionDetail` fields
 
@@ -1375,7 +1375,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 | `flowState` | string enum | — Values: `OUTPUT_STATE_UNSPECIFIED`, `OUTPUT_STATE_OK`, `OUTPUT_STATE_CANCELLED`, `OUTPUT_STATE_FAILED`, `OUTPUT_STATE_ESCALATED`, `OUTPUT_STATE_PENDING`. |
 | `inputActionParameters` | `map<string, any>` | — |
@@ -1392,14 +1392,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 
 ### `GoogleCloudDialogflowCxV3beta1FlowTransition` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | — |
+| `displayName` | string | Output only. |
 | `flow` | string | — |
 | `inputActionParameters` | `map<string, any>` | — Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 
@@ -1695,7 +1695,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `content` | string (byte) | — |
+| `content` | string (byte) | Output only. |
 
 ### `GoogleCloudDialogflowCxV3beta1InlineSchema` fields
 
@@ -1771,7 +1771,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string | — |
+| `id` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowCxV3beta1IntentTrainingPhrasePart>` | — |
 | `repeatCount` | integer (int32) | — |
 

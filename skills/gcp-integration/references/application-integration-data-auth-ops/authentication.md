@@ -78,7 +78,7 @@ The preferred method is workload identity federation (see "Set up ADC for on-pre
 - The run-as identity change for integration runs is on the prepare-for-authorization-changes page; roles for the API are on the access-control page.
 - After authentication you must be authorized through IAM (https://docs.cloud.google.com/application-integration/docs/access-control).
 - Omitted: the PowerShell variant of the REST example. The source documents REST as the only programmatic access path.
-- Source: https://docs.cloud.google.com/application-integration/docs/authentication (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/authentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

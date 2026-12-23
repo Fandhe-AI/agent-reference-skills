@@ -27,6 +27,13 @@ gcloud network-connectivity service-connection-policies create POLICY_NAME \
 - Enable the required APIs (listed in the "Before you begin" section of the create-instances page). The Network Connectivity and Service Consumer Management APIs are mandatory; without them instance creation operations fail.
 - The Valkey Admin needs the full network name in the format `projects/NETWORK_PROJECT_ID/global/networks/NETWORK_ID` from the Network Admin.
 
+### IPv6 client connectivity prerequisites (Preview)
+
+To create an instance with an IPv6 endpoint, also:
+
+- Enable internal IPv6 on the consumer VPC network.
+- Make the `gcp-memorystore` service connection policy reference at least one subnetwork with `stackType` `IPV4_IPV6` or `IPV6_ONLY`.
+
 ## Options / Props
 
 | Item | Value |
@@ -40,6 +47,14 @@ gcloud network-connectivity service-connection-policies create POLICY_NAME \
 | Client port | 6379 (requests topology) |
 | Data node ports | 11000-13047; allow 6379 and all ports in this range in the firewall |
 | Reserved addresses | discovery endpoint (client entry point) and internal backend (management/operations) |
+
+### IPv6 limitations (Preview)
+
+- Private Service Connect automation reserves two `/96` internal IPv6 ranges per instance from your subnetwork (discovery or primary traffic, and port-mapping or reader traffic).
+- The IP version is selected only at instance creation; you can't change between IPv4 and IPv6. To migrate, back up the IPv4 instance and restore to an IPv6 instance.
+- Each IPv6 instance connects to one consumer VPC network (multiple VPC networks are not supported).
+- Dual-stack endpoints are not supported; all connections for an endpoint use either IPv4 or IPv6.
+- Only automatically registered connections (`PscAutoConnection`); user-registered connections and customer-provided static IPv6 addresses are not supported.
 
 ### Supported architectures
 
@@ -55,7 +70,7 @@ gcloud network-connectivity service-connection-policies create POLICY_NAME \
 - Memorystore for Valkey supports only PSC endpoints deployed through a policy in the same project as the instance (automatic path); other projects need the multiple-VPC procedures.
 - Managed Valkey / Redis / Memcached on Google Cloud; distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`). IAM basics are in `gcp-foundation`.
 - Source inconsistency: the source's overview says Memorystore for Valkey "only" uses Private Service Connect service connectivity automation, while its FAQ says a service connection policy is optional when using user-registered PSC connections. Both paths are described here.
-- Source: https://docs.cloud.google.com/memorystore/docs/valkey/networking (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/valkey/networking (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the IPv6 sections are in the HTML version of the page, not in its `.md.txt` twin)
 
 ## Related
 

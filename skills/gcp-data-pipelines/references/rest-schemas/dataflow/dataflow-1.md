@@ -362,7 +362,7 @@ Message types referenced by the methods listed under `references/rest/dataflow/`
 
 ### `JobMetadata`
 
-- Metadata available primarily for filtering jobs. Will be included in the ListJob response and Job SUMMARY view.
+- Metadata available primarily for filtering jobs. Will be included in the `ListJobs` response and Job `SUMMARY` view.
 - Version: v1b3
 
 ### `JobMetrics`
@@ -1295,6 +1295,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `autoVmSelectionEnabled` | boolean | Output only. Indicates whether Auto VM Selection (https://cloud.google.com/dataflow/docs/guides/auto-vm-selection) is enabled for the job. Set to `true` on a best-effort basis once any worker pool of the job was created with Auto VM Selection. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. |
 | `clientRequestId` | string | The client's unique identifier of the job, re-used across retried attempts. If this field is set, the service will ensure its uniqueness. The request to create a job will fail if the service has knowledge of a previously submitted job with the same client's ID and job name. The caller may use this field to ensure idempotence of job creation across retried attempts to create a job. By default, the field is empty and, in that case, the service ignores it. |
 | `createTime` | string (google-datetime) | The timestamp when the job was initially created. Immutable and set by the Cloud Dataflow service. |
 | `createdFromSnapshotId` | string | If this is specified, the job's initial state is populated from the given snapshot. |
@@ -1303,12 +1304,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `environment` | Environment | Optional. The environment for the job. |
 | `executionInfo` | JobExecutionInfo | Deprecated. |
 | `id` | string | The unique ID of this job. This field is set by the Dataflow service when the job is created, and is immutable for the life of the job. |
-| `jobMetadata` | JobMetadata | This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for ListJobs and all GetJob views SUMMARY and higher. |
+| `jobMetadata` | JobMetadata | This field is populated by the Dataflow service to support filtering jobs by the metadata values provided here. Populated for `ListJobs` and all `GetJob` views `SUMMARY` and higher. |
 | `labels` | `map<string, string>` | User-defined labels for this job. The labels map can contain no more than 64 entries. Entries of the labels map are UTF8 strings that comply with the following restrictions: \* Keys must conform to regexp: \[\p{Ll}\p{Lo}\]\[\p{Ll}\p{Lo}\p{N}\_-\]{0,62} (restored from the source proto; see Notes) \* Values must conform to regexp: \[\p{Ll}\p{Lo}\p{N}\_-\]{0,63} \* Both keys and values are additionally constrained to be <= 128 bytes in size. |
 | `location` | string | Optional. The regional endpoint (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints) that contains this job. |
 | `name` | string | Optional. The user-specified Dataflow job name. Only one active job with a given name can exist in a project within one region at any given time. Jobs in different regions can have the same name. If a caller attempts to create a job with the same name as an active job that already exists, the attempt returns the existing job. The name must match the regular expression `[a-z]([-a-z0-9]{0,1022}[a-z0-9])?` |
 | `pausable` | boolean | Output only. Indicates whether the job can be paused. |
-| `pipelineDescription` | PipelineDescription | Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with JOB_VIEW_DESCRIPTION or JOB_VIEW_ALL. |
+| `pipelineDescription` | PipelineDescription | Preliminary field: The format of this data may change at any time. A description of the user pipeline and stages through which it is executed. Created by Cloud Dataflow service. Only retrieved with `JOB_VIEW_DESCRIPTION` or `JOB_VIEW_ALL`. |
 | `projectId` | string | The ID of the Google Cloud project that the job belongs to. |
 | `replaceJobId` | string | If this job is an update of an existing job, this field is the job ID of the job it replaced. When sending a `CreateJobRequest`, you can update a job by specifying it here. The job named here is stopped, and its intermediate state is transferred to this job. |
 | `replacedByJobId` | string | If another job is an update of this job (and thus, this job is in `JOB_STATE_UPDATED`), this field contains the ID of that job. |
@@ -1319,7 +1320,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `serviceResources` | ServiceResources | Output only. Resources used by the Dataflow Service to run the job. |
 | `stageStates` | `array<ExecutionStageState>` | This field may be mutated by the Cloud Dataflow service; callers cannot mutate it. |
 | `startTime` | string (google-datetime) | The timestamp when the job was started (transitioned to JOB_STATE_PENDING). Flexible resource scheduling jobs are started with some delay after job creation, so start_time is unset before start and is updated when the job is started by the Cloud Dataflow service. For other jobs, start_time always equals to create_time and is immutable and set by the Cloud Dataflow service. |
-| `steps` | `array<Step>` | Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with JOB_VIEW_ALL. |
+| `steps` | `array<Step>` | Exactly one of step or steps_location should be specified. The top-level steps that constitute the entire job. Only retrieved with `JOB_VIEW_ALL`. |
 | `stepsLocation` | string | The Cloud Storage location where the steps are stored. |
 | `tempFiles` | `array<string>` | A set of files the system should be aware of that are used for temporary storage. These temporary files will be removed on job completion. No duplicates are allowed. No file patterns are supported. The supported files are: Google Cloud Storage: storage.googleapis.com/{bucket}/{object} bucket.storage.googleapis.com/{object} |
 | `transformNameMapping` | `map<string, string>` | Optional. The map of transform name prefixes of the job to be replaced to the corresponding name prefixes of the new job. |
@@ -1935,7 +1936,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1b3 of `dataflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dataflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1b3 (revision 20261018) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dataflow.v1b3.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1b3 of `dataflow` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/dataflow.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1b3 (revision 20261116) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/dataflow.v1b3.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the source proto: the label key regular expression of `Job.labels` lost its bracket expressions in the Discovery document (shown as `\p{Ll}\p{Lo}{0,62}`); the proto comment reads "Keys must conform to regexp:  `[\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}`" (backticks added) (`google/dataflow/v1beta3/jobs.proto`, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/dataflow/v1beta3/jobs.proto, commit `97f6460`, retrieved 2026-11-28).
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.

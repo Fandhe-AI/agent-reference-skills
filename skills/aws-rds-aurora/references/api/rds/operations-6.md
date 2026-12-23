@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
 # Amazon Relational Database Service operations (rds) (part 6/9)
@@ -16,7 +16,7 @@ Operations of `rds` (sdkId `RDS`, protocol `awsQuery`), from the Smithy model. N
 - HTTP: `POST /` with `Action=ModifyDBCluster`
 - CLI: `aws rds modify-db-cluster`
 - boto3: `modify_db_cluster` (client `rds`)
-- IAM actions: `rds:DisableInternetAccessGateway`, `rds:EnableVpcNetworking`, `rds:ModifyDBCluster`, `rds:ModifyDBInstance`, `iam:PassRole`
+- IAM actions: `rds:DisableInternetAccessGateway`, `rds:DisableVpcNetworking`, `rds:EnableInternetAccessGateway`, `rds:EnableVpcNetworking`, `rds:ModifyDBCluster`, `rds:ModifyDBInstance`, `iam:PassRole`
 
 Request (`ModifyDBClusterMessage`):
 
@@ -73,6 +73,7 @@ Request (`ModifyDBClusterMessage`):
 | `EnableInternetAccessGateway` | boolean | no |  | Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC.<br>Set to `true` together with `EnableVPCNetworking` set to `false` to move the DB cluster out of its VPC. Set to `false` together with `EnableVPCNetworking` set to `true` to move the DB cluster into a VPC. A DB cluster can't use VPC networking and an internet access gateway at the same time.<br>Valid for Cluster Type: Aurora PostgreSQL DB clusters only |
 | `EnableVPCNetworking` | boolean | no |  | Specifies whether VPC networking is enabled for the DB cluster. Set to `false` to disable VPC networking for the DB cluster.<br>A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set `EnableInternetAccessGateway` and `EnableIAMDatabaseAuthentication` to `true`, and set `MasterUserAuthenticationType` to `iam-db-auth`.<br>Set to `true` to re-enable VPC networking for a DB cluster that uses an internet access gateway. You can also specify `DBSubnetGroupName`, `VpcSecurityGroupIds`, and `NetworkType`.<br>The change is applied during the next maintenance window unless `ApplyImmediately` is enabled.<br>To move a DB cluster that already uses VPC networking to a different DB subnet group, you don't need to set this parameter. Specify `DBSubnetGroupName` instead.<br>Valid for Cluster Type: Aurora PostgreSQL DB clusters only |
 | `DBSubnetGroupName` | string | no |  | The DB subnet group for the DB cluster.<br>Specify this parameter for one of these purposes:<br>- To move an Aurora MySQL or Aurora PostgreSQL DB cluster that uses VPC networking to a different DB subnet group. The new DB subnet group can be in the same VPC or in a different VPC.<br>- To enable VPC networking for an Aurora PostgreSQL DB cluster that uses an internet access gateway. Set `EnableVPCNetworking` to `true` and `EnableInternetAccessGateway` to `false`.<br>When you move a DB cluster to a different DB subnet group, you don't need to set `EnableVPCNetworking`. If you set it to `false`, Aurora rejects the request. Security groups in `VpcSecurityGroupIds` must belong to the VPC of the new DB subnet group. If you don't specify `VpcSecurityGroupIds`, the DB cluster uses the default security group of that VPC. If you don't specify `NetworkType`, the DB cluster uses `IPV4`. Both defaults apply even if the DB cluster stays in the same VPC.<br>An outage occurs during the move. The DB cluster uses VPC networking before, during, and after the move, and the move doesn't turn on an internet access gateway. If you specify the DB subnet group that the DB cluster already uses, the DB cluster isn't moved. The change is applied during the next maintenance window unless `ApplyImmediately` is enabled.<br>Aurora rejects the move if the DB cluster:<br>- Is a member of an Aurora global database.<br>- Uses Aurora Limitless Database.<br>- Is a cross-Region or in-Region read replica, or is the source of one. Aurora Replicas in the DB cluster don't block the move.<br>- Has enhanced binlog (Aurora MySQL), enhanced logical replication (Aurora PostgreSQL), or Babelfish turned on.<br>- Is a target of an RDS Proxy.<br>- Is part of a blue/green deployment.<br>- Is the source of a zero-ETL integration.<br>- Has a database activity stream that isn't stopped.<br>The move also fails if the DB cluster is switching to a different DB cluster parameter group, or if a change to enhanced binlog, enhanced logical replication, or Babelfish is pending in its DB cluster parameter group. Apply the change, and reboot if required, before you move the DB cluster.<br>If the move fails, Aurora returns the DB cluster to its original DB subnet group and cancels the change. To try again, call `ModifyDBCluster` again.<br>Aurora can't always return the DB cluster. If the move fails after Aurora starts to update the DB cluster endpoints, or if the rollback fails, the change doesn't complete. If Aurora can't restore the original network configuration, the DB instances in the DB cluster enter the `incompatible-network` state. In these cases, contact Amazon Web Services Support.<br>Valid for Cluster Type: Aurora DB clusters only<br>Default: If you don't specify this parameter when you enable VPC networking, the DB cluster uses the default DB subnet group for your Amazon Web Services account.<br>Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in.<br>Example: `mydbsubnetgroup` |
+| `DBClusterGroupUpgradeWave` | integer | no | range 1..10 | The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.<br>You can set this only for a DB cluster that belongs to a DB cluster group.<br>Constraints: Must be a value from 1 to 10. |
 
 Response (`ModifyDBClusterResult`):
 
@@ -82,7 +83,7 @@ Response (`ModifyDBClusterResult`):
 
 Errors: [`DBClusterAlreadyExistsFault`](shapes-1.md#dbclusteralreadyexistsfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBClusterParameterGroupNotFoundFault`](shapes-1.md#dbclusterparametergroupnotfoundfault), [`DBInstanceAlreadyExistsFault`](shapes-1.md#dbinstancealreadyexistsfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSecurityGroupStateFault`](shapes-2.md#invaliddbsecuritygroupstatefault), [`InvalidDBSubnetGroupStateFault`](shapes-2.md#invaliddbsubnetgroupstatefault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotAvailableFault`](shapes-3.md#storagetypenotavailablefault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 24687-24765 of the model file, verbatim): To modify a DB cluster to disable VPC networking
+Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 29008-29086 of the model file, verbatim): To modify a DB cluster to disable VPC networking
 
 ```json
           {
@@ -166,7 +167,7 @@ Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 24687-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 24766-24839 of the model file, verbatim): To modify a DB cluster to re-enable VPC networking
+Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 29087-29160 of the model file, verbatim): To modify a DB cluster to re-enable VPC networking
 
 ```json
           {
@@ -245,7 +246,7 @@ Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 24766-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 24840-24916 of the model file, verbatim): To move a DB cluster to a different VPC
+Example from the model (`smithy.api#examples` of `ModifyDBCluster`, lines 29161-29237 of the model file, verbatim): To move a DB cluster to a different VPC
 
 ```json
           {
@@ -361,7 +362,7 @@ Response (`DBClusterEndpoint`):
 
 Errors: [`DBClusterEndpointNotFoundFault`](shapes-1.md#dbclusterendpointnotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBClusterEndpoint`, lines 24948-24975 of the model file, verbatim): To modify a custom DB cluster endpoint
+Example from the model (`smithy.api#examples` of `ModifyDBClusterEndpoint`, lines 29269-29296 of the model file, verbatim): To modify a custom DB cluster endpoint
 
 ```json
           {
@@ -417,7 +418,7 @@ Response (`DBClusterParameterGroupNameMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBClusterParameterGroup`, lines 25346-25367 of the model file, verbatim): To modify parameters in a DB cluster parameter group
+Example from the model (`smithy.api#examples` of `ModifyDBClusterParameterGroup`, lines 29833-29854 of the model file, verbatim): To modify parameters in a DB cluster parameter group
 
 ```json
           {
@@ -469,7 +470,7 @@ Response (`ModifyDBClusterSnapshotAttributeResult`):
 
 Errors: [`DBClusterSnapshotNotFoundFault`](shapes-1.md#dbclustersnapshotnotfoundfault), [`InvalidDBClusterSnapshotStateFault`](shapes-2.md#invaliddbclustersnapshotstatefault), [`SharedSnapshotQuotaExceededFault`](shapes-2.md#sharedsnapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBClusterSnapshotAttribute`, lines 25429-25452 of the model file, verbatim): To modify a DB cluster snapshot attribute
+Example from the model (`smithy.api#examples` of `ModifyDBClusterSnapshotAttribute`, lines 29916-29939 of the model file, verbatim): To modify a DB cluster snapshot attribute
 
 ```json
           {
@@ -585,7 +586,7 @@ Response (`ModifyDBInstanceResult`):
 
 Errors: [`AuthorizationNotFoundFault`](shapes-1.md#authorizationnotfoundfault), [`BackupPolicyNotFoundFault`](shapes-1.md#backuppolicynotfoundfault), [`CertificateNotFoundFault`](shapes-1.md#certificatenotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBInstanceAlreadyExistsFault`](shapes-1.md#dbinstancealreadyexistsfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`DBSecurityGroupNotFoundFault`](shapes-1.md#dbsecuritygroupnotfoundfault), [`DBUpgradeDependencyFailureFault`](shapes-1.md#dbupgradedependencyfailurefault), [`DomainNotFoundFault`](shapes-1.md#domainnotfoundfault), [`InsufficientDBInstanceCapacityFault`](shapes-2.md#insufficientdbinstancecapacityfault), [`InvalidDBCapacityReservationStateFault`](shapes-2.md#invaliddbcapacityreservationstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidDBSecurityGroupStateFault`](shapes-2.md#invaliddbsecuritygroupstatefault), [`InvalidVPCNetworkStateFault`](shapes-2.md#invalidvpcnetworkstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault), [`NetworkTypeNotSupported`](shapes-2.md#networktypenotsupported), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault), [`ProvisionedIopsNotAvailableInAZFault`](shapes-2.md#provisionediopsnotavailableinazfault), [`StorageQuotaExceededFault`](shapes-3.md#storagequotaexceededfault), [`StorageTypeNotSupportedFault`](shapes-3.md#storagetypenotsupportedfault), [`TenantDatabaseQuotaExceededFault`](shapes-3.md#tenantdatabasequotaexceededfault), [`VpcEncryptionControlViolationException`](shapes-3.md#vpcencryptioncontrolviolationexception)
 
-Example from the model (`smithy.api#examples` of `ModifyDBInstance`, lines 25589-25631 of the model file, verbatim): To modify a DB instance
+Example from the model (`smithy.api#examples` of `ModifyDBInstance`, lines 30076-30118 of the model file, verbatim): To modify a DB instance
 
 ```json
           {
@@ -656,7 +657,7 @@ Response (`DBParameterGroupNameMessage`):
 
 Errors: [`DBParameterGroupNotFoundFault`](shapes-1.md#dbparametergroupnotfoundfault), [`InvalidDBParameterGroupStateFault`](shapes-2.md#invaliddbparametergroupstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBParameterGroup`, lines 26072-26088 of the model file, verbatim): To modify a DB parameter group
+Example from the model (`smithy.api#examples` of `ModifyDBParameterGroup`, lines 30559-30575 of the model file, verbatim): To modify a DB parameter group
 
 ```json
           {
@@ -839,7 +840,7 @@ Response (`ModifyDBSnapshotResult`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBSnapshot`, lines 26484-26517 of the model file, verbatim): To modify a DB snapshot
+Example from the model (`smithy.api#examples` of `ModifyDBSnapshot`, lines 30971-31004 of the model file, verbatim): To modify a DB snapshot
 
 ```json
           {
@@ -903,7 +904,7 @@ Response (`ModifyDBSnapshotAttributeResult`):
 
 Errors: [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`InvalidDBSnapshotStateFault`](shapes-2.md#invaliddbsnapshotstatefault), [`SharedSnapshotQuotaExceededFault`](shapes-2.md#sharedsnapshotquotaexceededfault)
 
-Example from the model (`smithy.api#examples` of `ModifyDBSnapshotAttribute`, lines 26543-26568 of the model file, verbatim): To allow two AWS accounts to restore a DB snapshot
+Example from the model (`smithy.api#examples` of `ModifyDBSnapshotAttribute`, lines 31030-31055 of the model file, verbatim): To allow two AWS accounts to restore a DB snapshot
 
 ```json
           {
@@ -934,7 +935,7 @@ Example from the model (`smithy.api#examples` of `ModifyDBSnapshotAttribute`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyDBSnapshotAttribute`, lines 26569-26592 of the model file, verbatim): To prevent an AWS account from restoring a DB snapshot
+Example from the model (`smithy.api#examples` of `ModifyDBSnapshotAttribute`, lines 31056-31079 of the model file, verbatim): To prevent an AWS account from restoring a DB snapshot
 
 ```json
           {
@@ -987,7 +988,7 @@ Response (`ModifyDBSubnetGroupResult`):
 
 Errors: [`DBSubnetGroupDoesNotCoverEnoughAZs`](shapes-1.md#dbsubnetgroupdoesnotcoverenoughazs), [`DBSubnetGroupNotFoundFault`](shapes-1.md#dbsubnetgroupnotfoundfault), [`DBSubnetQuotaExceededFault`](shapes-1.md#dbsubnetquotaexceededfault), [`InvalidDBSubnetGroupStateFault`](shapes-2.md#invaliddbsubnetgroupstatefault), [`InvalidSubnet`](shapes-2.md#invalidsubnet), [`SubnetAlreadyInUse`](shapes-3.md#subnetalreadyinuse)
 
-Example from the model (`smithy.api#examples` of `ModifyDBSubnetGroup`, lines 26714-26766 of the model file, verbatim): To modify a DB subnet group
+Example from the model (`smithy.api#examples` of `ModifyDBSubnetGroup`, lines 31201-31253 of the model file, verbatim): To modify a DB subnet group
 
 ```json
           {
@@ -1071,7 +1072,7 @@ Response (`ModifyEventSubscriptionResult`):
 
 Errors: [`EventSubscriptionQuotaExceededFault`](shapes-1.md#eventsubscriptionquotaexceededfault), [`SNSInvalidTopicFault`](shapes-2.md#snsinvalidtopicfault), [`SNSNoAuthorizationFault`](shapes-2.md#snsnoauthorizationfault), [`SNSTopicArnNotFoundFault`](shapes-2.md#snstopicarnnotfoundfault), [`SubscriptionCategoryNotFoundFault`](shapes-3.md#subscriptioncategorynotfoundfault), [`SubscriptionNotFoundFault`](shapes-3.md#subscriptionnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ModifyEventSubscription`, lines 26843-26866 of the model file, verbatim): To modify an event subscription
+Example from the model (`smithy.api#examples` of `ModifyEventSubscription`, lines 31436-31459 of the model file, verbatim): To modify an event subscription
 
 ```json
           {
@@ -1126,7 +1127,7 @@ Response (`ModifyGlobalClusterResult`):
 
 Errors: [`GlobalClusterAlreadyExistsFault`](shapes-2.md#globalclusteralreadyexistsfault), [`GlobalClusterNotFoundFault`](shapes-2.md#globalclusternotfoundfault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`InvalidGlobalClusterStateFault`](shapes-2.md#invalidglobalclusterstatefault)
 
-Example from the model (`smithy.api#examples` of `ModifyGlobalCluster`, lines 26950-26970 of the model file, verbatim): To modify a global database cluster
+Example from the model (`smithy.api#examples` of `ModifyGlobalCluster`, lines 31543-31563 of the model file, verbatim): To modify a global database cluster
 
 ```json
           {
@@ -1221,7 +1222,7 @@ Example from the model (`smithy.api#examples` of `ModifyIntegration`, lines 3164
 
 - Modifies an existing option group.
 - HTTP: `POST /` with `Action=ModifyOptionGroup`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `modify_option_group` (client `rds`)
 - IAM actions: `rds:ModifyOptionGroup`, `iam:PassRole`
 
@@ -1242,7 +1243,7 @@ Response (`ModifyOptionGroupResult`):
 
 Errors: [`InvalidOptionGroupStateFault`](shapes-2.md#invalidoptiongroupstatefault), [`OptionGroupNotFoundFault`](shapes-2.md#optiongroupnotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ModifyOptionGroup`, lines 27122-27140 of the model file, verbatim): To modify an option group
+Example from the model (`smithy.api#examples` of `ModifyOptionGroup`, lines 31721-31739 of the model file, verbatim): To modify an option group
 
 ```json
           {
@@ -1319,7 +1320,7 @@ Response (`PromoteReadReplicaResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault)
 
-Example from the model (`smithy.api#examples` of `PromoteReadReplica`, lines 28759-28773 of the model file, verbatim): To promote a read replica
+Example from the model (`smithy.api#examples` of `PromoteReadReplica`, lines 33497-33511 of the model file, verbatim): To promote a read replica
 
 ```json
           {
@@ -1431,7 +1432,7 @@ Response (`RebootDBInstanceResult`):
 
 Errors: [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
 
-Example from the model (`smithy.api#examples` of `RebootDBInstance`, lines 29154-29174 of the model file, verbatim): To reboot a DB instance
+Example from the model (`smithy.api#examples` of `RebootDBInstance`, lines 33892-33912 of the model file, verbatim): To reboot a DB instance
 
 ```json
           {
@@ -1459,16 +1460,15 @@ Example from the model (`smithy.api#examples` of `RebootDBInstance`, lines 29154
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/rds/2014-10-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/rds/2014-10-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Omitted: the official example of `PurchaseReservedDBInstancesOffering` ("To purchase a reserved DB instance") is not shown: its input sets `ReservedDBInstancesOfferingId`, a required member of `PurchaseReservedDBInstancesOfferingMessage` (`smithy.api#required` in the same model), to an empty string, so the example cannot be run as written.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `ModifyDBClusterParameterGroup` says "Changes to static parameters are applied only after the DB cluster is rebooted, which can be done using `RebootDBCluster` operation."; `RebootDBCluster` is for a non-Aurora Multi-AZ DB cluster only (its model documentation in the same model has the sentence quoted below), and for Aurora the Amazon Aurora User Guide (Modifying parameters in a DB cluster parameter group, https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithParamGroups.ModifyingCluster.html, retrieved 2026-12-13) states "Reboot the primary (writer) DB instance in the cluster to apply the changes to it." and "Then reboot the reader DB instances to apply the changes to them.", and its page Rebooting a DB instance within an Aurora cluster (https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-reboot-db-instance.html, retrieved 2026-12-13) says to call the `RebootDBInstance` operation to reboot a DB instance by using the Amazon RDS API. The API Reference page of `ModifyDBClusterParameterGroup` (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterParameterGroup.html, retrieved 2026-12-13) repeats the model text. The Amazon RDS API Reference (RebootDBCluster) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RebootDBCluster.html, retrieved 2026-12-13) states "Use this operation only for a non-Aurora Multi-AZ DB cluster.". The page shows the corrected text "Modifies the parameters of a DB cluster parameter group. To modify more than one parameter, submit a list of the following: `ParameterName`, `ParameterValue`, and `ApplyMethod`. A maximum of 20 parameters can be modified in a single request.<br>Important:<br>There are two types of parameters - dynamic parameters and static parameters. Changes to dynamic parameters are applied to the DB cluster immediately without a reboot. Changes to static parameters are applied only after the DB cluster is rebooted. For an Aurora DB cluster, reboot the writer DB instance and then the reader DB instances with the `RebootDBInstance` operation; the `RebootDBCluster` operation is only for a non-Aurora Multi-AZ DB cluster. You can use the Parameter Groups option of the [Amazon RDS console](https://console.aws.amazon.com/rds/) or the `DescribeDBClusterParameters` operation to verify that your DB cluster parameter group has been created or modified.<br>For more information on Amazon Aurora DB clusters, see [What is Amazon Aurora?](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) in the Amazon Aurora User Guide.<br>For more information on Multi-AZ DB clusters, see [Multi-AZ DB cluster deployments](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html) in the Amazon RDS User Guide." instead of the model text.
 - Corrected from the official docs: the model documentation of `ModifyDBClusterMessage.DatabaseInsightsMode` says "you must set the PerformanceInsightsEnabled parameter to true"; the request of `ModifyDBCluster` (`ModifyDBClusterMessage`) has no `PerformanceInsightsEnabled` member, and the request parameter that turns on Performance Insights is `EnablePerformanceInsights` (`PerformanceInsightsEnabled` is a member of the `DBCluster` response structure); the same applies to the second sentence about changing from `advanced` to `standard`. The API Reference page repeats the model text under `DatabaseInsightsMode`. The Amazon RDS API Reference (ModifyDBCluster, request parameter `EnablePerformanceInsights`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBCluster.html, retrieved 2026-12-13) states "Specifies whether to turn on Performance Insights for the DB cluster.". The table shows the corrected text "Specifies the mode of Database Insights to enable for the DB cluster.<br>If you change the value from `standard` to `advanced`, you must set the `EnablePerformanceInsights` parameter to `true` and the `PerformanceInsightsRetentionPeriod` parameter to 465.<br>If you change the value from `advanced` to `standard`, you can set the `EnablePerformanceInsights` parameter to `true` to collect detailed database counter and per-query metrics.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters" instead of the model text.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the sections `ModifyIntegration` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -117,7 +117,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+parent}/connections`
 - Creates a new Connection in a given project and location.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `Connection`; Response: `Operation`
 
 ### `developerconnect.projects.locations.connections.delete`
@@ -157,7 +157,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+name}:addPullRequestComment`
 - Add a comment to a Pull Request.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `AddGitRepositoryLinkPullRequestCommentRequest`; Response: `PullRequestComment`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.addPullRequestReviewComment`
@@ -165,7 +165,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+name}:addPullRequestReviewComment`
 - Add a review comment (inline on diff) to a Pull Request.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `AddGitRepositoryLinkPullRequestReviewCommentRequest`; Response: `PullRequestReviewComment`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.create`
@@ -173,7 +173,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+parent}/gitRepositoryLinks`
 - Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure the Git Repository to send webhook events to Developer Connect. Connections that use Firebase GitHub Application will have events forwarded to the Firebase service. Connections that use Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other Connections will have events forwarded to Cloud Build.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `GitRepositoryLink`; Response: `Operation`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.delete`
@@ -189,7 +189,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:diffCommit`
 - Diff commits for a GitRepositoryLink.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `DiffGitRepositoryLinkCommitResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchCommit`
@@ -197,7 +197,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:fetchCommit`
 - Fetch Commit details from a Git repository link.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `FetchGitRepositoryLinkCommitResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchCommitList`
@@ -205,7 +205,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:fetchCommitList`
 - Fetch a list of Commits from a Git repository link.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `FetchGitRepositoryLinkCommitListResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchFileBlame`
@@ -213,7 +213,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:fetchFileBlame`
 - Fetches blame information for a file or line range in a file.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `FetchGitRepositoryLinkFileBlameResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchGitRefs`
@@ -229,7 +229,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:fetchPullRequest`
 - Fetch Pull Request details from a Git repository link.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `PullRequest`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchPullRequestList`
@@ -237,7 +237,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}:fetchPullRequestList`
 - Fetches a list of Pull Requests from the remote repository.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `FetchGitRepositoryLinkPullRequestListResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.fetchReadToken`
@@ -269,7 +269,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+parent}/gitRepositoryLinks`
 - Lists GitRepositoryLinks in the parent `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `ListGitRepositoryLinksResponse`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.modifyPullRequest`
@@ -277,7 +277,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+name}:modifyPullRequest`
 - Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `ModifyGitRepositoryLinkPullRequestRequest`; Response: `PullRequest`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.openPullRequest`
@@ -285,7 +285,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+name}:openPullRequest`
 - Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `OpenGitRepositoryLinkPullRequestRequest`; Response: `PullRequest`
 
 ### `developerconnect.projects.locations.connections.gitRepositoryLinks.processBitbucketCloudWebhook`
@@ -321,7 +321,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+parent}/connections`
 - Lists Connections in a given project and location.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `ListConnectionsResponse`
 
 ### `developerconnect.projects.locations.connections.patch`
@@ -417,7 +417,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `POST https://developerconnect.googleapis.com/v1/{+name}:cancel`
 - Starts asynchronous cancellation on a long-running operation. The server makes a best effort to cancel the operation, but success is not guaranteed. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`. Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: `CancelOperationRequest`; Response: `Empty`
 
 ### `developerconnect.projects.locations.operations.delete`
@@ -425,7 +425,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `DELETE https://developerconnect.googleapis.com/v1/{+name}`
 - Deletes a long-running operation. This method indicates that the client is no longer interested in the operation result. It does not cancel the operation. If the server doesn't support this method, it returns `google.rpc.Code.UNIMPLEMENTED`.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `Empty`
 
 ### `developerconnect.projects.locations.operations.get`
@@ -433,7 +433,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `Operation`
 
 ### `developerconnect.projects.locations.operations.list`
@@ -441,7 +441,7 @@ Base URL: `https://developerconnect.googleapis.com`. Methods are listed by `id`;
 - Versions: v1
 - `GET https://developerconnect.googleapis.com/v1/{+name}/operations`
 - Lists operations that match the specified filter in the request. If the server doesn't support this method, it returns `UNIMPLEMENTED`.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/developerconnect.read-only`, `https://www.googleapis.com/auth/developerconnect.read-write`
 - Request: —; Response: `ListOperationsResponse`
 
 ### Example request
@@ -636,7 +636,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the GitRepositoryLink. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connections/{connectionsId}/gitRepositoryLinks/{gitRepositoryLinksId}`. |
+| `name` | path | string | yes | Required. The resource name of the GitRepositoryLink in the format `projects/*/locations/*/connections/*/gitRepositoryLinks/*`. |
 | `baseSha` | query | string | yes | Required. The base commit SHA or ref. |
 | `headSha` | query | string | yes | Required. The head commit SHA or ref. |
 | `pathFilters` | query | repeated string | no | Optional. Path patterns or exact paths to filter returned files. When `path_filters` is specified, `FileDiff.patch` is populated for all matching files (use `["**"]` to include patches for all changed files). When `path_filters` is omitted or empty, the full list of `FileDiff` is returned without patch diffs (`FileDiff.patch` is empty). |
@@ -889,12 +889,12 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/developerconnect.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261025) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/developerconnect.v1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/developerconnect.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/developerconnect.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/developerconnect/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `developerconnect.projects.locations.accountConnectors.users.list` is "Lists Users in a given project, location, and account_connector.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/accountConnectors/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `developerconnect.projects.locations.connections.gitRepositoryLinks.list` is "Lists GitRepositoryLinks in a given project, location, and connection.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/connections/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Regional endpoints: the Discovery document (`developerconnect` v1, revision 20261025) also lists 43 endpoints of the form `https://developerconnect.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://developerconnect.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://developerconnect.asia-east1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`developerconnect` v1, revision 20261202) also lists 45 endpoints of the form `https://developerconnect.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://developerconnect.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://developerconnect.africa-south1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - The `view` parameter of `fetchCommit` says it defaults to `FULL` if unspecified; the enum text shared with the other `view` parameters (`COMMIT_VIEW_UNSPECIFIED` defaults to `BASIC`) is omitted there because it contradicts that description.
 - Source: https://developerconnect.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

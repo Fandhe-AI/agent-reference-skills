@@ -112,7 +112,7 @@ failClosed
 | API key activity | Check Last used on the API Keys page and remove unused keys; use View audit logs on a key's row. |
 | OpenTelemetry Export | Stream usage and activity telemetry to your own collector over OTLP; separate from audit-log SIEM streaming. |
 | Compliance logging | Use hooks to capture development-activity metadata beyond audit logs. |
-| Responsible disclosure | Report vulnerabilities to security-reports@cursor.com. |
+| Responsible disclosure | Report vulnerabilities through the public bug bounty program (https://hackerone.com/spacexsi). |
 
 ### Grok Bot
 
@@ -152,7 +152,7 @@ Member guidance (share at rollout): state boundaries in the request; store login
 - Further reading: Cloud Agent security overview; https://cursor.com/blog/agent-autonomy-auto-review; https://cursor.com/blog/agent-sandboxing; https://cursor.com/blog/hooks-partners.
 - Hooks, rules, plugins, MCP servers, skills, sandboxing, and approvals here are Grok Build features, distinct from Claude Code (anthropic-claude-code-extend, anthropic-claude-code-admin), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/enterprise/security-hardening (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/security-hardening (retrieved 2026-12-24)
 
 ## Related
 

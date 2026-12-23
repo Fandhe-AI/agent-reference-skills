@@ -86,7 +86,7 @@
 | gcloud container fleet config-management delete | alpha container fleet config-management delete | [container-fleet-config-management-delete.md](./container-fleet-config-management-delete.md) |
 | gcloud container fleet config-management describe | 3 commands (alpha, beta, ga); container fleet config-management describe … | [container-fleet-config-management-describe.md](./container-fleet-config-management-describe.md) |
 | gcloud container fleet config-management disable | 3 commands (alpha, beta, ga); container fleet config-management disable … | [container-fleet-config-management-disable.md](./container-fleet-config-management-disable.md) |
-| gcloud container fleet config-management enable | 2 commands (alpha, beta); beta container fleet config-management enable … | [container-fleet-config-management-enable.md](./container-fleet-config-management-enable.md) |
+| gcloud container fleet config-management enable | 3 commands (alpha, beta, ga); container fleet config-management enable … | [container-fleet-config-management-enable.md](./container-fleet-config-management-enable.md) |
 | gcloud container fleet config-management fetch-for-apply | alpha container fleet config-management fetch-for-apply | [container-fleet-config-management-fetch-for-apply.md](./container-fleet-config-management-fetch-for-apply.md) |
 | gcloud container fleet config-management status | 2 commands (alpha, beta); beta container fleet config-management status … | [container-fleet-config-management-status.md](./container-fleet-config-management-status.md) |
 | gcloud container fleet config-management unmanage | 2 commands (alpha, beta); beta container fleet config-management unmanage … | [container-fleet-config-management-unmanage.md](./container-fleet-config-management-unmanage.md) |
@@ -203,7 +203,7 @@
 | gcloud container hub config-management delete | alpha container hub config-management delete | [container-hub-config-management-delete.md](./container-hub-config-management-delete.md) |
 | gcloud container hub config-management describe | 3 commands (alpha, beta, ga); container hub config-management describe … | [container-hub-config-management-describe.md](./container-hub-config-management-describe.md) |
 | gcloud container hub config-management disable | 3 commands (alpha, beta, ga); container hub config-management disable … | [container-hub-config-management-disable.md](./container-hub-config-management-disable.md) |
-| gcloud container hub config-management enable | 2 commands (alpha, beta); beta container hub config-management enable … | [container-hub-config-management-enable.md](./container-hub-config-management-enable.md) |
+| gcloud container hub config-management enable | 3 commands (alpha, beta, ga); container hub config-management enable … | [container-hub-config-management-enable.md](./container-hub-config-management-enable.md) |
 | gcloud container hub config-management fetch-for-apply | alpha container hub config-management fetch-for-apply | [container-hub-config-management-fetch-for-apply.md](./container-hub-config-management-fetch-for-apply.md) |
 | gcloud container hub config-management status | 2 commands (alpha, beta); beta container hub config-management status … | [container-hub-config-management-status.md](./container-hub-config-management-status.md) |
 | gcloud container hub config-management unmanage | 2 commands (alpha, beta); beta container hub config-management unmanage … | [container-hub-config-management-unmanage.md](./container-hub-config-management-unmanage.md) |

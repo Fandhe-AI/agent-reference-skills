@@ -44,7 +44,7 @@ gcloud bigtable app-profiles create my-app-profile-id \
 | App profiles per instance (custom) | Up to 2,000 |
 | Default app profile, instance created with 1 cluster | Single-cluster routing, single-row transactions enabled |
 | Default app profile, instance created with 2+ clusters | Multi-cluster routing to any cluster; single-row transactions are never allowed with multi-cluster routing |
-| In-memory tier app profile (Preview, Enterprise Plus) | Single-cluster routing by default |
+| In-memory tier app profile (Enterprise Plus) | Single-cluster routing by default |
 
 ## Notes
 
@@ -57,7 +57,7 @@ gcloud bigtable app-profiles create my-app-profile-id \
 - Wide-column NoSQL database; not a relational database (see `gcp-databases-relational` for Cloud SQL / Spanner).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/app-profiles/create (the app profiles overview has no code block).
 - Corrected from the official docs: the gcloud reference example reads `gcloud bigtable app-profiles create my-app-profile-id --instance=my-instance-id --data-boost --data-boost-compute-billing-owner=HOST_PAYS`, which fails the required routing group (`--route-any` or `--route-to`); a single-cluster `--route-to` is added because Data Boost app profiles are restricted to single-cluster routing.
-- Source: https://docs.cloud.google.com/bigtable/docs/app-profiles (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/app-profiles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

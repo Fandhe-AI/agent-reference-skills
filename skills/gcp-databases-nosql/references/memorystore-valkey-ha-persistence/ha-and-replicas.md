@@ -25,6 +25,10 @@ gcloud memorystore instances update INSTANCE_ID \
   --replica-count=REPLICA_COUNT
 ```
 
+### Two-zone deployments
+
+If a zone is resource-constrained when you create or scale a multi-zone instance, Memorystore for Valkey deploys it across two zones so that it provisions or scales successfully. When the third zone is available, HA instances redistribute their replica nodes across all three zones; non-HA instances stay in two zones until you scale out. Two zones don't affect the 99.99% high-availability SLA, but can affect inter-zone egress costs and CPU sizing. To require three zones at creation, see [create instances](../memorystore-valkey-overview/create-instances.md).
+
 ## Options / Props
 
 | Topic | Value stated in the source |
@@ -55,7 +59,7 @@ gcloud memorystore instances update INSTANCE_ID \
 - Memorystore for Valkey is managed Valkey on Google Cloud, distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`).
 - The source also shows architecture diagrams, omitted here.
 - Source inconsistency: the HA and replicas page gives an average unavailability of about 30 seconds during automated repairs and maintenance failover, while the maintenance page says a Cluster Mode Disabled failover "typically lasts 15 seconds", a coordinated failover (Cluster Mode Enabled) takes typically tens of milliseconds, and scheduled maintenance is zero-downtime. Kept as written on each page; design clients to retry with exponential backoff.
-- Source: https://docs.cloud.google.com/memorystore/docs/valkey/ha-and-replicas (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/valkey/ha-and-replicas (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

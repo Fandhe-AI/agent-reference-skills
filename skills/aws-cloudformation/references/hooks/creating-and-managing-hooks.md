@@ -8,14 +8,13 @@ source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/cr
 
 CloudFormation Hooks provide a mechanism to evaluate your CloudFormation resources before allowing stack creation, modification, or deletion. This feature helps you ensure that your CloudFormation resources comply with your organization's security, operational, and cost optimization best practices.
 
-To evaluate resources with Hooks, you have five options.
-- **Security and compliance controls from the Control Catalog** – Evaluates resources using proactive controls from the AWS Control Tower Control Catalog.
-- **Data protection and business continuity controls** – Evaluates stack operations that delete or replace resources that your applications use or depend on.
+To create a Hook, you have four options.
+- **Proactive controls as Hooks** – Evaluates resources using proactive controls from the AWS Control Tower Control Catalog.
 - **Guard Hook** – Evaluates resources using an AWS CloudFormation Guard rule.
 - **Lambda Hook** – Forwards requests for resource evaluation to an AWS Lambda function.
 - **Custom Hook** – Uses a custom Hook handler that you manually develop.
 
-### Security and compliance controls from the Control Catalog
+### Proactive controls as Hooks
 
 To create a Hook from proactive controls, follow these steps:
 
@@ -30,10 +29,6 @@ To create a Hook from proactive controls, follow these steps:
 1. Configure optional filters to include or exclude stacks by stack name or stack role.
 
 1. After completing the configuration, activate the Hook to begin enforcement.
-
-### Data protection and business continuity controls
-
-These controls are available in every account. You enable or disable each control and set its mode on the CloudFormation console or with the AWS CLI. For more information, see [Data protection and business continuity controls](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls.html).
 
 ### Guard Hook
 
@@ -116,10 +111,11 @@ aws cloudformation activate-type --type HOOK \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-activate-hooks.html (retrieved 2026-12-02): the activate-type call that creates a Lambda Hook in an account.
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/creating-and-managing-hooks.md; retrieved 2026-12-24; guide Document history latest entry 2025-11-13)
+- Snippet taken from https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/lambda-hooks-activate-hooks.html (retrieved 2026-12-24): the activate-type call that creates a Lambda Hook in an account.
 - Omitted: the Topics link list (page navigation).
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
+- As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
 
 ## Related
 
@@ -129,13 +125,12 @@ aws cloudformation activate-type --type HOOK \
 - [View invocation results for CloudFormation Hooks](./hooks-view-invocations.md)
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [CloudFormation Hooks concepts](./hooks-concepts.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)

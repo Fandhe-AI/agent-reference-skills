@@ -60,7 +60,7 @@ function logManualPurchaseEvent() {
 ## Notes
 
 - The native app must provide the bridge: a `WKScriptMessageHandler` named `firebase` on iOS, and an object named `AnalyticsWebInterface` with `@JavascriptInterface` methods on Android. The [official page](https://firebase.google.com/docs/analytics/webview) and the [sample](https://github.com/firebase/analytics-webview) show the native code.
-- Every page that the WebView loads can call the bridge. Load only content you trust, and validate names and values in native code.
+- On Android, the `@JavascriptInterface` bridge object is exposed to all frames of the WebView, and the app cannot verify which origin is calling ([Android: native bridges](https://developer.android.com/privacy-and-security/risks/insecure-webview-native-bridges)). Load only content you trust, and validate names and values in native code.
 - The SDK does not remove duplicates between manual and automatic in-app purchase events.
 - This `logEvent()` is your own function, not the one from `firebase/analytics`.
 - Source: https://firebase.google.com/docs/analytics/webview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

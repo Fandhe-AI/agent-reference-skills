@@ -238,7 +238,7 @@ this data.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/resources.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/resources.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/resources.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/resources.rst, tag 1.45.7; retrieved 2026-12-24)
 - `message.delete()` in the examples deletes the SQS message; run it only against messages you intend to remove.
 
 ## Related

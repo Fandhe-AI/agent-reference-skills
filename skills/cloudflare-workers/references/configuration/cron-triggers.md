@@ -115,12 +115,13 @@ curl -X POST \
   --data '{"cron":"0 * * * *","scheduled_time":1745856238000}'
 ```
 
-- Cron Events (dashboard: Worker > Settings > Trigger Events > View events) keeps the 100 most recent invocations; events can take up to 30 minutes to appear after creating or renaming a Worker. Workers Logs records longer-retention invocation logs. The GraphQL Analytics API gives programmatic access.
+- Worker Placement does not apply directly to `scheduled()` handlers. To run scheduled work near a database or API, configure an explicit Placement Hint on a Worker with a `fetch()` handler and call it from `scheduled()` through a service binding (see [placement.md](./placement.md)).
+- Cron Events (dashboard: Worker > Settings > Trigger Events > View events) keeps the 100 most recent invocations; events can take up to 30 minutes to appear after creating or renaming a Worker. Workers Logs records longer-retention invocation logs. To query past Cron events programmatically, use the GraphQL Analytics API.
 - Green Compute (account-level, Workers & Pages > Account details > Compute Setting) restricts Cron Triggers to data centers powered purely by renewable energy.
 - The maximum number of Cron Triggers per account is in the Workers limits (account plan limits).
 
 - Scheduled invocations can be missed until a Cron Trigger change finishes propagating; the trigger starts running at the next scheduled time after propagation.
-- Source: https://developers.cloudflare.com/workers/configuration/cron-triggers/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/configuration/cron-triggers/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

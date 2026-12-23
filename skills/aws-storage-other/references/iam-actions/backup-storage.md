@@ -8,6 +8,46 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `backup-storage:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `backup-storage` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault.html (lines 25-57 of its Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 5 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowKMSOperations",
+      "Effect": "Allow",
+      "Action": [
+        "kms:CreateGrant",
+        "kms:DescribeKey",
+        "kms:RetireGrant",
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource": "arn:aws:kms:us-east-1:444455556666:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+    },
+    {
+      "Sid": "AllowCreateBackupVault",
+      "Effect": "Allow",
+      "Action": [
+        "backup:CreateBackupVault"
+      ],
+      "Resource": "arn:aws:backup:us-east-1:444455556666:backup-vault:*"
+    },
+    {
+      "Sid": "AllowMountCapsule",
+      "Effect": "Allow",
+      "Action": [
+        "backup-storage:MountCapsule"
+      ],
+      "Resource": "*"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -38,8 +78,9 @@ Use `backup-storage:<Action>` in the `Action` element of an IAM policy. The tabl
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup-storage.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `backup-storage:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup-storage.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-a-vault.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 25-57 the Markdown twin wraps 5 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

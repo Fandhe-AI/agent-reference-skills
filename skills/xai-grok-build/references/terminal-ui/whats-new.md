@@ -45,6 +45,7 @@ If `grok update --legacy-stable` fails with `unexpected argument`, run `grok upd
 
 ## Notes
 
+- The Remote Control page (https://docs.grok.com/build/features/remote-control) says sessions can be followed from the Grok Build app on iOS or Android; the release text below names only iOS as an example.
 - Adapted (not in the official docs): the official table gives the script row as a one-line `curl ... | bash && grok update --legacy-stable` pipe; it is rewritten above as download, inspect, run.
 - For organization-managed teams, an admin has to unify your plans first (per the official note).
 - In each rollback case, your settings, sessions, and sign-ins stay on disk.
@@ -54,7 +55,7 @@ If `grok update --legacy-stable` fails with `unexpected argument`, run `grok upd
 - Cloud send: hands the session you're in to a cloud agent, so the work carries on after you close the terminal. Type `&` on an empty prompt, add a message if you want one, and press `Enter`. From a shell, `grok cloud send -m "<task>"` starts a cloud agent with a new prompt. Both need a git repository with an `origin` remote. Grok pushes your local changes there on a new branch, including unpushed commits and uncommitted files, so check that none of them hold secrets.
 - Third-party models: `/model` now lists third-party and open models next to Grok, depending on your plan. `/model example-large` moves the current session to Example Large (a placeholder name in the source), and the conversation carries over.
 - Grok Build's subagents, workflows and plugins are its own; they are not the same as those of Claude Code, OpenAI Codex or OpenCode (see anthropic-claude-code-extend, openai-codex, opencode-usage).
-- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/whats-new (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

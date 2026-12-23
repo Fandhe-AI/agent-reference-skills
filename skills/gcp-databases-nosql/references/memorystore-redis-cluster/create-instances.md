@@ -72,13 +72,14 @@ Console-only creation options: Zonal availability (multi-zone / single zone), Se
 
 ## Notes
 
-- With replicas, if one zone of the region is unavailable, the cluster is created in the available zones temporarily and rebalanced evenly later. Without replicas, creation fails if a single zone is unavailable.
+- Two-zone deployment: if a zone of the region is unavailable or resource-constrained when you create a multi-zone cluster (with or without replicas), it is created in two zones. When the third zone is available again, clusters with replicas redistribute their replica nodes across all three zones; clusters without replicas stay in two zones until you scale out. To require three zones, pass `--zone-distribution-mode=multi-zone` and `--zones=ZONE_1,ZONE_2,ZONE_3` to `gcloud redis clusters create`; this can't be changed afterwards.
+- Source inconsistency: the prose of the source's two-zone opt-out section names `--zone-distribution-config-mode` and `--zone-distribution-config-zones`, while its command uses `--zone-distribution-mode` and `--zones`; this page follows the command.
 - By default, in-transit encryption is disabled and the authorized network is `default`.
 - `gcloud redis regions list` shows Memorystore for Redis regions, not Memorystore for Redis Cluster regions.
 - Corrected from the official docs: the source's generic command uses `gcloud redis clusters create` but its example starts with `gcloud alpha redis clusters create my-instance`; the example is shown with the GA command, which parses the same flags in gcloud 593.0.0.
 - Console steps, Terraform pointers (cloudnetworking-config-solutions) and per-field console paths are summarized only; the source also shows the full Console click-path twice.
 - Memorystore pages here cover managed Valkey / Redis / Memcached on Google Cloud, distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`). IAM roles and org policy basics: `gcp-foundation`; gcloud install and auth: `gcp-cli`.
-- Source: https://docs.cloud.google.com/memorystore/docs/cluster/create-instances (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/cluster/create-instances (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

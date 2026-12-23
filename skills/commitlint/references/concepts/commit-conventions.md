@@ -20,9 +20,7 @@
 
 ```
 type(scope?): subject
-
 body?
-
 footer?
 ```
 
@@ -36,19 +34,22 @@ footer?
 
 `?` が付いている要素は省略可能。
 
+body と footer の前には空行を 1 行置く（`body-leading-blank` と `footer-leading-blank` ルールで検査。`config-conventional` では警告レベル）。
+
 ### コミットメッセージの例
 
-```
-feat(lang): add Polish language
+Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/README.md
+
+```text
+chore: run tests on travis ci
 ```
 
+```text
+fix(server): send cors headers
 ```
-fix(middleware): ensure Range requests adhere to RFC 2616
 
-Add one new dependency, use `range-parser` (Express dependency) to compute
-range. It is tested in the determine-length case.
-
-Fixes #2310
+```text
+feat(blog): add comment section
 ```
 
 ## 複数スコープのサポート
@@ -77,12 +78,20 @@ fix(api,auth): resolve token refresh issue
 
 使用可能なデリミタのセットは `scope-delimiter-style` ルールでカスタマイズできる。
 
-```javascript
-export default {
-  rules: {
-    'scope-delimiter-style': [2, 'always', '/'],
-  },
-};
+`value` はデリミタ文字列の配列。公式の既定値は次のとおり。
+
+Snippet taken from https://github.com/conventional-changelog/commitlint/blob/v21.3.0/docs/reference/rules.md
+
+Adapted (not in the official docs): the backslash is escaped so that the array is a valid string literal.
+
+```text
+["/", "\\", ","]
 ```
 
-これにより、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
+`value` の指定により、許可されるデリミタをプロジェクトの規約に合わせて制限・変更できる。
+
+## Notes
+
+- Source: https://commitlint.js.org/concepts/commit-conventions (docs of v21.3.0, retrieved 2026-12-24)
+- Adapted in the default delimiter list: docs/reference/rules.md prints `"\"` for the backslash, which leaves the string unterminated.
+- With an empty `value`, `scope-delimiter-style` falls back to `["/", "\\", ","]`. The value of `scope-delimiter-style` is `string[]` (`@commitlint/rules/src/scope-delimiter-style.ts` at tag v21.3.0). A plain string makes the rule throw.

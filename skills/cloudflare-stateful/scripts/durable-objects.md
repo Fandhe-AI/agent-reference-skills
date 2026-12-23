@@ -1,10 +1,10 @@
 ---
-source: https://developers.cloudflare.com/durable-objects/get-started/, https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/, https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/, https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/, https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/
+source: https://developers.cloudflare.com/durable-objects/get-started/, https://developers.cloudflare.com/durable-objects/reference/durable-objects-migrations/, https://developers.cloudflare.com/durable-objects/reference/durable-object-class-migrations-legacy/, https://developers.cloudflare.com/durable-objects/deployments/durable-objects-code-updates/, https://developers.cloudflare.com/durable-objects/examples/testing-with-durable-objects/, https://developers.cloudflare.com/durable-objects/observability/export-database/
 ---
 
 # Durable Objects
 
-Copy-paste commands for creating, running, deploying, and retiring Durable Object classes. Durable Objects have no dedicated `wrangler durable-objects` command group in these docs; class lifecycle is driven by `wrangler deploy` plus the Wrangler configuration file. Full flag tables for `wrangler dev`, `wrangler deploy`, and `wrangler versions deploy` belong to the cloudflare-wrangler skill.
+Copy-paste commands for creating, running, deploying, and retiring Durable Object classes. Durable Objects have no dedicated `wrangler durable-objects` command group in these docs; class lifecycle is driven by `wrangler deploy` plus the Wrangler configuration file. The Cloudflare CLI (`cf`) has `cf durable-objects export` for downloading one object's database. Full flag tables for `wrangler dev`, `wrangler deploy`, and `wrangler versions deploy` belong to the cloudflare-wrangler skill.
 
 ## Signature / Usage
 
@@ -127,8 +127,29 @@ npx vitest
 
 Install the test dependencies first, then run the suite.
 
+### Export a SQLite database for debugging
+
+Download one SQLite-backed object's database without waking it (`cf` 1.0.0 or later; needs at least `Editor` access on the implementing Worker).
+
+```sh
+cf durable-objects export --worker my-worker --class ChatRoom --name lobby
+```
+
+```sh
+cf durable-objects export --worker my-worker --class ChatRoom \
+  --id 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+```
+
+```sh
+cf durable-objects export --worker my-worker --class ChatRoom --name lobby \
+  --bookmark "$BOOKMARK" --output lobby-earlier.sqlite
+sqlite3 -readonly lobby-earlier.sqlite ".schema messages"
+```
+
 ## Notes
 
+- `--bookmark` / `--timestamp` need `cf` 1.2.0 or later; `--dry-run` prints the API request without executing; `--local` is not supported.
+- The exported file holds the object's full stored database, including internal tables; protect it. Recent writes may be missing, and scripts must check the `incomplete` field of the result.
 - Adapted from the official docs: the testing example installs `vitest@^4.1.0` unquoted; it is quoted here as `"vitest@^4.1.0"`.
 - Deleting a class or running a delete migration is irreversible for the namespace's stored data; run those commands only against the intended Worker and environment.
 - Lifecycle changes (create, delete, rename, transfer) are applied by `wrangler deploy` only, not by `wrangler versions upload`.
@@ -136,4 +157,5 @@ Install the test dependencies first, then run the suite.
 ## Related
 
 - [Migrations](../references/durable-objects/migrations.md)
+- [Export a SQLite database](../references/durable-objects/export-database.md)
 - [Code updates](../references/durable-objects/code-updates.md)

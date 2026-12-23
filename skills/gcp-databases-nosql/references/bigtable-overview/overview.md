@@ -30,7 +30,7 @@ WashingtonDC#201803061617
 
 - Default: cluster nodes provide both storage and compute.
 - Data Boost: serverless compute for high-throughput read jobs while the core application keeps using cluster nodes. Enterprise Plus adds SQL support and access to HDD and tiered storage data.
-- In-memory tier (Preview): sub-millisecond point-read latency.
+- In-memory tier: sub-millisecond point-read latency.
 
 ### App profile types
 
@@ -58,9 +58,9 @@ WashingtonDC#201803061617
 - Bigtable is a wide-column NoSQL database, not a relational database; its SQL (GoogleSQL for Bigtable) is not Cloud SQL / Spanner (`gcp-databases-relational`).
 - The source suggests Firestore for highly structured document objects with ACID transactions and SQL-like queries, Firebase Realtime Database for real-time sync between users, and BigQuery for interactive OLAP querying.
 - Mutations and deletions take extra storage until the table is compacted; column qualifiers take space in each row that uses them, so using qualifiers as data is often efficient.
-- Tiered storage and the in-memory tier are Preview features.
+- Tiered storage is a Preview feature.
 - The source contains no code samples; the fenced block reproduces the row-key example from the page verbatim.
-- Source: https://docs.cloud.google.com/bigtable/docs/overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

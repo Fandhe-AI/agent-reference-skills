@@ -35,7 +35,7 @@ skills/gcp-bigquery/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0 の help（3 グループ）
+    gcloud/                       # 機械生成: gcloud 593.0.0 / 596.0.1 の help（3 グループ）
     rest/                         # 機械生成: Discovery 由来のメソッド表（9 API）
     rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ（rest/ と同じ 9 API）
     iam/                          # 機械生成: IAM roles-permissions reference（16 ファイル）
@@ -82,7 +82,7 @@ skills/gcp-bigquery/
 3. SQL の関数 → `references/googlesql-functions/README.md` の索引表（関数名 → ページ#アンカー）から引く。または `references/googlesql-functions/` 配下を ``## `NAME` `` で grep する（例: ``## `JSON_VALUE` ``）。同名の関数（`EXTRACT` 等）は型ごとに別ページにあるので、README で複数行を確認する。BigQuery ML の関数（`ML.*` / `AI.*`）は `references/bigqueryml-sql/README.md`、GQL は `references/graph-gql/README.md`
 4. INFORMATION_SCHEMA のビュー → `references/information-schema/README.md`（概要・権限・リージョン修飾子は `overview-datasets/information-schema-intro.md`）
 5. `bq` のサブコマンド → `references/bq-cli/README.md`。コマンドは `bq-cli-reference-2.md`、共通・グローバルフラグは `bq-cli-reference-1.md`。サブコマンド名で grep する。gcloud の `bq` グループとは別
-6. gcloud コマンド → `references/gcloud/README.md` からグループ（`biglake` / `bq` / `data-catalog`）を選び、グループの README.md → コマンドページへ。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS のみなので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。BigQuery 本体の操作は gcloud ではなく `bq` と SQL が中心
+6. gcloud コマンド → `references/gcloud/README.md` からグループ（`biglake` / `bq` / `data-catalog`）を選び、グループの README.md → コマンドページへ。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。BigQuery 本体の操作は gcloud ではなく `bq` と SQL が中心
 7. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は上記 9 つ。収録済みの API でも、Discovery document に無いメソッド（例: `analyticshub` の長時間実行オペレーションの取得。該当する REST ページの Notes に記載）は、各 API の公式 REST リファレンスで提供の有無を確認する。Storage Read API と Storage Write API (gRPC) は gRPC のため REST ページは無い（ガイドは `storage-write-read-api-cdc`）。Storage Write API (REST)（旧 `tabledata.insertAll`）は `references/rest/bigquery/` 配下の `bigquery.tabledata.insertAll`（`grep -rn 'tabledata.insertAll' references/rest/bigquery/` で引く）。使い方（テンプレートテーブル・重複排除・トラブルシューティング等）はガイド `references/storage-write-read-api-cdc/write-api-rest.md`、メソッド定義は REST ページを引く
 8. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/bigquery.dataViewer`・`roles/bigquery.jobUser`・`roles/analyticshub.admin`）で `references/iam/` 配下を grep して該当ファイルを特定する。BigQuery のロールの解説は `access-control-iam/access-control.md`
 9. 他製品側の設定（Cloud Storage のバケット、Pub/Sub のトピック、Cloud KMS の鍵、Cloud SQL のインスタンス等）は他スキル（下記「他スキルとの使い分け」）
@@ -153,7 +153,7 @@ skills/gcp-bigquery/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（機械生成分。gcloud 593.0.0 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
+- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。`googlesql-syntax` `googlesql-functions` `bigqueryml-sql` `graph-gql` `information-schema` `legacy-sql` `bq-cli` `dataform-cli` の 8 グループは公式の Markdown twin から機械的に変換した。他の 22 カテゴリは公式ガイド由来の手書き
 - 機械変換した SQL・CLI リファレンスの変換規則（各ページの Notes より）: 見出しは公式ページより 1 段下げる、インデントされたコードブロックは fenced にする、各コードブロックの本文は rendered page から取る（twin は結果表の罫線のダッシュを短縮するため）、本文はそれ以外は原文のまま。罫線のダッシュは rendered page に一致するブロックがある箇所のみ復元できており、一致するブロックが無い箇所は twin の短縮のまま。一部のページには `:` で始まる定義リスト記法が残っている

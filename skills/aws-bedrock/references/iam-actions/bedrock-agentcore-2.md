@@ -10,14 +10,39 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 
 ## Options / Props
 
-### API operations and the actions they authorize (continued)
+### Condition keys (continued)
+
+| Condition key | Description | Type |
+|---|---|---|
+| `bedrock-agentcore:RuntimeAuthorizerType` | Filters access by the authorizer type configured for the AgentCore runtime | String |
+| `bedrock-agentcore:actorId` | Filters access by Actor Id | String |
+| `bedrock-agentcore:namespace` | Filters access by namespace | String |
+| `bedrock-agentcore:namespacePath` | Filters access by the namespace path hierarchy of the memory records in the request | String |
+| `bedrock-agentcore:namespaceVariable/${VariableName}` | Filters access by the value of a custom namespace variable in the request | String |
+| `bedrock-agentcore:runtimeSessionId` | Filters access by Runtime Session Id | String |
+| `bedrock-agentcore:securityGroups` | Filters access by the ID of security groups configured for an AgentCore resource | ArrayOfString |
+| `bedrock-agentcore:sessionId` | Filters access by Memory Session Id | String |
+| `bedrock-agentcore:sourceNamespace` | Filters access by the source namespace of the memory records in the request | String |
+| `bedrock-agentcore:strategyId` | Filters access by Memory Strategy Id | String |
+| `bedrock-agentcore:subnets` | Filters access by the ID of subnets configured for an AgentCore resource | ArrayOfString |
+| `bedrock-agentcore:userid` | Filters access by the static user ID value passed in the request | String |
+
+### API operations and the actions they authorize
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
+| `AuthorizePaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:AuthorizePaymentIntent` |
+| `BatchCreateMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchCreateMemoryRecords`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` |
+| `BatchDeleteMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchDeleteMemoryRecords` |
+| `BatchUpdateMemoryRecords` | `bedrock-agentcore` | `bedrock-agentcore:BatchUpdateMemoryRecords`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification` |
+| `CancelPaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:CancelPaymentIntent` |
+| `CapturePaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:CapturePaymentIntent` |
 | `CompleteResourceTokenAuth` | `bedrock-agentcore` | `bedrock-agentcore:CompleteResourceTokenAuth` |
 | `CreateABTest` | `bedrock-agentcore` | `bedrock-agentcore:CreateABTest`, `iam:PassRole` |
+| `CreateBuyerApprovalUrl` | `bedrock-agentcore` | `bedrock-agentcore:CreateBuyerApprovalUrl` |
 | `CreateEvent` | `bedrock-agentcore` | `bedrock-agentcore:CreateEvent` |
 | `CreatePaymentInstrument` | `bedrock-agentcore` | `bedrock-agentcore:CreatePaymentInstrument` |
+| `CreatePaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:CreatePaymentIntent` |
 | `CreatePaymentSession` | `bedrock-agentcore` | `bedrock-agentcore:CreatePaymentSession` |
 | `DeleteABTest` | `bedrock-agentcore` | `bedrock-agentcore:DeleteABTest` |
 | `DeleteBatchEvaluation` | `bedrock-agentcore` | `bedrock-agentcore:DeleteBatchEvaluation` |
@@ -40,6 +65,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `GetMemoryRecord` | `bedrock-agentcore` | `bedrock-agentcore:GetMemoryRecord` |
 | `GetPaymentInstrument` | `bedrock-agentcore` | `bedrock-agentcore:GetPaymentInstrument` |
 | `GetPaymentInstrumentBalance` | `bedrock-agentcore` | `bedrock-agentcore:GetPaymentInstrumentBalance` |
+| `GetPaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:GetPaymentIntent` |
 | `GetPaymentSession` | `bedrock-agentcore` | `bedrock-agentcore:GetPaymentSession` |
 | `GetRecommendation` | `bedrock-agentcore` | `bedrock-agentcore:GetRecommendation` |
 | `GetResourceApiKey` | `bedrock-agentcore` | `bedrock-agentcore:GetResourceApiKey` |
@@ -49,6 +75,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `GetWorkloadAccessTokenForJWT` | `bedrock-agentcore` | `bedrock-agentcore:GetWorkloadAccessTokenForJWT` |
 | `GetWorkloadAccessTokenForUserId` | `bedrock-agentcore` | `bedrock-agentcore:GetWorkloadAccessTokenForUserId` |
 | `IngestData` | `bedrock-agentcore` | `bedrock-agentcore:IngestData` |
+| `InitiatePaymentIntent` | `bedrock-agentcore` | `bedrock-agentcore:InitiatePaymentIntent` |
 | `InvokeAgentRuntime` | `bedrock-agentcore` | `bedrock-agentcore:InvokeAgentRuntime`, `bedrock-agentcore:InvokeAgentRuntimeForUser` |
 | `InvokeAgentRuntimeCommand` | `bedrock-agentcore` | `bedrock-agentcore:InvokeAgentRuntimeCommand` |
 | `InvokeCodeInterpreter` | `bedrock-agentcore` | `bedrock-agentcore:InvokeCodeInterpreter`, `bedrock-agentcore:StartCodeInterpreterSession` |
@@ -85,7 +112,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `UpdateBrowserStream` | `bedrock-agentcore` | `bedrock-agentcore:UpdateBrowserStream` |
 | `AddDatasetExamples` | `bedrock-agentcore-control` | `bedrock-agentcore:AddDatasetExamples` |
 | `BatchPutGatewayRateLimits` | `bedrock-agentcore-control` | `bedrock-agentcore:BatchPutGatewayRateLimits` |
-| `CreateAgentRuntime` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:TagResource`, `iam:PassRole` |
+| `CreateAgentRuntime` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:TagResource`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate` |
 | `CreateAgentRuntimeEndpoint` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:TagResource` |
 | `CreateApiKeyCredentialProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateApiKeyCredentialProvider`, `bedrock-agentcore:TagResource` |
 | `CreateBrowser` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateBrowser`, `bedrock-agentcore:TagResource`, `iam:PassRole` |
@@ -97,11 +124,11 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `CreateDataset` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateDataset`, `bedrock-agentcore:TagResource` |
 | `CreateDatasetVersion` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateDatasetVersion` |
 | `CreateEvaluator` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateEvaluator`, `bedrock-agentcore:TagResource` |
-| `CreateGateway` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:SynchronizeGatewayTargets`, `bedrock-agentcore:TagResource`, `iam:PassRole` |
+| `CreateGateway` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:SynchronizeGatewayTargets`, `bedrock-agentcore:TagResource`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate` |
 | `CreateGatewayRateLimit` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGatewayRateLimit` |
 | `CreateGatewayRule` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGatewayRule` |
 | `CreateGatewayTarget` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGatewayTarget`, `bedrock-agentcore:SynchronizeGatewayTargets` |
-| `CreateHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateHarness`, `bedrock-agentcore:CreateMemory`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:TagResource`, `iam:PassRole` |
+| `CreateHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:CreateHarness`, `bedrock-agentcore:CreateMemory`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:TagResource`, `iam:PassRole` |
 | `CreateHarnessEndpoint` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateHarnessEndpoint`, `bedrock-agentcore:TagResource` |
 | `CreateMemory` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateMemory`, `bedrock-agentcore:TagResource`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification`, `iam:PassRole` |
 | `CreateOauth2CredentialProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateOauth2CredentialProvider`, `bedrock-agentcore:TagResource` |
@@ -130,7 +157,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `DeleteGatewayRateLimit` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteGatewayRateLimit` |
 | `DeleteGatewayRule` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteGatewayRule` |
 | `DeleteGatewayTarget` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteGatewayTarget` |
-| `DeleteHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteAgentRuntime`, `bedrock-agentcore:DeleteHarness` |
+| `DeleteHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteAgentRuntime`, `bedrock-agentcore:DeleteAgentRuntimeEndpoint`, `bedrock-agentcore:DeleteHarness`, `bedrock-agentcore:GetAgentRuntime` |
 | `DeleteHarnessEndpoint` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteHarnessEndpoint` |
 | `DeleteMemory` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteMemory` |
 | `DeleteOauth2CredentialProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:DeleteOauth2CredentialProvider` |
@@ -223,6 +250,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `ListWorkloadIdentities` | `bedrock-agentcore-control` | `bedrock-agentcore:ListWorkloadIdentities` |
 | `PutResourcePolicy` | `bedrock-agentcore-control` | `bedrock-agentcore:PutResourcePolicy` |
 | `ResetTokenVaultKeyMaterial` | `bedrock-agentcore-control` | `bedrock-agentcore:ResetTokenVaultKeyMaterial` |
+| `RotatePaymentConnectorCredentials` | `bedrock-agentcore-control` | `bedrock-agentcore:RotatePaymentConnectorCredentials` |
 | `SetTokenVaultCMK` | `bedrock-agentcore-control` | `bedrock-agentcore:SetTokenVaultCMK` |
 | `StartPolicyGeneration` | `bedrock-agentcore-control` | `bedrock-agentcore:StartPolicyGeneration` |
 | `SubmitRegistryRecordForApproval` | `bedrock-agentcore-control` | `bedrock-agentcore:SubmitRegistryRecordForApproval` |
@@ -230,7 +258,7 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `TagResource` | `bedrock-agentcore-control` | `bedrock-agentcore:TagResource` |
 | `UntagResource` | `bedrock-agentcore-control` | `bedrock-agentcore:UntagResource` |
 | `UpdateAgentInsightStore` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateAgentInsightStore` |
-| `UpdateAgentRuntime` | `bedrock-agentcore-control` | `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:UpdateAgentRuntime`, `iam:PassRole` |
+| `UpdateAgentRuntime` | `bedrock-agentcore-control` | `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:UpdateAgentRuntime`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate` |
 | `UpdateAgentRuntimeEndpoint` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateAgentRuntimeEndpoint` |
 | `UpdateApiKeyCredentialProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateApiKeyCredentialProvider` |
 | `UpdateCapacityProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateCapacityProvider` |
@@ -239,11 +267,11 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 | `UpdateDataset` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateDataset` |
 | `UpdateDatasetExamples` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateDatasetExamples` |
 | `UpdateEvaluator` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateEvaluator` |
-| `UpdateGateway` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:UpdateGateway`, `iam:PassRole` |
+| `UpdateGateway` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:UpdateGateway`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate` |
 | `UpdateGatewayRateLimit` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateGatewayRateLimit` |
 | `UpdateGatewayRule` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateGatewayRule` |
 | `UpdateGatewayTarget` | `bedrock-agentcore-control` | `bedrock-agentcore:SynchronizeGatewayTargets`, `bedrock-agentcore:UpdateGatewayTarget` |
-| `UpdateHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:UpdateAgentRuntime`, `bedrock-agentcore:UpdateHarness`, `bedrock-agentcore:UpdateMemory`, `iam:PassRole` |
+| `UpdateHarness` | `bedrock-agentcore-control` | `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:GetAgentRuntime`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:UpdateAgentRuntime`, `bedrock-agentcore:UpdateHarness`, `bedrock-agentcore:UpdateMemory`, `iam:PassRole` |
 | `UpdateHarnessEndpoint` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateHarnessEndpoint` |
 | `UpdateMemory` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateMemory`, `bedrock-agentcore:UpdateMemoryRecordExpirySpecification`, `iam:PassRole` |
 | `UpdateOauth2CredentialProvider` | `bedrock-agentcore-control` | `bedrock-agentcore:UpdateOauth2CredentialProvider` |
@@ -260,10 +288,10 @@ Use `bedrock-agentcore:<Action>` in the `Action` element of an IAM policy. The t
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: the IAM page of the service's own guide linked from the Service Authorization Reference could not be retrieved as a Markdown twin, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `bedrock-agentcore:`.
-- Not published: the Service Authorization Reference JSON lists 8 actions, 6 action/resource-type pairs for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
-- API operations without an entry: the "API operations defined by" section of the reference has 246 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 254 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [bedrock-agentcore-1.md](bedrock-agentcore-1.md).
 
 ## Related

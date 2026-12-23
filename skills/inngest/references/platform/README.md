@@ -4,6 +4,11 @@
 |------|-------------|------|
 | API Keys | Authentication credentials for the Inngest v2 REST API — used for CI/CD automation, scripted investigation, and custom tooling (distinct from event keys and signing keys). | [api-keys.md](./api-keys.md) |
 | Bulk Cancellation | Dashboard UI for cancelling multiple function runs at once by date range, complementing SDK-based cancellation and the REST cancellation endpoint. | [bulk-cancellation.md](./bulk-cancellation.md) |
+| Inngest compute | Early access: deploy a serve or connect app with `inngest deploy` and let Inngest run it; includes the quick start. | [compute.md](./compute.md) |
+| Connect apps on Inngest compute | Always-running connect workers on Inngest compute: requirements, rollout, deploy-failure events, stop and delete. | [compute-connect.md](./compute-connect.md) |
+| inngest deploy and inngest.toml | Every option of `inngest deploy`, `inngest.toml` settings, secrets, and deploy events. | [compute-reference.md](./compute-reference.md) |
+| Compute limits and usage | Free account machine size, one instance at a time, monthly compute, and `spec`. | [compute-limits.md](./compute-limits.md) |
+| Troubleshooting Inngest compute | Common `inngest deploy` errors, sync and rollout failures, and known limitations. | [compute-troubleshooting.md](./compute-troubleshooting.md) |
 | Connect (Workers) | Persistent outbound WebSocket connections from worker processes to Inngest, enabling horizontal scaling without inbound HTTP routing — optimized for containers (Kubernetes, ECS). | [connect.md](./connect.md) |
 | Datadog Integration | Native integration that publishes Inngest environment metrics to Datadog, enabling monitoring and alerting without any Datadog agent configuration. | [datadog-integration.md](./datadog-integration.md) |
 | Deploy: Cloudflare Pages | Deploying Inngest functions on Cloudflare Pages. | [deploy-cloudflare.md](./deploy-cloudflare.md) |

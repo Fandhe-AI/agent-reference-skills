@@ -7,22 +7,22 @@ A struct for training a machine learning model that identifies and locates one o
 ```swift
 // Synchronous training
 let detector = try MLObjectDetector(
-    trainingData: .labeledImageDirectory(at: imagesURL),
+    trainingData: .directoryWithImagesAndJsonAnnotation(at: imagesURL),
     parameters: MLObjectDetector.ModelParameters(),
-    annotationType: .boundingBox
+    annotationType: .boundingBox(units: .pixel, origin: .topLeft, anchor: .center)
 )
 
 // Async training
 let job = try MLObjectDetector.train(
-    trainingData: .labeledImageDirectory(at: imagesURL),
-    annotationType: .boundingBox,
+    trainingData: .directoryWithImagesAndJsonAnnotation(at: imagesURL),
+    annotationType: .boundingBox(units: .pixel, origin: .topLeft, anchor: .center),
     parameters: .init(),
     sessionParameters: MLTrainingSessionParameters()
 )
 
 // Predict
 let detections = try detector.prediction(from: imageURL)
-// detections: [ObjectAnnotation] with label, confidence, location
+// detections: [ObjectAnnotation] with label, boundingBox, confidence
 
 // Export
 try detector.write(to: modelURL, metadata: nil)
@@ -40,8 +40,10 @@ try detector.write(to: modelURL, metadata: nil)
 ## Notes
 
 - macOS 10.15+ only (not available on iOS/iPadOS directly)
-- `annotationType` must match the annotation format in the training data (`.boundingBox` or `.polygon`)
+- `annotationType` describes how to read the annotations; `MLObjectDetector.AnnotationType` has one case, `.boundingBox(units:origin:anchor:)`
+- `MLObjectDetector.DataSource` cases: `.directoryWithImagesAndJsonAnnotation(at:)`, `.directoryWithImages(at:annotationFile:)`, `.table(_:imageColumn:annotationColumn:)` (deprecated in macOS 14.0), `.frame(_:imageColumn:annotationColumn:)`
 - Use `makeTrainingSession` + `resume` for interruptible async training across app launches
+- Source: https://developer.apple.com/documentation/createml/mlobjectdetector (retrieved 2026-12-24)
 
 ## Related
 

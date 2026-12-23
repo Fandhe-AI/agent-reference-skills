@@ -72,6 +72,7 @@ curl https://api.stripe.com/v1/billing_portal/sessions \
 | `payment_method.attached` | Customer adds a payment method |
 - Subscription pausing (`2026-10-28.endive`, non-breaking): in the redesigned customer portal, set `features.subscription_pause.enabled` to `true` (and optionally `features.subscription_pause.duration`) in a portal configuration. A portal session with `flow_data.type=subscription_pause` and `flow_data.subscription_pause.subscription` opens the pause flow for one subscription. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/customer-portal-subscription-pausing, retrieved 2026-11-14)
 - Session recovery (`2026-10-28.endive`, non-breaking): `after_expiration.type=customer_login` on create portal session lets a customer verify their email and receive a replacement session with the original configuration; `after_expiration.customer_login.expires_at` sets the recovery deadline. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/session-recovery-for-expired-customer-portal-sessions, retrieved 2026-11-14)
+- Browser binding (`2026-12-16.endive`, non-breaking): set `features.browser_binding.enabled` to true on a Customer Portal Configuration (create or update; default false). Each session is then bound to the browser that first opens it, and the same URL opened in another browser shows the session as expired. Updating the Configuration does not affect existing sessions. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/add-browser-binding-to-billing-portal-configurations, retrieved 2026-12-24)
 
 ## Related
 

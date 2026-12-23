@@ -50,7 +50,7 @@ A non-loopback `webapp.host` or `public_url` requires a Webapp sign-in provider.
 ```sh
 # Nous Portal OAuth (recommended for tunnels and public hosts)
 docker exec hermes hermes webapp register --public-url https://hermes.example.com
-# Username and password (trusted LAN / VPN only)
+# Username and password (discouraged; offline or isolated LAN only, never public internet)
 docker exec -i hermes hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password
 ```
 

@@ -2,7 +2,7 @@
 
 SKILL.md から分けた。「収録済み」一覧のうち、Amazon DynamoDB Developer Guide（手書きガイド）の各部の詳細。ガイド 22 カテゴリのページ構成は SKILL.md のディレクトリ構成と各カテゴリの `README.md` を参照する。
 
-- 収録済み（ガイド第 1〜2 部）: Amazon DynamoDB Developer Guide の overview 12 ページ（概要・移行・入門・容量・DAX・データモデリング・運用・クォータ等）、アクセス手段・web service の setup・ExtendDB・DynamoDB local（デプロイ・usage notes・telemetry）・チュートリアル Step 1〜3
+- 収録済み（ガイド第 1〜2 部）: Amazon DynamoDB Developer Guide の overview 13 ページ（概要・移行・入門・容量・DAX・データモデリング・運用・クォータ・Glue Data Catalog / AWS Context 等）、アクセス手段・web service の setup・ExtendDB・DynamoDB local（デプロイ・usage notes・telemetry）・チュートリアル Step 1〜3
 - 収録済み（ガイド第 3〜4 部）: チュートリアル Step 4〜6・Console-to-Code、How it works（cheat sheet・core components・DynamoDB API・データ型と命名規則・テーブルクラス・パーティション・SQL から NoSQL への対照・学習リソース）、読み取り整合性・読み書きの単位・オンデマンド / プロビジョンド容量モード・最大スループット・auto scaling（console / CLI / SDK）・reserved capacity・warm throughput・burst / adaptive capacity・容量モードの切り替え、SDK の概要とインターフェース・テーブルの基本操作・テーブルクラス・タグ付け
 - 収録済み（ガイド第 5〜6 部）: グローバルテーブルの概要・core concepts・same-account / multi-account・MREC / MRSC・チュートリアル（console / CLI）・セキュリティ（IAM / KMS / service-linked role）・replica の disassociate・課金・バージョン（2019.11.21 / 2017.11.29 Legacy）と upgrade・ベストプラクティス、item 操作・item サイズ・式（属性名 / 値 / projection / update / 条件・フィルター）・TTL・Query / Scan・PartiQL（入門・データ型・SELECT / UPDATE / DELETE / INSERT・EXISTS / BEGINS_WITH / MISSING）
 - 収録済み（ガイド第 7〜8 部）: PartiQL のトランザクション・バッチ・IAM ポリシー・関数（attribute_type / contains / size）・演算子、bulk put items（performance tier・入力形式・実行・出力と reconciliation・考慮事項とクォータ・ベストプラクティス）、secondary indexes（GSI・multi-attribute keys・オンライン操作と index key violation の検出・LSI）、ベクトルインデックス（概要・要件・セキュリティ・作成 / 検索・SearchConditionExpression・チュートリアル・同期・ベストプラクティス・ストレージ・容量監視・トラブルシューティング・グローバルテーブル）、トランザクション（TransactWriteItems / TransactGetItems・分離レベル・IAM・例）

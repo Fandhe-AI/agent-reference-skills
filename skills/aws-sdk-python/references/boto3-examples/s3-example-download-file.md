@@ -45,7 +45,7 @@ same ``Callback`` class.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-download-file.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-example-download-file.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-download-file.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/s3-example-download-file.rst, tag 1.45.7; retrieved 2026-12-24)
 
 ## Related
 

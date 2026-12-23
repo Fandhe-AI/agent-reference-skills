@@ -30,10 +30,10 @@ Declaration: `final class SpeechTranscriber` (conforms to `LocaleDependentSpeech
 | `ReportingOption` | enum | Options relating to the transcriber's result delivery. |
 | `ResultAttributeOption` | enum | Options relating to the attributes of the transcription. |
 | `static isAvailable` | `Bool` | Whether this module is available given the device's hardware and capabilities. |
-| `static installedLocales` | `[Locale]` | Locales the transcriber can transcribe into, considering only locales installed on the device. |
-| `static supportedLocales` | `[Locale]` | Locales the transcriber can transcribe into, including downloadable ones not yet installed. |
+| `static installedLocales` | `[Locale] { get async }` | Locales the transcriber can transcribe into, considering only locales installed on the device. |
+| `static supportedLocales` | `[Locale] { get async }` | Locales the transcriber can transcribe into, including downloadable ones not yet installed. |
 | `static supportedLocale(equivalentTo:)` | `async -> Locale?` | A supported locale equivalent to the given locale. |
-| `availableCompatibleAudioFormats` | `[AVAudioFormat]` | Audio formats this module can analyze, given its configuration. |
+| `availableCompatibleAudioFormats` | `[AVAudioFormat] { get async }` | Audio formats this module can analyze, given its configuration. |
 | `results` | `some Sendable & AsyncSequence<SpeechTranscriber.Result, any Error>` | The asynchronous sequence of transcription results. |
 | `Result` | struct | A phrase or passage of transcribed speech. The phrases are sent in order. |
 | `selectedLocales` | `[Locale]` | Asset locales specified by the module's configuration. |
@@ -46,7 +46,7 @@ Declaration: `final class SpeechTranscriber` (conforms to `LocaleDependentSpeech
 - Assets must be installed (see `AssetInventory`) before analysis.
 - Distinct from the older `SFSpeechRecognizer` request/delegate API.
 - Usage snippet adapted from the official overview: added `await` to match the declaration (`supportedLocale(equivalentTo:)` is `async`).
-- Source: https://developer.apple.com/documentation/speech/speechtranscriber
+- Source: https://developer.apple.com/documentation/speech/speechtranscriber (retrieved 2026-12-24)
 
 ## Related
 

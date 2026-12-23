@@ -28,12 +28,12 @@ skills/aws-dynamodb/
   coverage.md                     # 収録範囲の詳細（手書きガイド第 1〜22 部。SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ（README + 12 ページ）
+    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ・Glue Data Catalog / AWS Context（README + 13 ページ）
     getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜6・Console-to-Code（README + 18 ページ）
     how-it-works/                 # 手書きガイド: cheat sheet・core components・API・データ型・パーティション・SQL → NoSQL・学習リソース（README + 17 ページ）
     dynamodb-throughput-capacity/ # 手書きガイド: 読み取り整合性・容量モード・auto scaling・reserved capacity・warm throughput・burst / adaptive capacity（README + 15 ページ）
     working-with-tables/          # 手書きガイド: SDK インターフェース・テーブルの基本操作・テーブルクラス・タグ付け（README + 5 ページ）
-    working-with-global-tables/   # 手書きガイド: グローバルテーブルの概念・チュートリアル・セキュリティ・disassociate・課金・バージョン・ベストプラクティス（README + 12 ページ）
+    working-with-global-tables/   # 手書きガイド: グローバルテーブルの概念・MREC / MRSC の整合性モード・チュートリアル・セキュリティ・disassociate・課金・バージョン・ベストプラクティス（README + 14 ページ）
     working-with-items/           # 手書きガイド: item 操作・item サイズ・式・TTL・Query / Scan・PartiQL（トランザクション・バッチ・IAM・関数・演算子を含む）（README + 34 ページ）
     working-with-bulk-put-items/  # 手書きガイド: bulk put items・secondary indexes（GSI・multi-attribute keys・オンライン操作・LSI）（README + 14 ページ）
     working-with-vector-indexes/  # 手書きガイド: ベクトルインデックス（SearchVectors・SearchConditionExpression・容量監視）・トランザクション（README + 12 ページ）
@@ -103,7 +103,7 @@ skills/aws-dynamodb/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0、2026-11-30）。DynamoDB Streams は `models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json`、DAX は `models/dax/service/2017-04-19/dax-2017-04-19.json`、DynamoDB 本体は `models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json`
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。DAX operation と DynamoDB 本体 operation の `IAM actions` 行は `list_dynamodb.html` と `list_dax.html`、`iam-actions/dax.md` は `list_dax.html`（いずれも取得 2026-12-01）。ポリシー例は IAM ユーザーガイドの該当ページ（取得 2026-12-01、コードは MIT-0）
-- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`、Apache-2.0）の `dynamodb/2012-08-10/service-2.json`・`dynamodbstreams/2012-08-10/service-2.json`・`dax/2017-04-19/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `dynamodb`・`dynamodbstreams`・`dax` ページに載るコマンドのみ
 

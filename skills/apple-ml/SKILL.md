@@ -9,7 +9,7 @@ description: >
 user-invocable: false
 ---
 
-対象: Apple developer documentation（取得日 2026-10-16、iOS 27.0 SDK 時点。Speech `AnalysisContext` / Music Understanding `AnalysisType` の 2 ページのみ取得日 2026-11-14）。Core AI / Media Intelligence / Music Understanding は iOS 27.0+。Speech の SpeechAnalyzer 系は 26.0+（AssetInputSequenceProvider / CaptureInputSequenceProvider / AnalyzerInputConverter のみ 27.0+）。
+対象: Apple developer documentation（取得日 2026-10-16、iOS 27.0 SDK 時点。Speech `AnalysisContext` / Music Understanding `AnalysisType` の 2 ページのみ取得日 2026-11-14。2026-12-24 に DocC JSON と iOS / macOS 27.3 SDK で宣言・コード例を照合し、直したページは各ページの取得日を更新）。Core AI / Media Intelligence / Music Understanding は iOS 27.0+。Speech の SpeechAnalyzer 系は 26.0+（AssetInputSequenceProvider / CaptureInputSequenceProvider / AnalyzerInputConverter のみ 27.0+）。
 
 Core ML と Core AI の境界: 公式の文言では Core ML は decision trees / tabular などニューラルネット以外のモデル向け、Core AI は最新アーキテクチャ向けで、モデル形式は `.aimodel`。`.mlmodel` / `.mlpackage` との互換は未確認。
 

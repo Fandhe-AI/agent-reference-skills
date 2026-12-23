@@ -10,6 +10,8 @@ Three embedded function calling patterns: calling an external API with `fetch()`
 
 fetch() handler (5-day forecast). Adapted (not in the official docs): the `numDays` property type was `'numDays'`, which is not a JSON Schema type; changed to `'number'`.
 
+`@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```ts
 import { runWithTools } from '@cloudflare/ai-utils';
 
@@ -70,6 +72,8 @@ export default {
 ```
 
 KV API. Adapted (not in the official docs): `KV.put()` returns `undefined`, so the original message interpolated `undefined`; the message no longer includes the return value. A fail-closed bearer check (`ADMIN_TOKEN`) guards the handler because it performs a KV write and an inference call.
+
+`@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
 
 ```ts
 import { runWithTools } from "@cloudflare/ai-utils";
@@ -148,6 +152,8 @@ npx wrangler kv key get banana --binding KV --local
 
 Tools from an OpenAPI spec:
 
+`@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```ts
 import { createToolsFromOpenAPISpec, runWithTools } from '@cloudflare/ai-utils';
 
@@ -216,6 +222,7 @@ export default {
 - The KV tool name `"KV update"` is kept as in the source; the sources do not state naming constraints for tool names.
 - The spec URL in the OpenAPI example is a third-party gist; the model decides which GitHub endpoints are called, so do not point such tools at APIs where write access or credentials are exposed without validation.
 - The `User-Agent` header is required by the GitHub API.
+- `@hf/nousresearch/hermes-2-pro-mistral-7b` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Both have the function calling property. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

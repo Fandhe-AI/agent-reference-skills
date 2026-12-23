@@ -61,6 +61,8 @@ A `deployModel` request body with `dedicatedResources.machineSpec` (from the aut
 
 ### Machine types: CPU, N1
 
+Using a CPU-only N1 machine type in `me-west1` isn't supported.
+
 | Name | vCPUs | Memory (GB) |
 |---|---|---|
 | `n1-standard-2` | 2 | 7.5 |
@@ -147,6 +149,29 @@ A `deployModel` request body with `dedicatedResources.machineSpec` (from the aut
 | `n2d-highcpu-96` | 96 | 96 |
 | `n2d-highcpu-128` | 128 | 128 |
 | `n2d-highcpu-224` | 224 | 224 |
+
+### Machine types: CPU, N4
+
+| Name | vCPUs | Memory (GB) |
+|---|---|---|
+| `n4-standard-8` | 8 | 32 |
+| `n4-standard-16` | 16 | 64 |
+| `n4-standard-32` | 32 | 128 |
+| `n4-standard-48` | 48 | 192 |
+| `n4-standard-64` | 64 | 256 |
+| `n4-standard-80` | 80 | 320 |
+| `n4-highcpu-8` | 8 | 16 |
+| `n4-highcpu-16` | 16 | 32 |
+| `n4-highcpu-32` | 32 | 64 |
+| `n4-highcpu-48` | 48 | 96 |
+| `n4-highcpu-64` | 64 | 128 |
+| `n4-highcpu-80` | 80 | 160 |
+| `n4-highmem-8` | 8 | 64 |
+| `n4-highmem-16` | 16 | 128 |
+| `n4-highmem-32` | 32 | 256 |
+| `n4-highmem-48` | 48 | 384 |
+| `n4-highmem-64` | 64 | 512 |
+| `n4-highmem-80` | 80 | 640 |
 
 ### Machine types: CPU, C2
 
@@ -237,7 +262,7 @@ A `deployModel` request body with `dedicatedResources.machineSpec` (from the aut
 - Managing cost and availability: the source points to autoscaling (see [autoscaling.md](./autoscaling.md)), Compute Engine reservations and Spot VMs (Spot VMs have significant discounts, but Compute Engine might preemptively stop or delete them at any time).
 - Compute Engine machine types in general are in `gcp-compute`; endpoint-type choice and online prediction basics are in `gcp-agent-platform`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/autoscaling
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

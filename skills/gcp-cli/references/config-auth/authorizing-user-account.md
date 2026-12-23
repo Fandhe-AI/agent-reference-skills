@@ -1,110 +1,125 @@
 ---
-source: https://docs.cloud.google.com/sdk/docs/authorizing
+source: https://docs.cloud.google.com/sdk/docs/authenticate
 ---
 
-# Authorize the gcloud CLI: account types and user accounts
+# Authenticate for the gcloud CLI: methods, principals, and user accounts
 
-To access Google Cloud, you will usually have to authorize the Google Cloud CLI. If you're using a Compute Engine instance or Cloud Shell, you're not required to authorize the gcloud CLI. This page covers account types, the choice of authorization type, and authorizing with a Google Account (part 1 of 4 of the official Authorize page).
+`gcloud init` authorizes the gcloud CLI for a local development environment, so no separate authentication step is needed. This page covers the other cases: authentication methods, principal types, user-account sign-in, access tokens, and the order in which credentials are evaluated (part 1 of 4 of the official Authenticate page).
 
 ## Signature / Usage
 
-### Types of accounts
+### Authentication methods
 
-You can use either a user account or a service account.
+- **Authorize and store credentials**: for humans in a local development environment. `gcloud auth login` stores credentials in the gcloud CLI configuration directory and they are used until the session expires or you revoke the authorization.
+- **Authenticate with a credential file**: for workloads outside Google Cloud. Environment variables or configuration properties point to a Workload Identity Federation credential configuration file or a service account key.
+- **Provide an access token**: for highly isolated automated workflows or stateless sessions on shared machines. Set an environment variable to the token string, or point the CLI to a file containing it.
 
-A **user account** is a Google Cloud account that allows end users to authenticate to your application. For most common use cases, especially interactively using the gcloud CLI, using a user account is best practice.
+After authenticating you can also let the CLI impersonate a service account. Only one principal is used for any given command (see Credentials priority).
 
-A **service account** is a Google Cloud account associated with your Google Cloud project and not a specific user. You can use the built-in service account available when using Cloud Run functions, App Engine, Compute Engine, or Google Kubernetes Engine. A service account is recommended to run gcloud CLI scripts on multiple machines.
+### When you don't need to authenticate
 
-### Choose an authorization type
+- Immediately after you have initialized the gcloud CLI.
+- On a resource that exposes a Compute Engine metadata server (Compute Engine VMs, Cloud Run services, Cloud Build builds): the CLI authenticates as the attached service account, within its access scopes.
+- In Cloud Shell: the CLI authenticates as the principal you signed in to the console with; the first command in a new session prompts you to authorize Cloud Shell.
 
-Both Google Cloud CLI and Google Cloud use OAuth2 for authentication and authorization.
+### Choose the right principal
 
-| Type | Description |
+| Principal | Use |
 | --- | --- |
-| User account | Recommended if you're using the gcloud CLI from the command line or you're writing scripts with the gcloud CLI for use on a single machine. |
-| Service account | Recommended if you're installing and setting up the gcloud CLI as part of a machine deployment process in production, or for use on Compute Engine virtual machine instances where all users have access to `root`. |
+| User account | A Google Account for humans doing interactive work |
+| Service account | For workloads; you typically attach it to a resource or impersonate it rather than authenticate as it |
+| Workforce Identity Federation | Human users with identities from an external identity provider (OIDC or SAML 2.0) |
+| Workload Identity Federation | Workloads outside Google Cloud (X.509 certificates, AWS, Azure, Active Directory, GitHub, GitLab, any OIDC or SAML 2.0 provider) |
 
-### Authenticating with a Google Account
-
-| Command | Description |
-| --- | --- |
-| `gcloud init` | Authorizes access and performs other common setup steps. |
-| `gcloud auth login` | Authorizes access only. |
-
-During authorization, these commands obtain account credentials from Google Cloud and store them on the local system. The specified account becomes the active account in your configuration. The gcloud CLI uses the stored credentials to access Google Cloud. You can have any number of accounts with stored credentials for a single gcloud CLI installation, but only one account is active at a time.
-
-#### Run gcloud init
-
-`gcloud init` authorizes access and performs other common setup steps using a web-based authorization flow.
-
-```
-gcloud init
-```
-
-Or, to prevent the command from automatically opening a web browser:
-
-```
-gcloud init --console-only
-```
-
-Using the `--console-only` flag is useful if you're running the command on a remote system using `ssh` and do not have access to a browser on that system. You must then manually open the provided URL in a browser on your local system to complete the authorization process. Follow the browser-based authorization flow to authenticate the account and grant access permissions.
-
-#### Run gcloud auth login
-
-Running `gcloud auth login` authorizes the user account only.
-
-Machine with a browser:
+### Sign in with a user account (device with a web browser)
 
 ```
 gcloud auth login
 ```
 
-Follow the browser-based authorization flow to authenticate the account and grant access permissions.
+Follow the browser-based flow. The authenticated principal becomes the active principal in your active configuration.
 
-Machine without a browser, where you can install the gcloud CLI on another machine with a browser (use the `--no-browser` flag):
+> **Caution:** Any user with access to your file system can use the stored access credentials created by `gcloud auth login`. Strictly separate human and workload use, and don't use `gcloud auth login` for automated workloads on remote systems with persistent storage. Where possible, use a secret manager in combination with environment variables instead.
 
-```
-gcloud auth login --no-browser
-```
+### Device without a browser, other trusted device has the gcloud CLI
 
-1. Copy the long command that begins with `gcloud auth login --remote-bootstrap="`.
-2. Paste and run this command on the command line of a different, trusted machine that has local installations of both a web browser and the gcloud CLI tool version 372.0 or later.
-3. Copy the long URL output from the machine with the web browser.
-4. Paste the long URL back to the first machine under the prompt, "Enter the output of the above command", and press Enter to complete the authorization.
-
-Machine without a browser, where you cannot install the gcloud CLI on another machine with a browser (use the `--no-launch-browser` flag, which prevents the command from automatically opening a web browser):
+Linux and macOS:
 
 ```
-gcloud auth login --no-launch-browser
+gcloud auth login \
+    --no-browser
 ```
 
-1. Copy the long URL that begins with `https://accounts.google.com/o/oauth2/auth...`
-2. Paste this URL into the browser of a different, trusted machine that has a web browser.
-3. Copy the authorization code from the machine with the web browser.
-4. Paste the authorization code back to the first machine at the prompt, "Enter verification code", and press Enter to complete the authorization.
+1. Copy the command that begins with `gcloud auth login --remote-bootstrap="`.
+2. On a different, trusted device with a web browser and gcloud CLI 372.0.0 or later, run that command and complete the browser-based flow.
+3. Copy the URL that begins with `https://localhost`, paste it at the prompt on the original device, and press Enter.
 
-If you already have an access token, use one of the following methods to pass it to the gcloud CLI:
+### Device without a browser, other trusted device has only a browser
 
-- Store the access token in a file and set its path through the `--access-token-file` flag.
-- Store the access token in a file and set its path in the `auth/access_token_file` property.
-- Set the `CLOUDSDK_AUTH_ACCESS_TOKEN` environment variable to the access token value.
+```
+gcloud auth login \
+    --no-launch-browser
+```
+
+1. Copy the URL that begins with `https://accounts.google.com/o/oauth2/auth` and open it in the browser of a different, trusted device.
+2. Complete the flow, copy the verification code, paste it at the prompt on the original device, and press Enter.
+
+### Use an access token
+
+On a device that is already authenticated, print a token for the active principal:
+
+```
+gcloud auth print-access-token
+```
+
+An access token bypasses the need to set an active principal and overrides the active principal of the configuration. Access tokens for user accounts have a default lifespan of one hour.
+
+For all commands, set the `CLOUDSDK_AUTH_ACCESS_TOKEN` environment variable to the token string, or store the token in a file and set:
+
+```
+gcloud config set auth/access_token_file ACCESS_TOKEN_PATH
+```
+
+Stop with `gcloud config unset auth/access_token_file`. For a single command, store the token in a file and pass it:
+
+```
+gcloud compute instances list \
+    --access-token-file ACCESS_TOKEN_PATH
+```
+
+### Credentials priority
+
+The CLI first takes the provided credentials, then checks whether impersonation is requested. Provided credentials are evaluated in this order:
+
+1. `CLOUDSDK_AUTH_ACCESS_TOKEN` environment variable (the token string).
+2. Access token files: `--access-token-file` flag, then `CLOUDSDK_AUTH_ACCESS_TOKEN_FILE`, then the `auth/access_token_file` property.
+3. Credential files: `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE`, then the `auth/credential_file_override` property.
+4. The active principal set by `gcloud auth login` or the `core/account` property.
+
+The service account to impersonate is determined in this order:
+
+1. `--impersonate-service-account` flag.
+2. `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` environment variable.
+3. `auth/impersonate_service_account` property.
 
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `--console-only` | flag (`gcloud init`) | Prevents the command from automatically opening a web browser |
-| `--no-browser` | flag (`gcloud auth login`) | Remote-bootstrap flow through a different trusted machine with a browser and gcloud CLI 372.0 or later |
-| `--no-launch-browser` | flag (`gcloud auth login`) | Prevents opening a browser; paste URL into a browser elsewhere and enter the verification code |
-| `--access-token-file` | flag | Path to a file containing an existing access token |
+| `--no-browser` | flag (`gcloud auth login`) | Remote-bootstrap flow through another trusted device with a browser and gcloud CLI 372.0.0 or later |
+| `--no-launch-browser` | flag (`gcloud auth login`) | Don't open a browser; open the URL elsewhere and paste the verification code |
+| `--access-token-file` | flag | Path to a file containing an access token |
 | `auth/access_token_file` | property | Path to a file containing an access token |
-| `CLOUDSDK_AUTH_ACCESS_TOKEN` | environment variable | Access token value |
+| `CLOUDSDK_AUTH_ACCESS_TOKEN` | environment variable | Access token string |
 
 ## Notes
 
-- Scope: this skill covers only the gcloud CLI side of authorization (`gcloud auth ...`, credential storage). ADC concepts, service account keys, impersonation design, and Workload Identity Federation design belong to the `gcp-foundation` skill.
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- An access token and a token file are bearer credentials: restrict the file permissions and keep them out of logs and version control.
+- Release 595.0.0 (2026-12-08): `gcloud auth login` and `gcloud auth application-default login` pass the specified account as the `login_hint` parameter during browser-based sign-in. Release notes: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
+- Since release 594.0.0 (2026-11-17), the positional `ACCOUNT_NAME` (formerly `ACCOUNT`) of `gcloud auth login`, `application-default login`, `print-access-token`, `print-identity-token`, and `activate-service-account` takes precedence over `--account`; `--account` applies when it is omitted (same release notes).
+- To also access Google Drive (`--enable-gdrive-access`) or to use gcloud as a Docker credential helper (`gcloud auth configure-docker`), see the Source page.
+- Scope: this skill covers only the gcloud CLI side. ADC concepts, service account keys, impersonation design, and federation design belong to the `gcp-foundation` skill.
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

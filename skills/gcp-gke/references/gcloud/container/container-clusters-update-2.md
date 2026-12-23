@@ -6,9 +6,11 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/up
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest). One command below also carries an EXAMPLES entry (marked Adapted).
 
 ### gcloud beta container clusters update
+
+Adapted (not in the official docs): the EXAMPLES section at the end of this help text is the first example from the help of `gcloud beta container clusters update`, added so that this split page has a code example, with `--project=PROJECT_ID` to name the target project; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -18,6 +20,7 @@ NAME
 SYNOPSIS
     gcloud beta container clusters update NAME
         (--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG
+          | --autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES
           | --autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE
           | --autopilot-privileged-admission=[ALLOWLIST_PATHS,...]
           | --autopilot-workload-policies=WORKLOAD_POLICIES
@@ -38,8 +41,8 @@ SYNOPSIS
           | --[no-]enable-cilium-clusterwide-network-policy
           | --enable-cost-allocation | --[no-]enable-dataplane-v2
           | --enable-fqdn-network-policy | --enable-gke-oidc
-          | --enable-identity-service | --enable-image-streaming
-          | --enable-insecure-kubelet-readonly-port
+          | --[no-]enable-granular-nat | --enable-identity-service
+          | --enable-image-streaming | --enable-insecure-kubelet-readonly-port
           | --enable-intra-node-visibility
           | --enable-kernel-module-signature-enforcement
           | --enable-kubernetes-unstable-apis=API,[API,...]
@@ -55,15 +58,15 @@ SYNOPSIS
           | --in-transit-encryption=IN_TRANSIT_ENCRYPTION
           | --logging-variant=LOGGING_VARIANT | --maintenance-window=START_TIME
           | --network-performance-configs=[PROPERTY1=VALUE1,...]
+          | --network-suite=NETWORK_SUITE
           | --node-creation-mode=NODE_CREATION_MODE
           | --node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]
           | --notification-config=[pubsub=ENABLED|DISABLED,
           pubsub-topic=TOPIC,...] | --patch-update=[PATCH_UPDATE]
           | --private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE
           | --release-channel=CHANNEL
-          | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES
-          | --remove-labels=[KEY,...]
-          | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
+          | --remove-autopilot-cluster-policies=REMOVE_AUTOPILOT_CLUSTER_POLICIES | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES | --remove-labels=[KEY,
+          ...] | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
           | --security-group=SECURITY_GROUP
           | --security-posture=SECURITY_POSTURE | --set-password
           | --stack-type=STACK_TYPE | --start-credential-rotation
@@ -90,7 +93,7 @@ SYNOPSIS
           --fleet-project=PROJECT_ID_OR_NUMBER
           --membership-type=MEMBERSHIP_TYPE --unset-membership-type
           | --clear-maintenance-minor-version-disruption-interval
-          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --disable-scheduled-upgrades | --enable-scheduled-upgrades | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
+          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --clear-target-node-version | --target-node-version=TARGET_NODE_VERSION | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --cluster-scale-to-zero-delay=DURATION --[no-]enable-cluster-scale-to-zero | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --disable-scheduled-upgrades | --enable-scheduled-upgrades | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
           [NETWORK,...] | --enable-autoprovisioning
           --autoprovisioning-config-file=PATH_TO_FILE
           | --autoprovisioning-image-type=AUTOPROVISIONING_IMAGE_TYPE
@@ -130,14 +133,13 @@ SYNOPSIS
           --wiz-sensor-proxy-secret-uri=WIZ_SENSOR_PROXY_SECRET_URI
           --wiz-sensor-registry-secret-uri=WIZ_SENSOR_REGISTRY_SECRET_URI]
         [GCLOUD_WIDE_FLAG ...]
-```
 
-Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; for the required choice it uses the first alternative (`--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG`); check the target first with the `describe` command of the same group where it exists (see Notes).
+EXAMPLES
+    To enable autoscaling for an existing cluster, run:
 
-```bash
-gcloud beta container clusters update NAME_ID \
-    --anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG \
-    --project=PROJECT_ID
+        $ gcloud beta container clusters update sample-cluster \
+            --enable-autoscaling \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha container clusters update
@@ -150,6 +152,7 @@ NAME
 SYNOPSIS
     gcloud alpha container clusters update NAME
         (--anonymous-authentication-config=ANONYMOUS_AUTHENTICATION_CONFIG
+          | --autopilot-cluster-policies=AUTOPILOT_CLUSTER_POLICIES
           | --autopilot-general-profile=AUTOPILOT_GENERAL_PROFILE
           | --autopilot-privileged-admission=[ALLOWLIST_PATHS,...]
           | --autopilot-workload-policies=WORKLOAD_POLICIES
@@ -170,8 +173,8 @@ SYNOPSIS
           | --[no-]enable-cilium-clusterwide-network-policy
           | --enable-cost-allocation | --[no-]enable-dataplane-v2
           | --enable-fqdn-network-policy | --enable-gke-oidc
-          | --enable-identity-service | --enable-image-streaming
-          | --enable-insecure-kubelet-readonly-port
+          | --[no-]enable-granular-nat | --enable-identity-service
+          | --enable-image-streaming | --enable-insecure-kubelet-readonly-port
           | --enable-intra-node-visibility
           | --enable-kernel-module-signature-enforcement
           | --enable-kubernetes-unstable-apis=API,[API,...]
@@ -187,15 +190,15 @@ SYNOPSIS
           | --in-transit-encryption=IN_TRANSIT_ENCRYPTION
           | --logging-variant=LOGGING_VARIANT | --maintenance-window=START_TIME
           | --network-performance-configs=[PROPERTY1=VALUE1,...]
+          | --network-suite=NETWORK_SUITE
           | --node-creation-mode=NODE_CREATION_MODE
           | --node-pool-upgrade-concurrency-config=[max-count=MAX-COUNT]
           | --notification-config=[pubsub=ENABLED|DISABLED,
           pubsub-topic=TOPIC,...] | --patch-update=[PATCH_UPDATE]
           | --private-ipv6-google-access-type=PRIVATE_IPV6_GOOGLE_ACCESS_TYPE
           | --release-channel=CHANNEL
-          | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES
-          | --remove-labels=[KEY,...]
-          | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
+          | --remove-autopilot-cluster-policies=REMOVE_AUTOPILOT_CLUSTER_POLICIES | --remove-autopilot-workload-policies=REMOVE_WORKLOAD_POLICIES | --remove-labels=[KEY,
+          ...] | --remove-workload-policies=REMOVE_WORKLOAD_POLICIES
           | --security-group=SECURITY_GROUP
           | --security-posture=SECURITY_POSTURE
           | --security-profile=SECURITY_PROFILE | --set-password
@@ -224,7 +227,7 @@ SYNOPSIS
           --fleet-project=PROJECT_ID_OR_NUMBER
           --membership-type=MEMBERSHIP_TYPE --unset-membership-type
           | --clear-maintenance-minor-version-disruption-interval
-          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --disable-scheduled-upgrades | --enable-scheduled-upgrades | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
+          | --maintenance-minor-version-disruption-interval=MAINTENANCE_MINOR_VERSION_DISRUPTION_INTERVAL --clear-maintenance-patch-version-disruption-interval | --maintenance-patch-version-disruption-interval=MAINTENANCE_PATCH_VERSION_DISRUPTION_INTERVAL | --clear-maintenance-window | --remove-maintenance-exclusion=NAME | [(--add-maintenance-exclusion-end=TIME_STAMP | --add-maintenance-exclusion-until-end-of-support) : --add-maintenance-exclusion-name=NAME --add-maintenance-exclusion-scope=SCOPE --add-maintenance-exclusion-start=TIME_STAMP] | --maintenance-window-recurrence=RRULE --maintenance-window-start=TIME_STAMP (--maintenance-window-duration=PT1H23M45S | --maintenance-window-end=TIME_STAMP) | --clear-resource-usage-bigquery-dataset | --enable-network-egress-metering --enable-resource-consumption-metering --resource-usage-bigquery-dataset=RESOURCE_USAGE_BIGQUERY_DATASET | --clear-target-node-version | --target-node-version=TARGET_NODE_VERSION | --cluster-dns=CLUSTER_DNS --cluster-dns-domain=CLUSTER_DNS_DOMAIN --cluster-dns-scope=CLUSTER_DNS_SCOPE --additive-vpc-scope-dns-domain=ADDITIVE_VPC_SCOPE_DNS_DOMAIN | --disable-additive-vpc-scope | --cluster-scale-to-zero-delay=DURATION --[no-]enable-cluster-scale-to-zero | --dataplane-v2-observability-mode=DATAPLANE_V2_OBSERVABILITY_MODE | --disable-dataplane-v2-flow-observability | --enable-dataplane-v2-flow-observability --disable-dataplane-v2-metrics | --enable-dataplane-v2-metrics | --default-compute-class=DEFAULT_COMPUTE_CLASS --enable-default-compute-class | --disable-auto-ipam | --enable-auto-ipam | --disable-l4-lb-firewall-reconciliation | --enable-l4-lb-firewall-reconciliation | --disable-pod-snapshots | --enable-pod-snapshots | --disable-scheduled-upgrades | --enable-scheduled-upgrades | --enable-authorized-networks-on-private-endpoint --enable-dns-access --enable-google-cloud-access --enable-ip-access --enable-k8s-certs-via-dns --enable-k8s-tokens-via-dns --enable-master-global-access --enable-private-endpoint --enable-master-authorized-networks --master-authorized-networks=NETWORK,
           [NETWORK,...] | --enable-autoprovisioning
           --autoprovisioning-config-file=PATH_TO_FILE
           | --autoprovisioning-image-type=AUTOPROVISIONING_IMAGE_TYPE
@@ -268,10 +271,9 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: the help of `gcloud beta container clusters update` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out. Before running `gcloud beta container clusters update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Use the update flags on this page for other fields.
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-clusters-update-1.md](./container-clusters-update-1.md).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
+- Text taken verbatim (except the example marked Adapted) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
+- The example is from `gcloud help` with `--project=PROJECT_ID` added. Replace `PROJECT_ID`, `sample-cluster` with your values, and before running it check the target with the `describe` command of the same group, using the same project, location and ID. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

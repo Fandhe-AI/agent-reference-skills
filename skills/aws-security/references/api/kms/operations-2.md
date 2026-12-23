@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kms/service/2014-11-01/kms-2014-11-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kms/service/2014-11-01/kms-2014-11-01.json
 ---
 
 # AWS Key Management Service operations (kms) (part 2/2)
@@ -40,7 +40,7 @@ Response (`ImportKeyMaterialResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`ExpiredImportTokenException`](shapes-1.md#expiredimporttokenexception), [`IncorrectKeyMaterialException`](shapes-1.md#incorrectkeymaterialexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidCiphertextException`](shapes-1.md#invalidciphertextexception), [`InvalidImportTokenException`](shapes-1.md#invalidimporttokenexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`UnsupportedOperationException`](shapes-1.md#unsupportedoperationexception)
 
-Example from the model (`smithy.api#examples` of `ImportKeyMaterial`, lines 4823-4836 of the model file, verbatim): To import key material into a KMS key
+Example from the model (`smithy.api#examples` of `ImportKeyMaterial`, lines 4841-4854 of the model file, verbatim): To import key material into a KMS key
 
 ```json
           {
@@ -86,7 +86,7 @@ Response (`ListAliasesResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidMarkerException`](shapes-1.md#invalidmarkerexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListAliases`, lines 5937-5985 of the model file, verbatim): To list aliases
+Example from the model (`smithy.api#examples` of `ListAliases`, lines 5955-6003 of the model file, verbatim): To list aliases
 
 ```json
           {
@@ -197,7 +197,7 @@ Response (`ListKeyPoliciesResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListKeyPolicies`, lines 6186-6198 of the model file, verbatim): To list key policies for a KMS key
+Example from the model (`smithy.api#examples` of `ListKeyPolicies`, lines 6204-6216 of the model file, verbatim): To list key policies for a KMS key
 
 ```json
           {
@@ -215,7 +215,7 @@ Example from the model (`smithy.api#examples` of `ListKeyPolicies`, lines 6186-6
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListKeyPolicies`, lines 6199-6212 of the model file, verbatim): To list key policies for a KMS key that has an AWS_RAM key policy
+Example from the model (`smithy.api#examples` of `ListKeyPolicies`, lines 6217-6230 of the model file, verbatim): To list key policies for a KMS key that has an AWS_RAM key policy
 
 ```json
           {
@@ -289,7 +289,7 @@ Response (`ListKeysResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`InvalidMarkerException`](shapes-1.md#invalidmarkerexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception)
 
-Example from the model (`smithy.api#examples` of `ListKeys`, lines 6396-6432 of the model file, verbatim): To list KMS keys
+Example from the model (`smithy.api#examples` of `ListKeys`, lines 6414-6450 of the model file, verbatim): To list KMS keys
 
 ```json
           {
@@ -331,7 +331,7 @@ Example from the model (`smithy.api#examples` of `ListKeys`, lines 6396-6432 of 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListKeys`, lines 6433-6454 of the model file, verbatim): To list KMS keys that other accounts shared with you through AWS RAM
+Example from the model (`smithy.api#examples` of `ListKeys`, lines 6451-6472 of the model file, verbatim): To list KMS keys that other accounts shared with you through AWS RAM
 
 ```json
           {
@@ -385,7 +385,7 @@ Response (`ListResourceTagsResponse`):
 
 Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidMarkerException`](shapes-1.md#invalidmarkerexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListResourceTags`, lines 6542-6565 of the model file, verbatim): To list tags for a KMS key
+Example from the model (`smithy.api#examples` of `ListResourceTags`, lines 6560-6583 of the model file, verbatim): To list tags for a KMS key
 
 ```json
           {
@@ -463,7 +463,7 @@ Response: none
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`UnsupportedOperationException`](shapes-1.md#unsupportedoperationexception)
 
-Example from the model (`smithy.api#examples` of `PutKeyPolicy`, lines 7009-7017 of the model file, verbatim): To attach a key policy to a KMS key
+Example from the model (`smithy.api#examples` of `PutKeyPolicy`, lines 7033-7041 of the model file, verbatim): To attach a key policy to a KMS key
 
 ```json
           {
@@ -514,7 +514,7 @@ Response (`ReEncryptResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DisabledException`](shapes-1.md#disabledexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`IncorrectKeyException`](shapes-1.md#incorrectkeyexception), [`InvalidCiphertextException`](shapes-1.md#invalidciphertextexception), [`InvalidGrantTokenException`](shapes-1.md#invalidgranttokenexception), [`InvalidKeyUsageException`](shapes-1.md#invalidkeyusageexception), [`KeyUnavailableException`](shapes-1.md#keyunavailableexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `ReEncrypt`, lines 7102-7118 of the model file, verbatim): To reencrypt data
+Example from the model (`smithy.api#examples` of `ReEncrypt`, lines 7126-7142 of the model file, verbatim): To reencrypt data
 
 ```json
           {
@@ -566,7 +566,7 @@ Response (`ReplicateKeyResponse`):
 
 Errors: [`AlreadyExistsException`](shapes-1.md#alreadyexistsexception), [`DisabledException`](shapes-1.md#disabledexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TagException`](shapes-1.md#tagexception), [`UnsupportedOperationException`](shapes-1.md#unsupportedoperationexception)
 
-Example from the model (`smithy.api#examples` of `ReplicateKey`, lines 7314-7355 of the model file, verbatim): To replicate a multi-Region key in a different AWS Region
+Example from the model (`smithy.api#examples` of `ReplicateKey`, lines 7338-7379 of the model file, verbatim): To replicate a multi-Region key in a different AWS Region
 
 ```json
           {
@@ -634,7 +634,7 @@ Response: none
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidGrantIdException`](shapes-1.md#invalidgrantidexception), [`InvalidGrantTokenException`](shapes-1.md#invalidgranttokenexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `RetireGrant`, lines 7501-7508 of the model file, verbatim): To retire a grant
+Example from the model (`smithy.api#examples` of `RetireGrant`, lines 7525-7532 of the model file, verbatim): To retire a grant
 
 ```json
           {
@@ -667,7 +667,7 @@ Response: none
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidGrantIdException`](shapes-1.md#invalidgrantidexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `RevokeGrant`, lines 7578-7585 of the model file, verbatim): To revoke a grant
+Example from the model (`smithy.api#examples` of `RevokeGrant`, lines 7602-7609 of the model file, verbatim): To revoke a grant
 
 ```json
           {
@@ -702,7 +702,7 @@ Response (`RotateKeyOnDemandResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DisabledException`](shapes-1.md#disabledexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`UnsupportedOperationException`](shapes-1.md#unsupportedoperationexception)
 
-Example from the model (`smithy.api#examples` of `RotateKeyOnDemand`, lines 7657-7666 of the model file, verbatim): To perform on-demand rotation of key material
+Example from the model (`smithy.api#examples` of `RotateKeyOnDemand`, lines 7681-7690 of the model file, verbatim): To perform on-demand rotation of key material
 
 ```json
           {
@@ -745,7 +745,7 @@ Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), 
 
 ### `Sign`
 
-- Creates a [digital signature](https://en.wikipedia.org/wiki/Digital_signature) for a message or message digest by using the private key in an asymmetric signing KMS key. To verify the signature, use the Verify operation, or use the public key in the same asymmetric KMS key outside of KMS. For information about asymmetric KMS keys, see [Asymmetric KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html) in the Key Management Service Developer Guide.<br>Digital signatures are generated and verified by using asymmetric key pair, such as an RSA, ECC, or ML-DSA pair that is represented by an asymmetric KMS key. The key owner (or an authorized user) uses their private key to sign a message. Anyone with the public key can verify that the message was signed with that particular private key and that the message hasn't changed since it was signed.<br>To use the `Sign` operation, provide the following information:<br>- Use the `KeyId` parameter to identify an asymmetric KMS key with a `KeyUsage` value of `SIGN_VERIFY`. To get the `KeyUsage` value of a KMS key, use the DescribeKey operation. The caller must have `kms:Sign` permission on the KMS key.<br>- Use the `Message` parameter to specify the message or message digest to sign. You can submit messages of up to 4096 bytes. To sign a larger message, generate a hash digest of the message, and then provide the hash digest in the `Message` parameter. To indicate whether the message is a full message, a digest, or an ML-DSA EXTERNAL_MU, use the `MessageType` parameter.<br>- Choose a signing algorithm that is compatible with the KMS key.<br>Important:<br>When signing a message, be sure to record the KMS key and the signing algorithm. This information is required to verify the signature.<br>Note:<br>Best practices recommend that you limit the time during which any signature is effective. This deters an attack where the actor uses a signed message to establish validity repeatedly or long after the message is superseded. Signatures do not include a timestamp, but you can include a timestamp in the signed message to help you detect when its time to refresh the signature.<br>To verify the signature that this operation generates, use the Verify operation. Or use the GetPublicKey operation to download the public key and then use the public key to verify the signature outside of KMS.<br>The KMS key that you use for this operation must be in a compatible key state. For details, see [Key states of KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the Key Management Service Developer Guide.<br>Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the `KeyId` parameter.<br>Required permissions: [kms:Sign](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html) (key policy)<br>Related operations: Verify<br>Eventual consistency: The KMS API follows an eventual consistency model. For more information, see [KMS eventual consistency](https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency).
+- Creates a [digital signature](https://en.wikipedia.org/wiki/Digital_signature) for a message or message digest by using the private key in an asymmetric signing KMS key. To verify the signature, use the Verify operation, or use the public key in the same asymmetric KMS key outside of KMS. For information about asymmetric KMS keys, see [Asymmetric KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/symmetric-asymmetric.html) in the Key Management Service Developer Guide.<br>Digital signatures are generated and verified by using asymmetric key pair, such as an RSA, ECC, or ML-DSA pair that is represented by an asymmetric KMS key. The key owner (or an authorized user) uses their private key to sign a message. Anyone with the public key can verify that the message was signed with that particular private key and that the message hasn't changed since it was signed.<br>To use the `Sign` operation, provide the following information:<br>- Use the `KeyId` parameter to identify an asymmetric KMS key with a `KeyUsage` value of `SIGN_VERIFY`. To get the `KeyUsage` value of a KMS key, use the DescribeKey operation. The caller must have `kms:Sign` permission on the KMS key.<br>- Use the `Message` parameter to specify the message or message digest to sign. You can submit messages of up to 4096 bytes. To sign a larger message, generate a hash digest of the message, and then provide the hash digest in the `Message` parameter. To indicate whether the message is a full message, a digest, an ML-DSA EXTERNAL_MU, or an Ed25519ph pre-hash, use the `MessageType` parameter.<br>- Choose a signing algorithm that is compatible with the KMS key.<br>Important:<br>When signing a message, be sure to record the KMS key and the signing algorithm. This information is required to verify the signature.<br>Note:<br>Best practices recommend that you limit the time during which any signature is effective. This deters an attack where the actor uses a signed message to establish validity repeatedly or long after the message is superseded. Signatures do not include a timestamp, but you can include a timestamp in the signed message to help you detect when its time to refresh the signature.<br>To verify the signature that this operation generates, use the Verify operation. Or use the GetPublicKey operation to download the public key and then use the public key to verify the signature outside of KMS.<br>The KMS key that you use for this operation must be in a compatible key state. For details, see [Key states of KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/key-state.html) in the Key Management Service Developer Guide.<br>Cross-account use: Yes. To perform this operation with a KMS key in a different Amazon Web Services account, specify the key ARN or alias ARN in the value of the `KeyId` parameter.<br>Required permissions: [kms:Sign](https://docs.aws.amazon.com/kms/latest/developerguide/kms-api-permissions-reference.html) (key policy)<br>Related operations: Verify<br>Eventual consistency: The KMS API follows an eventual consistency model. For more information, see [KMS eventual consistency](https://docs.aws.amazon.com/kms/latest/developerguide/accessing-kms.html#programming-eventual-consistency).
 - HTTP: `POST /` with `X-Amz-Target: TrentService.Sign`
 - CLI: `aws kms sign`
 - boto3: `sign` (client `kms`)
@@ -756,8 +756,8 @@ Request (`SignRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `KeyId` | string | yes | length 1..2048 | Identifies an asymmetric KMS key. KMS uses the private key in the asymmetric KMS key to sign the message. The `KeyUsage` type of the KMS key must be `SIGN_VERIFY`. To find the `KeyUsage` of a KMS key, use the DescribeKey operation.<br>To specify a KMS key, use its key ID, key ARN, alias name, or alias ARN. When using an alias name, prefix it with `"alias/"`. To specify a KMS key in a different Amazon Web Services account, you must use the key ARN or alias ARN.<br>For example:<br>- Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Key ARN: `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Alias name: `alias/ExampleAlias`<br>- Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`<br>To get the key ID and key ARN for a KMS key, use ListKeys or DescribeKey. To get the alias name and alias ARN, use ListAliases. |
-| `Message` | blob | yes | length 1..4096; sensitive | Specifies the message or message digest to sign. Messages can be 0-4096 bytes. To sign a larger message, provide a message digest.<br>If you provide a message digest, use the `DIGEST` value of `MessageType` to prevent the digest from being hashed again while signing. |
-| `MessageType` | [MessageType](shapes-1.md#messagetype) | no |  | Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2.<br>When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm.<br>Important:<br>Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the `Message` parameter is a message digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.<br>When using ECC_NIST_EDWARDS25519 KMS keys:<br>- ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`<br>- ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`<br>Important:<br>When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39). This means the input is hashed twice: once by you and once by KMS.<br>When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the specified signing algorithm.<br>When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.<br>You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, this can cause verification failures when verifying with a system that assumes a single hash.<br>The hashing algorithm that `Sign` uses is based on the `SigningAlgorithm` value.<br>- Signing algorithms that end in SHA_256 use the SHA_256 hashing algorithm.<br>- Signing algorithms that end in SHA_384 use the SHA_384 hashing algorithm.<br>- Signing algorithms that end in SHA_512 use the SHA_512 hashing algorithm.<br>- Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing algorithm.<br>- SM2DSA uses the SM3 hashing algorithm. For details, see [Offline verification with SM2 key pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification). |
+| `Message` | blob | yes | length 1..4096; sensitive | Specifies the message or message digest to sign. Messages can be 0-4096 bytes. To sign a larger message, provide a message digest.<br>If you provide a message digest, use the `DIGEST` value of `MessageType` to prevent the digest from being hashed again while signing. For ED25519_PH_SHA_512, provide the SHA-512 digest and use the `PRE_HASH` value instead. |
+| `MessageType` | [MessageType](shapes-1.md#messagetype) | no |  | Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512 (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.<br>When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the message done in the HashEdDSA signing algorithm.<br>Important:<br>Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the value of the `Message` parameter is a message digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.<br>When using ECC_NIST_EDWARDS25519 KMS keys:<br>- The ED25519_SHA_512 signing algorithm requires `MessageType:RAW`.<br>- The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for the 64-byte SHA-512 digest of a message. Both produce the same standard HashEdDSA signature. Use `PRE_HASH` to sign messages larger than 4096 bytes.<br>Important:<br>When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39). This means the input is hashed twice: once by you and once by KMS. To sign a SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.<br>When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the specified signing algorithm.<br>When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.<br>When the value of `MessageType` is `PRE_HASH`, the signing algorithm must be ED25519_PH_SHA_512 and the length of the `Message` value must be 64 bytes. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.<br>You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, this can cause verification failures when verifying with a system that assumes a single hash.<br>The hashing algorithm that `Sign` uses is based on the `SigningAlgorithm` value.<br>- Signing algorithms that end in SHA_256 use the SHA_256 hashing algorithm.<br>- Signing algorithms that end in SHA_384 use the SHA_384 hashing algorithm.<br>- Signing algorithms that end in SHA_512 use the SHA_512 hashing algorithm.<br>- Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing algorithm.<br>- SM2DSA uses the SM3 hashing algorithm. For details, see [Offline verification with SM2 key pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification). |
 | `GrantTokens` | list<string> | no | length 0..10 | A list of grant tokens.<br>Use a grant token when your permission to call this operation comes from a new grant that has not yet achieved eventual consistency. For more information, see [Grant token](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grant_token) and [Using a grant token](https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.html) in the Key Management Service Developer Guide. |
 | `SigningAlgorithm` | [SigningAlgorithmSpec](shapes-1.md#signingalgorithmspec) | yes |  | Specifies the signing algorithm to use when signing the message.<br>Choose an algorithm that is compatible with the type and size of the specified asymmetric KMS key. When signing with RSA key pairs, RSASSA-PSS algorithms are preferred. We include RSASSA-PKCS1-v1_5 algorithms for compatibility with existing applications. |
 | `DryRun` | boolean | no |  | Checks if your request will succeed. `DryRun` is an optional parameter.<br>To learn more about how to use this parameter, see [Testing your permissions](https://docs.aws.amazon.com/kms/latest/developerguide/testing-permissions.html) in the Key Management Service Developer Guide. |
@@ -772,7 +772,7 @@ Response (`SignResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DisabledException`](shapes-1.md#disabledexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`InvalidGrantTokenException`](shapes-1.md#invalidgranttokenexception), [`InvalidKeyUsageException`](shapes-1.md#invalidkeyusageexception), [`KeyUnavailableException`](shapes-1.md#keyunavailableexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `Sign`, lines 7925-7939 of the model file, verbatim): To digitally sign a message digest with an asymmetric KMS key.
+Example from the model (`smithy.api#examples` of `Sign`, lines 7949-7963 of the model file, verbatim): To digitally sign a message digest with an asymmetric KMS key.
 
 ```json
           {
@@ -792,7 +792,7 @@ Example from the model (`smithy.api#examples` of `Sign`, lines 7925-7939 of the 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `Sign`, lines 7940-7954 of the model file, verbatim): To digitally sign a message with an asymmetric KMS key.
+Example from the model (`smithy.api#examples` of `Sign`, lines 7964-7978 of the model file, verbatim): To digitally sign a message with an asymmetric KMS key.
 
 ```json
           {
@@ -831,7 +831,7 @@ Response: none
 
 Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TagException`](shapes-1.md#tagexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 8211-8223 of the model file, verbatim): To tag a KMS key
+Example from the model (`smithy.api#examples` of `TagResource`, lines 8235-8247 of the model file, verbatim): To tag a KMS key
 
 ```json
           {
@@ -868,7 +868,7 @@ Response: none
 
 Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`TagException`](shapes-1.md#tagexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 9887-9897 of the model file, verbatim): To remove tags from a KMS key
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 9911-9921 of the model file, verbatim): To remove tags from a KMS key
 
 ```json
           {
@@ -903,7 +903,7 @@ Response: none
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateAlias`, lines 9951-9958 of the model file, verbatim): To update an alias
+Example from the model (`smithy.api#examples` of `UpdateAlias`, lines 9975-9982 of the model file, verbatim): To update an alias
 
 ```json
           {
@@ -945,7 +945,7 @@ Response (`UpdateCustomKeyStoreResponse`):
 
 Errors: [`CloudHsmClusterInvalidConfigurationException`](shapes-1.md#cloudhsmclusterinvalidconfigurationexception), [`CloudHsmClusterNotActiveException`](shapes-1.md#cloudhsmclusternotactiveexception), [`CloudHsmClusterNotFoundException`](shapes-1.md#cloudhsmclusternotfoundexception), [`CloudHsmClusterNotRelatedException`](shapes-1.md#cloudhsmclusternotrelatedexception), [`CustomKeyStoreInvalidStateException`](shapes-1.md#customkeystoreinvalidstateexception), [`CustomKeyStoreNameInUseException`](shapes-1.md#customkeystorenameinuseexception), [`CustomKeyStoreNotFoundException`](shapes-1.md#customkeystorenotfoundexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`XksProxyIncorrectAuthenticationCredentialException`](shapes-1.md#xksproxyincorrectauthenticationcredentialexception), [`XksProxyInvalidConfigurationException`](shapes-1.md#xksproxyinvalidconfigurationexception), [`XksProxyInvalidResponseException`](shapes-1.md#xksproxyinvalidresponseexception), [`XksProxyUriEndpointInUseException`](shapes-1.md#xksproxyuriendpointinuseexception), [`XksProxyUriInUseException`](shapes-1.md#xksproxyuriinuseexception), [`XksProxyUriUnreachableException`](shapes-1.md#xksproxyuriunreachableexception), [`XksProxyVpcEndpointServiceInUseException`](shapes-1.md#xksproxyvpcendpointserviceinuseexception), [`XksProxyVpcEndpointServiceInvalidConfigurationException`](shapes-1.md#xksproxyvpcendpointserviceinvalidconfigurationexception), [`XksProxyVpcEndpointServiceNotFoundException`](shapes-1.md#xksproxyvpcendpointservicenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10048-10056 of the model file, verbatim): To edit the friendly name of a custom key store
+Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10072-10080 of the model file, verbatim): To edit the friendly name of a custom key store
 
 ```json
           {
@@ -959,7 +959,7 @@ Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 1
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10066-10076 of the model file, verbatim): To update the proxy connectivity of an external key store to VPC_ENDPOINT_SERVICE
+Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10090-10100 of the model file, verbatim): To update the proxy connectivity of an external key store to VPC_ENDPOINT_SERVICE
 
 ```json
           {
@@ -975,7 +975,7 @@ Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 1
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10077-10085 of the model file, verbatim): To edit the proxy URI path of an external key store.
+Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10101-10109 of the model file, verbatim): To edit the proxy URI path of an external key store.
 
 ```json
           {
@@ -989,7 +989,7 @@ Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 1
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10086-10094 of the model file, verbatim): To associate the custom key store with a different, but related, AWS CloudHSM cluster.
+Example from the model (`smithy.api#examples` of `UpdateCustomKeyStore`, lines 10110-10118 of the model file, verbatim): To associate the custom key store with a different, but related, AWS CloudHSM cluster.
 
 ```json
           {
@@ -1022,7 +1022,7 @@ Response: none
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateKeyDescription`, lines 10202-10209 of the model file, verbatim): To update the description of a KMS key
+Example from the model (`smithy.api#examples` of `UpdateKeyDescription`, lines 10226-10233 of the model file, verbatim): To update the description of a KMS key
 
 ```json
           {
@@ -1054,7 +1054,7 @@ Response: none
 
 Errors: [`DisabledException`](shapes-1.md#disabledexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception), [`UnsupportedOperationException`](shapes-1.md#unsupportedoperationexception)
 
-Example from the model (`smithy.api#examples` of `UpdatePrimaryRegion`, lines 10266-10273 of the model file, verbatim): To update the primary Region of a multi-Region KMS key
+Example from the model (`smithy.api#examples` of `UpdatePrimaryRegion`, lines 10290-10297 of the model file, verbatim): To update the primary Region of a multi-Region KMS key
 
 ```json
           {
@@ -1080,8 +1080,8 @@ Request (`VerifyRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `KeyId` | string | yes | length 1..2048 | Identifies the asymmetric KMS key that will be used to verify the signature. This must be the same KMS key that was used to generate the signature. If you specify a different KMS key, the signature verification fails.<br>To specify a KMS key, use its key ID, key ARN, alias name, or alias ARN. When using an alias name, prefix it with `"alias/"`. To specify a KMS key in a different Amazon Web Services account, you must use the key ARN or alias ARN.<br>For example:<br>- Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Key ARN: `arn:aws:kms:us-east-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Alias name: `alias/ExampleAlias`<br>- Alias ARN: `arn:aws:kms:us-east-2:111122223333:alias/ExampleAlias`<br>To get the key ID and key ARN for a KMS key, use ListKeys or DescribeKey. To get the alias name and alias ARN, use ListAliases. |
-| `Message` | blob | yes | length 1..4096; sensitive | Specifies the message that was signed. You can submit a raw message of up to 4096 bytes, or a hash digest of the message. If you submit a digest, use the `MessageType` parameter with a value of `DIGEST`.<br>If the message specified here is different from the message that was signed, the signature verification fails. A message and its hash digest are considered to be the same message. |
-| `MessageType` | [MessageType](shapes-1.md#messagetype) | no |  | Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2.<br>When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm.<br>Important:<br>Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the `Message` parameter is a message digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.<br>When using ECC_NIST_EDWARDS25519 KMS keys:<br>- ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`<br>- ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`<br>Important:<br>When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39). This means the input is hashed twice: once by you and once by KMS.<br>When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the specified signing algorithm.<br>When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.<br>You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, if the signed message is hashed once while signing, but twice while verifying, verification fails, even when the message hasn't changed.<br>The hashing algorithm that `Verify` uses is based on the `SigningAlgorithm` value.<br>- Signing algorithms that end in SHA_256 use the SHA_256 hashing algorithm.<br>- Signing algorithms that end in SHA_384 use the SHA_384 hashing algorithm.<br>- Signing algorithms that end in SHA_512 use the SHA_512 hashing algorithm.<br>- Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing algorithm.<br>- SM2DSA uses the SM3 hashing algorithm. For details, see [Offline verification with SM2 key pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification). |
+| `Message` | blob | yes | length 1..4096; sensitive | Specifies the message that was signed. You can submit a raw message of up to 4096 bytes, or a hash digest of the message. If you submit a digest, use the `MessageType` parameter with a value of `DIGEST`, or `PRE_HASH` for ED25519_PH_SHA_512.<br>If the message specified here is different from the message that was signed, the signature verification fails. A message and its hash digest are considered to be the same message. |
+| `MessageType` | [MessageType](shapes-1.md#messagetype) | no |  | Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA signing as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512 (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.<br>When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of the public key hash and the message done in the ML-DSA signing algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash of the message done in the HashEdDSA signing algorithm.<br>Important:<br>Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the value of the `Message` parameter is a message digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.<br>When using ECC_NIST_EDWARDS25519 KMS keys:<br>- The ED25519_SHA_512 signing algorithm requires `MessageType:RAW`.<br>- The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for the 64-byte SHA-512 digest of a message. Both verify the same standard HashEdDSA signature. Use `PRE_HASH` to verify signatures over messages larger than 4096 bytes.<br>Important:<br>When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39). This means the input is hashed twice: once by you and once by KMS. To verify a signature over a SHA-512 digest without hashing it again, use `MessageType:PRE_HASH`.<br>When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the specified signing algorithm.<br>When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.<br>When the value of `MessageType` is `PRE_HASH`, the signing algorithm must be ED25519_PH_SHA_512 and the length of the `Message` value must be 64 bytes. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.<br>You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, if the signed message is hashed once while signing, but twice while verifying, verification fails, even when the message hasn't changed.<br>The hashing algorithm that `Verify` uses is based on the `SigningAlgorithm` value.<br>- Signing algorithms that end in SHA_256 use the SHA_256 hashing algorithm.<br>- Signing algorithms that end in SHA_384 use the SHA_384 hashing algorithm.<br>- Signing algorithms that end in SHA_512 use the SHA_512 hashing algorithm.<br>- Signing algorithms that end in SHAKE_256 use the SHAKE_256 hashing algorithm.<br>- SM2DSA uses the SM3 hashing algorithm. For details, see [Offline verification with SM2 key pairs](https://docs.aws.amazon.com/kms/latest/developerguide/offline-operations.html#key-spec-sm-offline-verification). |
 | `Signature` | blob | yes | length 1..6144 | The signature that the `Sign` operation generated. |
 | `SigningAlgorithm` | [SigningAlgorithmSpec](shapes-1.md#signingalgorithmspec) | yes |  | The signing algorithm that was used to sign the message. If you submit a different algorithm, the signature verification fails. |
 | `GrantTokens` | list<string> | no | length 0..10 | A list of grant tokens.<br>Use a grant token when your permission to call this operation comes from a new grant that has not yet achieved eventual consistency. For more information, see [Grant token](https://docs.aws.amazon.com/kms/latest/developerguide/grants.html#grant_token) and [Using a grant token](https://docs.aws.amazon.com/kms/latest/developerguide/using-grant-token.html) in the Key Management Service Developer Guide. |
@@ -1097,7 +1097,7 @@ Response (`VerifyResponse`):
 
 Errors: [`DependencyTimeoutException`](shapes-1.md#dependencytimeoutexception), [`DisabledException`](shapes-1.md#disabledexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`InvalidGrantTokenException`](shapes-1.md#invalidgranttokenexception), [`InvalidKeyUsageException`](shapes-1.md#invalidkeyusageexception), [`KeyUnavailableException`](shapes-1.md#keyunavailableexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidSignatureException`](shapes-1.md#kmsinvalidsignatureexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `Verify`, lines 10342-10357 of the model file, verbatim): To use an asymmetric KMS key to verify a digital signature
+Example from the model (`smithy.api#examples` of `Verify`, lines 10366-10381 of the model file, verbatim): To use an asymmetric KMS key to verify a digital signature
 
 ```json
           {
@@ -1118,7 +1118,7 @@ Example from the model (`smithy.api#examples` of `Verify`, lines 10342-10357 of 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `Verify`, lines 10358-10373 of the model file, verbatim): To use an asymmetric KMS key to verify a digital signature on a message digest
+Example from the model (`smithy.api#examples` of `Verify`, lines 10382-10397 of the model file, verbatim): To use an asymmetric KMS key to verify a digital signature on a message digest
 
 ```json
           {
@@ -1168,7 +1168,7 @@ Response (`VerifyMacResponse`):
 
 Errors: [`DisabledException`](shapes-1.md#disabledexception), [`DryRunOperationException`](shapes-1.md#dryrunoperationexception), [`InvalidGrantTokenException`](shapes-1.md#invalidgranttokenexception), [`InvalidKeyUsageException`](shapes-1.md#invalidkeyusageexception), [`KeyUnavailableException`](shapes-1.md#keyunavailableexception), [`KMSInternalException`](shapes-1.md#kmsinternalexception), [`KMSInvalidMacException`](shapes-1.md#kmsinvalidmacexception), [`KMSInvalidStateException`](shapes-1.md#kmsinvalidstateexception), [`NotFoundException`](shapes-1.md#notfoundexception)
 
-Example from the model (`smithy.api#examples` of `VerifyMac`, lines 10417-10431 of the model file, verbatim): To verify an HMAC
+Example from the model (`smithy.api#examples` of `VerifyMac`, lines 10441-10455 of the model file, verbatim): To verify an HMAC
 
 ```json
           {
@@ -1190,12 +1190,12 @@ Example from the model (`smithy.api#examples` of `VerifyMac`, lines 10417-10431 
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/kms/service/2014-11-01/kms-2014-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kms.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/kms/2014-11-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/kms/service/2014-11-01/kms-2014-11-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_kms.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/kms/2014-11-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/kms/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/kms/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

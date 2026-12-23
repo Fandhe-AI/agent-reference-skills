@@ -165,14 +165,24 @@ OPTIONAL FLAGS
         The list of scopes to be made available for the service account.
 
      --service-account=SERVICE_ACCOUNT
-        The email address of the service account.
+        Email address of the Identity and Access Management (IAM) service
+        account to assign to the virtual machine instance created from the
+        imported machine image (for example,
+        my-service-account@my-project.iam.gserviceaccount.com).
 
      OS adaptation parameters.
 
      At most one of these can be specified:
 
        --skip-os-adaptation
-          If true, skip OS adaptation. Default false.
+          Bypass the guest operating system adaptation process during a machine
+          image import. When specified, the import process skips installing
+          Compute Engine drivers, network configurations, and bootloader
+          modifications, leaving the source image exactly as-is. This is
+          required when the source image is already fully optimized for Google
+          Cloud or when custom adaptation is handled externally. By default,
+          this value is false, meaning OS adaptation is performed
+          automatically.
 
        Or at least one of these can be specified:
 
@@ -202,7 +212,12 @@ OPTIONAL FLAGS
             compute-engine-license-type-payg.
 
          --rootfs-uuid=ROOTFS_UUID
-            Identifies the file system to adapt.
+            Universally unique identifier (UUID) of the target root file system
+            to adapt during the machine image import. This string parameter
+            provides the necessary operational context for the operating system
+            adaptation process to correctly identify and modify the bootable
+            file system, which is essential when the source disk media contains
+            multiple partitions, volumes, or a non-standard layout.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -560,13 +575,13 @@ SYNOPSIS
 | `gcloud migration vms machine-image-imports create` | `--enable-vtpm` | OPTIONAL FLAGS | Defines whether the instance created by the machine image has vTPM enabled. |
 | `gcloud migration vms machine-image-imports create` | `--secure-boot=SECURE_BOOT` | OPTIONAL FLAGS | Defines whether the instance created by the machine image has Secure Boot enabled. |
 | `gcloud migration vms machine-image-imports create` | `--scopes=[SCOPES,...]` | OPTIONAL FLAGS | The list of scopes to be made available for the service account. |
-| `gcloud migration vms machine-image-imports create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | The email address of the service account. |
-| `gcloud migration vms machine-image-imports create` | `--skip-os-adaptation` | OPTIONAL FLAGS | If true, skip OS adaptation. |
+| `gcloud migration vms machine-image-imports create` | `--service-account=SERVICE_ACCOUNT` | OPTIONAL FLAGS | Email address of the Identity and Access Management (IAM) service account to assign to the virtual machine instance created from the imported machine image (for example, my-service-account@my-project.iam.gserviceaccount.com). |
+| `gcloud migration vms machine-image-imports create` | `--skip-os-adaptation` | OPTIONAL FLAGS | Bypass the guest operating system adaptation process during a machine image import. |
 | `gcloud migration vms machine-image-imports create` | `--adaptation-modifiers=ADAPTATION_MODIFIERS` | OPTIONAL FLAGS | A map of flags to pass to the OS adaptation process. |
 | `gcloud migration vms machine-image-imports create` | `--boot-conversion=BOOT_CONVERSION` | OPTIONAL FLAGS | This property will trigger an internal process which will convert the image from using the existing boot option to another. |
 | `gcloud migration vms machine-image-imports create` | `--generalize` | OPTIONAL FLAGS | If true, generalize the imported machine image. |
 | `gcloud migration vms machine-image-imports create` | `--license-type=LICENSE_TYPE` | OPTIONAL FLAGS | The license to use post migration. |
-| `gcloud migration vms machine-image-imports create` | `--rootfs-uuid=ROOTFS_UUID` | OPTIONAL FLAGS | Identifies the file system to adapt. |
+| `gcloud migration vms machine-image-imports create` | `--rootfs-uuid=ROOTFS_UUID` | OPTIONAL FLAGS | Universally unique identifier (UUID) of the target root file system to adapt during the machine image import. |
 | `gcloud migration vms machine-image-imports delete` | `IMAGE_IMPORT_NAME` | POSITIONAL ARGUMENTS | ID of the image\_import or fully qualified identifier for the image\_import. |
 | `gcloud migration vms machine-image-imports delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Resource location. |
 | `gcloud migration vms machine-image-imports describe` | `IMAGE_IMPORT_NAME` | POSITIONAL ARGUMENTS | ID of the image\_import or fully qualified identifier for the image\_import. |
@@ -580,7 +595,7 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-30); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-30) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`IMAGE_IMPORT_NAME_ID`, `TARGET_PROJECT_ID`), also in their descriptions.
 - Corrected from the official docs: the `create` example of `gcloud migration vms machine-image-imports create` in `gcloud help` creates `my-machine-image-import` although its description says "create my-image-import resource in my-project in us-central1". This page names the machine image import with the `IMAGE_IMPORT_NAME_ID` placeholder and the project with `PROJECT_ID` in both the example and its description (Adapted).
 - Corrected from the official docs: the `create` example of `gcloud migration vms machine-image-imports create` in `gcloud help` passes `--image-name=my-ubuntu-machine-image`, but the SYNOPSIS has `--machine-image-name=MACHINE_IMAGE_NAME` and no `--image-name`, and gcloud 593.0.0 rejects the example ("unrecognized arguments: --image-name"). This page writes `--machine-image-name` (Adapted).
@@ -590,7 +605,7 @@ SYNOPSIS
 - Corrected from the official docs: the help puts the `gcloud migration vms machine-image-imports describe` example on the same line as the sentence before it ("... run:        $ gcloud migration vms machine-image-imports describe ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: the help puts the `gcloud migration vms machine-image-imports list` example on the same line as the sentence before it ("... run:        $ gcloud migration vms machine-image-imports list ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/migration/vms/machine-image-imports (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

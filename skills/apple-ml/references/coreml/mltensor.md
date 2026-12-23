@@ -7,7 +7,7 @@ A multi-dimensional array of numerical or Boolean scalars tailored to ML use cas
 ```swift
 struct MLTensor
 
-let a = MLTensor([1.0, 2.0, 3.0, 4.0], shape: [2, 2])
+let a = MLTensor(shape: [2, 2], scalars: [1.0, 2.0, 3.0, 4.0], scalarType: Float.self)
 let b = a.transposed()
 let c = a.matmul(b)
 let softmaxed = a.softmax(alongAxis: -1)
@@ -30,6 +30,7 @@ let result = try await c.shapedArray(of: Float.self)
 - Provides arithmetic (`+`, `-`, `*`, `/`, `%`), trigonometric, exponential/power, reduction (`sum()`, `mean()`, `min()`, `max()`), matrix (`matmul()`, `transposed()`), indexing/slicing (`gathering(atIndices:)`, `argmax()`, `argsort()`), shape manipulation (`reshaped(to:)`, `flattened()`, `squeezingShape()`), padding/resizing, and comparison/logical operators
 - Operations execute on an ML compute device chosen via `withMLTensorComputePolicy(_:_:)`; results are read back asynchronously (e.g. `shapedArray(of:)`)
 - Core AI's `NDArray` (iOS 27.0+; see [NDArray](../coreai/ndarray.md)) is a different type from `MLTensor`. It is also unrelated to `MPSNDArray` (Metal Performance Shaders, covered by the apple-silicon skill).
+- Source: https://developer.apple.com/documentation/coreml/mltensor (retrieved 2026-12-24)
 
 ## Related
 

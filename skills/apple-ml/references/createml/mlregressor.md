@@ -7,7 +7,7 @@ An enum representing a model trained to estimate continuous numerical values fro
 ```swift
 // Create ML auto-selects the best regressor type
 let regressor = try MLRegressor(
-    trainingData: dataTable,
+    trainingData: dataFrame,
     targetColumn: "price",
     featureColumns: ["sqft", "bedrooms", "location"]
 )
@@ -17,7 +17,7 @@ print(regressor.trainingMetrics.rootMeanSquaredError)
 print(regressor.validationMetrics.maximumError)
 
 // Predict
-let predictions = try regressor.predictions(from: testTable)
+let predictions = try regressor.predictions(from: testDataFrame)
 
 // Export
 try regressor.write(to: modelURL, metadata: nil)
@@ -36,8 +36,11 @@ try regressor.write(to: modelURL, metadata: nil)
 ## Notes
 
 - macOS 10.14+ only
+- The `MLDataTable` overloads of `init(trainingData:targetColumn:featureColumns:)` and `predictions(from:)` are deprecated (macOS 13.0); pass a `DataFrame`
 - Enum cases represent the selected algorithm: `.linear`, `.decisionTree`, `.boostedTree`, `.randomForest`
 - Create ML automatically selects the algorithm; to force a specific type, use the concrete model types (e.g., `MLBoostedTreeRegressor`)
+- The `DataFrame` overloads of `init(trainingData:targetColumn:featureColumns:)` and `predictions(from:)` require macOS 12.0+ (checked against the Xcode 27.3 SDK)
+- Source: https://developer.apple.com/documentation/createml/mlregressor (retrieved 2026-12-24)
 
 ## Related
 

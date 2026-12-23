@@ -178,7 +178,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Creates a new Source in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `error` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.datacenterConnectors.create`
 
@@ -331,7 +331,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Initiates a Clone of a specific migrating VM.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CloneJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob), [`CloneJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `computeEngineVmDetails`, `targetDetails` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send them in a request body).
 
 ### `vmmigration.projects.locations.sources.migratingVms.cloneJobs.get`
 
@@ -373,7 +373,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover job resource is created and the job is initiated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CutoverJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob), [`CutoverJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `progress`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response fields that not every version has (Discovery documents): `computeEngineVmDetails`, `progress`, `targetDetails` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send them in a request body).
 
 ### `vmmigration.projects.locations.sources.migratingVms.cutoverJobs.get`
 
@@ -487,7 +487,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Updates the parameters of a single Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `error` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.utilizationReports.create`
 
@@ -496,7 +496,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - Creates a new UtilizationReport.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`UtilizationReport` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport), [`UtilizationReport` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport-v1alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `vmsCount` (v1alpha1 only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `vmsCount` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `vmmigration.projects.locations.sources.utilizationReports.delete`
 
@@ -1087,7 +1087,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha1 of `vmmigration` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/vmmigration.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1.json, v1alpha1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1alpha1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1alpha1 of `vmmigration` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/vmmigration.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/vmmigration.v1.json, v1alpha1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/vmmigration.v1alpha1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/vmmigration/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `vmmigration.projects.locations.imageImports.create` is "Creates a new ImageImport in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.

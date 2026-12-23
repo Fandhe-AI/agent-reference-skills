@@ -77,6 +77,7 @@ aws dynamodb restore-table-to-point-in-time \
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-pitr-recovery-inplace-rollback.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-pitr-recovery-inplace-rollback.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Recovery by rolling back unwanted writes in-place" (decision 2026-12-02).
 - Omitted: the "Topics" link list (the category README lists the pages) of the merged page.
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.Tutorial.html (retrieved 2026-12-02): the page covers the recovery of a table with a point-in-time restore, and the donor snippet restores a table to the latest restorable time.
+- Source inconsistency: the source says "only empty tables can be made into MRSC tables"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html (retrieved 2026-12-24; `../working-with-global-tables/global-tables-mrsc.md` in this skill) says a single-Region table can be converted to MRSC "whether it is empty or contains data". The source sentence is kept as is.
 
 ## Related
 

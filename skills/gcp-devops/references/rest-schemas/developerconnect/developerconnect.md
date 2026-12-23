@@ -522,8 +522,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `comment` | PullRequestReviewComment | Required. The review comment to add. |
-| `commitId` | string | Optional. The commit SHA to comment on. If not specified, defaults to the HEAD commit of the Pull Request. |
+| `comment` | PullRequestReviewComment | Required. The review comment to add. Input fields used: `body`, `path`, `first_line`, `last_line`, `side`. |
+| `commitId` | string | Optional. The SHA of a commit in the pull request to comment on. If not specified, defaults to the HEAD commit of the pull request. Set this only to comment on a specific, known commit in the pull request. |
 | `pullRequestId` | string | Required. The ID of the Pull Request. |
 
 ### `AppHubService` fields
@@ -803,7 +803,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `appInstallationId` | string (int64) | Optional. GitHub App installation id. |
 | `authorizerCredential` | OAuthCredential | Optional. OAuth credential of the account that authorized the GitHub App. It is recommended to use a robot account instead of a human user account. The OAuth token must be tied to the GitHub App of this config. |
-| `githubApp` | string enum | Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. Values: `GIT_HUB_APP_UNSPECIFIED`, `DEVELOPER_CONNECT`, `FIREBASE`, `GEMINI_CODE_ASSIST`, `DATAFORM`. |
+| `githubApp` | string enum | Required. Immutable. The GitHub Application that was installed to the GitHub user or organization. Values: `GIT_HUB_APP_UNSPECIFIED`, `DEVELOPER_CONNECT`, `FIREBASE`, `GEMINI_CODE_ASSIST`, `DATAFORM`, `CX_AGENT_STUDIO`. |
 | `installationUri` | string | Output only. The URI to navigate to in order to manage the installation associated with this GitHubConfig. |
 
 ### `GitHubEnterpriseConfig` fields
@@ -1112,14 +1112,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `author` | string | Output only. The username of the author. |
-| `baseRef` | string | Required. The target commit SHA of the base branch. |
+| `baseRef` | string | Required. The name of the target (base) branch that the changes are merged into. |
 | `body` | string | Optional. The body description of the PR. |
 | `closeTime` | string (google-datetime) | Output only. When the PR was closed. |
 | `createTime` | string (google-datetime) | Output only. When the PR was created. |
 | `declineTime` | string (google-datetime) | Output only. When the PR was declined. Only set for SCM providers that support declining pull requests. Never set for GitHub, GitHub Enterprise, GitLab, or GitLab Enterprise, where a pull request closed without being merged is `CLOSED`. |
-| `headRef` | string | Required. The source commit SHA of the head branch. |
+| `headRef` | string | Required. The name of the source (head) branch that contains the changes. |
 | `htmlUrl` | string | Output only. The HTML URL of the pull request on the SCM provider. |
-| `id` | string | Required. The ID of the PR. |
+| `id` | string | Optional. The ID of the PR, assigned by the SCM provider (for example, "45"). Ignored by `OpenGitRepositoryLinkPullRequest`. |
 | `mergeTime` | string (google-datetime) | Output only. When the PR was merged. |
 | `mergeability` | string enum | Output only. The mergeability state of the pull request. Values: `MERGEABILITY_UNSPECIFIED`, `MERGEABLE`, `CONFLICTING`, `COMPUTING`. |
 | `state` | string enum | Output only. The current state of the PR. Values: `STATE_UNSPECIFIED`, `OPEN`, `CLOSED`, `MERGED`, `DECLINED`. |
@@ -1142,12 +1142,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `author` | string | Output only. The username of the author. |
 | `body` | string | Required. The body of the comment. |
-| `commitId` | string | Output only. The commit SHA the comment was actually applied to. |
+| `commitId` | string | Output only. The commit SHA the comment was actually applied to. Ignored in requests; to choose the commit to comment on, set `AddGitRepositoryLinkPullRequestReviewCommentRequest.commit_id` or `BatchAddGitRepositoryLinkPullRequestReviewCommentsRequest.commit_id`. |
 | `createTime` | string (google-datetime) | Output only. When the comment was created. |
 | `firstLine` | integer (int32) | Optional. The first line of the comment range (inclusive). If not specified, the comment applies only to the `last_line`. |
 | `id` | string | Output only. The ID of the comment. |
-| `lastLine` | integer (int32) | Required. The last line of the comment range (inclusive). If `first_line` is not specified, the comment applies only to this line. |
-| `path` | string | Required. The file path to comment on. |
+| `lastLine` | integer (int32) | Optional. The last line of the comment range (inclusive). If `first_line` is not specified, the comment applies only to this line. Required when adding a new review comment on a diff. |
+| `path` | string | Optional. The file path to comment on. Required when adding a new review comment on a diff. |
 | `side` | string enum | Optional. The side of the diff to comment on. Defaults to HEAD. Values: `DIFF_SIDE_UNSPECIFIED`, `BASE`, `HEAD`. |
 | `updateTime` | string (google-datetime) | Output only. When the comment was updated. |
 
@@ -1231,7 +1231,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/developerconnect.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261025) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/developerconnect.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `developerconnect` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/developerconnect.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/developerconnect.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the official docs (the Discovery text above is verbatim): the `ListInsightsConfigsResponse` schema is described as "Request for response to listing InsightsConfigs.", but it is the response message of `developerconnect.projects.locations.insightsConfigs.list` (the method's `response` in the Discovery document), not a request.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

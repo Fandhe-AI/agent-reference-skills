@@ -240,6 +240,16 @@ Other properties such as `additionalIamStatements` can be used in the same way a
 
 Note that when you use `integrationPattern.WAIT_FOR_TASK_TOKEN`, the output path changes under `Payload` property.
 
+Each `CallAwsServiceCrossRegion` task is backed by its own Lambda function and execution role. The role holds
+only the permissions of that task (`iamResources`, `iamAction` and `additionalIamStatements`), and only the
+state machine containing the task can invoke the function. The function also rejects calls to any service or
+action other than the `service` and `action` of the task, unless that value is resolved from the state at runtime.
+A stack therefore has one Lambda function and one role per `CallAwsServiceCrossRegion` task.
+
+If you set the `@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction` feature flag
+to `false`, all tasks in a stack share one Lambda function instead, including tasks in different state machines.
+The role of that function then holds the permissions of every task.
+
 ### Athena
 
 Step Functions supports [Athena](https://docs.aws.amazon.com/step-functions/latest/dg/connect-athena.html) through the service integration pattern.
@@ -1186,9 +1196,9 @@ new tasks.EmrCancelStep(this, 'Task', {
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions_tasks-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions_tasks-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_stepfunctions_tasks-readme.html
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1263 of the source README (part 1 ends at the EMR "Cancel Step" section); the "Table Of Contents" section (a list of in-page links) is omitted; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); this page covers lines 1-1273 of the source README (part 1 ends at the EMR "Cancel Step" section); the "Table Of Contents" section (a list of in-page links) is omitted; the wording is unchanged.
 - Caution: the AWS SDK examples (`listBuckets`, `detectLabels`) set `iamResources: ['*']`, which lets the state machine role call the action on every resource; the source says the resources must be given in `iamResources`, so narrow them in real use.
 - Caution: `DynamoDeleteItem` and `EmrTerminateCluster` delete an item and terminate a cluster when the state machine runs; point them only at resources you intend to remove.
 - Distance: Amazon Bedrock as the backend of Claude Code is covered by the anthropic-claude-code-deploy skill; Amazon DynamoDB tables are the aws-dynamodb skill, and Redis-style stores or Google Cloud NoSQL are the upstash and gcp-databases-nosql skills; container images run by ECS or Batch tasks are built with Docker, which is the docker skill. CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

@@ -2,8 +2,9 @@
 
 Require every commit to reference a project ticket by enforcing `references-empty` and a custom issue prefix.
 
+`package.json` (`commitlint` field):
+
 ```json
-// package.json (commitlint field)
 {
   "commitlint": {
     "rules": {

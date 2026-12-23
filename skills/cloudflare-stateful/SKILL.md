@@ -15,8 +15,8 @@ Cloudflare Workers 上のステートフル 3 製品 — Durable Objects（強�
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`（2026-12-10 取得）と取得日 2026-12-10 で pin。34d908a（2026-11-14）→ 9849621 で変更のあった durable-objects / queues / workflows の `src/content/{docs,partials}` 36 ファイルのうち、本スキルが収録するページ（`trigger-from-webhook` 例と `build-a-seat-booking-app` チュートリアルは元々未収録）のみを再取得して反映し、変更の無いページは 34d908a の内容のまま（各ページ Notes の `Source:` 行の SHA が実際の取得元）。`workflows/reference/wrangler-commands` は `cli-commands`（Wrangler と Cloudflare CLI `cf` の 2 タブ）に改名され、本スキルも `references/workflows/cli-commands.md` に改名した
-- 未追従（意図的な非収録）: Durable Objects の `architecture-guidance` / `architecture-examples`（新規ページを含む設計ガイド、本スキルは元々未収録。共有 isolate の要点のみ `what-are-durable-objects.md` の Notes に反映）。Workflows の `cf` タブの全例（`cloudflare.config.ts`）は主要ページの Notes に集約し、各ページ本文の Wrangler 例は据え置き。`cf` コマンドは beta のため実機の `--help` では未確認（公式ページの表記どおり）
+- 出典: developers.cloudflare.com（公式 Markdown twin）と `cloudflare/cloudflare-docs` の mdx。docs にタグが無いため、production SHA `71961e3c3`（2026-12-24 取得）と取得日で pin。履歴は `34d908a`（2026-11-14）→ `9849621`（2026-12-10）→ `71961e3c3`。9849621 → 71961e3c3 で変更のあった durable-objects / workflows / queues の収録ページと共有 partial の差分のみを反映し（新規 `durable-objects/export-database`）、未変更ページは旧 SHA の内容のまま（各ページ Notes の `Source:` 行の SHA が実際の取得元。一部の文だけを直したページは SHA を据え置き）。`workflows/reference/wrangler-commands` は `cli-commands`（Wrangler と Cloudflare CLI `cf` の 2 タブ）に改名済みで、本スキルも `references/workflows/cli-commands.md` に改名した
+- 未追従（意図的な非収録）: Durable Objects の `architecture-guidance` / `architecture-examples`（新規ページを含む設計ガイド、本スキルは元々未収録。共有 isolate の要点のみ `what-are-durable-objects.md` の Notes に反映）。Workflows の `cf` タブの全例（`cloudflare.config.ts`）は主要ページの Notes に集約し、各ページ本文の Wrangler 例は据え置き。`cf` コマンドは実機の `--help` では未確認（公式ページの表記どおり）。`testing-with-durable-objects` 例の追加説明（RPC 可視性・`runInDurableObject()`）は例ページの本文を収録していないため未収録
 - binding 型製品のため npm パッケージの版数は無い
 
 ## 他スキルとの使い分け
@@ -50,6 +50,7 @@ skills/cloudflare-stateful/
       durable-object-lifecycle.md
       environments.md
       error-handling.md
+      export-database.md
       faq.md
       get-started.md
       glossary.md
@@ -178,5 +179,6 @@ skills/cloudflare-stateful/
 | step.do / step.sleep / step.waitForEvent の API・リトライ設定を調べたい | workflows | [references/workflows/README.md](references/workflows/README.md) |
 | Workflow インスタンスの起動・状態取得・イベント送信・rollback を扱いたい | workflows | [references/workflows/README.md](references/workflows/README.md) |
 | Workflows の制限・per-Workflow concurrency limit・料金・Python SDK・ローカル開発を確認したい | workflows | [references/workflows/README.md](references/workflows/README.md) |
+| SQLite-backed Durable Object の database を export してローカルで調査したい | durable-objects | [references/durable-objects/README.md](references/durable-objects/README.md) |
 | 典型的な使い方を知りたい（Durable Objects / Queues / Workflows の実例） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド（wrangler の queues / workflows / Durable Objects 関連）を知りたい | scripts | [scripts/README.md](scripts/README.md) |

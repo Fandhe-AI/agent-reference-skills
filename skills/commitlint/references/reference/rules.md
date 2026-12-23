@@ -236,7 +236,7 @@ export default {
 ### subject-case
 
 - **条件**: subject が指定された case であること
-- **Applicable**: `always`
+- **Applicable**: `never`
 - **デフォルト値**: `["sentence-case", "start-case", "pascal-case", "upper-case"]`
 - **設定可能な値**: 上記 case 一覧
 

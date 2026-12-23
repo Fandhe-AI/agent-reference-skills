@@ -5,6 +5,7 @@
 | Install the Google Cloud CLI | Recommended install for Linux, Debian/Ubuntu, RHEL/Fedora, macOS, Windows, Chromebook; init and core commands | [install-sdk.md](./install-sdk.md) |
 | Interactive and non-interactive installers | Installer script / Windows installer, silent deployment flags | [downloads-interactive.md](./downloads-interactive.md) |
 | Versioned archives | Pinned-version archives with checksums for scripted installs | [downloads-versioned-archives.md](./downloads-versioned-archives.md) |
+| Google Cloud CLI (Go-based) Preview | Opt in to the Go-based engine with the `gcloud-go` component and `CLOUDSDK_USE_GOCLOUD`; revert steps | [gcloud-go-based.md](./gcloud-go-based.md) |
 | Install with snap | Ubuntu snap package with automatic updates | [downloads-snap.md](./downloads-snap.md) |
 | gcloud CLI components | List, install, update, remove components; APT/YUM package map | [components.md](./components.md) |
 | Initializing the gcloud CLI | `gcloud init` steps and alternatives | [initializing.md](./initializing.md) |

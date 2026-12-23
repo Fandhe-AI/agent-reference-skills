@@ -29,3 +29,35 @@ INNGEST_EVENT_KEY=...
 # カスタムドメインを使用する場合のみ設定
 INNGEST_SERVE_ORIGIN=https://your-custom-domain.com
 ```
+
+## Inngest compute へのデプロイ（`inngest deploy`）
+
+early access で、一部の新規アカウントのみ利用可。実行するのは Inngest 関数だけで、公開 URL は無い。CLI 1.57.0 以上と Docker が必要（`secrets` は CLI 1.59.0 以上）。詳細は [compute-reference.md](../references/platform/compute-reference.md)。
+
+> **警告**: ログインに紐づく環境（既定は Production）へ反映され、アプリの前のバージョンを置き換える。
+
+```bash
+npx inngest-cli@latest deploy
+```
+
+`inngest.toml` に複数のアプリがある場合は名前を指定する。`--` 以降は `docker build` に渡る。シークレットの値を build 引数で渡さない（イメージに残る）。
+
+```bash
+npx inngest-cli@latest deploy jobs worker
+```
+
+全環境にアクセス可能なログインでは、環境を指定する。
+
+```bash
+INNGEST_ENV=production npx inngest-cli@latest deploy
+```
+
+非対話環境では、先に人がログインを承認する。`--insecure-storage`（平文ファイルへの保存）は信頼できる環境に限る。
+
+```bash
+npx inngest-cli@latest login --no-browser
+```
+
+## 出典
+
+- https://www.inngest.com/docs-markdown/durable-execution/deploying-functions/inngest-compute/reference （取得日 2026-12-24）

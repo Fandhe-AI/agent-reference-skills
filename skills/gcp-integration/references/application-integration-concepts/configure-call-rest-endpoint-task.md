@@ -43,7 +43,7 @@ $`Task_5_responseBody`$
 - Error handling strategies apply to temporary errors; a community blog on retrying by response status is linked from the source.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/variables (inline code; the Call REST Endpoint task page has no code block).
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-call-rest-endpoint-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-call-rest-endpoint-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

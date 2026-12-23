@@ -83,7 +83,7 @@ export class MyWorkflow extends WorkflowEntrypoint<Env, Params> {
 | duration (`step.sleep`) | `number` (ms) or `WorkflowDuration` string | — | How long to sleep |
 | timestamp (`step.sleepUntil`) | `Date` or `number` (ms since Unix epoch) | — | When to wake |
 | options.type (`step.waitForEvent`) | `string` | — | Event type to match against `instance.sendEvent`; up to 100 characters, pattern `^[a-zA-Z0-9_][a-zA-Z0-9-_]*$` (letters, digits, `-`, `_`; `.` is rejected with `workflow.invalid_event_type`) |
-| options.timeout (`step.waitForEvent`) | `WorkflowTimeoutDuration` | `24 hours` | How long to block before throwing a timeout; between 1 second and 365 days |
+| options.timeout (`step.waitForEvent`) | `WorkflowTimeoutDuration` | `24 hours` | How long to block before throwing a timeout; between 1 second and 5 years |
 
 ## Notes
 
@@ -97,6 +97,7 @@ export class MyWorkflow extends WorkflowEntrypoint<Env, Params> {
 - `step.do` registered rollbacks are covered in [rollback.md](./rollback.md); config and context in [step-config-and-context.md](./step-config-and-context.md).
 - Signatures follow the 2026-12-04 update of the official page (generic `T extends Rpc.Serializable<T>`, `callback` returning `Promise<T>`, `config` required when passed). Checked against `@cloudflare/workers-types` 5.20261208.1: the `step.do` overloads match, and the types additionally split the config overloads by `retries.delay` shape (`WorkflowStepConfigWithStaticDelay` / `WorkflowStepConfigWithDelayFunction`, with the broad `WorkflowStepConfig` overload last).
 - Source: https://developers.cloudflare.com/workflows/build/workers-api/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- The 5-year upper bound for the `step.waitForEvent` timeout comes from https://developers.cloudflare.com/workflows/build/events-and-parameters/ and https://developers.cloudflare.com/workflows/reference/limits/ (cloudflare-docs production 71961e3c3, fetched 2026-12-24).
 
 ## Related
 

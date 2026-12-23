@@ -29,7 +29,7 @@
 | gcloud compute config-ssh | 3 commands (alpha, beta, ga); compute config-ssh … | [compute-config-ssh.md](./compute-config-ssh.md) |
 | gcloud compute connect-to-serial-port | 3 commands (alpha, beta, ga); compute connect-to-serial-port … | [compute-connect-to-serial-port.md](./compute-connect-to-serial-port.md) |
 | gcloud compute copy-files | 3 commands (alpha, beta, ga); compute copy-files … | [compute-copy-files.md](./compute-copy-files.md) |
-| gcloud compute diagnose | 7 commands (alpha, beta, ga); compute diagnose export-logs … | [compute-diagnose.md](./compute-diagnose.md) |
+| gcloud compute diagnose | 9 commands (alpha, beta, ga); compute diagnose export-logs … | [compute-diagnose.md](./compute-diagnose.md) |
 | gcloud compute disk-settings | 4 commands (alpha, beta); beta compute disk-settings describe … | [compute-disk-settings.md](./compute-disk-settings.md) |
 | gcloud compute disk-types | 6 commands (alpha, beta, ga); compute disk-types describe … | [compute-disk-types.md](./compute-disk-types.md) |
 | gcloud compute disks add-iam-policy-binding | 3 commands (alpha, beta, ga); compute disks add-iam-policy-binding … | [compute-disks-add-iam-policy-binding.md](./compute-disks-add-iam-policy-binding.md) |

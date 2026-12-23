@@ -32,7 +32,7 @@ skills/gcp-data-pipelines/
   layout.md                       # ディレクトリ構成の全一覧（SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    gcloud/          # 機械生成: gcloud 593.0.0、取得 2026-11-28（グループごとの README・ページ）
+    gcloud/          # 機械生成: gcloud 593.0.0（取得 2026-11-28）/ 596.0.1（取得 2026-12-23）（グループごとの README・ページ）
     iam/             # 機械生成: IAM roles-permissions reference（14 ファイル）
     rest/            # 機械生成: Discovery 由来のメソッド表（7 API）
     rest-schemas/    # 機械生成: Discovery 由来のメッセージスキーマ（7 API）
@@ -130,9 +130,9 @@ skills/gcp-data-pipelines/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-28（機械生成の gcloud 593.0.0 の help）、2026-11-14（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 同梱の Discovery document
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-28（gcloud 593.0.0 の help の機械生成ページ）、2026-12-23（gcloud 596.0.1 の help の機械生成ページ）、2026-11-14（機械生成の IAM roles-permissions と Discovery document）、2026-12-23（Discovery document の更新分）。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは 1 トラック分の `--help` の EXAMPLES、無ければ SYNOPSIS から作った最小の例も）。`data-fusion` と `orchestration-pipelines` は beta のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す。gcloud help の例の誤りを直したものは、生成ページの Notes に `Corrected from the official docs:` と記す
 - 非推奨・終了（references で確認したもの）:

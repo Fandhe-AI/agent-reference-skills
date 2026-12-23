@@ -4,8 +4,10 @@
 
 Navigation page covering three architecture-specific CuTe DSL MMA programming guides.
 
+Adapted (not in the official docs): tree composed from the v4.9.0 toctree.
+
 ```text
-mma_docs/
+guides/mma/
 ├── wmma_programming.html    → warp-level MMA (SM80+)
 ├── wgmma_programming.html   → Hopper warpgroup MMA (SM90a)
 └── tcgen05_programming.html → Blackwell tcgen05 MMA (SM100)
@@ -22,6 +24,7 @@ mma_docs/
 ## Notes
 
 - This is a navigation/index page; content lives in the three linked guides.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/index.rst (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

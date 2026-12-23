@@ -44,7 +44,7 @@ curl --request GET \
   --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
 ```
 
-Job response shape:
+Job response shape (Get Mirror Transition Job). Transition Repo Mirror does not return the job at the top level: it returns `{ "repository": {...}, "job": {...} }`, so read the job ID from `job.id`:
 
 ```json
 {

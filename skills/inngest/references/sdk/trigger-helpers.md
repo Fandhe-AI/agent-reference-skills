@@ -73,7 +73,7 @@ triggers: [
 | options.schema | Standard Schema or `staticSchema<T>()` | Schema for the event data payload. Any Standard Schema library (Zod, Valibot, ArkType, etc.). A runtime schema validates payloads at runtime. |
 | options.version | string | Optional payload version identifier, e.g. `"2024-01-15.1"`. Sets the `v` field on sent events. |
 
-Returns an `EventType` object. Call its `create(data)` method to build a typed payload for `inngest.send()` / `step.sendEvent()`.
+Returns an `EventType` object. Call its `create(data)` method to build a typed payload for `inngest.send()` / `step.sendEvent()`, and its `is` method to narrow a value to this event type.
 
 ### cron(cronExpression)
 
@@ -102,13 +102,13 @@ Object form `{ cron, jitter }`:
 
 ## Notes
 
-- `is()` (SDK 4.27.0+): `event.is(types)` takes one event type or an array and narrows `event` for a multi-trigger function; `myEvent.is(value)` checks any value (for example plain JSON from `step.invoke`). `is()` matches exact event names only and does not take a wildcard event type; it does not validate `data` against the schema. Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers and https://github.com/inngest/inngest-js/releases/tag/inngest%404.27.0 (retrieved 2026-12-10)
+- `is()` (SDK 4.27.0+): `event.is(types)` takes one event type or an array and narrows `event` for a multi-trigger function (checking `event.name` works too); `myEvent.is(value)` checks any value (for example plain JSON from `step.invoke`). `is()` matches exact event names only and does not take a wildcard event type; it does not validate `data` against the schema. Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers and https://github.com/inngest/inngest-js/releases/tag/inngest%404.27.0 (retrieved 2026-12-24)
 - `cron()` accepts a schedule string only; use the object form `{ cron, jitter }` for jitter.
 - Wildcard event types cannot define a schema because matched events may have different payload shapes.
 - Schema transforms (e.g. Zod `.transform()`) are not supported with `eventType()`: only the input shape can be validated. Transform inside the function handler instead.
 - All functions can be invoked regardless of whether `invoke()` is used; the helper only defines the schema so callers get type checking.
 - Use `staticSchema()` when runtime validation is not needed; use a Standard Schema library when it is.
-- Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers (fetched 2026-10).
+- Source: https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers (retrieved 2026-12-24).
 
 ## Related
 

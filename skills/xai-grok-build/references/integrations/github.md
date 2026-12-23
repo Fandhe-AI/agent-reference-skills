@@ -63,16 +63,16 @@ App permissions:
 
 ## Notes
 
-- Each GitHub App installation belongs to one Grok Build account or team; a second account connecting an owned installation fails with "GitHub installation is already connected to another Grok Build target." (GitHub Enterprise Server installations do not show this error).
+- Each GitHub App installation belongs to one Grok Build account or team; a second account connecting an owned installation fails with "GitHub installation is already connected to another Grok Build target." (GitHub Enterprise Server installations do not show this error). Exception: a team admin connecting an organization installation that a member of the same team connected personally moves it to the team. The first **Connect** from a Grok Build account only signs in with GitHub to link your account without installing the app.
 - GitHub Enterprise Server: v3.8 or later recommended; requires GHES admin privileges and Grok Build team admin access. Register the Enterprise App from the GitHub Enterprise row (Manage apps) with the instance base URL and the owning Organization. For GitHub Enterprise Cloud with data residency use `https://<subdomain>.ghe.com` as the base URL. Proxies must allow authenticated GitHub REST and GraphQL API requests.
-- Share an installation with another team in the same Organization via Share with another team (Grant access); the receiving team is billed for its usage; only one sharing team can have Bugbot on for a repository.
-- IP allow list: Cloud Agents send git traffic through the egress proxy only after Grok Build enables it for your team (contact support with the team ID). Recommended: enable "Enable IP allow list configuration for installed GitHub Apps" in the organization's Security settings. Otherwise add the proxy IPs from the Cloud Agent security-network page.
+- Share an installation with another team in the same Organization via Share with another team (Grant access); the receiving team is billed for its usage; only one sharing team can have Bugbot on for a repository. **Revoke** also deletes that team's Bugbot settings for the installation's repositories.
+- IP allow list: Cloud Agents send git traffic through the egress proxy only after Grok Build enables it for your team (contact support with the team ID). The proxy is only for multi-seat team plans (individual accounts, including a **Personal Team** on an individual plan, do not qualify), and other GitHub calls from the agent VM such as `gh` or API requests bypass it, so also allowlist the Cloud Agent egress ranges if agents make them. Recommended: enable "Enable IP allow list configuration for installed GitHub Apps" in the organization's Security settings. Otherwise add the proxy IPs from the Cloud Agent security-network page.
 - Advanced networking (Enterprise): AWS PrivateLink or Cloudflare Tunnel; see Private Connectivity.
 - Inside a Cloud Agent VM, `git` and `gh` use a narrower token that cannot dispatch or re-run workflows; add a personal access token as a personal secret named `GH_TOKEN` if needed.
 - Protected Git scopes lock a GitHub organization to your Grok Build organization (requires GitHub organization owner or admin access).
 - Troubleshooting: install the app with repository access; grant write access to pull requests; reinstall from github.com/apps/cursor if the app is not visible.
 - Cursor names appear verbatim; the relationship to Grok Build is not stated.
-- Source: https://docs.grok.com/build/agents-window/integrations/github (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/integrations/github (retrieved 2026-12-24)
 
 ## Related
 

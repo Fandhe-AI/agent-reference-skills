@@ -4,15 +4,17 @@ An enum representing the structure of a model.
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `await try` is reordered to `try await`, and the missing colon after `case .pipeline(let pipeline)` is added.
+
 ```swift
 // Load the model structure.
-let modelStructure = await try MLModelStructure.load(contentsOf: modelURL)
+let modelStructure = try await MLModelStructure.load(contentsOf: modelURL)
 switch modelStructure {
 case .program(let program):
    // Examine ML Program model.
 case .neuralNetwork(let neuralNetwork):
    // Examine Neural network model
-case .pipeline(let pipeline)
+case .pipeline(let pipeline):
    // Examine Pipeline model
 default:
    // The model type is something else.
@@ -35,8 +37,8 @@ default:
 - iOS 17.4+, iPadOS 17.4+, Mac Catalyst 17.4+, macOS 14.4+, tvOS 17.4+, visionOS 1.0+, watchOS 10.4+
 - Conforms to `Sendable`, `SendableMetatype`
 - Nested structs: `MLModelStructure.NeuralNetwork`, `MLModelStructure.Pipeline`, `MLModelStructure.Program`
-- The snippet above is verbatim from the official page (including its `await try` ordering and the missing colon after `case .pipeline(let pipeline)`); correct these when compiling
-- Source: https://developer.apple.com/documentation/coreml/mlmodelstructure-swift.enum
+- The official page example writes `await try` and omits the colon after `case .pipeline(let pipeline)`; both are corrected above. The comment-only `case` bodies are placeholders to fill in
+- Source: https://developer.apple.com/documentation/coreml/mlmodelstructure-swift.enum (retrieved 2026-12-24)
 
 ## Related
 

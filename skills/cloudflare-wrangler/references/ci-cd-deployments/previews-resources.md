@@ -250,6 +250,8 @@ Binding isolation:
 | `secrets_store_secrets` | Binds by `store_id` and `secret_name`. | Bind to a different store or secret name. |
 | `dispatch_namespaces` | Binds by `namespace`. | Bind to a different namespace. |
 | `mtls_certificates` | Binds by `certificate_id`. | Bind to a different certificate. |
+| `federated_credentials` | Exchanges a Preview-scoped OIDC token (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`) for provider credentials. | Configure a non-production role, service account, or federation rule that trusts the Preview subject, and point Previews at it. |
+| `oidc_tokens` | Issues Preview-scoped OIDC JWTs (`sub`: `worker:<WORKER_ID>:preview:<PREVIEW_ID>`, `execution: "preview"`, `preview_id: "<PREVIEW_ID>"`) for the configured audience. | Point Previews at a staging verifier audience or trust policy scoped to the Preview subject. |
 | `vpc_services` | Binds by `service_id`. | Bind to a different service. |
 | `ratelimits` | Rate Limiting binding; runtime binding name comes from `name`, not `binding`. | Use a different `namespace_id`. |
 | `send_email` | Send Email binding; runtime name from `name`. Delivery requires valid Email Routing. | Not applicable. |
@@ -318,7 +320,7 @@ export default defineConfig(({ isPreview }) => ({
 	},
 }));
 ```
-- Source: https://developers.cloudflare.com/workers/previews/resources/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/previews/resources/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

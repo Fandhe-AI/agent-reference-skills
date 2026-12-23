@@ -8,9 +8,62 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration
 
 GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
+### gcloud alpha bq migration lineage describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud alpha bq migration lineage describe - get the details or status of a
+        lineage job
+
+SYNOPSIS
+    gcloud alpha bq migration lineage describe LINEAGE_ID --location=LOCATION
+        [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To get the details of a lineage job with ID
+    12345678-1234-1234-1234-1234567890ab in location us-central1, run:
+
+        $ gcloud alpha bq migration lineage describe \
+            12345678-1234-1234-1234-1234567890ab --location=us-central1 \
+            --project=PROJECT_ID
+```
+
+### gcloud alpha bq migration lineage trace
+
+Adapted (not in the official docs): in this help text, the `trace` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud alpha bq migration lineage trace - trace the data lineage of a
+        source data warehouse
+
+SYNOPSIS
+    gcloud alpha bq migration lineage trace --location=LOCATION
+        (--source-gcs-uris=[URI,...]
+          --source-local-dirs=[LOCAL_DIR=CLOUD_STORAGE_URI,...]) [--async]
+        [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To trace the lineage of the query logs and metadata in a Cloud Storage
+    folder in location us-central1, run:
+
+        $ gcloud alpha bq migration lineage trace --location=us-central1 \
+            --source-gcs-uris=gs://my-bucket/extracted-logs/ \
+            --project=PROJECT_ID
+
+    To upload extracted metadata and query log archives from a local directory
+    and trace their lineage without waiting for the job to finish, run:
+
+        $ gcloud alpha bq migration lineage trace --location=us-central1 \
+            --source-local-dirs=./extracted-logs=gs://my-bucket/extracted-logs/ --async \
+            --project=PROJECT_ID
+```
+
 ### gcloud alpha bq migration metadata extract
 
-Adapted (not in the official docs): in this help text, the `extract` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `extract` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,8 +78,9 @@ SYNOPSIS
         [--no-address --gce-instance=GCE_INSTANCE
           --gce-service-account=GCE_SERVICE_ACCOUNT
           --gce-startup-script-url=GCE_STARTUP_SCRIPT_URL --network=NETWORK
-          --secret=SECRET --service-account-user=SERVICE_ACCOUNT_USER
-          --subnet=SUBNET --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
+          --service-account-user=SERVICE_ACCOUNT_USER --subnet=SUBNET
+          --zone=ZONE --password-secret-version=PASSWORD_SECRET_VERSION
+          | --prompt-for-password] [GCLOUD_WIDE_FLAG ...]
         [-- EXTRACTOR_ARGS ...]
 
 EXAMPLES
@@ -38,19 +92,29 @@ EXAMPLES
             --host=my-account.snowflakecomputing.com --user=my-user \
             --database=MY_DB --warehouse=MY_WH
 
-    To run the same extraction on a Compute Engine instance in zone
-    us-central1-a, run:
+    To run the same extraction interactively on a Compute Engine instance in
+    zone us-central1-a (prompting for the password), run:
 
         $ gcloud alpha bq migration metadata extract --connector=snowflake \
             --output=gs://my-bucket/snowflake/ --run-mode=cloud \
-            --zone=us-central1-a --project=PROJECT_ID -- \
+            --zone=us-central1-a --prompt-for-password --project=PROJECT_ID -- \
             --host=my-account.snowflakecomputing.com --user=my-user \
-            --password=my-password --database=MY_DB --warehouse=MY_WH
+            --database=MY_DB --warehouse=MY_WH
+
+    To run an automated extraction on a Compute Engine instance using a
+    database password stored in Secret Manager, run:
+
+        $ gcloud alpha bq migration metadata extract --connector=snowflake \
+            --output=gs://my-bucket/snowflake/ --run-mode=cloud \
+            --zone=us-central1-a \
+            --password-secret-version=projects/PROJECT_ID/secrets/db-password/versions/latest --project=PROJECT_ID -- \
+            --host=my-account.snowflakecomputing.com --user=my-user \
+            --database=MY_DB --warehouse=MY_WH
 ```
 
 ### gcloud alpha bq migration query-logs extract
 
-Adapted (not in the official docs): in this help text, the `extract` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `extract` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -65,8 +129,9 @@ SYNOPSIS
         [--no-address --gce-instance=GCE_INSTANCE
           --gce-service-account=GCE_SERVICE_ACCOUNT
           --gce-startup-script-url=GCE_STARTUP_SCRIPT_URL --network=NETWORK
-          --secret=SECRET --service-account-user=SERVICE_ACCOUNT_USER
-          --subnet=SUBNET --zone=ZONE] [GCLOUD_WIDE_FLAG ...]
+          --service-account-user=SERVICE_ACCOUNT_USER --subnet=SUBNET
+          --zone=ZONE --password-secret-version=PASSWORD_SECRET_VERSION
+          | --prompt-for-password] [GCLOUD_WIDE_FLAG ...]
         [-- EXTRACTOR_ARGS ...]
 
 EXAMPLES
@@ -80,15 +145,26 @@ EXAMPLES
             --host=my-account.snowflakecomputing.com --user=my-user \
             --database=MY_DB --warehouse=MY_WH
 
-    To run the same extraction on a Compute Engine instance in zone
-    us-central1-a, run:
+    To run the same extraction interactively on a Compute Engine instance in
+    zone us-central1-a (prompting for the password), run:
 
         $ gcloud alpha bq migration query-logs extract \
             --connector=snowflake-logs \
             --output=gs://my-bucket/snowflake-logs/ --run-mode=cloud \
-            --zone=us-central1-a --project=PROJECT_ID -- \
+            --zone=us-central1-a --prompt-for-password --project=PROJECT_ID -- \
             --host=my-account.snowflakecomputing.com --user=my-user \
-            --password=my-password --database=MY_DB --warehouse=MY_WH
+            --database=MY_DB --warehouse=MY_WH
+
+    To run an automated extraction on a Compute Engine instance using a
+    database password stored in Secret Manager, run:
+
+        $ gcloud alpha bq migration query-logs extract \
+            --connector=snowflake-logs \
+            --output=gs://my-bucket/snowflake-logs/ --run-mode=cloud \
+            --zone=us-central1-a \
+            --password-secret-version=projects/PROJECT_ID/secrets/db-password/versions/latest --project=PROJECT_ID -- \
+            --host=my-account.snowflakecomputing.com --user=my-user \
+            --database=MY_DB --warehouse=MY_WH
 ```
 
 ### gcloud alpha bq migration translate
@@ -352,6 +428,14 @@ EXAMPLES
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud alpha bq migration lineage describe` | `LINEAGE_ID` | POSITIONAL ARGUMENTS | The ID of the lineage job to describe. |
+| `gcloud alpha bq migration lineage describe` | `--location=LOCATION` | REQUIRED FLAGS | The location of the lineage job. |
+| `gcloud alpha bq migration lineage describe` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud alpha bq migration lineage trace` | `--location=LOCATION` | REQUIRED FLAGS | The location to run the lineage job in. |
+| `gcloud alpha bq migration lineage trace` | `--source-gcs-uris=[URI,...]` | REQUIRED FLAGS | List of Cloud Storage folder URIs containing the extracted metadata and query log ZIP archives. |
+| `gcloud alpha bq migration lineage trace` | `--source-local-dirs=[LOCAL_DIR=CLOUD_STORAGE_URI,...]` | REQUIRED FLAGS | Map of local directories to their corresponding Cloud Storage URIs (e.g., local\_dir=gs://bucket/path). |
+| `gcloud alpha bq migration lineage trace` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha bq migration lineage trace` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
 | `gcloud alpha bq migration metadata extract` | `[-- EXTRACTOR_ARGS ...]` | POSITIONAL ARGUMENTS | Arguments forwarded to the extractor. |
 | `gcloud alpha bq migration metadata extract` | `--connector=CONNECTOR` | REQUIRED FLAGS | Metadata connector to use for extraction (for example, snowflake, teradata, or redshift). |
 | `gcloud alpha bq migration metadata extract` | `--output=OUTPUT` | REQUIRED FLAGS | Target path for the extracted archive: a Cloud Storage URI (gs://bucket/path) or, with --run-mode=local, a local file or directory path. |
@@ -363,10 +447,11 @@ EXAMPLES
 | `gcloud alpha bq migration metadata extract` | `--gce-service-account=GCE_SERVICE_ACCOUNT` | OPTIONAL FLAGS | Service account for Compute Engine instance. |
 | `gcloud alpha bq migration metadata extract` | `--gce-startup-script-url=GCE_STARTUP_SCRIPT_URL` | OPTIONAL FLAGS | URL to startup script. |
 | `gcloud alpha bq migration metadata extract` | `--network=NETWORK` | OPTIONAL FLAGS | Network for Compute Engine instance. |
-| `gcloud alpha bq migration metadata extract` | `--secret=SECRET` | OPTIONAL FLAGS | ID of the secret or fully qualified identifier for the secret. |
 | `gcloud alpha bq migration metadata extract` | `--service-account-user=SERVICE_ACCOUNT_USER` | OPTIONAL FLAGS | User to grant serviceAccountUser role. |
 | `gcloud alpha bq migration metadata extract` | `--subnet=SUBNET` | OPTIONAL FLAGS | Subnet for Compute Engine instance. |
 | `gcloud alpha bq migration metadata extract` | `--zone=ZONE` | OPTIONAL FLAGS | Zone to launch Compute Engine instance. |
+| `gcloud alpha bq migration metadata extract` | `--password-secret-version=PASSWORD_SECRET_VERSION` | OPTIONAL FLAGS | Resource name of an existing Secret Manager secret version (projects/PROJECT/secrets/SECRET/versions/VERSION) containing only the database password. |
+| `gcloud alpha bq migration metadata extract` | `--prompt-for-password` | OPTIONAL FLAGS | Prompt interactively for the database password before launching the Compute Engine instance. |
 | `gcloud alpha bq migration query-logs extract` | `[-- EXTRACTOR_ARGS ...]` | POSITIONAL ARGUMENTS | Arguments forwarded to the extractor. |
 | `gcloud alpha bq migration query-logs extract` | `--connector=CONNECTOR` | REQUIRED FLAGS | Query logs connector to use for extraction (for example, snowflake-logs, teradata-logs, redshift-raw-logs, or redshift-serverless-logs). |
 | `gcloud alpha bq migration query-logs extract` | `--output=OUTPUT` | REQUIRED FLAGS | Target path for the extracted archive: a Cloud Storage URI (gs://bucket/path) or, with --run-mode=local, a local file or directory path. |
@@ -378,10 +463,11 @@ EXAMPLES
 | `gcloud alpha bq migration query-logs extract` | `--gce-service-account=GCE_SERVICE_ACCOUNT` | OPTIONAL FLAGS | Service account for Compute Engine instance. |
 | `gcloud alpha bq migration query-logs extract` | `--gce-startup-script-url=GCE_STARTUP_SCRIPT_URL` | OPTIONAL FLAGS | URL to startup script. |
 | `gcloud alpha bq migration query-logs extract` | `--network=NETWORK` | OPTIONAL FLAGS | Network for Compute Engine instance. |
-| `gcloud alpha bq migration query-logs extract` | `--secret=SECRET` | OPTIONAL FLAGS | ID of the secret or fully qualified identifier for the secret. |
 | `gcloud alpha bq migration query-logs extract` | `--service-account-user=SERVICE_ACCOUNT_USER` | OPTIONAL FLAGS | User to grant serviceAccountUser role. |
 | `gcloud alpha bq migration query-logs extract` | `--subnet=SUBNET` | OPTIONAL FLAGS | Subnet for Compute Engine instance. |
 | `gcloud alpha bq migration query-logs extract` | `--zone=ZONE` | OPTIONAL FLAGS | Zone to launch Compute Engine instance. |
+| `gcloud alpha bq migration query-logs extract` | `--password-secret-version=PASSWORD_SECRET_VERSION` | OPTIONAL FLAGS | Resource name of an existing Secret Manager secret version (projects/PROJECT/secrets/SECRET/versions/VERSION) containing only the database password. |
+| `gcloud alpha bq migration query-logs extract` | `--prompt-for-password` | OPTIONAL FLAGS | Prompt interactively for the database password before launching the Compute Engine instance. |
 | `gcloud alpha bq migration translate` | `--location=LOCATION` | REQUIRED FLAGS | Google Cloud Storage location to use for the translation. |
 | `gcloud alpha bq migration translate` | `--source-dialect=SOURCE_DIALECT` | REQUIRED FLAGS | Source dialect of the query. |
 | `gcloud alpha bq migration translate` | `--target-dialect=TARGET_DIALECT` | REQUIRED FLAGS | Target dialect of the query. |
@@ -450,11 +536,12 @@ EXAMPLES
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `configure` / `extract` / `generate-source-ddl` / `run` / `translate` / `translate-batch` / `translate-metadata` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `configure` / `extract` / `generate-source-ddl` / `run` / `trace` / `translate` / `translate-batch` / `translate-metadata` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alpha/bq/migration (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

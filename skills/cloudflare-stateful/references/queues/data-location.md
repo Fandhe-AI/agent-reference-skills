@@ -38,7 +38,7 @@ curl "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/queues" \
 - Default: messages are stored and processed across Cloudflare's global network.
 - Workers can produce to and consume from a restricted queue from any location; the jurisdiction only restricts storage and processing.
 - A jurisdiction can only be set at creation; it cannot be added, changed or removed later.
-- The first command uses `cf`, Cloudflare's newer CLI (beta, documented on this page but not covered by this skill). The Wrangler equivalent is `npx wrangler queues create my-eu-queue --jurisdiction eu`.
+- The first command uses `cf`, Cloudflare's newer CLI (documented on this page but not covered by this skill). The Wrangler equivalent is `npx wrangler queues create my-eu-queue --jurisdiction eu`.
 - Also settable in the dashboard (Queues > Create queue) and with `wrangler queues create --jurisdiction`. The dashboard shows it on the overview and settings pages.
 - A Dead Letter Queue must use the same jurisdiction as its source queue.
 - Keep the API token out of shell history and version control.

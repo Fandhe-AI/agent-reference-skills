@@ -8,6 +8,9 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingFailover.html
 
 This section explains how to manage and use your Amazon S3 Multi-Region Access Points failover controls by using the AWS Management Console.
 
+> [!IMPORTANT]
+> Failover controls only determine which Regions receive traffic. Don't use them to control access to your Amazon S3 data. To manage access, use IAM policies, Multi-Region Access Point policies, and bucket policies. For more information, see [Permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html).
+
 There are two failover controls in the **Failover configuration** section on your Multi-Region Access Point details page in the AWS Management Console: **Edit routing status** and **Failover**. You can use these controls as follows:
 - **Edit routing status** – You can manually edit the routing statuses of up to 17 AWS Regions in a single request for your Multi-Region Access Point by choosing **Edit routing status**. You can use **Edit routing status** for the following purposes:
   - To set or edit the routing statuses of one or more Regions in your Multi-Region Access Point
@@ -53,7 +56,7 @@ You can use **Edit routing status** (as described in the following procedure) fo
 
    If you are creating a failover configuration for your Multi-Region Access Point or initiating failover, at least one AWS Region must be designated as **Active** and one Region must be designated as **Passive** in your Multi-Region Access Point.
 
-1. Choose **Save routing status**. It takes about 2 minutes for traffic to be redirected.
+1. Choose **Save routing status**. Routing status updates are eventually consistent. It can take up to 2 minutes for traffic to be redirected.
 
 After you submit the routing status of the AWS Regions for your Multi-Region Access Point, you can verify your routing status changes. To verify these changes, go to Amazon CloudWatch at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/) to monitor the shift of your Amazon S3 data-request traffic (for example, `GET` and `PUT` requests) between active and passive Regions. Any existing connections will not be terminated during failover. Existing connections will continue until they reach a success or failure status.
 
@@ -93,7 +96,7 @@ aws s3control get-multi-region-access-point-routes \
 
 ### Initiating failover
 
-When you initiate failover by choosing **Failover** in the **Failover configuration** section on your Multi-Region Access Point details page, Amazon S3 request traffic automatically gets shifted to an alternate AWS Region. The failover process is completed within 2 minutes.
+When you initiate failover by choosing **Failover** in the **Failover configuration** section on your Multi-Region Access Point details page, Amazon S3 request traffic automatically gets shifted to an alternate AWS Region. It can take up to 2 minutes for traffic to be redirected.
 
 You can initiate a failover across any two AWS Regions at one time (of the Regions where Multi-Region Access Points are supported: 17 Regions enabled by default plus 13 opt-in Regions, with a limit of 17 Regions for a single Multi-Region Access Point; see [restrictions and limitations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html)). Failover events are then logged in AWS CloudTrail. Upon failover completion, you can monitor Amazon S3 traffic and any traffic routing updates to the new active Region in Amazon CloudWatch.
 
@@ -121,7 +124,7 @@ You can initiate a failover across any two AWS Regions at one time (of the Regio
 
 1. Choose **Failover**.
 
-1. In the dialog box, choose **Failover** again to initiate the failover process. During this process, the routing statuses of the two Regions are automatically switched. All new traffic is directed to the Region that becomes active, and traffic stops being directed to the Region that becomes passive. It takes about 2 minutes for traffic to be redirected.
+1. In the dialog box, choose **Failover** again to initiate the failover process. During this process, the routing statuses of the two Regions are automatically switched. All new traffic is directed to the Region that becomes active, and traffic stops being directed to the Region that becomes passive. It can take up to 2 minutes for traffic to be redirected.
 
    After you initiate the failover process, you can verify your traffic changes. To verify these changes, go to Amazon CloudWatch at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/) to monitor the shift of your Amazon S3 data-request traffic (for example, `GET` and `PUT` requests) between active and passive Regions. Any existing connections will not be terminated during failover. Existing connections will continue until they reach a success or failure status.
 
@@ -174,11 +177,11 @@ When you update the failover configuration for your Multi-Region Access Point, y
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingFailover.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingFailover.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mrap-failover-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mrap-failover-errors.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Amazon S3 Multi-Region Access Point failover controls errors" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingFailover.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingFailover.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/mrap-failover-errors.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/mrap-failover-errors.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17): merged as "Amazon S3 Multi-Region Access Point failover controls errors" (decision 2026-12-02).
 - Corrected from the official docs: the source says "[17 Regions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html) where Multi-Region Access Points are supported"; https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRestrictions.html (retrieved 2026-12-02) lists 17 Regions enabled by default and 13 opt-in Regions, and states "There is a limit of 17 Regions for a single Multi-Region Access Point".
 - Corrected from the official docs: the source says "UsingFailover.html#editing-mrap-policy"; the section "Editing the Multi-Region Access Point policy" is on the page "Permissions" (https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointPermissions.html), so the link of the "HTTP 400 Bad Request" item points to that page.
-- Caution: submitting a routing configuration changes where live S3 traffic is sent (`TrafficDialPercentage` `0` stops traffic to that bucket); the source says the change takes about 2 minutes and that two-way replication should be configured first.
+- Caution: submitting a routing configuration changes where live S3 traffic is sent (`TrafficDialPercentage` `0` stops traffic to that bucket); the source says the change can take up to 2 minutes and that two-way replication should be configured first.
 - Adapted from the official docs: a trailing `\` is added to each line of the three multi-line commands (line continuation); the spaces inside `{{123456789012 }}` are removed, and the `Bucket=` value that the source breaks across two lines (`{{{{amzn-s3-demo-bucket2}}` and `}},TrafficDialPercentage`) is joined into `Bucket={{{{amzn-s3-demo-bucket2}}}},TrafficDialPercentage={{0}}`.
 
 ## Related

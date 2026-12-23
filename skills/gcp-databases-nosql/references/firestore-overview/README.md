@@ -12,4 +12,5 @@
 | Quotas and limits | Free tier and hard limits for databases, documents, indexes, rules | [quotas.md](./quotas.md) |
 | Best practices | IDs, indexes, hotspots, 500/50/5 ramp-up, privacy | [best-practices.md](./best-practices.md) |
 | Understand reads and writes at scale | Storage layer, splits, life of a write and a read | [understand-reads-writes-scale.md](./understand-reads-writes-scale.md) |
+| Knowledge Catalog insights | Search Firestore metadata, roles, limitations | [knowledge-catalog.md](./knowledge-catalog.md) |
 | Billing example | Chat app usage and cost estimate | [billing-example.md](./billing-example.md) |

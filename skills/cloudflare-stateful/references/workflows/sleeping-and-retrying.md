@@ -183,12 +183,12 @@ Units accepted by human-readable durations for `step.sleep`: `second`, `minute`,
 - `Date.parse()` returns a number, not a `Date`; to pass a `Date`, use `new Date(deadlineMs)`. Workflows saves the result of `step.do`, so if the Workflow hibernates during the sleep, `run()` runs again on wake-up and the step returns its saved result instead of reading the clock again; see rules-of-workflows.md for deterministic control flow.
 - `step.sleepUntil` throws if its deadline is already in the past when the sleep starts (it can still happen in the example if the deadline passes between the check and the start of the sleep); an uncaught error ends the instance in `errored`. After a sleep has started, the same call does not throw even if the Workflow wakes after the deadline.
 - An instance resuming from sleep takes priority over newly queued instances.
-- An uncaught `NonRetryableError` fails the Workflow instance immediately: no further steps run and nothing is retried. Earlier steps' rollback handlers still run before the instance settles. If the failing `step.do` is wrapped in `try...catch` (as in the last example), the step still fails without retrying but the instance continues. Import it from `cloudflare:workflows`.
+- An uncaught `NonRetryableError` fails the Workflow instance immediately: no further steps run and nothing is retried. If any step registered a rollback handler, Workflows runs rollback before the instance's status changes to `errored` (see [rollback.md](./rollback.md)). If the failing `step.do` is wrapped in `try...catch` (as in the last example), the step still fails without retrying but the instance continues. Import it from `cloudflare:workflows`.
 - Uncaught exceptions at the top level, or steps reaching their retry limit, end the instance in `errored`; use `try...catch` around a step to continue.
-- Maximum `step.sleep` duration is 365 days. Keep step timeouts at 30 minutes or less (use `step.waitForEvent` for longer waits).
+- Maximum `step.sleep` duration is 5 years. Keep step timeouts at 30 minutes or less (use `step.waitForEvent` for longer waits).
 - Adapted from the official docs: the catch-errors snippet was a fragment with `...` placeholders; wrapped in a class to be valid.
 - Retry only transient failures (timeouts, 5xx, rate limits). Throw `NonRetryableError` for permanent errors (for example validation failures or 4xx responses) so the step is not retried up to its limit, and make retried steps idempotent.
-- Source: https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workflows/build/sleeping-and-retrying/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

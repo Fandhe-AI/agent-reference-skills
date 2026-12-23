@@ -28,7 +28,7 @@ Base URL: `https://apikeys.googleapis.com`. Methods are listed by `id`; the `Ver
 
 - Versions: v2
 - `POST https://apikeys.googleapis.com/v2/{+parent}/keys`
-- Creates a new API key. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+- Creates a new API key. The key string of the API key is included in the response and can afterward only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 - Scopes: `https://www.googleapis.com/auth/apikeys`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `V2Key`; Response: `Operation`
 
@@ -36,7 +36,7 @@ Base URL: `https://apikeys.googleapis.com`. Methods are listed by `id`; the `Ver
 
 - Versions: v2
 - `DELETE https://apikeys.googleapis.com/v2/{+name}`
-- Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key will be purged from the project. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+- Deletes an API key. Deleted key can be retrieved within 30 days of deletion. Afterward, key will be purged from the project. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 - Scopes: `https://www.googleapis.com/auth/apikeys`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `Operation`
 
@@ -68,7 +68,7 @@ Base URL: `https://apikeys.googleapis.com`. Methods are listed by `id`; the `Ver
 
 - Versions: v2
 - `PATCH https://apikeys.googleapis.com/v2/{+name}`
-- Patches the modifiable fields of an API key. The key string of the API key isn't included in the response. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+- Patches the modifiable fields of an API key. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 - Scopes: `https://www.googleapis.com/auth/apikeys`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `V2Key`; Response: `Operation`
 
@@ -76,7 +76,7 @@ Base URL: `https://apikeys.googleapis.com`. Methods are listed by `id`; the `Ver
 
 - Versions: v2
 - `POST https://apikeys.googleapis.com/v2/{+name}:undelete`
-- Undeletes an API key which was deleted within 30 days. NOTE: Key is a global resource; hence the only supported value for location is `global`.
+- Undeletes an API key which was deleted within 30 days. The key string of the API key isn't included in the response and can only be retrieved through the `GetKeyString` method. NOTE: Key is a global resource; hence the only supported value for location is `global`.
 - Scopes: `https://www.googleapis.com/auth/apikeys`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `V2UndeleteKeyRequest`; Response: `Operation`
 
@@ -156,7 +156,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `apikeys` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/apikeys.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20260818) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/apikeys.v2.json). Resources on this page: keys, operations, projects.
+- Generated from the Discovery document(s) v2 of `apikeys` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/apikeys.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261110) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/apikeys.v2.json). Resources on this page: keys, operations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/apikeys/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Added to the Discovery description: the `pageToken` row of `apikeys.projects.locations.keys.list` ends with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery description does not say this. The name and the response type come from the same method in the Discovery document.

@@ -47,13 +47,14 @@ export default defineConfig({
 | Browser Run | Local Chrome or mock | Local Chrome has limited feature support; for offline CI, cache Chrome before disconnecting and use local test pages, or mock the binding |
 | Hyperdrive | Direct connection to a local database | Use `localConnectionString`, or mock your database client; a remote binding uses your deployed Hyperdrive configuration |
 | Workers AI, Media Transformations | Remote only (mock offline) | Connect remotely by default; set `remote: true` to suppress the configuration warning; remote calls can incur usage charges |
+| Federated credentials, OIDC tokens | No local signer (mock offline) | Inject a fake binding before calling your Worker (see below) |
 | Vectorize, mTLS | Remote only (mock offline) | Set `remote: true` to connect; omitting `remote` warns and leaves the binding unavailable |
 
 For the full per-binding breakdown see `../local-development/bindings-per-env.md`.
 
 #### Run tests offline in CI
 
-To run binding tests in CI without Cloudflare credentials or remote usage charges, disable the remote binding proxy and mock calls to remote-only bindings. For a fully offline run, also mock outbound `fetch()` requests (see `mock-outbound-requests.md`) or use local resources; disabling the proxy does not block network access. Set `remoteBindings: false` in `cloudflareTest()` to stop Vitest from starting a remote proxy session. Do not set `remote: false` on Workers AI, Media Transformations, Vectorize, or mTLS bindings: Wrangler rejects it because those bindings have no local implementation. Then stub the remote-only bindings with `vi.spyOn()` on `env`, or inject test doubles with `withEnv()` from `cloudflare:workers`.
+To run binding tests in CI without Cloudflare credentials or remote usage charges, disable the remote binding proxy and mock calls to remote-only bindings. For a fully offline run, also mock outbound `fetch()` requests (see `mock-outbound-requests.md`) or use local resources; disabling the proxy does not block network access. Set `remoteBindings: false` in `cloudflareTest()` to stop Vitest from starting a remote proxy session. Do not set `remote: false` on Workers AI, Media Transformations, Vectorize, or mTLS bindings: Wrangler rejects it because those bindings have no local implementation. Then use `vi.spyOn()` only if the binding exists on `env`. If a binding is missing, inject a fake binding instead (or use `withEnv()` from `cloudflare:workers`).
 
 ```ts
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
@@ -113,8 +114,33 @@ it("returns a mutation ID from the Vectorize mock", async () => {
 ```
 
 The test file uses the `/ai` and `/vectorize` routes from the AI and Vectorize Vitest recipe (https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/ai-vectorize). For integration tests that need full static asset routing or a dedicated mock Worker for a binding, use `createTestHarness()` with `bindingOverrides` (see `../miniflare/test-harness-prepare-test-state.md`).
-- `@cloudflare/vitest-plugin` 1.11.1 (npm `latest`) has `vitest` `^4.1.0 || ^5.0.0` as its peer dependency (checked in the published `package.json`); its `exports` map has only `.` and `./types`.
-- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+#### Test federated credentials and OIDC tokens offline
+
+When a binding is `undefined`, there is no method to spy on. Disable remote bindings and pass a fake binding to the handler instead. This test calls the S3 example from the federated credentials overview (https://developers.cloudflare.com/workers/configuration/federated-credentials/) and checks both the requested object and the status the Worker returns.
+
+```ts
+import { expect, it, vi } from "vitest";
+import worker from "../src/index";
+
+it("reports the S3 status for the latest order", async () => {
+	const request = new Request("https://example.com/");
+	const getObject = vi.fn().mockResolvedValue(new Response(null, { status: 404 }));
+	const fake = { fetch: getObject, handle: vi.fn() };
+	const response = await worker.fetch(request, { ORDERS_AWS: fake });
+
+	expect(getObject).toHaveBeenCalledExactlyOnceWith(
+		"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+	);
+	expect(await response.json()).toEqual({ s3Status: 404 });
+});
+```
+
+If your handler imports `env` from `cloudflare:workers` instead of accepting an `env` argument, import `withEnv` from the same module and call `await withEnv({ ORDERS_AWS: fake }, () => worker.fetch(request))`.
+
+For other providers, fake `fetch()`. For the AWS SDK, fake `handle()`. For OIDC tokens, supply a mocked `getToken` that resolves to a dummy string and mock the outbound request.
+
+- `@cloudflare/vitest-plugin` 1.13.2 (npm `latest`) has `vitest` `^4.1.0 || ^5.0.0` as its peer dependency (checked in the published `package.json`); its `exports` map has only `.` and `./types`.
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

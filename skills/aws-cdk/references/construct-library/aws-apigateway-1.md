@@ -189,7 +189,10 @@ class DeployStack extends NestedStack {
   }
 }
 
-new RootStack(new App());
+const app = new App();
+new RootStack(app);
+
+app.synth();
 
 ```
 
@@ -260,7 +263,7 @@ The construct sets up an API endpoint and maps the `ANY` HTTP method and any cal
 
 Invoking the endpoint with any HTTP method (`GET`, `POST`, `PUT`, `DELETE`, ...) in the example below will send the request to the state machine as a new execution. On success, an HTTP code `200` is returned with the execution output as the Response Body.
 
-If the execution fails, an HTTP `500` response is returned with the `error` and `cause` from the execution output as the Response Body. If the request is invalid (ex. bad execution input) HTTP code `400` is returned.
+If the execution fails, an HTTP `500` response is returned with the `error` and `cause` from the execution output as the Response Body. If `StartSyncExecution` returns a 4xx response, for example when the execution input is over the size limit, the integration returns HTTP code `400`.
 
 To disable default response models generation use the `useDefaultMethodResponses` property:
 
@@ -376,6 +379,12 @@ AWS Step Functions will receive the following execution input:
   "body": {}
 }
 ```
+
+> The request body, headers, query string, path, authorizer, and request context values
+> are escaped before they are placed into the execution input, so values that contain
+> quotes, backslashes, or newlines stay valid JSON strings. The body is forwarded as a parsed JSON value, so `$.body`
+> keeps its object shape.
+> For an `application/json` request, an empty body arrives as `{}`, and a body that is not valid JSON arrives as a JSON string.
 
 ### Integration Targets
 
@@ -1142,6 +1151,8 @@ restapi.root.resourceForPath('auth').addMethod('ANY', new MockIntegration({
   authorizer: secondAuthorizer,
 });
 
+app.synth();
+
 ```
 
 By default, the `RequestAuthorizer` does not pass any kind of information from the request. This can,
@@ -1200,10 +1211,10 @@ Instructions for configuring your trust store can be found [here](https://aws.am
 - VTL escaping: `$util.escapeJavaScript()` turns a single quote into `\'`, which is not valid JSON. When the template output must be JSON, append `.replaceAll("\\'", "'")` to the VTL expression (for example `$util.escapeJavaScript($input.body).replaceAll("\\'", "'")`). Because the examples build the template with `JSON.stringify`, write the template as a plain string rather than `JSON.stringify` when applying this correction, so the VTL quotes are not escaped.
 - Request authorizer: the source paragraph in the Authorizers section is kept verbatim. For REST APIs the Lambda REQUEST authorizer event contains headers, path, query string parameters, stage variables and `requestContext`, not the request body; validate the body in the backend integration. The identity sources are configured with the plural `identitySources` property of `RequestAuthorizer` (as in the examples); they are used mainly for the authorizer cache key and to check that the required values are present, not to select which request data is passed to the handler.
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Adapted (not in the official docs): in the "integ.restapi-import" and "integ.request-authorizer" integration test examples, the CDK source tree imports `../../core` / `../../../core`, `../lib` / `../../lib` and `../../../aws-lambda` were replaced with `aws-cdk-lib`, `aws-cdk-lib/aws-apigateway` and `aws-cdk-lib/aws-lambda`, because the relative paths resolve only inside the aws-cdk repository.
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html
-- Mechanical change: heading levels are shifted under the template sections; the "Table of Contents" section (a list of in-page links) is omitted; the wording is unchanged. Part 1 holds the source lines 1-1226 (up to the end of the "Mutual TLS (mTLS)" section); part 2 holds the rest.
+- Mechanical change: heading levels are shifted under the template sections; the "Table of Contents" section (a list of in-page links) is omitted; the wording is unchanged. Part 1 holds the source lines 1-1237 (up to the end of the "Mutual TLS (mTLS)" section); part 2 holds the rest.
 - Mechanical change (MD051): the in-page fragment link "#controlled-triggering-of-deployments" was made an absolute URL of this page (https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway-readme.html#controlled-triggering-of-deployments); the heading is in part 2 of 2; the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAccount ↔ AWS::ApiGateway::Account, CfnApiKey ↔ AWS::ApiGateway::ApiKey, CfnAuthorizer ↔ AWS::ApiGateway::Authorizer, CfnBasePathMapping ↔ AWS::ApiGateway::BasePathMapping, CfnBasePathMappingV2 ↔ AWS::ApiGateway::BasePathMappingV2, CfnClientCertificate ↔ AWS::ApiGateway::ClientCertificate, CfnDeployment ↔ AWS::ApiGateway::Deployment, CfnDocumentationPart ↔ AWS::ApiGateway::DocumentationPart, CfnDocumentationVersion ↔ AWS::ApiGateway::DocumentationVersion, CfnDomainName ↔ AWS::ApiGateway::DomainName, CfnDomainNameAccessAssociation ↔ AWS::ApiGateway::DomainNameAccessAssociation, CfnDomainNameV2 ↔ AWS::ApiGateway::DomainNameV2, CfnGatewayResponse ↔ AWS::ApiGateway::GatewayResponse, CfnMethod ↔ AWS::ApiGateway::Method, CfnModel ↔ AWS::ApiGateway::Model, CfnRequestValidator ↔ AWS::ApiGateway::RequestValidator, CfnResource ↔ AWS::ApiGateway::Resource, CfnRestApi ↔ AWS::ApiGateway::RestApi, CfnStage ↔ AWS::ApiGateway::Stage, CfnUsagePlan ↔ AWS::ApiGateway::UsagePlan, CfnUsagePlanKey ↔ AWS::ApiGateway::UsagePlanKey, CfnVpcLink ↔ AWS::ApiGateway::VpcLink
 - Caution: examples that point an HTTP integration at a plain `http://` URL (`http://amazon.com`, `http://example.com`) are illustrative; use an HTTPS endpoint for real backends.

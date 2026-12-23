@@ -25,6 +25,46 @@ enabled = true
 head_sampling_rate = 1
 ```
 
+Setting `observability.enabled` to `true` turns on logs only; set `observability.traces.enabled` to `true` for traces. Full observability configuration (logs, traces, Issues, query string removal):
+
+```jsonc
+{
+	"observability": {
+		"redact_query_string": true,
+		"logs": {
+			"enabled": true,
+			"head_sampling_rate": 1,
+			"invocation_logs": true,
+			"persist": true,
+			"destinations": ["logs-destination-name"]
+		},
+		"traces": {
+			"enabled": false,
+			"head_sampling_rate": 0.1,
+			"persist": true,
+			"destinations": ["tracing-destination-name"]
+		},
+		"issues": {
+			"enabled": true
+		}
+	}
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `redact_query_string` | Removes query strings from request URLs in both logs and traces. Defaults to `false`. |
+| `logs.enabled` | Turns on Workers Logs. `observability.enabled` is shorthand for `logs.enabled` and does not turn on traces. |
+| `logs.head_sampling_rate` | Fraction of invocations to log, from `0` to `1`. Defaults to `1`. `observability.head_sampling_rate` is shorthand for this field. |
+| `logs.invocation_logs` | Emits one invocation log per Worker invocation. Defaults to `true`. |
+| `logs.persist` | Stores logs in Cloudflare. Defaults to `true`. Set to `false` to export logs only to `logs.destinations`. |
+| `logs.destinations` | OpenTelemetry export destination names for logs. |
+| `traces.enabled` | Turns on Workers Traces. Defaults to `false`. |
+| `traces.head_sampling_rate` | Fraction of invocations to trace, from `0` to `1`. Defaults to `1` when traces are on. |
+| `traces.persist` | Stores traces in Cloudflare. Defaults to `true`. Set to `false` to export traces only to `traces.destinations`. |
+| `traces.destinations` | OpenTelemetry export destination names for traces. |
+| `issues.enabled` | Turns on Workers Issues to detect and group recurring failures. Defaults to `false` (requires Wrangler `4.134.0` or later). |
+
 Enabling with environments (e.g. `staging`), then deploy with `npx wrangler deploy -e staging` and repeat for each environment:
 
 ```jsonc
@@ -46,12 +86,13 @@ enabled = true
 head_sampling_rate = 1
 ```
 
-Invocation logs can be disabled with `invocation_logs = false`:
+To turn off invocation logs, set `invocation_logs` to `false`:
 
 ```jsonc
 {
 	"observability": {
 		"logs": {
+			"enabled": true,
 			"invocation_logs": false
 		}
 	}
@@ -60,6 +101,7 @@ Invocation logs can be disabled with `invocation_logs = false`:
 
 ```toml
 [observability.logs]
+enabled = true
 invocation_logs = false
 ```
 
@@ -116,9 +158,9 @@ Limits:
 
 | Description | Limit |
 | --- | --- |
-| Maximum log retention period | 7 Days |
-| Maximum logs per account per day | 5 Billion |
+| Maximum log retention period | 7 days |
 | Maximum log size | 256 KB |
+| Daily Observability ingestion per account | Free: 0.5 GB (500 MB); Workers Paid and Enterprise: 5 TB (5,000 GB) |
 
 Pricing: beginning December 1, 2026, Workers Logs uses Cloudflare Observability pricing (https://developers.cloudflare.com/observability/pricing/). Costs depend on the volume of data ingested and stored, rather than the number of log events; sampling can reduce billable usage. See the Observability pricing example (https://developers.cloudflare.com/observability/pricing/#pricing-example).
 
@@ -126,7 +168,9 @@ Pricing: beginning December 1, 2026, Workers Logs uses Cloudflare Observability 
 
 - Logs include invocation logs, custom logs, errors, and uncaught exceptions. View them in the dashboard: **Workers & Pages** > your Worker > **Observability**.
 - Log in JSON: `console.log({user_id: 123})` indexes the key `user_id` (filterable), whereas `console.log("user_id: " + 123)` yields only `{message: "user_id: 123"}` requiring text match. `console.log({user_id: 123, user_email: "a@example.com"})` indexes both keys.
-- Daily limit of 5 billion logs per account: after exceeding it, a 1% head-based sample applies for the rest of the day. Logs over 256 KB are truncated and `$cloudflare.truncated` is set to true.
+- Workers Logs data counts toward the account-wide ingestion limit; for sampling and reset behavior see https://developers.cloudflare.com/observability/pricing/#daily-ingestion-limit. Logs that exceed the maximum size are truncated and `$cloudflare.truncated` is set to `true`.
+- Newly generated logs typically appear in Workers Logs and Query Builder within 15 to 60 seconds. REST API: `POST /accounts/{account_id}/workers/observability/telemetry/query` (fields: `.../telemetry/keys`); see [query-builder.md](./query-builder.md).
+- Requests served directly by Workers Static Assets do not invoke the Worker and do not generate Worker logs unless `assets.run_worker_first` matches the request.
 - To send logs to a third party, use OpenTelemetry export (recommended), Workers Logpush, or Tail Workers. To group exceptions and failed invocations, use Workers Issues.
 - Service Workers syntax is deprecated; use Module Workers.
 
@@ -154,7 +198,7 @@ console.warn({
 - Durations are rounded down to whole milliseconds (an invocation under 1 ms of CPU shows `cpuTimeMs` `0`); CPU time excludes I/O waits. To find all stored logs of one invocation, filter on `$metadata.requestId`.
 - For `fetch` invocations, `$workers.event` holds `request.url` (after redaction), `request.method`, `request.headers`, `request.cf`, `path` and `search` (after redaction), and `response.status`. Request bodies, response headers, and response bodies are not recorded.
 - Redaction: values are replaced with a placeholder such as `REDACTED` for header values when the name is `cookie` or `set-cookie` or contains `auth`, `jwt`, `key`, `secret`, or `token`; ID-like and card-number-like URL parts; query parameter values when the name contains `auth`, `jwt`, `key`, `pass`, `pwd`, `secret`, or `token`; and URL usernames and passwords. Caution: redaction is heuristic, client IPs can remain in headers such as `cf-connecting-ip`, and unmatched query values are retained, so do not put secrets in URLs.
-- Source: https://developers.cloudflare.com/workers/observability/logs/workers-logs/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/observability/logs/workers-logs/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

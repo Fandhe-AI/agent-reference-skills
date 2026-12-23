@@ -9,4 +9,4 @@
 | Command Helper Secret Source | Resolve credentials by running your own helper command at startup. | [secrets-command.md](./secrets-command.md) |
 | 1Password | Resolve provider API keys from 1Password at process startup via the official `op` CLI, referencing items as `op://vault/item/field` instead of storing plaintext in `~/.hermes/.env`. | [secrets-onepassword.md](./secrets-onepassword.md) |
 | Secrets | Hermes can pull API keys from external secret managers at process startup instead of storing them in `~/.hermes/.env`. | [secrets.md](./secrets.md) |
-| Security | Hermes Agent implements a defense-in-depth architecture across five distinct security boundaries, covering everything from user authorization through container isolation to prompt injection prevention. | [security.md](./security.md) |
+| Security | Hermes Agent implements a defense-in-depth architecture in eight layers, from user authorization through container isolation to prompt injection prevention. | [security.md](./security.md) |

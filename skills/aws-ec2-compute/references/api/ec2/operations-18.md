@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 18/19)
@@ -35,7 +35,7 @@ Request (`ReplaceNetworkAclEntryRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ReplaceNetworkAclEntry`, lines 127979-127994 of the model file, verbatim): To replace a network ACL entry
+Example from the model (`smithy.api#examples` of `ReplaceNetworkAclEntry`, lines 129291-129306 of the model file, verbatim): To replace a network ACL entry
 
 ```json
           {
@@ -89,7 +89,7 @@ Request (`ReplaceRouteRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ReplaceRoute`, lines 128248-128256 of the model file, verbatim): To replace a route
+Example from the model (`smithy.api#examples` of `ReplaceRoute`, lines 129560-129568 of the model file, verbatim): To replace a route
 
 ```json
           {
@@ -126,7 +126,7 @@ Response (`ReplaceRouteTableAssociationResult`):
 | `NewAssociationId` | string |  | The ID of the new association. |
 | `AssociationState` | [RouteTableAssociationState](shapes-9.md#routetableassociationstate) |  | The state of the association. |
 
-Example from the model (`smithy.api#examples` of `ReplaceRouteTableAssociation`, lines 128409-128419 of the model file, verbatim): To replace the route table associated with a subnet
+Example from the model (`smithy.api#examples` of `ReplaceRouteTableAssociation`, lines 129721-129731 of the model file, verbatim): To replace the route table associated with a subnet
 
 ```json
           {
@@ -232,7 +232,7 @@ Response (`RequestSpotFleetResponse`):
 |---|---|---|---|
 | `SpotFleetRequestId` | string |  | The ID of the Spot Fleet request. |
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 129149-129178 of the model file, verbatim): To request a Spot fleet in the subnet with the lowest price
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130490-130519 of the model file, verbatim): To request a Spot fleet in the subnet with the lowest price
 
 ```json
           {
@@ -267,7 +267,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 12914
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 129179-129210 of the model file, verbatim): To request a Spot fleet in the Availability Zone with the lowest price
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130520-130551 of the model file, verbatim): To request a Spot fleet in the Availability Zone with the lowest price
 
 ```json
           {
@@ -304,7 +304,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 12917
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 129211-129244 of the model file, verbatim): To launch Spot instances in a subnet and assign them public IP addresses
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130552-130585 of the model file, verbatim): To launch Spot instances in a subnet and assign them public IP addresses
 
 ```json
           {
@@ -343,7 +343,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 12921
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 129245-129276 of the model file, verbatim): To request a Spot fleet using the diversified allocation strategy
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130586-130617 of the model file, verbatim): To request a Spot fleet using the diversified allocation strategy
 
 ```json
           {
@@ -412,7 +412,7 @@ Response (`RequestSpotInstancesResult`):
 |---|---|---|---|
 | `SpotInstanceRequests` | list<[SpotInstanceRequest](shapes-14.md#spotinstancerequest)> |  | The Spot Instance requests. |
 
-Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 129335-129357 of the model file, verbatim): To create a one-time Spot Instance request
+Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130676-130698 of the model file, verbatim): To create a one-time Spot Instance request
 
 ```json
           {
@@ -440,7 +440,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 1
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 129358-129377 of the model file, verbatim): To create a one-time Spot Instance request
+Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130699-130718 of the model file, verbatim): To create a one-time Spot Instance request
 
 ```json
           {
@@ -547,7 +547,7 @@ Request (`ResetImageAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetImageAttribute`, lines 130996-131004 of the model file, verbatim): To reset the launchPermission attribute
+Example from the model (`smithy.api#examples` of `ResetImageAttribute`, lines 132337-132345 of the model file, verbatim): To reset the launchPermission attribute
 
 ```json
           {
@@ -579,7 +579,7 @@ Request (`ResetInstanceAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetInstanceAttribute`, lines 131063-131071 of the model file, verbatim): To reset the sourceDestCheck attribute
+Example from the model (`smithy.api#examples` of `ResetInstanceAttribute`, lines 132404-132412 of the model file, verbatim): To reset the sourceDestCheck attribute
 
 ```json
           {
@@ -629,7 +629,7 @@ Request (`ResetSnapshotAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetSnapshotAttribute`, lines 131169-131177 of the model file, verbatim): To reset a snapshot attribute
+Example from the model (`smithy.api#examples` of `ResetSnapshotAttribute`, lines 132576-132584 of the model file, verbatim): To reset a snapshot attribute
 
 ```json
           {
@@ -876,7 +876,7 @@ Response (`RevokeSecurityGroupIngressResult`):
 
 ### `RunInstances`
 
-- Launches the specified number of instances using an AMI for which you have permissions.<br>You can specify a number of options, or leave the default options. The following rules apply:<br>- If you don't specify a subnet ID, we choose a default subnet from your default VPC for you. If you don't have a default VPC, you must specify a subnet ID in the request.<br>- All instances have a network interface with a primary private IPv4 address. If you don't specify this address, we choose one from the IPv4 range of your subnet.<br>- Not all instance types support IPv6 addresses. For more information, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).<br>- If you don't specify a security group ID, we use the default security group for the VPC. For more information, see [Security groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).<br>- If any of the AMIs have a product code attached for which the user has not subscribed, the request fails.<br>You can create a [launch template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html), which is a resource that contains the parameters to launch an instance. When you launch an instance using RunInstances, you can specify the launch template instead of specifying the launch parameters.<br>To ensure faster instance launches, break up large requests into smaller batches. For example, create five separate launch requests for 100 instances each instead of one launch request for 500 instances.<br>`RunInstances` is subject to both request rate limiting and resource rate limiting. For more information, see [Request throttling](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html).<br>An instance is ready for you to use when it's in the `running` state. You can check the state of your instance using DescribeInstances. You can tag instances and EBS volumes during launch, after launch, or both. For more information, see CreateTags and [Tagging your Amazon EC2 resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).<br>Linux instances have access to the public key of the key pair at boot. You can use this key to provide secure access to the instance. Amazon EC2 public images use this feature to provide secure access without passwords. For more information, see [Key pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html).<br>For troubleshooting, see [What to do if an instance immediately terminates](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_InstanceStraightToTerminated.html), and [Troubleshooting connecting to your instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html).
+- Launches the specified number of instances using an AMI for which you have permissions.<br>You can specify a number of options, or leave the default options. The following rules apply:<br>- If you don't specify a subnet ID, we choose a default subnet from your default VPC for you. If you don't have a default VPC, you must specify a subnet ID in the request.<br>- All instances have a network interface with a primary private IPv4 address. If you don't specify this address, we choose one from the IPv4 range of your subnet.<br>- Not all instance types support IPv6 addresses. For more information, see [Instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html).<br>- If you don't specify a security group ID, we use the default security group for the VPC. For more information, see [Security groups](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-network-security.html).<br>- If any of the AMIs have a product code attached for which the user has not subscribed, the request fails.<br>- You can no longer launch an instance from an Amazon S3-backed AMI. The request fails with the `UnsupportedOperation` error and the following message: `Amazon S3-backed AMI ami-id can no longer be used to launch instances. Use an Amazon EBS-backed AMI instead.` Amazon EC2 returns the same error when you specify `DryRun`. This restriction applies whether you specify the AMI directly on the request or through a launch template.<br>You can create a [launch template](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html), which is a resource that contains the parameters to launch an instance. When you launch an instance using RunInstances, you can specify the launch template instead of specifying the launch parameters.<br>To ensure faster instance launches, break up large requests into smaller batches. For example, create five separate launch requests for 100 instances each instead of one launch request for 500 instances.<br>`RunInstances` is subject to both request rate limiting and resource rate limiting. For more information, see [Request throttling](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-throttling.html).<br>An instance is ready for you to use when it's in the `running` state. You can check the state of your instance using DescribeInstances. You can tag instances and EBS volumes during launch, after launch, or both. For more information, see CreateTags and [Tagging your Amazon EC2 resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html).<br>Linux instances have access to the public key of the key pair at boot. You can use this key to provide secure access to the instance. Amazon EC2 public images use this feature to provide secure access without passwords. For more information, see [Key pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html).<br>For troubleshooting, see [What to do if an instance immediately terminates](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_InstanceStraightToTerminated.html), and [Troubleshooting connecting to your instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html).
 - HTTP: `POST /` with `Action=RunInstances`
 - CLI: `aws ec2 run-instances`
 - boto3: `run_instances` (client `ec2`)
@@ -887,7 +887,7 @@ Request (`RunInstancesRequest`):
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `BlockDeviceMappings` | list<[BlockDeviceMapping](shapes-14.md#blockdevicemapping)> | no |  | The block device mapping, which defines the EBS volumes and instance store volumes to attach to the instance at launch. For more information, see [Block device mappings](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-device-mapping-concepts.html) in the Amazon EC2 User Guide. |
-| `ImageId` | string | no |  | The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template. |
+| `ImageId` | string | no |  | The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.<br>You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use an Amazon EBS-backed AMI instead. |
 | `InstanceType` | [InstanceType](shapes-5.md#instancetype) | no |  | The instance type. For more information, see [Amazon EC2 Instance Types Guide](https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html). |
 | `Ipv6AddressCount` | integer | no |  | The number of IPv6 addresses to associate with the primary network interface. Amazon EC2 chooses the IPv6 addresses from the range of your subnet. You cannot specify this option and the option to assign specific IPv6 addresses in the same request. You can specify this option if you've specified a minimum number of instances to launch.<br>You cannot specify this option and the network interfaces option in the same request. |
 | `Ipv6Addresses` | list<[InstanceIpv6Address](shapes-4.md#instanceipv6address)> | no |  | The IPv6 addresses from the range of the subnet to associate with the primary network interface. You cannot specify this option and the option to assign a number of IPv6 addresses in the same request. You cannot specify this option if you've specified a minimum number of instances to launch.<br>You cannot specify this option and the network interfaces option in the same request. |
@@ -904,7 +904,7 @@ Request (`RunInstancesRequest`):
 | `UserData` | string | no | sensitive | The user data to make available to the instance. User data must be base64-encoded. Depending on the tool or SDK that you're using, the base64-encoding might be performed for you. For more information, see [Run commands at launch using instance user data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html). |
 | `ElasticGpuSpecification` | list<[ElasticGpuSpecification](shapes-3.md#elasticgpuspecification)> | no | deprecated: Specifying Elastic Graphics accelerators is no longer supported on the RunInstances API. | An elastic GPU to associate with the instance.<br>Note:<br>Amazon Elastic Graphics reached end of life on January 8, 2024. |
 | `ElasticInferenceAccelerators` | list<[ElasticInferenceAccelerator](shapes-3.md#elasticinferenceaccelerator)> | no | deprecated: Specifying Elastic Inference accelerators is no longer supported on the RunInstances API. | An elastic inference accelerator to associate with the instance.<br>Note:<br>Amazon Elastic Inference is no longer available. |
-| `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to apply to the resources that are created during instance launch.<br>You can specify tags for the following resources only:<br>- Instances<br>- Volumes<br>- Spot Instance requests<br>- Network interfaces<br>To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html). |
+| `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to apply to the resources that are created during instance launch.<br>You can specify tags for the following resources only:<br>- Instances<br>- Volumes<br>- Spot Instance requests<br>- Network interfaces<br>- Secondary interfaces<br>To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html). |
 | `LaunchTemplate` | [LaunchTemplateSpecification](shapes-7.md#launchtemplatespecification) | no |  | The launch template. Any additional parameters that you specify for the new instance overwrite the corresponding parameters included in the launch template. |
 | `InstanceMarketOptions` | [InstanceMarketOptionsRequest](shapes-10.md#instancemarketoptionsrequest) | no |  | The market (purchasing) option for the instances.<br>For RunInstances, persistent Spot Instance requests are only supported when InstanceInterruptionBehavior is set to either `hibernate` or `stop`. |
 | `CreditSpecification` | [CreditSpecificationRequest](shapes-2.md#creditspecificationrequest) | no |  | The credit option for CPU usage of the burstable performance instance. Valid values are `standard` and `unlimited`. To change this attribute after launch, use [ModifyInstanceCreditSpecification](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyInstanceCreditSpecification.html). For more information, see [Burstable performance instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html) in the Amazon EC2 User Guide.<br>Default: `standard` (T2 instances) or `unlimited` (T3/T3a/T4g instances)<br>For T3 instances with `host` tenancy, only `standard` is supported. |
@@ -941,7 +941,7 @@ Response (`Reservation`):
 | `Groups` | list<[GroupIdentifier](shapes-3.md#groupidentifier)> |  | Not supported. |
 | `Instances` | list<[Instance](shapes-14.md#instance)> |  | The instances. |
 
-Example from the model (`smithy.api#examples` of `RunInstances`, lines 134875-134909 of the model file, verbatim): To launch an instance
+Example from the model (`smithy.api#examples` of `RunInstances`, lines 136282-136316 of the model file, verbatim): To launch an instance
 
 ```json
           {
@@ -1147,7 +1147,7 @@ Response (`StartInstancesResult`):
 |---|---|---|---|
 | `StartingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the started instances. |
 
-Example from the model (`smithy.api#examples` of `StartInstances`, lines 142145-142168 of the model file, verbatim): To start a stopped EC2 instance
+Example from the model (`smithy.api#examples` of `StartInstances`, lines 143649-143672 of the model file, verbatim): To start a stopped EC2 instance
 
 ```json
           {
@@ -1270,7 +1270,7 @@ Response (`StopInstancesResult`):
 |---|---|---|---|
 | `StoppingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the stopped instances. |
 
-Example from the model (`smithy.api#examples` of `StopInstances`, lines 142609-142632 of the model file, verbatim): To stop a running EC2 instance
+Example from the model (`smithy.api#examples` of `StopInstances`, lines 144113-144136 of the model file, verbatim): To stop a running EC2 instance
 
 ```json
           {
@@ -1347,7 +1347,7 @@ Response (`TerminateInstancesResult`):
 |---|---|---|---|
 | `TerminatingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the terminated instances. |
 
-Example from the model (`smithy.api#examples` of `TerminateInstances`, lines 144551-144574 of the model file, verbatim): To terminate an EC2 instance
+Example from the model (`smithy.api#examples` of `TerminateInstances`, lines 146061-146084 of the model file, verbatim): To terminate an EC2 instance
 
 ```json
           {
@@ -1418,7 +1418,7 @@ Request (`UnassignPrivateIpAddressesRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `UnassignPrivateIpAddresses`, lines 149799-149808 of the model file, verbatim): To unassign a secondary private IP address from a network interface
+Example from the model (`smithy.api#examples` of `UnassignPrivateIpAddresses`, lines 151343-151352 of the model file, verbatim): To unassign a secondary private IP address from a network interface
 
 ```json
           {
@@ -1459,16 +1459,16 @@ Response (`UnassignPrivateNatGatewayAddressResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `ReportInstanceStatus`: `Description` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This member has been deprecated").
 - Deprecated: input members of the operation `RequestSpotInstances`: the model description of `BlockDurationMinutes` says "Deprecated.".
 - Deprecated: the model description of the operation `RestoreAddressToClassic` says "This action is deprecated.".
 - Deprecated: input members of the operation `RunInstances`: `ElasticGpuSpecification` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Graphics accelerators is no longer supported on the RunInstances API.", since "2024-01-08"); `ElasticInferenceAccelerators` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Inference accelerators is no longer supported on the RunInstances API.", since "2024-01-08").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `RestoreAddressToClassic`: `ec2:RestoreAddressToClassic` (linked to https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RestoreAddressToClassic.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -10,6 +10,8 @@ Definitions of terms used across the Workers AI documentation.
 
 Snippet taken from https://developers.cloudflare.com/workers-ai/configuration/bindings/ (a minimal inference run):
 
+`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```javascript
 const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
     prompt: "What is the origin of the phrase 'Hello, World'"
@@ -45,6 +47,7 @@ const answer = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
 
 - The source glossary links to some outdated paths (for example `/workers-ai/fine-tunes/` and `/workers-ai/guides/prompting/`); use the pages in this category instead.
 - D1 and Workers KV are covered by cloudflare-storage; Wrangler CLI by cloudflare-wrangler.
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

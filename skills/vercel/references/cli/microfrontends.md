@@ -10,8 +10,9 @@ vercel microfrontends create-group --name="My Group" --project=web --project=doc
 vercel microfrontends add-to-group
 vercel microfrontends add-to-group --group="My Group" --default-route=/docs
 vercel microfrontends remove-from-group
+vercel microfrontends remove-from-group --confirm-name my-app
 vercel microfrontends delete-group
-vercel microfrontends delete-group --group="My Group" --yes
+vercel microfrontends delete-group --group my-group --confirm-name my-group --scope my-team
 vercel microfrontends inspect-group
 vercel microfrontends inspect-group --group="My Group" --json
 vercel microfrontends inspect-group --group="My Group" --config-file-name=microfrontends.jsonc --json
@@ -43,14 +44,17 @@ vercel microfrontends pull --deployment dpl_123xyz
 
 | Name | Description |
 |------|-------------|
-| `-y, --yes` | Skip the project-link prompt and removal confirmations, including the one for a project that is still in `microfrontends.json` |
+| `--confirm-name` | Approve the removal by naming the project being removed (Vercel CLI 69.2.0 or newer) |
+| `-y, --yes` | Deprecated; still skips prompts for interactive runs and scripts, but does not approve the removal for agents |
 
 ### delete-group
 
 | Name | Description |
 |------|-------------|
 | `--group` | Name or ID of the group to delete |
-| `-y, --yes` | Skip the deletion confirmation; combine with `--group` to delete without prompting |
+| `--confirm-name` | Confirm deletion with the group name (group ID if the name contains spaces or symbols) |
+| `--effects-digest` | Ties the approval to the group ID in the preview; required for agents |
+| `-y, --yes` | Deprecated; agents cannot approve deletion with it |
 
 ### inspect-group
 
@@ -73,11 +77,13 @@ vercel microfrontends pull --deployment dpl_123xyz
 - To set the default application use `create-group --default-app` or the dashboard (`add-to-group` adds a child application)
 - `delete-group` deletes the group and all its settings and is not reversible
 - Renamed since the previous fetch: `--format=json` / `-F` is now `--json` (`inspect-group`), and `--dpl` is now `--deployment` (`pull`); the old names are not mentioned on the current official page (not confirmed to still work)
-- Source: https://vercel.com/docs/cli/microfrontends (fetched 2026-12-10)
+- Release notes (vercel@69.2.0): `delete-group` and `remove-from-group` take `--confirm-name` in place of `--yes`; agents without it get `confirmation_required` (exit `2`). An agent selects the group with `--group`, runs `remove-from-group` in a linked directory, and names the team for `delete-group` without a terminal.
+- Source: https://vercel.com/docs/cli/microfrontends (fetched 2026-12-10; `remove-from-group` and `delete-group` sections re-checked 2026-12-24)
 - Default application cannot be removed from a group via CLI; use the dashboard or `delete-group`
 - `pull` requires Vercel CLI 44.2.2 or newer; the `--deployment` option requires Vercel CLI 65.0.0 or newer
 - The `vercel mf` alias still works but prints a deprecation warning that names `vercel microfrontends`
 - `remove-from-group` removes the current project from its group; `inspect-group` is useful for setup automation and scripts, and in non-interactive environments `--group` must be passed
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

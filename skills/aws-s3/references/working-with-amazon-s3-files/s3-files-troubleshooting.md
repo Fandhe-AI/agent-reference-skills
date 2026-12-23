@@ -92,6 +92,13 @@ The following table lists all possible `ExportError` values:
 | PathTooLong | Your file path exceeds the S3 key length limit. See [Unsupported features, limits, and quotas](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-quotas.html) for information on these limits. |
 | DependencyExportFailed | A parent or a dependency has a non-retryable export failure. Check the status for the parent or any dependencies using getfattr. |
 | S3ObjectArchived | S3 object is archived (S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive) and cannot be read. Restore the object first using the S3 APIs. |
+| S3BucketNotFound | The S3 bucket does not exist. For more information, see [Prerequisites for S3 Files](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-prereq-policies.html). |
+| FileSizeExceedsS3Limit | The file size exceeds the S3 object size limit. Reduce the file size. |
+| ControlCharacterInPath | The file path contains control characters that S3 does not support. Rename the file or directory to remove the control characters. |
+| S3InvalidName | S3 does not allow object keys that start with WEB-INF or META-INF at the root of the bucket. |
+| ObjectAnnotationPresent | The S3 object has object annotations that cannot be preserved during export. Remove the object annotations from the S3 object. |
+| S3RequestHeaderTooLarge | The S3 request headers (object tags) exceed the S3 header size limit. Reduce the number or size of the object tags. |
+| NonImportableS3Conflict | An S3 object already exists at the same key and has metadata that S3 Files cannot import. Rename the file, or move the existing S3 object to a different key. |
 
 S3 Files automatically retries failed exports. `ExportError` is shown only for non-retryable errors.
 
@@ -239,7 +246,7 @@ The following table lists error messages you might encounter and the recommended
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-troubleshooting.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-troubleshooting.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Source inconsistency: this page names the export failure metric `FailedExports`, while the documentation at https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-files-monitoring-cloudwatch.html (retrieved 2026-12-02) and the best practices page name it `ExportFailures`. The text is kept as in the source.
 - Caution: the four `s3files-utils.conf` snippets are tagged `json` in the source, but their content is INI-style configuration, not JSON; the fences are kept as in the source.
 

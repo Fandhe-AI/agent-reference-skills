@@ -94,7 +94,7 @@ const found = await inngest.sandboxes.snapshots.list({ name: "deps-installed" })
 - Clone vs pause: a clone starts a new sandbox and does not overwrite the source; pause/resume preserves the original sandbox ID. Private pause checkpoints do not appear in the user snapshot list or count against quota. There is no operation that replaces an existing sandbox with a user snapshot.
 - A name is held by one `CREATING` or unexpired `READY` snapshot at a time; reuse fails with `sandbox_snapshot_name_taken`.
 - Snapshot Create has no idempotency key. If a request returns `operation_ambiguous`, list recent snapshots and reconcile before another Create. Count or storage quota can also reject creation.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/features/snapshots-and-restore (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/features/snapshots-and-restore (retrieved 2026-12-24)
 
 ## Related
 

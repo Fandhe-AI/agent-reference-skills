@@ -65,8 +65,11 @@ npm i @vercel/config
 - `routes.rewrite` accepts `requestHeaders` (static object, or a function of the matched `:params` returning options), e.g. an `authorization` header built with `deploymentEnv('API_TOKEN')`; `routes.cacheControl` accepts `maxAge` / `sMaxAge` as duration strings such as `'1 week'` or `'30days'`
 - `public` is no longer supported and can cause deployment failures; remove it from the `config` export
 - The official `vercel.ts` page lists no `proxy` or `routes` property; see [vercel-json.md](./vercel-json.md) for those
+- `crons` is still the current property. Cron Jobs are a legacy feature that will be migrated to Schedules (public beta, changelog 2026-11-05); existing jobs migrate automatically after June 30, 2027, once Schedules is generally available, with no action required; the `crons` key and `vercel crons` keep working (changelog 2026-12-17)
 - Source: https://vercel.com/docs/project-configuration/vercel-ts (fetched 2026-11-14)
 - Legacy properties from `vercel.json` are available; see [static configuration reference](https://vercel.com/docs/project-configuration/vercel-json#legacy)
+- Source: https://vercel.com/docs/schedules/cron-jobs (fetched 2026-12-24)
+- Source: https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules (fetched 2026-12-24)
 
 ## Related
 

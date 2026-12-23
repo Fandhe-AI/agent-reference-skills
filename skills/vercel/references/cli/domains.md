@@ -10,6 +10,9 @@ vercel domains inspect [domain]
 vercel domains verify [domain]
 vercel domains add [domain] [project]
 vercel domains remove [domain]
+vercel domains remove example.com --confirm-name example.com
+vercel domains move example.com acme --confirm-name example.com
+vercel domains add my-domain.com my-project --force --confirm-name my-domain.com
 vercel domains buy [domain]
 vercel domains renew [domain]
 vercel domains auto-renew [enable|disable] [domain]
@@ -24,7 +27,8 @@ vercel domains transfer-in [domain]
 
 | Name | Description |
 |------|-------------|
-| `--yes` | Skip confirmation when removing a domain |
+| `--confirm-name <DOMAIN>` | Approve `remove`, `move`, or `add --force` without a prompt by naming the domain |
+| `--yes` | Deprecated for `add --force`, `remove`, and `move`; agents cannot approve with it |
 | `--limit` | Max domains returned by `list` (default: 20, max: 100); with `search`, candidates per page (default: 20, max: 200) |
 | `--next` | Pagination cursor: for `list`, the cursor from the output when more domains remain; for `search`, the cursor from the previous response or continuation command |
 | `--force` | Force-add a domain to a project, removing it from an existing project |
@@ -44,7 +48,7 @@ vercel domains transfer-in [domain]
 ## Notes
 
 - `search` can be used without authentication (changelog, published 2026-09-28: discover names and check availability and pricing without signing in or an access token); authentication is still required to buy or manage domains
-- Buy or renew without prompts (Vercel CLI 63.1.0+): `domains buy` and `domains renew` work in non-interactive terminals and skip prompts in CI with `--json`. Pass `--scope <team>` or set `VERCEL_ORG_ID` to the paying team's ID; a saved team selection or `vercel.json` scope alone is not sufficient, and a mismatching `VERCEL_ORG_ID` refuses the charge
+- Buy or renew without prompts (Vercel CLI 63.1.0+): `domains buy` and `domains renew` work in non-interactive terminals and also skip prompts in CI, or when you pass `--json` (either one is enough). Pass `--scope <team>` or set `VERCEL_ORG_ID` to the paying team's ID; a saved team selection or `vercel.json` scope alone is not sufficient, and a mismatching `VERCEL_ORG_ID` refuses the charge
 - Without `--amount`, non-interactive `buy` / `renew` charge nothing and exit non-zero, returning a structured response (`status: action_required`, price, term, paying team, `missing`, and `next` commands; for a purchase also renewal terms and missing registrant details). Parse stdout for JSON; human guidance may appear on stderr. Confirmation stays with a person: approve price, paying team and (for purchases) automatic renewal, then run the returned command with `--amount <approved-price>`; if the price changed, nothing is charged and approval is requested again
 - Domain registrations are non-refundable (limited exceptions); renewals are never refundable. The CLI does not retry automatically; if a charge is unconfirmed, run `vercel domains inspect <domain> --scope <team> --json` before retrying, since an immediate retry can charge twice
 - Contact flags override billing details; replacing one existing billing address field with a flag discards the remaining billing address fields, so supply the complete address. `renew` needs no registrant details and does not change auto-renew
@@ -52,7 +56,10 @@ vercel domains transfer-in [domain]
 - `renew` shows the renewal price and term, then asks you to confirm the charge
 - Project dashboard provides more options and control than CLI
 - Not confirmed in the current official page: the aliases `ls` and `rm`, the earlier `auto-renew [domain] [on|off]` argument form, and `--format json` (the page documents `--json`)
-- Source: https://vercel.com/docs/cli/domains (fetched 2026-11-14)
+- Removing a domain also removes its aliases and certificates
+- Release notes (vercel@69.0.0): `vercel domains move` takes `--confirm-name <DOMAIN>` in place of `--yes`; agents without it get `confirmation_required` (exit `2`) with a preview in `data.effects` (destination, move request, number of aliases removed). People and scripts keep the previous behavior, and `--yes` still works for them with a deprecation warning until the next major.
+- Source: https://vercel.com/docs/cli/domains (fetched 2026-11-14; approval sections re-checked 2026-12-24, prompt skipping re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

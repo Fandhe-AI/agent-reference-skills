@@ -505,7 +505,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 ### `TypedPayload`
 
-- Payload with a type.
+- Payload with a type. Used by the assistant history (`AssistantChunk`) and by the streaming `typed_payload` event; lives here because both assistant_service.proto and session_service.proto need it.
 - Version: v1beta
 
 ### `UiEvent`
@@ -1200,7 +1200,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `attachOnly` | boolean | Optional. Optional flag to attach to an existing in-flight turn without submitting a new message. |
 | `attachedGcsUris` | `array<string>` | Optional. Cloud Storage URIs for files uploaded by the user during this turn. Example: "gs://cxas-transient-uploads/uuid/prd.pdf" |
-| `clientCapabilities` | `array<string enum>` | Optional. Response features this client can render. The server only emits events that need a capability (e.g. `confirmation_request`) when the capability is declared, so older clients never receive events they would silently drop. Values: `CLIENT_CAPABILITY_UNSPECIFIED`, `CONFIRMATION_CARDS`, `CLIENT_MANAGED_LRO`. |
+| `clientCapabilities` | `array<string enum>` | Optional. Response features this client can render. The server only emits events that need a capability (e.g. `confirmation_request`) when the capability is declared, so older clients never receive events they would silently drop. Values: `CLIENT_CAPABILITY_UNSPECIFIED`, `CONFIRMATION_CARDS`, `CLIENT_MANAGED_LRO`, `PROJECT_SCOPE`. |
 | `confirmationResponse` | AssistantConfirmationResponse | Optional. The user's answer to a pending AssistantConfirmationRequest. When set, the server resumes the paused agent with this answer instead of (or in addition to) starting a new prompt turn. |
 | `contextToken` | string | Optional. Opaque onboarding context token returned by SessionService.GenerateOnboardingSuggestions. When set and still fresh, the server reuses the onboarding snapshot computed for the zero state instead of recomputing it for the first conversation turn. |
 | `message` | string | Optional. The message to send to the assistant agent. May be empty when `confirmation_response` is set (answering a pending confirmation without adding a new message); at least one of the two must be provided. (Source inconsistency: `attachOnly`, `operationCompletedEvent` and `resumeFromSequenceNumber` describe requests that attach or resume instead of sending a new prompt; see Notes.) |
@@ -1211,7 +1211,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `artifactChunk` | ArtifactChunk | Generated-document artifact event (live preview deltas + final GCS pointer). In `v1beta`, mutually exclusive with `textChunk`, `status`, `thoughtChunk`, `toolCall`, `toolResponse`, `optionQuestionsChunk`, `confirmationRequest`, `sessionCheckpoint`, `resumeSnapshot`, `handoff`, `turnCompleted` (proto `oneof event`; set at most one; not confirmed for `v1`; see Notes). |
+| `artifactChunk` | ArtifactChunk | Generated-document artifact event (live preview deltas + final Cloud Storage pointer). In `v1beta`, mutually exclusive with `textChunk`, `status`, `thoughtChunk`, `toolCall`, `toolResponse`, `optionQuestionsChunk`, `confirmationRequest`, `sessionCheckpoint`, `resumeSnapshot`, `handoff`, `turnCompleted` (proto `oneof event`; set at most one; not confirmed for `v1`; see Notes). |
 | `confirmationRequest` | AssistantConfirmationRequest | A blocking confirmation the agent paused on. The agent resumes when the answer arrives on a later request's `confirmation_response`. Only sent to clients that declared the CONFIRMATION_CARDS capability on the request. In `v1beta`, mutually exclusive with `textChunk`, `status`, `thoughtChunk`, `toolCall`, `toolResponse`, `artifactChunk`, `optionQuestionsChunk`, `sessionCheckpoint`, `resumeSnapshot`, `handoff`, `turnCompleted` (proto `oneof event`; set at most one; not confirmed for `v1`; see Notes). |
 | `eventId` | string | Unique identifier for the event. |
 | `eventTime` | string (google-datetime) | Timestamp when the event occurred. |
@@ -1314,6 +1314,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | Output only. Display name of the tool. |
 | `id` | string | Optional. The unique identifier of the tool call. If populated, the client should return the execution result with the matching ID in ToolResponse. |
 | `parentToolCallId` | string | Output only. The id of the tool call that caused this one, when it was issued by a sub-agent working on behalf of a parent call. Empty for top-level calls. Lets a client group a sub-agent's work under the call that started it instead of rendering every step as a sibling. |
+| `targetApp` | string | Output only. The app this call targets, derived by the assistant from the call's resource arguments: an app resource name, `PROJECT` for location-scoped tools, or empty for session-local tools. Set only in project-scoped assistant sessions. |
 | `tool` | string | Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` Mutually exclusive with `toolsetTool` (proto `oneof tool_identifier`; set at most one; see Notes). |
 | `toolsetTool` | ToolsetTool | Optional. The toolset tool to execute. Mutually exclusive with `tool` (proto `oneof tool_identifier`; set at most one; see Notes). |
 
@@ -1339,6 +1340,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `id` | string | Optional. The matching ID of the tool call the response is for. |
 | `parentToolCallId` | string | Output only. The id of the tool call that caused this one, when it was issued by a sub-agent working on behalf of a parent call. Empty for top-level calls. Lets a client group a sub-agent's work under the call that started it instead of rendering every step as a sibling. |
 | `response` | `map<string, any>` | Required. The tool execution result in JSON object format. Use "output" key to specify tool response and "error" key to specify error details (if any). If "output" and "error" keys are not specified, then whole "response" is treated as tool execution result. |
+| `targetApp` | string | Output only. The app the executed tool targeted; mirrors ToolCall.target_app. |
 | `tool` | string | Optional. The name of the tool to execute. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` Mutually exclusive with `toolsetTool` (proto `oneof tool_identifier`; set at most one; see Notes). |
 | `toolsetTool` | ToolsetTool | Optional. The toolset tool that got executed. Mutually exclusive with `tool` (proto `oneof tool_identifier`; set at most one; see Notes). |
 
@@ -1433,6 +1435,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `finalSequenceNumber` | string (int64) | Sequence number of the last event the turn produced. A client whose cursor is lower missed content and should reload the session to see it. |
 | `reason` | string enum | Why the turn ended. Values: `REASON_UNSPECIFIED`, `COMPLETED`, `ABANDONED`, `RESUME_UNAVAILABLE`. |
+| `touchedApps` | `array<string>` | Apps this turn targeted or changed, so the console can refresh exactly those apps' stores. Project-scoped sessions only. Format: `projects/{project}/locations/{location}/apps/{app}` |
 | `turnId` | string | Identifier of the turn that ended; matches TurnResumeSnapshot.turn_id and ActiveTurnInfo.turn_id. |
 
 ### `TurnHandoffEvent` fields
@@ -1553,7 +1556,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261114) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Completed from the Discovery document: `OpenApiToolset.tlsConfig` stops at "Includes the custom server certificates" in the Discovery documents and the proto (`open_api_toolset.proto` at commit `2ebce05`). The ending is taken from `OpenApiTool.tlsConfig`, and `TlsConfig.caCerts` lists the custom CA certificates allowed for HTTPS verification..
 - Corrected from the Discovery document: the `<name_of_variable>` placeholder of the context-variable format, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
 - Corrected from the Discovery document: the `<PROJECT-NUMBER>` placeholder of the CES service agent address, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).

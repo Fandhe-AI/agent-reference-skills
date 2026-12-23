@@ -498,7 +498,10 @@ The latency of successful requests to DynamoDB or Amazon DynamoDB Streams during
 
 Units: `Milliseconds`
 
-Dimensions: `TableName, Operation, StreamLabel`
+Dimensions: `TableName, Operation, OperationType, StreamLabel`
+
+> [!NOTE]
+> When a `BatchGetItem`, `BatchWriteItem`, or `BatchExecuteStatement` request specifies more than one table, DynamoDB omits the `TableName` dimension from `SuccessfulRequestLatency`. You can't filter latency for these requests by table or by the number of tables in a batch. To view their latency, see the steps later in this section.
 
 Valid Statistics:
 - `Minimum`
@@ -507,6 +510,25 @@ Valid Statistics:
 - `Average`
 - `Percentile`
 - `SampleCount`
+
+To view latency for these requests, use the `SuccessfulRequestLatency` metric that doesn't have the `TableName` dimension. For `BatchGetItem` and `BatchWriteItem`, this metric has only the `Operation` dimension. For `BatchExecuteStatement`, it also has the `OperationType` dimension. Requests that specify one table don't appear in it.
+
+In the navigation pane of the CloudWatch console, choose **Metrics, All metrics**, and then choose the **DynamoDB** namespace. Choose the group of metrics that have only the `Operation` dimension, or the `Operation` and `OperationType` dimensions for `BatchExecuteStatement`. Then choose `SuccessfulRequestLatency` for the operation, such as `BatchGetItem`. On the **Graphed metrics** tab, for **Statistic**, choose `Average` or a percentile for latency, or `SampleCount` to count successful requests in each period. For instructions on viewing DynamoDB metrics in the CloudWatch console, see [Viewing metrics in the CloudWatch console](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-with-Amazon-CloudWatch.html#Viewing-metrics-in-CloudWatch-console).
+
+The following AWS CLI command gets the average latency and the number of successful `BatchGetItem` requests in 5-minute periods over 24 hours. In the command, replace `{{2026-12-01T00:00:00Z}}` and `{{2026-12-02T00:00:00Z}}` with your own start and end times:
+
+```
+aws cloudwatch get-metric-statistics --namespace AWS/DynamoDB \
+    --metric-name SuccessfulRequestLatency \
+    --dimensions Name=Operation,Value=BatchGetItem \
+    --statistics Average SampleCount \
+    --start-time {{2026-12-01T00:00:00Z}} --end-time {{2026-12-02T00:00:00Z}} \
+    --period 300
+```
+
+For `BatchWriteItem` requests, use `Value=BatchWriteItem`. For `BatchExecuteStatement` requests, use `Value=BatchExecuteStatement` and add `Name=OperationType,Value=Read` or `Name=OperationType,Value=Write`.
+
+To see how much capacity each table consumed, use the `ConsumedReadCapacityUnits` or `ConsumedWriteCapacityUnits` metric with the `TableName` dimension and the `Sum` statistic. These metrics include the batch requests together with every other read or write on the table.
 
 #### SystemErrors
 
@@ -881,7 +903,7 @@ aws cloudwatch put-metric-alarm \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/metrics-dimensions.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Monitoring-metrics-creating-cloudwatch-alarms.html (retrieved 2026-12-02; guide Document history latest entry 2026-11-20): an example `aws cloudwatch put-metric-alarm` command that specifies the `SystemErrors` metric with the `TableName` and `Operation` dimensions. Adapted (not in the official docs): `--treat-missing-data` is `notBreaching` instead of `breaching` (`breaching` would send an error notification during periods with no requests).
 - The in-page `Topics` lists (usage metrics and dimensions) are not reproduced; the metric and dimension sections follow the source order, one `####` section per metric.
 - Corrected from the official docs: the source says "would contain a `ScanCount` of 100"; the DynamoDB API reference for Scan (https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html, retrieved 2026-12-08) shows that the response field for the number of items scanned is `ScannedCount`.

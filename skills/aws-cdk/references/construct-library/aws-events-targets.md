@@ -379,6 +379,8 @@ For example:
 - `ECS` service with `updateService` action → `ecs:UpdateService` permission
 - `RDS` service with `createDBSnapshot` action → `rds:CreateDBSnapshot` permission
 
+Each `AwsApi` target gets its own Lambda function and execution role. The role holds only that target's permission, and only the target's rule can invoke the function. After upgrading, the next deployment replaces the shared function with one function, role and policy per target. To keep one shared function for all `AwsApi` targets in a stack, set the `@aws-cdk/aws-events-targets:awsApiDedicatedFunction` feature flag to `false`.
+
 #### Custom IAM Policy
 
 In some cases, you may need to provide a custom IAM policy statement, especially when:
@@ -815,7 +817,7 @@ rule.addTarget(new targets.SnsTopic(topic, { authorizeUsingRole: true }));
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events_targets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_events_targets-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Corrected from the official docs: the Lambda inline code example (`exports.handler = handler.toString()` referenced an undefined `handler`) and the Batch example (an EC2 container definition submitted to a Fargate job queue, with `cpu: 256` where `cpu` is a number of vCPUs) were fixed; see the Adapted lines before each code block.
 - Corrected from the official docs: the FIFO queue example now sets `contentBasedDeduplication: true`; https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_SqsParameters.html (retrieved 2026-12-06) lists only `MessageGroupId` for an SQS target, and https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_SendMessage.html (retrieved 2026-12-06) says "If you don't provide a MessageDeduplicationId and the queue doesn't have ContentBasedDeduplication set, the action fails with an error."

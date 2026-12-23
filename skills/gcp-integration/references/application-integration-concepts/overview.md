@@ -86,9 +86,9 @@ service-PROJECT_NUMBER@gcp-sa-integrations.iam.gserviceaccount.com
 - Quotas and limits: see the Application Integration quotas page (https://docs.cloud.google.com/application-integration/docs/quotas). Pricing is not copied; see https://docs.cloud.google.com/application-integration/docs/pricing.
 - Google Cloud Workflows (code-first orchestration) is a different product, covered by `gcp-messaging-workflows`.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/setup-application-integration (inline code; the overview, concepts and setup pages have no code block). Console steps for Quick setup and Advanced setup are summarized; see the source page.
-- Source: https://docs.cloud.google.com/application-integration/docs/overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/concepts (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0). The concepts page carries a Preview banner for the BigQuery Connector.
-- Source: https://docs.cloud.google.com/application-integration/docs/setup-application-integration (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/concepts (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0). The concepts page carries a Preview banner for the BigQuery Connector.
+- Source: https://docs.cloud.google.com/application-integration/docs/setup-application-integration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

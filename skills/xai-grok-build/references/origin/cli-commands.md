@@ -60,18 +60,20 @@ The CLI reads the API endpoint and credentials from the environment, as `CURSOR_
 | `setup-git` | Reconfigure the git credential helper for the Origin host | `origin auth setup-git` |
 | `status` | Show the current authentication method and account | `origin auth status` |
 | `token` | Print the token `origin` sends with requests | `origin auth token` |
-| `logout` | Clear stored credentials | `origin auth logout` |
+| `logout` | End the stored logins' sessions and clear stored credentials | `origin auth logout` |
 
 | Command | Option | Description |
 | --- | --- | --- |
+| `login` | `--hostname <host>` | Origin host to sign in to (default: the host `CURSOR_ORIGIN_ENDPOINT` names) |
 | `login` | `--api-key <key>` | Sign in with an API key instead of the browser flow |
+| `login` | `--dpop` | Bind the browser login's session to a key stored with the login (DPoP). On by default; `--no-dpop` or `ORIGIN_DPOP=0` turns it off |
 | `login` | `--local` | Configure the credential helper in this repository's git config instead of globally |
 | `setup-git` | `--host <host>` | Origin git host to configure (default: derived from `CURSOR_ORIGIN_ENDPOINT`) |
 | `setup-git` | `--global` | Apply to the global git config (default: `true`) |
 | `setup-git` | `--local` | Apply to this repository's git config instead of the global one |
-| `status` | `--json <fields>` | Output JSON with the fields you list, for example `account,team,organization` |
+| `status` | `--json <fields>` | Output JSON with the fields you list, for example `account,team,organization`; `dpopKeyProtection`, `dpopKeyProvider`, and `dpopKeyFallbackReason` describe the session's key |
 
-The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_API_KEY`, then a login stored by `origin auth login`. In CI, set `CURSOR_AUTH_TOKEN` or `CURSOR_API_KEY` instead of signing in.
+The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_API_KEY`, then a login stored by `origin auth login`. In CI, set `CURSOR_AUTH_TOKEN` or `CURSOR_API_KEY` instead of signing in. With `CURSOR_API_KEY` set and no `--api-key`, `origin auth login` asks before using the key and defaults to the browser flow (a non-interactive shell logs in with the key and prints a notice). The CLI sends credentials only to Origin's own hosts and loopback and refuses any other `--hostname` or `CURSOR_ORIGIN_ENDPOINT`; each login is stored under its host.
 
 ### Repositories
 
@@ -82,6 +84,7 @@ The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_AP
 | `list` | List the repositories your account can access | `origin repo list` |
 | `view [repo]` | Display a repository | `origin repo view acme/checkout` |
 | `edit [repo]` | Change repository settings | `origin repo edit --visibility private` |
+| `rename [new-name]` | Rename a repository within its namespace | `origin repo rename checkout-api` |
 | `from-github [github-repo]` | Show the Origin repository that mirrors a github.com repository | `origin repo from-github acme/checkout` |
 | `verify-migration [repo]` | Compare a GitHub repository's settings with its Origin counterpart | `origin repo verify-migration acme/checkout` |
 | `clone <repo> [directory]` | Clone over HTTPS using your saved login | `origin repo clone acme/checkout` |
@@ -96,6 +99,7 @@ The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_AP
 | `create` | `--visibility <visibility>` | Visibility of the new repository: `internal` or `private` (default: `internal`) |
 | `create-mirrored` | `--namespace <namespace>` | Namespace to create the mirror under (default: your account's namespace) |
 | `create-mirrored` | `--github-enterprise-id <uuid>` | GitHub Enterprise Server app UUID. Omit it when mirroring from github.com |
+| `create-mirrored` | `--name <name>` | Name for the new repository (default: the GitHub repository's name; letters, digits, hyphens, underscores; not already taken in the namespace) |
 | `list` | `--namespace <namespace>` | List one namespace instead of every namespace you can access |
 | `list` | `--json <fields>` | Output JSON with the fields you list, for example `org,name,mirrorStatus` |
 | `view` | `--json <fields>` | Output JSON with the fields you list, for example `org,name,defaultBranch` |
@@ -110,6 +114,17 @@ The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_AP
 | `verify-migration` | `--namespace <namespace>` | Verify every repository in a namespace |
 | `verify-migration` | `--github-input <file>` | Read captured GitHub settings from a JSON file instead of calling `gh api`. Use `-` for stdin |
 | `verify-migration` | `--json <fields>` | Output JSON with the fields you list |
+| `rename` | `-y, --yes` | Skip the confirmation prompt |
+| `rename` | `--json <fields>` | `org`, `name`, `previousName`, `updatedRemote` |
+| `verify-migration` | `--team-map <id>=<group>` | Origin group a GitHub team bypass actor stands for (`<github-team-id>=<group-slug>` or `<organization-slug>/<group-slug>`). Repeatable |
+| `verify-migration` | `--app-map <id>=<app>` | Origin app a GitHub Integration bypass actor stands for (`<actor_id>=<app_…>`). Repeatable |
+| `clone` | `--bare` | Bare repository without a working tree |
+| `clone` | `--depth <number>` | Shallow clone (runs `git clone` without the fast download) |
+| `clone` | `--delivery <source>` | `cdn` or `s3` (default: `cdn`) |
+| `clone` | `--verify` | Check the download's checksums (sizes are always checked) |
+| `clone` | `--parallel <number>` | Parallel download connections, 1-256 (default: `32`) |
+| `clone` | `--top-up` | Fetch latest changes after the download (default: `true`); `--no-top-up` skips |
+| `clone` | `--fallback <mode>` | When the fast clone is unavailable or fails: `auto` (default) runs `git clone`, `never` errors |
 | `delete` | `-y, --yes` | Skip the confirmation prompt. Required in a non-interactive shell |
 | `doctor` | `--local` | Configure the Origin git credential helper in this repository instead of globally |
 
@@ -219,6 +234,8 @@ The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_AP
 | `import` | `--from-github <file>` | GitHub JSON: one ruleset, an array of rulesets, or classic branch protection. Use `--from-github=-` for stdin. Required |
 | `import` | `--branch <pattern>` | Branch or pattern a classic branch-protection payload applies to. Required for that input |
 | `import` | `--enforcement <mode>` | Override enforcement on every imported ruleset, for example `evaluate` to trial them first |
+| `import` | `--team-map <id>=<group>` | Origin group for a GitHub team bypass actor. Repeatable |
+| `import` | `--app-map <id>=<app>` | Origin app for a GitHub Integration bypass actor (must be installed on the namespace, else nothing is written). Repeatable |
 | `import` | `--dry-run` | Print the rulesets that would be created without writing them |
 | `delete` | `-y, --yes` | Skip the confirmation prompt |
 | all | `--json <fields>` | Output JSON with the fields you list |
@@ -313,7 +330,7 @@ The CLI uses the first credential it finds: `CURSOR_AUTH_TOKEN`, then `CURSOR_AP
 origin update
 ```
 
-`--force` reinstalls even when you're already on the current version. The CLI updates from the `stable` channel by default. Switch with `origin config set-channel <latest|stable>` and check with `origin config get-channel`.
+`--force` reinstalls even when you're already on the current version; `--allow-downgrade` installs the channel's release even when it is older than yours. The CLI updates from the `stable` channel by default. Switch with `origin config set-channel <latest|stable>` and check with `origin config get-channel`.
 
 ```bash
 origin completion >> ~/.zshrc
@@ -331,12 +348,14 @@ origin completion >> ~/.zshrc
 
 ## Notes
 
+- `origin repo rename` renames the repository the `origin` remote points at (or `-R`); the old name keeps working for git, the API, and web links, and the CLI updates a matching `origin` remote. `origin repo clone` uses the fast download of `origin repo clone-fast` by default and falls back to `git clone`.
+- `origin push local` sets up `origin-local` at `https://origin.cursor.com/{owner}/{repo}.git/local` for GitHub-mirrored repositories and pushes local `origin/*` branches there; other branches still go to GitHub with `git push origin`.
 - The Origin CLI (`origin`) is separate from `grok`, the Grok Build TUI.
 - `origin repo view --json mirrorStatus` tells you which forge owns a repository. `no-mirror` and `outbound` mean Origin owns it. Any other value means GitHub does.
 - In an Origin checkout of a repository GitHub owns, plain `gh` can't find the GitHub repository until you run `origin repo doctor` once in that checkout.
 - `origin repo clone-fast` (CloneKit) is documented in `clonekit-ci.md`.
 - Origin is currently released in early beta.
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/commands (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/commands (retrieved 2026-12-24)
 
 ## Related
 

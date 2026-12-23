@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/bigtable/docs/monitoring-instance
 
 # Monitoring
 
-Bigtable can be monitored visually in the Google Cloud console (system insights, instance / cluster / table overview, Cloud Monitoring, Key Visualizer) or programmatically through the Cloud Monitoring API. Monitor CPU, disk and (Preview) in-memory tier usage for every cluster: past certain thresholds a cluster performs poorly and can return errors.
+Bigtable can be monitored visually in the Google Cloud console (system insights, instance / cluster / table overview, Cloud Monitoring, Key Visualizer) or programmatically through the Cloud Monitoring API. Monitor CPU, disk and in-memory tier usage for every cluster: past certain thresholds a cluster performs poorly and can return errors.
 
 ## Signature / Usage
 
@@ -47,7 +47,7 @@ gcloud bigtable clusters update my-cluster-id \
 | Storage utilization (bytes) | Physical compressed size, excludes change stream usage; can take up to 2 hours to reflect changes |
 | Change stream storage utilization (bytes) | Billed but not counted in storage utilization |
 | Disk load | HDD: share of maximum HDD read bandwidth; SSD with tiered storage: share of infrequent access tier throughput; add nodes if frequently 100% |
-| In-memory tier (Preview, Enterprise Plus) | Max request units (reads per second, 5 minute window; 1 request unit = 1 KiB point read), request unit count, read request count, read latencies, hit ratio, ineligible reason count |
+| In-memory tier (Enterprise Plus) | Max request units (reads per second, 5 minute window; 1 request unit = 1 KiB point read), request unit count, read request count, read latencies, hit ratio, ineligible reason count |
 
 ### Instance overview metrics
 
@@ -85,7 +85,7 @@ Storage utilization (bytes), CPU utilization, read / write latency, rows read / 
 - The source also shows Console click-paths for each overview page, dashboard customization and the alert policy wizard. The source lists "Metrics" and Key Visualizer as separate pages.
 - Java client library users can enable client-side metrics. Bigtable is a wide-column NoSQL database, not a relational one.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/clusters/update (the monitoring page has no code block). For clusters with autoscaling, the same command takes `--autoscaling-max-nodes`.
-- Source: https://docs.cloud.google.com/bigtable/docs/monitoring-instance (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/monitoring-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

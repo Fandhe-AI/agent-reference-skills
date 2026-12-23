@@ -30,6 +30,11 @@ pnpm add --save-dev @commitlint/cli @commitlint/config-conventional @commitlint/
 bun add --dev @commitlint/cli @commitlint/config-conventional @commitlint/prompt-cli
 ```
 
+```bash
+# deno
+deno add --dev npm:@commitlint/cli npm:@commitlint/config-conventional npm:@commitlint/prompt-cli
+```
+
 ## 設定
 
 設定ファイルを作成する:
@@ -72,6 +77,11 @@ git add .
 bun commit
 ```
 
+```bash
+git add .
+deno task commit
+```
+
 対話的なプロンプトが起動し、commitlint のルールに準拠したコミットメッセージを作成できる。
 
 ### カスタムパスの設定ファイルを使う
@@ -109,4 +119,4 @@ bun commit --config ./config/commitlint.config.js
 
 ## Notes
 
-- Source: https://commitlint.js.org/guides/use-prompt (docs of v21.3.0, retrieved 2026-12-10). `--config` / `-g` for `@commitlint/prompt-cli` was added in v21.3.0 (`feat(prompt-cli): add --config to load a custom config file`, #5125); confirmed in `@commitlint/prompt-cli/cli.js` (`config: { type: "string", short: "g" }`).
+- Source: https://commitlint.js.org/guides/use-prompt (docs of v21.3.0, retrieved 2026-12-24). `--config` / `-g` for `@commitlint/prompt-cli` was added in v21.3.0 (`feat(prompt-cli): add --config to load a custom config file`, #5125); confirmed in `@commitlint/prompt-cli/cli.js` (`config: { type: "string", short: "g" }`).

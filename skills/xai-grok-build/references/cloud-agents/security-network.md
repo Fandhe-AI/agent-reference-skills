@@ -34,7 +34,7 @@ Environment-level inheritance options:
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/security-network (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/security-network (retrieved 2026-12-24)
 - Privacy Mode (Legacy) is not supported: legacy privacy mode blocks cloud data storage, which Cloud Agents need. Switch to Privacy Mode from Dashboard → Cloud Agents first. If privacy mode is disabled, Grok Build collects prompts and dev environments to improve the product; disabling it when starting a run and enabling it later keeps it disabled until that agent completes.
 - Egress IP ranges are in [egress-ip-ranges.md](./egress-ip-ranges.md); the overall architecture is in [security.md](./security.md).
 
@@ -45,6 +45,9 @@ Secrets are encrypted at rest and in transit and are not visible to anyone other
 - **Environment Variable**: visible to the cloud agent; best for non-sensitive configuration such as flags or public URLs.
 - **Runtime Secret** (previously Redacted Secrets): still loaded as environment variables, but contents are redacted from tool call results, chat transcript, commits, and commit messages and replaced with `[REDACTED]`. Still visible to users interacting with the agent's environment via the Terminal.
 - **Build Secret**: only available to the Docker build process (if you configured one) and not exposed to the running agent's environment; for private package registries or build-time credentials.
+- **HTTP secret**: the VM holds only an inert placeholder; the egress proxy outside the VM injects the real credential on HTTPS requests to the configured host (see [http-secrets.md](./http-secrets.md)).
+
+Environment-scoped secrets apply to every repo in that environment, are not available to other environments, and never reach Self-Hosted Machines.
 
 For cloud roles and internal APIs, prefer short-lived OIDC tokens (see [identity-oidc.md](./identity-oidc.md)) over long-lived keys.
 
@@ -76,7 +79,7 @@ Settings are on the Cloud Agents dashboard for individual users, saved environme
 - **User-level**: configure from the dashboard under the **Security** header; applies to all Cloud Agents you create.
 - **Environment-level**: saved environments can have their own mode and allowlist; you can also set an environment directly to any of the three modes.
 - **Team-level**: admins set a default; precedence: an environment that defines its own mode wins; if an environment inherits and a user has a setting, the user setting wins; otherwise the team default applies. The team allowlist is the same as the sandbox default network allowlist (one allowlist controls both).
-- **Locking (Enterprise)**: **Lock Network Access Policy** applies the team setting to every member; users can't override; it doesn't reach Self-Hosted Machines, including runs routed there by **Require self-hosted and personal machines**.
+- **Locking (Enterprise)**: **Lock Network Access Policy** applies the team setting to every member; users can't override; it also overrides a saved environment that sets its own mode (the environment's mode and allowlist can't open access the team setting blocks); it doesn't reach Self-Hosted Machines, including runs routed there by **Require self-hosted and personal machines**.
 - These network settings are Grok Build's; they are separate from Claude Code sandbox / permissions (skills `anthropic-claude-code-admin`) and Codex sandbox (`openai-codex`).
 
 ## Related

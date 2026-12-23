@@ -39,7 +39,10 @@ gcloud workbench instances update example-instance \
 - Resource tags: when you create an instance, Workbench attaches the Compute Engine resource tag `vertex-workbench-instances:prod=READ_ONLY`, used only for internal purposes; other tags are managed through the underlying Compute Engine VM.
 - Name change: Vertex AI Workbench is now "Gemini Enterprise Agent Platform Workbench" (also written "Agent Platform Workbench" in the source). Colab Enterprise is the other notebook option (see notebook-solution.md).
 - The source page has no code or Console steps; it links to the Cloud Storage, BigQuery, executor, CMEK, Confidential Computing, conda environment, custom container, Spark, reservation and third party credential pages.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- The base container named above (`gcr.io/deeplearning-platform-release/workbench-container:latest`) belongs to the `workbench-container` family (Python 3.10), which reached end of support on December 15, 2026. The release notes name `workbench-container-2606` as an actively supported family to upgrade to; the custom container page lists its Python 3.12 image as `us-docker.pkg.dev/workbench-images/gcr.io/workbench-container-2606:latest` (see [image-versioning.md](./image-versioning.md)).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create-custom-container (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/introduction (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/update (gcloud 593.0.0 help)
 
 ## Related

@@ -38,18 +38,20 @@ On Linux, the TUI needs glibc 2.28 or later, so it doesn't run on Alpine or othe
 
 For scripts and CI, authenticate with an API key and run a prompt headlessly:
 
+Adapted (not in the official docs): the official example passes `--always-approve`, which skips permission prompts; the flag is omitted and the inline API key is replaced by a variable supplied by the CI secret store.
+
 ```bash
-export XAI_API_KEY="xai-..."
-grok -p "Review this diff" --output-format json --always-approve
+: "${XAI_API_KEY:?set XAI_API_KEY from your CI secret store}"
+grok -p "Review this diff" --output-format json
 ```
 
 To run Cloud Agents on your own build servers or Kubernetes clusters, install `cursor-agent` from `https://cursor.com/install` and run `cursor-agent worker` rather than `grok`. See Self-Hosted Machines (https://docs.grok.com/build/agents-window/cloud-agent/self-hosted).
 
-The Grok Build TUI has its own sign-in, managed policy file (`/etc/grok/requirements.toml`), and data guarantee. Enterprise Deployments (https://docs.grok.com/build/enterprise) covers all three, and Headless and scripting (https://docs.grok.com/build/cli/headless-scripting) covers output formats and CI use. The enterprise overview (https://docs.grok.com/build/agents-window/enterprise#controls-by-surface) compares its controls with the Agents Window's.
+The Grok Build TUI has its own sign-in, managed policy file (`/etc/grok/requirements.toml`), and data guarantee. Enterprise Deployments (https://docs.grok.com/build/enterprise) covers all three, and Headless and scripting (https://docs.grok.com/build/cli/headless-scripting) covers output formats and CI use. Controls by surface (https://docs.grok.com/build/agents-window/enterprise/controls-by-surface) compares its controls with the Agents Window's.
 
 ### Network considerations
 
-User machines need the Agents Window hosts in the combined network allowlist (https://docs.grok.com/build/agents-window/enterprise#network-allowlist), and the Grok Build TUI hosts too if you deploy `grok`. When the `UpdateMode` policy is `none`, you can block the update hosts and keep the rest.
+User machines need the Agents Window hosts in the combined network allowlist (https://docs.grok.com/build/agents-window/enterprise/network-configuration#combined-network-allowlist), and the Grok Build TUI hosts too if you deploy `grok`. When the `UpdateMode` policy is `none`, you can block the update hosts and keep the rest.
 
 The Agents Window inherits the machine's network configuration, including VPN access, internal service endpoints, and private package registries, so agents running in it can reach whatever the user can reach. See [Network configuration](./network-configuration.md) for proxy and firewall requirements.
 
@@ -62,7 +64,7 @@ Grok Build maintains two minimum version floors:
 
 As a general rule of thumb, a release becomes eligible to be the minimum supported version about 2 months after its GA date, and eligible to be the minimum allowed version about 3 months after its GA date. Bumps also depend on adoption of newer releases. You can estimate when a release will age out by combining this guidance with Grok Build's published GA and changelog dates.
 
-When managing Grok Build deployments for your organization, Grok Build recommends updating it regularly (for example, via MDM) so users stay on supported versions. For what users see when their version ages out and how they update, see Minimum version policy (https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version).
+When managing Grok Build deployments for your organization, Grok Build recommends updating it regularly (for example, via MDM) so users stay on supported versions.
 
 ### Troubleshooting
 
@@ -79,10 +81,11 @@ When managing Grok Build deployments for your organization, Grok Build recommend
 
 ## Notes
 
+- Version `3.32.10` is the last release prior to the Grok Build packaging changes; IT teams that need time to adjust deployment systems can temporarily stay on it using the `UpdateMode` policy (see [Editor deployment with MDM](./mdm-deployment.md)). For what users see when their version ages out and how they update, see Minimum version policy (https://docs.grok.com/build/agents-window/help/troubleshooting/minimum-version).
 - Windows and macOS installers, Group Policy, configuration profiles, and the Linux policy file are on [Editor deployment with MDM](./mdm-deployment.md), which this skill split out of the same official page (its MDM sections), so both pages carry the same `source:` URL.
 - The `cursor-agent` command and `cursor.com` URLs are kept verbatim from the source.
 - Grok Build deployment is separate from Claude Code deployment (anthropic-claude-code-deploy), OpenAI Codex (openai-codex), and OpenCode (opencode-usage); the `grok` TUI is a different product from those CLIs.
-- Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-24)
 - Adapted from the official docs: the piped one-line installers (`curl ... | bash` / `curl ... | sh` / `irm ... | iex`) are split into download, inspect, run so the script can be reviewed before it executes.
 
 ## Related

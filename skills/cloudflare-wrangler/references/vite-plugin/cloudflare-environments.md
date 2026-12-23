@@ -78,12 +78,12 @@ API_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
 ```
 
 - Do not use `vars` for sensitive information. Do not commit `.dev.vars` / `.env` to git; add `.dev.vars*` and `.env*` to `.gitignore`.
-- The `secrets` configuration property declares required secret names. When defined, only keys listed in `secrets.required` are loaded from `.dev.vars` or `.env`; additional keys are excluded and missing keys produce a warning.
-- Use either `.dev.vars` or `.env`, not both. If `.dev.vars` exists, values in `.env` files are not included in the `env` object during local development.
+- With the `secrets` configuration property, Wrangler loads keys from `.dev.vars` or `.env` that are listed in `secrets.required` or that override an existing entry in `vars`; other keys are excluded and missing required secrets produce a warning.
+- Use either `.dev.vars` or `.env`, not both. When a `.dev.vars` (or `.dev.vars.<environment-name>`) file is selected, `.env` is not loaded and `process.env` is not read, including for `secrets.required`.
 - Per-environment files: `.dev.vars.<environment-name>` or `.env.<environment-name>`; the environment-specific file loads ahead of the generic one.
   - `.dev.vars.<environment-name>`: if it exists only it is loaded (all secrets must be defined per environment); `.dev.vars` is not loaded.
-  - `.env` files: all matching files are loaded and merged; the most specific wins. Precedence: `.env.<environment-name>.local` (most specific), `.env.local`, `.env.<environment-name>`, `.env` (least specific).
-- Controlling `.env` handling: set `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` to `"false"` to disable loading local dev vars from `.env` files without providing a `.dev.vars` file. To include every process environment variable as a local dev variable, ensure there is no `.dev.vars` and set `CLOUDFLARE_INCLUDE_PROCESS_ENV` to `"true"` (not needed with the `secrets` config property, which loads from `process.env` automatically).
+  - `.env` files: all matching files are loaded and merged; the most specific wins. Precedence (highest to lowest): `.env.<environment-name>.local`, `.env.<environment-name>`, `.env.local`, `.env`.
+- Controlling `.env` handling: set `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` to `"false"` to disable loading local dev vars from `.env` files without providing a `.dev.vars` file. To include every process environment variable as a local dev variable, ensure there is no `.dev.vars` and set `CLOUDFLARE_INCLUDE_PROCESS_ENV` to `"true"`. With the `secrets` property, matching `secrets.required` keys are read from `process.env` only when no `.dev.vars` file is selected and `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` is not `"false"`.
 
 ### Combining Cloudflare environments and Vite modes
 
@@ -108,6 +108,7 @@ CLOUDFLARE_ENV=production
 - Cloudflare environments are applied at dev and build time; `CLOUDFLARE_ENV` has no effect on `vite preview` or `wrangler deploy`.
 - Docs inconsistency: the flattened-output example shows `"compatibility_date": "2025-04-03"` although the input example uses `2026-11-03`; transcribed verbatim.
 - Vite itself (config, Environment API, build): see the vite skill. This plugin only adds the Cloudflare Workers runtime integration.
+- Source: https://developers.cloudflare.com/workers/vite-plugin/reference/cloudflare-environments/ (cloudflare-docs production `71961e3`, fetched 2026-12-24; local secrets section)
 
 ## Related
 

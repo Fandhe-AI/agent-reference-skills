@@ -324,18 +324,20 @@ code block or link in this skill comes from them. They were read only for a loca
 entries that the documentation (section 1) does not, the affected pages give only the number of such entries under
 `## Notes` ("Not published").
 
-## 6. AWS CDK construct library READMEs from aws-cdk-lib 2.278.0: Apache-2.0
+## 6. AWS CDK construct library READMEs from aws-cdk-lib 2.278.0 and 2.279.0: Apache-2.0
 
 Pages under `references/` whose `source:` is a `docs.aws.amazon.com/cdk/api/v2/` module overview are transcribed from
 the module READMEs in the jsii assembly (`.jsii.gz`) of the npm package `aws-cdk-lib` version `2.278.0` (tarball SHA-256
 `a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec`; source https://github.com/aws/aws-cdk at tag
-`v2.278.0`), licensed under the Apache License, Version 2.0 (the package's `LICENSE` file is the license text in
-section 3; the two files differ only in whitespace and the license's APPENDIX).
+`v2.278.0`) or version `2.279.0` (tarball SHA-256
+`cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca`; tag `v2.279.0`), licensed under the Apache License,
+Version 2.0 (the package's `LICENSE` file is the license text in section 3; the two files differ only in whitespace and
+the license's APPENDIX). Each page's `- Source:` line gives its version.
 
 - Changes: each README was excerpted, split into parts where it exceeds the page size, and placed under the page
   template headings. Code that was changed for safety or correctness is preceded by an
   `Adapted (not in the official docs): ...` line.
-- NOTICE file of aws-cdk-lib 2.278.0 (verbatim):
+- NOTICE file of aws-cdk-lib 2.278.0 and 2.279.0 (identical; verbatim):
 
 ```text
 AWS Cloud Development Kit (AWS CDK)
