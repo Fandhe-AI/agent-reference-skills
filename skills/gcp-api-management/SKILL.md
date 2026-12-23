@@ -90,7 +90,7 @@ skills/gcp-api-management/
 3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `apigateway` / `apihub`。Service Management / Service Control の REST は Discovery を収録していないため `service-infrastructure/` の手書きページを引く
 4. IAM ロール・権限 → `references/iam/README.md` から引く。API Gateway・API hub・Endpoints の使い方側のロールは各手書きページ（`api-access-and-backend-security.md`・`iam-roles.md`・`control-api-access.md`）にもある
 5. 旧名・別名で探されたとき → Apigee API hub は API hub、Endpoints の ESP の後継は ESPv2、Apigee Registry は IAM のみ
-6. Service Broker・Apigee Registry はガイド・gcloud・REST が無く、IAM のみ
+6. Service Broker・Apigee Registry・Cloud API Registry はガイド・gcloud・REST が無く、IAM のみ
 
 ## タスク → カテゴリ マッピング
 
@@ -149,7 +149,7 @@ skills/gcp-api-management/
 - Apigee 本体（`gcp-apigee` / `gcp-apigee-ops`）
 - Cloud Endpoints Portal（`endpointsportal`、2023-03-21 に終了）— ガイドも IAM ページも作らない
 - `api-registry`（全コマンドが削除済みで後継は Agent Registry）
-- Open Service Broker for Google Cloud（`servicebroker`）と Apigee Registry（`apigeeregistry`）のガイド・gcloud・REST — IAM ページのみ
+- Open Service Broker for Google Cloud（`servicebroker`）・Apigee Registry（`apigeeregistry`）・Cloud API Registry（`cloudapiregistry`）のガイド・gcloud・REST — IAM ページのみ
 - Service Management API・Service Control API の REST リファレンス（Discovery の機械生成は収録せず、手書きガイドのみ）
 
 ## 鮮度・ライセンス・既知の制約
