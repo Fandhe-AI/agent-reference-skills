@@ -75,10 +75,13 @@ gcloud org-policies list --project=PROJECT_ID
 ## Notes
 
 - The project must belong to a Google Cloud organization, and you need `roles/orgpolicy.policyAdmin` on it. The Firebase CLI cannot manage these policies.
+- `set-policy` overwrites the parts of an existing policy that `--update-mask` names. Read the current policy first with `gcloud org-policies describe`, and keep the rules you need in the file.
+- **The first dry run can enforce the policy.** If the policy does not exist yet, `gcloud` ignores `--update-mask` and creates the policy from the whole file, including `spec`. This comes from reading the code of the command, not from a test. Leave `spec` out of the file until the dry run is done.
 - A policy takes about two minutes to apply. Child resources inherit it, and existing buckets are not checked.
 - A request without a storage class counts as `STANDARD`, so the constraint above blocks it as well. Violations fail with `FAILED_PRECONDITION`.
 - Constraints on Google Cloud Storage buckets also apply. Constraints cannot restrict ACLs or IAM policies.
 - Do not put personal or sensitive data in names and descriptions; they appear in error messages.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy (`--update-mask`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/custom-constraints (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

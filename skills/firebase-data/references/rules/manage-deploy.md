@@ -130,7 +130,7 @@ curl -X POST -d '{
 
 ## Notes
 
-- `firebase deploy` overwrites rules edited in the console; keep the local files up to date.
+- `firebase deploy` overwrites rules edited in the console; keep the local files up to date. `releaseFirestoreRulesetFromSource()`, `releaseStorageRulesetFromSource()` and `setRules()` of the Admin SDK also apply the given source as the complete rules. Save the current rules first with `getFirestoreRuleset()`, `getStorageRuleset()` or `getRules()`.
 - Releases take several minutes to propagate.
 - Limits: rules under 256 KiB of UTF-8 text; at most 2500 deployed rulesets per project. Delete old rulesets before creating new ones; a ruleset referenced by a release cannot be deleted.
 - The console and Admin SDK deploy only to the default database; use the CLI for additional databases.
