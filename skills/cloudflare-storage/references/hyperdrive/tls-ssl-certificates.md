@@ -21,7 +21,7 @@ Wrangler:
 
 ```sh
 # requires Wrangler 4.9.0 or greater
-npx wrangler cert upload certificate-authority --ca-cert \<ROUTE_TO_CA_PEM_FILE\>.pem --name \<CUSTOM_NAME_FOR_CA_CERT\>
+npx wrangler cert upload certificate-authority --ca-cert <PATH_TO_CA_PEM_FILE>.pem --name <CUSTOM_NAME_FOR_CA_CERT>
 ```
 
 Step 2, enable the certificate for Hyperdrive. This applies to each CA certificate and client certificate, before you use it in a Hyperdrive configuration. Wrangler does not have a command for this step: if you use Wrangler and do not have `cf` installed, run the command with `npx cf` instead.
@@ -32,9 +32,7 @@ cf hyperdrive mtls bind \
   --enabled
 ```
 
-Step 3, create a configuration.
-
-Create a configuration with the CA certificate and SSL mode using `cf`:
+Step 3, create a configuration with the CA certificate and SSL mode using `cf`:
 
 ```sh
 cf hyperdrive create \

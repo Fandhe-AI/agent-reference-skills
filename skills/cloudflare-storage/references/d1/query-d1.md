@@ -103,7 +103,7 @@ SELECT json_extract(sensor_reading, '$.measurement.temp_f')-- returns "77.4" as 
 - Source: https://developers.cloudflare.com/d1/best-practices/query-d1/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Because D1 does not support interactive `BEGIN`/`COMMIT` transactions, a `SELECT` precondition check followed by a separate `UPDATE` is a race: two concurrent requests can both pass the check before either write commits. To commit multiple writes together use `env.DB.batch([...])`. If your code needs to branch on the result of a read within the same transaction, consider a SQLite-backed Durable Object (cloudflare-stateful skill).
 - Workers Binding API requires: bind the D1 database to your Worker, prepare a statement, run the statement.
-- The REST API primarily interacts with the control plane (create/manage databases). The official curl example above sends no values for its `?` placeholders.
+- The REST API primarily interacts with the control plane (create/manage databases). The official curl example above sends no `params` values for its `?` placeholders.
 - For foreign keys and JSON querying, see the Define foreign keys and Query JSON pages.
 - D1 is SQLite-based; for SQL Server see the mssql skill, for Postgres-based Supabase see the supabase skill.
 
