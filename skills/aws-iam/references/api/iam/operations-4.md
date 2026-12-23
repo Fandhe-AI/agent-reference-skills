@@ -2,13 +2,158 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 4/4)
+# AWS Identity and Access Management operations (iam) (part 4/5)
 
 ## Signature / Usage
 
 Operations of `iam` (sdkId `IAM`, protocol `awsQuery`), from the Smithy model. Nested types link to `shapes-N.md`.
 
 ## Options / Props
+
+### `CreateWorkloadIdentityProvider`
+
+- Creates a workload identity provider in your account or in your organization, according to `ResourceScope`. A provider is the issuer and the trust boundary for every workload identifier minted under it.<br>The provider's name must be unique within the collection it is created in. A name conflict returns `EntityAlreadyExistsException`.<br>IAM creates one JSON Web Token (JWT) outbound signer for each supported signing algorithm along with the provider.
+- HTTP: `POST /` with `Action=CreateWorkloadIdentityProvider`
+- CLI: `aws iam create-workload-identity-provider`
+- boto3: `create_workload_identity_provider` (client `iam`)
+- IAM actions: `iam:CreateWorkloadIdentityProvider`, `iam:TagWorkloadIdentityProvider`
+
+Request (`CreateWorkloadIdentityProviderRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ProviderName` | string | yes | length 1..128; pattern `^[A-Za-z0-9_.-]+$` | The friendly name of the provider to create. The name must be unique within the collection the provider is created in, and it becomes the resource name segment of the provider's ARN. |
+| `Description` | string | no | length 0..255; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | A description of the provider. If you omit it, the provider carries no description and responses omit the `Description` element. |
+| `Scheme` | [workloadIdentityProviderSchemeType](shapes-2.md#workloadidentityproviderschemetype) | yes |  | The naming scheme of the identifiers minted under the provider.<br>- `SPIFFE` – Renders the identifier in the form defined by SPIFFE (Secure Production Identity Framework For Everyone), an open standard for workload identity, rooted at the provider's `WorkloadIdentityDomain`.<br>- `NONE` – Renders the path alone, with neither the `spiffe://` prefix nor the domain. |
+| `WorkloadIdentityDomain` | string | no | length 1..64; pattern `^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$` | The domain that roots the identifiers minted under the provider. Use lowercase characters only.<br>This parameter is required when `Scheme` is `SPIFFE`, because the domain is the naming root rendered into every identifier. Do not include it when `Scheme` is `NONE`. |
+| `ResourceScope` | [workloadIdentityProviderScopeType](shapes-2.md#workloadidentityproviderscopetype) | no |  | The scope the provider is created at, which is fixed at creation. `ACCOUNT` creates the provider in your account and `ORGANIZATION` creates it in your organization. If you do not include this parameter, it defaults to `ACCOUNT`. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | A list of tags that you want to attach to the new provider. Each tag consists of a key name and an associated value. Both members of a tag are required. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with `InvalidInputException`. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide.<br>Note:<br>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. |
+
+Response (`CreateWorkloadIdentityProviderResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `Arn` | string | length 20..2048 | The Amazon Resource Name (ARN) specifying the provider, for example `arn:aws:iam::111122223333:workload-identity-provider/PaymentsProd`. For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the Amazon Web Services General Reference. |
+| `ResourceScope` | [workloadIdentityProviderScopeType](shapes-2.md#workloadidentityproviderscopetype) |  | The resolved scope of the provider, so `ACCOUNT` is reported when the request omitted it. |
+| `ProviderName` | string | length 1..128; pattern `^[A-Za-z0-9_.-]+$` | The friendly name of the provider, as supplied on the request. |
+| `ProviderId` | string | length 16..128; pattern `^[\w]+$` | The unique identifier of the provider, which does not change for the life of the provider. IAM prefixes it with `AWPA` for an account-scoped provider and `AWPO` for an organization-scoped provider. |
+| `Description` | string | length 0..255; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | The description of the provider. Present only when the provider carries one. |
+| `Scheme` | [workloadIdentityProviderSchemeType](shapes-2.md#workloadidentityproviderschemetype) |  | The naming scheme of the provider. `SPIFFE` roots every identifier at the provider's domain, and `NONE` renders the path alone. |
+| `WorkloadIdentityDomain` | string | length 1..64; pattern `^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?){0,31}$` | The domain that roots the identifiers minted under the provider. Present only when a domain is claimed. |
+| `OutboundSigners` | [WorkloadIdentityOutboundSigners](shapes-2.md#workloadidentityoutboundsigners) |  | The provider's outbound signing material. On a create this carries the JWT signers only, one for each supported signing algorithm, plus the publishing endpoints. The `X509` list is empty, because you attach a certificate authority after the provider exists. Present only when the provider holds signing material. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The tags attached to the provider. Present only when the provider carries tags. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide. |
+| `CreateDate` | timestamp |  | The date and time, in ISO 8601 date-time format, when the provider was created. |
+
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
+
+### `CreateWorkloadIdentityProviderOutboundSigner`
+
+- Attaches an Amazon Web Services Private CA certificate authority to a workload identity provider as an X.509 outbound signer, in a slot that is empty. An outbound signer is the signing authority a provider uses to issue credentials of one format. It belongs to its provider and has no ARN of its own. IAM groups X.509 signers into slots by key algorithm.<br>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.<br>The new signer starts in `IN_TRANSITION` and begins signing after `SigningDelayInHours`. Until then, the provider issues no X.509 credentials from it. To see the new signer and its `StartSigningTime`, call [GetWorkloadIdentityProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html) or [ListWorkloadIdentityProviderOutboundSigners](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html).<br>If the slot for the certificate authority's key algorithm already holds any signer, the request fails with `EntityAlreadyExistsException`. That includes a signer that is disabled, `VALIDATING` or `INACTIVE`. To replace the authority in a slot, use [UpdateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html). To free the slot, use [DeleteWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html).<br>The certificate authority must meet all of the following requirements, and a certificate authority that fails any of them returns `InvalidInputException`:<br>- It is in the US East (N. Virginia) Amazon Web Services Region, `us-east-1`.<br>- Its status is `ACTIVE`.<br>- Its type is `ROOT` or `SUBORDINATE`. A subordinate certificate authority must chain up to a root certificate authority, which is the certificate IAM publishes as the trust anchor.<br>- Its key algorithm is one of `EC_prime256v1`, `EC_secp384r1`, `EC_secp521r1`, `RSA_2048`, `RSA_3072` or `RSA_4096`. ML-DSA and SM2 keys are not supported.<br>- It is a service-affiliated certificate authority created for use with IAM Workload Identity, with a `UsageMode` of `SERVICE_AFFILIATED` and a service affiliation code of `IAM_WORKLOAD_IDENTITY`.<br>IAM chooses the signature algorithm from the certificate authority's key algorithm rather than from the certificate authority's configured signing algorithm:<br>- `EC_prime256v1` signs with `ECDSA_SHA_256`.<br>- `EC_secp384r1` signs with `ECDSA_SHA_384`.<br>- `EC_secp521r1` signs with `ECDSA_SHA_512`.<br>- `RSA_2048` signs with `RSASSA_PKCS1_V1_5_SHA_256`.<br>- `RSA_3072` and `RSA_4096` sign with `RSASSA_PKCS1_V1_5_SHA_384`.<br>Note:<br>IAM calls Amazon Web Services Private CA with your credentials, so you need the `acm-pca` permissions on the certificate authority. If the certificate authority is in another account, that certificate authority's resource policy must grant them too.
+- HTTP: `POST /` with `Action=CreateWorkloadIdentityProviderOutboundSigner`
+- CLI: `aws iam create-workload-identity-provider-outbound-signer`
+- boto3: `create_workload_identity_provider_outbound_signer` (client `iam`)
+- IAM actions: `iam:CreateWorkloadIdentityProviderOutboundSigner`
+
+Request (`CreateWorkloadIdentityProviderOutboundSignerRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `WorkloadIdentityProviderArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the workload identity provider. |
+| `OutboundSigner` | [WorkloadIdentityOutboundSignerConfiguration](shapes-2.md#workloadidentityoutboundsignerconfiguration) | yes |  | The certificate authority to attach. Specify the `X509` member. |
+| `SigningDelayInHours` | integer | no | range 1..48 | The number of hours before the new signer starts signing. During that time IAM publishes the signer's trust material, so verifiers can obtain it before the signer starts signing.<br>Default: 1. |
+
+Response (`CreateWorkloadIdentityProviderOutboundSignerResponse`):
+
+(no members)
+
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
+
+### `CreateWorkloadIdentityTemplate`
+
+- Creates a workload identity template under a workload identity provider.<br>The operation accepts two mutually exclusive modes, and the member you supply decides which one you are in. `TemplateDefinition` puts the request in template definition mode, and `PathPattern` puts it in direct authoring mode.<br>Use template definition mode when a service-owned definition already covers the workload you are onboarding. IAM then renders the pattern and the attestation policy for you, so there is less to get wrong. Use direct authoring mode when no definition covers your case, or when you need a pattern or an attestation policy that the available definitions do not offer.<br>- Template definition mode – You name a service-owned definition through `TemplateDefinition` and supply only the values that definition leaves open. [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html) carries which values a given definition leaves open and the name it gives each one. IAM renders `PathPattern` and `AttestationPolicy` from the definition, so you author neither. In this mode, `Tags` is the only other request parameter you can supply.<br>- Direct authoring mode – You must supply `Name`, `WorkloadIdentityProviderArn` and `PathPattern` yourself, and you can supply `Description`, `PathPrefix`, `AttestationPolicy` and `Tags`.<br>Because the two modes make different members mandatory, no member of this request is unconditionally required, and every parameter below therefore reads `Required: No`. The per-mode rules are what govern. `TemplateDefinition` is required in template definition mode and forbidden in direct authoring mode. `Name`, `WorkloadIdentityProviderArn` and `PathPattern` are required in direct authoring mode and forbidden in template definition mode, where IAM renders all three from the definition.<br>`AttestationPolicy` is optional on this operation. A policy supplied here is equivalent to one supplied later by [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html), and a template created without one admits nothing until a policy is set.
+- HTTP: `POST /` with `Action=CreateWorkloadIdentityTemplate`
+- CLI: `aws iam create-workload-identity-template`
+- boto3: `create_workload_identity_template` (client `iam`)
+- IAM actions: `iam:AssociateWorkloadIdentityTemplate`, `iam:CreateWorkloadIdentityTemplate`, `iam:PutWorkloadIdentityTemplateAttestationPolicy`, `iam:TagWorkloadIdentityTemplate`
+
+Request (`CreateWorkloadIdentityTemplateRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Name` | string | no | length 1..128; pattern `^[A-Za-z0-9_-]+$` | The name of the template. It is the leaf of the template's own resource ARN and it does not appear in any rendered identifier.<br>Required in direct authoring mode, and forbidden in template definition mode. |
+| `Description` | string | no | length 0..1000; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | A description of the template. If you omit it, the template carries no description and responses omit the `Description` element.<br>Forbidden in template definition mode. |
+| `ResourceScope` | [WorkloadIdentityResourceScopeType](shapes-2.md#workloadidentityresourcescopetype) | no |  | The scope the template is created at. An `ORGANIZATION`-scoped template belongs to your organization. If you do not include this parameter, it defaults to `ACCOUNT`.<br>An `ORGANIZATION`-scoped template must reference an organization-scoped provider. An `ACCOUNT`-scoped template can reference an account-scoped provider in your account or an organization-scoped provider in your organization.<br>Forbidden in template definition mode. |
+| `WorkloadIdentityProviderArn` | string | no | length 20..2048 | The Amazon Resource Name (ARN) of the workload identity provider to create the template under.<br>Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition. |
+| `PathPrefix` | string | no | length 1..64; pattern `^(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+)*$` | The namespace between the provider's naming root and the rendered pattern. Segments only, with no leading slash, no trailing slash and no empty segment.<br>Forbidden in template definition mode. |
+| `PathPattern` | string | no | length 3..16384; pattern `^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}\|(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}\|(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+))*$` | The pattern that workload identifiers are rendered from. For the pattern grammar, and for the checks the regular expression cannot express, see [WorkloadIdentityTemplatePathPatternType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplatePathPatternType.html).<br>Required in direct authoring mode, and forbidden in template definition mode, where the service renders it from the definition. |
+| `AttestationPolicy` | string | no | length 1..131072; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The attestation policy that decides which workloads can be attested through the template. A policy supplied here is equivalent to one supplied later by [PutWorkloadIdentityTemplateAttestationPolicy](https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutWorkloadIdentityTemplateAttestationPolicy.html).<br>Forbidden in template definition mode, where the service renders the policy from the definition. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | A list of tags that you want to attach to the new template. Each tag consists of a key name and an associated value. Tag keys are case sensitive, and two tag keys that differ only in case are rejected with `InvalidInputException`. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide.<br>`Tags` is accepted in both modes. A template definition never carries tags of its own.<br>Note:<br>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. |
+| `TemplateDefinition` | [WorkloadIdentityTemplateDefinitionType](shapes-2.md#workloadidentitytemplatedefinitiontype) | no |  | The service-owned definition to render the template from, carrying only the values that definition leaves open. For the values a definition leaves open and the name of each, see [WorkloadIdentityTemplateDefinitionType](https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html).<br>Supplying this parameter selects template definition mode. It is forbidden in direct authoring mode. |
+
+Response (`CreateWorkloadIdentityTemplateResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `Name` | string | length 1..128; pattern `^[A-Za-z0-9_-]+$` | The name of the template. In template definition mode, the service renders it from the definition. |
+| `TemplateId` | string | length 16..128; pattern `^[\w]+$` | The template's immutable identifier, which is distinct from its ARN. IAM prefixes it with `AWTA` for an account-scoped template and `AWTO` for an organization-scoped template. A template that is deleted and recreated under the same name keeps the ARN but gets a new identifier. |
+| `Description` | string | length 0..1000; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | The description of the template. Omitted when none was supplied. |
+| `ResourceScope` | [WorkloadIdentityResourceScopeType](shapes-2.md#workloadidentityresourcescopetype) |  | The resolved scope, so you learn which scope applied even when you omitted the parameter. |
+| `Arn` | string | length 20..2048 | The template's own Amazon Resource Name (ARN). `Name` is its leaf. For more information about ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the Amazon Web Services General Reference.<br>For an `ORGANIZATION`-scoped template, the account segment of the ARN is the organization ID, for example `arn:aws:iam::o-abc123def4:workload-identity-template/PaymentsFleet`. |
+| `WorkloadIdentityProviderArn` | string | length 20..2048 | The Amazon Resource Name (ARN) of the provider the template was created under. In template definition mode, the service renders it from the definition. |
+| `PathPrefix` | string | length 1..64; pattern `^(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+(?:/(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+)*$` | The namespace the pattern sits under. Omitted when none was supplied. |
+| `PathPattern` | string | length 3..16384; pattern `^(?=.*\{)(?:\{[A-Za-z0-9:/._-]+\}\|(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+)(?:/(?:\{[A-Za-z0-9:/._-]+\}\|(?!\.{1,2}(?:/\|$))[A-Za-z0-9._-]+))*$` | The pattern that workload identifiers are rendered from. |
+| `AttestationPolicy` | string | length 1..131072; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The attestation policy set by this call. Echoed when a policy was set by this call, and omitted otherwise. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | length 0..50 | The tags attached to the template. Omitted when no tags were supplied. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide. |
+| `CreateDate` | timestamp |  | The date and time, in ISO 8601 date-time format, when the template was created. |
+
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
+
+### `DeleteWorkloadIdentityProvider`
+
+- Deletes a workload identity provider.<br>The provider must be empty first. A workload identity template that still references it causes `DeleteConflictException`. Delete every X.509 outbound signer on the provider before you delete the provider itself. A provider that does not exist returns `NoSuchEntityException` rather than success, so a mis-addressed ARN cannot read as a completed delete.<br>The response carries a `DeletionTaskId`, a unique token that expires 24 hours after the call. Pass it to [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html) to read the status of the deletion.
+- HTTP: `POST /` with `Action=DeleteWorkloadIdentityProvider`
+- CLI: `aws iam delete-workload-identity-provider`
+- boto3: `delete_workload_identity_provider` (client `iam`)
+- IAM actions: `iam:DeleteWorkloadIdentityProvider`
+
+Request (`DeleteWorkloadIdentityProviderRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `WorkloadIdentityProviderArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the provider to delete. |
+
+Response (`DeleteWorkloadIdentityProviderResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `DeletionTaskId` | string | length 1..1000 | The identifier of the deletion. Pass it to [GetWorkloadIdentityProviderDeletionStatus](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProviderDeletionStatus.html) to read the deletion's status. |
+
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
+
+### `DeleteWorkloadIdentityProviderOutboundSigner`
+
+- Permanently removes one X.509 outbound signer entry from a workload identity provider. The provider stops signing with that entry's certificate authority, and IAM stops publishing the entry's trust material. The certificate authority itself is not deleted.<br>For an organization-scoped provider, only the organization's management account or a delegated administrator can call this operation.<br>Important:<br>Credentials issued by a deleted signer can no longer be verified. To stop signing while keeping existing credentials verifiable, use [DisableWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html) and wait until the signer is `INACTIVE` before you delete it.<br>You can delete a `VALIDATING` or an `INACTIVE` entry. IAM rejects an `ACTIVE` or an `IN_TRANSITION` entry with `InvalidInputException`, so disable the signer first.<br>You identify the entry by its certificate authority, through the identifier and the account. IAM removes only that entry, even if the slot holds others. After you delete the last entry in a slot, [CreateWorkloadIdentityProviderOutboundSigner](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html) can fill the slot again.<br>IAM releases the association in Amazon Web Services Private CA using your credentials. If Amazon Web Services Private CA refuses to release the association, IAM removes nothing. If Amazon Web Services Private CA reports that the association is already gone, the deletion goes ahead. In neither case is the certificate authority or its certificate deleted. The certificate authority remains in Amazon Web Services Private CA in your account, and deleting it there is a separate action that you take yourself.<br>Delete every X.509 outbound signer on a provider before you delete the provider itself.
+- HTTP: `POST /` with `Action=DeleteWorkloadIdentityProviderOutboundSigner`
+- CLI: `aws iam delete-workload-identity-provider-outbound-signer`
+- boto3: `delete_workload_identity_provider_outbound_signer` (client `iam`)
+- IAM actions: `iam:DeleteWorkloadIdentityProviderOutboundSigner`
+
+Request (`DeleteWorkloadIdentityProviderOutboundSignerRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `WorkloadIdentityProviderArn` | string | yes | length 20..2048 | The Amazon Resource Name (ARN) of the workload identity provider. |
+| `OutboundSigner` | [WorkloadIdentityOutboundSignerConfiguration](shapes-2.md#workloadidentityoutboundsignerconfiguration) | yes |  | The certificate authority of the signer to delete. Specify the `X509` member. `AccountId` must match the account recorded for the signer. |
+
+Response (`DeleteWorkloadIdentityProviderOutboundSignerResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `WorkloadIdentityProviderArn` | string | length 20..2048 | The provider's Amazon Resource Name (ARN), exactly as specified in the request. |
+| `OutboundSigner` | [WorkloadIdentityOutboundSignerConfiguration](shapes-2.md#workloadidentityoutboundsignerconfiguration) |  | The certificate authority whose signer was removed, exactly as specified in the request. |
+| `Status` | [workloadIdentityOutboundSignerDeletionStatusType](shapes-2.md#workloadidentityoutboundsignerdeletionstatustype) |  | The status of the deletion. The value is `SUCCEEDED`. |
+
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
 ### `PutUserPolicy`
 
@@ -425,7 +570,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `TagRole`, lines 18374-18390 of the model file, verbatim): To add a tag key and value to an IAM role
+Example from the model (`smithy.api#examples` of `TagRole`, lines 20368-20384 of the model file, verbatim): To add a tag key and value to an IAM role
 
 ```json
           {
@@ -504,7 +649,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `TagUser`, lines 18568-18584 of the model file, verbatim): To add a tag key and value to an IAM user
+Example from the model (`smithy.api#examples` of `TagUser`, lines 20562-20578 of the model file, verbatim): To add a tag key and value to an IAM user
 
 ```json
           {
@@ -819,7 +964,7 @@ Example from the model (`smithy.api#examples` of `UpdateAssumeRolePolicy`, lines
 - HTTP: `POST /` with `Action=UpdateDelegationRequest`
 - CLI: `aws iam update-delegation-request`
 - boto3: `update_delegation_request` (client `iam`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `iam:UpdateDelegationRequest`
 
 Request (`UpdateDelegationRequestRequest`):
 
@@ -1314,6 +1459,7 @@ Example from the model (`smithy.api#examples` of `UploadSigningCertificate`, lin
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `CreateWorkloadIdentityProvider`, `CreateWorkloadIdentityProviderOutboundSigner`, `CreateWorkloadIdentityTemplate`, `DeleteWorkloadIdentityProvider`, `DeleteWorkloadIdentityProviderOutboundSigner`, `TagRole`, `TagUser`, `UpdateDelegationRequest` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

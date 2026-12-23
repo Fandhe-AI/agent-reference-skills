@@ -50,7 +50,7 @@ firebase deploy --only functions
 - The plan applies to the project, not to one app. Several projects can use one billing account.
 - The no-cost quota can differ between Spark and Blaze for the same product.
 - Linking a billing account that has trial credits also upgrades the project to Blaze.
-- On Blaze, set [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts). They do **not** limit usage or charges.
+- On Blaze, set [budget alerts](./billing-budget-alerts.md). They do **not** limit usage or charges.
 - Even within the quota, Cloud Functions can cost a small amount for [storage](../functions/faq-and-troubleshooting.md).
 - Source: https://firebase.google.com/docs/projects/billing/firebase-pricing-plans (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

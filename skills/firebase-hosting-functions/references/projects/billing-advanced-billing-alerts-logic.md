@@ -73,7 +73,7 @@ Replace `budget-notifications` with the name of your topic.
 - Pub/Sub notifications arrive even when nothing changed, and carry no history. Store the last state, for example in Firestore, so that you do not send the same alert again.
 - `alertThresholdExceeded` is absent while no threshold is exceeded.
 - Possible reactions: post to [Slack](https://docs.cloud.google.com/billing/docs/how-to/send-notifications-to-slack), change the app with [Remote Config](https://firebase.google.com/docs/remote-config/automate-rc), or [remove billing](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications), which stops the services of the project.
-- Budget alerts do not limit charges. For Firebase AI Logic, App Hosting, Cloud Functions, and Extensions, also set [spend caps](https://firebase.google.com/docs/projects/billing/spend-caps).
+- Budget alerts do not limit charges. For Firebase AI Logic, App Hosting, Cloud Functions, and Extensions, also set [spend caps](./billing-spend-caps.md).
 - Source: https://firebase.google.com/docs/projects/billing/advanced-billing-alerts-logic (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

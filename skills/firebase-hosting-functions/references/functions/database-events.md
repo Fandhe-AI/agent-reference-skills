@@ -163,7 +163,7 @@ exports.dbtrigger = onValueWritten("/messages/{pushId}/original", async (event) 
 });
 ```
 ### Function location
-Distance between the location of a Realtime Database instance and the location of the function can create significant network latency. Also, a mismatch between regions can result in deployment failure. To avoid these situations, specify the [function location](./manage-functions.md) so that it matches the [database instance location](https://firebase.google.com/docs/projects/locations#rtdb-locations).
+Distance between the location of a Realtime Database instance and the location of the function can create significant network latency. Also, a mismatch between regions can result in deployment failure. To avoid these situations, specify the [function location](./manage-functions.md) so that it matches the [database instance location](../projects/locations.md).
 ### Wildcard and capture
 You can use `{key}`, `{key=*}`, `{key=prefix*}`, `{key=*suffix}` for capturing. `*`, `prefix*`, `*suffix` for single-segment wildcarding. Note: `**` represents multi-segment wildcarding, which Realtime Database does not support. See [Understand path patterns](https://cloud.google.com/eventarc/docs/path-patterns#apply_a_path_pattern).
 

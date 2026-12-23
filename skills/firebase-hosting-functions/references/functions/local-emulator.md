@@ -51,7 +51,7 @@ firebase emulators:start
 set GOOGLE_APPLICATION_CREDENTIALS=path\to\key.json
 firebase emulators:start
 ```
-After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](https://firebase.google.com/docs/admin/setup). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
+After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](../admin-setup/setup.md). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
 ### Supported triggers
 - HTTPS functions
 - Callable functions
