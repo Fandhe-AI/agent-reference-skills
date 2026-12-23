@@ -90,7 +90,7 @@ journalctl --user -u hermes-gateway --no-pager -n 100 | grep -c invalid_auth   #
 ss -tnp | grep "pid=$(systemctl --user show hermes-gateway -p MainPID --value)" # → ESTAB ... :443
 ```
 
-## One Profile Per Workspace
+## One Host Gateway for Several Agents
 
 A messaging bot token cannot be shared across profiles. Give each agent its own bot tokens and run one host gateway: the default agent's gateway brings up each agent's enabled platforms under that agent's own credentials. A named agent does not get a second process: `hermes -p <name> gateway install` is refused with exit 78, whether or not the host already serves that agent. `hermes -p <name> gateway stop` parks a served agent (its bots and cron stop, the other agents keep running). `hermes -p <name> gateway start` brings a parked agent back on the host gateway; for an agent that is not parked it is refused with exit 78 like `install`. Separate gateways need `--force` or `gateway.standalone: true`. A single agent can also connect to several workspaces (see [Slack](./slack.md)).
 
@@ -223,7 +223,13 @@ GATEWAY_ALLOW_ALL_USERS=true  # Not recommended for terminal-access bots
 
 ### DM Pairing
 
-Unknown users who send a direct message receive a one-time pairing code when no allowlist is configured. Unknown senders are ignored by default by email, with `GATEWAY_ALLOWED_USERS` set, and on platforms such as Telegram once their own allowlist is set; `unauthorized_dm_behavior: pair` for the platform enables codes there. Codes expire after one hour and are cryptographically randomized.
+What an unknown user who sends a direct message gets by default:
+
+- No allowlist configured: a one-time pairing code.
+- `GATEWAY_ALLOWED_USERS` set, or the platform's own allowlist on platforms such as Telegram: the message is ignored.
+- Email: always ignored, with or without an allowlist.
+
+To send pairing codes in the last two cases, set `unauthorized_dm_behavior: pair` for that platform. Codes expire after one hour and are cryptographically randomized.
 
 ```bash
 hermes pairing list                          # View pending/approved users
