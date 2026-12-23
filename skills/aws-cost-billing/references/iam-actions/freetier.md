@@ -8,6 +8,110 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `freetier:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `freetier` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/cost-management/latest/userguide/ce-q-security.html (lines 26-124 of its Markdown twin https://docs.aws.amazon.com/cost-management/latest/userguide/ce-q-security.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowAmazonQChatAndPassRequest",
+            "Effect": "Allow",
+            "Action": [
+                "q:StartConversation",
+                "q:SendMessage",
+                "q:GetConversation",
+                "q:ListConversations",
+                "q:UpdateConversation",
+                "q:DeleteConversation",
+                "q:PassRequest"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowCostExplorerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "ce:GetCostAndUsage",
+                "ce:GetCostAndUsageWithResources",
+                "ce:GetCostForecast",
+                "ce:GetUsageForecast",
+                "ce:GetTags",
+                "ce:GetCostCategories",
+                "ce:GetDimensionValues",
+                "ce:GetSavingsPlansUtilization",
+                "ce:GetSavingsPlansCoverage",
+                "ce:GetSavingsPlansUtilizationDetails",
+                "ce:GetReservationUtilization",
+                "ce:GetReservationCoverage",
+                "ce:GetSavingsPlansPurchaseRecommendation",
+                "ce:GetReservationPurchaseRecommendation",
+                "ce:GetRightsizingRecommendation",
+                "ce:GetAnomalies",
+               "ce:GetCostAndUsageComparisons",
+               "ce:GetCostComparisonDrivers"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowCostOptimizationHubAccess",
+            "Effect": "Allow",
+            "Action": [
+                "cost-optimization-hub:GetRecommendation",
+                "cost-optimization-hub:ListRecommendations",
+                "cost-optimization-hub:ListRecommendationSummaries"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowComputeOptimizerAccess",
+            "Effect": "Allow",
+            "Action": [
+                "compute-optimizer:GetAutoScalingGroupRecommendations",
+                "compute-optimizer:GetEBSVolumeRecommendations",
+                "compute-optimizer:GetEC2InstanceRecommendations",
+                "compute-optimizer:GetECSServiceRecommendations",
+                "compute-optimizer:GetRDSDatabaseRecommendations",
+                "compute-optimizer:GetLambdaFunctionRecommendations",
+                "compute-optimizer:GetIdleRecommendations",
+                "compute-optimizer:GetLicenseRecommendations",
+                "compute-optimizer:GetEffectiveRecommendationPreferences"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowBudgetsAccess",
+            "Effect": "Allow",
+            "Action": [
+                "budgets:ViewBudget"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowFreeTierAccess",
+            "Effect": "Allow",
+            "Action": [
+                "freetier:GetFreeTierUsage",
+                "freetier:GetAccountPlanState",
+                "freetier:ListAccountActivities",
+               "freetier:GetAccountActivity"
+            ],
+            "Resource": "*"
+       },
+        {
+            "Sid": "AllowPricingAccess",
+            "Effect": "Allow",
+            "Action": [
+                "pricing:GetProducts",
+                "pricing:GetAttributeValues",
+                "pricing:DescribeServices"
+            ],
+            "Resource": "*"
+       }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -34,8 +138,8 @@ Use `freetier:<Action>` in the `Action` element of an IAM policy. The tables bel
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_freetier.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (3 page(s) of the service's own guide, Markdown twins retrieved 2026-12-01 and 2026-12-17, and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `freetier:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_freetier.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/cost-management/latest/userguide/ce-q-security.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/cost-management/latest/userguide/ce-q-security.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
