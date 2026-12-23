@@ -91,7 +91,7 @@ Options (`RegisterOptions`). Rules `required`, `maxLength`, `minLength`, `max`, 
 | `max` | `number` | The maximum value to accept. |
 | `min` | `number` | The minimum value to accept. |
 | `pattern` | `RegExp` | The regex pattern for the input. A `RegExp` with the `/g` flag keeps track of the last index where a match occurred. |
-| `validate` | `Function \| Record<string, Function>` | Executed on its own without depending on other rules. Receives the field value (and, since 7.42.0, optionally the full form values as a second argument). Return `true` or `undefined` for valid; a `string` for invalid (used as the error message); `false` for invalid with a generic error. Pass an object of named functions to run multiple independent validations. |
+| `validate` | `Function \| Record<string, Function>` | Runs alongside the built-in field rules. With the default criteria mode, validation stops at the first failure, so this validator may not run after another rule fails (set `criteriaMode` to `all` to collect multiple messages). Receives the field value (and, since 7.42.0, optionally the full form values as a second argument). Return `true` or `undefined` for valid; a `string` for invalid (used as the error message); `false` for invalid with a generic error. Pass an object of named functions to run multiple independent validations. |
 | `valueAsNumber` | `boolean` | Returns `Number`; `NaN` if something goes wrong. Runs before validation. Only applies to number input. Does not transform `defaultValue` or `defaultValues`. |
 | `valueAsDate` | `boolean` | Returns `Date`; `Invalid Date` if something goes wrong. Runs before validation. Does not transform `defaultValue` or `defaultValues`. |
 | `setValueAs` | `<T>(value: any) => T` | Return input value by running through the function. Runs before validation; ignored if `valueAsNumber` or `valueAsDate` is true. Only applies to text input. Does not transform `defaultValue` or `defaultValues`. |
@@ -99,7 +99,7 @@ Options (`RegisterOptions`). Rules `required`, `maxLength`, `minLength`, `max`, 
 | `onChange` | `(e: SyntheticEvent) => void` | Since 7.16.0. Invoked in the change event. |
 | `onBlur` | `(e: SyntheticEvent) => void` | Since 7.16.0. Invoked in the blur event. |
 | `value` | `unknown` | Since 7.8.0. Sets the value for the registered input. Use inside `useEffect` or invoke once; each re-run overwrites the input value. |
-| `shouldUnregister` | `boolean` | Input is unregistered after unmount and `defaultValues` are removed as well. Avoid with `useFieldArray`. |
+| `shouldUnregister` | `boolean` | When `true`, unregisters the input on unmount and removes its `defaultValues` entry. If `useForm({ shouldUnregister: true })` is set, a field-level `false` cannot opt out. Avoid with `useFieldArray`. |
 | `deps` | `string \| string[]` | Since 7.14.0. When this field's own validation runs (via its registered `onChange`/`onBlur`), the listed fields are also re-validated. Calling `trigger()` manually does not honor `deps`. |
 
 ## Notes
@@ -111,7 +111,14 @@ Options (`RegisterOptions`). Rules `required`, `maxLength`, `minLength`, `max`, 
 - Disabled inputs return `undefined` as their form value. To prevent edits while preserving the value, use `readOnly` or disable the entire `fieldset`.
 - Changing an input's `name` on each render re-registers it as a new field; keep names stable.
 - Input values and references are not automatically removed on unmount. Use `unregister` to remove them explicitly.
-- Calling `register` again on the same name merges the new options into the existing ones; options cannot be removed with `undefined` or `{}`. Use e.g. `register('test', { required: false })`.
+- Calling `register` again on the same name updates its validation rules. Validation rules omitted from the new options are removed; other registration settings may have their own update behavior.
+
+  ```javascript
+  register('test', { required: true });
+  register('test', {}); // ✅ removes the required rule
+  register('test', { required: false }); // ✅ explicitly disables the required rule
+  ```
+
 - Avoid the keywords `ref` and `_f` as names (conflict with type checks).
 - Custom Register: register inputs with `useEffect` as virtual inputs, then update the value with `setValue`:
 
@@ -134,11 +141,11 @@ Options (`RegisterOptions`). Rules `required`, `maxLength`, `minLength`, `max`, 
 
 - For controlled components, use `useController` / `Controller`.
 - If you also need the input's ref yourself, see [FAQs](../faqs/faqs.md) (How to share ref usage).
-- Source: https://react-hook-form.com/docs/useform/register (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/register (documentation master 7126dbe, fetched 2026-12-23)
 
 ### File input
 
-A file input's value is a `FileList`, not a string. `required` works as usual, use `validate` to check things like file size, and build a `FormData` from the files when you submit.
+A file input's value is a `FileList`, not a string. `required` works as usual, use `validate` to check things like file size, and build a `FormData` from the files when you submit. To upload files as soon as they are chosen, see [File uploads](../advanced/file-uploads.md).
 
 ```tsx
 import { useForm } from "react-hook-form"
@@ -215,6 +222,11 @@ From the v7.93.0 release notes:
 - "Fix native validation reporting on disabled group inputs (#14031)"
 - "Fix `register` retaining removed validation dependencies (#14062)"
 - "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
+
+From the v7.94.0 release notes:
+
+- "Fix `register` retaining stale field refs after remounting (#14107)"
+- "Fix `min` and `max` validation for time ranges crossing midnight (#14141)". For `type="time"`, a `min` later than `max` is treated as a range that crosses midnight.
 
 ## Related
 

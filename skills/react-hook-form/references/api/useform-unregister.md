@@ -49,23 +49,23 @@ export default function App() {
 
 With `register('yourDetails.firstName')` and `register('yourDetails.lastName')`:
 
-| Type | Call | Resulting value |
+| Type | Call | Result of `getValues()` |
 |------|------|-----------------|
 | `string` | `unregister("yourDetails")` | `{}` |
-| `string` | `unregister("yourDetails.firstName")` | `{ lastName: '' }` |
-| `string[]` | `unregister(["yourDetails.lastName"])` | `{ firstName: '' }` |
+| `string` | `unregister("yourDetails.firstName")` | `{ yourDetails: { lastName: '' } }` |
+| `string[]` | `unregister(["yourDetails.lastName"])` | `{ yourDetails: { firstName: '' } }` |
 
 Options:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `keepDirty` | `boolean` | `isDirty` and `dirtyFields` remain during this action. Does not guarantee the next user input will not update `isDirty`, because `isDirty` is measured against `defaultValues`. |
-| `keepTouched` | `boolean` | `touchedFields` no longer removes that input after unregister. |
-| `keepIsValid` | `boolean` | `isValid` remains during this action. For schema validation, adjust the schema according to the unregister. |
-| `keepError` | `boolean` | `errors` will not be updated. |
-| `keepValue` | `boolean` | Input's current `value` will not be updated. |
-| `keepDefaultValue` | `boolean` | Input's `defaultValue` defined in `useForm` remains. Only has an effect when the form's top-level `shouldUnregister` is `false` (the default); no-op when `shouldUnregister: true`. |
-| `keepIsValidating` | `boolean` | Since 7.51.0. `validatingFields`/`isValidating` state for the unregistered field is retained rather than cleared. |
+| `keepDirty` | `boolean` | Keep the field's entry in `dirtyFields` and preserve the current `isDirty` value during unregister. Later changes can recalculate `isDirty` against `defaultValues`. |
+| `keepTouched` | `boolean` | Keep the field's entry in `touchedFields`. |
+| `keepIsValid` | `boolean` | Keep the current `isValid` value during unregister. Later validation can update it; schema validation still includes the field unless you update the schema. |
+| `keepError` | `boolean` | Keep the field's entry in `errors`. |
+| `keepValue` | `boolean` | Keep the field's current value in the form values. |
+| `keepDefaultValue` | `boolean` | Keep the field's default value. With the default `shouldUnregister: false`, unregister removes the default unless this option is `true`. With `shouldUnregister: true`, unregister already retains the default, so this option has no effect. |
+| `keepIsValidating` | `boolean` | Since 7.51.0. Keep the field's entry in `validatingFields` and preserve the current `isValidating` value during unregister. |
 
 ## Notes
 
@@ -83,7 +83,7 @@ Options:
 
   {show && <input {...register("test")} />}
   ```
-- Source: https://react-hook-form.com/docs/useform/unregister (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/unregister (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -107,6 +107,12 @@ From the v7.91.0 release notes:
 From the v7.92.0 release notes:
 
 - "Fix `unregister` retaining descendant registrations when removing a parent (#13976)"
+
+From the v7.94.0 release notes:
+
+- "Fix `unregister` not removing fields after `reset` with `keepValues` (#14118)"
+- "Optimise `shouldUnregister` by unregistering unmounted fields in a single call (#14112)"
+- "Optimise `unregister` by combining value and state notifications (#14117)"
 
 ## Related
 
