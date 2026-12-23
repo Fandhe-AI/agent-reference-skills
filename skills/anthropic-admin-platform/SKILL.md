@@ -116,6 +116,7 @@ skills/anthropic-admin-platform/
       security-posture-roles.md
       security-posture-refused-saves.md
       efs-overview.md
+      efs-platforms.md
       efs-customer-owned-storage.md
       efs-customer-managed-keys.md
       efs-safety-cases-api.md

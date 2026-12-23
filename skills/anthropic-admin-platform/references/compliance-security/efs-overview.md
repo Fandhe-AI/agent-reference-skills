@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview, https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview, https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq / last verified: 2026-12-23 -->
 
 # Enterprise Frontier Safeguards (EFS)
 
@@ -31,7 +31,7 @@ Get access (Claude Platform):
 | Sealed Safety Data | Prompts, responses, and model reasoning, encrypted in Anthropic's format; your team can't read it, even in your own bucket |
 | Transcript | A readable copy of a prompt and response, for your team |
 | Safety Case / Safety Notice | A flagged-case record from automated safety monitoring / a message from Anthropic about one or more cases; neither contains prompts or responses |
-| Enterprise Data Controls | On Claude Platform, accepted together with the EFS terms: lets a workspace on Anthropic-managed storage use a customer-managed key or turn off Anthropic Human Review (either turns on Access Transparency for the organization) |
+| Enterprise Data Controls | On Claude Platform, accepted together with the EFS terms: lets a workspace on Anthropic-managed storage use a customer-managed key or turn off Anthropic Human Review (either turns on Access Transparency for that workspace) |
 
 ## Notes
 
@@ -44,11 +44,12 @@ Get access (Claude Platform):
 - Bucket provider by platform: Claude Platform uses Amazon S3 or Google Cloud Storage; Claude Platform on AWS uses Amazon S3; Claude Models on Google Cloud (Anthropic managed) uses Google Cloud Storage.
 - A request from a workspace on Legacy ZDR to a model that requires 30-day retention returns a 400 error unless Anthropic authorized your organization; send it from an EFS or Anthropic-managed workspace.
 - Distinct from Legacy ZDR and HIPAA readiness described in api-and-data-retention.md.
-- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview and https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview and https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/faq (retrieved 2026-12-23)
 - Not collected here (see the official pages): setup guides (`https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/setup-console`, `setup-claude-platform-on-aws`, `setup-claude-models-on-google-cloud-anthropic-managed`, `setup-amazon-bedrock`, `setup-google-cloud-agent-platform`), `https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage`, `https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/external-storage-manage`, `https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/flagged-cases`, `https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/safety-case-files`.
 
 ## Related
 
+- [efs-platforms.md](./efs-platforms.md)
 - [efs-customer-owned-storage.md](./efs-customer-owned-storage.md)
 - [efs-customer-managed-keys.md](./efs-customer-managed-keys.md)
 - [efs-safety-cases-api.md](./efs-safety-cases-api.md)

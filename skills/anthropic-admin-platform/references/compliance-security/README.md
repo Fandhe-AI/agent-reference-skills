@@ -43,3 +43,4 @@
 | Customer-managed keys with EFS | EFS / Enterprise Data Controls での CMEK 取り付け・失効・bucket キーとの関係 | [efs-customer-managed-keys.md](./efs-customer-managed-keys.md) |
 | Anthropic Human Review and Access Transparency (EFS) | Anthropic Human Review の無効化と Access Transparency イベント取得 | [efs-human-review-access-transparency.md](./efs-human-review-access-transparency.md) |
 | Safety Cases API (EFS, beta) | Safety Case / Safety Notice の取得・メッセージ読み取り・respond エンドポイント | [efs-safety-cases-api.md](./efs-safety-cases-api.md) |
+| EFS for your customers (beta) | 自社の顧客へ Enterprise Frontier Safeguards を提供する手順（適格性・user profile・バケット） | [efs-platforms.md](./efs-platforms.md) |
