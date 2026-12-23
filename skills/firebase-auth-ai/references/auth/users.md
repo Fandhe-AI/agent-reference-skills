@@ -34,7 +34,9 @@ if (user !== null) {
 - Users have a fixed set of basic properties (unique ID, primary email, name, photo URL). Store other properties in another service, such as Cloud Firestore.
 - Email and password sign-up fills only the email; a federated provider fills the profile from its information; with custom auth you add the information yourself.
 - The current user persists across page refreshes and restarts. After sign-out, references you keep to the user object remain functional.
-- Auth listeners are notified when Auth initializes with a signed-in user (or after a redirect), on sign-in and sign-out, and when the access token is refreshed (expiry, password change, or re-authentication).
+- `onAuthStateChanged` reports the sign-in state: Auth initializing with a signed-in user (or after a redirect), sign-in, and sign-out.
+- `onIdTokenChanged` reports ID token changes: sign-in, sign-out, and token refresh (for example after expiry, password change, or re-authentication). Expiry alone does not trigger it.
+- Adapted: the official page says that an Auth listener is notified in all of these cases, token refresh included. On the Web, only `onIdTokenChanged` covers token refresh; see <https://firebase.google.com/docs/reference/js/auth> (retrieved 2026-12-23).
 - You can disable end-user account creation and deletion in the console settings (per tenant with a REST request); end users then get `auth/admin-restricted-operation`, which your UI should handle.
 - An email is verified if the user completes the verification flow or a trusted provider verified it. Trusted: Google (`@gmail.com`), Yahoo (`@yahoo.com`), Microsoft (`@outlook.com`, `@hotmail.com`), Apple. Untrusted: Facebook, Twitter, GitHub, Google, Yahoo, and Microsoft for domains they didn't issue, and unverified email and password.
 - With the same email: untrusted then untrusted, or trusted then untrusted, throws an error that requires [account linking](./web-account-linking.md). Untrusted then trusted: the trusted provider overwrites the untrusted one, and signing in again with the untrusted one errors. Trusted then a different trusted: both are linked.

@@ -194,7 +194,7 @@ function handleChromeMessages(message, sender, sendResponse) {
 
 #### 4. Set it up from the service worker
 
-Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, log only the error code, and make `getAuth` an `async` function so that a `sendMessage` failure reaches the caller.
+Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, log only the error code, make `getAuth` an `async` function so that a `sendMessage` failure reaches the caller, and rethrow the error in `firebaseAuth` so that a failure isn't returned as a result.
 
 ```javascript
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
@@ -262,8 +262,8 @@ async function firebaseAuth() {
                       ' uses Google by default.');
       } else {
         console.error(err.code);
-        return err;
       }
+      throw err;
     })
     .finally(closeOffscreenDocument)
 
@@ -271,7 +271,7 @@ async function firebaseAuth() {
 }
 ```
 
-Calling `firebaseAuth()` in the service worker creates the offscreen document, loads the site in the iframe, and proxies the result back.
+Calling `firebaseAuth()` in the service worker creates the offscreen document, loads the site in the iframe, and proxies the result back. `firebaseAuth()` rejects when authentication fails, so call it inside `try`/`catch`.
 
 ## Options / Props
 
@@ -290,6 +290,7 @@ Calling `firebaseAuth()` in the service worker creates the offscreen document, l
 - Adapted: the official iframe script acts on any `message` event and replies to whatever origin embedded the page, and the offscreen script does not check the sender. Both now verify the origin and source.
 - Adapted: the official offscreen script posts `initAuth` without waiting for the iframe to load, so the first request can be lost. The iframe page now sends `{iframeReady: true}` after registering its listener, and the offscreen script waits for it.
 - Adapted: the official `getAuth` uses an `async` Promise executor, so a rejected `sendMessage` leaves the promise pending and the offscreen document is never closed. `getAuth` is now an `async` function that throws `FirebaseError`.
+- Adapted: the official `firebaseAuth` handles the error in `.catch` without rethrowing, so a failed sign-in resolves like a successful one. It now rethrows after logging, and `.finally` still closes the offscreen document.
 - Adapted: the official manifest is not valid JSON without the colon, and the official service worker script has a duplicate `getAuth` declaration and assigns the undeclared `creating` variable.
 
 ## Related
