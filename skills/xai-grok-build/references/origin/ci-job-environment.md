@@ -44,7 +44,7 @@ on the same commit. A job that never reads git can opt out and keep hitting
 the cache across commits that leave its inputs unchanged:
 
 ```typescript
-lint: { inputs: ["src/**"], egress: { allow: [] }, checkout: { git: false }, steps: ["npm run lint"] },
+lint: { inputs: ["src/**", "package.json"], egress: { allow: [] }, checkout: { git: false }, steps: ["npm run lint"] },
 ```
 
 Without `.git`, a job with narrow `inputs` gets files dated 1970.
@@ -232,7 +232,7 @@ six-hour limit, which ends any job still running, with or without its own
 
 ## Notes
 
-- The examples are reproduced as written in the source. Some narrow `inputs` lists show only the source directories; in a real configuration, also list the files each command reads, such as `package.json`, a lockfile or a `Makefile`.
+- Adapted (not in the official docs): `"package.json"` was added to the `inputs` of the `lint` example, so that the command finds the files it reads.
 - Source: https://docs.grok.com/build/agents-window/origin/ci/job-environment (retrieved 2026-12-23)
 
 ## Related

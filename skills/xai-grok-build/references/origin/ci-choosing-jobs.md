@@ -115,7 +115,7 @@ because their check would pass without the job deciding anything.
 
 ```typescript
 jobs["schema-check"] = {
-  inputs: ["schema/**"],
+  inputs: ["schema/**", "Makefile"],
   reportWhenUnselected: "skipped",
   steps: ["make schema-check"],
 };
@@ -213,10 +213,10 @@ import { origin, type EvalCtx, type JobSpec } from "@origin/ci";
 
 origin((ctx: EvalCtx) => {
   const jobs: Record<string, JobSpec> = {
-    test: { inputs: ["src/**"], steps: ["make test"] },
+    test: { inputs: ["src/**", "Makefile"], steps: ["make test"] },
   };
   if (ctx.event === "push" && ctx.branch === "main") {
-    jobs.publish = { needs: ["test"], inputs: ["src/**"], steps: ["make publish"] };
+    jobs.publish = { needs: ["test"], inputs: ["src/**", "Makefile"], steps: ["make publish"] };
   }
   return { on: { pull_request: true, push: { branches: ["main"] } }, jobs };
 });
@@ -243,10 +243,10 @@ and `exists` refuses a path outside a nested config's own directory. This
 import { exists, origin, type JobSpec } from "@origin/ci";
 
 const jobs: Record<string, JobSpec> = {
-  test: { image: "node:22", inputs: ["src/**"], steps: ["npm test"] },
+  test: { image: "node:22", inputs: ["src/**", "package.json"], steps: ["npm test"] },
 };
 if (exists("apps/web/e2e/smoke.ts")) {
-  jobs.e2e = { image: "node:22", inputs: ["src/**", "e2e/**"], steps: ["npm run e2e"] };
+  jobs.e2e = { image: "node:22", inputs: ["src/**", "e2e/**", "package.json"], steps: ["npm run e2e"] };
 }
 
 origin({ jobs });
@@ -313,7 +313,7 @@ a new head always replaces the previous run.
 
 ## Notes
 
-- The examples are reproduced as written in the source. Some narrow `inputs` lists show only the source directories; in a real configuration, also list the files each command reads, such as `package.json`, a lockfile or a `Makefile`.
+- Adapted (not in the official docs): `"Makefile"` or `"package.json"` was added to the `inputs` of the `schema-check`, `test`, `publish` and `e2e` examples, so that the command finds the files it reads.
 - Source: https://docs.grok.com/build/agents-window/origin/ci/choosing-jobs (retrieved 2026-12-23)
 
 ## Related
