@@ -62,6 +62,29 @@ Adapted (not in the official docs): the placeholder `proxy port` (with a space, 
 ./mcdc discover ssh -u USER -a '-o' -a 'ProxyCommand=nc -X 5 -x 127.0.0.1:PROXY_PORT %h %p' IP_HOSTNAME
 ```
 
+### Verify SSH host keys
+
+By default (`--ssh-client native` on Linux), `mcdc` uses the `ssh` binary and the local SSH configuration of the CLI host, such as `~/.ssh/config` and `~/.ssh/known_hosts`. Embedded mode (`--ssh-client embedded`) verifies server host keys using trust on first use and stores them in `~/.ssh/known_hosts` on Linux, `%USERPROFILE%\.ssh\known_hosts` on Windows, or `known_hosts` in the `mcdc` configuration directory if a home directory is not available. It records each host key on first connection and rejects later connections if that key changes (see [troubleshoot-discovery-client-cli.md](../migration-center-import-assets/troubleshoot-discovery-client-cli.md)).
+
+The `--ssh-known-hosts` and `--insecure-ignore-host-key` flags apply only to embedded mode (the default on Windows; requires `--ssh-client embedded` on Linux). To verify server host keys strictly against a specific `known_hosts` file in embedded mode, use `--ssh-known-hosts`:
+
+```bash
+./mcdc discover ssh --ssh-client embedded --ssh-known-hosts KNOWN_HOSTS_PATH -u USER IP_HOSTNAME
+```
+
+Replace `KNOWN_HOSTS_PATH` with the path to an existing OpenSSH `known_hosts` file. In this mode, the `mcdc` CLI rejects connections to hosts that aren't already in that file or whose host keys don't match.
+
+On Linux in default (`--ssh-client native`) mode, pass `UserKnownHostsFile` and `StrictHostKeyChecking=yes` with `-a` instead:
+
+```bash
+./mcdc discover ssh -u USER \
+  -a '-o' -a 'UserKnownHostsFile=KNOWN_HOSTS_PATH' \
+  -a '-o' -a 'StrictHostKeyChecking=yes' \
+  IP_HOSTNAME
+```
+
+The source also documents how to skip host key verification (the `--insecure-ignore-host-key` flag in embedded mode, and SSH options passed with `-a` in default mode). Its warning: "Disabling host key verification exposes SSH connections and credentials to on-path attacks. Use these options only in trusted networks or ephemeral environments where host keys change frequently."
+
 ### Remote over WMI (Windows targets, Windows `mcdc` CLI only)
 
 ```text
@@ -142,7 +165,8 @@ Copy the file to the `mcdc` CLI host and import it (replace `PATH_TO_TAR`):
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/migration-center/docs/run-guest-discovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/run-guest-discovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/release-notes?hl=en (HTML version; the `.md.txt` twin doesn't contain the 6.3.16 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The twin shows each command for Linux (`./mcdc`) and Windows (`mcdc.exe`); most Windows forms, the `-v` variant for default SSH mode, and the tar file layout block are omitted.
 - Snippet taken from https://docs.cloud.google.com/migration-center/docs/download-collector-cli (guest collection script downloads). Adapted from the official docs: the source writes `curl -O "https://mc-release.storage.googleapis.com/mcdc/$(curl -s https://mc-release.storage.googleapis.com/mcdc/latest)/mcdc-linux-collect.sh"`.
 - Adapted from the official docs: the source writes the SOCKS proxy example as `-x 127.0.0.1:proxy port %h %p`; the example uses `PROXY_PORT`.
@@ -154,7 +178,9 @@ Copy the file to the `mcdc` CLI host and import it (replace `PATH_TO_TAR`):
 - Adapted from the official docs: the source says "Enter the password when prompted, or use `sshpass` to pass the password" and shows `sshpass -p password mcdc discover ssh IP_ADDRESS`; that command is not reproduced because it puts the password on the command line, and the prompt route is shown instead.
 - Passing a password on the command line (`--passphrase PASSWORD`, `--password PASSWORD` in embedded mode, which the source describes as the way "To specify the password on the command line") exposes it in the shell history and process list; prefer default mode with the prompt.
 - Source inconsistency: the embedded-mode examples use `--passphrase PASSWORD` with password login and `--password PASSWORD` with a key file; no verification source settles which flag the CLI accepts for which secret.
-- Supported SSH modes on Linux: default uses the `ssh` binary and local configuration files such as `~/.ssh/config`; embedded uses the built-in library and needs `-i` for a private key.
+- Supported SSH modes on Linux: default (`native`) uses the `ssh` binary and local configuration files such as `~/.ssh/config`; embedded uses the built-in library, does not read `~/.ssh/config`, and needs `-i` for a private key.
+- Trust-on-first-use verification in the embedded SSH client arrived with discovery client 6.3.16 (release notes, 2026-12-05).
+- Adapted from the official docs: the commands that skip host key verification (`--insecure-ignore-host-key`, and `-a` options that set `StrictHostKeyChecking=no` with `UserKnownHostsFile=/dev/null`) are not reproduced; the text states that they exist and quotes the source warning.
 - The `discover` commands connect to real hosts with real credentials; try them on a few test machines first.
 
 ## Related
