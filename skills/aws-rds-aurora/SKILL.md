@@ -10,7 +10,7 @@ user-invocable: false
 AWS (Amazon Web Services) の Amazon RDS / Amazon Aurora 系スキル。**機械生成分（`references/api/` の 4 モデルと `references/iam-actions/` の 5 prefix）はすべて収録済み**。
 
 - 収録済み: `dsql`（Amazon Aurora DSQL、16 operation）・`pi`（Performance Insights、14 operation）・`rds-data`（RDS Data API、6 operation）の全 operation とデータ型（各 `operations-1.md`・`shapes-1.md`）。各 operation に HTTP 要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
-- 収録済み: `rds`（Amazon Relational Database Service）の全 operation（`operations-1.md`〜`operations-9.md`、193 件）とデータ型（`shapes-1.md`〜`shapes-4.md`）
+- 収録済み: `rds`（Amazon Relational Database Service）の全 operation（`operations-1.md`〜`operations-8.md`、168 件）とデータ型（`shapes-1.md`〜`shapes-3.md`）
 - 収録済み: IAM アクション・リソース型・condition key（`references/iam-actions/` の `dsql`・`pi`・`rds`（`rds-1.md`・`rds-2.md` の 2 分割）・`rds-data`・`rds-db`）。`rds-db` は Amazon RDS IAM Authentication の IAM prefix で、API モデルは無い
 - 未収録: 手書きガイド（範囲は未定）
 
@@ -39,7 +39,7 @@ skills/aws-rds-aurora/
         shapes-1.md
       rds/
         README.md                 # operation とデータ型
-        operations-1.md           # operation（operations-9.md まで）
+        operations-1.md           # operation（operations-8.md まで）
         operations-2.md
         operations-3.md
         operations-4.md
@@ -47,11 +47,9 @@ skills/aws-rds-aurora/
         operations-6.md
         operations-7.md
         operations-8.md
-        operations-9.md
-        shapes-1.md               # データ型（4 分割）
+        shapes-1.md               # データ型（3 分割）
         shapes-2.md
         shapes-3.md
-        shapes-4.md
     iam-actions/                  # 機械生成: Service Authorization Reference
       README.md
       dsql.md
@@ -73,8 +71,8 @@ skills/aws-rds-aurora/
 補足:
 
 - operation は README の名前から `operations-1.md#<小文字の operation 名>` へ。型は `shapes-1.md` の `### <型名>` 見出しで引ける
-- `rds` の型は `shapes-1.md`〜`shapes-4.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
-- `rds` の operation は README の名前から `operations-1.md`〜`operations-9.md` のいずれかの `#<小文字の operation 名>` へ
+- `rds` の型は `shapes-1.md`〜`shapes-3.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
+- `rds` の operation は README の名前から `operations-1.md`〜`operations-8.md` のいずれかの `#<小文字の operation 名>` へ
 - IAM アクション・リソース型・condition key は `references/iam-actions/README.md` から `dsql.md` / `pi.md` / `rds-1.md`・`rds-2.md` / `rds-data.md` / `rds-db.md` へ
 - `rds` の IAM は 2 分割。Actions・Resource types・Condition keys と operation 対応表の前半は `rds-1.md`、対応表の続きは `rds-2.md`
 - `rds-db` は operation 対応表を持たない
