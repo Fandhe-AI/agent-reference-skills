@@ -14,7 +14,7 @@ Browsers and other runtimes that the JavaScript SDK supports, scripts to allow i
 Content-Security-Policy: require-trusted-types-for 'script'; trusted-types firebase-js-sdk-policy
 ```
 
-This example only restricts the script URLs that code can set. If your policy also has `script-src`, allow the scripts in the table below.
+This example only turns on Trusted Types; it does not list which scripts may load. If your policy also has `script-src`, allow the scripts in the table below.
 
 ### Cloud Storage uploads in React Native
 
