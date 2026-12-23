@@ -147,3 +147,4 @@ struct OrchestratorProfile: LanguageModelSession.DynamicProfile {
 - Modifier precedence, highest first: call-site `GenerationOptions`, innermost dynamic profile or profile modifier, then outer dynamic profile modifiers. Life cycle callbacks accumulate across nested profiles.
 - Append conditional instructions and tools in place to benefit from key-value caching (see `kv-caching.md`).
 - Origami runs on the on-device `SystemLanguageModel` by default; routing through `PrivateCloudComputeLanguageModel` also needs the managed PCC entitlement.
+- The `.onToolOutput` closure parameters were checked against https://developer.apple.com/documentation/foundationmodels/composing-dynamic-sessions-with-instructions-and-profiles (fetched 2026-12-23).

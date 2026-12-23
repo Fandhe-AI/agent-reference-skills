@@ -54,6 +54,7 @@ Prompts typically contain content sourced directly from the user, though you may
 ## Notes
 
 - Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+ (both types).
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

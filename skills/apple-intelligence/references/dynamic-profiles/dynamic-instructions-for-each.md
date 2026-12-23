@@ -30,6 +30,7 @@ init(_ data: Data, id: KeyPath<Data.Element, ID>, @DynamicInstructionsBuilder co
 
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - Don't use this type directly. Instead, use `DynamicInstructions.ForEach` within the `body` of your `DynamicInstructions`.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

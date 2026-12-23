@@ -47,6 +47,7 @@ if selectedModel.capabilities.contains(.guidedGeneration) {
 
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - When a model doesn't support a capability, the framework can refuse to dispatch incompatible requests to the executor and throw `LanguageModelError.unsupportedCapability(_:)` instead.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

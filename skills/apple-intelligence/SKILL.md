@@ -17,7 +17,6 @@ Apple Intelligence の開発者向け API を扱うリファレンススキル�
 - 出典: https://developer.apple.com/documentation/foundationmodels 、https://developer.apple.com/documentation/evaluations 。取得経路は DocC JSON (`/tutorials/data/documentation/<path>.json`)、取得日 2026-10-16、2026-12-23 に再取得して差分のあったページを更新（URL に版数なし。更新したページの取得日は各ページの Notes）
 - 現行 SDK は iOS 27。2026-12-23 の取得分（27.3 まで）に beta フラグなし
 - Foundation Models: iOS / iPadOS / macOS / Mac Catalyst / visionOS 26.0+、watchOS 27.0+。多くのシンボルは tvOS 27.0+ にも対応（`SystemLanguageModel` 系・`PrivateCloudComputeLanguageModel`・`OCRTool` 等は対象外。各ページの Availability を参照）
-- tvOS の未追従: `structured-output/` の `convertible-generated-content` / `dynamic-generation-schema` / `generable-macro` / `generable` / `generated-content` / `generation-guide` / `generation-schema` の Availability 行
 - Evaluations: 27.0+（Xcode 27.0+）
 - `Data*Representable`: iOS 27.2+（正式）
 - `ImageCreator`: 27.0 で deprecated

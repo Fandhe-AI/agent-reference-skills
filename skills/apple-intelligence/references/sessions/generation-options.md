@@ -46,6 +46,7 @@ Initializers: `init(samplingMode:temperature:maximumResponseTokens:)`, `init(sam
 - When a property is `nil`, the framework defers to the underlying `LanguageModel` to select an appropriate value. Each model, and each version of a given model, may pick a different default, and the framework doesn't guarantee a specific value or that the value remains stable across OS or model updates.
 - A model builds its response in a loop; at each iteration it produces a probability distribution over its vocabulary. The sampling mode controls how a token is selected from that distribution.
 - `sampling` and `init(sampling:temperature:maximumResponseTokens:)` are marked deprecated; use `samplingMode`.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

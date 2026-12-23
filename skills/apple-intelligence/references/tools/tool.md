@@ -56,6 +56,7 @@ struct FindContacts: Tool {
 - You control the life cycle of your tool, so you can track state between calls to the model.
 - Providing tools contributes to the context window usage: the framework puts the tool definitions (name, description, parameter information) in the prompt.
 - Distinct from cloud API tool calling, structured outputs and guardrails: see openai-agents, openai-api-core and anthropic-api-tools-mcp for those platforms. This page covers the on-device Foundation Models `Tool` protocol.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

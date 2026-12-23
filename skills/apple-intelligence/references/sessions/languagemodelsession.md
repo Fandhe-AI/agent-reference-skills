@@ -55,6 +55,7 @@ Nested types listed on the page: `LanguageModelSession.Response`, `.ResponseStre
 - The framework records each call to the model in a `Transcript` that includes all prompts and responses. If the session exceeds the available context size, it throws `LanguageModelError.contextSizeExceeded(_:)`.
 - Use Instruments to analyze token consumption and to look for optimizations such as `prewarm(promptPrefix:)`.
 - Distance: this page covers Apple's Foundation Models framework itself. Third-party `LanguageModel` conformances such as `ClaudeLanguageModel` are documented in the anthropic-models-sdks skill.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

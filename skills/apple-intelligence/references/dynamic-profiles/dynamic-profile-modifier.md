@@ -44,6 +44,7 @@ struct ModifiedDynamicProfile<Content, Modifier> where Content : LanguageModelSe
 
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (all three types).
 - Apply a modifier with `DynamicProfile.modifier(_:)`, which returns `some LanguageModelSession.DynamicProfile`.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

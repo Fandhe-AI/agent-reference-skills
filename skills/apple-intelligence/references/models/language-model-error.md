@@ -47,6 +47,7 @@ Each case has an associated information type of the same name (capitalized).
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - The enum is `@nonexhaustive`; handle unknown cases.
 - If the app deploys to iOS 26, macOS 26, or visionOS 26, where this error is unavailable, use an availability check and fall back to `LanguageModelSession.GenerationError` (deprecated).
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

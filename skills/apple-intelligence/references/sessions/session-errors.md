@@ -64,6 +64,7 @@ Other members: `Context` (the context in which the error occurred), `Refusal` (a
 - Availability: `LanguageModelSession.Error` is iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+. `LanguageModelSession.GenerationError` is iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+ (no tvOS or watchOS listed).
 - If your app deploys to iOS 26, macOS 26, or visionOS 26, where `LanguageModelSession.Error` is unavailable, use an availability check and fall back to `LanguageModelSession.GenerationError`.
 - Deprecated: when your app is built against Xcode 27 or later, the framework throws `LanguageModelError`, `SystemLanguageModel.Error`, or `LanguageModelSession.Error` instead of `GenerationError`. Apps built against Xcode 26 continue to receive `LanguageModelSession.GenerationError`.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 
