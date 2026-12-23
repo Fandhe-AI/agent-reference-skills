@@ -154,6 +154,7 @@ Configuration for SSH access to a Container instance through Wrangler. Applies t
 - Docs quirk: the `observability` option is listed twice in the source option list (once as "Overrides the root Worker observability configuration", once with the sub-keys); merged here.
 - Container runtime behavior and the Durable Object Container API are documented by the Containers docs.
 - Container runtime variables: the 2026-11-14 official page says to pass them to `ctx.container.start()`; the previous revision pointed to secret bindings or `envVars` on the Container class.
+- wrangler 4.176.0 (release note): with the default scheduling policy, images built from a Dockerfile are pushed to the managed registry for `constraints.jurisdiction` (`eu`: `eu.registry.cloudflare.com`; `fedramp`: `frm.registry.cloudflare.com`; `us`: `us.registry.cloudflare.com`). An existing Container with a jurisdiction gets a new image reference on its next deployment, which starts a rollout even when the image is otherwise unchanged. The release note also lists `us`, while the official configuration page lists only `"eu"` and `"fedramp"` as valid values. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0
 - Source: https://developers.cloudflare.com/workers/wrangler/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
 ## Related
