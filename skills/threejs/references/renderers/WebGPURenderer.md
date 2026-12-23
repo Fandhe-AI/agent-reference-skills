@@ -4,6 +4,8 @@ The modern renderer for three.js. Targets WebGPU when available and automaticall
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the class JSDoc has no example; this minimal setup follows its description.
+
 ```js
 import * as THREE from 'three/webgpu';
 
