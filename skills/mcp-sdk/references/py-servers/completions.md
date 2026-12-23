@@ -1,0 +1,221 @@
+---
+source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/completions.md
+---
+
+# Completions
+
+A client building a UI on top of your server wants to autocomplete argument values as the user types: language names, repository names, file paths.
+
+**Completions** are how your server supplies those suggestions.
+
+## Signature / Usage
+
+### Something worth completing
+
+Completions apply to exactly two things: the arguments of a **prompt** and the parameters of a **resource template**. So start with a server that has one of each:
+
+`server.py`:
+
+```python
+from mcp.server import MCPServer
+
+mcp = MCPServer("GitHub Explorer")
+
+
+@mcp.resource("github://repos/{owner}/{repo}")
+def github_repo(owner: str, repo: str) -> str:
+    """A GitHub repository."""
+    return f"Repository: {owner}/{repo}"
+
+
+@mcp.prompt()
+def review_code(language: str, code: str) -> str:
+    """Review a snippet of code."""
+    return f"Review this {language} code:\n{code}"
+```
+
+Nothing here is about completions yet.
+
+- `review_code` takes a `language`. A user shouldn't have to guess which spellings you accept.
+- `github_repo` takes an `owner` and a `repo`. Free-text boxes for both make a bad form.
+
+### The completion handler
+
+Add **one** function decorated with `@mcp.completion()`:
+
+`server.py`:
+
+```python
+from mcp.server import MCPServer
+from mcp.types import Completion, CompletionArgument, CompletionContext, PromptReference, ResourceTemplateReference
+
+mcp = MCPServer("GitHub Explorer")
+
+LANGUAGES = ["go", "javascript", "python", "rust", "typescript"]
+
+
+@mcp.resource("github://repos/{owner}/{repo}")
+def github_repo(owner: str, repo: str) -> str:
+    """A GitHub repository."""
+    return f"Repository: {owner}/{repo}"
+
+
+@mcp.prompt()
+def review_code(language: str, code: str) -> str:
+    """Review a snippet of code."""
+    return f"Review this {language} code:\n{code}"
+
+
+@mcp.completion()
+async def handle_completion(
+    ref: PromptReference | ResourceTemplateReference,
+    argument: CompletionArgument,
+    context: CompletionContext | None,
+) -> Completion | None:
+    if isinstance(ref, PromptReference) and argument.name == "language":
+        return Completion(values=[lang for lang in LANGUAGES if lang.startswith(argument.value)])
+    return None
+```
+
+- There is one handler per server. Every completion request lands here, and you branch on what's being completed.
+- It must be `async def`: the SDK awaits it.
+- It receives three arguments:
+  - `ref`: *which* prompt or resource template, as a `PromptReference` or a `ResourceTemplateReference`. `isinstance` is how you tell them apart.
+  - `argument`: `argument.name` is the argument being completed, `argument.value` is what the user has typed so far.
+  - `context`: the arguments already resolved. Ignore it for now.
+- You return a `Completion(values=[...])`, or `None` when you have nothing to offer.
+
+#### Try it
+
+Drive it with the in-memory `Client` from **[Testing](../py-get-started/testing.md)**. Call `client.complete()` with `ref=PromptReference(name="review_code")` and `argument={"name": "language", "value": "py"}`:
+
+```python
+result.completion.values  # ['python']
+```
+
+- `ref` is the same reference type your handler receives.
+- `argument` is a plain dict with exactly two keys, `name` and `value`.
+
+Send an empty `value` and you get the whole list back. `lang.startswith("")` is true for every language:
+
+```python
+result.completion.values  # ['go', 'javascript', 'python', 'rust', 'typescript']
+```
+
+Ask about `code` (an argument your handler doesn't recognise) and it returns `None`, which the SDK turns into an empty list:
+
+```python
+result.completion.values  # []
+```
+
+`None` means *"no suggestions"*, never an error. A UI falls back to a plain text box.
+
+### A capability you never declared
+
+Registering the handler is the declaration. Connect a client and look:
+
+```python
+client.server_capabilities.completions  # CompletionsCapability()
+```
+
+You didn't list `completions` anywhere. The SDK saw the handler and declared the capability for you. Every *optional* capability works this way: the handler is the declaration. (The three primitives are not optional: `MCPServer` always declares those, handlers or not.)
+
+### Dependent arguments
+
+`github://repos/{owner}/{repo}` has two parameters, and the useful values for `repo` depend on which `owner` was picked first.
+
+That's what `context` is for. It carries the arguments the user has **already resolved**:
+
+`server.py`:
+
+```python
+from mcp.server import MCPServer
+from mcp.types import Completion, CompletionArgument, CompletionContext, PromptReference, ResourceTemplateReference
+
+mcp = MCPServer("GitHub Explorer")
+
+LANGUAGES = ["go", "javascript", "python", "rust", "typescript"]
+
+REPOS_BY_OWNER = {
+    "modelcontextprotocol": ["python-sdk", "typescript-sdk", "inspector"],
+    "pydantic": ["pydantic", "pydantic-ai", "logfire"],
+}
+
+
+@mcp.resource("github://repos/{owner}/{repo}")
+def github_repo(owner: str, repo: str) -> str:
+    """A GitHub repository."""
+    return f"Repository: {owner}/{repo}"
+
+
+@mcp.prompt()
+def review_code(language: str, code: str) -> str:
+    """Review a snippet of code."""
+    return f"Review this {language} code:\n{code}"
+
+
+@mcp.completion()
+async def handle_completion(
+    ref: PromptReference | ResourceTemplateReference,
+    argument: CompletionArgument,
+    context: CompletionContext | None,
+) -> Completion | None:
+    if isinstance(ref, PromptReference) and argument.name == "language":
+        return Completion(values=[lang for lang in LANGUAGES if lang.startswith(argument.value)])
+    if isinstance(ref, ResourceTemplateReference) and argument.name == "repo":
+        if context is None or context.arguments is None:
+            return None
+        repos = REPOS_BY_OWNER.get(context.arguments.get("owner", ""), [])
+        return Completion(values=[repo for repo in repos if repo.startswith(argument.value)])
+    return None
+```
+
+- The new branch fires for the template's `repo` parameter.
+- `context.arguments` is a `dict[str, str] | None` of the values picked so far (here, `owner`).
+- No `owner` yet means no sensible suggestions, so the handler returns `None`.
+
+The client sends those resolved values with `context_arguments=`. This time `ref` is a `ResourceTemplateReference(uri="github://repos/{owner}/{repo}")`. Ask for `repo` with an empty `value` and pass `context_arguments={"owner": "modelcontextprotocol"}`:
+
+```python
+result.completion.values  # ['python-sdk', 'typescript-sdk', 'inspector']
+```
+
+Drop `context_arguments=` and the same call returns `[]`. The handler can't know which repos to offer until it knows the owner.
+
+### Long lists
+
+A response holds at most **100 values**, so put the best matches first. If you return 300, the SDK sends the first 100 with `total=300` and `has_more=True`, which lets a UI show *"and 200 more"*.
+
+If you shorten the list yourself, with a `LIMIT` in a query for example, set `has_more=True` on the `Completion`, and `total=` if you know it.
+
+### Recap
+
+- Completions are suggestions for **prompt arguments** and **resource template parameters**. Nothing else.
+- `@mcp.completion()` registers the one handler. It's `async def (ref, argument, context) -> Completion | None`.
+- Branch on `isinstance(ref, ...)` and on `argument.name`. Filter by `argument.value` yourself.
+- `None` becomes an empty list. It is never an error.
+- `context.arguments` holds the already-resolved values; the client supplies them as `context_arguments=`.
+- The `completions` capability appears the moment you register the handler. Without it, the request is `Method not found`.
+
+Suggestions help while the user is still *filling in* a prompt or template; to ask them a question in the *middle* of a tool call, you want **[Elicitation](../py-handlers/elicitation.md)**. Everything a tool can return besides text is **[Images, audio & icons](./media.md)**.
+
+## Notes
+
+- Tip (section: The completion handler): `argument.value` is the prefix the user has typed. The SDK does **not** filter for you. The `startswith` is yours to write.
+- Check (section: A capability you never declared): Go back to the first `server.py` (the one with no handler) and ask it anyway. The call fails with a JSON-RPC error:
+
+  ```text
+  Method not found
+  ```
+
+  And `client.server_capabilities.completions` is `None`. That's the point of the capability: a well-behaved client checks it and never sends the request you can't answer.
+- Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/completions.md (pinned to v2.4.1, retrieved 2026-12-23)
+- Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/completions/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)
+- Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/completions/tutorial002.py (pinned to v2.4.1, retrieved 2026-12-23)
+- Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/completions/tutorial003.py (pinned to v2.4.1, retrieved 2026-12-23)
+
+## Related
+
+- [Testing](../py-get-started/testing.md)
+- [Elicitation](../py-handlers/elicitation.md)
+- [Media](./media.md)
