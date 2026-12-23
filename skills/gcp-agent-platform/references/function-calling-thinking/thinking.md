@@ -16,7 +16,7 @@ The source uses the placeholder `THINKING_LEVEL_VALUE`; replace it with a value 
 
 Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials (locally `gcloud auth application-default login`; gcp-auth.md in overview-setup-sdk). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
-Adapted (not in the official docs): the comment drops `XHIGH`, which the per-model table gives only for Gemini 4 Hydrogen, not Gemini 3.5 Flash (Notes).
+Adapted (not in the official docs): the comment drops `XHIGH`, which the per-model table doesn't give for Gemini 3.5 Flash (Notes).
 
 ```python
 from google import genai
@@ -50,7 +50,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): `model="gemini-3.5-flash"` is written `model="gemini-2.5-flash"`, the model of the source's Node.js `thinkingBudget` sample (Notes).
+Adapted (not in the official docs): `model="gemini-3.8-flash"` is written `model="gemini-2.5-flash"`, the model of the source's Java sample (Notes).
 
 ```python
 from google import genai
@@ -117,9 +117,15 @@ Thought signatures are encrypted representations of the model's internal reasoni
 
 | Model | Supported `thinking_level` values | Default |
 |---|---|---|
+| [Gemini Robotics ER 2 Streaming](https://docs.cloud.google.com/gemini/platform/models/gemini/robotics-er-2-streaming) preview | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
 | [Gemini Robotics ER 2](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/robotics-er-2) preview | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
+| [Gemini 4 Neon for cyber](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon#cyber) | `LOW`, `MEDIUM`, `HIGH`, `XHIGH` | `HIGH` |
+| [Gemini 4 Neon](https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon) | `LOW`, `MEDIUM`, `HIGH`, `XHIGH` | `HIGH` |
+| [Gemini Nano Banana 3](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3) | `MINIMAL`, `MEDIUM`, `HIGH` | `MEDIUM` |
 | [Gemini Nano Banana 2.1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/nano-banana-2-1) | `MINIMAL`, `MEDIUM`, `HIGH` | `MEDIUM` |
 | [Gemini 4 Hydrogen](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-hydrogen) | `LOW`, `MEDIUM`, `HIGH`, `XHIGH` | `HIGH` |
+| [Gemini Helium for cyber](https://docs.cloud.google.com/gemini/platform/models/gemini/helium#cyber) | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH` | `HIGH` |
+| [Gemini Helium](https://docs.cloud.google.com/gemini/platform/models/gemini/helium) | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH`, `XHIGH` | `HIGH` |
 | [Gemini 4 Carbon for cyber](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon#cyber) | `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
 | [Gemini 4 Carbon](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon) | `LOW`, `MEDIUM`, `HIGH` | `MEDIUM` |
 | [Gemini 4 Argon Cyber Permissive](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon#cyber) | `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
@@ -133,8 +139,8 @@ Thought signatures are encrypted representations of the model's internal reasoni
 | [Gemini 3.1 Pro](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-pro) preview | `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
 | [Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-lite-image) | `MINIMAL`, `HIGH` | `MINIMAL` |
 | [Gemini 3.1 Flash-Lite](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-lite) | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `MINIMAL` |
-| [Gemini 3.1 Flash Image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-image) | `MINIMAL`, `HIGH` | `MINIMAL` |
-| [Gemini 3 Pro Image](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-pro-image) | `HIGH` | `HIGH` |
+| [Gemini 3.1 Flash Image (Nano Banana 2)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-1-flash-image) | `MINIMAL`, `HIGH` | `MINIMAL` |
+| [Gemini 3 Pro Image (Nano Banana Pro)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-pro-image) | `HIGH` | `HIGH` |
 | [Gemini 3 Flash](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-flash) preview | `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` | `HIGH` |
 
 ### Supported `thinking_budget` values (Gemini 2.5)
@@ -149,26 +155,27 @@ Thought signatures are encrypted representations of the model's internal reasoni
 
 | Value | Description |
 |---|---|
-| `MINIMAL` | Uses the fewest possible thinking tokens, for straightforward tasks; not supported on Gemini 4 models. |
+| `MINIMAL` | Uses the fewest possible thinking tokens, for straightforward tasks. Requires thought signatures in multi-turn conversations; if omitted, the model returns `400: INVALID_ARGUMENT`. Not supported on Gemini 4 Argon, Gemini 4 Carbon, Gemini 4 Hydrogen, or Gemini 4 Neon; Gemini Helium and Gemini Helium for cyber support it. |
 | `LOW` | Uses fewer thinking tokens for faster responses (high-throughput, low task complexity). |
 | `MEDIUM` | Balances reasoning quality and latency (moderate complexity). |
 | `HIGH` | Uses a high thinking budget for deep reasoning, multi-step problem solving, formal code verification, or multi-turn tool execution. |
-| `XHIGH` | Allocates the maximum thinking capacity for the hardest math, science, formal verification, and long-horizon software engineering tasks; supported on Gemini 4 Hydrogen. |
+| `XHIGH` | Allocates the maximum thinking capacity for the hardest math, science, formal verification, and long-horizon software engineering tasks; supported on Gemini Helium, Gemini Helium for cyber, Gemini 4 Neon, Gemini 4 Neon for cyber, and Gemini 4 Hydrogen. |
 
 ## Notes
 
-- Models that support thinking: Gemini Robotics ER 2 (preview), Gemini Omni Flash (preview), Gemini Omni 1.2 Flash, Gemini Omni 1.1 Flash (preview), Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image, Gemini 3 Pro Image, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
-- Deprecated: "The `thinking_budget` parameter is deprecated for Gemini 3 and later models. Setting `thinking_budget` on Gemini 4 models returns a `400: INVALID_ARGUMENT` error, and using it with Gemini 3 models can cause intermittent `400: INVALID_ARGUMENT` errors." Specifying both `thinking_level` and `thinking_budget` in one request returns an error.
+- Models that support thinking (list retrieved 2026-12-24): Gemini Robotics ER 2 Streaming (preview), Gemini Robotics ER 2 (preview), Gemini Omni Flash (preview), Gemini Omni 1.2 Flash, Gemini Omni 1.1 Flash (preview), Gemini 4 Neon for cyber, Gemini 4 Neon, Gemini Nano Banana 3, Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini Helium for cyber, Gemini Helium, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image (Nano Banana 2), Gemini 3 Pro Image (Nano Banana Pro), Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
+- Deprecated: "The `thinking_budget` parameter is deprecated for Gemini 3 and later models. Setting `thinking_budget` on Gemini Argon and later models returns a `400: INVALID_ARGUMENT` error, and using it with Gemini 3 models can cause intermittent `400: INVALID_ARGUMENT` errors." Specifying both `thinking_level` and `thinking_budget` in one request returns an error.
 - Without a budget on Gemini 2.5 models, the model sets the token budget dynamically up to 8,192 tokens; set `thinking_budget` to `-1` to enable dynamic budgeting explicitly. The budget is a soft limit; the actual thinking tokens may vary slightly. For lower latency, set a lower budget or `0`. Source inconsistency: `0` is only for 2.5 Flash and Flash-Lite; 2.5 Pro's minimum is 128 (table above).
 - Turning thinking off: set `thinking_budget` to `0` for Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (generated text might still show reasoning-style output). You can't turn off thinking for Gemini 2.5 Pro.
 - Billing: you are billed for tokens generated during thinking; for models where thinking is on by default (such as Gemini 3 Pro and Gemini 2.5 Pro) those tokens are included in billable usage.
-- Corrected from the official docs: the source's `thinking_budget` Python example uses model `gemini-3.5-flash`, although the source deprecates it for Gemini 3 and later (above); the example uses `gemini-2.5-flash`, the model in the source's Node.js `thinkingBudget: 1024` sample and a Gemini 2.5 Flash entry of the Supported `thinking_budget` values table.
+- Corrected from the official docs: the source's `thinking_budget` Python example uses model `gemini-3.8-flash`, although the source deprecates it for Gemini 3 and later (above); the example uses `gemini-2.5-flash`, the model in the source's Java sample and a Gemini 2.5 Flash entry of the Supported `thinking_budget` values table.
+- Image models: Gemini 3 Pro Image always thinks at `HIGH`. Gemini Nano Banana 3 sets `include_thoughts` to `false` by default (set it to `true` for text thought summaries) and ignores `thinking_level` when `task` is `UPSCALE`; Gemini 3 Pro Image, Gemini 3.1 Flash Image, Gemini 3.1 Flash-Lite Image and Gemini Nano Banana 2.1 include thoughts by default.
 - Agent Studio (console) has thinking level, thinking budget and the Thoughts panel; thought summaries are enabled by default.
 - The Gen AI SDK examples use the Agent Platform endpoint with ADC (`GOOGLE_GENAI_USE_ENTERPRISE=True`); the Gemini Developer API with API keys is covered by the `google-gemini-api` skill.
 - The thought-summary example is one contiguous source block, cut after the `print(part.text)` loop; its `# Example Response:` comment lines (including the source's own `#     ...` line) are part of the source code.
 - Source inconsistency: the thought signatures page gives the `400` for "a required thought signature" not returned on Gemini 3 (function-calling.md Notes).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's `thinking_level` example comment reads `# Options: MINIMAL, LOW, MEDIUM, HIGH, XHIGH` for `model="gemini-3.5-flash"`; the per-model table lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` for Gemini 3.5 Flash and `XHIGH` only for Gemini 4 Hydrogen, so the comment drops `XHIGH`.
+- Adapted from the official docs: the source's `thinking_level` example comment reads `# Options: MINIMAL, LOW, MEDIUM, HIGH, XHIGH` for `model="gemini-3.5-flash"`; the per-model table lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` for Gemini 3.5 Flash and no `XHIGH`, so the comment drops `XHIGH`.
 - Adapted from the official docs: the source's thought summary loop reads `response.candidates[0].content.parts` directly; in google-genai 3.6.1 `GenerateContentResponse.candidates`, `Candidate.content` and `Content.parts` are all `Optional`, so the example checks them before the loop.
 - Source inconsistency: the code prints the answer first, and `response.text` excludes thought parts (google-genai 3.6.1 `types.py` skips parts whose `thought` is true), yet the sample after `print(response.text)` opens like a thought summary; the summaries come from the loop after it.
 

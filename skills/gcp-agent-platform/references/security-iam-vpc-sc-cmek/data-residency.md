@@ -52,17 +52,21 @@ curl -q --globoff --fail-with-body -X POST \
 
 | Model | US multi-region (processing boundary, not endpoint support) | EU multi-region (processing boundary, not endpoint support) | Brazil (southamerica-east1) | Canada (northamerica-northeast1) | France (europe-west9) | Germany (europe-west3) | Netherlands (europe-west4) | United Kingdom (europe-west2) | Australia (australia-southeast1) | India (asia-south1) | Japan (asia-northeast1) | Singapore (asia-southeast1) | South Korea (asia-northeast3) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gemini 4 Neon (`gemini-4-neon`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 4 Neon for cyber (`gemini-4-neon-cyber-permissive`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 4 Hydrogen (`gemini-4-hydrogen`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 4 Carbon (`gemini-4-carbon`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 4 Carbon for cyber (`gemini-4-carbon-cyber-permissive`) | Yes |   |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 4 Argon (`gemini-4-argon`) | Yes | Yes |   |   |   |   |   | Yes |   |   |   | Yes |   |
 | Gemini 4 Argon Cyber Permissive (`gemini-4-argon-cyber-permissive`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.8 Live (`gemini-3.8-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
 | Gemini 3.8 Flash Cyber (`gemini-3.8-flash-cyber`) | Yes |   |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.7 Flash (`gemini-3.7-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 3.6 Flash (`gemini-3.6-flash`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.6 Flash (`gemini-3.6-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   | Yes |   |   |   |
 | Gemini 3.5 Flash (`gemini-3.5-flash`) | Yes | Yes |   | Yes |   | Yes |   | Yes | Yes | Yes | Yes | Yes |   |
+| Gemini Transcribe 1 (`gemini-transcribe-1, gemini-transcribe-live-1`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.5 Transcribe (`gemini-3.5-transcribe, gemini-3.5-transcribe-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash Image (`gemini-3.1-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash-Lite (`gemini-3.1-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
@@ -92,19 +96,20 @@ curl -q --globoff --fail-with-body -X POST \
 | Model | US multi-region (processing boundary, not endpoint support) | EU multi-region (processing boundary, not endpoint support) | Belgium (europe-west1) | Netherlands (europe-west4) | Singapore (asia-southeast1) | Taiwan (asia-east1) |
 |---|---|---|---|---|---|---|
 | Anthropic's Anthropic's Claude Haiku 5.5 on Google Cloud | Yes | Yes |   |   |   |   |
-| Anthropic's Anthropic's Claude Opus 5.5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
-| Anthropic's Anthropic's Claude Sonnet 5.5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
-| Anthropic's Anthropic's Claude Sonnet 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
-| Anthropic's Anthropic's Claude Opus 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Claude Opus 5.6 on Google Cloud | Yes | Yes |   |   | Yes (batch predictions only) |   |
+| Anthropic's Anthropic's Claude Opus 5.5 on Google Cloud | Yes | Yes |   |   | Yes (batch predictions only) |   |
+| Anthropic's Claude Sonnet 5.6 on Google Cloud | Yes | Yes |   |   | Yes (batch predictions only) |   |
+| Anthropic's Anthropic's Claude Sonnet 5.5 on Google Cloud | Yes | Yes |   |   | Yes (batch predictions only) |   |
+| Anthropic's Anthropic's Claude Sonnet 5 on Google Cloud | Yes | Yes |   |   | Yes (ML processing; no regional endpoint listed) |   |
+| Anthropic's Anthropic's Claude Opus 5 on Google Cloud | Yes | Yes |   |   | Yes (ML processing; no regional endpoint listed) |   |
 | Anthropic's Claude Fable 5.2 on Google Cloud | Yes | Yes |   |   |   |   |
-| Anthropic's Anthropic's Claude Fable 5.1 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
-| Anthropic's Anthropic's Claude Fable 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
-| Anthropic's Anthropic's Claude Haiku 4.5 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   |   | Unconfirmed (source: Yes; region not listed) |
-| Anthropic's Anthropic's Claude Opus 4.5 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
+| Anthropic's Anthropic's Claude Fable 5.1 on Google Cloud | Yes | Yes |   |   | Yes (ML processing; no regional endpoint listed) |   |
+| Anthropic's Anthropic's Claude Fable 5 on Google Cloud | Yes | Yes |   |   | Yes (ML processing; no regional endpoint listed) |   |
+| Anthropic's Anthropic's Claude Haiku 4.5 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
+| Anthropic's Claude Opus 4.5 on Google Cloud (deprecated) | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
 | Anthropic's Anthropic's Claude Opus 4.8 on Google Cloud | Yes | Yes |   |   |   |   |
 | Anthropic's Anthropic's Claude Opus 4.7 on Google Cloud | Yes | Yes |   |   |   |   |
 | Anthropic's Anthropic's Claude Opus 4.6 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
-| Anthropic's Claude Sonnet 4.5 on Google Cloud (deprecated) | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
 | Anthropic's Anthropic's Claude Sonnet 4.6 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
 | Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated; past shutdown date) | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
 | Anthropic's Claude 3 Haiku on Google Cloud (deprecated; past shutdown date) | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
@@ -119,6 +124,7 @@ curl -q --globoff --fail-with-body -X POST \
 | Model | US multi-region (processing boundary, not endpoint support) | EU multi-region (processing boundary, not endpoint support) | Singapore (asia-southeast1) |
 |---|---|---|---|
 | DeepSeek-V4.1-Flash |   |   |   |
+| DeepSeek-V4.1-Flash-1017 |   |   |   |
 | Gemma 4 26B A4B IT | Unconfirmed (source: Yes; only a global endpoint is listed) |   |   |
 | GLM 5.2 |   |   |   |
 | gpt-oss 120B | Unconfirmed (source: Yes; only a global endpoint is listed) |   |   |
@@ -137,9 +143,10 @@ curl -q --globoff --fail-with-body -X POST \
 - Multi-region endpoints are a foundational technical capability toward DoD Impact Level 5 (IL5) or ITAR requirements, but full compliance also needs customer-managed architecture, identity and access controls. Important: "Models not explicitly listed as supporting US multi-regions don't meet DoD IL5 commitments." IL5 customers must restrict access to those models on Global endpoints through organizational policies that block global endpoint traffic. The source says "locational endpoints meet standard enterprise data governance and sovereign requirements (such as GDPR and HIPAA)". Not in the official docs: an endpoint only sets where ML processing of supported models happens; whether a workload meets a regulation also depends on the model, features, storage and logging, so check it separately. Workloads needing DoD IL5 or ITAR isolation should use jurisdictional endpoints as part of a broader compliant architecture.
 - European locational endpoints: local in-country processing varies by model type (specific models may have local processing in France or Germany, while others are processed within the broader EU multi-region boundary).
 - "Checkmarks in the following tables indicate the geographic boundary where ML processing occurs, not which endpoint types a model supports. A checkmark under **US multi-region** or **EU multi-region** applies when you call a supported `us` or `eu` multi-region endpoint or a supported US or EU single-region endpoint." The source's example is `gemini-embedding-001`: no `us` or `eu` endpoint, but requests to `us-central1` or `europe-west4` are processed within that multi-region.
-- Not in the official docs: "single regions only", "Unconfirmed" and "Blank in source" cells compare the source's `Yes` with the endpoints that the locations page lists for the model (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-25); it has one row for all Embeddings for Text models. The source's Taiwan `Yes` for Claude Haiku 4.5 was blank on 2026-11-25.
+- Not in the official docs: "single regions only", "Unconfirmed" and "Blank in source" cells compare the source's `Yes` with the endpoints that the locations page lists for the model (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-25); it has one row for all Embeddings for Text models. The source's Taiwan cell for Claude Haiku 4.5 is blank (retrieved 2026-12-24).
 - Model names in the partner table are copied as the source writes them (including the repeated "Anthropic's Anthropic's" wording and the "(deprecated)" markers), apart from the past-date marks below; the column notes and the cell notes are from the bullets above. Claude model configuration itself belongs to the `anthropic-*` skills.
-- Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21). Likewise for partner models: Claude 3.5 Haiku was to be shut down July 5, 2026, Claude 3 Haiku August 23, 2026 and Claude 3.7 Sonnet May 11, 2026; Claude Sonnet 4.5 will be on November 30, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models, retrieved 2026-11-21).
+- Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-12-24; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash`, `gemini-3.5-flash-lite` or Gemma 4). Gemini 3.6 Flash and Gemini 3.7 Flash retire January 28, 2027 (`gemini-4-hydrogen`), and `gemini-live-2.5-flash-native-audio` March 31, 2027 (`gemini-3.8-live`) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-12-24). Likewise for partner models: Claude 3.5 Haiku was to be shut down July 5, 2026, Claude 3 Haiku August 23, 2026 and Claude 3.7 Sonnet May 11, 2026; Claude Sonnet 4.5 was shut down December 8, 2026, and the source no longer lists it; Claude Opus 4.5 will be shut down January 22, 2027 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models, retrieved 2026-12-24). "Batch predictions only" is from the Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5 and Claude Sonnet 5.5 model pages, which list `asia-southeast1` only under batch predictions and ML processing; the Claude Sonnet 5, Claude Opus 5, Claude Fable 5 and Claude Fable 5.1 model pages list it only under ML processing (retrieved 2026-12-24).
+- Gemini Helium, Gemini Helium for cyber and Gemini Nano Banana 3 have no row in the source table (retrieved 2026-12-24). The Gemini Helium page lists the `us` multi-region for ML processing.
 - Blank cells mean no checkmark in the source. Supported endpoints for each model are on the Deployments and endpoints page; supported capabilities per model are on the Supported capabilities page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models (multi-region endpoints section). Claude request formats belong to the `anthropic-*` skills; the block is shown only for the multi-region endpoint and location.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
