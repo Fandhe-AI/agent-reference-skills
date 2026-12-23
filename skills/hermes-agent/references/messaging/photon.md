@@ -32,11 +32,11 @@ hermes pairing approve photon <CODE>
 ## Notes
 
 - Free tier uses a shared iMessage line pool (5,000 messages per server per day, 50 new-conversation initiations per shared line per day); a shared line cannot message a number that has not texted it first.
-- Requires a Photon account, Node.js 18.17+ (`hermes pm install node`) and a phone number that can receive iMessage. Credentials go to `~/.hermes/.env`; management metadata to `~/.hermes/auth.json`.
+- Requires a Photon account, Node.js 24 or later (`hermes pm install node`) and a phone number that can receive iMessage. Credentials go to `~/.hermes/.env`; management metadata to `~/.hermes/auth.json`.
 - Inbound attachments are metadata-only; outbound images, voice, video, documents, native polls and message effects are supported.
 - Cron / `hermes send` reuse the gateway's sidecar via `<hermes-home>/photon-sidecar.json`, so the gateway must be running.
 - Same mention-gating model as BlueBubbles; the iMessage alternative that needs your own Mac is the BlueBubbles page.
-- Source: https://hermesagent.com/docs/user-guide/messaging/photon (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/messaging/photon (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23): sidecar file path
 

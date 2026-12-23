@@ -55,8 +55,13 @@ firebase appdistribution:testers:remove --group-alias=qa-team anothertester@emai
 - Adding a tester to a group gives access to all releases distributed to it.
 - `--file <path>` reads the email addresses from a file. `group:create` is an alias of `groups:create`.
 - The console can request a higher tester limit at no cost.
+- The **Testers & Groups** tab has a search by name or email address.
+- Invite links (**Invite links** tab) let testers add themselves. A link to a group gives access to all releases of the group; a link without a group only to the latest distributed release of the app.
+- **Restrict invitation acceptance to recipient's email** is off by default. If it is on, invite links also need a domain restriction.
 - Commands were checked against `firebase-tools` 16.0.1, REST paths against the v1 discovery document; neither was run.
 - Source: https://firebase.google.com/docs/app-distribution/add-remove-testers (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://firebase.google.com/docs/app-distribution/add-remove-search-testers (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://firebase.google.com/docs/app-distribution/create-invite-links (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

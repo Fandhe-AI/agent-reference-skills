@@ -20,8 +20,8 @@
 | `entityresolution` | IAM actions of AWS Entity Resolution (40 actions, 5 resource types, 3 condition keys) | [entityresolution.md](entityresolution.md) |
 | `es` | IAM actions of Amazon OpenSearch Service (138 actions, 5 resource types, 5 condition keys) | [es.md](es.md) |
 | `firehose` | IAM actions of Amazon Kinesis Firehose (12 actions, 1 resource types, 3 condition keys) | [firehose.md](firehose.md) |
-| `glue` (part 1/2) | IAM actions of AWS Glue (312 actions, 25 resource types, 14 condition keys) | [glue-1.md](glue-1.md) |
-| `glue` (part 2/2) | IAM actions of AWS Glue (312 actions, 25 resource types, 14 condition keys) | [glue-2.md](glue-2.md) |
+| `glue` (part 1/2) | IAM actions of AWS Glue (350 actions, 25 resource types, 14 condition keys) | [glue-1.md](glue-1.md) |
+| `glue` (part 2/2) | IAM actions of AWS Glue (350 actions, 25 resource types, 14 condition keys) | [glue-2.md](glue-2.md) |
 | `kafka` | IAM actions of Amazon Managed Streaming for Apache Kafka (73 actions, 10 resource types, 4 condition keys) | [kafka.md](kafka.md) |
 | `kafka-cluster` | IAM actions of Apache Kafka APIs for Amazon MSK clusters (19 actions, 4 resource types, 1 condition keys) | [kafka-cluster.md](kafka-cluster.md) |
 | `kafkaconnect` | IAM actions of Amazon Managed Streaming for Kafka Connect (21 actions, 4 resource types, 3 condition keys) | [kafkaconnect.md](kafkaconnect.md) |

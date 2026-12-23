@@ -72,7 +72,7 @@ hermes plugins enable delegation-tiers
 | `is_available()` | no | No network calls; `False` fails delegation closed (tool error naming the fix: `/delegation default` or `hermes config set delegation.backend default`) |
 | `settings(config)` | inherited | Do not override |
 
-Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_overrides`, `reasoning_effort`, `fallback_providers`, `service_tier` (`normal` / `fast` / `ultrafast`), `profile`, `label`, `instructions`, `toolsets` (v1.0.8). Unknown keys are dropped; on an agent route `service_tier`, `reasoning_effort`, `instructions` and `toolsets` are ignored.
+Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_overrides`, `reasoning_effort`, `fallback_providers`, `service_tier` (`normal` / `fast` / `ultrafast`), `profile`, `label`, `instructions`, `toolsets` (v1.0.8). Unknown keys are dropped; on an agent route (a `profile` route, which runs the child as that agent) `service_tier`, `reasoning_effort`, `instructions` and `toolsets` are ignored.
 
 ## Notes
 
@@ -90,7 +90,7 @@ Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_ove
 
 ### v1.0.8 additions
 
-- A route's `instructions` go into the child's system prompt; its `toolsets` list can only narrow the parent's tools. Both are ignored on an agent route and on a profile route.
+- A route's `instructions` go into the child's system prompt; its `toolsets` list can only narrow the parent's tools. Both are ignored on an agent (`profile`) route.
 
 ## Related
 

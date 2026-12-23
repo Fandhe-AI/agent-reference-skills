@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 1/8)
+# Amazon Relational Database Service operations (rds) (part 1/9)
 
 ## Signature / Usage
 
@@ -150,9 +150,9 @@ Request (`AddTagsToResourceMessage`):
 
 Response: none
 
-Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
+Errors: [`BlueGreenDeploymentNotFoundFault`](shapes-1.md#bluegreendeploymentnotfoundfault), [`BranchNotFoundFault`](shapes-3.md#branchnotfoundfault), [`DataGroupNotFoundFault`](shapes-3.md#datagroupnotfoundfault), [`DBCapacityReservationNotFoundFault`](shapes-1.md#dbcapacityreservationnotfoundfault), [`DBClusterGroupAutomatedBackupNotFoundFault`](shapes-3.md#dbclustergroupautomatedbackupnotfoundfault), [`DBClusterGroupNotFoundFault`](shapes-3.md#dbclustergroupnotfoundfault), [`DBClusterGroupSnapshotNotFoundFault`](shapes-3.md#dbclustergroupsnapshotnotfoundfault), [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`DBProxyEndpointNotFoundFault`](shapes-1.md#dbproxyendpointnotfoundfault), [`DBProxyNotFoundFault`](shapes-1.md#dbproxynotfoundfault), [`DBProxyTargetGroupNotFoundFault`](shapes-1.md#dbproxytargetgroupnotfoundfault), [`DBShardGroupNotFoundFault`](shapes-1.md#dbshardgroupnotfoundfault), [`DBSnapshotNotFoundFault`](shapes-1.md#dbsnapshotnotfoundfault), [`DBSnapshotTenantDatabaseNotFoundFault`](shapes-1.md#dbsnapshottenantdatabasenotfoundfault), [`IntegrationNotFoundFault`](shapes-2.md#integrationnotfoundfault), [`InvalidDBClusterEndpointStateFault`](shapes-2.md#invaliddbclusterendpointstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`TenantDatabaseNotFoundFault`](shapes-3.md#tenantdatabasenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `AddTagsToResource`, lines 414-426 of the model file, verbatim): To add tags to a resource
+Example from the model (`smithy.api#examples` of `AddTagsToResource`, lines 501-513 of the model file, verbatim): To add tags to a resource
 
 ```json
           {
@@ -192,9 +192,9 @@ Response (`ApplyPendingMaintenanceActionResult`):
 |---|---|---|---|
 | `ResourcePendingMaintenanceActions` | [ResourcePendingMaintenanceActions](shapes-2.md#resourcependingmaintenanceactions) |  |  |
 
-Errors: [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
+Errors: [`InvalidDBClusterGroupStateFault`](shapes-4.md#invaliddbclustergroupstatefault), [`InvalidDBClusterStateFault`](shapes-2.md#invaliddbclusterstatefault), [`InvalidDBInstanceStateFault`](shapes-2.md#invaliddbinstancestatefault), [`ResourceNotFoundFault`](shapes-2.md#resourcenotfoundfault)
 
-Example from the model (`smithy.api#examples` of `ApplyPendingMaintenanceAction`, lines 2340-2361 of the model file, verbatim): To apply pending maintenance actions
+Example from the model (`smithy.api#examples` of `ApplyPendingMaintenanceAction`, lines 2505-2526 of the model file, verbatim): To apply pending maintenance actions
 
 ```json
           {
@@ -1461,6 +1461,7 @@ Example from the model (`smithy.api#examples` of `CreateDBClusterEndpoint`, line
 - Corrected from the official docs: the model documentation of `CreateDBClusterMessage.DatabaseInsightsMode` says "you must also set the PerformanceInsightsEnabled parameter to true"; the request of `CreateDBCluster` (`CreateDBClusterMessage`) has no `PerformanceInsightsEnabled` member, and the request parameter that turns on Performance Insights is `EnablePerformanceInsights` (`PerformanceInsightsEnabled` is a member of the `DBCluster` response structure). The API Reference page repeats the model text under `DatabaseInsightsMode`. The Amazon RDS API Reference (CreateDBCluster, request parameter `EnablePerformanceInsights`) (https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBCluster.html, retrieved 2026-12-13) states "Specifies whether to turn on Performance Insights for the DB cluster.". The table shows the corrected text "The mode of Database Insights to enable for the DB cluster.<br>If you set this value to `advanced`, you must also set the `EnablePerformanceInsights` parameter to `true` and the `PerformanceInsightsRetentionPeriod` parameter to 465.<br>Valid for Cluster Type: Aurora DB clusters and Multi-AZ DB clusters" instead of the model text.
 - 3 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `AddTagsToResource`, `ApplyPendingMaintenanceAction` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

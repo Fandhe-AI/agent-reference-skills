@@ -32,7 +32,8 @@ fallback_providers:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/provider-runtime (pinned to v1.0.3, retrieved 2026-12-13). The fallback YAML above is from https://hermesagent.com/docs/user-guide/features/fallback-providers.
+- v1.0.8: Google AI Studio is provided by the official `google` catalog plugin (installed by default on new installs).
+- Source: https://hermesagent.com/docs/developer-guide/provider-runtime (pinned to v1.0.3, retrieved 2026-12-13). The fallback YAML above is from https://hermesagent.com/docs/user-guide/features/fallback-providers. (updated to v1.0.8, 2026-12-23)
 - A plugin under `plugins/model-providers/<your-provider>/` that calls `register_provider()` is enough; no branch is needed in the resolver. See Adding Providers and the Model Provider Plugin guide for first-class providers.
 - Provider families include AI Gateway (Vercel), OpenRouter, Nous Portal, OpenAI Codex, Anthropic (native), Google / Gemini, Alibaba / DashScope, DeepSeek, Z.AI, Kimi / Moonshot, MiniMax, Kilo Code, Hugging Face, OpenCode Zen / Go, AWS Bedrock, Azure Foundry, NVIDIA NIM, xAI (Grok), Arcee, GMI Cloud, StepFun, Qwen OAuth, Xiaomi, Ollama Cloud, LM Studio, Tencent TokenHub, Custom (`provider: custom`), and named custom providers (`providers:` dict in `config.yaml`; legacy `custom_providers` list still read). See `plugins/model-providers/` for the complete set.
 - The saved model/provider choice is the source of truth, so a stale shell export cannot silently override the endpoint last chosen in `hermes model`.

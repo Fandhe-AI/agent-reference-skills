@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 1/4)
+# AWS Identity and Access Management operations (iam) (part 1/5)
 
 ## Signature / Usage
 
@@ -30,7 +30,7 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 ### `AcquireRole`
 
-- Creates an IAM role from the specified role template. The new role takes its configuration—including its name, path, trust policy, inline and managed policies, permissions boundary, tags, and maximum session duration—from the role template version that you specify. For more information about roles, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the IAM User Guide.<br>If the template version defines parameters, use the `ReplacementValues` parameter to supply the values that the service substitutes into the role during creation.
+- Acquires an IAM role from the specified role template, creating the role if it does not already exist in the account. The role takes its configuration—including its name, path, trust policy, inline and managed policies, permissions boundary, tags, and maximum session duration—from the role template version that you specify. For more information about roles, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the IAM User Guide.<br>If the template version defines parameters, use the `ReplacementValues` parameter to supply the values that the service substitutes into the role during creation.
 - HTTP: `POST /` with `Action=AcquireRole`
 - CLI: `aws iam acquire-role`
 - boto3: `acquire_role` (client `iam`)
@@ -48,7 +48,7 @@ Response (`AcquireRoleResponse`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
-| `Role` | [Role](shapes-1.md#role) |  | A structure that contains details about the IAM role that was created. |
+| `Role` | [Role](shapes-1.md#role) |  | A structure that contains details about the IAM role that `AcquireRole` created or returned. |
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NameConflictException`](shapes-1.md#nameconflictexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`RoleModifiedException`](shapes-1.md#rolemodifiedexception), [`RoleTemplateDisabledException`](shapes-1.md#roletemplatedisabledexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
@@ -71,7 +71,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `AddClientIDToOpenIDConnectProvider`, lines 4244-4251 of the model file, verbatim): To add a client ID (audience) to an Open-ID Connect (OIDC) provider
+Example from the model (`smithy.api#examples` of `AddClientIDToOpenIDConnectProvider`, lines 4331-4338 of the model file, verbatim): To add a client ID (audience) to an Open-ID Connect (OIDC) provider
 
 ```json
           {
@@ -103,7 +103,7 @@ Response: none
 
 Errors: [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `AddRoleToInstanceProfile`, lines 4305-4312 of the model file, verbatim): To add a role to an instance profile
+Example from the model (`smithy.api#examples` of `AddRoleToInstanceProfile`, lines 4392-4399 of the model file, verbatim): To add a role to an instance profile
 
 ```json
           {
@@ -135,7 +135,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `AddUserToGroup`, lines 4360-4367 of the model file, verbatim): To add a user to an IAM group
+Example from the model (`smithy.api#examples` of `AddUserToGroup`, lines 4447-4454 of the model file, verbatim): To add a user to an IAM group
 
 ```json
           {
@@ -185,7 +185,7 @@ Response: none
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`PolicyNotAttachableException`](shapes-1.md#policynotattachableexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `AttachGroupPolicy`, lines 4468-4475 of the model file, verbatim): To attach a managed policy to an IAM group
+Example from the model (`smithy.api#examples` of `AttachGroupPolicy`, lines 4555-4562 of the model file, verbatim): To attach a managed policy to an IAM group
 
 ```json
           {
@@ -217,7 +217,7 @@ Response: none
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`PolicyNotAttachableException`](shapes-1.md#policynotattachableexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `AttachRolePolicy`, lines 4532-4539 of the model file, verbatim): To attach a managed policy to an IAM role
+Example from the model (`smithy.api#examples` of `AttachRolePolicy`, lines 4619-4626 of the model file, verbatim): To attach a managed policy to an IAM role
 
 ```json
           {
@@ -249,7 +249,7 @@ Response: none
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`PolicyNotAttachableException`](shapes-1.md#policynotattachableexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `AttachUserPolicy`, lines 4593-4600 of the model file, verbatim): To attach a managed policy to an IAM user
+Example from the model (`smithy.api#examples` of `AttachUserPolicy`, lines 4680-4687 of the model file, verbatim): To attach a managed policy to an IAM user
 
 ```json
           {
@@ -303,7 +303,7 @@ Response (`CreateAccessKeyResponse`):
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateAccessKey`, lines 5043-5058 of the model file, verbatim): To create an access key for an IAM user
+Example from the model (`smithy.api#examples` of `CreateAccessKey`, lines 5130-5145 of the model file, verbatim): To create an access key for an IAM user
 
 ```json
           {
@@ -342,7 +342,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateAccountAlias`, lines 5117-5123 of the model file, verbatim): To create an account alias
+Example from the model (`smithy.api#examples` of `CreateAccountAlias`, lines 5204-5210 of the model file, verbatim): To create an account alias
 
 ```json
           {
@@ -408,7 +408,7 @@ Response (`CreateGroupResponse`):
 
 Errors: [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateGroup`, lines 5284-5299 of the model file, verbatim): To create an IAM group
+Example from the model (`smithy.api#examples` of `CreateGroup`, lines 5371-5386 of the model file, verbatim): To create an IAM group
 
 ```json
           {
@@ -453,7 +453,7 @@ Response (`CreateInstanceProfileResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateInstanceProfile`, lines 5368-5384 of the model file, verbatim): To create an instance profile
+Example from the model (`smithy.api#examples` of `CreateInstanceProfile`, lines 5455-5471 of the model file, verbatim): To create an instance profile
 
 ```json
           {
@@ -490,7 +490,7 @@ Request (`CreateLoginProfileRequest`):
 | `UserName` | string | no | length 1..64; pattern `^[\w+=,.@-]+$` | The name of the IAM user to create a password for. The user must already exist.<br>This parameter is optional. If no user name is included, it defaults to the principal making the request. When you make this request with root user credentials, you must use an [AssumeRoot](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoot.html) session to omit the user name.<br>This parameter allows (through its [regex pattern](http://wikipedia.org/wiki/regex)) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: \_+=,.@- |
 | `Password` | string | no | length 1..128; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$`; sensitive | The new password for the user.<br>This parameter must be omitted when you make the request with an [AssumeRoot](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoot.html) session. It is required in all other cases.<br>The [regex pattern](http://wikipedia.org/wiki/regex) that is used to validate this parameter is a string of characters. That string can include almost any printable ASCII character from the space (`\u0020`) through the end of the ASCII character range (`\u00FF`). You can also include the tab (`\u0009`), line feed (`\u000A`), and carriage return (`\u000D`) characters. Any of these characters are valid in a password. However, many tools, such as the Amazon Web Services Management Console, might restrict the ability to type certain characters because they have special meaning within that tool. |
 | `PasswordResetRequired` | boolean | no | model default `false` | Specifies whether the user is required to set a new password on next sign-in. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for this IAM user. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.<br>Note:<br>This setting is not supported for the root user. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session that uses this login profile, which is the IAM user's user name and password. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.<br>This setting applies only to sessions created through OAuth-based flows (`signin:CreateOAuth2Token`). It does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions.<br>Note:<br>This setting is not supported for the root user. |
 
 Response (`CreateLoginProfileResponse`):
 
@@ -517,7 +517,7 @@ Request (`CreateOpenIDConnectProviderRequest`):
 | `ThumbprintList` | list<string> | no |  | A list of server certificate thumbprints for the OpenID Connect (OIDC) identity provider's server certificates. Typically this list includes only one entry. However, IAM lets you have up to five thumbprints for an OIDC provider. This lets you maintain multiple thumbprints if the identity provider is rotating certificates.<br>This parameter is optional. If it is not included, IAM will retrieve and use the top intermediate certificate authority (CA) thumbprint of the OpenID Connect identity provider server certificate.<br>The server certificate thumbprint is the hex-encoded SHA-1 hash value of the X.509 certificate used by the domain where the OpenID Connect provider makes its keys available. It is always a 40-character string.<br>For example, assume that the OIDC provider is `server.example.com` and the provider stores its keys at https://keys.server.example.com/openid-connect. In that case, the thumbprint string would be the hex-encoded SHA-1 hash value of the certificate used by `https://keys.server.example.com.`<br>For more information about obtaining the OIDC provider thumbprint, see [Obtaining the thumbprint for an OpenID Connect provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/identity-providers-oidc-obtain-thumbprint.html) in the IAM user Guide.<br>Note:<br>If your OIDC provider's discovery endpoint and JWKS endpoint (`jwks_uri`) use different certificates or hosts, include the thumbprints for both endpoints in this list. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | A list of tags that you want to attach to the new IAM OpenID Connect (OIDC) provider. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide.<br>Note:<br>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. |
 | `ContextProvider` | [ContextProvider](shapes-1.md#contextprovider) | no |  | The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html). |
-| `IdentityCenterInstanceArn` | string | no | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify `ContextProvider`.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
+| `IdentityCenterInstanceArn` | string | no | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify `ContextProvider`.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
 
 Response (`CreateOpenIDConnectProviderResponse`):
 
@@ -528,7 +528,7 @@ Response (`CreateOpenIDConnectProviderResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`OpenIdIdpCommunicationErrorException`](shapes-1.md#openididpcommunicationerrorexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateOpenIDConnectProvider`, lines 5558-5573 of the model file, verbatim): To create an instance profile
+Example from the model (`smithy.api#examples` of `CreateOpenIDConnectProvider`, lines 5645-5660 of the model file, verbatim): To create an instance profile
 
 ```json
           {
@@ -549,7 +549,7 @@ Example from the model (`smithy.api#examples` of `CreateOpenIDConnectProvider`, 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `CreateOpenIDConnectProvider`, lines 5574-5600 of the model file, verbatim): To create an OIDC provider with trusted identity propagation
+Example from the model (`smithy.api#examples` of `CreateOpenIDConnectProvider`, lines 5661-5687 of the model file, verbatim): To create an OIDC provider with trusted identity propagation
 
 ```json
           {
@@ -648,7 +648,7 @@ Request (`CreateRoleRequest`):
 | `AssumeRolePolicyDocument` | string | yes | length 1..131072; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$` | The trust relationship policy document that grants an entity permission to assume the role.<br>In IAM, you must provide a JSON policy that has been converted to a string. However, for CloudFormation templates formatted in YAML, you can provide the policy in JSON or YAML format. CloudFormation always converts a YAML policy to JSON format before submitting it to IAM.<br>The [regex pattern](http://wikipedia.org/wiki/regex) used to validate this parameter is a string of characters consisting of the following:<br>- Any printable ASCII character ranging from the space character (`\u0020`) through the end of the ASCII character range<br>- The printable characters in the Basic Latin and Latin-1 Supplement character set (through `\u00FF`)<br>- The special characters tab (`\u0009`), line feed (`\u000A`), and carriage return (`\u000D`)<br>Upon success, the response includes the same trust policy in JSON format. |
 | `Description` | string | no | length 0..1000; pattern `^[\u0009\u000A\u000D\u0020-\u007E\u00A1-\u00FF]*$` | A description of the role. |
 | `MaxSessionDuration` | integer | no | range 3600..43200 | The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.<br>Anyone who assumes the role from the CLI or API can use the `DurationSeconds` API parameter or the `duration-seconds` CLI parameter to request a longer session. The `MaxSessionDuration` setting determines the maximum duration that can be requested using the `DurationSeconds` parameter. If users don't specify a value for the `DurationSeconds` parameter, their security credentials are valid for one hour by default. This applies when you use the `AssumeRole*` API operations or the `assume-role*` CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the IAM User Guide. |
-| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.<br>This setting is independent of `MaxSessionDuration`. |
+| `MaxSigninSessionDuration` | integer | no | range 3600..7776000 | The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of `MaxSessionDuration`. If this parameter is not set, the default session duration equals the role's `MaxSessionDuration`. |
 | `PermissionsBoundary` | string | no | length 20..2048 | The ARN of the managed policy that is used to set the permissions boundary for the role.<br>A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see [Permissions boundaries for IAM entities](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html) in the IAM User Guide.<br>For more information about policy types, see [Policy types](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policy-types) in the IAM User Guide. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 0..50 | A list of tags that you want to attach to the new role. Each tag consists of a key name and an associated value. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the IAM User Guide.<br>Note:<br>If any one of the tags is invalid or if you exceed the allowed maximum number of tags, then the entire request fails and the resource is not created. |
 
@@ -660,7 +660,7 @@ Response (`CreateRoleResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateRole`, lines 5861-5879 of the model file, verbatim): To create an IAM role
+Example from the model (`smithy.api#examples` of `CreateRole`, lines 5948-5966 of the model file, verbatim): To create an IAM role
 
 ```json
           {
@@ -702,7 +702,7 @@ Request (`CreateSAMLProviderRequest`):
 | `AssertionEncryptionMode` | [assertionEncryptionModeType](shapes-1.md#assertionencryptionmodetype) | no |  | Specifies the encryption setting for the SAML provider. |
 | `AddPrivateKey` | string | no | length 1..16384; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]+$`; sensitive | The private key generated from your external identity provider. The private key must be a .pem file that uses AES-GCM or AES-CBC encryption algorithm to decrypt SAML assertions. |
 | `ContextProvider` | [ContextProvider](shapes-1.md#contextprovider) | no |  | The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html). |
-| `IdentityCenterInstanceArn` | string | no | length 1..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify `ContextProvider`.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
+| `IdentityCenterInstanceArn` | string | no | length 10..1224 | The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify `ContextProvider`.<br>For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the IAM Identity Center API Reference. |
 
 Response (`CreateSAMLProviderResponse`):
 
@@ -713,7 +713,7 @@ Response (`CreateSAMLProviderResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateSAMLProvider`, lines 5985-5995 of the model file, verbatim): To create a SAML provider
+Example from the model (`smithy.api#examples` of `CreateSAMLProvider`, lines 6072-6082 of the model file, verbatim): To create a SAML provider
 
 ```json
           {
@@ -729,7 +729,7 @@ Example from the model (`smithy.api#examples` of `CreateSAMLProvider`, lines 598
           },
 ```
 
-Example from the model (`smithy.api#examples` of `CreateSAMLProvider`, lines 5996-6017 of the model file, verbatim): To create a SAML provider with trusted identity propagation
+Example from the model (`smithy.api#examples` of `CreateSAMLProvider`, lines 6083-6104 of the model file, verbatim): To create a SAML provider with trusted identity propagation
 
 ```json
           {
@@ -829,7 +829,7 @@ Response (`CreateUserResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateUser`, lines 6257-6272 of the model file, verbatim): To create an IAM user
+Example from the model (`smithy.api#examples` of `CreateUser`, lines 6344-6359 of the model file, verbatim): To create an IAM user
 
 ```json
           {
@@ -912,7 +912,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAccessKey`, lines 6662-6669 of the model file, verbatim): To delete an access key for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteAccessKey`, lines 7142-7149 of the model file, verbatim): To delete an access key for an IAM user
 
 ```json
           {
@@ -943,7 +943,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAccountAlias`, lines 6719-6725 of the model file, verbatim): To delete an account alias
+Example from the model (`smithy.api#examples` of `DeleteAccountAlias`, lines 7199-7205 of the model file, verbatim): To delete an account alias
 
 ```json
           {
@@ -969,7 +969,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAccountPasswordPolicy`, lines 6766-6769 of the model file, verbatim): To delete the current account password policy
+Example from the model (`smithy.api#examples` of `DeleteAccountPasswordPolicy`, lines 7246-7249 of the model file, verbatim): To delete the current account password policy
 
 ```json
           {
@@ -1015,7 +1015,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteGroupPolicy`, lines 6838-6845 of the model file, verbatim): To delete a policy from an IAM group
+Example from the model (`smithy.api#examples` of `DeleteGroupPolicy`, lines 7318-7325 of the model file, verbatim): To delete a policy from an IAM group
 
 ```json
           {
@@ -1046,7 +1046,7 @@ Response: none
 
 Errors: [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteInstanceProfile`, lines 6911-6917 of the model file, verbatim): To delete an instance profile
+Example from the model (`smithy.api#examples` of `DeleteInstanceProfile`, lines 7391-7397 of the model file, verbatim): To delete an instance profile
 
 ```json
           {
@@ -1076,7 +1076,7 @@ Response: none
 
 Errors: [`EntityTemporarilyUnmodifiableException`](shapes-1.md#entitytemporarilyunmodifiableexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteLoginProfile`, lines 6961-6967 of the model file, verbatim): To delete a password for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteLoginProfile`, lines 7441-7447 of the model file, verbatim): To delete a password for an IAM user
 
 ```json
           {
@@ -1161,7 +1161,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `DeleteRole`, lines 7152-7158 of the model file, verbatim): To delete an IAM role
+Example from the model (`smithy.api#examples` of `DeleteRole`, lines 7632-7638 of the model file, verbatim): To delete an IAM role
 
 ```json
           {
@@ -1210,7 +1210,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `DeleteRolePolicy`, lines 7225-7232 of the model file, verbatim): To remove a policy from an IAM role
+Example from the model (`smithy.api#examples` of `DeleteRolePolicy`, lines 7705-7712 of the model file, verbatim): To remove a policy from an IAM role
 
 ```json
           {
@@ -1338,7 +1338,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteSigningCertificate`, lines 7513-7520 of the model file, verbatim): To delete a signing certificate for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteSigningCertificate`, lines 7993-8000 of the model file, verbatim): To delete a signing certificate for an IAM user
 
 ```json
           {
@@ -1369,7 +1369,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteUser`, lines 7573-7579 of the model file, verbatim): To delete an IAM user
+Example from the model (`smithy.api#examples` of `DeleteUser`, lines 8053-8059 of the model file, verbatim): To delete an IAM user
 
 ```json
           {
@@ -1418,7 +1418,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteUserPolicy`, lines 7640-7647 of the model file, verbatim): To remove a policy from an IAM user
+Example from the model (`smithy.api#examples` of `DeleteUserPolicy`, lines 8120-8127 of the model file, verbatim): To remove a policy from an IAM user
 
 ```json
           {
@@ -1449,7 +1449,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteVirtualMFADevice`, lines 7716-7722 of the model file, verbatim): To remove a virtual MFA device
+Example from the model (`smithy.api#examples` of `DeleteVirtualMFADevice`, lines 8196-8202 of the model file, verbatim): To remove a virtual MFA device
 
 ```json
           {
@@ -1463,12 +1463,12 @@ Example from the model (`smithy.api#examples` of `DeleteVirtualMFADevice`, lines
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/iam/2010-05-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/iam/2010-05-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

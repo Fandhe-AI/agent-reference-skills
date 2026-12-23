@@ -10,7 +10,7 @@ Get an email, or run a function, when a metric crosses a threshold.
 
 Send alerts to Discord with Cloud Functions (Blaze plan).
 
-Adapted (not in the official docs): the excerpts are combined into one function, and the imports, the secret, and the request to the webhook are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
+Adapted (not in the official docs): the excerpts are combined into one function, and the imports, the secret, and the request to the webhook, with mentions turned off, are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
 
 ```javascript
 const {onThresholdAlertPublished} = require("firebase-functions/alerts/performance");
@@ -46,7 +46,7 @@ Violation: ${violationValue} ${violationUnit}
     const response = await fetch(discordWebhookUrl.value(), {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({username: "Firebase Performance Bot", content: message}),
+      body: JSON.stringify({username: "Firebase Performance Bot", content: message, allowed_mentions: {parse: []}}),
     });
     if (response.ok) {
       logger.info(
@@ -85,6 +85,7 @@ Violation: ${violationValue} ${violationUnit}
 - Recommended for screens: 1% frozen and 5% slow frames.
 - There is no built-in Slack, Jira, or PagerDuty integration for these alerts.
 - Store the webhook URL as a secret: `firebase functions:secrets:set DISCORD_WEBHOOK_URL`. The function was checked against the `firebase-functions` 7.4.1 types but not run.
+- `allowed_mentions` with an empty `parse` list keeps text from outside, such as `@everyone` in a name or title, from notifying people ([Discord reference](https://docs.discord.com/developers/resources/message#allowed-mentions-object)).
 - Source: https://firebase.google.com/docs/perf-mon/alerts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
