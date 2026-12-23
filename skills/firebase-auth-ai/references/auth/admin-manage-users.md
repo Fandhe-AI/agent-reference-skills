@@ -10,12 +10,13 @@ Create, look up, update, delete, and list users from a trusted server, without c
 
 Look up by `uid`, or with `getUserByEmail(email)` and `getUserByPhoneNumber(phoneNumber)`:
 
+Adapted (not in the official docs): log only the UID, not the whole user record.
 ```javascript
 getAuth()
   .getUser(uid)
   .then((userRecord) => {
     // See the UserRecord reference doc for the contents of userRecord.
-    console.log(`Successfully fetched user data: ${userRecord.toJSON()}`);
+    console.log(`Successfully fetched user data: ${userRecord.uid}`);
   })
   .catch((error) => {
     console.log('Error fetching user data:', error);
@@ -24,6 +25,7 @@ getAuth()
 
 Look up up to 100 mixed identifiers at once:
 
+Adapted (not in the official docs): log only the UID, not the whole user record.
 ```javascript
 getAuth()
   .getUsers([
@@ -35,7 +37,7 @@ getAuth()
   .then((getUsersResult) => {
     console.log('Successfully fetched user data:');
     getUsersResult.users.forEach((userRecord) => {
-      console.log(userRecord);
+      console.log(userRecord.uid);
     });
 
     console.log('Unable to find users corresponding to these identifiers:');
@@ -72,6 +74,7 @@ getAuth()
 
 Update:
 
+Adapted (not in the official docs): log only the UID, not the whole user record.
 ```javascript
 getAuth()
   .updateUser(uid, {
@@ -85,7 +88,7 @@ getAuth()
   })
   .then((userRecord) => {
     // See the UserRecord reference doc for the contents of userRecord.
-    console.log('Successfully updated user', userRecord.toJSON());
+    console.log('Successfully updated user', userRecord.uid);
   })
   .catch((error) => {
     console.log('Error updating user:', error);
@@ -122,6 +125,7 @@ getAuth()
 
 List all users:
 
+Adapted (not in the official docs): log only the UID, not the whole user record.
 ```javascript
 const listAllUsers = (nextPageToken) => {
   // List batch of users, 1000 at a time.
@@ -129,7 +133,7 @@ const listAllUsers = (nextPageToken) => {
     .listUsers(1000, nextPageToken)
     .then((listUsersResult) => {
       listUsersResult.users.forEach((userRecord) => {
-        console.log('user', userRecord.toJSON());
+        console.log('user', userRecord.uid);
       });
       if (listUsersResult.pageToken) {
         // List next batch of users.
@@ -166,6 +170,7 @@ listAllUsers();
 - `getUserByEmail` searches only the top-level email, not provider-specific emails.
 - `deleteUsers(uids)` does not trigger `onDelete()` Cloud Functions handlers; delete one at a time if you need the events.
 - Listed users include `passwordHash` / `passwordSalt` (URL-safe Base64) only if the caller has `firebaseauth.configs.getHashConfig`. Decode them with a URL-safe decoder for `importUsers`; the CLI `auth:export` uses standard Base64. Grant the permission through a custom IAM role, never through `Editor`.
+- Adapted: the official examples log whole `UserRecord` objects, which can include `passwordHash` / `passwordSalt` and personal data; they log only the UID here.
 
 ## Related
 

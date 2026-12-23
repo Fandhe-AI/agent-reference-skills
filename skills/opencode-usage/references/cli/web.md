@@ -39,7 +39,7 @@ By default the server listens only on localhost. Its port depends on the platfor
 | macOS, Linux, and WSL | 49374        |
 | Windows               | 28894        |
 
-Windows reserves ports from 49152 up, and WSL mirrored networking reserves another block below that. Print the current address with `opencode service status`:
+Windows reserves ports from 49152 up, and WSL mirrored networking reserves another block below that. Hyper-V and other software can reserve more ranges; `netsh interface ipv4 show excludedportrange protocol=tcp` lists them. Print the current address with `opencode service status`:
 
 ```bash
 $ opencode service status
@@ -171,7 +171,7 @@ $ docker run -d --name opencode -p 127.0.0.1:4096:4096 \
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/web/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/web/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Adapted from the official docs: the Docker example publishes the port on `127.0.0.1` only; use a reverse proxy or a different `-p` mapping if other hosts must reach it.
 - `pair --remote` and `--hostname 0.0.0.0` expose the server beyond localhost; use a strong password and only on hosts where that is intended.
 

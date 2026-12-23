@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/forms/validation
 Validate a `TextFormField` through a `Form` with a `GlobalKey<FormState>`, and submit only when valid.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -92,3 +92,5 @@ class _MyCustomFormState extends State<MyCustomForm> {
 - Make the form a `StatefulWidget` so the `GlobalKey<FormState>` is created once rather than on every `build`.
 - To validate automatically, set `autovalidateMode` on `Form` or `TextFormField` (for example `AutovalidateMode.onUserInteraction` or `AutovalidateMode.onUnfocus`).
 - In nested widget trees, `Form.of()` can access the form instead of a `GlobalKey`.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/forms/validation (flutter/website `b3fb139`, fetched 2026-12-23).

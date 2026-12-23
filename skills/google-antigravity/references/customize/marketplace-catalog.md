@@ -26,7 +26,7 @@ Google plugins (`antigravity-plugins-official`):
 | Chrome DevTools | `chrome-devtools-plugin` | Build with Google | Reliable automation, in-depth debugging, and performance analysis in Chrome using Chrome DevTools and Puppeteer |
 | Dart and Flutter | `flutter` | Build with Google | Official plugin for Dart and Flutter that installs Flutter/Dart Skills, Rules, Custom Agents, and Dart MCP server for building natively compiled, visually stunning applications for mobile, web, des… |
 | Firebase | `firebase` | Build with Google | Prototype, build & run modern apps that users love with Firebase's backend, AI, and operational infrastructure. |
-| Gemini API | `gemini-api` | Build with Google | Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Genie 4 interactive worlds, and Gemini API CLI, including text, image, video, speech, and music gen… |
+| Gemini API | `gemini-api` | Build with Google | Build applications and shell workflows with the Gemini Interactions API, Decisions API, Live API, Embeddings and File Search RAG, Genie 4 interactive worlds, and Gemini API CLI, including text, ima… |
 | Google Docs | `gdocs` | Google Workspace | Read, draft, and edit docs. |
 | Science Overview | `science-overview` | Science | Antigravity for science highlights, and an overview of the main science plugins. |
 | Android CLI | `android-cli-plugin` | Build with Google | Core tools and knowledge required to develop for Android. |
@@ -37,20 +37,29 @@ Google plugins (`antigravity-plugins-official`):
 | Gmail | `gmail` | Google Workspace | Search, read, draft, and send emails in Gmail. |
 | Google Antigravity SDK | `google-antigravity-sdk` | Build with Google | Using the Google Antigravity Python SDK to build AI agents |
 | Google Calendar | `gcalendar` | Google Workspace | Check availability, schedule events, and RSVP. |
-| Google Cloud Developer | `google-cloud-developer` | Build with Google | Google Cloud guidance for coding agents: first-project onboarding, authentication and credential selection, and safety-critical validation for gcloud CLI commands. |
+| Google Cloud Developer | `google-cloud-developer` | Build with Google | Build, deploy, and manage Google Cloud with gcloud CLI safety, IAM/ADC authentication, project onboarding, and grounded docs. |
 | Google Developer Knowledge | `google-developer-knowledge` | Build with Google | Search and retrieve official documentation across Google Cloud, Gemini, Android, Firebase, Flutter, and Web. Requires Google Cloud credentials (ADC) or an API key. |
 | Google Drive | `gdrive` | Google Workspace | Search, upload, download, and share files. |
-| Google Health Developer | `google-health-developer` | Build with Google | Search and retrieve official Google Health API documentation on developers.google.com/health through the Google Health Developer MCP server. |
+| Google Health Developer | `google-health-developer` | Build with Google | Search and retrieve Google Health API documentation and Android Health Connect guides via the Health Developer MCP server. |
 | Google Home Developer | `google-home-developer` | Build with Google | Search official Google Home, Matter, and OpenThread documentation and query Cloud-to-cloud user feedback integration diagnostics through the Google Home Developer MCP server. |
 | Google Maps Platform | `google_maps_platform` | Build with Google | Integration skill and tools for Google Maps Platform APIs |
 | Google Sheets | `gsheets` | Google Workspace | Read, write, and format spreadsheets. |
 | Google Slides | `gslides` | Google Workspace | Read, edit, and export presentations. |
 | Looker | `looker` | Build with Google | Connect to your managed Looker MCP server to explore data, run saved Looks, build dashboards, and validate LookML. |
-| Mass Spectrometry | `mass-spectrometry` | Build with Google | Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment… |
+| Mass Spectrometry | `mass-spectrometry` | Science | Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment… |
 | Modern Web Guidance | `modern-web-guidance-plugin` | Build with Google | Keep your coding agent up to date with the latest web best practices. |
-| Robotics | `robotics` | Build with Google | Robotics skills for any robot: 3D perception, collision-free motion planning, visual servoing, robot bring-up, sim2real, agent iteration, MuJoCo simulation, SimReady 3D asset authoring and physics… |
 | Scientific Literature | `scientific-literature` | Science | Search, synthesize, and review scientific literature, clinical trials, and preprints. |
 | Structural Biology | `structural-biology` | Science | Tools to analyze protein sequence, structure, function, interactions, and pathways. |
+| CAD and Simulation | `cad` | Build with Google | Build 3D CAD models, PCBs & physics sims with a live 3D viewer — parametric parts, 2D DXF/DWG, schematics, FEA/CFD/SPICE, 3D printing & renders. |
+| Deep Review | `deep-review` | Build with Google | Interactive Deep Review manuscript and margin-comments viewer inside Antigravity with PDF bounding-box highlights, citation repair, live chat follow-up, and safe manuscript revisions. |
+| Earth Science | `earth-science` | Build with Google | Collection of tools for earth science analysis, including AlphaEarth Foundations satellite embeddings, Earth Engine geospatial workflows, and the interactive AlphaEarth Viewer. |
+| GitHub | `github` | Build with Google | Review pull requests, triage issues, debug GitHub Actions runs, and call the GitHub API from your AI tools. Sets up the official gh CLI for you. |
+| Human-Robot Interaction | `human-robot-interaction` | Build with Google | Human-robot interaction (HRI) skills for expressive robot gestures, video-guided gesture imitation in MuJoCo, and social robotics workflows. |
+| Robotics Hardware Design | `robotics-hardware-design` | Build with Google | Design, verify, and build 3D-printable robot tools, fixtures, scenes, and articulated desktop robots in MuJoCo with fail-early checks and hobbyist build packs. |
+| Robotics Overview | `robotics-overview` | Build with Google | Overview and routing guide for the Antigravity Robotics plugin suite and companion CAD and Simulation plugin, plus a skill for packaging and sharing robotics demos. |
+| Robotics Planning & Control | `robotics-planning-and-control` | Build with Google | Bring up, calibrate, perceive, plan, and control real and simulated robots: 3D localization, IK, collision-free motion planning, visual servoing, pick-and-place, live REPL, and safety rules. |
+| Robotics Simulation (MuJoCo) | `robotics-simulation` | Build with Google | Build and inspect live MuJoCo Studio simulations, author and audit 3D assets in Blender, run system identification, train GPU RL policies, and stress-test sim-to-real controllers. |
+| Stitch Design | `stitch` | Build with Google | Explore designs on a live canvas from a prompt or running app, iterate visually, and build into code. |
 
 Partner plugins (`antigravity-plugins-partners`):
 
@@ -109,7 +118,7 @@ Partner plugins (`antigravity-plugins-partners`):
 | Mobbin | `mobbin` | Design, Creative & Media | Give your AI agent 600,000+ real app screens, and the skills to use them. |
 | monday.com | `monday` | Productivity & Project Management | Plan and track work in monday.com from Antigravity: create, update and assign items, write docs, and build forms that turn requests into items. |
 | MongoDB Atlas (Managed MCP) | `mongodb-atlas` | Developer Tools | Official Antigravity plugin for MongoDB Atlas (hosted MCP Server + Skills). |
-| mumo | `mumo` | Design, Creative & Media | Bring Claude, GPT, Muse, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. |
+| mumo | `mumo` | Design, Creative & Media | Bring Claude, GPT, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only. |
 | n8n | `n8n-skills` | Developer Tools | Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging. |
 | Neo4j | `neo4j` | Developer Tools | Agent skills for Neo4j graph database — write Cypher queries, design graph models, use drivers, run imports, build GraphRAG pipelines, run GDS algorithms, and manage Aura instances. |
 | Netlify | `netlify` | Cloud Hosting & Deployment | Build and deploy on Netlify: functions, edge functions, blobs, database, identity, forms, image CDN, caching, and AI Gateway, plus the Netlify MCP server. |
@@ -145,14 +154,59 @@ Partner plugins (`antigravity-plugins-partners`):
 | Zoho Books | `zohobooks-antigravity` | Business | Run Zoho Books from Antigravity: invoicing, bills, banking, journals, projects, items, taxes, customization and automation. |
 | Zoho CRM | `zoho-crm-plugin` | Business | Build on Zoho CRM v8: REST API, Deluge functions, ClientScript, widgets, COQL and connections, with live CRM data through your Zoho MCP server. |
 | Zoho Desk | `zoho-desk-antigravity` | Business | Zoho Desk plugin for Antigravity. |
-| Zoho Projects | `zoho-projects` | Productivity & Project Management | Connect Zoho Projects to Antigravity to turn tasks and issues into working code. Access project context, investigate bugs, and update work items as you develop. |
+| Zoho Projects | `zoho-projects` | Business | Connect Zoho Projects to Antigravity to turn tasks and issues into working code. Access project context, investigate bugs, and update work items as you develop. |
+| AI Puffer | `ai-puffer` | Business | Manage your WordPress website with AI: create drafts, update WooCommerce products, improve SEO and work with supported page builders. |
+| Aiven | `aiven` | Developer Tools | Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes. |
+| Algolia DocSearch | `algolia-docsearch` | Developer Tools | Search current public developer documentation for libraries, frameworks, SDKs, and APIs, and get relevant excerpts with source links. |
+| Alizé | `alize` | Business | Search, read and cite official legislation, case law and regulatory texts from the European Union, Luxembourg, Belgium, Spain and France. |
+| Bigdata.com | `bigdata-com` | Developer Tools | Cited financial research on companies, sectors, countries and markets: earnings, valuation, comps, risk, themes and macro, from licensed data. |
+| Bird | `bird` | Developer Tools | Bird is the communications infrastructure AI agents operate: email, SMS, and WhatsApp Business, with a delivery timestamp or the exact failure reason. |
+| BoardWise | `boardwise` | Developer Tools | General guidance for licensed professionals facing licensing-board complaints, investigations, CE audits, deadlines and next steps. Not legal advice. |
+| Braintrust | `braintrust` | Developer Tools | Explore Braintrust traces, investigate agent failures, manage prompts and datasets, and run evaluations from your Antigravity workspace. |
+| Bright Data | `bright-data` | Developer Tools | Search the live web and read public pages with Bright Data. Pages come back as clean markdown, one at a time or up to five in a single call. |
+| comethru | `comethru` | Developer Tools | Run your comethru workspace: events, tickets, guests, parties, contacts, messages, conferences, door, venues, promoters and sales reports, within your role. |
+| Cortex AppSec | `cortex-appsec` | Developer Tools | Real-time SAST guardrails, supply chain package risk enrichment, and secrets/SCA scanning of agent file edits, powered by Palo Alto Networks Cortex AppSec. |
+| Datasite | `datasite` | Business | Connect Antigravity to Datasite to discover deal rooms, search permitted content, review Q&A, and manage supported M&A workflows under existing access controls. |
+| Designkit | `designkit` | Design, Creative & Media | Create product images, marketing visuals, videos and presentations with Designkit. Revise existing designs and export presentation files. |
+| DirectCase Legal Search | `directcase-legal-search` | Business | Legal research over national and EU law for lawyers: legislation, case law and regulatory decisions, every result linked to its source. |
+| Expo | `expo` | Developer Tools | Develop, verify, deploy, and monitor mobile apps with Expo and React Native, from Expo docs to EAS builds, TestFlight, and app stores. |
+| Firecrawl | `firecrawl` | Developer Tools | Search and access more data. Search the web, scrape any page into clean Markdown or structured data, and interact with live pages through hosted Firecrawl MCP. |
+| Framer | `framer` | Design, Creative & Media | Design, update, and publish websites with Framer |
+| GC AI | `gc-ai` | Business | AI assistant for legal teams. Connect your GC AI workspace to ask legal questions grounded in your documents, draft contracts and memos, review and redline agreements, and run your team's playbooks. |
+| Graphify | `graphify` | Developer Tools | Shared codebase context for Antigravity: search indexed code, trace callers and dependencies, check change impact, and recall team Memory. |
+| Ideals | `ideals` | Business | Work with your Ideals virtual data rooms: find and read documents, manage rooms, folders, users and permissions, and handle Q&A for due diligence. |
+| Juro contracts | `juro-contracts` | Productivity & Project Management | Search, summarise and answer questions about the contracts in your Juro repository, create contracts from your Juro templates, update contract details, upload and download documents, and send contr… |
+| Laurel | `laurel` | Business | Record work, get insights about your time. |
+| Lawstronaut Legal Research | `lawstronaut` | Business | Search legislation, regulations, and court decisions across jurisdictions, and retrieve source documents for legal research directly in Antigravity. |
+| Learnosity Build Aide | `learnosity-build-aide` | Developer Tools | Build Learnosity integrations with answers from Learnosity's own documentation, API references and integration Skills, with citations. |
+| LegalZoom | `legalzoom` | Business | Research legal topics, compare business structures, explore LLC formation packages, and connect with licensed LegalZoom attorneys via MCP. |
+| Lloyd by The L Suite | `lloyd` | Business | Legal AI for in-house counsel: answers and Word redlines that start from your positions and add what L Suite peers do, with linked sources. |
+| Matrixify | `matrixify` | Developer Tools | Manage Shopify store data through Matrixify: bulk import, export, update, and migrate. |
+| Mint | `mint` | Developer Tools | Create 3D models, worlds, materials, and asset packs from Antigravity. Inspect your Mint projects and retrieve finished assets, including GLB models. |
+| Mozark | `mozark` | Developer Tools | Generate, run, and debug app tests on real Android and iOS devices, manage test cases, and get AI root-cause analysis on failures. |
+| Obsidian | `obsidian` | Developer Tools | Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates. |
+| Perplexity API | `perplexity` | Developer Tools | Search the live web, fetch content from known URLs, and get cited answers, step-by-step reasoning, and deep research in Antigravity via Perplexity's hosted MCP server and skill. |
+| Remote Desktop Commander | `remote-desktop-commander` | Developer Tools | Use files, terminal and processes on your own computers from Antigravity, through Desktop Commander's hosted remote MCP server. |
+| Res Ipsa | `res-ipsa` | Business | Research and note up New Zealand case law and legislation, read judgment text, and search persuasive England & Wales authority. A Res Ipsa account is required. |
+| Sinch | `sinch` | Developer Tools | Antigravity CLI plugin for Sinch: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun, Mailjet), and more |
+| Smarter Drafter | `smarter-drafter` | Business | Draft client-ready legal documents through natural conversation. Every document is generated deterministically from your firm's approved precedents in Smarter Drafter. |
+| Solve Intelligence (EU) | `solve-eu` | Developer Tools | Search patent publications and non-patent literature, check patent status, and look up patent law and standards with Solve Intelligence. |
+| Solve Intelligence (US) | `solve-us` | Developer Tools | Search patent publications and non-patent literature, check patent status, and look up patent law and standards with Solve Intelligence. |
+| Subframe | `subframe` | Design, Creative & Media | Design pages, components, and snippets in Subframe, a visual design tool built on HTML and CSS. Find inspiration in real websites and manage your theme and tokens. |
+| Syntheia | `syntheia` | Business | Ask questions across your contracts and get answers quoted from the clause text, find provisions, and redline documents in your Syntheia workspace. |
+| Tiiny Host | `tiiny-host` | Cloud Hosting & Deployment | Publish files made with Antigravity as live websites on Tiiny Host with a shareable link, and list, update or delete your Tiiny Host sites. |
+| Tolstoy | `tolstoy` | Design, Creative & Media | Create images and videos from your store's products, manage your media library and read store analytics with Tolstoy. |
+| Tripo 3D | `tripo-3d` | Developer Tools | Generate and edit 3D models from text or images, including texturing, segmentation, rigging and animation, for games, apps and 3D printing with the Tripo API. |
+| Vasara | `vasara` | Business | Reliable Polish, Lithuanian and EU legal sources – legal acts and court rulings, including ECJ rulings, plus ECHR case law. Every result has a link your agent can cite. |
+| Whenever | `whenever` | Developer Tools | Build and manage Whenever workflow automations from Antigravity: write and save workflows, turn them on, and read the results of past runs. |
+| Wixel | `wixel` | Design, Creative & Media | Create images, logos, slide decks, videos, ads, game art and documents with Wixel, the AI design studio by Wix, without leaving your editor. |
 
 ## Notes
 
 - The catalog on the source page is an interactive, filterable list (by publisher, shelf, or keyword) with **Open in Antigravity** and **Copy CLI** buttons per card; this page flattens it into tables. IDs are the `<plugin-name>` segment of each card's `antigravity://customizations/marketplaces/<marketplace>/plugins/<id>` link. Descriptions are reproduced as shown on the source page, including truncations (`…`).
-- The catalog changes over time; the list reflects the page as retrieved on 2026-12-07.
+- The catalog changes over time; the list reflects the page as retrieved on 2026-12-23.
 - Some entries (Gemini API, Google Docs, and others) are also described in build-with-google.md; a listing's description there may differ from the card text here.
-- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-23)
 
 ## Related
 

@@ -18,8 +18,10 @@ Creating a Partner Center submission for a Progressive Web App (PWA) product. Th
 
 ## Notes
 
+- In PWA Builder, select **Generate Package** on the **Windows** card to open **Windows Package Options**, enter the Partner Center product identity values, then select **Download Package**.
 - Sections can be completed in any order.
 - Alternatively, submissions can be automated via the Microsoft Store submission API rather than the Partner Center UI.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/pwa/turn-your-website-pwa (PWA Builder package steps; ms.date 2026-12-18, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 

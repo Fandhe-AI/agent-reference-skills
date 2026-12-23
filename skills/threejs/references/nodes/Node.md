@@ -37,19 +37,21 @@ class Node extends EventDispatcher {
 | `update(frame)` / `updateBefore(frame)` / `updateAfter(frame)` | Update node state around rendering |
 | `getUpdateType(frame: NodeFrame)` / `getUpdateBeforeType(frame: NodeFrame)` / `getUpdateAfterType(frame: NodeFrame)` | Return the `NodeUpdateType` of `update()` / `updateBefore()` / `updateAfter()` for the given `NodeFrame` |
 | `onUpdate(callback, updateType)` / `onFrameUpdate(callback)` / `onObjectUpdate(callback)` / `onRenderUpdate(callback)` | Register update callbacks |
-| `traverse(callback)` / `getChildren()` | Traverse the node hierarchy; `getChildren()` returns an array of child nodes (r186: a generator) |
+| `traverse(callback, visited?)` / `getChildren()` | Traverse the node hierarchy; `getChildren()` returns an array of child nodes (r186: a generator) |
 | `isCacheable(builder)` | Whether this node allows caching its result in a temporary variable (default `true`); override to disable it |
 | `toAssignable()` | Makes this node assignable and adds it to the current stack; only use it with nodes that are not shared |
 | `isAssignable(builder)` / `isAssign(builder)` | Whether the node is assignable without a forced declaration / is the target of an assignment |
-| `getHash(builder)` / `getCacheKey(force, ignores)` | Identity/cache keys for the node |
+| `getHash(builder)` / `getCacheKey(force, ignores)` | Identity/cache keys for the node; `getHash()` returns a `number` or `string` |
+| `isDeadCode(builder)` | Whether the node is dead code, e.g. an assignment to a variable that is never read; dead code is not analyzed, generated nor updated. Default: not dead code |
 | `serialize(json)` / `deserialize(json)` | JSON (de)serialization |
 | `dispose()` | Dispatches a dispose event for cleanup |
 
 ## Notes
 
 - `Node` is abstract in practice — TSL code rarely instantiates it directly, instead using TSL helper functions (`float()`, `texture()`, etc.) that return concrete `Node` subclasses.
-- Source: https://threejs.org/docs/pages/Node.html (three.js r187, `src/nodes/core/Node.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/Node.html (three.js r188, `src/nodes/core/Node.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): nodes are their own variable intents. `VarNode#intent` / `setIntent()` / `isIntent()`, `VarIntent()`, `toVarIntent()` and `nodeProxyIntent()` / `nodeObjectIntent()` were replaced by `assignable` / `setAssignable()` / `toAssignable()`, `nodeProxyAssignable()` and `nodeObjectAssignable()` (https://github.com/mrdoob/three.js/pull/34815). `TempNode` is deprecated in r187 (extend `Node` instead).
+- Migration (r187 → r188): `getScope()` was removed (https://github.com/mrdoob/three.js/pull/35636); `isDeadCode()` was added for dead code elimination (https://github.com/mrdoob/three.js/pull/35640).
 
 ## Related
 

@@ -37,7 +37,7 @@ new InterleavedBuffer(array: TypedArray, stride: number)
 | Name | Type | Description |
 |------|------|-------------|
 | `array` | TypedArray | The shared data array |
-| `count` | number (readonly) | Total element count |
+| `count` | number (readonly) | Number of items (vertices): `array` length divided by `stride` |
 | `isInterleavedBuffer` | boolean (readonly) | Type flag |
 | `needsUpdate` | boolean | Set `true` to trigger GPU re-upload |
 | `stride` | number | Elements per vertex |
@@ -64,6 +64,7 @@ new InterleavedBuffer(array: TypedArray, stride: number)
 
 - `usage` cannot be changed after the buffer has been uploaded to the GPU.
 - Pair with `InterleavedBufferAttribute` to expose individual attributes from the shared buffer.
+- Source: https://threejs.org/docs/pages/InterleavedBuffer.html (three.js r188, `src/core/InterleavedBuffer.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

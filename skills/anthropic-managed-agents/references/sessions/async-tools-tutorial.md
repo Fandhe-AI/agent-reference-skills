@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial / last verified: 2026-12-10 (model IDs updated 2026-12-23) -->
 
 # Build a client for async tools
 
@@ -20,7 +20,7 @@ curl -fsSL https://api.anthropic.com/v1/agents \
   -H "content-type: application/json" \
   -d '{
     "name": "Release Agent",
-    "model": "claude-opus-5-5",
+    "model": "claude-opus-5-6",
     "tools": [
       {
         "type": "custom",
@@ -47,7 +47,7 @@ ant apply agent.md
 ```markdown
 ---
 name: Release Agent
-model: claude-opus-5-5
+model: claude-opus-5-6
 tools:
   - type: custom
     name: deploy
@@ -72,7 +72,7 @@ client = Anthropic()
 
 agent = client.beta.agents.create(
     name="Release Agent",
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "custom",
@@ -98,7 +98,7 @@ const client = new Anthropic();
 
 const agent = await client.beta.agents.create({
   name: "Release Agent",
-  model: "claude-opus-5-5",
+  model: "claude-opus-5-6",
   tools: [
     {
       type: "custom",
@@ -300,7 +300,7 @@ A client that starts a tool when its call's event arrives, messages the agent in
 ## Notes
 
 - The official tutorial also shows C#, Go, Java, PHP, and Ruby versions of every step (PHP runs each call in its own process because it has no built-in threads); they are omitted here. The cURL and CLI variants of the later steps are marked "needs more logic than a single shell command; use the SDK".
-- The agent example uses model `claude-opus-5-5`; the agent's `deploy` tool is a custom tool, so your code (not Anthropic's servers) executes it.
+- The agent example uses model `claude-opus-5-6`; the agent's `deploy` tool is a custom tool, so your code (not Anthropic's servers) executes it.
 - Distinct from the Messages API async tools (`anthropic-api-tools-mcp` skill), which apply when you run your own tool loop.
 - Beta header: `managed-agents-2026-04-01`.
 - Source: https://platform.claude.com/docs/en/managed-agents/async-tools-tutorial.md (fetched 2026-12-10)

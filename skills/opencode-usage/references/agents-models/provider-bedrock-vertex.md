@@ -77,7 +77,7 @@ gcloud auth application-default login
 }
 ```
 
-OpenCode also resolves the project from `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT`, or `GCLOUD_PROJECT`, in that order. It resolves the location from `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION`, or `VERTEX_LOCATION`, and defaults to `us-central1`.
+OpenCode also resolves the project from `GOOGLE_VERTEX_PROJECT`, `GOOGLE_CLOUD_PROJECT`, `GCP_PROJECT`, or `GCLOUD_PROJECT`, in that order. It resolves the location from `GOOGLE_VERTEX_LOCATION`, `GOOGLE_CLOUD_LOCATION`, or `VERTEX_LOCATION`, and defaults to `global`, which serves the most models.
 
 ```bash
 GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 opencode --standalone
@@ -93,8 +93,82 @@ opencode --standalone
 
 Use the single `google-vertex` provider ID for Gemini, Anthropic, and OpenAI-compatible Vertex catalog models. The old `google-vertex-anthropic` provider ID is unavailable in V2.
 
+#### Vertex for organizations
+
+To set Vertex up for everyone, deliver the project and location in managed config (see [Deploy](https://opencode.ai/docs/enterprise/#deploy)).
+Each person then creates ADC with `gcloud auth application-default login`.
+
+```jsonc title="/etc/opencode/opencode.json"
+{
+  "providers": {
+    "google-vertex": { "settings": { "project": "acme-ai", "location": "global" } },
+  },
+}
+```
+
+Give people **Vertex AI User** (`roles/aiplatform.user`) on the project.
+
+With Workforce Identity Federation, people sign in to Google Cloud with your identity provider, such as Okta or Entra
+ID, through `gcloud`. Deliver the login configuration with MDM, then each person runs:
+
+```bash
+gcloud iam workforce-pools create-login-config \
+  locations/global/workforcePools/<pool>/providers/<provider> --output-file=login.json
+gcloud auth application-default login --login-config=login.json
+```
+
+#### Vertex with an identity
+
+Optional. Name an [identity](https://opencode.ai/docs/enterprise/#company-sign-in) on `google-vertex`, and requests send its token instead of
+ADC, for example so people sign in without installing `gcloud`. Vertex takes Google OAuth access tokens, so a Google
+identity uses `token: "access"`.
+
+```jsonc title="/etc/opencode/opencode.json"
+{
+  "identities": {
+    "google": {
+      "type": "oidc",
+      "name": "Acme Google",
+      "issuer": "https://accounts.google.com",
+      "client_id": "<client-id>.apps.googleusercontent.com",
+      "client_secret": "<client-secret>",
+      "scope": "openid email https://www.googleapis.com/auth/cloud-platform",
+      "token": "access",
+    },
+  },
+  "providers": {
+    "google-vertex": { "identity": "google", "settings": { "project": "acme-ai", "location": "global" } },
+  },
+}
+```
+
+In the Google Cloud console:
+
+1. Under **Google Auth Platform**, set the audience to **Internal**, so only your organization signs in and Google
+   doesn't review the app. This needs Google Workspace or Cloud Identity.
+2. Create a client of type **Desktop app**. Google requires its client secret even though it isn't secret in a desktop
+   app.
+
+People still need the Vertex AI User role. OpenCode asks Google for a refresh token, so people sign in again only when
+Google asks them to. A `gcloud` sign-in works as a `command` identity too:
+
+```jsonc
+{
+  "identities": {
+    "gcloud": { "type": "command", "name": "Google Cloud", "command": ["gcloud", "auth", "print-access-token"] },
+  },
+}
+```
+
+- Tested: OpenCode's tests check that the identity's token reaches Gemini and Claude on Vertex instead of ADC, and that
+  `{identity:<id>}` in an `Authorization` header does too.
+- Not tested yet: the OAuth client, the `gcloud` commands, and Workforce Identity Federation above against Google
+  Cloud itself.
+
 ## Notes
 
+- Source: https://opencode.ai/docs/providers/#bedrock and https://opencode.ai/docs/providers/#vertex (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
+- Changed since v2.5.1: the default Vertex location is `global` (v2.5.1 documented `us-central1`).
 - Keep service-account JSON files outside the repository; do not commit credentials.
 - Vertex does not appear until a project resolves; ADC alone does not activate the provider. Bedrock does not appear without a profile or another supported credential-chain input.
 

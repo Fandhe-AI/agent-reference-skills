@@ -24,8 +24,8 @@ TextureUtils.getByteLength( width : number, height : number, format : number, ty
 
 ## Notes
 
-- The official docs/JSDoc describe `aspect` as "The texture's aspect ratio", but the implementation compares it against `texture.image.width / texture.image.height`, so pass the display surface's aspect ratio (e.g. plane width / height or `camera.aspect` for a full-screen quad).
-- Source: https://threejs.org/docs/pages/TextureUtils.html (three.js r186, `src/extras/TextureUtils.js`)
+- `aspect` is compared against `texture.image.width / texture.image.height`, so pass the display surface's aspect ratio (e.g. plane width / height or `camera.aspect` for a full-screen quad), not the texture's.
+- Source: https://threejs.org/docs/pages/TextureUtils.html (three.js r188, `src/extras/TextureUtils.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

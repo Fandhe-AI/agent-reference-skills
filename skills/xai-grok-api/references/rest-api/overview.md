@@ -42,6 +42,7 @@ Authorization: Bearer <API key>
 
 ## Notes
 
+- As of 2026-12-23 the examples on the official page use `https://api.grok.com` (the Management API host `management-api.x.ai` is unchanged). This skill keeps `api.x.ai`: no official announcement of a host change, switch date or status of the old host was found in the release notes. Source: https://docs.grok.com/developers/rest-api-reference/inference.md
 - API keys are created on the API Keys page of the Grok Console. Management keys are created on the Management Keys page; see [management-api-guide.md](./management-api-guide.md).
 - For status codes and their likely causes, the official docs point to the Debugging Errors page.
 - This is the xAI Grok API (`https://api.x.ai`), not the Groq inference service.

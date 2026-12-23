@@ -65,7 +65,7 @@ Use `oauth: false` only when the server exclusively uses an API key or another h
 
 ## Notes
 
-- Source: https://opencode.ai/docs/mcp-servers/#remote (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/mcp-servers/#remote (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Keep secrets in environment variables (`{env:NAME}`), not in committed config.
 - Protocol spec is `mcp-spec`; Claude Code and Codex MCP setup are in other skills.
 

@@ -284,6 +284,7 @@ The built AAB file can be uploaded directly to the Play store as normal. When `l
 - The sample snippets import `package:material_ui/material_ui.dart` as written in the official page. `material_ui` / `cupertino_ui` are the standalone packages (opt-in since 3.47); the in-framework `package:flutter/material.dart` is formally deprecated in Flutter 3.50.
 - The official page title covers Android and web, but its step-by-step setup is Android-only; the web is covered by one sentence (deferred components become separate `*.js` files).
 - Corrected an error in the official docs: the pubspec examples there write the library URI as package:MyAppName/box.Dart; the file created above is box.dart, and package URIs are case-sensitive, so it is written as box.dart here.
+- Upcoming: a future stable release will require `com.google.android.play:feature-delivery` instead of Play Core (breaking change `deferred-components-play-feature-delivery`, not in stable yet); not applied in 3.50.4.
 - Distance line: this page covers Flutter's deferred-component build flow. Gradle, Play Core, and Play Console details belong to android-build-gradle and android-platform-core.
 
 ## Related

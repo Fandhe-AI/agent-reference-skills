@@ -37,6 +37,9 @@ Decoded `CreateWidget` call:
 - Microsoft recommends the `CreateInstance` activation type with the standard `IWidgetProvider` interface implementation instead; this protocol is documented for completeness and is not recommended for most widget provider implementations.
 - Each JSON object always includes `WidgetCall` plus one field per method parameter, named as the parameter but capitalized. Widget providers should ignore unexpected fields to tolerate future additions.
 - `CreateInstance` takes precedence over `ActivateApplication` when both are declared in the manifest's `Activation` element.
+- In the JSON, `Size` is a string such as `"Large"`, but the `WidgetContext.Size` API property is a `WidgetSize` enumeration. `Id` identifies a widget instance and `DefinitionId` its manifest definition.
+- Treat the JSON as a transport format for **ActivateApplication** arguments, not as a WinRT interface declaration.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widget-provider-activateapplication-protocol (docs commit 9faccce, page ms.date 10/23/2026; fetched 2026-12-23)
 
 ## Related
 

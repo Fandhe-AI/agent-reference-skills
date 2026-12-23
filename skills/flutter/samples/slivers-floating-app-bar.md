@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/lists/floating-app-bar
 Put a `SliverAppBar` and a `SliverList` inside a `CustomScrollView` so the app bar shrinks as the list scrolls.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -58,3 +58,5 @@ class MyApp extends StatelessWidget {
 - `ListView` and `GridView` are built on `SliverList` and `SliverGrid`; `CustomScrollView` lets you mix slivers.
 - The source also provides a Cupertino variant using `CupertinoApp`, `CupertinoPageScaffold`, and `CupertinoSliverNavigationBar(largeTitle: ...)` with `CupertinoListTile`.
 - Migration (Flutter 3.44): `cacheExtent` / `cacheExtentStyle` are deprecated; see the scroll-cache-extent breaking change in the reference.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/lists/floating-app-bar (flutter/website `b3fb139`, fetched 2026-12-23).

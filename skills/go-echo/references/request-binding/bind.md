@@ -36,6 +36,7 @@ if err := c.Bind(&user); err != nil {
 - When a field declares multiple sources, binding is applied in this order and later sources overwrite earlier ones: path parameters → query parameters (GET/DELETE only) → request body.
 - Don't bind directly into business/domain structs — use a dedicated DTO to avoid unintended field exposure (mass-assignment risk).
 - `Bind` uses `Echo#Binder` internally; the default implementation is `echo.DefaultBinder`.
+- Since v5.5.0, the request body media type is matched case-insensitively, so `Content-Type: Application/JSON` no longer returns 415. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/bind.go (fetched 2026-12-23).
 
 ## Related
 

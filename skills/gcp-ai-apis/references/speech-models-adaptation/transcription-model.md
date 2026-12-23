@@ -12,16 +12,14 @@ Cloud Speech-to-Text detects words in an audio clip by comparing input to one of
 
 The model is set in `RecognitionConfig.model`.
 
-Adapted (not in the official docs): the client uses the `us-speech.googleapis.com` endpoint and the recognizer the `us` location, because `chirp_3` is not available on the `global` endpoint.
-
 ```python
+from google.api_core.client_options import ClientOptions
 from google.cloud.speech_v2 import SpeechClient
 from google.cloud.speech_v2.types import cloud_speech
-from google.api_core.client_options import ClientOptions
 
 # TODO(developer): Update and un-comment below line
 # PROJECT_ID = "your-project-id"
-REGION = "us"
+REGION = "us"  # Use a location that supports the selected model.
 
 # Instantiates a client
 client = SpeechClient(
@@ -66,10 +64,10 @@ for result in response.results:
 ## Notes
 
 - The source shows only the Python sample for synchronous recognition.
-- Corrected from the official docs: the sample creates the client with `client = SpeechClient()` and uses `recognizer=f"projects/{PROJECT_ID}/locations/global/recognizers/_"` with `model="chirp_3"`, but the Chirp 3 page says "The `chirp_3` model requires a regional or multi-regional API endpoint, such as `us-speech.googleapis.com`. It isn't available on the `global` endpoint." (https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3, retrieved 2026-11-28; see [chirp-3.md](./chirp-3.md)). The sample above sets `api_endpoint` and the `us` location in the same way as the Chirp 3 page's samples.
+- The Chirp 3 page says "The `chirp_3` model requires a regional or multi-regional API endpoint, such as `us-speech.googleapis.com`. It isn't available on the `global` endpoint." (https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3, retrieved 2026-12-23; see [chirp-3.md](./chirp-3.md)).
 - `PROJECT_ID` is defined only after the `TODO(developer)` line in the sample is uncommented, as the source writes it.
 - To transcribe short audio clips (under 60 seconds), synchronous recognition is the simplest method: it processes the audio and returns the full transcription result in a single response after all audio has been processed. For audio longer than 60 seconds or real-time audio: batch recognition (https://docs.cloud.google.com/speech-to-text/docs/batch-recognize) is ideal for long audio files (minutes to hours) stored in a Cloud Storage bucket and is an asynchronous operation; streaming recognition (https://docs.cloud.google.com/speech-to-text/docs/streaming-recognize) captures and transcribes audio in real time, such as from a microphone feed or a live stream. Best practices: https://docs.cloud.google.com/speech-to-text/docs/best-practices
-- Source: https://docs.cloud.google.com/speech-to-text/docs/transcription-model (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/speech-to-text/docs/transcription-model (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

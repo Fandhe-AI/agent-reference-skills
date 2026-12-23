@@ -143,7 +143,7 @@ getTimeBtn.addEventListener("click", async () => {
 
 ## Notes
 
-- Source: tag `2026-07-28` raw `docs/extensions/apps/build.mdx`, retrieved 2026-10-16 (the site path is unversioned). The tutorial also shows `mcp-app.html`, `package.json`, `tsconfig.json` and `vite.config.ts` (Vite with `vite-plugin-singlefile` bundles the UI into one HTML file); see the source URL.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/apps/build.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). The tutorial also shows `mcp-app.html`, `package.json`, `tsconfig.json` and `vite.config.ts` (Vite with `vite-plugin-singlefile` bundles the UI into one HTML file); see the source URL.
 - Change from the official tutorial: an Origin allowlist (403 on mismatch) and a `127.0.0.1` bind were added to match the Origin-validation MUST and localhost-bind SHOULD in the spec (basic/transports/streamable-http, Security Warning).
 - The UI resource is rendered in a secure iframe with a deny-by-default CSP; unbundled assets require CSP configuration.
 - MCP Apps (official extension: `ui://` resources, `_meta.ui.resourceUri`, `@modelcontextprotocol/ext-apps`) is distinct from the OpenAI Apps SDK (`window.openai`, ChatGPT-specific `_meta`), covered by openai-apps-sdk.

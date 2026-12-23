@@ -6,7 +6,7 @@ Whether a process has package identity changes which Windows APIs work, how the 
 
 | Aspect | Packaged (MSIX / external location) | Unpackaged |
 |------|-------------|-------------|
-| Package-identity-gated APIs (background tasks, WNS push, share target, context menu extensions, file/protocol associations, startup tasks, app services, toast, Windows AI APIs) | Available | Throw `E_ILLEGAL_METHOD_CALL` or `APPMODEL_ERROR_NO_PACKAGE` |
+| Package-identity-gated APIs (background tasks, WNS push, share target, context menu extensions, file/protocol associations, startup tasks, app services, Windows AI APIs) | Available | Throw `E_ILLEGAL_METHOD_CALL` or `APPMODEL_ERROR_NO_PACKAGE` |
 | `Package.Current` | Returns the current package | Throws (no current package) |
 | File system / registry | May run in an app container with virtualization (can be configured not to); `ApplicationData` roams/local folders are package-scoped | Fully unrestricted API surface, file system, and registry access |
 | Elevation / process model | Typically constrained by app container trust level unless configured otherwise | Fully unrestricted |

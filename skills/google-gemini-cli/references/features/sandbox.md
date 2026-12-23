@@ -116,6 +116,52 @@ Option B: build a local custom image automatically. Create `.gemini/sandbox.Dock
 BUILD_SANDBOX=1 GEMINI_SANDBOX=docker gemini -p "run my custom build"
 ```
 
+### Using npm or npx inside the container sandbox
+
+The default container sandbox image ships **Node.js 22** and the bundled `gemini` CLI without preinstalled global `npm` or `npx`. If your workflow runs `npm` commands (`npm install`, `npm test`, `npm run`) or uses `npx`-based MCP servers inside a Docker/Podman sandbox, use one of these options.
+
+1. Extend the default sandbox image (recommended for npm-installed CLI). Create `.gemini/sandbox.Dockerfile` in your project root to copy `npm` and `npx` from the matching official Node.js 22 image:
+
+```dockerfile
+# Replace <version> with your installed Gemini CLI version (check `gemini --version`)
+FROM us-docker.pkg.dev/gemini-code-dev/gemini-cli/sandbox:<version>
+
+USER root
+COPY --from=docker.io/library/node:22-bookworm-slim /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+  && ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+USER node
+```
+
+Build the image and configure Gemini CLI to use it:
+
+```bash
+docker build -t gemini-cli-sandbox-with-npm -f .gemini/sandbox.Dockerfile .
+export GEMINI_SANDBOX_IMAGE="gemini-cli-sandbox-with-npm"
+GEMINI_SANDBOX=docker gemini
+```
+
+You can also set this image permanently in your `settings.json`:
+
+```json
+{
+  "tools": {
+    "sandbox": {
+      "command": "docker",
+      "image": "gemini-cli-sandbox-with-npm"
+    }
+  }
+}
+```
+
+2. Build from a Gemini CLI source checkout, passing `--build-arg INCLUDE_NPM=true`:
+
+```bash
+BUILD_SANDBOX_FLAGS="--build-arg INCLUDE_NPM=true" npm run build:sandbox
+```
+
+3. Run without global `npm`/`npx` inside the container: Node.js 22 is included, so scripts and MCP servers can invoke local Node entrypoints with `node`. To use your host's installed toolchain, consider macOS Seatbelt (`sandbox-exec`) or [tool sandboxing](./sandbox-advanced.md#tool-sandboxing) where appropriate.
+
 ### 3. Windows Native Sandbox (Windows only)
 
 The Windows Native sandbox uses the `icacls` command to set a "Low Mandatory Level" on files and directories it needs to write to.
@@ -165,10 +211,11 @@ Limitations: Linux only; the container must already exist and be running; the wo
 
 ## Notes
 
+- Since v0.74.0 the default container sandbox image omits global `npm` / `npx` (see above).
 - The source's Windows Native Sandbox section begins with an ellipsis and contains only the "Troubleshooting and Side Effects" content in v0.72.1; no setup instructions are given.
 - Source inconsistency: Option B presents `BUILD_SANDBOX` as available after `npm install -g @google/gemini-cli`, but the same page's Troubleshooting section says "Automatic `BUILD_SANDBOX` builds are only available when running Gemini CLI from source; npm installs need a prebuilt image instead", and the configuration reference (https://geminicli.com/docs/reference/configuration) says "If you installed the CLI with npm, build the Docker image separately and reference that image in your sandbox configuration". With an npm install, build the image yourself and point to it with Option A (`tools.sandbox.image` in `settings.json` or `GEMINI_SANDBOX_IMAGE`).
 - Gemini CLI sandboxing is distinct from the sandbox/permission systems of Claude Code (anthropic-claude-code-admin), OpenAI Codex (openai-codex) and OpenCode (opencode-usage).
-- Source: https://geminicli.com/docs/cli/sandbox (v0.72.1, retrieved 2026-12-07)
+- Source: https://geminicli.com/docs/cli/sandbox (v0.74.1, retrieved 2026-12-23)
 
 ## Related
 

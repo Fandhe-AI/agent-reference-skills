@@ -38,6 +38,10 @@ healthStore.execute(query)
 
 iOS 8.0+, iPadOS 8.0+, macOS 13.0+, watchOS 2.0+, visionOS 1.0+. Only use HealthKit-provided predicate key paths — custom NSExpression or key paths not in the HealthKit predicate API are rejected. Queries are immutable once created. Concrete subclasses: `HKSampleQuery`, `HKStatisticsQuery`, `HKStatisticsCollectionQuery`, `HKObserverQuery`, `HKAnchoredObjectQuery`, `HKCorrelationQuery`, `HKSourceQuery`.
 
+- `predicateForWorkouts(with:totalDistance:)` is deprecated in 27.3; the symbol page says to use `predicateForWorkoutsWithOperatorType:quantityType:sumQuantity:` with the `HKQuantityType` of the distance type. `predicateForWorkouts(with:)` (activity type) is not deprecated.
+- Source: <https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:totaldistance:)> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/healthkit/hkquery/predicateforworkouts(with:)> (fetched 2026-12-23)
+
 ## Related
 
 - [HKSampleQuery](./hksamplequery.md)

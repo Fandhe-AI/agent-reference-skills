@@ -20,14 +20,17 @@
 | Files and Artifacts | Files live in the agent's environment. An artifact is a published … | [files-and-artifacts.md](./files-and-artifacts.md) |
 | Functions | Function tools let an agent call your application code. You defi… | [functions.md](./functions.md) |
 | Manage Sessions | Store each session ID in your data store; use it to retrieve curr… | [manage-sessions.md](./manage-sessions.md) |
+| Memory and History | `memory` and `history` stores that carry notes and past conversations across sessions. | [memory-and-history.md](./memory-and-history.md) |
 | MCP Connections | An MCP server publishes tool definitions and runs tool calls. The … | [mcp-connections.md](./mcp-connections.md) |
 | Modal | Modal sandboxes as a self-hosted sandbox provider for the Agents A… | [provider-modal.md](./provider-modal.md) |
 | Multi-agent (Agents API) | Multi-agent lets an agent delegate tasks to subagents. Each subage… | [multi-agent.md](./multi-agent.md) |
 | Observability and Usage | Track live agent activity, inspect completed work, identify deleg… | [observability.md](./observability.md) |
 | OpenAI-hosted Sandboxes | An OpenAI-hosted sandbox gives the agent a Linux workspace with Py… | [openai-hosted-sandboxes.md](./openai-hosted-sandboxes.md) |
 | Oracle Cloud Infrastructure (OCI) | OCI GenAI Sandboxes (beta) as a self-hosted sandbox provider using… | [provider-oci.md](./provider-oci.md) |
+| Outcomes | A separate evaluator checks a completed turn against your criteria and drives revisions. | [outcomes.md](./outcomes.md) |
 | Plugins | A plugin packages skills, MCP configuration, or both. Load its fil… | [plugins.md](./plugins.md) |
 | Pre-warm Sandboxes | Pre-warmed environments let you create an OpenAI-hosted sandbox, i… | [prewarmed-sandboxes.md](./prewarmed-sandboxes.md) |
+| Prebuilt Agents | Published code review, CI diagnosis, and security review agents started with `agent_id`. | [prebuilt-agents.md](./prebuilt-agents.md) |
 | Run and Continue Sessions | A session keeps an agent's configuration, conversation, and saved… | [sessions.md](./sessions.md) |
 | Runloop | Runloop Devboxes as a self-hosted sandbox provider using applicati… | [provider-runloop.md](./provider-runloop.md) |
 | Sandbox Lifecycle | An agent session can outlive its environment. Your application man… | [sandbox-lifecycle.md](./sandbox-lifecycle.md) |

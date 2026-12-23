@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/lists/grid-lists
 Show a short list with `ListView` and `ListTile`, and a grid with `GridView.count`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(const MyApp());
 
@@ -57,6 +57,8 @@ GridView.count(
 
 ## Notes
 
-- Sources: cookbook "Use lists" (https://docs.flutter.dev/cookbook/lists/basic-list) and "Create a grid list".
 - The default `ListView` constructor builds every child at once; use `ListView.builder` for long lists (see long-lists-builder).
 - Flutter `ListView` (Dart) is distinct from Compose `LazyColumn` / SwiftUI `List` / WinUI `ListView`.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/lists/basic-list (flutter/website `b3fb139`, fetched 2026-12-23).
+- Source: https://docs.flutter.dev/cookbook/lists/grid-lists (flutter/website `b3fb139`, fetched 2026-12-23).

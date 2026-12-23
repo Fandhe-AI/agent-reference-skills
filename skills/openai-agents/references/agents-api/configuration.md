@@ -52,6 +52,9 @@ Update settings on an existing session (`POST /v1/agents/sessions/{session_id}`)
 
 ## Notes
 
+- The Agents API supports these GPT-6 models among others: `gpt-6.3-astra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna`.
+- GPT-6.3 Astra does not support Ultrafast mode. When moving a saved agent or session that uses `"ultrafast"` to it, change `service_tier` in the same request, otherwise the update fails (saved agent: `"fast"` or `"auto"`; existing session: `"fast"` or `null`).
+- Cross-session context: attach [memory and history stores](./memory-and-history.md). Ready-made configurations: [Prebuilt Agents](./prebuilt-agents.md).
 - Size limit: keep combined instructions and tool configuration below 4 MiB (4,194,304 bytes). Files uploaded to the environment follow separate file limits.
 - Saved-agent updates apply only to new sessions; each session copies the saved configuration at creation and keeps it.
 - Saved-agent update semantics: omitted fields keep saved values; supplied objects replace the whole field (supplying `reasoning` with only `effort` clears the saved `summary`); `null` resets fields that accept it. Change or reset settings the new model does not support in the same request.
@@ -62,7 +65,7 @@ Update settings on an existing session (`POST /v1/agents/sessions/{session_id}`)
 - Automatic action review: set the session-level `review` field to `"auto_review"` (alongside `agent` or `agent_id`, not inside the agent configuration) to automatically review supported approval requests; defaults to `"none"`. It also changes execution permissions, so check the environment prerequisites on the approvals page first. `review` can be updated only when the main task is idle and input submission has settled; otherwise the request returns `409 Conflict` and applies no changes. Requires a project with automatic review enabled and a session that supports it.
 - Credentials stay in vaults, separate from the saved configuration.
 - Environment: choose `none`, `openai_hosted`, or `self_hosted`. For OpenAI-hosted, choose a container size and configure packages, initial files, network access; environment templates can be reused across sessions.
-- Source: https://developers.openai.com/api/docs/guides/agents-api/configuration (fetched 2026-11-14).
+- Source: https://developers.openai.com/api/docs/guides/agents-api/configuration (fetched 2026-11-14; model list, Ultrafast note, and links added 2026-12-23 from this page and https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra ).
 
 ## Related
 

@@ -28,7 +28,7 @@ HTTP API operations of the `session` tag for sending prompts, running commands a
 | GET | `/api/experimental/session/{sessionID}/context/usage` | `experimental.session.contextUsage` | Get session context usage |
 | GET | `/api/experimental/session/{sessionID}/context/raw` | `experimental.session.contextRaw` | Get ordered raw session context index |
 
-Excerpt from openapi.json (v2.5.1), operation `session.background`:
+Excerpt from openapi.json (v2.6.7), operation `session.background`:
 
 ```json
   {
@@ -276,6 +276,8 @@ Request body (`application/json`, required):
 | Name | Type | Required | Description |
 |------|------|----------|-------------|
 | prompt | string | yes | — |
+| files | PromptInput.FileAttachment[] | no | — |
+| skills | PromptInput.SkillAttachment[] | no | — |
 
 | Status | Description | Schema |
 |--------|-------------|--------|
@@ -283,6 +285,7 @@ Request body (`application/json`, required):
 | 400 | InvalidRequestError | InvalidRequestErrorEncoded |
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError \| LocationNotFoundError | SessionNotFoundErrorEncoded \| LocationNotFoundErrorEncoded |
+| 502 | SkillLoadError | SkillLoadErrorEncoded |
 | 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
 
 ### experimental.session.log
@@ -404,7 +407,9 @@ Request body (`application/json`, required):
 
 - `experimental.session.skill`, `experimental.session.wait`, `experimental.session.log`, `experimental.session.contextUsage` and `experimental.session.contextRaw` live under `/api/experimental/` and are described as experimental; see `experimental.md`.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
+- Changed after v2.5.1: `session.generate` takes `files` and `skills` and can return 502, and `Session.Message.Assistant` and `Session.Message.Compaction.Completed` gained an optional `credentialID`.
 - OpenCode skills (`experimental.session.skill`) are distinct from Claude Code Agent Skills (anthropic-claude-code-extend) and Codex skills (openai-codex). Slash commands here are OpenCode commands, distinct from Claude Code commands (anthropic-claude-code-extend).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

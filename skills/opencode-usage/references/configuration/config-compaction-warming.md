@@ -75,7 +75,7 @@ considerations, and [cache lifetime](https://opencode.ai/docs/models/#cache-life
 
 ## Notes
 
-- Source: https://opencode.ai/docs/config/#compaction (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/config/#compaction (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

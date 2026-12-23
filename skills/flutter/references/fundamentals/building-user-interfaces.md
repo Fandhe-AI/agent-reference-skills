@@ -13,7 +13,7 @@ Flutter structures its UI layer into two tiers: the style-neutral core `widgets`
 The minimal Flutter app calls `runApp()` with a widget:
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(
@@ -68,7 +68,7 @@ Use `cupertino_ui` when targeting iOS and macOS native aesthetics (`CupertinoNav
 - `Container`: a rectangular visual element that can be decorated with a `BoxDecoration`, and can have margins, padding, constraints, and a 3D matrix transform.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyAppBar extends StatelessWidget {
   const MyAppBar({required this.title, super.key});
@@ -104,6 +104,42 @@ class MyAppBar extends StatelessWidget {
     );
   }
 }
+
+class MyScaffold extends StatelessWidget {
+  const MyScaffold({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Material is a conceptual piece
+    // of paper on which the UI appears.
+    return Material(
+      // Column is a vertical, linear layout.
+      child: Column(
+        children: [
+          MyAppBar(
+            title: Text(
+              'Example title',
+              style:
+                  Theme.of(context) //
+                      .primaryTextTheme
+                      .titleLarge,
+            ),
+          ),
+          const Expanded(child: Center(child: Text('Hello, world!'))),
+        ],
+      ),
+    );
+  }
+}
+
+void main() {
+  runApp(
+    const MaterialApp(
+      title: 'My app', // used by the OS task switcher
+      home: SafeArea(child: MyScaffold()),
+    ),
+  );
+}
 ```
 
 Be sure to have a `uses-material-design: true` entry in the `flutter` section of `pubspec.yaml` to use the predefined Material icons:
@@ -121,7 +157,7 @@ Many Material widgets need to be inside a `MaterialApp` to inherit theme data. `
 A Material app starts with `MaterialApp`, which builds useful widgets at the root of the app, including a `Navigator` that manages a stack of widgets identified by strings ("routes"). Using `MaterialApp` is entirely optional but a good practice.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MaterialApp(title: 'Flutter Tutorial', home: TutorialHome()));
@@ -169,7 +205,7 @@ class TutorialHome extends StatelessWidget {
 `GestureDetector` has no visual representation but detects user gestures (taps, drags, scales). Many widgets (`IconButton`, `ElevatedButton`, `FloatingActionButton`) use it to expose `onPressed()` callbacks.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyButton extends StatelessWidget {
   const MyButton({super.key});
@@ -193,6 +229,14 @@ class MyButton extends StatelessWidget {
     );
   }
 }
+
+void main() {
+  runApp(
+    const MaterialApp(
+      home: Scaffold(body: Center(child: MyButton())),
+    ),
+  );
+}
 ```
 
 ### Changing widgets in response to input
@@ -200,7 +244,7 @@ class MyButton extends StatelessWidget {
 Stateless widgets receive arguments from their parent and store them in `final` fields. `StatefulWidget`s generate `State` objects that hold state.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Counter extends StatefulWidget {
   // This class is the configuration for the state.
@@ -248,6 +292,14 @@ class _CounterState extends State<Counter> {
       ],
     );
   }
+}
+
+void main() {
+  runApp(
+    const MaterialApp(
+      home: Scaffold(body: Center(child: Counter())),
+    ),
+  );
 }
 ```
 
@@ -329,8 +381,9 @@ Global keys uniquely identify child widgets, must be globally unique across the 
 
 ## Notes
 
-- The Material and Cupertino design systems are shown on this page as the standalone `material_ui` / `cupertino_ui` pub.dev packages; the code samples still import `package:flutter/material.dart`. The migration to the standalone packages (opt-in since 3.47) is described in the release category (material-ui-and-cupertino-ui); in-framework Material / Cupertino is formally deprecated in Flutter 3.50.
+- The Material and Cupertino design systems are shown on this page as the standalone `material_ui` / `cupertino_ui` pub.dev packages, and the code samples import `package:material_ui/material_ui.dart` (add it with `flutter pub add material_ui`). The migration to the standalone packages (opt-in since 3.47) is described in the release category (material-ui-and-cupertino-ui); in-framework Material / Cupertino is formally deprecated in Flutter 3.50.
 - Flutter widgets (Dart) are distinct from same-named components in Jetpack Compose (android-compose-ui / android-compose-components), SwiftUI (apple-swiftui), WinUI (windows-winui-controls), Ark UI / Chakra UI (ark-ui / chakra-ui) and the Rust fandhe-frontend; names like `Text`, `Row`, `Column`, `Stack` are not interchangeable across them.
+- Source: https://docs.flutter.dev/ui (flutter/website `b3fb139`, fetched 2026-12-23).
 
 ## Related
 

@@ -17,7 +17,7 @@ Version-control endpoints: repository init, branch info, review base, working-co
 | GET | `/api/vcs/branch` | `vcs.branch.list` | VCS branches |
 | GET | `/api/vcs/diff` | `vcs.diff` | VCS diff |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -196,6 +196,10 @@ Diff HEAD to the working copy (working), the base merge-base to the working copy
 | 200 | Success | object `{ location: Location.PublicRef, data: FileDiff.Info[] }` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
 | 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
+
+## Notes
+
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
