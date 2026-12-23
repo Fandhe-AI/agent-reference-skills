@@ -1,90 +1,70 @@
 # kubb update
 
-インストール済み extension を Kubb registry が pin するバージョンへ更新するコマンド。各 extension のバージョン変化と bump 種別（minor / major 等）を一覧表示し、インストールするものを選ばせ、プロジェクトのパッケージマネージャーでインストールする。その後、新バージョンで `kubb.config.ts` から再生成するか尋ね、変更されたファイルをサマリー表示する。`--yes` は、名前を指定しない限り major を除く全更新をインストールし、再生成しない。`kubb.config.ts` は変更しない。
-
 ## Signature / Usage
 
-```shell
-# registry に載る全インストール済み extension を更新
-kubb update
+`kubb update` moves installed extensions to their pinned registry version. Run `kubb generate` afterward to regenerate. It never changes `kubb.config.ts` and never downgrades. See [Extension commands](../helpers/cli.md).
 
-# 更新を一覧表示のみ
-kubb update --dry-run
-
-# 2 つの extension をプロンプト無しで更新
-kubb update plugin-zod plugin-ts --yes
+```shell [Usage]
+kubb update [ids...] [options]
 ```
 
-出力例:
+### Examples
 
-```text
-◇  Checked 3 extensions against the registry
-│  Extension         Current  Latest
-│  @kubb/plugin-ts   5.0.0    5.2.0       minor
-│  @kubb/plugin-zod  5.2.0    6.0.0       major · breaking
-│  @kubb/plugin-msw  5.4.2    up to date
-│
-◆  Pick the extensions to update
-│  ◼ plugin-ts · 5.0.0 → 5.2.0
-│  ◻ plugin-zod · 5.2.0 → 6.0.0 · major
-│  ↑/↓ to navigate • Space: select • Enter: confirm
+```shell [Terminal]
+kubb update --dry-run                    # list updates, install nothing
+kubb update plugin-zod plugin-ts --yes   # two extensions, no prompt
 ```
-
-Rows are ordered by id and show the id, `(community)` (extensions outside `kubb-labs`), the version change, and `major` for major updates. Minor / patch updates start selected, and major updates start unselected unless you name the id. After the update, runtime libraries declared by the new version and missing from the project (`runtimeDependencies`, see [add](./add.md) for details) are installed as regular dependencies, and finally it asks whether to regenerate. After installation, the summary starts with the result and elapsed time, then lists packages, skipped updates, and file changes.
-
-```text
-✓ Update complete  2.16s
-
-  Packages  1 installed with pnpm · 1 skipped
-  Skipped   Plugin @kubb/plugin-zod 6.0.0  run kubb update plugin-zod later
-  Files     1 added · 1 modified · 0 deleted
-```
-
-`--dry-run` の出力:
-
-```text
-◇ Checked 2 extensions against the registry
-│  Extension         Current  Latest
-│  @kubb/plugin-ts   5.0.0    5.2.0   minor
-│  @kubb/plugin-zod  5.2.0    6.0.0   major · breaking
-│
-◇ Updates available  138ms
-
-Dry run: nothing was installed. Run kubb update to install them.
-```
-
-確認が成功すれば更新があっても終了コード 0。パッケージのインストールも再生成も行わない。
-
-## Arguments
-
-| Name | Required | Description |
-| --- | --- | --- |
-| `[ids...]` | `false` | 更新する registry id（`<owner>/<slug>`、または `kubb-labs/<slug>` を意味する bare `<slug>`）。省略時は registry に載る全インストール済み extension を確認 |
 
 ## Options / Props
 
-| Name | Default | Description |
-| --- | --- | --- |
-| `--dry-run` | `false` | インストールせず利用可能な更新を一覧表示 |
-| `--yes`, `-y` | `false` | 確認無しで更新をインストール。major は id を名前指定した場合のみインストール |
+### Arguments
 
-## Environment variables
+| Argument   | What it does                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `[ids...]` | The [registry ids](../helpers/cli.md) to update. Without ids, it checks every installed extension the registry lists. |
 
-| Name | Default | Description |
-| --- | --- | --- |
-| `KUBB_REGISTRY` | `https://kubb.dev/registry` | 読み込む registry のベース URL |
+### Options
+
+| Flag          | Default | What it does                                                               |
+| ------------- | ------- | -------------------------------------------------------------------------- |
+| `--yes`, `-y` | `false` | Skip the prompts. Installs every update except majors that were not named. |
+| `--dry-run`   | `false` | List the updates, then stop.                                               |
 
 ## Notes
 
-- 対象は、カレントディレクトリの `package.json` の `dependencies` / `devDependencies` にある registry 掲載の extension。インストール済みバージョンが pin より古い、または未インストールの場合に更新対象となる。pin より新しいバージョンは放置され、ダウングレードはしない。
-- 使用中の Kubb / Node.js に非対応の更新は `Skipped <id>: <reason>` でスキップ。GitHub release に pin された extension は `github:<owner>/<repo>#<commit>` でインストールされる。
-- インストール済みでない id は `<id> is not installed, or not in the registry.` と表示され、終了コード 1 で終わるが、他の id は更新される。何も古くなければサマリーは `Already up to date`。非互換の更新はスキップとして報告される。
-- Exit code 1: id not installed (other ids are still updated), update of a named extension is incompatible, registry unreadable, installation failed (the update remains even if runtime library installation fails). Exit code 2: id not of the form `owner/slug` / `slug` (nothing is updated), or unknown flag. Exit code 0: updates installed, nothing to update, prompt canceled, generation failed after installation. If generation after installation fails, the summary is `Extensions updated; generation failed`, and if runtime library installation fails it is `Extensions updated; runtime libraries missing` (listing the libraries to add).
+- Migration (5.40 → 5.42): `kubb update` no longer offers to regenerate after the install; run `kubb generate` afterward (5.41.6, #5010). `kubb list` was removed (5.41.7); use `kubb update --dry-run` to list updates.
+- Source inconsistency: "Which extensions it updates" says it "asks before it generates again". The 5.42.0 source (`packages/cli/src/runners/update/run.ts`) prints `Next: run kubb generate to regenerate with the new versions.` instead, matching the changelog and the intro above.
 - Migration (5.20 → 5.40): installation of `runtimeDependencies` (5.33.0, #4902). The camelCase `--check`-style flags were removed; use `--dry-run` (5.34.0, #4921).
 - Migration (5.11 → 5.20): `--check` was replaced by `--dry-run` (5.11.5 changelog, @kubb/cli, #4355). `kubb update <id>` exits with code 1 when the id is not installed (5.13.1, #4431) and when it skips a named extension that needs a newer Kubb or Node.js (5.14.1, #4440).
-- Source: https://kubb.dev/docs/5.x/reference/commands/update (kubb@5.40.0 docs/5.x/reference/commands/update.md, retrieved 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/commands/update (kubb@5.42.0 docs/5.x/reference/commands/update.md, retrieved 2026-12-23)
+
+### Which extensions it updates
+
+An extension is outdated when it is older than the pinned version, or listed in `package.json` but not installed. Kubb skips an update that does not support the Kubb or Node.js version and prints `Skipped <id>: <reason>`.
+
+- The picker sorts rows by id, such as `plugin-zod · 5.2.0 → 6.0.0 · major`, and marks extensions outside `kubb-labs` with `(community)`.
+- Minor and patch updates start selected. A major starts unselected unless its id was named.
+- It then installs the [runtime libraries](add.md) the new versions list and the project lacks, and asks before it generates again with the config [`kubb generate`](generate.md) finds.
+
+### Exit codes
+
+| Code | When                                                                                                                                                                                   |
+| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | The updates are installed, nothing is outdated, or a prompt was canceled, even when the generation afterward fails.                                                                    |
+| `1`  | An id is not installed (other ids still update), a named update is incompatible, the registry is unreadable, or the install fails. A failed runtime library install keeps the updates. |
+| `2`  | An id is not `owner/slug` or `slug` (nothing updates), or a flag is unknown.                                                                                                           |
+
+### Less common cases
+
+The summary lists installed and skipped packages. Its title marks exceptions:
+
+| Summary title                                   | When                                                                                                    |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `Some extensions not updated`                   | A named id matched nothing installed. Kubb also prints `<id> is not installed, or not in the registry.` |
+| `Already up to date`                            | Nothing is outdated.                                                                                    |
+| `Extensions updated; runtime libraries missing` | The runtime library install failed. It names the libraries to add.                                      |
 
 ## Related
 
-- [list](./list.md)
 - [add](./add.md)
+- [generate](./generate.md)

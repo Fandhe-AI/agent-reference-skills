@@ -13,7 +13,7 @@
     ↳ Learn more  kubb.dev/docs/5.x/reference/diagnostics#kubb-ref-not-found
 ```
 
-In an interactive terminal, this Terminal format is used. When CI, a pipe, or an AI coding agent reads the output, the Plain format (the plain output of `kubb generate`) is used, which prints labeled plain lines including the cause (`why:`) and the fix (`fix:`). Issues that come from a plugin carry the plugin name in square brackets after the code. On a crash, `caused by:` and the first `stack:` frame are added. The exit code is 1 (2 with `--check`). Use `--reporter json` for machine-readable output.
+In an interactive terminal, this Terminal format is used. When CI, a pipe, or an AI coding agent reads the output, the Plain format (the plain output of `kubb generate`) is used, which prints labeled plain lines including the cause (`why:`) and the fix (`fix:`). Issues that come from a plugin carry the plugin name in square brackets after the code. On a crash, `caused by:` and the first `stack:` frame are added. The exit code is 1 (2 with `--check`). 
 
 ```text
 ✗ kubb generate failed · 1 error · 202ms
@@ -40,7 +40,7 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 
 ### Crashes
 
-`KUBB_ADAPTER_FAILED` / `KUBB_PARSER_FAILED` / `KUBB_PLUGIN_FAILED` / `KUBB_INTERNAL_ERROR` / `KUBB_UNKNOWN` indicate a crash. The Plain format, `--verbose`, and `--reporter json` print the stack. Report it with the stack and a fragment of the spec that reproduces it. If the extension sets `meta.issues`, Kubb prints a `report:` link.
+`KUBB_ADAPTER_FAILED` / `KUBB_PARSER_FAILED` / `KUBB_PLUGIN_FAILED` / `KUBB_INTERNAL_ERROR` / `KUBB_UNKNOWN` indicate a crash. Report it with the stack, from the plain output or `--verbose`, and a reproducing spec fragment. If the extension sets `meta.issues`, Kubb prints a `report:` link.
 
 ## 診断コード一覧
 
@@ -48,7 +48,7 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 
 | コード | 説明と修正 |
 |--------|-----------|
-| `KUBB_ADAPTER_FAILED` | adapter が入力のパース中に予期しないエラーを throw。意図して報告されるエラー（`KUBB_REF_NOT_FOUND` など）は固有コードを持つ。入力と adapter オプションを確認。バグなら stack を添えて報告（`--reporter json` の `stack`、adapter が `meta.issues` を設定していれば `report:` リンク） |
+| `KUBB_ADAPTER_FAILED` | adapter が入力のパース中に予期しないエラーを throw。意図して報告されるエラー（`KUBB_REF_NOT_FOUND` など）は固有コードを持つ。入力と adapter オプションを確認。バグなら stack を添えて報告（`--verbose` の stack、adapter が `meta.issues` を設定していれば `report:` リンク） |
 | `KUBB_ADAPTER_REQUIRED` | `@kubb/plugin-redoc` ran without an OpenAPI adapter, or `kubb validate` loaded a config entry that has no adapter. Set `adapter: adapterOas()` in `kubb.config.ts`. `defineConfig` supplies the OpenAPI adapter when `adapter` is omitted, so this code appears only with a custom adapter, a config that does not use `defineConfig`, or `createKubb` from `@kubb/core` |
 | `KUBB_BARREL_DUPLICATE_EXPORT` | 同じ barrel ディレクトリの 2 ファイルが同名を export。barrel は最初の export を残し他を落とす（生成コードはパース可能だが実行は失敗扱い）。宣言名・resolver・出力ディレクトリを変更。型と値は同名可 |
 | `KUBB_CLEAN_ROOT` | `output.path` or `shared.path` resolves to the project root or its parent, so `output.clean` would delete `kubb.config` and the sources. Use a generated-only subdirectory such as `./src/gen`. If there are hand-written files, disable `output.clean` |
@@ -65,7 +65,7 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 | `KUBB_INPUT_REQUIRED` | adapter があるが `input` が無い。`input` にファイルパス・URL・インライン JSON/YAML 仕様・パース済みドキュメントを設定。ドキュメントをマージする場合は少なくとも 1 つの input を渡す |
 | `KUBB_INPUT_UNREACHABLE` | The `input` URL, a `$ref` URL, or the registry did not respond (failed before a status was obtained). Check that the host is up and reachable from this machine, including through a VPN / proxy. The message shows the cause (connection refused, unknown host, expired certificate, timeout). For a local server, check the port |
 | `KUBB_INSECURE_URL` | A URL that sends credentials or installs a package is plain `http://` on another machine, or is an IP address where a hostname is required. Use `https://`. Plain `http://` is allowed only for `localhost` / `127.0.0.1` / `[::1]` |
-| `KUBB_INTERNAL_ERROR` | Kubb が想定しない状態に到達（設定や仕様ではなく Kubb のバグ）。`--reporter json` か `--verbose` で stack を取得し、再現する仕様と設定で issue を作成 |
+| `KUBB_INTERNAL_ERROR` | Kubb が想定しない状態に到達（設定や仕様ではなく Kubb のバグ）。`--verbose` で stack を取得し、再現する仕様と設定で issue を作成 |
 | `KUBB_INVALID_ARGUMENT` | A command flag, argument, or environment variable is missing, or the command cannot use the value. The command exits with exit code 2. Pass the value the message asks for. See `--help` for the list of flags |
 | `KUBB_INVALID_DOCUMENT` | `input` から解決したドキュメントを OpenAPI / Swagger として読めない（JSON / YAML 構文エラー、`openapi` も `swagger` も無い、OpenAPI 3.1 へアップグレード不可）。メッセージの行の構文を直し、`input` が HTML ページでなく仕様を指しているか確認。Swagger 2.0 / OpenAPI 3.0 / 3.1 / 3.2 のドキュメントを使い、ラッパーでなくドキュメント自体を渡す。バージョン欠落は validation 無効でも失敗する |
 | `KUBB_INVALID_CONFIG` | Kubb stops before generation: the config does not export a config object or a non-empty array (for example a config function returns `null`; the message names the file), `output.path` is missing, or `output.format` / `output.lint` is an unknown tool name such as `'prettierr'`. Export `defineConfig({ ... })` (or a function that returns it), set `output.path`, and set `output.format` / `output.lint` to `'auto'` / `false` / a tool the message lists |
@@ -91,14 +91,15 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 | `KUBB_STUDIO_INCOMPATIBLE` | Kubb Studio needs a runner newer than this Kubb version. Update `kubb` in the project, or pull the latest `kubblabs/kubb-runner` image |
 | `KUBB_STUDIO_NOT_PAIRED` | This machine has no runner token for the Studio URL, and it cannot be paired here, as in CI. Run `kubb studio pair` on a machine with a browser. In CI, use `kubb studio build` or `KUBB_STUDIO_PAIRING_CODE` |
 | `KUBB_STUDIO_PROTOCOL` | Kubb Studio answered a pairing or token request without the fields the runner needs. Retry later, and if it persists, update `@kubb/cli` |
-| `KUBB_STUDIO_REFUSED` | Kubb Studio refused the pairing code or the runner token. A code is valid once for 5 minutes, and a token becomes unusable when it expires or is revoked. For a runner paired by an MCP client, get a new code with the `kubb_pair_runner` tool; otherwise pair again with [`kubb studio pair`](../commands/studio.md) |
+| `KUBB_STUDIO_REFUSED` | Kubb Studio refused the pairing code or the runner token. A code is valid once for 5 minutes, and a token becomes unusable when it expires or is revoked. For a runner paired by an MCP client, get a new code with the `kubb_start_runner` tool; otherwise pair again with [`kubb studio pair`](../commands/studio.md) |
 | `KUBB_STUDIO_WORKER_FAILED` | The `kubb studio start` worker cannot start, stop, or be verified, or is already running for this project. Read the `worker.log` that `kubb studio start` prints. Run `kubb studio stop` before `kubb studio run`. If another program is using the port, set `KUBB_STUDIO_CONTROL_PORT` |
-| `KUBB_UNKNOWN` | 固有コードを持たない未分類エラーのフォールバック。`kubb generate --reporter file` で `.kubb/` 配下のログを取得、または `--verbose`。メッセージと stack を確認し、不明なものは `Environment:` ブロックと共に報告（CLI 出力では未分類エラーに汎用の fix が出て docs URL は無い） |
+| `KUBB_UNKNOWN` | 固有コードを持たない未分類エラーのフォールバック。`--verbose` で stack を確認。メッセージと stack を確認し、不明なものは `Environment:` ブロックと共に報告（CLI 出力では未分類エラーに汎用の fix が出て docs URL は無い） |
 
 ### Warnings
 
 | コード | 説明と修正 |
 |--------|-----------|
+| `KUBB_INFERRED_TYPE` | A schema has no `type`, so Kubb reads it as a string or number from keywords such as `minLength`, `pattern`, `minimum`, or `contentMediaType`. Add `type` to the schema |
 | `KUBB_INVALID_SPEC` | The document fails OpenAPI schema validation. The output may be incomplete or invalid. `kubb generate` reports this only when the adapter has `validate: true` (the default of `validate` in `@kubb/adapter-oas` is `false`). List all problems with `kubb validate`, or skip the check with `validate: false` on the adapter. `kubb validate` reports every problem as an error and exits with exit code 1. `kubb validate` also prints the line and column of the problem (for example `at: openapi.yaml:8:9`) |
 | `KUBB_DUPLICATE_OPERATION_ID` | Two operations share an `operationId`, so the later ones get a `_2` / `_3` ... suffix. Generated ids also collide (`/a-b` and `/a/b` both give `get_a-b`). Ids that produce the same generated name, such as `get-pets` and `getPets`, are treated as identical. The suffix never takes an id that another operation declares. Give each operation a unique `operationId` |
 | `KUBB_OUTPUT_PASSES_SKIPPED` | `output.format` / `output.lint` / `output.postGenerate` is set but the `storage` name is not `fs`, so Kubb cannot tell that the files are on disk and skips those passes and the output manifest. Run the tools yourself after the build, or remove the options. A custom storage that writes `output.path` to disk can use the name `fs` |
@@ -116,36 +117,11 @@ Warning / info codes can be hidden by listing them in the config `diagnostics.ig
 | `KUBB_DEPRECATED` | 参照先のスキーマ・operation が `deprecated`。可能なら移行。生成は変わらず、通知は毎回出うる |
 | `KUBB_PERFORMANCE` | プラグインの経過時間（ビルド中にプラグインごとに 1 つ）。ターミナル診断としては表示されない。`kubb generate --verbose` でタイミングを確認。合計は生成時間で、config 読み込み・format・lint・post-generate は含まない |
 | `KUBB_PLUGIN_INFO` | プラグインが `ctx.info` で情報メッセージを報告。対応不要。サマリーと JSON レポートに現れる |
-| `KUBB_UPDATE_AVAILABLE` | A Kubb version newer than the one running has been published to npm. Run [`kubb self-update`](../commands/self-update.md), then run [`kubb update`](../commands/update.md) for extensions. npm is queried at most once per 24 hours and the result is stored in `KUBB_HOME` (default `~/.kubb`), so the notice also appears on runs that do not query. `kubb generate` reports this code. Every command other than `generate` and `self-update`, as well as `kubb --version` / `kubb --help`, prints `Update available: v5.14.2 → v5.34.0. Run kubb self-update to update.` to stderr (not when stderr is not a terminal, when an AI coding agent is running it, or with `--json` / `--reporter json`). The check is not made in CI (detected by variables such as `CI` / `GITHUB_ACTIONS`). If npm does not respond, it is not queried again until the next interval |
-
-## マシン可読出力
-
-```bash
-kubb generate --reporter json
-```
-
-安定したレポートを stdout に JSON 配列で出力する（config ごとに 1 レポート。単一 config でも `[ ... ]`）。CI がターミナル出力のスクレイピングなしで診断を読める。
-
-| フィールド | 内容 |
-|-----------|------|
-| `name` | config 名（無名なら空） |
-| `status` | 実行結果（例: `"failed"`） |
-| `plugins` | `{ passed, failed: [...], total }` |
-| `counts` | `problem` 診断の severity 別合計 `{ errors, warnings, infos }` |
-| `filesCreated` / `filesUnchanged` / `filesFromLockfile` / `dryRun` / `durationMs` / `output` | Number of generated files, number of unchanged files, number of files taken from the lockfile, whether it was a dry run, elapsed time, and output destination |
-| `versions` | The Kubb version and the installed version of each package that ships `kubb-extension.json` (Kubb Studio returns the same list for a run as well) |
-| `timings` | プラグイン別所要時間（遅い順） |
-| `fileChanges` | File and line changes, when collected |
-| `files` | When collected, each added, changed, or deleted file as `{ path, status, additions, deletions }` (sorted by path; `path` is relative to `root`). With `--check`, see `check.files` |
-| `check.changed` | With `--check`: `true` if the output on disk is out of date |
-| `check.files` | With `--check`: each out-of-date file in the same shape as `files`. `status` is `added` / `modified` / `deleted` |
-| `check.lockfile` | With `--check`: the reason formatted files cannot be compared. `missing`, or `disabled` by `--no-lockfile` |
-| `diagnostics` | `code` / `severity` / `message` / `title` / `cause` / `location` / `help` (the diagnostic's own fix, otherwise the catalog fix) / `docsUrl`. In addition: `position` (`{ file, line, column }` in a local spec file, when the adapter can locate it), `plugin` (the plugin that reported it), `issues` (the issue tracker of the crashed extension), `causes` (messages of wrapped errors), and `stack` (the crash stack). `docsUrl` points to the entry on this page and is absent for `KUBB_UNKNOWN` |
-
-If the config cannot be loaded, the array has a single entry with `name` / `status: "failed"` / `counts` / `diagnostics`. The crash codes are `KUBB_UNKNOWN` / `KUBB_INTERNAL_ERROR` / `KUBB_PLUGIN_FAILED` / `KUBB_ADAPTER_FAILED` / `KUBB_PARSER_FAILED`. If there are errors, the exit code is 1 (2 with `--check`). For other reporters, see `kubb generate --reporter`.
+| `KUBB_UPDATE_AVAILABLE` | npm has a newer Kubb. Update the `kubb` package with your package manager, then run [`kubb update`](../commands/update.md). At most once every 24 hours Kubb checks npm and caches the answer in `KUBB_HOME` (default `~/.kubb`). `kubb generate` reports this code; other commands, `kubb --version` and `kubb --help` print `Update available: v5.14.2 → v5.34.0. Update the kubb package, then run kubb update.` to stderr. CI skips the check; the line stays off when stderr is not a terminal, for an AI agent, and with `--json` |
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. `KUBB_INFERRED_TYPE` (5.41.5, #5000), `KUBB_UPDATE_AVAILABLE`, `KUBB_STUDIO_REFUSED`, and the crash-report advice were updated from kubb@5.42.0 `docs/5.x/reference/diagnostics.md`. The `--reporter json` report section was removed with reporters (5.41.6, #5012).
 - Source: https://kubb.dev/docs/5.x/reference/diagnostics (docs/5.x/reference/diagnostics.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): New codes `KUBB_ACCESS_REFUSED` (`security` option, 5.29.0, #4842), `KUBB_INVALID_CONFIG` (5.29.0, #4832), `KUBB_DUPLICATE_OPERATION_ID` (5.25.1, #4771), `KUBB_SHARED_FILE_MISMATCH` / `KUBB_OUTPUT_PASSES_SKIPPED` / `KUBB_OUTSIDE_OUTPUT` (5.25.1, #4774, #4778), `KUBB_MOVED_TO_KIT` (5.23.2, #4698), `KUBB_RENDER_FAILED` (5.29.0, #4834). `KUBB_CONFIG_*` / `KUBB_INSECURE_URL` / `KUBB_INVALID_ARGUMENT` (exit code 2, 5.33.0, #4905) / `KUBB_MODULE_NOT_FOUND` / `KUBB_REGISTRY_FAILED` / `KUBB_STUDIO_*` (`KUBB_STUDIO_REFUSED` is 5.28.5, #4824) come from the docs diff 5.20 → 5.40 and the `diagnosticCatalog` of `@kubb/core` 5.40.0 (including some with no individual introduction record in the changelog)
 - Migration (5.20 → 5.40): The default of `validate` in `@kubb/adapter-oas` became `false` (5.29.3, #4856). `KUBB_INVALID_SPEC` is reported only with `validate: true`, and `kubb validate` also checks 3.2 documents (5.29.0, #4833). `kubb studio --allow-file-refs` was removed and replaced by `security` (5.29.0, #4842). The sandbox / global agent kinds were removed (5.29.4, #4862). The Studio agent was renamed to runner (5.34.0, #4918)

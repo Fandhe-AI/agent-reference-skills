@@ -1,6 +1,6 @@
 # generate
 
-OpenAPI 仕様からコードを生成するコマンド集（kubb 5.20.0 基準）。
+OpenAPI 仕様からコードを生成するコマンド集（kubb 5.42.0 基準、last verified 2026-12-23）。
 
 ## 基本的なコード生成
 
@@ -8,15 +8,9 @@ OpenAPI 仕様からコードを生成するコマンド集（kubb 5.20.0 基準
 npx kubb generate
 ```
 
-`kubb.config.ts` の `input` を使ってコードを生成する。`kubb` のみでも同じ動作（`generate` が既定コマンド）。
+`kubb.config.ts` の `input` から生成する。`kubb` のみでも同じ。
 
-## npm スクリプト経由での生成
-
-`package.json` に以下を追加して実行する:
-
-```sh
-npm run generate
-```
+## npm スクリプト経由の生成
 
 ```json
 {
@@ -26,97 +20,62 @@ npm run generate
 }
 ```
 
-## OpenAPI ファイルを指定して生成
+```sh
+npm run generate
+```
+
+## 入力・config の指定
 
 ```sh
 kubb generate ./petStore.yaml
-```
-
-`[input]` にパス・URL・git 入力（`git+<repo>#<ref>:<path>`）を渡すと config の `input` を上書きする。
-
-## カスタム設定ファイルを使って生成
-
-```sh
 kubb generate --config ./configs/kubb.config.ts
 ```
 
-## ウォッチモードで生成（変更検知）
+`[input]` はパス・URL・git 入力（`git+<repo>#<ref>:<path>`）。config の `input` を上書きする。
+
+## ウォッチ・ドライラン・差分検査
 
 ```sh
 kubb generate --watch
+kubb generate --dry-run
+kubb generate --check
+kubb generate --force
 ```
 
-入力仕様の変更を検知して再実行する。
+`--watch` は Ctrl+C で停止する。`--check` は何も書かず、生成物が古ければ終了コード 1。
 
-## 詳細ログ付きで生成
+## ログ量の調整
 
 ```sh
 kubb generate --verbose
+kubb generate --silent
 ```
 
-ログレベルを `verbose` に固定し、遅いプラグインのタイミングを表示する。
-
-## ドライランで生成
-
-```sh
-kubb generate --dry-run
-```
-
-ファイル書き込み・format・lint・post-generate コマンドを行わずに実行をプレビューする。
-
-## レポーターを指定して生成
-
-```sh
-kubb generate --reporter file
-```
-
-実行の診断を `.kubb/kubb[-<name>]-<timestamp>.log` に書き出す。
-
-> v5 では `--debug` と `--log-level debug` は削除された。ログファイルが必要な場合は `--reporter file` を使う（公式 migration ガイド）。
-
-```sh
-kubb generate --reporter json
-```
-
-CI 向けの機械可読レポートを stdout に出力する。エラー時の終了コードは非ゼロ。
-
-```sh
-kubb generate --reporter cli,file
-```
-
-`--reporter` は `cli` / `json` / `file` / `html` をカンマ区切りで指定できる（既定 `cli`）。
+レポーター（`--reporter`）は 5.41.6 で削除。CI・パイプ・AI エージェントではプレーン出力になる。
 
 ## オプション一覧
 
 | オプション | 短縮形 | デフォルト | 説明 |
 | --- | --- | --- | --- |
-| `[input]` | — | — | 仕様のパス・URL・git 入力（config の `input` を上書き） |
-| `--config=<path>` | `-c` | — | config ファイルのパス |
-| `--log-level=<silent\|info\|verbose>` | `-l` | `info` | ログレベル |
-| `--silent` | `-s` | `false` | ログレベルを `silent` に固定 |
-| `--verbose` | — | `false` | ログレベルを `verbose` に固定 |
-| `--reporter=<cli\|json\|file\|html>` | — | `cli` | 使用するレポーター（カンマ区切り、短縮形なし） |
-| `--watch` | `-w` | `false` | ローカルの入力ファイルの変更で再実行（URL / git 入力は 1 回のみ） |
-| `--dry-run` | — | `false` | 書き込み等を行わずプレビュー |
+| `--config <path>` | `-c` | — | config ファイルのパス |
+| `--log-level <level>` | `-l` | `info` | `silent` / `info` / `verbose` |
+| `--silent` | `-s` | — | ログレベル `silent` の短縮 |
+| `--verbose` | — | — | ログレベル `verbose` の短縮 |
+| `--watch` | `-w` | `false` | ローカル入力の変更で再生成 |
+| `--dry-run` | — | `false` | 書き込まずにプレビュー |
+| `--check` | — | `false` | 生成物が古ければ終了コード 1 |
+| `--force` | — | `false` | 最新でも生成・format・lint |
+| `--no-lockfile` | — | `false` | `kubb-lock.json` を読み書きしない |
 
-v4 の camelCase 表記（`--logLevel` / `--dryRun`）は動作するが非推奨警告が出る。
-
-## テレメトリーを無効化して生成
+## テレメトリーの無効化
 
 ```sh
 DO_NOT_TRACK=1 kubb generate
-```
-
-```sh
 KUBB_DISABLE_TELEMETRY=1 kubb generate
 ```
-
-匿名使用統計の収集を無効化する（`1` または `true`）。
 
 ## OpenAPI ファイルの検証
 
 ```sh
 kubb validate ./petstore.yaml
 ```
-
-コード生成前に仕様の構文・構造エラーをチェックする。
