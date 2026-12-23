@@ -84,7 +84,7 @@ const model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
 - Corrected: the migration page still describes a Gemini API key that is created in your project and kept on the server. The official [FAQ](./faq-and-troubleshooting-2.md#how-to-migrate-a-gemini-api-key-to-an-auth-key) says that Firebase stopped creating these standard keys after late July 2026 and authorizes requests with a Google-managed service account. A project set up earlier can still contain the auto-created key.
 - Corrected: the migration page says that the SDKs do not support code execution and that Search Grounding is not yet supported on the web. Both statements are outdated: the official [code execution](https://firebase.google.com/docs/ai-logic/code-execution) and [Grounding with Google Search](https://firebase.google.com/docs/ai-logic/grounding-google-search) pages have web examples, and `@firebase/ai` 3.2.0 (`firebase` 13.5.1) exports `CodeExecutionTool` and `GoogleSearchTool` as members of `Tool`.
 - Integrate [App Check](./app-check.md) as soon as you start developing seriously.
-- If you use a "Vertex AI in Firebase" SDK instead, see [migrating from the GA version](./migrate-to-latest-sdk.md) or [from the preview version](https://firebase.google.com/docs/ai-logic/migrate-from-preview).
+- If you use a "Vertex AI in Firebase" SDK instead, see [migrating from the GA version](./migrate-to-latest-sdk.md) or [from the preview version](./migrate-from-preview.md).
 
 ## Related
 

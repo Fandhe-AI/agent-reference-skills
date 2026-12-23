@@ -75,7 +75,7 @@ const liveModel = getLiveGenerativeModel(ai, {
 | `responseModalities` | Output type (text, audio, images) | Only applicable, and required, for Nano Banana, TTS, and Live API models | — |
 | `imageConfig` | Aspect ratio and resolution of generated images ([Image generation](./generate-images-gemini.md)) | Nano Banana models only | Aspect ratio 16:9 (or prompt-inferred) for `gemini-nano-banana-3`, 1:1 for earlier models; 1K resolution |
 | `speechConfig` | Voice of the audio output | TTS and Live API models only; required for TTS models | `Puck` |
-| `realtimeInputConfig` | Voice activity detection (VAD) and interruption handling, or disabling automatic VAD ([VAD](https://firebase.google.com/docs/ai-logic/live-api/configuration#vad)). Not a field of the Web SDK 3.2.0 config types | Live API models only | VAD enabled |
+| `realtimeInputConfig` | Voice activity detection (VAD) and interruption handling, or disabling automatic VAD ([VAD](./live-api-configuration.md)). Not a field of the Web SDK 3.2.0 config types | Live API models only | VAD enabled |
 | `responseMimeType`, `responseSchema` | Structured output ([Structured output](./generate-structured-output.md)) | General-use text models only (not Nano Banana, TTS, or Live API) | — |
 
 ### Unsupported for the latest models

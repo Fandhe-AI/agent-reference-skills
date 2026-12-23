@@ -544,6 +544,17 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - FeedbackEntry is a resource that represents a user's feedback on a conversation with an agent.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest`
+
+- Request for TaskService.FetchEnvironmentIceConfig.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse`
+
+- Response for TaskService.FetchEnvironmentIceConfig.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1FetchExamplesRequest`
 
 - Request message for ExampleStoreService.FetchExamples.
@@ -714,9 +725,19 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - URI based data for function response.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution`
+
+- Media resolution for the input media of a `FunctionResponsePart`.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1FunctionResponsePart`
 
 - A datatype containing media that is part of a `FunctionResponse` message. A `FunctionResponsePart` consists of data which has an associated datatype. A `FunctionResponsePart` can only contain one of the accepted types in `FunctionResponsePart.data`. A `FunctionResponsePart` must have a fixed IANA MIME type identifying the type and subtype of the media if the `inline_data` field is filled with raw bytes.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata`
+
+- Metadata describes the input video content of a `FunctionResponsePart`. Set this in `FunctionResponsePart.video_metadata` when `inline_data` or `file_data` contains video to configure static video preprocessing.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1GatewayConfig`
@@ -1646,6 +1667,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `updateTime` | string (google-datetime) | Output only. The time at which the entry was most recently updated. |
 | `userId` | string | Optional. A caller-supplied identifier for the user who provided the feedback. The semantics of this field (for example whether it is an opaque token, a hashed value, or a user-visible identifier) are determined by the calling application. |
 
+### `GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `iceServers` | `array<GoogleCloudAiplatformV1beta1IceServer>` | The servers to pass to the client's RTCPeerConnection as `iceServers`. |
+
 ### `GoogleCloudAiplatformV1beta1FetchExamplesRequest` fields
 
 | Field | Type | Description |
@@ -1660,7 +1687,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `examples` | `array<GoogleCloudAiplatformV1beta1Example>` | The examples in the Example Store that satisfy the metadata filters. |
-| `nextPageToken` | string | A token, which can be sent as FetchExamplesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | A token, which can be sent as FetchExamplesRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest` fields
 
@@ -1896,23 +1923,44 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `data` | string (byte) | Required. Raw bytes. |
-| `displayName` | string | Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs. This field is only returned in PromptMessage for prompt management. It is currently used in the Gemini GenerateContent calls only when server side tools (code_execution, google_search, and url_context) are enabled. |
+| `displayName` | string | Optional. Display name of the blob. Used to provide a label or filename to distinguish blobs, and to reference the blob from `FunctionResponse.response` (for example, via `{"$ref": ""}`). |
 | `mimeType` | string | Required. The IANA standard MIME type of the source data. |
 
 ### `GoogleCloudAiplatformV1beta1FunctionResponseFileData` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Optional. Display name of the file data. Used to provide a label or filename to distinguish file datas. This field is only returned in PromptMessage for prompt management. It is currently used in the Gemini GenerateContent calls only when server side tools (code_execution, google_search, and url_context) are enabled. |
+| `displayName` | string | Optional. Display name of the file. Used to provide a label or filename to distinguish file data, and to reference the file from `FunctionResponse.response` (for example, via `{"$ref": ""}`). |
 | `fileUri` | string | Required. URI. |
 | `mimeType` | string | Required. The IANA standard MIME type of the source data. |
+
+### `GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `level` | string enum | The tokenization quality used for given media. Values: `MEDIA_RESOLUTION_UNSPECIFIED`, `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM`, `MEDIA_RESOLUTION_HIGH`, `MEDIA_RESOLUTION_ULTRA_HIGH`. |
 
 ### `GoogleCloudAiplatformV1beta1FunctionResponsePart` fields
 
 | Field | Type | Description |
 |---|---|---|
+| `audioMetadata` | GoogleCloudAiplatformV1beta1AudioMetadata | Optional. Audio metadata. The metadata should only be specified while the audio data is presented in inline_data or file_data. |
+| `documentMetadata` | GoogleCloudAiplatformV1beta1DocumentMediaMetadata | Optional. Document metadata. The metadata should only be specified while the document data is presented in inline_data or file_data. |
 | `fileData` | GoogleCloudAiplatformV1beta1FunctionResponseFileData | URI based data. |
 | `inlineData` | GoogleCloudAiplatformV1beta1FunctionResponseBlob | Inline media bytes. |
+| `mediaProcessing` | string enum | Optional. The strategy used by the model to process this part's media. This field is only meaningful for video parts (`inline_data` or `file_data` with a video MIME type). Non-video parts ignore this field. Values: `MEDIA_PROCESSING_UNSPECIFIED`, `STATIC`, `AGENTIC`. |
+| `mediaResolution` | GoogleCloudAiplatformV1beta1FunctionResponseMediaResolution | Optional. Media resolution for the input media. |
+| `spreadsheetMetadata` | GoogleCloudAiplatformV1beta1SpreadsheetMetadata | Optional. Spreadsheet metadata. The metadata should only be specified while the spreadsheet data is presented in inline_data or file_data. |
+| `videoMetadata` | GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata | Optional. Video metadata. The metadata should only be specified while the video data is presented in inline_data or file_data. |
+
+### `GoogleCloudAiplatformV1beta1FunctionResponseVideoMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[FRAMES, AUDIO\]. Values: `CONTENT_LAYER_UNSPECIFIED`, `FRAMES`, `AUDIO`, `TRANSCRIPT`. |
+| `endOffset` | string (google-duration) | Optional. The end offset of the video. |
+| `fps` | number (double) | Optional. The frame rate of the video sent to the model. If not specified, the default value is 1.0. The valid range is (0.0, 24.0\]. |
+| `startOffset` | string (google-duration) | Optional. The start offset of the video. |
 
 ### `GoogleCloudAiplatformV1beta1GatewayConfig` fields
 
@@ -1968,7 +2016,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` row of `GoogleCloudAiplatformV1beta1FetchExamplesResponse` ends with "In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."; the Discovery description does not say this. It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAiplatformV1beta1ExternalApi.apiAuth`, `GoogleCloudAiplatformV1beta1FeatureView.vectorSearchConfig` and `GoogleCloudAiplatformV1beta1FetchFeatureValuesRequest.format` rows end with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudAiplatformV1beta1FeatureStatsAnomaly.anomalyUri`, `GoogleCloudAiplatformV1beta1FeatureStatsAnomaly.statsUri`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudAiplatformV1beta1ExternalApi.apiAuth` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Please use auth_config instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `authConfig` (`auth_config` in the description).

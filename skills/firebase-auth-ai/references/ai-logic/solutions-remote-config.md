@@ -128,10 +128,10 @@ run();
 
 | Parameter name (example) | Type | Default value | Description |
 | --- | --- | --- | --- |
-| `model_name` | String | `gemini-4-hydrogen` | [Model name](https://firebase.google.com/docs/ai-logic/models) |
+| `model_name` | String | `gemini-4-hydrogen` | [Model name](./models.md) |
 | `system_instructions` | String | `You are a helpful assistant who knows everything there is to know about Firebase!` | [System instructions](./system-instructions.md) |
 | `prompt` | String | `I am a developer who wants to know more about Firebase!` | Default prompt for the feature |
-| `agent_platform_location` | String | `global` | Agent Platform Gemini API only: [location](https://firebase.google.com/docs/ai-logic/locations?api=vertex) used to access the model; can be conditioned on the client location detected by Google Analytics |
+| `agent_platform_location` | String | `global` | Agent Platform Gemini API only: [location](./locations.md) used to access the model; can be conditioned on the client location detected by Google Analytics |
 
 ## Notes
 

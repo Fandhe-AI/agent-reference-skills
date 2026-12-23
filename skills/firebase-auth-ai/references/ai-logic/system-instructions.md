@@ -44,7 +44,7 @@ const liveModel = getLiveGenerativeModel(ai, {
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/system-instructions (retrieved 2026-12-23)
-- Supported by all Gemini models except [Gemini TTS models](https://firebase.google.com/docs/ai-logic/generate-speech#control-speech-output).
+- Supported by all Gemini models except [Gemini TTS models](./generate-speech.md).
 - A system instruction applies to the entire request and works across multiple user and model turns when included in the prompt. It is still part of your overall prompt and therefore subject to standard data use policies.
 - **Note:** system instructions help guide the model but do not fully prevent jailbreaks or leaks. Be cautious about putting sensitive information in them.
 - The snippets use the Gemini Developer API. For the Agent Platform Gemini API, use `AgentPlatformBackend` instead of `GoogleAIBackend`.
