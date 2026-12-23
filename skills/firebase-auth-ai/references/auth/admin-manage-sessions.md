@@ -61,7 +61,7 @@ metadataRef.set({ revokeTime: utcRevocationTimeSecs }).then(() => {
 });
 ```
 
-```json
+```javascript
 {
   "rules": {
     "metadata": {
@@ -75,7 +75,7 @@ metadataRef.set({ revokeTime: utcRevocationTimeSecs }).then(() => {
 }
 ```
 
-```json
+```javascript
 {
   "rules": {
     "users": {

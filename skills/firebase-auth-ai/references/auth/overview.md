@@ -30,7 +30,7 @@ signInWithPopup(auth, provider)
     const errorCode = error.code;
     const errorMessage = error.message;
     // The email of the user's account used.
-    const email = error.customData.email;
+    const email = error.customData?.email;
     // The AuthCredential type that was used.
     const credential = GoogleAuthProvider.credentialFromError(error);
     // ...
@@ -67,6 +67,7 @@ Limits after upgrading:
 - Source: https://firebase.google.com/docs/auth (retrieved 2026-12-23)
 - By default authenticated users can read and write Realtime Database and Cloud Storage; restrict them with Security Rules.
 - Check pricing before upgrading (values as of the retrieval date).
+- Adapted: the `catch` handlers read `error.customData?.email` instead of `error.customData.email`, so that an error without `customData` (for example one thrown by your own code in `then`) does not raise a `TypeError` inside the handler.
 
 ## Related
 

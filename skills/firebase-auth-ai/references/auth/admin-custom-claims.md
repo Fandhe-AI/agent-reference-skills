@@ -48,7 +48,7 @@ getAuth()
 
 Realtime Database rule using a claim:
 
-```json
+```javascript
 {
   "rules": {
     "adminContent": {

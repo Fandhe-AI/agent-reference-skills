@@ -14,15 +14,19 @@ Prerequisites: enable a provider that supports MFA (all except phone, anonymous,
 
 With the Admin Node.js SDK (11.6.0 or later):
 
-Adapted (not in the official docs): added `multiFactorConfig.state`.
+Adapted (not in the official docs): read the current config first, and send `multiFactorConfig.state` only when MFA is not yet enabled, so that `MANDATORY` is kept.
 
 ```javascript
 import { getAuth } from 'firebase-admin/auth';
 
-getAuth().projectConfigManager().updateProjectConfig(
+const manager = getAuth().projectConfigManager();
+const currentState = (await manager.getProjectConfig()).multiFactorConfig?.state;
+
+await manager.updateProjectConfig(
 {
       multiFactorConfig: {
-          state: "ENABLED",
+          // Keep an existing ENABLED or MANDATORY state.
+          ...(!currentState || currentState === "DISABLED" ? { state: "ENABLED" } : {}),
           providerConfigs: [{
               state: "ENABLED",
               totpProviderConfig: {
@@ -35,8 +39,10 @@ getAuth().projectConfigManager().updateProjectConfig(
 
 Or with the REST API:
 
+Adapted (not in the official docs): narrowed `updateMask` from `mfa` to `mfa.providerConfigs`, so that the project-level `mfa.state` is not overwritten.
+
 ```bash
-curl -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/PROJECT_ID/config?updateMask=mfa" \
+curl -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/PROJECT_ID/config?updateMask=mfa.providerConfigs" \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     -H "X-Goog-User-Project: PROJECT_ID" \
@@ -218,7 +224,8 @@ try {
 - Source: https://firebase.google.com/docs/auth/web/totp-mfa (retrieved 2026-12-23)
 - `case ...:`, `= // Code from user input.`, and `= // OTP typed by the user.` are placeholders in the official code; replace them before running.
 - Enrollment patterns: at registration (required or skippable), from the account page, or only when the user needs more secure features.
-- Corrected from the official docs: `MultiFactorConfig` of `firebase-admin` 14.7.0 declares `state` as required (`lib/auth/auth-config.d.ts`), so the official example, which omits it, does not type-check in TypeScript. The added line also writes the project-level MFA state: `ENABLED` means multi-factor authentication can be used for the project (`MultiFactorAuthConfig.state` in the [Identity Toolkit discovery document](https://identitytoolkit.googleapis.com/$discovery/rest?version=v2)), and it replaces the current value, including `MANDATORY`. The official REST example does not send `state`.
+- Adapted: the project-level `mfa.state` is one of `DISABLED`, `ENABLED`, or `MANDATORY` (`MultiFactorAuthConfig.state` in the [Identity Toolkit discovery document](https://identitytoolkit.googleapis.com/$discovery/rest?version=v2)). `firebase-admin` 14.7.0 accepts only `ENABLED` or `DISABLED` in an update (`lib/auth/auth-config.js`), so `MANDATORY` is kept by leaving `state` out: the SDK builds the update mask from the fields it is given. Its TypeScript type declares `state` as required (`lib/auth/auth-config.d.ts`), so leaving it out needs a type assertion in TypeScript.
+- Adapted: the official REST example uses `updateMask=mfa` without sending `state`, which replaces the whole `mfa` object. With `mfa.providerConfigs` the state is unchanged; if it is `DISABLED`, enable it separately (the Node.js example does).
 
 ## Related
 

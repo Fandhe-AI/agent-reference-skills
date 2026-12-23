@@ -47,7 +47,7 @@ signInWithPopup(auth, provider)
     const errorCode = error.code;
     const errorMessage = error.message;
     // The email of the user's account used.
-    const email = error.customData.email;
+    const email = error.customData?.email;
     // The AuthCredential type that was used.
     const credential = GithubAuthProvider.credentialFromError(error);
     // ...
@@ -90,7 +90,7 @@ signInWithCredential(auth, credential)
     const errorCode = error.code;
     const errorMessage = error.message;
     // The email of the user's account used.
-    const email = error.customData.email;
+    const email = error.customData?.email;
     // ...
   });
 ```
@@ -114,6 +114,7 @@ The pending credential is the GitHub access token. Sign the user in with the exi
 - The SDK exports the class as `GithubAuthProvider` (lowercase `h`), although the official account-linking example writes `GitHubAuthProvider`.
 - A custom redirect domain is configured as described in [Google Sign-In](./web-google-signin.md), with the callback URL registered in the GitHub developer console.
 - For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
+- Adapted: the `catch` handlers read `error.customData?.email` instead of `error.customData.email`, so that an error without `customData` (for example one thrown by your own code in `then`) does not raise a `TypeError` inside the handler.
 
 ## Related
 
