@@ -51,7 +51,7 @@
 | turborepo | turbo >= 1.0.0 | モノレポ環境変数管理 |
 | drizzle | drizzle-orm >= 0.9.0 | Safe DB ORM operations (WHERE clause validation, misuse of the outer db object inside a transaction, etc.) |
 | convex | convex >= 1.0.0 | Convex-specific rules (`collect` and `process.env` in queries, access control, argument validators, etc.; all nursery) |
-| github | — | GitHub Actions ワークフロー向け（`useGithubActionsWorkflowName` / `useGithubActionsWorkflowJobName` / `useGithubActionsWorkflowStepName`。全て nursery。2.6.12 で追加） |
+| github | — | GitHub Actions-specific rules (`useGithubActionsWorkflowName` / `useGithubActionsWorkflowJobName` / `useGithubActionsWorkflowStepName`; all nursery). Added in 2.6.12 |
 | biomePlugin | — | For authoring Biome JS plugins (encourages efficient use of the plugin API). Not auto-enabled, so enable it explicitly in the configuration (all nursery) |
 
 ## 特徴
