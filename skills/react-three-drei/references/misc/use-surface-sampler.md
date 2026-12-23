@@ -33,6 +33,9 @@ The hook returns an `InstancedBufferAttribute` with 16 values (one matrix) per s
 ## Notes
 
 - The page has no `sourcecode` entry upstream; the hook is implemented in `Sampler.tsx`.
+- The sampling effect depends on `transform` and stores a new buffer in state. Pass a stable function: an inline `transform` changes on every render, so the effect and the re-render trigger each other endlessly.
+- With `transform`, the hook does not place `dummy` at the sample; set `dummy.position` from `position` yourself.
+- The buffer is allocated from the first `count`; a larger `count` later does not enlarge it.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Sampler.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/use-surface-sampler.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

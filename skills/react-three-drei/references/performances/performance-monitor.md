@@ -60,12 +60,12 @@ function Effects() {
 | iterations | `number` | `10` | Number of averages to collect |
 | threshold | `number` | `0.75` | Share of iterations that are matched against the lower and upper bounds |
 | bounds | `(refreshrate: number) => [lower: number, upper: number]` | `refreshrate > 100 ? [60, 100] : [40, 60]` | Margin where neither incline nor decline happens |
-| flipflops | `number` | `Infinity` | How many times it can incline or decline before `onFallback` is called |
+| flipflops | `number` | `Infinity` | How many inclines and declines are allowed before `onFallback` is called |
 | factor | `number` | `0.5` | Initial factor between 0 and 1 |
 | step | `number` | `0.1` | Added to or subtracted from the factor on each incline/decline |
 | onIncline | `(api: PerformanceMonitorApi) => void` | — | Performance is at or above the upper bound |
 | onDecline | `(api: PerformanceMonitorApi) => void` | — | Performance is below the lower bound |
-| onChange | `(api: PerformanceMonitorApi) => void` | — | The factor changed |
+| onChange | `(api: PerformanceMonitorApi) => void` | — | The factor changed; also called without a change after a re-render (see Notes) |
 | onFallback | `(api: PerformanceMonitorApi) => void` | — | The number of flipflops was exceeded |
 | children | `React.ReactNode` | — | Children may use `usePerformanceMonitor` |
 
@@ -76,14 +76,21 @@ function Effects() {
 | fps | `number` | Current fps |
 | factor | `number` | Current performance factor, between 0 and 1 |
 | refreshrate | `number` | Current highest fps, usable to determine the device refresh rate |
-| frames | `number[]` | Fps samples taken over time |
-| averages | `number[]` | Averages of frames taken over n iterations |
+| frames | `number[]` | `performance.now()` timestamps of the frames in the current sample |
+| averages | `number[]` | Fps averages collected so far, at most `iterations`; emptied after each evaluation |
+| index | `number` | Total number of averages taken |
+| flipped | `number` | Number of inclines and declines so far |
+| fallback | `boolean` | Whether the fallback has been reached |
+
+`subscriptions` and `subscribe` are used by `usePerformanceMonitor`.
 
 ## Notes
 
 - The published type marks `bounds` as required with `refreshrate > 90 ? [50, 90] : [50, 60]`. In v10.7.9 it is optional and defaults to `refreshrate > 100 ? [60, 100] : [40, 60]`.
 - The published comment on `onDecline` says "lower than the upper bound"; the implementation compares against the lower bound.
-- The fallback triggers when the flip count is greater than `flipflops`.
+- The fallback triggers when the flip count is greater than `flipflops`. Every incline and decline counts, also repeated ones in the same direction and ones where the factor is already 0 or 1, so an app that stays above the upper bound reaches a finite `flipflops` too.
+- The last reported factor is a local variable that starts at 0 on every render of `PerformanceMonitor`. The first evaluation after mount or after a re-render therefore calls `onChange` whenever the factor is not 0, even if nothing inclined or declined. Compare with your previous value if that matters.
+- The published comment calls `frames` fps samples; the implementation stores timestamps.
 - `Math.floor` takes a single argument and returns an integer, hence the adapted `onChange` example.
 - The first two examples elide their closing tags, as published.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.

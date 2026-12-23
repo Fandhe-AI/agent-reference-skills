@@ -34,6 +34,8 @@ For this to work properly your event handler have to call `event.stopPropagation
 - `portal` is not listed on the published page.
 - Wheel and key listeners are added to `document`.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
+- `onChanged` and `portal` are not dependencies of the effect that uses them, so a later `onChanged` function is ignored until another prop changes; read changing values through a ref.
+- When nothing is under the cursor any more, `onChanged` receives an empty array and `NaN` as `cycle` (a modulo by zero).
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/CycleRaycast.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/cycle-raycast.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

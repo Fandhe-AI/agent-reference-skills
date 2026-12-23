@@ -144,7 +144,7 @@ function App() {
 | --- | --- | --- | --- |
 | limit | `number` | `1000` | `Instances`: max amount of items (buffer size) |
 | range | `number` | — | `Instances`: draw range |
-| frames | `number` | `Infinity` | `Instances`: number of frames for which instance matrices and colors are updated |
+| frames | `number` | `Infinity` | `Instances`: number of frames, counted again after each re-render, for which instance matrices and colors are updated |
 | name | `string` | required | `InstancedAttribute`: attribute name, also the `Instance` prop that sets it |
 | defaultValue | `any` | required | `InstancedAttribute`: initial value of every instance |
 | normalized | `boolean` | — | `InstancedAttribute`: passed to the buffer attribute |

@@ -26,16 +26,17 @@ function Foo() {
 | box | `boolean` | — | Allow box select |
 | border | `string` | `'1px solid #55aaff'` | Custom CSS border of the box |
 | backgroundColor | `string` | `'rgba(75, 160, 255, 0.1)'` | Custom CSS color of the box |
-| onChange | `(selected: THREE.Object3D[]) => void` | — | Callback for selection changes |
-| onChangePointerUp | `(selected: THREE.Object3D[]) => void` | — | Callback for selection changes once the pointer is up |
-| filter | `(selected: THREE.Object3D[]) => THREE.Object3D[]` | identity | Filter the selection |
+| onChange | `(selected: THREE.Object3D[]) => void` | — | Called with the selection when a box drag starts and when it changes during the drag |
+| onChangePointerUp | `(selected: THREE.Object3D[]) => void` | — | Called with the selection on mount, when a box drag ends and when it changes outside a drag |
+| filter | `(selected: THREE.Object3D[]) => THREE.Object3D[]` | identity | Filter the selection; for a click, only the first returned object is used |
 
 Other `group` props are passed through.
 
 ## Notes
 
 - Box selection needs both `box` and `multiple`.
-- In v10.7.9 `onChange` is called only for selection changes while a box drag is in progress; other changes, including click selection, call `onChangePointerUp`.
+- In v10.7.9 one effect, which runs when the selection or the drag state changes, calls `onChange` during a box drag and `onChangePointerUp` otherwise. Click selection therefore calls only `onChangePointerUp`, which is also called on mount with an empty array.
+- The click handler keeps the `filter` and `multiple` of the first render.
 - The example elides the end of `Foo`, as published.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.

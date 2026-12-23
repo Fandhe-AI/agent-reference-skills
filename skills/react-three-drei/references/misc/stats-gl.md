@@ -20,7 +20,7 @@ Adds [stats-gl](https://github.com/RenaudRohlinger/stats-gl/) to document.body. 
 | id | `string` | — | Id of the panel element |
 | parent | `React.RefObject<HTMLElement>` | `document.body` | Element the panel is appended to |
 
-Other props are passed to the `stats-gl` constructor. A `ref` receives the panel element.
+Other props are passed to the `stats-gl` constructor when the panel is created; later changes have no effect. A `ref` receives the panel element.
 
 ## Notes
 

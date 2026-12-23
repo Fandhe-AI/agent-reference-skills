@@ -116,16 +116,16 @@ A caveat of transform mode is that on some devices and browsers, the rendered ht
 | prepend | `boolean` | — | Project content behind the canvas |
 | center | `boolean` | — | -50%/-50% CSS transform (ignored in transform mode) |
 | fullscreen | `boolean` | — | Align to the upper-left corner and fill the screen (ignored in transform mode) |
-| distanceFactor | `number` | — | Scale children by this factor and by distance / zoom |
+| distanceFactor | `number` | — (`10` in transform mode) | Scale children by this factor and by distance / zoom |
 | zIndexRange | `number[]` | `[16777271, 0]` | Z-order range |
 | portal | `React.RefObject<HTMLElement>` | — | Target container |
 | transform | `boolean` | `false` | Apply `matrix3d` transformations |
 | sprite | `boolean` | `false` | Render as sprite, transform mode only |
 | calculatePosition | `(el, camera, size) => number[]` | screen projection | Override positioning (ignored in transform mode) |
 | occlude | `boolean \| 'raycast' \| 'blending' \| React.RefObject<Object3D>[]` | — | Hide behind geometry |
-| onOcclude | `(hidden: boolean) => void` | — | Called when visibility changes |
+| onOcclude | `(hidden: boolean) => void` | — | Called when visibility changes, also when the object goes behind the camera |
 | pointerEvents | CSS `pointer-events` value | `'auto'` | Used in transform mode |
-| eps | `number` | `0.001` | Movement threshold before the position is updated |
+| eps | `number` | `0.001` | Change in screen position or zoom before the position is updated (not used in transform mode) |
 | material | `React.ReactNode` | — | Material of the occlusion plane (`'blending'`) |
 | geometry | `React.ReactNode` | — | Geometry of the occlusion plane (`'blending'`) |
 | castShadow | `boolean` | — | Occlusion plane casts shadows (`'blending'`) |
@@ -141,6 +141,7 @@ A caveat of transform mode is that on some devices and browsers, the rendered ht
 - The published text spells the shadow prop `recieveShadow`; the prop is `receiveShadow`.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
 - In the first published example, the bare `wrapperClass` passes `true` to a string prop, the `calculatePosition` value is a type signature rather than a function, and `<Grid>` is a layout tag of the docs site (drei's `Grid` is a 3D object, not a DOM child). They are written as `"wrapper"`, a variable and `<p>`.
+- Outside transform mode, visibility is tested only in frames where the projected position or the camera zoom changes by more than `eps`. If only the occluding object moves, `onOcclude` is not called until then.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/Html.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/html.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

@@ -84,7 +84,7 @@ function FireScroll() {
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| startFrame | `number` | `0` | Start frame |
+| startFrame | `number` | `0` | Frame that a loop restarts from, and the frame shown when `fps` is 0 or negative; the first pass starts at frame 0 |
 | endFrame | `number` | — | End frame |
 | fps | `number` | `30` | Frames per second; 0 or negative makes the animation static |
 | animationNames | `string[]` | — | Animation names in a JSON spritesheet |
@@ -95,15 +95,15 @@ function FireScroll() {
 | numberOfFrames | `number` | `1` | Frame count, required for a spritesheet without JSON |
 | autoPlay | `boolean` | `true` | Start when assets are loaded |
 | onStart / onEnd / onLoopEnd / onFrame | `(data) => void` | — | `data` is `{ currentFrameName, currentFrame }` |
-| play | `boolean` | — | Deprecated, use `pause={false}` |
-| pause | `boolean` | `false` | Pause the animation |
+| play | `boolean` | — | Deprecated in the types in favor of `pause={false}`; runs the animation when `autoPlay` is `false` |
+| pause | `boolean` | `false` | Initial paused state; has no effect while `autoPlay` is `true` (see Notes) |
 | flipX | `boolean` | `false` | Flip on the x axis |
 | alphaTest | `number` | `0` | Alpha test value |
 | asSprite | `boolean` | `false` | Render on a `Billboard` facing the camera |
 | offset | `number` | — | Manual progress between 0 and 1 |
 | playBackwards | `boolean` | `false` | Play from the end |
 | resetOnEnd | `boolean` | `false` | Pause after the end so it can be restarted with `autoPlay` |
-| instanceItems | `Vector3[]` | `[[0, 0, 0]]` | Positions of multiple instances |
+| instanceItems | `Vector3[]` | `[[0, 0, 0]]` | Positions of multiple instances; not used with `asSprite` |
 | maxItems | `number` | `1` | Maximum number of instances |
 | spriteDataset | `{ spriteTexture, spriteData, aspect } \| null` | — | Pre-parsed data, usually from `useSpriteLoader` |
 | canvasRenderingContext2DSettings | `CanvasRenderingContext2DSettings` | — | Canvas context options |
@@ -117,6 +117,9 @@ Other `group` props are passed through. `useSpriteAnimator()` gives children the
 - The published first example passes only `textureImageURL`. The loading effect requires both `textureImageURL` and `textureDataURL`, so nothing would load.
 - The published `spriteDataset` type has no `aspect` and is not nullable.
 - The published page marks `SpriteAnimator` as DOM only ("Dom only" badge). In v10.7.9 it is nevertheless exported from `src/core`, which the `@react-three/drei/native` entry re-exports: <https://github.com/pmndrs/drei/blob/v10.7.9/src/native/index.ts>.
+- `pause` is read on the first render only, and an effect clears it on mount when `autoPlay` is `true` (the default). Changing `pause` later has no effect. The animation runs only while `autoPlay` or `play` is `true`, so set both to `false` to stop it; `pause={false}` alone does not start it.
+- `onStart` is called when the sprite data is applied and again each time the animation reaches its first frame, so it can fire twice at the start and once per loop. An inline `onStart` is also called after every re-render. `onFrame` is called on every rendered frame while the animation runs, not only when the sprite frame changes.
+- An effect sets the current frame to 0 on mount, which is why `startFrame` does not affect the first pass.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/SpriteAnimator.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/sprite-animator.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

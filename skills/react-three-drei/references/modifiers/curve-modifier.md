@@ -70,6 +70,7 @@ The `ref` receives a `Flow` instance from `three-stdlib`.
 - The example shows both ways of moving. The `pathOffset` assignment overwrites what `moveAlongCurve` just added, so use one of them.
 - `splineTexure` is spelled this way in the published type.
 - With React 19 types `useRef` needs an argument; the example is kept as published.
+- The `Flow` instance is created again whenever the `children` element changes, but the curve is applied only when `curve` changes. With inline children, a re-render of the parent therefore gives a new instance without the curve and with `pathOffset` reset. Keep the child element stable (for example with `useMemo`), or call `updateCurve(0, curve)` on the ref again. Read from the source, not run.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/CurveModifier.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/modifiers/curve-modifier.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

@@ -23,10 +23,11 @@ return <SomethingThatNeedsADepthBuffer depthBuffer={depthBuffer} />
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | size | `number` | `256` | Size of the FBO; `0` uses the canvas size times dpr |
-| frames | `number` | `Infinity` | How many frames it renders |
+| frames | `number` | `Infinity` | How many frames it renders after each render of the component (see Notes) |
 
 ## Notes
 
+- The frame counter is a local variable, so it starts again at 0 whenever the component using the hook re-renders; `frames: 1` then renders the scene once more.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/useDepthBuffer.ts>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/use-depth-buffer.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

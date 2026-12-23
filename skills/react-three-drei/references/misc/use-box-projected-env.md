@@ -33,7 +33,7 @@ const projection = useBoxProjectedEnv(
 
 ## Notes
 
-- The spread object marks the material with `needsUpdate` through its `ref`.
+- On mount, the hook sets `needsUpdate` on the material through the `ref` in the spread object.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/useBoxProjectedEnv.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/use-box-projected-env.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

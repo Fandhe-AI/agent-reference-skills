@@ -34,7 +34,7 @@ Note that your loading component does not have to be a suspense fallback. You ca
 | Name | Type | Description |
 | --- | --- | --- |
 | active | `boolean` | Whether something is loading |
-| progress | `number` | Percentage |
+| progress | `number` | Percentage of the items added since the last time everything had loaded |
 | item | `string` | Last item reported by the loading manager |
 | loaded | `number` | Loaded item count |
 | total | `number` | Total item count |

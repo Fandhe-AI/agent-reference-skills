@@ -41,7 +41,7 @@ const renderTargetRef = useRef()
 | --- | --- | --- | --- |
 | width | `number \| FBOSettings` | canvas width × dpr | Width in pixels, or the settings object |
 | height | `number` | canvas height × dpr | Height in pixels |
-| settings | `FBOSettings` | — | Third hook argument; on `Fbo` they are plain props |
+| settings | `FBOSettings` | — | Third hook argument, used only when `width` is a number; on `Fbo` they are plain props |
 
 `FBOSettings` is three's `RenderTargetOptions` plus the deprecated `depth`:
 
@@ -54,7 +54,8 @@ const renderTargetRef = useRef()
 ## Notes
 
 - Defaults are `LinearFilter` for `minFilter` / `magFilter` and `HalfFloatType`.
-- The target is created once; later changes resize it and update `samples`, other settings are not reapplied.
+- The target is created once; later changes resize it and update `samples` (except to `0`), other settings are not reapplied.
+- When `width` is not a number, the hook takes the settings from `width` and ignores the third argument. `Fbo` always passes its settings as the third argument, so without a numeric `width` its settings props (`samples`, `depthBuffer`, `stencilBuffer` and so on) are ignored.
 - The `<Fbo>` render-prop example elides its closing tag, as published.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Fbo.tsx>

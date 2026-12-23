@@ -119,7 +119,7 @@ This will force WebKit to send pixels to the GPU texture.
 | muted | `boolean` | `true` | Video element attribute |
 | loop | `boolean` | `true` | Video element attribute |
 | playsInline | `boolean` | `true` | Video element attribute |
-| onVideoFrame | `VideoFrameRequestCallback` | — | Called for every video frame |
+| onVideoFrame | `VideoFrameRequestCallback` | — | Called for every video frame, in browsers that support `requestVideoFrameCallback` |
 | children | `(texture: THREE.VideoTexture) => React.ReactNode` | — | `VideoTexture` component: render function |
 
 Other `HTMLVideoElement` properties are assigned to the video element.
@@ -131,6 +131,7 @@ Other `HTMLVideoElement` properties are assigned to the video element.
 - HLS handling applies to string sources ending in `.m3u8`. The HLS examples point at an external test stream.
 - Screen and camera streams require the user's permission.
 - Some examples elide closing tags, as published.
+- The video element is cached by its source alone. For a source that is already cached, only `start` and `onVideoFrame` are still read; changes to the other options have no effect, and `start={false}` does not pause a video that is playing.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/VideoTexture.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/loaders/video-texture-use-video-texture.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)

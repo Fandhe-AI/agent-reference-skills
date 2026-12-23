@@ -28,6 +28,7 @@ return (
 
 - The example elides its closing tag, as published.
 - Web only: exported from `@react-three/drei`, not from `@react-three/drei/native`.
+- The effect depends only on `hovered`, so changing the other arguments while the mesh is hovered has no effect until the next change of `hovered`.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/web/useCursor.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/misc/use-cursor.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
