@@ -22,7 +22,7 @@ Exclude specific dependencies from registry update checks. Dependencies matching
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
 | `isIgnored` | `true` | Yes | Activates ignore behavior for the group |
-| `dependencies` | `string[]` | No | Dependency names to ignore (exact or glob, e.g. `@aws-sdk/**`). Defaults to all. |
+| `dependencies` | `string[]` | No | Dependency names to ignore (exact or glob, e.g. `@aws-sdk/**`). Defaults to all except scoped overrides. |
 | `dependencyTypes` | `string[]` | No | Locations in `package.json` to match. Supports negation (`["!dev", "!prod"]`). |
 | `specifierTypes` | `string[]` | No | Version specifier formats to match. Supports negation (`["!latest", "!file"]`). |
 | `label` | `string` | No | Display name shown in syncpack output. |
@@ -32,7 +32,8 @@ Exclude specific dependencies from registry update checks. Dependencies matching
 
 - Particularly useful for peer dependencies, where the consuming project controls the version range rather than the publisher
 - Added in v15.1.1
-- Source: https://syncpack.dev/update-groups/ignored/ (tag `15.5.0`, retrieved 2026-12-10)
+- Source: https://syncpack.dev/update-groups/ignored/ (tag `15.6.0`, retrieved 2026-12-23)
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
 
 ## Related
 

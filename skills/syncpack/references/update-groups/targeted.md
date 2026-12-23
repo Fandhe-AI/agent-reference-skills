@@ -28,7 +28,7 @@ Restrict the highest registry update offered for matched dependencies. The stric
 | Property | Type | Required | Description |
 |----------|------|----------|-------------|
 | `target` | `"patch" \| "minor" \| "latest"` | Yes | Maximum allowable update level |
-| `dependencies` | `string[]` | No | Dependency names to match (exact or glob, e.g. `@aws-sdk/**`). Defaults to all. |
+| `dependencies` | `string[]` | No | Dependency names to match (exact or glob, e.g. `@aws-sdk/**`). Defaults to all except scoped overrides. |
 | `dependencyTypes` | `string[]` | No | Locations in `package.json` to match. Supports negation. Defaults to all. |
 | `specifierTypes` | `string[]` | No | Version specifier formats to match. Supports negation. |
 | `label` | `string` | No | Display name for syncpack output. |
@@ -45,7 +45,9 @@ Restrict the highest registry update offered for matched dependencies. The stric
 ## Notes
 
 - Added in v15.1.1
-- Patterns match against `dependencies`, `devDependencies`, `overrides`, `peerDependencies`, and pnpm/Bun catalog locations
+- Patterns match against `dependencies`, `devDependencies`, `overrides`, `peerDependencies`, and pnpm/Bun/Yarn catalog locations
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/update-groups/targeted/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

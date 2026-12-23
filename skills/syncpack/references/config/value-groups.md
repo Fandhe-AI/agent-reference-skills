@@ -140,7 +140,7 @@ How `format --check` treats a property which a `"replace"` group removes because
 - These mistakes in `valueGroups` stop syncpack with an error instead of being ignored: a group without `values` or with an empty `values` object; a key of `values` (or of any object within a value) which is an empty string, or a dotted path with an empty key; a backslash in a key of `values` not followed by `.` or `\`; a `severity` key other than `PropertyIsNotInValueGroup`; any property other than `label`, `packages`, `severity`, `strategy` and `values`
 - Value groups select packages by name, so `dependencies`, `dependencyTypes`, `specifierTypes` and `isIgnored` are not supported; use a negated pattern in `packages` to leave a package out
 - Distinct from `versionGroups` (dependency versions, written by `fix`) and `dependencyGroups` (aliases for sets of dependencies)
-- Source: https://syncpack.dev/value-groups/ (tag `15.5.0`, retrieved 2026-12-10)
+- Source: https://syncpack.dev/value-groups/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

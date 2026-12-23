@@ -9,6 +9,7 @@
 | indent | When syncpack writes to package.json files, determines which… | [indent.md](./indent.md) |
 | maxConcurrentRequests | The maximum number of HTTP requests to your registries to… | [max-concurrent-requests.md](./max-concurrent-requests.md) |
 | minimumReleaseAge | Minimum age in minutes a published package version must reach… | [minimum-release-age.md](./minimum-release-age.md) |
+| minimumReleaseAgeExclude | Exempt packages from the `minimumReleaseAge` filter when updating dependencies… | [minimum-release-age-exclude.md](./minimum-release-age-exclude.md) |
 | semverGroups | Allow some dependencies to have different semver range rules… | [semver-groups.md](./semver-groups.md) |
 | severity | Override the default treatment for status codes syncpack… | [severity.md](./severity.md) |
 | sortAz | When using the `format` command, sorts the specified… | [sort-az.md](./sort-az.md) |
