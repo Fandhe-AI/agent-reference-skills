@@ -1,10 +1,10 @@
 ---
 name: firebase-data
 description: >
-  Firebase データ系。Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules を Web SDK(modular)・Admin SDK(Node.js)・REST・CLI で使う。
-  setDoc / onSnapshot / where / runTransaction、onValue / push / onDisconnect / .indexOn、uploadBytes / getDownloadURL、
-  GraphQL @auth、request.auth、rules-unit-testing、onDocumentWritten / onValueWritten / onObjectFinalized、
-  索引、料金、集計、プレゼンス、findNearest。
+  Firebase Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules。Web SDK(modular)、Admin SDK(Node.js)、REST、CLI。
+  setDoc / getDocs / onSnapshot / where / runTransaction、onValue / push / onDisconnect / .indexOn、uploadBytes、
+  GraphQL @auth、match / allow / request.auth、rules-unit-testing、onDocumentWritten / onValueWritten、
+  インデックス、料金と制限、集計、プレゼンス、ベクトル検索(findNearest)。
 user-invocable: false
 ---
 
