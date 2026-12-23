@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/providers/
 
 # Providers API Requests
 
-Call a provider connected to your workspace through its Console API URL with a service account key.
+Call a provider connected to your workspace through its connection URL with a service account key.
 
 ```text
 https://opencode.ai/inference/custom/<connection_id>
@@ -52,7 +52,7 @@ curl -X POST "https://opencode.ai/inference/custom/conn_.../models/gemini-4-argo
 
 ## Notes
 
-- Copy the **Console API URL** from the provider's page under **Providers**; append the provider's API path (`/chat/completions`, `/responses`, `/messages`, `/models/<model>:generateContent`).
-- `<token>` is a service account key. Console also reads it from `x-api-key`, `api-key`, or `x-goog-api-key`, so provider SDKs work when pointed at the Console API URL.
+- Open **API › BYOK**, select the provider, and copy its **API URL**; append the provider's API path (`/chat/completions`, `/responses`, `/messages`, `/models/<model>:generateContent`).
+- `<token>` is a service account key. Console also reads it from `x-api-key`, `api-key`, or `x-goog-api-key`, so provider SDKs work when pointed at the connection URL.
 - Console adds the provider credential before forwarding, so the provider secret never leaves the workspace. Models not enabled on the connection are rejected.
 - Anthropic-compatible requests require `max_tokens`. Requests count toward budgets using each model's configured pricing; the provider bills the tokens.

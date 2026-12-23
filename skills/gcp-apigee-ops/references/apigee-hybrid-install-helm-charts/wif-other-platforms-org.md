@@ -10,7 +10,7 @@ This page applies to **Apigee hybrid v1.17** installations that use Workload Ide
 
 Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-org/` are relative to it.
 
-### 7. Install Apigee organization
+### 8. Install Apigee organization
 
 The following commands expand the `$ORG_NAME` environment variable, so set it to your organization name first (they do not work with an empty value):
 
@@ -228,7 +228,7 @@ kubectl -n APIGEE_NAMESPACE get apigeeorg
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source says "If you have set the `$ORG_NAME` environment variable in your shell, you can use that in the following commands.", but the commands expand this variable, so an unset variable gives an empty Helm release name. The page sets it first: `export ORG_NAME=MY_ORG_NAME` as on https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30).
 - Source inconsistency: the source's Production UDCA example binds `apigee-udca-task-scheduler@my-project.iam.gserviceaccount.com`, while its own list output and prose name the IAM service account `apigee-udca`. That example block is left out; use the template with `APIGEE_UDCA_SA_EMAIL`.
 - Source inconsistency: the Non-prod Mint task scheduler label in the source reads `apigee-mint-task-scheduler-ORG_NAME-UUIORG_HASH_IDD`, a typo of `apigee-mint-task-scheduler-ORG_NAME-ORG_HASH_ID`; the table uses the Production pattern.

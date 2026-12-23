@@ -54,6 +54,8 @@
 | `GetTemplateSummary` | Returns information about a new or existing template. | [operations-1.md](operations-1.md#gettemplatesummary) |
 | `ImportStacksToStackSet` | Import existing stacks into a new StackSets. | [operations-1.md](operations-1.md#importstackstostackset) |
 | `ListChangeSets` | Returns the ID and status of each active change set for a stack. | [operations-1.md](operations-1.md#listchangesets) |
+| `DeleteTypePolicy` | Deletes the type policy for a private resource type. | [operations-2.md](operations-2.md#deletetypepolicy) |
+| `GetTypePolicy` | Returns the type policy for a private resource type. | [operations-2.md](operations-2.md#gettypepolicy) |
 | `ListExports` | Lists all exported output values in the account and Region in which you call this action. | [operations-2.md](operations-2.md#listexports) |
 | `ListGeneratedTemplates` | Lists your generated templates in this Region. | [operations-2.md](operations-2.md#listgeneratedtemplates) |
 | `ListHookResults` | Returns summaries of invoked Hooks. | [operations-2.md](operations-2.md#listhookresults) |
@@ -75,6 +77,7 @@
 | `ListTypeVersions` | Returns summary information about the versions of an extension. | [operations-2.md](operations-2.md#listtypeversions) |
 | `ListTypes` | Returns summary information about all extensions, including your private resource types, modules, and Hooks as well as ... | [operations-2.md](operations-2.md#listtypes) |
 | `PublishType` | Publishes the specified extension to the CloudFormation registry as a public extension in this Region. | [operations-2.md](operations-2.md#publishtype) |
+| `PutTypePolicy` | Creates or replaces the type policy for a private resource type. | [operations-2.md](operations-2.md#puttypepolicy) |
 | `RecordHandlerProgress` | Reports progress of a resource handler to CloudFormation. | [operations-2.md](operations-2.md#recordhandlerprogress) |
 | `RegisterPublisher` | Registers your account as a publisher of public extensions in the CloudFormation registry. | [operations-2.md](operations-2.md#registerpublisher) |
 | `RegisterType` | Registers an extension with the CloudFormation service. | [operations-2.md](operations-2.md#registertype) |

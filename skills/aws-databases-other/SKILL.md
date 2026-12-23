@@ -18,7 +18,7 @@ AWS のその他のデータベース系スキル。16 モデルの全 operation
 - 収録済み: `neptune-graph` の 34 operation と、データ型・エラー型。`IAM actions` は `neptune-graph:` 接頭辞で、`ExecuteQuery`・`GetQuery` は not listed
 - 収録済み: `neptune` の 71 operation（README の `AddRoleToDBCluster` から `SwitchoverGlobalCluster` まで）と、データ型・エラー型。`IAM actions` は `rds:` 接頭辞で、`DescribeServerlessV2PlatformVersions` だけ not listed
 - 収録済み: `neptunedata` の 48 operation（README の `CancelGremlinQuery` から `StartMLModelTransformJob` まで）と、データ型・エラー型。`IAM actions` は全 operation が not listed（一部は `Also named in the description` 行に `neptune-db:` の権限名）
-- 収録済み: `odb` の 88 operation と、データ型・エラー型。`IAM actions` は `odb:` 接頭辞で、`ListAutonomousDatabaseRefreshableClones`・`StartAutonomousDatabaseRefresh` だけ not listed
+- 収録済み: `odb` の 88 operation と、データ型・エラー型。`IAM actions` は `odb:` 接頭辞
 - 収録済み: `simpledbv2` の 3 operation（`GetExport`・`ListExports`・`StartDomainExport`）と、データ型・エラー型。`IAM actions` は `sdb:` 接頭辞
 - 収録済み: `timestream-influxdb` の 24 operation と、データ型・エラー型。`IAM actions` は `timestream-influxdb:` 接頭辞
 - 収録済み: `timestream-query` の 15 operation と、データ型・エラー型。`IAM actions` は `timestream:` 接頭辞
@@ -103,10 +103,10 @@ skills/aws-databases-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`
-- `IAM actions` 行と `references/iam-actions/` の 12 ページ: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/` の `list_<service>.html`）の `full.md`、取得 2026-12-01（CC BY-SA 4.0）。ページ名と `list_` 名の対応は `cassandra`→`list_keyspaces.html`、`neptune-db`→`list_neptunedata.html`、`sdb`→`list_simpledb.html`、ほかは同名。api 側の `docdb`・`neptune` は `rds`、`keyspacesstreams` は `keyspaces`、`simpledbv2` は `simpledb`、`timestream-query`・`timestream-write` は `timestream`
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのコマンド（`dms` 等）のみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`
+- `IAM actions` 行と `references/iam-actions/` の 12 ページ: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/` の `list_<service>.html`）の `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。ページ名と `list_` 名の対応は `cassandra`→`list_keyspaces.html`、`neptune-db`→`list_neptunedata.html`、`sdb`→`list_simpledb.html`、ほかは同名。api 側の `docdb`・`neptune` は `rds`、`keyspacesstreams` は `keyspaces`、`simpledbv2` は `simpledb`、`timestream-query`・`timestream-write` は `timestream`
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json`から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのコマンド（`dms` 等）のみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

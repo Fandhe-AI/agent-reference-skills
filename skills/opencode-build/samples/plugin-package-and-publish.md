@@ -14,10 +14,10 @@ Lay out a plugin package with server, TUI, GUI, and RPC parts, load it from conf
   "exports": {
     ".": "./src/index.ts",
     "./tui": "./src/tui.tsx",
-    "./gui-experimental": "./dist/gui-experimental.cjs",
+    "./gui-experimental": "./gui/plugin.toml",
     "./rpc": "./src/rpc.ts"
   },
-  "files": ["src", "dist"],
+  "files": ["src", "gui"],
   "dependencies": {
     "@opencode/plugin": "latest"
   }
@@ -54,5 +54,6 @@ npm publish
 
 - Include only the parts you need; every part's SDK comes from the single `@opencode/plugin` dependency.
 - One `plugins` entry loads every part. A TUI-only package goes in `cli.json` instead.
-- Build the GUI bundle before publishing and ship it through `files`.
+- Ship the GUI folder (`gui/`, with its `plugin.toml`) through `files`. OpenCode Desktop loads the source, so there is no build step.
 - Test the installed package, not only a workspace-linked copy. `npm publish` publishes publicly; confirm the package name and contents first.
+- Source: https://opencode.ai/docs/build/plugins/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)

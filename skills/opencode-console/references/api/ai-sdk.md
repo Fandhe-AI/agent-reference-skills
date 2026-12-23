@@ -89,7 +89,7 @@ providerMetadata?.opencode?.usage
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/ai-sdk/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/ai-sdk/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - `@opencode/ai-sdk-provider` is the Console provider for the Vercel AI SDK; the AI SDK itself (`ai`, `generateText`) is covered by vercel-ai-sdk.
 

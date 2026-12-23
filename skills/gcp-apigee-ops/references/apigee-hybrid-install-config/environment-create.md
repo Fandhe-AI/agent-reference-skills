@@ -140,14 +140,14 @@ apigee-my-org-test-f86941d    running   22d
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - The chart-relative rule for `serviceAccountPaths` comes from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-11-30): "Provide the names with the path relative to the chart directory."
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Do not omit `--install`: without it the command fails for a new environment with `Error: UPGRADE FAILED: "ENV_RELEASE_NAME" has no deployed releases`.
 - If you attach the environment to a new environment group, also add the group to `virtualhosts` in your overrides file and install the `apigee-virtualhost` chart for it.
 - If you use Workload Identity, grant the new environment's Kubernetes service accounts access to the IAM service accounts. The environment-scoped Kubernetes service account names include a hash of the environment name, so bindings for other environments do not apply. For Workload Identity on GKE, run the commands in the NOTES section of the `helm upgrade` output.
 - The source also shows the Windows command for the token and an example `helm upgrade prod apigee-env/ --install --namespace apigee --atomic --set env=prod -f overrides.yaml` output; those blocks are omitted. The source's overrides example contains `...` elisions, so it is shown as `text`.
 - Try environment changes in a disposable project first; to remove an environment follow "Delete environments" in the source.
 - Distance line: organization and environment administration in the management plane (REST `organizations.environments`) is covered by `gcp-apigee`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/environment-create (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/environment-create (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
