@@ -83,10 +83,10 @@ After deployment the **Proxy summary** view shows the **Revision** number (1 whe
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Adapted from the official docs: both calls ended with `-k -v`; `-k` turns off TLS certificate verification, so the page passes the Step 6 certificate with `--cacert` instead. The source does not show a `--cacert` variant, and this page has not been run against a live gateway; the certificate's common name is `DOMAIN` (`-subj "/CN=${DOMAIN}"` in Step 6). The `Host` header must match a host alias of the environment group.
 - The source ends the quickstart here; for proxy building see "Build your first proxy overview" and "Introduction to API proxy building" in the Apigee documentation (handled by `gcp-apigee`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-deploy-proxy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-deploy-proxy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
