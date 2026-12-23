@@ -82,7 +82,7 @@ Adapted (not in the official docs): `android:name` is changed from the guide's `
 
 - `onUpdate()`, `onAppWidgetOptionsChanged()`, `onDeleted()` delegate to Glance's async worker; if overridden, always call `super`.
 - The manifest example is adapted from the guide: `android:name` points to `MyAppWidgetReceiver`; use the package-qualified name of your own receiver.
-- The same guide shows `android:exported="false"` in this example and `android:exported="true"` in its setup example, without explaining the difference.
+- `android:exported="false"` is enough for system broadcasts: per the `<receiver>` reference, such a receiver still receives messages sent by the system, by components of the same app, and by apps with the same user ID. The guide's setup example uses `"true"`, which also lets other apps send broadcasts to the receiver. Source: https://developer.android.com/guide/topics/manifest/receiver-element (fetched 2026-12-24).
 - Callback methods run under a strict 10-second background execution limit; never call `goAsync()` yourself (Glance manages this).
 - Package/artifact: `androidx.glance.appwidget` / `androidx.glance:glance-appwidget`.
 - `<receiver>` and `appwidget-provider` XML declaration are the widget-specific manifest surface; general `<receiver>` semantics are covered by the `app-components` category.
