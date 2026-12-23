@@ -191,3 +191,7 @@ curl -X POST \
 | リポジトリの更新 | `administration: write` |
 | リポジトリの削除 | `administration: write` |
 | フォーク | `contents: read` + `metadata: read` |
+
+## Notes
+
+- 出典（2026-12-24 に追記・変更した項目）: https://docs.github.com/en/rest/repos/repos （取得 2026-12-24）

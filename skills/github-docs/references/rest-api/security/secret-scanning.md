@@ -36,7 +36,8 @@
 
 ## Notes
 
-- GitHub Actions のワークフローログから検出したアラートは、アラート一覧の `location:actions-logs` で絞り込める（2026-12-08 の changelog）
+- 出典（2026-12-24 に追記・変更した項目）: https://docs.github.com/en/rest/secret-scanning/secret-scanning 、https://github.blog/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/ （取得 2026-12-24）
+- GitHub Actions のワークフローログから検出したアラートは、Web UI のリポジトリのアラート一覧で `location:actions-logs` により絞り込める（2026-12-08 の changelog）
 - classic PAT は `repo` スコープまたは `security_events` スコープ（public リポジトリのみなら `public_repo` スコープでも可）が必要。push protection バイパス作成のみ `repo` スコープが必須
 - push protection のパターン設定自体は別エンドポイント（`/orgs/{org}/secret-scanning/pattern-configurations`）で管理する
 
