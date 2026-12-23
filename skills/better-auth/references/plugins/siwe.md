@@ -154,9 +154,10 @@ const { data, error } = await authClient.siwe.verify({
 ## Notes
 
 - Changed in 1.7: SIWE derives identity from the signed message. Remove wallet address and chain fields from `authClient.siwe.nonce()` and `authClient.siwe.getNonce()` calls. A server-side `getNonce` must return an ERC-4361 nonce of 8 to 250 alphanumeric characters. Better Auth reads the address and chain from the signed SIWE message.
-- Renamed in 1.7 docs: "Chain-Specific Examples" is now "Chain-Specific Messages"; the 1.6 chain list (Ethereum mainnet, Polygon, Arbitrum, Base) is no longer in the page — any positive Chain ID in the signed message is accepted.
+- Renamed in 1.7 docs: "Chain-Specific Examples" is now "Chain-Specific Messages"; the 1.6 chain list (Ethereum mainnet, Polygon, Arbitrum, Base) is no longer in the page — the plugin itself accepts any positive Chain ID in the signed message, and your `verifyMessage` decides which chains pass.
 - `getNonce` and `verifyMessage` are required options ([`SIWEPluginOptions` at v1.7.31](https://github.com/better-auth/better-auth/blob/v1.7.31/packages/better-auth/src/plugins/siwe/index.ts)).
 - With `anonymous: false` (as in the server setup example), `authClient.siwe.verify` must include `email`; otherwise the request fails with a 400. The Chain-Specific Messages example omits it.
+- The server setup example's `verifyMessage` accepts only mainnet (Chain ID 1), so the Chain-Specific Messages example (Chain ID 137) fails with a 401 unless `verifyMessage` checks that chain with a matching client.
 - Source: https://www.better-auth.com/docs/plugins/siwe (better-auth v1.7.31 docs)
 
 ## Related
