@@ -31,7 +31,7 @@ default = true
 | System | `/etc/uv/uv.toml` (macOS and Linux), `%PROGRAMDATA%\uv\uv.toml` (Windows) |
 
 - Project-level configuration takes precedence over user-level, and user-level over system-level. Settings are merged.
-- If a string, number, or boolean is present in both project- and user-level tables, the project-level value is used. If an array is present in both, the arrays are concatenated, with project-level settings earlier in the merged array.
+- If a string, number, or boolean is present in both project- and user-level tables, the project-level value is used. If an array is present in both, the arrays are generally concatenated, with project-level settings earlier in the merged array. For `tls-ca-store`, the project selection replaces the entire user selection, so uv only trusts the requested stores.
 - If multiple system-level files are found (e.g., `/etc/uv/uv.toml` and `$XDG_CONFIG_DIRS/uv/uv.toml`), only the first-discovered file is used, with XDG taking priority.
 - Settings from environment variables take precedence over persistent configuration; command-line settings take precedence over both.
 - `--no-config` disables discovery of any persistent configuration. `--config-file <path-to-uv.toml>` uses that file in place of any discovered configuration files (user-level configuration is ignored).
@@ -69,6 +69,8 @@ This affects `uv pip` subcommands (e.g., `uv pip install`) but not `uv sync`, `u
 - `uv.toml` files take precedence over `pyproject.toml` files: if both exist in a directory, configuration is read from `uv.toml` and the `[tool.uv]` section in the accompanying `pyproject.toml` is ignored.
 - User- and system-level configuration files cannot use the `pyproject.toml` format.
 - The `[tool.uv.pip]` settings are designed to adhere closely to pip's interface and are declared separately to retain compatibility while allowing global settings to use alternate designs (e.g., `--no-build`).
+- uv warns about unknown keys at the top level of `uv.toml` or in `[tool.uv]` (also in the `pip` and `audit` tables) and continues with the settings it recognizes; it still validates the values of known settings, including fields in dependency metadata and source entries. If the project depends on a setting introduced in a newer release, use `required-version` to prevent older uv versions from running without it.
+- Source: https://docs.astral.sh/uv/concepts/configuration-files/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
