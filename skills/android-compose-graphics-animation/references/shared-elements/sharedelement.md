@@ -48,7 +48,7 @@ with(sharedTransitionScope) {
 ## Notes
 
 - Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
-- In 1.9.0, the `placeholderSize: PlaceholderSize` parameter is named `placeHolderSize: PlaceHolderSize`, and `ContentSize` / `AnimatedSize` are `contentSize` / `animatedSize`.
+- In 1.9.0, the `placeholderSize: PlaceholderSize` parameter is named `placeHolderSize: PlaceHolderSize`, and `ContentSize` / `AnimatedSize` are `contentSize` / `animatedSize`. `SharedTransitionDefaults` does not exist in 1.9.0.
 - Only the target content is rendered inside the transforming bounds; expects the two matched composables to look the same.
 - Does **not** automatically animate `ContentScale` on `Image` (snaps to the end value) or shape changes from `Modifier.clip()`. Use `sharedBounds()` with `animateEnterExit()` for those cases.
 - No interoperability with Views: composables that wrap `AndroidView` (`Dialog`, `ModalBottomSheet`, etc.) are not supported.

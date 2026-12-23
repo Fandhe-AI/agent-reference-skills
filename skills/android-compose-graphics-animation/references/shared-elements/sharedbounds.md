@@ -55,7 +55,7 @@ with(sharedTransitionScope) {
 ## Notes
 
 - Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
-- In 1.9.0, `scaleToBounds()` is named `ScaleToBounds()`, the `placeholderSize: PlaceholderSize` parameter is `placeHolderSize: PlaceHolderSize`, and its default `ContentSize` is `contentSize`.
+- In 1.9.0, `scaleToBounds()` is named `ScaleToBounds()`, the `placeholderSize: PlaceholderSize` parameter is `placeHolderSize: PlaceHolderSize`, and its default `ContentSize` is `contentSize`. `SharedTransitionDefaults` does not exist in 1.9.0.
 - Preferred over `sharedElement()` for `Text` (font size / color changes) and for content that differs visually between the two states, since it exposes `enter`/`exit` like `AnimatedContent`.
 - `resizeMode = scaleToBounds()` scales the child's stable layout to fit the bounds instead of relaying out (avoids text reflow); `RemeasureToBounds` re-measures with animated constraints instead, useful for differing aspect ratios.
 - Keep the modifier order consistent between the matched elements; a mismatch causes visual jumps.
