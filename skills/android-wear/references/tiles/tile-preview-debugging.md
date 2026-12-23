@@ -35,8 +35,7 @@ Dependencies:
 dependencies {
     implementation("androidx.wear.tiles:tiles-tooling-preview:1.6.2")
     debugImplementation("androidx.wear.tiles:tiles-tooling:1.6.2")
-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
-    testImplementation("androidx.wear.tiles:tiles-testing:1.6.2")
+    implementation("androidx.wear:wear-tooling-preview:1.1.0-alpha01")
 }
 ```
 
@@ -69,9 +68,11 @@ adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE \
 
 - Android Studio auto-creates a "Wear OS Tile" run configuration via the gutter run icon next to a `TileService`; it can also be added manually (run configuration type "Wear OS Tile").
 - `adb` result codes: `result=0` no receiver (old Wear OS version or debug process not running), `result=1` success, `result>1` error.
-- The `androidx.wear.tiles:tiles-testing` artifact (declared `testImplementation`) supports unit-testing tile-building logic outside the Preview panel.
+- The `androidx.wear.tiles:tiles-testing` artifact supports unit-testing tile-building logic outside the Preview panel. It is not part of the debugging guide's dependency block; declare it as `testImplementation` (see [migrate-tiles](./migrate-tiles.md)).
 - Package/dependency: `androidx.wear.tiles:tiles-tooling-preview`, `androidx.wear.tiles:tiles-tooling`, `androidx.wear:wear-tooling-preview`.
 - This `@Preview` annotation is from a different package than the one used for composable previews. Other `@Preview` options such as `device`, `name`, `group`, `fontScale`, and `locale` work the same for tile previews as for components that use Compose on Wear OS (see wear-compose `screen-sizes.md` and `previews.md`).
+- The dependency block above follows the debugging guide's `androidx.wear:wear-tooling-preview:1.1.0-alpha01`; the stable release is 1.0.0.
+- Source: https://developer.android.com/training/wearables/tiles/debug (retrieved 2026-12-23)
 
 ## Related
 
