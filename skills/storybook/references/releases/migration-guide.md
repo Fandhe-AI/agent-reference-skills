@@ -23,7 +23,7 @@ Migration steps: (1) check the new requirements, (2) run the upgrade command, (3
 | Dependency | Minimum version |
 |------------|-----------------|
 | Node.js | 22.12 |
-| TypeScript | 5.9 (5.9 or 6.x; TypeScript 7.0 cannot be used for docgen) |
+| TypeScript | 5.9 (React: 5.9, 6.x, or 7.1 and newer; other renderers: 5.9 or 6.x) |
 | Vite | 6.3 |
 | Webpack | 5.101 |
 | Vitest (for `@storybook/addon-vitest`) | 4.0 |
@@ -64,7 +64,9 @@ Run one again later with `npx storybook automigrate <id>`.
 | `skills` | Replaces the `stories` agent skill with `component-docs`, `write-stories`, `test-stories` and `ui-review` |
 | `story-sort-to-main` | Moves `parameters.options.storySort` from the preview to `storySorts` in main |
 | `tag-filter-api` | Renames the tag options `excludeFromSidebar` and `excludeFromDocsStories`, and `experimental_setFilter(s)` |
-| `typescript-dependency` | Adds `typescript@^6` when your project has no TypeScript |
+| `typescript-dependency` | Adds `typescript@^7.1` (React, Svelte) or `typescript@^6` when your project has no TypeScript |
+| `typescript-native-api` | Upgrades a React or Svelte project from TypeScript 7.0 to `typescript@^7.1` |
+| `viewport-default-viewport` | Moves `parameters.viewport.defaultViewport` to `initialGlobals` in the preview and `globals` in stories |
 | `vitest-setup-file` | Removes `setProjectAnnotations` calls from Vitest setup files |
 | `web-components-runtime-manifest` | Replaces `setCustomElementsManifest()` with `framework.options.customElementsManifest` |
 
@@ -81,7 +83,7 @@ An automigration stops when it cannot safely edit a file; it prints manual instr
 | Set `framework.options.legacyRootApi` in `.storybook/main` | Delete it. The upgrade stops until you do |
 | Set `features.legacyDecoratorFileOrder` in `.storybook/main` | Delete it, then check that your preview decorators still work |
 | Have `globalTypes` defaults the automigration cannot move, or undocumented keys in a toolbar entry | Move the remaining defaults to `initialGlobals` and the undocumented keys out of the entry |
-| Set `parameters.viewport.defaultViewport` or import `responsiveViewport` in `.storybook/preview` | Set `initialGlobals.viewport.value` instead and remove the import |
+| Import `responsiveViewport` in `.storybook/preview` | Remove the import |
 | Set `sidebar.filters` in `.storybook/manager` | Use the `hideFromSidebar` tag option or `setFilter` |
 
 ### Manual migrations: stories and tests
@@ -108,7 +110,7 @@ An automigration stops when it cannot safely edit a file; it prints manual instr
 ### Optional migrations
 
 - CSF 3 to CSF 4 (previously CSF Next): the recommended story format in Storybook 11 for React, Vue, Angular, Web Components, and Svelte. CSF 3 stories still work and can be upgraded one file at a time. Upgrade all CSF 3 stories with `npx storybook automigrate csf-factories` (monorepo and manual steps: "Upgrade to CSF 4" in the official docs, `https://storybook.js.org/docs/writing-stories/csf/upgrade`).
-- Builder docgen to server-side docgen: builder docgen (React `react-docgen` / `react-docgen-typescript`, the Vue 3 Vite `docgen` option, the Svelte `docgen` option) is deprecated, runs only with `features.docgenServer: false` (and prints a deprecation warning), and will be removed in Storybook 12. React projects on TypeScript 7.0 also fall back to it until Storybook supports TypeScript 7.1. React no longer installs the builder docgen packages: with `docgenServer: false`, add `react-docgen` (or, for `typescript.reactDocgen: 'react-docgen-typescript'`, the plugin for your builder and `react-docgen-typescript`) to devDependencies.
+- Builder docgen to server-side docgen: builder docgen (React `react-docgen` / `react-docgen-typescript`, the Vue 3 Vite `docgen` option, the Svelte `docgen` option) is deprecated, runs only with `features.docgenServer: false` (and prints a deprecation warning), and will be removed in Storybook 12. React projects on TypeScript 7.0 also fall back to it when `react-docgen` is installed; upgrade them to TypeScript 7.1 to use server-side docgen instead. React no longer installs the builder docgen packages: with `docgenServer: false`, add `react-docgen` (or, for `typescript.reactDocgen: 'react-docgen-typescript'`, the plugin for your builder and `react-docgen-typescript`) to devDependencies.
 - Next.js Webpack to Next.js Vite: `@storybook/nextjs` is deprecated. Migrate to `@storybook/nextjs-vite` or run `npx storybook automigrate nextjs-to-nextjs-vite`. The automigration does not change `webpackFinal`: move custom Webpack configuration to `viteFinal` and add Vite's `?raw` suffix to direct `.md` imports.
 - Web Components runtime manifest API: `setCustomElementsManifest()` and `setCustomElements()` are deprecated. Remove the call from `.storybook/preview` and, to keep a self-generated manifest, set its path in `framework.options.customElementsManifest` in main (the `web-components-runtime-manifest` automigration does both).
 
@@ -119,7 +121,7 @@ An automigration stops when it cannot safely edit a file; it prints manual instr
 These changes need no action but can affect the project.
 
 - Server-side docgen is on by default (`features.docgenServer`) for `@storybook/angular-vite`, `nextjs`, `nextjs-vite`, `react-native-web-vite`, `react-vite`, `react-webpack5`, `svelte-vite`, `sveltekit`, `tanstack-react`, `vue3-vite`, and `web-components-vite`. Storybook reads component props on the server with the TypeScript compiler API to generate manifests, Controls, story snippets, and code panels. It replaces React's `typescript.reactDocgen` and Vue's `framework.options.docgen`. Check Controls, docs pages, and args tables after upgrading: builder options such as `propFilter` have no equivalent (prop types are now read from `node_modules` by default, with heuristics against unnecessary types); React props come from TypeScript types (defaults from destructuring and `defaultProps`, destructuring winning) and `propTypes` are no longer read; Web Components event / slot / part argType keys get a suffix; Svelte `Snippet` and callback props move to the slots and events categories. Keep builder docgen with `features.docgenServer: false`.
-- `typescript` is now a required peer dependency of the React, Vue 3, Svelte, and Web Components renderers and frameworks (also for JavaScript projects), because server-side docgen uses it. TypeScript 7.0 lacks the compiler API Storybook uses, so TypeScript 5.9 or 6.x is required. Yarn does not install a missing peer dependency; npm and pnpm install TypeScript 7, which docgen cannot use. If the project has no `typescript`, run `npx storybook@next automigrate typescript-dependency` (adds `typescript@^6`). To use TypeScript 6 for Storybook and 7 for `tsc`:
+- `typescript` is now a required peer dependency of the React, Vue 3, Svelte, and Web Components renderers and frameworks (also for JavaScript projects), because server-side docgen uses it. TypeScript 7.0 lacks an API Storybook can use; TypeScript 7.1 and newer include one, which React uses. React projects need TypeScript 5.9, 6.x, or 7.1 and newer; the other renderers need 5.9 or 6.x. Yarn does not install a missing peer dependency; npm and pnpm install the newest TypeScript 7, which docgen can use only in React projects. If the project has no `typescript`, run `npx storybook@next automigrate typescript-dependency` (adds `typescript@^7.1` for React, `typescript@^6` for the other renderers). If a React project is on TypeScript 7.0, upgrade to `typescript@^7.1` (`storybook upgrade` offers to do that). For the other renderers, to use TypeScript 6 for Storybook and 7 for `tsc`:
 
 ```json
 {
@@ -130,6 +132,7 @@ These changes need no action but can affect the project.
 }
 ```
 
+- Server-side docgen builds its TypeScript program from the stories (since 11.0.4; `typescript.docgenTsconfig` defaults to `'auto'` for React, Angular, Vue, and Svelte). A prop can be missing from Controls and the docs when a `declare module` or `declare global` sits in a `.ts` file that neither a story nor the preview file imports: import that file in the preview file, move the declaration to a `.d.ts` file that the tsconfig includes, or set `typescript.docgenTsconfig: 'full'`. Source: https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md ("From version 11.0.3 to 11.0.4").
 - `storybook dev` no longer opens a browser (it prints the local URL). Add `--open` to the `storybook dev` script, or set `"open": true` in the Angular builder options.
 - The Code panel is on whenever `@storybook/addon-docs` is installed. Hide it with `parameters.docs.codePanel: false`.
 - Change detection and agentic review are always on in `storybook dev` (new and modified stories and the Review button in the sidebar); they cannot be turned off.
@@ -379,9 +382,13 @@ export const Default: StoryObj<typeof meta> = {};
 ### Notes on this page
 
 - Migrating from a version prior to 10: first follow the 9.x to 10 guide (`./migration-guide-from-older-version.md`), then return here. The Storybook 11 guide above is distilled from the docs page; the linked `MIGRATION.md` sections give per-item detail and were not reproduced.
-- The official snippets for the Storybook 11 upgrade and new-project commands use the `next` tag (`storybook@next`, `create storybook@next`) as of the v11.0.3 docs.
+- The official snippets for the Storybook 11 upgrade and new-project commands use the `next` tag (`storybook@next`, `create storybook@next`) as of the v11.1.0 docs. On 2026-12-23 the npm `next` tag points to the pre-release 11.2.0-alpha.1; the stable release is `latest`.
+- Source inconsistency: the TypeScript section of this guide and the CLI options page say `typescript@^7.1` is for React, while the automigration table of the same guide and `MIGRATION.md` say React and Svelte.
+- Source inconsistency: the version requirements differ too. The minimum versions table and the peer dependency note above follow this guide, which allows TypeScript 7.1 and newer for React only and requires 5.9 or 6.x for the other renderers, while the TypeScript configuration page and `MIGRATION.md` (Storybook 11.1.0) say Svelte projects can also use TypeScript 7.1 and newer (see [TypeScript](../configure/typescript.md)).
+- Source inconsistency: the server-side docgen item above says "since 11.0.4", following the `MIGRATION.md` heading "From version 11.0.3 to 11.0.4", while `CHANGELOG.md` at v11.1.0 lists the default change to build the TypeScript program from the stories (#38011) under 11.0.6; its 11.0.4 section has the addition of `typescript.docgenTsconfig` (#38006) but not #38011. Source: https://github.com/storybookjs/storybook/blob/v11.1.0/CHANGELOG.md
+- Source inconsistency: the side-by-side example of this guide uses `npm:typescript@^7.0.2`, while the TypeScript configuration page uses `npm:typescript@^7.1.0`. TypeScript 7.0 has no API for docgen.
 - Retained 10.x minor-migration sections come from `MIGRATION.md` at tag v10.6.2, lines 532-986; the "From version 9.x to 10.0.0" detail is not reproduced here.
-- Source: https://storybook.js.org/docs/releases/migration-guide (Storybook v11.0.3; retained 10.x notes from https://github.com/storybookjs/storybook/blob/v10.6.2/MIGRATION.md).
+- Source: https://storybook.js.org/docs/releases/migration-guide (Storybook v11.1.0, retrieved 2026-12-23; retained 10.x notes from https://github.com/storybookjs/storybook/blob/v10.6.2/MIGRATION.md).
 
 ## Related
 

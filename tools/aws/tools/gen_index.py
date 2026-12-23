@@ -11,7 +11,7 @@ Notes の出典は SAR の docs ページ（list_<prefix>.html）。
 - 概要文: モデルの service シェイプの smithy.api#documentation の最初の文（HTML を Markdown にしたもの、verbatim）。
   先頭が <note> / <important> のときはその段落を、文末記号の無い見出しだけの段落も飛ばした次の段落の最初の文。
   無ければ「(no description in the model)」。llms.txt の要約は guides.tsv に持っていないので使っていない
-- CLI 名前空間: services.tsv の cli 列（phase0-B.md で CLI v2 リファレンス 2.42.7 の索引と全件照合済み）
+- CLI 名前空間: services.tsv の cli 列（CLI v2 リファレンスの索引と照合した列。コマンド名の版は gen_ops.py の CLI_VER）
 - IAM prefix: 上の改訂を参照（以前は iam_prefix.tsv（SAR JSON 由来）だった）
 - 担当: assign.tsv の kind=model 行（service_map.py の M）。OUT は「対象外」、それ以外は今は全件「未収録（予定）」
 - ガイド: guides.tsv（docs の llms.txt 一覧、978 件）の product 列がモデルの title と完全一致する行の llms.txt の

@@ -1,7 +1,7 @@
 ---
 name: storybook
 description: >
-  Storybook 11 (UI カタログ) リファレンス。story, CSF 4 (旧 CSF Next / CSF Factories), args, argTypes,
+  Storybook 11 (UI カタログ) リファレンス。story, CSF 4 (旧 CSF Next / CSF Factories), args, argTypes, TS 7.1, docgenTsconfig,
   decorators, play function, interaction tests, autodocs, main.ts / preview.ts, docgenServer,
   アドオン (a11y, controls, viewport, themes), Vitest addon, test-runner (10.x のみ),
   agent skills, storybook skills / tools CLI, MCP server, components manifest,
@@ -14,9 +14,9 @@ user-invocable: false
 Storybook 公式ドキュメントを網羅した API リファレンススキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: Storybook 11.0.3 (出典: storybookjs/storybook タグ v11.0.3 の docs/、取得日 2026-12-10)。10.6.7 → 11.0.3 の docs/ 差分があるページは v11.0.3 に更新済み。差分が無いページ（addons の introduction / install-addons / configure-addons / writing-presets / integration-catalog、sharing/*（スニペットの pnpm フラグ等のみ変更）、essentials の controls 以外、get-started/browse-stories 等）は 11.0.3 でも docs 本文が同一であることを `diff -rq` で確認済みのため、各ページの Source は v10.6.2 のまま。
+対象: Storybook 11.1.0 (出典: storybookjs/storybook タグ v11.1.0 の docs/、取得日 2026-12-23)。11.0.3 → 11.1.0 の docs/ 差分を反映して本文を編集したページは Source を v11.1.0 に更新した。Source が v11.0.3 / v10.6.x のままのページは今回未編集で、その版・取得日が取得記録（`main.js|mjs|ts` の表記だけの差分など、本文へ反映していない差分を含むことがある）。
 
-版差の読み方: Storybook 11 の docs は CSF 4 (`preview.meta()` / `meta.story()` / `definePreview` / `defineMain`) を主表記とし、CSF 3 は将来削除予定。references の一部のコード例は CSF 3 / `Preview` 型の形のままで、動作はするが主表記ではない。`@storybook/test-runner` は 11 で削除（`references/writing-tests/test-runner.md` は 10.x 参考）。`features.experimentalDocgenServer` は `docgenServer`（既定で有効）に改名、`features.changeDetection` / `experimentalReview` は削除（常時有効）。`storybook ai setup` は `storybook skills setup` に改名。移行は `references/releases/migration-guide.md`（10 → 11）と `migration-guide-from-older-version.md`（9 → 10.6、8 → 9.1 を保持）。
+版差の読み方: Storybook 11 の docs は CSF 4 (`preview.meta()` / `meta.story()` / `definePreview` / `defineMain`) を主表記とし、CSF 3 は将来削除予定。references の一部のコード例は CSF 3 / `Preview` 型の形のままで、動作はするが主表記ではない。`@storybook/test-runner` は 11 で削除（`references/writing-tests/test-runner.md` は 10.x 参考）。`features.experimentalDocgenServer` は `docgenServer`（既定で有効）に改名、`features.changeDetection` / `experimentalReview` は削除（常時有効）。`storybook ai setup` は `storybook skills setup` に改名。11.1 は Svelte の docgen が TypeScript 7.1 に対応し（`svelte-vite` / `sveltekit` の公式ページは未対応の記述のまま。React は 11.0.3 時点で対応済み）、React は `storybook init` / `upgrade` が `typescript@^7.1` を追加・引き上げる。また、`typescript.docgenTsconfig`（11.0.4 で追加、既定 `'auto'`）で docgen の program の範囲を選ぶ。移行は `references/releases/migration-guide.md`（10 → 11）と `migration-guide-from-older-version.md`（9 → 10.6、8 → 9.1 を保持）。
 
 ## ディレクトリ構成
 

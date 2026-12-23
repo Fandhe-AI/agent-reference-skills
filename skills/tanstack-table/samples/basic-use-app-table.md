@@ -7,8 +7,8 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/basic-us
 Create a reusable table hook factory with `createTableHook` and build a table with `useAppTable` instead of the standalone `useTable`.
 
 ```tsx
-import * as React from 'react'
 import { createTableHook } from '@tanstack/react-table'
+import * as React from 'react'
 
 type Person = {
   firstName: string

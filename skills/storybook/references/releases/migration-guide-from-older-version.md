@@ -18,7 +18,7 @@ npm create storybook@^10
 
 ### Major breaking changes
 
-- Main configuration (`.storybook/main.js|ts`) and other presets must be valid ESM.
+- Main configuration (`.storybook/main.js|mjs|ts`) and other presets must be valid ESM.
 - Node.js 20.19+ or 22.12+ is required.
 
 If a blocker applies, keep using Storybook 9.x. See `MIGRATION.md` ("From version 9.x to 10.0.0") for the full list.
@@ -37,7 +37,7 @@ npx storybook@latest migrate csf-2-to-3 --glob="**/*.stories.tsx"
 - Using Storybook 7 or 8: use the prior migration guides (8.x to 9.1 is retained below; 7.x to 8.6 is on the 8.6 docs).
 - Troubleshooting: run `storybook doctor`; try `build` instead of `dev`; consult the full migration notes (`MIGRATION.md`, "From version 9.x to 10.0.0"); search or file GitHub issues; remove non-`@storybook` addons to isolate incompatibilities (keep the `storybook` package); bisect prereleases (for example `10.0.0-alpha.0` is nearly identical to `9.1.x`).
 - The page title in the v11.0.3 docs is "Migration guide from Storybook 9.x to 10.6"; in the v10.6.2 docs this slug held the 8.x to 9.1 guide.
-- Source: https://storybook.js.org/docs/releases/migration-guide-from-older-version (Storybook v11.0.3; the retained 8.x to 9.1 section is from the v10.6.2 page).
+- Source: https://storybook.js.org/docs/releases/migration-guide-from-older-version (Storybook v11.1.0, retrieved 2026-12-23; the retained 8.x to 9.1 section is from the v10.6.2 page).
 
 ### Migration guide from Storybook 8.x to 9.1 (retained from v10.6.2)
 

@@ -23,14 +23,6 @@ import {
   sortFn_text,
   tableFeatures,
 } from '@tanstack/react-table'
-
-// Import table-level components
-import {
-  PaginationControls,
-  RowCount,
-  TableToolbar,
-} from '../components/table-components'
-
 // Import cell-level components
 import {
   CategoryCell,
@@ -42,7 +34,6 @@ import {
   StatusCell,
   TextCell,
 } from '../components/cell-components'
-
 // Import header/footer-level components (both use useHeaderContext)
 import {
   ColumnFilter,
@@ -50,6 +41,12 @@ import {
   FooterSum,
   SortIndicator,
 } from '../components/header-components'
+// Import table-level components
+import {
+  PaginationControls,
+  RowCount,
+  TableToolbar,
+} from '../components/table-components'
 
 /**
  * Create the custom table hook with all pre-bound components.

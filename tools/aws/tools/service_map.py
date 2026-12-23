@@ -131,6 +131,16 @@ a('OUT', 'location geo-maps geo-places geo-routes')
 # AppConfig は実行時設定の配信（Systems Manager の機能）
 a('aws-governance-ops', 'appconfig appconfigdata')
 
+# ---- 2026-12-23 の再生成で追加したモデル（了承済み） ----
+a('aws-amplify', 'amplifygen3')
+a('OUT', 'assurance')
+a('aws-iam', 'coda coda-access')
+a('OUT', 'context')
+a('OUT', 'partnercentral-analytics startups')
+# ---- 2026-12-23 追加（了承済み。根拠は下の q） ----
+a('aws-governance-ops', 'account-resolution-center', S)
+a('aws-iam', 'greenlight', S)
+
 # ---- SAR にだけある IAM prefix（モデルが無い。権限専用・コンソール専用・旧サービス等） ----
 a('aws-iam', 'sso-directory identitystore-auth identity-sync user-subscriptions', S)
 a('aws-s3', 's3-object-lambda s3express s3files-endpoint', S)
@@ -149,10 +159,9 @@ a('aws-bedrock', 'bedrock-mantle bedrock-websearch aws-external-anthropic', S)
 a('aws-observability', 'application-signals-mcp workload-telemetry', S)
 a('aws-containers', 'ecs-mcp appmesh-preview', S)
 a('aws-eks', 'eks-mcp', S)
-a('aws-amplify', 'amplifygen3', S)
 a('aws-cost-billing', 'aws-portal consolidatedbilling purchase-orders bcm-data-hub finops-agent mapcredits '
                       'eventsbilltoaws', S)
-a('OUT', 'aws-marketplace-management vendor-insights partnercentral-account-management startups activate', S)
+a('OUT', 'aws-marketplace-management vendor-insights partnercentral-account-management activate appmonetization', S)
 a('OUT', 'a2c arsenal serviceextract sms importexport apptest', S)                        # Migration
 a('OUT', 'freertos iot-device-tester iotanalytics iotfleethub monitron private-networks', S)  # IoT
 a('OUT', 'elastictranscoder elemental-activations elemental-appliances-software elemental-support-cases '
@@ -160,7 +169,7 @@ a('OUT', 'elastictranscoder elemental-activations elemental-appliances-software 
 a('OUT', 'a4b honeycode worklink wam agentaccess-mcp', S)                                    # EUC / Business Apps
 a('OUT', 'finspace finspace-api researchstudio simspaceweaver tnb robomaker panorama lookoutvision lookoutmetrics '
          'bugbust opsworks opsworks-cm qldb mobileanalytics appstudio rhelkb iq iq-permission one tiros apex '
-         'awsconnector customer-verification assurance sagemaker-unified-studio-mcp', S)
+         'awsconnector customer-verification sagemaker-unified-studio-mcp', S)
 
 # ---- 縮退候補（旧版・重複モデル） ----
 for n, why in {
@@ -179,6 +188,8 @@ for n, why in {
     L[n] = why
 
 # ---- 要確認（担当の議論の余地 / 一次情報での未確認） ----
+q('account-resolution-center', 'アカウントの制限解除とサポート起票の action（SAR: list_account-resolution-center）。support / account 系を持つ aws-governance-ops')
+q('greenlight', 'ポリシーの分析・模擬評価の action（SAR: list_greenlight の AnalyzePolicies / CheckAction / SimulatePolicies）。ポリシー分析を持つ aws-iam')
 q('dsql', '計画どおり aws-rds-aurora（Aurora DSQL）。DynamoDB 系ではない')
 q('sfn', '計画どおり aws-app-integration（Step Functions）')
 q('organizations mpa', '計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）')
