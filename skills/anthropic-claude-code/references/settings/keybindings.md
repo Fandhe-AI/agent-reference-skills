@@ -32,27 +32,28 @@ Claude Code supports customizable keyboard shortcuts via a keybindings configura
 
 ### Contexts
 
-`Global`, `Chat`, `Autocomplete`, `Settings`, `Confirmation`, `Tabs`, `Help`, `Transcript`, `HistorySearch`, `Task`, `ThemePicker`, `Attachments`, `Footer`, `MessageSelector`, `DiffDialog`, `DiffPanel`, `ModelPicker`, `EffortSlider` (the slider opened by `/effort`), `Select`, `Plugin`, `AbovePrompt`, `AbovePromptInput`, `AbovePromptSelect`, `Pane` and `PaneField` (panes drawn by a mod), `Agents` (agent view, `claude agents`; requires v2.1.257 or later), `Scroll`. (Before v2.1.205, `Doctor` context / `doctor:fix` action existed for `/doctor`.)
+`Global`, `Chat`, `Autocomplete`, `Settings`, `Confirmation`, `Tabs`, `PermissionPrompt` (a permission prompt you can report as unwanted, or a `Blocked by auto mode` prompt), `Help`, `Transcript`, `HistorySearch`, `Task`, `ThemePicker`, `Attachments`, `Footer`, `MessageSelector`, `DiffDialog`, `DiffPanel`, `ModelPicker`, `EffortSlider` (the slider opened by `/effort`), `Select`, `Plugin`, `AbovePrompt`, `AbovePromptInput`, `AbovePromptSelect`, `Pane` and `PaneField` (panes drawn by a mod), `Agents` (agent view, `claude agents`; requires v2.1.257 or later), `Scroll`. (Before v2.1.205, `Doctor` context / `doctor:fix` action existed for `/doctor`.)
 
 ### Key action groups (selected defaults)
 
 | Group | Examples |
 | --- | --- |
-| App (`Global`) | `app:interrupt` Ctrl+C, `app:exit` Ctrl+D (×2 within 800ms), `app:toggleTodos` Ctrl+T, `app:toggleTranscript` Ctrl+O |
+| App (`Global`) | `app:interrupt` Ctrl+C, `app:exit` Ctrl+D (×2 within 800ms), `app:toggleTodos` Ctrl+T, `app:toggleTranscript` Ctrl+O, `app:openArtifact` Ctrl+] (reopen the most recent artifact) |
 | History | `history:search` Ctrl+R, `history:previous`/`next` Up/Down |
-| Chat | `chat:cancel` Escape, `chat:clearInput` Ctrl+L, `chat:cycleMode` Shift+Tab, `chat:modelPicker` Meta+P, `chat:fastMode` Meta+O, `chat:thinkingToggle` Meta+T, `chat:submit` Enter, `chat:queueSubmit` Ctrl+X Enter (submit marked to wait its turn, queued while Claude is working; v2.1.247+), `chat:sendNow` Ctrl+Enter / Ctrl+X Ctrl+S (send queued messages and your draft right away; v2.1.275+; terminals that don't report extended keys deliver Ctrl+Enter as plain Enter, so Ctrl+X Ctrl+S works in any terminal), `chat:newline` Ctrl+J, `chat:externalEditor` Ctrl+G / Ctrl+X Ctrl+E, `chat:stash` Ctrl+S, `chat:killAgents` Ctrl+X Ctrl+K |
+| Chat | `chat:cancel` Escape, `chat:clearInput` Ctrl+L, `chat:cycleMode` Shift+Tab, `chat:modelPicker` Meta+P, `chat:fastMode` Meta+O, `chat:thinkingToggle` Meta+T, `chat:submit` Enter, `chat:queueSubmit` Ctrl+X Enter (submit marked to wait its turn, queued while Claude is working; v2.1.247+), `chat:sendNow` Ctrl+Enter / Ctrl+X Ctrl+S (send queued messages and your draft right away; v2.1.275+; terminals that don't report extended keys deliver Ctrl+Enter as plain Enter, so Ctrl+X Ctrl+S works in any terminal), `chat:newline` Ctrl+J, `chat:externalEditor` Ctrl+G / Ctrl+X Ctrl+E, `chat:stash` Ctrl+S, `chat:killAgents` Ctrl+X Ctrl+K, `chat:increaseEffort` Shift+Up / Ctrl+X = / Ctrl+X Ctrl+=, `chat:decreaseEffort` Shift+Down / Ctrl+X - / Ctrl+X Ctrl+- / Ctrl+X Ctrl+_ (current session only; requirements in model-config.md) |
+| Permission prompt | `permissionPrompt:allowBlocked` Ctrl+X Y (chooses `always allow` / `allow for this session` when offered), `permissionPrompt:allowBlockedOnce` Ctrl+X O (both v2.1.345+) |
 | Autocomplete | `autocomplete:accept` Tab, `autocomplete:dismiss` Escape |
 | Confirmation | `confirm:yes` Enter, `confirm:no` Escape, `confirm:cycleMode` Shift+Tab |
 | Effort slider | `effortSlider:decreaseEffort` Left / `effortSlider:increaseEffort` Right / `effortSlider:toggleUltracode` Tab (all v2.1.284+), `effortSlider:thisSessionOnly` s (v2.1.257+) |
 | Agents (agent view) | `agents:switchView` Ctrl+S, `agents:togglePin` Ctrl+T (v2.1.257+); `agents:find` Ctrl+F, `agents:rename` Ctrl+R, `agents:previousGroup` Ctrl+Up / Meta+Up, `agents:nextGroup` Ctrl+Down / Meta+Down (v2.1.288+) |
-| Selection | `selection:clear` (unbound; v2.1.234+) |
+| Selection | `selection:clear` (unbound; v2.1.234+), `selection:extendLeft` Shift+Left (at an empty prompt shows a cursor in the conversation, v2.1.348+), `selection:openLink` Ctrl+] (v2.1.348+) |
 | Transcript | `transcript:toggleShowAll` Ctrl+E (classic renderer only), `transcript:exit` q/Ctrl+C/Escape |
 | History search | `historySearch:next` Ctrl+R, `historySearch:accept` Escape/Tab, `historySearch:cycleScope` Ctrl+S (fullscreen only) |
 | Task | `task:background` Ctrl+B / Ctrl+X Ctrl+B |
 | Diff | `diff:dismiss` Escape, `diff:previousFile`/`nextFile` Up/Down or K/J |
 | Model picker | `modelPicker:decreaseEffort`/`increaseEffort` Left/Right, `modelPicker:thisSessionOnly` s |
 | Select | `select:next`/`previous` Down/Up (J/K, Ctrl+N/P), `select:accept` Enter, `select:cancel` Escape |
-| Settings | `settings:search` /, `settings:retry` R |
+| Settings | `settings:search` /, `settings:retry` R, `settings:periodDay` D / `settings:periodWeek` W (`/usage` plan breakdown), `settings:sortByTokens` T (`/skills` list) |
 | Voice | `voice:pushToTalk` Space (when voice dictation enabled) |
 | Scroll (fullscreen only) | `scroll:pageUp`/`pageDown` PageUp/PageDown, `scroll:top`/`bottom` Ctrl+Home/End, `selection:copy` Ctrl+Shift+C / Cmd+C |
 
@@ -85,7 +86,7 @@ Unbinding every chord sharing a prefix frees that prefix as a single-key binding
 - Vim mode (`/config` → Editor mode) and keybindings operate independently: vim mode handles text-input-level motions; keybindings handle component-level actions. Vim keys aren't remappable through this file — use `vimInsertModeRemaps` for INSERT-mode sequences like `jj`→Escape.
 - Claude Code validates the file at load and logs warnings (parse errors, invalid contexts, reserved/multiplexer conflicts, duplicate bindings) to the debug log; start with `--debug` to see them.
 - `permissionPrompt:reportUnwanted` (Ctrl+X R, and Ctrl+X Ctrl+R from v2.1.337): reports a permission prompt as unwanted when the `report unwanted prompt` hint shows; the prompt still waits for your answer. To rebind it, use the `PermissionPrompt` context with letter keys only, Ctrl or Alt on the first key. Requires v2.1.335 or later.
-- Source: https://code.claude.com/docs/en/keybindings.md (retrieved 2026-12-10, only the `permissionPrompt:reportUnwanted` row re-checked)
+- Source: https://code.claude.com/docs/en/keybindings.md (retrieved 2026-12-23; the contexts and the actions added here were re-checked, not the whole page, so `last verified` is unchanged)
 
 ## Related
 
