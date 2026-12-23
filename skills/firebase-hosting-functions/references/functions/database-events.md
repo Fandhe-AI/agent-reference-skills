@@ -111,6 +111,8 @@ Adapted (not in the official docs): `exports makeUppercase` is a syntax error; i
 ```
 ### Access authentication context
 This code only transforms the text of the message to uppercase if the user who triggered the function is not an administrator. Additionally, the code also checks if the user who triggered the message is the actual sender of the message.
+
+Adapted (not in the official docs): the function exits when the data is deleted or is not a string.
 ```javascript
 // The Cloud Functions for Firebase SDK to setup triggers and logging.
 const {onValueWritten} = require("firebase-functions/v2/database");
@@ -123,6 +125,11 @@ exports.dbtrigger = onValueWritten("/messages/{pushId}/original", async (event) 
   // 1. Check whether authtype is admin. If it is, skip this operation.
   if (event.authType === "admin") {
     logger.log("Modification by admin detected. Skipping uppercase conversion.");
+    return null;
+  }
+
+  // Exit when the data is deleted or is not a string.
+  if (typeof event.data.after.val() !== "string") {
     return null;
   }
 
@@ -203,7 +210,7 @@ For functions triggered by RTDB eventarc events, authentication context is inclu
 - Realtime Database triggers are labeled public preview on the official page.
 - The auth context sample checks `event.authType === "admin"` and compares a stored `senderId` with `event.authId`. A client can write `senderId` itself, so enforce ownership with Realtime Database Security Rules as well.
 - Path wildcards do not support the multi-segment `**`.
-- Adapted: the syntax error `exports makeUppercase` is written as `exports.makeUppercase`.
+- Adapted: the syntax error `exports makeUppercase` is written as `exports.makeUppercase`. The auth context sample exits when the new value is not a string, because `onValueWritten` also fires on deletion, where `event.data.after.val()` is `null` and `toUpperCase()` throws.
 - Source: https://firebase.google.com/docs/functions/database-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

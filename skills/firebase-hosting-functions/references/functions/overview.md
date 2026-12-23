@@ -43,7 +43,7 @@ As the load increases or decreases, Google responds by rapidly scaling the numbe
 1. You write code for a new function, selecting an event provider (such as Cloud Firestore), and defining the conditions under which the function should execute.
 2. When you deploy your function:
    1. The Firebase CLI creates a `.zip` archive of the function code, which is then uploaded to a Cloud Storage bucket (prefixed with `gcf-sources`) before Cloud Functions creates an Artifact Registry repository (named `gcf-artifacts`) in your project.
-   2. Cloud Build retrieves the function code and builds the function source. You can view Cloud Build logs in the [Google Cloud console](https://console.cloud.google.com/logs/query;query%3Dresource.type%253D%2522build%2522&sa=D&ust=1597179510979000&usg=AFQjCNG2BmFrgWjGoP83WiMrB2TLLXpBEQ).
+   2. Cloud Build retrieves the function code and builds the function source. You can view Cloud Build logs in the [Google Cloud console](https://console.cloud.google.com/logs/query;query%3Dresource.type%253D%2522build%2522).
    3. The container image for the built functions code is uploaded to a private Artifact Registry repository in your project (named `gcf-artifacts`), and your new function is rolled out.
 3. When the event provider generates an event that matches the function's conditions, the code is invoked. The function has a service account attached to it that can be used to access other Firebase services with the help of the Firebase Admin SDK.
 4. If the function is busy handling many events, Google creates more instances to handle work faster. If the function is idle, instances are cleaned up.
@@ -56,6 +56,7 @@ In addition to listening for events with a background function, you can call fun
 - The code sample is borrowed from the get-started tutorial because this page has no code of its own.
 - Python and Dart (experimental) are also offered by Firebase; this skill covers Node.js only.
 - Use cases, HTTP triggers, scheduled functions, TypeScript, and locations are separate official pages that are linked by URL until they are added to this skill.
+- Corrected: redirect tracking parameters (`sa`, `ust`, `usg`) are removed from the Cloud Build logs link.
 - Source: https://firebase.google.com/docs/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
