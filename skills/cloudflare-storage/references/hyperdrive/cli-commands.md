@@ -85,8 +85,9 @@ Global flags: `--version` (alias `-v`), `--cwd`, `--config` (alias `-c`), `--env
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/hyperdrive/reference/cli-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
+- Source: https://developers.cloudflare.com/hyperdrive/reference/cli-commands/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
+- `cf hyperdrive mtls bind` enables an uploaded CA or client certificate for Hyperdrive (required before a configuration can use it). Wrangler has no equivalent command; see [TLS/SSL certificates](./tls-ssl-certificates.md).
 - `hyperdrive planetscale signature` is experimental: generates a signed authorization for creating a Cloudflare-billed PlanetScale database (see [planetscale](./planetscale.md)).
 - Wrangler installation and global flags in general: see the cloudflare-wrangler skill.
 

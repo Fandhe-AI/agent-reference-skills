@@ -43,6 +43,15 @@ cf d1 query <DATABASE_ID> --sql "SELECT * FROM Customers"
 cf d1 raw <DATABASE_ID> --sql "SELECT * FROM Customers" --local
 ```
 
+D1 REST API (official curl example for the query endpoint; see Notes about `params`):
+
+```bash
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/d1/database/$DATABASE_ID/query \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"sql":"SELECT * FROM myTable WHERE field = ? OR field = ?;"}'
+```
+
 Conditional atomic updates: check the condition and write in the same `UPDATE ... WHERE ... RETURNING ...` statement. If the `UPDATE` matches no rows, `first()` returns `null`. This example assumes `accounts.id` is unique and balances use whole credits:
 
 ```ts
@@ -91,10 +100,10 @@ SELECT json_extract(sensor_reading, '$.measurement.temp_f')-- returns "77.4" as 
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/d1/best-practices/query-d1/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
+- Source: https://developers.cloudflare.com/d1/best-practices/query-d1/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Because D1 does not support interactive `BEGIN`/`COMMIT` transactions, a `SELECT` precondition check followed by a separate `UPDATE` is a race: two concurrent requests can both pass the check before either write commits. To commit multiple writes together use `env.DB.batch([...])`. If your code needs to branch on the result of a read within the same transaction, consider a SQLite-backed Durable Object (cloudflare-stateful skill).
 - Workers Binding API requires: bind the D1 database to your Worker, prepare a statement, run the statement.
-- The REST API primarily interacts with the control plane (create/manage databases).
+- The REST API primarily interacts with the control plane (create/manage databases). The official curl example above sends no values for its `?` placeholders.
 - For foreign keys and JSON querying, see the Define foreign keys and Query JSON pages.
 - D1 is SQLite-based; for SQL Server see the mssql skill, for Postgres-based Supabase see the supabase skill.
 
