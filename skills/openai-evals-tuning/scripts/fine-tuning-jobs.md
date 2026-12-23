@@ -2,7 +2,14 @@
 
 Copy-pasteable `curl` calls for managing fine-tuning jobs via the `/v1/fine_tuning/jobs` endpoint. All examples assume `OPENAI_API_KEY` is exported (SDK install and auth setup are covered by the `openai-api-core` skill).
 
-> **警告**: self-serve fine-tuning は段階的に終了中。2026-07-02 以降は直近 60 日に fine-tuned モデルの推論実績が無い組織はジョブ作成不可、2026-12-15 以降はすべての組織で新規ジョブ作成不可（従来告知の 2027-01-06 から前倒し）。fine-tuned モデルの推論は基盤モデルの shutdown まで利用可。`gpt-4.1-nano` / `gpt-4.1-nano-2025-04-14` と `ft-gpt-4.1-nano-2025-04-14` は 2026-10-23 に shutdown 予定（2026-11-14 時点で期日経過）（公式の substitute: `gpt-5.6-luna`）。
+> **停止済み（2026-12-15）**: self-serve fine-tuning API とダッシュボードのタブは停止。以下の `/v1/fine_tuning/jobs` 系の呼び出しは HTTP 410 を返し、ジョブの作成も履歴の取得も不可（履歴参照のみ）。既存の fine-tuned モデルは `GET /v1/models` で確認でき、base モデルの停止まで推論可。出典: https://developers.openai.com/api/docs/deprecations（2026-12-23 取得）
+
+## List models your project can access (still available)
+
+```bash
+curl https://api.openai.com/v1/models \
+  -H "Authorization: Bearer $OPENAI_API_KEY"
+```
 
 ## Create a fine-tuning job
 

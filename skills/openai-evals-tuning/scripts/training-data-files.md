@@ -2,6 +2,8 @@
 
 Copy-pasteable `curl` calls for uploading and managing training-data files via the `/v1/files` endpoint, for use with fine-tuning jobs and evals. All examples assume `OPENAI_API_KEY` is exported (SDK install and auth setup are covered by the `openai-api-core` skill).
 
+> **停止済み（2026-12-15）**: fine-tuning 用のジョブは作成不可。ファイル ID を保存していれば、権限のある学習・検証・結果ファイルは `/v1/files` から取得できる。出典: https://developers.openai.com/api/docs/deprecations（2026-12-23 取得）
+
 ## Upload a fine-tuning training file
 
 ```bash
