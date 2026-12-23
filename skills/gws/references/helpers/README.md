@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Helpers Overview | `+` prefix design philosophy, Discovery vs. helper distinction, time-aware helpers, full command listing | [helpers-overview.md](./helpers-overview.md) |
-| Gmail Helpers | `+send`, `+reply`, `+reply-all`, `+forward`, `+triage`, `+watch` | [gmail-helpers.md](./gmail-helpers.md) |
+| Gmail Helpers | `+send`, `+reply`, `+reply-all`, `+forward`, `+read`, `+triage`, `+watch` | [gmail-helpers.md](./gmail-helpers.md) |
 | Sheets Helpers | `+append` (row append), `+read` (value read) | [sheets-helpers.md](./sheets-helpers.md) |
 | Calendar Helpers | `+insert` (event creation), `+agenda` (upcoming events, timezone-aware) | [calendar-helpers.md](./calendar-helpers.md) |
 | Drive Helpers | `+upload` (file upload with automatic metadata) | [drive-helpers.md](./drive-helpers.md) |

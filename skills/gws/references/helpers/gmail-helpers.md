@@ -1,6 +1,6 @@
 # Gmail Helpers
 
-Hand-crafted Gmail helper commands for sending, replying, forwarding, triaging, and monitoring email. All are prefixed with `+`.
+Hand-crafted Gmail helper commands for sending, reading, replying, forwarding, triaging, and monitoring email. All are prefixed with `+`.
 
 ## +send
 
@@ -112,6 +112,30 @@ gws gmail +forward --message-id MESSAGE_ID --to bob@example.com
 
 ---
 
+## +read
+
+Read a message and extract its body or headers.
+
+### Usage
+
+```bash
+gws gmail +read --id 18f1a2b3c4d
+gws gmail +read --id 18f1a2b3c4d --headers
+gws gmail +read --id 18f1a2b3c4d --format json | jq '.body'
+```
+
+### Options
+
+| Name | Required | Description |
+|------|----------|-------------|
+| `--id` | Yes | Gmail message ID to read |
+| `--headers` | No | Include headers (From, To, Subject, Date) in the output |
+| `--format` | No | Output format: `text`, `json` (default: `text`) |
+| `--html` | No | Return the HTML body instead of plain text |
+| `--dry-run` | No | Show the request without executing it |
+
+---
+
 ## +triage
 
 Show unread inbox summary (sender, subject, date). Fetches from multiple endpoints concurrently.
@@ -161,6 +185,8 @@ gws gmail +watch --subscription projects/MY_PROJECT/subscriptions/MY_SUB
 
 ## Notes
 
+- `+read` converts HTML-only messages to plain text automatically.
+- Source (`+read`): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-gmail-read/SKILL.md
 - Threading in `+reply` and `+reply-all` is handled automatically — no need to supply thread IDs.
 - `+triage` fetches from multiple endpoints concurrently, making it a multi-API composition helper.
 - `+watch` is a long-running process by default; use `--once` for single-pull mode.

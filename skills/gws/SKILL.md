@@ -13,7 +13,7 @@ user-invocable: false
 
 対象: Google Workspace CLI (gws) v0.22.5（GitHub release tag, 2026-03-31。npm `@googleworkspace/cli` / crates.io `google-workspace-cli` / `google-workspace` 同版）
 
-注意: 公式サポートの後継 CLI `gwscli`（Google 提供）が提供開始され、`gws` の README は今後の開発は `gwscli` に集中すると記載する（`main` の 2026-11-24 の README、タグ v0.22.5 には無い）。本スキルは community 製の `gws` のみを扱い、`gwscli` のコマンドは対象外。詳細は `references/core/installation.md` の Notes。
+注意: 公式サポートの後継 CLI `gwscli`（Google 提供）が提供開始され、`gws` の README は今後の開発は `gwscli` に集中すると記載する（`main` の 2026-12-15 の README（commit `a03c82b`）、タグ v0.22.5 には無い）。本スキルは community 製の `gws` のみを扱い、`gwscli` のコマンドは対象外。詳細は `references/core/installation.md` の Notes。
 
 ## ディレクトリ構成
 
@@ -107,7 +107,7 @@ skills/gws/
 | タイムゾーン指定（--timezone / --tz）をしたい | flags | [references/flags/README.md](references/flags/README.md) |
 | Model Armor で応答をサニタイズしたい（--sanitize） | flags | [references/flags/README.md](references/flags/README.md) |
 | `+` ヘルパーコマンドの一覧・設計思想を知りたい | helpers | [references/helpers/README.md](references/helpers/README.md) |
-| Gmail の送信・返信・トリアージをしたい（+send, +triage 等） | helpers | [references/helpers/README.md](references/helpers/README.md) |
+| Gmail の送信・返信・本文の読み取り・トリアージをしたい（+send, +read, +triage 等） | helpers | [references/helpers/README.md](references/helpers/README.md) |
 | Calendar のアジェンダ取得・イベント作成をしたい（+agenda, +insert） | helpers | [references/helpers/README.md](references/helpers/README.md) |
 | Drive へのファイルアップロードをしたい（+upload） | helpers | [references/helpers/README.md](references/helpers/README.md) |
 | ワークフロー合成（+standup-report, +weekly-digest 等）を使いたい | helpers | [references/helpers/README.md](references/helpers/README.md) |

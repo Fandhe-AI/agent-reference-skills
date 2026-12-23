@@ -45,6 +45,7 @@ Both Discovery methods and helper commands (`+` prefix) appear together in the h
 | `gmail` | `+reply` | Reply to a message (handles threading automatically) |
 | `gmail` | `+reply-all` | Reply-all to a message (handles threading automatically) |
 | `gmail` | `+forward` | Forward a message to new recipients |
+| `gmail` | `+read` | Read a message and extract its body or headers |
 | `gmail` | `+triage` | Show unread inbox summary (sender, subject, date) |
 | `gmail` | `+watch` | Watch for new emails and stream them as NDJSON |
 | `sheets` | `+append` | Append a row to a spreadsheet |

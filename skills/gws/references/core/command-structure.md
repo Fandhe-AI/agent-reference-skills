@@ -45,8 +45,8 @@ gws calendar events list --params '{"calendarId": "primary"}'
 Some services ship hand-crafted helper commands prefixed with `+` for common workflows:
 
 ```bash
-gws gmail +send --to user@example.com --subject "Hello"
-gws sheets +append --spreadsheet-id <id> --range "Sheet1!A1"
+gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
+gws sheets +append --spreadsheet SPREADSHEET_ID --values "Alice,95"
 gws calendar +agenda
 gws drive +upload ./report.pdf --name "Q1 Report"
 gws docs +write
@@ -80,6 +80,7 @@ gws schema drive.files.list
 
 - Commands are generated dynamically from the Discovery Document — new Google API endpoints are automatically available without CLI updates.
 - This project is not an officially supported Google product. Breaking changes are expected before v1.0.
+- Source (`+send` / `+append` examples): https://github.com/googleworkspace/cli/blob/v0.22.5/README.md#helper-commands
 
 ## Related
 
