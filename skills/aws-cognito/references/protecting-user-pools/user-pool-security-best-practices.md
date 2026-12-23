@@ -125,7 +125,7 @@ Adapted (not in the official docs): `cognito-idp:DescribeUserPoolDomain` and `co
 
 The following example policy grants user and group management and authentication to a server-side application.
 
-Corrected (not in the official docs): three actions of the next policy are in a separate statement with `"Resource": "*"` (see Notes).
+Corrected (not in the official docs): removed three actions that Amazon Cognito does not authorize with IAM from the next policy (see Notes).
 
 #### JSON
 
@@ -169,16 +169,6 @@ Corrected (not in the official docs): three actions of the next policy are in a 
       ],
       "Effect": "Allow",
       "Resource": "arn:aws:cognito-idp:us-west-2:123456789012:userpool/us-west-2_EXAMPLE"
-    },
-    {
-      "Sid": "UserTokenAndMFA",
-      "Action": [
-        "cognito-idp:AssociateSoftwareToken",
-        "cognito-idp:RevokeToken",
-        "cognito-idp:VerifySoftwareToken"
-      ],
-      "Effect": "Allow",
-      "Resource": "*"
     }
   ]
 }
@@ -218,7 +208,7 @@ User pools map attributes from IdPs to your user pool based on an [attribute map
 - Distinction: this page describes IAM policy statements only as Amazon Cognito examples. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 - Corrected from the official docs: the source says "[CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html#CognitoUserPools-CreateUserPool-request-AccountRecoverySetting), [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html#CognitoUserPools-UpdateUserPool-request-AccountRecoverySetting)<br />`AccountRecoverySettings` – `admin_only`"; the `AccountRecoverySettingType` definition in the Amazon Cognito Identity Provider API model (https://github.com/aws/api-models-aws, commit 5f67801665323ce243c208079783ed895324e99a, retrieved 2026-12-11) shows that it sets message delivery in forgot-password operations and admin-only password reset, and `AdminConfirmSignUp` (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminConfirmSignUp.html, retrieved 2026-12-11) is the operation with which an administrator confirms a user's sign-up.
 - Adapted from the official docs: in the administrator example policy, `cognito-idp:DescribeUserPoolDomain` and `cognito-idp:ListUserPools` do not support resource-level permissions in the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncognitouserpools.html, retrieved 2026-12-11), so they are in a separate statement with `"Resource": "*"`.
-- Corrected from the official docs: in the server-side application policy, `cognito-idp:AssociateSoftwareToken`, `cognito-idp:RevokeToken` and `cognito-idp:VerifySoftwareToken` are moved into a statement with `"Resource": "*"`. The Service Authorization Reference lists no resource type for them (https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html, retrieved 2026-12-23), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-23).
+- Corrected from the official docs: in the server-side application policy, `cognito-idp:AssociateSoftwareToken`, `cognito-idp:RevokeToken` and `cognito-idp:VerifySoftwareToken` are removed. The API Reference pages of these operations say that Amazon Cognito does not evaluate IAM policies in their requests and that you cannot grant IAM permissions for them in policies (https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateSoftwareToken.html, https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeToken.html, https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html, retrieved 2026-12-23).
 
 ## Related
 
