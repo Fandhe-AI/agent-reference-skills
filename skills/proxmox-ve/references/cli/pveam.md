@@ -17,7 +17,7 @@ pveam help [<COMMAND>]
 | `available` | List available templates from the online repository |
 | `download <storage> <template>` | Download a template to a storage location |
 | `list <storage>` | List templates stored on a given storage |
-| `remove <template-path>` | Remove a template |
+| `remove <template_path>` | Remove a template |
 
 ## Options / Props
 
@@ -36,10 +36,10 @@ Key options for `pveam download`:
 
 ## Notes
 
-- Run `pveam update` before `pveam available` to get the latest template list.
+- The template list is updated daily by the `pve-daily-update` timer; run `pveam update` to refresh it manually.
 - The storage must be configured with content type `vztmpl` to accept templates.
 - Downloaded templates are passed to `pct create <vmid> <ostemplate>` as the positional `<ostemplate>` argument.
-- Template filenames follow the pattern `<distro>-<version>-standard_<ver>_<arch>.tar.zst`.
+- Template filenames follow the pattern `<distro>-<version>-<variant>_<ver>_<arch>.tar.<gz|xz|zst>` (e.g. `-standard`, `-default`).
 - Source: https://pve.proxmox.com/pve-docs/pveam.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related

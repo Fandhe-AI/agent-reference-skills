@@ -30,8 +30,8 @@ pct help [<COMMAND>]
 | `console <vmid>` | Open interactive terminal |
 | `enter <vmid>` | Start a shell inside the container |
 | `exec <vmid> -- <command>` | Run a command inside the container |
-| `push <vmid> <file> <dest>` | Copy file into container |
-| `pull <vmid> <file> <dest>` | Copy file out of container |
+| `push <vmid> <file> <destination>` | Copy file into container |
+| `pull <vmid> <path> <destination>` | Copy file out of container |
 | `snapshot <vmid> <snapname>` | Create a snapshot |
 | `delsnapshot <vmid> <snapname>` | Delete a snapshot |
 | `listsnapshot <vmid>` | List snapshots |
@@ -83,7 +83,7 @@ Key options for `pct create`:
 - `--unprivileged` is recommended for new containers; it maps container root to an unprivileged host user.
 - `pct enter` requires the container to be running; use `pct mount` + chroot for offline access.
 - Snapshots require storage that supports them (e.g. ZFS, Ceph, or qcow2-backed storage).
-- `pct restore` is an alias for `pct create` when restoring from a vzdump backup archive.
+- `pct restore <vmid> <ostemplate>` creates or restores a container; use it to restore a vzdump backup archive.
 - `pct restore` accepts `--allow-identity-mismatch`; `pct remote-migrate` accepts `--allow-new-uid` and `--skip-config-check`; `--unique` also means "do not adopt the guest uid of the backup". A restore from standard input over an existing container with a guest identity always needs `--allow-identity-mismatch`. Up to 32 network interfaces (`net0` to `net31`) per container. See [guest-identity.md](../core/guest-identity.md).
 - Source: https://pve.proxmox.com/pve-docs/pct.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
 

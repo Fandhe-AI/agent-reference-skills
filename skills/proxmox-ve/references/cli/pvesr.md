@@ -13,7 +13,7 @@ pvesr help [<COMMAND>]
 
 | Subcommand | Description |
 |------------|-------------|
-| `create-local-job <id>` | Create a new local replication job |
+| `create-local-job <id> <target>` | Create a new local replication job |
 | `list` | List all configured replication jobs |
 | `read <id>` | Show configuration of a specific job |
 | `update <id>` | Modify an existing job |

@@ -30,7 +30,7 @@ pveum help [<COMMAND>]
 | `role modify <roleid>` | Modify role privileges |
 | `role delete <roleid>` | Delete a role |
 | `role list` | List all roles |
-| `realm add <realm>` | Add an authentication realm |
+| `realm add <realm> --type <string>` | Add an authentication realm |
 | `realm modify <realm>` | Modify realm settings |
 | `realm delete <realm>` | Delete a realm |
 | `realm list` | List all realms |
@@ -39,10 +39,10 @@ pveum help [<COMMAND>]
 | `pool modify <poolid>` | Modify pool configuration |
 | `pool delete <poolid>` | Delete a resource pool |
 | `pool list` | List all resource pools |
-| `acl modify` | Add or modify an ACL entry |
-| `acl delete` | Remove an ACL entry |
+| `acl modify <path> --roles <string>` | Add or modify an ACL entry |
+| `acl delete <path> --roles <string>` | Remove an ACL entry |
 | `acl list` | List all ACL entries |
-| `ticket <userid>` | Generate an authentication ticket |
+| `ticket <username>` | Generate an authentication ticket |
 
 ## Options / Props
 

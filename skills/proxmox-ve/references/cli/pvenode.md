@@ -19,15 +19,15 @@ pvenode help [<COMMAND>]
 | `cert set <certificates> [<key>]` | Upload or update custom certificate chain and key |
 | `cert delete` | Remove custom certificate |
 | `apt history` | List past APT transactions and their package changes, newest first (`--limit`, `--package`, `--since`, `--until`) |
-| `acme account register` | Register an ACME account |
+| `acme account register [<name>] {<contact>}` | Register an ACME account |
 | `acme account deactivate` | Deactivate an ACME account |
 | `acme account update` | Update ACME account contact info |
 | `acme account list` | List configured ACME accounts |
 | `acme cert order` | Order/renew certificate from ACME CA |
 | `acme cert revoke` | Revoke ACME certificate |
-| `acme plugin add <type> <pluginid>` | Add ACME DNS/standalone plugin |
+| `acme plugin add <type> <id>` | Add ACME DNS/standalone plugin |
 | `acme plugin set <id>` | Update plugin configuration |
-| `acme plugin remove <pluginid>` | Remove a plugin |
+| `acme plugin remove <id>` | Remove a plugin |
 | `acme plugin list` | List configured plugins |
 | `startall` | Start all VMs and containers (onboot=1 by default) |
 | `stopall` | Stop all VMs and containers |
@@ -75,6 +75,7 @@ General output option:
 - `pvenode startall --force` starts all VMs regardless of `onboot` setting; use with care.
 - ACME certificate management integrates with Let's Encrypt and other ACME-compatible CAs.
 - `pvenode stopall` sends a shutdown signal and waits; use `--timeout` to set a maximum wait time.
+- `pvenode migrateall --maxworkers` is the deprecated spelling of `--max-workers`.
 - Task UPIDs can be obtained from `pvenode task list` or API responses.
 - `pvenode acme cert order --force` now forces renewal even if the certificate is not yet due for renewal (previously described as "expiry more than 30 days away"). The `--api` DNS plugin list grew (for example `arubabusiness`, `baidu`, `bh`, `bhosted`, `calrissia`, `cdmon`); see `pvenode acme plugin add --help`.
 - Source: https://pve.proxmox.com/pve-docs/pvenode.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
