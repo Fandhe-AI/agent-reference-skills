@@ -33,6 +33,8 @@ function SearchBar({ query, setQuery }) {
 - **Framework mode only** — not available in Data or Declarative modes.
 - `page` must be an **absolute** path (starts with `/`).
 - `<Link prefetch="intent|render|viewport">` uses this component internally. Use `PrefetchPageLinks` directly only when you need custom prefetch timing beyond what `Link` provides.
+- For a route's `links`, the prefetch links inherit `<Links crossOrigin>`; `<PrefetchPageLinks crossOrigin>` or a link descriptor's own `crossOrigin` takes precedence
+- 8.5.5 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15927](https://github.com/remix-run/react-router/pull/15927)): `<Links crossOrigin>` applies to the prefetch links rendered for a route's `links`
 
 ## Related
 

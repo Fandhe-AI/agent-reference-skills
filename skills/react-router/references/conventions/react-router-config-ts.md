@@ -102,14 +102,34 @@ export default {
 | `buildEnd` | `async ({ buildManifest, reactRouterConfig, viteConfig }) => void` | Hook called after the full build completes |
 | `presets` | `array` | Plugin config presets for platform/tool integration |
 
+### Build Options
+
+| Name | Type | Default | Description |
+|------|------|---------|-------------|
+| `splitRouteModules` | `boolean \| "enforce"` | `true` | Split route modules into multiple chunks when possible, so client-side route exports such as `clientLoader` can load independently from the route component. `false` keeps each route module in a single chunk; `"enforce"` fails the build when a route can't be split. See [Code Splitting](../explanation/code-splitting.md) |
+| `subResourceIntegrity` | `boolean` | `false` | Generate subresource integrity hashes for the client build and add them to the module script tags rendered by `<Scripts>` |
+
+```tsx filename=react-router.config.ts
+export default {
+  splitRouteModules: false,
+} satisfies Config;
+```
+
+```tsx filename=react-router.config.ts
+export default {
+  subResourceIntegrity: true,
+} satisfies Config;
+```
+
 ## Notes
 
-- v8: content confirmed current against `reactrouter.com/api/framework-conventions/react-router.config.ts` (v8.5.1). No renames/removals; `prerender` gained an object form (`{ paths, concurrency }`) for concurrency control.
+- v8: content confirmed current against `reactrouter.com/api/framework-conventions/react-router.config.ts` (v8.5.5). No renames/removals; `prerender` gained an object form (`{ paths, concurrency }`) for concurrency control.
 - Setting `ssr: false` puts the app in SPA mode — no server is required, but loaders/actions still run at build time for prerendered pages.
 - `prerender` requires `ssr: true` or acts as the only output in SPA mode.
 - `serverBundles` enables splitting the server into multiple deployable units (useful for edge deployments).
-- 8.5.0 (experimental, [`@react-router/dev` CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.1/packages/react-router-dev/CHANGELOG.md), [PR #15601](https://github.com/remix-run/react-router/pull/15601) / [PR #15602](https://github.com/remix-run/react-router/pull/15602)): `ssr: "unstable_api-only"`, `unstable_apiServerOrigin` and `future.unstable_customRouteDiscovery` were added. See [Rendering](../start/rendering.md), [Pre-Rendering](../how-to/pre-rendering.md) and [Route Discovery](../how-to/route-discovery.md). The official `react-router.config.ts` API page at 8.5.1 does not list these options; the descriptions above come from the guides and the CHANGELOG
-- Source: https://reactrouter.com/how-to/route-discovery (docs/how-to/route-discovery.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/how-to/route-discovery.md)
+- 8.5.0 (experimental, [`@react-router/dev` CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.1/packages/react-router-dev/CHANGELOG.md), [PR #15601](https://github.com/remix-run/react-router/pull/15601) / [PR #15602](https://github.com/remix-run/react-router/pull/15602)): `ssr: "unstable_api-only"`, `unstable_apiServerOrigin` and `future.unstable_customRouteDiscovery` were added. See [Rendering](../start/rendering.md), [Pre-Rendering](../how-to/pre-rendering.md) and [Route Discovery](../how-to/route-discovery.md). The official `react-router.config.ts` API page at 8.5.5 does not list these options; the descriptions above come from the guides and the CHANGELOG
+- Source: https://reactrouter.com/how-to/route-discovery (docs/how-to/route-discovery.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/how-to/route-discovery.md)
+- Source: https://reactrouter.com/api/framework-conventions/react-router.config.ts (docs/api/framework-conventions/react-router.config.ts.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/framework-conventions/react-router.config.ts.md)
 
 ## Related
 
