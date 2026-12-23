@@ -4,12 +4,21 @@ Measures the GPU time of the render and compute passes issued between `begin()` 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the result is checked for `null` before reading `delta`.
+
 ```js
 const timer = new GPUTimer( renderer );
 
 timer.begin();
 renderer.render( scene, camera );
-const { delta } = await timer.end();
+
+const timing = await timer.end();
+
+if ( timing !== null ) {
+
+	console.log( timing.delta ); // milliseconds
+
+}
 ```
 
 `GPUTimer` is exported from `three/webgpu`.
@@ -36,6 +45,7 @@ Result fields:
 ## Notes
 
 - Requires the `timestamp-query` feature in WebGPU or the `EXT_disjoint_timer_query_webgl2` extension in WebGL. The result is `null` when the backend does not support timing.
+- Adapted from the official JSDoc example, which destructures `const { delta } = await timer.end();` directly and throws a `TypeError` when the backend does not support timing and `end()` resolves with `null`.
 - `start` and `end` can only be compared with each other, and are `null` in WebGL or without any pass.
 - Migration (r187 → r188): added. It replaces the `trackTimestamp` renderer option, which now only logs a warning, and `Renderer#resolveTimestampsAsync()`, which is deprecated (https://github.com/mrdoob/three.js/pull/35412, https://github.com/mrdoob/three.js/pull/35519).
 - Source: https://threejs.org/docs/pages/GPUTimer.html (three.js r188, `src/renderers/common/GPUTimer.js`; JSDoc from tag r188 / commit ef8cc64)
