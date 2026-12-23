@@ -44,7 +44,7 @@ fun Material3Player(player: Player, modifier: Modifier = Modifier) {
 
 - D-pad commands arrive as key events at the `Activity`'s `dispatchKeyEvent(KeyEvent)` and must be delegated to the `PlayerView`.
 - Requesting focus for the `PlayerView` is important for navigating playback controls and skipping ads; consider doing it in `onCreate`.
-- `Player` wraps its `topControls`, `centerControls` and `bottomControls` slots in focus groups connected with `FocusRequester`s. Once controls are visible, sequential focus traversal moves across the three slots without extra `Modifier.focusRequester` wiring between those regions.
+- The `Player` composable wraps its `topControls`, `centerControls` and `bottomControls` slots in focus groups connected with `FocusRequester`s. Once controls are visible, sequential focus traversal moves across the three slots without extra `Modifier.focusRequester` wiring between those regions.
 - `showControls` defaults to `false`, and `Player` does not intercept key events to toggle control visibility or request initial focus. Use the `@ExperimentalApi` overload that accepts `showControls`, and handle D-pad key events (for example with `Modifier.onKeyEvent`) to show and hide controls and to move initial focus into them.
 - The `Material3Player` snippet above toggles controls on click; it is not a D-pad handling example.
 - By default the slots are filled with `PlayerDefaults.TopControls`, `CenterControls` and `BottomControls`. When overriding slots, use components that support focus traversal; most Compose components, such as `Slider` or a `Row` of buttons, handle focus out of the box.
