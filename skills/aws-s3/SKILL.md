@@ -126,10 +126,10 @@ skills/aws-s3/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドの 22 カテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の `s3-1.md`・`s3-2.md`・`s3express.md`・`s3files-endpoint.md` と手書きガイドの 22 カテゴリ）
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（`iam-actions/` の全ページと手書きガイドの 22 カテゴリ。`s3-object-lambda.md` のポリシー例はリソースベースのポリシー）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、Markdown 表への変換（Smithy モデルの変換を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

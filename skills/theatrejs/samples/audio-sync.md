@@ -47,6 +47,7 @@ sheet.sequence.attachAudio({
 ## Notes
 
 - `attachAudio` fetches (or decodes) the audio, sets up a Web Audio API graph, and locks playback to the sequence position
-- The returned `audioGraph` object exposes `audioContext`, `gainNode`, and `destinationNode` for custom routing
+- The returned `audioGraph` object exposes `decodedBuffer`, `audioContext`, `gainNode`, and `destinationNode` for custom routing
 - Audio playback is subject to browser autoplay policies; calling `play()` inside a user gesture avoids blocking
 - Providing a pre-created `AudioContext` allows reuse of an existing audio graph (e.g., for effects chains)
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24)
