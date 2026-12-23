@@ -11,7 +11,7 @@ Create Firebase projects and their resources from Terraform configuration files.
 ### 1. Requirements
 
 - Terraform and the gcloud CLI are installed, and you are signed in with a user or service account.
-- A user account has accepted the Firebase Terms of Service. It has if it can open a project in the Firebase console.
+- If you use a user account, it has accepted the Firebase Terms of Service. This is the case if the account can view a project in the Firebase console.
 - The account may create projects, also according to the policies of the organization.
 
 ### 2. Providers

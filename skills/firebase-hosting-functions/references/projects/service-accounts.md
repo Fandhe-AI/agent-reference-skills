@@ -31,7 +31,7 @@ The command lists only the accounts that belong to the project (`...@PROJECT_ID.
 | `PROJECT_ID@appspot.gserviceaccount.com` | App Engine resources, 1st gen scheduled functions, default Firestore instance and `appspot` bucket | The App Engine app is created |
 | `service-PROJECT_NUMBER@firebase-rules.iam.gserviceaccount.com` | Security Rules for Firestore | The first Firestore instance is created |
 | `service-PROJECT_NUMBER@gcp-sa-firebasestorage.iam.gserviceaccount.com` | Cloud Storage for Firebase buckets | The first bucket is created or imported |
-| `service-PROJECT_ID@gcp-sa-firebasevertexai.iam.gserviceaccount.com` | Gemini APIs through AI Logic | AI Logic is enabled |
+| `service-PROJECT_NUMBER@gcp-sa-firebasevertexai.iam.gserviceaccount.com` | Gemini APIs through AI Logic | AI Logic is enabled |
 | `ext-EXTENSION_INSTANCE_ID@PROJECT_ID.iam.gserviceaccount.com` | Install and run one extension instance | An extension is installed |
 
 ### Export to BigQuery
@@ -47,6 +47,7 @@ The command lists only the accounts that belong to the project (`...@PROJECT_ID.
 
 ## Notes
 
+- Corrected: the official Firebase page writes the AI Logic account with `PROJECT_ID`. The Google Cloud list of [service agents](https://docs.cloud.google.com/iam/docs/service-agents) has `PROJECT_NUMBER`, as for the other service agents.
 - Do not delete these accounts or remove their roles while you use the product. The related service stops working.
 - If the `gcp-sa-firebase` account is missing, grant it the role `roles/firebase.managementServiceAgent` in the Google Cloud console.
 - Older projects can have some accounts from the time when Firebase was added, also without the product.
