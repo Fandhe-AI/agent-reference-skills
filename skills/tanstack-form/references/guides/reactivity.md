@@ -53,6 +53,7 @@ const errors = useSelector(field.store, (state) => state.meta.errors)
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/reactivity.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/basic-concepts.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - `useSelector` re-renders the whole component whenever the selected value changes. Do not omit the selector, or every state change re-renders it.
 - Choose `form.Subscribe` for direct UI updates and `useSelector` when the value is needed in component logic.
 - `form.Field` subscribes to its own field: its render function runs again when the value or meta changes. Array fields (`mode="array"`) do not re-render when a value inside an item changes; render those values with their own `form.Field`.

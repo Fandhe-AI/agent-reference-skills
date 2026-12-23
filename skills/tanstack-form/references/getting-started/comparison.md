@@ -60,6 +60,7 @@ Key: ✅ built-in, 🟡 unofficial third-party or community support, 🔶 docume
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/comparison.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/validation.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - The official page warns that the table is under construction and not completely accurate.
 - The "Github Repo / Stars" and "Bundle Size" rows contain only badge images and are omitted.
 - The "First Party Devtools" cell for TanStack Form says planned, but devtools are now provided: see [Devtools](../guides/devtools.md).

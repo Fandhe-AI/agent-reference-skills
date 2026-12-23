@@ -353,9 +353,10 @@ return (
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/validation.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Adapted: the official example tests `!errorMap['onChange']?.isOldEnough`, which is also true when there is no error, so the message would always show; it now tests `=== false`.
 - Synchronous validators run first; the async one runs only if the sync one succeeds, unless `asyncAlways` is `true`.
 - The official text says `onChangeAsync` runs "every 1500ms" and `onBlurAsync` every 500ms. These are debounce delays (the timer is cleared and restarted), not intervals.
-- An error set on a field by a form validator can be overwritten by that field's own validator for the same event.
+- An error set on a field by a form validator can be overwritten by that field's own validator.
 - Standard Schema libraries (Zod, Valibot, ArkType, Effect/Schema) are supported natively; use recent versions. Validation does not give you transformed values; see [Submission Handling](./submission-handling.md).
 - Validators for `onChange` and `onBlur` also run on submit, and an invalid form is not submitted.
 - `canSubmit` is `false` when a field is invalid and the form has been touched. To block submission before any interaction, use `!canSubmit || isPristine`. Disabled buttons are not accessible; prefer `aria-disabled`.

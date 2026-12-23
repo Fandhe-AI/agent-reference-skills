@@ -34,6 +34,7 @@ useForm({
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/typescript.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/philosophy.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
 - `strict: true` is required in `tsconfig.json` to get the most out of the types.
 - TypeScript v5.4 or greater is required.
 - Type changes are treated as **non-breaking** and are usually released as **patch** versions.
