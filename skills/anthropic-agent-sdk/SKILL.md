@@ -22,6 +22,8 @@ Claude Code CLI 本体は `anthropic-claude-code` / `anthropic-claude-code-exten
 
 Source: https://code.claude.com/docs/en/agent-sdk 、2026-11-14 取得（その時点の npm `@anthropic-ai/claude-agent-sdk` 0.3.325 / PyPI `claude-agent-sdk` 0.2.182）、2026-12-10 に差分追従（npm `latest` 0.3.337・`next` 0.3.341・GitHub release v0.3.341 / PyPI 0.2.190）。`api-reference/typescript.md` `api-reference/python.md` `control/permissions.md` `control/modifying-system-prompts.md` のみ再取得・更新し、他ページの `last verified` は 2026-11-14 のまま（全ページ再取得はしていない）。
 
+2026-12-23 に TS `latest` 0.3.356 / PyPI 0.2.203（同梱 CLI 2.1.356）への差分を追従（公式ページ・CHANGELOG・型定義 / sdist を比較）。反映先は `api-reference/typescript.md` `api-reference/python.md` `control/permissions.md` `extending/subagents.md` `extending/hooks.md` `extending/mcp.md` `extending/custom-tools.md` `sessions-io/session-storage.md` `sessions-io/sessions.md` `sessions-io/file-checkpointing.md` `samples/permissions.md`。いずれも差分の該当項目のみの更新で、ページ全文の再照合は未実施（各ページの `## Notes` に範囲を記載）。上記以外のページと samples / scripts は未追従（`last verified` は据え置き）。
+
 ## ディレクトリ構成
 
 ```text

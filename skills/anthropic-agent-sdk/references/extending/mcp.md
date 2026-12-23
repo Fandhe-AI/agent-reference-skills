@@ -66,6 +66,8 @@ Claude Code starts connecting MCP servers when the session starts and sends the 
 | In-process SDK server | Yes, until it connects and lists tools | `MCP_TIMEOUT` per connect attempt |
 
 Pending servers from settings files (`.mcp.json`) or plugins: the first turn waits up to `MCP_TIMEOUT` if `options.mcpServers` includes a stdio, HTTP, or SSE server. Otherwise it waits up to 2 seconds for every pending server when `ANTHROPIC_BASE_URL` points to a gateway with `ENABLE_TOOL_SEARCH` unset, or when tool search is off; with tool search on (default) it waits up to 2 seconds only for servers with `alwaysLoad: true` or named servers. A server is "named" by listing any of its tools in `allowedTools` or a `permissions.allow` rule in `settings` (before v2.1.284 naming had no effect).
+- A `failed` server whose `error` starts with `Couldn't read the stored credentials` or `A request to MCP server` means Claude Code couldn't read its credential store; before Claude Code v2.1.307 the status was `needs-auth` when a Mac's login keychain was locked. Source: https://code.claude.com/docs/en/agent-sdk/mcp (checked 2026-12-23).
+- From the TypeScript SDK CHANGELOG, not on the official page (checked 2026-12-23): the peer dependency `@modelcontextprotocol/sdk` (MCP SDK v1) is deprecated, and a later 0.3.x release replaces it with `@modelcontextprotocol/server` `^2.3.0`. Add `@modelcontextprotocol/sdk` to your own dependencies if your app imports from it. `setMcpServers()` refuses a server whose `type` is empty or null (0.3.352).
 
 ## Related
 
