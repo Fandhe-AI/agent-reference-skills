@@ -13,6 +13,8 @@ export SGLANG_CUDA_DEVICE="0"
 docker pull "$SGLANG_IMAGE"
 ```
 
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+
 ```bash
 docker run -d \
   --name sglang-server \
@@ -30,7 +32,7 @@ docker run -d \
   sglang serve --model-path "$MODEL_HANDLE" \
     --host 0.0.0.0 \
     --port 30000 \
-    --context-length $MAX_MODEL_LEN \
+    --context-length "$MAX_MODEL_LEN" \
     --mem-fraction-static 0.85 \
     --attention-backend flashinfer \
     --enable-cache-report \
@@ -93,6 +95,7 @@ docker run --rm \
 - Requires Blackwell GPU, Docker Engine, NVIDIA Container Toolkit, and at least 80 GB of free disk space for the default model (image about 56 GB, `Qwen/Qwen3-8B` about 16 GB of weights)
 - `--host 0.0.0.0` with a published port exposes the API on every interface; use it only on a trusted network
 - The playbook also has DGX Station and Windows (WSL) specific steps, which are not reproduced here
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-sglang/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

@@ -28,23 +28,25 @@ docker login nvcr.io
 
 Standard VSS with a remote LLM on DGX Spark. Choose one of the three scenarios and run only its commands:
 
+Adapted (not in the official docs): the `--llm` placeholder is quoted, because the shell reads a bare `<...>` as a redirection.
+
 ```bash
 ## Start Standard VSS (Base)
 ## Set NGC CLI API key and Hugging Face token (required for VA-MCP)
 export NGC_CLI_API_KEY='your_ngc_api_key'
 export HF_TOKEN='hf_your_token_here'
 export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
-deploy/docker/scripts/dev-profile.sh up -p base -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+deploy/docker/scripts/dev-profile.sh up -p base -H DGX-SPARK --use-remote-llm --llm "<REMOTE LLM MODEL NAME>"
 
 ## Start Standard VSS (Alert Verification)
 export NGC_CLI_API_KEY='your_ngc_api_key'
 export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
-deploy/docker/scripts/dev-profile.sh up -p alerts -m verification -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+deploy/docker/scripts/dev-profile.sh up -p alerts -m verification -H DGX-SPARK --use-remote-llm --llm "<REMOTE LLM MODEL NAME>"
 
 ## Start Standard VSS (Real-Time Alerts)
 export NGC_CLI_API_KEY='your_ngc_api_key'
 export LLM_ENDPOINT_URL=https://your-llm-endpoint.com
-deploy/docker/scripts/dev-profile.sh up -p alerts -m real-time -H DGX-SPARK --use-remote-llm --llm <REMOTE LLM MODEL NAME>
+deploy/docker/scripts/dev-profile.sh up -p alerts -m real-time -H DGX-SPARK --use-remote-llm --llm "<REMOTE LLM MODEL NAME>"
 ```
 
 Then open `http://localhost:7777`.
@@ -72,6 +74,7 @@ deploy/docker/scripts/dev-profile.sh down
 - Step 4 of the playbook also starts a root background script that disables hugepages and drops the system caches every 3 seconds to optimize memory use; it is not reproduced here
 - Rollback: `deploy/docker/scripts/dev-profile.sh down` destroys all processed video data and analysis results
 - Duration: 30-45 minutes plus processing time
+- Adapted from the official docs: the `--llm "<REMOTE LLM MODEL NAME>"` placeholder was quoted.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vss/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

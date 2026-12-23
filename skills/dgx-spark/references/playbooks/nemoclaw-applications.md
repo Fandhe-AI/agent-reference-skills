@@ -45,8 +45,10 @@ network_policies:
 
 Apply the network preset:
 
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+
 ```bash
-nemoclaw $SANDBOX_NAME policy-add --from-file ./news-sources.yaml --yes
+nemoclaw "$SANDBOX_NAME" policy-add --from-file ./news-sources.yaml --yes
 ```
 
 Register the schedule after verifying a first briefing. Set your topics, source URLs, voice, length, city, VIPs, and exclusions in `digest_prompt` before registering the job:
@@ -73,7 +75,7 @@ Return the briefing as your final response.
 DIGEST_PROMPT
 )
 
-nemoclaw $SANDBOX_NAME exec -- openclaw cron add \
+nemoclaw "$SANDBOX_NAME" exec -- openclaw cron add \
   --name news-digest --cron "0 8 * * 1-5" --tz America/Los_Angeles \
   --agent main --session isolated \
   --message "$digest_prompt" \
@@ -91,13 +93,13 @@ Push the copy into the sandbox:
 
 ```bash
 tar czf - -C ~/nemoclaw-projects/my-app . \
-  | nemoclaw $SANDBOX_NAME exec --stdin -- bash -lc 'mkdir -p /sandbox/project && tar xzf - -C /sandbox/project'
+  | nemoclaw "$SANDBOX_NAME" exec --stdin -- bash -lc 'mkdir -p /sandbox/project && tar xzf - -C /sandbox/project'
 ```
 
 After the agent finishes, pull the results back into the same host copy (this overwrites the files there):
 
 ```bash
-nemoclaw $SANDBOX_NAME exec -- bash -lc 'cd /sandbox/project && tar czf - .' | tar xzf - -C ~/nemoclaw-projects/my-app
+nemoclaw "$SANDBOX_NAME" exec -- bash -lc 'cd /sandbox/project && tar czf - .' | tar xzf - -C ~/nemoclaw-projects/my-app
 ```
 
 Remove a custom endpoint: preview with `--dry-run`, then apply:
@@ -126,13 +128,14 @@ openshell policy get "$SANDBOX_NAME" --full
 ## Notes
 
 - For an existing NemoClaw Classic (`v0`) sandbox with a running OpenShell gateway
-- The development agent keeps the network access granted by its policy, including package and model hosts allowed by the default Balanced tier; remove presets you can do without (`nemoclaw $SANDBOX_NAME policy remove <preset>`)
+- The development agent keeps the network access granted by its policy, including package and model hosts allowed by the default Balanced tier; remove presets you can do without (`nemoclaw "$SANDBOX_NAME" policy remove <preset>`)
 - `tls: skip` does not turn off certificate verification: the OpenShell proxy relays the encrypted connection without terminating TLS, so the client in the sandbox still verifies the server. The cost is that OpenShell cannot inspect or filter the requests (https://docs.nvidia.com/openshell/latest/security/best-practices.md); keep the host and `binaries` lists minimal
 - Each custom preset endpoint needs an access mode and a `binaries` allow-list, otherwise the egress proxy answers `403`
-- `cron add` may report `scope upgrade pending approval`: find the request with `openclaw devices list`, approve it with `openclaw devices approve <request-id>`, and rerun. Cancel a job with `openclaw cron list --all` and `openclaw cron rm <job-id>` (run through `nemoclaw $SANDBOX_NAME exec --`)
+- `cron add` may report `scope upgrade pending approval`: find the request with `openclaw devices list`, approve it with `openclaw devices approve <request-id>`, and rerun. Cancel a job with `openclaw cron list --all` and `openclaw cron rm <job-id>` (run through `nemoclaw "$SANDBOX_NAME" exec --`)
 - Sandbox `chmod` only prevents accidental writes: the `sandbox` user owns the files and can change the mode. A kernel-enforced write boundary requires a custom OpenShell `filesystem_policy` at sandbox creation
 - Coordinate with other sandbox operators so the policy does not change between preview and apply
 - The `--stdin` flag of `nemoclaw exec` forwards the tar archive from the host into the sandbox
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nemoclaw-applications/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

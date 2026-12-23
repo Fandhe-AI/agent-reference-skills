@@ -4,8 +4,10 @@ Prototype and deploy a fully local multi-agent system on DGX Spark: a gpt-oss-12
 
 ## Signature / Usage
 
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+
 ```bash
-sudo usermod -aG docker $USER
+sudo usermod -aG docker "$USER"
 newgrp docker
 ```
 
@@ -41,6 +43,7 @@ Then open `http://localhost:3000`.
 - Uses llama.cpp servers, TensorRT-LLM servers, Docker, and MCP servers
 - Duration: 30 minutes to 2 hours including downloads
 - Adapted from the official docs: `cd .../nvidia/playbook-multi-agent-chatbot/assets` was changed to `cd .../nvidia/multi-agent-chatbot/assets`, because at commit c2de3ce `nvidia/playbook-multi-agent-chatbot/` contains only `README.md`.
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-multi-agent-chatbot/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

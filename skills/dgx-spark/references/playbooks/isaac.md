@@ -33,9 +33,11 @@ export ISAACSIM_PYTHON_EXE="${ISAACSIM_PATH}/python.sh"
 
 Run Isaac Sim, then close it before continuing with Isaac Lab:
 
+Adapted (not in the official docs): shell variables are double-quoted in the commands on this page.
+
 ```bash
 export LD_PRELOAD="$LD_PRELOAD:/lib/aarch64-linux-gnu/libgomp.so.1"
-${ISAACSIM_PATH}/isaac-sim.sh
+"${ISAACSIM_PATH}/isaac-sim.sh"
 ```
 
 ```bash
@@ -72,6 +74,7 @@ export LD_PRELOAD="$LD_PRELOAD:/lib/aarch64-linux-gnu/libgomp.so.1"
 - No container image used; built natively on DGX OS
 - Isaac Lab training supports headless or visualization modes
 - Duration: 30 minutes; Risk: Medium
+- Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-isaac/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

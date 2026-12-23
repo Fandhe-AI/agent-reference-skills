@@ -43,9 +43,9 @@ docker volume rm open-webui open-webui-ollama
 ## Notes
 
 - Remote path: run NVIDIA Sync on the client computer and add a custom app (port `12000`); paste the launch script into the **Launch Script** field instead of running it in a terminal. NVIDIA Sync runs it on the DGX Spark over SSH and forwards the client-side port, so open `http://localhost:12000` on the client
-- Manual setup accesses the UI directly at `http://localhost:8080`
+- Manual setup accesses the UI directly at `http://localhost:8080`; `-p 8080:8080` publishes it on every interface, so use it only on a trusted network, or bind it to the device with `-p 127.0.0.1:8080:8080`
 - If port 12000 is already in use, stop the conflicting service, or switch to a port free on both the laptop and the DGX Spark in all three places: Custom App **Port**, the host port in the launch script (`-p <port>:8080`, then recreate the container), and the browser URL
-- Add your user to the `docker` group (`sudo usermod -aG docker $USER`, then `newgrp docker`) if Docker commands need sudo
+- Add your user to the `docker` group (`sudo usermod -aG docker "$USER"`, then `newgrp docker`) if Docker commands need sudo
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-open-webui/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
