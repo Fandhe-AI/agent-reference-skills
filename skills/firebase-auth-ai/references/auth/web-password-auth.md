@@ -55,6 +55,8 @@ signInWithEmailAndPassword(auth, email, password)
 import { getAuth, validatePassword } from "firebase/auth";
 ```
 
+Adapted (not in the official docs): the official example uses `!== true`, which also flags a criterion that the policy doesn't require; compare with `=== false`.
+
 ```javascript
 const status = await validatePassword(getAuth(), passwordFromUser);
 if (!status.isValid) {
@@ -64,7 +66,7 @@ if (!status.isValid) {
   // If a criterion is undefined, it is not required by policy. If the
   // criterion is defined but false, it is required but not fulfilled by
   // the given password. For example:
-  const needsLowerCase = status.containsLowercaseLetter !== true;
+  const needsLowerCase = status.containsLowercaseLetter === false;
 }
 ```
 
@@ -103,6 +105,7 @@ Password policy requirements, set under **Security > Authentication > Settings >
 - Error codes are listed in the [Auth reference](https://firebase.google.com/docs/reference/js/auth#autherrorcodes).
 - Client-side `validatePassword` does not enforce anything by itself; the enforced project policy rejects non-compliant passwords at sign-up, in either mode.
 - Corrected from the official docs: the page says that in **Notify** mode users are allowed to sign up with a non-compliant password, and also that new users are always required to choose a compliant one. The table follows the latter: an enforced policy (`enforcementState: ENFORCE`) rejects non-compliant passwords, **Require** and **Notify** differ in `forceUpgradeOnSignin` (`true` / `false`), and that flag applies to sign-in. Sources: <https://docs.cloud.google.com/identity-platform/docs/password-policy> and <https://docs.cloud.google.com/identity-platform/docs/reference/rest/v2/projects.tenants#PasswordPolicyConfig> (retrieved 2026-12-23).
+- Corrected from the official docs: the example computes `needsLowerCase` as `status.containsLowercaseLetter !== true`, which is `true` when the value is `undefined`, although the comment above it says an `undefined` criterion is not required by policy. This page uses `=== false`.
 
 ## Related
 

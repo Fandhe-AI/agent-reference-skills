@@ -179,7 +179,7 @@ function SignedInUserContent({ user }) {
     try {
       await signOut(auth);
     } catch (err) {
-      console.error(err);
+      console.error(err.code);
       setError('Could not sign out. Try again.');
     }
   }
@@ -244,7 +244,7 @@ firebase deploy --only hosting
 - The `auth/invalid-credential` error message works with email enumeration protection, which is enabled by default in new projects.
 - The commands install the latest `firebase-tools` and Vite template; the versions this skill was verified against are listed in the skill's `SKILL.md`.
 - Firebase automatically authorizes the default `web.app` and `firebaseapp.com` domains.
-- Adapted: the official sign-up / sign-in handler logs the whole error object, which can carry account data or credentials; only `err.code` is logged.
+- Adapted: the official sign-up / sign-in and sign-out handlers log the whole error object, which can carry account data or credentials; only `err.code` is logged.
 
 ## Related
 

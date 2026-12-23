@@ -194,7 +194,7 @@ function handleChromeMessages(message, sender, sendResponse) {
 
 #### 4. Set it up from the service worker
 
-Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, log only the error code, make `getAuth` an `async` function so that a `sendMessage` failure reaches the caller, and rethrow the error in `firebaseAuth` so that a failure isn't returned as a result.
+Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, log only the error code, make `getAuth` an `async` function so that a `sendMessage` failure reaches the caller, rethrow the error in `firebaseAuth` so that a failure isn't returned as a result, and reset `creating` in `finally` so that a failed document creation can be retried.
 
 ```javascript
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
@@ -227,8 +227,11 @@ async function setupOffscreenDocument(path) {
         ],
         justification: 'authentication'
       });
-      await creating;
-      creating = null;
+      try {
+        await creating;
+      } finally {
+        creating = null;
+      }
     }
   }
 }
