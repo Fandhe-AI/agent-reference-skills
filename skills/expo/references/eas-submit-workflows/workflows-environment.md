@@ -91,9 +91,9 @@ jobs:
 ## Notes
 
 - The official examples write these `run` values unquoted.
-- The job environment decides which Expo Services environment variables a job can read: `build` jobs infer it from the build profile's `environment` in eas.json; `submit` jobs inherit it from the submitted build; `maestro` and `maestro-cloud` jobs default to `preview`; other jobs default to `production`. Override with `jobs.<job_id>.environment`.
+- The job environment decides which Expo Services environment variables a job can read: `build` jobs infer it from the build profile's `environment` in eas.json; `build` jobs that build a Gradle or Xcode project have no build profile and use `production` for `store` builds and `preview` for other builds; `submit` jobs inherit it from the submitted build; `maestro` and `maestro-cloud` jobs default to `preview`; other jobs default to `production`. Override with `jobs.<job_id>.environment`.
 - Job configuration (`params`, `if`, `outputs`, and the value of `env`) is interpolated before dispatch to a worker, where `env` contains only the Expo Services environment variables for the resolved environment. `run` commands are interpolated on the worker, where `env` reflects the full runtime environment. Read variables like `EAS_BUILD_ID` inside a `run` step, not in `params`.
-- Source: https://docs.expo.dev/eas/workflows/environment/ (docs/pages/eas/workflows/environment.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
+- Source: https://docs.expo.dev/eas/workflows/environment/ (docs/pages/eas/workflows/environment.mdx at main commit 6c77f16 (retrieved 2026-12-23)).
 - Values from secret or sensitive Expo Services environment variables are redacted in workflow logs.
 - Avoid naming your own variables with the `EAS_` prefix so they do not shadow worker variables such as `EAS_BUILD_ID`, `EAS_BUILD_PROJECT_ID`, and `CI`. Workers also expose toolchain variables such as `HOME`, `PATH`, `LANG`, `ANDROID_HOME`, `ANDROID_SDK_ROOT`, and `JAVA_HOME`, whose values depend on the worker image and may change.
 - `set-env` is on the worker `PATH`; it is the environment-variable counterpart of `set-output`.
@@ -107,7 +107,7 @@ jobs:
       steps:
         - run: printf '%s\n' "${GITHUB_CONTEXT}"
   ```
-- Source modificationDate: November 24, 2026 (fetched 2026-12-10). Distinct from GitHub Actions: the `github` context here mirrors GitHub event fields but the workflow syntax is Expo-specific; see github-docs for GitHub Actions.
+- Distinct from GitHub Actions: the `github` context here mirrors GitHub event fields but the workflow syntax is Expo-specific; see github-docs for GitHub Actions.
 
 ## Related
 
