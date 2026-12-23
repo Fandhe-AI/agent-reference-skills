@@ -29,3 +29,4 @@
 | Service Security Insights | 1 role, permission index: 8 rows | [servicesecurityinsights.md](./servicesecurityinsights.md) |
 | Google Threat Intelligence | 6 roles, permission index: 10 rows | [threatintelligence.md](./threatintelligence.md) |
 | Wiz | 5 roles | [wiz.md](./wiz.md) |
+| Workspace Key Access | 3 roles, permission index: 15 rows | [workspacekeyaccess.md](./workspacekeyaccess.md) |

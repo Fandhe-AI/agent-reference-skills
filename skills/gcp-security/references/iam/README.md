@@ -18,4 +18,3 @@
 | Privileged Access Manager | 9 roles, permission index: 18 rows | [privilegedaccessmanager.md](./privilegedaccessmanager.md) |
 | Public Certificate Authority | 2 roles, permission index: 1 row | [publicca.md](./publicca.md) |
 | Secret Manager | 6 roles, permission index: 33 rows | [secretmanager.md](./secretmanager.md) |
-| Workspace Key Access | 3 roles, permission index: 15 rows | [workspacekeyaccess.md](./workspacekeyaccess.md) |

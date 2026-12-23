@@ -184,7 +184,7 @@ skills/gcp-foundation/
 - `google-gemini-api` — Gemini API キー。Google Cloud の API キー全般は本スキル
 - `anthropic-claude-code-deploy` — Claude Code の Vertex 設定のみ。GCP 側の IAM・認証は本スキル
 - `gws` — Google Workspace CLI。Workspace API は対象外
-- Firebase は別計画（`firebase-*`）。本スキルでは扱わない
+- Firebase は別計画（`firebase-*`）。本スキルでは扱わない。例外は Firebase Phone Number Verification の IAM ロールページ（`references/iam/fpnv.md`）のみ
 
 ## 鮮度・ライセンス・既知の制約
 
