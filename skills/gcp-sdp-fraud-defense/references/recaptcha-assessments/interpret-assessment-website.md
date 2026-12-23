@@ -91,7 +91,7 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 - Source inconsistency: the create-assessment page's note (https://docs.cloud.google.com/recaptcha/docs/create-assessment-website) writes the reason as `LOW_CONFIDENCE`, while this page's table writes `LOW_CONFIDENCE_SCORE`; both are copied as the sources write them.
 - For the legacy `siteverify` response see https://docs.cloud.google.com/recaptcha/docs/verify.
 - Source: https://docs.cloud.google.com/recaptcha/docs/interpret-assessment-website (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.assessments (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; `detectedBots`, `Bot` and `VerificationLevel`)
+- Source: https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.assessments (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; `detectedBots`, `verifiedBots`, `Bot` and `VerificationLevel`)
 - Source: https://docs.cloud.google.com/release-notes#December_16_2026 (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the December 16, 2026 `detectedBots` entry)
 
 ## Related
