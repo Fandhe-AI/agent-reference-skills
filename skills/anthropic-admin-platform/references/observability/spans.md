@@ -2,7 +2,7 @@
 
 # OpenTelemetry span reference
 
-Spans and attributes emitted by the Claude API and the Claude SDK. Attributes use the OpenTelemetry GenAI semantic conventions (`gen_ai.*`) where one exists; Anthropic attributes start with `anthropic.`. Follows conventions at commit `e57c543b` of September 24, 2026.
+Spans and attributes emitted by the Claude API and the Claude SDK. Attributes use the OpenTelemetry GenAI semantic conventions (`gen_ai.*`) where one exists; Anthropic attributes start with `anthropic.`. Follows conventions at commit `e57c543b` of September 24, 2026 (still in development).
 
 ## Signature / Usage
 

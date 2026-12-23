@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys, https://platform.claude.com/docs/en/manage-claude/access-transparency / last verified: 2026-12-23 -->
 
 # Customer-managed keys with EFS
 
@@ -34,7 +34,8 @@ Attach a key to a workspace on Claude Platform (after creating and registering t
 - With customer-owned storage, Sealed Safety Data is encrypted under your customer-managed key before it is written, then again under the bucket's key; Transcripts and Safety Cases are encrypted only under the bucket's key.
 - A key turns off some features; read cmek-coverage-claude-platform.md first (for example, structured outputs with Covered Models). A small set of records stays outside your key.
 - Claude Platform on AWS key setup is in cmek-claude-platform-on-aws.md; Google Cloud, AWS, and Azure setup in the cmek-* pages.
-- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/customer-managed-keys (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/manage-claude/access-transparency (Access Transparency scope when attaching a key; retrieved 2026-12-23)
 
 ## Related
 

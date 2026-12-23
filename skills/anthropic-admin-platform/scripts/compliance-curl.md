@@ -8,13 +8,14 @@ Copy-pasteable `curl` calls for the Compliance API (`/v1/compliance/*` on `https
 export ANTHROPIC_COMPLIANCE_ACCESS_KEY="sk-ant-api01-..."
 ```
 
-現行の公式 API リファレンスの例は `anthropic-version: 2026-10-21` と `Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY` を使っている。本ファイルでは `x-api-key` に `ANTHROPIC_COMPLIANCE_ACCESS_KEY` を渡す形にそろえている（両ヘッダー形式の差異は公式ドキュメントに説明がない）。`anthropic-version` を省いた例は、エンドポイントにより version `2023-06-01` として処理されるか 400 になる（security posture は必須）。
+現行の公式 API リファレンスの例は `anthropic-version: 2026-10-21` と `Authorization: Bearer $ANTHROPIC_COMPLIANCE_API_KEY` を使っている。本ファイルでは `x-api-key` に `ANTHROPIC_COMPLIANCE_ACCESS_KEY` を渡す形にそろえている（両ヘッダー形式の差異は公式ドキュメントに説明がない）。公式ガイドの指示に従い、全例で `anthropic-version` を送る（省略すると、エンドポイントにより version `2023-06-01` として処理されるか 400 になる。security posture は必須）。
 
 ## Activity Feed の取得
 
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/activities?limit=10&order=desc&organization_ids=$ORG_UUID" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -25,6 +26,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/organizations" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -35,6 +37,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/organizations/${ORGANIZATION_ID}/settings" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -43,6 +46,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/organizations/${ORG_UUID}/users" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -51,6 +55,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/organizations/${ORG_UUID}/roles" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -59,6 +64,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/groups" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -69,6 +75,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/chats" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -79,6 +86,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID/messages" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -90,6 +98,7 @@ curl --fail-with-body -sS \
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/chats/$CLAUDE_CHAT_ID" \
   -X DELETE \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -98,6 +107,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/projects" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -109,6 +119,7 @@ curl --fail-with-body -sS \
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/projects/$PROJECT_ID" \
   -X DELETE \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -117,6 +128,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/code/artifacts" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -130,6 +142,7 @@ curl --fail-with-body -sS \
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/code/artifacts/$ARTIFACT_ID" \
   -X DELETE \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -152,6 +165,7 @@ curl --fail-with-body -sS -G \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/sessions/local" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -162,6 +176,7 @@ curl --fail-with-body -sS \
 ```bash
 curl --fail-with-body -sS \
   "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 
@@ -174,6 +189,7 @@ curl --fail-with-body -sS -G \
   "https://api.anthropic.com/v1/compliance/apps/sessions/remote" \
   --data-urlencode "order_by=updated_at" \
   --data-urlencode "updated_at.gte=2026-12-01T00:00:00Z" \
+  --header "anthropic-version: 2026-10-21" \
   --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
 ```
 

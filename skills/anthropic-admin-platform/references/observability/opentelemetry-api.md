@@ -96,7 +96,7 @@ Delivery errors:
 - Spans go to every enabled destination covering the workspace where the request or session runs.
 - The API reads trace context from the W3C `traceparent` header; if its sampled flag is off, the API emits no spans for that request. With the SDK, call it inside your own span; with other clients, inject `traceparent` into request headers.
 - With the MCP connector, the API passes a W3C `traceparent` in `params._meta` of each request to your MCP server (in `tools/call`, it references the `anthropic.mcp_tool_use` span; otherwise `anthropic.messages.create`). No `traceparent` is sent for untraced requests.
-- Troubleshooting: no API spans means no enabled destination covers the workspace (can take up to a minute after a change); no prompts or responses under Full content may mean a HIPAA / FERPA / K-12 restriction.
+- Troubleshooting: no API spans means no enabled destination covers the workspace (can take up to a minute after a change); no prompts or responses under Full content may mean a HIPAA or FERPA data-handling restriction.
 
 ## Related
 

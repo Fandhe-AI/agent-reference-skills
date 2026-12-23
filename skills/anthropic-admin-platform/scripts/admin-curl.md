@@ -10,7 +10,7 @@ export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
 
 Admin API keys are created in Claude Console → Settings → Admin keys, by an organization admin/owner. New API keys (regular `sk-ant-api03-...` keys) cannot be created through the Admin API — only through Console.
 
-Spend Limits API は主に Claude Enterprise 向け。List Spend Limits（beta ヘッダー `spend-limit-reads-2026-09-26`）と Set Spend Limit は、Claude Console 組織でも早期アクセス preview として使える（Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。project tags（beta）と Claude Academy enrollments は Enterprise Admin API key が必要で、公式例の `$ANTHROPIC_API_KEY` を `$ANTHROPIC_ADMIN_KEY` に置き換えている。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。2026-12 追記分の Webhooks / Claude Tag も、公式 API リファレンスの `Authorization: Bearer $ANTHROPIC_API_KEY` を `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えている（Claude Tag は Enterprise Admin API key が必要で Console のキーは使えない。Analytics connectors は Enterprise の Analytics API key 専用で `ANTHROPIC_ANALYTICS_KEY` を使う）（`anthropic-version: 2026-10-21` と beta ヘッダーは公式例のまま）。IP allowlist と User profiles は公式例の認証ヘッダーをそのまま使う。
+Spend Limits API は主に Claude Enterprise 向け。List Spend Limits（beta ヘッダー `spend-limit-reads-2026-09-26`）と Set Spend Limit は、Claude Console 組織でも早期アクセス preview として使える（Anthropic のアカウントチームへ申請）。Plugins API は Claude Enterprise 専用。いずれもスコープ付き Admin API key（`read:spend_limits` / `write:spend_limits` / `read:plugins` / `write:plugins`）が必要。project tags（beta）と Claude Academy enrollments は Enterprise Admin API key が必要で、公式例の `$ANTHROPIC_API_KEY` を `$ANTHROPIC_ADMIN_KEY` に置き換えている。公式ガイドの例は環境変数名に `ANTHROPIC_API_KEY` を使うが、本ファイルでは `ANTHROPIC_ADMIN_KEY` に統一している。2026-12 追記分の Webhooks / Claude Tag も、公式 API リファレンスの `Authorization: Bearer $ANTHROPIC_API_KEY` を `x-api-key: $ANTHROPIC_ADMIN_KEY` に置き換えている（Claude Tag は Enterprise Admin API key が必要で Console のキーは使えない。Analytics connectors は Enterprise の Analytics API key 専用で `ANTHROPIC_ANALYTICS_KEY` を使う）（`anthropic-version: 2026-10-21` と beta ヘッダーは公式例のまま）。IP allowlist と User profiles は公式例の認証ヘッダーをそのまま使う。
 
 ## 組織情報の取得
 
@@ -80,8 +80,10 @@ Organization invite は作成から 21 日で失効し、期限は変更でき�
 
 ## Invite 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
-curl "https://api.anthropic.com/v1/organizations/invites" \
+curl "https://api.anthropic.com/v1/organizations/invites?limit=10" \
     -H "anthropic-version: 2026-10-21" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY"
 ```

@@ -37,6 +37,7 @@ Request conventions: list parameters use bracket notation (`products[]=chat&prod
 
 - Engagement and adoption endpoints (user activity, summaries, projects, skills, connectors): per-day snapshot, typically available about 13:00-13:30 UTC the following day (1-day lag); until then the most recent available day is usually 2 days before the current UTC date. Requesting an unavailable date returns a 400 naming the most recent available day.
 - Cost and usage endpoints: typically within 4 hours, up to 24 hours. Values can change later and there is no fixed date after which a month's values are final (see Data freshness on the usage-cost-analytics-api page).
+- Some costs now show in cost and usage reports during the month instead of after it closes (release note of December 22, 2026). They aren't new charges. November and December 2026 totals can be higher than in reports you saved earlier: request both months again and replace your saved rows.
 - Cost and usage responses include `data_refreshed_at`. If `ending_at` is omitted it defaults to 31 days after `starting_at` or the current time, whichever is earlier, which can run past `data_refreshed_at`; for stable repeated calls set `ending_at` at or before a previously returned `data_refreshed_at`.
 
 ### Metric definitions
@@ -71,6 +72,7 @@ Request conventions: list parameters use bracket notation (`products[]=chat&prod
 - Rows with no model or product (both Analytics APIs): grouped by `model`, usage or cost not attributed to a model has `model: null` (`context_window` can be `null` too); before 2026-11-01 (UTC) some of these rows have `model: "no-model"`, so treat both the same. Grouped by `product`, rows not attributed to a known product have `product: null`; some recent hours can be in them, without a user (so `user_usage_report` / `user_cost_report` leave it out) until a later data refresh. When you request recent days again, replace your stored rows instead of merging.
 - For product analytics in the product rather than programmatically, use the Analytics dashboard in claude.ai; for governance and auditing, see the Compliance API.
 - Source: https://platform.claude.com/docs/en/manage-claude/analytics-api (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/release-notes/overview (entry for December 22, 2026; retrieved 2026-12-23)
 
 ## Related
 
