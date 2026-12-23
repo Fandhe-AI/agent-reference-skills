@@ -128,7 +128,7 @@ resources:
 - System parameter names are prefixed with `firebaseextensions.v1beta.function/`, and they are not environment variables in your code.
 - System parameters are defined automatically for every instance and users can set them at installation; declare values only for special resource needs.
 - The official table lists `memory` as the `properties` field; the official example and the `firebase-tools` 16.0.1 emulator use `availableMemoryMb`.
-- The `runtime: nodejs18` in the example is old: `firebase-tools` 16.0.1 lists Node.js 18 as `deprecated` with a decommission date of 2025-10-30.
+- The `runtime: nodejs18` in the example is old: `firebase-tools` 16.0.1 lists Node.js 18 as `deprecated` with a decommission date of 2025-10-30. It lists Node.js 22 and 24 as `GA`, so use `nodejs22` or `nodejs24`.
 - A `default` example using an auto-populated value: `IMG_BUCKET` in [Resize Images](https://github.com/firebase/extensions/blob/master/storage-resize-images/extension.yaml).
 
 ## Related

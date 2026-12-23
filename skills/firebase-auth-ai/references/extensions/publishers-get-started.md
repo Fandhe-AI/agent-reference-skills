@@ -12,7 +12,7 @@ A tutorial that builds `rtdb-uppercase-messages`, an extension that watches Real
 
 ### 1. Set up and initialize
 
-Install Node.js 16 or newer (for example with [nvm](https://github.com/creationix/nvm) or [nvm-windows](https://github.com/coreybutler/nvm-windows)) and the latest [Firebase CLI](https://firebase.google.com/docs/cli). Create the directory and initialize: choose JavaScript (TypeScript also works), answer "yes" to installing dependencies, and accept the other defaults.
+Install Node.js 22 or 24 (for example with [nvm](https://github.com/creationix/nvm) or [nvm-windows](https://github.com/coreybutler/nvm-windows)) and the latest [Firebase CLI](https://firebase.google.com/docs/cli). Create the directory and initialize: choose JavaScript (TypeScript also works), answer "yes" to installing dependencies, and accept the other defaults.
 
 Install the CLI with `npm install -g firebase-tools`, create and enter the directory with `mkdir rtdb-uppercase-messages && cd rtdb-uppercase-messages`, then run `firebase ext:dev:init`.
 
@@ -403,7 +403,7 @@ The tutorial says not to publish this example. For a real extension:
 - Make non-critical lifecycle handlers user-configurable, and report status with the [extension runtime API](./publishers-lifecycle-events.md).
 - Adapted: step 4 calls `initializeApp()` without an import and step 7 declares `app` a second time, which fails in one file. The step 6 fragment omits the `params:` key.
 - Adapted: the parameters page defines option `value` as a string and says to quote it to prevent type conversions. Environment variables are strings, so `!process.env.DO_BACKFILL` does not exit for `"false"`; `firebase-functions` 7.4.1 reads Boolean parameters as `process.env[name] === "true"`.
-- Node.js versions in this tutorial are old: `firebase-tools` 16.0.1 lists Node.js 16 as `decommissioned` (2025-01-30) and Node.js 18, used as `runtime: "nodejs18"`, as `deprecated` with a decommission date of 2025-10-30.
+- Corrected: the official tutorial says to install Node.js 16 or newer, and its examples keep `runtime: "nodejs18"`. Both are old: `firebase-tools` 16.0.1 lists Node.js 16 as `decommissioned` (2025-01-30) and Node.js 18, used as `runtime: "nodejs18"`, as `deprecated` with a decommission date of 2025-10-30. It lists Node.js 22 and 24 as `GA`, so use `nodejs22` or `nodejs24`.
 
 ## Related
 

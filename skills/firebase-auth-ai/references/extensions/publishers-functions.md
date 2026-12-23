@@ -299,7 +299,7 @@ The channel must already exist at installation (for example, have users install 
 - To configure an event name, document or database path, topic, or bucket, put a parameter in `resource` (for example `${YOUR_DOCUMENT_PATH}`, `${DB_PATH}`, `${PUBSUB_TOPIC}`); a bucket parameter can use `type: selectResource`. See [parameters](./publishers-parameters.md).
 - **Caution:** Cloud Scheduler allows 3 jobs at no cost per *billing account*, not per project. Each installed instance of a scheduled extension provisions one job, and paused jobs count. See [pricing](https://cloud.google.com/scheduler#pricing).
 - `TaskQueue.enqueue()` from the Admin SDK can also add tasks to the queue manually.
-- The `runtime: nodejs16` values in the official examples are old: `firebase-tools` 16.0.1 lists Node.js 16 as `decommissioned` (2025-01-30) and Node.js 18 as `deprecated` with a decommission date of 2025-10-30.
+- The `runtime: nodejs16` values in the official examples are old: `firebase-tools` 16.0.1 lists Node.js 16 as `decommissioned` (2025-01-30) and Node.js 18 as `deprecated` with a decommission date of 2025-10-30. It lists Node.js 22 and 24 as `GA`, so use `nodejs22` or `nodejs24`.
 - Adapted: in `firebase-functions` 7.4.1, `onCustomEventPublished` takes an event type or options before the handler. The official example passes only a handler; the type used here is the one in the official declaration below it.
 - The official page introduces the Realtime Database event table as "Cloud Firestore" event types.
 

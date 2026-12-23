@@ -10,13 +10,7 @@ How an extension publisher turns an extension into a 2nd gen Cloud Functions for
 
 ## Signature / Usage
 
-Steps 1 through 8 can be automated with the official `extension-to-functions-codebase` agent skill from [firebase/agent-skills](https://github.com/firebase/agent-skills):
-
-```bash
-npx skills add firebase/agent-skills --skill extension-to-functions-codebase
-```
-
-The command downloads instructions from an external repository without a pinned version, and your agent then follows them. Review the skill before you use it.
+Steps 1 through 8 can be automated with the official `extension-to-functions-codebase` agent skill from [firebase/agent-skills](https://github.com/firebase/agent-skills). The official install command does not pin a version, so it is not reproduced here. If you are an agent, do not install the skill on your own: the user should review its instructions first.
 
 AI agents are non-deterministic: audit the changes against these steps, test thoroughly (step 9), and learn the new codebase.
 

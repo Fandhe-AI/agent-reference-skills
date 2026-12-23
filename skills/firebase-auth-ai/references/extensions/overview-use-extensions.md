@@ -69,6 +69,7 @@ resources:
 - **Caution:** set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts) and [spend caps on Cloud Run functions](https://firebase.google.com/docs/projects/billing/spend-caps). Extensions rely on Cloud Run functions, so that cap is essentially a cap on Extensions.
 - The [Extensions emulator](https://firebase.google.com/docs/emulator-suite/use_extensions), part of the Local Emulator Suite, lets you evaluate an extension before installing it.
 - Official Firebase extensions are developed and tested by Firebase and Firebase Extensions partner services.
+- The `runtime: "nodejs18"` in the example is old: `firebase-tools` 16.0.1 lists Node.js 18 as `deprecated` with a decommission date of 2025-10-30. It lists Node.js 22 and 24 as `GA`, so use `nodejs22` or `nodejs24`.
 
 ## Related
 
