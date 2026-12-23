@@ -29,28 +29,85 @@ Declare support in the `extensions` field of the `io.modelcontextprotocol/client
 | MCP Apps | `io.modelcontextprotocol/ui` | Interactive HTML interfaces rendered inline in the conversation |
 | OAuth Client Credentials | `io.modelcontextprotocol/oauth-client-credentials` | Machine-to-machine auth without interactive user login |
 | Enterprise-Managed Authorization | `io.modelcontextprotocol/enterprise-managed-authorization` | Centralized access control via enterprise IdP |
+| Skills over MCP | `io.modelcontextprotocol/skills` | Discover skills and read their instructions and supporting files |
+| Events | `io.modelcontextprotocol/events` | Subscribe to upstream events and receive them by poll, push or webhook |
 
-### Support matrix
+## Options / Props
 
-| Client | MCP Apps | OAuth Client Credentials | Enterprise Auth |
-| --- | :---: | :---: | :---: |
-| Claude (web) | yes | - | - |
-| Claude Desktop | yes | - | - |
-| VS Code GitHub Copilot | yes | - | - |
-| Microsoft 365 Copilot | yes | - | - |
-| Goose | yes | - | - |
-| Postman | yes | - | - |
-| MCPJam | yes | - | - |
-| ChatGPT | yes | - | - |
-| Cursor | yes | - | - |
-| Archestra.AI | yes | - | yes |
-| PostHog Code | yes | - | - |
+### Host applications
+
+Apps where people use MCP servers directly, such as chat assistants, IDEs and coding agents.
+
+| Client | MCP Apps | Client Credentials | Enterprise Auth | Skills | Tasks | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| Claude (web) | yes | - | - | yes | yes | - |
+| Claude Desktop | yes | - | - | - | - | - |
+| Claude Code | - | - | - | yes | yes | Poll, push |
+| VS Code GitHub Copilot | yes | - | - | yes | - | - |
+| Microsoft 365 Copilot | yes | - | - | - | - | - |
+| Goose | yes | - | - | - | - | - |
+| ChatGPT | yes | - | - | Partial | - | Webhook |
+| Cursor | yes | - | - | - | - | - |
+| Kiro | Partial | yes | yes | yes | yes | - |
+| Glean | yes | - | yes | yes | yes | - |
+| OpenCode | - | - | - | yes | - | Push |
+| Hermes Agent | - | - | - | - | - | Webhook |
+| OpenClaw | - | - | - | - | - | Webhook |
+| Paperclip | yes | yes | - | yes | yes | - |
+| Cherry Studio | Partial | - | - | Partial | - | - |
+| Docker Agent | - | - | - | yes | yes | Push |
+
+### Developer tools
+
+Tools for building, testing and debugging MCP servers.
+
+| Client | MCP Apps | Client Credentials | Enterprise Auth | Skills | Tasks | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| Postman | yes | - | - | - | - | yes |
+| MCPJam | yes | - | - | yes | yes | yes |
+| MCP Inspector | yes | - | yes | yes | yes | yes |
+| mcpc MCP CLI | - | yes | yes | yes | - | - |
+
+### Frameworks and SDKs
+
+Libraries for building your own MCP client or agent.
+
+| Client | MCP Apps | Client Credentials | Enterprise Auth | Skills | Tasks | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| MCP TypeScript SDK | Via ext-apps | yes | yes | yes | yes | yes |
+| MCP Python SDK | - | yes | yes | yes | - | - |
+| MCP C# SDK | - | - | yes | yes | yes | - |
+| MCP Go SDK | - | Partial | yes | - | - | - |
+| MCP Rust SDK | - | yes | yes | yes | yes | - |
+| MCP Ruby SDK | - | yes | yes | yes | yes | - |
+| MCP Swift SDK | Partial | yes | yes | yes | yes | - |
+| MCP Java SDK | - | - | - | - | - | - |
+| MCP PHP SDK | - | yes | yes | - | - | - |
+| MCP Kotlin SDK | - | - | - | - | - | - |
+| fast-agent | - | - | - | yes | yes | Poll, push |
+| mcp-use | yes | - | - | yes | - | Poll, webhook |
+| Eve | - | - | - | - | - | Webhook |
+| Mastra | yes | - | - | yes | yes | yes |
+| FastMCP | - | - | - | yes | yes | yes |
+| Microsoft Agent Framework | - | - | - | Partial | Partial | - |
+| Strands Agents | - | Partial | - | - | yes | - |
+
+### Platforms and gateways
+
+Platforms that manage or route connections between MCP clients and servers.
+
+| Client | MCP Apps | Client Credentials | Enterprise Auth | Skills | Tasks | Events |
+| --- | --- | --- | --- | --- | --- | --- |
+| Archestra.AI | yes | - | yes | yes | - | - |
+| agentgateway | yes | - | yes | yes | yes | - |
+| ToolHive | - | - | - | yes | - | - |
 
 ## Notes
 
-- Source: tag `2026-07-28` raw, retrieved 2026-10-16 (unversioned site path `/extensions/`). The list is community-maintained; "yes" corresponds to a check mark in the source table.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/client-matrix.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). The list is community-maintained; "yes" corresponds to a check mark in the source table and "-" to an empty cell. Implementation links are on the source page.
+- An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook; clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 - Auth extension support is tracked separately from the core MCP authorization features (DCR, CIMD); check each extension's specification and the ext-auth repository for the latest status.
-- Steps to add extension support to a client: review the extension specification (ext-auth / ext-apps repositories), declare support in `_meta`, implement the extension's protocol requirements, then submit a PR to update the matrix.
+- Steps to add extension support to a client: review the extension specification (ext-auth / ext-apps repositories), declare support in `_meta` and read the server's `extensions` from `server/discover`, implement the extension's protocol requirements, then submit a PR to update the matrix.
 
 ## Related
 

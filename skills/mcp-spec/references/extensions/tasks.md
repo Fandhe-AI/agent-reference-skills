@@ -71,7 +71,7 @@ Task lifecycle statuses:
 
 ## Notes
 
-- Source: tag `2026-07-28` raw, retrieved 2026-10-16 (unversioned site path `/extensions/`). The full specification lives in a separate repository (see the Specification section of the source page); only the overview is reproduced here.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/tasks/overview.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). The full specification lives in the `modelcontextprotocol/ext-tasks` repository; only the overview is reproduced here. The Extensions Overview lists the stage as "Beta, to Core".
 - Replaced in 2026-07-28: tasks were moved out of the core protocol into this official extension (SEP-2663). The redesigned extension replaces the blocking `tasks/result` method with polling via `tasks/get` and a new `tasks/update` for client-to-server input, removes `tasks/list`, and allows servers to return task handles unsolicited without per-request opt-in (changelog 2026-07-28).
 - Server rules: verify the client declared the extension before returning a `CreateTaskResult` (never return a task to a client that did not declare support); acknowledge `tasks/update` and `tasks/cancel` with an empty result; ignore responses for unknown or already-satisfied `inputResponses` keys.
 - Client rules: be prepared for either the standard result or a `CreateTaskResult` on a supported request (e.g., `tools/call`); respect `pollIntervalMs`; persist task IDs durably so polling can resume after a crash or restart.

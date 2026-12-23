@@ -40,10 +40,10 @@
 | Tamper Protection (Package Integrity Check) | Runtime check of an MSIX package's entire contents | [tamper-protection.md](./tamper-protection.md) |
 | Unpackage a WinUI App | Ship a WinUI 3 app without MSIX (enterprise or folder-based deployment) | [unpackage-winui-app.md](./unpackage-winui-app.md) |
 | Distribute MSIX Through the Web with App Installer (Azure / IIS / AWS) | App Installer can install an app directly from a web server | [web-install-app-installer.md](./web-install-app-installer.md) |
-| Windows App SDK Bootstrapper API | Initializes access to the Windows App SDK runtime | [windows-app-sdk-bootstrapper-api.md](./windows-app-sdk-bootstrapper-api.md) |
+| Windows App SDK Bootstrapper API | Adds the Windows App SDK Framework package dynamically for unpackaged apps | [windows-app-sdk-bootstrapper-api.md](./windows-app-sdk-bootstrapper-api.md) |
 | Windows App SDK Deployment Overview (Framework-dependent vs Self-contained, ARM64 / Arm64EC) | Windows App SDK can be deployed framework-dependent (default) or self-contained | [windows-app-sdk-deploy-overview.md](./windows-app-sdk-deploy-overview.md) |
 | Windows App SDK: Deploy Framework-Dependent Packaged Apps | Deployment guidance for MSIX-packaged framework-dependent apps | [windows-app-sdk-deploy-packaged-apps.md](./windows-app-sdk-deploy-packaged-apps.md) |
-| Windows App SDK: Deploy Unpackaged / Packaged-with-External-Location Apps | Deployment guidance for unpackaged or external-location desktop apps | [windows-app-sdk-deploy-unpackaged-apps.md](./windows-app-sdk-deploy-unpackaged-apps.md) |
+| Windows App SDK: Deploy Framework-Dependent Unpackaged Apps | Deployment guidance for framework-dependent unpackaged desktop apps | [windows-app-sdk-deploy-unpackaged-apps.md](./windows-app-sdk-deploy-unpackaged-apps.md) |
 | Windows App SDK Deployment Architecture | High-level architecture and key terms for how apps consume the Windows App SDK | [windows-app-sdk-deployment-architecture.md](./windows-app-sdk-deployment-architecture.md) |
 | Windows App SDK Project Properties (Auto-initializers, MSBuild) | Project file properties (`.csproj` / `.vcxproj`) for auto-initializers and MSBuild | [windows-app-sdk-project-properties.md](./windows-app-sdk-project-properties.md) |
 | Windows App SDK: Check for / Remove Runtime Versions | Verifies installed Windows App SDK runtime versions, and removes them | [windows-app-sdk-runtime-version-management.md](./windows-app-sdk-runtime-version-management.md) |

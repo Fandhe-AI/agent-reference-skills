@@ -120,7 +120,7 @@ opencode mcp logout sentry
 
 ## Notes
 
-- Source: https://opencode.ai/docs/mcp-servers/#oauth (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/mcp-servers/#oauth (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Use `{env:...}` for `client_secret`; do not commit secrets.
 - The authorization flow is defined by the MCP specification (`mcp-spec`).
 

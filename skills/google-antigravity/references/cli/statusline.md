@@ -8,7 +8,23 @@ Route active agent metadata as JSON into a custom script to customize the TUI st
 
 ## Signature / Usage
 
-Add a `statusLine` block to `~/.gemini/antigravity-cli/settings.json`:
+Available on: Antigravity CLI
+
+Define custom scripting configurations and format dynamic JSON state payloads to customize your TUI status line.
+
+> **Note**: To toggle the status line on or off or configure it from the TUI, refer to the **Status line command**.
+
+### Overview
+
+The status line is positioned at the bottom of the TUI prompt panel. It provides at-a-glance context regarding active agent cycles, workspace environments, context token window usages, and background execution tasks.
+
+### Custom status line scripting
+
+For advanced terminal layouts or custom status bar displays, you can route active agent metadata into a custom script.
+
+#### Configuration
+
+Add a `statusLine` configuration block to your `~/.gemini/antigravity-cli/settings.json` file:
 
 ```json
 {
@@ -19,13 +35,23 @@ Add a `statusLine` block to `~/.gemini/antigravity-cli/settings.json`:
 }
 ```
 
-Make the example script executable:
+Whenever the agent state changes, the CLI runs your command with `sh -c` (`cmd /c` on Windows), pipes the session state as JSON to its `stdin`, and shows what the command prints to `stdout` in the status line. Multi-line output and ANSI color codes are supported, and a leading `~` in `command` expands to your home directory.
 
-```bash
-chmod +x ~/.gemini/antigravity-cli/statusline.sh
-```
+The `statusLine` block accepts these properties:
 
-Sanitized JSON payload piped to the script on stdin:
+- **`command`** (string): Shell command that prints the status line.
+- **`type`** (string, default `"command"`): Optional. `"command"` is the only supported type.
+- **`padding`** (integer, default `0`): Number of blank lines above the status line.
+- **`enabled`** (boolean, default `true`): Set to `false` to stop running `command` and show the built-in status line instead. The command stays in `settings.json`.
+- **`stack_with_default`** (boolean, default `false`): When `true`, shows your status line below the built-in one instead of replacing it.
+
+Set `statusLine` to an object, not to `true` or `false`. The CLI reads a boolean as an object without a `command`, so no script runs.
+
+> **Note**: The CLI runs your script at most once every 300 ms and stops any run that takes longer than 5 seconds. After 30 failed runs in a row, it stops running the script for the rest of the session and shows `⚠ Statusline disabled after 30 consecutive failures.` Run `/statusline enable` to try again, or `/statusline delete` to remove the command.
+
+#### JSON payload example
+
+Here is a sanitized, typical JSON payload piped to your status line script:
 
 ```json
 {
@@ -87,19 +113,43 @@ Sanitized JSON payload piped to the script on stdin:
 }
 ```
 
+#### Example script
+
+You can download a complete, layout-adaptive script from the official statusline.sh example on GitHub (https://github.com/google-antigravity/antigravity-cli/blob/main/examples/statusline/statusline.sh). This script shows the agent state, the model, a context window usage bar, and counts of artifacts, subagents, and background tasks.
+
+Save the script to `~/.gemini/antigravity-cli/statusline.sh` and make it executable:
+
+```bash
+chmod +x ~/.gemini/antigravity-cli/statusline.sh
+```
+
+With the script configured, your status line replaces the built-in one below the prompt box:
+
 ## Options / Props
 
-`statusLine` block properties:
+### Built-in usage indicators
 
-| Name | Type | Description |
+Without writing a custom script, you can opt in to live usage indicators around the prompt using the **Usage Indicators** setting in `/config` (stored as `usageIndicators` in `~/.gemini/antigravity-cli/settings.json`, off by default).
+
+In `/config`, select **Usage Indicators**, toggle checkboxes with Space to preview them live around the prompt, and press Enter to save (press Esc to cancel and clear the preview, or uncheck all items / set `"usageIndicators": []` to turn them off):
+
+| Option | `settings.json` value | Location and example |
 | --- | --- | --- |
-| `command` | string | Shell command that prints the status line. |
-| `type` | string (default `"command"`) | Optional. `"command"` is the only supported type. |
-| `padding` | integer (default `0`) | Number of blank lines above the status line. |
-| `enabled` | boolean (default `true`) | Set to `false` to stop running `command` and show the built-in status line instead. The command stays in `settings.json`. |
-| `stack_with_default` | boolean (default `false`) | When `true`, shows your status line below the built-in one instead of replacing it. |
+| **Context window** | `context` | Right side of the bottom prompt divider as a rounded percentage aligned with the model’s auto-compaction ceiling (for example, `ctx 42%`). Remains visible even when a custom `statusLine` command is configured. |
+| **Model quota** | `quota` | Built-in status line after the active model (for example, `▇ 82%`). |
+| **Quota reset time** | `reset` | Built-in status line after the active model (for example, `▇ 82%(3h)` alongside quota, or `resets 3h` standalone). |
 
-JSON payload fields:
+```json
+{
+    "usageIndicators": ["context", "quota", "reset"]
+}
+```
+
+`quota` and `reset` render in the built-in status line and are omitted when a custom `statusLine` command replaces it, unless you set `"stack_with_default": true`.
+
+### Available JSON fields
+
+The JSON payload piped to your script contains the following top-level fields:
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -128,18 +178,46 @@ JSON payload fields:
 | `tool_confirmation_pending` | bool | True when a tool confirmation dialog is showing (omitted otherwise). |
 | `task_count` | int | Number of running background tasks (omitted when 0). |
 | `terminal_width` | int | Live width of the interactive terminal. |
-| `vim` | object | Vim editing state: `mode` is `NORMAL`, `INSERT`, `VISUAL`, or `VISUAL LINE`. Present only when [Vim editor mode](https://antigravity.google/docs/cli/vim-editor-mode) is enabled. |
+| `vim` | object | Vim editing state: `mode` is `NORMAL`, `INSERT`, `VISUAL`, or `VISUAL LINE`. Present only when Vim editor mode is enabled. |
 | `cost` | object | Estimated spend in US dollars: `total_usd` (including subagents), `subagent_usd`, and `estimated`. These are estimates based on list prices, not billed amounts (omitted until a cost is reported). |
+
+### Terminal progress bar (OSC 9;4)
+
+Antigravity CLI emits OSC 9;4 progress bar escape sequences in supported terminals so your terminal tab or OS taskbar shows when a session needs your attention:
+
+| Session state | Progress bar state | When it appears |
+| --- | --- | --- |
+| **Needs input** | Steady warning (yellow) | Waiting on tool approval, a clarifying question, sign-in, workspace trust, or plan review. |
+| **Error** | Steady error (red) | Unseen turn failure (clears on your next keypress), settings file error, or sign-in failure (remains until resolved). |
+| **Voice capture** | Indeterminate | Active voice dictation or live call (`/voice`). |
+| **Idle or working** | Hidden | Newly opened idle sessions, active turns, completed turns, and cancelled turns show no bar. |
+
+The progress bar clears automatically when you quit, suspend (Ctrl + Z), or open an external editor (Ctrl + G).
+
+#### Terminal support and override
+
+OSC 9;4 support is enabled automatically with no configuration setting required:
+
+- **Local sessions**: **Ghostty**, **iTerm2 3.6.6+**, **Windows Terminal**, and **ConEmu**.
+- **SSH sessions**: **Ghostty** and **iTerm2 3.6.6+**.
+- **Skipped by default**: Terminal multiplexers (`tmux`, `screen`, Zellij, `shpool`) and unrecognized terminals.
+
+To override auto-detection, set the `AGY_CLI_OSC94` environment variable:
+
+```bash
+# Force OSC 9;4 progress bar emission (for example, inside a multiplexer that forwards it)
+export AGY_CLI_OSC94=on
+
+# Disable OSC 9;4 progress bar emission
+export AGY_CLI_OSC94=off
+```
+
+> **Note**: By default, Ghostty and iTerm2 auto-hide an unchanged progress bar after about 15 seconds. Windows Terminal and ConEmu keep the bar visible until the CLI clears it.
 
 ## Notes
 
-- Whenever agent state changes, the CLI runs your command with `sh -c` (`cmd /c` on Windows), pipes the JSON to `stdin`, and shows `stdout`. Multi-line output and ANSI colors are supported; a leading `~` in `command` expands to your home directory.
-- Set `statusLine` to an object, not `true` or `false`; a boolean is read as an object without a `command`, so no script runs.
-- The script runs at most once every 300 ms; runs over 5 seconds are stopped. After 30 failed runs in a row it stops for the session and shows `⚠ Statusline disabled after 30 consecutive failures.` Run `/statusline enable` to retry or `/statusline delete` to remove the command.
-- A complete example script is the official statusline.sh at https://github.com/google-antigravity/antigravity-cli/blob/main/examples/statusline/statusline.sh (agent state, model, context usage bar, artifact/subagent/task counts). Save it to `~/.gemini/antigravity-cli/statusline.sh`.
-- To toggle the status line from the TUI use the `/statusline` command.
 - Available on: Antigravity CLI.
-- Source: https://antigravity.google/docs/cli/statusline (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/statusline (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 
 ## Related
 

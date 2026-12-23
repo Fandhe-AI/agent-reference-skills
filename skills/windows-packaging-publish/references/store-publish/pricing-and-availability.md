@@ -26,6 +26,14 @@ Sections on this page: **Markets**, **Visibility** (Discoverability, Audience), 
 - The **Publish date** option previously on this page has moved to the Submission options page's "Publishing hold options" section.
 - Subscription add-ons (recurring billing) are configured separately as an add-on product, not on this page — see the Add-ons submission flow (`publish-your-app/add-on/`).
 
+### Implement and test trial behavior
+
+- The trial **Starts on** / **Ends on** settings control when customers can acquire the trial, not a customer's current license. Check the license with `StoreContext.GetAppLicenseAsync`, then `StoreAppLicense.IsActive` (license is valid) and `StoreAppLicense.IsTrial` (trial license).
+- If feature availability changes when a trial expires or the customer buys the full app while it is running, handle `StoreContext.OfflineLicensesChanged` and retrieve the updated license (buying the full app can change a time-limited or **Unlimited** trial license).
+- The linked sample ("Implement a trial version of your app") targets UWP; desktop apps must also follow the `StoreContext` configuration requirements for desktop applications.
+- Test `Windows.Services.Store` code with a Store-published app and its license, with the development project associated with that app. `CurrentAppSimulator` belongs to the older `Windows.ApplicationModel.Store` namespace, not `Windows.Services.Store`.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/price-and-availability (ms.date 2026-12-16, windows-dev-docs `9faccce`; fetched 2026-12-23).
+
 ## Related
 
 - [Create App Submission](./create-app-submission.md)

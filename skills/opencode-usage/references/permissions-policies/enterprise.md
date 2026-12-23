@@ -21,8 +21,10 @@ Put the policies in the system configuration file:
 | Linux    | `/etc/opencode/opencode.json`                         |
 | Windows  | `C:\ProgramData\opencode\opencode.json`               |
 
-On macOS, you can also deploy them with MDM as managed preferences for the `ai.opencode.managed` domain. See
-[config locations](https://opencode.ai/docs/config/#locations).
+On macOS, you can also deploy them with MDM as managed preferences for the `ai.opencode.managed` domain. On Windows,
+deploy them with Intune or Group Policy as the `Config` string value of `HKLM\SOFTWARE\Policies\opencode` instead: only
+administrators can change it, while any user can write to `C:\ProgramData\opencode` unless you restrict its permissions.
+See [config locations](https://opencode.ai/docs/config/#locations).
 
 ```jsonc title="/etc/opencode/opencode.json"
 {
@@ -181,7 +183,8 @@ OpenCode saves the credential once and doesn't run the command again. When the k
 #### Behavior
 
 - The config applies only while the developer is logged in. `opencode auth logout https://ai.company.example` drops
-  it, and it returns at the first successful fetch after they log in again.
+  it, and it returns at the first successful fetch after they log in again. Without an interactive terminal, also pass
+  the account's label or credential ID from `opencode auth list`.
 - OpenCode fetches the remote config after each login, and fetches the manifest and remote config again about every
   10 minutes.
 - If a refresh fails, the last config OpenCode resolved stays in effect.
@@ -370,8 +373,8 @@ including OpenCode's.
 
 #### Console workspace
 
-A [Console workspace](https://opencode.ai/docs/console/#policies) can block the browser too. On the workspace's Policies page, add a Tools rule
-for `browser`.
+Owners and admins manage [Console workspace policies](https://opencode.ai/docs/console/#policies) under **Rules**. To restrict built-in tools,
+select **Add rule** and choose **Built-in tools**. For the browser block, use the system policy above.
 
 Keep the system file as the baseline. Disconnecting a workspace clears its policies (see [Console](https://opencode.ai/docs/policies/#console)),
 while the system file stays in place. To allow only your workspace, also deploy
@@ -390,21 +393,25 @@ The Console rule that limits members to approved MCP servers covers only the ser
 
 ## Options / Props
 
-Minimum OpenCode version for each policy action:
+Minimum OpenCode version for each feature:
 
-| Action                                                                         | Requires     |
-| ------------------------------------------------------------------------------ | ------------ |
-| `integration.connect`, `integration.use`, `mcp.use`, `skill.use`, `plugin.use` | 2.2.3        |
-| `websearch.use`                                                                | 2.2.6        |
-| `tool.use` for the built-in browser                                            | 2.4.0        |
-| `experimental.tool.auto`, `experimental.permission.save`                       | 2.4.4        |
-| `experimental.server.pair`                                                     | Next release |
+| Feature                                                                                                                   | Requires     |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `integration.connect`, `integration.use`, `mcp.use`, `skill.use`, `plugin.use`                                            | 2.2.3        |
+| `websearch.use`                                                                                                           | 2.2.6        |
+| `tool.use` for the built-in browser                                                                                       | 2.4.0        |
+| `experimental.tool.auto`, `experimental.permission.save`                                                                  | 2.4.4        |
+| `experimental.server.pair`                                                                                                | 2.4.6        |
+| [Company sign-in](./company-sign-in.md) with `identities`                                                                     | 2.6.0        |
+| [LiteLLM](./company-sign-in.md) and [Kong AI Gateway](./company-sign-in.md)                                                               | 2.6.0        |
+| [Portkey](https://opencode.ai/docs/providers/#portkey) and [Bifrost](https://opencode.ai/docs/providers/#bifrost), behind `experimental.portkey` and `experimental.bifrost` | 2.6.0        |
+| [Gateway model discovery](https://opencode.ai/docs/providers/#gateway-model-discovery) with `discovery`                                            | 2.6.0        |
 
-Older clients ignore these statements.
+Older clients ignore these statements and settings.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/enterprise/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10). This page was added after v2.3.0.
+- Source: https://opencode.ai/docs/enterprise/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23). This page was added after v2.3.0.
 - The `rmdir /S /Q` command in the Windows hardening step deletes the whole `C:\ProgramData\opencode` folder; run it only on a machine where that folder holds nothing you need.
 - Adapted from the official docs: the `company-ai` example adds `env` and a `models` map, because a custom provider has no catalog models and denying every other provider would otherwise leave no usable model.
 - Manifest and remote config examples use placeholder hosts (`ai.company.example`) and an example organization ID; replace them with your own.
@@ -413,5 +420,6 @@ Older clients ignore these statements.
 
 ## Related
 
+- [Company sign-in and AI gateways](./company-sign-in.md)
 - [Policies](./policies.md)
 - [Permissions](./permissions.md)

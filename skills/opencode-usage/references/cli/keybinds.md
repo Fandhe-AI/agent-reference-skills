@@ -131,7 +131,7 @@ Select a running command in the **Shell** tab and press **Enter**, or click it, 
 | `app.toggle.file_context`  | `none`                    | Toggle file context                 |
 | `app.toggle.diffwrap`      | `none`                    | Toggle diff wrapping                |
 | `app.toggle.paste_summary` | `none`                    | Toggle paste summary                |
-| `command.palette.show`     | `ctrl+p`                  | List available commands             |
+| `command.palette.show`     | `ctrl+p,ctrl+shift+p,super+k` | List available commands             |
 | `help.show`                | `none`                    | Open help dialog                    |
 | `docs.open`                | `none`                    | Open documentation                  |
 | `opencode.settings`        | `none`                    | Open settings                       |
@@ -284,8 +284,8 @@ Select a running command in the **Shell** tab and press **Enter**, or click it, 
 | `session.last`                  | `ctrl+alt+g,end`       | Navigate to last message          |
 | `session.message.next`          | `none`                 | Navigate to next message          |
 | `session.message.previous`      | `none`                 | Navigate to previous message      |
-| `session.message.user.next`     | `none`                 | Navigate to next user message     |
-| `session.message.user.previous` | `none`                 | Navigate to previous user message |
+| `session.message.user.next`     | `super+alt+]`          | Navigate to next user message     |
+| `session.message.user.previous` | `super+alt+[`          | Navigate to previous user message |
 | `session.messages_last_user`    | `alt+end`              | Navigate to last user message     |
 | `messages.copy`                 | `<leader>y`            | Copy message                      |
 | `session.undo`                  | `<leader>u`            | Undo message                      |
@@ -424,7 +424,7 @@ Select a running command in the **Shell** tab and press **Enter**, or click it, 
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/keybinds/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/keybinds/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - OpenCode keybinds are configured in `cli.json` and are distinct from Claude Code keybindings (`keybindings.json`, anthropic-claude-code).
 
 ## Related

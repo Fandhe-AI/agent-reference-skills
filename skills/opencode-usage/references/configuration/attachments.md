@@ -162,7 +162,7 @@ security boundary.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/attachments/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/attachments/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Choose a model with image input before attaching an image. OpenCode can pass supported images to the provider, but the provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the request.
 - A client accepting a file does not guarantee that its contents reach the model. The attachment must use a model-visible format and satisfy both OpenCode and provider limits.
 

@@ -2,7 +2,7 @@
 name: windows-ai
 description: >
   Windows アプリ開発 (Windows AI Foundry) の AI/ML 統合リファレンス。
-  Windows ML (ONNX Runtime)、Windows ML CLI (winml-cli)、Windows AI APIs、
+  Windows ML (ONNX Runtime)、Windows ML CLI (winml-cli)、CGC、Windows AI APIs、
   LanguageModel (Phi Silica)、Foundry Local、MCP サーバー、App Actions、DirectML、NPU。
   TextRecognizer, ImageObjectExtractor, ImageDescriptionGenerator, SemanticSearch,
   Windows ML Runtime API、execution providers、LearningModel、
@@ -17,9 +17,9 @@ Windows AI Foundry を中心とした Windows 上の AI/ML 開発機能の公式
 エージェント連携 (MCP / App Actions)、低レベル GPU 推論 (DirectML)、NPU ハードウェア・プロファイリング (Copilot+ PC / WPR / WPA) を扱う。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象版: MS Learn 取得日 2026-12-10 (en-us、ページ更新日は各ページ Notes の Source 行)、Windows ML 2.6.93 stable (ORT 1.30.1) / Windows ML Runtime API・Task APIs 2.9.42-experimental (ORT 1.30.1)、Windows App SDK 2.6.4 (Phi Silica の LAF トークン不要)。
+対象版: MS Learn 取得日 2026-12-23 / 2026-12-10 以前 (en-us、各ページ Notes の Source 行)、公式ソース `MicrosoftDocs/windows-ai-docs` コミット `07040c3`、Windows ML 2.6.93 stable (ORT 1.30.1) / Windows ML Runtime API・Task APIs・CGC backend 2.9.42-experimental (ORT 1.30.1)、winml-cli 0.5.0、Windows App SDK 2.6.4 (Phi Silica のトークン不要アクセスの下限)、Foundry Local CLI は preview (新 `server` コマンド体系)。
 
-未追従 (2026-12-10 時点): Windows ML の CGC backend (`runtime/model-compilation-execution`)・Task APIs (`tasks/overview` / `tasks/choose-model-path` / chat-completion / decision)・`winml cgc` コマンドとその CGC セットアップ・サンプル、VSR の device-selection ページは専用ページ無し (video-scaler.md の Notes に要点のみ)。`winml-cli-samples.md` の `windowsml==2.7.2021a0` は当該公式サンプルページの記載どおり (2.9.42a0 へ未更新)。取得日 2026-11-14 のままのページは再確認していない (ページ更新日が 11-14 以前または未確認)。
+未追従 (2026-12-23 時点): Windows ML の platform card (`cards/windows-ml-platform-card`) はページ無し。VSR の device-selection ページは専用ページ無し (video-scaler.md に要点のみ)。`winml-cli-samples.md` の `windowsml==2.7.2021a0` は当該公式サンプルページの記載どおり (2.9.42a0 へ未更新)。出典行の無いページと取得日が 2026-12-23 より前のページは、上流の差分 (`9c12477`..`07040c3`) を確認して必要な箇所を反映したが、全文は再確認していない。上流の `get-help`、PyTorch / ML.NET チュートリアル、`models/get-started-*` は対応ページ無し。
 
 ## ディレクトリ構成
 
@@ -85,11 +85,17 @@ skills/windows-ai/
       runtime-tutorial.md
       runtime-text-generation.md
       runtime-speech-recognition.md
+      tasks-overview.md
+      tasks-choose-model-path.md
+      tasks-chat-completion.md
+      tasks-decision.md
       multiple-onnx-versions.md
       efficiency-tips.md
       model-distribution.md
+      optional-msix-models.md
       api-reference.md
       bring-your-own-eps.md
+      cgc-backend.md
       check-ep-versions.md
       deployment-bootstrap.md
       eps-vs-bring-your-own.md
@@ -124,9 +130,14 @@ skills/windows-ai/
       winml-cli.md
       third-party-notices.md
       winml-cli-agent-skill.md
+      winml-cli-cgc-setup.md
+      winml-cli-cgc-samples.md
+      winml-cli-cgc-text-generation.md
+      winml-cli-cgc-gpu-measurement.md
       winml-cli-cmd-analyze.md
       winml-cli-cmd-build.md
       winml-cli-cmd-catalog.md
+      winml-cli-cmd-cgc.md
       winml-cli-cmd-compile.md
       winml-cli-cmd-config.md
       winml-cli-cmd-eval.md
@@ -275,7 +286,9 @@ skills/windows-ai/
 | Windows AI API の開発環境構築・初回呼び出し・Phi Silica / OCR / Imaging / Semantic Search のチュートリアルを進めたい | ai-apis | [references/ai-apis/README.md](references/ai-apis/README.md) |
 | Windows ML Runtime API (experimental, C++/Python。C# は一時ラッパー経由) でパイプライン・ステージ・テンソルを明示制御したい (GGUF / SafeTensors は Runtime パイプライン非対応で Task APIs 経由、llama.cpp は `windowsml-llama-core`) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | 自前の LM / Whisper モデルで Text Generation / Speech Recognition (experimental) を使いたい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
-| モデル配布 (同梱 / 別途ダウンロード / アプリ間共有)・推論の効率化・複数 ORT 版の同居を設計したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| モデル配布 (同梱 / optional MSIX package / 別途ダウンロード / アプリ間共有)・推論の効率化・複数 ORT 版の同居を設計したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| CGC backend (experimental) で GPU 推論したい (検証済みモデル・`.oir` / `.mlirbc`・`winml cgc`・CGC 向けのセットアップ / サンプル / テキスト生成 / GPU 計測) (cgc-backend, winml-cli-cgc-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
+| 自前モデルで Task APIs (experimental: テキスト生成 / chat completion / 音声認識 / decision) を使いたい (tasks-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML CLI (`winml`: sys / inspect / catalog / cgc / config / export / analyze / optimize / quantize / compile / build / perf / eval) でモデルを変換・量子化・EP 向けコンパイル・ベンチマークしたい (winml-cli-*) | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Windows ML の EP による高速化の概要・サードパーティライセンスを確認したい | windows-ml | [references/windows-ml/README.md](references/windows-ml/README.md) |
 | Foundry Local を WinUI / C# アプリに組み込みたい | foundry-local | [references/foundry-local/README.md](references/foundry-local/README.md) |

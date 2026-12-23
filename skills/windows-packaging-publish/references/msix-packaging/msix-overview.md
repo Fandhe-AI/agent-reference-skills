@@ -1,15 +1,12 @@
 # What is MSIX?
 
-MSIX is the modern Windows app packaging format. It gives any Windows app a reliable, clean install and uninstall, automatic updates, and access to Windows platform features that require a package identity.
+MSIX is the modern Windows app packaging format. For compatible Windows apps, it provides package-managed installation and removal, support for updates, and access to Windows platform features that require a package identity.
 
 ## Signature / Usage
 
-Package identity is assigned to an app once it is packaged as MSIX. Windows derives it from manifest information such as the package name, publisher, version, architecture, and resource identifier. That identity is required for:
+An MSIX package declares the identity Windows uses to identify the app. Some Windows APIs and extension points require package identity; check the requirements for the scenario (see [APIs Requiring Package Identity](../package-identity/apis-requiring-package-identity.md)).
 
-- Windows platform APIs such as push notifications, background tasks, and live tiles
-- AI features that use on-device models through the Windows AI APIs
-- Store distribution and update channels
-- Enterprise management through Intune and Configuration Manager
+Choose packaging and distribution separately. Microsoft Store and enterprise management tools also support other installer formats; MSIX is not a prerequisite for every distribution channel.
 
 ## Options / Props
 
@@ -23,13 +20,15 @@ Package identity is assigned to an app once it is packaged as MSIX. Windows deri
 
 ## Notes
 
-- Inside a package there are two groups of files (as of the 2026-09-30 revision of the source page):
+- Inside a package there are two groups of files:
   - Payload files: files stored in and delivered by the package (executable code, libraries, assets, configuration files, resources).
   - Footprint files: package metadata and infrastructure files that describe, validate, or support the payload. Core footprint files are `AppxManifest.xml` (identity, dependencies, capabilities, visual elements, extension points), `AppxBlockMap.xml` (files with cryptographic hashes per 64 KB block, used for differential updates and integrity verification), and `AppxSignature.p7x` (the package signature). Other footprint files exist only when the package uses the corresponding feature, for example `AppxContentGroupMap.xml` (content groups for a streaming install) and `AppxMetadata\CodeIntegrity.cat` (code-integrity metadata).
 - The Windows packaging APIs distinguish payload files from footprint files.
 - All MSIX packages must be signed before installation (`AppxSignature.p7x`).
-- Use the Windows Application Packaging Project in Visual Studio to package a new app from source, the MSIX Packaging Tool to convert an existing installer without source code, and `makeappx.exe`/WinApp CLI to package and sign from the command line.
+- For an app you maintain, build the MSIX package from source code or application binaries as part of the release process (partner tools, Visual Studio, or command-line tools such as `makeappx.exe`). If you only have an installer, choose a conversion tool or packaging service (see [MSIX Packaging Tool](./msix-packaging-tool.md) and the third-party section of [Migrating from Legacy Installers](./migrate-from-legacy-installers.md)).
+- WinApp CLI (`/windows/apps/dev-tools/winapp-cli/`) is a public preview.
 - This applies only to Windows client app packaging (MSIX). It is unrelated to Store submission/certification content, which lives outside this scope.
+- Source: https://learn.microsoft.com/en-us/windows/msix/overview (ms.date 2026-12-03, msix-docs `d0ff3bc`; fetched 2026-12-23).
 
 ## Related
 

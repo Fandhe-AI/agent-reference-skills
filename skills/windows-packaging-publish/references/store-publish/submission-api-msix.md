@@ -32,9 +32,21 @@ Use the returned Azure AD access token as the `Authorization` header on subseque
 - Not usable for Microsoft Store for Business/Education volume-purchase submissions (discontinued) or direct LOB enterprise distribution — those remain Partner-Center-only.
 - Cannot be used for apps/add-ons using mandatory app updates or Store-managed consumable add-ons (returns HTTP 409); Partner Center must be used instead.
 - `StoreBroker` is an open-source PowerShell module providing a CLI wrapper over this API.
+- To look up the legacy price identifiers and market retail prices of an app submission before updating it, use [Get price tiers for an app submission](./submission-api-price-tiers.md).
+
+### Add-on submission privacy policy fields
+
+- Add-on submissions have `privacyPolicyRequired` (boolean or null) and `privacyPolicyUrl` (string or null), both optional on input. Omitting a value or setting it to null preserves the existing one. Providing a URL does not automatically set `privacyPolicyRequired` to true.
+- If you change either field and the resulting declaration is true, a non-blank `privacyPolicyUrl` is required. A new or changed non-empty URL must be an absolute HTTP or HTTPS URL of at most 2,048 characters. An empty string clears the URL only when the resulting `privacyPolicyRequired` is not true.
+- Updating these fields is not a partial update: preserve the other submission fields. An unchanged saved URL can be sent back even if it does not meet the requirements for a new URL.
+- The create request body is optional (omit it to create the submission from the existing data, including privacy values).
+- Errors: 400 for an invalid or overlong new URL or a missing URL (update); 503 when a request explicitly sets a privacy field while privacy policy updates are temporarily unavailable (retry later); on create, 500 is an internal error, and if the message identifies a created submission, delete it before retrying.
+- When both fields are omitted or null in an update request, they are omitted from the update response; read saved values with the get-add-on-submission method (which can also omit them when unset or temporarily unavailable).
+- Sources: https://learn.microsoft.com/en-us/windows/uwp/monetize/update-an-add-on-submission , https://learn.microsoft.com/en-us/windows/uwp/monetize/create-an-add-on-submission , https://learn.microsoft.com/en-us/windows/uwp/monetize/manage-add-on-submissions , https://learn.microsoft.com/en-us/windows/uwp/monetize/get-an-add-on-submission (ms.date 2026-11-09, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 
 - [Create App Submission](./create-app-submission.md)
+- [Price tiers for an app submission](./submission-api-price-tiers.md)
 - [Submission API MSI](./submission-api-msi.md)
 - [Microsoft Store Developer CLI](./msstore-cli.md)
