@@ -32,6 +32,9 @@ OPT_POS_HEAD = re.compile(r'^( +)(\[(?:-- )?[A-Z][A-Z0-9_/-]*(?: \.\.\.)?\](?: \
 # components install / config set / unset / cloud-shell scp の位置引数が表から落ちていた（#2172 #2180 #2166 のレビュー修正で手で追加）。
 # POSITIONAL ARGUMENTS 節だけに当てる（フラグの説明の小見出しを拾わない）
 POS_EXT_HEAD = re.compile(r'^( +)([A-Z][A-Z0-9_]*[-/][A-Za-z0-9_/-]*(?:[ .\[].*)?|\((?:[a-z]+\|)+[a-z]+\):[A-Z][A-Z0-9_]*(?:[ .\[].*)?)$')
+# `[USER@]` / `[[USER@]INSTANCE:]` で始まる位置引数の見出し（compute の ssh / scp / copy-files / connect-to-serial-port、tpus の ssh / scp）。
+# 上の 3 つはどれも一致せず、表の行が作られないため main の手書きの行が残り、help が変わっても古い説明のままになっていた（#3691）
+USER_POS_HEAD = re.compile(r'^( +)(\[\[?USER@\].*)$')
 # 任意の位置引数を省いたときの挙動を help が書く文（"If not specified, the entire contents of the dags subdirectory will be deleted." 等）。
 # 最初の 1 文だけでは省略時の挙動（delete では全件削除）が表から消えるので、該当する文を help のまま括弧で足す（#1342 の Codex P2）
 _OMIT = re.compile(r'(?:^|(?<=[.!?] ))(If (?:not specified|omitted|not provided|not given|no [A-Za-z_ ]+ is (?:specified|provided|given))\b[^.!?]*[.!?])')
@@ -107,7 +110,7 @@ def rows_of(cmd, help_text):
             continue
         heads, owner = [], {}
         for i, ln in enumerate(lines):
-            h = HEAD.match(ln) or ((OPT_POS_HEAD.match(ln) or POS_EXT_HEAD.match(ln)) if name == 'POSITIONAL ARGUMENTS' else None)
+            h = HEAD.match(ln) or ((OPT_POS_HEAD.match(ln) or POS_EXT_HEAD.match(ln) or USER_POS_HEAD.match(ln)) if name == 'POSITIONAL ARGUMENTS' else None)
             if not h or i + 1 >= len(lines) or not re.match(r' {%d}\S' % (len(h.group(1)) + 3), lines[i + 1]):
                 continue
             if i in owner:  # 別の引数の説明の中にある小見出し

@@ -16,7 +16,7 @@ app.post('/ephemeral-keys', async (request, response) => {
     nonce: nonce,
     issuing_card: card_id,
   }, {
-    apiVersion: '2026-11-18.endive',
+    apiVersion: '2026-12-16.endive',
   });
 
   response.json({
