@@ -8,6 +8,8 @@ pip install torch-c-dlpack-ext  # optional
 export CUTE_DSL_ENABLE_TVM_FFI=1  # enable globally
 ```
 
+Adapted (not in the official docs): two separate lines of the TVM FFI guide joined into one block; the surrounding code that defines `add`, the inputs and `n` is omitted.
+
 ```python
 compiled_add = cute.compile(add, a_torch, b_torch, options="--enable-tvm-ffi")
 

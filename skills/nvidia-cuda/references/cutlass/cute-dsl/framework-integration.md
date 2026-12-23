@@ -16,6 +16,7 @@ b = cute.runtime.from_dlpack(a).mark_layout_dynamic()  # all shape modes dynamic
 b = cute.runtime.from_dlpack(a).mark_compact_shape_dynamic(mode=0, stride_order=(0, 1), divisibility=16)
 
 # bypass DLPack entirely
+# from cutlass.cute.runtime import make_ptr
 a_ptr = make_ptr(
     cutlass.Float16, a.data_ptr(), cutlass.AddressSpace.gmem, assumed_align=32
 )

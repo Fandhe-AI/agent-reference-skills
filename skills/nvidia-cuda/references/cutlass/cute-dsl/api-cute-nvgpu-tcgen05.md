@@ -18,11 +18,20 @@ op = tcgen05.MmaF16BF16Op(
 )
 ```
 
-Adapted (not in the official docs): call placeholders for the TMEM copy and commit helpers.
+Adapted (not in the official docs): the TMEM copy lines of the tcgen05 guide and the commit call of `cutlass/pipeline/helpers.py`, joined into one block; the surrounding setup is omitted.
 
 ```python
-copy_atom = tcgen05.make_tmem_copy(...)
-tcgen05.commit(mbarrier)
+# Build copy atom for TMEM → RMEM load
+copy_atom_t2r = cute.make_copy_atom(
+    tcgen05.Ld32x32bOp(tcgen05.Repetition.x64),
+    cutlass.Float32,
+)
+tiled_copy_t2r = tcgen05.make_tmem_copy(copy_atom_t2r, tCtAcc[(None, None), 0, 0])
+
+with cute.arch.elect_one(loc=loc, ip=ip):
+    cute.nvgpu.tcgen05.commit(
+        self.get_barrier(index, loc=loc, ip=ip), loc=loc, ip=ip
+    )
 ```
 
 ## Options / Props
@@ -38,6 +47,7 @@ tcgen05.commit(mbarrier)
 ## Notes
 
 - Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/tcgen05_programming.rst (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/pipeline/helpers.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

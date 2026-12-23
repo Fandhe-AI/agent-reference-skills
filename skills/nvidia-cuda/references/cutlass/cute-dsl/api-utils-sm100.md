@@ -2,14 +2,39 @@
 
 ## Signature / Usage
 
-Adapted (not in the official docs): illustrative calls written from the v4.9.0 signatures.
+Adapted (not in the official docs): the import line and three calls are taken from separate v4.9.0 examples; the surrounding class code is omitted.
 
 ```python
 import cutlass.utils.blackwell_helpers as sm100_utils
 
-tile_m, tile_n = sm100_utils.compute_epilogue_tile_size(cta_tile_m, cta_tile_n, use_2cta, elem_width_d)
-mma = sm100_utils.make_trivial_tiled_mma(a_dtype, b_dtype, a_leading_mode, b_leading_mode, acc_dtype, cta_group, mma_tiler_mn)
-bs_mma = sm100_utils.make_blockscaled_trivial_tiled_mma(a_dtype, b_dtype, a_leading_mode, b_leading_mode, sf_dtype, sf_vec_size, cta_group, mma_tiler_mn)
+self.epilogue_tile_shape_mn = sm100_utils.compute_epilogue_tile_size(
+    self.cta_tile_shape_mnk[0],
+    self.cta_tile_shape_mnk[1],
+    self.use_2cta_instrs,
+    self.c_dtype.width,
+    d_is_m_major=False,
+)
+
+return sm100_utils.make_trivial_tiled_mma(
+    self.a_dtype,
+    self.b_dtype,
+    self.a_major_mode_,
+    self.b_major_mode_,
+    self.acc_dtype,
+    cta_group,
+    (self.mn_tiler[0], self.mn_tiler[1]),
+)
+
+tiled_mma = sm100_utils.make_blockscaled_trivial_tiled_mma(
+    self.a_dtype,
+    self.b_dtype,
+    self.a_major_mode,
+    self.b_major_mode,
+    self.sf_dtype,
+    self.sf_vec_size,
+    self.cta_group,
+    self.mma_inst_shape_mn,
+)
 ```
 
 ## Options / Props
@@ -37,6 +62,9 @@ bs_mma = sm100_utils.make_blockscaled_trivial_tiled_mma(a_dtype, b_dtype, a_lead
 - `cutlass.utils.sm100` is an attribute alias of `cutlass.utils.blackwell_helpers`, not a submodule.
 - Passing a single `ab_dtype` to the two tiled-MMA helpers is deprecated; pass `a_dtype` and `b_dtype`.
 - Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/utils/blackwell_helpers.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/examples/python/CuTeDSL/cute_ext/rubin/sparse_blockscaled_gemm_persistent.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/examples/python/CuTeDSL/cute_ext/rubin/grouped_gemm.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/examples/python/CuTeDSL/cute/blackwell/kernel/blockscaled_gemm/dense_blockscaled_gemm_persistent.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

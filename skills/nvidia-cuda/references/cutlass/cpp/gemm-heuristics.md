@@ -2,6 +2,8 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the install and profiler commands come from separate places of the heuristics guide; the numbered `#` comments are not official text.
+
 ```bash
 pip install nvidia-matmul-heuristics
 
