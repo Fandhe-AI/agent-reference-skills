@@ -98,7 +98,7 @@ Base URL: `https://deploymentmanager.googleapis.com`. Methods are listed by `id`
 - Creates a deployment and all of the resources described by the deployment manifest.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/ndev.cloudman`
 - Request: [`Deployment` (v2, v2beta)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment), [`Deployment` (alpha)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment-alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `credential`, `outputs` (alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `credential` (alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `outputs` (alpha only; defined as `Output only` in the alpha schema, so do not send it in a request body).
 
 ### `deploymentmanager.deployments.list`
 
@@ -115,7 +115,7 @@ Base URL: `https://deploymentmanager.googleapis.com`. Methods are listed by `id`
 - Patches a deployment and all of the resources described by the deployment manifest.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/ndev.cloudman`
 - Request: [`Deployment` (v2, v2beta)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment), [`Deployment` (alpha)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment-alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `credential`, `outputs` (alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `credential` (alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `outputs` (alpha only; defined as `Output only` in the alpha schema, so do not send it in a request body).
 
 ### `deploymentmanager.deployments.setIamPolicy`
 
@@ -148,7 +148,7 @@ Base URL: `https://deploymentmanager.googleapis.com`. Methods are listed by `id`
 - Updates a deployment and all of the resources described by the deployment manifest.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/ndev.cloudman`
 - Request: [`Deployment` (v2, v2beta)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment), [`Deployment` (alpha)](../../rest-schemas/deploymentmanager/deploymentmanager.md#deployment-alpha); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `credential`, `outputs` (alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `credential` (alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `outputs` (alpha only; defined as `Output only` in the alpha schema, so do not send it in a request body).
 
 ### `deploymentmanager.manifests.get`
 
