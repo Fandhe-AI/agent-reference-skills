@@ -203,6 +203,7 @@ await dc.upsertMany("movie" /*table name*/, data);
 - Mark administrative operations `@auth(level: NO_ACCESS)` so that clients cannot run them.
 - In nested data, leave out the foreign key of the parent (`movieId`); it is filled in. Use an array for one-to-many and an object for one-to-one relations.
 - Every request is one round trip to Cloud SQL, so batches are faster. Very large batches exceed the length limit of an SQL statement.
+- The examples assume tables such as `User` (`id`, `name`), `Movie` (`title`, `genre`) and `Review` (`movie`, `user`, `rating`, `reviewText`). The generated functions belong to your own operations.
 - Pass values as `variables`. Do not build the query string from user input.
 - Client and admin SDKs generate functions with the same names. Check the import path, or use an alias.
 - Corrected: the official query `query getProfile(id: AuthID)` is not valid GraphQL, because a variable needs a `$`. The `@allow` description says that the directive locks down the fields of the variable, but the official example leaves out `user`.

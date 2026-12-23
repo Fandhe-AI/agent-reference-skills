@@ -120,6 +120,7 @@ mutation UpdateMovieTitle2($movieId: UUID!, $newTitle: String!) @auth(level: USE
 
 ## Notes
 
+- The to-do examples assume the tables `TodoList` (`id`, `name`, `priority`) and `Todo` (`content`, and a reference named `list`). The movie example uses the tables of [Authorization and security](./authorization-and-security.md).
 - The one-line `mutation` examples show only the header. A complete operation needs a body in braces.
 - `CheckTodoPriority` and `CreateTodoListWithFirstItem` have no `@auth`, so only the Admin SDK can run them. Add a level and an ownership check before clients use them.
 - If a field appears several times below a list, `this` is tested for each occurrence.

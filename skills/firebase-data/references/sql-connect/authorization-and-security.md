@@ -135,11 +135,23 @@ query ProListPosts @auth(expr: "auth.token.plan == 'pro'") {
 
 ### Roles stored in the database
 
-These examples use another `User` table, whose key is `id`. The generated foreign key is therefore `userId`:
+These examples use a `Movie` table and another `User` table, whose key is `id`. The generated foreign keys are therefore `movieId` and `userId`:
 
 Snippet taken from https://firebase.google.com/docs/sql-connect/schemas-guide
 
 ```graphql
+# Movies
+type Movie @table(name: "movie", key: "id") {
+  id: UUID! @col(name: "movie_id") @default(expr: "uuidV4()")
+  title: String!
+  releaseYear: Int
+  genre: String @col(dataType: "varchar(20)")
+  rating: Int
+  description: String
+}
+
+# Users
+# Suppose a user can leave reviews for movies
 type User @table {
   id: String! @default(expr: "auth.uid")
   username: String! @col(dataType: "varchar(50)")
@@ -253,7 +265,7 @@ query listItem @auth(level: PUBLIC, insecureReason: "This operation is safe to e
 - `firebase deploy` warns about new or changed operations with `PUBLIC`, and with the `USER*` levels if `auth.uid` is not used.
 - Enable App Check so that only your app can call the operations. It does not replace `@auth`.
 - Omitted: the official `ProTeaser` query. Its comment promises the 2 oldest posts, but `orderBy: [{publishedAt: DESC}]` returns the newest.
-- Source: https://firebase.google.com/docs/sql-connect/schemas-guide (`User` table with the key `id`, retrieved 2026-12-23)
+- Source: https://firebase.google.com/docs/sql-connect/schemas-guide (`Movie` and `User` tables, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/directive (`@auth`, `@check`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect/authorization-and-security (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

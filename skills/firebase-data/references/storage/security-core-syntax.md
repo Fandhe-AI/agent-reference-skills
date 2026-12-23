@@ -105,7 +105,7 @@ service firebase.storage {
 
 This request is denied, because the result could contain other files:
 
-Adapted (not in the official docs): the request is rewritten from the namespaced API to the modular API, and the prefix is spelled as in the rule.
+Adapted (not in the official docs): the request is rewritten from the namespaced API to the modular API, the prefix is spelled as in the rule, and the rejection is handled.
 
 ```js
 import { getStorage, ref, listAll } from "firebase/storage";
@@ -115,7 +115,11 @@ const filesRef = ref(storage, "aFileNamePrefix");
 
 listAll(filesRef)
     .then((result) => {
+      // Not reached with the rule above.
       console.log("Success: ", result.items);
+    })
+    .catch((error) => {
+      console.error(error.code); // storage/unauthorized
     });
 ```
 
