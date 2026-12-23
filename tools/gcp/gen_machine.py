@@ -1076,6 +1076,14 @@ ML_DEP = ('the VPC Service Controls page of supported products (https://docs.clo
           'Training "This legacy version of AI Platform Training is deprecated and will no longer be available on Google Cloud after January 31, 2025. '
           'Migrate your resources to Gemini Enterprise Agent Platform Managed Training to get new machine learning features that are unavailable in AI '
           'Platform."')
+# servicemanagement の returnPartialSuccess の Notes: 共通の文 → このメソッドの事実(`name` は使わないクエリ引数、パスは `v1/operations`)
+SM_RPS_NOTE = (
+    ('On those routes the example value does not match the method\'s `flatPath` (the form of `name` in the table), so it does not fit the route',
+     'The path of this method (`v1/operations`) has no project or location and its `name` query parameter is marked "Not used.", so the example value does not fit it'),
+    ('whether these routes support reading', 'whether this method supports reading'),
+    ('description of the `operations.list` methods marked', 'description of `operations.list` marked'),
+)
+
 REST_ERRATA = [
     ('contactcenterinsights', 'contains the customer (corrected', 'Corrected from the Discovery document: `IngestConversationsRequest.ConversationConfig.customerChannel` repeats the `agentChannel` text "contains the agent" (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto). `Conversation.CallMetadata.customerChannel` is "The audio channel that contains the customer." (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto)'),
     ('contactcenterinsights', 'to read the feedback labels from', 'Source inconsistency: `BulkUploadFeedbackLabelsRequest.SheetsSource.spreadsheetUri` says "The Google Sheets document to write the feedback labels to.", the wording of the download destination, while its type says "Google Sheets document details to get the feedback label file from". The type is not in the public protos'),
@@ -3127,6 +3135,14 @@ def page_notes(text, name=''):
     # 2026-12 の gcp-networking 再生成のレビュー: networksecurity）
     if not re.search(r'[Cc]mekConfig', text):
         n = [x.replace(', or for a single resource such as `cmekConfig` the matching `get...` / `update...` method', '') for x in n]
+    if name == 'servicemanagement':
+        # 経路の説明(flatPath の name)が当てはまらないので、共通の Notes の理由を差し替える。1 件でも当たらなければ止める
+        _hit = [i for i, x in enumerate(n) if x.startswith('- Shortened from the Discovery document: the `returnPartialSuccess`')]
+        for i in _hit:
+            for _old, _new in SM_RPS_NOTE:
+                if _old not in n[i]:
+                    raise SystemExit(f'servicemanagement: the returnPartialSuccess note no longer contains {_old!r}')
+                n[i] = n[i].replace(_old, _new)
     if name == 'aiplatform' and 'a2aEndpoint' in text:
         _an = _a2a_note(text)
         if _an:
@@ -3423,6 +3439,22 @@ def gen_rest():
                             else:
                                 # flatPath に合う例は残すが、共通の google.longrunning の文であり、この API が `-` を受け付ける根拠ではない（#1240 の Codex P1）
                                 _pt += ' The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes.'
+                        # 上の条件に当たらない 2 つの形(2026-12-24 の照合): 説明にバッククォートが無いもの(dataplex の organizations の operations.list)と、
+                        # `name` がクエリ引数で使わないもの(servicemanagement の operations.list)
+                        if pn == 'returnPartialSuccess' and 'parent' not in m['parameters']:
+                            _d = p.get('description') or ''
+                            _np = m['parameters'].get('name') or {}
+                            _bare = ' For example, when parent is set to "projects/example/locations/-".'
+                            _tick = ' For example, when `parent` is set to `"projects/example/locations/-"`.'
+                            if _np.get('location') == 'path' and _bare in _d and not re.fullmatch(r'projects/\{[^}]+\}/locations/\{[^}]+\}', flat_form(m, 'name') or ''):
+                                p = dict(p, description=_d.replace(_bare, '').replace('field.This ', 'field. This ').replace('collections.This ', 'collections. This '))
+                                _pt = (' (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` '
+                                       'of the text is omitted because `name` on this route takes the form above; whether this method supports reading across collections is not documented, see Notes.)')
+                            elif _np.get('location') == 'query' and _np.get('description') == 'Not used.' and _tick in _d and not re.search(r'(?:projects|locations)/', m.get('flatPath') or m.get('path') or ''):
+                                p = dict(p, description=_d.replace(_tick, ''))
+                                _pt = (' (Corrected from the Discovery document: the text says `parent`; the method has no `parent`, and its `name` query parameter is marked "Not used." '
+                                       'The generic example `projects/example/locations/-` of the text is omitted because the path of this method (`' + (m.get('flatPath') or m.get('path')) + '`) has no project or location; '
+                                       'whether this method supports reading across collections is not documented, see Notes.)')
                         # 説明が proto のフィールド名（`next_page` / `next_page_token`）で次ページのトークンを指すものは、REST JSON の名前を補う
                         _rsn = (m.get('response') or {}).get('$ref')
                         # 説明にバッククォートが無い API（ces）と、pageSize の説明で同じ名前を使う API（contactcenterinsights）も対象にする（#1251 の Codex P1）
