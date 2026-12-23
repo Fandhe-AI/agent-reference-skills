@@ -191,6 +191,8 @@ async def connect(self, *, is_reconnect: bool = False) -> bool:
     ...
 ```
 
+The gateway always calls `connect(is_reconnect=...)` with the keyword, so every adapter must accept it: `False` on a cold first boot, `True` when the reconnect watcher re-establishes a dropped adapter. An adapter that buffers a server-side update queue should keep that queue on reconnect; others can ignore the flag.
+
 `get_pending()` returns `None` once the clarify was answered, timed out or cleared, so compare the result by identity with the entry your card was rendered for before acting on a click.
 
 ### Resolve a slash-command confirm from a native card
