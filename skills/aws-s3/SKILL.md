@@ -1,7 +1,7 @@
 ---
 name: aws-s3
 description: >
-  AWS (Amazon Web Services) の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API(s3-control) 型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAM アクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI 名(s3api/s3control)。
+  AWS の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API(s3-control) 型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAM アクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3files-endpoint:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI 名(s3api/s3control)。
 user-invocable: false
 ---
 
@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) の Amazon S3 系スキル。API モデル `s3-control`・`s3`・`s3files`・`s3tables`・`s3vectors` の全 operation・データ型と IAM アクションを収録する。
 
 - 収録済み: `s3-control` と `s3`（全 115 operation）の operation・データ型・エラー型
-- 収録済み: `s3files`・`s3vectors` 各 22、`s3tables` 64 operation
-- 収録済み（IAM）: `s3:` の IAM アクション 180 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3files-endpoint:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
+- 収録済み: `s3files` 22・`s3vectors` 24、`s3tables` 64 operation
+- 収録済み（IAM）: `s3:` の IAM アクション 183 件、`s3-object-lambda:`・`s3express:`・`s3files:`・`s3files-endpoint:`・`s3tables:`・`s3vectors:` のアクション・リソース型・condition key
 - 収録済み（ガイド）: Amazon S3 User Guide の 21 カテゴリ
 - 収録済み（ガイド）: Amazon S3 Developer Guide の 1 カテゴリ（s3-developer）
 - 未収録: `s3-outposts:` の IAM
