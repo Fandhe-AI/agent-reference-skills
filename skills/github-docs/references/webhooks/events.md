@@ -66,7 +66,7 @@
 
 | イベント | 説明 |
 |---------|------|
-| `issues` | Issue の作成・クローズ・ラベル付け等 |
+| `issues` | Issue の作成・クローズ・ラベル付け等（`field_added` / `field_removed` と、public preview の `status_changed` を含む） |
 | `issue_comment` | Issue またはプルリクエストへのコメント |
 | `issue_dependencies` | Issue のブロック関係の変更 |
 | `sub_issues` | サブ Issue 関係の変更 |
@@ -101,10 +101,12 @@
 | イベント | 説明 |
 |---------|------|
 | `code_scanning_alert` | コードスキャンアラートの検出・クローズ・修正 |
+| `code_scanning_analysis` | アップロードした SARIF の処理完了（成功・失敗の両方。action は `completed`。public preview） |
 | `dependabot_alert` | Dependabot セキュリティアラート |
 | `secret_scanning_alert` | シークレット検出とアサイン |
 | `secret_scanning_alert_location` | シークレット検出場所 |
 | `secret_scanning_scan` | シークレットスキャンの完了 |
+| `secret_scanning_custom_pattern` | カスタムパターンの bulk dry run の完了（action は `bulk_dry_run_completed`） |
 | `security_advisory` | グローバルセキュリティアドバイザリの更新 |
 | `security_and_analysis` | コードセキュリティ機能の有効化 |
 | `repository_advisory` | セキュリティアドバイザリの公開 |
@@ -162,6 +164,11 @@
 | `custom_property` | リポジトリカスタムプロパティのアクティビティ |
 | `custom_property_values` | カスタムプロパティ値の更新 |
 | `personal_access_token_request` | Fine-grained PAT リクエストの承認/拒否 |
+
+## Notes
+
+- Source: https://docs.github.com/en/webhooks/webhook-events-and-payloads （github/docs commit `19518d61`、2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/ （2026-12-24 取得）
 
 ## 公式ドキュメント
 
