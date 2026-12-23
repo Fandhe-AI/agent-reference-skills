@@ -42,6 +42,13 @@ codex completion zsh > "${fpath[1]}/_codex"
 
 `codex exec resume [SESSION_ID]`: `--last` (most recent session in cwd), `--all` (any directory), `--image, -i`, optional follow-up `PROMPT` (`-` reads stdin). `codex exec fork <SESSION_ID> [PROMPT]` copies a saved session (UUID or name); with no prompt the fork is created without starting a turn. A prompt is required with images, `--output-schema`, `--output-last-message`, or `--ephemeral`.
 
+CLI 0.176.0-0.180.0 changes to `codex exec` / `codex review` (from the release notes):
+
+- 0.180.0: `--effort` sets reasoning effort in `codex exec` and `codex review`; local runs also support `--verbosity` and `--reasoning-summary`. Local `codex exec` can also control the service tier, approval reviewer, web search, and memory reads directly (flag names are not listed in the release notes).
+- 0.180.0: Codex follows long-running MCP tasks to completion and shows progress in the TUI and `codex exec`.
+- 0.178.0: `codex exec resume` / `fork` keep the saved model, provider, and reasoning effort unless overridden, and append piped input to an explicit prompt; `codex exec` waits for an active goal's follow-up turns before returning the final answer; `--json` reports previously missing tool calls, hook prompts, and subagent activity and labels warnings separately from errors.
+- 0.176.0: `--json` reports message phases and subagent creation events; `codex exec review` exits with an error instead of hanging when Git cannot resolve the review target.
+
 `codex review`:
 
 | Name | Type | Description |
@@ -93,6 +100,7 @@ codex completion zsh > "${fpath[1]}/_codex"
 - `codex update` applies only when the installed release supports self-update; debug builds print a message to install a release build.
 - Pair `--json` with `--output-last-message` in CI to capture machine-readable progress plus a final summary.
 - Source: https://learn.chatgpt.com/docs/developer-commands?surface=cli (fetched 2026-10).
+- Release notes: https://github.com/openai/codex/releases/tag/rust-v0.176.0, https://github.com/openai/codex/releases/tag/rust-v0.178.0, https://github.com/openai/codex/releases/tag/rust-v0.180.0
 
 ## Related
 
