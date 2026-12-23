@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-
 
 # Connect to BigQuery
 
-Creates a Gemini Enterprise (formerly Agentspace) data store that connects to BigQuery data, so that the agents of an app can analyze the data. Two connector modes: federated query (recommended, Preview) and data ingestion. The source describes Console steps only.
+Creates a Gemini Enterprise (formerly Agentspace) data store that connects to BigQuery data, so that the agents of an app can analyze the data. Two connector modes: federated query (recommended, Preview) and data ingestion. The source creates the data store with Console steps only and adds a cost-monitoring SQL query for federated query mode.
 
 ## Signature / Usage
 
