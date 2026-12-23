@@ -87,7 +87,7 @@ console.log(client.getDiscoverResult());
 undefined
 ```
 
-Under `versionNegotiation: { mode: 'auto' }` against a 2026-era server it returns the advertisement — see [Protocol versions](../ts-advanced/protocol-versions.md#skip-the-probe-with-a-cached-verdict) for the cached-verdict shapes and [Caching discovery verdicts](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/gateway.md#caching-discovery-verdicts) for the full host-side loop.
+Under `versionNegotiation: { mode: 'auto' }` against a 2026-era server it returns the advertisement — see [Protocol versions](../ts-advanced/protocol-versions.md#skip-the-probe-with-a-cached-verdict) for the cached-verdict shapes and [Caching discovery verdicts](../ts-advanced/gateway.md#caching-discovery-verdicts) for the full host-side loop.
 
 ### Disconnect cleanly
 
@@ -102,7 +102,7 @@ await client.close();
 
 ## Notes
 
-- **Tip**: `InMemoryTransport.createLinkedPair()` is the third transport: it links a `Client` and an `McpServer` inside one process, no network and no child process. [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) builds on it.
+- **Tip**: `InMemoryTransport.createLinkedPair()` is the third transport: it links a `Client` and an `McpServer` inside one process, no network and no child process. [Test a server](../ts-advanced/testing.md) builds on it.
 - **Info**: `versionNegotiation` in `ClientOptions` controls which protocol revision `connect()` negotiates — see [Protocol versions](../ts-advanced/protocol-versions.md).
 - Omitted: the Recap section; the "Coming from v1?" note.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/connect.md (pinned to v2.6.0, retrieved 2026-12-23)

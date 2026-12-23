@@ -58,7 +58,7 @@ server.registerResource(
 );
 ```
 
-Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring — and an MCP host does the same over stdio or HTTP. Read the resource.
+Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring — and an MCP host does the same over stdio or HTTP. Read the resource.
 
 ```ts
 const { contents } = await client.readResource({ uri: 'report://latest' });
@@ -252,7 +252,7 @@ A dual-era server therefore still calls `sendResourceUpdated` on 2026-07-28 conn
 ## Notes
 
 - **Warning**: Never pass a template variable or a client-supplied URI to a filesystem API unchecked. `..` arrives raw and percent-encoded, and a symlink inside the root can point outside it — compare resolved real paths, never the strings the client sent.
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/resources.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

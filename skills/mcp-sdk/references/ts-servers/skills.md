@@ -180,7 +180,7 @@ Set `strict: true` to make `loadSkills` throw a `SkillCatalogError` listing ever
 
 ## Notes
 
-- **Warning**: Do not register your own resources under `skill://`. A resource you register at a skill file's URI takes precedence over that file, and clients then fail to verify it. To restrict who sees a skill, [wrap the extension](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/extensions.md#wrap-an-extension).
+- **Warning**: Do not register your own resources under `skill://`. A resource you register at a skill file's URI takes precedence over that file, and clients then fail to verify it. To restrict who sees a skill, [wrap the extension](../ts-advanced/extensions.md#wrap-an-extension).
 - **Info**: Skills work on both protocol versions; the `cacheHint` option applies on 2026-07-28 only — see [Protocol versions](../ts-advanced/protocol-versions.md).
 - Omitted: the Recap section; the tip that publishes this guide as an installable agent skill.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/skills.md (pinned to v2.6.0, retrieved 2026-12-23)

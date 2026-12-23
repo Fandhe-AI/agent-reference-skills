@@ -40,7 +40,7 @@ server.registerPrompt(
 
 `prompts/list` now advertises `review-code` with one required argument, `code`.
 
-Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows that wiring — and an MCP host does the same when someone picks the prompt. Fetch it with `getPrompt`.
+Every call on this page comes from an in-memory `Client` connected to the server above — [Test a server](../ts-advanced/testing.md) shows that wiring — and an MCP host does the same when someone picks the prompt. Fetch it with `getPrompt`.
 
 ```ts
 const result = await client.getPrompt({ name: 'review-code', arguments: { code: 'let x = 1' } });
@@ -234,7 +234,7 @@ The client sends `completion/complete` with the characters typed so far; the SDK
 ## Notes
 
 - **Tip**: `.describe()` survives the conversion: `prompts/list` carries `The code to review` as the `code` argument's `description` — what a client shows next to the input field.
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/prompts.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

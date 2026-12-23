@@ -1,16 +1,16 @@
 ---
 name: mcp-sdk
 description: >
-  MCP 公式 SDK（TypeScript SDK v2 = 2.6.0）リファレンス。@modelcontextprotocol/server / client、McpServer,
+  MCP 公式 SDK（TypeScript SDK v2 = 2.6.0）、v1→v2 移行リファレンス。@modelcontextprotocol/server / client、McpServer,
   requireBearerAuth, OAuthClientProvider, versionNegotiation, registerTool / registerResource / registerPrompt,
   serveStdio, createMcpHandler, inputRequired / elicitInput, completable, TasksExtension, EventsExtension,
-  loadSkills, ProtocolError。Model Context Protocol の仕様は mcp-spec。
+  loadSkills, ProtocolError, OpenTelemetry。Model Context Protocol の仕様は mcp-spec。
 user-invocable: false
 ---
 
 # MCP SDK
 
-Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い。
+Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行。
 
 ## 対象バージョン
 
@@ -18,7 +18,7 @@ Model Context Protocol の公式 SDK の利用法リファレンス。現時点�
 | --- | --- | --- |
 | TypeScript `@modelcontextprotocol/server` / `client` | 2.6.0 | `v2.6.0` = `fae78de4b96fac9a5999e8dbbaf089750e60461f` |
 
-v1（`@modelcontextprotocol/sdk`）は対象外。v1 と v2 は import パスが異なる。
+v1（`@modelcontextprotocol/sdk`）の API リファレンスは対象外。v2 への移行は `ts-migration`。v1 と v2 は import パスが異なる。
 
 ## 他スキルとの使い分け
 
@@ -81,9 +81,25 @@ mcp-sdk/
     │   ├── caching.md
     │   ├── skills.md
     │   └── events.md
-    └── ts-advanced/
+    ├── ts-advanced/
+    │   ├── README.md
+    │   ├── protocol-versions.md
+    │   ├── low-level-server.md
+    │   ├── custom-methods.md
+    │   ├── extensions.md
+    │   ├── schema-libraries.md
+    │   ├── custom-transports.md
+    │   ├── wire-schemas.md
+    │   ├── gateway.md
+    │   ├── opentelemetry.md
+    │   ├── testing.md
+    │   └── troubleshooting.md
+    └── ts-migration/
         ├── README.md
-        └── protocol-versions.md
+        ├── overview.md
+        ├── upgrade-to-v2-1.md
+        ├── upgrade-to-v2-2.md
+        └── support-2026-07-28.md
 ```
 
 ## 探索手順
@@ -108,10 +124,15 @@ mcp-sdk/
 | OAuth、ユーザー不在の認証 | ts-clients | [references/ts-clients/README.md](references/ts-clients/README.md) |
 | 拡張（skills / events / tasks）のクライアント側 | ts-clients | [references/ts-clients/README.md](references/ts-clients/README.md) |
 | プロトコル版（legacy / modern）の違いとネゴシエーション | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| 低レベル `Server`、独自メソッド、拡張、スキーマライブラリ、wire schema | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| 独自 transport、gateway / worker fleet、OpenTelemetry | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| サーバーのテスト、エラー文からの逆引き | ts-advanced | [references/ts-advanced/README.md](references/ts-advanced/README.md) |
+| v1（`@modelcontextprotocol/sdk`）から v2 への移行 | ts-migration | [references/ts-migration/README.md](references/ts-migration/README.md) |
+| プロトコル 2026-07-28 への対応 | ts-migration | [references/ts-migration/README.md](references/ts-migration/README.md) |
 
 ## 出典・ライセンス・改変
 
-- 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md` も使用）
+- 出典: [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk/tree/v2.6.0/docs) の `docs/`（`skills` ページは `skills/mcp-typescript-sdk-skills/references/` の `server.md` と `client.md`、`upgrade-to-v2-*` は `skills/mcp-typescript-sdk-upgrade-to-v2/` も使用）
 - ライセンス: ドキュメントは CC BY 4.0、`examples/` 由来のコードは Apache-2.0（再許諾に未同意の寄稿は MIT）。Python SDK は MIT（該当ページは未収録）
 - 改変: 文の選択と省略、見出しの再構成、注記の `## Notes` への移動、リンクの書き換え
 - 全文: [LICENSE.md](LICENSE.md)

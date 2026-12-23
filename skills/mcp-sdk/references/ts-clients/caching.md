@@ -20,7 +20,7 @@ await client.listTools(undefined, { cacheMode: 'refresh' }); // always refetch a
 await client.readResource({ uri: 'config://app' }, { cacheMode: 'bypass' }); // no cache read or write
 ```
 
-`client` is connected to the server in the next section — served in-process by `createMcpHandler`, the wiring [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) shows — and the harness counts every request that reaches it. After all four calls, only the first `listTools()` and the `'refresh'` crossed the wire:
+`client` is connected to the server in the next section — served in-process by `createMcpHandler`, the wiring [Test a server](../ts-advanced/testing.md) shows — and the harness counts every request that reaches it. After all four calls, only the first `listTools()` and the `'refresh'` crossed the wire:
 
 ```
 tools/list requests that reached the server: 2
@@ -95,7 +95,7 @@ Fresh or not, the cache also evicts itself when the server signals a change: a `
 
 ### Two caches, two owners
 
-The response cache on this page is the only cache the SDK manages: the server declares each entry's lifetime (`ttlMs`) and the SDK enforces it. A host that also caches **discovery verdicts** — the connect-time era outcome supplied as `ConnectOptions.prior` — owns that policy itself: the SDK never expires a supplied verdict. See [Protocol versions](../ts-advanced/protocol-versions.md#skip-the-probe-with-a-cached-verdict) for the verdict shapes and [Caching discovery verdicts](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/gateway.md#caching-discovery-verdicts) for the full host-side loop.
+The response cache on this page is the only cache the SDK manages: the server declares each entry's lifetime (`ttlMs`) and the SDK enforces it. A host that also caches **discovery verdicts** — the connect-time era outcome supplied as `ConnectOptions.prior` — owns that policy itself: the SDK never expires a supplied verdict. See [Protocol versions](../ts-advanced/protocol-versions.md#skip-the-probe-with-a-cached-verdict) for the verdict shapes and [Caching discovery verdicts](../ts-advanced/gateway.md#caching-discovery-verdicts) for the full host-side loop.
 
 ## Notes
 

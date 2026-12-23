@@ -119,7 +119,7 @@ A command that prints that one line to stderr and waits is one every host on thi
 
 ### Take the server further
 
-[Tools](../ts-servers/tools.md) covers structured output, annotations, and everything else a handler can return. [HTTP](../ts-serving/http.md) serves the same `createServer` factory as one endpoint many clients share. [Test a server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/testing.md) drives it from an in-memory client — no host, no approval click.
+[Tools](../ts-servers/tools.md) covers structured output, annotations, and everything else a handler can return. [HTTP](../ts-serving/http.md) serves the same `createServer` factory as one endpoint many clients share. [Test a server](../ts-advanced/testing.md) drives it from an in-memory client — no host, no approval click.
 
 ## Notes
 
