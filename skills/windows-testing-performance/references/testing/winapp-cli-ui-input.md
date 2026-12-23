@@ -13,11 +13,13 @@ winapp ui click itm-row7-c1d2 -a myapp --modifiers ctrl # ctrl+click to add a ro
 winapp ui click --at 1520,780 -a myapp                  # click a screen point instead of an element
 ```
 
+Adapted (not in the official docs): the `<hwnd>` placeholder is written as the dummy value `123456`, because shells parse `<` and `>` as redirection. Use the HWND that `list-windows` prints.
+
 ```bash
 winapp ui hover btn-info-a1b2 -a myapp                          # hover with default 800ms dwell
 winapp ui hover btn-info-a1b2 -a myapp --dwell-time 1200        # longer dwell for slow tooltips
 winapp ui list-windows -a myapp                              # use the main window's HWND below
-winapp ui hover btn-info-a1b2 -a myapp; winapp ui screenshot -w <hwnd> --capture-screen  # hover then capture tooltip in place
+winapp ui hover btn-info-a1b2 -a myapp; winapp ui screenshot -w 123456 --capture-screen  # hover then capture tooltip in place
 winapp ui hover --at 1520,780 -a myapp                       # hover a screen point instead of an element
 ```
 
@@ -121,6 +123,7 @@ winapp ui scroll pn-timeline-c3d4 --wheel-horizontal 3 -a myapp
 
 ### Scrolling and sources
 
+- Adapted from the official docs: `<hwnd>` in the tooltip example was replaced with the dummy value `123456`.
 - `scroll --direction` / `--to` use `ScrollPattern` and do not inject input. `--direction`, `--to`, `--wheel`, and `--wheel-horizontal` are mutually exclusive.
 - Source: https://github.com/microsoft/winappCli/blob/v0.9.0/docs/ui-automation.md (tag v0.9.0; fetched 2026-12-23).
 - Source: https://learn.microsoft.com/en-us/windows/apps/dev-tools/winapp-cli/ui-automation (matches the v0.8.0 CLI docs; fetched 2026-12-23).

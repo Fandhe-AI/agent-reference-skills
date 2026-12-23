@@ -64,15 +64,17 @@ winapp ui get-value SearchBox -a myapp                      # TextBox の内容�
 
 ## `winapp ui`: 入力注入
 
-実際の OS 入力を送るため、ロックされていない対話デスクトップで対象を前面にする必要がある。座標指定は画面上のその位置に入力される。
+実際の OS 入力を送るため、ロックされていない対話デスクトップで対象を前面にする必要がある。座標指定は画面上のその位置に入力される。`send-keys` の既定の `post-message` は WinUI 3 / UWP のコントロールに届かない。`--via send-input` を使う。
+
+Adapted (not in the official docs): `send-keys` の例に `--via send-input` を追加。
 
 ```bash
 winapp ui click "Column1" -a myapp                      # テキスト検索で見つけた要素をクリック
 winapp ui drag itm-card-9f8e itm-slot-2c1a -a myapp           # 並べ替え: カードの中心からスロットの中心へ
-winapp ui send-keys "ctrl+a delete" -a myapp                   # すべて選択して削除
+winapp ui send-keys "ctrl+a delete" -a myapp --via send-input  # すべて選択して削除
 ```
 
-`send-keys` の既定の `post-message` は WinUI 3 / UWP のコントロールに届かない。`--via send-input` を使う。`--allow-system-keys` は OS 全体に効くショートカットを許可するため、必要な場合だけ付ける。
+`--allow-system-keys` は OS 全体に効くショートカットを許可するため、必要な場合だけ付ける。
 
 ## `winapp ui`: 撮影・録画
 

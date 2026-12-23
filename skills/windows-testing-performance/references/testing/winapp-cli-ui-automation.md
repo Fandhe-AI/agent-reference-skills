@@ -20,12 +20,14 @@ winapp ui screenshot -a notepad
 
 Scope a query with `--root`, `--type`, and `--class-name`:
 
+Adapted (not in the official docs): the `<dialog-HWND>` placeholder is written as the dummy value `123456`, because shells parse `<` and `>` as redirection. Get the real HWND from `winapp ui list-windows`.
+
 ```powershell
 winapp ui search "Welcome to MyApp" -a myapp --root MailRow --type Text --class-name TextBlock
 winapp ui get-value Subject -w 123456 --root MailRow --type TextBox
 winapp ui get-property Subject -a myapp --root MailRow --type Edit --property Value
 winapp ui wait-for Subject -a myapp --root MailRow --type Edit --value "Ready" --timeout 10000
-winapp ui invoke Open -w <dialog-HWND> --type Button
+winapp ui invoke Open -w 123456 --type Button
 winapp ui set-value "Text editor" "hello" -a notepad --type Document
 
 # No text selector: --type and --class-name can be the whole query
@@ -35,11 +37,13 @@ winapp ui click --class-name CalendarSurface -a myapp
 
 Perform one specific operation on exactly the selected element:
 
+Adapted (not in the official docs): `<dialog-HWND>` is written as the dummy value `123456` here too.
+
 ```powershell
 winapp ui invoke SettingsCategory -a myapp --action select
 winapp ui invoke AgreeCheckbox -a myapp --action toggle-on --json
 winapp ui invoke SizeComboBox -a myapp --action expand
-winapp ui invoke Open -w <dialog-HWND> --root Actions --type Button --class-name Button --action invoke
+winapp ui invoke Open -w 123456 --root Actions --type Button --class-name Button --action invoke
 winapp ui invoke SubmitButton -a myapp
 ```
 
@@ -71,7 +75,13 @@ winapp ui wait-for "Test Item" -a $app.ProcessId -t 5000              # assert i
 Assert-ExitCode "Wait for item"
 winapp ui wait-for "Save" -a $app.ProcessId --gone -t 3000            # assert save dialog closed
 Assert-ExitCode "Wait for save dialog to close"
+```
 
+Optional last step, only on a runner with an unlocked, interactive desktop (`screenshot` can fail without one):
+
+Adapted (not in the official docs): split from the smoke test above, so that a runner without a usable desktop can skip it. It uses `$app` and `Assert-ExitCode` from that script.
+
+```powershell
 # Visual verification
 winapp ui screenshot -a $app.ProcessId -o smoke-test.png
 Assert-ExitCode "Screenshot"
@@ -175,7 +185,8 @@ winapp ui invoke --on sandbox SubmitButton -a MyApp
 
 - v0.9.0 docs: `inspect` and `search` leave the DevTools in-app toolbar out of results, but other UI Automation tools (Narrator, Appium, WinAppDriver, etc.) still see it. For your own UI tests, run the app with `winapp run . --devtools off`.
 - In `--json` mode, a `search` with no match and a timed-out `wait-for` still write a parseable envelope to stdout and return exit code 1.
-- Adapted from the official docs: the CI smoke test checks `$LASTEXITCODE` after every command. In the official example a timed-out `wait-for` in the middle does not stop the script, so a later successful command can hide the failure.
+- Adapted from the official docs: the CI smoke test checks `$LASTEXITCODE` after every command. In the official example a timed-out `wait-for` in the middle does not stop the script, so a later successful command can hide the failure. The screenshot is a separate, optional step.
+- Adapted from the official docs: `<dialog-HWND>` was replaced with the dummy value `123456`.
 - Chain PowerShell commands with `;`, not `&&`: PowerShell's `&&` can freeze when a native CLI writes to stderr or uses ANSI escape sequences.
 - `winapp ui` is a direct CLI, unlike WinAppDriver / Appium, which use a WebDriver server and session.
 - `dump` is not a command; the official page uses `winapp ui dump` as an example of an unknown command (exit code 1 with suggestions).
