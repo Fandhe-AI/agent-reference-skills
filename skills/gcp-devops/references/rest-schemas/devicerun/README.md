@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Device Run API (devicerun) | 78 schemas | [devicerun.md](./devicerun.md) |
+| Device Run API (devicerun) | 79 schemas | [devicerun.md](./devicerun.md) |
