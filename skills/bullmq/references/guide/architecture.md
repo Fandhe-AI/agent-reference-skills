@@ -4,7 +4,9 @@ An overview of how BullMQ is implemented, from the lifecycle of a job to the bac
 
 ## Signature / Usage
 
-When a job is added to a queue it can be in one of three states:
+A BullMQ job moves through a fixed set of states. It starts in **wait**, **prioritized** or **delayed** (or **waiting-children** if it is the parent of a flow), becomes **active** when a worker picks it up, and ends as **completed** or **failed**. Every transition is atomic, whether the jobs are stored in Redis or in PostgreSQL.
+
+When a job is added to a queue with `add` (not as the parent of a flow, see [FlowProducer lifecycle](#flowproducer-lifecycle)) it can be in one of three states:
 
 | State | Description |
 |-------|-------------|
@@ -86,14 +88,14 @@ const queue = new Queue('myqueue', { connection: {} }, myBackendFactory);
 - `waiting-children` is a separate state used only by flows (`FlowProducer`): the parent job is not processed directly and moves to `wait`, `delayed` or `prioritized` once its last child completes. `failed` also results from a job stalling or the processor throwing.
 - Active jobs hold a lock so other workers do not process the same job; the lock is renewed periodically by the worker (default lock duration 30 seconds).
 - Redis must be configured with `maxmemory-policy=noeviction` (Redis backend).
-- Layers (v6.7.6 official page): (1) high-level classes (`Queue`, `Worker`, `QueueEvents`, `FlowProducer`, …) implement the public API, are datastore agnostic and depend only on the backend contract `IQueueBackend`; (2) backends implement every queue operation and perform each state transition atomically: the Redis backend (default) as Lua scripts, with workers blocking on a marker key (no polling) and working with Valkey and Dragonfly, and the PostgreSQL backend as SQL functions in a transaction, with workers blocking on a dedicated `LISTEN` connection and woken by producers using `NOTIFY`; (3) datastore clients handle the connections (ioredis, node-redis, Bun's Redis client or Valkey GLIDE for Redis, node-postgres for PostgreSQL).
-- The Lua and SQL scripts are shared by all the BullMQ SDKs (TypeScript, Python, Elixir, Rust, .NET and PHP), which are thin layers on top of them; this is what gives identical semantics across languages and lets one language add jobs and another process them on the same backend.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/architecture.md (tag v6.7.6, fetched 2026-11-14).
+- Layers (v6.9.1 official page): (1) high-level classes (`Queue`, `Worker`, `QueueEvents`, `FlowProducer`, …) implement the public API, are datastore agnostic and depend only on the backend contract `IQueueBackend`; (2) backends implement every queue operation and perform each state transition atomically: the Redis backend (default) as Lua scripts, with workers blocking on a marker key (no polling) and working with Valkey and Dragonfly, and the PostgreSQL backend as SQL functions in a transaction, with workers blocking on a dedicated `LISTEN` connection and woken by producers using `NOTIFY`; (3) datastore clients handle the connections (ioredis, node-redis, Bun's Redis client or Valkey GLIDE for Redis, node-postgres for PostgreSQL).
+- The Lua and SQL scripts are shared by all the BullMQ SDKs (TypeScript, Python, Elixir, Rust, .NET, Go and PHP), which are thin layers on top of them; this is what gives identical semantics across languages and lets one language add jobs and another process them on the same backend.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/architecture.md (tag v6.9.1, fetched 2026-12-23).
 - Migration (v5 → v6): the `Connection` class parameter formerly injectable as the third constructor argument was replaced by the optional `BackendFactory` argument (the `connection` option itself still takes `{ host, port }` etc.). APIs exposing Redis internals such as `Queue#client`, `Queue#redisVersion`, `Queue#databaseType`, `Worker#blockingClient` and `FlowProducer#client` were removed; reach the raw Redis client through `getBackend()` (a `RedisQueueBackend`).
 
 ## Related
 
 - [Going to production](./going-to-production.md)
-- [Architecture (official, v6.7.6)](https://docs.bullmq.io/guide/architecture)
+- [Architecture (official, v6.9.1)](https://docs.bullmq.io/guide/architecture)
 - [Parallelism and concurrency](./parallelism-and-concurrency.md)
 - [Troubleshooting](./troubleshooting.md)

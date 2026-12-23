@@ -24,9 +24,9 @@ await myQueue.resume();
 await myWorker.pause();
 ```
 
-The call above (TypeScript and Python) waits for all the jobs currently being processed by this worker to complete (or fail). Rust and Elixir pause calls return immediately while active jobs continue running; Rust has no `force` option, and Elixir's `force` option currently has no effect.
+The call above (TypeScript, Python and Go) waits for all the jobs currently being processed by this worker to complete (or fail); Go's `Pause` stops waiting when its `ctx` is done, and the worker stays paused. Rust and Elixir pause calls return immediately while active jobs continue running; Rust has no `force` option, and Elixir's `force` option currently has no effect.
 
-In TypeScript and Python, to return immediately while current jobs continue running:
+In TypeScript, Python and Go, to return immediately while current jobs continue running:
 
 ```typescript
 await myWorker.pause(true);
@@ -49,8 +49,8 @@ myWorker.resume();
 
 - Global pause uses the `pause()` method of the Queue instance; local pause uses the `pause()` method of the Worker instance.
 - A paused worker is idle and does not process new jobs until it is resumed.
-- The default behavior of waiting for in-flight jobs (TypeScript and Python) follows the same idea as graceful shutdown.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/workers/pausing-queues.md and https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/workers/graceful-shutdown.md (tag v6.7.6, fetched 2026-11-14).
+- The default behavior of waiting for in-flight jobs (TypeScript, Python and Go) follows the same idea as graceful shutdown.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/workers/pausing-queues.md and https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/workers/graceful-shutdown.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

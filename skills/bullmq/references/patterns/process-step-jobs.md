@@ -76,6 +76,7 @@ const worker = new Worker(
             step: Step.Finish,
           });
           step = Step.Finish;
+          break;
         }
         default: {
           throw new Error('invalid step');
@@ -251,9 +252,11 @@ const worker = new Worker(
 ## Notes
 
 - Manually moving jobs using special errors does not increment `attemptsMade`. That property is incremented on regular job completion or failure (including retries using a backoff strategy). This applies to `DelayedError`, `RateLimitError`, `WaitingChildrenError` and `WaitingError`. To control how many times a job is allowed to start processing, use the `maxStartedAttempts` option.
-- The official page also has .NET, Python and Rust tabs. In .NET, use `job.UpdateDataAsync`; `job.MoveToDelayedAsync(ts)` uses the job's own token automatically when none is given, and `DelayedException` (the counterpart of TypeScript's `DelayedError`) is thrown to signal the delay. The TypeScript and Python `moveToDelayed` still need the token to unlock; in Rust `job.move_to_delayed` always uses it and the processor returns `Error::Delayed` (v6.7.6 official page).
+- The official page also has .NET, Python and Rust tabs. In .NET, use `job.UpdateDataAsync`; `job.MoveToDelayedAsync(ts)` uses the job's own token automatically when none is given, and `DelayedException` (the counterpart of TypeScript's `DelayedError`) is thrown to signal the delay. The TypeScript and Python `moveToDelayed` still need the token to unlock; in Rust `job.move_to_delayed` always uses it and the processor returns `Error::Delayed` (v6.9.1 official page).
 - Save the step with `job.updateData` after each step completes; otherwise a retry re-executes from the beginning.
 - BullMQ Pro: this pattern can be handled with observables, in which case the next step does not need to be saved.
+- Elixir's `BullMQ.Job.move_to_delayed/3` also uses the job's token by default, and the processor returns `:delayed`. In Go, `job.MoveToDelayed` takes the delay, a `time.Duration`, instead of a timestamp, always uses the job's token, and the processor then returns `bullmq.ErrDelayed`.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/patterns/process-step-jobs.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

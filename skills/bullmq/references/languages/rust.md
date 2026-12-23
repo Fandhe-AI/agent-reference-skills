@@ -67,9 +67,9 @@ async fn main() -> bullmq::Result<()> {
 
 ## Notes
 
-- Install: the crate is published as `bullmq-official` and imported in code as `bullmq` (`use bullmq::{Queue, Worker};`); the `bullmq`, `bullmq-rust` and `bullmq-rs` names on crates.io belong to unrelated third-party crates (official page, v6.7.6). A previous version of this page showed `bullmq = "0.1"` / `cargo add bullmq`, which would install an unrelated crate.
+- Install: the crate is published as `bullmq-official` and imported in code as `bullmq` (`use bullmq::{Queue, Worker};`); the `bullmq`, `bullmq-rust` and `bullmq-rs` names on crates.io belong to unrelated third-party crates (official page, v6.9.1). A previous version of this page showed `bullmq = "0.1"` / `cargo add bullmq`, which would install an unrelated crate.
 - It uses the same Lua scripts and Redis data structures as the Node.js, Python, Elixir, .NET and PHP SDKs, so the SDKs are fully interoperable (also on Redis Cluster, as long as they use the same prefix).
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/rust/introduction.md (tag v6.7.6, fetched 2026-11-14)
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/rust/introduction.md (tag v6.9.1, fetched 2026-12-23)
 - Concurrency can be changed at runtime with `worker.set_concurrency(n)`.
 - Events are received through `mpsc::UnboundedReceiver<WorkerEvent>` instead of an EventEmitter.
 - Errors are handled with the `Result<T, Error>` type instead of exceptions.

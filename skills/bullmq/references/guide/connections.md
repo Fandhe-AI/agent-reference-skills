@@ -221,6 +221,20 @@ const worker = new Worker<MyData, MyResult>('myqueue', processor, opts);
 
 The returned constructors extend the regular classes and use `createMyBackend` automatically. See "Typed jobs and event results" in the PostgreSQL backend page for why this is needed and for the explicit type-argument form.
 
+#### Extending the Redis backend and connection (6.8.0+)
+
+`createRedisBackendFactory` builds a Redis `BackendFactory` that instantiates the given connection and backend classes, so extensions can reuse the Redis connection handling (shared/duplicated clients, blocking connections and their names) while providing their own scripts and backend behaviour. `Connection` (optional, default `RedisConnection`) is used for both the main and the blocking connection; `Backend` is a `RedisQueueBackend` class. Subclasses must keep the same constructor. `createRedisBackend` is `createRedisBackendFactory()`.
+
+```typescript
+const createMyBackend = createRedisBackendFactory({
+  Connection: MyRedisConnection,
+  Backend: MyRedisQueueBackend,
+});
+const queue = new Queue('paint', { connection }, createMyBackend);
+```
+
+A `RedisQueueBackend` subclass can also override the protected methods `decodeJob`, `toNextJobData` and `getInfrastructureKeySuffixes`.
+
 #### Built-in PostgreSQL backend
 
 BullMQ ships with a ready-made PostgreSQL backend (`createPostgresBackend`) that runs the full `Queue` / `Worker` / `QueueEvents` / `FlowProducer` API on PostgreSQL instead of Redis. See the PostgreSQL backend page for requirements, connection options, schema and migrations.
@@ -245,6 +259,9 @@ BullMQ ships with a ready-made PostgreSQL backend (`createPostgresBackend`) that
 - v6: `ioredis` is no longer a direct dependency of BullMQ but an optional peer dependency (as are `redis`, `pg`, `bullmq-otel`); install `ioredis` explicitly when using Redis.
 - Anything reached through `getBackend()` is outside the datastore-agnostic contract and may differ between backends; prefer the high-level `Queue` / `Worker` / `FlowProducer` API.
 - Building a production-grade custom backend is substantial work: implement the full `IQueueBackend` contract with correct atomicity, locking, timing and event semantics, and validate with the adapter-conformance and full BullMQ test suites.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/utils/create-backend.ts (tag v6.9.1, fetched 2026-12-23).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/classes/redis-queue-backend.ts (tag v6.9.1, fetched 2026-12-23).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/connections.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

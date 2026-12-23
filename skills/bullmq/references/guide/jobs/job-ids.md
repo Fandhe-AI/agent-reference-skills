@@ -28,14 +28,16 @@ queueEvents.on('duplicated', ({ jobId }) => {
 });
 ```
 
-## 注意点
+## Notes
 
 - ジョブ ID にコロン `:` を含めることはできない（内部的にセパレータとして使用）
 - `removeOnComplete` / `removeOnFail` で削除されたジョブの ID は再利用可能
+- Jobs that are still kept do count as duplicates, and that includes failed jobs. With the default `removeOnFail: false`, a job that failed keeps its id, so adding a job with the same id again is ignored. To run it again, call `retry()` on the existing job (see [Retrying failing jobs](./retrying-jobs.md)), or remove it before adding it.
 - カスタム ID を使う場合、一意性の管理はアプリケーション側の責任
 - Flow 内のジョブに `jobId` を指定する場合もコロン制約に注意
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/jobs/job-ids.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+## Related
 
 - [Deduplication](./deduplication.md)
 - [Auto-removal of jobs](../queues/auto-removal-of-jobs.md)

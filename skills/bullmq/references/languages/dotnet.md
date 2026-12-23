@@ -119,6 +119,7 @@ var pg = new PostgresOptions
 {
     ConnectionString = "Host=localhost;Database=mydb;Username=postgres;Password=postgres",
     // Schema = "bullmq", // optional, this is the default
+    // PoolSize = 20,     // optional, max pooled query connections
 };
 
 await using var queue = new Queue("emails", new QueueOptions { Postgres = pg });
@@ -128,6 +129,10 @@ await using var worker = new Worker("emails", async (job, ct) => "sent",
     new WorkerOptions { Postgres = pg, Concurrency = 5 });
 ```
 
+Queries run on a connection pool shared by every queue, worker and `QueueEvents` in the process that uses the same connection string and schema. Size it with `PoolSize` (default 20) or `Maximum Pool Size` in the connection string; each worker and `QueueEvents` also keeps one dedicated `LISTEN` connection outside the pool, so size the server's `max_connections` accordingly (pooling: .NET 1.3.3+).
+
+Migrations are recorded in the schema's `migration` ledger, shared with the other BullMQ SDKs, so a schema initialized by any of them can be used from .NET and vice versa (.NET 1.3.7+). A schema that requires a newer BullMQ major version is refused with a `SchemaVersionMismatchException`. Schemas migrated by earlier .NET releases, which used a `bullmq_migration` ledger, are adopted automatically on first use. The legacy table is kept up to date for older .NET instances and can be dropped once every instance has been upgraded.
+
 Read more about how this backend works in the PostgreSQL backend category of this skill's guide.
 
 ## Notes
@@ -136,9 +141,9 @@ Read more about how this backend works in the PostgreSQL backend category of thi
 
 Queues created with the .NET package are fully interoperable with the other BullMQ SDKs (Node.js, Python, Elixir, Rust and PHP) as long as they use the same backend and prefix (Redis) or schema (PostgreSQL).
 
-For more details, see the [.NET README](https://github.com/taskforcesh/bullmq/tree/v6.7.6/dotnet) on GitHub.
+For more details, see the [.NET README](https://github.com/taskforcesh/bullmq/tree/v6.9.1/dotnet) on GitHub.
 
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/dotnet/introduction.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/dotnet/introduction. The page first appears in the docs between v6.3.15 and v6.7.6; the .NET SDK package is NuGet `BullMQ`.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/dotnet/introduction.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/dotnet/introduction. The page first appears in the docs between v6.3.15 and v6.7.6; the .NET SDK package is NuGet `BullMQ`.
 - Requires .NET 8.0 or newer and Redis 6.2+ (or a compatible server such as Valkey or Dragonfly) or PostgreSQL 13+.
 
 ## Related
@@ -146,4 +151,4 @@ For more details, see the [.NET README](https://github.com/taskforcesh/bullmq/tr
 - [Introduction](../guide/introduction.md)
 - [Guide](../guide/README.md)
 - [PostgreSQL backend](../guide/postgresql-backend/postgresql-backend.md)
-- [.NET introduction (official, v6.7.6)](https://docs.bullmq.io/dotnet/introduction)
+- [.NET introduction (official, v6.9.1)](https://docs.bullmq.io/dotnet/introduction)
