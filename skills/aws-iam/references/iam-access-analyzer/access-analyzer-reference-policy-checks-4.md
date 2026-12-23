@@ -276,6 +276,61 @@ In programmatic calls to the AWS CLI or AWS API, the finding for this check incl
 
 Add a condition that limits `dynamodb:ReturnValues` to `NONE`, `UPDATED_OLD`, or `UPDATED_NEW` in the same statement as the `dynamodb:Attributes` condition. Without this limit, a write that sets `dynamodb:ReturnValues` to `ALL_OLD` or `ALL_NEW` returns the entire item, including attributes outside the ones you allowed.
 
+### Security Warning – IAM permissions management with NotResource
+
+**Issue code:** IAM\_PERMISSIONS\_MANAGEMENT\_WITH\_NOT\_RESOURCE
+
+**Finding type:** SECURITY\_WARNING
+
+**Finding details**
+
+In the AWS Management Console, the finding for this check includes the following message:
+
+```
+IAM Permissions Management With NotResource: Using {{actions}} with NotResource can be overly permissive because it can allow changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.
+```
+
+In programmatic calls to the AWS CLI or AWS API, the finding for this check includes the following message:
+
+```json
+"findingDetails": "Using {{actions}} with NotResource can be overly permissive because it can allow changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them."
+```
+
+**Resolving the security warning**
+
+IAM permissions management actions let a principal create or change the permissions of IAM identities and policies. For example, `iam:AttachRolePolicy`, `iam:PutUserPolicy`, and `iam:CreatePolicyVersion` let a principal attach, add, or edit the policies that define what an IAM role, user, or group can do. If you use these actions in a policy with the `NotResource` element, your principals can change the permissions of every IAM identity or policy that isn't listed in `NotResource`. That includes identities and policies you didn't intend to grant access to. A principal can then grant administrator access to itself or to other identities. To restrict these permissions, add the `iam:PolicyARN` or `iam:PermissionsBoundary` condition key to your statement for the actions that support them. You can also replace `NotResource` with a `Resource` element that lists specific ARNs.
+
+**Related terms**
+- [Available keys for IAM](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentityandaccessmanagementiam.html#awsidentityandaccessmanagementiam-policy-keys)
+- [NotResource element](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_notresource.html)
+
+### Security Warning – IAM permissions management with star in resource
+
+**Issue code:** IAM\_PERMISSIONS\_MANAGEMENT\_WITH\_STAR\_IN\_RESOURCE
+
+**Finding type:** SECURITY\_WARNING
+
+**Finding details**
+
+In the AWS Management Console, the finding for this check includes the following message:
+
+```
+IAM Permissions Management With Star In Resource: Using {{actions}} with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them.
+```
+
+In programmatic calls to the AWS CLI or AWS API, the finding for this check includes the following message:
+
+```json
+"findingDetails": "Using {{actions}} with wildcards (*) in the resource can be overly permissive because it allows changing the permissions of multiple IAM roles, users, groups, or policies, including granting administrator access. We recommend that you add the iam:PolicyARN or iam:PermissionsBoundary condition key to your statement for the actions that support them."
+```
+
+**Resolving the security warning**
+
+IAM permissions management actions let a principal create or change the permissions of IAM identities and policies. For example, `iam:AttachRolePolicy`, `iam:PutUserPolicy`, and `iam:CreatePolicyVersion` let a principal attach, add, or edit the policies that define what an IAM role, user, or group can do. If you use these actions in a policy with a wildcard (\*) in the `Resource` element, your principals can change the permissions of every IAM identity or policy that matches the wildcard. That includes identities and policies you didn't intend to grant access to. A principal can then grant administrator access to itself or to other identities. To restrict these permissions, add the `iam:PolicyARN` or `iam:PermissionsBoundary` condition key to your statement for the actions that support them. You can also replace the wildcard with specific resource ARNs.
+
+**Related terms**
+- [Available keys for IAM](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsidentityandaccessmanagementiam.html#awsidentityandaccessmanagementiam-policy-keys)
+
 ### Suggestion – Empty array action
 
 **Issue code:** EMPTY\_ARRAY\_ACTION
@@ -1207,7 +1262,7 @@ The `aud` (audience) claim key is a unique identifier for your app that is issue
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
 - This page is part 4 of 4 of one official page; the sections are kept in the source order and the check headings are demoted by one level. Parts 1 to 3 hold the earlier checks.
 - Part 4 of 4 of https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html
 <!-- markdownlint-disable MD037 -->
