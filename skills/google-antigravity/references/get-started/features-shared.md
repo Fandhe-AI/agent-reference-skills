@@ -32,7 +32,7 @@ By default, agents ask before sensitive actions and limit their file access to y
 
 ### Orchestrator
 
-Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (such as Gemini 4 Hydrogen) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. See the Orchestrator page for plans and customization.
+Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (**Gemini Helium** by default, falling back to **Gemini Hydrogen**) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. See the Orchestrator page for plans and customization.
 
 ### Subagents
 
@@ -106,7 +106,7 @@ Plugins are namespaced bundles that can contain skills, agents, rules, MCP serve
 
 - Antigravity skills (`SKILL.md`), rules, MCP servers, hooks, plugins and subagents are Antigravity's own mechanisms; they are separate products from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage) and Gemini CLI (google-gemini-cli).
 - The `.agents/skills` path used for Antigravity skills is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills placed there are visible to Antigravity.
-- Source: https://antigravity.google/docs/features (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/features (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 

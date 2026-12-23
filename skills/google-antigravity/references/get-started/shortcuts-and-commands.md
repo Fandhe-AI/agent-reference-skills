@@ -61,18 +61,18 @@ agy -p "prompt"
 | Ctrl + D | Exit the active Antigravity CLI session |
 | Esc | Exit diff inspector or close active overlay |
 
-### IDE authentication configuration (`auth.type`)
+### ACP sign-in methods
 
-| Auth type (`auth.type`) | Account tier | Description |
-| --- | --- | --- |
-| `"oauth-personal"` | Individual Google Accounts | Authenticates personal Free, Pro, and Ultra plans. |
-| `"oauth-business"` | Gemini Enterprise (Preview) | Authenticates corporate identity with `gcp.project` and `gcp.location`. |
-| `"gemini-api-key"` | Gemini API | Authenticates using a Gemini API key. |
-| `"agent-platform"` | Agent Platform (Preview) | Authenticates with Gemini Enterprise Agent Platform via API key or ADC. |
+| Method | ID |
+| --- | --- |
+| Continue with Google (personal Google Accounts and Gemini Enterprise) | `oauth-personal` |
+| Gemini API key | `gemini-api-key` |
+| Gemini Enterprise Agent Platform | `agent-platform` |
+| Log in from the terminal | `terminal-login` |
 
 ## Notes
 
-- Source inconsistency kept verbatim: this table marks `oauth-business` as "Gemini Enterprise (Preview)", while other pages describe enterprise support in IDE extensions as GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse.
+- The ACP sign-in methods come from https://antigravity.google/docs/ide/extensions/acp (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23); the earlier `auth.type` table is no longer in the official docs.
 - The Quickstart's "Additional resources" cards link to: Learn with Antigravity, Features guide, Permissions, Choose a model (App); Best practices, CLI troubleshooting, CLI reference (CLI); IDE extensions overview, Visual Studio Code, IntelliJ-based IDEs, Enterprise governance (IDEs); SDK quickstart, Authentication, Models and configuration, API reference (SDK).
 - Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07)
 

@@ -120,7 +120,7 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| `/codesearch` | Searches the code in your workspace without leaving the session. | CLI |
+| `/codesearch` | Removed from Antigravity CLI; ask the agent to search your workspace instead. | CLI |
 | `/voice` | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | `/diff` | Shows workspace changes, commit history, and the agent's turns in an interactive diff viewer. | CLI |
 | `/context` | Shows how much of the model's context window the conversation uses. | CLI |
@@ -137,7 +137,7 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 ## Notes
 
 - Antigravity CLI (`agy`) is a separate product from Gemini CLI (`gemini`, google-gemini-cli skill), Claude Code, OpenAI Codex (openai-codex) and OpenCode (opencode-usage); its slash commands, modes and permissions are Antigravity's own.
-- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 

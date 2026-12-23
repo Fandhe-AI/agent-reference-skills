@@ -37,7 +37,7 @@ The agent runs in the **Agent** side panel on the right side of the editor. Pres
 
 ### Sign in
 
-Sign in with your personal Google Account or **Gemini Enterprise** credentials when prompted in the Antigravity panel or settings. Enterprise support is available in IDE extensions: GA in VS Code, Visual Studio, JetBrains, Zed, Xcode, and Eclipse, and in **Preview** for Android Studio.
+Sign in with your personal Google Account, Google Workspace account, or **Gemini Enterprise** credentials (business and enterprise sign-in is available in IDE extensions for VS Code, Visual Studio, JetBrains, Android Studio, Zed, Xcode, and Eclipse) when prompted in the Antigravity panel or settings.
 
 ### Open the agent panel
 
@@ -58,9 +58,8 @@ Editor commands and shortcuts:
 
 ## Notes
 
-- Source inconsistency kept verbatim: the Getting started page lists Android Studio enterprise support as Preview, while `oauth-business` is labeled Preview in the authentication-type table of the same page.
 - Antigravity IDE (standalone) is not supported for enterprise deployments; see the enterprise pages.
-- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 
