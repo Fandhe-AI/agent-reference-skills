@@ -251,10 +251,12 @@ output:
 
 Basic example (body):
 
+Adapted (not in the official docs): the quotes around the variable names are removed, because quoted values are literal strings.
+
 ```text
 Describe this image
 
-{{media type="mimeType" data="imageData"}}
+{{media type=mimeType data=imageData}}
 ```
 
 Complex example, with URLs and base64-encoded inline data:
@@ -273,6 +275,8 @@ input:
 ---
 ```
 
+Adapted (not in the official docs): the quotes around `this`, `mime_type`, and `contents` are removed. The fixed URL stays quoted.
+
 ```text
 {{role "system"}}
 Use the following image as the basis for comparisons
@@ -282,11 +286,11 @@ Use the following image as the basis for comparisons
 What do the following images have in common?
 
 {{#each image_urls}}
-  {{media url="this"}}
+  {{media url=this}}
 {{/each}}
 
 {{#each inline_images}}
-  {{media type="mime_type" data="contents"}}
+  {{media type=mime_type data=contents}}
 {{/each}}
 ```
 
@@ -418,8 +422,8 @@ const text = response.text();
 | `{{#if}}`, `{{else}}`, `{{#unless}}`, `{{#each}}` | Conditionals and loops |
 | `@first`, `@last` | True on the first or last item of an `#each` block |
 | `@index` | Zero-based index of the current element |
-| `{{media url}}` | File provided by URL |
-| `{{media type="mime_type" data="contents"}}` | Inline file |
+| `{{media url=imageUrl}}` | File provided by URL (`imageUrl` is an input variable) |
+| `{{media type=mime_type data=contents}}` | Inline file (`mime_type` and `contents` are input variables) |
 | `name?` | Optional schema field (also made nullable) |
 | `name(array, description)`, `(object, ...)`, `(enum, ...)` | Arrays, objects and enums |
 
@@ -444,6 +448,11 @@ const text = response.text();
 - Conditionals accept only a variable reference: `{{#if isVipCustomer}}` works, `{{#if customer.type == 'vip'}}` does not. A non-boolean variable acts as an "is not null" check.
 - Output schemas do **not** yet support constraining the output to a list of enums.
 - The official pages do not fully agree. The complex output example here uses a `(*)` wildcard field, while the [best practices page](./server-prompt-templates-best-practices-and-considerations.md) lists wildcard field definitions with `*` as not yet supported. The same page lists the JSON schema specification in frontmatter as not yet supported (OpenAPI only), while the complex input example here uses `type` / `properties` / `required` keywords. Test such templates before you rely on them.
+
+### Media
+
+- Adapted: the official page writes `{{media url="this"}}`, `{{media type="mimeType" data="imageData"}}`, `{{media type="mime_type" data="contents"}}`, and, in its syntax table, `{{media url}}`. The page says that templates use a Dotprompt-based syntax with Handlebars expressions. In [Handlebars](https://handlebarsjs.com/guide/expressions.html#literal-arguments), a quoted hash argument is a literal string, so the model would get the text `this` instead of the URL. The [Dotprompt `media` tests](https://github.com/google/dotprompt/blob/97751971e864662d67bc329911cce9f4dfab378c/spec/helpers/media.yaml) pass variables without quotes.
+- This was not run against Firebase. Test the template in the console before you use it.
 
 ### Tools
 
