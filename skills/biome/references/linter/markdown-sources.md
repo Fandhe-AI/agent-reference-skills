@@ -45,8 +45,8 @@ Mapping between Biome rules and the rules of other tools. Enable a rule under `l
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/markdown/sources/`) redirects to `/linter/rules/#markdown` on the new site. The official 2.6 page is one table for all languages; this page extracts only the Markdown entries from the "Sources" line of each rule page (`rules/<kebab>/markdown.mdx`).
-- Targets Biome 2.6.10: 6 mapping rows (@eslint/markdown 1, ESLint 1, markdownlint 4) and 1 Biome-specific rule.
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/markdown/sources/`) redirects to `/linter/rules/#markdown` on the new site. The official 2.6 page is one table for all languages; this page extracts only the Markdown entries from the "Sources" line of each rule page (`rules/<kebab>/markdown.mdx`).
+- Targets Biome 2.6.12: 6 mapping rows (@eslint/markdown 1, ESLint 1, markdownlint 4) and 1 Biome-specific rule.
 - Some Biome rules have fewer options than the original. `(inspired)` means the rule is inspired by the original and does not behave identically (the rule page says "Inspired from"); no suffix means "Same as".
 - Additions since the 2.5.15 page: @eslint/markdown `no-multiple-h1` to `useSingleTopLevelHeading`; ESLint `unicode-bom` to `useConsistentUnicodeBom`.
 

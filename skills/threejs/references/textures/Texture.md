@@ -42,9 +42,9 @@ const texture = new THREE.Texture(
 | `uuid` | string | — | UUID of the texture |
 | `name` | string | `''` | Optional name |
 | `source` | TextureSource (named `Source` before r186) | — | Underlying data source; can be shared across textures |
-| `width` | number | — | Width in pixels |
-| `height` | number | — | Height in pixels |
-| `depth` | number | — | Depth in pixels |
+| `width` | number | — | Width in pixels; `0` for cube textures and when no image is set |
+| `height` | number | — | Height in pixels; `0` for cube textures and when no image is set |
+| `depth` | number | — | Depth in pixels, read from `image.depth`; `0` if the image has no depth |
 | `offset` | Vector2 | `(0,0)` | UV offset per repetition |
 | `repeat` | Vector2 | `(1,1)` | Repetition count |
 | `rotation` | number | `0` | Rotation around `center` in radians |
@@ -76,7 +76,7 @@ const texture = new THREE.Texture(
 
 | Signature | Description |
 |-----------|-------------|
-| `.addUpdateRange(start, count)` | Add a GPU update range for data textures |
+| `.addUpdateRange(start, count)` | Add a GPU update range for data textures. `start` and `count` are array element indices / counts. Ranges assume four components per texel (currently only `RGBAFormat`), each range must stay within a single row (add one range per row), and they are only supported in `WebGLRenderer` |
 | `.clearUpdateRanges()` | Clear all update ranges |
 | `.updateMatrix()` | Recompute the UV transformation matrix |
 | `.transformUv(uv)` | Apply UV transform to a Vector2 |
@@ -89,11 +89,11 @@ const texture = new THREE.Texture(
 
 - After initial use, a texture's `dimensions`, `format`, and `type` cannot be changed. Call `.dispose()` and create a new instance instead.
 - Always call `.dispose()` when a texture is no longer needed to free GPU memory.
-- Set `needsUpdate = true` after modifying texture data to trigger re-upload.
+- Set `needsUpdate = true` after modifying texture data to trigger re-upload. Changing sampling or upload parameters (wrap modes, filters, anisotropy, `flipY`) after the initial use also requires it.
 - Textures of a render target (`isRenderTargetTexture`) are managed by the render target: calling `.dispose()` on such a texture only dispatches the dispose event and frees no GPU resources. Use `RenderTarget#dispose()`.
 - `mipmapsAutoUpdate` and `isPMREMTexture` are copied by `copy()`; `mipmapsAutoUpdate` is also serialized by `toJSON()`.
 - Migration (r186 → r187): `mipmapsAutoUpdate` is new (https://github.com/mrdoob/three.js/pull/34630). `CubeUVReflectionMapping` was removed from the `mapping` options because PMREMs are now cube render targets (flagged with `isPMREMTexture`) (https://github.com/mrdoob/three.js/pull/34585).
-- Source: https://threejs.org/docs/pages/Texture.html (three.js r187, `src/textures/Texture.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/Texture.html (three.js r188, `src/textures/Texture.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

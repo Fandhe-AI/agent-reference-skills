@@ -7,6 +7,7 @@ Loads a `Texture` from an image file. Internally uses `ImageLoader`. The most co
 ```js
 const loader = new THREE.TextureLoader();
 const texture = await loader.loadAsync( 'textures/land_ocean_ice_cloud_2048.jpg' );
+texture.colorSpace = THREE.SRGBColorSpace;
 const material = new THREE.MeshBasicMaterial( { map: texture } );
 ```
 
@@ -23,7 +24,7 @@ const material = new THREE.MeshBasicMaterial( { map: texture } );
 - The returned `Texture` object can be assigned immediately; the texture data appears in the scene once loading completes.
 - For HDR / EXR images use `HDRLoader` / `EXRLoader` instead.
 - Migration (r186 → r187): the `onLoad`, `onProgress` and `onError` callbacks are documented as optional (https://github.com/mrdoob/three.js/pull/34730).
-- Source: https://threejs.org/docs/pages/TextureLoader.html (three.js r187, `src/loaders/TextureLoader.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/TextureLoader.html (three.js r188, `src/loaders/TextureLoader.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

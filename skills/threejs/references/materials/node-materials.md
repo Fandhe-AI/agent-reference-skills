@@ -38,7 +38,10 @@ material.backdropNode    = saturation(viewportSharedTexture().rgb, 0); // filter
 | `depthNode` | Node\<float\> | `null` | Override fragment depth |
 | `alphaTestNode` | Node\<float\> | `null` | Override alpha test threshold |
 | `lightsNode` | LightsNode | `null` | Selective lighting control |
-| `aoNode` | Node\<float\> | `null` | Override AO |
+| `aoNode` | Node\<float\> | `null` | Override AO (`1` = no occlusion, `0` = full occlusion) |
+| `lightMapNode` | Node\<vec3\> | `null` | Override the light map (by default from `lightMap` / `lightMapIntensity`), e.g. the output of a denoiser |
+| `castShadowPositionNode` | Node\<vec3\> | `null` | Override the local vertex position used when rendering into shadow maps (default: `positionNode` if set, else `positionLocal`) |
+| `receivedShadowPositionNode` | Node\<vec3\> | `null` | Override the position used to look up shadow maps when receiving shadows (default: `positionWorld`) |
 | `envNode` | Node\<vec3\> | `null` | Override environment lighting |
 | `castShadowNode` | Node\<vec4\> | `null` | Control shadow casting (colored shadows) |
 | `receivedShadowNode` | function | `null` | Control shadow receiving |
@@ -92,10 +95,10 @@ Extends `MeshPhysicalMaterial` properties with one `Node` override per physical 
 
 | Name | Type | Description |
 |------|------|-------------|
-| `anisotropyNode` | Node\<float\> | Override anisotropy |
+| `anisotropyNode` | Node\<vec2\> | Override anisotropy with a tangent-space vector: direction = anisotropy direction, length = strength `[0,1]` |
 | `clearcoatNode` | Node\<float\> | Override clearcoat |
 | `clearcoatRoughnessNode` | Node\<float\> | Override clearcoat roughness |
-| `clearcoatNormalNode` | Node\<vec3\> | Override clearcoat normal |
+| `clearcoatNormalNode` | Node\<vec3\> | Override clearcoat normal (must return a view-space normal) |
 | `iridescenceNode` | Node\<float\> | Override iridescence |
 | `iridescenceIORNode` | Node\<float\> | Override iridescence IOR |
 | `iridescenceThicknessNode` | Node\<float\> | Override iridescence thickness (by default from `iridescenceThicknessMinimum`, `iridescenceThicknessMaximum` and `iridescenceThicknessMap`) |
@@ -112,9 +115,23 @@ Extends `MeshPhysicalMaterial` properties with one `Node` override per physical 
 | `iorNode` | Node\<float\> | Override IOR |
 | `isMeshPhysicalNodeMaterial` | boolean | Read-only type testing flag |
 
-Feature flags (boolean, default `true`): `useAnisotropy`, `useClearcoat`, `useDispersion`, `useIridescence`, `useSheen`, `useTransmission`.
+Feature flags (boolean, readonly, default `false`): `useAnisotropy`, `useClearcoat`, `useDispersion`, `useIridescence`, `useRetroreflection`, `useSheen`, `useTransmission`.
 
 `useDiffuseRoughness` (boolean getter, default `false`) is `true` when `diffuseRoughness > 0` or `diffuseRoughnessNode` is set; the lighting model then uses EON rough diffuse reflection.
+
+---
+
+## VolumeNodeMaterial
+
+Renders a raymarched volume that is only lit by point, spot and rect area lights; directional, ambient and environment lighting are ignored. Rays start where they enter the geometry's bounding box (or at the camera if inside); if `depthNode` is set it is used as the scene depth at which rays end.
+
+| Name | Type | Description |
+|------|------|-------------|
+| `steps` | number | Raymarching steps taken by the longest ray (the bounding box diagonal); shorter rays take fewer steps at the same spacing |
+| `offsetNode` | Node | Offsets the ray distance, as a fraction of one step (e.g. per-pixel noise in `[0,1)` against banding) |
+| `scatteringNode` | function \| FunctionNode | Receives `{ positionRay }` (world space) and returns the volume density for the step |
+| `scatteringEmissiveNode` | function \| FunctionNode | Receives `{ positionRay }` and returns light emitted for the step, regardless of scene lights (default `null`) |
+| `scatteringAnisotropyNode` | Node\<float\> | Forward/backward scattering in `[-1,1]`; isotropic by default. Ignored by rect area lights |
 
 ---
 
@@ -137,8 +154,9 @@ material.roughnessNode = texture(roughnessMap).r;
 - Use TSL accessor functions (e.g., `materialMetalness`, `materialRoughness`) when you want to *modify* rather than fully *replace* the existing value
 - All `*NodeMaterial` classes still accept the same constructor parameters as their classic equivalents
 - Migration (r186 → r187): `MeshLambertNodeMaterial`, `MeshPhongNodeMaterial` and `MeshToonNodeMaterial` gained `emissiveNode` (https://github.com/mrdoob/three.js/pull/35059); `MeshPhysicalNodeMaterial` gained `diffuseRoughnessNode` (https://github.com/mrdoob/three.js/pull/34379). Use `materialEmissive` to modify rather than replace the emissive color.
+- Migration (r187 → r188): added `lightMapNode` and `VolumeNodeMaterial.scatteringAnisotropyNode`; `castShadowPositionNode` / `receivedShadowPositionNode` are documented as `vec3`; `MeshPhysicalNodeMaterial` feature flags are readonly and default to `false`.
 - `NodeMaterial.positionNode` JSDoc (r187) clarifies that the default local positions already include instancing and batching (https://github.com/mrdoob/three.js/pull/34981).
-- Source: https://threejs.org/docs/pages/NodeMaterial.html (three.js r187, `src/materials/nodes/NodeMaterial.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/NodeMaterial.html (three.js r188, `src/materials/nodes/NodeMaterial.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ### NodeMaterialInstance
 

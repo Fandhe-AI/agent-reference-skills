@@ -11,7 +11,7 @@ Pin the exact version in `package.json` instead of using range operators:
 ```json
 {
   "devDependencies": {
-    "@biomejs/biome": "2.6.10"
+    "@biomejs/biome": "2.6.12"
   }
 }
 ```
@@ -51,7 +51,7 @@ Fixes to lint rules and formatting layouts can make your scripts fail, and even 
 
 - Fixes to lint rules, formatting layouts, etc. might prevent your scripts from passing; saving the exact version is highly recommended
 - Pinning ensures every team member and CI environment use the same Biome version. Even patch releases can result in slightly different formatting or linting results
-- The `2.6.10` in the snippet is the version this skill targets; use the version you actually adopt
+- The `2.6.12` in the snippet is the version this skill targets; use the version you actually adopt
 - With the 2.6 site reorganization, `/internals/versioning` was merged into `/installation/upgrade-biome#versioning` and its text was greatly simplified. Details of the old page (removing or deprecating rules is a minor change; improved documentation and diagnostic wording are patch changes) and the VS Code extension version-parity rule (even = stable, odd = preview) are not in the 2.6.10 official docs; whether the VS Code parity rule still applies is unconfirmed.
 - Source: https://biomejs.dev/installation/upgrade-biome/#versioning (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
 

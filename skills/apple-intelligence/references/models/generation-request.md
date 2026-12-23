@@ -30,8 +30,9 @@ init(id:transcript:enabledTools:schema:generationOptions:contextOptions:metadata
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - This is the input payload that `LanguageModelExecutor.respond(to:model:streamingInto:)` handles. It bundles everything the executor needs to translate a framework call into a backend request, such as the conversation so far and which tools are available.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

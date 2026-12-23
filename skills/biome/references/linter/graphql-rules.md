@@ -59,8 +59,8 @@ Rules are enabled with `linter.rules.<group>.<rule>` in `biome.json`. The follow
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/graphql/rules/`) redirects to `/linter/rules/#graphql` on the new site
-- Targets Biome 2.6.10. Row counts in the GraphQL section: correctness 7 / nursery 1 / style 7 / suspicious 4, 19 in total (there are also 19 individual pages `rules/*/graphql.mdx`)
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/graphql/rules/`) redirects to `/linter/rules/#graphql` on the new site
+- Targets Biome 2.6.12. Row counts in the GraphQL section: correctness 7 / nursery 1 / style 7 / suspicious 4, 19 in total (there are also 19 individual pages `rules/*/graphql.mdx`)
 - `noDuplicateArgumentNames` / `noDuplicateEnumValueNames` / `noDuplicateInputFieldNames` / `noDuplicateVariableNames` / `noDuplicateGraphqlOperationName` / `useGraphqlNamedOperations` / `useLoneAnonymousOperation` were promoted from nursery (`noDuplicateGraphqlOperationName` is in suspicious)
 - Differences from the list as of 2.5.15: `noDuplicateFieldDefinitionNames` was promoted from nursery to correctness (recommended), and `useConsistentUnicodeBom` was added to nursery
 - Correction: the old page listed `noDuplicateGraphqlOperationName` as recommended, but the 2.6.10 list and the rule page ("This rule isn't recommended") say it is not recommended

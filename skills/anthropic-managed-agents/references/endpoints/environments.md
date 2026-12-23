@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/environments/create, /list, /retrieve, /update, /delete, /archive, /work/list, /work/poll, /work/retrieve, /work/ack, /work/heartbeat, /work/stats, /work/stop, /work/update / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/environments/create, /list, /retrieve, /update, /delete, /archive, /work/list, /work/poll, /work/retrieve, /work/ack, /work/heartbeat, /work/stats, /work/stop, /work/update / last verified: 2026-08-07 (`anthropic-version` header updated 2026-12-23) -->
 
 # Environments API
 
@@ -26,7 +26,7 @@ An `environment` defines the container configuration (`cloud` sandbox managed by
 ```bash
 curl https://api.anthropic.com/v1/environments \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{
