@@ -18,7 +18,7 @@ GitHub Apps は GitHub の機能を拡張するための公式に推奨される
 
 - ブロードなスコープベースの権限
 - ユーザーのアクセス可能なすべてのリソースにアクセス
-- トークンは取り消されるまで有効
+- ユーザーアクセストークンは既定で 8 時間で失効し refresh token で更新（期限なしに設定した既存アプリのトークンは取り消されるまで有効）
 - ユーザーコンテキストが常に必要
 - 新規開発では GitHub Apps を推奨
 
@@ -41,12 +41,13 @@ GitHub Apps は GitHub の機能を拡張するための公式に推奨される
 
 ## 権限モデル
 
-GitHub Apps は 3 つのカテゴリの権限を持つ。
+GitHub Apps は 4 つのカテゴリの権限を持つ。
 
 | カテゴリ | 例 |
 |---------|-----|
 | **リポジトリ権限** | Contents, Issues, Pull requests, Actions, Checks, Deployments, Pages |
 | **Organization 権限** | Members, Projects, Administration, Custom properties |
+| **Enterprise 権限** | Enterprise organization installations |
 | **ユーザー権限** | Email addresses, Followers, GPG keys, SSH keys |
 
 各権限は以下のアクセスレベルを設定できる:

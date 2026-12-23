@@ -17,4 +17,4 @@
 | Dataform part 1 | 15 roles, permission index: 61 rows | [dataform-1.md](./dataform-1.md) |
 | Dataform part 2 | permission index: 37 rows | [dataform-2.md](./dataform-2.md) |
 | Dataprep by Trifacta | 3 roles, permission index: 1 row | [dataprep.md](./dataprep.md) |
-| Gemini Data Analytics | 9 roles, permission index: 16 rows | [geminidataanalytics.md](./geminidataanalytics.md) |
+| Gemini Data Analytics | 9 roles, permission index: 18 rows | [geminidataanalytics.md](./geminidataanalytics.md) |

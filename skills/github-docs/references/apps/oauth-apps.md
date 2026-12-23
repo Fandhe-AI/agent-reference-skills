@@ -10,7 +10,7 @@ GitHub は新規開発では **GitHub Apps** の使用を推奨している。Gi
 
 | 側面 | GitHub Apps | OAuth Apps |
 |------|-------------|------------|
-| **トークンの有効期間** | 1 時間で失効（IAT） | 取り消されるまで有効 |
+| **トークンの有効期間** | 1 時間で失効（IAT） | 既定で 8 時間で失効し refresh token で更新（期限なしに設定した既存アプリのトークンは取り消されるまで有効） |
 | **認証方式** | 秘密鍵 + JWT | リクエストトークン → アクセストークン（Web リダイレクト） |
 | **ユーザー識別** | Bot として識別（例: `@app-name[bot]`） | 認証ユーザーとして識別（例: `@octocat`） |
 | **独立動作** | ユーザーなしで動作可能 | ユーザーコンテキストが必要 |
@@ -63,7 +63,12 @@ GitHub は新規開発では **GitHub Apps** の使用を推奨している。Gi
 
 ## Enterprise での例外
 
-OAuth App は Enterprise レベルのリソースアクセスに適している場合がある。GitHub App にはまだ Enterprise レベルの権限が付与できないため、Enterprise 管理操作には OAuth App が必要な場合がある。
+GitHub App の enterprise installation は一般提供されており（2026-10-23）、enterprise 権限を要求する App を enterprise owner がインストールできる。enterprise installation が付与するのは enterprise 権限だけで、organization / repository の権限は含まない（必要なら organization にもインストールする）。enterprise installation は Webhook を受け取れないため、イベントが要る organization / repository にもインストールする。すべての enterprise API が GitHub App に対応しているわけではないため、対象 API の対応を確認する。
+
+## 予定されている変更
+
+- 2027-01-05 から、新規登録する OAuth app は期限付き user token のみになる
+- 2027-02-01 から、fragment（`#...`）を含むコールバック URL の認可リクエストは拒否される
 
 ## 移行パス: OAuth App から GitHub App へ
 
@@ -96,6 +101,12 @@ OAuth App は Enterprise レベルのリソースアクセスに適している�
 | `read:user` | Email addresses (read), Profile (read) |
 | `delete_repo` | Administration (write) |
 | `workflow` | Workflows (write) |
+
+## Notes
+
+- 公式の比較ページには「GitHub App には enterprise の権限をまだ付与できない」という記述が残っており、enterprise installation のページ・changelog と食い違う。本ページは後者に従う
+- Source: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-on-your-enterprise （2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-10-23-enterprise-installations-for-github-apps-generally-available/ 、https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/ 、https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/ （2026-12-24 取得）
 
 ## 公式ドキュメント
 
