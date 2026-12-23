@@ -14,6 +14,8 @@ Snippet taken from https://docs.aws.amazon.com/serverless-application-model/late
 Transform: AWS::Serverless-2016-10-31
 ...
 Resources:
+  MyTable:
+    Type: AWS::Serverless::SimpleTable
   MyFunction:
     Type: AWS::Serverless::Function
     Connectors:
@@ -22,17 +24,14 @@ Resources:
           Destination:
             Id: MyTable
           Permissions:
-            - Read
             - Write
-  MyTable:
-    Type: AWS::DynamoDB::Table
     ...
 ```
 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resources-and-properties.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resources-and-properties.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html (retrieved 2026-12-24): it is a template that declares several AWS SAM resources listed on this page.
+- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html (retrieved 2026-12-24): it declares `AWS::Serverless::SimpleTable` and `AWS::Serverless::Function`, AWS SAM resources listed on this page.
 
 ## Related
 

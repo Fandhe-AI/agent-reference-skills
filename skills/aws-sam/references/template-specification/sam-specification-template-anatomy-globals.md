@@ -293,9 +293,9 @@ The `SecurityGroupIds` for `MyFunction`'s `VpcConfig` are set to the following:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) lists Node.js 12 (`nodejs12.x`, used in the examples on this page) under "Deprecated runtimes" with deprecation date "Mar 31, 2023".
-- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) lists Python 3.9 (`python3.9`, used in one example on this page) under "Deprecated runtimes" with deprecation date "Dec 15, 2025".
-- Source inconsistency: the supported resource types on this page include `AWS::Serverless::MicrovmImage`, `AWS::Serverless::NetworkConnector` and `AWS::Serverless::WebFunction`; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (retrieved 2026-12-24) lists only the other six as inheriting `Globals`.
+- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 12 |  nodejs12.x  | Amazon Linux 2 |  Mar 31, 2023  |  Mar 31, 2023  |  Apr 30, 2023  |" in its "Deprecated runtimes" table; `nodejs12.x` is used in the examples on this page.
+- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.9 |  python3.9  | Amazon Linux 2 |  Dec 15, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.9` is used in one example on this page.
+- Source inconsistency: the source says "The `Globals` section supports the following AWS SAM resource types:" and lists nine types; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (retrieved 2026-12-24) states "All the `AWS::Serverless::Function`, `AWS::Serverless::Api`, `AWS::Serverless::CapacityProvider`, `AWS::Serverless::HttpApi`, `AWS::Serverless::SimpleTable`, and `AWS::Serverless::StateMachine` resources inherit the properties that are defined in the `Globals` section."
 
 ## Related
 

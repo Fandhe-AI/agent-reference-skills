@@ -164,9 +164,8 @@ Resources:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
-- Source inconsistency: in the last example, `Properties` is indented under `Type` in `MyFn` and `MyFn` / `MyAuthFn` are indented differently from `MyApiWithLambdaRequestAuth`; the example is kept as published and is not valid YAML as written.
+- Source inconsistency: in the last example, `Properties` is indented under `Type` in `MyFn`, and `MyAuthFn` and `MyFn` are indented differently from `MyApiWithLambdaRequestAuth`.
 - Source inconsistency: the second `DefinitionBody` example writes `swagger: 2.0` and the third writes `swagger: 2-0`.
-- Setting `Authorizer` to `NONE`, as some examples here do, removes the authorizer for that method; use it only for endpoints that are meant to be unauthenticated.
 
 ## Related
 

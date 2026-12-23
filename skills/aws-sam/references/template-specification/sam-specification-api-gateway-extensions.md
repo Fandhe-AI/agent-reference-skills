@@ -60,7 +60,7 @@ Auth:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-api-gateway-extensions.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-api-gateway-extensions.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-lambdaauthorizer.html (retrieved 2026-12-24): it configures a Lambda authorizer, the setting that AWS SAM passes to `x-amazon-apigateway-authorizer`.
+- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-lambdaauthorizer.html (retrieved 2026-12-24): it configures a Lambda authorizer; the source page of the snippet states that such properties are passed through to sections of an `x-amazon-apigateway-authorizer`.
 
 ## Related
 

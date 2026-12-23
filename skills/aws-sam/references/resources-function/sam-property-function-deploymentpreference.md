@@ -85,7 +85,7 @@ DeploymentPreference:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deploymentpreference.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deploymentpreference.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
-- Adapted (not in the official docs): the first example writes `!Ref:` with a colon, which is not the CloudFormation short form; changed to `!Ref`, as the same example in https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html (retrieved 2026-12-24) writes it.
+- Adapted (not in the official docs): the first example writes `!Ref:` with a colon, which is not the CloudFormation short form; changed to `!Ref`, as a corresponding example in https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html (retrieved 2026-12-24) writes it.
 
 ## Related
 
