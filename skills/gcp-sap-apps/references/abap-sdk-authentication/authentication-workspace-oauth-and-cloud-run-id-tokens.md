@@ -42,6 +42,8 @@ gcloud functions add-invoker-policy-binding FUNCTION-1 \
     --member=MEMBER-1
 ```
 
+Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+
 ## Options / Props
 
 ### Client key: OAuth 2.0 client credentials
@@ -73,6 +75,7 @@ gcloud functions add-invoker-policy-binding FUNCTION-1 \
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-oauth-client-credentials and https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-cloud-functions (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/functions/add-invoker-policy-binding (gcloud 593.0.0 help); the source grants the invoker roles in the console. The source also shows console click-paths (omitted).
 - Source inconsistency: the Cloud Run functions page says to set **Authorization Parameter 1** for JWT "if you're using a custom name for the SSF application", whereas the JWT page sets it to the name of the SSF application created there in every case. Set it to the same SSF application as the JWT client key.
 - Granting an invoker role lets the member call the function: grant it only to the SAP service account, not to broad principals.

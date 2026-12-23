@@ -19,6 +19,8 @@ Workload Identity Federation (WIF) lets on-premises or multicloud SAP workloads 
 
 Both variants need the IAM Service Account Credentials API (`iamcredentials.googleapis.com`) and the Security Token Service API (`sts.googleapis.com`) enabled; see `authentication-overview.md`.
 
+Version 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+
 ### WIF with an external IdP
 
 1. Prepare your external IdP. For AWS or Azure follow "Workload Identity Federation with other clouds: prepare"; for other IdPs follow "with other providers: prepare".
@@ -102,6 +104,7 @@ ENDCLASS.
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-wif (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Granting IAM roles directly to a federated principal (`principal://`) is the recommended WIF practice, but the SDK requires IAM service account impersonation because its client key needs a service account email and exchanges federated tokens through the IAM Service Account Credentials API (source note).
 - `roles/iam.workloadIdentityPoolAdmin` and `roles/iam.serviceAccountAdmin` are admin roles that let the holder create pools and service accounts; the source says to ask your administrator for them.
 - The full AWS sample (`GET_EXT_IDP_TOKEN` request signing and `FETCH_DYNAMIC_AWS_CREDS`) and the Azure sample are in `authentication-wif-idp-samples.md`. The source also shows the console click-paths (omitted).
