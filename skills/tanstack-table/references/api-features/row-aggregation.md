@@ -57,7 +57,7 @@ const table = useTable({
 |------|------|-------------|
 | `getAggregationFns` | `() => ReadonlyArray<ResolvedAggregationFn>` | Resolves the configured scalar or multiple aggregation definitions. |
 | `getAggregationValue` | `<TResult>(options?) => TResult` | Aggregates over the default pre-grouped row model or a caller-provided row array. |
-| `getAutoAggregationFn` | `() => AggregationFnDef \| undefined` | Infers `sum` for numeric first rows and `extent` for Date first rows. |
+| `getAutoAggregationFn` | `() => AggregationFnDef \| undefined` | Infers `sum` or `extent` when the first non-nullish value is a number or valid Date. |
 
 ## Row / Cell APIs
 

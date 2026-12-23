@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/basic-dy
 Derive columns, sort fns and filter fns at runtime from the keys and value types of unknown-shaped data.
 
 ```tsx
-import * as React from 'react'
 import {
   columnFacetingFeature,
   columnFilteringFeature,
@@ -26,6 +25,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import * as React from 'react'
 import { makeData } from './makeData'
 import type {
   ColumnDef,

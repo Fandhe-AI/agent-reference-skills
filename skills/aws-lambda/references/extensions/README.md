@@ -3,9 +3,11 @@
 | Name | Description | Path |
 | --- | --- | --- |
 | Managing Lambda Event Function dependencies with layers | A Lambda layer is a .zip file archive that contains supplementary code or data. | [chapter-layers.md](./chapter-layers.md) |
+| Creating and managing a layer | Learn how to create, view, update, tag, and delete a Lambda layer, the parent of your layer versions. | [layers-resource.md](./layers-resource.md) |
 | Packaging your layer content | Learn how to properly package a Lambda layer. | [packaging-layers.md](./packaging-layers.md) |
-| Creating and deleting layers in Lambda | Learn how to properly create and delete a Lambda layer. | [creating-deleting-layers.md](./creating-deleting-layers.md) |
+| Publishing and deleting layer versions in Lambda | Learn how to publish and delete Lambda layer versions. | [creating-deleting-layers.md](./creating-deleting-layers.md) |
 | Adding layers to Event Functions | Learn how to add a Lambda layer to an Event Function. | [adding-layers.md](./adding-layers.md) |
+| Controlling access to Lambda layers | Learn which permissions layer publishers and layer consumers need, how to share a layer version with other AWS accounts, how to use tags to control access to layers and layer versions, and how to govern layer sharing in your organization. | [layers-permissions.md](./layers-permissions.md) |
 | Using AWS CloudFormation with layers | Learn how to use Lambda layers with CloudFormation. | [layers-cfn.md](./layers-cfn.md) |
 | Using AWS SAM with layers | Learn how to use Lambda layers with AWS SAM. | [layers-sam.md](./layers-sam.md) |
 | Augment Lambda Event Functions using Lambda extensions | You can use Lambda extensions to augment your Lambda Event Functions. | [lambda-extensions.md](./lambda-extensions.md) |

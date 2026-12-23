@@ -43,6 +43,9 @@ virtualizer.scrollToEnd()
 - Use a scroll behavior when the follow should animate: `followOnAppend: 'smooth'`.
 - The guide's API reference list includes `cancelScroll`. Call it from user-gesture handlers (`wheel` / `touchstart` / `keydown`) to stop an in-flight `scrollToEnd()` / `scrollToIndex` from pulling the viewport back.
 - Production checklist: give the scroll element a fixed height and `overflow: auto`; keep network loading state outside the virtualizer (prepend or append data normally).
+- Put content above the items whose height can change, such as a "Load earlier messages" header, in `paddingStart`; with `anchorTo: 'end'` the reading position is kept when it changes (virtual-core 3.20.0 and later).
+- To learn when `scrollToEnd()` is over, pass `onSettled` (virtual-core 3.20.0 and later); see [Virtualizer](../api/virtualizer.md).
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)
 
 ## Related
 

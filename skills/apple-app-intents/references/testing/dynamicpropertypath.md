@@ -37,6 +37,7 @@ let coffee: AnyAppEntity = try result.value.as(CoffeeEntity)
 |--------|-------------|-------------|
 | `as(_:)` | `func `as`<T>(T.Type) throws -> T` | Casts a property to the provided type. |
 | `as(_:)` | `func `as`<IntentType>(IntentType) throws -> IntentType.Instance` | Casts the value to the given type. |
+| `get(as:)` | `func get<T>(as type: T.Type = T.self) async throws -> T where T : IntentValueConvertible` | Resolves the value at this path, fetching it from the app if any hop along the way is deferred. A single terminal `get()` resolves an entire chain of deferred properties (iOS 27.2+). |
 | `subscript<T>(_:)` | `subscript<T>(Int) -> T` | Accesses a collection element by index, for comparison with a known value. |
 | `subscript(_:)` | `subscript(Int) -> DynamicPropertyPath` | Accesses a nested property on a collection element by index. |
 | `subscript(_:)` | `subscript(Int) -> (any IntentValueExpressing)?` | Accesses a collection element by index, without casting. |
@@ -47,8 +48,10 @@ let coffee: AnyAppEntity = try result.value.as(CoffeeEntity)
 ## Notes
 
 - iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+
+- `get(as:)`: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
 - `DynamicPropertyPath` conforms to `Sendable`, `SendableMetatype`.
 - `DynamicPropertyPathCollection` is documented only by its abstract ("Indexed result items from an intent value query.") and its declaration in the App Intents Testing topic list; it is the type of `ResolvedValueQueryResult.items`. Its member page is not in this reference set.
+- Source: https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath and https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath/get(as:) (fetched 2026-12-23)
 
 ## Related
 

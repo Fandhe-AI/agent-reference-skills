@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/column-p
 Pin columns to the start or end with `position: sticky` styles derived from the pinning APIs.
 
 ```tsx
-import React from 'react'
 import {
   columnOrderingFeature,
   columnPinningFeature,
@@ -18,6 +17,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
 import type { Column } from '@tanstack/react-table'
 import type { CSSProperties } from 'react'

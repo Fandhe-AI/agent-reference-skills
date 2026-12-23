@@ -18,6 +18,8 @@ CloudFormation provides two methods for updating stacks:
 
 **Express mode** lets you complete stack operations as soon as resource configuration is applied, without waiting for resources to reach a fully stabilized state. Use express mode during iterative development workflows when speed is more important than full resource stabilization. For more information, see [Express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html).
 
+**Stack alias** – A stack alias is an alternate name for an existing stack. Set an alias to rename a stack without deleting and recreating it, and use the alias in place of the stack name in many stack operations. For more information, see [Stack alias](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-aliases.html).
+
 **Deleting a stack** deletes the resources associated with it. A stack, for instance, can include all the resources required to run a web application, such as a web server, a database, and networking rules. If you no longer require that web application, you can simply delete the stack, and all of its related resources are deleted.
 
 > [!NOTE]
@@ -43,7 +45,7 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stacks.md; retrieved 2026-12-23; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-monitor-stack.html (retrieved 2026-12-02): the source page has no code, so a stack event line from the related stack monitoring page is borrowed because it shows a stack status.
 - Deletes resources: deleting a stack deletes all the resources in the stack.
@@ -51,4 +53,5 @@ Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuid
 ## Related
 
 - [overview](./README.md)
+- [Stack alias](../creating-and-managing-stacks/stack-aliases.md)
 - [Troubleshooting CloudFormation](./troubleshooting.md)

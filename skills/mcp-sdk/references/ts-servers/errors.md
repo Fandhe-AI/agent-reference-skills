@@ -184,7 +184,7 @@ Match these by `code` and `data` shape when peers may run pre-brand SDK copies o
 
 `ProtocolErrorCode` is the complete vocabulary of wire codes the SDK sends and recognizes. The codes are listed under [Options / Props](#options--props).
 
-`-32021` and `-32022` are new in protocol revision 2026-07-28 — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+`-32021` and `-32022` are new in protocol revision 2026-07-28 — see [Protocol versions](../ts-advanced/protocol-versions.md).
 
 ## Options / Props
 
@@ -202,7 +202,7 @@ Match these by `code` and `data` shape when peers may run pre-brand SDK copies o
 
 ## Notes
 
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/errors.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

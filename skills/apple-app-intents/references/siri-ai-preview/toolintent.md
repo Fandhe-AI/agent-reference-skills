@@ -55,7 +55,7 @@ struct OpenBookIntent: OpenIntent {
 
 ## Notes
 
-- iOS 27.3+ (beta), iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+. Inherits from `AppIntent`, `PersistentlyIdentifiable`, `Sendable`, `SendableMetatype`.
+- iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+. Inherits from `AppIntent`, `PersistentlyIdentifiable`, `Sendable`, `SendableMetatype`.
 - Siri can call a tool from a specific app when the person mentions the app by name, the app is in the foreground, or a relevant entity from that app appears in a search result.
 - Good candidates are actions a person can request in one sentence with parameters Siri can fill from the request. Poor candidates: widget configuration intents, intents that serve as one step in a shortcut, and intents with side effects a person must start explicitly (such as placing an order and paying for it).
 - Write descriptions for someone who does not know your app and include the format of a string, the range of a floating-point number, or the units of an integer.
@@ -63,7 +63,7 @@ struct OpenBookIntent: OpenIntent {
 - Adding the tool trait to an intent that conforms to a schema Siri already supports, such as `sendMessage`, is a build error.
 - The `AddToCart` listing here differs from the one in "Bringing custom actions and content to Siri" (no `LocalizedStringResource(...)` wrapping); both are kept as published.
 - Apple states that during the Siri AI Developer Preview the App Intents API and Siri functionality may change.
-- Source: https://developer.apple.com/documentation/appintents/toolintent (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appintents/toolintent (fetched 2026-12-23)
 
 ## Related
 

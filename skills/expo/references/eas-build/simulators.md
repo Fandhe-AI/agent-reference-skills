@@ -45,6 +45,7 @@ eas build:run -p ios --latest
 
 ## Notes
 
+- This page builds iOS Simulator binaries with EAS Build. To run a build on a cloud device, see [Expo Simulators](../eas-simulators/get-started.md).
 - Profile names are arbitrary (`preview`, `local`, `simulator`, ...).
 - If you haven't run the iOS Simulator before, follow the iOS Simulator guide first.
 - Source: https://docs.expo.dev/build-reference/simulators/ (docs/pages/build-reference/simulators.mdx at tag expo@58.0.25).

@@ -39,7 +39,7 @@ Any MCP host that launches this program lists and calls `get-forecast`; the SDK 
 
 - Expose your API or data to AI applications → **[Build a server](./first-server.md)**
 - Build an application that talks to MCP servers → **[Build a client](./first-client.md)**
-- Drop MCP into the app you already run → **[Express](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/express.md)** · **[Hono](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/hono.md)** · **[Fastify](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/fastify.md)** · **[Workers](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/web-standard.md)**
+- Drop MCP into the app you already run → **[Express](../ts-serving/express.md)** · **[Hono](../ts-serving/hono.md)** · **[Fastify](../ts-serving/fastify.md)** · **[Workers](../ts-serving/web-standard.md)**
 
 For exact signatures, go to the [API reference](https://ts.sdk.modelcontextprotocol.io/v2/api/).
 
@@ -53,7 +53,7 @@ Looking for code that shows how to do something specific? Browse the [example li
 
 - **Info (v2)**: This is the documentation for **v2** of the SDK, the stable release line implementing the [2026-07-28 spec](https://modelcontextprotocol.io/specification/2026-07-28).
 - Editorial note: the upstream Examples page is merged here as "Examples".
-- Omitted: the Recap section; the "Coming from v1" link in "Pick a path" (migration is out of scope here); the request to report issues and the v1 documentation pointer; the request to suggest a new example.
+- Omitted: the Recap section; the "Coming from v1" link in "Pick a path" (see the [migration guides](../ts-migration/overview.md)); the request to report issues and the v1 documentation pointer; the request to suggest a new example.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/index.md (pinned to v2.6.0, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/get-started/examples.md (pinned to v2.6.0, retrieved 2026-12-23)
 

@@ -230,7 +230,7 @@ On cancellation `fetch` rejects mid-download and the handler unwinds with it, so
 ## Notes
 
 - **Warning (Deprecated — SEP-2577)**: Log to `stderr` (stdio servers) or use [OpenTelemetry](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/opentelemetry.md) instead. **MCP logging** is deprecated as of protocol version 2026-07-28 (SEP-2577) and stays functional through the deprecation window (at least twelve months) — see the [deprecated features registry](https://modelcontextprotocol.io/specification/2026-07-28/deprecated).
-- **Info**: On a 2026-07-28 request the client's level arrives per request, not per session — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+- **Info**: On a 2026-07-28 request the client's level arrives per request, not per session — see [Protocol versions](../ts-advanced/protocol-versions.md).
 - **Warning**: Resolve an identifier against a fixed list, as `fetch-source` does. A tool that fetches a caller-supplied URL lets any connected client drive requests from your server's network position (server-side request forgery).
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/logging-progress-cancellation.md (pinned to v2.6.0, retrieved 2026-12-23)

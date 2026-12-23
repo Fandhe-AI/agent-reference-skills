@@ -24,7 +24,7 @@ const server = new McpServer({ name: 'report-server', version: '1.0.0' }, { exte
 
 The server advertises `io.modelcontextprotocol/tasks` under `capabilities.extensions` and serves `tasks/get`, `tasks/update` and `tasks/cancel`.
 
-Tasks need the 2026-07-28 revision, so serve through [`serveStdio`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/stdio.md) or [`createMcpHandler`](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/http.md), not `server.connect(transport)`. Build the `McpServer` in their factory, and the store once outside it: a task outlives the server instance that created it.
+Tasks need the 2026-07-28 revision, so serve through [`serveStdio`](../ts-serving/stdio.md) or [`createMcpHandler`](../ts-serving/http.md), not `server.connect(transport)`. Build the `McpServer` in their factory, and the store once outside it: a task outlives the server instance that created it.
 
 ### Answer a tool call with a task
 
@@ -87,7 +87,7 @@ How the work behind a task runs — a queue, a workflow engine, a durable-execut
 - An input request key is used once per task. `InMemoryTaskStore`'s `requireInput` rejects a key the task used before.
 - A request that does not declare `io.modelcontextprotocol/tasks` in its client capabilities is refused with `-32021` — from `tasks.create`, from the `tasks/*` methods, and by the extension's `tools/call` middleware for any handle minted some other way.
 - `tasks/update`'s `inputResponses` shares its name with the multi-round-trip retry field: the protocol layer lifts it out of the params and the extension reads it back from `ctx.mcpReq.inputResponses`.
-- A plain `client.callTool` rejects `resultType: "task"`; the requester half of the extension is `TasksClientExtension` from `@modelcontextprotocol/client/ext/tasks` ([Tasks on the client](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/tasks.md)).
+- A plain `client.callTool` rejects `resultType: "task"`; the requester half of the extension is `TasksClientExtension` from `@modelcontextprotocol/client/ext/tasks` ([Tasks on the client](../ts-clients/tasks.md)).
 - The wire schemas, types and constants live in `@modelcontextprotocol/core/ext/tasks`, for code that implements either side without the SDK's server or client. The server and client subpaths re-export the types and constants, not the schemas.
 - `notifications/tasks` over `subscriptions/listen` is not implemented (typescript-sdk#2569); polling only. A `subscriptions/listen` that names task ids is acknowledged without them, not refused with `-32021` when the client did not declare the extension.
 
