@@ -60,6 +60,17 @@ on:
 
 詳細は [events-triggers.md](./events-triggers.md) を参照。
 
+#### `on.workflow_dispatch.inputs.<input_id>`
+
+| キー | 説明 |
+|---|---|
+| `type` | `boolean`, `choice`, `number`, `environment`, `string` のいずれか。`environment` は既存の環境をドロップダウンに出し、選んだ環境名を文字列で渡す（`options` は指定不可） |
+| `description` | 入力の説明（文字列） |
+| `default` | 手動実行で指定しなかったときの値。`type: choice` では `options` の値のいずれか |
+| `options` | `choice` の選択肢（文字列の列）。他の type に指定したワークフローは無効で実行に失敗する |
+
+`environment` 型の入力を選んでもジョブは環境に紐づかない。デプロイ保護ルールと環境シークレットを適用するには、ジョブの `environment` にその名前を設定する。
+
 ### `permissions`
 
 `GITHUB_TOKEN` のアクセスレベルを制御する。ワークフローレベルで設定すると全ジョブに適用される。
@@ -363,6 +374,8 @@ jobs:
       version: 1.0.0
 ```
 
+reusable workflow 呼び出しの `with` で使える式コンテキスト: `github`, `needs`, `strategy`, `matrix`, `inputs`, `vars`。
+
 ### `jobs.<job_id>.secrets`
 
 再利用可能ワークフローにシークレットを渡す。
@@ -376,6 +389,8 @@ jobs:
     # または全シークレットを継承
     secrets: inherit
 ```
+
+`secrets` で使える式コンテキスト: `github`, `needs`, `strategy`, `matrix`, `secrets`, `inputs`, `vars`。
 
 ---
 

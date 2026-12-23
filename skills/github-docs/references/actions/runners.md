@@ -18,27 +18,33 @@ GitHub が管理するクラウドホスト型の仮想マシン。ワークフ�
 
 | ラベル | OS | アーキテクチャ | 備考 |
 |---|---|---|---|
-| `ubuntu-latest` | Ubuntu 24.04 | x64 | 最新の LTS に追従 |
+| `ubuntu-latest` | Ubuntu 24.04 | x64 | |
+| `ubuntu-26.04` | Ubuntu 26.04 | x64 | |
 | `ubuntu-24.04` | Ubuntu 24.04 | x64 | |
 | `ubuntu-22.04` | Ubuntu 22.04 | x64 | |
-| `ubuntu-20.04` | Ubuntu 20.04 | x64 | 非推奨、段階的に廃止予定 |
+| `ubuntu-24.04-arm`, `ubuntu-22.04-arm`, `ubuntu-26.04-arm` | Ubuntu | arm64 | |
+| `ubuntu-slim` | Linux | x64 | 1 コア |
 
 ### Windows ランナー
 
 | ラベル | OS | アーキテクチャ | 備考 |
 |---|---|---|---|
-| `windows-latest` | Windows Server 2022 | x64 | 最新版に追従 |
+| `windows-latest` | Windows Server 2025（Visual Studio 2026 イメージ） | x64 | |
+| `windows-2025`, `windows-2025-vs2026` | Windows Server 2025（Visual Studio 2026 イメージ） | x64 | |
 | `windows-2022` | Windows Server 2022 | x64 | |
-| `windows-2019` | Windows Server 2019 | x64 | 非推奨、段階的に廃止予定 |
+| `windows-11-arm`, `windows-11-vs2026-arm` | Windows 11 | arm64 | |
 
 ### macOS ランナー
 
 | ラベル | OS | アーキテクチャ | 備考 |
 |---|---|---|---|
-| `macos-latest` | macOS 15 (Sequoia) | ARM64 (Apple Silicon) | 最新版に追従 |
+| `macos-latest` | macOS 26 | ARM64 (Apple Silicon) | |
+| `macos-26` | macOS 26 | ARM64 (Apple Silicon) | |
 | `macos-15` | macOS 15 (Sequoia) | ARM64 (Apple Silicon) | |
-| `macos-14` | macOS 14 (Sonoma) | ARM64 (Apple Silicon) | |
-| `macos-13` | macOS 13 (Ventura) | x64 (Intel) | |
+| `xcode-27` | Xcode 27 イメージ | ARM64 (Apple Silicon) | |
+| `macos-15-intel`, `macos-26-intel` | macOS 15 / 26 | x64 (Intel) | |
+
+需要が高い時間帯は macOS ランナーのジョブ開始が遅くなることがある。
 
 ---
 
@@ -46,16 +52,18 @@ GitHub が管理するクラウドホスト型の仮想マシン。ワークフ�
 
 ### 標準ランナー
 
-| ランナー | CPU | メモリ | ストレージ |
+| ランナー | public リポジトリ | private リポジトリ | ストレージ |
 |---|---|---|---|
-| Ubuntu (x64) | 4 コア | 16 GB RAM | 14 GB SSD |
-| Windows (x64) | 4 コア | 16 GB RAM | 14 GB SSD |
-| macOS (ARM64) | 3 コア (M1) | 7 GB RAM | 14 GB SSD |
-| macOS (x64/Intel) | 4 コア | 14 GB RAM | 14 GB SSD |
+| Linux / Windows（x64・arm64） | 4 コア / 16 GB RAM | 2 コア / 8 GB RAM | 14 GB SSD |
+| macOS (ARM64) | 3 コア (M1) / 7 GB RAM | 同左 | 14 GB SSD |
+| macOS (Intel) | 4 コア / 14 GB RAM | 同左 | 14 GB SSD |
+| `ubuntu-slim` | 1 コア / 5 GB RAM | 同左 | 14 GB SSD |
+
+対象となる Linux ジョブ（標準の 2 コア / 4 コアと、特別な構成を持たない 2 / 4 コアのラージランナー）はマルチクラウド（AWS または Azure）で実行される。Free / Pro / Team は自動適用、GitHub Enterprise Cloud は opt-in。Windows と private networking 等の特別な構成には適用されない。
 
 ### ラージランナー（GitHub Team / Enterprise Cloud）
 
-より多くの CPU コア、メモリ、ストレージを持つランナー。GPU ランナーも利用可能。
+より多くの CPU コア、メモリ、ストレージを持つランナー。GPU ランナーも利用可能。Red Hat Enterprise Linux 9 / 10 のイメージ（partner images）はラージランナー向けに一般提供（Team / GitHub Enterprise Cloud）。
 
 | ランナー例 | CPU | メモリ | 対象プラン |
 |---|---|---|---|
@@ -95,7 +103,7 @@ runs-on: ubuntu-latest-8-cores
 steps:
   - uses: actions/setup-node@v4
     with:
-      node-version: '20'
+      node-version: '24'
   - uses: actions/setup-python@v5
     with:
       python-version: '3.12'
@@ -152,12 +160,16 @@ runs-on: [self-hosted, linux, x64]
 セルフホステッドランナーには自動的に以下のラベルが付与される:
 - `self-hosted`
 - OS ラベル: `linux`, `windows`, `macos`
-- アーキテクチャラベル: `x64`, `arm`, `arm64`
+- アーキテクチャラベル: `x64`, `arm64`（現行の要件に挙がるアーキテクチャは x64 と ARM64）
 - カスタムラベルの追加も可能
 
 ```yaml
 runs-on: [self-hosted, linux, x64, gpu]
 ```
+
+### ソフトウェア更新の期限
+
+自動更新を無効にした場合、新しいバージョン（major / minor / patch）が利用可能になってから 63 日以内に更新しないと、ジョブが割り当てられなくなる。重要なセキュリティ更新が必要な場合は、更新するまで割り当てられない。期限は REST API の runner version end-of-life schedule で確認できる（[self-hosted-runners.md](../rest-api/actions/self-hosted-runners.md)）。
 
 ### セキュリティ上の注意
 
@@ -198,11 +210,15 @@ runs-on:
 
 GitHub ホステッドランナーの使用には、最低 70 kbps のアップロード/ダウンロード速度のネットワーク接続が必要。
 
+`GET /meta` の `actions` キーが返す IP レンジは GitHub Actions 専用ではなくクラウドプロバイダーのリージョン全体を含むため、内部リソースの許可リストへの追加は推奨されない（静的 IP のラージランナーかセルフホステッドランナーを使う）。マルチクラウド対象の Linux ランナーは送信元 IP が Azure のレンジに限られないため、Azure / Microsoft のレンジだけを許可する方針（Microsoft Entra 条件付きアクセスを含む）は接続や認証を拒否することがある。
+
 ---
 
 ## Notes
 
 ### ARM32 job execution retirement
 
-- GitHub-hosted runners end support for ARM32 job execution on Windows and Linux by December 8, 2026. This includes removing support for native AArch32 user-space execution, and follows the end of support for node20 (Node 24 does not support ARM32)
+- The announced retirement date for ARM32 job execution on Windows and Linux (December 8, 2026) has passed, following the end of support for node20 (Node 24 does not support ARM32). The self-hosted runners reference lists only x64 and ARM64
 - Source: https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement (fetched 2026-11-14)
+- Source: https://docs.github.com/en/actions/reference/runners/github-hosted-runners , https://docs.github.com/en/actions/reference/runners/self-hosted-runners (fetched 2026-12-24)
+- Source: https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available/ (fetched 2026-12-24)

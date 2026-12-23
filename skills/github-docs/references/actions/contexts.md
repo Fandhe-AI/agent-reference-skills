@@ -258,7 +258,7 @@ jobs:
 
 | プロパティ | 型 | 説明 |
 |---|---|---|
-| `inputs.<name>` | string/number/boolean | 個別の入力値 |
+| `inputs.<name>` | string/number/boolean | 個別の入力値。`workflow_call` では string / number / boolean、`workflow_dispatch` では string / boolean（`number` 宣言の入力も文字列になる） |
 
 ```yaml
 on:

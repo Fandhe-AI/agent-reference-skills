@@ -113,7 +113,7 @@ outputs:
 
 ```yaml
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
   pre: 'dist/setup.js'
   pre-if: runner.os == 'Linux'
@@ -123,7 +123,7 @@ runs:
 
 | キー | 必須 | 説明 |
 |---|---|---|
-| `using` | はい | `node20` または `node24` |
+| `using` | はい | `node24`（Node.js v24） |
 | `main` | はい | エントリポイントファイル |
 | `pre` | いいえ | `main` の前に実行されるセットアップスクリプト |
 | `pre-if` | いいえ | `pre` の実行条件。デフォルト: `always()` |
@@ -269,7 +269,7 @@ outputs:
     description: 'Whether cache was hit'
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
   post: 'dist/cleanup.js'
   post-if: success()
@@ -341,3 +341,10 @@ runs:
         npm test && echo "result=pass" >> $GITHUB_OUTPUT || echo "result=fail" >> $GITHUB_OUTPUT
       shell: bash
 ```
+
+---
+
+## Notes
+
+- 現行の metadata 構文が `runs.using` の JavaScript ランタイムとして挙げるのは `node24` のみ。以前は併記されていた `node20` は削除されたため、既存アクションの `using: 'node20'` は `node24` へ移行する。
+- Source: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax （2026-12-24 取得）
