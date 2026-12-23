@@ -38,6 +38,12 @@ When AWS STS drops TIP context, the target account's CloudTrail event for the su
 
 Although AWS STS drops TIP context from the new role session, the target-account CloudTrail event records the TIP context that AWS STS evaluated for the `AssumeRole` request. The event includes `userIdentity.onBehalfOf` and any evaluated `userIdentity.transactionContext` values. Requests made with the new role session do not record the dropped TIP context. For an example, see [Cross-boundary role assumption](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html#id_roles_providers_tip_cloudtrail-cross-boundary-role-assumption).
 
+#### Identify the background job for a role assumption
+
+When a supported AWS service uses a context assertion that is bound to a background job to assume a role, the CloudTrail event for the successful `AssumeRole` request includes `additionalEventData.backgroundJobResource`. The value is the job resource that AWS STS evaluated as `aws:BackgroundJobResource` during the request. The field is absent when the context assertion has no background-job binding. For TIP context from IAM federation or IAM Roles Anywhere, and for IAM Identity Center context that carries `aws:OriginIdentity/Subject`, the field is also absent when AWS STS drops the assertion's TIP context at the [TIP propagation boundary](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html#id_roles_providers_tip_propagation). For IAM Identity Center context that identifies the user only by `identitystore:UserId`, the field remains present outside the boundary.
+
+AWS STS does not add `aws:BackgroundJobResource` to the resulting role session. Events for requests made with the resulting credentials do not include the job resource. For more information, see [Control background role sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html#id_roles_providers_tip_background).
+
 ### Understand logging by request path
 
 The request path determines whether the caller account or target account receives the CloudTrail event and which sections of the event record TIP context. The following table shows what you configure, which event you inspect, and where TIP context appears in the event.
@@ -334,7 +340,7 @@ The following example represents the caller-account event for a denied request f
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_cloudtrail.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-01)
 
 ## Related
 
