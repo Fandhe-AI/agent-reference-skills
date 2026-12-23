@@ -76,7 +76,7 @@ getMessaging().send(message)
 
 Image in the notification.
 
-Adapted (not in the official docs): the APNs image option uses the Admin SDK type's `fcmOptions.imageUrl`.
+Adapted (not in the official docs): the web image is set in `webpush.notification.image` instead of `webpush.headers`, the APNs image option uses the Admin SDK type's `fcmOptions.imageUrl`, and the image URL has a path.
 
 ```javascript
 const topicName = 'industry-tech';
@@ -87,7 +87,7 @@ const message = {
   },
   android: {
     notification: {
-      imageUrl: 'https://foo.bar.pizza-monster.png'
+      imageUrl: 'https://foo.bar/pizza-monster.png'
     }
   },
   apns: {
@@ -97,12 +97,12 @@ const message = {
       }
     },
     fcmOptions: {
-      imageUrl: 'https://foo.bar.pizza-monster.png'
+      imageUrl: 'https://foo.bar/pizza-monster.png'
     }
   },
   webpush: {
-    headers: {
-      image: 'https://foo.bar.pizza-monster.png'
+    notification: {
+      image: 'https://foo.bar/pizza-monster.png'
     }
   },
   topic: topicName,
@@ -170,6 +170,7 @@ getMessaging().send(message)
 | --- | --- |
 | Android | `android.notification.image` (REST), `imageUrl` (Admin SDK) |
 | Apple | `apns.fcm_options.image` (REST); needs a Notification Service Extension, `mutable-content` 1, and a URL with a file extension |
+| Web | `webpush.notification.image` (REST and Admin SDK) |
 
 ## Notes
 
@@ -178,6 +179,8 @@ getMessaging().send(message)
 - The Admin examples need `getMessaging` from `firebase-admin/messaging`.
 - Official example corrections: the first JSON example lacks the colon in `"notification"{` under `android` and has a trailing comma after `"apns-priority": "5"`, so it is not valid JSON.
 - The official image example writes `apns.fcm_options.image` (the REST names) in Admin SDK code; the `ApnsConfig` type in `firebase-admin` 14.7.0 declares `fcmOptions.imageUrl`.
+- Corrected: the official image examples (Node.js and REST) put the web image in `webpush.headers.image`. The REST reference defines `webpush.headers` as Web Push protocol (RFC 8030) HTTP headers and `webpush.notification` as the Web Notification options, and `firebase-admin` 14.7.0 declares `WebpushNotification.image` as the "URL of an image to be displayed in the notification".
+- The official Node.js image example uses `https://foo.bar.pizza-monster.png`, which is a host name without a path; the REST example on the same page uses `https://foo.bar/pizza-monster.png`, which is used here.
 - The official click action example sets `webpush.fcmOptions.link` to the relative `breakingnews.html`; the `WebpushFcmOptions.link` documentation in `firebase-admin` 14.7.0 states that HTTPS is required, so `https://example.com/breakingnews.html` (a placeholder host) is used.
 - Omitted: the REST forms of the same examples (color, image, click action).
 - Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/cross-platform (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
