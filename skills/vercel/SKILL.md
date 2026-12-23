@@ -10,7 +10,7 @@ description: >
 user-invocable: false
 ---
 
-対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14、`references/cli/` は 2026-12-10 に再取得し 66.0.0〜68.9.0 のリリースノートを反映。`vercel.json`・`maxDuration`・Schedules・ランタイム版・SDK の差分は 2026-12-24 に再取得し、CLI 69.8.0 までのリリースノートを反映) / Vercel CLI 68.9.0（`references/cli/`） / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
+対象バージョン: vercel.com/docs Markdown twins (取得日 2026-11-14、`references/cli/` は 2026-12-10 に再取得し 66.0.0〜68.9.0 のリリースノートを反映。`vercel.json`・`maxDuration`・Schedules・ランタイム版・SDK の差分は 2026-12-24 に再取得し、CLI 69.8.0 までのリリースノートを反映) / Vercel CLI 68.9.0（`references/cli/` は 68.9.0 が基準で、69 系の変更は未反映。`references/cli/` 以外でも、反映したのは前記の項目だけ） / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
 
 ## ディレクトリ構成
 
