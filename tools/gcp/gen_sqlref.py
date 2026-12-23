@@ -38,6 +38,14 @@ PRESENT = (set(open(args[args.index('--present') + 1], encoding='utf-8').read().
 # 公式の GoogleSQL 例は先頭行が `#GoogleSQL` だが、方言を選ぶ接頭辞として文書化されているのは `#standardSQL` / `#legacySQL` のみ
 # （introduction-sql の SQL 節）。legacy SQL が既定の `bq query` 等でもそのまま動くよう、該当ページのフェンス先頭行を置き換える
 STD_PREFIX_PAGES = {'legacy-sql/migrating-from-legacy-sql.md'}
+# twin が古く描画ページと食い違うブロックの差し替え（形式は SQL_FIXES と同じで、SQL_FIXES の後に当てる）
+STALE_TWIN_FIXES = [
+    ('bigqueryml-sql/ai-predict.md',
+     '```text\n+---+---+---+---+---+---+\n| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score            | explained_variance  |\n+---+---+---+---+---+---+\n| 158.33734939759032  | 46334.843373493975 | 0.0027285838904596953  | 104.0                 | 0.91609072642998024 | 0.91803270745448851 |\n+---+---+---+---+---+---+\n```',
+     '```text\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n| mean_absolute_error | mean_squared_error | mean_squared_log_error | median_absolute_error | r2_score           | explained_variance |\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n| 242.77805937500003  | 94772.03591076749  | 0.006140187282635809   | 194.39579999999978    | 0.8714974322070121 | 0.8715847148416938 |\n+---------------------+--------------------+------------------------+-----------------------+--------------------+--------------------+\n```',
+     '- Corrected from the official docs (Markdown twin): the twin is out of date for the result table of the `ML.METRICS` example; it shows the values that belong to a query that splits the data with `RAND()`, while the query on the rendered page splits it with `FARM_FINGERPRINT`. The table is taken from the rendered page.'),
+]
+REPLACED_UNMATCHED_PAGES = {f[0] for f in STALE_TWIN_FIXES}  # 変換の Note の文言を変えるページ
 _STD_ADD = 'The first line `#GoogleSQL` is changed to `#standardSQL`, a documented query prefix (see Enabling GoogleSQL).'
 
 
@@ -3473,7 +3481,7 @@ def main():
                 text = re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
-            for fp, old, new, note in SQL_FIXES:
+            for fp, old, new, note in SQL_FIXES + STALE_TWIN_FIXES:
                 if fp == f'{b["group"]}/{fname}':
                     if old is not None:  # None は Notes の追記のみ
                         assert text.count(old) == 1, (fp, old)
@@ -3504,6 +3512,9 @@ def main():
                 notes.append('- The official page has no code example; the snippet is taken verbatim from a related '
                              f'page of the same reference ({BORROW[path][0]}).')
             notes += fixnotes
+            if f'{b["group"]}/{fname}' in REPLACED_UNMATCHED_PAGES:  # 差し替えたブロックは「twin のまま」ではない
+                notes[1] = notes[1].replace('has no matching block on the rendered page and is kept as in the twin',
+                                            'is replaced as described in the Notes below')
             if ld:
                 notes.append(f'- `{ld}` is disabled for this file because a verbatim string in the official text '
                              'is a false positive for that rule.')
