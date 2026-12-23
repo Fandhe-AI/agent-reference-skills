@@ -2,6 +2,8 @@
 
 Practical guidance for improving a fine-tuned model that underperforms, covering data quality/quantity and hyperparameter tuning. Applies to Supervised Fine-Tuning; hyperparameter tuning concepts generalize to other methods.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ## Data Preparation
 
 - Scrutinize training examples for grammar, logic, and style issues — they propagate into model behavior.

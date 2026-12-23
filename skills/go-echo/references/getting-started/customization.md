@@ -29,6 +29,7 @@ e.Logger = slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
 - Each customization point is independent; only override what you need, defaults apply otherwise.
 - `IPExtractor` matters when Echo runs behind proxies/load balancers, for correct client IP resolution.
+- A custom `JSONSerializer` must write through `c.Response()`: `Context#JSON`, `JSONPretty` and, since v5.5.0, `JSONP` can supply a wrapped response writer. Use `echo.UnwrapResponse` to reach the underlying `*echo.Response`. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/echo.go (fetched 2026-12-23).
 
 ## Related
 

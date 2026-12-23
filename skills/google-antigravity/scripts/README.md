@@ -2,8 +2,8 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Install and Update | Install, verify, and update the agy CLI; unpack the Linux App archive | [install-update.md](./install-update.md) |
-| Authentication | ADC, Gemini API key, sign-out, ACP login, and IDE auth.type settings | [authentication.md](./authentication.md) |
+| Install and Update | Install, verify, and update the agy CLI; install the Antigravity App on Linux | [install-update.md](./install-update.md) |
+| Authentication | ADC, Gemini API key, `agy login` / `logout`, and ACP login | [authentication.md](./authentication.md) |
 | CLI Launch, Modes, and Flags | Start agy sessions, modes, sandbox, models, projects, status line, read-only subcommands | [cli-launch-and-flags.md](./cli-launch-and-flags.md) |
 | Headless Mode | Non-interactive agy -p runs: output formats, schemas, stdin streaming, CI | [cli-headless.md](./cli-headless.md) |
 | Saved Conversations | List, clean, and compact saved conversations with agy conversations | [cli-conversations.md](./cli-conversations.md) |

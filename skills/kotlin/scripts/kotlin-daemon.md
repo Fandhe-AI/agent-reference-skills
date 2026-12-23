@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/kotlin-daemon.html
 
 # Kotlin Daemon
 
-Memory and lifetime settings for the Kotlin daemon (Gradle / Maven, Kotlin 2.4.21). The daemon has no direct user-facing interface; use it through a build system or the Build tools API.
+Memory and lifetime settings for the Kotlin daemon (Gradle / Maven, Kotlin 2.5.0, retrieved 2026-12-23). The daemon has no direct user-facing interface; use it through a build system or the Build tools API.
 
 ## Set the memory limit (Gradle)
 

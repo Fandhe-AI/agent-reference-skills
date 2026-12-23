@@ -90,14 +90,15 @@ Create `~/.jetbrains/acp.json` (or open it from **AI Chat** with **Add Custom Ag
 
 ## Notes
 
-- Every client except Android Studio registers the same command: `agy` with the single argument `acp`. Xcode takes the absolute path from `which agy` as **Command** and `acp` as **Arguments**; it does not expand `~` or read your shell's `PATH`.
+- JetBrains IDEs, Android Studio, and Zed offer one-click installation from the ACP Registry, which downloads and manages `agy acp --process-per-session` with no local CLI install. Use the configurations above only to run a local `agy` binary or customize its flags; every custom setup registers the same command, `agy` with the argument `acp`.
+- `agy acp --login` signs in with a personal Google Account. For a manual Xcode setup, enter the absolute path from `which agy` as **Command** and `acp` as **Arguments**; Xcode does not expand `~` or read your shell's `PATH`.
 - The VS Code ACP Client extension is maintained by the community, not by Google.
 - ACP here is Antigravity CLI's server. It is distinct from the ACP integrations of other products, such as Claude Code, OpenAI Codex, and OpenCode.
-- Source: https://antigravity.google/docs/ide/extensions/acp (retrieved 2026-12-07); https://antigravity.google/docs/cli/acp (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/ide/extensions/acp, https://antigravity.google/docs/cli/acp (retrieved 2026-12-23)
 
 ## Related
 
 - [ACP for the CLI](../references/cli/acp.md)
-- [Other editors (ACP)](../references/ide/acp.md)
+- [Agent Client Protocol (ACP)](../references/ide/acp.md)
 - [ACP authentication](../references/ide/acp-authentication.md)
 - [ACP flags](../references/ide/acp-flags.md)

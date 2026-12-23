@@ -570,18 +570,18 @@ None
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/index.md; AWS CLI v2 command reference; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-available.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-deleted.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-available.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-deleted.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-available.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-deleted.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-available.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-completed.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-completed.md; retrieved 2026-12-02)
-- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-deleted.md; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/index.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/index.md; AWS CLI v2 command reference; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-available.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-deleted.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-available.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-cluster-snapshot-deleted.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-available.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-instance-deleted.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-available.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-available.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-completed.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-completed.md; retrieved 2026-12-23)
+- Source: https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-deleted.html (Markdown twin https://docs.aws.amazon.com/cli/latest/reference/rds/wait/db-snapshot-deleted.md; retrieved 2026-12-23)
 - Generated from the AWS CLI v2 command reference pages above: descriptions, synopses, options, examples and output are copied verbatim. The Global Options section, the shared `--cli-input-json` / `--cli-input-yaml` and `--generate-cli-skeleton` options and the shared note at the top of each Examples section are omitted because they are the same on every command page.
-- Cross-checked against the waiter definitions of botocore 1.44.15 (`botocore/data/rds/2014-10-31/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
+- Cross-checked against the waiter definitions of botocore 1.45.7 (`botocore/data/rds/2014-10-31/waiters-2.json`): waiter names, polling interval, maximum attempts and polled operation.
 - Corrected from the official docs: 3 reStructuredText link(s) that the Markdown twin renders with the `.html` extension outside the link target are written as Markdown links to the `.html` page.
 
 ## Related

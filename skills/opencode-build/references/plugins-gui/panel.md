@@ -1,225 +1,180 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#panels
+source: https://opencode.ai/docs/build/plugins/gui/#contributions
 ---
 
 # Panel
 
-`Panel` contributes tabs to a session's side region; includes panel width and reopening closed tabs.
+Add a tab to the side region of a session.
 
 ## Signature / Usage
 
-### Panels
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/workbench/init.js
 
-`Panel` contributes tabs to a session's side region (`region: "side"`). The user can drag a tab to a bottom pane below
-the timeline.
-
-```tsx
-import { Panel, type PanelTab } from "@opencode/plugin/gui"
-
-const mainTab: PanelTab = {
-  id: "main",
-  get title() {
-    return ctx.t("panel.title")
-  },
-  closable: "compact",
-  fallback: true,
-}
-
-ctx.add(Panel, {
-  id: "main",
-  region: "side",
-  mobile: {
-    get title() {
-      return ctx.t("panel.title")
+```js
+ctx.AddPanel({
+    id: "shell",
+    title: "Scratch terminal",
+    icon: "console",
+    list: (_sessionId, open) => open.map((id, i) => ({ instance: id, title: `Terminal ${i + 1}` })),
+    render: (_view, props) => {
+        const pty = terminalFor(props.sessionId, props.instance || "");
+        return ui.terminalSurface({
+            key: `pty-${pty.Id}`,
+            session: pty,
+            w: "full",
+            h: "full",
+            focused: props.active,
+        });
     },
-    order: 45,
-    kind: "menu",
-    icon: "file-tree",
-  },
-  list: (input) => (input.open.includes("main") ? [mainTab] : []),
-  render: (props) => <NotesView session={props.session} screen={props.screen} tab={props.tab} />,
-})
-```
-
-All panel callbacks (`list`, `render`, `focus`, `enter`, `close`, `closed`, `restore`, `normalize`) receive a single
-input object:
-
-- Read `props.session` and `props.tab` as reactive getters where you use them. Never destructure them at the top of
-  `render`: when the user switches from session A to session B, the panel stays mounted and `props.session` updates in
-  place.
-- `props.screen` is the constant owning `SessionScreen` (`file`, `comment`, `composer`). Its actions always target the
-  session that is routed.
-- Return the same `PanelTab` object from `list` while a tab is unchanged, so the host does not remount its trigger.
-  Read its labels from getters, so they follow the language without a new object.
-
-A panel's callbacks:
-
-- `list` returns the tabs to show. `input.open` holds this plugin's tab ids stored in the session. It is reactive.
-- `render` renders a tab's content once.
-- `focus` runs when a tab is selected. `restored` is `true` for the selection the region mounts with.
-- `enter` runs when the user opens the side region on the tab with its toggle, once the tab is on screen. Move keyboard
-  focus to the tab's own target, such as a text field. When focus is still outside the region, the host focuses the
-  region.
-- `close` runs after the host removes a tab.
-- `closed` and `restore` let the user reopen a closed tab; see [Reopen closed tabs](#reopen-closed-tabs).
-- `normalize` returns the canonical form of a stored tab id that can be stored more than one way.
-
-A panel's options:
-
-- `mobile` adds a narrow-screen view of the panel. With `cached: true`, the view stays mounted while the user shows
-  another view. By default, the view mounts each time it shows.
-- `wide` asks for the wider session minimum while the side region is open.
-- `width` gives the panel a side region width of its own; see [Panel width](#panel-width).
-- `transient` panels' tabs are not restored.
-
-#### Panel width
-
-By default, every tab in the side region shares the conversation's width. Set `width` when your panel needs less room
-than a review or a browser, or more. Pass CSS pixels, or `"narrow"` for the narrowest the region goes.
-
-```ts
-ctx.add(Panel, {
-  id: "quota",
-  region: "side",
-  width: "narrow",
-  list: (input) => (input.open.includes("quota") ? [tab] : []),
-  render: () => <Quota />,
-})
-```
-
-- The width applies while the side pane shows one of the panel's tabs. Other tabs keep the conversation's width.
-- When the user drags the divider on one of the panel's tabs, the host keeps that width for the panel, app-wide, in place
-  of `width`.
-- The host keeps the conversation at its minimum width and the region at least `"narrow"`.
-- `ctx.layout.side.width(panel)` reads the stored width, and `ctx.layout.side.resize(panel, width)` stores one, as a drag
-  does. A stored width applies even to a panel without `width`.
-
-A tab's options:
-
-- `id` is the tab id; its host key is `<plugin id>:<id>`. `title` is its accessible name, and `label` renders custom
-  trigger content.
-- `pinned` tabs are listed without being opened, come first, and are never closed or dragged.
-- `draggable` lets the user reorder the tab. It defaults to `true`.
-- `closable` sets the close button's look: `"compact"`, `"hover"`, or `false` for none.
-- `transient` marks a launcher tab, such as **Open file**, that the next preview replaces.
-- `fallback` opts into fallback selection when the stored selection is missing.
-- Tabs in one `group` share one render that stays mounted.
-- `missing` strikes the tab through, for example for a file that no longer exists.
-- `hidden` keeps a restored tab listed and selectable but not drawn, while its content is not known yet.
-- `file` is the workspace path the tab shows, listed as one of the session's open files.
-- `tabbable` puts the tab panel in the tab order, for content without focusable elements.
-
-#### Reference
-
-```ts
-interface Panel {
-  id: string
-  region: "side"
-  mobile?: MobileView
-  wide?: boolean
-  width?: number | "narrow"
-  transient?: boolean
-  list(input: { session: MountedSession; screen: SessionScreen; open: string[] }): PanelTab[]
-  render(props: PanelProps): JSX.Element
-  focus?(input: PanelProps & { restored: boolean }): void
-  enter?(input: PanelProps): void
-  close?(input: PanelProps): void
-  closed?(input: PanelProps): ClosedPanelTab | false | undefined
-  restore?(input: { session: MountedSession; screen: SessionScreen; id: string; data?: string }): void
-  normalize?(input: { id: string; session: MountedSession; screen: SessionScreen }): string
-}
-
-interface PanelProps {
-  tab: PanelTab
-  session: MountedSession
-  screen: SessionScreen
-}
-
-interface PanelTab {
-  id: string
-  title: string
-  label?(state: { active: boolean; preview: boolean; session: MountedSession }): JSX.Element
-  pinned?: boolean
-  draggable?: boolean
-  closable?: "compact" | "hover" | false
-  transient?: boolean
-  fallback?: boolean
-  group?: string
-  missing?: boolean
-  hidden?: boolean
-  file?: string
-  tabbable?: boolean
-}
-
-interface MobileView {
-  title: string
-  order: number
-  kind: "tab" | "menu" | "drawer"
-  icon?: IconName
-  cached?: boolean
-}
-```
-
-### Reopen closed tabs
-
-The host keeps an entry for each side tab the user closes. While focus is in the side region, ⌘⇧T reopens the newest
-one. The side region's **New tab** view lists closed tabs that show a `file` under **Recently closed**. Add `closed` and
-`restore` to control how a tab reads there and how it comes back.
-
-```tsx
-ctx.add(Panel, {
-  id: "page",
-  region: "side",
-  list: (input) => input.open.map(pageTab),
-  render: (props) => <PageView tab={props.tab} />,
-  closed: (input) => {
-    const url = pages.get(input.tab.id)
-
-    return url ? { icon: "globe", detail: new URL(url).host, data: url } : false
-  },
-  restore: (input) => {
-    if (input.data) openPage(input.session, input.data)
-  },
-})
-```
-
-- `closed` runs as the user closes a tab. Capture what reopening needs now: return how the row reads and the `data`
-  that `restore` needs, or `false` when the tab cannot come back.
-- `title` defaults to the tab's title, and `icon` to the panel's mobile icon. A tab with a `file` shows its file icon,
-  and its folder as `detail`.
-- The host stores the entry, so keep `data` small, such as a URL.
-- `restore` receives the closed tab's `id` and the `data` that `closed` returned. Without `restore`, the host opens the
-  same key again.
-- Without `closed`, a tab that is not `transient` lists under its title and reopens under the same key.
-
-#### Reference
-
-```ts
-interface ClosedPanelTab {
-  title?: string
-  icon?: IconName
-  detail?: string
-  data?: string
-}
+    label: (_view, props) => {
+        const pty = terminals[props.instance || ""];
+        return ui.row({ gap: 6, align: "center" }, [
+            ui.icon("console", { size: 14, color: props.active ? "icon-strong" : "icon-weak" }),
+            ui.text(pty ? pty.Title() : "Terminal", { size: 12, truncate: true }),
+        ]);
+    },
+    onClose: (props) => {
+        const pty = terminals[props.instance || ""];
+        if (pty) {
+            pty.Close();
+            delete terminals[pty.Id];
+        }
+    },
+});
 ```
 
 ## Options / Props
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| id | string | — | Panel id. |
-| region | "side" | — | Side region of a session. |
-| mobile | MobileView | — | Adds a narrow-screen view of the panel. |
-| wide | boolean | — | Asks for the wider session minimum while the side region is open. |
-| width | number \| "narrow" | — | Side region width of its own; CSS pixels or `"narrow"`. |
-| transient | boolean | — | Tabs of transient panels are not restored. |
+### PanelSpec
+
+A panel: tabs in a session's side region. Desktop's plugin API calls it `Panel`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Its id within the plugin. |
+| `title` | `string` | Its tab and launcher title. |
+| `description` | `string \| undefined` | The launcher card's second line. |
+| `icon` | `IconName \| undefined` | Its icon. |
+| `order` | `number \| undefined` | Launcher order, ascending. |
+| `wide` | `boolean \| undefined` | Asks for the wider session minimum while open. |
+| `width` | `number \| undefined` | A width of its own for the side region, in points. |
+| `transient` | `boolean \| undefined` | Its tabs are not restored. |
+| `launcher` | `boolean \| undefined` | Offered in the + menu and the New tab view. Defaults to true. |
+| `first` | `boolean \| undefined` | Its tab sits at the front of the strip. |
+| `fallback` | `boolean \| undefined` | Its tab is selected when the selected tab closes. |
+| `mobile` | `PanelMobileView \| undefined` | Its view in a narrow window: a switcher tab or a More drawer row. Without one, a narrow window doesn't offer it. |
+| `enabled` | `boolean \| ((sessionId: string) => boolean) \| undefined` | False withdraws the panel: no tab, launcher or narrow view. Defaults to true. A function offers it per session, as Desktop's panel accessor does (`session.project` for Session details): the host calls it with the routed session as it lists panels, and again only once something it read changes. Keep it cheap and synchronous. |
+| `pane` | `PanelPane \| undefined` | The pane a new tab opens in beside none of the plugin's others. Defaults to `side`. |
+| `closed` | `ClosedTab \| undefined` | What Recently closed lists for its closed tab. |
+| `isWide` | `(() => boolean) \| undefined` | Asks for the wider session minimum while it returns true. Read on every layout: keep it cheap and synchronous. |
+| `tabTitle` | `((sessionId: string) => string) \| undefined` | Its tab's title in a session, instead of `title`, such as a count that changes. Keep it cheap and synchronous. |
+| `list` | `((sessionId: string, open: string[]) => PanelTab[]) \| undefined` | Makes it an instance panel: lists the session's tabs from the stored instance ids in `open`. A tab's key is `<plugin>:<instance>`; a panel without `list` has one tab, `<plugin>:<id>`. |
+| `render` | `(view: View, props: PanelProps) => UiNode \| null \| undefined` | Draws a tab's content. |
+| `label` | `((view: View, props: PanelTabLabelProps) => UiNode \| null \| undefined) \| undefined` | Draws the tab's label in the strip, instead of its icon and title. |
+| `onClose` | `((props: PanelProps) => void) \| undefined` | Runs after the tab leaves the strip. |
+| `onFocus` | `((props: PanelProps) => void) \| undefined` | Runs as the tab becomes selected. |
+| `closedTab` | `((props: PanelProps) => ClosedTab \| null \| undefined) \| undefined` | What Recently closed keeps of a tab as it closes, instead of `closed`; `null \| undefined` keeps nothing. Keep it cheap and synchronous. |
+| `restore` | `((props: PanelProps, data?: string) => void) \| undefined` | Brings a tab back from Recently closed with its `ClosedTab.data`. Without it, the tab's key opens again. |
+
+### PanelProps
+
+What a panel's render receives.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `sessionId` | `string` | The routed session. |
+| `directory` | `string` | Its workspace folder. |
+| `instance` | `string \| undefined` | An instance panel's tab. |
+| `active` | `boolean` | The tab is selected. |
+| `placement` | `"side" \| "mobile"` | Where it renders. |
+| `restored` | `boolean \| undefined` | In `onFocus`: the selection came back with a restored strip rather than from the user. |
+| `width` | `number` | The pane's width in points: lay out for it as a container query would. |
+| `height` | `number` | The pane's height in points. |
+| `drawer` | `Record<string, any> \| undefined` | In a narrow window's More drawer, the nested view this panel opened there with `Layout.OpenDrawerView`: its `data`. `null \| undefined` while the drawer shows the panel's own view. |
+| `pane` | `ResolvedPanelPane \| undefined` | The actual native pane for a desktop panel render, after tab placement. Omitted on mobile and in lifecycle callbacks when placement is unknown. Distinct from PanelSpec.pane and PanelProps.placement. Since 1.16. |
+| `compact` | `boolean \| undefined` | True when the native pane is currently displaying this panel under its transient compact (tape) size override. Since 1.16. |
+
+### PanelTabLabelProps
+
+What a panel's `label` render receives.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `sessionId` | `string` | The routed session. |
+| `instance` | `string \| undefined` | An instance panel's tab. |
+| `active` | `boolean` | The tab is selected. |
+| `preview` | `boolean` | The tab is the replaceable preview tab. |
+
+### PanelTab
+
+One tab an instance panel lists.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `instance` | `string` | The instance id. |
+| `title` | `string` | The accessible name, and the label without a `label` render. |
+| `pinned` | `boolean \| undefined` | Listed before every other tab, never closed or dragged. |
+| `missing` | `boolean \| undefined` | Struck through, such as a deleted file. |
+| `file` | `string \| undefined` | The workspace file the tab shows. |
+| `icon` | `IconName \| undefined` | Its icon, instead of the panel's. A tab showing `file` defaults to the file's type icon. |
+| `transient` | `boolean \| undefined` | A launcher tab: the next preview replaces it, and closing it keeps nothing in Recently closed. |
+| `draggable` | `boolean \| undefined` | Drags between panes. Defaults to true. |
+| `fallback` | `boolean \| undefined` | Selected when the selected tab closes. |
+| `hidden` | `boolean \| undefined` | Listed but not drawn in the strip: it holds a restored selection until the panel can show it. |
+
+### ClosedTab
+
+What Recently closed lists for a panel's closed tab.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | `string \| undefined` | Its title, instead of the tab's. |
+| `icon` | `IconName \| undefined` | Its icon. |
+| `detail` | `string \| undefined` | Muted text after its title, such as a page's host. |
+| `data` | `string \| undefined` | What `restore` gets back, such as a page's address. |
+
+### PanelMobileView
+
+A panel's view in a narrow window (below 768 points), where the side region folds into a Session / More switcher. Its render gets `placement` `"mobile"`. Desktop's plugin API calls it `MobileView`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `title` | `string` | Its label in the switcher or the More drawer. |
+| `order` | `number` | Views list in ascending order. |
+| `kind` | `PanelMobileKind` | Where it is offered: a switcher tab, a More row that replaces the conversation, or a More row that opens in the drawer. |
+| `icon` | `IconName \| undefined` | Its icon in the More drawer. |
+| `cached` | `boolean \| undefined` | Once shown, it stays mounted while another view shows. Defaults to false: it mounts each time it is shown. |
+
+### PanelMobileKind
+
+Where a panel's narrow-screen view is offered.
+
+| Value | Meaning |
+| --- | --- |
+| `"tab"` | A tab of the narrow view switcher, beside Session. It replaces the conversation. |
+| `"menu"` | A row of the switcher's More drawer. It replaces the conversation. |
+| `"drawer"` | A row of the More drawer that opens inside the drawer, over the conversation. |
+
+### PanelPane
+
+A pane of the session's side region.
+
+| Value | Meaning |
+| --- | --- |
+| `"side"` | The side pane. The default. |
+| `"bottom"` | The bottom pane, under the conversation and the side pane. |
+| `"dock"` | Where Settings › Terminal places a new terminal: the side or the bottom pane. |
 
 ## Notes
 
+- The `Terminal` service needs the `terminal` capability in `plugin.toml`. The official sample targets contract 1.0 and declares none; see [Capabilities](./capabilities.md).
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#contributions (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
-- [Layout](./layout.md)
-- [Sessions and the session screen](./sessions-screen.md)
-- [Menu items](./menu-item.md)
+- [Layout, tabs and windows](./layout.md)
+- [Build UI](./build-ui.md)
+- [Widgets and native views](./ui-components.md)

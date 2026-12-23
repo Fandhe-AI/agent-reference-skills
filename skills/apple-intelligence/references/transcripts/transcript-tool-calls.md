@@ -80,9 +80,10 @@ struct ToolOutput
 
 ## Notes
 
-- Availability (all four types): iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability (all four types): iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - If you use tool calling, a `Transcript` includes a history of tool calls and their results (`Transcript.Entry.toolCalls(_:)` and `.toolOutput(_:)`).
 - `Transcript.Instructions.toolDefinitions` lists the tools made available to the model.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

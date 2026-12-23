@@ -52,9 +52,9 @@ Fields are named members of object types. Fields are strongly typed and have opt
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - Convert with `GenerationSchema.init(root:dependencies:)`, which throws `GenerationSchema.SchemaError` for duplicate property or type names, empty `anyOf` choices, or undefined references.
-- Source fetched 2026-10-16 (no version in URL).
+- Source fetched 2026-10-16; Availability rechecked against DocC JSON 2026-12-23 (no version in URL).
 
 ## Related
 

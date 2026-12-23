@@ -31,6 +31,7 @@
 | Build with Google | Curated official Google plugins bundling skills, MCP servers, rules, and agents for Google ecosystems | [build-with-google.md](./build-with-google.md) |
 | Agent permissions (Antigravity App, updated permission settings) | Unified permission engine evaluating sensitive tool operations against Deny, Ask, and Allow lists, plus presets | [permissions.md](./permissions.md) |
 | Agent permissions: previous permission settings (business and enterprise accounts) | The earlier permission model for business and enterprise accounts, with the extra `unsandboxed` action | [permissions-previous.md](./permissions-previous.md) |
+| Workspace trust | Restricted Mode for untrusted project folders in the Antigravity App | [workspace-trust.md](./workspace-trust.md) |
 | Antigravity CLI permissions | Fine-grained allow / ask / deny rules in settings.json, execution modes, and CLI defaults | [permissions-cli.md](./permissions-cli.md) |
 | Terminal sandbox (Antigravity App, updated permission settings) | The terminal sandbox isolates agent shell commands in OS-level boundaries, controlled by the permission preset | [sandbox.md](./sandbox.md) |
 | Terminal sandbox: previous permission settings (business and enterprise accounts) | Sandbox configuration for business and enterprise accounts, including security presets and unsandboxed escape hatches | [sandbox-previous.md](./sandbox-previous.md) |
@@ -38,7 +39,7 @@
 | Settings: Antigravity App and Antigravity IDE | Settings architecture and layouts in the App, and execution, strict mode, and sandbox settings in the IDE | [settings-app-and-ide.md](./settings-app-and-ide.md) |
 | Antigravity CLI settings file, panel, and rendering modes | Where preferences are stored, how they are read and saved, the /config panel, overrides, and rendering modes | [settings-cli.md](./settings-cli.md) |
 | Antigravity CLI configuration options | Options in the /config panel and settings.json: safety, display, editor, conversations, and AI credits | [settings-cli-options.md](./settings-cli-options.md) |
-| Antigravity CLI object settings: permissions, statusLine, title, sandboxProxy, customModelsConfig, gcp | settings.json keys whose values are JSON objects | [settings-cli-object-settings.md](./settings-cli-object-settings.md) |
+| Antigravity CLI object settings: permissions, statusLine, title, sandboxProxy, customModelsConfig, gcp, orchestrator, voice | settings.json keys whose values are JSON objects | [settings-cli-object-settings.md](./settings-cli-object-settings.md) |
 | CLI keybindings configuration | Customize CLI keyboard shortcuts by mapping actions to hotkey sequences in keybindings.json | [keybindings.md](./keybindings.md) |
 | Customization discovery | Where rules, skills, agents, plugins, hooks, and MCP servers load from, scan depth, and precedence on name conflicts | [customization-discovery.md](./customization-discovery.md) |
 | Discovery manifests and personal customization folders | JSON manifests (skills.json, rules.json, agents.json, plugins.json) that load customizations from non-standard locations | [discovery-manifests.md](./discovery-manifests.md) |

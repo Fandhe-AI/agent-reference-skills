@@ -14,7 +14,7 @@ Server identity and pairing endpoints: server info, pairing-code creation, and p
 | POST | `/api/pair` | `server.pair` | Create pairing code |
 | GET | `/auth/connect/{code}` | `server.connect` | Redeem pairing code |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -110,6 +110,7 @@ Redeem a pairing code. Browsers receive a session cookie and a redirect to the w
 - Schemas (`ServerInfo`, `PairingCode`, `PairingSession`, error types) are defined under `components.schemas` of `packages/protocol/openapi.json`.
 - The `/auth/connect/{code}` path is outside the `/api` prefix.
 - Treat pairing codes and the session token returned by `server.connect` as credentials; do not log or share them.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

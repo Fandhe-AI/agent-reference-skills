@@ -17,15 +17,15 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 
 ## 対象バージョン
 
-- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin
+- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま）
 - SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
-- changelog（`references/get-started/changelog-*.md`）の最新エントリは次のとおり（原文の記載）
-  - Antigravity App: v2.38.0（2026-12-03）
-  - Antigravity CLI (`agy`): v1.5.16（2026-11-24）
-    - ただし CLI の各ページには `v1.5.19`・`v1.5.22`・`v1.5.23` 以降と明記した機能があり、changelog の最新エントリより新しい（原文どおり。版数は各ページの記載に従う）
+- 最新版は次のとおり（changelog ページと GitHub Releases の記載）
+  - Antigravity App: v2.43.0（2026-12-22）
+  - Antigravity CLI (`agy`): 配布版 v1.6.3（2026-12-23、GitHub Releases）。changelog ページの最新は v1.5.30（2026-12-12）
   - Antigravity SDK: v0.1.24（2026-11-16）
   - Antigravity IDE: v2.10.0（2026-12-04）
-  - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.0（2026-11-19）。Zed・Xcode は `changelog-ide-extensions.md` を参照
+  - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.1（2026-12-10）。Zed・Xcode は `changelog-ide-extensions.md` を参照
+- 未収録: App v2.42.0+ / CLI v1.6.1+ のカスタムテーマ（公式 `docs/themes`）、SDK のローカルモデルの NVIDIA TensorRT-RTX（preview）の導入手順（公式 `docs/sdk/local-models`）、公式 Learn に追加されたワークフロー選択・Knowledge Work・一部の Build guide の個別ページ（`references/learn/overview.md` に公式 URL を記載）
 - 後継関係: Gemini CLI からの移行は `references/migration/gemini-cli-migration.md`（`agy plugin import gemini`、skills パスは `.gemini/skills/` → `.agents/skills/`、MCP は `mcp_config.json` に分離）
 
 ## 他スキルとの使い分け
@@ -49,9 +49,9 @@ skills/google-antigravity/
       README.md
     app-agent/              # 33 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows ほか
       README.md
-    customize/              # 42 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, sandbox*, settings-*
+    customize/              # 43 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, workspace-trust, sandbox*, settings-*
       README.md
-    cli/                    # 45 ページ: headless*, acp, reference-*, command-*, conversations, modes, statusline
+    cli/                    # 47 ページ: headless*, acp, agent-view, shared-local-server, reference-*, command-*, conversations, modes, statusline
       README.md
     sdk/                    # 64 ページ: quickstart, builtin-tools, custom-tools, hook*, policy-*, workflow*, *subagent*, reference-*
       README.md
@@ -120,9 +120,9 @@ skills/google-antigravity/
 | rules・Agent Skills (Antigravity)・Agent Skills (Antigravity) の置き場所 (`.agents/skills/`) を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | subagent・hook・MCP サーバー連携（設定・認証・OAuth・MCP Apps）を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | plugin の作成・検証・公開・marketplace を扱いたい | customize | [references/customize/README.md](references/customize/README.md) |
-| permissions・sandbox・settings・keybindings・slash commands・customization discovery を調べたい | customize | [references/customize/README.md](references/customize/README.md) |
+| permissions・workspace trust・sandbox・settings・keybindings・slash commands・customization discovery を調べたい | customize | [references/customize/README.md](references/customize/README.md) |
 | `agy` のフラグ・サブコマンド・スラッシュコマンド・keybindings・settings を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
-| headless mode・ACP・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
+| headless mode・ACP・Agent View・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
 | `/goal` `/schedule` `/compact` `/btw` 等の CLI コマンドを知りたい | cli | [references/cli/README.md](references/cli/README.md) |
 | Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい | sdk | [references/sdk/README.md](references/sdk/README.md) |

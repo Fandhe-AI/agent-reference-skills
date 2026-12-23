@@ -59,7 +59,7 @@ mcp_servers:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/harnesses/hermes/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/harnesses/hermes/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Go requires a session ID on every request. Hermes v0.21.6 and later send it automatically.
 - Hermes Agent itself is covered by hermes-agent; this page covers only its OpenCode providers. Hermes Agent is unrelated to the Hermes JS engine in react-native.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.

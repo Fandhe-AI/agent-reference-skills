@@ -9,8 +9,8 @@
 #   - kib: 実在したパスへの du -sk の第 1 列の合計（存在しないパスは 0）。同じ実体を指す別の綴り（/./ 混じり・/var と /private/var・シンボリックリンク経由）は物理パスに解決して 1 回だけ測り、重複行は kib・missing・err に足さず dup に数える。
 #     物理パスに解決できなければ渡された綴りのまま測る（重複を除けないだけで過少には振れない）。物理パスは末尾の改行も保って受け取る。du の第 1 列は数字だけ・15 桁以内のときだけ採用し、合計も 15 桁以内に縛る（超える加算は err）
 #   - dup: 同じ実体の別の綴りとして測らなかった行数。ホストは 1 worktree あたりの平均の分母を count - missing - dup にする（引かないと平均が下がり空き容量の予約が過小になる）
-#   - missing: 測定時点で存在しなかった件数（並行 cleanup で消えたパスを測定失敗にしない。「0 KiB だった」とは区別する）
-#   - err: 測定失敗の件数（du の非 0 終了・出力欠損・許可文字集合外のパス・相対パス・物理パスが許可外〔改行を含む等。シンボリックリンク経由で許可外へ解決する場合も fail-closed〕）。取得失敗を kib=0 に畳まず、ホストは err が 0 のときだけ kib を採用する
+#   - missing: 測定時点で存在しなかった件数（並行 cleanup で消えたパスを測定失敗にしない。du の走査中に対象そのものが消えた場合も含む。「0 KiB だった」とは区別する）
+#   - err: 測定失敗の件数（du の非 0 終了〔走査中に消えたもの（ENOENT）だけが原因なら除き、残りの合計を採用する〕・出力欠損・許可文字集合外のパス・相対パス・物理パスが許可外〔改行を含む等。シンボリックリンク経由で許可外へ解決する場合も fail-closed〕）。取得失敗を kib=0 に畳まず、ホストは err が 0 のときだけ kib を採用する
 # 環境: POSIXLY_CORRECT や BLOCKSIZE 系の環境変数に左右される実装に備えて、これらを外してから du -sk を実行する
 # 終了コード: 0 封筒を出力した（成否は payload.err） / 2 使い方の誤り / 3 封筒を作れなかった（sha256sum / shasum が無い、標準入力を読めない等）。互換: macOS（bash 3.2）と Linux。副作用: なし
 
@@ -107,6 +107,21 @@ seen_has() {
   return 1
 }
 
+# du の標準エラー $1 が「消えたもの（ENOENT）」の行だけなら 0。空・別のエラーの混在・読めない形はすべて非 0（fail-closed）
+# パス名に改行や ENOENT の文面が含まれても、別のエラーの行は必ずその文面で終わるので見逃さない（文面は LC_ALL=C で固定）
+only_enoent() {
+  local grc
+  [ -n "$1" ] || return 1
+  printf '%s' "$1" | grep -qv '^du: .*: No such file or directory$'
+  grc=$?
+  [ "${grc}" -eq 1 ] || return 1
+  # 走査自体の打ち切りは合計が途中までになり得るので認めない
+  case "$1" in
+    *'du: fts_read'*) return 1 ;;
+  esac
+  return 0
+}
+
 sp=' '
 seen=${nl}
 total=0
@@ -143,22 +158,32 @@ trail=0
     continue
   fi
   seen="${seen}${real}${nl}"
-  # du の終了状態は if 条件で検査する（パイプ直結だと後段の終了状態に化けて失敗が消える）
-  if duout=$(du -sk -- "${real}" 2>/dev/null); then
-    sz=${duout%%[[:space:]]*}
-    case "${sz}" in
-      '' | *[!0-9]*) err=$((err + 1)) ;;
-      *)
-        if [ "${#sz}" -gt 15 ] || [ $((total + 10#${sz})) -gt 999999999999999 ]; then
-          err=$((err + 1))
-        else
-          total=$((total + 10#${sz}))
-        fi
-        ;;
-    esac
-  else
-    err=$((err + 1))
+  # du は 1 回だけ実行し、「<標準エラー><改行><終了コード> <第 1 列>」の形で受け取る（一時ファイルを作らない。パイプ直結だと終了コードが後段のものに化ける）
+  cap=$({ out=$(du -sk -- "${real}" 2>&3); rc=$?; printf '\n%d %s' "${rc}" "${out%%[[:space:]]*}"; } 3>&1)
+  duerr=${cap%"${nl}"*}
+  cap=${cap##*"${nl}"}
+  rc=${cap%% *}
+  sz=${cap#* }
+  if [ "${rc}" != 0 ]; then
+    if [ "${rc}" != 1 ] || ! only_enoent "${duerr}"; then
+      err=$((err + 1))
+      continue
+    fi
+    if [ ! -e "${real}" ]; then
+      missing=$((missing + 1))
+      continue
+    fi
   fi
+  case "${sz}" in
+    '' | *[!0-9]*) err=$((err + 1)) ;;
+    *)
+      if [ "${#sz}" -gt 15 ] || [ $((total + 10#${sz})) -gt 999999999999999 ]; then
+        err=$((err + 1))
+      else
+        total=$((total + 10#${sz}))
+      fi
+      ;;
+  esac
 done <<< "${input}"
 
 if [ $((blank + trail)) -gt 0 ]; then

@@ -21,7 +21,7 @@ agy --model <name> --effort high
 agy --sandbox
 ```
 
-To see the active list of shortcuts, press ? in an empty prompt box. CLI shortcuts are the same on macOS, Windows, and Linux. On macOS, shortcuts that use Alt work only when your terminal sends Option as Alt (Meta), for example with **Use Option as Meta key** in Terminal or the **Esc+** setting for the Option key in iTerm2.
+To see the active list of shortcuts, press ? in an empty prompt box. CLI shortcuts use the same Ctrl bindings on macOS, Windows, and Linux (on macOS, Cmd + V also pastes clipboard images alongside Ctrl + V). On macOS, Alt shortcuts use the Option key and work out of the box without enabling **Use Option as Meta key** in your terminal (set `AGY_CLI_MAC_OPTION_AS_ALT=0` to restore default macOS Option symbols).
 
 To change a shortcut, run `/keybindings` to open `~/.gemini/antigravity-cli/keybindings.json` in your editor.
 
@@ -120,7 +120,6 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| `/codesearch` | Searches the code in your workspace without leaving the session. | CLI |
 | `/voice` | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | `/diff` | Shows workspace changes, commit history, and the agent's turns in an interactive diff viewer. | CLI |
 | `/context` | Shows how much of the model's context window the conversation uses. | CLI |
@@ -136,8 +135,9 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 
 ## Notes
 
+- `/codesearch` is no longer listed here: it was removed from Antigravity CLI. Ask the agent to search your workspace instead.
 - Antigravity CLI (`agy`) is a separate product from Gemini CLI (`gemini`, google-gemini-cli skill), Claude Code, OpenAI Codex (openai-codex) and OpenCode (opencode-usage); its slash commands, modes and permissions are Antigravity's own.
-- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-23)
 
 ## Related
 

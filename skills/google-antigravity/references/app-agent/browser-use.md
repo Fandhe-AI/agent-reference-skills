@@ -39,7 +39,7 @@ In the Antigravity CLI, after connecting Chrome, run `/browser` followed by the 
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, Web, IDE extensions, Antigravity IDE.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions, Antigravity IDE.
 
 ### Availability across surfaces and accounts
 
@@ -77,7 +77,7 @@ The built-in browser lives in the side panel next to your conversation.
 - Stop and take over: click the red **Stop** button at the bottom of any agent-controlled tab to halt that browser subagent immediately and return the tab to your manual control (**Browser: you took over**). Stopping the main conversation also stops its active browser subagents.
 - Sign in and resume: the built-in browser keeps an isolated, persistent cookie profile for each account you sign in with in Antigravity, separate from your Chrome profile. When a task hits Google Sign-In, a third-party OAuth or SSO provider (such as Microsoft, Apple, Okta, or Auth0), multi-factor authentication, a passkey prompt, or a CAPTCHA, the agent leaves the login page open in the tab, pauses, and asks you to finish signing in. Sign in directly in that tab, then reply in the conversation (for example, `Signed in, continue`) and the browser subagent reclaims the authenticated tab and picks up where it stopped.
 
-- Source: https://antigravity.google/docs/browser (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/browser (retrieved 2026-12-23)
 
 ## Related
 

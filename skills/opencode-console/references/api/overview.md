@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/
 
 # API Overview
 
-The Console API lets your scripts and integrations call models and export usage. Every request authenticates with an API key.
+The Console API lets your scripts and integrations call models, export usage, and manage workspace members, tags, roles, and invitations. Every request authenticates with an API key.
 
 ## Signature / Usage
 
@@ -17,10 +17,30 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 | --- | --- |
 | [Models](./models.md) | `https://opencode.ai/console/api/v1/models` |
 | [Inference](./inference.md) | `https://opencode.ai/inference/...` |
+| [Responses WebSocket](./responses-websocket.md) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Images](./images.md) | Provider-specific native APIs |
+| [Videos](./videos.md) | Provider-specific native APIs |
 | [Batches](./batches.md) | `https://opencode.ai/inference/v1/batches` |
 | [AI SDK](./ai-sdk.md) | `@opencode/ai-sdk-provider` |
 | [Providers](./providers.md) | `https://opencode.ai/inference/custom/...` |
+| [Web search](../console/websearch.md#http-api) | `https://opencode.ai/console/api/websearch` |
 | [Usage export](./usage-export.md) | `https://opencode.ai/console/api/v2/usage/export` |
+| [Budget policies](./budget-policies.md) | `https://opencode.ai/console/api/v2/budget-policies` |
+| [Management](./management.md) | `https://opencode.ai/console/api/v2/...` |
+
+### Discovery
+
+Three public URLs describe the API, and none needs a key:
+
+| URL | What it returns |
+| --- | --- |
+| `https://opencode.ai/console/api/v2` | A JSON index of every endpoint a key can reach, with its `access` and `conditional_access`, and the deployment's `links`. |
+| `https://opencode.ai/console/api/v2/llms.txt` | The agent reference in Markdown, also served at `https://opencode.ai/console/llms.txt`. |
+| `https://opencode.ai/console/api/v2/openapi.json` | The OpenAPI 3.1 document. |
+
+The index and the OpenAPI document name what a key must hold for each operation, as `access` in the index and `x-required-access` in the document. A scope an operation needs only in some requests carries `conditional_access` in the index and `x-conditional-access` in the document, both a list of `{ when, requires }` rules. A response value whose set may grow, such as an error's `code`, is an open string with this release's values in `x-known-values`.
+
+Every response under `/console/api/v2` carries a `Link` header naming the OpenAPI document and the agent reference, and a path that matches no endpoint returns `404 not_found` with those URLs in its `hint`. All three documents cover the Console API at `/console/api/v1` and `/console/api/v2`, not the [Inference](./inference.md) or [Batches](./batches.md) APIs.
 
 ### API keys
 
@@ -33,22 +53,22 @@ Authorization: Bearer oc_sk_...
 |  | Personal API key | Service account key |
 | --- | --- | --- |
 | Created by | Any member, for themselves | Owners and admins |
-| Created in | **Account › Personal API keys** | **Settings › Service accounts** |
+| Created in | **API keys** in the account menu | **API › Service accounts** |
 | Acts as | The member who created it | The service account |
 | Usage counted to | The member's [budget](https://opencode.ai/docs/console/budgets/#member-budgets) | The service account's [budget](https://opencode.ai/docs/console/budgets/#service-account-budgets) |
 | Best for | Your own scripts and [harnesses](../harnesses/overview.md) | CI, shared machines, and integrations |
 
 - Each key works in one workspace, chosen when it is created. No workspace header is needed.
 - The full key is shown only once, right after you create it. Afterward Console shows only its prefix.
-- **Expiration** is optional: **Never**, **1 day**, **7 days**, **30 days**, or **Custom** (1 to 365 days). An expired key can't be renewed, so create a new one.
+- Under **Expiration**, choose **Never**, 1, 7, 30, or 90 days, or **Custom** (1 to 365 days). Owners and admins can restrict these choices for new keys in **Settings › Security › Maximum key lifetime**.
 
 ### Personal API keys
 
 A personal key acts as you. Your role, [budgets](https://opencode.ai/docs/console/budgets/#member-budgets), and model rules apply to it.
 
-1. Open **Account** from the account menu and find **Personal API keys**.
-2. Click **Add API key**.
-3. Choose the **Workspace**, a **Key name**, and an optional **Expiration**. Owners and admins also choose **Permissions**.
+1. Select your workspace in the [Console](https://opencode.ai/console) and choose **API keys** from the account menu. Owners and admins can also open **API › API keys** in the sidebar.
+2. Click **Create API key** and enter a name. If you see **For**, leave **Me** selected.
+3. Click **Change** to adjust the expiration or permissions if needed.
 4. Click **Create** and copy the key.
 
 ```text
@@ -61,39 +81,52 @@ The key follows your current access to the workspace. If your role changes, so d
 
 A service account is a non-human member of the workspace with its own API keys, usage, and [budget](https://opencode.ai/docs/console/budgets/#service-account-budgets). Use one for automation, so usage isn't tied to a person. Owners and admins manage them.
 
-1. Open **Settings › Service accounts** and click **Add Service Account**, then name it, for example `CI Pipeline`.
-2. Open the service account and click **Add API Key**.
-3. Choose a **Key name**, an optional **Expiration**, and **Permissions**, then click **Create**.
+1. Open **API › Service accounts** and click **New service account**.
+2. Name it, for example `CI Pipeline`, and choose **API key** as the sign-in method.
+3. Review the expiration and [permissions](#permissions), then click **Create**.
 4. Copy the key.
 
 ```bash
 export SERVICE_API_KEY="oc_sk_..."
 ```
 
-Owners and admins can rename a service account key or change its permissions later with **Edit…** in the key's actions menu.
+To add another key, open the service account and click **Add key** under **Sign-in**. To rename a key or change its permissions, open the key's actions menu and choose **Edit…**.
 
 ### Permissions
 
-Each key has a permission level, chosen under **Permissions** when you create it.
+Each key has a permission preset, chosen under **Permissions** when you create it.
 
 | Permissions | Allows |
 | --- | --- |
-| **All** | Everything the member or service account can do, except **This account's API keys**. |
-| **Restricted** | Only the resources you choose. |
+| **Models only** | List and call models, and nothing else. Every new key starts here, personal or service account. |
 | **Read only** | Read access to every resource. The key can list models but not call them. |
+| **Full access** | Everything the member or service account can do, except the writes listed under [Limitations](#limitations). |
+| **Custom** | Only the resources you choose. |
 
-A key never does more than whoever it acts as. A personal key is capped by the member's current role, and a service account key by what service accounts can do (see Limitations below).
+For the [Management API](./management.md), choose **Custom**, because the management writes only come with it. **Read only** and **Full access** cover the reads.
 
-#### Restricted keys
+A key never does more than whoever it acts as. A personal key is capped by the member's current role, and a service account key by its service account's admin role.
 
-Set each resource to **None**, **Read**, or **Write**. **Write** includes **Read**.
+#### Custom keys
+
+Choose a level for each resource: **None**, **Read**, or **Write**, where **Models** offers **Read** and **Request**, and a **Write** level includes **Read**.
+
+**Models and runtime**
 
 | Resource | Levels |
 | --- | --- |
 | **Models** | **Read**, **Request** |
+
+**Workspace management**
+
+| Resource | Levels |
+| --- | --- |
 | **Usage** | **Read** |
-| **Budgets** | **Read**, **Write** |
-| **Members** | **Read**, **Write** |
+| **Spend limits** | **Read**, **Write** |
+| **Email threads** | **Write** |
+| **Members and invitations** | **Read**, **Write** |
+| **Member groups** | **Write** |
+| **Member roles** | **Write** |
 | **Providers** | **Read**, **Write** |
 | **Billing** | **Read**, **Write** |
 | **Workspace settings** | **Read**, **Write** |
@@ -101,28 +134,32 @@ Set each resource to **None**, **Read**, or **Write**. **Write** includes **Read
 | **Service accounts** | **Read** |
 | **This account's API keys** | **Write** |
 
-**Models › Read** lists models, and **Models › Request** also calls them through the [Inference](./inference.md) and [Providers](./providers.md) APIs. For example, a key that only calls models needs:
+The runtime rows (**MCP servers**, **Skills and Instructions**, **Artifacts**, and **Agents**) and **Email threads** (service account keys only) appear only when the workspace turns those features on.
+
+**Members and invitations**, **Member groups**, and **Member roles** are the management writes. Only a **Custom** key can hold their write level: **Full access** leaves it out, and no other scope implies it. **Member groups** and **Member roles** sit apart from **Members and invitations**, so a key that can tag people cannot invite or remove them without that row too. **Member roles** can grant **Member** or **Admin**, never **Owner**. In Console, member tags appear under **Team › Groups**.
+
+**Models › Read** lists models, and **Models › Request** also calls them through the [Inference](./inference.md) and [Providers](./providers.md) APIs and runs [web searches](../console/websearch.md#http-api). For example, a key that only calls models needs:
 
 ```text
-Permissions: Restricted
-Models:      Request
+Permissions: Models only
 ```
 
-Keys created as **Inference only** before scoped permissions show as **Restricted** with **Models** set to **Request**.
+Keys created as **Inference only** before scoped permissions show as **Models only**.
 
 #### Who can grant what
 
-- **Members** can only create personal keys that list and call models. Console shows "This key can list and call models as you." instead of permission choices.
-- **Owners and admins** can give their personal keys **All**, **Restricted**, or **Read only**, up to their own role. The default is **Restricted** with **Models** set to **Request**. If they are later demoted, their keys shrink to match.
-- **Service account keys** default to **All**. Owners and admins choose their permissions.
+- **Members** can only create personal keys for their own use: models, plus the runtime resources their workspace makes available. Console shows checkboxes instead of permission presets.
+- **Owners and admins** can give their personal keys **Models only**, **Read only**, **Full access**, or **Custom**, up to their own role. If they are later demoted, their keys shrink to match.
+- **Service account keys** start at **Models only** too. Owners and admins choose their permissions.
 
 #### Limitations
 
-Some actions always need a person signed in to the Console, and creating keys with a key is tightly limited.
+Some actions always need a person signed in to the Console, and the sensitive writes need a **Custom** key.
 
-- No API key can change SSO settings or delete the workspace.
-- Service account keys can't invite members, change roles, remove members, manage billing, change workspace settings, manage models, or create or remove service accounts, even with **All**.
-- **This account's API keys** is only available on service account keys, and **All** doesn't include it. A key with it can create and revoke keys for its own service account only. New keys must be **Restricted**, stay within the creating key's permissions, and can't include **This account's API keys**.
+- No API key can change SSO settings, delete the workspace, pay, buy credits, or change billing details or payment methods. That includes an owner's personal key and a **Full access** key.
+- A service account key can't create or remove service accounts, or create or revoke personal API keys.
+- **Full access** leaves out five sensitive writes: `members:write`, `members:tags:write`, `members:roles:write`, `keys:write`, and `email:write`. Grant them under **Workspace management** on a **Custom** key. Inviting or removing people, changing their tags or roles, creating keys, and writing email threads always need one of them.
+- **This account's API keys** is only available on service account keys, and **Full access** doesn't include it. A key with it can create and revoke keys for its own service account only. New keys must be **Custom**, stay within the creating key's permissions, and can't include **This account's API keys**.
 - Personal keys can never get **This account's API keys**, and no API key can create or revoke personal API keys.
 
 Requests outside a key's permissions return HTTP `403`.
@@ -132,20 +169,24 @@ Requests outside a key's permissions return HTTP `403`.
 | Key | Who can revoke it | Where |
 | --- | --- | --- |
 | Personal API key | The member who owns it | **Account › Personal API keys**, then **Revoke** |
-| Personal API key | Owners and admins | The member's page in **Settings › Members**, under **API Keys** |
-| Service account key | Owners and admins | The service account's page in **Settings › Service accounts**, under **API Keys** |
+| Personal API key | Owners and admins | **API › API keys**, or the member's page in **Team › Members** |
+| Service account key | Owners and admins | **API › API keys**, or **Sign-in** on the service account's page |
 
 Keys are also revoked automatically:
 
-- Leaving or being removed from a workspace, or being deprovisioned through [SCIM](https://opencode.ai/docs/console/scim/), revokes every key that person created in it, including service account keys. Other keys on the same service account keep working.
+- Leaving or being removed from a workspace, or being deprovisioned through [SCIM](../workspace/scim.md), revokes that person's personal keys in it.
+- Service account keys they created stay when they go unless you choose to revoke them when removing the member (or pass `revoke_team_keys: true` in the [Management API](./management.md#remove-a-member)). Keys other people created keep working.
 - Removing a service account revokes all its keys.
 
 Revoked and expired keys stop working immediately and return HTTP `401`.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/api/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/api/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
+- Renamed since v2.5.1: the permission levels **All** and **Restricted** are now **Full access** and **Custom**, and **Models only** is new. New keys, including service account keys, start at **Models only**; service account keys used to default to **All**.
+- Removing a member no longer revokes the service account keys they created unless you choose to (up to v2.5.1 it did).
+- The source creates personal keys from **API keys** in the account menu but lists **Account › Personal API keys** as the place where their owner revokes them; both are kept as written.
 - Revoked or expired key: HTTP `401`. Request outside key permissions: HTTP `403`.
 
 ## Related
@@ -156,4 +197,10 @@ Revoked and expired keys stop working immediately and return HTTP `401`.
 - [AI SDK provider](./ai-sdk.md)
 - [Providers API](./providers.md)
 - [Usage export API](./usage-export.md)
+- [Responses WebSocket](./responses-websocket.md)
+- [Images API](./images.md)
+- [Videos API](./videos.md)
+- [Budget policies API](./budget-policies.md)
+- [Management API](./management.md)
+- [Web search HTTP API](../console/websearch.md#http-api)
 - [Harnesses](../harnesses/overview.md)

@@ -1,6 +1,6 @@
-# Windows App SDK: Deploy Unpackaged / Packaged-with-External-Location Apps
+# Windows App SDK: Deploy Framework-Dependent Unpackaged Apps
 
-Deployment guidance for desktop apps (WinUI 3, WPF, WinForms, or other) that are packaged with external location or fully unpackaged and use the Windows App SDK.
+Deployment guidance for framework-dependent unpackaged desktop apps (WinUI 3, WPF, WinForms, or other) that use the Windows App SDK. Apps packaged with external location (sparse packages) are covered by the packaged apps guide.
 
 ## Signature / Usage
 
@@ -37,13 +37,16 @@ Installer return codes:
 ## Notes
 
 - Experimental/preview Windows App SDK versions require sideloading enabled to install the runtime (Developer mode on Windows 11 at **Settings > Privacy & security > For developers**, or **Sideload apps**/**Developer mode** on Windows 10 1909 and earlier).
-- Apps must additionally call the **Bootstrapper API** at startup to reference the Framework package — see the bootstrapper API reference.
+- Apps must additionally use the **Bootstrapper API** (automatically or explicitly) to add the Framework package to the process package graph before using Windows App SDK APIs; installing the runtime packages does not by itself add it.
+- Additional feature dependencies are separate from the Framework dependency: push notifications can require the Singleton package, and in framework-dependent unpackaged apps, app-notification registration with `AppNotificationManager` also requires Singleton, even after Framework initialization succeeds (app notifications in self-contained apps do not require it).
 - Deploy `.winmd` metadata files alongside the app unless disk size is a critical concern; their absence can silently limit or break functionality (e.g. cross-apartment marshaling).
 - An enterprise policy may block sideloading/Developer mode settings — in that case, an IT administrator must enable it.
+- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps (ms.date 2026-11-18, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 
 - [Windows App SDK deployment architecture](./windows-app-sdk-deployment-architecture.md)
 - [Use the Windows App SDK bootstrapper API](./windows-app-sdk-bootstrapper-api.md)
+- [Windows App SDK deployment guide for framework-dependent packaged apps](./windows-app-sdk-deploy-packaged-apps.md)
 - [Sideloading prerequisites](./sideloading-prerequisites.md)
 - [Windows App SDK deployment guide for self-contained apps](./windows-app-sdk-self-contained-deploy.md)

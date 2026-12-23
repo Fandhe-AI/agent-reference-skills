@@ -28,14 +28,16 @@ Antigravity App:
 | Location | Scope |
 | --- | --- |
 | `<workspace-root>/.agents/skills/<skill-folder>/` | Workspace-specific |
-| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces) |
+| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces; takes precedence over `~/.agents/skills/`) |
+| `~/.agents/skills/<skill-folder>/` | Global (cross-tool Agent Skills location; all workspaces) |
 
 Antigravity CLI:
 
 | Location | Scope |
 | --- | --- |
 | `<workspace-root>/.agents/skills/<skill-folder>/` | Workspace-specific |
-| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces, shared with the Antigravity App) |
+| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces, shared with the Antigravity App; takes precedence over `~/.agents/skills/`) |
+| `~/.agents/skills/<skill-folder>/` | Global (cross-tool Agent Skills location; all workspaces) |
 | `~/.gemini/config/plugins/<plugin-folder>/skills/` | Plugin-provided skills |
 
 Antigravity IDE:
@@ -49,12 +51,12 @@ Antigravity IDE:
 
 - Workspace skills are scoped to a project and can be committed to version control. Antigravity also reads `.agents/skills/` in each parent folder up to the repository root.
 - The CLI also loads skills from `~/.gemini/antigravity-cli/skills/` and `~/.gemini/skills/`, which the Antigravity App doesn't read.
-- `<workspace-root>/.agents/skills/` is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills installed there for other agents are also visible to Antigravity. Antigravity's global skills path is `~/.gemini/config/skills/`.
+- `<workspace-root>/.agents/skills/` is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills installed there for other agents are also visible to Antigravity. Antigravity's own global skills path is `~/.gemini/config/skills/`; the App and CLI also read the cross-tool `~/.agents/skills/`.
 - Invoking in the App: autonomous invocation (the agent reads relevant skills based on your prompt) or manual `/<skill-name>` in the message box.
-- Slash command conversion (CLI): every defined skill is automatically converted into a slash command in the TUI (a skill named `deploy-staging` makes `/deploy-staging` available). If you add a skill while the CLI is running, run `/skills reload` or start a new conversation.
+- Slash command conversion (CLI): every defined skill (unless it sets `disable-slash-command: true`) is automatically converted into a slash command in the TUI (a skill named `deploy-staging` makes `/deploy-staging` available). If you add, edit, or remove skills while the CLI is running, run `/skills reload` or start a new conversation.
 - IDE: inspect all active skills from the **Customizations** menu in the agent side panel.
 - Distinct from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and Gemini CLI (google-gemini-cli) skills, even though the `SKILL.md` format and the `.agents/skills/` path overlap.
-- Source: https://antigravity.google/docs/skills (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/skills (retrieved 2026-12-23)
 
 ## Related
 

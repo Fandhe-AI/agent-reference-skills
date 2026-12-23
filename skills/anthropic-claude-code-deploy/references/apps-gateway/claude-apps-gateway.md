@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway.md / last verified: 2026-12-23 -->
 
 # Claude apps gateway
 
@@ -49,11 +49,12 @@ Managed settings file pushed to developer machines via MDM:
 - The CLI pins the gateway's TLS leaf certificate fingerprint per hostname on first connect (`/login` shows the first 16 hex characters); certificate rotation re-prompts every developer.
 - Gateway sign-in replaces a Claude for Teams or Enterprise login; gateway sessions do not fetch claude.ai server-managed settings, so deliver policy via the gateway's `managed` block. Leave `forceLoginMethod` and `forceLoginOrgUUID` out of that block.
 - No service-token flow: gateway sign-in always runs the browser device flow, so unattended CI pipelines cannot authenticate; a session using `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, or `apiKeyHelper` on a machine whose managed settings set the login keys exits at startup.
-- Availability: server-side web search (WebSearch), Remote Control, `/design-sync`, `/design-login`, and features needing feature-flag fetching (`/import`) are unavailable on gateway sessions. The 1-hour cache TTL is available only by opt-in in a policy (5 minutes by default). Auto mode follows the third-party-provider rules. 1M context is on by default for Fable models, Sonnet 5 and later, and Opus 4.7 and later (the Fable and Opus default needs v2.1.287+ on the developer machine).
+- Availability: server-side web search (WebSearch), Remote Control, `/design-sync` (it needs claude.ai), and features needing feature-flag fetching (`/import`) are unavailable on gateway sessions. The 1-hour cache TTL is available only by opt-in in a policy (5 minutes by default). Auto mode follows the third-party-provider rules. 1M context is on by default for Fable models, Sonnet 5 and later, and Opus 4.7 and later (the Fable and Opus default needs v2.1.287+ on the developer machine).
+- Opus 5.6 and Sonnet 5.6 are not offered until listed in the `models` block (see [claude-apps-gateway-config.md](./claude-apps-gateway-config.md)).
 - Not supported: OTLP/gRPC, SAML/LDAP, multiple OIDC issuers per gateway, Windows server, Helm chart. Admin UI covers spend limits only (Claude Desktop 4.23118.0+, members of `admin.admin_groups`); all other configuration is the YAML file.
 - Signed-in sessions exit at startup after about 10 seconds if the gateway is unreachable. `/logout` deletes the credential locally; server-side revocation needs the gateway to advertise a `revocation_endpoint` (the built-in server advertises none; use JWT secret rotation).
 - `customHeadersHelper` setup: install an executable script on each developer machine that prints the header as JSON, add the key to each managed settings file / macOS profile / registry policy that sets the gateway URL, and have the proxy accept browser sign-in requests (`/device`, `/device/deny`, `/oauth/callback`) and telemetry exports (`/v1/metrics`, `/v1/logs`, `/v1/traces`) without the header. Verify with `/login` and a prompt.
-- Source: https://code.claude.com/docs/en/claude-apps-gateway.md, fetched 2026-12-10
+- Source: https://code.claude.com/docs/en/claude-apps-gateway.md, fetched 2026-12-23
 
 ## Related
 

@@ -27,6 +27,11 @@ func(c *echo.Context) error {
 | contentType | string | MIME type of the stream, e.g. `image/png` |
 | r | io.Reader | Source to copy into the response body |
 
+## Notes
+
+- Since v5.5.0, the status is sent with the first write, so a read error before the first chunk reaches the error handler instead of producing an empty success response. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/context.go (fetched 2026-12-23).
+- Behavior change in v5.5.0: if the reader flushes `c.Response()` before returning its first chunk, the response is sent with status 200 instead of the status passed to `Stream`. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 (fetched 2026-12-23).
+
 ## Related
 
 - [Blob](./blob.md)

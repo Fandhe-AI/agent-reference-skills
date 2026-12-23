@@ -35,6 +35,7 @@ Snippet taken from https://antigravity.google/docs/swarm (the Swarm pane opens i
 | **Documents** | PDFs, Office files, and Google Workspace links from the conversation. |
 | **Artifacts** | The artifacts that the agent created, such as an implementation plan or a walkthrough. Click one to open it in a tab. |
 | **Links** | Web pages that the agent shared as artifacts. Click one to open it in the built-in browser. It appears only when the agent has saved a link. |
+| **Pull Requests** | GitHub pull requests linked in the conversation, with live status pills. |
 | **Modified Files** | The files that changed. Click one to open its diff. This section is hidden by default. |
 | **Uploads** | Files that you attached to your prompts, other than PDFs. This section is hidden by default. |
 
@@ -63,10 +64,10 @@ To see all shortcuts, go to **Settings** > **Shortcuts**.
 - Sections with nothing in them don't appear. Each section shows up to four items; click **See all** to show the rest. In **Subagents**, **Background Tasks**, and **Goals**, running items always show, and finished ones appear when you click **See all**. To collapse or expand a section, click its title.
 - Choose which sections to show: click **Customize Sections** (the three dots at the top right of the panel), then click a section to show or hide it. A check mark means the section is shown. Your choice applies to all conversations.
 - Tabs: a file opened from a search or the file tree opens as a preview tab with its name in italics; the next file you open replaces it, and double-clicking the tab keeps it open. Show or hide the side panel with **Toggle Side Panel** or Cmd+Shift+B / Ctrl+Shift+B.
-- New Tab (**+** after the last tab, or Cmd+T / Ctrl+T) shows: **Search or enter a URL** (searches open tabs, project files, and the conversation's subagents, artifacts, and background tasks; web addresses and search terms open in the built-in browser via **Open** or **Search Google for**); **Review**, **Open File**, **Terminal**, and **Browser**; and the conversation's Overview sections. **Open File** opens the **Files** category of the command palette.
+- New Tab (**+** after the last tab, or Cmd+T / Ctrl+T) shows: **Search or enter a URL** (searches open tabs, project files, and the conversation's subagents, artifacts, and background tasks; web addresses and search terms open in the built-in browser via **Open** or **Search Google for**); **Review**, **Open File**, **Terminal**, and **Browser**; and the conversation's Overview sections. **Open File** opens a tab with the workspace file tree when a workspace is open (App v2.43.0 changelog, https://antigravity.google/docs/changelog); the side panel page still describes the earlier behavior, which opened the **Files** category of the command palette.
 - Manage tabs: drag to reorder; Ctrl+Tab / Ctrl+Shift+Tab switch tabs on all platforms; close with **X**, middle-click, or Cmd+W / Ctrl+W (closing the last tab closes the side panel); right-click to close others or tabs to the left or right (on the **Review** tab and plugin tabs you can also choose **Pin Tab**); Cmd+Shift+T / Ctrl+Shift+T reopens the last closed tab at its previous position and scroll point; **Maximize Pane** / **Restore Pane** (Cmd+Shift+M / Ctrl+Shift+M) slides the panel over the conversation.
 - Split view: **More actions** (the three dots at the top of the conversation) > **Split** > **Split Right** or **Split Down** (Cmd+D / Cmd+Shift+D on macOS, Ctrl+D / Ctrl+Shift+D on Windows and Linux). To open an existing conversation next to the current one, use the sidebar row's **More options** > **Split**. **Split** > **Replace with New** starts a new conversation in place of the one in a pane; **Remove from Split** (**X**) closes a pane. Each pane has its own **Toggle Overview Panel** button.
-- Source: https://antigravity.google/docs/side-panel (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/side-panel (retrieved 2026-12-23)
 
 ## Related
 

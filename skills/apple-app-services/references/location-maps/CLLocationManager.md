@@ -26,6 +26,8 @@ manager.startUpdatingLocation()
 | `pausesLocationUpdatesAutomatically` | `Bool` | Let system pause updates to save power |
 | `showsBackgroundLocationIndicator` | `Bool` | Status bar indicator during background use |
 | `location` | `CLLocation?` | Most recently retrieved location |
+| `headingBody` | `(any CLBodyIdentifiable)?` | Physical body or view that defines the reference orientation for heading calculations (iOS / iPadOS / Mac Catalyst / macOS / watchOS 27.0+) |
+| `headingOrientation` | `CLDeviceOrientation` | Deprecated in 27.0; use `headingBody` |
 | `requestWhenInUseAuthorization()` | method | Authorization request (when in use) |
 | `requestAlwaysAuthorization()` | method | Authorization request (always) |
 | `requestTemporaryFullAccuracyAuthorization(withPurposeKey:completion:)` | method | Temporary full-accuracy request |
@@ -42,6 +44,8 @@ manager.startUpdatingLocation()
 - `CLLocationManager` must be created on a thread with an active `RunLoop` (typically the main thread).
 - Prefer the async `CLLocationUpdate.liveUpdates(_:)` API (iOS 17+) over the delegate pattern for new code.
 - `accuracyAuthorization` is iOS 14.0+ / macOS 11.0+ / watchOS 7.0+ / tvOS 14.0+; `requestTemporaryFullAccuracyAuthorization(withPurposeKey:)` also has an async form: `func requestTemporaryFullAccuracyAuthorization(withPurposeKey purposeKey: String) async throws`.
+- Source: <https://developer.apple.com/documentation/corelocation/cllocationmanager/headingbody> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/corelocation/cllocationmanager/headingorientation> (fetched 2026-12-23)
 
 ## Related
 

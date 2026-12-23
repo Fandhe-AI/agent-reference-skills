@@ -9,3 +9,4 @@
 | Remotes | 複数のリモート設定を提供して、lefthook の設定を多くのプロジェクトで共有できる。 | [remotes.md](./remotes.md) |
 | Script Settings | `<source_dir>/<hook-name>/` ディレクトリに配置される独自の実行可能スクリプトの設定。 | [script-settings.md](./script-settings.md) |
 | Source Dir | スクリプトファイルのディレクトリ設定。 | [source-dir.md](./source-dir.md) |
+| Telemetry (Experimental) | Opt-in OpenTelemetry metrics export for hook and job runs. | [telemetry.md](./telemetry.md) |

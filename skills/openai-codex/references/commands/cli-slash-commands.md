@@ -54,6 +54,7 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 | `/voice` | Start or stop a voice conversation when your CLI build and session support it (also F8); `/voice mute` toggles the microphone, `/voice stop` ends the conversation, `/voice settings` chooses a voice. |
 | `/plan` | Switch to plan mode, optionally with inline prompt text. Unavailable while Codex is working. |
 | `/goal` | `/goal <objective>` sets; `/goal` views; `edit`, `pause`, `resume`, `clear`. Objective non-empty, max 4,000 characters. |
+| `/persistent` | Toggle Persistent mode on supported models (CLI 0.178.0; see ../extend/long-running-work.md). |
 | `/ps` | Show background terminals and up to three recent output lines (when `unified_exec` is in use). |
 | `/stop` | Stop all background terminals (`/clean` is an alias). |
 | `/fork` | Fork the current chat into a new chat. |
@@ -83,6 +84,8 @@ While a chat is running, type a slash command and press `Tab` to queue it for th
 - `/copy` is unavailable before the first completed output and right after a rollback; `/clear` and Ctrl+L are disabled while a task is in progress.
 - `/fast` is catalog-driven and hidden if the current model doesn't advertise a Fast tier.
 - `/ultrafast` (documented on the speed page, not in the command table) selects Ultrafast the same way; see ../agent-configuration/speed.md.
+- CLI 0.176.0-0.180.0 additions, from the release notes: `/plugins` searches installed ChatGPT plugins in Cloud (0.177.0); `/status` shows monthly spending for supported providers and gateways, with warnings at 70% and 85% of the spending limit (0.178.0); `$` in Cloud chats picks skills (0.178.0); Vim mode gained counts and `P` / `X` / `S` (0.177.0); `Ctrl+X` then `o` hides both sidebars (0.179.0); `/mcp login` autocompletes server names (0.179.0).
+- Release notes: https://github.com/openai/codex/releases/tag/rust-v0.177.0, https://github.com/openai/codex/releases/tag/rust-v0.178.0, https://github.com/openai/codex/releases/tag/rust-v0.179.0
 - The `/model` picker only lists models available to your account and workspace.
 - Use `/quit` and `/exit` only after saving or committing important work.
 - Source: https://learn.chatgpt.com/docs/developer-commands?surface=cli (fetched 2026-12-10).

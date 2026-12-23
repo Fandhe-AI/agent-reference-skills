@@ -1,6 +1,6 @@
 # Foundry Local REST API
 
-OpenAI-compatible REST API exposed by the Foundry Local service (CLI) or by an SDK-started web server. Under active development; the base URL/port is dynamic — read it from `foundry service status` or the SDK's `endpoint`/`urls` property rather than hardcoding it.
+OpenAI-compatible REST API exposed by the Foundry Local service (CLI) or by an SDK-started web server. Under active development; the base URL/port is dynamic — read it from `foundry server status` or the SDK's `endpoint`/`urls` property rather than hardcoding it.
 
 ## Signature / Usage
 
@@ -34,7 +34,8 @@ curl -X POST http://localhost:<PORT>/v1/chat/completions \
 ## Notes
 
 - `POST /v1/chat/completions` response mirrors the OpenAI schema: `id`, `object: "chat.completion"`, `created`, `model`, `choices[].message`, `choices[].finish_reason`, `usage`. Set `stream: true` to receive server-sent events ending in `data: [DONE]`.
-- Never hardcode the port. Get it from `manager.endpoint` (JS) / `config.Web.Urls` (C#) / `manager.urls[0]` (Python) or `foundry service status`.
+- CLI command names: https://learn.microsoft.com/en-us/azure/foundry-local/reference/reference-cli (retrieved 2026-12-23; page updated 2026-10-19)
+- Never hardcode the port. Get it from `manager.endpoint` (JS) / `config.Web.Urls` (C#) / `manager.urls[0]` (Python) or `foundry server status`.
 - This REST server is optional — for in-process usage without HTTP overhead, call the SDK's native chat/audio clients directly instead.
 - Namespace: this is the Foundry Local local REST API, distinct from the cloud Azure AI Foundry REST API and from OpenAI's hosted API — only the request/response shapes are compatible.
 

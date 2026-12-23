@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 | --- | --- | --- |
-| Learn with Antigravity | Entry point to Learn: learning paths, four AI foundations pages, and build guides | [overview.md](./overview.md) |
+| Learn with Antigravity | Entry point to Learn: learning paths, AI foundations, choosing a workflow, build guides, and Knowledge Work guides | [overview.md](./overview.md) |
 | Prompting and instructions | Four prompt elements, layering rules and skills, and constraints and feedback loops | [prompting.md](./prompting.md) |
 | Context windows and tokens | Tokens and context windows, and tools such as `/compact`, `/btw`, and `/context` for managing them | [context-and-tokens.md](./context-and-tokens.md) |
 | How AI agents work | The agent loop: a reasoning model paired with tools (files, code, terminal, browser) that iterates on feedback | [how-agents-work.md](./how-agents-work.md) |

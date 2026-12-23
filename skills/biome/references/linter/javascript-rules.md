@@ -1,6 +1,6 @@
 # JavaScript/TypeScript ルール
 
-Biome provides 723 rules in 8 groups for JS/TS (as of Biome 2.6.10; counted from the rows in the JavaScript section of the official rule list).
+Biome provides 741 rules in 8 groups for JS/TS (as of Biome 2.6.12; counted from the rows in the JavaScript section of the official rule list).
 
 ## Signature / Usage
 
@@ -26,7 +26,7 @@ Biome provides 723 rules in 8 groups for JS/TS (as of Biome 2.6.10; counted from
 | a11y (accessibility) | 37 | アクセシビリティ問題を防止 |
 | complexity | 55 | Detect and simplify complex code |
 | correctness | 77 | Detect incorrect or useless code |
-| nursery | 312 | Experimental rules under development |
+| nursery | 330 | Experimental rules under development |
 | performance | 15 | Performance optimization |
 | security | 7 | Detect security risks |
 | style | 104 | Keep a consistent style |
@@ -106,7 +106,7 @@ Biome provides 723 rules in 8 groups for JS/TS (as of Biome 2.6.10; counted from
 ### nursery - Representative rules
 
 - 開発中のルール。stable リリースでは明示的な opt-in が必要（`recommended` に含まれない）
-- 312 rules in the 2.6.10 list. Representative examples (not exhaustive; for the full list see the `nursery` table in the official rule list):
+- 330 rules in the 2.6.12 list. Representative examples (not exhaustive; for the full list see the `nursery` table in the official rule list):
   - 型認識: `noFloatingPromises` / `noMisusedPromises` / `useExhaustiveSwitchCases` / `useStrictBooleanExpressions` / `useAwaitThenable` / `useNullishCoalescing` / `noUnsafeTypeAssertion`
   - 汎用: `noReturnInFinally` / `noXorAsExponentiation` / `noImpliedEval` / `useExplicitReturnType`
   - React: `useReactCompiler` / `useReactFunctionComponentDefinition` / `noReactDirectStateMutation`
@@ -116,16 +116,26 @@ Biome provides 723 rules in 8 groups for JS/TS (as of Biome 2.6.10; counted from
   - Convex: `noConvexCollectInQuery` / `useConvexArgsValidator`, etc.
   - TanStack Query: `useTanstackQueryExhaustiveDependencies` / `noTanstackQueryVoidQueryFn`, etc.
   - Testing (Jest / Vitest family): `useExpectToHaveLength` / `useSpyOn` / `noTestGlobals`, etc.
-  - General-purpose examples added in 2.6.x: `noArrayForEach` / `noSyncMethods` / `useObjectFromEntries` / `useWhileLoopCondition` / `useCatchErrorName` / `noUselessAwait` / `noConstantComparisons` / `noErasingOperation`
+  - General-purpose examples added in 2.6.x: `noSyncMethods` / `useObjectFromEntries` / `useWhileLoopCondition` / `useCatchErrorName` / `noUselessAwait` / `noConstantComparisons` / `noErasingOperation`
+  - Added in 2.6.11: `noUnsafeMemberAccess` / `useAwaitInsteadOfThen` / `useConsistentGenericConstructors` / `usePromiseParamNames` / `useRegexIgnoreCase` / `useSetHas`
+  - Added in 2.6.12: `noArrayReverse` / `noDeclarationsBeforeEarlyExit` / `noDuplicateLogicalOperands` / `noExcessiveNestedCalls` / `noMisleadingLineBreaks` / `noMismatchedAccessorTypes` / `noMismatchedArraySpreadFallback` / `noSolidEarlyReturn` / `useAsyncPromiseFunction` / `useFormMethod` / `usePlaywrightWebFirstAssertions` / `useSvgViewBox` / `useVueExpose`
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10)
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit b83164e00b, retrieved 2026-12-23)
 - The old URL (`/linter/javascript/rules/`) redirects to `/linter/rules/#javascript` on the new site. The site was reorganized in 2.6: all rules are on a single page `/linter/rules/` (language > group tables), and individual rules are at `/linter/rules/<kebab>/javascript/`
-- Basis for the rule counts: counted the rows of the JavaScript section of the list by group (a11y 37 / complexity 55 / correctness 77 / nursery 312 / performance 15 / security 7 / style 104 / suspicious 116, total 723). The individual pages `rules/*/javascript.mdx` also number 723. The 2.6.10 `configuration_schema.json` holds rule names per group as a union across all languages (excluding `preset`), so it does not match the JS-only counts, but it does match the all-language union in the list (a11y 38 / complexity 57 / correctness 112 / nursery 394 / performance 16 / security 7 / style 117 / suspicious 139)
+- Basis for the rule counts: counted the rows of the JavaScript section of the list by group (a11y 37 / complexity 55 / correctness 77 / nursery 330 / performance 15 / security 7 / style 104 / suspicious 116, total 741). The individual pages `rules/*/javascript.mdx` also number 741. The 2.6.12 `configuration_schema.json` holds rule names per group as a union across all languages (excluding `preset`), so it does not match the JS-only counts, but it does match the all-language union in the list (a11y 38 / complexity 57 / correctness 112 / nursery 417 / performance 16 / security 7 / style 117 / suspicious 139)
 - In 2.5.0, 73 nursery rules were promoted to stable groups (correctness / suspicious / style / complexity / performance / security / a11y)
 - 配置の訂正: `useAnchorContent` は a11y、`noCommaOperator` は complexity に属する（security / style ではない）
 - `noInvalidNewBuiltin` は 2.0.0 で削除された（非推奨ルールの一括削除）。`noInvalidBuiltinInstantiation` は correctness に属する
+- Update to 2.6.12 (changes since 2.6.10; rule list diff and [`@biomejs/biome` CHANGELOG](https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.12/packages/%40biomejs/biome/CHANGELOG.md), tag 2.6.12):
+  - 19 rules were added to nursery (6 in 2.6.11, 13 in 2.6.12) and 1 was removed (330 = 312 + 19 - 1). No rule was promoted to a stable group
+  - `noArrayForEach` was removed in favor of `noForEach` (complexity). Run `biome migrate --write` to replace it in the configuration (2.6.12, [#13766](https://github.com/biomejs/biome/pull/13766))
+  - The fix of `useShorthandFunctionType` changed from safe to unsafe, because converting an interface with a call signature into a `type` alias breaks declaration merging and module/global augmentations (2.6.12, [#13724](https://github.com/biomejs/biome/pull/13724))
+  - `noAutofocus` now allows `autofocus` on `<dialog>` elements and elements with a `popover` attribute (2.6.12, [#13805](https://github.com/biomejs/biome/pull/13805)). The JavaScript rule page does not list this exception in its description
+  - With Full Support enabled, `useConst` in Svelte components reports `let` declarations that neither the script nor the template reassigns; it ignores declarations initialized with `$props()`, `$derived()` or `$derived.by()` in `.svelte.js` / `.svelte.ts` files (2.6.12, [#13637](https://github.com/biomejs/biome/pull/13637))
+  - `noUndeclaredVariables` now reports a `$store` reference in `<script module>` and in `.svelte.js` / `.svelte.ts` files (2.6.12, [#13637](https://github.com/biomejs/biome/pull/13637))
+  - `useRegexIgnoreCase`: the CHANGELOG (2.6.11, [#13606](https://github.com/biomejs/biome/pull/13606)) says "The rule is recommended", but the official rule list and rule page do not mark it as recommended
 - Update to 2.6.10 (differences from the old page = the official list as of 2.5.15; confirmed from the official page diff):
   - Group moves: 49 rules moved from nursery to stable groups (complexity 6 / correctness 10 / performance 1 / security 1 / style 17 / suspicious 14). Examples: `useRegexpTest` / `useArraySome` (complexity); `noVueRefAsOperand` / `noPlaywrightMissingAwait` / `useReactAsyncServerFunction` (correctness); `noPlaywrightWaitForTimeout` / `noDrizzleDeleteWithoutWhere` / `noDrizzleUpdateWithoutWhere` (suspicious); `useDomNodeTextContent` (performance); `useIframeSandbox` (security); `useUnicodeRegex` / `useImportsFirst` (style)
   - 255 rules were added to nursery (312 = 107 - 49 - 1 + 255), and no new rules were added to the stable groups

@@ -24,7 +24,7 @@
 | Vim editor mode | Edit prompts with modal Vim keybindings instead of the default text editor | [vim-editor-mode.md](./vim-editor-mode.md) |
 | /agy-customizations | Load the customization reference before creating or changing rules, skills, plugins, hooks, or MCP configs | [command-agy-customizations.md](./command-agy-customizations.md) |
 | /antigravity-guide | Ask how to use Antigravity; answers come from the official product documentation | [command-antigravity-guide.md](./command-antigravity-guide.md) |
-| /automation | Set up a scheduled background automation by describing it to the agent (Antigravity App only, not in the CLI) | [command-automation.md](./command-automation.md) |
+| /automation | Set up a scheduled background automation by describing it to the agent (Antigravity App and Antigravity Web, not in the CLI) | [command-automation.md](./command-automation.md) |
 | /browser | Hand a web task to the browser subagent to open pages, inspect activity, and verify visual fixes | [command-browser.md](./command-browser.md) |
 | /btw | Ask a quick side question while the agent keeps working; it does not join the main conversation | [command-btw.md](./command-btw.md) |
 | /changelog | Browse versioned Antigravity CLI release notes in a scrollable viewer, or print them headlessly | [command-changelog.md](./command-changelog.md) |
@@ -43,7 +43,9 @@
 | /mcp-app-development | Load the MCP Apps development guide before building, theming, packaging, or debugging an MCP App plugin (Antigravity App only, not in the CLI) | [command-mcp-app-development.md](./command-mcp-app-development.md) |
 | /schedule | Set a one-time timer or recurring cron schedule that wakes the agent with an instruction | [command-schedule.md](./command-schedule.md) |
 | /agents | Open the Agent Manager panel to switch custom agents and monitor, inspect, or terminate background subagents | [command-agents.md](./command-agents.md) |
-| /codesearch | Search the workspace in a full-screen panel (aliases /cs, /search) and send line comments to the agent | [command-codesearch.md](./command-codesearch.md) |
+| /codesearch | Removed from Antigravity CLI; reference for older CLI versions | [command-codesearch.md](./command-codesearch.md) |
 | /diff | Review workspace changes, per-turn agent diffs, and the commit tree in an interactive diff viewer with line comments | [command-diff.md](./command-diff.md) |
+| Agent View | Full-screen split view to monitor, search, and triage parallel conversations (v1.6.0+) | [agent-view.md](./agent-view.md) |
+| Shared local CLI server | `agy server`, `/detach`, Remote Agents sessions, and related settings | [shared-local-server.md](./shared-local-server.md) |
 | /resume | Browse, search, rename, delete, and resume past conversations, or resume from the shell with `agy -c` | [command-resume.md](./command-resume.md) |
 | /voice | Dictate prompts by voice or start a spoken two-way session, including voice over SSH with `agy mic-serve` | [command-voice.md](./command-voice.md) |

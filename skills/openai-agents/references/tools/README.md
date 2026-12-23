@@ -17,4 +17,5 @@
 | Tool Search | Hosted `tool_search` tool: lets the model dynamically discover and load tool… | [tool-search.md](./tool-search.md) |
 | Using Tools | Overview of how to extend model capabilities in the Responses API: built-in… | [tools-overview.md](./tools-overview.md) |
 | Vector Stores (Retrieval API) | The Retrieval API performs semantic search over your data — surfacing… | [vector-stores.md](./vector-stores.md) |
+| Video Understanding | `video_read` tool: the model inspects parts of a video, hosted or read by your app. | [video-understanding.md](./video-understanding.md) |
 | Web Search | Hosted `web_search` tool: lets the model search the web for current… | [web-search.md](./web-search.md) |

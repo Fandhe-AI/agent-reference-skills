@@ -51,12 +51,14 @@ UNUserNotificationCenter.current().add(request)
 | `interruptionLevel` | `UNNotificationInterruptionLevel` | The notification's importance and delivery timing |
 | `relevanceScore` | `Double` | Score used to select the summary's featured notification |
 | `filterCriteria` | `String?` | Criteria for displaying in the current Focus |
+| `appEntityIdentifiers` | `[EntityIdentifier]` | App entity identifiers associated with the notification (27.0+) |
 
 ## Notes
 
 - iOS 10.0+, iPadOS 10.0+, macOS 10.14+, Mac Catalyst 13.1+, tvOS 10.0+, watchOS 3.0+, visionOS 1.0+
 - Use `NSString.localizedUserNotificationString(forKey:arguments:)` instead of `NSLocalizedString()` — it delays string loading until delivery, ensuring the correct language even if the user changes settings after scheduling
 - Authorization is required; the system silently ignores notifications for unauthorized apps
+- Source: <https://developer.apple.com/documentation/usernotifications/unmutablenotificationcontent/appentityidentifiers> (fetched 2026-12-23)
 
 ## Related
 

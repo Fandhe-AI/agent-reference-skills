@@ -13,7 +13,7 @@ List available models and retrieve the default model.
 | GET | `/api/model` | `model.list` | List models |
 | GET | `/api/model/default` | `model.default` | Get default model |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -159,6 +159,12 @@ Retrieve the model used when a session has no explicit model selection.
 | 401 | UnauthorizedError | `UnauthorizedErrorEncoded` |
 | 404 | LocationNotFoundError | `LocationNotFoundErrorEncoded` |
 | 503 | ServiceUnavailableError | `ServiceUnavailableErrorEncoded` |
+
+## Notes
+
+- `Model.Type` is `chat`, `decision`, `image`, `video`, `realtime`, `embedding`, `transcription`, `speech` or another string; `speech` was added after v2.5.1.
+- `Model.Info` gained an optional `realtime` (`Model.Realtime`: `protocol`, `transports` of `webrtc` / `websocket`, `auth` of `ephemeral` / `none` / `direct`) and `experimental.defaultVariant` after v2.5.1.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

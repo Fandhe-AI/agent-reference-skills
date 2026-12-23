@@ -2,7 +2,7 @@
 source: https://antigravity.google/docs/settings#object-settings
 ---
 
-# Antigravity CLI object settings: permissions, statusLine, title, sandboxProxy, customModelsConfig, gcp
+# Antigravity CLI object settings: permissions, statusLine, title, sandboxProxy, customModelsConfig, gcp, orchestrator, voice
 
 `settings.json` keys whose values are JSON objects.
 
@@ -29,6 +29,27 @@ source: https://antigravity.google/docs/settings#object-settings
 }
 ```
 
+```json
+{
+  "orchestrator": {
+    "planner": "",
+    "executor": ""
+  }
+}
+```
+
+```json
+{
+  "voice": {
+    "voiceMode": "auto",
+    "voice": "Fola",
+    "fullDuplex": false,
+    "volume": 80,
+    "playbackSpeed": 1
+  }
+}
+```
+
 ## Options / Props
 
 `statusLine` and `title` properties:
@@ -40,6 +61,25 @@ source: https://antigravity.google/docs/settings#object-settings
 | `enabled` | boolean, default `true` | `false` stops running `command` but keeps it in `settings.json`. For `statusLine`, the built-in status line shows instead. |
 | `padding` | integer, default `0` | `statusLine` only. Blank lines above the status line. |
 | `stack_with_default` | boolean, default `false` | `statusLine` only. When `true`, shows your status line below the built-in one instead of replacing it. |
+
+`orchestrator` properties (the models that Orchestrator mode uses for planning and execution):
+
+| Property | Type / default | Description |
+| --- | --- | --- |
+| `planner` | string, default `""` | Model label or ID for the Orchestrator planner role. `""` uses the role's default model. |
+| `executor` | string, default `""` | Model label or ID for the Orchestrator executor role. `""` uses the role's default model. |
+
+`voice` properties (preferences for `/voice`, kept across sessions):
+
+| Property | Type / default | Description |
+| --- | --- | --- |
+| `voiceMode` | string, default `"auto"` | What a bare `/voice` command starts: `"auto"` (live voice mode when available, otherwise dictation), `"live"`, or `"dictation"`. |
+| `voice` | string, default `""` | Spoken voice name (`Fola`, `Arlo`, `Cleo`, `Finn`, `Gero`, `Lora`, `Neno`, `Olin`, or `Tari`). When unset, uses `Fola` or the voice shared with the Antigravity App. |
+| `fullDuplex` | boolean, default `false` | Leaves the microphone open while the agent speaks. |
+| `volume` | integer, `0`–`100` | Voice output volume percentage (`0` for silent). Omit to use the volume shared with the Antigravity App. |
+| `playbackSpeed` | number, default `0` | Voice playback speed multiplier. Omit or set to `0` for `1x`. |
+
+Other object-valued keys:
 
 | Key | Description |
 | --- | --- |
@@ -54,7 +94,8 @@ source: https://antigravity.google/docs/settings#object-settings
 - `permissions` rules are the **Global** scope of `/permissions`; the CLI combines them with the rules in the **Project** and **Shared** scopes. See permissions-cli.md.
 - `statusLine` and `title`: don't set these keys to `true` or `false`. The CLI reads a boolean as `{"enabled": true}` or `{"enabled": false}` without a `command`, so no script runs. To turn a script off and keep it, set `"enabled": false` inside the object. Script examples and the JSON that scripts receive are in the status line and terminal title references (cli/statusline.md, cli/title.md).
 - `customModelsConfig` is separate from the Gemini API (google-gemini-api skill); it only adds model entries to the CLI's `/model` list.
-- Source: https://antigravity.google/docs/settings (retrieved 2026-12-07)
+- If an older configuration uses the legacy `live` key instead of `voice`, the CLI reads it when `voice` is absent and replaces it with `voice` the next time it saves `settings.json`.
+- Source: https://antigravity.google/docs/settings (retrieved 2026-12-23)
 
 ## Related
 

@@ -38,6 +38,7 @@ Raycast asks you to sign in the first time it uses the server.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/harnesses/raycast/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - Models provided by extensions require Raycast Pro.
 

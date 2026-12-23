@@ -144,7 +144,7 @@ Install pre-commit, create `.pre-commit-config.yaml` at the project root, and ru
 ```yaml
 repos:
   - repo: https://github.com/biomejs/pre-commit
-    rev: "v2.6.10"
+    rev: "v2.6.12"
     hooks:
       - id: biome-check
 ```
@@ -169,7 +169,7 @@ repos:
 
 - Adapted from the official docs: the official hook detects unstaged changes with `grep --quiet '^MM'`, which does not match `AM` / `RM` (added or renamed, then edited). The example uses `'^[^ ?!][^ ]'` (first column: any staged status; second column: any worktree change, including `MT`) so that `git update-index --again` never stages unrelated edits.
 - If raw ANSI escapes appear in the terminal with Lefthook older than `v2.1.6`, upgrade Lefthook, adjust its color settings, set `NO_COLOR`, or pass `--colors=off` to Biome
-- Confirmed that the GitHub tag for `rev: "v2.6.10"` (`biomejs/pre-commit`) exists. `additional_dependencies`, used in the old example, is not used on the 2.6 official page
+- Confirmed that the GitHub tag for `rev: "v2.6.12"` (`biomejs/pre-commit`) exists (checked 2026-12-23). `additional_dependencies`, used in the old example, is not used on the 2.6 official page
 - Source: https://biomejs.dev/configuration/integrate-with-vcs/#run-biome-in-git-hooks (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
 
 ## Related

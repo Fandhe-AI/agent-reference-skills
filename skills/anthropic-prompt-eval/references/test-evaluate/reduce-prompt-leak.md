@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak / last verified: 2026-12-23 -->
 
 # Reduce prompt leak
 
@@ -20,6 +20,7 @@ Use leak-resistant techniques only when absolutely necessary — added complexit
 ## Notes
 
 - The goal is not just preventing leaks but maintaining performance — overly complex leak-prevention can degrade results; balance is key.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak> (retrieved 2026-12-23).
 
 ## Related
 

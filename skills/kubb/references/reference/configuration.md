@@ -39,7 +39,6 @@ CLI context the function receives:
 | `input` | `string \| undefined` | `kubb generate <input>` の位置引数。指定時は `config.input` を上書き |
 | `watch` | `boolean \| undefined` | `true` in watch mode |
 | `logLevel` | `'silent' \| 'info' \| 'verbose' \| undefined` | The current `--log-level` |
-| `reporters` | `Array<ReporterName> \| undefined` | `--reporter` の reporter 名（例 `['json']`）。フラグなしでは `undefined` |
 | `config` | `string \| undefined` | The value of the `--config` flag, or `undefined` (when the CLI auto-detected the config file) |
 
 - Array: generate multiple specs with one command. A function may also return an array. Kubb stops with `KUBB_INVALID_CONFIG` if the export (or the function's return value) is neither a config object nor a non-empty array. When the specs define the same schemas, set `shared` to generate them only once
@@ -66,7 +65,6 @@ export default defineConfig([
 | `root` | The folder of the config file (one level up for a config inside `.config/` / `configs/`). `process.cwd()` when you call `createKubb` yourself |
 | `adapter` | `adapterOas()`（同梱 OpenAPI adapter） |
 | `parsers` | `[parserTs(), parserTsx(), parserMd()]` |
-| `reporters` | `[cli, json, file, html]` |
 | `plugins` | 未指定時に `pluginBarrel()` を末尾に追加 |
 | `storage` | `fsStorage()` |
 | `output.barrel` | `false`（root の `index.ts` は書かれない。各 plugin は自身の既定 `output.barrel` で自前の barrel を書く） |
@@ -74,7 +72,7 @@ export default defineConfig([
 | `output.lint` | `false` |
 | `output.defaultBanner` | `'simple'` |
 
-bundler 連携は `defineConfig` と同じ既定を適用する。実行サマリーは出力するが `json` / `file` / `html` reporter は実行しない。
+bundler 連携は `defineConfig` と同じ既定を適用する。実行サマリーは出力する。
 
 ## Options / Props
 
@@ -91,8 +89,7 @@ bundler 連携は `defineConfig` と同じ既定を適用する。実行サマ�
 | `parsers` | `Array<Parser>` | Convert file nodes into source text. Each parser declares the extensions it handles with `extNames`. The list you pass replaces the default |
 | `storage` | `Storage` | Where generated files are persisted. Default `fsStorage()` (disk). `memoryStorage()` from `kubb/kit` keeps them in memory |
 | `root` | `string` | プロジェクトルート（絶対、または config ファイル基準の相対）。`input` と `output.path` はこれを基準に解決。既定は config ファイルのフォルダー（`.config/` や `configs/` 内の config ならその 1 つ上） |
-| `reporters` | `Array<Reporter>` | The available reporters. Default `[cli, json, file, html]`. `--reporter` selects which to run, and the default is `cli` (outside an interactive terminal, such as in CI or when run by an AI agent, it prints plain text). HTML runs only when selected with `--reporter html` |
-| `diagnostics` | `{ ignore?: Array<string> }` | Diagnostic codes to hide. Warnings / infos with a code listed in `ignore` are dropped from the terminal, the reports, and `safeBuild().diagnostics`. Errors are still shown and still fail the run |
+| `diagnostics` | `{ ignore?: Array<string> }` | Diagnostic codes to hide. Warnings / infos with a code listed in `ignore` are dropped from the terminal output and `safeBuild().diagnostics`. Errors are still shown and still fail the run |
 | `security` | `{ read?: boolean \| { allow?: string[]; deny?: string[] }; net?: boolean \| { allow?: string[]; deny?: string[] } }` | Restricts the local files (`read`) and hosts (`net`) that `$ref` can read. When unset, `kubb generate` reads all files and all hosts. When set, it starts from the built-in rules (only files inside `root`, only public hosts, and secrets such as `.env` are always denied). A refusal fails with `KUBB_ACCESS_REFUSED` ([security](./security.md)) |
 
 入力文字列が `{` / `[` で始まる、複数行、または YAML の `openapi:` / `swagger:` で始まる場合はインライン内容として扱う。`git+` で始まる文字列は git 入力。それ以外はファイルパスまたは URL（相対パスは `root` 基準で、インライン内容・パース済みオブジェクト内の相対 `$ref` ファイルも `root` 基準。URL 入力の `$ref` はローカルファイルを読まない）。
@@ -146,12 +143,13 @@ output: {
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: the `reporters` option and `--reporter` were removed; drop `reporters` from your config (5.41.6, #5012).
 - `clean: true` は出力ディレクトリ全体を削除する。専用の出力フォルダでのみ使うこと
 - `mode` は通常指定不要（拡張子ありのパス = 単一ファイル、なし = ディレクトリ）。generator plugin の既定は拡張子なし（例 `'types'`）だが `@kubb/plugin-redoc` のみ単一ファイル `'docs.html'`。`group` は推論されたディレクトリモードで動く。ファイルモード（明示・拡張子からの推論とも）と `group` の併用は `KUBB_INVALID_PLUGIN_OPTIONS` でビルド停止
 - barrel の `index.ts` はデフォルトでは banner なし。plugin が `output.banner` を設定すると `isBarrel: true` で関数が実行される
 - adapter / parser / storage をカスタムする例: `adapterOas({ validate: true })`、`parsers: [parserTs(), parserTsx()]`、`storage: memoryStorage()`（`kubb/kit` から import）
 - Source: https://kubb.dev/docs/5.x/reference/configuration (kubb@5.40.0, docs/5.x/reference/configuration.md, retrieved 2026-12-10)
-- Migration (5.20 → 5.40): `shared: { path }` was added in 5.22.0 (#4352). `diagnostics: { ignore }` in 5.25.0 (#4759). `security` in 5.29.0 (#4842, and `kubb studio --allow-file-refs` was removed at the same time). A missing config, a missing `output.path`, or an unknown `output.format` / `output.lint` fails with `KUBB_INVALID_CONFIG`, and an invalid `include` / `exclude` / `override` fails with `KUBB_INVALID_PLUGIN_OPTIONS` (5.29.0, #4832). `output.postGenerate` keeps quoted arguments as one argument (5.29.0, #4834). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856). `versions` / `files` in `--reporter json` (5.32.0, #4895). Plain output of `reporters` for CI / AI agents (5.32.0 / 5.33.0, #4895, #4904). The Config loading section, the `kubb validate` adapter selection, External `$ref` files, and the `input` / `output.path` / `output.clean` rows of Defaults come from the docs diff 5.20 → 5.40 (no individual changelog entry)
+- Migration (5.20 → 5.40): `shared: { path }` was added in 5.22.0 (#4352). `diagnostics: { ignore }` in 5.25.0 (#4759). `security` in 5.29.0 (#4842, and `kubb studio --allow-file-refs` was removed at the same time). A missing config, a missing `output.path`, or an unknown `output.format` / `output.lint` fails with `KUBB_INVALID_CONFIG`, and an invalid `include` / `exclude` / `override` fails with `KUBB_INVALID_PLUGIN_OPTIONS` (5.29.0, #4832). `output.postGenerate` keeps quoted arguments as one argument (5.29.0, #4834). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856). Plain output for CI / AI agents (5.32.0 / 5.33.0, #4895, #4904). The Config loading section, the `kubb validate` adapter selection, External `$ref` files, and the `input` / `output.path` / `output.clean` rows of Defaults come from the docs diff 5.20 → 5.40 (no individual changelog entry)
 - Source inconsistency: the official `security` type shows `read` / `net` as `{ allow?, deny? }` only, but the [security](./security.md) page and the `@kubb/core` 5.40.0 type definitions (`SecurityRead` / `SecurityNet` in `dist/index.d.ts`) also have `read.extensions`, `net.public`, `net.proxy`, and `net.transport`. The type in the table above is as written on the official page
 - Source inconsistency: the official page makes the default of `root` the folder of the config file, but the doc comment of `UserConfig.root` in the `@kubb/core` 5.40.0 type definitions still says `@default process.cwd()`. The official page states that `createKubb` without a config file uses `process.cwd()`. The Defaults table above follows the official page
 - Migration (5.11 → 5.20): the default `root` changed from `process.cwd()` to the folder of the config file; `input` accepts git inputs (`git+<repo>#<ref>:<path>`); the bare `@kubb/core` engine now applies `root`, `storage`, `output.format`, `output.lint`, and `output.defaultBanner`; bundler integrations apply the same defaults as `defineConfig` (docs diff 5.11 → 5.20, see also the Kubb changelog)
@@ -200,8 +198,8 @@ If `animals.json` and `fruits.json` both define `Name`, Kubb writes `src/gen/com
 - Extensions are tried in the order `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, `.cjs`
 - If nothing matches, the CLI stops and suggests `kubb init` (`KUBB_CONFIG_NOT_FOUND`)
 - Without `root`, the root is the folder of the config file (its parent for a config inside `.config/` / `configs/`). A relative `root` is resolved from that folder. `createKubb` without a config file uses `process.cwd()`
-- Without `kubb generate`, only some of the Defaults apply: `createKubb` from `@kubb/core` applies only the defaults for `root` / `storage` / `output.format` / `output.lint` / `output.defaultBanner`. Build tool integrations apply the `defineConfig` defaults but run only the summary reporter
-- `kubb add` / `kubb update` / `kubb list` / `kubb remove` look for the config the same way as `kubb generate`
+- Without `kubb generate`, only some of the Defaults apply: `createKubb` from `@kubb/core` applies only the defaults for `root` / `storage` / `output.format` / `output.lint` / `output.defaultBanner`. Build tool integrations apply the `defineConfig` defaults but print only the summary
+- `kubb add` / `kubb update` / `kubb remove` look for the config the same way as `kubb generate`
 
 `kubb validate` selects the adapter from the config it finds:
 

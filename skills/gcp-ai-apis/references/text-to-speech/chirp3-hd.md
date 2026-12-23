@@ -157,31 +157,34 @@ def synthesize_text():
 
 ### Regional availability
 
-| Google Cloud Zone | Launch Readiness |
-|-------------------|------------------|
-| `global` | GA |
-| `us` | GA |
-| `eu` | GA |
-| `asia-southeast1` | GA |
-| `europe-west2` | GA |
-| `asia-northeast1` | GA |
+Chirp 3: HD voices are available across global, multi-regional and regional Cloud Text-to-Speech endpoints. The endpoints page (https://docs.cloud.google.com/text-to-speech/docs/endpoints) marks them as supported in the following locations.
+
+| Location | Description |
+|----------|-------------|
+| `global` | Global |
+| `us` | US multi-region |
+| `eu` | EU multi-region |
+| `europe-west2` | London, United Kingdom |
+| `asia-northeast1` | Tokyo, Japan |
+| `asia-southeast1` | Singapore |
 
 ### Supported output formats
 
-| API Method | Format |
+| API method | Format |
 |------------|--------|
-| `streaming` | ALAW, MULAW, OGG_OPUS and PCM |
-| `batch` | ALAW, MULAW, MP3, OGG_OPUS and PCM |
+| `StreamingSynthesize` (streaming) | `PCM`, `ALAW`, `MULAW`, `OGG_OPUS` |
+| `SynthesizeSpeech` (synchronous) | `LINEAR16`, `ALAW`, `MP3`, `MULAW`, `OGG_OPUS` |
 
 ## Notes
 
 - Punjabi (India) and Chinese (Hong Kong) are in Preview.
-- The default response format is LINEAR16.
+- `SynthesizeSpeech` requires an `audio_encoding` value; if you don't specify an encoding, `StreamingSynthesize` uses `PCM`.
 - Voice names follow the format `<locale>-<model>-<voice>`; for example, the Kore voice for English (United States) is `en-US-Chirp3-HD-Kore`.
 - The source's voice table also has audio demos; the table above groups the same 30 names by the source's Gender column.
 - Scripting tips from the source: punctuation sets pacing (periods = longer pause, commas = shorter pause, ellipses `...` = longer deliberate pause, hyphens `-` = brief pause or break in thought); write conversationally with contractions; break long sentences into shorter ones; read the script aloud; re-synthesize and listen critically.
 - Audio-demo tables and the Vertex AI Studio / Colab links are omitted.
-- Source: https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/text-to-speech/docs/endpoints (retrieved 2026-12-23; CC BY 4.0)
+- Source: https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

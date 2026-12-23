@@ -33,7 +33,7 @@ Press Cmd + T (macOS) or Ctrl + T (Windows and Linux), or click **New Tab** (**+
 | --- | --- |
 | **Open Links In** | Choose whether clicking web links in chat opens them in the **Built-in Browser** (default) or your **External Browser**. |
 | **Download Location** | View, **Change…**, or **Reset** the folder where built-in browser downloads are saved (`~/Downloads` by default). |
-| **Browsing History** | Click **Clear** to remove visited URLs and address-bar autocomplete suggestions. |
+| **Browsing data** | Click **Manage** to open **Cookies by Site** and delete cookies for individual sites. Click **Clear** to open **Clear Browsing Data?** and clear **Browsing history** (visited URLs and address-bar autocomplete suggestions), **Cookies and other site data**, or both. |
 
 ### Browser subagent settings
 
@@ -46,12 +46,12 @@ Press Cmd + T (macOS) or Ctrl + T (Windows and Linux), or click **New Tab** (**+
 ## Notes
 
 - Available on: Antigravity App (manual built-in browser on all desktop accounts, `v2.26.0+`).
-- Toolbar controls: **Back**, **Forward**, and **Reload**; the connection security icon in the address bar shows TLS certificate details or **Delete cookies and site data** for that site (`v2.30.0+`); **Downloads** lists downloaded files; **Add screenshot to conversation** (the camera icon) attaches a snapshot of the visible viewport to your prompt; **Open in external browser**.
+- Toolbar controls: **Back**, **Forward**, and **Reload**; the connection security icon in the address bar shows TLS certificate details or **Cookies and site data** > **Clear cookies and site data** for that site (`v2.30.0+`); **Downloads** lists downloaded files; **Add screenshot to conversation** (the camera icon) attaches a snapshot of the visible viewport to your prompt; **Open in external browser**.
 - Comment or quote selected text (`v2.30.0+`): select text on a page and right-click to choose **Comment** or **Quote**. **Comment** (or press C) attaches feedback anchored to the passage and sends it with your next message. **Quote** (or press Cmd + L on macOS / Ctrl + L on Windows and Linux) inserts the selected passage and page URL into your message box.
 - Connect hardware devices (`v2.30.0+`): during manual browsing, sites that use WebUSB, WebHID, or Web Serial display a device picker below the address bar so you can choose a device and click **Connect**.
-- To clear cookies and storage for a specific site, click the security icon in that site's address bar and choose **Delete cookies and site data**.
+- To clear cookies and storage for a specific site, click the security icon in that site's address bar and choose **Cookies and site data** > **Clear cookies and site data**.
 - For matching rules and enterprise domain restrictions, see the Allowlist and denylist page. For IDE browser settings (**Antigravity** > **Open Settings** > **Browser**), see the IDE browser overview.
-- Source: https://antigravity.google/docs/browser (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/browser (retrieved 2026-12-23)
 
 ## Related
 

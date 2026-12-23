@@ -27,6 +27,10 @@ request.batch('create procedure #temporary as select * from table', (err, result
 - Table-Valued Parameter (TVP) is not supported in batch.
 - Errors: `ETIMEOUT` (`RequestError`, request timeout), `EREQUEST` (`RequestError`, message from SQL Server), `ECANCEL` (`RequestError`, cancelled), `ENOCONN` (`RequestError`, no connection is specified for that request), `ENOTOPEN` (`ConnectionError`, connection not yet open), `ECONNCLOSED` (`ConnectionError`, connection is closed), `ENOTBEGUN` (`TransactionError`, transaction has not begun), `EABORT` (`TransactionError`, transaction was aborted by user or because of an error), `EPARAM` (`RequestError`, a parameter value is not valid for its type), `EREQINPROG` (`TransactionError`, can't acquire connection for the request; there is another request in progress), `EINJECT` (`RequestError`, parameter type is not a valid identifier).
 - `Request` here is node-mssql's query-execution object — unrelated to the HTTP `Request` in the `fastify` / `hono` / `go-echo` skills.
+- Release notes: v12.8.7 writes `Date` parameters in `batch()` as `query()` sends them and preserves batch output parameter names in array row mode; v12.8.8 keeps output parameters when a command ends in a comment; v12.8.9 keeps the local offset of a `batch()` `datetimeoffset` as `query()` does and writes `batch()` datetime literals that every `DATEFORMAT` reads alike.
+- Source: https://github.com/tediousjs/node-mssql/releases/tag/v12.8.7 (fetched 2026-12-23)
+- Source: https://github.com/tediousjs/node-mssql/releases/tag/v12.8.8 (fetched 2026-12-23)
+- Source: https://github.com/tediousjs/node-mssql/releases/tag/v12.8.9 (fetched 2026-12-23)
 
 ## Related
 

@@ -318,7 +318,7 @@
 | `ListJobs` | Lists jobs in a specified category. | [operations-7.md](operations-7.md#listjobs) |
 | `ListLabelingJobs` | Gets a list of labeling jobs. | [operations-7.md](operations-7.md#listlabelingjobs) |
 | `ListLabelingJobsForWorkteam` | Gets a list of labeling jobs assigned to a specified work team. | [operations-7.md](operations-7.md#listlabelingjobsforworkteam) |
-| `ListLeaderboards` | Lists the leaderboards in the caller's account and Region. | [operations-7.md](operations-7.md#listleaderboards) |
+| `ListLeaderboards` | Lists the leaderboards in your account in the current Region. | [operations-7.md](operations-7.md#listleaderboards) |
 | `ListLineageGroups` | A list of lineage groups shared with your Amazon Web Services account. | [operations-7.md](operations-7.md#listlineagegroups) |
 | `ListMlflowApps` | Lists all MLflow Apps | [operations-7.md](operations-7.md#listmlflowapps) |
 | `ListMlflowTrackingServers` | Lists all MLflow Tracking Servers. | [operations-7.md](operations-7.md#listmlflowtrackingservers) |
@@ -450,6 +450,7 @@
 | `UpdateProject` | Updates a machine learning (ML) project that is created from a template that sets up an ML pipeline from training to ... | [operations-9.md](operations-9.md#updateproject) |
 | `UpdateSpace` | Updates the settings of a space. | [operations-9.md](operations-9.md#updatespace) |
 | `UpdateTrainingJob` | Update a model training job to request a new Debugger profiling configuration or to change warm pool retention length. | [operations-9.md](operations-9.md#updatetrainingjob) |
+| `UpdateTrainingPlan` | Use this operation to update a training plan. | [operations-9.md](operations-9.md#updatetrainingplan) |
 | `UpdateTrial` | Updates the display name of a trial. | [operations-9.md](operations-9.md#updatetrial) |
 | `UpdateTrialComponent` | Updates one or more properties of a trial component. | [operations-9.md](operations-9.md#updatetrialcomponent) |
 | `UpdateUserProfile` | Updates a user profile. | [operations-9.md](operations-9.md#updateuserprofile) |

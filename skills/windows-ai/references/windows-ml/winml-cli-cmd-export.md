@@ -112,7 +112,7 @@ winml export -m microsoft/resnet-50 -o resnet50_clean.onnx --no-hierarchy
 - **`--torch-module` is experimental.** The flag emits a warning and has no effect in the current release. Do not rely on it in automated pipelines yet.
 - **Output directory must be writable.** The command creates parent directories automatically, but will fail with a permission error on read-only paths.
 - **Model weights are downloaded to the Hugging Face cache.** Set `HF_HOME` or `HF_HUB_CACHE` to control the download location.
-- `--target cgir` exports CGC Input IR instead of ONNX; `--cgc-options` requires `--target cgir`. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup (https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup, not distilled in this skill).
+- `--target cgir` exports CGC Input IR instead of ONNX; `--cgc-options` requires `--target cgir`. CGC (Windows ML CGC backend) is experimental in Windows ML 2.9 and isn't supported for production use; it needs the official CGC setup ([CGC setup](./winml-cli-cgc-setup.md)).
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/export (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related

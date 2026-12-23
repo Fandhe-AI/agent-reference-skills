@@ -64,6 +64,7 @@ export const pluginZod = defineExtension({
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. The `@kubb/kit` bullet was updated: CLI reporters were removed (5.41.6, #5012).
 - Source: https://kubb.dev/docs/5.x/reference/kit (kubb@5.40.0, docs/5.x/reference/kit.md, retrieved 2026-12-10)
 - Snippet taken from https://kubb.dev/docs/5.x/reference/kit/templates (kubb@5.40.0, docs/5.x/reference/kit/templates.md, retrieved 2026-12-10): the Usage example above. The 5.20 example of this page used `defineGenerator` / `addGenerator`, which are now deprecated
 - Migration (5.20 → 5.40): `defineTemplate` / `addTemplate` replace `defineGenerator` / `addGenerator` and the `Generator` type (5.23.5, #4741). JSX is rendered with `jsxRenderer` when no `renderer` is set (5.23.5, #4736). Resolvers, generators and macros moved from `@kubb/core` to `@kubb/kit`; the old `@kubb/core` exports throw `KUBB_MOVED_TO_KIT` (5.23.2, #4698). `driver.inputNode` is deprecated in favor of `driver.input` and `runHook` in favor of `runCommand` (5.29.0, #4833, #4837). The kit page now also lists `createRenamer` (unique names), the Context page (`withContext`, `useKubb`) and `Hookable`; these entries come from the docs diff 5.20 → 5.40 and `createRenamer` is exported in `@kubb/kit` 5.40.0 (`dist/index.d.ts`). All deprecated v5 APIs: [deprecations](./deprecations.md)
@@ -71,7 +72,7 @@ export const pluginZod = defineExtension({
 - `defineExtension`（`kind` は `'plugin'` / `'adapter'` / `'parser'`）が推奨。`definePlugin` / `defineParser` / `createAdapter` は動作するが非推奨（`@kubb/kit` README）
 - 組み込み macro プリセット: `macroDedupeUnion` / `macroDiscriminatorEnum` / `macroEnumName`（`ast.macro.apply` かプラグインの `setMacros` に渡す）。独自 macro は `kubb/kit` の `defineMacro`
 - スキーマ名のヘルパー: `childName` / `enumPropName`（`kubb/kit` の named export）。ref・グラフ・schema の読み取りは `ast.ref` / `ast.graph` / `ast.schema` グループ（[ast.md](../kit/ast.md)）。旧名 `extractRefName` / `syncSchemaRef` / `isStringType` / `containsCircularRef` は非推奨
-- `@kubb/kit` は `@kubb/core` のビルドエンジン（plugin driver・file manager・CLI reporters）から作成用 API を分離したパッケージ
+- `@kubb/kit` は `@kubb/core` のビルドエンジン（plugin driver・file manager）から作成用 API を分離したパッケージ
 - `casing` は仕様の名前を識別子・ファイル名に変換する。`casing.capitalize` 以外はすべて `{ prefix, suffix }` を受け取る（例: `casing.camel('get pet-by id')` は `'getPetById'`）。`text` は引用符や改行を含む名前で出力が壊れないようにする（例: `text.quote("o'clock")` は `'o\'clock'`）
 - Example inputs for `casing`: `casing.pascal('get pet-by id')` gives `'GetPetById'`, `casing.snake('helloWorld')` gives `'hello_world'`, `casing.screamingSnake('helloWorld')` gives `'HELLO_WORLD'`, and `casing.capitalize('getPetById')` gives `'GetPetById'`. The `text` helpers: `text.quote(value)` (wraps in single quotes and escapes; `null` / `undefined` give `''`), `text.indent({ text, unit })` (indents each non-empty line by `unit`, default two spaces), `text.dedent(text)` (removes the common leading whitespace and leading / trailing blank lines), `text.unquote(text)` (removes one pair of matching `"` / `'` / `` ` ``)
 - Diagnostics API の詳細（`Diagnostics.Error` 等のメンバー一覧）は [engine.md](../kit/engine.md)、エラーコード一覧は [diagnostics.md](./diagnostics.md) を参照

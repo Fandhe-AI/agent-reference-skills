@@ -3,7 +3,7 @@ name: anthropic-prompt-eval
 description: >
   Claude API (platform.claude.com) のプロンプトエンジニアリング・評価リファレンス。
   prompt engineering, XML タグ, few-shot, system prompts,
-  モデル別プロンプティング（Fable 5.2 / Fable 5.1 / Fable 5 / Opus 5.5 / Opus 5 / Sonnet 5.5 / Sonnet 5 / Haiku 5.5）。
+  モデル別プロンプティング（Opus 5.6 / Sonnet 5.6 / Fable 5.2 / Fable 5.1 / Fable 5 / Opus 5.5 / Opus 5 / Sonnet 5.5 / Sonnet 5 / Haiku 5.5）。
   evals, grading（LLM-graded 等）, jailbreak・prompt leak 対策, hallucination 低減,
   classification, ticket routing, commerce agent 等ユースケース実装。
 user-invocable: false
@@ -14,7 +14,7 @@ user-invocable: false
 Claude API (platform.claude.com) — プロンプトエンジニアリング技法とモデル別プロンプティング差異、
 評価設計・グレーディング・ガードレール、代表的なユースケース実装ガイドをカバーする公式リファレンス。
 
-対象: 取得日 2026-12-10 時点の platform.claude.com/docs（Claude Fable 5.2 / Mythos 5.2 追従済み。モデル別ガイドは Fable 5.2 〜 Haiku 5.5、system prompts は各モデルページの `## <date>` 見出しを再確認済みで最新は Fable 5.1 の 2026-11-13）。`claude-prompting-best-practices`・モデル別ガイド・test-evaluate は 2026-12-10 に `.md` twin と本文比較済み。use-cases の各ガイドは要約収録で、見出し・段落の語彙照合のみ実施。
+対象: 取得日 2026-12-23 時点の platform.claude.com/docs（モデル別ガイドは Fable 5.2 〜 Haiku 5.5、Opus 5.6 / Sonnet 5.6 を含む。system prompts は各モデルページの `## <date>` 見出しを再確認済みで最新は Opus 5.6 / Sonnet 5.6 の 2026-12-21）。prompt-engineering と test-evaluate は `.md` twin と本文比較済み。use-cases の各ガイドは要約収録で、コード例・モデル ID・差分のあった記述のみ照合（本文全体の照合はしていない）。`use-cases/classification.md` は原典が取得できず未更新（2026-08-07 時点のまま）。
 
 Messages API・structured outputs・streaming など API 呼び出し自体の詳細は `anthropic-api-core` の領域。
 
@@ -31,9 +31,11 @@ skills/anthropic-prompt-eval/
       prompting-claude-fable-5-2.md
       prompting-claude-fable-5-1.md
       prompting-claude-fable-5.md
+      prompting-claude-opus-5-6.md
       prompting-claude-opus-5-5.md
       prompting-claude-opus-5.md
       prompting-claude-opus-4-8.md
+      prompting-claude-sonnet-5-6.md
       prompting-claude-sonnet-5-5.md
       prompting-claude-sonnet-5.md
       prompting-claude-haiku-5-5.md
@@ -79,9 +81,9 @@ skills/anthropic-prompt-eval/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | プロンプト設計の基本技法（明確さ・例示・XML タグ・thinking・agentic systems）を知りたい | prompt-engineering | [references/prompt-engineering/README.md](references/prompt-engineering/README.md) |
-| Fable 5.2 / Fable 5.1 / Fable 5 / Opus 5.5 / Opus 5 / Opus 4.8 / Sonnet 5.5 / Sonnet 5 / Haiku 5.5 のモデル別プロンプティング差異・移行方法を知りたい | prompt-engineering | [references/prompt-engineering/README.md](references/prompt-engineering/README.md) |
+| Fable 5.2 / Fable 5.1 / Fable 5 / Opus 5.6 / Opus 5.5 / Opus 5 / Opus 4.8 / Sonnet 5.6 / Sonnet 5.5 / Sonnet 5 / Haiku 5.5 のモデル別プロンプティング差異・移行方法を知りたい | prompt-engineering | [references/prompt-engineering/README.md](references/prompt-engineering/README.md) |
 | 成功基準の定義・評価（evals）の構築・code-graded / LLM-graded の使い分けを知りたい | test-evaluate | [references/test-evaluate/README.md](references/test-evaluate/README.md) |
-| streaming refusals の検知（stop_details・Haiku 5.5 の fallback 制約を含む）・出力一貫性の向上・jailbreak / prompt injection / hallucination / prompt leak / latency への対策を知りたい | test-evaluate | [references/test-evaluate/README.md](references/test-evaluate/README.md) |
+| streaming refusals の検知と復旧（stop_details・fallback・Haiku 5.5 の制約）・出力一貫性の向上・jailbreak / prompt injection / hallucination / prompt leak / latency への対策を知りたい | test-evaluate | [references/test-evaluate/README.md](references/test-evaluate/README.md) |
 | classification・content moderation・customer support chat・legal summarization・ticket routing の実装ガイドを知りたい。commerce agent（shopping / merchant agent の blueprint）を知りたい | use-cases | [references/use-cases/README.md](references/use-cases/README.md) |
 | モデル別のリリースノート（claude.ai / iOS / Android）のシステムプロンプトを知りたい | use-cases | [references/use-cases/README.md](references/use-cases/README.md) |
 | 典型的な使い方を知りたい（プロンプトテンプレート構成, classification + eval, 要約, ガードレール, eval rubric, モデル別調整例） | samples | [samples/README.md](samples/README.md) |

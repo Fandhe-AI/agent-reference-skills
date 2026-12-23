@@ -19,7 +19,7 @@ Pending permission requests, saved permissions, and per-session permission reque
 | GET | `/api/session/{sessionID}/permission/{requestID}` | `session.permission.get` | Get permission request |
 | POST | `/api/session/{sessionID}/permission/{requestID}/reply` | `session.permission.reply` | Reply to pending permission request |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -211,6 +211,7 @@ Request body (required, application/json), `additionalProperties: false`:
 
 - OpenCode permissions are distinct from Claude Code permissions (anthropic-claude-code / anthropic-claude-code-extend / anthropic-claude-code-admin).
 - The `session.permission.*` operations are tagged `permission` in the OpenAPI document but live under `/api/session/{sessionID}/permission`.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

@@ -2,7 +2,7 @@
 source: https://docs.cloud.google.com/architecture/infra-reliability-guide/requirements
 ---
 
-# Assess the reliability requirements for your cloud workloads
+# Assess reliability requirements for cloud workloads
 
 Guidelines for defining the reliability requirements of workloads deployed in Google Cloud: workload-specific requirements, critical periods, trade-offs with other non-functional requirements, and periodic reassessment.
 
@@ -10,8 +10,10 @@ Guidelines for defining the reliability requirements of workloads deployed in Go
 
 ### Determine workload-specific requirements
 
+- Define measurable service level objectives (SLOs) for each workload.
+- For stateful workloads that must recover from outages, also define a recovery time objective (RTO) for maximum acceptable downtime and a recovery point objective (RPO) for maximum acceptable data loss.
 - Requirements depend on the nature of the service or process. Examples: an application providing ATM services for a bank might need 5-nines availability; a website supporting an online trading platform might need 5-nines availability and a fast response time; a batch process writing banking transactions to an accounting ledger at the end of every day might have a data-freshness target of eight hours.
-- Components or operations within an application can have varying requirements (for example an order-processing application might need higher reliability for operations that write to the orders database than for read requests).
+- Components or operations within an application can have varying requirements (for example an order-processing application might need higher availability and fault tolerance for operations that write to the orders database than for read requests).
 - Assessing requirements granularly helps focus spending and effort on the workloads critical for the business.
 
 ### Identify critical periods
@@ -30,7 +32,7 @@ Guidelines for defining the reliability requirements of workloads deployed in Go
 
 - Reassess periodically to align with current business goals and priorities.
 - Example: an application deployed in two zones within a region behind a regional load balancer provides a standard availability level; if the organization launches a premium service with higher availability, the application might need to be deployed to multiple regions with a global load balancer and Cloud CDN enabled.
-- Reassess after an outage: outages might expose mismatched expectations. One team might consider a 45-minute outage once a year (99.99% annual availability) acceptable, while another expects a maximum downtime of 4.3 minutes per month (99.99% monthly availability). Adjust the architecture to the modified or clarified requirements.
+- Reassess after an outage: outages might expose mismatched expectations. One team might consider a 45-minute outage once a year (99.99% annual availability) acceptable, while another expects a maximum downtime of 4.32 minutes per month (99.99% monthly availability). Adjust the architecture to the modified or clarified requirements.
 
 ## Options / Props
 
@@ -47,11 +49,11 @@ Guidelines for defining the reliability requirements of workloads deployed in Go
 | Interpretation of 99.99% | Maximum downtime in the source's example |
 | --- | --- |
 | Annual availability | 45-minute outage once a year considered acceptable by one team |
-| Monthly availability | 4.3 minutes per month expected by another team |
+| Monthly availability | 4.32 minutes per month expected by another team |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/infra-reliability-guide/requirements (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/infra-reliability-guide/requirements (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 
 ## Related

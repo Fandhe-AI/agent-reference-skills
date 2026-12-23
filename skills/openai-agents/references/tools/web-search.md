@@ -6,7 +6,7 @@ Hosted `web_search` tool: lets the model search the web for current information 
 
 ```javascript
 const response = await client.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   tools: [{ type: "web_search" }],
   input: "What was a positive news story from today?",
 });
@@ -19,7 +19,7 @@ curl "https://api.openai.com/v1/responses" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6-astra",
+    "model": "gpt-6.3-astra",
     "reasoning": { "effort": "low" },
     "tools": [
       {
@@ -50,7 +50,7 @@ User location:
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   tools: [
     {
       type: "web_search",

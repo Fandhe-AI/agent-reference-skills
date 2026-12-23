@@ -276,7 +276,7 @@ The settings and behavior on this page apply to V2.
 
 ## Notes
 
-- Source: https://opencode.ai/docs/compaction/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/compaction/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Compaction is lossy; increase `keep.tokens` when exact recent details matter.
 - Migration (v2.3.0 → v2.5.1): background compaction is documented as `compaction.background` (default `true`) and `experimental.background_compaction` is no longer listed in the docs. Whether the old key is still accepted is not stated in the docs.
 - V1 fields `preserve_recent_tokens`, `reserved`, `tail_turns`, `prune` were replaced or ignored in V2 (see Migrate from V1: Configuration).

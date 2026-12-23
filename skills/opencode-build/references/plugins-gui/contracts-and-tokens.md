@@ -1,164 +1,120 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#contracts-and-tokens
+source: https://opencode.ai/docs/build/plugins/gui/#share-contracts-and-registries
 ---
 
-# Contracts and tokens
+# Contracts and registries
 
-Tokens let GUI plugins talk across processes and to each other without importing each other's runtime code.
+Share a typed API between the two halves of a plugin or between plugins.
 
 ## Signature / Usage
 
-Tokens let GUI plugins talk across processes and to each other without importing each other's runtime code. Put every
-token in `contract.ts`. A token holds only its kind and id, plus the schemas of an `Ipc`, so other plugins can import it
-without your runtime code.
-
-- `ctx.provide(token, impl)` provides one of your own tokens: a `Contract` from the window setup, or an `Ipc` from
-  `main`.
-- `ctx.use(token)` follows a contract or an `Ipc` that another plugin provides. It returns a
-  [`Live`](./live-dependencies.md) accessor.
-- `ctx.main(ipc)` returns a client for an `Ipc` that your own `main` provides.
-
-A plugin provides only tokens whose id is its own id or starts with it, as `<id>.<name>`. `ctx.provide` throws for any
-other id, and `ctx.main` throws for an `Ipc` outside your id. The examples on this page use the plugin id `acme`, so
-their token ids start with `acme.`.
+Use `Contracts.Provide` and `Contracts.Use` to share a typed API between halves or plugins. For open N-to-1 lists, use
+`Contracts.Register`, `Contracts.List`, and `Contracts.RegistryChanged`. Desktop plugins with `embeds` can also call the
+synchronous `browser` contract.
 
 ```ts
-Contract.define<AcmeBadge, "acme.badge">("acme.badge") // Plugin acme can provide it.
-Contract.define<AcmeBadge, "badge">("badge") // ctx.provide throws in plugin acme.
+const Contracts = ctx.GetService("Contracts")
+
+Contracts.Register("acme.checks", { id: "lint", label: "Lint passed" })
+const checks = Contracts.List("acme.checks")
+
+const browser = Contracts.Use("browser").Get()
+if (browser?.canOpen(sessionId)) browser.open(sessionId, "https://opencode.ai")
 ```
 
-### Contracts
+Window-half registry entries are scoped to the calling window. App-half entries are visible across all windows.
 
-Use `Contract.define` when one plugin's window setup exposes an API or a Solid component to other plugins' window
-setups.
+### Connect the two halves
 
-```ts title="src/gui/contract.ts"
-import type { JSX } from "solid-js"
-import { Contract } from "@opencode/plugin/gui"
+The app half provides the contract:
 
-export interface AcmeBadge {
-  Badge(props: { readonly label: string }): JSX.Element
-  count(): number
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/wsl-lite/app.js
+
+```js
+Contracts.Provide("wsl-lite", {
+    refresh: () => {
+        task.spawn(refresh);
+    },
+    /** @param {string} name */
+    start: (name) => {
+        const distro = distros[name];
+        if (distro) start(distro);
+    },
+});
+```
+
+The window half reads it. `wsl` is `Contracts.Use("wsl-lite")`:
+
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/wsl-lite/init.js
+
+```js
+/** @returns {WslApi | undefined} */
+function api() {
+    if (wsl.State() !== "active") return undefined;
+    return /** @type {WslApi} */ (wsl.Get());
 }
-
-export const AcmeBadge = Contract.define<AcmeBadge, "acme.badge">("acme.badge")
 ```
 
-Provide it from the window setup with `ctx.provide`. When the contract holds a component, wrap it with `bindPlugin`
-during setup. Then `usePlugin()` inside it reads the provider's context, not the consumer's.
+## Options / Props
 
-```tsx title="src/gui.tsx"
-import { bindPlugin, Plugin } from "@opencode/plugin/gui"
-import { AcmeBadge } from "./gui/contract"
+### Contracts service
 
-export default Plugin.define({
-  i18n: { en: { title: "Acme" } },
-  setup(ctx) {
-    ctx.provide(AcmeBadge, {
-      Badge: bindPlugin((props: { readonly label: string }) => (
-        <span>
-          {ctx.t("title")}: {props.label}
-        </span>
-      )),
-      count: () => 42,
-    })
-  },
-})
-```
+Typed values plugins share. A plugin may provide only ids under its own id. Halves: window, app.
 
-- Annotate the props of a component you wrap with `bindPlugin`, as in `bindPlugin((props: FileTreeProps) => ...)`.
-  TypeScript cannot infer them inside `ctx.provide`.
-- Leave data methods, such as `count`, unwrapped.
-- `ctx.provide` returns a function that withdraws the contract early. The host also withdraws it with the current owner,
-  else when the plugin stops.
+| Member | Type | Description |
+| --- | --- | --- |
+| `.Provide` | `(id: string, value: any) => Contribution` | Provides `value` under `id` (`<plugin>` or `<plugin>.<name>`). From the app half, for the whole process; from a window half, for that window. |
+| `.Use` | `(id: string) => Live<any>` | Follows a contract another plugin provides. Keep working while it is not active. |
+| `.Summary` | `() => Record<string, LiveState>` | Every contract id this half sees, with its state. |
+| `.Register` | `(registryId: string, item: any) => Contribution` | Appends a copy-isolated data snapshot into open N-to-1 registry `registryId` (callers receive fresh clones, not JS-frozen objects). Window-half entries are scoped to the calling window; app-half entries are visible to all windows. Capped at 256 active registries, 1,024 total entries, and 128 entries per plugin. Automatically withdrawn on `Withdraw()`, hot-reload, or VM reap. Since 1.22. |
+| `.List` | `(registryId: string) => any[]` | Returns all active items in registry `registryId` in registration order, recording a reactive dependency during surface renders. Since 1.22. |
+| `.RegistryChanged` | `(registryId: string) => Signal<[string]>` | Signal fired with `registryId` whenever an entry is added to or withdrawn from that registry. Since 1.22. |
 
-### Use another plugin's contract
+### Live
 
-Export `contract.ts` from your package, for example as `./contract`, so other plugins can import its tokens. Another
-plugin follows the contract with `ctx.use(token)`. The accessor's value changes as the provider starts, stops, and
-restarts, so read it where you use it.
+A contract another plugin provides, followed live. Written `Live<T>`.
 
-```tsx title="src/gui.tsx"
-import { Plugin, Slot } from "@opencode/plugin/gui"
-import { AcmeBadge } from "opencode-acme-plugin/contract"
+| Member | Type | Description |
+| --- | --- | --- |
+| `.State` | `() => LiveState` | The provider's state. |
+| `.Get` | `() => T \| null` | The provided value while the state is `active`. |
+| `.Generation` | `() => number` | Changes on every state change and every new value: put it in a memo's version. |
+| `.Changed` | `Signal<[LiveState]>` | Fires on every state change and every new value. |
 
-export default Plugin.define({
-  setup(ctx) {
-    const badge = ctx.use(AcmeBadge)
+### LiveState
 
-    const count = () => {
-      const live = badge()
+The state of a contract another plugin provides.
 
-      return live.status === "active" ? live.value.count() : 0
-    }
+| Value | Meaning |
+| --- | --- |
+| `"pending"` | Its provider is still loading or reloading. |
+| `"active"` | Provided. `Get` returns it. |
+| `"inactive"` | Its provider is off, absent, or does not run on this platform. |
+| `"failed"` | Its provider failed to load or stopped. |
 
-    ctx.add(Slot, { at: "window.bottom", render: () => <span>{count()}</span> })
-  },
-})
-```
+### BrowserContract
 
-- `ctx.use` returns the same accessor for every call with the token.
-- The consumer keeps working while the provider is off. See
-  [Live dependencies and failure handling](./live-dependencies.md).
+Host-provided narrow contract returned by `Contracts.Use("browser")`. Requires capability `"embeds"` on desktop.
 
-### IPC between main and windows
-
-Use `Ipc.define` with Effect `Schema` codecs to define a typed bridge between `main` and `setup`. `main` implements it
-with `ctx.provide`, and the window calls it through `ctx.main`.
-
-```ts title="src/gui/contract.ts"
-import { Schema } from "effect"
-import { Ipc } from "@opencode/plugin/gui"
-
-export const KeepAwake = Ipc.define({
-  id: "acme.awake",
-  methods: {
-    screenActive: { output: Schema.Boolean },
-    setScreenActive: { input: Schema.Boolean },
-  },
-})
-```
-
-```ts
-const awake = ctx.main(KeepAwake)
-
-await awake.setScreenActive(true)
-```
-
-- Other plugins follow your `Ipc` with `ctx.use(KeepAwake)`, like a contract.
-- See [Define and provide an Ipc](./ipc.md) for state, events, and the provider.
-
-### Registries your plugin owns
-
-Use `Registry.define` for a list your plugin owns. Other plugins contribute items with `ctx.add`, and your plugin reads
-them with `ctx.list`.
-
-```ts title="src/gui/contract.ts"
-import { Registry } from "@opencode/plugin/gui"
-
-export interface Exporter {
-  readonly id: string
-  readonly title: string
-  run(text: string): void
-}
-
-export const Exporter = Registry.define<Exporter>("acme.exporter")
-```
-
-```tsx
-// Another plugin contributes an item.
-ctx.add(Exporter, () => ({ id: "gist", title: ctx.t("exporter.gist"), run: (text) => upload(text) }))
-
-// The owner lists every contribution. Reactive: read it in render or in a memo.
-const exporters = () => ctx.list(Exporter)
-```
+| Member | Type | Description |
+| --- | --- | --- |
+| `.attached` | `(session: string \| BrowserSessionRef) => boolean` | Whether `session` is currently the window's routed, browser-eligible session (does not guarantee an open tab exists). Since 1.22. Desktop only. |
+| `.canOpen` | `(session: string \| BrowserSessionRef, path?: string) => boolean` | Whether the caller may open a browser tab or preview for `session` (false when remote preview is disallowed or `embeds` is missing). Since 1.22. Desktop only. |
+| `.open` | `(session: string \| BrowserSessionRef, url: string) => void` | Opens `url` in the session's browser pane. Since 1.22. Requires capability: `"embeds"`. Desktop only. |
+| `.openFile` | `(session: string \| BrowserSessionRef, path: string) => void` | Opens a workspace file in the session's browser pane. Since 1.22. Requires capability: `"embeds"`. Desktop only. |
+| `.experimental` | `BrowserContractExperimental` | Experimental consumer-owned browser tab controls. Since 1.22. |
 
 ## Notes
 
+- URLs passed to the `browser` contract can originate from model output. Validate the scheme and host before opening them.
+- A plugin may provide only ids under its own id.
+- Keep working while the provider is not `active`.
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#share-contracts-and-registries (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
-- [Live dependencies and failure handling](./live-dependencies.md)
-- [Define and provide an Ipc](./ipc.md)
-- [Define the GUI plugin](./define-plugin.md)
+- [Porting from Electron](./porting.md)
+- [Browser and embeds](./embeds.md)

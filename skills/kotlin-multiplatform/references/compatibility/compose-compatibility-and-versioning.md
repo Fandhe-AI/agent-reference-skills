@@ -65,9 +65,10 @@ Jetpack Compose artifact versions used by each Compose Multiplatform version (la
 ## Notes
 
 - The latest Compose Multiplatform is always compatible with the latest Kotlin; no manual alignment needed. EAP versions of either product are still potentially unstable.
-- Compose Multiplatform requires the Compose Compiler Gradle plugin applied with the same version as the Kotlin Multiplatform plugin (see compose-compiler under gradle-dsl).
+- Compose Multiplatform requires the Compose Compiler Gradle plugin ([`org.jetbrains.kotlin.plugin.compose`](https://plugins.gradle.org/plugin/org.jetbrains.kotlin.plugin.compose)) applied with the same version as the Kotlin Multiplatform plugin.
 - Starting with Compose Multiplatform 1.8.0 the UI framework fully transitioned to the K2 compiler: use at least Kotlin 2.1.0, depend on Compose-Multiplatform-based libraries only if compiled against at least Kotlin 2.1.0, and upgrade to Kotlin **2.2.20** for projects targeting platforms with rapidly evolving support, such as iOS and web.
 - Backward-compatibility workaround until dependencies are updated: turn off the Gradle cache with the `disableNativeCache` DSL (see the binaries section of the Gradle DSL reference); this ensures compatibility with older libraries but increases compilation time.
+- Source inconsistency: this page lists Android 5.0 (API level 21) as the minimum, while the 1.13.0 what's new page and release notes (https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.13.0) state that the minimum Android SDK is 24 and `compileSdk` 37.1 is required.
 - Desktop limitations: only JDK 11 or later is supported (memory management scheme used in Skia bindings); only JDK 17 or later for packaging native distributions (`jpackage` limitations); known issue with OpenJDK 11.0.12 when switching keyboard layouts on macOS (not reproducible in OpenJDK 11.0.15).
 - Release cycle: Compose Multiplatform shares code with Jetpack Compose and aligns its release cycle. After a Jetpack Compose release, JetBrains uses the release commit as a base for the next Compose Multiplatform version, adds support for new platform features, stabilizes all platforms and releases. The gap is usually 1–3 months.
 - Development versions of the compiler plugin (for example `1.8.2+dev2544`) are built without a set schedule.
@@ -75,7 +76,7 @@ Jetpack Compose artifact versions used by each Compose Multiplatform version (la
 - Product versions per the docs pin: Kotlin 2.5.0 and Compose Multiplatform 1.13.0 (stable); material3 1.13.0 and navigation 2.10.0 are stable at this pin, while material3 adaptive 1.4.0-alpha01 is a pre-release pinned by the docs (see whats-new-compose-1-13).
 - Distance line: the common androidx.compose API and Jetpack release notes belong to android-compose-ui / android-compose-components; this page covers org.jetbrains.compose artifact versions and platform support.
 - Kotlin Multiplatform Gradle plugin, Gradle, AGP and Xcode compatibility is on version-compatibility.
-- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/0786b7cdaa9ce828bc12f6b630a1191ae05dd354/topics/compose/compose-compatibility-and-versioning.md (pinned, fetched 2026-12-10)
+- Source: https://github.com/JetBrains/kotlin-multiplatform-dev-docs/blob/d6459904bae9929642b87dedb9185a1455b8f5d3/topics/compose/compose-compatibility-and-versioning.md (pinned, fetched 2026-12-23)
 
 ## Related
 

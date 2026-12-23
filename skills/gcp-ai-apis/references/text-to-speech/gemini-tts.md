@@ -123,7 +123,7 @@ The API supports multiple-request multiple-response streaming. Send a `Streaming
 
 | Mode | Formats |
 |------|---------|
-| Unary | `LINEAR16` (default), `ALAW`, `MULAW`, `MP3`, `OGG_OPUS`, `PCM` |
+| Unary | `LINEAR16` (default), `ALAW`, `MULAW`, `MP3`, `OGG_OPUS` |
 | Streaming | `PCM` (default), `ALAW`, `MULAW`, `OGG_OPUS` |
 
 ### Voice options
@@ -166,6 +166,9 @@ The API supports multiple-request multiple-response streaming. Send a `Streaming
 | Prompt field | Less than or equal to 4,000 bytes. | Input |
 | Text and prompt fields | Less than or equal to 8,000 bytes. | Input |
 | Duration for the output audio | Approximately 655 seconds. If the input text results in the audio exceeding 655 seconds, the audio is truncated. | Output |
+| Request timeout | 240 seconds on `texttospeech.googleapis.com` and 60 seconds on `REGION-texttospeech.googleapis.com`. These limits can't be increased. | Request |
+
+The request timeouts apply to both `SynthesizeSpeech` and `StreamingSynthesize` across global, multi-regional, and regional endpoints. For `StreamingSynthesize`, the request timeout starts after the client finishes sending input (half-close). Send all input within 60 seconds of opening the stream, with no more than 5 seconds between input chunks, on all endpoints.
 
 ## Notes
 
@@ -178,7 +181,7 @@ The API supports multiple-request multiple-response streaming. Send a `Streaming
 - Streaming synthesis: the source's Python sample (minimum `google-cloud-texttospeech` 2.29.0) is omitted; the source says to consume the audio chunks and pass them to your clients as they arrive.
 - Corrected from the official docs: the endpoint sample calls `client_options=ClientOptions(api_endpoint=API_ENDPOINT)` but imports only `os` and `texttospeech`; the added line `from google.api_core.client_options import ClientOptions` is the import the official Speech-to-Text Chirp 3 sample uses (https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3).
 - Media Studio (Agent Studio > Media Studio in the console, permission `serviceusage.services.use`) click-paths and audio demos are omitted.
-- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -11,3 +11,4 @@
 | Combine built-in tools and function calling | Preview. Gemini can combine built-in tools (such as… | [tool-combination.md](./tool-combination.md) |
 | Using tools with Gemini API | Tools extend Gemini models so they can take action, access… | [tools-overview.md](./tools-overview.md) |
 | URL context | The URL context tool lets you give the model additional… | [url-context.md](./url-context.md) |
+| Tool retrieval | Preview. `tool_search` with `defer_loading` loads tool schemas only when needed (Interactions API, `v1beta`). | [tool-retrieval.md](./tool-retrieval.md) |

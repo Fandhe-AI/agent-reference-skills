@@ -2,6 +2,8 @@
 
 Store a larger model's completions with `store=True`, then use them as training data to fine-tune a smaller model.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ```python
 import json
 import numpy as np
@@ -95,12 +97,11 @@ if finetune_job.status == 'succeeded':
 else:
     print('finetuned job status: ' + finetune_job.status)
 ```
-
 ## Notes
 
 - The CSV `winemag-data-130k-v2.csv` is the Kaggle wine-reviews dataset (`zynicide/wine-reviews`); download it to `data/winemag/` beforehand. `OPENAI_API_KEY` must be set; `pandas`, `numpy` and `openai` must be installed. The job ID in the second snippet is the cookbook's example; use your own.
 - Source is the archived cookbook "Leveraging model distillation to fine-tune a model", which states it "may reference outdated models or APIs". It distills `gpt-4o` outputs into `gpt-4o-mini` using Chat Completions.
 - The cookbook stores completions from every model it runs (`gpt-4o`, `gpt-4o-mini`, and the fine-tuned model) so Evals can use them too; select model `gpt-4o` and the `distillation: wine-distillation` metadata in the Stored Completions filter so the `gpt-4o-mini` outputs are not distilled.
 - The "Distill" step is performed from the Stored Completions page (platform.openai.com/chat-completions), which generates the fine-tuning file automatically; the cookbook keeps the default parameters.
-- Base-model shutdown (deprecations page (https://developers.openai.com/api/docs/deprecations)): `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` and `gpt-4o-mini-2024-07-18` are scheduled to shut down on January 14, 2027. No organization can create new fine-tuning jobs from Dec 15, 2026 (moved up from the previously announced Jan 6, 2027).
+- Base-model shutdown (deprecations page (https://developers.openai.com/api/docs/deprecations)): `gpt-4o-2024-08-06`, `gpt-4o-2024-11-20` and `gpt-4o-mini-2024-07-18` are scheduled to shut down on January 14, 2027. The self-serve fine-tuning API shut down on December 15, 2026.
 - The SFT guide's "Distilling from a larger model" section describes the same technique and notes that the Responses API stores model responses for 30 days by default; see `supervised-fine-tuning.md` in references.

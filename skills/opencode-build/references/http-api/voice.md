@@ -13,7 +13,7 @@ Experimental voice endpoints: list voice models and create a server-brokered voi
 | GET | `/api/experimental/voice/models` | `experimental.voice.models` | List voice models |
 | POST | `/api/experimental/voice/session` | `experimental.voice.session` | Create voice session |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -142,6 +142,10 @@ Request body (required, application/json), `additionalProperties: false`:
 | Status | Description | Schema |
 |--------|-------------|--------|
 | 200 | VoiceSessionResponse | `VoiceSessionResponse` |
+
+## Notes
+
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

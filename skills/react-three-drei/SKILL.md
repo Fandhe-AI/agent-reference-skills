@@ -1,10 +1,9 @@
 ---
 name: react-three-drei
 description: >
-  Drei (@react-three/drei v10, React Three Fiber 用ヘルパー集) のリファレンス。CameraControls,
-  ScrollControls / useScroll, KeyboardControls, PresentationControls, PerspectiveCamera makeDefault,
-  PivotControls, TransformControls, GizmoHelper, useHelper, Text, Text3D, Image, Decal, Clone,
-  Billboard, Outlines, useAnimations。
+  Drei (@react-three/drei v10、React Three Fiber 用ヘルパー) リファレンス。useGLTF、useTexture、Html、View、MeshTransmissionMaterial、shaderMaterial、Instances、CameraControls、
+  ScrollControls/useScroll、KeyboardControls、PresentationControls、PerspectiveCamera makeDefault、PivotControls、TransformControls、GizmoHelper、useHelper、Text、Text3D、Image、Decal、Clone、
+  Billboard、Outlines、useAnimations、CurveModifier、PerformanceMonitor。
 user-invocable: false
 ---
 
@@ -12,7 +11,7 @@ user-invocable: false
 
 対象バージョン: `@react-three/drei` 10.7.9（GitHub tag `v10.7.9`、commit `66b9bda91eee0ae98837e16c053888c34341421e`、npm latest）。peer は `@react-three/fiber ^9.0.0` / `react ^19` / `react-dom ^19`（任意）/ `three >=0.159`。取得日 2026-12-23。v11 alpha は対象外。
 
-分割追加の途中のため、このスキルが収録するのは下記の 5 カテゴリのみ。
+分割追加の途中のため、このスキルが収録するのは下記の 12 カテゴリのみ。
 
 ## 使い分け
 
@@ -79,6 +78,91 @@ skills/react-three-drei/
       helper-use-helper.md
       pivot-controls.md
       transform-controls.md
+    loaders/
+      README.md
+      cube-texture-use-cube-texture.md
+      fbx-use-fbx.md
+      gltf-use-gltf.md
+      ktx2-use-ktx2.md
+      loader.md
+      progress-use-progress.md
+      screen-video-texture.md
+      texture-use-texture.md
+      trail-texture-use-trail-texture.md
+      use-font.md
+      use-sprite-loader.md
+      video-texture-use-video-texture.md
+      webcam-video-texture.md
+    misc/
+      README.md
+      cube-camera-use-cube-camera.md
+      cycle-raycast.md
+      detect-gpu-use-detect-gpu.md
+      example.md
+      face-landmarker.md
+      fbo-use-fbo.md
+      html.md
+      select.md
+      sprite-animator.md
+      stats-gl.md
+      stats.md
+      trail-use-trail.md
+      use-aspect.md
+      use-box-projected-env.md
+      use-camera.md
+      use-context-bridge.md
+      use-cursor.md
+      use-depth-buffer.md
+      use-intersect.md
+      use-surface-sampler.md
+      wireframe.md
+    modifiers/
+      README.md
+      curve-modifier.md
+    performances/
+      README.md
+      adaptive-dpr.md
+      adaptive-events.md
+      bake-shadows.md
+      bvh.md
+      detailed.md
+      instances.md
+      merged.md
+      mesh-bounds.md
+      performance-monitor.md
+      points.md
+      preload.md
+      segments.md
+    portals/
+      README.md
+      fisheye.md
+      hud.md
+      mask.md
+      mesh-portal-material.md
+      render-cube-texture.md
+      render-texture.md
+      view.md
+    shaders/
+      README.md
+      mesh-discard-material.md
+      mesh-distort-material.md
+      mesh-reflector-material.md
+      mesh-refraction-material.md
+      mesh-transmission-material.md
+      mesh-wobble-material.md
+      point-material.md
+      shader-material.md
+      soft-shadows.md
+    shapes/
+      README.md
+      catmull-rom-line.md
+      cubic-bezier-line.md
+      facemesh.md
+      line.md
+      mesh.md
+      quadratic-bezier-line.md
+      rounded-box.md
+      screen-quad.md
 ```
 
 ## 探索手順
@@ -98,3 +182,10 @@ skills/react-three-drei/
 | 宣言的なカメラ（makeDefault、render-prop による撮影）を使いたい | cameras | [references/cameras/README.md](references/cameras/README.md) |
 | カメラ操作、キーボード入力、スクロール連動、顔追従を組み込みたい | controls | [references/controls/README.md](references/controls/README.md) |
 | ドラッグ・変形ギズモ、視点ウィジェット、グリッド、helper を使いたい | gizmos | [references/gizmos/README.md](references/gizmos/README.md) |
+| モデル・テクスチャ・フォント・動画の読み込み、進捗表示を行いたい | loaders | [references/loaders/README.md](references/loaders/README.md) |
+| DOM の重ね合わせ、FBO、選択、スプライト、統計表示、視界判定などの補助を使いたい | misc | [references/misc/README.md](references/misc/README.md) |
+| 曲線に沿ってメッシュを変形・移動したい | modifiers | [references/modifiers/README.md](references/modifiers/README.md) |
+| インスタンス化、LOD、BVH、解像度の自動調整、影の固定、事前コンパイルを行いたい | performances | [references/performances/README.md](references/performances/README.md) |
+| 別シーンをテクスチャ・ポータル・HUD・マスクで描く、1 つの Canvas を複数の View に分けたい | portals | [references/portals/README.md](references/portals/README.md) |
+| ガラス・屈折・反射・歪みなどのマテリアル、独自シェーダー、ソフトシャドウを使いたい | shaders | [references/shaders/README.md](references/shaders/README.md) |
+| 線・曲線、基本形状、角丸ボックス、全画面三角形、顔メッシュを描きたい | shapes | [references/shapes/README.md](references/shapes/README.md) |

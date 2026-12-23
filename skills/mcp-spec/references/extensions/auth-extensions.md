@@ -35,10 +35,10 @@ Both extensions use standard extension negotiation: clients declare support in t
 
 ## Notes
 
-- Source: tag `2026-07-28` raw, retrieved 2026-10-16 (unversioned site path `/extensions/`).
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/auth/overview.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`).
 - Why extensions: machine-to-machine integrations have no human in the loop for interactive consent; enterprise environments have centralized IdPs that enforce policy, and per-server user authorization creates friction and bypasses those controls.
 - Both extensions require explicit client support and are never active by default; see the client matrix.
-- Specifications live in the ext-auth repository (separate from the core spec).
+- Specifications live in the ext-auth repository (separate from the core spec), under `specification/stable`. Both extensions are listed as Stable in the Extensions Overview.
 - Spec requirements for core authorization are in the authorization category; concrete OAuth provider implementations are in better-auth and supabase.
 
 ## Related

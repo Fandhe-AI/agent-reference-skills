@@ -7,6 +7,7 @@ Managed Agents の実行環境（クラウドサンドボックス / セルフ�
 | Choosing an agent environment | An environment sets where an agent's tools and code run (in a sandbox). | [choosing-an-environment.md](./choosing-an-environment.md) |
 | Cloud sandbox reference | Pre-installed languages, databases, and utilities available in Anthropic-managed cloud sandboxes (`type: cloud` environments). | [cloud-sandboxes-reference.md](./cloud-sandboxes-reference.md) |
 | Cloud environment setup | Environments define the sandbox configuration where an agent runs. | [environments.md](./environments.md) |
+| Claude API restrictions in limited sandboxes | Which Claude API calls fail from `limited` cloud sandboxes, their errors, and how to move them. | [limited-sandbox-api-calls.md](./limited-sandbox-api-calls.md) |
 | Custom tools in self-hosted sandboxes | Serve custom tools from a self-hosted sandbox worker, and wrap an MCP server inside your network as custom tools without running a tunnel. | [self-hosted-sandboxes-custom-tools.md](./self-hosted-sandboxes-custom-tools.md) |
 | Memory stores in self-hosted sandboxes | Attach memory stores to sessions on self-hosted environments exactly as on cloud environments (list them in `resources` at session creation; up to 8 per session). | [self-hosted-sandboxes-memory.md](./self-hosted-sandboxes-memory.md) |
 | Monitor and troubleshoot self-hosted workers | Read queue depth, stop sessions and workers without losing work, and fix common self-hosted sandbox failures. | [self-hosted-sandboxes-operations.md](./self-hosted-sandboxes-operations.md) |

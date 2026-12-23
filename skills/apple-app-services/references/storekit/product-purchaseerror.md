@@ -31,6 +31,8 @@ do {
 | `invalidQuantity` | The quantity to purchase is invalid |
 | `missingOfferParameters` | The offer parameters are missing |
 | `paymentMethodBindingConfigurationRequired` | The customer needs to add a payment method to their Apple Account before purchasing; use `PaymentMethodBinding` to prompt the customer |
+| `multiSeatPurchaseDisabled` | The product doesn't support multiseat purchases (27.3+) |
+| `seatReductionNotAllowed` | The purchase would reduce the number of seats in a multiseat subscription (27.3+) |
 
 ## Notes
 
@@ -38,8 +40,12 @@ Available iOS 15.0+, iPadOS 15.0+, macOS 12.0+, tvOS 15.0+, watchOS 8.0+, vision
 
 Conforms to `LocalizedError`, `Equatable`, `Hashable`, `Sendable`. Thrown by `Product.purchase(options:)` and related purchase methods when the purchase request itself is rejected, distinct from `Product.PurchaseResult` which represents a completed request's outcome.
 
+- Source: <https://developer.apple.com/documentation/storekit/product/purchaseerror/multiseatpurchasedisabled> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/purchaseerror/seatreductionnotallowed> (fetched 2026-12-23)
+
 ## Related
 
 - [Product](./product.md)
 - [Product.PurchaseResult](./product-purchaseresult.md)
 - [Product.PurchaseOption](./product-purchaseoption.md)
+- [Multiseat subscriptions](./multiseat-subscriptions.md)

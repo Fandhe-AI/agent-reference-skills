@@ -27,12 +27,12 @@ skills/gcp-agent-search/
       README.md
       discoveryengine/
         README.md
-        discoveryengine-1.md ... discoveryengine-5.md   # 5 ページ
+        discoveryengine-1.md ... discoveryengine-4.md   # 4 ページ
     rest-schemas/                        # 機械生成: メッセージスキーマ
       README.md
       discoveryengine/
         README.md
-        discoveryengine-1.md ... discoveryengine-13.md  # 13 ページ
+        discoveryengine-1.md ... discoveryengine-12.md  # 12 ページ
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
@@ -68,7 +68,7 @@ skills/gcp-agent-search/
       <page>.md
 ```
 
-収録ページ数は機械生成 22（rest 5・rest-schemas 13・iam 4）と手書き 68 の計 90。`references/rest/` `references/rest-schemas/` の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 5 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 6、`discoveryengine-2` はロール 11 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
+収録ページ数は機械生成 20（rest 4・rest-schemas 12・iam 4）と手書き 68 の計 88。`references/rest/` `references/rest-schemas/` の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 4 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 5、`discoveryengine-2` はロール 12 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
 
 ## 探索手順
 
@@ -143,8 +143,8 @@ skills/gcp-agent-search/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM。roles-permissions reference）
-- REST・スキーマは `google-api-python-client` 同梱の Discovery document。版はページごとに異なり、`rest` の part 5 と `rest-schemas` の part 1〜8・13 は v2.204.1（commit `e891d4c`、revision 20261202）、`rest` の part 1〜4 と `rest-schemas` の part 9〜12 は v2.202.0（commit `ff24987`、revision 20261106。`rest` の part 4 からは、revision 20261202 で消えた `userAvailability` 系 3 メソッドを除いてある）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-23（IAM の機械生成ページ、roles-permissions reference。手書きページが引く出典の取得日は各ページの Notes）
+- REST・スキーマは `google-api-python-client` 同梱の Discovery document。版は v2.204.1（commit `e891d4c`、revision 20261202）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` 等で理由を残す

@@ -51,7 +51,7 @@ new Raycaster(origin?, direction?, near?, far?)
 |--------|-------------|
 | `set(origin, direction)` | Update ray origin and direction |
 | `setFromCamera(coords, camera)` | Build ray from NDC mouse coords and camera |
-| `setFromXRController(controller)` | Build ray from a WebXR controller |
+| `setFromXRController(controller)` | Build ray from a WebXR controller's target ray space (`Group`, as returned by `getController()`) |
 | `intersectObject(object, recursive?, intersects?)` | Test one object; returns sorted `Intersection[]` |
 | `intersectObjects(objects, recursive?, intersects?)` | Test multiple objects; returns sorted `Intersection[]` |
 
@@ -80,6 +80,7 @@ new Raycaster(origin?, direction?, near?, far?)
 - A ray hitting a triangle mesh exactly along an edge shared by two faces may be reported by both faces, returning two coincident intersections (identical point and distance).
 - Set `raycaster.layers` to match object layers to ignore hidden objects.
 - `params.Line.threshold` and `params.Points.threshold` set hit proximity distance for non-mesh objects.
+- Source: https://threejs.org/docs/pages/Raycaster.html (three.js r188, `src/core/Raycaster.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

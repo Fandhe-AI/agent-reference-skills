@@ -1,5 +1,5 @@
 ---
-source: https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel/availability-swift.enum
+source: https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel/availability-swift.enum, https://developer.apple.com/documentation/foundationmodels/systemlanguagemodel/availability-swift.enum/unavailablereason, https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models
 ---
 
 # SystemLanguageModel.Availability
@@ -26,6 +26,25 @@ case .unavailable(let other):
 }
 ```
 
+For example, `SystemLanguageModel` has these unavailable cases:
+
+```swift
+let logger = Logger(subsystem: "com.example.MyApp", category: "ModelAvailability")
+
+switch model.availability {
+case .available:
+    logger.info("The model is available and ready to use.")
+case .unavailable(.deviceNotEligible):
+    logger.info("This device isn't eligible to run the model.")
+case .unavailable(.appleIntelligenceNotEnabled):
+    logger.info("Apple Intelligence isn't enabled on the device.")
+case .unavailable(.modelNotReady):
+    logger.info("The model isn't ready due to download or system reasons.")
+@unknown default:
+    logger.info("The model is unavailable for a reason added after you wrote this code.")
+}
+```
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -38,7 +57,9 @@ case .unavailable(let other):
 
 - Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+.
 - Read the value through `SystemLanguageModel.availability`; `SystemLanguageModel.isAvailable` is the Boolean shortcut.
-- The `UnavailableReason` cases `deviceNotEligible` and `modelNotReady` appear in the official `SystemLanguageModel` example; the full case list was not fetched.
+- `UnavailableReason` has three cases: `appleIntelligenceNotEnabled` (Apple Intelligence is not enabled on the system), `deviceNotEligible` (the device does not support Apple Intelligence), and `modelNotReady` (the models aren't available on the device).
+- In iOS 27, iPadOS 27, macOS 27, and visionOS 27 or later, Apple Intelligence is on by default and can no longer be turned off. Source: https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models (fetched 2026-12-23).
+- Source fetched 2026-12-23 (DocC JSON; no version in URL).
 
 ## Related
 

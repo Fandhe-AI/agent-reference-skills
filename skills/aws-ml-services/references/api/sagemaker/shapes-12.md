@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 12/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L260-L273 (shape `AIBenchmarkNetworkConfig`, lines 260-273 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L260-L273 (shape `AIBenchmarkNetworkConfig`, lines 260-273 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#AIBenchmarkNetworkConfig": {
@@ -38,6 +38,179 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `VpcConfig` | [VpcConfig](shapes-12.md#vpcconfig) | no |  | The VPC configuration, including security group IDs and subnet IDs. |
 
+### AIRecommendationAcceleratorLimit
+
+- Kind: structure
+- A limit on the accelerator devices (GPUs) a recommended deployment may use on one instance type.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Selector` | [AIRecommendationNodeSelector](shapes-12.md#airecommendationnodeselector) | yes |  | Which instances the limit applies to. |
+| `MaxAcceleratorDevices` | integer | yes | range 1..8000 | The most accelerator devices (GPUs) a recommended deployment on the selected instance type may use in total, across all its instances and model copies. The service chooses how many devices each copy uses within it. At most 8000, the most devices any recommended deployment can use (1000 instances of an 8-device instance type). |
+
+### AIRecommendationClusterConfig
+
+- Kind: structure
+- The SageMaker HyperPod cluster that an AI recommendation job benchmarks candidate deployments on.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ClusterArn` | string | yes | length 0..256; pattern `^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:cluster/[a-z0-9]{12}$` | The Amazon Resource Name (ARN) of the HyperPod cluster. The cluster must be in the same Amazon Web Services Region as the job. |
+| `Namespace` | string | yes | length 1..63; pattern `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$` | The Kubernetes namespace that candidate deployments are created in. If the cluster uses HyperPod task governance, specify the team's namespace. System namespaces, such as `default` and any namespace that starts with `kube-`, aren't allowed. |
+| `QueueName` | string | no | length 1..63; pattern `^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$` | The name of the Kueue local queue that candidate deployments are admitted through under HyperPod task governance. If you omit it and the namespace is a team's namespace, SageMaker AI uses that team's local queue. If you omit it and the namespace isn't a team's namespace, the job runs without task governance. |
+| `PriorityClassName` | string | no | length 1..63; pattern `^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$` | The name of the Kueue workload priority class that candidate deployments are admitted at under HyperPod task governance. If the job runs without task governance, SageMaker AI refuses a job that specifies it. The class must exist on the cluster and have a value of 0 or less. Otherwise, SageMaker AI refuses the job. If you omit it, candidates are admitted at priority 0. Kueue can preempt other workloads to admit a candidate, as the team's queue allows. |
+| `ComputeAllowance` | [AIRecommendationComputeAllowance](shapes-12.md#airecommendationcomputeallowance) | yes |  | The cluster capacity that the job can use for its benchmarks while it runs. It limits the job within the team's HyperPod compute quota without changing the quota. |
+
+### AIRecommendationComputeAllowance
+
+- Kind: structure
+- The cluster capacity that an AI recommendation job can use while it runs.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `NodeLimits` | list<[AIRecommendationNodeLimit](shapes-12.md#airecommendationnodelimit)> | yes | length 1..1 | The instance type of the nodes that the job adds to the cluster for its benchmarks, and the maximum number of them it can use at one time. Specify one entry. The limit is a maximum, not a reservation. |
+
+### AIRecommendationCurrency
+
+- Kind: enum
+- Currency of a cost figure.
+
+| Value | Description |
+|---|---|
+| `USD` |  |
+
+### AIRecommendationEstimatedCost
+
+- Kind: structure
+- What a recommended deployment costs, and where its price comes from. Prices are the Amazon Web Services Price List's public on-demand prices when the job ran; `PriceSource` is the Price List query that returns the price. Only a Price List price is reported: when the Price List doesn't return the instance's price, the recommendation has no `EstimatedCost`. An estimate, not a bill.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `HourlyPrice` | double | yes | range 0.. | The price of the whole deployment per hour: the instance price times `InstanceCount`. |
+| `CostPerMillionTokens` | double | yes | range 0.. | The cost of one million output tokens at the deployment's measured output token rate, at the load the recommendation was judged at. |
+| `Currency` | [AIRecommendationCurrency](shapes-12.md#airecommendationcurrency) | yes |  | `HourlyPrice` and `CostPerMillionTokens` are in this currency. |
+| `PriceSource` | [AIRecommendationPriceSource](shapes-12.md#airecommendationpricesource) | yes |  | The Amazon Web Services Price List query that returns the price used. |
+
+### AIRecommendationNodeLimit
+
+- Kind: structure
+- A limit on the number of cluster nodes of one instance type that a job can use.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Selector` | [AIRecommendationNodeSelector](shapes-12.md#airecommendationnodeselector) | yes |  | The cluster nodes that the limit applies to. |
+| `MaxNodes` | integer | yes | range 1.. | The maximum number of nodes that the job can use at one time. |
+
+### AIRecommendationNodeSelector
+
+- Kind: structure
+- Selects instances by instance type.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `InstanceType` | [AIRecommendationInstanceType](shapes-1.md#airecommendationinstancetype) | yes |  | The instance type the selection applies to. |
+
+### AIRecommendationPriceFilter
+
+- Kind: structure
+- One Price List filter: products whose attribute `Field` equals `Value` (the `GetProducts` filter type `TERM_MATCH`).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Field` | string | yes | length 1..1024 | The product attribute, for example `regionCode` or `instanceName`. |
+| `Value` | string | yes | length 1..1024 | The attribute's value, for example `us-west-2` or `ml.g6e.12xlarge`. |
+
+### AIRecommendationPriceSource
+
+- Kind: structure
+- Where a price comes from: an Amazon Web Services Price List query, as the `ServiceCode` and `Filters` of a Price List `GetProducts` request. Run that request and it returns one product, whose on-demand price is the instance price used. For a SageMaker AI real-time hosting instance the query is `ServiceCode` `AmazonSageMaker` with the filters `regionCode` (the job's Region), `productFamily` (`ML Instance`), component (`Hosting`) and `instanceName` (for example `ml.g6e.12xlarge`). A price from another service or component arrives as other filter values in the same shape.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ServiceCode` | string | yes | length 1..1024 | The Price List service code, for example `AmazonSageMaker`. |
+| `Filters` | list<[AIRecommendationPriceFilter](shapes-12.md#airecommendationpricefilter)> | yes | length 1..10 | The query's filters. Every filter must match for a product to be returned. |
+
+### AIRecommendationResourceLimits
+
+- Kind: structure
+- Limits on the resources a recommended deployment may use. Each is a ceiling, not a reservation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AcceleratorLimits` | list<[AIRecommendationAcceleratorLimit](shapes-12.md#airecommendationacceleratorlimit)> | no | length 1..3 | The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when `InstanceTypes` is set, must be one of them. On a cluster job it must be the instance type `ClusterConfig.ComputeAllowance.NodeLimits` selects. An instance type with no entry has no limit. Absent means no limit. |
+
+### AIRecommendationRoutingConfig
+
+- Kind: structure
+- Request routing for a deployment, as in `ProductionVariantRoutingConfig`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `RoutingStrategy` | [AIRecommendationRoutingStrategy](shapes-12.md#airecommendationroutingstrategy) | yes |  | The routing strategy. The service recommends `LEAST_OUTSTANDING_REQUESTS`. |
+
+### AIRecommendationRoutingStrategy
+
+- Kind: enum
+- How an endpoint routes requests across its model copies; values from SageMaker AI's `RoutingStrategy`.
+
+| Value | Description |
+|---|---|
+| `LEAST_OUTSTANDING_REQUESTS` | Requests go to the copies that have the capacity to process them, by the requests each has outstanding. |
+| `RANDOM` | Each request goes to a copy chosen at random. SageMaker AI's default. |
+
+### AIRecommendationStat
+
+- Kind: enum
+- A statistic over a level's requests. In a numeric performance target, `ttft-ms` and `request-latency-ms` take `p50` or `p90` (`p50` when omitted; `p99` is not supported yet), and the other metrics take no statistic.
+
+| Value | Description |
+|---|---|
+| `average` |  |
+| `p50` |  |
+| `p90` |  |
+| `p95` |  |
+| `p99` |  |
+| `max` |  |
+| `min` |  |
+
+### AIRecommendationTargetEvaluation
+
+- Kind: structure
+- One target's result at a recommendation. Latency targets are judged on one model copy; `requests-per-second`, `cost-per-million-tokens` and the `concurrency` entry on the whole deployment. A deployment of several copies meets a latency target judged on one copy when it routes requests as `DeploymentConfiguration.RoutingConfig` says.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Metric` | [AIRecommendationTargetEvaluationMetric](shapes-12.md#airecommendationtargetevaluationmetric) | yes |  | The metric this result is for: a numeric target's, or `concurrency`. |
+| `Stat` | [AIRecommendationStat](shapes-12.md#airecommendationstat) | no |  | Absent for metrics that take no statistic. |
+| `Target` | float | yes | range 0..1000000000 | The threshold, as requested; for the `concurrency` entry, the concurrency the workload requires. |
+| `Value` | double | yes |  | The measured value, rounded; for the `concurrency` entry, the concurrency the deployment carries. With a stated concurrency, rates and cost are those at that load, or at the deployment's full capacity when it carries less. `Result` is judged on the unrounded value. |
+| `Result` | [AIRecommendationTargetResult](shapes-12.md#airecommendationtargetresult) | yes |  | `MET` when the measured value is within `Target`: at or below it for a ceiling, and at or above it for a floor. Otherwise, `NOT_MET`. The result is judged on the unrounded value, so a `Value` that equals `Target` after rounding can be `NOT_MET`. For the `concurrency` entry, `Target` is the larger of the AIWorkloadConfig's `concurrency` and its `concurrency_min` floor, of those that apply, `Value` is the concurrency the deployment carries (`InstanceCount` times `CopyCountPerInstance` times the `ClientSideConcurrency` of each copy), and the result is `MET` when `Value` is at least `Target`. A recommendation meets the targets only when every result is `MET`. |
+
+### AIRecommendationTargetEvaluationMetric
+
+- Kind: enum
+- The metric a `TargetEvaluation` reports: a numeric target's metric, or `concurrency`, which the service adds.
+
+| Value | Description |
+|---|---|
+| `ttft-ms` |  |
+| `throughput` |  |
+| `cost` |  |
+| `request-latency-ms` |  |
+| `requests-per-second` |  |
+| `cost-per-million-tokens` |  |
+| `concurrency` | The workload's required concurrency, reported when the `AIWorkloadConfig` states a `concurrency`, or a `concurrency_min` above 1 without a `search_recipe`. `Target` is the larger of the two that count; `Value` is the concurrency the item's deployment carries (`InstanceCount` times `CopyCountPerInstance` times its per-copy `ClientSideConcurrency`). The `Result` is `MET` when `Value` is at least `Target`. Takes no statistic. Not a request metric: the service sets it from the `AIWorkloadConfig`. |
+
+### AIRecommendationTargetResult
+
+- Kind: enum
+- Whether a target is met. An enum rather than a boolean so a later outcome can be added compatibly.
+
+| Value | Description |
+|---|---|
+| `MET` |  |
+| `NOT_MET` |  |
+
 ### AIWorkloadConfigs
 
 - Kind: structure
@@ -46,6 +219,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `WorkloadSpec` | [WorkloadSpec](shapes-12.md#workloadspec) | yes |  | The workload specification that defines benchmark parameters. |
+
+### AutoMLDataSource
+
+- Kind: structure
+- The data source for the Autopilot job.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `S3DataSource` | [AutoMLS3DataSource](shapes-1.md#automls3datasource) | yes |  | The Amazon S3 location of the input data. |
 
 ### AutoMLJobConfig
 
@@ -227,6 +409,37 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ScheduledUpdateConfig` | [ScheduledUpdateConfig](shapes-9.md#scheduledupdateconfig) | no |  |  |
 | `EnvironmentConfig` | [EnvironmentConfig](shapes-4.md#environmentconfig) | no |  | The configuration for the restricted instance groups (RIG) environment. |
 
+### DcgmMetricLevel
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `DISABLED` |  |
+| `BASIC` |  |
+| `ADVANCED` |  |
+
+### DcgmMetrics
+
+- Kind: structure
+- The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MetricLevel` | [DcgmMetricLevel](shapes-12.md#dcgmmetriclevel) | yes |  | The level of NVIDIA GPU metrics to collect. Valid values:<br>- `DISABLED`: Don't collect NVIDIA GPU metrics.<br>- `BASIC`: Collect the basic set of NVIDIA GPU metrics.<br>- `ADVANCED`: Collect the basic set and additional NVIDIA GPU metrics. |
+
+### DetailedObservabilityConfig
+
+- Kind: structure
+- The configuration for detailed metrics that SageMaker collects from the instances of a training job and publishes to Amazon CloudWatch in your account. Use these metrics to find slow or failing GPUs, communication bottlenecks, and network problems in distributed training. Each metric group is optional, and SageMaker collects only the metric groups that you specify. Higher metric levels publish more metrics.<br>These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no namespace or dimensions, and you query them with PromQL.<br>To publish the metrics, the training job's execution role must have the `cloudwatch:PutMetricData` permission, the same permission that the training job's standard metrics use. If CloudWatch rejects the metrics, for example because the role lacks this permission, SageMaker drops the metrics, and the training job continues.<br>For the Regions where detailed metrics are available, see [Supported Amazon Web Services Regions](https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions). Detailed metrics aren't supported for serverless training jobs, Amazon Nova training jobs, or training jobs that use a built-in algorithm or an Amazon Web Services Marketplace algorithm. They also aren't supported for training jobs that another job or platform creates, such as hyperparameter tuning jobs.<br>If a training job uses more than one instance type, at least one of them must meet a metric group's instance type requirement. Only the instances that meet it collect that metric group.<br>For more information, see [Amazon SageMaker AI detailed observability for training jobs](https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `DcgmMetrics` | [DcgmMetrics](shapes-12.md#dcgmmetrics) | no |  | The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM). The training job must use an instance type with NVIDIA GPUs. |
+| `HostMetrics` | [HostMetrics](shapes-12.md#hostmetrics) | no |  | The configuration for host metrics, such as CPU, memory, and disk I/O. Available on any instance type. |
+| `NcclMetrics` | [NcclMetrics](shapes-12.md#ncclmetrics) | no |  | The configuration for NVIDIA Collective Communications Library (NCCL) metrics. The training job must use an instance type with NVIDIA GPUs. |
+| `NetworkMetrics` | [NetworkMetrics](shapes-12.md#networkmetrics) | no |  | The configuration for Elastic Fabric Adapter (EFA) network metrics. The training job must use an instance type that supports EFA. |
+
 ### Endpoint
 
 - Kind: structure
@@ -246,6 +459,25 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MonitoringSchedules` | list<[MonitoringSchedule](shapes-12.md#monitoringschedule)> | no |  | A list of monitoring schedules for the endpoint. For information about model monitoring, see [Amazon SageMaker Model Monitor](https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html). |
 | `Tags` | list<[Tag](shapes-10.md#tag)> | no | length 0..50 | A list of the tags associated with the endpoint. For more information, see [Tagging Amazon Web Services resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html) in the Amazon Web Services General Reference Guide. |
 | `ShadowProductionVariants` | list<[ProductionVariantSummary](shapes-11.md#productionvariantsummary)> | no | length 1.. | A list of the shadow variants hosted on the endpoint. Each shadow variant is a model in shadow mode with production traffic replicated from the production variant. |
+
+### HostMetricLevel
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `DISABLED` |  |
+| `BASIC` |  |
+| `ADVANCED` |  |
+
+### HostMetrics
+
+- Kind: structure
+- The configuration for host metrics, such as CPU, memory, and disk I/O.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MetricLevel` | [HostMetricLevel](shapes-12.md#hostmetriclevel) | yes |  | The level of host metrics to collect. Valid values:<br>- `DISABLED`: Don't collect host metrics.<br>- `BASIC`: Collect CPU, memory, and disk I/O metrics.<br>- `ADVANCED`: Collect the basic set and additional host metrics. |
 
 ### HyperParameterTrainingJobDefinition
 
@@ -431,6 +663,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MonitoringJobDefinitionName` | string | no | length 1..63; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` | The name of the monitoring job definition to schedule. |
 | `MonitoringType` | [MonitoringType](shapes-6.md#monitoringtype) | no |  | The type of the monitoring job definition to schedule. |
 
+### NcclMetricLevel
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `DISABLED` |  |
+| `ENABLED` |  |
+
+### NcclMetrics
+
+- Kind: structure
+- The configuration for NVIDIA Collective Communications Library (NCCL) metrics, such as the duration and bus bandwidth of NCCL operations.<br>For NCCL metrics, the training container must have NCCL 2.28 or later and glibc 2.34 or later. The training code must not set `NCCL_PROFILER_PLUGIN`. SageMaker can't check these requirements before the training job starts. If the container doesn't meet them, the training job runs without NCCL metrics.<br>SageMaker rejects the configuration if the job's `Environment` sets any of the following variables, because only one NCCL profiler plugin can be active per process:<br>- `NCCL_PROFILER_PLUGIN`<br>- `NCCL_INSPECTOR_ENABLE`<br>- `NCCL_INSPECTOR_PROM_DUMP`<br>- `NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS`<br>- `NCCL_INSPECTOR_DUMP_DIR`
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MetricLevel` | [NcclMetricLevel](shapes-12.md#ncclmetriclevel) | yes |  | Whether to collect NCCL metrics. Valid values:<br>- `DISABLED`: Don't collect NCCL metrics.<br>- `ENABLED`: Collect NCCL metrics. |
+
 ### NetworkConfig
 
 - Kind: structure
@@ -441,6 +691,33 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `EnableInterContainerTrafficEncryption` | boolean | no |  | Whether to encrypt all communications between distributed processing jobs. Choose `True` to encrypt communications. Encryption provides greater security for distributed processing jobs, but the processing might take longer. |
 | `EnableNetworkIsolation` | boolean | no |  | Whether to allow inbound and outbound network calls to and from the containers used for the processing job. |
 | `VpcConfig` | [VpcConfig](shapes-12.md#vpcconfig) | no |  |  |
+
+### NetworkMetricLevel
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `DISABLED` |  |
+| `ENABLED` |  |
+
+### NetworkMetrics
+
+- Kind: structure
+- The configuration for Elastic Fabric Adapter (EFA) network metrics.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MetricLevel` | [NetworkMetricLevel](shapes-12.md#networkmetriclevel) | yes |  | Whether to collect EFA network metrics. Valid values:<br>- `DISABLED`: Don't collect EFA network metrics.<br>- `ENABLED`: Collect EFA network metrics. |
+
+### PartnerAppEventBridgeConfiguration
+
+- Kind: structure
+- Specifies the Amazon EventBridge event bus that a SageMaker Partner AI App publishes alert events to.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EventBusName` | string | yes | length 1..256; pattern `^[/\.\-_A-Za-z0-9]+$` | The name of an event bus in the same Amazon Web Services account and Region as the SageMaker Partner AI App. Specify the name, not the ARN. SageMaker doesn't check that the event bus exists, so create the event bus and allow the app's execution role to call `events:PutEvents` on it before you specify it. |
 
 ### ProcessingJob
 
@@ -472,6 +749,27 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `TrainingJobArn` | string | no | length 0..256; pattern `^arn:aws[a-z\-]*:sagemaker:[a-z0-9\-]*:[0-9]{12}:training-job/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$` | The ARN of the training job associated with this processing job. |
 | `Tags` | list<[Tag](shapes-10.md#tag)> | no | length 0..50 | An array of key-value pairs. For more information, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL) in the Amazon Web Services Billing and Cost Management User Guide. |
 
+### ResourceAssociation
+
+- Kind: structure
+- The association of a training plan with a target resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TargetResource` | [SageMakerResourceName](shapes-9.md#sagemakerresourcename) | yes |  | The target resource that the training plan is associated with. |
+| `Status` | [ResourceAssociationStatus](shapes-12.md#resourceassociationstatus) | yes |  | The status of the association:<br>- `Pending`: SageMaker is associating the plan with the target resource. This can take several minutes.<br>- `Active`: The target resource can use the plan's capacity.<br>- `Failed`: The association didn't complete. You can try again.<br>- `Deleting`: SageMaker is removing the target resource from the plan. |
+
+### ResourceAssociationStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `Pending` |  |
+| `Active` |  |
+| `Failed` |  |
+| `Deleting` |  |
+
 ### SearchRecord
 
 - Kind: structure
@@ -497,6 +795,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Model` | [ModelDashboardModel](shapes-12.md#modeldashboardmodel) | no |  |  |
 | `Job` | [Job](shapes-10.md#job) | no |  | The properties of a job. |
 | `HubContent` | [HubContent](shapes-11.md#hubcontent) | no |  | The properties of a hub content resource. |
+
+### SpaceFeature
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `RemoteAccess` |  |
+| `QuickStartTemplates` |  |
+| `SharedSpaceCreation` |  |
 
 ### TrainingJob
 
@@ -800,7 +1108,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

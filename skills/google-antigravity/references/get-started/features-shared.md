@@ -27,12 +27,12 @@ Agents work in **projects**, which define the folders an agent can access and th
 
 By default, agents ask before sensitive actions and limit their file access to your project's folders.
 
-- **App**: By default, commands run inside the isolated Terminal sandbox without prompting, and agents request your explicit permission before running terminal commands outside it. Under the **Auto** preset, commands outside the sandbox are evaluated automatically so safe, reversible commands proceed while risky or irreversible actions ask for your approval. With the previous permission settings, agents ask before running any terminal command. By default, your agent can only read and write within the provided folders of a project; if you broaden your permission settings (for example, by choosing the **Turbo** preset), the agent has read and write access over your full machine.
+- **App**: By default, commands run inside the isolated Terminal sandbox without prompting, and agents request your explicit permission before running terminal commands outside it. Under the **Auto** preset, commands outside the sandbox are evaluated automatically so safe, reversible commands proceed while risky or irreversible actions ask for your approval. With the previous permission settings, agents ask before running any terminal command. By default, your agent can only read and write within the provided folders of a project; if you broaden your permission settings (for example, by choosing the **Turbo** preset), the agent has read and write access over your full machine. Unfamiliar local repositories open in Restricted Mode, which blocks repository-defined MCP servers, hooks, custom agents, Python workflows, executable plugin components, and workspace environment variables until you explicitly trust every folder in the project.
 - **CLI**: The default `request-review` permission asks before the agent writes files, runs shell commands, or uses web tools, unless one of your allow rules matches. In `auto` mode, the CLI approves workspace file edits, allows reading files outside your workspace (`v1.5.14+`), runs shell commands inside the terminal sandbox, and evaluates commands outside the sandbox so only risky or irreversible actions ask for your approval. The terminal sandbox is off by default; turn it on with `enableTerminalSandbox` in `settings.json` or the `--sandbox` flag (`auto` mode turns it on automatically). In `auto` mode (`v1.5.14+`), the agent can read files outside your workspace folders without prompting (subject to your `ask` and `deny` rules, protected configuration files, and organization policies), and asks before creating or editing files outside your workspace. In other modes, the agent asks before reading or editing files outside your workspace unless you turn on `allowNonWorkspaceAccess`.
 
 ### Orchestrator
 
-Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (such as Gemini 4 Hydrogen) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. See the Orchestrator page for plans and customization.
+Select **Orchestrator** in the model selector (or with `/model` in the CLI) to get the quality of a larger planner model with faster turnaround and fewer tokens used. The planner explores the codebase, plans the work, and reviews progress, while a faster executor model (**Gemini Helium** by default, falling back to **Gemini Hydrogen**) carries out the searches, edits, builds, and test runs, handing control back to the planner whenever the plan needs repair. It is included on Google AI Ultra, Google AI Pro (paid plans, or trials with eligible premium devices), Gemini Team plans, Google Workspace pay-as-you-go, and Gemini Enterprise; see the Orchestrator page for customization.
 
 ### Subagents
 
@@ -64,13 +64,13 @@ Type `/` in the App's message box or the CLI's prompt box to run commands such a
 ### Voice transcription
 
 - **App**: Click the microphone button next to the message box to start recording, and click it again to stop (or press Ctrl + M). Words are transcribed in real time into the message box, with your recent conversation and the text around your cursor given to the speech recognizer. Voice works in the message box and in artifact comments. For a spoken, two-way conversation, use voice mode.
-- **CLI**: Run `/voice live` or press F6 to start voice mode. Run `/voice dictate` or `/record`, or press F5, to dictate into the prompt box. When the CLI runs on a remote machine, run `agy mic-serve` on your local machine to stream your microphone to it. Voice dictation in the CLI isn't currently available for business or enterprise accounts.
+- **CLI**: Run `/voice live` or press F6 to start voice mode. Run `/voice dictate` or `/record`, or press F5, to dictate into the prompt box. When the CLI runs on a remote machine, run `agy mic-serve` on your local machine to stream your microphone to it. Voice dictation in the CLI is available on personal accounts and, from CLI `v1.6.0`, on Gemini Enterprise plans managed in the Gemini Admin Console; other business and enterprise accounts aren't supported.
 
 ### Remote Control
 
 Remote Control allows you to drive and monitor your Antigravity App sessions and Antigravity CLI instances across multiple machines from any web browser: work from any device; keep your local setup (agents keep full access to your workstation's files, toolchains, credentials, and Git worktrees); get browser push notifications when tasks complete or when your input is needed.
 
-- **App**: In **Settings**, open **Application** and turn on **Enable Remote Control**. You can then enter a **Device Name** to identify the machine.
+- **App**: In **Settings**, open **Environments** (under **System**) and turn on **Enable Remote Control**. You can then enter a **Device name** to identify the computer and scan the QR code or click **copy link** (or click **Pair a new device** on supported work accounts).
 - **CLI**: Run `/remote-control` to turn on Remote Control for the active terminal session, and `/remote-control off` to turn it off. Start the CLI with the `--remote-control` flag for a new session. Run `agy remote-control start` to keep a headless CLI instance available in the background.
 
 ### Remote Agents
@@ -81,7 +81,7 @@ Remote Agents run your agent sessions and tools in an isolated, Google-managed r
 - **Repeatable environments, credentials, and skills**: Configure setup scripts via `/env-setup` (`.agents/environment.json` or **Project Settings** > **Environment**), store global or per-project **Network secrets** and **Environment variables**, and use repository rules (`AGENTS.md` / `GEMINI.md`), `.agents/skills`, and uploaded personal skills.
 - **Source control, terminal, previews, browser, and automations**: Stage, commit, and push Git changes, open an interactive terminal, inspect live app and interactive HTML previews, run browser automation, schedule recurring automations, and coordinate parallel `/swarm` teams.
 - **Access from anywhere**: Start and monitor remote conversations from the Antigravity App, the Antigravity CLI, or any desktop or mobile browser at antigravity.google.com.
-- **Availability**: Available to **Google AI Pro** and **Google AI Ultra** subscribers signed in with a personal Google Account (rolling out gradually).
+- **Availability**: Available on all personal Google Account plans (Free, Google AI Plus, Google AI Pro, and Google AI Ultra), and on eligible Gemini Team plans and Google Workspace pay-as-you-go when enabled by an administrator (off by default; not available on **Gemini Enterprise**). Cloud scheduled Automations require Google AI Pro, Google AI Ultra, or an eligible work plan.
 - Start a remote conversation: in the App's left sidebar, click the new-project button next to **Projects** to create a remote project, or open antigravity.google.com in any browser. In the CLI, start with `agy --remote-agent`; add `--project` to open a specific project, and run `/projects` to create projects and attach resources.
 
 ### Skills, rules, and MCP servers
@@ -99,14 +99,16 @@ JSON hooks allow you to execute custom local shell scripts at critical stages of
 
 Plugins are namespaced bundles that can contain skills, agents, rules, MCP servers, and hooks as a single deployable unit.
 
-- **App**: In the left sidebar, click **Customizations**, and then open the **Marketplace** tab to browse and install plugins. Plugins that you install in the App also appear in the CLI.
+- **App**: In the left sidebar, click **Plugins**, and then open the **Marketplace** tab to browse and install plugins. Plugins that you install in the App also appear in the CLI.
 - **CLI**: Run `/plugin` to open the plugin manager, and press Tab to switch between the **Installed** and **Discover** tabs. Run `agy plugin install <plugin-name>` to install a plugin, and use `agy plugin list`, `enable`, `disable`, and `uninstall` to manage your plugins.
 
 ## Notes
 
 - Antigravity skills (`SKILL.md`), rules, MCP servers, hooks, plugins and subagents are Antigravity's own mechanisms; they are separate products from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage) and Gemini CLI (google-gemini-cli).
 - The `.agents/skills` path used for Antigravity skills is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills placed there are visible to Antigravity.
-- Source: https://antigravity.google/docs/features (retrieved 2026-12-07)
+- The source also has an Antigravity Mobile tab for each feature, a **Deploy and host apps** section, and Mobile-only features; they aren't covered here.
+- Source contradiction: the features page still says CLI voice dictation isn't available for business or enterprise accounts. The availability above follows the `/voice` command page (https://antigravity.google/docs/cli/commands/voice), which also names Gemini Team plans, Google Workspace pay-as-you-go, and Google Cloud console–managed Gemini Enterprise accounts as unsupported.
+- Source: https://antigravity.google/docs/features (retrieved 2026-12-23)
 
 ## Related
 

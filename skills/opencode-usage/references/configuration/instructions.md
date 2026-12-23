@@ -137,7 +137,7 @@ Configured instructions load after `AGENTS.md` files, in the order they are list
 
 ## Notes
 
-- Source: https://opencode.ai/docs/instructions/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/instructions/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Remote `https://` instructions are fetched when the config loads and are treated as instructions; use URLs only from origins you control and trust.
 - Local files update like `AGENTS.md` when they change. New files matching a glob load on the next config change.
 - Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.

@@ -27,7 +27,7 @@ Launch the App with `--ssh-host=<destination>` to open the SSH dialog from the c
 | --- | --- | --- | --- |
 | **Connect over SSH** | Your remote Linux machine | Antigravity App | None (automatic over OpenSSH) |
 | **Remote Control** | Your own desktop or server | Web browser (antigravity.google.com) | Install and sign in to the App or CLI |
-| **Remote Agents** _(Pro / Ultra)_ | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
+| **Remote Agents** | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
 
 Close and stop behavior:
 
@@ -92,7 +92,7 @@ Error codes:
 If a background connection fails, click **Show Details** on the `Couldn't connect to <host>` notification. Server logs live in `~/.antigravity-hub-server/data/ls-*.log` on the host. To uninstall, run **Stop SSH Server…** and delete `~/.antigravity-hub-server` on the host (plus `~/.gemini` to delete saved conversations and settings).
 
 - Antigravity's remote SSH server is distinct from Claude Code (anthropic-claude-code-surfaces), OpenAI Codex (openai-codex), and OpenCode (opencode-usage) remote setups.
-- Source: https://antigravity.google/docs/ssh (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/ssh (retrieved 2026-12-23)
 
 ## Related
 

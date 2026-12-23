@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service operations (sagemaker) (part 8/9)
@@ -102,7 +102,7 @@ Response (`ListWorkteamsResponse`):
 - HTTP: `POST /` with `X-Amz-Target: SageMaker.MoveClusterNodes`
 - CLI: `aws sagemaker move-cluster-nodes`
 - boto3: `move_cluster_nodes` (client `sagemaker`)
-- IAM actions: `sagemaker:BatchAddClusterNodes`, `sagemaker:BatchDeleteClusterNodes`
+- IAM actions: `sagemaker:BatchAddClusterNodes`, `sagemaker:BatchDeleteClusterNodes`, `sagemaker:MoveClusterNodesFrom`, `sagemaker:MoveClusterNodesTo`
 
 Request (`MoveClusterNodesRequest`):
 
@@ -355,7 +355,7 @@ Request (`SearchTrainingPlanOfferingsRequest`):
 | `StartTimeAfter` | timestamp | no |  | A filter to search for training plan offerings with a start time after a specified date. |
 | `EndTimeBefore` | timestamp | no |  | A filter to search for reserved capacity offerings with an end time before a specified date. |
 | `DurationHours` | long | no | range 1..87600 | The desired duration in hours for the training plan offerings. |
-| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | no | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.<br>Training plans are specific to their target resource.<br>- A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.<br>- A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.<br>- A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.<br>- A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity. |
+| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | no | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.<br>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html).<br>- SageMaker training jobs use the capacity to schedule and run training jobs.<br>- HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.<br>- SageMaker endpoints use the capacity to provide compute resources for model deployment.<br>- Studio apps use the capacity to launch JupyterLab and Code Editor apps.<br>SageMaker searches for offerings for the first target resource in the list. Each offering's `EligibleResources` lists the target resources that you can associate with a plan bought from that offering. |
 | `TrainingPlanArn` | string | no |  | The Amazon Resource Name (ARN); of an existing training plan to search for extension offerings. When specified, the API returns extension offerings that can be used to extend the specified training plan. |
 
 Response (`SearchTrainingPlanOfferingsResponse`):
@@ -1458,12 +1458,12 @@ Errors: [`ConflictException`](shapes-3.md#conflictexception), [`ResourceNotFound
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `RegisterDevices`: `sagemaker:RegisterDevices` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_RegisterDevices.html) | `StartEdgeDeploymentStage`: `sagemaker:StartEdgeDeploymentStage` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_StartEdgeDeploymentStage.html) | `StopEdgeDeploymentStage`: `sagemaker:StopEdgeDeploymentStage` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_StopEdgeDeploymentStage.html) | `StopEdgePackagingJob`: `sagemaker:StopEdgePackagingJob` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_StopEdgePackagingJob.html) | `UpdateDeviceFleet`: `sagemaker:UpdateDeviceFleet` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateDeviceFleet.html) | `UpdateDevices`: `sagemaker:UpdateDevices` (linked to https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateDevices.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 14 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"); maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/sagemaker/2017-07-24/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/sagemaker/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

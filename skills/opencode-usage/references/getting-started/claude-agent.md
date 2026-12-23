@@ -187,7 +187,7 @@ Config keys on the `claude-agent` provider and the Claude Code variable each map
 
 ## Notes
 
-- Source: https://opencode.ai/docs/claude-agent/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/claude-agent/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - This page has `noindex: true` in the source and is not listed in llms.txt, but the URL resolves.
 - Claude Code itself (CLI, settings, hooks, skills, MCP) is covered by anthropic-claude-code / anthropic-claude-code-extend; this page only describes OpenCode's `claude-agent` provider that drives it.
 

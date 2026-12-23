@@ -47,14 +47,14 @@ More examples:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, IDE extensions, Antigravity IDE (IDE `v2.6.0+`, VS Code extension `v1.9.0+`, local workspaces). An administrator can disable browser access, in which case `/browser` isn't shown.
+- Available on: Antigravity App, Antigravity CLI, IDE extensions, Antigravity IDE (IDE `v2.6.0+`, VS Code extension `v1.9.0+`, local workspaces). With a Gemini Enterprise license, browser access is off by default: `/browser` isn't shown and Chrome DevTools MCP tools fail with a permission error until an administrator turns on **Browser access**.
 - Typing `/browser` makes the main agent delegate to the `browser` subagent in its own isolated context window. On personal Google Accounts in the App (`v2.30.0+`) the built-in side-panel browser is used with no setup, and plain-language prompts also start `browser` subagents automatically.
 - CLI, IDE, and App business/enterprise accounts use the Chrome DevTools MCP server (started automatically via `npx`, or the App's bundled Node.js) to control a running local Google Chrome `v144+` on the same machine as the workspace (not over remote SSH, Dev Container, or cloud workstation sessions; in an SSH window it connects to Chrome on the remote host). Chrome must already be running; it doesn't need to be signed in. This MCP usage is Antigravity-internal and separate from MCP setups in Claude Code, OpenAI Codex, or OpenCode.
 - Set up Chrome: ensure Node.js is installed (CLI/IDE), open Chrome `v144+`, go to `chrome://inspect/#remote-debugging`, and turn on **Allow remote debugging for this browser instance**. If off, Antigravity shows **Remote Debugging Required**; click **Allow** within 60 seconds when Chrome asks.
 - In the CLI press Alt + J or run `/agents` to switch into the subagent's conversation, or Ctrl + K to approve a site request.
 - App settings (`v2.30.0+`): **Settings** > **Browser** > **Browser Subagent**: **Browser Actuation Rules** (Execute URLs, Download files; see https://antigravity.google/docs/ide/allowlist-denylist) and **Browser Javascript Execution Policy** (Chrome DevTools MCP only): **Request Review** (default), **Always Proceed**, **Disabled**.
 - Describe a clear end condition in the task so the subagent knows when to return.
-- Source: https://antigravity.google/docs/commands/browser (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/commands/browser (retrieved 2026-12-23)
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json
 ---
 
 # Amazon S3 Tables data types (s3tables)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `s3tables`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json#L546-L556 (shape `DataFileFormat`, lines 546-556 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json#L546-L556 (shape `DataFileFormat`, lines 546-556 of the model file, verbatim):
 
 ```json
     "com.amazonaws.s3tables#DataFileFormat": {
@@ -662,6 +662,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `destinationTableBucketARN` | string | yes | pattern `^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})$` | The Amazon Resource Name (ARN) of the destination table bucket where tables will be replicated. |
+| `metrics` | [ReplicationMetrics](shapes-1.md#replicationmetrics) | no |  | The replication metrics configuration for a destination. If you don't specify `metrics`, Amazon S3 Tables doesn't publish replication metrics for the destination. |
 
 ### ReplicationDestinationStatusModel
 
@@ -684,6 +685,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `sourceTableARN` | string | yes | length 1..2048; pattern `^(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63}/table/[a-zA-Z0-9-_]{1,255})$` | The Amazon Resource Name (ARN) of the source table from which this table is replicated. |
+
+### ReplicationMetrics
+
+- Kind: structure
+- Specifies the replication metrics configuration for a destination. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html) in the Amazon Simple Storage Service User Guide.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [ReplicationMetricsStatus](shapes-1.md#replicationmetricsstatus) | yes |  | The status of the replication metrics configuration. Valid values:<br>- `enabled` – S3 Tables publishes replication metrics for the destination.<br>- `disabled` – S3 Tables doesn't publish replication metrics for the destination. |
+
+### ReplicationMetricsStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `enabled` |  |
+| `disabled` |  |
 
 ### ReplicationStatus
 
@@ -1167,7 +1186,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

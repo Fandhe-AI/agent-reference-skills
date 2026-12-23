@@ -1,53 +1,69 @@
-# Permissions
-
-The mechanism by which [Kubb Studio](https://kubb.studio) is allowed, one capability at a time, to act on the machine that runs `kubb studio`. A flag grants one permission per machine. The runner reports its own permissions when it connects and enforces them itself, so Studio cannot enable them from its side.
+# Runner permissions in Kubb Studio
 
 ## Signature / Usage
 
-```shell
-npx kubb studio start --allow-read --allow-write
-```
+Reference for the permissions a Kubb Studio runner grants. Each --allow flag of kubb studio, what it lets Studio do, and how to turn one off.
 
-- Permissions are off by default. For any you did not pass as a flag, the CLI asks once per project
-- Outside an interactive terminal nothing is asked, so pass the flags the run needs
-- Each permission includes the `kubb.config.ts` changes that the action itself needs. `--allow-config-edit` covers every other config edit from the Studio editor (changing plugin options, adding a plugin, and so on)
-- Which files and hosts a spec may read is decided by [security](./security.md) in `kubb.config.ts`
+A permission lets [Kubb Studio](https://kubb.studio) do one thing on the machine that runs [`kubb studio`](../commands/studio.md). The runner reports and enforces them, so Studio cannot turn one on. [Security](security.md) covers which files and hosts a spec's `$ref` may read.
 
 ## Options / Props
 
 ### Flags
 
-| Flag | Lets Studio |
-|------|-------------|
-| `--allow-read` | Read the contents of generated files |
-| `--allow-read-input` | Read the parsed input spec (the Kubb AST) and the OpenAPI document it was generated from |
-| `--allow-write` | Write generated files to disk |
-| `--allow-config-edit` | Change the plugin options in `kubb.config.ts` |
-| `--allow-add` | Add an extension, and the runtime libraries it lists, with `kubb add` (also added to `kubb.config.ts`) |
-| `--allow-update` | Update an extension, and install the runtime libraries it lists, with `kubb update` (does not change the config) |
-| `--allow-remove` | Remove an extension with `kubb remove` (also removed from `kubb.config.ts`) |
-| `--allow-input-edit` | Save an input spec sent by `kubb studio push` or the Studio editor, and point `input` at it |
-| `--allow-exec` | Run formatters, linters and `output.postGenerate` |
+Each permission is off by default. On a local runner, a flag turns one on. On a self-hosted runner, its environment variable set to `true` does. The CLI asks once per project folder for each permission you pass no flag for. It does not ask in CI, outside an interactive terminal, or on a runner that an MCP client paired with a one-time code.
 
-### What each permission changes
+```shell
+npx kubb studio start --allow-read --allow-write
+```
 
-- Without `--allow-read`, generation and reporting of file paths still happen, but Studio cannot show the contents
-- With `--allow-read`, existing files in `output.path` are loaded on connect, so you can view them before **Generate**
-- `--allow-config-edit` includes plugin options. Studio cannot change the `security` option with any permission
-- `--allow-input-edit` saves the input spec Studio sends and points `input` at it. A pasted document is saved as `openapi.yaml` (`openapi.json` for JSON, and `openapi-<entry>` for later config entries). A URL or git file goes into `input` as it is, unless the host is not public, such as `localhost`
-- The runner keeps recent generations up to `KUBB_RUNNER_MAX_GENERATIONS`, and the first output has a separate budget. Output that has not changed keeps its ID across reconnects
+| Flag | Docker variable | Lets Studio |
+| --- | --- | --- |
+| `--allow-read` | `KUBB_RUNNER_ALLOW_READ` | Read generated file contents, including files in `output.path` on connect. Without it, Studio sees only paths. |
+| `--allow-read-input` | `KUBB_RUNNER_ALLOW_READ_INPUT` | Read the OpenAPI document a run generated from, as Kubb parsed it |
+| `--allow-write` | `KUBB_RUNNER_ALLOW_WRITE` | Write generated files to disk |
+| `--allow-config-edit` | `KUBB_RUNNER_ALLOW_CONFIG_EDIT` | Edit `kubb.config.ts` from the editor, such as plugin options. It can never change [`security`](security.md). |
+| `--allow-add` | `KUBB_RUNNER_ALLOW_ADD` | Run `kubb add`, which installs extensions and their runtime libraries and adds them to the config |
+| `--allow-update` | `KUBB_RUNNER_ALLOW_UPDATE` | Run `kubb update`, which updates extensions and their runtime libraries, not the config |
+| `--allow-remove` | `KUBB_RUNNER_ALLOW_REMOVE` | Run `kubb remove`, which also removes extensions from the config |
+| `--allow-input-edit` | `KUBB_RUNNER_ALLOW_INPUT_EDIT` | Save a spec that `kubb studio push`, the API, or an MCP client sends, and set `input` to the saved spec |
+| `--allow-exec` | `KUBB_RUNNER_ALLOW_EXEC` | Run the formatter, the linter, and `output.postGenerate` |
+
+A permission includes the config change its action makes. For example, `--allow-add` adds an extension to the config without `--allow-config-edit`.
+
+In the editor, you can change the input only on a Cloud Runner, which has `--allow-input-edit` set. On a local or self-hosted runner, the editor shows the input read-only, because the runner reads it from `input` in `kubb.config.ts`.
+
+With `--allow-input-edit`, the runner saves a spec that arrives as a document to `openapi.yaml`, or to `openapi.json` for JSON. For a later entry of a config with several entries, the file is `openapi-<entry>`. A URL or a file in a git repository goes into `input` as is. Kubb refuses a private host, such as `localhost`.
+
+The runner keeps recent generations up to the [`KUBB_RUNNER_MAX_GENERATIONS`](../helpers/cli.md) caps, plus the initial output.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/permissions (kubb@5.40.0, docs/5.x/reference/permissions.md, retrieved 2026-12-10)
-- The old flags `--allow-install` / `--allow-save-input` / `--allow-read-ast` keep working, and the CLI prints a deprecation warning that names the new flag (stated in the official docs). Confirmed in `renamedStudioPermissions` in `dist/shared-*.js` of `@kubb/cli` 5.40.0: `allowInstall` → `allowAdd`, `allowSaveInput` → `allowInputEdit`, `allowReadAst` → `allowReadInput`. The old flags do not appear in help, and answers saved under the old names remain valid
+- Migration (5.40 → 5.42): the old flags `--allow-install` / `--allow-save-input` / `--allow-read-ast` were removed and no longer work (5.41.6, #5010). Use `--allow-add` / `--allow-input-edit` / `--allow-read-input`.
 - Migration (5.20 → 5.40): the 5.20 page used `--allow-install` / `--allow-save-input` / `--allow-read-ast`. The new names are `--allow-add` (formerly `--allow-install`), `--allow-input-edit` (formerly `--allow-save-input`) and `--allow-read-input` (formerly `--allow-read-ast`). `--allow-update` / `--allow-remove` keep the same names. The renames from 5.35 on are not in the docs changelog (which ends at v5.34.0); they come from the docs diff 5.20 → 5.40 and the `@kubb/cli` dist. `--allow-file-refs` was removed in 5.29.0 and replaced by the `security` option (#4842)
 - Migration (5.20 → 5.40): Kubb Studio calls an agent a runner. The `Agent*` exports were renamed to `Runner*`, and `KUBB_AGENT_MAX_GENERATIONS` to `KUBB_RUNNER_MAX_GENERATIONS`. To upgrade, rename the environment variable and redo `kubb studio pair` in each project (#4918, 5.34.0)
-- Removing a permission later: flags only add, and `pair` resets the saved permissions. To remove one, run `kubb studio permissions` and restart the running connection (it still holds the old permissions). Restart with the same `--url` and `--config`, and without the `--allow-*` flag for that permission (passing it grants it again)
-- A hosted (managed) runner keeps the permissions it was given at start
+- Source: https://kubb.studio/docs/runners/permissions (retrieved 2026-12-23; converted from the rendered page, which has no version pin). The former https://kubb.dev/docs/5.x/reference/permissions answers with a 301 redirect to it.
+
+### Each runner type
+
+How you turn a permission on depends on the runner type.
+
+| Runner | Turn a permission on |
+| --- | --- |
+| Local | Start it with a flag, such as `--allow-write` |
+| Self-hosted | Set the matching variable, such as `KUBB_RUNNER_ALLOW_WRITE=true` for `--allow-write` |
+| Cloud Runner | It keeps the permissions you picked when you created it |
+
+### Turn a permission off
+
+A flag can only turn a permission on, and a running connection keeps the permissions it started with. To turn one off on a local runner:
+- Run `kubb studio permissions` in the project folder, in an interactive terminal. The CLI lists the permissions, and you clear the one to turn off. The CLI saves your answers.
+- Run `kubb studio stop`, then `kubb studio start` without that `--allow-*` flag. If you started the runner with `--url` or `--config`, pass them again.
+
+On a self-hosted runner, remove the variable and recreate the container. A Cloud Runner keeps the permissions you picked when you created it.
+
+`kubb studio pair` keeps the saved permissions only when it pairs the same runner at the same Studio URL.
 
 ## Related
 
-- [security](./security.md)
-- [configuration](./configuration.md)
-- [studio (integrations)](../integrations/studio.md)
+- [Security](./security.md)
+- [kubb studio](../commands/studio.md)

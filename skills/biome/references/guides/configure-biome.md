@@ -19,7 +19,7 @@ Biome は以下の3つのツールを中心に構成される:
 
 ```json
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "formatter": { "enabled": true },
   "linter": { "enabled": true }
 }
