@@ -30,10 +30,10 @@ sign, logabsdet = mx.linalg.slogdet(A, stream=mx.cpu)
 | `inv`, `tri_inv` | Matrix inverse / triangular-matrix inverse |
 | `det`, `slogdet` | Determinant / sign-and-log-determinant |
 | `norm` | Vector or matrix norm |
-| `vector_norm(x, /, *, axis=None, keepdims=False, ord=2)` | Vector norm along `axis`; over all values when `axis` is `None` (0.33.0) |
-| `matrix_norm(x, /, *, keepdims=False, ord='fro')` | Matrix norm over the last two axes; `ord` `2`, `-2` and `"nuc"` use SVD and require a CPU stream (0.33.0) |
-| `diagonal(a, /, *, offset=0)` | Diagonals over the last two axes (0.33.0) |
-| `trace(a, /, *, offset=0, dtype=None)` | Sum of the diagonal over the last two axes (0.33.0) |
+| `vector_norm(x, /, *, axis=None, keepdims=False, ord=2, stream=None)` | Vector norm along `axis`; over all values when `axis` is `None` (0.33.0) |
+| `matrix_norm(x, /, *, keepdims=False, ord='fro', stream=None)` | Matrix norm over the last two axes; `ord` `2`, `-2` and `"nuc"` use SVD and require a CPU stream (0.33.0) |
+| `diagonal(a, /, *, offset=0, stream=None)` | Diagonals over the last two axes (0.33.0) |
+| `trace(a, /, *, offset=0, dtype=None, stream=None)` | Sum of the diagonal over the last two axes (0.33.0) |
 | `qr` | QR factorization |
 | `svd` | Singular Value Decomposition |
 | `lu` | LU factorization |
