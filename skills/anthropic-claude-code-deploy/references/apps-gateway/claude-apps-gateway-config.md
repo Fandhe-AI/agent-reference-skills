@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-config.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-config.md / last verified: 2026-12-23 -->
 
 # Claude apps gateway configuration
 
@@ -47,10 +47,37 @@ upstreams:
   - provider: foundry
     resource: example-foundry              # https://example-foundry.services.ai.azure.com
     auth: { use_azure_ad: true }        # preferred: DefaultAzureCredential / Managed Identity
+  - provider: anthropicGoogleCloud
+    project_id: example-prod
+    workspace_id: wrkspc_01ABCDEFGHIJKLMN
+    auth: {}                           # Google credentials, not an API key; {} uses Application Default Credentials
   - provider: mantle
     region: us-east-1
     models: [claude-opus-4-7, claude-haiku-4-5]   # required
     auth: {}                           # AWS default credential chain
+```
+
+Offer Opus 5.6 before an older Opus (gateway server v2.1.354+):
+
+```yaml
+models:
+  - id: claude-opus-5-6
+    upstream_model:
+      bedrock: us.anthropic.claude-opus-5-6
+  - id: claude-opus-4-8
+    upstream_model:
+      bedrock: us.anthropic.claude-opus-4-8
+```
+
+Keep developers on specific versions through their managed settings:
+
+```json
+{
+  "env": {
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-7",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-6"
+  }
+}
 ```
 
 ## Options / Props
@@ -71,7 +98,7 @@ upstreams:
 | `session.ttl_hours` | optional | Bearer token lifetime, default `1`; raise to `8` or `12` if the IdP cannot issue refresh tokens |
 | `store.postgres_url` | required | `postgres://` or `postgresql://` URL with one host; the gateway runs its own migrations at boot (role needs create/alter rights) |
 | `store.username` / `password` / `max_connections` / `connect_timeout_seconds` / `readiness_grace_seconds` | optional | `max_connections` default 5; `connect_timeout_seconds` 1-60 default 5 (v2.1.274+); `readiness_grace_seconds` 0-3600 default 0 (v2.1.282+) |
-| `upstreams[]` | required, ordered list | `provider: anthropic \| bedrock \| mantle \| anthropicAws \| vertex \| foundry`; first upstream that resolves the model is used; failover on `5xx`/`429`/`401`/`403`/`404`/timeout (and `501`); repeated providers need a distinct `name:` |
+| `upstreams[]` | required, ordered list | `provider: anthropic \| bedrock \| mantle \| anthropicAws \| anthropicGoogleCloud \| vertex \| foundry`; first upstream that resolves the model is used; failover on `5xx`/`429`/`401`/`403`/`404`/timeout (and `501`); repeated providers need a distinct `name:` |
 | `upstreams[].groups` | optional | Only developers in these IdP groups reach that upstream (v2.1.314+); put open upstreams last; developer in no listed group when all upstreams have `groups` gets a `400` |
 | `upstreams[].headers` | optional | Static headers on upstream requests (v2.1.277+); reserved names (`authorization`, `x-api-key`, `host`, `content-type`, `user-agent`, `anthropic-*`, `x-goog-*`, `x-amz-*`, `x-amzn-*`) fail boot |
 | `upstreams[].forward_user_identity` | optional | Only on a `provider: anthropic` upstream whose `base_url` is a proxy you run (v2.1.233+); adds `x-claude-gateway-user-id`, `x-claude-gateway-user-email`, `x-litellm-end-user-id` |
@@ -90,6 +117,9 @@ upstreams:
 
 ## Notes
 
+- Offering Opus 5.6 or Sonnet 5.6: run v2.1.354+ on the gateway server and list the model in `models` by its built-in ID before any older Opus or Sonnet entry, even when `auto_include_builtin_models` is on. If an upstream's own list or a policy's `availableModels` excludes it, add it there too. Until listed, requests fail with a `400` saying the model `is not in the operator's model allowlist`.
+- Default models for gateway sessions: developers who sign in through `/login` start on Opus. From v2.1.352 the default is the newest Opus the gateway offers and `sonnet` uses the newest Sonnet; before that they start on Opus 4.7. With Opus entries in `models`, developers get the newest one listed by built-in ID (from Opus 4.7; Sonnet from 4.6), so list newer versions first. A gateway that offers no Opus starts developers on Sonnet. A default model, a policy, or an upstream's `models` list can also change it. Before developers update, check that policies and the provider account allow those models, or pin with `ANTHROPIC_DEFAULT_OPUS_MODEL` / `ANTHROPIC_DEFAULT_SONNET_MODEL`.
+- `anthropicGoogleCloud` upstream: upgrade the gateway replicas to v2.1.307+, set up the service in a Google Cloud project, and grant `roles/claude.user` to the identity behind the gateway's Google credentials. Both `project_id` and `workspace_id` are required.
 - Unknown top-level keys fail boot with a named error; every option is schema-validated at startup. A gateway older than the version noted for a key refuses to start when it finds that key, so upgrade every replica before adding it.
 - Secrets are never written literally in YAML; use `${VAR}` (env, fails boot if undefined) or `${file:/path}` (trimmed file contents, must be the whole field value) expansion.
 - Provider specifics: `bedrock` needs `bedrock:InvokeModel`, `bedrock:InvokeModelWithResponseStream`, and `bedrock:CountTokens` on inference-profile and foundation-model ARNs; `anthropicAws` (v2.1.198+) needs `region` and `workspace_id` and uses first-party model IDs with `api_key` or SigV4 (service name `aws-external-anthropic`); `mantle` (v2.1.283+) requires a `models` list and never receives a Bedrock `guardrail` (boot refuses the mix); `vertex` accepts `region: global`; `foundry` derives its endpoint from `resource` and needs `models` entries mapping canonical IDs to deployment names.
@@ -99,7 +129,7 @@ upstreams:
 - Client-side managed settings (`forceLoginMethod: "gateway"`, `forceLoginGatewayUrl`, `parentSettingsBehavior: "merge"`, optional `allowedProviders: ["gateway"]`, `gatewayInternalNetworks`) must come from a managed source on the machine, not from the gateway payload. A Windows registry policy or macOS plist replaces `managed-settings.json` rather than merging, so all keys must be in that mechanism.
 - Telemetry: setting `telemetry.forward_to` with `listen.public_url` makes the gateway push `CLAUDE_CODE_ENABLE_TELEMETRY=1`, the three `OTEL_*_EXPORTER` selectors, `OTEL_EXPORTER_OTLP_ENDPOINT=<public_url>`, and `OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf`. A policy `env` that names a collector in `OTEL_EXPORTER_OTLP_ENDPOINT` skips the relay (v2.1.265+ on clients). After five consecutive failed deliveries the gateway pauses a destination in 30-second stretches; there is no buffering or retry.
 - The gateway keeps no user directory, so there is no SCIM endpoint; group changes take effect on the next silent refresh (bounded by `session.ttl_hours`).
-- Source: https://code.claude.com/docs/en/claude-apps-gateway-config.md, fetched 2026-12-10
+- Source: https://code.claude.com/docs/en/claude-apps-gateway-config.md, fetched 2026-12-23
 
 ## Related
 

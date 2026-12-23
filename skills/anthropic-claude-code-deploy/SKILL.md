@@ -1,12 +1,11 @@
 ---
 name: anthropic-claude-code-deploy
 description: >
-  Claude Code (code.claude.com) デプロイ・CI/CD リファレンス (2.1.341)。
-  Amazon Bedrock / Vertex AI (Agent Platform) / Microsoft Foundry / Claude Platform on AWS、
-  Claude apps gateway、LLM gateway、
-  GitHub Actions (claude-code-action) / GitLab CI/CD / GHES、
-  Code Review (REVIEW.md・@claude review always)、/code-review、ultrareview、
-  Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments。
+  Claude Code (code.claude.com) デプロイ・CI/CD (2.1.357)。
+  Amazon Bedrock/Vertex AI (Agent Platform)/Microsoft Foundry/Claude Platform on AWS、
+  Claude apps/LLM gateway、GitHub Actions (claude-code-action)/GitLab CI/CD/GHES、
+  Code Review (REVIEW.md・@claude review always)、/code-review、/eval-builder、ultrareview、
+  Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments、Agent Proxy。
 user-invocable: false
 ---
 
@@ -18,7 +17,12 @@ Messages API を直接クラウドプラットフォームで呼ぶ場合は `an
 
 ## 対象バージョン
 
-出典は code.claude.com の各ページの `.md` twin（取得日 2026-12-10、Claude Code 2.1.341 時点。各ページ先頭コメントに `last verified` を記載）。2026-12-10 に全 40 ページの twin を再取得して突き合わせ、差分のあったページのみ更新した（`last verified` を更新したページ以外は 2026-11-14 の本文のまま。ページ全文の再転記ではなく差分の追記）。公式ページに未反映の変更（`--health-host`、orchestrator `/readyz`、self-hosted runner 2.1.339〜2.1.341 の破壊的変更）は changelog（https://code.claude.com/docs/en/changelog.md）を出典に各ページ Notes へ記載した。changelog の `managed.require_loaded_settings`、`CLAUDE_CODE_GOOGLE_CREDENTIAL_HOSTS`、`cache_write_5m` 等は公式ページ側に記載が無いため未収録。
+出典は code.claude.com の各ページの `.md` twin と changelog（取得日 2026-12-23、Claude Code 2.1.357 時点。各ページ先頭コメントに `last verified` を記載）。2.1.341 より後の changelog 項目を基準に追従した。公式ドキュメントは版管理されないため旧版本文との diff ではなく、最新の twin とスキル本文の突き合わせ。ページ全文の再転記はしていない。反映の深さは次の 3 区分。
+
+- **公式と突き合わせて更新**（該当節のみ）: cloud-platforms の全ページ（`claude-models-on-google-cloud-anthropic-managed` は新規）、`claude-apps-gateway` / `-config` / `-deploy`、`llm-gateway-protocol` / `-rollout`、`code-review` / `-local` / `-setup` / `-troubleshooting`、`eval-builder`（新規）、`self-hosted-environments` / `-deploy` / `-reference`、`self-hosted-agent-proxy` 系 8 ページ（新規、public beta・Linux。要点のみで、CA 作成スクリプト・systemd unit・egress ルールは公式ページ参照）。
+- **変更点の追記のみ**（`last verified` は据え置き）: `code-review-costs`、`code-review-pull-requests`、`code-review-customize`、`github-enterprise-server`、`github-actions`、`slack`、`ultrareview`、`headless`、`cloud-environments`、`self-hosted-environments-configuration`、`self-hosted-environments-identity`。
+- **未追従**: `claude-apps-gateway-on-aws` / `-on-gcp` / `-spend-limits`、`gateways`、`llm-gateway`、`llm-gateway-connect`、`code-review` 以外の CI ページ（`github-actions-cloud-providers`、`gitlab-ci-cd`）、`devcontainer`、`self-hosted-environments-quickstart` / `-testing`。
+- **未収録**: 公式の `approvals*`、`pr-steward*`、`claude-ship`、`ship-command*`（2.1.341 以降の新設とは確認できないため）と `claude-tag`（claude.com へ転送）。
 
 ## ディレクトリ構成
 
@@ -29,6 +33,7 @@ skills/anthropic-claude-code-deploy/
     cloud-platforms/
       README.md
       amazon-bedrock.md
+      claude-models-on-google-cloud-anthropic-managed.md
       claude-platform-on-aws.md
       google-vertex-ai.md
       microsoft-foundry.md
@@ -56,6 +61,7 @@ skills/anthropic-claude-code-deploy/
       code-review-pull-requests.md
       code-review-setup.md
       code-review-troubleshooting.md
+      eval-builder.md
       github-actions.md
       github-actions-cloud-providers.md
       github-enterprise-server.md
@@ -69,6 +75,14 @@ skills/anthropic-claude-code-deploy/
       headless.md
     self-hosted-environments/
       README.md
+      self-hosted-agent-proxy.md
+      self-hosted-agent-proxy-credentials.md
+      self-hosted-agent-proxy-data.md
+      self-hosted-agent-proxy-deploy.md
+      self-hosted-agent-proxy-hooks.md
+      self-hosted-agent-proxy-reference.md
+      self-hosted-agent-proxy-setup.md
+      self-hosted-agent-proxy-troubleshooting.md
       self-hosted-environments.md
       self-hosted-environments-configuration.md
       self-hosted-environments-deploy.md
@@ -109,15 +123,15 @@ skills/anthropic-claude-code-deploy/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| Amazon Bedrock / Google Cloud Agent Platform (Vertex AI) / Microsoft Foundry / Claude Platform on AWS 経由で Claude Code を実行する設定・認証・IAM を知りたい | cloud-platforms | [references/cloud-platforms/README.md](references/cloud-platforms/README.md) |
+| Amazon Bedrock / Google Cloud Agent Platform (Vertex AI) / Microsoft Foundry / Claude Platform on AWS / Claude Models on Google Cloud (Anthropic managed) 経由で Claude Code を実行する設定・認証・IAM を知りたい | cloud-platforms | [references/cloud-platforms/README.md](references/cloud-platforms/README.md) |
 | Claude apps gateway（自己ホスト gateway）の設定・デプロイ・AWS/GCP 実例・spend limits を知りたい | apps-gateway | [references/apps-gateway/README.md](references/apps-gateway/README.md) |
 | サードパーティ LLM gateway 経由のルーティング・接続・protocol・組織向けロールアウトを知りたい | llm-gateway | [references/llm-gateway/README.md](references/llm-gateway/README.md) |
 | GitHub Actions（claude-code-action）/ GitHub Enterprise Server / GitLab CI/CD への統合を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | Code Review の概要、Owner 向けセットアップ（GitHub App・review level・Review runs）、REVIEW.md / CLAUDE.md によるカスタマイズを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | PR 上の Code Review findings の読み方・comment command（@claude review always 等）、コストと spend limit、トラブルシュートを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
-| ローカル /code-review、ultrareview（claude ultrareview・--post・非対話実行）を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
+| ローカル /code-review、/eval-builder による評価、ultrareview（claude ultrareview・--post・非対話実行）を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | 終了した旧 Slack 連携（Claude Code in Slack）と Claude Tag への案内を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | headless mode でのプログラム実行、cloud environments のペア環境設定、devcontainer 導入を知りたい | headless-environments | [references/headless-environments/README.md](references/headless-environments/README.md) |
-| 自己ホストインフラで Claude Code cloud session を実行する runner 構成・identity 検証・本番デプロイ・end-to-end テストを知りたい | self-hosted-environments | [references/self-hosted-environments/README.md](references/self-hosted-environments/README.md) |
+| 自己ホストインフラで Claude Code cloud session を実行する runner 構成・identity 検証・本番デプロイ・end-to-end テスト・self-hosted Agent Proxy（認証情報・request hook）を知りたい | self-hosted-environments | [references/self-hosted-environments/README.md](references/self-hosted-environments/README.md) |
 | 典型的な使い方を知りたい（GitHub Actions ワークフロー、Bedrock/Vertex OIDC 連携、GitLab CI/CD、devcontainer、code review 自動化・code-review plugin ワークフロー・ultrareview の CI 実行、self-hosted runner のクイックスタート/イメージ/Kubernetes/Docker Compose） | samples | [samples/README.md](samples/README.md) |
 | クラウド環境変数・gateway・CI/CD・self-hosted environments のセットアップコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

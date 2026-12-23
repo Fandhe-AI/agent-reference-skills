@@ -44,6 +44,11 @@ claude --cloud "Add retry logic to the payment webhook handler"
 - Use a full git URL (not `owner/repo` shorthand, which always resolves to github.com) for GHES marketplaces; prefer HTTPS with a credential helper over SSH.
 - Source: https://code.claude.com/docs/en/github-enterprise-server.md, fetched 2026-12-10. The Ultrareview note above comes from https://code.claude.com/docs/en/ultrareview.md.
 
+### Code Review admin page (2026-12-23)
+
+- Enable Code Review for GHES repositories in **Organization settings > Claude Ship** (`https://claude.ai/admin-settings/claude-ship#code-review`), with the same configuration as github.com.
+- Source: https://code.claude.com/docs/en/github-enterprise-server.md, fetched 2026-12-23
+
 ## Related
 
 - [Claude Code GitHub Actions](./github-actions.md)

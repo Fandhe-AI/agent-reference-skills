@@ -44,7 +44,7 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL='us.anthropic.claude-sonnet-4-6'
 export ANTHROPIC_DEFAULT_HAIKU_MODEL='us.anthropic.claude-haiku-4-5-20251001-v1:0'
 ```
 
-Unpinned `opus`/`sonnet` aliases resolve to Claude Code's built-in Bedrock default (Opus 5.5 / Sonnet 4.5), which can lag or be unavailable in-account.
+Unpinned `opus`/`sonnet` aliases resolve to Claude Code's built-in Bedrock default (Opus 5.6 / Sonnet 5.6; with an EU or Asia Pacific prefix Opus 5.5 / Sonnet 4.5 stay until the account lists the 5.6 version regionally), which can lag or be unavailable in-account. Opus 5.6 has data retention requirements.
 
 ```bash
 # Keep built-in defaults, change only the inference-profile prefix (us | eu | apac | jp | au | global)

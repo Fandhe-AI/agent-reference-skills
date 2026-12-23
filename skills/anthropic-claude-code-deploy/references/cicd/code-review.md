@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/code-review.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/code-review.md / last verified: 2026-12-23 -->
 
 # Code Review
 
@@ -37,7 +37,8 @@ Review the local branch without the GitHub App (see `code-review-local.md`):
 - Availability: Team and Enterprise plans; repositories on GitHub, including GitHub Enterprise Server and GitHub Enterprise Cloud with data residency (for data residency, an Owner follows the GitHub Enterprise Server admin setup and enters the enterprise's `ghe.com` hostname).
 - Not available to organizations with Zero Data Retention enabled or the HIPAA configuration applied, and not covered under Anthropic's Business Associate Agreement (BAA). Not yet available for organizations using customer-managed encryption keys (CMEK).
 - A Claude organization on a Team or Enterprise plan is needed even if developers use Claude Code through Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry.
-- Default focus is correctness: bugs that would break production, not formatting preferences or missing test coverage.
+- Default focus is correctness: bugs that would break production, not formatting preferences or missing test coverage. From the changelog (v2.1.353): Code Review no longer looks for errors your compiler or type checker would catch.
+- Claude Ship admin: besides an Owner, a member with the Claude Ship Admin permission can turn on and change Code Review; the settings are at **Organization settings > Claude Ship** (`https://claude.ai/admin-settings/claude-ship#code-review`).
 - Code Review chooses the Claude models; its admin settings don't offer a model choice. Change the review level instead. An Owner chooses one level for the organization and can give an individual repository its own.
 - What a review can access: runs on Anthropic infrastructure in a managed environment (not in self-hosted environments); repository access inside a review is read-only and it doesn't push commits; it posts comments and the check run, resolves its own earlier comment threads, and can react to a comment command with 👀; it reads the diff and surrounding code without building or running your code.
 - Who controls a review: where reviews run automatically, opening or pushing to a pull request starts a review, except on drafts and forks; a comment command starts one only when it comes from a person with write access; `REVIEW.md` is read from the base or default branch and never from the pull request's own changes.
@@ -54,7 +55,7 @@ Review the local branch without the GitHub App (see `code-review-local.md`):
 | Claude in your own CI (GitHub Actions / GitLab CI/CD) | Your pipeline's events | Your own CI runners | Anyone with a Claude API key or cloud provider credentials |
 | Your own reviewer as a subagent or skill | You or Claude invoke it in a session | Wherever you run Claude Code | Anyone who writes one |
 
-- Source: https://code.claude.com/docs/en/code-review.md, fetched 2026-11-14
+- Sources: https://code.claude.com/docs/en/code-review.md and https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 

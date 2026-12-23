@@ -133,6 +133,11 @@ Treat any change under `migrations/` as Important.
 - A review gets only the body of `SKILL.md`: repeat needed frontmatter content in the body; write out what a `!` command would supply (the line or block is replaced with a placeholder); replace `$ARGUMENTS` and other substitutions with fixed text; scripts, linked files, and `@file` references aren't loaded; write exclusions and Nit caps in `REVIEW.md` or a file beside it, not in the skill; state in words what a link points to.
 - Code Review changes some characters in skill text (for example backticks become `ˋ`, `[` in `items[0]` becomes `(`, `<` in `List<String>` gets a following space, `|` becomes `¦`, `@alice` becomes `@ alice`); state such rules in words too.
 
+### Measuring a `REVIEW.md` change
+
+- [`/eval-builder`](./eval-builder.md) scores the local `/code-review` command on your past bugs and compares scores after a root `REVIEW.md` change.
+- Source: https://code.claude.com/docs/en/code-review-customize.md, fetched 2026-12-23
+
 ## Related
 
 - [Code Review](./code-review.md)

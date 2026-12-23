@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/self-hosted-environments-reference.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/self-hosted-environments-reference.md / last verified: 2026-12-23 -->
 
 # Self-hosted environments reference
 
@@ -62,6 +62,16 @@ Most flags have an env var; when both are set the flag wins. Env var and default
 | `--trust-workspace [bool]` (`SELF_HOSTED_RUNNER_TRUST_WORKSPACE`, on) | flag | Seed persisted trust for each session's repo paths so repo-committed `permissions.allow` / `additionalDirectories` are honored. `false` drops repo-committed permission grants (configure allow rules in the host config's `settings.json`); committed `sandbox.*` settings still apply either way |
 | `--use-anthropic-git-proxy` (`CLAUDE_RUNNER_USE_GIT_PROXY=1`, off) | flag | Clone github.com repos via the Anthropic git proxy instead of customer-managed git auth. Requires `--capacity 1`, git 2.32+ (runner refuses to start otherwise) and v2.1.267+. Supersedes the rewrite flags |
 
+Agent Proxy and nested model access flags:
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--agent-proxy-url <url>` (`SELF_HOSTED_RUNNER_AGENT_PROXY_URL`) | unset | `https://` URL of a self-hosted Agent Proxy, with no user name or password. Can't be combined with `--proxy-authorization-command` / `--proxy-authorization-file`. The orchestrator also takes it for the runners its `spawn-runner` hook starts |
+| `--no-agent-proxy-session-tokens` (`SELF_HOSTED_RUNNER_NO_AGENT_PROXY_SESSION_TOKENS=1`) | off | Register directly, so the runner and its sessions hold tokens that also work without the Agent Proxy |
+| `--nested-model-access [bool]` (`SELF_HOSTED_RUNNER_NESTED_MODEL_ACCESS`) | off | Let commands in a session run `claude -p` and call the model as the session's owner. The calls can bill usage credits without asking and stay out of the session's record (v2.1.327+) |
+| `--nested-model-allow <models>` (`SELF_HOSTED_RUNNER_NESTED_MODEL_ALLOW`) | unset | Model IDs that nested calls may use (trailing `*` matches a prefix); repeatable and required with `--nested-model-access` |
+| `--nested-model-call-budget <n>` (`SELF_HOSTED_RUNNER_NESTED_MODEL_CALL_BUDGET`) | `200` | Maximum model calls per session; counts calls, doesn't cap spend |
+
 ### Orchestrator CLI flags
 
 `self-hosted-runner orchestrator` accepts `--api-url`, `--environment-secret-file`, `--hooks-dir`, `--health-port`, `--log-level` with the runner's defaults and env vars, except `--hooks-dir` is required and must contain a `spawn-runner` hook. Its own flags:
@@ -112,7 +122,7 @@ SCM connector flags (`--scm-connector-host <host[:port]>`, `--scm-connector-id <
 - One-shot environments (`--capacity 1`, `--drain-grace-sec 0`): the three end-of-session counters increment right before exit so scrapes rarely catch them; `sessions_started_total` reads closer to "sessions running". Instead use: throughput = `orchestrator_spawn_hooks_total{result="ok"}` (hook invocations, not sessions); utilization = `sum(runner_active_sessions)` vs `sum(runner_capacity)`; backlog = `orchestrator_pool_pending_sessions` and `queue_circuit_broken_sessions` (>0 alert); failures = `sessions_failed_total` best effort (pre-spawn failures appear only in `session_init_errors_total`). `orchestrator_*` rows exist only with the on-demand orchestrator; on a fixed fleet with `--drain-grace-sec` above `0` use `sum(rate(..._sessions_started_total[5m]))` for throughput. Backlog is also on the environment's **Activity** tab; runners export no queue-depth series. Per-session outcomes: `post-session` hook (fires at every session end where a child spawned, except abrupt termination such as VM preemption).
 - Official alert rules (sample, runner + orchestrator): `ClaudeRunnerPollStale` (`last_poll_age_seconds > 60`, 2m), `ClaudeRunnerVersionDrift` (`count(count by (version) (..._runner_info)) > 1`, 30m), `ClaudeRunnerInitErrorsHigh`, `ClaudeRunnerPollErrors`, `ClaudeRunnerSessionStartHookErrors`, `ClaudeOrchestratorDisconnected` (`connected == 0`, 2m, critical), `ClaudeOrchestratorPollStale` (`> 90`), `ClaudeOrchestratorCircuitBroken`, `ClaudeOrchestratorPollErrors`, `ClaudeOrchestratorSpawnHookFailing`. Additional rules: fixed fleet `ClaudeRunnersBelowFloor` (set the floor to about half your replica count rounded up; replace the `claude-runners` namespace, or remove the matcher/label if targets have no `namespace` label; keep `ClaudeRunnerPollStale`/`ClaudeRunnerPollErrors` loaded since it still counts a runner that can't poll); on-demand `ClaudeOrchestratorSessionsWaiting` (pending > 0 for 10m; raise the threshold if a session is always waiting; keep `ClaudeOrchestratorDisconnected` loaded, since it stops firing ~2 minutes after the last orchestrator disconnects), `ClaudeOrchestratorQueueWaitHigh` (p99 queue wait > 160 s over 10m, for 5m) and `ClaudeOrchestratorAbsent` (`absent(...orchestrator_connected{namespace="claude-runners"})` for 5m; omit on Prometheus servers that don't scrape the orchestrator; the orchestrator's other alerts stop firing within ~10 minutes of it going down). See the official page for the complete rule YAML.
 - On v2.1.337 or later, if the `--release-idle-session-min` limit comes first, the runner can apply it to a resumed session that loads with nothing to run (see `CLAUDE_CODE_DISABLE_BOOT_IDLE_REPORT`).
-- Changelog (not yet in the official reference page, retrieved 2026-12-10): 2.1.334 and 2.1.341 add `--health-host 127.0.0.1` for the runner/orchestrator health and metrics pages, 2.1.341 adds an orchestrator `/readyz` page; official status of these two is unconfirmed on the reference page. Source: https://code.claude.com/docs/en/changelog.md, retrieved 2026-12-10.
+- `--health-host 127.0.0.1` (runner and orchestrator: serve `/healthz` and `/metrics` on `127.0.0.1` only) and the orchestrator `GET /readyz` (`200` when the most recent poll succeeded, `503` otherwise) require v2.1.341 or later and are now on the official reference page.
 - Source: https://code.claude.com/docs/en/self-hosted-environments-reference.md, fetched 2026-12-10
 
 ### Session cost join
@@ -155,6 +165,15 @@ spec:
       path: /metrics
       interval: 30s
 ```
+
+### Additions (2026-12-23)
+
+- `SELF_HOSTED_RUNNER_SKIP_AGENT_PROXY_CHECK=1` starts sessions without checking that the Agent Proxy is reachable; the runner also registers directly, so it needs direct access to the Anthropic API.
+- Health (v2.1.347+): the runner's `/healthz` body has `connected` and `last_error`. One failed poll sets `connected` to `false` and the next successful one back to `true`, so don't restart on a single `false`. Anyone who can reach the health port can read `last_error`, which can show host names and a proxy's or server's words.
+- Metrics: `claude_code_self_hosted_runner_memory_available_bytes` / `_memory_limit_bytes` (v2.1.347+, Linux; `memory is running out` is logged below 10%), `_environment_secret_expiration_timestamp_seconds` (runner and orchestrator, v2.1.346+), `_session_queue_wait_seconds` (runner, v2.1.346+), `_session_init_step_duration_seconds{step}` and `_checkout_hook_duration_seconds{result}` (v2.1.345+), `_hook_no_verdict_total{tier,reason,call_refused}` (v2.1.345+), `claude_code_self_hosted_orchestrator_spawn_hook_slots` / `_slots_busy` and `_nack_errors_total{error_kind}` (v2.1.348+).
+- Environment secret rotation (v2.1.347+): the orchestrator picks up a new secret from `--environment-secret-file` without a restart and logs `holds a new environment secret`.
+- From the changelog only: v2.1.353 adds `--hide-token-from-sandbox` (not on Windows), which gives commands in the Bash sandbox a stand-in for the session token.
+- Sources: https://code.claude.com/docs/en/self-hosted-environments-reference.md and https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 

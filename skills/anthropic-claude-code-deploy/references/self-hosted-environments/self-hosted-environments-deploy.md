@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/self-hosted-environments-deploy.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/self-hosted-environments-deploy.md / last verified: 2026-12-23 -->
 
 # Deploy self-hosted environments to production
 
@@ -71,6 +71,35 @@ docker build \
 - When the runner exits: normal exit (restart it; never restart an on-demand runner), failed start (exits seconds after starting every time; fix the cause, no exit code distinguishes it), or lost contact (`runner record gone server-side` / `poll auth failed`; restart manually). Use a supervisor that restarts with growing waits (Kubernetes and Docker do by default; systemd doesn't — five starts in 10 s hits the rate limit; shell loop: start at 5 s, double after runs under a minute up to five minutes). `kubectl logs --previous -n claude-runners deploy/claude-runner` reads the last run; `docker inspect --format '{{.RestartCount}}' <container>`. An environment can read **Healthy** for a few minutes after the process died.
 - Claude never answers the first message: a proxy is likely buffering or ending `GET https://api.anthropic.com/v1/code/sessions/<session-id>/worker/events/stream` (`text/event-stream`, open up to an hour, keep-alive at least every 15 s by default). Confirm on runner v2.1.287+ after `--startup-timeout-min` (15 min default) via `no child output for ... — releasing` and `SDKStartup: SSE` lines (`SSE connect failed (no response in 30s)` / `SSE liveness timeout`: proxy not forwarding; `SSE connect failed (HTTP <status>`: check proxy log; `SSE stream ended by server` repeatedly: proxy time limit; `SSE reconnected after`: look for other lines). Archive the session in claude.ai/code to stop retries.
 - Source: https://code.claude.com/docs/en/self-hosted-environments-deploy.md, fetched 2026-12-10
+
+### Before you update runners to v2.1.345 or later
+
+Update one runner in a test environment first and check that a session can commit, push, and resume.
+
+- Company root certificates: v2.1.347 checks them more strictly. If the test runner can't register, get the certificate reissued and replace the old copy.
+- Unsaved work: save it in your `post-session` hook for every exit reason. With `--push-outcome-on-release`, give each session a new disk.
+- Amazon Bedrock or Google Cloud settings: delete them from the runner image's managed settings file unless sessions should bill your cloud account.
+- Hooks that block tool calls: with `--trust-workspace false`, which ignores a repository's hooks, add them to managed settings (the image's file, and server-managed settings if you have them).
+- Wrapper scripts, for Claude Code or `git`: pass on every argument you don't block on purpose and every environment variable except your own secrets. With your own API key or an LLM gateway, keep the Claude Code wrapper's variable list, add `CLAUDE_CODE_IGNORE_PERSISTED_TRUST` and those that the v2.1.339 and v2.1.341 changelog entries name, and update any copy of Claude Code the wrapper starts.
+- Before pinning a version, check that it supports every model your sessions use (v2.1.354+ for the 5.6 models); otherwise the server rejects requests with `Claude Code does not support this model`.
+- Source: https://code.claude.com/docs/en/self-hosted-environments-deploy.md, fetched 2026-12-23
+
+### Breaking changes and alert text (changelog only)
+
+Log text that alerts may match:
+
+- v2.1.345: look for `account workload drained` when a runner exits, and for `RefreshToken call:` and `IssueSessionToken call:`.
+- v2.1.352: `may be severed` and `NOT reaching the child` are gone; look for `WARNING` lines with `NOT delivered` or `never acked`.
+- v2.1.354: the error for a refused repository setting names the file and entry; look for `[runner:session] repo-committed`.
+
+Behavior:
+
+- v2.1.345: the runner passes different arguments to `git` (a replacement `git` script that blocks unknown calls can break sessions and plugin installs); other sandboxed sessions can edit a runner's `--base-dir` (macOS, Linux) only if started in it or allowed by user or managed settings; with `--hooks-dir`, the runner or a session can fail to start if that folder hangs or errors for 60 seconds; a wrapper's `--system-prompt` / `--append-system-prompt` text is added to the server's prompt (use the `-file` form to replace it); Anthropic-managed git behind a TLS-inspecting proxy needs `GIT_SSL_CAINFO` set to its CA file; a slow `--push-outcome-on-release` push can hold a session up to 15 minutes (give a runner at least 110 seconds to stop); on-demand runners keep trying to register and `/healthz` doesn't answer meanwhile (give a liveness probe two minutes or more); background hooks in the host's `settings.json` run even if a project lists the same hook.
+- v2.1.348: git reads without workspace trust skip most of a clone's filters (not plain Git LFS), fail on a symlinked `.git/index` or `.git/objects` entry, and ask first for `git ls-remote`; your own `git` wrapper must allow `--exec-path`, `rev-parse` and `config` and pass on `PATH` and `GIT_*` variables. `--nested-model-access` gives no nested access under server-managed settings or Anthropic-managed git.
+- v2.1.349: sessions without workspace trust ignore a repository's agent named like a built-in one (such as `Explore`); `--release-idle-session-min` also releases a session waiting at a nested subagent's permission prompt.
+- v2.1.353: git reads without workspace trust fail on a split index (`git update-index --no-split-index` undoes it) and refuse to search submodules.
+- v2.1.354: the default Opus and Sonnet changed; set both `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`. Those don't cover a session sent `claude-opus-5-6` by name: if your gateway lacks it, add it or set `"fallbackModel": ["claude-opus-5-5"]` in the runner's settings.
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ## Related
 
