@@ -103,8 +103,8 @@ dbId.TO_DOUBLE()
 - Source inconsistency: the Data Mapping task page lists `TO_STRING` for the Boolean, Double, Integer and JSON data types, but the functions reference page has no `TO_STRING` row.
 - This page covers the Data Mapping task only; Data Transformer (Jsonnet) functions are a separate library.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/configure-data-mapping-task
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-mapping-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/data-mapping-functions-reference (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-mapping-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/data-mapping-functions-reference (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
