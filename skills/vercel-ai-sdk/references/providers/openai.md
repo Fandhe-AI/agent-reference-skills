@@ -300,13 +300,15 @@ When `web_search_call.results` is included (automatically with `'image'`, or thr
 - Hosted (`execution: 'server'`): upload with `purpose: 'user_data'`, pass the `providerReference` as a `video/*` file part, include `openai.tools.videoRead({ execution: 'server' })`; for a follow-up on a stored response pass `previousResponseId` and send only the new question.
 - Client (`execution: 'client'`): defaults to `store: false` when `conversation` is omitted; omit `previousResponseId`; `execute` must handle both `metadata` (duration, frame dimensions, source fps, audio flag) and `read` requests:
 
+Adapted (not in the official docs): the official example uses `stepCountIs`, which v7 renamed to `isStepCount`; the import and call below use the new name.
+
 ```ts
 import { openai } from '@ai-sdk/openai';
-import { generateText, stepCountIs } from 'ai';
+import { generateText, isStepCount } from 'ai';
 
 const result = await generateText({
   model: openai('gpt-6.3-astra'),
-  stopWhen: stepCountIs(5),
+  stopWhen: isStepCount(5),
   tools: {
     video_read: openai.tools.videoRead({
       execution: 'client',
@@ -512,6 +514,7 @@ console.log(result.providerMetadata?.openai?.inputTransformations);
 - Source inconsistency: the official transcription prose still says `languages` and `keywords` apply to REST transcription only and warn with `streamTranscription`, while the option list on the same page says streaming supports `keywords` with `gpt-live-transcribe` and `gpt-transcribe`. This page follows the option list for `keywords`; `languages` is REST only.
 - Source inconsistency: the official page says `'ultrafast'` is available on `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.2-astra` and `gpt-6.2-sol` and not on `gpt-5.6-sol`, while the JSDoc of the chat options in `@ai-sdk/openai` 4.0.133 (`openai-chat-language-model-options.ts`) still reads "Only available for gpt-5.6-sol"; the model catalog in the same package marks `ultrafast` unsupported for the earlier models (`withoutUltrafast`). This page follows the official page.
 - Prompt caching with stored messages: if cached tokens drop after loading history from a database, see https://ai-sdk.dev/docs/troubleshooting/prompt-cache-misses-with-stored-messages.
+- Adapted from the official docs: the client video example uses `isStepCount` (v7 name) instead of the official `stepCountIs`, which is a deprecated alias.
 - Source: https://ai-sdk.dev/providers/ai-sdk-providers/openai (ai@7.1.19, retrieved 2026-12-24)
 - This is the AI SDK provider package; the raw OpenAI APIs are covered by openai-api-core, openai-realtime-audio and openai-images-video.
 

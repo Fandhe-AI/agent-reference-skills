@@ -51,7 +51,7 @@ Provider options (`providerOptions.anthropic`, validate with `AnthropicLanguageM
 | speed | `"fast" \| "standard"` | Fast mode for faster inference (documented for `claude-opus-4-6`, `claude-opus-4-8`, `claude-opus-5`, `claude-opus-5-5`, `claude-opus-5-6`, `claude-fable-5-2`). |
 | serviceTier | `"auto" \| "standard_only"` | Use priority capacity when available (`"auto"`) or standard capacity only (`"standard_only"`); sent as `service_tier`. MiniMax uses its own `"standard"` and `"priority"` values; a tier belonging to another known provider is omitted with an unsupported-setting warning. The applied tier, when returned, is `providerMetadata.anthropic.serviceTier` for generation, streaming and batch results. |
 | inferenceGeo | `"us" \| "global"` | Where inference runs (`'us'` US-only infrastructure, `'global'` default). |
-| thinking | object | `{ type: 'adaptive' \| 'enabled' \| 'disabled' \| 'between_tools', budgetTokens?, display?: 'summarized' \| 'updates' \| 'omitted', blockBinding? }` |
+| thinking | object | `{ type: 'adaptive' \| 'enabled' \| 'disabled' \| 'between_tools', budgetTokens?, display?: 'summarized' \| 'updates' \| 'titles' \| 'omitted', blockBinding? }` |
 | toolStreaming | boolean | Tool streaming (and structured output streaming). Defaults to `true`. |
 | structuredOutputMode | `"outputFormat" \| "jsonTool" \| "auto"` | How structured outputs are generated. `"auto"` (default) uses `outputFormat` when the model and schema support it, else `jsonTool`; schemas with recursive references, open objects, or more than ten optional properties use the JSON-tool fallback to avoid rejected requests or lost data. |
 | metadata | object | `userId` (opaque identifier, must not contain PII). |
