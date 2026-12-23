@@ -52,7 +52,7 @@ struct InviteMembersView: View {
 | --- | --- | --- |
 | `Product.supportsMultiSeatPurchase: Bool` | 27.3+, all platforms | Whether multiseat purchases are allowed for the product |
 | `Product.PurchaseOption.seats(_:)` | iOS 15.0+, macOS 12.0+, all platforms (back-deployed) | Total number of seats after the purchase |
-| `Product.PurchaseOption.multiSeatInvitationSheetSuppressed(_:)` | iOS 15.0+, macOS 12.0+, all platforms (back-deployed) | Turns off the invitation sheet that follows a purchase with Apple-hosted invitations |
+| `Product.PurchaseOption.multiSeatInvitationSheetSuppressed(_:)` | iOS 15.0+, macOS 12.0+, all platforms (back-deployed) | Turns off the invitation sheet that follows a purchase with Apple-hosted invitations; takes effect on iOS / iPadOS / macOS 27.3+ (earlier versions still show the sheet) |
 | `Transaction.multiSeatInfo` | 27.3+, all platforms | `invitationManagement`, `priceTiers` (`price`, `quantity`), `revokedSeatQuantity: Int?` |
 | `Product.SubscriptionInfo.RenewalInfo.multiSeatInfo` | 27.3+, all platforms | `renewalPriceTiers` for the next renewal |
 | `AppStore.presentMultiSeatInvitationSheet(from:originalTransactionID:)` | iOS / iPadOS / Mac Catalyst 27.3+ (`UIViewController`), macOS 27.3+ (`NSWindow`) | Invitation sheet |
@@ -81,6 +81,7 @@ The `originalTransactionID` parameters are `UInt64`; pass the `originalID` of th
 ## Notes
 
 - Group Purchases require Xcode 27.3 or later. Customers can buy multiseat subscriptions on iOS, iPadOS, and macOS; transactions that grant access arrive on every platform.
+- Presenting the invitation sheet yourself requires iOS 27.3, iPadOS 27.3, or macOS 27.3 or later. In earlier versions, the system still presents the invitation sheet after a group purchase, even with `multiSeatInvitationSheetSuppressed(true)`.
 - A group holds up to 100 people, including the group purchaser. Volume Purchasing (Apple Business / Apple School Manager) has no maximum group size.
 - Decide each person's access from their own verified, unrevoked transaction whose expiration date is in the future, not from the group purchaser's. Apple-hosted invited members and organization assignees have `ownershipType` `assigned`. For developer-hosted invitations your server is the source of truth.
 - Read `invitationManagement` from the group purchaser's `multiSeatInfo` rather than relying on the app's current App Store Connect setting; existing subscriptions keep their original model.

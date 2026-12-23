@@ -18,14 +18,14 @@ let categoryType  = HKCategoryType(.sleepAnalysis)
 | Method / Property | Returns | Description |
 |-------------------|---------|-------------|
 | `identifier` | `String` | Unique string identifying the object type |
-| `quantityType(forIdentifier:)` | `HKQuantityType?` | Numerical sample type |
-| `categoryType(forIdentifier:)` | `HKCategoryType?` | Discrete-value sample type |
-| `characteristicType(forIdentifier:)` | `HKCharacteristicType?` | Static user characteristic |
-| `correlationType(forIdentifier:)` | `HKCorrelationType?` | Grouped subsamples |
+| `quantityType(forIdentifier:)` | `HKQuantityType?` | Numerical sample type (deprecated in 27.3, except macOS) |
+| `categoryType(forIdentifier:)` | `HKCategoryType?` | Discrete-value sample type (deprecated in 27.3, except macOS) |
+| `characteristicType(forIdentifier:)` | `HKCharacteristicType?` | Static user characteristic (deprecated in 27.3, except macOS) |
+| `correlationType(forIdentifier:)` | `HKCorrelationType?` | Grouped subsamples (deprecated in 27.3, except macOS) |
 | `workoutType()` | `HKWorkoutType` | Workout data |
 | `activitySummaryType()` | `HKActivitySummaryType` | Daily activity ring summary |
 | `electrocardiogramType()` | `HKElectrocardiogramType` | ECG data |
-| `clinicalType(forIdentifier:)` | `HKClinicalType?` | Clinical record data |
+| `clinicalType(forIdentifier:)` | `HKClinicalType?` | Clinical record data (deprecated in 27.3, except macOS) |
 | `requiresPerObjectAuthorization()` | `Bool` | Whether per-object authorization is needed (e.g. vision prescriptions) |
 
 ## Notes
