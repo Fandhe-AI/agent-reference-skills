@@ -1,33 +1,32 @@
 # Replication
 
-Upstash Redis automatically replicates data across multiple instances within a region for high availability and read scalability. Available on all paid plans.
+Every Upstash Redis database has two replicas in its primary region: a **primary** that handles writes and a **candidate** that behaves like a read-only replica and takes over when needed. More regions can be added as read replicas.
 
 ## Signature / Usage
 
 No configuration required in application code — replication is managed by Upstash.
 
 ```ts
-// Reads distribute across replicas automatically
+// Reads can be served by any replica; writes go to the primary
 const redis = Redis.fromEnv()
 const value = await redis.get("key")
 ```
 
 ## Notes
 
-- Uses **single-leader replication**: each key has one leader replica that handles writes; backup replicas receive propagated updates
-- Read requests are distributed across replicas using round-robin
-- Primary replicas handle reads and writes; read replicas handle reads only
-- If a replica becomes unavailable, other replicas continue serving traffic
-- During a leader failure, a brief election may temporarily block requests until a new leader is selected
+- Uses **single-leader replication**: the primary processes every write first, then propagates it to the candidate and the read replicas
+- Reads are not limited to the primary; reads go to the closest region through geolocation DNS
+- If the primary is not available, the candidate steps up as the new primary (all subscription plans)
+- If a read replica is not available, the database keeps working; reads are served from another region, with higher latency
+- The primary switch is the only unavailability window: write requests can be blocked briefly, reads continue to be served
 - **Prod Pack** (add-on) extends replication across multiple availability zones within a region for zone-level fault tolerance
-- Additional replicas can be provisioned to scale read throughput without downtime
-- If a read replica fails, the database stays operational and reads are served by the primary replicas, with higher latency; primary replicas are highly available with multiple replicas in all plans
+- As read traffic grows, add read regions to spread it
 - With Prod Pack, replicas (including read replicas) are deployed across multiple availability zones, so a replica or zone failure is covered by another zone in the same region without extra latency
 - For read-your-writes consistency see the Read Your Writes how-to (https://upstash.com/docs/redis/howto/readyourwrites, not mirrored here)
-- Consistency: writes are processed by the key's leader and propagated asynchronously, so the model gives **Eventual Consistency**; **Causal Consistency** (Read-Your-Writes, Monotonic-Reads, Monotonic-Writes, Writes-Follow-Reads) is available within a single Redis connection (a TCP connection is a session). During a leader election, write requests can be blocked briefly; after cluster-wide failures such as split brain, anti-entropy jobs resolve conflicts with Last-Writer-Wins
+- Consistency: writes are processed by the primary and propagated asynchronously, so the model gives **Eventual Consistency**; **Causal Consistency** (Read-Your-Writes, Monotonic-Reads, Monotonic-Writes, Writes-Follow-Reads) is available within a single Redis connection (a TCP connection is a session). After cluster-wide failures such as split brain, anti-entropy jobs resolve conflicts with Last-Writer-Wins
 - `Strong Consistency` mode for single-region databases was deprecated because of its latency impact; Upstash is moving toward CRDT-based data structures that provide Strong Eventual Consistency
-- Source: https://upstash.com/docs/redis/features/consistency (fetched 2026-11-14; no version pin on the site)
-- Source: https://upstash.com/docs/redis/features/replication (fetched 2026-11-14; no version pin on the site)
+- Source: https://upstash.com/docs/redis/features/consistency (fetched 2026-12-24 from upstash/docs `1edb649b`)
+- Source: https://upstash.com/docs/redis/features/replication (fetched 2026-12-24 from upstash/docs `1edb649b`)
 
 ## Related
 

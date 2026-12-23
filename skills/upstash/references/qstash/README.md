@@ -23,6 +23,7 @@
 | QStash Changelog | Month-by-month summary of the official QStash changelog (server, console, TypeScript and Python SDKs), plus recent SDK releases. | [changelog.md](./changelog.md) |
 | QStash Overview | Serverless messaging and scheduling solution. Acts as middleware between services—handles durable message delivery, automatic retries, scheduling, and fan-out without managing infrastructure. | [overview.md](./overview.md) |
 | Queues | FIFO ordered message delivery. Messages in a queue are processed one at a time (default parallelism: 1); the next message waits until the current delivery—including callbacks and retries—completes. | [queues.md](./queues.md) |
+| Quickstart: Go | qstash-go (experimental): publish, verify signatures in `net/http`, cron schedules, dev server. | [quickstart-go.md](./quickstart-go.md) |
 | Receiver | Verifies that incoming HTTP requests originate from QStash. Uses HMAC SHA-256 signed JWTs sent in the `Upstash-Signature` header. Supports automatic key rotation via `currentSigningKey` / `nextSigningKey`. | [receiver.md](./receiver.md) |
 | Redact Fields | Redact message body and headers so they appear as `REDACTED:<SHA256>` in the Upstash Console and API responses, while the original values are still delivered to your endpoint. | [redact-fields.md](./redact-fields.md) |
 | REST API: Bulk Actions | Track asynchronous filter-based bulk cancel operations through the QStash REST API. | [api-bulk-actions.md](./api-bulk-actions.md) |

@@ -72,6 +72,7 @@ box.agent.run(prompt="create an index.txt saying 'hello world'")
 
 ## Notes
 
+- Create the API key in the Upstash Console under **Box > Settings > Box API Keys**
 - Source: https://upstash.com/docs/box/overall/quickstart (fetched 2026-11-14; re-fetched 2026-12-10 from upstash/docs `cf874bcd` for the Terminal tab and the Antigravity built-in; no version pin on the site).
 - Boxes have Claude Code, Codex, OpenCode, Cursor, and Antigravity built-in, plus custom agents
 - Python SDK ships both a synchronous `Box` and an asynchronous `AsyncBox` (`await AsyncBox.create(...)`)
@@ -82,9 +83,11 @@ box.agent.run(prompt="create an index.txt saying 'hello world'")
 
 - Init command management: `getInitCommand`, `setInitCommand`, `deleteInitCommand` (Python: `get_init_command`, `set_init_command`, `delete_init_command`) read, change, or remove it later, on any box including a paused one
 - A box restored from a snapshot does not inherit the snapshot's init command; pass it again on the restore
+- Source: https://upstash.com/docs/box/overall/quickstart (fetched 2026-12-24 from upstash/docs `1edb649b`); only the API key location was updated
 
 ## Related
 
+- [Develop with Box (SDKs)](./sdks.md)
 - [Agent](./agent.md)
 - [Filesystem](./filesystem.md)
 - [Git](./git.md)
