@@ -195,7 +195,7 @@ skills/gcp-storage/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01（gcloud 593.0.0）
+- 取得日: ガイド（手書き）は 2026-11-15、機械生成のカテゴリは 2026-11-14 / 2026-12-01（gcloud 593.0.0）。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01。`ftp` / `storagebatchoperations` の IAM ページは 2026-12-23）。上記 15 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
