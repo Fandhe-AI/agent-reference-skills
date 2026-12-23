@@ -45,7 +45,7 @@ final class HistoryObserver {
         observedModels: [any PersistentModel.Type] = [],
         authors: Set<String> = [],
         modelContainer: ModelContainer,
-        isolation: isolated (any Actor)? = nil
+        isolation: isolated (any Actor)? = #isolation
     ) throws
 
     var eventCounter: Int { get }
@@ -92,6 +92,7 @@ let observer = try HistoryObserver(
 - `HistoryObserver` listens for `ModelContainer.remoteChange` notifications and is `@Observable`, so SwiftUI views can react to `eventCounter` changes directly
 - A custom `DataStore` must additionally conform to `HistoryProviding` to expose transaction history for these types
 - Source: https://developer.apple.com/documentation/swiftdata/historyobserver , https://developer.apple.com/documentation/swiftdata/historyproviding , https://developer.apple.com/documentation/updates/swiftdata (fetched 2026-10-16, iOS 27 SDK docs)
+- Source: https://developer.apple.com/documentation/swiftdata/historyobserver/init(historytokens:observedmodels:authors:modelcontainer:isolation:) (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ### iOS 27.0 additions: store identifiers and save notifications
 
@@ -130,9 +131,9 @@ NotificationCenter.default.addObserver(
 
 - `HistoryToken.storeIdentifier` is the on-disk identifier of the data store the token covers; map it back to the `ModelConfiguration` name with `ModelContainer.configurationName(forStoreIdentifier:)`
 - The key is available in `ModelContext.didSave` notifications only (not `willSave`); the value conforms to `HistoryToken`
-- The official example subscripts `ModelContext.NotificationKey.historyToken` (singular) while the declared case is `historyTokens` (plural); the example is kept verbatim, so check the spelling against the SDK you build with
+- The official example subscripts `ModelContext.NotificationKey.historyToken` (singular) and is kept verbatim, but it does not compile against the 27.3 SDK (`type 'ModelContext.NotificationKey' has no member 'historyToken'`). Use the declared case `historyTokens` (plural) instead
 - `DataStoreSaveChangesResult.historyToken` lets a custom `DataStore` return the history token produced by a save
-- Source: https://developer.apple.com/documentation/swiftdata/historytoken/storeidentifier , https://developer.apple.com/documentation/swiftdata/defaulthistorytoken/storeidentifier , https://developer.apple.com/documentation/swiftdata/modelcontext/notificationkey/historytokens , https://developer.apple.com/documentation/swiftdata/datastoresavechangesresult/historytoken (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Source: https://developer.apple.com/documentation/swiftdata/historytoken/storeidentifier , https://developer.apple.com/documentation/swiftdata/defaulthistorytoken/storeidentifier , https://developer.apple.com/documentation/swiftdata/modelcontext/notificationkey/historytokens , https://developer.apple.com/documentation/swiftdata/datastoresavechangesresult/historytoken (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

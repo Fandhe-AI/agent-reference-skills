@@ -48,7 +48,7 @@ New message structs nested in `NSPersistentStoreCoordinator` (iOS 27.0+ and the 
 | `StoresDidChangeAsyncMessage` | `AsyncMessage` | Stores are added or removed on a background queue | same as `StoresDidChangeMessage` |
 
 - `RemoteChangeMessage` is the typed counterpart of the remote change notification enabled with `NSPersistentStoreRemoteChangeNotificationPostOptionKey` (see Persistent history)
-- Source: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/remotechangemessage , https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/storesdidchangemessage , https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/storesdidchangeasyncmessage (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Source: https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/remotechangemessage , https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/storesdidchangemessage , https://developer.apple.com/documentation/coredata/nspersistentstorecoordinator/storesdidchangeasyncmessage (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 
