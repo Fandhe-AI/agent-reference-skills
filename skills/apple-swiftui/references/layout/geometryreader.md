@@ -33,6 +33,7 @@ GeometryReader { proxy in
 - Available: iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+
 - Returns a flexible preferred size to its parent; it expands to fill all offered space
 - Use sparingly — prefer layout primitives and `ViewThatFits` when possible, as `GeometryReader` can cause layout cycles if misused
+- The `frame(in:)` overload taking `CoordinateSpace` is soft deprecated (`deprecated: 100000.0`); this comes from the SDK availability annotation (`message: "use overload that accepts a CoordinateSpaceProtocol instead"`).
 - Source: https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:) (DocC JSON fetched 2026-12-24)
 
 ### concentricCornerRadii (27.0+)

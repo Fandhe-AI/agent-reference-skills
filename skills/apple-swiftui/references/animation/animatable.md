@@ -56,6 +56,7 @@ struct WaveShape: Shape {
 - Available iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+
 - `Shape` types automatically conform to `Animatable`; use `@Animatable` macro for custom shapes (iOS 13.0+ / macOS 10.15+ / tvOS 13.0+ / watchOS 6.0+ / visionOS 1.0+)
 - SwiftUI reads `animatableData` before and after a state change, then interpolates between them across frames
+- Source: https://developer.apple.com/documentation/swiftui/animatable (DocC JSON fetched 2026-12-24)
 - Source: https://developer.apple.com/documentation/swiftui/animatable() (DocC JSON fetched 2026-12-24)
 - Source: https://developer.apple.com/documentation/swiftui/animatablevalues (DocC JSON fetched 2026-12-24)
 - Source: https://developer.apple.com/documentation/swiftui/animatablepair (DocC JSON fetched 2026-12-24)
