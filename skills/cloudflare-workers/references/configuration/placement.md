@@ -355,6 +355,8 @@ Smart Placement status (Workers API `GET /accounts/$ACCOUNT_ID/workers/services/
 - `cf-placement` response header (when placement is enabled): `remote-LHR` means routed with placement to a data center near London; `local-EWR` means it ran in the ingress data center near Newark without a remote hop. Inside a placed Worker, `request.cf.colo` reports where the request entered Cloudflare's network, not where the Worker ran. The header may be removed before Smart Placement exits beta.
 - Durable Objects provide automatic placement without configuration; SQLite storage queries are effectively zero-latency because compute and data are colocated. Do as much work as possible inside the Durable Object and return a composite result.
 
+- `validateToken` in the official `auth-worker` example is a placeholder that accepts the literal token `valid`; replace it with real token verification before deploying.
+
 - Adapted from the official docs: the official snippets set `mode`, `region`, `host` and `hostname` all at once even though the comment says they are mutually exclusive (and the TOML variant has no such comment) in the first example under Signature / Usage. Only `mode` is left active there; the other keys are commented out so the snippet is a valid single-option configuration.
 
 ## Related

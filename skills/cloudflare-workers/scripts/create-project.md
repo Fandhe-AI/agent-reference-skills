@@ -52,7 +52,7 @@ npm create cloudflare@latest -- --template <SOURCE>
 npm create cloudflare@latest -- my-react-app --framework=react
 ```
 
-Values shown in the framework guides (`react` and `angular` are no longer shown in their individual guides, see Notes): `react`, `react-router`, `next`, `astro`, `vue`, `svelte` (SvelteKit guide), `nuxt`, `angular`, `gatsby`, `qwik`, `analog`, `docusaurus`, `waku`, `tanstack-start`. Replace the project name and value accordingly.
+Values shown in the framework guides: `react-router`, `next`, `astro`, `vue`, `svelte` (SvelteKit guide), `nuxt`, `gatsby`, `qwik`, `analog`, `docusaurus`, `waku`, `tanstack-start`. The `react` value used above is still shown on the static assets page (https://developers.cloudflare.com/workers/static-assets/), but the individual React and Angular guides moved to `cf init`, so no `angular` value is shown (see Notes). Replace the project name and value accordingly.
 
 ## Create a framework project (variants with extra flags)
 
