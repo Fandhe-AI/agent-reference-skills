@@ -2,7 +2,7 @@
 
 # Strict tool use
 
-Set `strict: true` on a tool definition to guarantee Claude's tool inputs match your JSON Schema exactly, via grammar-constrained sampling.
+Set `strict: true` on a tool definition to make Claude's tool inputs follow your JSON Schema.
 
 ## Signature / Usage
 
@@ -27,13 +27,13 @@ Set `strict: true` on a tool definition to guarantee Claude's tool inputs match 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| strict | boolean | Top-level property alongside `name`/`description`/`input_schema`; enables schema-conforming sampling |
+| strict | boolean | Top-level property alongside `name`/`description`/`input_schema`; makes tool names and inputs follow your tool definitions |
 
 ## Notes
 
-- Guarantees: `input` strictly follows `input_schema` (correct types, all required fields present), and `name` is always a valid tool name. A call can still fail to match on models later than Claude 5.5 (see below).
+- Guarantees when the stop reason is `tool_use`: `input` strictly follows `input_schema`, and `name` is always valid (from provided tools or server tools). With any other stop reason there is no such guarantee (see "When a call does not match" below).
 - Without strict mode, Claude might return incompatible types (`"2"` instead of `2`) or omit required fields; `strict: true` addresses this; still check the stop reason before you run a call (see below).
-- On models that support forced tool use, combine with `tool_choice: {"type": "any"}` to also guarantee a tool call happens. Claude Fable 5.2 and 5.1, Mythos 5.2 and 5.1, Opus 5.6 and 5.5, and Sonnet 5.6 and 5.5 reject `tool_choice` `any` / `tool` (400); use `auto` with strict tool use there (see define-tools.md).
+- On models that support forced tool use, combine with `tool_choice: {"type": "any"}` to get both a tool call and inputs that match your schema (check the stop reason as above). Claude Fable 5.2 and 5.1, Mythos 5.2 and 5.1, Opus 5.6 and 5.5, and Sonnet 5.6 and 5.5 reject `tool_choice` `any` / `tool` (400); use `auto` with strict tool use there (see define-tools.md).
 - The `computer_toolset_20260801` and `browser_toolset_20260801` entries do not accept `strict: true`; a request that sets it on either entry is rejected.
 - Uses the same grammar compilation pipeline as structured outputs; supports the same JSON Schema subset (see Structured Outputs docs for limitations).
 - Tool schemas compiled for strict mode are cached up to 24 hours since last use; prompts/responses are not retained beyond the API response. Strict tool use is HIPAA eligible, but PHI must not be included in `input_schema` property names, `enum`/`const` values, or `pattern` regexes — only in message content.

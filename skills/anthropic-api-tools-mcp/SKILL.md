@@ -20,7 +20,7 @@ Claude Code CLI の Skills / MCP 設定は `anthropic-claude-code-extend`、Agen
 `anthropic-agent-sdk`、skill の usage analytics は `anthropic-admin-platform` を参照（本スキルは Claude API 側の
 tool use / Agent Skills / MCP 定義を担当）。
 
-対象: platform.claude.com の `.md` twin を取得日 2026-11-14 で照合し、async tools と Skills API の Errors 節を 2026-12-10 に追加、2026-12-23 に差分を追従（Claude Opus 5.6 / Sonnet 5.6、MCP connector の画像返却 beta、`schema_enforcement_failed`、MCP tunnels の 2 系統）。`anthropic-version: 2026-10-21`、MCP connector beta ヘッダー `mcp-client-2026-11-21`（pin と画像）/ `mcp-client-2026-09-15`（pin のみ）/ `mcp-client-2025-11-20`、Tunnels API beta ヘッダー `mcp-tunnels-2026-06-22`。各ページ先頭コメントに出典 URL と last verified を記載。
+対象: platform.claude.com の `.md` twin を取得日 2026-11-14 で照合し、async tools と Skills API の Errors 節を 2026-12-10 に追加、2026-12-23 に差分を追従（Claude Opus 5.6 / Sonnet 5.6、MCP connector の画像返却 beta、`schema_enforcement_failed` と strict の保証条件、Resumable Messages 使用時の `pause_turn` / `max_uses`、MCP tunnels の 2 系統）。`anthropic-version: 2026-10-21`、MCP connector beta ヘッダー `mcp-client-2026-11-21`（pin と画像）/ `mcp-client-2026-09-15`（pin のみ）/ `mcp-client-2025-11-20`、Tunnels API beta ヘッダー `mcp-tunnels-2026-06-22`。各ページ先頭コメントに出典 URL と last verified を記載。
 
 未追従・未収録:
 

@@ -24,7 +24,7 @@ Beta server tool: pairs a faster/cheaper executor model with a higher-intelligen
 | type | string | Must be `"advisor_20260301"` |
 | name | string | Required; must be `"advisor"` |
 | model | string | Required; advisor model ID, billed at that model's rates |
-| max_uses | integer (optional) | Cap on advisor calls per turn (a turn can span several requests: `pause_turn` resumes and `tool_result`-only continuations count toward the same cap); default unlimited; excess returns `max_uses_exceeded` error and executor continues unadvised |
+| max_uses | integer (optional) | Cap on advisor calls per turn (a turn can span several requests: `pause_turn` resumes and `tool_result`-only continuations count toward the same cap); default unlimited; excess returns `max_uses_exceeded` error and executor continues unadvised. If you resume a turn with a resumption token (Resumable Messages, beta), the cap applies to each request instead, so the turn can make more than `max_uses` calls |
 | max_tokens | integer (optional) | Caps advisor output (thinking+text) per call; min 1024; default is the advisor model's own output cap |
 | caching | object \| null (optional) | Default `null` (off). `{"type": "ephemeral", "ttl": "5m" \| "1h"}`; on/off switch for advisor-side transcript caching across calls, not a breakpoint marker |
 

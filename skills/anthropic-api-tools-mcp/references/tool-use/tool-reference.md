@@ -30,7 +30,7 @@ Directory of Anthropic-provided tools (`type` strings, execution location, statu
 | Property | Purpose | Available on |
 | --- | --- | --- |
 | cache_control | Set a prompt-cache breakpoint at this tool definition | All tools (on `computer_toolset_20260801` / `browser_toolset_20260801`, set it on the toolset entry, not inside member `configs`) |
-| strict | Guarantee schema validation on tool names and inputs | All tools except `mcp_toolset`, `computer_toolset_20260801`, `browser_toolset_20260801` |
+| strict | Make tool names and inputs follow your tool definitions | All tools except `mcp_toolset`, `computer_toolset_20260801`, `browser_toolset_20260801` |
 | defer_loading | Exclude the tool from the initial system prompt; loaded on demand via tool search | All tools (for `mcp_toolset` see MCP toolset configuration in mcp-connector.md; on the computer / browser toolsets, set it per member inside `configs`) |
 | allowed_callers | Restrict which callers (`direct` / `code_execution_20260120`) can call the tool | All tools except `mcp_toolset` (on the computer / browser toolsets only `["direct"]`) |
 | input_examples | Example input objects | User-defined and Anthropic-schema client tools, except the computer / browser toolsets; not server tools |
@@ -50,7 +50,7 @@ Directory of Anthropic-provided tools (`type` strings, execution location, statu
 - `allowed_callers` omitting `"direct"` guides Claude to call the tool only from code execution; `"code_execution_20260120"` and `"code_execution_20260521"` are interchangeable in this field, and response `caller` fields always tag `code_execution_20260120` regardless.
 - `defer_loading: true` tools are stripped before the cache key is computed, so adding deferred tools never invalidates an existing prompt cache; discovered tools expand inline as `tool_reference` blocks in the conversation body, not in the prefix.
 - The wait tool is part of async tools (see async-tools.md and make-tool-calls-async.md): `{"type": "wait_20261101", "name": "wait", "max_wait_seconds": 600}`; its page lists the supported models.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference (fetched 2026-11-14; wait tool row added 2026-12-10; MCP connector header checked 2026-12-23)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference (fetched 2026-11-14; wait tool row added 2026-12-10; MCP connector header and `strict` row checked 2026-12-23)
 
 ## Related
 
