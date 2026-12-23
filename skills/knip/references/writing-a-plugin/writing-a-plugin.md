@@ -10,37 +10,63 @@ Plugins accomplish at least one of:
 
 ## Basic Entry Plugin (Tailwind)
 
-```javascript
+```ts
+import type { Plugin } from '../../types/config.js';
+
 const title = 'Tailwind';
+
 const enablers = ['tailwindcss'];
-const isEnabled = ({ dependencies }) => hasDependency(dependencies, enablers);
+
 const entry = ['tailwind.config.{js,cjs,mjs,ts}'];
-const plugin = { title, enablers, isEnabled, entry };
+
+const plugin: Plugin = {
+  title,
+  enablers,
+  entry,
+};
+
 export default plugin;
 ```
 
 ### Properties
 
 - **title**: Display name
-- **enablers**: Dependency names (regex supported) matched against `package.json`
-- **isEnabled**: Function checking required dependencies
+- **enablers**: Dependency names (regex supported). The plugin is enabled if a match is found in the `dependencies` or `devDependencies` in `package.json`
+- **isEnabled**: Optional function that replaces the `enablers` check. Implement it only if a dependency in `package.json` isn't enough to tell whether the plugin should be enabled
 - **entry**: File patterns added as entry files
 
 ## Config File Parsing (NYC)
 
-```javascript
-const title = 'nyc';
-const enablers = ['nyc'];
-const isEnabled = ({ dependencies }) => hasDependency(dependencies, enablers);
-const config = ['.nycrc', '.nycrc.{json,yml,yaml}', 'nyc.config.{js,cjs,mjs}', 'package.json'];
+```ts
+import { toModule } from '../../util/input.js';
+import type { NycConfig } from './types.js';
+import type { Plugin, ResolveConfig } from '../../types/config.js';
 
-const resolveConfig = config => {
+const title = 'nyc';
+
+const enablers = ['nyc'];
+
+const config = [
+  '.nycrc',
+  '.nycrc.{json,yml,yaml}',
+  'nyc.config.{js,cjs,mjs}',
+  'package.json',
+];
+
+const resolveConfig: ResolveConfig<NycConfig> = config => {
   const extend = config?.extends ?? [];
   const requires = config?.require ?? [];
   return [extend, requires].flat().map(id => toModule(id));
 };
 
-const plugin = { title, enablers, isEnabled, config, resolveConfig };
+const plugin: Plugin = {
+  title,
+  enablers,
+  config,
+  resolveConfig,
+};
+
+export default plugin;
 ```
 
 - **config**: Configuration file locations
@@ -48,24 +74,62 @@ const plugin = { title, enablers, isEnabled, config, resolveConfig };
 
 ## Entry Pattern Customization (Mocha)
 
-```javascript
+```ts
 const entry = ['**/test/*.{js,cjs,mjs}'];
 
-const resolveConfig = localConfig => {
+const resolveConfig: ResolveConfig<MochaConfig> = localConfig => {
   const entryPatterns = localConfig.spec ? [localConfig.spec].flat() : entry;
   return entryPatterns.map(id => toEntry(id));
+};
+
+export default {
+  entry,
+  resolveConfig,
 };
 ```
 
 ## AST Processing (Astro)
 
-```javascript
-const resolveFromAST = (program) => {
+```ts
+import type { Program } from 'oxc-parser';
+import {
+  findCallArg,
+  getDefaultImportName,
+  getImportMap,
+  getPropertyValues,
+} from '../../typescript/ast-helpers.ts';
+
+const title = 'Astro';
+
+const production = [
+  'src/pages/**/*.{astro,mdx,js,ts}',
+  'src/content/**/*.mdx',
+  'src/middleware.{js,ts}',
+  'src/actions/index.{js,ts}',
+];
+
+const getComponentPaths = (program: Program) => {
+  const importMap = getImportMap(program);
+  const importName = getDefaultImportName(importMap, '@astrojs/starlight');
+  if (!importName) return new Set<string>();
+  const starlightConfig = findCallArg(program, importName);
+  return getPropertyValues(starlightConfig, 'components');
+};
+
+const resolveFromAST: ResolveFromAST = (program: Program) => {
   const componentPaths = getComponentPaths(program);
   return [...production, ...componentPaths].map(id =>
     toEntry(id, { production: true })
   );
 };
+
+const plugin: Plugin = {
+  title,
+  production,
+  resolveFromAST,
+};
+
+export default plugin;
 ```
 
 `resolveFromAST` accesses dynamic configuration values not available in parsed objects.
@@ -74,8 +138,8 @@ When `resolveFromAST` returns a plain array, including `[]`, Knip combines it wi
 
 ## Custom Resolution (Fallback)
 
-```javascript
-const resolve = async options => {
+```ts
+const resolve: Resolve = async options => {
   return toDependency('troublesome', { optional: true });
 };
 ```
@@ -84,13 +148,14 @@ const resolve = async options => {
 
 ```sh
 cd packages/knip
-npm create-plugin --name tool
+pnpm create-plugin --name tool
 ```
 
 Generates source, test files, and fixtures. Run tests:
 
 ```sh
 node --test test/plugins/tool.test.ts
+bun test test/plugins/tool.test.ts
 ```
 
 ## Supported Config Formats
@@ -101,4 +166,4 @@ JSON, YAML, TOML, JavaScript, TypeScript, plain text.
 
 - Use `entry` instead of `config` when the config file has no entry-point options or string dependency references; Knip would only add the `config` files as entry files anyway
 - Input helpers such as `toModule`, `toEntryPath` and `toEntry` tell Knip what a plugin found and how to handle it; choose the helper that matches the tool's input (see Inputs). The earlier `toDeferResolve` / `toProductionEntry` helpers no longer exist in the 6.55.0 docs
-- Source: https://knip.dev/writing-a-plugin (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/writing-a-plugin (knip@6.57.0 docs, retrieved 2026-12-23)

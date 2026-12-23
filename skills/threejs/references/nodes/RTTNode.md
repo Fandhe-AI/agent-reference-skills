@@ -6,7 +6,7 @@ Takes another node and uses it with a `QuadMesh` to render into a texture (RTT).
 
 ```js
 class RTTNode extends TextureNode {
-	constructor( node, width = null, height = null, options = {} ) {}
+	constructor( node = null, width = null, height = null, options = {} ) {}
 }
 ```
 
@@ -14,7 +14,7 @@ class RTTNode extends TextureNode {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `node` | `Node` | — | The node to render a texture with |
+| `node` | `Node \| null` | `null` | The node to render a texture with. If none is applied, no resources are allocated and the node references the texture of its base node (used by clones) |
 | `width` | `number` | `null` | Width of the internal render target; if not applied, it is resized automatically |
 | `height` | `number` | `null` | Height of the internal render target |
 | `options.type` | `number` | `HalfFloatType` | The texture type |
@@ -23,10 +23,10 @@ class RTTNode extends TextureNode {
 | `autoResize` | `boolean` (readonly) | `true` | Whether the render target is resized automatically |
 | `autoUpdate` | `boolean` | `true` | Whether the texture updates automatically |
 | `textureNeedsUpdate` | `boolean` | `true` | Whether the texture requires an update |
-| `renderTarget` | `RenderTarget` | — | The render target |
+| `renderTarget` | `RenderTarget \| null` | — | The render target |
 | `value` | `Texture` | — | Texture of the internal render target (overrides `TextureNode#value`) |
 | `isRTTNode` | `boolean` (readonly) | `true` | Type-testing flag |
-| `updateBeforeType` | `string` | `'frame'` | `NodeUpdateType.FRAME`; the texture is updated once per frame in `updateBefore` |
+| `updateBeforeType` | `string` | `'frame'` | `NodeUpdateType.FRAME`; the texture is updated once per frame in `updateBefore`. Nodes without a node to render (e.g. clones) don't update (`NodeUpdateType.NONE`) |
 
 ## Methods
 
@@ -40,7 +40,7 @@ class RTTNode extends TextureNode {
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/RTTNode.html (three.js r186, `src/nodes/utils/RTTNode.js`)
+- Source: https://threejs.org/docs/pages/RTTNode.html (three.js r188, `src/nodes/utils/RTTNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - The docs list `width` / `height` as properties with default `null`.
 
 ## Related

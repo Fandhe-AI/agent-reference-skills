@@ -25,8 +25,9 @@ HTTP API operations of the `session` tag for creating, listing, reading, updatin
 | POST | `/api/session/{sessionID}/move` | `session.move` | Move session |
 | PUT | `/api/session/{sessionID}/environment` | `session.environment` | Set session environment |
 | POST | `/api/session/{sessionID}/view` | `session.view` | View session |
+| GET | `/api/experimental/session/{sessionID}/asset` | `experimental.session.asset` | List session assets |
 
-Excerpt from openapi.json (v2.5.1), operation `session.switchAgent`:
+Excerpt from openapi.json (v2.6.7), operation `session.switchAgent`:
 
 ```json
   {
@@ -402,11 +403,68 @@ Request body (`application/json`, required):
 | 401 | UnauthorizedError | UnauthorizedErrorEncoded |
 | 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
 
+### experimental.session.asset
+
+`GET /api/experimental/session/{sessionID}/asset` — Experimental: may change without compatibility guarantees. Behind the session_asset flag; 503 while it is off. List the images, videos, audio files and documents a session's transcript shows, oldest first: user attachments, tool files, documents the read tool read, generated media, files finished replies name that exist, and media files and documents the write tool wrote. Text files, as Markdown, plain text and code, are not listed. Leaves out messages at or after a staged revert. session.asset.added, session.asset.updated and session.asset.removed events keep a listed session current; staging or clearing a revert changes what this returns without them, so list again on session.revert.staged and session.revert.cleared.
+
+| Parameter | In | Type | Required | Description |
+|-----------|----|------|----------|-------------|
+| sessionID | path | Session.ID | yes | — |
+| type | query | SessionAsset.Type \| SessionAsset.Type[] | no | Only these types. Repeat it for several, as in type=image&type=video. |
+| order | query | SessionAsset.Order | no | asc, oldest first (the default), or desc, newest first. |
+| counts | query | `true` \| `false` | no | When true, also return how many images, videos, audio files and documents match the other filters, for tab badges. |
+| source | query | SessionAsset.Source | no | — |
+| messageID | query | Session.Message.ID | no | Only the assets this message shows. |
+| distinct | query | `true` \| `false` | no | Only the first appearance of each file, by key, whatever the order. Defaults to false. |
+| limit | query | string | no | Maximum number of assets to return. Defaults to 100. |
+| cursor | query | SessionAsset.ListCursor | no | Opaque cursor from a previous page's cursor.next, with the same filters. |
+
+| Status | Description | Schema |
+|--------|-------------|--------|
+| 200 | SessionAsset.ListResponse | SessionAsset.ListResponse |
+| 400 | InvalidRequestError | InvalidRequestErrorEncoded |
+| 401 | UnauthorizedError | UnauthorizedErrorEncoded |
+| 404 | SessionNotFoundError | SessionNotFoundErrorEncoded |
+| 500 | UnknownError | UnknownErrorEncoded |
+| 503 | ServiceUnavailableError | ServiceUnavailableErrorEncoded |
+
+`SessionAsset.ListResponse`: `{ data: SessionAsset.Info[], cursor: { next?: SessionAsset.ListCursor | null }, counts?: SessionAsset.Counts | null }`. `SessionAsset.Counts` has the numbers `image`, `video`, `audio` and `document`.
+
+`SessionAsset.Info`:
+
+| Name | Type | Required | Description |
+|------|------|----------|-------------|
+| id | string | yes | Stable for the same message and slot: `<messageID>:file:<index>`, `<messageID>:attachment:<index>`, `<messageID>:tool:<callID>:<index>`, `<messageID>:read:<callID>`, `<messageID>:generated:<index>`, `<messageID>:text:<part>:<index>` (counted from 0 among the reply's text parts and the files each names) or `<messageID>:written:<callID>`. Nested read and written slots append `:<index>` for the call within execute. |
+| sessionID | Session.ID | yes | — |
+| messageID | Session.Message.ID | yes | — |
+| callID | string | no | The tool call that produced it. |
+| source | SessionAsset.Source | yes | — |
+| type | SessionAsset.Type | yes | — |
+| mime | string | yes | — |
+| name | string | no | — |
+| key | string | yes | The same for every appearance of one file: `file:<environmentID>:<path>` for a file on disk, `sha256:<hex>` for bytes with no file behind them. |
+| blobID | Blob.ID | no | The blob holding its bytes; read them from /api/experimental/blob/:blobID/content. |
+| path | string | no | The file's absolute path in its environment. When both are set, the file is current and blobID holds the bytes as they were shown. |
+| environmentID | string | no | Where path is: local for the server's own disk, or a workspace or paired machine ID. |
+| bytes | number | no | — |
+| size | Blob.Size | no | — |
+| durationMs | number | no | — |
+| text | string | no | How a reply named the file, as written, so a client can place it under the text that names it. |
+| time | SessionAsset.Time | yes | — |
+
+| Schema | Values | Description |
+|--------|--------|-------------|
+| SessionAsset.Type | `image` \| `video` \| `audio` \| `document` | document is a PDF, office, iWork, OpenDocument, EPUB, RTF or ZIP file. Text files, as Markdown, plain text and code, are not assets. |
+| SessionAsset.Source | `user` \| `tool` \| `generated` \| `reply` \| `written` | Where it came from: a user attachment (inline, or sent as a path), a tool's output (a file it returned, or a document the read tool read), an image or video generation, a file a finished reply names, or a file the write tool wrote. |
+| SessionAsset.Order | `asc` \| `desc` | — |
+
 ## Notes
 
-- `experimental.session.stats`, `experimental.session.import` and `experimental.session.export` carry the `session` tag but live under `/api/experimental/`; treat them as unstable (see `experimental.md`).
+- `experimental.session.stats`, `experimental.session.import`, `experimental.session.export` and `experimental.session.asset` carry the `session` tag but live under `/api/experimental/`; treat them as unstable (see `experimental.md`).
+- `experimental.session.asset` was added after v2.5.1.
 - `$ref` schema names (for example `Session.Info`, `Session.ID`) are defined under `components.schemas` of the OpenAPI document and are not expanded here.
 - This is the OpenCode server HTTP API. The Claude Code and Codex products have different server surfaces (anthropic-claude-code, openai-codex).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

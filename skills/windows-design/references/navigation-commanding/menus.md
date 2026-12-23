@@ -15,18 +15,18 @@
 ```
 
 ```xaml
-<muxc:MenuBar>
-    <muxc:MenuBarItem Title="File">
+<MenuBar>
+    <MenuBarItem Title="File">
         <MenuFlyoutItem Text="Open..."/>
         <MenuFlyoutItem Text="Save"/>
         <MenuFlyoutSeparator />
         <MenuFlyoutItem Text="Exit"/>
-    </muxc:MenuBarItem>
-    <muxc:MenuBarItem Title="Edit">
+    </MenuBarItem>
+    <MenuBarItem Title="Edit">
         <MenuFlyoutItem Text="Undo"/>
         <MenuFlyoutItem Text="Cut"/>
-    </muxc:MenuBarItem>
-</muxc:MenuBar>
+    </MenuBarItem>
+</MenuBar>
 ```
 
 ## Options / Props
@@ -35,6 +35,7 @@
 |------|------|-------------|
 | MenuFlyoutItem | element | Performs an immediate action |
 | MenuFlyoutSubItem | element | Contains a cascading list of menu items |
+| SplitMenuFlyoutItem | element | Performs a common default action, with a few related variations in a submenu; requires Windows App SDK 1.8.6 or later (API details: windows-winui-controls) |
 | ToggleMenuFlyoutItem | element | Switches an option on or off |
 | RadioMenuFlyoutItem | element | Switches between mutually exclusive items (set `GroupName`) |
 | MenuFlyoutSeparator | element | Visually separates menu items |
@@ -50,6 +51,7 @@ Provide icons for the most commonly used items, items with a standard or well-kn
 
 - Package: `Microsoft.UI.Xaml.Controls.MenuFlyout`, `MenuBar`, `MenuBarItem` (WinUI 3). Distinct from Ark UI / Chakra UI `Menu`, and HTML `<menu>`.
 - To decide when to use a menu flyout vs. a context menu vs. a `CommandBarFlyout`, see [Menus and context menus](./menus-and-context-menus.md).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/menus (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
 
 ## Related
 

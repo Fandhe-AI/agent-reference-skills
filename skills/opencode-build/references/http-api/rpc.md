@@ -12,7 +12,7 @@ Dispatch a method to a plugin-registered RPC at a location.
 |--------|------|-------------|---------|
 | POST | `/api/rpc/{rpcID}/{method}` | `rpc.call` | Call a plugin RPC |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -165,6 +165,7 @@ Request body (required, application/json): `Rpc.Input`.
 ## Notes
 
 - OpenCode plugins are distinct from Claude Code plugins (anthropic-claude-code / anthropic-claude-code-extend / anthropic-claude-code-admin).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

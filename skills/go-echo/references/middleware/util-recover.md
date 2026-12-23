@@ -27,6 +27,7 @@ e.Use(middleware.RecoverWithConfig(middleware.RecoverConfig{
 ## Notes
 
 - Should typically be registered early with `e.Use()` so it wraps as much of the chain as possible.
+- Since v5.5.0, a negative `StackSize` is rejected when the middleware is built instead of panicking during recovery: `RecoverWithConfig` panics and `RecoverConfig.ToMiddleware` returns an error. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/middleware/recover.go (fetched 2026-12-23).
 
 ## Related
 

@@ -35,6 +35,7 @@ e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
 - Combining wildcard origin (`"*"`) with `AllowCredentials: true` is a vulnerability: it would reflect any request's `Origin` back in `Access-Control-Allow-Origin`, allowing credentialed cross-origin requests from any site. Echo prevents this configuration by panicking/erroring.
 - For dynamic origin validation use `UnsafeAllowOriginFunc` and validate carefully, since attackers may register deceptive domain names.
 - Source-only (cors.go, v5.3.1 -> v5.4.0; not in the CHANGELOG or docs): a request counts as a preflight only when it is `OPTIONS` and has both `Origin` and `Access-Control-Request-Method` headers. Non-CORS `OPTIONS` requests, and `OPTIONS` without `Origin`, now continue to `next(c)` instead of short-circuiting with 204.
+- Since v5.5.0, when a request origin matches an `AllowOrigins` entry but differs in case, `Access-Control-Allow-Origin` returns the origin as sent, not the configured spelling (which browsers rejected). Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/middleware/cors.go (fetched 2026-12-23).
 
 ## Related
 

@@ -21,7 +21,7 @@ scene.add(camera);
 | `right` | `number` | `1` | Right plane of the frustum |
 | `top` | `number` | `1` | Top plane of the frustum |
 | `bottom` | `number` | `-1` | Bottom plane of the frustum |
-| `near` | `number` | `0.1` | Near clipping plane (can be `0`) |
+| `near` | `number` | `0.1` | Near clipping plane (must be < far; `0` and negative values are valid) |
 | `far` | `number` | `2000` | Far clipping plane (must be > near) |
 | `zoom` | `number` | `1` | Zoom factor |
 | `view` | `Object \| null` | `null` | Frustum window specification; set via `setViewOffset()` |
@@ -38,7 +38,8 @@ scene.add(camera);
 ## Notes
 
 - Call `updateProjectionMatrix()` after changing any frustum property.
-- Unlike `PerspectiveCamera`, `near` can be `0` for orthographic cameras.
+- Unlike `PerspectiveCamera`, `near` can be `0` or negative for orthographic cameras.
+- Source: https://threejs.org/docs/pages/OrthographicCamera.html (three.js r188, `src/cameras/OrthographicCamera.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 
