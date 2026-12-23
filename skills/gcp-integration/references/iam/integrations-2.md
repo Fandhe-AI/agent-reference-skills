@@ -22,7 +22,6 @@ gcloud iam roles describe roles/integrations.admin
 
 | Permission | Roles |
 |---|---|
-| `integrations.securityExecutions.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.securityIntegrationAdmin` |
 | `integrations.securityExecutions.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/integrations.securityIntegrationAdmin` (+1 service agent role) |
 | `integrations.securityIntegTempVers.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.securityIntegrationAdmin` |
 | `integrations.securityIntegTempVers.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.securityIntegrationAdmin` |
@@ -52,10 +51,10 @@ gcloud iam roles describe roles/integrations.admin
 | `integrations.templates.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
 | `integrations.templates.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor`, `roles/integrations.integrationViewer` |
 | `integrations.templates.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor`, `roles/integrations.integrationViewer` |
-| `integrations.templates.share` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
-| `integrations.templates.unshare` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
+| `integrations.templates.share` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
+| `integrations.templates.unshare` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
 | `integrations.templates.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
-| `integrations.templates.use` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
+| `integrations.templates.use` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
 | `integrations.testCases.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
 | `integrations.testCases.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/integrations.admin`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor` |
 | `integrations.testCases.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/integrations.admin`, `roles/integrations.viewer`, `roles/iam.supportUser`, `roles/integrations.integrationAdmin`, `roles/integrations.integrationEditor`, `roles/integrations.integrationInvoker`, `roles/integrations.integrationViewer` (+1 service agent role) |
@@ -65,7 +64,7 @@ gcloud iam roles describe roles/integrations.admin
 
 ## Notes
 
-- Roles and permissions of the `integrations` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `integrations` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/integrations (CC BY 4.0; https://developers.google.com/site-policies)
 

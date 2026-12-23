@@ -1027,12 +1027,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `certificateStatus` | string enum | Status of the certificate Values: `STATE_UNSPECIFIED`, `ACTIVE`, `EXPIRED`. |
-| `credentialId` | string | Immutable. Credential id that will be used to register with trawler |
+| `credentialId` | string | Output only. Server-generated credential ID used to register the certificate with trawler. Caller-supplied values are ignored. |
 | `description` | string | Description of the certificate |
 | `displayName` | string | Required. Name of the certificate |
 | `name` | string | Output only. Auto generated primary key |
 | `rawCertificate` | GoogleCloudIntegrationsV1alphaClientCertificate | Input only. Raw client certificate which would be registered with trawler |
-| `requestorId` | string | Immutable. Requestor ID to be used to register certificate with trawler |
+| `requestorId` | string | Output only. Server-generated requestor ID used to register the certificate with trawler. Caller-supplied values are ignored. |
 | `validEndTime` | string (google-datetime) | Output only. The timestamp after which certificate will expire |
 | `validStartTime` | string (google-datetime) | Output only. The timestamp after which certificate will be valid |
 
@@ -1950,7 +1950,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `integrations` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/integrations.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/integrations.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `integrations` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/integrations.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/integrations.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
