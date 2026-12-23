@@ -8,6 +8,8 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replicat
 
 After you configure S3 Tables replication, you can monitor replica status to verify what's replicated. You can check replication status in the Amazon S3 console on the source table's **Management** tab, or by using the AWS CLI. For more information, see [Setting up S3 Tables replication](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html).This topic explains how to monitor replication and understand the different status values that indicate whether replication is completed, in progress, or has failed.
 
+To monitor many replicated tables at once, you can also turn on S3 Tables replication metrics in Amazon CloudWatch. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
 ### Monitoring replication status
 
 Replication jobs run continuously for your replicated tables. You can query the status of replication with the GetTableReplicationStatus API or view it in the Amazon S3 console.
@@ -91,7 +93,7 @@ If the failure message is `The destination table has been detached from replicat
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-managing.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-managing.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-managing.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 
 ## Related
 
@@ -100,6 +102,7 @@ If the failure message is `The destination table has been detached from replicat
 - [Replicating S3 tables](./s3-tables-replication-tables.md)
 - [How S3 Tables replication works](./s3-tables-replication-how-replication-works.md)
 - [Setting up S3 Tables replication](./s3-tables-replication-setting-up.md)
+- [Using S3 Tables replication metrics](./s3-tables-replication-metrics.md)
 - [Disassociating a replica table from replication](./s3-tables-replication-disassociate.md)
 - [Directly ingest data into S3 Tables using PutRows](./s3-tables-putrows.md)
 - [How PutRows works](./s3-tables-putrows-how-it-works.md)

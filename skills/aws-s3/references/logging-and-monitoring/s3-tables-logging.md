@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.
 
 ## Signature / Usage
 
- Amazon S3 is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service. CloudTrail captures all API calls for Amazon S3 as events. Using the information collected by CloudTrail, you can determine the request that was made to Amazon S3, the IP address from which the request was made, when it was made, and additional details. When a supported event activity occurs in Amazon S3, that activity is recorded in a CloudTrail event. You can use AWS CloudTrail trail to log management events and data events for S3 Tables. For more information, see [Amazon S3 CloudTrail events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) and [What is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) in the *AWS CloudTrailUser Guide*.
+ Amazon S3 is integrated with AWS CloudTrail, a service that provides a record of actions taken by a user, role, or an AWS service. CloudTrail captures all API calls for Amazon S3 as events. Using the information collected by CloudTrail, you can determine the request that was made to Amazon S3, the IP address from which the request was made, when it was made, and additional details. When a supported event activity occurs in Amazon S3, that activity is recorded in a CloudTrail event. You can use AWS CloudTrail trail to log management events and data events for S3 Tables. For more information, see [Amazon S3 CloudTrail events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html) and [What is AWS CloudTrail?](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html) in the *AWS CloudTrailUser Guide*. S3 Tables also delivers these events to Amazon EventBridge, so you can create rules that react to them. For more information, see [Monitoring S3 Tables with Amazon EventBridge](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.html).
 
 ### CloudTrail management events for S3 Tables
 
@@ -134,10 +134,13 @@ Server access logs provide detailed records about the requests that are made to 
 **Amazon CloudWatch Alarms**  
 Using Amazon CloudWatch alarms, you watch a single metric over a time period that you specify. If the metric exceeds a given threshold, a notification is sent to an Amazon SNS topic or AWS Auto Scaling policy. CloudWatch alarms do not invoke actions because they are in a particular state. Rather, the state must have changed and been maintained for a specified number of periods. For more information, see [Monitoring metrics with Amazon CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html).
 
+**Amazon EventBridge**  
+S3 Tables sends events to EventBridge when S3 Tables APIs are called, such as when a table is created or data is committed to a table. You can create EventBridge rules that route these events to targets to automate workflows. For more information, see [Monitoring S3 Tables with Amazon EventBridge](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.html).
+
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29): merged as "Logging and monitoring for S3 Tables" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-logging.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-monitoring-overview.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17): merged as "Logging and monitoring for S3 Tables" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-log-files.html (retrieved 2026-12-02): it is the CloudTrail log file example for a table maintenance management event, which this page's `TablesMaintenanceEvent` section refers to.
 - Corrected from the official docs: the source says "[`PutBucketPolicy`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3TableBuckets_PutBucketPolicy.html)"; the S3 Tables API model https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3tables/service/2018-05-10/s3tables-2018-05-10.json (commit of 2026-12-22, retrieved 2026-12-23; bundled in this skill's `references/api/s3tables/operations-1.md`) defines the operation `PutTableBucketPolicy` and no operation `PutBucketPolicy`, so the operation name and link use `PutTableBucketPolicy`.
 
@@ -145,6 +148,7 @@ Using Amazon CloudWatch alarms, you watch a single metric over a time period tha
 
 - [logging-and-monitoring](./README.md)
 - [AWS CloudTrail data event log file examples for S3 Tables](./s3-tables-log-files.md)
+- [Monitoring S3 Tables with Amazon EventBridge](./s3-tables-eventbridge.md)
 - [Logging requests for S3 Tables using server access logging](./s3-tables-server-logs.md)
 - [Monitoring metrics with Amazon CloudWatch](./s3-tables-cloudwatch-metrics.md)
 - [Metrics and dimensions](./s3-tables-metrics-dimensions.md)

@@ -78,6 +78,7 @@ Each replication configuration contains:
 - **IAM role** – The role that Amazon S3 assumes to perform replication operations
 - **Rules** – One or more replication rules (limited to 1 rule at launch). Each rule contains:
   - **Destinations** – List of destination table bucket ARNs (up to 5 destinations)
+  - **Metrics** – (Optional) Whether S3 Tables publishes replication metrics to CloudWatch for each destination. Metrics are opt in. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
   - **Status** – Whether the rule is enabled or disabled
 - **Version token** – A token used to prevent write conflicts when updating configurations
 
@@ -112,6 +113,8 @@ This procedure shows you how to create a table bucket replication configuration 
    1. In the **Table bucket ARN** field, enter the ARN of the destination table bucket. The format is: `arn:aws:s3tables:{{region}}:{{account-id}}:bucket/{{table-bucket-name}}`
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
+
+   1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
 
    1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
@@ -153,6 +156,8 @@ This procedure shows you how to create a table-level replication configuration u
    1. In the **Table bucket ARN** field, enter the ARN of the destination table bucket. The format is: `arn:aws:s3tables:{{region}}:{{account-id}}:bucket/{{table-bucket-name}}`
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
+
+   1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
 
    1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
@@ -432,10 +437,10 @@ If you are replicating to a different AWS account, the destination account must 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Corrected from the official docs: the source writes the Regions of the replication role permissions policy as `{{us-east-2}}` for both the source bucket `amzn-s3-demo-table-bucket-source` and the destination bucket `amzn-s3-demo-table-bucket-destination`, while the KMS statements for the same role on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) use `{{us-east-1}}` for that source bucket and `{{us-west-2}}` for that destination bucket; the role policy uses those Regions.
-- Corrected from the official docs: the source writes the cross-account destination bucket in the Step 2 bucket policy as `{{us-east-2}}` `{{amzn-s3-demo-table-bucket-cross-account-destination}}` and in the `put-table-bucket-policy` command as `{{us-west-2}}` `{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}}`, while the Step 1 replication role permissions policy and its KMS statement on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-02) name the destination bucket in account `{{444455556666}}` as `{{us-west-2}}` `{{amzn-s3-demo-table-bucket-destination}}`; Step 2 uses that bucket so that the role policy and the destination bucket policy name the same bucket.
-- Omitted: "Step 3: Create a replication configuration" (the bucket-level and table-level replication configuration examples, the `put-table-bucket-replication` and `put-table-replication` commands, and their expected outputs). The source table buckets, destination table buckets and Regions in those examples do not match the replication role permissions policy (Step 1) or the destination bucket policy (Step 2) on this page.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Corrected from the official docs: the source writes the Regions of the replication role permissions policy as `{{us-east-2}}` for both the source bucket `amzn-s3-demo-table-bucket-source` and the destination bucket `amzn-s3-demo-table-bucket-destination`, while the KMS statements for the same role on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-24) use `{{us-east-1}}` for that source bucket and `{{us-west-2}}` for that destination bucket; the role policy uses those Regions.
+- Corrected from the official docs: the source writes the cross-account destination bucket in the Step 2 bucket policy as `{{us-east-2}}` `{{amzn-s3-demo-table-bucket-cross-account-destination}}` and in the `put-table-bucket-policy` command as `{{us-west-2}}` `{{{{amzn-s3-demo-table-bucket-cross-account-destination}}}}`, while the Step 1 replication role permissions policy and its KMS statement on the same page (https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-setting-up.html, retrieved 2026-12-24) name the destination bucket in account `{{444455556666}}` as `{{us-west-2}}` `{{amzn-s3-demo-table-bucket-destination}}`; Step 2 uses that bucket so that the role policy and the destination bucket policy name the same bucket.
+- Omitted: "Step 3: Create a replication configuration" (the bucket-level and table-level replication configuration examples, the `put-table-bucket-replication` and `put-table-replication` commands, their expected outputs, and the paragraph about adding a `metrics` element that refers to those examples). The source table buckets, destination table buckets and Regions in those examples do not match the replication role permissions policy (Step 1) or the destination bucket policy (Step 2) on this page.
 - The example policies that use `"Resource": "*"` (the KMS permissions in the replication role policy) are verbatim from the source and are intentionally broad; narrow `Resource` to the specific KMS key ARNs for real use.
 
 ## Related
@@ -445,6 +450,7 @@ If you are replicating to a different AWS account, the destination account must 
 - [Replicating S3 tables](./s3-tables-replication-tables.md)
 - [How S3 Tables replication works](./s3-tables-replication-how-replication-works.md)
 - [Managing S3 Tables replication](./s3-tables-replication-managing.md)
+- [Using S3 Tables replication metrics](./s3-tables-replication-metrics.md)
 - [Disassociating a replica table from replication](./s3-tables-replication-disassociate.md)
 - [Directly ingest data into S3 Tables using PutRows](./s3-tables-putrows.md)
 - [How PutRows works](./s3-tables-putrows-how-it-works.md)

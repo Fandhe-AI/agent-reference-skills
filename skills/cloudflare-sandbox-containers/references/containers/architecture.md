@@ -48,7 +48,7 @@ The first block above is an ASCII summary of the official lifecycle diagram; the
 
 - Example routing: a Worker calls `env.MY_CONTAINER.getByName("session-1337")`, which brings up a Durable Object that calls `this.ctx.container.start({ image: this.ctx.container.images.base, enableInternet: false })`. Cloudflare selects a suitable location (in the official example, Buenos Aires). A later request for the same name routes to the same location while the instance is running; if it has stopped, the Durable Object can start a new instance in an eligible location that may differ.
 - Migration: the deprecated `Container` class from `@cloudflare/containers` (with `sleepAfter`, `onStart`, `onStop`, `onError`) is replaced by application code around `ctx.container`. See api-comparison.md.
-- Source: https://developers.cloudflare.com/containers/concepts/architecture/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
+- Source: https://developers.cloudflare.com/containers/concepts/architecture/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24).
 
 ### State
 
