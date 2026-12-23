@@ -90,8 +90,7 @@ Earlier shutdowns: Codex models (`code-davinci-002`, `code-cushman-002`) retired
 
 ## Notes
 
-- Updated 2026-12-23: the Jan 14, 2027 rows list the undated aliases as the official table does (https://developers.openai.com/api/docs/deprecations, `.md` twin retrieved 2026-12-23).
-- Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-23). Always re-check the live page before relying on a specific shutdown date.
+- Source: https://developers.openai.com/api/docs/deprecations (Markdown twin, retrieved 2026-12-23). Always re-check the live page before relying on a specific shutdown date. The Jan 14, 2027 rows list the undated aliases as the official table does (updated 2026-12-23).
 - To monitor shutdowns programmatically, call `GET /v1/models` (List models) or Retrieve model and read each model's optional `shutdown_date` field: a `YYYY-MM-DD` string, or `null` if no shutdown date has been announced.
 - In some cases developers may be able to provision dedicated capacity for continued access after a model's shutdown date (contact sales).
 - Sora 2 / Videos API ended 2026-09-24, and the Assistants API ended 2026-08-26 — see the dedicated migration path for the latter.
