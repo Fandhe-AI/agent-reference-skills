@@ -87,6 +87,7 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/se
 | `organizations:PutResourcePolicy` | Grants permission to create or update a resource policy | Permissions management, Write | resourcepolicy\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `organizations:RegisterDelegatedAdministrator` | Grants permission to register the specified member account to administer the Organizations features of the AWS service that is specified by ServicePrincipal | Write | account\* | `aws:ResourceTag/${TagKey}`, `organizations:ServicePrincipal` |
 | `organizations:RemoveAccountFromOrganization` | Grants permission to remove the specified account from the organization | Write | account\* | `aws:ResourceTag/${TagKey}` |
+| `organizations:ResendOneTimePasscode` | Grants permission to resend the one-time passcode | Write | handshake | not listed |
 | `organizations:TagResource` | Grants permission to add one or more tags to the specified resource | Tagging, Write | account, organizationalunit, policy, resourcepolicy, responsibilitytransfer, root | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `organizations:PolicyType`, `organizations:TransferDirection`, `organizations:TransferType` |
 | `organizations:TerminateResponsibilityTransfer` | Grants permission to end the transfer for a responsibility to or from your organization | Write | responsibilitytransfer\* | `aws:ResourceTag/${TagKey}`, `organizations:TransferDirection`, `organizations:TransferType` |
 | `organizations:UntagResource` | Grants permission to remove one or more tags from the specified resource | Tagging, Write | account, organizationalunit, policy, resourcepolicy, responsibilitytransfer, root | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `organizations:PolicyType`, `organizations:TransferDirection`, `organizations:TransferType` |
@@ -128,7 +129,7 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/se
 | `AttachPolicy` | not listed | `organizations:AttachPolicy` |
 | `CancelHandshake` | not listed | `organizations:CancelHandshake` |
 | `CloseAccount` | not listed | `organizations:CloseAccount` |
-| `CreateAccount` | not listed | `organizations:CreateAccount`, `organizations:TagResource` |
+| `CreateAccount` | not listed | `organizations:CreateAccount`, `organizations:MoveAccount`, `organizations:TagResource` |
 | `CreateGovCloudAccount` | not listed | `organizations:CreateGovCloudAccount`, `organizations:TagResource` |
 | `CreateOrganization` | not listed | `organizations:CreateOrganization` |
 | `CreateOrganizationalUnit` | not listed | `organizations:CreateOrganizationalUnit`, `organizations:TagResource` |
@@ -181,6 +182,7 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/se
 | `PutResourcePolicy` | not listed | `organizations:PutResourcePolicy`, `organizations:TagResource` |
 | `RegisterDelegatedAdministrator` | not listed | `organizations:RegisterDelegatedAdministrator` |
 | `RemoveAccountFromOrganization` | not listed | `organizations:RemoveAccountFromOrganization` |
+| `ResendOneTimePasscode` | not listed | `organizations:ResendOneTimePasscode` |
 | `TagResource` | not listed | `organizations:TagResource` |
 | `TerminateResponsibilityTransfer` | not listed | `organizations:TerminateResponsibilityTransfer` |
 | `UntagResource` | not listed | `organizations:UntagResource` |
@@ -190,7 +192,7 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/se
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_organizations.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/organizations/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

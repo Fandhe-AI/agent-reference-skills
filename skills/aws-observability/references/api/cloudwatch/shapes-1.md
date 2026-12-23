@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json
 ---
 
 # Amazon CloudWatch data types (cloudwatch)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudwatch`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json#L9140-L9146 (shape `SlidingWindow`, lines 9140-9146 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json#L9140-L9146 (shape `SlidingWindow`, lines 9140-9146 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudwatch#SlidingWindow": {
@@ -1133,7 +1133,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudwatch/service/2010-08-01/cloudwatch-2010-08-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `AnomalyDetector`: `Namespace` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use SingleMetricAnomalyDetector.Namespace property."); `MetricName` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use SingleMetricAnomalyDetector.MetricName property."); `Dimensions` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use SingleMetricAnomalyDetector.Dimensions property."); `Stat` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use SingleMetricAnomalyDetector.Stat property.").
 
 ## Related

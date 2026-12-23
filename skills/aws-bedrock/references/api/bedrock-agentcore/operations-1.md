@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
 ---
 
 # Amazon Bedrock AgentCore operations (bedrock-agentcore) (part 1/2)
@@ -18,11 +18,11 @@ POST /payments/authorizePaymentIntent HTTP/1.1
 
 ### `AuthorizePaymentIntent`
 
-- Authorize a payment intent with its stored payment connector. Completes provider authorization and transitions the intent to AUTHORIZED (captureStrategy=FUTURE — funds held) or CAPTURED (captureStrategy=INSTANT — funds captured). For Stripe this is a server-side verify of the browser-confirmed authorization; for PayPal/Amazon Pay it is a mandatory server call that produces the authorization/charge-permission. The partnerCallbackResult varies by partner: - Stripe: not required (confirmed client-side) - PayPal: not required - Amazon Pay: amazonCheckoutSessionId (required) Authentication: IAM or OAuth
+- Authorizes a payment intent with its payment connector. For the `FUTURE` capture strategy, the funds are held and the payment intent moves to `AUTHORIZED`. For the `INSTANT` capture strategy, the funds are captured and the payment intent moves to `CAPTURED`.<br>For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.
 - HTTP: `POST /payments/authorizePaymentIntent` (success 200)
 - CLI: `aws bedrock-agentcore authorize-payment-intent`
 - boto3: `authorize_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:AuthorizePaymentIntent`
 - Idempotent
 
 Request (`AuthorizePaymentIntentRequest`):
@@ -32,16 +32,16 @@ Request (`AuthorizePaymentIntentRequest`):
 | `userId` | string | header `X-Amzn-Bedrock-AgentCore-Payments-User-Id` | no | length ..120 | The user ID associated with this payment intent. |
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to authorize (must be in INITIATED status). |
-| `partnerCallbackResult` | string | body | no | length 1..4096; sensitive | Optional callback result returned by the payment partner after browser interaction. Stripe and PayPal do not require it in the current flow; Amazon Pay uses it. |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token to ensure request uniqueness. |
+| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to authorize. The payment intent must be in the `INITIATED` status. |
+| `partnerCallbackResult` | string | body | no | length 1..4096; sensitive | The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:<br>- Amazon Pay - Required. The Amazon Pay checkout session ID.<br>- PayPal - Not required.<br>- Stripe - Not required. The buyer confirms the payment in the browser. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 
 Response (`AuthorizePaymentIntentResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT, if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING), the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it. Its partnerAuthorizationReference carries the provider authorization reference. |
-| `capture` | [Capture](shapes-2.md#capture) | body |  | The capture created when captureStrategy=INSTANT (funds captured at authorization). |
+| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent. Its status is `AUTHORIZED` for the `FUTURE` capture strategy and `CAPTURED` for the `INSTANT` capture strategy. Its `partnerAuthorizationReference` contains the payment provider's authorization reference.<br>For the `INSTANT` capture strategy, if the payment provider accepted the capture but hasn't settled it (capture status `CAPTURE_PENDING`), the payment intent stays `INITIATED`. Call `AuthorizePaymentIntent` again to refresh it. |
+| `capture` | [Capture](shapes-2.md#capture) | body |  | The capture created at authorization, for the `INSTANT` capture strategy. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-3.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
@@ -123,11 +123,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Resource
 
 ### `CancelPaymentIntent`
 
-- Cancel a payment intent. Cancels an intent that has not been captured: a pre-authorization intent is abandoned (CANCELLED), and an authorized (held) intent has its authorization released / voided. Terminal intents (CAPTURED, FAILED, already CANCELLED) cannot be cancelled. Authentication: IAM or OAuth
+- Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the `CREATED`, `INITIATED`, or `AUTHORIZED` status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to `CANCELLED`.<br>Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the `SETUP` capture strategy, cancellation is supported for Stripe only.
 - HTTP: `POST /payments/cancelPaymentIntent` (success 200)
 - CLI: `aws bedrock-agentcore cancel-payment-intent`
 - boto3: `cancel_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:CancelPaymentIntent`
 - Idempotent
 
 Request (`CancelPaymentIntentRequest`):
@@ -138,23 +138,23 @@ Request (`CancelPaymentIntentRequest`):
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
 | `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to cancel. |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token to ensure request uniqueness. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 
 Response (`CancelPaymentIntentResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent (status CANCELLED). |
+| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent, with the status `CANCELLED`. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-3.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
 ### `CapturePaymentIntent`
 
-- Capture previously-authorized funds for a payment intent (FUTURE capture strategy). Settles funds held at Authorize using the intent's partnerAuthorizationReference. Transitions the intent to CAPTURED (full/final) or PARTIALLY_CAPTURED. Not used for INSTANT intents (already captured at Authorize). Supported for Stripe and PayPal. If the provider accepts the capture but has not settled it yet (e.g. PayPal capture status PENDING), the capture is returned with status CAPTURE_PENDING, it is not counted in the intent's capturedAmount, and the intent status is unchanged. Do not retry with a new clientToken: the capture already exists at the provider. Any later CapturePaymentIntent call first refreshes pending captures, and GetPaymentIntent lists them. Authentication: IAM or OAuth
+- Captures funds for a payment intent. For the `FUTURE` capture strategy, this operation captures funds that were held at authorization. For the `SETUP` capture strategy, it charges the saved payment method off-session. You don't call this operation for the `INSTANT` capture strategy, which captures the funds at authorization.<br>The payment intent moves to `CAPTURED` when the full amount is captured, or to `PARTIALLY_CAPTURED` when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization.<br>If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status `PENDING`, the capture is returned with the status `CAPTURE_PENDING`. A pending capture isn't counted in the payment intent's `capturedAmount`, and the payment intent status doesn't change. Don't retry with a new `clientToken`, because the capture already exists with the payment provider. Later `CapturePaymentIntent` calls refresh pending captures, and `GetPaymentIntent` lists them.
 - HTTP: `POST /payments/capturePaymentIntent` (success 200)
 - CLI: `aws bedrock-agentcore capture-payment-intent`
 - boto3: `capture_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:CapturePaymentIntent`
 - Idempotent
 
 Request (`CapturePaymentIntentRequest`):
@@ -164,15 +164,15 @@ Request (`CapturePaymentIntentRequest`):
 | `userId` | string | header `X-Amzn-Bedrock-AgentCore-Payments-User-Id` | no | length ..120 | The user ID associated with this payment intent. |
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status). |
-| `captureAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | body | no |  | The amount to capture. Omit to capture the remaining authorized amount. |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically. An intent can be captured more than once (partial captures), so the service cannot tell a retry from a new capture on its own: the token is what makes them distinguishable. Reuse the same clientToken when retrying the same capture (the original result is returned and the provider is not charged again); a new clientToken always requests a new capture. |
+| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to capture. The payment intent must be in the `AUTHORIZED` or `PARTIALLY_CAPTURED` status, or, for the `SETUP` capture strategy, in the `SAVED` status. |
+| `captureAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | body | no |  | The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the `SETUP` capture strategy, charges the rest of the total amount. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically.<br>Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same `clientToken`: the original result is returned, and the payment provider doesn't charge the buyer again. A new `clientToken` always requests a new capture. |
 
 Response (`CapturePaymentIntentResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up). |
+| `paymentIntent` | [PaymentIntent](shapes-2.md#paymentintent) | body |  | The updated payment intent, with the status `CAPTURED` or `PARTIALLY_CAPTURED` and the updated `capturedAmount`. |
 | `capture` | [Capture](shapes-2.md#capture) | body |  | The capture that was created. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-3.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
@@ -236,11 +236,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `CreateBuyerApprovalUrl`
 
-- Create an opaque URL for collecting buyer approval of the current PaymentIntent version. Authentication: IAM or OAuth
+- Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in `expiresAt`.
 - HTTP: `POST /payments/createBuyerApprovalUrl` (success 201)
 - CLI: `aws bedrock-agentcore create-buyer-approval-url`
 - boto3: `create_buyer_approval_url` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:CreateBuyerApprovalUrl`
 - Idempotent
 
 Request (`CreateBuyerApprovalUrlRequest`):
@@ -250,18 +250,18 @@ Request (`CreateBuyerApprovalUrlRequest`):
 | `userId` | string | header `X-Amzn-Bedrock-AgentCore-Payments-User-Id` | no | length ..120 | The user ID associated with this payment intent. |
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent whose current version requires approval. |
-| `parentOrigin` | string | body | yes | length 1..2048 | The exact origin that is permitted to embed the Buyer Approval widget. |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token used to replay the original created URL response. |
+| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent whose current version the buyer approves. |
+| `parentOrigin` | string | body | yes | length 1..2048 | The exact origin of the web page that is permitted to embed the buyer approval widget. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL. |
 
 Response (`CreateBuyerApprovalUrlResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
-| `paymentIntentId` | string | body | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent the buyer approval URL is for. |
+| `paymentIntentId` | string | body | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent that the buyer approval URL is for. |
 | `paymentIntentVersion` | integer | body | range 1.. | The version of the payment intent that the buyer approves through this URL. |
 | `buyerApprovalUrl` | string | body | length 1..4096; sensitive | The URL that opens buyer approval for the payment intent. |
-| `expiresAt` | timestamp | body |  | Deadline for the first redemption of this URL. |
+| `expiresAt` | timestamp | body |  | The time by which the URL must first be opened. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-3.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
@@ -328,11 +328,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `CreatePaymentIntent`
 
-- Create a new payment intent. A payment intent represents a customer's intention to make a payment. It captures the checkout details (line items, total amount, return URL) and serves as the entry point for the traditional payment flow before a specific connector is selected. Authentication: IAM or OAuth
+- Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. `CreatePaymentIntent` creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment.<br>Before the payment can proceed, the buyer approves the payment intent through the URL that `CreateBuyerApprovalUrl` returns.
 - HTTP: `POST /payments/createPaymentIntent` (success 201)
 - CLI: `aws bedrock-agentcore create-payment-intent`
 - boto3: `create_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:CreatePaymentIntent`
 - Idempotent
 
 Request (`CreatePaymentIntentRequest`):
@@ -342,10 +342,10 @@ Request (`CreatePaymentIntentRequest`):
 | `userId` | string | header `X-Amzn-Bedrock-AgentCore-Payments-User-Id` | no | length ..120 | The user ID associated with this payment intent. |
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `paymentConnectorId` | string | body | yes | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The connector used for this payment intent. |
-| `checkoutDetails` | [PaymentIntentCheckoutDetails](shapes-2.md#paymentintentcheckoutdetails) | body | yes |  | The checkout details for this payment intent including line items and total amount. |
-| `captureStrategy` | [CaptureStrategy](shapes-1.md#capturestrategy) | body | yes |  | The capture timing strategy (INSTANT \| FUTURE). |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token to ensure request uniqueness. |
+| `paymentConnectorId` | string | body | yes | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The ID of the payment connector that processes this payment intent. |
+| `checkoutDetails` | [PaymentIntentCheckoutDetails](shapes-2.md#paymentintentcheckoutdetails) | body | yes |  | The checkout details for this payment intent, including the line items and the total amount. |
+| `captureStrategy` | [CaptureStrategy](shapes-1.md#capturestrategy) | body | yes |  | When the funds are captured. Valid values:<br>- `INSTANT` - Captures the funds when the payment intent is authorized.<br>- `FUTURE` - Holds the funds when the payment intent is authorized, so that you can capture them later with `CapturePaymentIntent`.<br>- `SETUP` - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later `CapturePaymentIntent` calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the `UPTO` amount mode. Supported for Stripe payment connectors only. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 
 Response (`CreatePaymentIntentResponse`):
 
@@ -995,11 +995,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `GetPaymentIntent`
 
-- Get a payment intent by ID. Returns the full payment intent record from the database. Authentication: IAM or OAuth
+- Gets a payment intent, including its checkout details, status, and captures.
 - HTTP: `POST /payments/getPaymentIntent` (success 200)
 - CLI: `aws bedrock-agentcore get-payment-intent`
 - boto3: `get_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:GetPaymentIntent`
 - Read-only
 
 Request (`GetPaymentIntentRequest`):
@@ -1009,7 +1009,7 @@ Request (`GetPaymentIntentRequest`):
 | `userId` | string | header `X-Amzn-Bedrock-AgentCore-Payments-User-Id` | no | length ..120 | The user ID associated with this payment intent. |
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to retrieve. |
+| `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to get. |
 
 Response (`GetPaymentIntentResponse`):
 
@@ -1263,11 +1263,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Resource
 
 ### `InitiatePaymentIntent`
 
-- Initiate the approved payment intent with its stored payment connector. Creates a partner-side payment session only after Buyer Approval is confirmed for the current PaymentIntent version. The connector is selected at CreatePaymentIntent and loaded by the service. Authentication: IAM or OAuth
+- Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.
 - HTTP: `POST /payments/initiatePaymentIntent` (success 200)
 - CLI: `aws bedrock-agentcore initiate-payment-intent`
 - boto3: `initiate_payment_intent` (client `bedrock-agentcore`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:InitiatePaymentIntent`
 - Idempotent
 
 Request (`InitiatePaymentIntentRequest`):
@@ -1278,17 +1278,17 @@ Request (`InitiatePaymentIntentRequest`):
 | `agentName` | string | header `X-Amzn-Bedrock-AgentCore-Payments-Agent-Name` | no | length ..256 | The agent name associated with this request, used for observability. |
 | `paymentManagerArn` | string | body | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
 | `paymentIntentId` | string | body | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent to initiate. |
-| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | Idempotency token to ensure request uniqueness. |
+| `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
 
 Response (`InitiatePaymentIntentResponse`):
 
 | Name | Type | In | Constraints | Description |
 |---|---|---|---|---|
 | `paymentManagerArn` | string | body | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager. |
-| `paymentConnectorId` | string | body | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The ID of the payment connector that was initiated. |
+| `paymentConnectorId` | string | body | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The ID of the payment connector that the payment intent was initiated with. |
 | `paymentIntentId` | string | body | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent that was initiated. |
-| `partnerIntentReference` | string | body | length 1..512 | The partner reference identifier needed for frontend rendering. |
-| `partnerIntentData` | document | body | sensitive | Partner intent data needed for frontend rendering (stringified JSON or encrypted string). For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout Session URL the buyer opens to save a payment method with no charge — the setup Checkout Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent. |
+| `partnerIntentReference` | string | body | length 1..512 | The payment provider's reference for the payment session, which your checkout page uses to show the provider's payment experience. |
+| `partnerIntentData` | document | body | sensitive | The data that your checkout page needs to show the payment provider's payment experience.<br>For the `SETUP` capture strategy, this contains the URL of the Stripe-hosted Checkout Session where the buyer saves a payment method without being charged. `InitiatePaymentIntent` creates this Checkout Session; `CreatePaymentIntent` doesn't. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-3.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
@@ -1343,7 +1343,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 - Executes a command in a runtime session container and streams the output back to the caller. This operation allows you to run shell commands within the agent runtime environment and receive real-time streaming responses including standard output and standard error.<br>To invoke a command, you must specify the agent runtime ARN and a runtime session ID. The command execution supports streaming responses, allowing you to receive output as it becomes available through `contentStart`, `contentDelta`, and `contentStop` events.<br>To use this operation, you must have the `bedrock-agentcore:InvokeAgentRuntimeCommand` permission.
 - HTTP: `POST /runtimes/{agentRuntimeArn}/commands` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `invoke_agent_runtime_command` (client `bedrock-agentcore`)
 - IAM actions: `bedrock-agentcore:InvokeAgentRuntimeCommand`
 
@@ -1407,7 +1407,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 - Executes code within an active code interpreter session in Amazon Bedrock AgentCore. This operation processes the provided code, runs it in a secure environment, and returns the execution results including output, errors, and generated visualizations.<br>To execute code, you must specify the code interpreter identifier, session ID, and the code to run in the arguments parameter. The operation returns a stream containing the execution results, which can include text output, error messages, and data visualizations.<br>This operation is subject to request rate limiting based on your account's service quotas.<br>The following operations are related to `InvokeCodeInterpreter`:<br>- [StartCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StartCodeInterpreterSession.html)<br>- [GetCodeInterpreterSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetCodeInterpreterSession.html)
 - HTTP: `POST /code-interpreters/{codeInterpreterIdentifier}/tools/invoke` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `invoke_code_interpreter` (client `bedrock-agentcore`)
 - IAM actions: `bedrock-agentcore:InvokeCodeInterpreter`, `bedrock-agentcore:StartCodeInterpreterSession`
 
@@ -1435,7 +1435,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 - Operation to invoke a Harness.
 - HTTP: `POST /harnesses/invoke` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `invoke_harness` (client `bedrock-agentcore`)
 - IAM actions: `bedrock-agentcore:InvokeAgentRuntime`, `bedrock-agentcore:InvokeHarness`
 
@@ -1472,11 +1472,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/bedrock-agentcore/2024-02-28/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 7 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/bedrock-agentcore/2024-02-28/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

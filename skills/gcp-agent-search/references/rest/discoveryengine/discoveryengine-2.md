@@ -413,7 +413,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates an Engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1Engine` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1engine), [`GoogleCloudDiscoveryengineV1betaEngine` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaengine), [`GoogleCloudDiscoveryengineV1alphaEngine` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaengine); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `recommendationMetadata`, `similarDocumentsConfig` (v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `similarDocumentsConfig` (v1alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `recommendationMetadata` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.collections.engines.delete`
 
@@ -494,7 +494,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates an Engine
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1Engine` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1engine), [`GoogleCloudDiscoveryengineV1betaEngine` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaengine), [`GoogleCloudDiscoveryengineV1alphaEngine` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaengine); Response: [`GoogleCloudDiscoveryengineV1Engine` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1engine), [`GoogleCloudDiscoveryengineV1betaEngine` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaengine), [`GoogleCloudDiscoveryengineV1alphaEngine` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaengine)
-- Request body fields that not every version has (Discovery documents): `recommendationMetadata`, `similarDocumentsConfig` (v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `similarDocumentsConfig` (v1alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `recommendationMetadata` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.collections.engines.pause`
 

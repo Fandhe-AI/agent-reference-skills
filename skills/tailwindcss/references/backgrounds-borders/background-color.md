@@ -25,7 +25,7 @@ Utilities for controlling an element's background color.
 | `bg-(<custom-property>)` | `background-color: var(<custom-property>);` |
 | `bg-[<value>]` | `background-color: <value>;` |
 
-`bg-<name>` is generated for every entry of the default palette: `bg-black`, `bg-white`, and `bg-<family>-<shade>` for each family and shade below (for example `bg-red-50` is `background-color: var(--color-red-50);`). The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.3; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
+`bg-<name>` is generated for every entry of the default palette: `bg-black`, `bg-white`, and `bg-<family>-<shade>` for each family and shade below (for example `bg-red-50` is `background-color: var(--color-red-50);`). The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.5; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
 
 | Name | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |------|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|

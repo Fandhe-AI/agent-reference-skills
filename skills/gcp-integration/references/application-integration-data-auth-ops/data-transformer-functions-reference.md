@@ -43,8 +43,8 @@ local str2 = f.extVar("inputVar2"); // Access integration input variable "Inputs
 - Jsonnet is purely functional; programs are composed of expressions (https://jsonnet.org/ref/language.html#expressions).
 - The snippet is kept verbatim, including its comments, which name "Inputstr1" while the variable is `inputVar1`. The source tags it `json`; it is a Jsonnet program and is tagged `jsonnet` here.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/configure-data-transformer-script-task
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-transformer-script-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/data-transformer-functions-reference (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-transformer-script-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/data-transformer-functions-reference (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

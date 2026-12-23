@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 12/19)
@@ -36,7 +36,7 @@ Response (`DescribeVirtualEdgeNetworkGatewaysResult`):
 | `VirtualEdgeNetworkGateways` | list<[VirtualEdgeNetworkGateway](shapes-14.md#virtualedgenetworkgateway)> |  | Information about the virtual edge network gateways. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGateways`, lines 59654-59697 of the model file, verbatim): To describe specified virtual edge network gateways
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkGateways`, lines 59819-59862 of the model file, verbatim): To describe specified virtual edge network gateways
 
 ```json
           {
@@ -111,7 +111,7 @@ Response (`DescribeVirtualEdgeNetworkRouteServerPeersResult`):
 | `VirtualEdgeNetworkRouteServerPeers` | list<[VirtualEdgeNetworkRouteServerPeer](shapes-14.md#virtualedgenetworkrouteserverpeer)> |  | Information about the route server peers. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkRouteServerPeers`, lines 59852-59917 of the model file, verbatim): To describe specified route server peers
+Example from the model (`smithy.api#examples` of `DescribeVirtualEdgeNetworkRouteServerPeers`, lines 60017-60082 of the model file, verbatim): To describe specified route server peers
 
 ```json
           {
@@ -206,7 +206,7 @@ Response (`DescribeVolumeAttributeResult`):
 | `ProductCodes` | list<[ProductCode](shapes-8.md#productcode)> |  | A list of product codes. |
 | `VolumeId` | string |  | The ID of the volume. |
 
-Example from the model (`smithy.api#examples` of `DescribeVolumeAttribute`, lines 60072-60085 of the model file, verbatim): To describe a volume attribute
+Example from the model (`smithy.api#examples` of `DescribeVolumeAttribute`, lines 60237-60250 of the model file, verbatim): To describe a volume attribute
 
 ```json
           {
@@ -252,7 +252,93 @@ Response (`DescribeVolumeStatusResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `VolumeStatuses` | list<[VolumeStatusItem](shapes-14.md#volumestatusitem)> |  | Information about the status of the volumes. |
 
-Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60164-60195 of the model file, verbatim): To describe the status of a single volume
+Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60329-60365 of the model file, verbatim): To describe the status of a Multi-AZ volume
+
+```json
+          {
+            "title": "To describe the status of a Multi-AZ volume",
+            "documentation": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "VolumeStatuses": [
+                {
+                  "VolumeStatus": {
+                    "Status": "ok",
+                    "Details": [
+                      {
+                        "Status": "passed",
+                        "Name": "io-enabled"
+                      },
+                      {
+                        "Status": "not-applicable",
+                        "Name": "io-performance"
+                      }
+                    ]
+                  },
+                  "AvailabilityZone": "us-east-1a",
+                  "AvailabilityZoneId": "use1-az1",
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "Actions": [],
+                  "Events": [],
+                  "MultiAvailabilityZoneStatusDetails": {
+                    "ReplicationDataState": "in-sync",
+                    "FailoverReadiness": "ready"
+                  }
+                }
+              ]
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60366-60404 of the model file, verbatim): To describe the status of a Multi-AZ volume that is catching up
+
+```json
+          {
+            "title": "To describe the status of a Multi-AZ volume that is catching up",
+            "documentation": "This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "VolumeStatuses": [
+                {
+                  "VolumeStatus": {
+                    "Status": "ok",
+                    "Details": [
+                      {
+                        "Status": "passed",
+                        "Name": "io-enabled"
+                      },
+                      {
+                        "Status": "not-applicable",
+                        "Name": "io-performance"
+                      }
+                    ]
+                  },
+                  "AvailabilityZone": "us-east-1a",
+                  "AvailabilityZoneId": "use1-az1",
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "Actions": [],
+                  "Events": [],
+                  "MultiAvailabilityZoneStatusDetails": {
+                    "ReplicationDataState": "catching-up",
+                    "FailoverReadiness": "not-ready",
+                    "CatchupProgress": 40,
+                    "CatchupTotalBytes": 10737418240
+                  }
+                }
+              ]
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60405-60436 of the model file, verbatim): To describe the status of a single volume
 
 ```json
           {
@@ -289,7 +375,7 @@ Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 6
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60196-60212 of the model file, verbatim): To describe the status of impaired volumes
+Example from the model (`smithy.api#examples` of `DescribeVolumeStatus`, lines 60437-60453 of the model file, verbatim): To describe the status of impaired volumes
 
 ```json
           {
@@ -327,7 +413,7 @@ Request (`DescribeVolumesRequest`):
 | `VolumeIds` | list<string> | no |  | The volume IDs. If not specified, then all volumes are included in the response. |
 | `IncludeManagedResources` | boolean | no |  | Indicates whether to include managed resources in the output. If this parameter is set to `true`, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden. |
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `attachment.attach-time` - The time stamp when the attachment initiated.<br>- `attachment.delete-on-termination` - Whether the volume is deleted on instance termination.<br>- `attachment.device` - The device name specified in the block device mapping (for example, `/dev/sda1`).<br>- `attachment.instance-id` - The ID of the instance the volume is attached to.<br>- `attachment.status` - The attachment state (`attaching` \| `attached` \| `detaching`).<br>- `availability-zone` - The Availability Zone in which the volume was created.<br>- `availability-zone-id` - The ID of the Availability Zone in which the volume was created.<br>- `create-time` - The time stamp when the volume was created.<br>- `encrypted` - Indicates whether the volume is encrypted (`true` \| `false`)<br>- `fast-restored` - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (`true` \| `false`).<br>- `multi-attach-enabled` - Indicates whether the volume is enabled for Multi-Attach (`true` \| `false`)<br>- `operator.managed` - A Boolean that indicates whether this is a managed volume.<br>- `operator.principal` - The principal that manages the volume. Only valid for managed volumes, where `managed` is `true`.<br>- `size` - The size of the volume, in GiB.<br>- `snapshot-id` - The snapshot from which the volume was created.<br>- `status` - The state of the volume (`creating` \| `available` \| `in-use` \| `deleting` \| `deleted` \| `error`).<br>- `tag`:\<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.<br>- `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.<br>- `volume-id` - The volume ID.<br>- `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `io1` \| `io2` \| `st1` \| `sc1`\| `standard`) |
+| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `attachment.attach-time` - The time stamp when the attachment initiated.<br>- `attachment.delete-on-termination` - Whether the volume is deleted on instance termination.<br>- `attachment.device` - The device name specified in the block device mapping (for example, `/dev/sda1`).<br>- `attachment.instance-id` - The ID of the instance the volume is attached to.<br>- `attachment.status` - The attachment state (`attaching` \| `attached` \| `detaching`).<br>- `availability-zone` - The Availability Zone in which the volume was created.<br>- `availability-zone-id` - The ID of the Availability Zone in which the volume was created.<br>- `create-time` - The time stamp when the volume was created.<br>- `encrypted` - Indicates whether the volume is encrypted (`true` \| `false`)<br>- `fast-restored` - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (`true` \| `false`).<br>- `multi-attach-enabled` - Indicates whether the volume is enabled for Multi-Attach (`true` \| `false`)<br>- `operator.managed` - A Boolean that indicates whether this is a managed volume.<br>- `operator.principal` - The principal that manages the volume. Only valid for managed volumes, where `managed` is `true`.<br>- `size` - The size of the volume, in GiB.<br>- `snapshot-id` - The snapshot from which the volume was created.<br>- `status` - The state of the volume (`creating` \| `available` \| `in-use` \| `deleting` \| `deleted` \| `error`).<br>- `tag`:\<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.<br>- `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.<br>- `volume-id` - The volume ID.<br>- `volume-type` - The Amazon EBS volume type (`gp2` \| `gp3` \| `gp3a` \| `io1` \| `io2` \| `io2a` \| `st1` \| `sc1`\| `standard`) |
 | `NextToken` | string | no |  | The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request. |
 | `MaxResults` | integer | no |  | The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination). |
 
@@ -338,7 +424,93 @@ Response (`DescribeVolumesResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Volumes` | list<[Volume](shapes-14.md#volume)> |  | Information about the volumes. |
 
-Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60305-60332 of the model file, verbatim): To describe all volumes
+Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60546-60584 of the model file, verbatim): To describe the TRIM setting and state of a volume
+
+```json
+          {
+            "title": "To describe the TRIM setting and state of a volume",
+            "documentation": "This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "Volumes": [
+                {
+                  "AvailabilityZone": "us-east-1a",
+                  "AvailabilityZoneId": "use1-az1",
+                  "Attachments": [
+                    {
+                      "AttachTime": "2026-11-23T19:02:11.000Z",
+                      "Device": "/dev/sdf",
+                      "InstanceId": "i-1234567890abcdef0",
+                      "State": "attached",
+                      "VolumeId": "vol-1234567890abcdef0",
+                      "DeleteOnTermination": false,
+                      "TrimState": "enabled"
+                    }
+                  ],
+                  "Encrypted": false,
+                  "VolumeType": "gp3a",
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "State": "in-use",
+                  "Iops": 3000,
+                  "Throughput": 125,
+                  "MultiAttachEnabled": false,
+                  "SnapshotId": "",
+                  "CreateTime": "2026-11-23T18:52:32.724Z",
+                  "Size": 100,
+                  "TrimOnAttach": "enabled"
+                }
+              ]
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60585-60621 of the model file, verbatim): To describe a Multi-AZ volume
+
+```json
+          {
+            "title": "To describe a Multi-AZ volume",
+            "documentation": "This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "Volumes": [
+                {
+                  "AvailabilityZone": "us-east-1a",
+                  "AvailabilityZoneId": "use1-az1",
+                  "Attachments": [],
+                  "Encrypted": false,
+                  "VolumeType": "gp3",
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "State": "available",
+                  "Iops": 3000,
+                  "Throughput": 125,
+                  "MultiAttachEnabled": false,
+                  "SnapshotId": "",
+                  "CreateTime": "2026-11-11T18:52:32.724Z",
+                  "Size": 100,
+                  "MultiAvailabilityZoneConfiguration": {
+                    "ConfigurationType": "multi-az-1",
+                    "StandbyAvailabilityZones": [
+                      {
+                        "AvailabilityZone": "us-east-1b",
+                        "AvailabilityZoneId": "use1-az2"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60622-60649 of the model file, verbatim): To describe all volumes
 
 ```json
           {
@@ -371,7 +543,7 @@ Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60305-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60333-60375 of the model file, verbatim): To describe volumes that are attached to a specific instance
+Example from the model (`smithy.api#examples` of `DescribeVolumes`, lines 60650-60692 of the model file, verbatim): To describe volumes that are attached to a specific instance
 
 ```json
           {
@@ -434,7 +606,7 @@ Request (`DescribeVolumesModificationsRequest`):
 |---|---|---|---|---|
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 | `VolumeIds` | list<string> | no |  | The IDs of the volumes. |
-| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `modification-state` - The current modification state (modifying \| optimizing \| completed \| failed).<br>- `original-iops` - The original IOPS rate of the volume.<br>- `original-size` - The original size of the volume, in GiB.<br>- `original-volume-type` - The original volume type of the volume (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).<br>- `originalMultiAttachEnabled` - Indicates whether Multi-Attach support was enabled (true \| false).<br>- `start-time` - The modification start time.<br>- `target-iops` - The target IOPS rate of the volume.<br>- `target-size` - The target size of the volume, in GiB.<br>- `target-volume-type` - The target volume type of the volume (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).<br>- `targetMultiAttachEnabled` - Indicates whether Multi-Attach support is to be enabled (true \| false).<br>- `volume-id` - The ID of the volume. |
+| `Filters` | list<[Filter](shapes-3.md#filter)> | no |  | The filters.<br>- `modification-state` - The current modification state (modifying \| optimizing \| completed \| failed).<br>- `original-iops` - The original IOPS rate of the volume.<br>- `original-size` - The original size of the volume, in GiB.<br>- `original-volume-type` - The original volume type of the volume (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \| st1).<br>- `originalMultiAttachEnabled` - Indicates whether Multi-Attach support was enabled (true \| false).<br>- `start-time` - The modification start time.<br>- `target-iops` - The target IOPS rate of the volume.<br>- `target-size` - The target size of the volume, in GiB.<br>- `target-volume-type` - The target volume type of the volume (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \| st1).<br>- `targetMultiAttachEnabled` - Indicates whether Multi-Attach support is to be enabled (true \| false).<br>- `volume-id` - The ID of the volume. |
 | `NextToken` | string | no |  | The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request. |
 | `MaxResults` | integer | no |  | The maximum number of results (up to a limit of 500) to be returned in a paginated request. For more information, see [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination). |
 | `IncludeManagedResources` | boolean | no |  | Indicates whether to include managed resources in the output. If this parameter is set to `true`, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden. |
@@ -445,6 +617,96 @@ Response (`DescribeVolumesModificationsResult`):
 |---|---|---|---|
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `VolumesModifications` | list<[VolumeModification](shapes-15.md#volumemodification)> |  | Information about the volume modifications. |
+
+Example from the model (`smithy.api#examples` of `DescribeVolumesModifications`, lines 60789-60820 of the model file, verbatim): To describe a modification of the TRIM setting of a volume
+
+```json
+          {
+            "title": "To describe a modification of the TRIM setting of a volume",
+            "documentation": "This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "VolumesModifications": [
+                {
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "ModificationState": "completed",
+                  "OriginalSize": 100,
+                  "TargetSize": 100,
+                  "OriginalVolumeType": "gp3a",
+                  "TargetVolumeType": "gp3a",
+                  "OriginalIops": 3000,
+                  "TargetIops": 3000,
+                  "OriginalThroughput": 125,
+                  "TargetThroughput": 125,
+                  "OriginalMultiAttachEnabled": false,
+                  "TargetMultiAttachEnabled": false,
+                  "OriginalTrimOnAttach": "enabled",
+                  "TargetTrimOnAttach": "disabled",
+                  "Progress": 100,
+                  "StartTime": "2026-11-23T20:15:10.000Z",
+                  "EndTime": "2026-11-23T20:16:37.000Z"
+                }
+              ]
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `DescribeVolumesModifications`, lines 60821-60868 of the model file, verbatim): To describe a modification of a Multi-AZ volume
+
+```json
+          {
+            "title": "To describe a modification of a Multi-AZ volume",
+            "documentation": "This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+            "input": {
+              "VolumeIds": [
+                "vol-1234567890abcdef0"
+              ]
+            },
+            "output": {
+              "VolumesModifications": [
+                {
+                  "VolumeId": "vol-1234567890abcdef0",
+                  "ModificationState": "completed",
+                  "OriginalSize": 100,
+                  "TargetSize": 100,
+                  "OriginalVolumeType": "gp3",
+                  "TargetVolumeType": "gp3",
+                  "OriginalIops": 3000,
+                  "TargetIops": 3000,
+                  "OriginalThroughput": 125,
+                  "TargetThroughput": 125,
+                  "OriginalMultiAttachEnabled": false,
+                  "TargetMultiAttachEnabled": false,
+                  "OriginalMultiAvailabilityZoneConfiguration": {
+                    "ConfigurationType": "multi-az-1",
+                    "StandbyAvailabilityZones": [
+                      {
+                        "AvailabilityZone": "us-east-1b",
+                        "AvailabilityZoneId": "use1-az2"
+                      }
+                    ]
+                  },
+                  "TargetMultiAvailabilityZoneConfiguration": {
+                    "ConfigurationType": "multi-az-1",
+                    "StandbyAvailabilityZones": [
+                      {
+                        "AvailabilityZone": "us-east-1c",
+                        "AvailabilityZoneId": "use1-az4"
+                      }
+                    ]
+                  },
+                  "Progress": 100,
+                  "StartTime": "2026-11-11T20:15:10.000Z",
+                  "EndTime": "2026-11-11T20:42:37.000Z"
+                }
+              ]
+            }
+          }
+```
 
 ### `DescribeVpcAttribute`
 
@@ -471,7 +733,7 @@ Response (`DescribeVpcAttributeResult`):
 | `EnableNetworkAddressUsageMetrics` | [AttributeBooleanValue](shapes-1.md#attributebooleanvalue) |  | Indicates whether Network Address Usage metrics are enabled for your VPC. |
 | `VpcId` | string |  | The ID of the VPC. |
 
-Example from the model (`smithy.api#examples` of `DescribeVpcAttribute`, lines 60636-60649 of the model file, verbatim): To describe the enableDnsSupport attribute
+Example from the model (`smithy.api#examples` of `DescribeVpcAttribute`, lines 61035-61048 of the model file, verbatim): To describe the enableDnsSupport attribute
 
 ```json
           {
@@ -490,7 +752,7 @@ Example from the model (`smithy.api#examples` of `DescribeVpcAttribute`, lines 6
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeVpcAttribute`, lines 60650-60663 of the model file, verbatim): To describe the enableDnsHostnames attribute
+Example from the model (`smithy.api#examples` of `DescribeVpcAttribute`, lines 61049-61062 of the model file, verbatim): To describe the enableDnsHostnames attribute
 
 ```json
           {
@@ -859,7 +1121,7 @@ Response (`DescribeVpcsResult`):
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 | `Vpcs` | list<[Vpc](shapes-15.md#vpc)> |  | Information about the VPCs. |
 
-Example from the model (`smithy.api#examples` of `DescribeVpcs`, lines 61824-61850 of the model file, verbatim): To describe a VPC
+Example from the model (`smithy.api#examples` of `DescribeVpcs`, lines 62223-62249 of the model file, verbatim): To describe a VPC
 
 ```json
           {
@@ -1023,7 +1285,7 @@ Request (`DetachInternetGatewayRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DetachInternetGateway`, lines 62444-62451 of the model file, verbatim): To detach an Internet gateway from a VPC
+Example from the model (`smithy.api#examples` of `DetachInternetGateway`, lines 62843-62850 of the model file, verbatim): To detach an Internet gateway from a VPC
 
 ```json
           {
@@ -1054,7 +1316,7 @@ Request (`DetachNetworkInterfaceRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DetachNetworkInterface`, lines 62502-62508 of the model file, verbatim): To detach a network interface from an instance
+Example from the model (`smithy.api#examples` of `DetachNetworkInterface`, lines 62901-62907 of the model file, verbatim): To detach a network interface from an instance
 
 ```json
           {
@@ -1116,13 +1378,16 @@ Response (`VolumeAttachment`):
 | `AssociatedResource` | string |  | The ARN of the Amazon Web Services-managed resource to which the volume is attached. |
 | `InstanceOwningService` | string |  | The service principal of the Amazon Web Services service that owns the underlying resource to which the volume is attached.<br>This parameter is returned only for volumes that are attached to Amazon Web Services-managed resources. |
 | `EbsCardIndex` | integer |  | The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0. |
+| `AvailabilityZone` | string |  | The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZone` (the active Availability Zone) and the standby Availability Zone in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone. |
+| `AvailabilityZoneId` | string |  | The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZoneId` (the active Availability Zone) and the standby Availability Zone ID in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone. |
+| `TrimState` | [TrimState](shapes-15.md#trimstate) |  | A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.<br>Valid values:<br>- `enabled`: The volume reports TRIM support to the operating system.<br>- `disabled`: The volume does not report TRIM support to the operating system. |
 | `VolumeId` | string |  | The ID of the volume. |
 | `InstanceId` | string |  | The ID of the instance.<br>If the volume is attached to an Amazon Web Services-managed resource, this parameter returns `null`. |
 | `Device` | string |  | The device name.<br>If the volume is attached to an Amazon Web Services-managed resource, this parameter returns `null`. |
 | `State` | [VolumeAttachmentState](shapes-14.md#volumeattachmentstate) |  | The attachment state of the volume. |
 | `AttachTime` | timestamp |  | The time stamp when the attachment initiated. |
 
-Example from the model (`smithy.api#examples` of `DetachVolume`, lines 62631-62644 of the model file, verbatim): To detach a volume from an instance
+Example from the model (`smithy.api#examples` of `DetachVolume`, lines 63030-63043 of the model file, verbatim): To detach a volume from an instance
 
 ```json
           {
@@ -1200,285 +1465,16 @@ Response (`DisableAllowedImagesSettingsResult`):
 |---|---|---|---|
 | `AllowedImagesSettingsState` | [AllowedImagesSettingsDisabledState](shapes-1.md#allowedimagessettingsdisabledstate) |  | Returns `disabled` if the request succeeds; otherwise, it returns an error. |
 
-### `DisableApplicationStatusCheckSuppression`
-
-- Disables suppression of application status checks for the specified instances. After suppression is disabled, health check results resume affecting the instance-level application status. You can specify a maximum of 100 instance IDs for each request.
-- HTTP: `POST /` with `Action=DisableApplicationStatusCheckSuppression`
-- CLI: `aws ec2 disable-application-status-check-suppression`
-- boto3: `disable_application_status_check_suppression` (client `ec2`)
-- IAM actions: `ec2:DisableApplicationStatusCheckSuppression`
-
-Request (`DisableApplicationStatusCheckSuppressionRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `InstanceIds` | list<string> | no |  | The IDs of the instances for which to disable application status check suppression. |
-| `ClientToken` | string | no |  | A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token, the service ignores the request but does not return an error. For more information, see [Ensuring idempotency](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html). |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableApplicationStatusCheckSuppressionResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `SuccessfulResults` | list<[SuccessfulSuppressionResponseObject](shapes-10.md#successfulsuppressionresponseobject)> |  | The instances for which suppression was successfully disabled. |
-| `UnsuccessfulResults` | list<[UnsuccessfulSuppressionResponseObject](shapes-13.md#unsuccessfulsuppressionresponseobject)> |  | The instances for which suppression failed to be disabled. |
-
-Example from the model (`smithy.api#examples` of `DisableApplicationStatusCheckSuppression`, lines 63108-63124 of the model file, verbatim): To disable application status check suppression
-
-```json
-          {
-            "title": "To disable application status check suppression",
-            "documentation": "This example disables application status check suppression for the specified instance, resuming normal status reporting.",
-            "input": {
-              "InstanceIds": [
-                "i-0123456789abcdef0"
-              ]
-            },
-            "output": {
-              "SuccessfulResults": [
-                {
-                  "InstanceId": "i-0123456789abcdef0"
-                }
-              ],
-              "UnsuccessfulResults": []
-            }
-          }
-```
-
-### `DisableAwsNetworkPerformanceMetricSubscription`
-
-- Disables Infrastructure Performance metric subscriptions.
-- HTTP: `POST /` with `Action=DisableAwsNetworkPerformanceMetricSubscription`
-- CLI: `aws ec2 disable-aws-network-performance-metric-subscription`
-- boto3: `disable_aws_network_performance_metric_subscription` (client `ec2`)
-- IAM actions: `ec2:DisableAwsNetworkPerformanceMetricSubscription`
-
-Request (`DisableAwsNetworkPerformanceMetricSubscriptionRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `Source` | string | no |  | The source Region or Availability Zone that the metric subscription is disabled for. For example, `us-east-1`. |
-| `Destination` | string | no |  | The target Region or Availability Zone that the metric subscription is disabled for. For example, `eu-north-1`. |
-| `Metric` | [MetricType](shapes-7.md#metrictype) | no |  | The metric used for the disabled subscription. |
-| `Statistic` | [StatisticType](shapes-10.md#statistictype) | no |  | The statistic used for the disabled subscription. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableAwsNetworkPerformanceMetricSubscriptionResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Output` | boolean |  | Indicates whether the unsubscribe action was successful. |
-
-### `DisableCapacityManager`
-
-- Disables EC2 Capacity Manager for your account. This stops data ingestion and removes access to capacity analytics and optimization recommendations. Previously collected data is retained but no new data will be processed.
-- HTTP: `POST /` with `Action=DisableCapacityManager`
-- CLI: `aws ec2 disable-capacity-manager`
-- boto3: `disable_capacity_manager` (client `ec2`)
-- IAM actions: `ec2:DisableCapacityManager`
-
-Request (`DisableCapacityManagerRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-| `ClientToken` | string | no |  | Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. |
-
-Response (`DisableCapacityManagerResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `CapacityManagerStatus` | [CapacityManagerStatus](shapes-1.md#capacitymanagerstatus) |  | The current status of Capacity Manager after the disable operation. |
-| `OrganizationsAccess` | boolean |  | Indicates whether Organizations access is enabled. This will be `false` after disabling Capacity Manager. |
-
-### `DisableEbsEncryptionByDefault`
-
-- Disables EBS encryption by default for your account in the current Region.<br>After you disable encryption by default, you can still create encrypted volumes by enabling encryption when you create each volume.<br>Disabling encryption by default does not change the encryption status of your existing volumes.<br>For more information, see [Amazon EBS encryption](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html) in the Amazon EBS User Guide.
-- HTTP: `POST /` with `Action=DisableEbsEncryptionByDefault`
-- CLI: `aws ec2 disable-ebs-encryption-by-default`
-- boto3: `disable_ebs_encryption_by_default` (client `ec2`)
-- IAM actions: `ec2:DisableEbsEncryptionByDefault`
-
-Request (`DisableEbsEncryptionByDefaultRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableEbsEncryptionByDefaultResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `EbsEncryptionByDefault` | boolean |  | The updated status of encryption by default. |
-
-### `DisableFastLaunch`
-
-- Discontinue Windows fast launch for a Windows AMI, and clean up existing pre-provisioned snapshots. After you disable Windows fast launch, the AMI uses the standard launch process for each new instance. Amazon EC2 must remove all pre-provisioned snapshots before you can enable Windows fast launch again.<br>Note:<br>You can only change these settings for Windows AMIs that you own or that have been shared with you.
-- HTTP: `POST /` with `Action=DisableFastLaunch`
-- CLI: `aws ec2 disable-fast-launch`
-- boto3: `disable_fast_launch` (client `ec2`)
-- IAM actions: `ec2:DisableFastLaunch`
-
-Request (`DisableFastLaunchRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageId` | string | yes |  | Specify the ID of the image for which to disable Windows fast launch. |
-| `Force` | boolean | no |  | Forces the image settings to turn off Windows fast launch for your Windows AMI. This parameter overrides any errors that are encountered while cleaning up resources in your account. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableFastLaunchResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `ImageId` | string |  | The ID of the image for which Windows fast launch was disabled. |
-| `ResourceType` | [FastLaunchResourceType](shapes-3.md#fastlaunchresourcetype) |  | The pre-provisioning resource type that must be cleaned after turning off Windows fast launch for the Windows AMI. Supported values include: `snapshot`. |
-| `SnapshotConfiguration` | [FastLaunchSnapshotConfigurationResponse](shapes-3.md#fastlaunchsnapshotconfigurationresponse) |  | Parameters that were used for Windows fast launch for the Windows AMI before Windows fast launch was disabled. This informs the clean-up process. |
-| `LaunchTemplate` | [FastLaunchLaunchTemplateSpecificationResponse](shapes-3.md#fastlaunchlaunchtemplatespecificationresponse) |  | The launch template that was used to launch Windows instances from pre-provisioned snapshots. |
-| `MaxParallelLaunches` | integer |  | The maximum number of instances that Amazon EC2 can launch at the same time to create pre-provisioned snapshots for Windows fast launch. |
-| `OwnerId` | string |  | The owner of the Windows AMI for which Windows fast launch was disabled. |
-| `State` | [FastLaunchStateCode](shapes-3.md#fastlaunchstatecode) |  | The current state of Windows fast launch for the specified Windows AMI. |
-| `StateTransitionReason` | string |  | The reason that the state changed for Windows fast launch for the Windows AMI. |
-| `StateTransitionTime` | timestamp |  | The time that the state changed for Windows fast launch for the Windows AMI. |
-
-### `DisableFastSnapshotRestores`
-
-- Disables fast snapshot restores for the specified snapshots in the specified Availability Zones.
-- HTTP: `POST /` with `Action=DisableFastSnapshotRestores`
-- CLI: `aws ec2 disable-fast-snapshot-restores`
-- boto3: `disable_fast_snapshot_restores` (client `ec2`)
-- IAM actions: `ec2:DisableFastSnapshotRestores`
-
-Request (`DisableFastSnapshotRestoresRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `AvailabilityZones` | list<string> | no |  | One or more Availability Zones. For example, `us-east-2a`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in the request, but not both. |
-| `AvailabilityZoneIds` | list<string> | no |  | One or more Availability Zone IDs. For example, `use2-az1`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified in the request, but not both. |
-| `SourceSnapshotIds` | list<string> | yes |  | The IDs of one or more snapshots. For example, `snap-1234567890abcdef0`. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableFastSnapshotRestoresResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Successful` | list<[DisableFastSnapshotRestoreSuccessItem](shapes-3.md#disablefastsnapshotrestoresuccessitem)> |  | Information about the snapshots for which fast snapshot restores were successfully disabled. |
-| `Unsuccessful` | list<[DisableFastSnapshotRestoreErrorItem](shapes-2.md#disablefastsnapshotrestoreerroritem)> |  | Information about the snapshots for which fast snapshot restores could not be disabled. |
-
-### `DisableImage`
-
-- Sets the AMI state to `disabled` and removes all launch permissions from the AMI. A disabled AMI can't be used for instance launches.<br>A disabled AMI can't be shared. If an AMI was public or previously shared, it is made private. If an AMI was shared with an Amazon Web Services account, organization, or Organizational Unit, they lose access to the disabled AMI.<br>A disabled AMI does not appear in [DescribeImages](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html) API calls by default.<br>Only the AMI owner can disable an AMI.<br>You can re-enable a disabled AMI using [EnableImage](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableImage.html).<br>For more information, see [Disable an AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/disable-an-ami.html) in the Amazon EC2 User Guide.
-- HTTP: `POST /` with `Action=DisableImage`
-- CLI: `aws ec2 disable-image`
-- boto3: `disable_image` (client `ec2`)
-- IAM actions: `ec2:DisableImage`
-
-Request (`DisableImageRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageId` | string | yes |  | The ID of the AMI. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableImageResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
-
-### `DisableImageBlockPublicAccess`
-
-- Disables block public access for AMIs at the account level in the specified Amazon Web Services Region. This removes the block public access restriction from your account. With the restriction removed, you can publicly share your AMIs in the specified Amazon Web Services Region.<br>For more information, see [Block public access to your AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/block-public-access-to-amis.html) in the Amazon EC2 User Guide.
-- HTTP: `POST /` with `Action=DisableImageBlockPublicAccess`
-- CLI: `aws ec2 disable-image-block-public-access`
-- boto3: `disable_image_block_public_access` (client `ec2`)
-- IAM actions: `ec2:DisableImageBlockPublicAccess`
-
-Request (`DisableImageBlockPublicAccessRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableImageBlockPublicAccessResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `ImageBlockPublicAccessState` | [ImageBlockPublicAccessDisabledState](shapes-5.md#imageblockpublicaccessdisabledstate) |  | Returns `unblocked` if the request succeeds; otherwise, it returns an error. |
-
-### `DisableImageDeprecation`
-
-- Cancels the deprecation of the specified AMI.<br>For more information, see [Deprecate an Amazon EC2 AMI](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-deprecate.html) in the Amazon EC2 User Guide.
-- HTTP: `POST /` with `Action=DisableImageDeprecation`
-- CLI: `aws ec2 disable-image-deprecation`
-- boto3: `disable_image_deprecation` (client `ec2`)
-- IAM actions: `ec2:DisableImageDeprecation`
-
-Request (`DisableImageDeprecationRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageId` | string | yes |  | The ID of the AMI. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableImageDeprecationResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
-
-### `DisableImageDeregistrationProtection`
-
-- Disables deregistration protection for an AMI. When deregistration protection is disabled, the AMI can be deregistered.<br>If you chose to include a 24-hour cooldown period when you enabled deregistration protection for the AMI, then, when you disable deregistration protection, you won’t immediately be able to deregister the AMI.<br>For more information, see [Protect an Amazon EC2 AMI from deregistration](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-deregistration-protection.html) in the Amazon EC2 User Guide.
-- HTTP: `POST /` with `Action=DisableImageDeregistrationProtection`
-- CLI: `aws ec2 disable-image-deregistration-protection`
-- boto3: `disable_image_deregistration_protection` (client `ec2`)
-- IAM actions: `ec2:DisableImageDeregistrationProtection`
-
-Request (`DisableImageDeregistrationProtectionRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageId` | string | yes |  | The ID of the AMI. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableImageDeregistrationProtectionResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Return` | string |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
-
-### `DisableInstanceSqlHaStandbyDetections`
-
-- Disable Amazon EC2 instances running in an SQL Server High Availability cluster from SQL Server High Availability instance standby detection monitoring. Once disabled, Amazon Web Services no longer monitors the metadata for the instances to determine whether they are active or standby nodes in the SQL Server High Availability cluster.
-- HTTP: `POST /` with `Action=DisableInstanceSqlHaStandbyDetections`
-- CLI: `aws ec2 disable-instance-sql-ha-standby-detections`
-- boto3: `disable_instance_sql_ha_standby_detections` (client `ec2`)
-- IAM actions: `ec2:DisableInstanceSqlHaStandbyDetections`
-
-Request (`DisableInstanceSqlHaStandbyDetectionsRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `InstanceIds` | list<string> | yes | length 1..30 | The IDs of the instances to disable from SQL Server High Availability standby detection monitoring. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`DisableInstanceSqlHaStandbyDetectionsResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Instances` | list<[RegisteredInstance](shapes-11.md#registeredinstance)> |  | Information about the instances that were disabled from SQL Server High Availability standby detection monitoring. |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `DescribeVpcClassicLink` says "This action is deprecated.".
 - Deprecated: the model description of the operation `DescribeVpcClassicLinkDnsSupport` says "This action is deprecated.".
 - Deprecated: the model description of the operation `DetachClassicLinkVpc` says "This action is deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

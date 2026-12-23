@@ -660,7 +660,7 @@ Every row below also sets `scrollbar-color: var(--tw-scrollbar-thumb) var(--tw-s
 
 Now the `scrollbar-thumb-regal-blue` and `scrollbar-track-regal-blue` utilities can be used in your markup.
 
-- The palette table was expanded from the `--color-*` variables in `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.3` (the docs page builds the rows from `src/docs/utils/colors.ts`, which reads the same file); `black` and `white` come first. In the Styles column, the source separates the `--tw-scrollbar-*` declaration and the `scrollbar-color` declaration with a newline; they are joined on one line here for table rendering.
+- The palette table was expanded from the `--color-*` variables in `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.5` (the docs page builds the rows from `src/docs/utils/colors.ts`, which reads the same file); `black` and `white` come first. In the Styles column, the source separates the `--tw-scrollbar-*` declaration and the `scrollbar-color` declaration with a newline; they are joined on one line here for table rendering.
 - Chakra UI v3 design tokens / `defineConfig` theme are a different system; see the chakra-ui skill. fandhe-frontend themes (Rust) are also separate.
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/scrollbar-color.mdx` (fetched 2026-10-16).
 

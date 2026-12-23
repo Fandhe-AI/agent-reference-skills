@@ -44,6 +44,13 @@ Session tracking is off by default. To use session management, you must opt in b
 
 Session tracking requires the user pool to be in the [Essentials or Plus feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html). If you try to enable session tracking on a pool in an ineligible tier, the operation returns `FeatureUnavailableInTierException`. If you downgrade a user pool with session tracking enabled to the Lite feature plan, Amazon Cognito returns an error. Disable session tracking before you downgrade.
 
+#### Domain and app client requirements
+
+The following conditions also affect session tracking:
+- If your user pool has a domain, the domain must use the managed login branding version (`ManagedLoginVersion` 2). You can't turn on session tracking while a domain uses the classic hosted UI branding version (`ManagedLoginVersion` 1). While session tracking is on, you can't change a domain to the classic hosted UI or create a classic hosted UI domain.
+- Amazon Cognito creates token sessions only for app clients that have token revocation turned on. For an app client without token revocation, Amazon Cognito tracks only the SSO session, and the tokens don't have a `sid` claim. For more information, see [Ending user sessions with token revocation](https://docs.aws.amazon.com/cognito/latest/developerguide/token-revocation.html).
+- Token sessions that started before you turned on session tracking appear in session lists after their next token refresh, if the app client has token revocation turned on. Managed login sessions from that time aren't tracked: their session cookie keeps working until it expires, and the user gets a tracked session the next time they sign in.
+
 #### Configure pool-level settings
 
 Use the following operations to manage pool-level session settings.
@@ -173,7 +180,7 @@ Because per-client settings require pool-level session tracking to be enabled wh
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Corrected from the official docs: the source says "an SSO session ID. Revoking a session"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to", and its `SessionId` member states "This value can't identify the caller's own current session."
 - Corrected from the official docs: the source says "so they produce the same result."; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to."
 - Corrected from the official docs: the source says "for remote management, when"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeUserSession.html (retrieved 2026-12-11) states "You can't revoke the session that the calling access token belongs to."

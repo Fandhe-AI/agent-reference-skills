@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
 ---
 
 # AWS DevOps Agent Service data types (devops-agent) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `devops-agent`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json#L2535-L2541 (shape `DailyRecurrence`, lines 2535-2541 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json#L2641-L2647 (shape `DailyRecurrence`, lines 2641-2647 of the model file, verbatim):
 
 ```json
     "com.amazonaws.devopsagent#DailyRecurrence": {
@@ -53,6 +53,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `mcpserversigv4` | [RegisteredMCPServerSigV4Details](shapes-1.md#registeredmcpserversigv4details) | no |  | SigV4-authenticated MCP server-specific service details. |
 | `remoteagent` | [RegisteredRemoteAgentDetails](shapes-1.md#registeredremoteagentdetails) | no |  | Remote A2A agent-specific service details (token-based auth). |
 | `remoteagentsigv4` | [RegisteredRemoteAgentSigV4Details](shapes-1.md#registeredremoteagentsigv4details) | no |  | Remote A2A agent-specific service details (SigV4 auth). |
+| `agentspace` | [RegisteredAgentSpaceServiceDetails](shapes-2.md#registeredagentspaceservicedetails) | no |  | The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace. |
 
 ### AdditionalServiceRegistrationStep
 
@@ -300,7 +301,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### CapabilityType
 
 - Kind: enum
-- AWS DevOps Agent capability types representing the set of automated capabilities that can be enabled per association.
+- AWS Ops Agent capability types representing the set of automated capabilities that can be enabled per association.
 
 | Value | Description |
 |---|---|
@@ -918,7 +919,7 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 ### NetworkAccessConfiguration
 
 - Kind: union
-- Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+- Specifies how AWS Ops Agent reaches your application using a Release Management Environment
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1094,6 +1095,7 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 | `mcpserversigv4` | SigV4-authenticated MCP server. |
 | `remoteagent` | Remote A2A agent with token-based authentication (API key or OAuth). |
 | `remoteagentsigv4` | Remote A2A agent with SigV4 authentication. |
+| `agentspace` |  |
 
 ### Priority
 
@@ -1139,7 +1141,7 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `privateConnectionName` | string | yes | length 3..30; pattern `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$` | Name of the private connection that supplies the VPC configuration for this release management environment. |
-| `runtimeRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC. |
+| `runtimeRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC. |
 
 ### Recommendation
 
@@ -1243,7 +1245,7 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 |---|---|---|---|---|
 | `tenantId` | string | yes | length ..36; pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The Azure Active Directory tenant ID for the identity. |
 | `clientId` | string | yes | length ..36; pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` | The client ID of the service principal or managed identity used for authentication. |
-| `webIdentityRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | The role ARN to be assumed by DevOps Agent for requesting Web Identity Token. |
+| `webIdentityRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token. |
 | `webIdentityTokenAudiences` | list<string> | yes |  | The audiences for the Web Identity Token. |
 
 ### RegisteredGitLabServiceDetails
@@ -1382,7 +1384,7 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `name` | string | yes | length 1..128; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$` | The name for this release management environment. |
-| `networkAccess` | [NetworkAccessConfiguration](shapes-1.md#networkaccessconfiguration) | yes |  | Specifies how AWS DevOps Agent reaches your application using a Release Management Environment |
+| `networkAccess` | [NetworkAccessConfiguration](shapes-1.md#networkaccessconfiguration) | yes |  | Specifies how AWS Ops Agent reaches your application using a Release Management Environment |
 
 ### RemoteAgentAPIKeyConfig
 
@@ -1449,21 +1451,9 @@ Adapted (not in the official docs): the `pattern` constraint in the `returnToEnd
 | `exchangeUrl` | string | yes | pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` | OAuth token exchange URL. |
 | `scopes` | list<string> | no | length ..100 | OAuth scopes for authentication. |
 
-### RemoteAgentServiceDetails
-
-- Kind: structure
-- Complete service details for token-based remote A2A agent integration.
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
-| `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
-| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
-| `authorizationConfig` | [RemoteAgentAuthorizationConfig](shapes-1.md#remoteagentauthorizationconfig) | yes |  | Remote agent authorization configuration. |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `GitHubConfiguration`: `runtimeRoleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Superseded by the ReleaseManagement association. Configure the runtime role on the ReleaseManagement association and reference it via releaseManagementAssociationId.", since "2026-08-04").
 - Deprecated: members of the data type `GitLabConfiguration`: `runtimeRoleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Superseded by the ReleaseManagement association. Configure the runtime role on the ReleaseManagement association and reference it via releaseManagementAssociationId.", since "2026-08-04").
 - Deprecated: members of the data type `MCPServerSigV4AuthorizationConfig`: `roleArn` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use mcpRoleArn instead.", since "2026-05-27").

@@ -114,7 +114,7 @@ Zendesk create-ticket event payload with data enrichment: the response adds a `c
 - Pricing: event payload data is not charged in preview triggers but is charged in generally available triggers; see https://docs.cloud.google.com/integration-connectors/docs/pricing.
 - Pub/Sub and Eventarc are in `gcp-messaging-workflows`.
 - Omitted: the payload sample without data enrichment (the same content as the `data` part of the sample above) and Console click-paths.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/eventsubscription (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/eventsubscription (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

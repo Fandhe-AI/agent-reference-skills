@@ -289,6 +289,8 @@ Shorthand when nesting is not required, and nested rules for multi-rule variants
 - Migration (v3 → v4): commas are no longer converted to spaces in arbitrary values of `grid-cols-*`, `grid-rows-*`, and `object-*`; use underscores, `grid-cols-[max-content_auto]`.
 - Migration (v3 → v4): prefixes look like variants at the start of the class name (`tw:flex`); configure theme variables as if no prefix is used, and generated CSS variables include the prefix (`--tw-color-avocado-100`).
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/adding-custom-styles.mdx` (fetched 2026-10-16) and `upgrade-guide.mdx`.
+- Since v4.3.4 whitespace in `--default(…)` values of functional `@utility` definitions is preserved, so `--default(box alphabetic)` no longer becomes `boxalphabetic` (CHANGELOG 4.3.4).
+- Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/CHANGELOG.md (fetched 2026-12-24)
 
 ## Related
 

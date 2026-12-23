@@ -138,6 +138,12 @@ The standard library docs at https://doc.rust-lang.org/std/ are organized into t
 
 - Source: https://github.com/rust-lang/rust/blob/1.100.0/RELEASES.md ("Stabilized APIs" and "Compatibility Notes" of Version 1.100.0, 2026-11-12)
 
+### Fixed in Rust 1.100.1
+
+- Fixes a 1.100.0 regression where some types were not inferred as having `Iterator` impls. The release backports a change to the unstable `const` version of `Iterator`, which had unintentionally caused existing code to not be seen as implementing `Iterator` when a valid implementation was present.
+
+- Source: https://github.com/rust-lang/rust/blob/1.100.1/RELEASES.md (Version 1.100.1, 2026-11-27)
+
 ## Related
 
 - [module-categories.md](./module-categories.md)

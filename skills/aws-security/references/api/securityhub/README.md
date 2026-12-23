@@ -27,6 +27,8 @@
 | `CreateFindingAggregator` | Used to enable cross-Region aggregation. | [operations-1.md](operations-1.md#createfindingaggregator) |
 | `CreateInsight` | Creates a custom insight in Security Hub CSPM. | [operations-1.md](operations-1.md#createinsight) |
 | `CreateMembers` | Creates a member association in Security Hub CSPM between the specified accounts and the account used to make the ... | [operations-1.md](operations-1.md#createmembers) |
+| `CreateProviderDeployment` | Creates a provider deployment. | [operations-4.md](operations-4.md#createproviderdeployment) |
+| `CreateProviderTenant` | Creates a provider tenant for an Extended plan product. | [operations-4.md](operations-4.md#createprovidertenant) |
 | `CreateTicketV2` | Grants permission to create a ticket in the chosen ITSM based on finding information for the provided finding metadata ... | [operations-1.md](operations-1.md#createticketv2) |
 | `DeclineInvitations` | Declines invitations to become a Security Hub CSPM member account. | [operations-1.md](operations-1.md#declineinvitations) |
 | `DeleteActionTarget` | Deletes a custom action target from Security Hub CSPM. | [operations-2.md](operations-2.md#deleteactiontarget) |
@@ -39,6 +41,8 @@
 | `DeleteInsight` | Deletes the insight specified by the `InsightArn`. | [operations-2.md](operations-2.md#deleteinsight) |
 | `DeleteInvitations` | Deletes invitations to become a Security Hub CSPM member account. | [operations-2.md](operations-2.md#deleteinvitations) |
 | `DeleteMembers` | Deletes the specified member accounts from Security Hub CSPM. | [operations-2.md](operations-2.md#deletemembers) |
+| `DeleteProviderDeployment` | Deletes a provider deployment and the resources that it deployed to the accounts in your organization. | [operations-4.md](operations-4.md#deleteproviderdeployment) |
+| `DeleteProviderTenant` | Deletes a provider tenant. | [operations-4.md](operations-4.md#deleteprovidertenant) |
 | `DescribeActionTargets` | Returns a list of the custom action targets in Security Hub CSPM in your account. | [operations-2.md](operations-2.md#describeactiontargets) |
 | `DescribeHub` | Returns details about the Hub resource in your account, including the `HubArn` and the time when you enabled Security ... | [operations-2.md](operations-2.md#describehub) |
 | `DescribeOrganizationConfiguration` | Returns information about the way your organization is configured in Security Hub CSPM. | [operations-2.md](operations-2.md#describeorganizationconfiguration) |
@@ -81,6 +85,8 @@
 | `GetInvitationsCount` | Returns the count of all Security Hub CSPM membership invitations that were sent to the calling member account, not ... | [operations-3.md](operations-3.md#getinvitationscount) |
 | `GetMasterAccount` | This method is deprecated. | [operations-3.md](operations-3.md#getmasteraccount) |
 | `GetMembers` | Returns the details for the Security Hub CSPM member accounts for the specified account IDs. | [operations-3.md](operations-3.md#getmembers) |
+| `GetProviderDeployment` | Returns the details of a provider deployment, including its status. | [operations-4.md](operations-4.md#getproviderdeployment) |
+| `GetProviderTenant` | Returns the details of a provider tenant, including the tenant data. | [operations-4.md](operations-4.md#getprovidertenant) |
 | `GetRecommendedPolicyV2` | Retrieves the recommended policy to remediate a Security Hub finding. | [operations-3.md](operations-3.md#getrecommendedpolicyv2) |
 | `GetRemediationsV2` | Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. | [operations-3.md](operations-3.md#getremediationsv2) |
 | `GetResourcesStatisticsV2` | Retrieves statistical information about Amazon Web Services resources and their associated security findings. | [operations-3.md](operations-3.md#getresourcesstatisticsv2) |
@@ -106,13 +112,17 @@
 | `ListInvitations` | Lists all Security Hub CSPM membership invitations that were sent to the calling account. | [operations-3.md](operations-3.md#listinvitations) |
 | `ListMembers` | Lists details about all member accounts for the current Security Hub CSPM administrator account. | [operations-3.md](operations-3.md#listmembers) |
 | `ListOrganizationAdminAccounts` | Lists the Security Hub CSPM administrator accounts. | [operations-3.md](operations-3.md#listorganizationadminaccounts) |
+| `ListProviderDeployments` | Returns a list of the provider deployments in your account. | [operations-4.md](operations-4.md#listproviderdeployments) |
+| `ListProviderTenants` | Returns a list of the provider tenants in your account. | [operations-4.md](operations-4.md#listprovidertenants) |
 | `ListSecurityControlDefinitions` | Lists all of the security controls that apply to a specified standard. | [operations-3.md](operations-3.md#listsecuritycontroldefinitions) |
 | `ListStandardsControlAssociations` | Specifies whether a control is currently enabled or disabled in each enabled standard in the calling account. | [operations-4.md](operations-4.md#liststandardscontrolassociations) |
 | `ListTagsForResource` | Returns a list of tags associated with a resource. | [operations-4.md](operations-4.md#listtagsforresource) |
+| `PutProviderParameters` | Reports the status of a provisioning request to Security Hub, and sends the provider parameters. | [operations-4.md](operations-4.md#putproviderparameters) |
 | `RegisterConnectorV2` | Grants permission to complete the authorization based on input parameters. | [operations-4.md](operations-4.md#registerconnectorv2) |
 | `StartConfigurationPolicyAssociation` | Associates a target account, organizational unit, or the root with a specified configuration. | [operations-4.md](operations-4.md#startconfigurationpolicyassociation) |
 | `StartConfigurationPolicyDisassociation` | Disassociates a target account, organizational unit, or the root from a specified configuration. | [operations-4.md](operations-4.md#startconfigurationpolicydisassociation) |
 | `StartExportJobV2` | Starts an ad hoc export job that writes Security Hub findings to an Amazon Simple Storage Service (Amazon S3) bucket ... | [operations-4.md](operations-4.md#startexportjobv2) |
+| `StartProviderDeployment` | Starts a provider deployment. | [operations-4.md](operations-4.md#startproviderdeployment) |
 | `TagResource` | Adds one or more tags to a resource. | [operations-4.md](operations-4.md#tagresource) |
 | `UntagResource` | Removes one or more tags from a resource. | [operations-4.md](operations-4.md#untagresource) |
 | `UpdateActionTarget` | Updates the name and description of a custom action target in Security Hub CSPM. | [operations-4.md](operations-4.md#updateactiontarget) |
@@ -125,8 +135,11 @@
 | `UpdateFindings` | `UpdateFindings` is a deprecated operation. | [operations-4.md](operations-4.md#updatefindings) |
 | `UpdateInsight` | Updates the Security Hub CSPM insight identified by the specified insight ARN. | [operations-4.md](operations-4.md#updateinsight) |
 | `UpdateOrganizationConfiguration` | Updates the configuration of your organization in Security Hub CSPM. | [operations-4.md](operations-4.md#updateorganizationconfiguration) |
+| `UpdateProviderDeployment` | Updates a provider deployment. | [operations-4.md](operations-4.md#updateproviderdeployment) |
+| `UpdateProviderTenant` | Updates a provider tenant. | [operations-4.md](operations-4.md#updateprovidertenant) |
 | `UpdateSecurityControl` | Updates the properties of a security control. | [operations-4.md](operations-4.md#updatesecuritycontrol) |
 | `UpdateSecurityHubConfiguration` | Updates configuration options for Security Hub CSPM. | [operations-4.md](operations-4.md#updatesecurityhubconfiguration) |
+| `UpdateSecurityHubV2` | Changes the Security Hub plan for your account in the current Amazon Web Services Region. | [operations-5.md](operations-5.md#updatesecurityhubv2) |
 | `UpdateStandardsControl` | Used to control whether an individual security standard control is enabled or disabled. | [operations-4.md](operations-4.md#updatestandardscontrol) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `securityhub`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `securityhub`. | [shapes-2.md](shapes-2.md) |

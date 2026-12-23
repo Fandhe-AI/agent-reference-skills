@@ -122,7 +122,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates a DataStore. DataStore is for storing Documents. To serve these documents for Search, or Recommendation use case, an Engine needs to be created separately.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only); `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send them in a request body).
 
 ### `discoveryengine.projects.locations.dataStores.delete`
 
@@ -227,7 +227,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates a DataStore
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore); Response: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore)
-- Request body fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only); `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send them in a request body).
 
 ### `discoveryengine.projects.locations.dataStores.removePatientFilter`
 
@@ -252,7 +252,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates a Schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1Schema` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1schema), [`GoogleCloudDiscoveryengineV1betaSchema` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaschema), [`GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaschema); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `fieldConfigs` (v1alpha only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `fieldConfigs` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.dataStores.schemas.delete`
 
@@ -285,7 +285,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates a Schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1Schema` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1schema), [`GoogleCloudDiscoveryengineV1betaSchema` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaschema), [`GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaschema); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `fieldConfigs` (v1alpha only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `fieldConfigs` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.dataStores.servingConfigs.answer`
 
@@ -683,7 +683,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates a new Identity Mapping Store.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1IdentityMappingStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1identitymappingstore), [`GoogleCloudDiscoveryengineV1betaIdentityMappingStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaidentitymappingstore), [`GoogleCloudDiscoveryengineV1alphaIdentityMappingStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaidentitymappingstore); Response: [`GoogleCloudDiscoveryengineV1IdentityMappingStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1identitymappingstore), [`GoogleCloudDiscoveryengineV1betaIdentityMappingStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaidentitymappingstore), [`GoogleCloudDiscoveryengineV1alphaIdentityMappingStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaidentitymappingstore)
-- Request body fields that not every version has (Discovery documents): `idpConfig` (v1alpha only). Send only the fields of the version you call.
+- Output-only response field that not every version has (Discovery documents): `idpConfig` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.identityMappingStores.delete`
 
@@ -764,7 +764,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates a LicenseConfig This method should only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1LicenseConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1licenseconfig), [`GoogleCloudDiscoveryengineV1betaLicenseConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalicenseconfig), [`GoogleCloudDiscoveryengineV1alphaLicenseConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalicenseconfig); Response: [`GoogleCloudDiscoveryengineV1LicenseConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1licenseconfig), [`GoogleCloudDiscoveryengineV1betaLicenseConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalicenseconfig), [`GoogleCloudDiscoveryengineV1alphaLicenseConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalicenseconfig)
-- Request body fields that not every version has (Discovery documents): `alertPolicyResourceConfig`, `billingAccountLicenseConfig` (v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `alertPolicyResourceConfig` (v1alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `billingAccountLicenseConfig` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.licenseConfigs.get`
 
@@ -789,7 +789,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates the LicenseConfig
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1LicenseConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1licenseconfig), [`GoogleCloudDiscoveryengineV1betaLicenseConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalicenseconfig), [`GoogleCloudDiscoveryengineV1alphaLicenseConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalicenseconfig); Response: [`GoogleCloudDiscoveryengineV1LicenseConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1licenseconfig), [`GoogleCloudDiscoveryengineV1betaLicenseConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalicenseconfig), [`GoogleCloudDiscoveryengineV1alphaLicenseConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalicenseconfig)
-- Request body fields that not every version has (Discovery documents): `alertPolicyResourceConfig`, `billingAccountLicenseConfig` (v1alpha only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `alertPolicyResourceConfig` (v1alpha only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `billingAccountLicenseConfig` (v1alpha only; defined as `Output only` in the v1alpha schema, so do not send it in a request body).
 
 ### `discoveryengine.projects.locations.notebooks.audioOverviews.create`
 

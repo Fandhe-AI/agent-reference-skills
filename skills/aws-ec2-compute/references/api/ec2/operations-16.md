@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 16/19)
@@ -43,7 +43,7 @@ Request (`ModifyInstanceAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifyInstanceAttribute`, lines 112289-112299 of the model file, verbatim): To enable enhanced networking
+Example from the model (`smithy.api#examples` of `ModifyInstanceAttribute`, lines 113246-113256 of the model file, verbatim): To enable enhanced networking
 
 ```json
           {
@@ -59,7 +59,7 @@ Example from the model (`smithy.api#examples` of `ModifyInstanceAttribute`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyInstanceAttribute`, lines 112300-112310 of the model file, verbatim): To modify the instance type
+Example from the model (`smithy.api#examples` of `ModifyInstanceAttribute`, lines 113257-113267 of the model file, verbatim): To modify the instance type
 
 ```json
           {
@@ -387,7 +387,7 @@ Request (`ModifyIpamPolicyAllocationRulesRequest`):
 | `DryRun` | boolean | no |  | A check for whether you have the required permissions for the action without actually making the request and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 | `IpamPolicyId` | string | yes |  | The ID of the IPAM policy whose allocation rules you want to modify. |
 | `Locale` | string | yes |  | The locale for which to modify the allocation rules. |
-| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | yes |  | The resource type for which to modify the allocation rules.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
+| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | yes |  | The resource type for which to modify the allocation rules.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Network Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
 | `AllocationRules` | list<[IpamPolicyAllocationRuleRequest](shapes-6.md#ipampolicyallocationrulerequest)> | no |  | The new allocation rules to apply to the IPAM policy.<br>Allocation rules are optional configurations within an IPAM policy that map Amazon Web Services resource types to specific IPAM pools. If no rules are defined, the resource types default to using Amazon-provided IP addresses. |
 
 Response (`ModifyIpamPolicyAllocationRulesResult`):
@@ -622,7 +622,7 @@ Response (`ModifyLaunchTemplateResult`):
 |---|---|---|---|
 | `LaunchTemplate` | [LaunchTemplate](shapes-11.md#launchtemplate) |  | Information about the launch template. |
 
-Example from the model (`smithy.api#examples` of `ModifyLaunchTemplate`, lines 114082-114099 of the model file, verbatim): To change the default version of a launch template
+Example from the model (`smithy.api#examples` of `ModifyLaunchTemplate`, lines 115039-115056 of the model file, verbatim): To change the default version of a launch template
 
 ```json
           {
@@ -766,7 +766,7 @@ Request (`ModifyNetworkInterfaceAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 114441-114451 of the model file, verbatim): To modify the attachment attribute of a network interface
+Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 115398-115408 of the model file, verbatim): To modify the attachment attribute of a network interface
 
 ```json
           {
@@ -782,7 +782,7 @@ Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribut
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 114452-114461 of the model file, verbatim): To modify the description attribute of a network interface
+Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 115409-115418 of the model file, verbatim): To modify the description attribute of a network interface
 
 ```json
           {
@@ -797,7 +797,7 @@ Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribut
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 114462-114472 of the model file, verbatim): To modify the groupSet attribute of a network interface
+Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 115419-115429 of the model file, verbatim): To modify the groupSet attribute of a network interface
 
 ```json
           {
@@ -813,7 +813,7 @@ Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribut
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 114473-114482 of the model file, verbatim): To modify the sourceDestCheck attribute of a network interface
+Example from the model (`smithy.api#examples` of `ModifyNetworkInterfaceAttribute`, lines 115430-115439 of the model file, verbatim): To modify the sourceDestCheck attribute of a network interface
 
 ```json
           {
@@ -994,7 +994,7 @@ Request (`ModifySnapshotAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifySnapshotAttribute`, lines 115014-115026 of the model file, verbatim): To make a snapshot public
+Example from the model (`smithy.api#examples` of `ModifySnapshotAttribute`, lines 116035-116047 of the model file, verbatim): To make a snapshot public
 
 ```json
           {
@@ -1012,7 +1012,7 @@ Example from the model (`smithy.api#examples` of `ModifySnapshotAttribute`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifySnapshotAttribute`, lines 115027-115039 of the model file, verbatim): To modify a snapshot attribute
+Example from the model (`smithy.api#examples` of `ModifySnapshotAttribute`, lines 116048-116060 of the model file, verbatim): To modify a snapshot attribute
 
 ```json
           {
@@ -1078,7 +1078,7 @@ Response (`ModifySpotFleetRequestResponse`):
 |---|---|---|---|
 | `Return` | boolean |  | If the request succeeds, the response returns `true`. If the request fails, no response is returned, and instead an error message is returned. |
 
-Example from the model (`smithy.api#examples` of `ModifySpotFleetRequest`, lines 115174-115184 of the model file, verbatim): To increase the target capacity of a Spot fleet request
+Example from the model (`smithy.api#examples` of `ModifySpotFleetRequest`, lines 116195-116205 of the model file, verbatim): To increase the target capacity of a Spot fleet request
 
 ```json
           {
@@ -1120,7 +1120,7 @@ Request (`ModifySubnetAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifySubnetAttribute`, lines 115270-115279 of the model file, verbatim): To change a subnet's public IP addressing behavior
+Example from the model (`smithy.api#examples` of `ModifySubnetAttribute`, lines 116291-116300 of the model file, verbatim): To change a subnet's public IP addressing behavior
 
 ```json
           {
@@ -1297,7 +1297,7 @@ Response (`ModifyTransitGatewayMeteringPolicyResult`):
 - HTTP: `POST /` with `Action=ModifyTransitGatewayNetworkFunctionAttachment`
 - CLI: `aws ec2 modify-transit-gateway-network-function-attachment`
 - boto3: `modify_transit_gateway_network_function_attachment` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:ModifyTransitGatewayNetworkFunctionAttachment`
 
 Request (`ModifyTransitGatewayNetworkFunctionAttachmentRequest`):
 
@@ -1467,11 +1467,11 @@ Response (`ModifyVerifiedAccessEndpointPolicyResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
