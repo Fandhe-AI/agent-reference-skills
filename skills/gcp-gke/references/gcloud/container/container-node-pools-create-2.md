@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta container node-pools create
 
+Adapted (not in the official docs): the EXAMPLES section at the end of this help text is the first example from the help of `gcloud beta container node-pools create`, added so that this split page has a code example, with `--project=PROJECT_ID` to name the target project; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beta container node-pools create - create a node pool in a running
@@ -102,6 +104,14 @@ SYNOPSIS
         [--scopes=[SCOPE,...];
           default="gke-default" --service-account=SERVICE_ACCOUNT]
         [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To create a new node pool "node-pool-1" with the default options in the
+    cluster "sample-cluster", run:
+
+        $ gcloud beta container node-pools create node-pool-1 \
+            --cluster=sample-cluster \
+            --project=PROJECT_ID
 ```
 
 ### gcloud alpha container node-pools create
@@ -206,8 +216,8 @@ SYNOPSIS
 ## Notes
 
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-node-pools-create-1.md](./container-node-pools-create-1.md).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the example marked Adapted) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
+- The example is from `gcloud help` with `--project=PROJECT_ID` added. Replace `node-pool-1` and `sample-cluster` with your values, and check the target first. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/node-pools/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container fleet config-management enable
 
-Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `enable` examples (in EXAMPLES and in the `--fleet-default-member-config` description) name the target project with the `PROJECT_ID` placeholder; in the example that copies from another project, `${PROJECT_ID}` stays the source project that `describe` reads and `TARGET_PROJECT_ID` names the project that `enable` changes. The rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -56,7 +56,8 @@ FLAGS
         configuration, populate a config.yaml file and run:
 
             $ gcloud container fleet config-management enable \
-                --fleet-default-member-config=config.yaml
+                --fleet-default-member-config=config.yaml \
+                --project=PROJECT_ID
 
         To create a Config Management feature in the current project with the
         same fleet-default membership configuration as another project
@@ -65,7 +66,8 @@ FLAGS
             $ gcloud container fleet config-management describe \
                 --view=fleet-default-member-config --project="${PROJECT_ID}" | \
                 gcloud container fleet config-management enable \
-                --fleet-default-member-config="-"
+                --fleet-default-member-config="-" \
+                --project=TARGET_PROJECT_ID
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
