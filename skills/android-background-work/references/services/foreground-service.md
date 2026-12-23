@@ -58,8 +58,12 @@ stopForeground(Service.STOP_FOREGROUND_REMOVE)
 - Launching requires two steps: `startForegroundService()` from the caller, then `ServiceCompat.startForeground()`/`startForeground()` inside the service, which must happen within a few seconds or the system throws `ForegroundServiceDidNotStartInTimeException`.
 - API 34+ (Android 14): must request the appropriate `foregroundServiceType` and matching permission, or a `SecurityException` is thrown when promoting to foreground; if the manifest declares no `foregroundServiceType` at all, `startForeground()` throws `MissingForegroundServiceTypeException`; if the manifest declares some type(s) but a different type is passed to `startForeground()`, it throws `IllegalArgumentException`. See [foregroundServiceType](./foreground-service-types.md).
 - API 31+ (Android 12): background-start restrictions apply; see [Foreground service launch restrictions](./foreground-service-restrictions.md).
-- API 35+ (Android 15): `dataSync`/`mediaProcessing`/`shortService` types are subject to running-time limits; see [Foreground service time limits (Android 15+)](./foreground-service-timeout.md).
+- API 35+ (Android 15): `dataSync`/`mediaProcessing` types are subject to running-time limits while the app is in the background (`shortService` has separate, more restrictive limits); see [Foreground service time limits (Android 15+)](./foreground-service-timeout.md).
 - Stopping the service completely (`stopSelf()`/`stopService()`) automatically removes its notification.
+- Source: https://developer.android.com/develop/background-work/services/fgs (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/launch (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/stop-fgs (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/timeout (API 35+ running-time limits; fetched 2026-12-23)
 
 ## Related
 
