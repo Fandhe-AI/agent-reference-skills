@@ -522,7 +522,7 @@ Options of `exec()` shown on this page (full contract in durable-object-containe
 | `stdout` | `"pipe"` \| `"ignore"` | `"pipe"` | `"ignore"` discards output; `output()` then returns an empty buffer. |
 | `stderr` | `"pipe"` \| `"ignore"` \| `"combined"` | `"pipe"` | `"combined"` requires `stdout: "pipe"`; `process.stderr` is then `undefined` and `output.stderr` is an empty `ArrayBuffer`. |
 | `cwd` | string | — | Working directory. |
-| `env` | Record<string, string> | — | The process receives only these variables plus `PATH`; it does not inherit the `env` option of `start()` or image variables. `PATH` comes from the `env` option of `start()`, or from the image when `start()` does not set it. |
+| `env` | Record<string, string> | — | In production, the process receives only these variables plus `PATH`; it does not inherit the `env` option of `start()` or image variables. `PATH` comes from the `env` option of `start()`, or from the image when `start()` does not set it. |
 | `user` | string | image user | Linux user and optional group as `user[:group]`; each value can be a name or numeric ID. Read the `exec()` section of the API reference before relying on it to restrict a process. |
 
 ## Notes
