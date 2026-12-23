@@ -246,10 +246,12 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/securi
 | `cluster` | `arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName}` | `aws:ResourceTag/${TagKey}`, `rds:cluster-tag/${TagKey}` |
 | `cluster-auto-backup` | `arn:${Partition}:rds:${Region}:${Account}:cluster-auto-backup:${DbClusterAutomatedBackupId}` | `aws:ResourceTag/${TagKey}` |
 | `cluster-endpoint` | `arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint}` | `aws:ResourceTag/${TagKey}` |
+| `cluster-group` | `arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `cluster-group-auto-backup` | `arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId}` | `aws:ResourceTag/${TagKey}` |
 | `cluster-group-snapshot` | `arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId}` | `aws:ResourceTag/${TagKey}` |
 | `cluster-pg` | `arn:${Partition}:rds:${Region}:${Account}:cluster-pg:${ClusterParameterGroupName}` | `aws:ResourceTag/${TagKey}`, `rds:cluster-pg-tag/${TagKey}` |
 | `cluster-snapshot` | `arn:${Partition}:rds:${Region}:${Account}:cluster-snapshot:${ClusterSnapshotName}` | `aws:ResourceTag/${TagKey}`, `rds:cluster-snapshot-tag/${TagKey}` |
+| `data-group` | `arn:${Partition}:rds:${Region}:${Account}:data-group:${DataGroupId}` | not listed |
 | `db` | `arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName}` | `aws:ResourceTag/${TagKey}`, `rds:DatabaseClass`, `rds:DatabaseEngine`, `rds:DatabaseName`, `rds:MultiAz`, `rds:Piops`, `rds:StorageEncrypted`, `rds:StorageSize`, `rds:Vpc`, `rds:db-tag/${TagKey}` |
 | `db-capacity-reservation` | `arn:${Partition}:rds:${Region}:${Account}:db-capacity-reservation:${DBCapacityReservationIdentifier}` | `aws:ResourceTag/${TagKey}` |
 | `deployment` | `arn:${Partition}:rds:${Region}:${Account}:deployment:${BlueGreenDeploymentIdentifier}` | `aws:ResourceTag/${TagKey}` |
@@ -283,7 +285,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/securi
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 316 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [rds-2.md](rds-2.md).
-- Interim update: the rows for `rds:AddTagsToResource`, `rds:ListTagsForResource`, `rds:RemoveTagsFromResource`, `rds:RestoreDBClusterFromSnapshot`, `rds:RestoreDBClusterToPointInTime` are still as retrieved 2026-12-01; 2 further rows of the 2026-12-23 reference are not listed yet (`cluster-group`, `data-group`); all other rows are as retrieved 2026-12-23.
+- Interim update: the rows for `rds:AddTagsToResource`, `rds:ListTagsForResource`, `rds:RemoveTagsFromResource`, `rds:RestoreDBClusterFromSnapshot`, `rds:RestoreDBClusterToPointInTime` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
 
 ## Related
 

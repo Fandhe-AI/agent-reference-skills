@@ -76,7 +76,7 @@ skills/aws-rds-aurora/
 - `rds` の型は `shapes-1.md`〜`shapes-4.md` の `### <型名>` で引ける。どのページにあるかは README から順にたどるか grep する
 - `rds` の operation は README の名前から `operations-1.md`〜`operations-9.md` のいずれかの `#<小文字の operation 名>` へ
 - IAM アクション・リソース型・condition key は `references/iam-actions/README.md` から `dsql.md` / `pi.md` / `rds-1.md`・`rds-2.md` / `rds-data.md` / `rds-db.md` へ
-- `rds` の IAM は 2 分割。Actions・Resource types・Condition keys と operation 対応表の前半は `rds-1.md`、対応表の続きは `rds-2.md`
+- `rds` の IAM は 2 分割。Actions・Resource types と Condition keys の前半は `rds-1.md`、Condition keys の続きと operation 対応表は `rds-2.md`
 - `rds-db` は operation 対応表を持たない
 
 ## タスク → カテゴリ マッピング
