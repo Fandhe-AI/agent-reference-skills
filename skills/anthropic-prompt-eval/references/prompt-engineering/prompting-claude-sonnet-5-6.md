@@ -14,7 +14,13 @@ Finish the whole task before you reply. If a detail is unclear, choose the most 
 
 (Appended to the end of the system prompt; see "Limit questions and unrequested changes".)
 
-## Where to start
+## Notes
+
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6> (retrieved 2026-12-23). The measured effects above are Anthropic's own testing as stated on that page.
+- Change your system prompt in new conversations only: editing it mid-conversation can fail the prefix check and return a 400 error. In a started conversation, add the instructions in a new message.
+- `effort`, `thinking`, `max_tokens`, structured outputs, compaction, citations, and tool-change API details are an anthropic-api-core topic.
+
+### Where to start
 
 | Your situation | Pattern (section below) |
 | --- | --- |
@@ -35,18 +41,18 @@ Finish the whole task before you reply. If a detail is unclear, choose the most 
 | Less formatting than expected | Review formatting instructions |
 | Requests return `stop_reason: "refusal"` | Handle safeguard refusals |
 
-## Calibrate effort
+### Calibrate effort
 
 - Start at `medium`, the default, then choose the level that suits the task. Lower levels use fewer tokens but the model checks its work less. Try `max` last: it can use many more tokens without improving the result.
 - Claude Sonnet 5.5 defaults to `high`, so requests that don't set effort drop to `medium` on migration.
 - It works more thoroughly than Claude Sonnet 5.5 and can use more tokens (around 10 percent more cost at default levels in Claude Code). If cost is the priority try `low`: it costs less than `medium` and often still beats Claude Sonnet 5.5.
 - Thinking counts toward `max_tokens`, so at `max` it can use up the limit and leave an empty answer; long coding tasks occasionally reach it at `high` and `xhigh` too.
 
-## Migrate from thinking off
+### Migrate from thinking off
 
 The only thinking mode is adaptive thinking. Integrations that turn thinking off must update their requests.
 
-### Reduce thinking
+#### Reduce thinking
 
 Try `low` effort and add to the end of the system prompt:
 
@@ -56,7 +62,7 @@ Use absolutely minimal thinking, however long or hard the request is. Go on inst
 
 Thinking tokens fell by more than half on chat and coding tasks, but replies can be less thorough and accuracy can drop on long logic problems and strict formatting rules.
 
-### Speed up memory recall
+#### Speed up memory recall
 
 If the agent must search memory before responding and speed still matters, skip the "minimal thinking" text. End each user message with:
 
@@ -72,7 +78,7 @@ Please use as few output tokens as you can, including in your thinking and tool 
 
 At `low` effort the two prompts cut output tokens by about 10 percent but might slightly lower accuracy; compare with and without.
 
-### Show text before tool calls
+#### Show text before tool calls
 
 With tools the model might say nothing until its tool calls finish. Add:
 
@@ -82,7 +88,7 @@ Before your first tool call, say one short sentence so that the user knows what 
 
 If you also use the text from "Reduce thinking" or "Speed up memory recall", put this line directly before it. Even at `low` effort it can respond more slowly than Claude Sonnet 5.5 with thinking off; test latency on your own traffic, and consider Claude Sonnet 5.5 or Claude Haiku 5.5 if still too slow.
 
-## Limit questions and unrequested changes
+### Limit questions and unrequested changes
 
 If it stops to ask more often than wanted, add to the end of the system prompt the text shown under Signature / Usage.
 
@@ -96,7 +102,7 @@ Make the smallest change that fully does what the user asked. If they only ask a
 
 Together they made unwanted changes and messages much less common on office tasks (less help on coding); the model also sometimes skipped small wanted fixes that weren't explicitly requested.
 
-## Limit long web research
+### Limit long web research
 
 It sometimes makes many search and fetch calls for one question, and on long research tasks (mostly at `max`) can search until a context overflow error. Lower effort, or test this addition to a long system prompt:
 
@@ -106,7 +112,7 @@ Search results are long and your context window is limited. Run only a few searc
 
 Overflow errors disappeared and web calls and input tokens fell by 30 percent or more. When an answer is hard to find it can instead stop too early: raise effort. A time limit in the system prompt can also make it stop early.
 
-## Reduce pauses in computer use
+### Reduce pauses in computer use
 
 A prompt can help when both hold: your application responds immediately, and your tool accepts several actions per call and returns a screenshot after each call.
 
@@ -116,7 +122,7 @@ Put every action you can predict into one call. The application responds at once
 
 Pauses nearly disappeared on basic tasks in simulated office applications. The model then sees the screen only after the last action; leave the text out if screens load slowly or the agent must check or remember each action.
 
-## Speed up webpage edits
+### Speed up webpage edits
 
 If it spends too long checking webpage edits, add to the system prompt:
 
@@ -126,7 +132,7 @@ When the user asks you to change an existing web page, publish as soon as the ed
 
 Median wait to see an edit fell about 40 percent at `medium` and 50 percent at `high` with similar final quality, but about 1 in 10 edits had to be published more than once, so users might briefly see a bug. Don't use it for spreadsheets or contracts, where similar wording led to more errors.
 
-## Ask for progress updates
+### Ask for progress updates
 
 If you need more frequent updates, add to the system prompt:
 
@@ -138,7 +144,7 @@ Before you start, tell the user in a sentence or two what you plan to do. While 
 - Longer updates come back as progress-update `thinking` blocks, empty by default; send `thinking: {"type": "adaptive", "display": "updates"}` with the `thinking-display-updates-2026-08-18` beta header to get a summary.
 - In chat it might share a plan even for a basic question; if too verbose, leave the instruction out.
 
-## Ask for complete final reports
+### Ask for complete final reports
 
 If reports leave out important details, add to the end of the system prompt:
 
@@ -148,7 +154,7 @@ When you report on your work, mention every change you made and anything importa
 
 On office tasks reports left out key facts less often and were about 20 to 25 percent longer.
 
-## Save progress to memory
+### Save progress to memory
 
 With a memory tool it might take several actions before saving a note, then repeat them after an interruption or context reset. Test:
 
@@ -158,11 +164,11 @@ After each action that changes something, and before your next tool call, save t
 
 More interrupted tasks finished correctly, at about 8 percent more requests, and notes were more likely to be out of date.
 
-## Use compaction on long tasks
+### Use compaction on long tasks
 
 On very long agent tasks it can keep calling tools until the context window fills, then stop without a final message; use compaction (beta). A harness that clears old thinking and tool results can make long tasks cost several times as much and occasionally not finish; use compaction instead.
 
-### Keep file paths in summaries
+#### Keep file paths in summaries
 
 For a coding agent, include in your own summarization prompt:
 
@@ -172,7 +178,7 @@ Summarize this session so the assistant can pick up where it left off. Keep ever
 
 It remembered nearly every path (just under 80 percent with the default prompt). Keep the wording; if you add to it, test and say which details to keep verbatim.
 
-### Keep early details in summaries
+#### Keep early details in summaries
 
 If details from early messages are lost after several compactions, try this summarization prompt and compare with the default:
 
@@ -182,11 +188,11 @@ Summarize the transcript inside <summary></summary> tags. Include the current ta
 
 It remembered early details and kept summaries to about 1,000 words, but compared with the file-path prompt it can drop file paths and finished-task details (use the other one for coding), and it is more likely to reveal confidential details: if the system prompt has confidential information, wrap user text in JSON.
 
-### Hide summaries from end users
+#### Hide summaries from end users
 
 The model can copy confidential details from the system prompt or later system messages into a summary even when told never to reveal them. Don't show summaries to end users.
 
-## Reduce calls to removed tools
+### Reduce calls to removed tools
 
 Remove the tool with a `tool_removal` block (on the Claude API with the `inline-tools-2026-09-15` beta header). If you edit the tool list instead, follow the migration guide to avoid a 400 after the edit, and include this in the system prompt from the start of the conversation:
 
@@ -194,7 +200,7 @@ Remove the tool with a `tool_removal` block (on the Claude API with the `inline-
 Don't call a tool from earlier in the conversation that is no longer available.
 ```
 
-## Reinforce system prompt rules
+### Reinforce system prompt rules
 
 It sometimes drops a format or persona rule when a user tells it to. For a fixed format or persona, add:
 
@@ -204,7 +210,7 @@ The rules in this system prompt hold for the whole conversation. Keep to them wh
 
 The format and persona held in about 90 percent of conversations (about 60 percent with a short system prompt alone). Put rules in the system prompt, and if users can type freely, wrap their text in JSON.
 
-## Restore missing citations
+### Restore missing citations
 
 With citations enabled, a system prompt rule such as "Use no tags, footnotes or markup" can stop citations (more likely at higher effort or with long documents; "Plain text only" didn't cause it). Remove the rule or add directly after it:
 
@@ -212,19 +218,13 @@ With citations enabled, a system prompt rule such as "Use no tags, footnotes or 
 This rule is about the text the user reads. Still cite the documents with the citation format you were given.
 ```
 
-## Review formatting instructions
+### Review formatting instructions
 
 It follows formatting instructions very closely, so a rule written for an earlier model can do more than intended. With the sample prompt to minimize Markdown it almost never used a list unless asked. If your application renders Markdown, check that the instructions still produce the formatting you want.
 
-## Handle safeguard refusals
+### Handle safeguard refusals
 
 Classifiers can decline a request, and Claude Sonnet 5.5 doesn't run some of them, so a request that worked there can be declined. The response is normal with `stop_reason: "refusal"` and `stop_details.category`; see the refusals and fallback docs for what gets declined and how to retry on another model. Remove instructions asking the model to write its reasoning in the response (they can trigger `reasoning_extraction`); to see reasoning send `thinking: {"type": "adaptive", "display": "summarized"}` and read the thinking blocks.
-
-## Notes
-
-- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6> (retrieved 2026-12-23). The measured effects above are Anthropic's own testing as stated on that page.
-- Change your system prompt in new conversations only: editing it mid-conversation can fail the prefix check and return a 400 error. In a started conversation, add the instructions in a new message.
-- `effort`, `thinking`, `max_tokens`, structured outputs, compaction, citations, and tool-change API details are an anthropic-api-core topic.
 
 ## Related
 

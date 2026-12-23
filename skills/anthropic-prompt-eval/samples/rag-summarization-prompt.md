@@ -4,7 +4,14 @@
 
 Summarize a long legal document into a structured, section-by-section bullet summary with explicit fields to extract.
 
+Adapted (not in the official docs): the setup lines are added so the sample runs on its own; `document_text` is read from a local text file instead of the PDF used on the source page.
+
 ```python
+import anthropic
+
+client = anthropic.Anthropic()
+
+
 def summarize_document(
     text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
 ):
@@ -41,13 +48,25 @@ def summarize_document(
     return next(block.text for block in response.content if block.type == "text")
 
 
+details_to_extract = [
+    "Parties involved (sublessor, sublessee, and original lessor)",
+    "Property details (address, description, and permitted use)",
+    "Term and rent (start date, end date, monthly rent, and security deposit)",
+    "Responsibilities (utilities, maintenance, and repairs)",
+    "Consent and notices (landlord's consent, and notice requirements)",
+    "Special provisions (furniture, parking, and subletting restrictions)",
+]
+
+with open("sublease.txt", encoding="utf-8") as f:
+    document_text = f.read()
+
 sublease_summary = summarize_document(document_text, details_to_extract)
 print(sublease_summary)
 ```
 
 ## Notes
 
-- `client` is an `anthropic.Anthropic()` instance, and `document_text` / `details_to_extract` are defined by the caller (the source page defines them in earlier steps). Example values for `details_to_extract`: parties involved, term and rent, special provisions.
+- `details_to_extract` values are copied from the source page; `sublease.txt` is a placeholder for your own document.
 - Source: https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization (retrieved 2026-12-23).
 - Explicitly define `details_to_extract` — without direction Claude cannot know what to include, and there is no single correct summary.
 - `max_tokens=16000` leaves room for thinking, which counts toward `max_tokens` on current models; a small limit can cut the summary off.

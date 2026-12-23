@@ -294,7 +294,7 @@ For detailed migration steps, see the official Migration guides.
 
 - Parameter-level detail for `thinking`, `effort`, and `output_config` (schemas, request/response shapes) belongs to anthropic-api-core; this page covers prompting technique only.
 - Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices> (compared with the full page 2026-12-23).
-- Source inconsistency: the source says "Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context awareness" while the model list at the top of the page does not include Claude Sonnet 4.5, and the next paragraph says Sonnet 4.5 is retired on Anthropic-operated platforms. Both statements are kept as on the source page (retrieved 2026-12-23); the page does not state whether the current models (Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, etc.) have context awareness, so do not infer either way. Check the context-windows page of the official docs.
+- Context awareness: the source says "Only Claude Sonnet 4.5 and Claude Haiku 4.5 have context awareness", and the next paragraph says Claude Sonnet 4.5 is retired on Anthropic-operated platforms (retrieved 2026-12-23). See the context-windows page of the official docs for details.
 
 ## Related
 
