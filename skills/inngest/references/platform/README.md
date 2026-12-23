@@ -28,3 +28,8 @@
 | Signing Keys | Secret pre-shared keys unique to each environment that secure bidirectional communication between Inngest and your application servers. | [signing-keys.md](./signing-keys.md) |
 | Traces | Detailed interactive execution timeline for every function run — queue delays, step execution, HTTP connection phases, retries, and optional OpenTelemetry spans. | [traces.md](./traces.md) |
 | Webhooks | Receiving HTTP POST webhook payloads from external providers and converting them into Inngest events via transform functions. | [webhooks.md](./webhooks.md) |
+| Inngest compute | Early access: deploy a serve or connect app with `inngest deploy` and let Inngest run it; includes the quick start. | [compute.md](./compute.md) |
+| Connect apps on Inngest compute | Always-running connect workers on Inngest compute: requirements, rollout, deploy-failure events, stop and delete. | [compute-connect.md](./compute-connect.md) |
+| inngest deploy and inngest.toml | Every option of `inngest deploy`, `inngest.toml` settings, secrets, and deploy events. | [compute-reference.md](./compute-reference.md) |
+| Compute limits and usage | Free account machine size, one instance at a time, monthly compute, and `spec`. | [compute-limits.md](./compute-limits.md) |
+| Troubleshooting Inngest compute | Common `inngest deploy` errors, sync and rollout failures, and known limitations. | [compute-troubleshooting.md](./compute-troubleshooting.md) |
