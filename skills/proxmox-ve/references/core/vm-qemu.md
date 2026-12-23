@@ -68,7 +68,7 @@ qm migrate <vmid> <target-node> --online
 |--------|-------------|
 | `--cicustom` | Custom cloud-init snippet path |
 | `--ciuser` | Default user to create |
-| `--sshkeys` | SSH public keys to inject |
+| `--sshkeys` | Cloud-init public SSH keys file (one key per line, OpenSSH format) |
 | `--ipconfig0` | Network config: `ip=dhcp` or `ip=x.x.x.x/24,gw=x.x.x.x` |
 
 ## Notes
