@@ -222,6 +222,10 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 
 Migration (v0.22 -> v0.23): `/save` is no longer CLI-only. It now takes `<json|md|html> [filename] [redact]` and also works on messaging platforms, where it sends the exported file into the chat; it was a bare "save the current conversation" command in v0.22.
 
+### v1.0.8 additions
+
+- `/goal resume [N]` / `/goal continue [N]` start a fresh round of N turns; `/queue` gains `list`, `edit N`, `rm N`, `move A B`, `clear`; `/backup export [profile] [-o out.tar.gz]` (CLI only; credentials stripped); `/usage reset [--force]`; `/deny [all] [reason]`.
+
 ## Related
 
 - [CLI Interface](./interface.md)

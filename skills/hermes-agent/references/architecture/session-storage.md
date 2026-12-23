@@ -114,7 +114,7 @@ _CHECKPOINT_EVERY_N_WRITES = 50
 ## Notes
 
 - Adapted: `store.close()` ("Each handle releases its reference once") appears in the official first block; here it runs after the last snippet, because the session and message examples use the same `store`.
-- Source: https://hermesagent.com/docs/developer-guide/session-storage (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/session-storage (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - The agent's gateway is the only writer of canonical sessions: `hermes chat`, the TUI, Desktop (local), the API server, ACP, cron, Bot Chat and Kanban workers are clients that admit input to its session authority over `/api/ws`; out-of-process managed workers write through that owner (`RuntimeSessionStore` RPC) and never open `state.db` for transcript writes. Several processes still open the file: the gateway, read-only browsers (dashboard, `hermes sessions list`), maintenance commands, and writers of non-session tables.
 - `session_admissions`, `worker_executions` and `worker_receipts` reference `sessions` with `ON DELETE RESTRICT`: deleting or pruning a session retires its terminal ledger rows in the same transaction and refuses while work is live or `unknown`. An input that was `started` when its owner died becomes `unknown` at the next owner start and is never replayed; its later inputs wait until it is resolved (`prompt.resolve_unknown`).
 - `hermes sessions recover` inventories and reports the four runtime-ledger tables (`runtime_epoch`, `session_admissions`, `worker_executions`, `worker_receipts`) as excluded, not copied (a partial ledger could replay started effects or adopt another owner's workers); a full `hermes backup` restore keeps the complete ledger. It also copies the lazily-created `delivery_obligations` ledger when present, with row count verified.
@@ -135,6 +135,11 @@ _CHECKPOINT_EVERY_N_WRITES = 50
 ### Migration (v0.22 -> v0.23)
 
 - `messages_fts_cjk` (FTS5 `cjk_unicode61` tokenizer) is no longer listed in the table inventory.
+
+### v1.0.8 additions
+
+- A takeover refuses with `IncompatibleSavedState` when saved state names a feature the build does not know (`state_meta` markers `state_compat.feature.v1.<name>`); this guards only moves between releases that have the check.
+- Code outside `persistence/` must use the storage interface (`scripts/ci/check_backend_imports.py` enforces it); test schema changes against a previous-release store.
 
 ## Related
 

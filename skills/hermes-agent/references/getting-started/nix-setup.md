@@ -181,6 +181,11 @@ Check it with `hermes webapp --status` (a gateway that has just restarted takes 
 
 See "What clients notice after the move" on the Web Dashboard page.
 
+### v1.0.8 additions
+
+- New deployments should enable the gateway's Webapp (port `9120`); `backend.mode` (`serve` / `dashboard` on `9119`) is legacy.
+- The service account now merges `settings` on activation and needs read access to `config.yaml`; use absolute `stateDir` / `workingDirectory` paths without `.` or `..`. Before upgrading, check that nested document directories created by older versions are writable by the service user (back them up before changing ownership).
+
 ## Related
 
 - [Installation](./installation.md)

@@ -795,7 +795,7 @@ Defaults:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - This page is a condensed digest; the v1.0.3 source is much larger. Only the changes since v0.23.1 (v1.0.0, v1.0.2 and v1.0.3) are folded in above and below.
 
 ### Credentials written by Hermes (v1.0)
@@ -893,6 +893,18 @@ Positive integers only; an invalid value is ignored with a gateway-log warning a
 - Migration (v0.22 -> v0.23): `browser.backend` is removed (`browser_exec` is the only browser path). `backend: off` becomes a notice to disable the `browser` toolset; other values are removed with a note (`camofox` -> the Camofox plugin, `local` -> the packaged Chromium, a cloud name -> `browser.cloud_provider`). `snapshot_threshold`, `record_sessions`, `allow_unsafe_evaluate` and `restrict_evaluate` no longer have any effect; `browser.camofox.*` is read by the Camofox plugin (`hermes plugins install camofox`). `AGENT_BROWSER_*` environment variables are no longer read; on update their values are copied from `.env` into unset keys (`AGENT_BROWSER_EXECUTABLE_PATH` -> `executable_path`, `AGENT_BROWSER_PROFILE` -> `user_data_dir`, `AGENT_BROWSER_ARGS` -> `chromium_args`, `AGENT_BROWSER_HEADED` -> `headed`, `AGENT_BROWSER_ENGINE` -> `engine`; a relative profile path is written as an absolute path with a notice).
 - Migration (v0.22 -> v0.23): the `auxiliary.skills_hub` block is removed from the documented auxiliary config (and from the `fallback_chain` task list); Singularity/Apptainer moved from core to the `singularity` plugin and `terminal.singularity_image` is no longer in the documented `terminal:` block; `sessions.auto_prune` default flipped to `false`; `agent.clarify_timeout` default is `90`.
 - Migration (v0.22 -> v0.23): STT language resolution is documented as "first nonempty string wins" (blank no longer means force auto-detect); v0.22.2 described `stt.language: ""` as restoring auto-detection.
+
+### v1.0.8 additions
+
+- `runtime.disk_reserve_mb` (default 16): the gateway keeps `.disk_reserve` in the Hermes root and deletes it to recover from a full disk (`0` / `false` / `null` disables).
+- `worktree_min_free_gb` (default 2, `0` disables): a new worktree is refused when the disk is nearly full; `hermes worktree prune --emergency` reclaims space.
+- `terminal.ssh_sync_files: false` stops automatic file transfer to and from the SSH host; `terminal.ssh_passthrough_env: false` disables environment forwarding (by default skill-declared and `terminal.env_passthrough` variables are sent with OpenSSH `SendEnv`).
+- `gateway.managed_workers` / `gateway.detached_workers` (default `false`, Linux only): managed-worker turns survive a gateway restart; a worker not reattached within 15 minutes ends and the turn is recorded `unknown`.
+- `context_hard_ceiling_seconds` (default `0`, off): outer limit for compaction.
+- `agent.offline_wait_minutes` (default 360, `0` off): wait for connectivity when the machine cannot reach the provider, then continue.
+- `prompt_suggestions` (Desktop, TUI, CLI): ghost-text guess of the next message, one extra request per turn.
+- STT: a selected `stt.provider` is honored strictly; with none selected Hermes uses the Nous Subscription route when eligible, else Local Whisper (a cloud API key alone never selects a paid provider). `voice.instructions` adds your own words to voice conversations.
+- `webapp.port` defaults to `9120`; if the port is in use the gateway serves native clients only and reports the conflict in `hermes webapp --status`.
 
 ## Related
 

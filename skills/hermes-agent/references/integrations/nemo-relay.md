@@ -165,6 +165,11 @@ hermes migrate relay --all-profiles
 - Shared metrics `send: false` does not disable Relay exporters; configuring a Relay exporter does not enable shared metrics.
 - Source: https://hermesagent.com/docs/integrations/nemo-relay (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; condensed, Windows PowerShell variants and the troubleshooting table are not reproduced)
 
+### v1.0.8 additions
+
+- Relay 1.0 (`nemo-relay>=1.0,<2`): besides observability, model and tool calls run through Relay middleware, which configured plugins can use to inspect or modify requests and results.
+- Upgrading from 0.11: review `gen_ai` `attribute_mappings` (now exported), replace plugin bundles with 1.0 builds, add `artifact_sha256` to ID-specific trust exceptions, remove built-in `nemo_guardrails` components, move `adaptive.response_cache` to the Response Cache plugin, use `cache_write_rates` in custom pricing. A 1.0 deployment cannot be downgraded to 0.11.
+
 ## Related
 
 - [Built-in Plugins](../features/built-in-plugins.md)

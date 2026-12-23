@@ -126,7 +126,11 @@ Sign out vs. disconnect:
 - Use native IDs (`gemini-3.8-flash`), not OpenRouter-style `google/gemini-3.8-flash`. The `*-latest` aliases advance automatically and may change API-key charges; use explicit IDs for reproducibility. Gemma is free-tier-only with low caps and hidden from the default picker; set it directly in config. Model availability changes; rerun `hermes model`.
 - `/model` switches among configured models only; it does not start sign-in or collect keys. `hermes doctor` checks Google sign-in credentials or `GOOGLE_API_KEY` / `GEMINI_API_KEY`. Works with all gateway platforms.
 - Troubleshooting: "Gemini native client requires an API key" (set a key, rerun `hermes model`); "This Google API key is on the free tier" (enable billing or use plan sign-in); "404 model not found" (pick another model); `400` region not supported (check Google's available regions); "429 quota exceeded" on Gemma (move to a paid model); copied credentials rejected (remove them and sign in on the remote host); schema errors (upgrade Hermes).
-- Source: https://hermesagent.com/docs/guides/google-gemini (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/google-gemini (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- Gemini providers (aliases `google`, `google-gemini`, `google-ai-studio`) ship as the official `google` plugin (`hermes plugins install google`), with no extra Python package for the native provider.
 
 ## Related
 

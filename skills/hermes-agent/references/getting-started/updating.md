@@ -105,6 +105,10 @@ v1.0.0 wording: the docs now say "agent chat" where v0.23.1 said "Bot Chat" in t
 - Work interrupted by the cutover restart is never replayed: a mid-turn (`started`) input and any running managed worker become `unknown`, and queued inputs wait. Inspect the session, then acknowledge with `/discard <admission_id>` in `hermes chat` (or the Desktop/TUI equivalent), or `hermes sessions discard <session> --yes` from a script.
 - Rolling back is unsupported once the new gateway has written `state.db`: `hermes update` refuses a target that predates the gateway runtime while any agent's `state.db` holds gateway runtime history; an older release run on the upgraded store cannot delete or prune such sessions (`Refused to delete a session that has gateway runtime history`); a running gateway moved back to such a release stops itself within about 30 seconds. To go back: `hermes gateway stop`, check out the older release, then restore the newest pre-update snapshot (`/backup snapshot restore <id>`) or a full backup taken with `hermes update --backup` (`hermes import <backup.zip>`). Quick snapshots skip a `state.db` larger than 1 GiB. Sessions created after the update are not in that snapshot.
 
+### v1.0.8 additions
+
+- A gateway refuses to take over a store holding saved state it cannot read (`incompatible_saved_state`): return to the newer release to finish or cancel that work, or restore the pre-update state.
+
 ## Related
 
 - [Installation](./installation.md)
