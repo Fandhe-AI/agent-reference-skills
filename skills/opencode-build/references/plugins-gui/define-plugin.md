@@ -59,7 +59,7 @@ ui.icon("acme:logo", { size: 16 })
 
 ### plugin.toml
 
-plugin.toml: a plugin folder's manifest. Editors validate it with `plugins/plugin.schema.json`: add `#:schema ../plugin.schema.json` as its first line.
+plugin.toml: a plugin folder's manifest. Editors validate it with `plugin.schema.json` from the `@opencode/plugin` package: add the `#:schema` line of the example above as its first line.
 
 | Key | Type | Required | Description |
 | --- | --- | --- | --- |
@@ -127,10 +127,12 @@ What a declared store keeps a value for.
 
 ## Notes
 
+- Adapted from the API reference: it gives `#:schema ../plugin.schema.json`, the path inside the OpenCode repository. A plugin in its own package uses `../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json`, as in the GUI guide.
 - Every store is in memory before setup runs, declared or not; the `[[stores]]` list documents them.
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#lay-out-the-folder (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 

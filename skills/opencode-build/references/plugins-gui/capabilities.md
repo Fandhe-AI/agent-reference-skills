@@ -27,22 +27,8 @@ name = "show-spend"
 A plugin gets only the privileged capabilities its `plugin.toml` declares. Any call that needs an undeclared capability
 fails.
 
-| Capability | Allows |
-| --- | --- |
-| `process` | Spawning local processes |
-| `network` | Outbound HTTP and WebSocket connections |
-| `workspace-write` | Writing, renaming, and deleting workspace files |
-| `terminal` | Creating and controlling workspace terminals (high-impact) |
-| `server-write` | Mutating server requests and `session.undo`, `session.redo`, `session.compact`, or `prompt.stop` in `Commands.Run`; implies `server-rpc` (high-impact) |
-| `server-rpc` | Calling server plugin RPC methods through `Server.RpcAsync` |
-| `servers` | Registering server sources and switching servers |
-| `secrets` | Reading and writing credentials in the OS keychain |
-| `embeds` | Embedded web views and browser tabs |
-| `windows` | Auxiliary plugin windows |
-| `microphone` | Capturing audio from the microphone |
-| `clipboard-read` | Reading text and images from the clipboard |
-| `power` | Keeping the display or system awake |
-| `shaders` | Custom desktop WGSL fragment shaders and whole-window `Shaders.SetWindowFilter("window", ...)` (high-impact) |
+The [Capability](#capability) table lists every value. The guide marks `terminal`, `server-write` and `shaders` as
+high-impact.
 
 Before a plugin first runs, the app asks the user to enable it and lists where it came from and the capabilities it asks
 for. Approval is tied to the SHA-256 hash of its files, so a changed file asks again. In contract `1.22`, idle dormancy
@@ -78,6 +64,7 @@ A privileged host capability a plugin requests in `plugin.toml` (`capabilities =
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#capabilities (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 

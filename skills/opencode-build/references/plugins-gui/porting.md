@@ -51,6 +51,7 @@ Legacy `@opencode/plugin/gui` exports map to the desktop API as shown below.
 - OpenCode Desktop no longer loads legacy Electron `.cjs` bundles. The server ignores them and logs a warning. There is no separate export or dual-host mode.
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#porting-from-electron (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 

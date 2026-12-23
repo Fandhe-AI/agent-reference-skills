@@ -46,6 +46,7 @@ Also takes every field of `UiLayoutProps`.
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#lay-out-the-folder (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 

@@ -63,8 +63,11 @@ npm publish
 Source: https://opencode.ai/docs/plugins/
 
 ```bash
+# Update every outdated package
 opencode plugin update
+# Update one configured package
 opencode plugin update opencode-acme-plugin
+# Remove a plugin
 opencode plugin remove opencode-acme-plugin@1.2.0
 ```
 

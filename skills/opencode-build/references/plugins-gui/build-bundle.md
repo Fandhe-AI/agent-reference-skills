@@ -35,6 +35,7 @@ esbuild src/gui.ts --bundle --format=cjs --target=es2021 \
 - The guide says the base config turns on `ES2021`. In the package it sets `target` `ES2021` and `lib` `ES2023`.
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#editor-types-and-bundling (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
