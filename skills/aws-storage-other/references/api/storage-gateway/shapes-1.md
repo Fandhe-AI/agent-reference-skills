@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json
 ---
 
 # AWS Storage Gateway data types (storage-gateway)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `storage-gateway`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json#L968-L981 (shape `CacheAttributes`, lines 968-981 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json#L968-L981 (shape `CacheAttributes`, lines 968-981 of the model file, verbatim):
 
 ```json
     "com.amazonaws.storagegateway#CacheAttributes": {
@@ -288,6 +288,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `LunAlreadyAllocated ` |  |
 | `LunInvalid` |  |
 | `JoinDomainInProgress` |  |
+| `LdapsCertificateExpired` |  |
+| `LdapsCertificateInvalid` |  |
+| `LdapsCertificateNotFound` |  |
 | `MaximumContentLengthExceeded` |  |
 | `MaximumTapeCartridgeCountExceeded` |  |
 | `MaximumVolumeCountExceeded` |  |
@@ -442,6 +445,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `message` | string | no |  | A human-readable message describing the error that occurred. |
 | `error` | [StorageGatewayError](shapes-1.md#storagegatewayerror) | no |  | A StorageGatewayError that provides more detail about the cause of the error. |
 
+### LdapTransport
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `LDAP` |  |
+| `LDAPS` |  |
+
 ### NFSFileShareDefaults
 
 - Kind: structure
@@ -583,6 +595,28 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VPCEndpointDNSName` | string | no | length 1..255; pattern `^(([a-zA-Z0-9\-]*[a-zA-Z0-9])\.)*([A-Za-z0-9\-]*[A-Za-z0-9])$` | Specifies the DNS name for the VPC endpoint that the SMB file share uses to connect to Amazon S3.<br>Note:<br>This parameter is required for SMB file shares that connect to Amazon S3 through a VPC endpoint, a VPC access point, or an access point alias that points to a VPC access point. |
 | `BucketRegion` | string | no | length 1..25 | Specifies the Region of the S3 bucket where the SMB file share stores files.<br>Note:<br>This parameter is required for SMB file shares that connect to Amazon S3 through a VPC endpoint, a VPC access point, or an access point alias that points to a VPC access point. |
 | `OplocksEnabled` | boolean | no |  | Specifies whether opportunistic locking is enabled for the SMB file share.<br>Note:<br>Enabling opportunistic locking on case-sensitive shares is not recommended for workloads that involve access to files with the same name in different case.<br>Valid Values: `true` \| `false` |
+
+### SMBLdapsCertificateInfo
+
+- Kind: structure
+- Contains the common name, issuer, and expiry of one certificate in the bundle that the gateway stores for LDAPS, and when the gateway accepted that bundle.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CommonName` | string | no | length 1..1024 | The common name (CN) of the certificate subject, or the full subject distinguished name if the subject has no CN. |
+| `Issuer` | string | no | length 1..1024 | The common name (CN) of the certificate issuer, or the full issuer distinguished name if the issuer has no CN. |
+| `ExpiresAt` | timestamp | no |  | The date and time when the certificate expires. |
+| `ImportedAt` | timestamp | no |  | The date and time when the gateway accepted the bundle that contains this certificate. All certificates in one bundle have the same value. |
+
+### SMBLdapsSettings
+
+- Kind: structure
+- Describes how an Amazon S3 file gateway communicates with your Active Directory domain controllers, as configured by `UpdateSMBLdapsSettings`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Transport` | [LdapTransport](shapes-1.md#ldaptransport) | no |  | The transport set by your last successful `UpdateSMBLdapsSettings` call: `LDAP` or `LDAPS`. It's `LDAP` if you have never set the transport. |
+| `Certificates` | list<[SMBLdapsCertificateInfo](shapes-1.md#smbldapscertificateinfo)> | no | length 0..10 | One entry for each certificate in the bundle that the gateway stores. This field is absent if the gateway has no stored bundle, or if `DescribeSMBSettings` can't reach the gateway. The certificate contents are never returned. |
 
 ### SMBLocalGroups
 
@@ -801,7 +835,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ## Notes
 
 - Availability: the model description of the service `StorageGateway_20130630` says "Amazon FSx File Gateway is no longer available to new customers. Existing customers of FSx File Gateway can continue to use the service normally. For capabilities similar to FSx File Gateway, visit [this blog post](https://aws.amazon.com/blogs/storage/switch-your-file-share-access-from-amazon-fsx-file-gateway-to-amazon-fsx-for-windows-file-server/).".
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/storage-gateway/service/2013-06-30/storage-gateway-2013-06-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `NFSFileShareInfo`: `KMSEncrypted` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "KMSEncrypted is deprecated, use EncryptionType instead.").
 - Deprecated: members of the data type `SMBFileShareInfo`: `KMSEncrypted` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "KMSEncrypted is deprecated, use EncryptionType instead.").
 

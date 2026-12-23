@@ -8,6 +8,26 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `elasticfilesystem` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/efs/latest/ug/efs-networking-policy-examples.html (lines 40-54 of its Markdown twin https://docs.aws.amazon.com/efs/latest/ug/efs-networking-policy-examples.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowReadOnlyBothPaths",
+            "Effect": "Allow",
+            "Action": [
+                "elasticfilesystem:CreateMountSession",
+                "elasticfilesystem:ClientMount",
+                "elasticfilesystem-endpoint:ClientMount"
+            ],
+            "Resource": "arn:aws:elasticfilesystem:us-east-1:111122223333:file-system/fs-0123456789abcdef0"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -16,6 +36,7 @@ Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The t
 |---|---|---|---|---|
 | `elasticfilesystem:CreateAccessPoint` | Grants permission to create an access point for the specified file system | Write | file-system\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `elasticfilesystem:CreateFileSystem` | Grants permission to create a new, empty file system | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `elasticfilesystem:Encrypted` |
+| `elasticfilesystem:CreateMountSession` | Grants permission to create a mount session to mount a file system using an endpoint | Read | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:CreateMountTarget` | Grants permission to create a mount target for a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:CreateReplicationConfiguration` | Grants permission to create a new replication configuration | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:CreateTags` | Grants permission to create or overwrite tags associated with a file system; deprecated, see TagResource | Tagging, Write | file-system\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -46,9 +67,9 @@ Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The t
 | `elasticfilesystem:UpdateFileSystem` | Grants permission to update the throughput mode or the amount of provisioned throughput of an existing file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:UpdateFileSystemProtection` | Grants permission to update the file system protection of an existing file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:Backup` | Grants permission to start a backup job for an existing file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
-| `elasticfilesystem:ClientMount` | Grants permission to allow an NFS client read-access to a file system | Read | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessPointArn` |
-| `elasticfilesystem:ClientRootAccess` | Grants permission to allow an NFS client root-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessPointArn` |
-| `elasticfilesystem:ClientWrite` | Grants permission to allow an NFS client write-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessPointArn` |
+| `elasticfilesystem:ClientMount` | Grants permission to allow an NFS client read-access to a file system | Read | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessedViaRegionalEndpoint`, `elasticfilesystem:AccessPointArn` |
+| `elasticfilesystem:ClientRootAccess` | Grants permission to allow an NFS client root-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessedViaRegionalEndpoint`, `elasticfilesystem:AccessPointArn` |
+| `elasticfilesystem:ClientWrite` | Grants permission to allow an NFS client write-access to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}`, `elasticfilesystem:AccessedViaMountTarget`, `elasticfilesystem:AccessedViaRegionalEndpoint`, `elasticfilesystem:AccessPointArn` |
 | `elasticfilesystem:ReplicationRead` | Grants permission to read file system data for replication | Read | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:ReplicationWrite` | Grants permission to replicate data to a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
 | `elasticfilesystem:Restore` | Grants permission to start a restore job for a backup of a file system | Write | file-system\* | `aws:ResourceTag/${TagKey}` |
@@ -69,6 +90,7 @@ Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The t
 | `aws:TagKeys` | Filters access by a list of tag keys that are allowed in the request | ArrayOfString |
 | `elasticfilesystem:AccessPointArn` | Filters access by the ARN of the access point used to mount the file system | ARN |
 | `elasticfilesystem:AccessedViaMountTarget` | Filters access by whether the file system is accessed via mount targets | Bool |
+| `elasticfilesystem:AccessedViaRegionalEndpoint` | Filters access by whether the file system is accessed via an endpoint | Bool |
 | `elasticfilesystem:CreateAction` | Filters access by the name of a resource-creating API action | String |
 | `elasticfilesystem:Encrypted` | Filters access by whether users can create only encrypted or unencrypted file systems | Bool |
 
@@ -78,6 +100,7 @@ Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The t
 |---|---|---|
 | `CreateAccessPoint` | not listed | `elasticfilesystem:CreateAccessPoint`, `elasticfilesystem:TagResource` |
 | `CreateFileSystem` | not listed | `elasticfilesystem:CreateFileSystem`, `elasticfilesystem:TagResource` |
+| `CreateMountSession` | not listed | `elasticfilesystem:ClientMount`, `elasticfilesystem:CreateMountSession` |
 | `CreateMountTarget` | not listed | `elasticfilesystem:CreateMountTarget` |
 | `CreateReplicationConfiguration` | not listed | `elasticfilesystem:CreateReplicationConfiguration`, `iam:PassRole` |
 | `CreateTags` | not listed | `elasticfilesystem:CreateTags` |
@@ -110,9 +133,9 @@ Use `elasticfilesystem:<Action>` in the `Action` element of an IAM policy. The t
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `elasticfilesystem:`.
-- Not published: the Service Authorization Reference JSON lists 1 actions, 1 condition keys for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/efs/latest/ug/efs-networking-policy-examples.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/efs/latest/ug/efs-networking-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
 
