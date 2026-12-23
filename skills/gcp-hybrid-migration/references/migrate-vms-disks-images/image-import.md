@@ -120,6 +120,7 @@ gcloud kms keys add-iam-policy-binding KEY \
 
 ## Notes
 
+- Caution (source): when you prepare a Windows image for import, don't run `sysprep` without an unattended answer file (`unattend.xml`); instances created from such an image stay at the Out-of-Box Experience (OOBE) screen and are unreachable. Either leave the source disk ungeneralized and enable **Generalize** (`--generalize`), or run `sysprep` with an answer file and leave Generalize disabled.
 - Applies to Migrate to Virtual Machines documentation version 5.0. Before you begin: enable the VM Migration API, verify the OS is supported, and verify the file format. Upload the file to a Cloud Storage bucket in the same region where you create the image for better performance.
 - Limits: up to 10 additional licenses; some OS types such as CentOS and Debian don't support a license and others support only one type; setting an unsupported license type causes an error on import.
 - Console: **Image imports** tab > **Import image**; the Cloud Storage path from another project is entered as `bucket/folder/file` without `gs://`. Skip OS adaptation, Generalize, Licenses, Encryption (Google-managed or CMEK) are Console options. The source also shows the Console steps and sample JSON responses (omitted here).
@@ -132,7 +133,7 @@ gcloud kms keys add-iam-policy-binding KEY \
 - gcloud command: the source writes `gcloud compute migration image-imports create` and links the `gcloud migration vms image-imports` reference. `gcp-compute` holds the machine-generated `gcloud compute migration` pages and the Compute Engine `gcloud compute images import` (not part of Migrate to Virtual Machines).
 - Distance: `gcp-storage` holds Cloud Storage uploads; `gcp-security` holds Cloud KMS / CMEK.
 - Adapted from the official docs: the source's command has no `--project`, so the import resource would be created in the gcloud default project. The command passes `--project=HOST_PROJECT_ID`, as the gcloud 593.0.0 help example for `gcloud migration vms image-imports create` passes `--project=my-project` with `--target-project=projects/my-project/locations/global/targetProjects/my-target-project`.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

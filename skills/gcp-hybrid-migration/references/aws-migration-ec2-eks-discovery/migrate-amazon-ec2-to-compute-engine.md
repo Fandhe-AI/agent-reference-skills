@@ -58,7 +58,7 @@ Iterate: assess the current environment, teams and optimization loop; establish 
 | AWS security groups, AWS Network Firewall policies and rules | Cloud Next Generation Firewall policies and rules; VPC firewall rules; VPC Service Controls (control outgoing traffic, mitigate data exfiltration) |
 | SSH / RDP over public IP | Remove the public IP and use Identity-Aware Proxy (IAP) TCP forwarding (needs matching VPC firewall rules for the IAP reserved public IP range; check Windows Firewall for RDP) |
 | Elastic Load Balancing (ELB) | Cloud Load Balancing (global and regional products at different OSI layers; self-managed or Google-managed TLS certificates) |
-| Amazon Route 53 (domain registration) | Cloud Domains (transfer the registration) |
+| Amazon Route 53 (domain registration) | Keep the registration with Route 53 (or another registrar) and update the domain's name servers to use Cloud DNS |
 | Amazon Route 53 (public and private zones, records) | Cloud DNS (migrate the configuration) |
 | AWS Shield and AWS WAF | Google Cloud Armor |
 | EC2 instances | Compute Engine instances (Migrate to Virtual Machines) |
@@ -70,7 +70,7 @@ Iterate: assess the current environment, teams and optimization loop; establish 
 - The source has no code. The block above is a borrowed command, and the source also links Console and AWS documentation steps.
 - Distance lines: `gcp-compute` holds Compute Engine; `gcp-networking` holds VPC and Cloud DNS; `gcp-load-balancing` holds Cloud Load Balancing; `gcp-security` holds Cloud Armor and IAP; `gcp-architecture` holds the Migrate to Google Cloud design guides and the Well-Architected Framework.
 - Try Migrate to Virtual Machines migrations in a disposable project first; migrating VMs and disks and decommissioning the source are costly and can be irreversible.
-- Source: https://docs.cloud.google.com/architecture/migrate-amazon-ec2-to-compute-engine (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/migrate-amazon-ec2-to-compute-engine (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/migrate/containers/docs/mcdc-aws-collection-tutorial
 
 ## Related
