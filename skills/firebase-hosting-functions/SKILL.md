@@ -1,7 +1,7 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite エミュレーター。firebase-functions、onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase deploy --only functions、firebase-functions-test、1st gen移行。Cloud Run functions→gcp-run。
+  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite エミュレーター。firebase-functions、onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase deploy --only functions、firebase-functions-test、1st gen 移行。Cloud Run functions→gcp-run
 user-invocable: false
 ---
 
