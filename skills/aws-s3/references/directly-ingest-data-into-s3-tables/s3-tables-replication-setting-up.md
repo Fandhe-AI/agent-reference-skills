@@ -114,9 +114,9 @@ This procedure shows you how to create a table bucket replication configuration 
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
 
-   1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
-
    1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
+   1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
 1. In the **IAM role** section, configure the replication role:
 
@@ -157,9 +157,9 @@ This procedure shows you how to create a table-level replication configuration u
 
       Alternatively, choose **Browse S3** to select a table bucket from your account.
 
-   1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
-
    1. (Optional) To publish replication metrics to CloudWatch for this destination, under **Replication metrics**, select **Publish metrics**. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
+   1. (Optional) To add additional destinations, choose **Add destination**. You can add up to 4 more table buckets for a total of 5 destinations.
 
 1. In the **IAM role** section, configure the replication role:
 
