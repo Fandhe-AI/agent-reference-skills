@@ -239,6 +239,7 @@ From the v7.93.0 release notes:
 
 From the v7.94.0 release notes:
 
+- "Fix focusing hidden and disabled inputs (#14096)"
 - "Fix `isValid` checks discarding form-level validation results (#14105)"
 - "Fix `useForm` not initialising `formState` from an external `formControl` (#14140)"
 - "Avoid unnecessary form value copying during `useForm` state notifications (#14119)"

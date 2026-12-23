@@ -88,9 +88,8 @@ Use `z.input` for values entered by the form and `z.output` for the parsed data 
 
 - Why: The schema's input and output types are different, but `useForm<z.infer<typeof schema>>` uses the output type for both. The end of the error message shows which kind of field caused it:
 
-- `Type 'unknown' is not assignable to type 'number'`: a `z.coerce` field. In Zod 4, its input type is `unknown`.
-- `Type 'undefined' is not assignable to type 'boolean'`: a `.default()` field. Its input is optional.
-
+  - `Type 'unknown' is not assignable to type 'number'`: a `z.coerce` field. In Zod 4, its input type is `unknown`.
+  - `Type 'undefined' is not assignable to type 'boolean'`: a `.default()` field. Its input is optional.
 - Fix: Remove the generic, or pass both types:
 
 ```tsx
@@ -109,7 +108,6 @@ useForm<z.input<typeof schema>, unknown, z.output<typeof schema>>({
 #### `No overload matches this call` mentioning `_zod.version.minor`
 
 - Why: The installed `@hookform/resolvers` was built for an older Zod 4 release, and its types only accept that version. Validation still works at runtime.
-
 - Fix: Update to `@hookform/resolvers` 5.4.2 or later:
 
 ```bash

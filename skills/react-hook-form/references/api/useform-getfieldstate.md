@@ -88,6 +88,7 @@ Return:
   const { isDirty, isTouched } = getFieldState("test", formState)
   ```
 
+- The official troubleshooting text below still speaks of a registered field name, while the official rules above say state can also exist for an unregistered path (for example after `setError`).
 - Source: https://react-hook-form.com/docs/useform/getfieldstate (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
@@ -110,8 +111,8 @@ function FieldError({ name }) {
 
 #### `isDirty`, `isTouched`, and `invalid` are always `false`
 
-- Why: No state may be recorded for that field path, or the component has not subscribed to the matching form-state properties. `getFieldState` reads state; it does not create every subscription by itself.
-- Fix: Check that the name exactly matches the field path. Then read the required state from `formState`, or pass a scoped `useFormState` result:
+- Why: The field name may not be registered, or the component has not subscribed to the matching form-state properties. `getFieldState` reads state; it does not create every subscription by itself.
+- Fix: Check that the name exactly matches a registered field. Then read the required state from `formState`, or pass a scoped `useFormState` result:
 
 ```javascript
 const formState = useFormState({ control, name: "email" })
