@@ -28,6 +28,8 @@ provider.setCustomParameters({
 
 Sign in with a pop-up window:
 
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
+
 ```javascript
 import { getAuth, signInWithPopup, GithubAuthProvider } from "firebase/auth";
 
@@ -74,6 +76,8 @@ import { GithubAuthProvider } from "firebase/auth";
 
 const credential = GithubAuthProvider.credential(token);
 ```
+
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
 
 ```javascript
 import { getAuth, signInWithCredential } from "firebase/auth";

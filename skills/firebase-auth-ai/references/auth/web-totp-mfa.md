@@ -39,10 +39,8 @@ await manager.updateProjectConfig(
 
 Or with the REST API:
 
-Adapted (not in the official docs): narrowed `updateMask` from `mfa` to `mfa.providerConfigs`, so that the project-level `mfa.state` is not overwritten.
-
 ```bash
-curl -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/PROJECT_ID/config?updateMask=mfa.providerConfigs" \
+curl -X PATCH "https://identitytoolkit.googleapis.com/admin/v2/projects/PROJECT_ID/config?updateMask=mfa" \
     -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     -H "X-Goog-User-Project: PROJECT_ID" \
@@ -225,7 +223,6 @@ try {
 - `case ...:`, `= // Code from user input.`, and `= // OTP typed by the user.` are placeholders in the official code; replace them before running.
 - Enrollment patterns: at registration (required or skippable), from the account page, or only when the user needs more secure features.
 - Adapted: the project-level `mfa.state` is one of `DISABLED`, `ENABLED`, or `MANDATORY` (`MultiFactorAuthConfig.state` in the [Identity Toolkit discovery document](https://identitytoolkit.googleapis.com/$discovery/rest?version=v2)). `firebase-admin` 14.7.0 accepts only `ENABLED` or `DISABLED` in an update (`lib/auth/auth-config.js`), so `MANDATORY` is kept by leaving `state` out: the SDK builds the update mask from the fields it is given. Its TypeScript type declares `state` as required (`lib/auth/auth-config.d.ts`), so leaving it out needs a type assertion in TypeScript.
-- Adapted: the official REST example uses `updateMask=mfa` without sending `state`, which replaces the whole `mfa` object. With `mfa.providerConfigs` the state is unchanged; if it is `DISABLED`, enable it separately (the Node.js example does).
 
 ## Related
 

@@ -12,6 +12,8 @@ To sign a user in, get credentials (email and password, or a provider's OAuth to
 
 Snippet taken from <https://firebase.google.com/docs/auth/web/google-signin>
 
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
+
 ```javascript
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 

@@ -39,6 +39,8 @@ provider.setCustomParameters({
 
 Sign in with a pop-up window:
 
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
+
 ```javascript
 import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 
@@ -164,6 +166,8 @@ A user signing in with Google never causes this error when the account is hosted
 
 Integrate the [Sign In With Google](https://developers.google.com/identity/gsi/web/guides/display-button#javascript) library with the Google client ID of your Firebase project, then exchange the ID token for a Firebase credential.
 
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
+
 ```javascript
 function handleCredentialResponse(response) {
   // Build Firebase credential with the Google ID token.
@@ -187,6 +191,8 @@ function handleCredentialResponse(response) {
 ### Node.js
 
 Node.js and other non-browser environments must handle the sign-in flow manually. Send the Google ID token to the Node.js app and sign in with it.
+
+Adapted (not in the official docs): read `error.customData?.email`, so that an error without `customData` does not throw inside the handler.
 
 ```javascript
 import { getAuth, signInWithCredential, GoogleAuthProvider } from "firebase/auth";
