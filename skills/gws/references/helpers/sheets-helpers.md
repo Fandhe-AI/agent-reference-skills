@@ -24,6 +24,7 @@ gws sheets +append --spreadsheet ID --json-values '[["a","b"],["c","d"]]'
 ## Notes
 
 - Use `--values` for a single-row append; use `--json-values` for bulk multi-row inserts.
+- `--json-values` accepts only string cells in v0.22.5. If any cell is a number, `+append` prints a warning and continues with no rows, so quote numbers (`"95"`) or use the raw method below.
 - In v0.22.5 `+append` always appends with the range `A1` and has no flag to select a sheet tab. To target a specific tab, use the raw `gws sheets spreadsheets values append` method and set `range` in `--params`:
 
 ```bash

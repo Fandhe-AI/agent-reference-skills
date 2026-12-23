@@ -69,12 +69,12 @@ gws schema drive.files.list
 |------|-------------|
 | `--params '<json>'` | Pass query parameters as a JSON string |
 | `--json '<json>'` | Pass request body as a JSON string |
-| `--dry-run` | Preview the HTTP request without executing it |
+| `--dry-run` | Preview the HTTP request without executing it (some helpers ignore it or print something else; see [global-flags.md](../flags/global-flags.md)) |
 | `--page-all` | Auto-paginate and output all results as NDJSON |
 | `--page-limit <N>` | Maximum pages to fetch (default: 10) |
 | `--page-delay <MS>` | Delay between page requests (default: 100 ms) |
-| `--sanitize` | Apply Model Armor sanitization to the response |
-| `--timezone <tz>` | Override the timezone for time-aware helpers |
+| `--sanitize <TEMPLATE>` | Sanitize the response through the given Model Armor template |
+| `--timezone <tz>` | Override the timezone for `calendar +agenda` (the only command that accepts it in v0.22.5) |
 
 ## Notes
 
