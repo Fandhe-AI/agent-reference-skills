@@ -127,6 +127,8 @@ func initializeWithFetchClient() {
 - Corrected from the official docs: the Swift `execute` examples (with and without `withTimeout`) write the returned token to the log with `print(token)`. A reCAPTCHA token is a credential that your backend sends in an assessment; printing it can leak it to device logs and log collectors, so the examples replace that line with a comment. Send the token to your backend and create the assessment there (https://docs.cloud.google.com/recaptcha/docs/create-assessment-mobile).
 - The Podfile fence uses a `...` elision copied from the source, so it is tagged `text`.
 - Source: https://docs.cloud.google.com/recaptcha/docs/instrument-ios-apps (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: this page's source still shows `18.10.0-beta01`, while the release note of December 15, 2026 says "Fraud Defense Mobile SDK v18.10.0 is available for iOS" (reliability and concurrency improvements). The code above is copied from the source. When checked on 2026-12-24, the `18.10.0` tag for Swift Package Manager and the `v18.10.0` xcframeworks zip existed, but CocoaPods listed `18.10.0-beta01` and no `18.10.0`. The SDK README (https://github.com/GoogleCloudPlatform/recaptcha-enterprise-mobile-sdk) says that CocoaPods support is ending, so use Swift Package Manager or the direct download for `18.10.0`.
+- Source: https://docs.cloud.google.com/recaptcha/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the iOS SDK v18.10.0 entry)
 
 ## Related
 

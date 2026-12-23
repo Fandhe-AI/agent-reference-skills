@@ -57,6 +57,19 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 | UNEXPECTED_USAGE_PATTERNS | The interaction with your site was significantly different from expected patterns. |
 | LOW_CONFIDENCE_SCORE | Too little traffic was received from this site to generate quality risk analysis. |
 
+### Detected bots (`riskAnalysis.detectedBots`)
+
+`riskAnalysis.detectedBots[]` lists the bots detected in the event, ordered from highest to lowest confidence in the bot's identity. It is empty when no bots are detected and typically contains at most one entry unless multiple bot signatures match. Each entry has `name` (kebab-case identifier), `botType` (`AI_AGENT`, `CONTENT_SCRAPER`, `SEARCH_INDEXER`) and `verificationInfo.verificationLevel`:
+
+| Verification level | Description |
+|---|---|
+| `VERIFIED` | Bot identity has been verified by reCAPTCHA. |
+| `SELF_IDENTIFIED` | Bot has self-identified, but its identity has not been verified by reCAPTCHA. |
+| `UNDECLARED` | Bot has not declared its identity, but reCAPTCHA identified it with high confidence based on technical signatures. |
+| `SUSPECTED` | Bot identity is suspected based on heuristic signals, but not verified by reCAPTCHA. |
+
+`riskAnalysis.verifiedBots[]` lists only bots with verified identities.
+
 ### Example actions by use case
 
 | Use case | Action |
@@ -68,6 +81,7 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 
 ## Notes
 
+- The assessment response shape above is copied from this page's source, which doesn't show `detectedBots`. `UNDECLARED` and `SUSPECTED` detections might evolve as bot signatures change. Handle bot names, bot types and verification levels that aren't listed here.
 - Parameters to interpret: `valid` (whether the user response token is valid; when `valid = false` the reason is in `invalidReason`, and `valid = false` can also indicate that a user failed to solve a challenge or a `siteKey` mismatch), `invalidReason`, `action` (the user interaction that triggered verification), `expectedAction` (the action you specified when creating the assessment), `score` (the level of risk; a higher score indicates lower risk), `reasons` (additional information about how reCAPTCHA interpreted the interaction), `challenge` (the response to the challenge for policy-based challenge keys: `PASSED`, `FAILED`, or `NOCAPTCHA`), and `extendedVerdictReasons` (advanced reasons contributing to the risk analysis verdict).
 - Score levels: reCAPTCHA has 11 levels for scores from 0.0 to 1.0 (1.0 = low risk, very likely legitimate; 0.0 = high risk, might be fraudulent). Only 0.1, 0.3, 0.7, and 0.9 are available before triggering an automatic security review by adding a billing account to your project. The SMS defense risk score works inversely: 0.0 shows low confidence of SMS toll fraud occurring, 1.0 shows high confidence.
 - Reason codes and `extendedVerdictReasons` are available after triggering an automatic security review by adding a billing account to the project. Assessments from projects with an Enterprise subscription also receive Advanced reason codes (contact your account representative or Google Cloud sales for the full list).
@@ -77,6 +91,8 @@ Placeholders such as `SCORE`, `(ENUM)` and `(BOOLEAN)` are not valid JSON; this 
 - Source inconsistency: the create-assessment page's note (https://docs.cloud.google.com/recaptcha/docs/create-assessment-website) writes the reason as `LOW_CONFIDENCE`, while this page's table writes `LOW_CONFIDENCE_SCORE`; both are copied as the sources write them.
 - For the legacy `siteverify` response see https://docs.cloud.google.com/recaptcha/docs/verify.
 - Source: https://docs.cloud.google.com/recaptcha/docs/interpret-assessment-website (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/recaptcha/docs/reference/rest/v1/projects.assessments (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; `detectedBots`, `Bot` and `VerificationLevel`)
+- Source: https://docs.cloud.google.com/recaptcha/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the December 16, 2026 `detectedBots` entry)
 
 ## Related
 
