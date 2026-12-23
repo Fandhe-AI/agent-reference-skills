@@ -168,5 +168,5 @@ skills/vitest/
 
 - `references/advanced/` は 5 ページのみ。v5.1.0 の Advanced API 追加分（`TestCase.attempts()` / `TaskResultAttempt`、`TestSpecification.testNames`、`VCSProvider` の `resolver` 以外の Runner / Task API 拡張）は未収録（config.md の Notes で `vcsProvider` のみ記載）。
 - `TestSpecification.testModule` の説明変更（queue またはパースされるまで `undefined`、実行後もモジュールを保持）は、Advanced API の Task 系ページが無いため未収録。
-- `TestModule.state()` / `TestSuite.state()` の `queued` の説明、`collect` / `collectTests` の `--shard` の扱い、`parseSpecification` が収集する呼び出しの条件（型テスト側の同じ条件は testing-types.md に収録）も同じ理由で未収録。
+- `TestModule.state()` / `TestSuite.state()` の `queued` の説明、`collect` / `collectTests` の `--shard` の扱い、`experimental_parseSpecification` が収集する呼び出しの条件（型テスト側の同じ条件は testing-types.md に収録）も同じ理由で未収録。
 - `browser.importMapMocks` の詳細（`config/browser/importmapmocks`）は browser-config.md の表と patterns/mocking.md の Notes に要点のみ。
