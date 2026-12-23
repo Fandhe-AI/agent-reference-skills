@@ -60,11 +60,11 @@ Monitoring metrics:
 - Raising the minimum triggers an immediate attempt to scale; if a zone is out of nodes, Bigtable keeps retrying and logs an audit entry per failed attempt, so the node count can be below the configured minimum until scaling completes.
 - Storage target: latency-sensitive apps keep utilization below 60%; others may use 70% or more. Sizing the maximum: storage divided by the per-node target (10 TB SSD / 2.5 TB = 4, so choose higher); examples 25 TB gives 10, 35 TB gives 14, 50 TB gives 20. When moving from manual allocation, use at least the highest node count of the last month.
 - Replicated instances: each cluster's autoscaling is independent; configure every cluster and choose a higher maximum than for a single-cluster instance to cover replication work.
-- In-memory tier (Preview, Enterprise Plus) uses vertical scaling for point-read throughput and scales horizontally when in-memory capacity is reached.
+- In-memory tier (Enterprise Plus) uses vertical scaling for point-read throughput and scales horizontally when in-memory capacity is reached.
 - Required permissions: `create` and `update` on the cluster and instance.
 - Fine-tuning: lower the CPU target if latency is high; compare recommended and provisioned node counts; raise the maximum if it is frequently hit.
 - Wide-column NoSQL database; not a relational database (see `gcp-databases-relational`).
-- Source: https://docs.cloud.google.com/bigtable/docs/autoscaling (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/autoscaling (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The source also describes Console and gcloud configuration without showing commands in this twin.
 
 ## Related
