@@ -42,7 +42,8 @@ supabase projects create <name>
 | `--org-id <id>` | 組織ID（必須） |
 | `--region <region>` | リージョン（必須） |
 | `--db-password <password>` | DB パスワード |
-| `--plan <plan>` | プラン（`free`, `pro`） |
+| `--size <size>` | インスタンスサイズ（`micro`, `small`, `medium`, `large` など） |
+| `--high-availability` | High availability を有効化 |
 | `--yes` | 確認を承認（CLI v3。非対話・JSON・agent 実行では必須。create は既定 Yes） |
 
 #### 使用例
@@ -282,6 +283,8 @@ supabase login --token sbp_1234567890abcdef
 
 ## Storage 管理
 
+`storage` コマンドはローカルが既定。リンク済みプロジェクトは `--remote`、別のプロジェクトは `--remote=<ref|branch>` を付ける（非対話の書き込みは `--yes` も必要）。
+
 ### supabase storage cp
 
 ファイルをコピー（アップロード/ダウンロード）する。
@@ -294,13 +297,13 @@ supabase storage cp <source> <destination>
 
 ```bash
 # ローカルからリモートにアップロード
-supabase storage cp ./local-file.png ss:///bucket-name/path/file.png
+supabase storage cp ./local-file.png ss:///bucket-name/path/file.png --remote
 
 # リモートからローカルにダウンロード
-supabase storage cp ss:///bucket-name/path/file.png ./local-file.png
+supabase storage cp ss:///bucket-name/path/file.png ./local-file.png --remote
 
 # ディレクトリごとアップロード（再帰的）
-supabase storage cp -r ./local-dir ss:///bucket-name/path/
+supabase storage cp -r ./local-dir ss:///bucket-name/path/ --remote
 ```
 
 #### フラグ
@@ -308,6 +311,7 @@ supabase storage cp -r ./local-dir ss:///bucket-name/path/
 | フラグ | 説明 |
 |-------|------|
 | `-r, --recursive` | ディレクトリを再帰的にコピー |
+| `--remote[=<ref\|branch>]` | リモートの Storage を対象にする |
 
 ### supabase storage ls
 

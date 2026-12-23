@@ -228,7 +228,7 @@ type UserUpdate = TablesUpdate<"users">
 
 ### GitHub Actions 例
 
-Adapted (not in the official docs): third-party actions are pinned to commit SHAs and the project ref variable is quoted.
+Adapted (not in the official docs): this workflow is written for this page; third-party actions are pinned to commit SHAs, the `SUPABASE_PROJECT_REF` secret is passed through `PROJECT_ID`, and the variable is quoted.
 
 ```yaml
 name: Generate Types

@@ -247,9 +247,6 @@ channel.subscribe()
 - REST API での Broadcast はサーバーサイドからの通知やバッチ送信に適している
 - payload サイズの上限はプラン別（Free 256 KB、Pro / Team 3,000 KB）。[制限](./limits.md) を参照
 - プライベートチャネルを利用する場合は、ダッシュボードの Realtime 設定で「Allow public access」を無効化する必要がある
-
-## Notes
-
 - Source: https://supabase.com/docs/guides/realtime/broadcast.md 、 https://supabase.com/changelog/realtime-replay-ga.md （2026-12-11 GA、取得日 2026-12-24）。self-hosted は Realtime v2.180.0 以降
 
 ## 関連

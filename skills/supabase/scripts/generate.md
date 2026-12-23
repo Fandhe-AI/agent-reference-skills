@@ -39,8 +39,10 @@ supabase gen types typescript --schema public,auth > src/types/database.types.ts
 ## C# 型定義の生成（CLI 3.7.0 以降）
 
 ```sh
-supabase gen types csharp --csharp-namespace <Namespace> > Database.cs
+supabase gen types --lang csharp > Database.g.cs
 ```
+
+リンク済みプロジェクトからは `supabase gen types --lang csharp --remote > Database.g.cs`。namespace は `--csharp-namespace <name>` で指定できる。Source: https://supabase.com/docs/guides/api/rest/generating-csharp-types.md （取得日 2026-12-24）
 
 ## JWT 署名鍵の生成
 

@@ -507,7 +507,7 @@ Deno.serve(async (req: Request) => {
 
 GitHub Actions での自動デプロイ（deploy.md 参照）。Edge Functions のテストとデプロイを CI/CD パイプラインに組み込む。
 
-Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA and the project ref variable is quoted.
+Adapted (not in the official docs): this workflow (including the `paths:` filter, the Deno test step and the `PROJECT_ID` secret) is written for this page; both third-party actions are pinned to commit SHAs.
 
 ```yaml
 name: Test and Deploy Edge Functions
@@ -521,7 +521,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: denoland/setup-deno@v1
+      - uses: denoland/setup-deno@11b63cf76cfcafb4e43f97b6cad24d8e8438f62d # v1
       - run: deno test supabase/functions/tests/
       - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
       - run: supabase functions deploy --remote="$PROJECT_ID" --yes
@@ -682,7 +682,7 @@ Deno.serve(async (req: Request) => {
 - 外部 API のキーはすべて `supabase secrets set` で設定し、コードにハードコードしないこと
 - Stripe Webhook では必ず署名検証を行うこと
 - プッシュ通知の送信には Firebase のサービスアカウントキーが必要
-- 画像処理系は CPU/メモリを多く消費するため、メモリ制限の引き上げを検討すること
+- 画像処理系は CPU/メモリを多く消費するため、[制限](./limits.md)（最大メモリ 256MB、CPU Time 2 秒）に収まるよう処理対象のサイズを抑えること
 - レート制限は外部ストレージ（Redis 等）を使うことで、Edge Functions のステートレス性に対応する
 - MCP サーバーは実験的な機能であり、仕様が変更される可能性がある
 

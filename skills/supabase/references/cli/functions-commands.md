@@ -287,8 +287,8 @@ JWT 検証有効時に使用可能なトークン:
 
 ## Notes
 
-- 3.8.0 以降、`functions deploy` は関数の source root 内のファイルだけをアップロードする。複数関数の deploy 失敗後の巻き戻しが飛ばされる不具合も修正された
-- 無変更の関数は deploy を省く（詳細は [Edge Functions デプロイ](../functions/deploy.md)）
+- 3.8.0 のリリースノートによると、`functions deploy` は関数の source root 内のファイルだけをアップロードする。複数関数の deploy 失敗後の巻き戻しが飛ばされる不具合も修正された
+- Management API の `/deploy` エンドポイントは、ソースが変わっていない関数の再バンドルを省く（詳細は [Edge Functions デプロイ](../functions/deploy.md)）
 - Source: https://github.com/supabase/cli/releases/tag/v3.8.0 （取得日 2026-12-24。フラグは `supabase@3.8.0` の `-h` で照合）
 
 ## Related

@@ -21,7 +21,7 @@ Supabase は AI コーディングツール（Cursor, Claude Code, Codex, GitHub
 
 ## Supabase MCP サーバー
 
-公式ドキュメントは、ホスト型のリモートサーバー `https://mcp.supabase.com/mcp` のみを案内している。Supabase CLI でローカル開発している場合は `http://localhost:54321/mcp` を使う（実験的な `[experimental] stack` 設定を有効にしている場合はポートが割り当て制になるため、`supabase status` の出力の MCP URL を読む）。
+公式ドキュメントは、ホスト型のリモートサーバー `https://mcp.supabase.com/mcp` のみを案内している。Supabase CLI でローカル開発している場合は `http://localhost:54321/mcp` を使う（実験的な `[experimental.stack] enabled` 設定を有効にしている場合はポートが割り当て制になるため、`supabase status` の出力の MCP URL を読む）。
 
 ### 設定
 

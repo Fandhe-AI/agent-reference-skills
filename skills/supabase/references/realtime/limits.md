@@ -131,9 +131,6 @@ async function sendWithRateLimit(channel: any, event: string, payload: any) {
 - `eventsPerSecond` のデフォルト値は 10。高頻度の送信が必要な場合は値を増やすことができるが、サーバー側のレート制限も考慮すること
 - Postgres Changes は論理レプリケーションのスロットを消費するため、過度に多くのリスナーを設定するとデータベースのパフォーマンスに影響する
 - 大規模なアプリケーションでは、チャネル設計（粒度）を適切に行い、不要なメッセージの配信を最小限に抑えることが重要
-
-## Notes
-
 - Source: https://supabase.com/docs/guides/realtime/limits.md （取得日 2026-12-24）。料金表は今回再確認していない
 
 ## 関連

@@ -159,7 +159,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     params: {
       eventsPerSecond: 10, // 1秒あたりの最大イベント数
     },
-    heartbeatIntervalMs: 25000, // heartbeat 間隔（ミリ秒）
+    heartbeatIntervalMs: 30000, // heartbeat 間隔（ミリ秒）
     timeout: 10000,             // タイムアウト（ミリ秒）
   },
 })
@@ -174,9 +174,6 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 - トピック名は内部的に `realtime:` プレフィックスが付与される
 - WebSocket 接続の URL には `apikey` クエリパラメータと `vsn`（バージョン）パラメータが必要
 - 接続が切断された場合、supabase-js は自動的に再接続を試みる（指数バックオフ）
-
-## Notes
-
 - Source: https://supabase.com/docs/guides/realtime/protocol.md （取得日 2026-12-24）
 
 ## 関連

@@ -127,8 +127,8 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 | コマンド | 説明 |
 |---------|------|
 | `supabase db start` | ローカル Postgres 起動 |
-| `supabase db schema declarative sync` | 宣言的スキーマから migration 生成（pg-delta、experimental） |
-| `supabase db schema declarative generate` | DB から宣言的スキーマを export（pg-delta、experimental） |
+| `supabase db schema declarative sync` | 宣言的スキーマから migration 生成（pg-delta が必要） |
+| `supabase db schema declarative generate` | DB から宣言的スキーマを export（pg-delta が必要） |
 | `supabase db diff` | スキーマ差分 |
 | `supabase db dump` | スキーマダンプ |
 | `supabase db lint` | リンティング |
@@ -214,6 +214,7 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 | コマンド | 説明 |
 |---------|------|
 | `supabase test db` | DB テスト実行 (pgTAP) |
+| `supabase test new` | テストファイル新規作成 |
 | `supabase logs` / `logs sources` | ローカル / リモートのログ閲覧 |
 | `supabase issues` | セキュリティ・性能・ヘルスの問題検査（ローカル既定） |
 | `supabase issue bug` / `docs` / `feature` | GitHub の issue フォームを開く |
@@ -232,7 +233,7 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 
 ### 実験的: supabase stack
 
-`supabase stack` は experimental で、CLI の互換性保証の対象外。既定では無効で、環境変数 `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` か、設定ファイルの `[experimental] stack = true` で有効になる。有効時は `supabase start` / `status` / `stop` が stack を操作する。3.8.0 の `stack` サブコマンドは `list` / `start` / `stop` / `restart` / `status` / `install` / `outdated` / `update` / `prune` / `destroy` / `logs`（deprecated。`supabase logs` を使う）。旧環境変数 `SUPABASE_EXPERIMENTAL_STACK` は deprecated で、3.8.0 は使うと警告する。詳細は [ローカル開発コマンド](./local-dev.md) を参照。
+`supabase stack` は experimental で、CLI の互換性保証の対象外。既定では無効で、環境変数 `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` か、設定ファイルの `[experimental.stack] enabled = true` で有効になる。有効時は `supabase start` / `status` / `stop` が stack を操作する。3.8.0 の `stack` サブコマンドは `list` / `start` / `stop` / `restart` / `status` / `install` / `outdated` / `update` / `prune` / `destroy` / `logs`（deprecated。`supabase logs` を使う）。旧環境変数 `SUPABASE_EXPERIMENTAL_STACK` は deprecated で、3.8.0 は使うと警告する。詳細は [ローカル開発コマンド](./local-dev.md) を参照。
 
 ## Notes
 

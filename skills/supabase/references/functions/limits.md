@@ -145,9 +145,6 @@ Deno.serve(async (req: Request) => {
 - シークレット名に `SUPABASE_` プレフィックスは使用不可（システム予約）
 - ポート 25 および 587 へのアウトバウンド接続はブロックされる
 - カスタムドメインなしで HTML を返すと自動的にプレーンテキストに変換される
-
-## Notes
-
 - Source: https://supabase.com/docs/guides/functions/limits.md （取得日 2026-12-24）。料金表は今回再確認していない
 
 ## 関連

@@ -4,10 +4,12 @@ Run one local Supabase project per app, git worktree, or named environment on on
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the official guide writes `stack = true` under `[experimental]`; the CLI 3.8.0 config schema marks that boolean form as deprecated in favor of the table form.
+
 ```toml
 # supabase/config.toml
-[experimental]
-stack = true
+[experimental.stack]
+enabled = true
 ```
 
 Adapted (not in the official docs): the official guide still exports the deprecated `SUPABASE_EXPERIMENTAL_STACK`; CLI 3.8.0 warns and names `SUPABASE_EXPERIMENTAL_STACK_ENABLED`.

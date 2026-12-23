@@ -39,7 +39,7 @@ verify_jwt = true          # JWT 検証を有効化（デフォルト）
 
 ### GitHub Actions での自動デプロイ
 
-Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA and the project ref variable is quoted.
+Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA, `PROJECT_ID` comes from the `SUPABASE_PROJECT_ID` secret instead of a literal, and the variable is quoted.
 
 ```yaml
 name: Deploy Function
@@ -70,7 +70,7 @@ jobs:
 
 ### 特定の関数のみデプロイする GitHub Actions
 
-Adapted (not in the official docs): `supabase/setup-cli` is pinned to a commit SHA and the project ref variable is quoted.
+Adapted (not in the official docs): adds a `paths:` filter and a function name, renames the workflow, pins `supabase/setup-cli` to a commit SHA, reads `PROJECT_ID` from the `SUPABASE_PROJECT_ID` secret, and quotes the variable.
 
 ```yaml
 name: Deploy Specific Function
@@ -120,7 +120,7 @@ supabase functions delete hello-world
 
 ### 無変更の deploy のスキップ
 
-- Management API の `/deploy` は、ソースが変わっていない関数のバンドル処理を省く。判定は関数メタデータの `source_sha256`（ソースとメタデータから計算）で、`ezbr_sha256` は判定に使わない
+- Management API の `/deploy` エンドポイントは、ソースが変わっていない関数のバンドル処理を省く。判定は関数メタデータの `source_sha256`（ソースとメタデータから計算）で、`ezbr_sha256` は判定に使わない
 - `npm:@supabase/server` のように版を固定しない依存は、再 deploy しても再バンドルされず前回の版のまま。版を固定するか `/deploy?forceBundle=true` を使う
 - 関数の version は、ソースが変わるか `forceBundle=true` のときだけ上がる
 - Source: https://supabase.com/changelog/edge-functions-skip-unchanged-deploys.md （2026-12-14 公開、取得日 2026-12-24）

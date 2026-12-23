@@ -23,8 +23,6 @@ supabase init
 | `-i, --interactive` | 対話モードで IDE 設定（VS Code / IntelliJ）を構成する（CLI 3.8.0 の `init -h` で確認） |
 | `--use-orioledb` | Postgres のストレージエンジンに OrioleDB を使う |
 | `--force` | 新しい `supabase/config.jsonc` を書き、既存の `config.jsonc` を置換して `config.json` / `config.toml` を削除する |
-| `--with-intellij-settings` | IntelliJ IDEA 用の設定を生成（v2 系のフラグ。CLI 3.8.0 の `init -h` には無い） |
-| `--with-vscode-settings` | VS Code 用の設定を生成（v2 系のフラグ。CLI 3.8.0 の `init -h` には無い） |
 
 ### 生成されるファイル
 
@@ -115,8 +113,9 @@ supabase stop
 
 | フラグ | 説明 |
 |-------|------|
-| `--backup` | DB データをバックアップして停止 |
-| `--no-backup` | バックアップなしで停止（デフォルト） |
+| `--no-backup` | 停止後にすべてのデータボリュームを削除 |
+| `--project-id <string>` | 停止するローカルプロジェクトの ID |
+| `--all` | このマシン上の全プロジェクトのローカルインスタンスを停止 |
 
 ### 使用例
 
@@ -124,8 +123,8 @@ supabase stop
 # 通常停止
 supabase stop
 
-# データをバックアップして停止（次回 start 時に復元）
-supabase stop --backup
+# データボリュームも削除して停止
+supabase stop --no-backup
 ```
 
 ## supabase status
@@ -213,10 +212,10 @@ supabase link --project-ref abcdefghijklmnop
 - CLI v3.0.0 の削除・改名（公式リリースノートで確認）: `[inbucket]` / `INBUCKET_URL` / `inbucket.url` は `[local_smtp]` / `MAILPIT_URL` / `mailpit.url`（旧 `[inbucket]` が残る config.toml は v3 で読み込めず `start` / `stop` / `status` / `db` 系が失敗する。`[remotes.<name>.inbucket]` も改名、キーは不変）、`[experimental] orioledb_version` は `[db] orioledb_version`（環境変数は `SUPABASE_DB_ORIOLEDB_VERSION`）、`linkedin` / `slack` プロバイダーは `linkedin_oidc` / `slack_oidc`、関数ディレクトリ内の `import_map.json` は `deno.json` または `functions.<slug>.import_map`。`project_id` 未設定時のローカルコンテナ・ボリューム名はプロジェクトのフォルダー名基準（`supabase stop` してから upgrade するか `project_id` を設定）
 - `status` / `stack status` の出力は `INBUCKET_URL` に代わり `MAILPIT_URL`（移行ガイド）。上の出力例の他の表示ラベルは v3 で再確認していない
 - v3.4.0: `supabase init` は `supabase/config.jsonc`（先頭に `$schema` 行）を生成する。TOML を保つなら `supabase config convert --to toml`。v3.4.0 以降、legacy backend の `supabase start` と opt-in なしの `supabase init` は experimental なローカル stack への案内を表示する（7 日に 1 回、対話端末または coding agent 実行時のみ）。Source: https://github.com/supabase/cli/releases/tag/v3.4.0（取得日 2026-12-10）
-- v3.3.0: `stack` 系コマンドの `--stack-id` は削除され `--stack <name or id>` を使う（`db` / `migration` / `inspect` / `storage` / `gen types` / `test db` / `seed buckets` / `functions serve` も `--stack` または `SUPABASE_STACK` を受け付ける）。v3.2.0 で `supabase stack prune`（ディレクトリの無い stack を破棄、`--dry-run` / `--yes`）が追加。公式 CLI リファレンスに stack の記載は無く、`[experimental] stack = true` か `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `stack` のサブコマンドは使えない。リリースノート（Source: https://github.com/supabase/cli/releases/tag/v3.3.0 / v3.2.0、取得日 2026-12-10）由来で、有効化の設定は下記のとおり
+- v3.3.0: `stack` 系コマンドの `--stack-id` は削除され `--stack <name or id>` を使う（`db` / `migration` / `inspect` / `storage` / `gen types` / `test db` / `seed buckets` / `functions serve` も `--stack` または `SUPABASE_STACK` を受け付ける）。v3.2.0 で `supabase stack prune`（ディレクトリの無い stack を破棄、`--dry-run` / `--yes`）が追加。公式 CLI リファレンスに stack の記載は無く、`[experimental.stack] enabled = true` か `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1` が無いと `stack` のサブコマンドは使えない。リリースノート（Source: https://github.com/supabase/cli/releases/tag/v3.3.0 / v3.2.0、取得日 2026-12-10）由来で、有効化の設定は下記のとおり
 - Source: https://github.com/supabase/cli/releases/tag/v3.0.0（取得日 2026-11-14）。`--remote` 等のフラグ変更は https://supabase.com/llms/cli.txt
 - `supabase link --project-ref` は v3 公式で引き続き利用可。それ以外のコマンドの `--project-ref` / `--linked` / `--db-url` は deprecated（v4 で削除、`--remote` を使用）。`supabase stop --all` で全ローカルプロジェクトを停止（`--no-backup` 併用で全データ削除）
-- 実験的な `supabase stack` コマンド（v3 公式 CLI リファレンスには未掲載だがガイドは experimental として現存）: 設定ファイルの `[experimental] stack = true`（または `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`。旧名 `SUPABASE_EXPERIMENTAL_STACK` は deprecated）を設定すると、`supabase start` / `status` / `stop` が stack コマンドとして動作する。環境変数は設定ファイルより優先され、`SUPABASE_EXPERIMENTAL_STACK_ENABLED=0` で 1 セッションだけ従来コマンドに戻せる
+- 実験的な `supabase stack` コマンド（v3 公式 CLI リファレンスには未掲載だがガイドは experimental として現存）: 設定ファイルの `[experimental.stack] enabled = true`（または `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`。旧名 `SUPABASE_EXPERIMENTAL_STACK` は deprecated）を設定すると、`supabase start` / `status` / `stop` が stack コマンドとして動作する。環境変数は設定ファイルより優先され、`SUPABASE_EXPERIMENTAL_STACK_ENABLED=0` で 1 セッションだけ従来コマンドに戻せる
 - 上記設定時は `--stack <name>` で名前付きローカルプロジェクトを指定できる。stack 専用コマンドは `supabase stack list` / `supabase stack destroy` / `supabase stack stop --all`
 - `supabase stack destroy` は `--stack` を繰り返して複数指定できる（3.8.0 の `-h`。`--stack-id` は 3.3.0 で削除）
 - stack モードでは `supabase stop --no-backup` / `--project-id`、`-o` / `--output` は使えない（`--output-format` と `--env` を使う）

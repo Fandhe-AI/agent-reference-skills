@@ -105,7 +105,7 @@ supabase db dump --remote --role-only -f roles.sql
 supabase db dump --remote --schema public -f public_schema.sql
 ```
 
-`--remote` を省くとローカル DB のダンプになる（v3 の既定）。3.8.0 以降、`--data-only` は復元できない storage テーブルを失敗せずに飛ばす。
+`--remote` を省くとローカル DB のダンプになる（v3 の既定）。3.8.0 のリリースノートによると、`--data-only` は復元できない storage テーブルを失敗せずに飛ばす。
 
 ## supabase db lint
 
@@ -327,7 +327,7 @@ Generate declarative schema from a database.
 supabase db schema declarative generate [flags]
 ```
 
-Exports the schema of a live database (local, linked, or custom URL) into SQL files under the declarative schema directory. This is the entrypoint for bootstrapping declarative mode. Requires `--experimental` flag or `[experimental.pgdelta] enabled = true` in config.
+Exports the schema of a live database (local, linked, or custom URL) into SQL files under the declarative schema directory. This is the entrypoint for bootstrapping declarative mode. pg-delta（既定）が必要。legacy migra に opt out しているプロジェクトは `--experimental` で 1 回だけ pg-delta を使える。
 
 ### フラグ
 

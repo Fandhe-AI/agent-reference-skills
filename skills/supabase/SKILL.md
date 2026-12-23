@@ -15,11 +15,11 @@ user-invocable: false
 Supabase 公式ドキュメントの全 API を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象バージョン: Supabase CLI v3.8.0（npm `latest`。フラグは `-h` で照合、取得日 2026-12-24）、`@supabase/server` 1.10.0（npm latest）、`@supabase/supabase-js` 2.121.0。
+対象バージョン: Supabase CLI v3.8.0（npm `latest`。フラグは `-h` で照合、取得日 2026-12-24）、`@supabase/server` 1.10.0（npm latest）。
 
 2026-12-24 に公式の `.md` / changelog と突き合わせたのは、CLI の対象指定（v3 移行ガイド）に関わるページ、Storage の versioning（Public Alpha）と署名付き URL、Realtime の Replay・制限・protocol、Edge Functions の deploy と制限、`http` extension、dedicated pooler の CVE、リードレプリカ。突き合わせは各ページの該当箇所に限る。それ以外のページは取得日 2026-10-16（`llms/cli.txt` と `llms/server.txt` は 2026-12-10）のまま。
 
-未追従: auth（rate limits 表、社会ログインの移転後ページを含む）、database webhooks、C# / Dart / Swift / Kotlin / Python クライアント（C# の公式サポート化と版の例を含む）、server-sdk、management-api、self-hosting、telemetry の log drains 以外、platform の backups など。新規ガイド（ASP.NET Core、Blazor、IaC / Terraform、database token access、scoped OAuth、self-hosted OAuth server）は未収録。対象外の prerelease: supabase 3.9.0-beta / 4.0.0-next、`supabase_flutter` 3.0.0-dev、supabase-swift v3 alpha、supabase-kt 4 alpha、supabase-py v3 alpha。
+未追従（公式ガイドに 2026-10-16 以降の差分がある領域を含み、上記の該当箇所以外は未反映）: ai、auth（rate limits 表、ソーシャルログインの移転後ページを含む）、cron、database（webhooks を含む）、data-api、getting-started、integrations、queues、security、self-hosting、observability（telemetry）、platform（backups を含む）、realtime / storage / functions / local-development / deployment の残り。このほか C# / Dart / Swift / Kotlin / Python クライアント（C# の公式サポート化と版の例を含む）、server-sdk、management-api も未確認。新規ガイド（ASP.NET Core、Blazor、IaC / Terraform、database token access、scoped OAuth、self-hosted OAuth server）は未収録。対象外の prerelease: supabase 3.9.0-beta / 4.0.0-next、`supabase_flutter` 3.0.0-dev、supabase-swift v3 alpha、supabase-kt 4 alpha、supabase-py v3 alpha。
 
 ## ディレクトリ構成
 

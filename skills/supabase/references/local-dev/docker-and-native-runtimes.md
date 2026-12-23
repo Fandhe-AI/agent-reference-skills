@@ -35,7 +35,7 @@ Native platform support:
 
 ## Notes
 
-- Experimental: the `supabase stack` commands can change between releases. The default `supabase start` always uses Docker; the runtime choice exists only with `[experimental] stack = true` or `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`.
+- Experimental: the `supabase stack` commands can change between releases. The default `supabase start` always uses Docker; the runtime choice exists only with `[experimental.stack] enabled = true` or `SUPABASE_EXPERIMENTAL_STACK_ENABLED=1`.
 - Use Docker when available (best isolation for several projects). Use native where no engine exists (agent sandboxes, CI runners); intended for one local project per environment.
 - Auto-selection without `--runtime`: Docker if the daemon answers `docker version`, then Podman (`podman info`), then native on supported platforms. Each check waits up to 10 s; having the `docker` command installed isn't enough. An explicit `--runtime` never falls back.
 - The runtime is recorded at creation and reused; passing a different `--runtime` to an existing local project fails. To switch, start a new named local project or destroy and restart; data isn't converted. Different apps can use different runtimes.

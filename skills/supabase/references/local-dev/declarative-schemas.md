@@ -155,7 +155,7 @@ schema_paths = [
 ### 既存 DB からの開始
 
 ```bash
-supabase db dump > supabase/schemas/prod.sql
+supabase db dump --remote > supabase/schemas/prod.sql
 ```
 
 ### 制限

@@ -100,7 +100,7 @@ supabase db pull --remote --declarative
 supabase db schema declarative sync -f <name> --no-apply
 ```
 
-宣言型スキーマファイルとマイグレーション履歴を比較して生成する（ライブ DB は読まない）。`--experimental` フラグまたは `config.toml` の `[experimental.pgdelta] enabled = true` が必要。
+宣言型スキーマファイルとマイグレーション履歴を比較して生成する（ライブ DB は読まない）。pg-delta（既定）が必要。legacy migra に opt out している場合は `--experimental` で 1 回だけ pg-delta を使える。
 
 ## 既存 DB から宣言型スキーマを生成
 
@@ -110,7 +110,7 @@ supabase db schema declarative sync -f <name> --no-apply
 supabase db schema declarative generate --remote --overwrite
 ```
 
-`--experimental` フラグまたは `[experimental.pgdelta] enabled = true` が必要。スクリプトでは対象を明示する（CLI v3 はローカルが既定、リモートは `--remote`。`--local` / `--linked` / `--db-url` は deprecated）。
+pg-delta（既定）が必要（legacy migra では `--experimental` で単発実行）。スクリプトでは対象を明示する（CLI v3 はローカルが既定、リモートは `--remote`。`--local` / `--linked` / `--db-url` は deprecated）。
 
 ## ローカルのマイグレーションをリモートに適用
 

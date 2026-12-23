@@ -95,7 +95,8 @@ supabase migration down
 
 | フラグ | 説明 |
 |-------|------|
-| `--count <n>` | ロールバックするマイグレーション数（デフォルト: 1） |
+| `--last <n>` | 戻すマイグレーション数（デフォルト: 1） |
+| `--remote[=<ref\|branch\|url>]` | リモートを対象にする（ローカルが既定） |
 
 ### 使用例
 
@@ -104,7 +105,7 @@ supabase migration down
 supabase migration down
 
 # 直近3件をロールバック
-supabase migration down --count 3
+supabase migration down --last 3
 ```
 
 ### 注意事項

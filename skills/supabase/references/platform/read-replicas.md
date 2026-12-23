@@ -35,13 +35,6 @@
 - custom domain を使うとリクエストは load balancer を通らない。ダッシュボードの専用エンドポイントを使う
 - すべてのレプリカを削除すると load balancer のエンドポイントも削除されるため、削除前にリクエスト先を Primary に戻す
 
-```typescript
-import { createClient } from '@supabase/supabase-js'
-
-// SUPABASE_URL に load balancer またはレプリカ専用の API エンドポイントを指定する
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
-```
-
 ## ストリーミングレプリケーション
 
 - PostgreSQL のネイティブなストリーミングレプリケーションを使用
@@ -71,7 +64,7 @@ FROM pg_stat_replication;
 - リードレプリカには独自の接続プーラーが割り当てられる
 - リードレプリカの追加・削除はダウンタイムなしで可能
 
-## 注意点（出典）
+## 注意点
 
 - Source: https://supabase.com/docs/guides/database/replication/read-replicas.md （取得日 2026-12-24。旧 URL `guides/platform/read-replicas` から移転）
 
