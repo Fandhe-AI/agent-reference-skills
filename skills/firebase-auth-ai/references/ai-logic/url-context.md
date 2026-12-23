@@ -92,7 +92,7 @@ console.log(result.response.text());
 
 - Source: https://firebase.google.com/docs/ai-logic/url-context (retrieved 2026-12-23)
 - Supported models: `gemini-helium`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` (and `gemini-3.1-flash-lite`). Older general-use Gemini 3.x Flash models support it but are no longer recommended because of upcoming shutdown dates and/or automatic routing to newer models.
-- Supported languages: see [supported languages](https://firebase.google.com/docs/ai-logic/models#languages).
+- Supported languages: see [supported languages](./models.md).
 - The examples use the Gemini Developer API. For the Agent Platform Gemini API, initialize the service with `AgentPlatformBackend` instead of `GoogleAIBackend`.
 - To manage latency and cost, set a [thinking level](./thinking.md).
 
@@ -164,7 +164,7 @@ A content moderation check is run on each URL; a URL that fails it gets the stat
 
 - Content retrieved from URLs counts as input tokens. Tool use is reported in the response usage metadata.
 - Rate limits and pricing depend on the model: see [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing) or [Agent Platform pricing](https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing).
-- Tool-use tokens are not yet displayed in the [AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring) dashboards in the Firebase console.
+- Tool-use tokens are not yet displayed in the [AI monitoring](./monitoring.md) dashboards in the Firebase console.
 
 ## Related
 

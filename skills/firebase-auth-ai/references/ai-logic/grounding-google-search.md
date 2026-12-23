@@ -98,8 +98,8 @@ container.attachShadow({ mode: 'open' }).innerHTML = renderedContent;
 - Source: https://firebase.google.com/docs/ai-logic/grounding-google-search (retrieved 2026-12-23)
 - Per the SDK types, `segment.startIndex` and `segment.endIndex` are offsets in UTF-8 bytes (start inclusive, end exclusive) within the part given by `segment.partIndex`.
 - Supported models: `gemini-helium`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` (and `gemini-3.1-flash-lite`), `gemini-nano-banana-3`, `gemini-nano-banana-2.1`, `gemini-3.1-flash-image` (Nano Banana 2), `gemini-3-pro-image` (Nano Banana Pro). Older general-use Gemini 3.x Flash models support it but are no longer recommended because of upcoming shutdown dates and/or automatic routing to newer models.
-- [Live API models](https://firebase.google.com/docs/ai-logic/models#audio-generating-models-live-api) also support it; the samples here are for general-use models.
-- Supported languages: see [supported languages](https://firebase.google.com/docs/ai-logic/models#languages).
+- [Live API models](./models.md) also support it; the samples here are for general-use models.
+- Supported languages: see [supported languages](./models.md).
 - Note for web publishers: pages that have disallowed Google-Extended are not used for grounding. It is managed [with a `robots.txt` file](https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers#google-extended).
 - The examples use the Gemini Developer API. For the Agent Platform Gemini API, initialize the service with `AgentPlatformBackend` instead of `GoogleAIBackend`; its usage terms and pricing pages also differ (below).
 - To manage latency and cost, set a [thinking level](./thinking.md).
@@ -165,7 +165,7 @@ Providing the tool does not force the model to search. If it does not, there is 
 
 ### AI monitoring and data retention
 
-If [AI monitoring in the Firebase console](https://firebase.google.com/docs/ai-logic/monitoring#ai-monitoring-in-console) is enabled, responses are stored in Cloud Logging, by default for 30 days. You are responsible for making sure this or any custom retention period fits your use case and your provider's compliance requirements (terms above); you may need to [adjust the retention period in Cloud Logging](https://docs.cloud.google.com/logging/docs/buckets).
+If [AI monitoring in the Firebase console](./monitoring.md) is enabled, responses are stored in Cloud Logging, by default for 30 days. You are responsible for making sure this or any custom retention period fits your use case and your provider's compliance requirements (terms above); you may need to [adjust the retention period in Cloud Logging](https://docs.cloud.google.com/logging/docs/buckets).
 
 ### Pricing and limits
 

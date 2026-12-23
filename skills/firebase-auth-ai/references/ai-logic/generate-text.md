@@ -122,12 +122,14 @@ run();
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/generate-text (retrieved 2026-12-23)
+- Source: https://firebase.google.com/docs/ai-logic/stream-responses (retrieved 2026-12-23; streaming overview)
+- Basic text streaming uses `generateContentStream`, or `sendMessageStream` for [chat](./chat.md). It also works for [images](./analyze-images.md), [video](./analyze-video.md), [audio](./analyze-audio.md), and [documents](./analyze-documents.md). For low-latency bidirectional streaming with audio responses, use the [Live API](./live-api.md).
 - **Important:** the total request size limit is 20 MB. Inline files are base64-encoded in transit, which increases the size; a request that is too large fails with HTTP 413. For larger files see [Input file requirements](./input-file-requirements.md).
 - Files can also be provided by URL or URI, including a YouTube URL; see [Input file requirements](./input-file-requirements.md) for supported types, MIME types, and best practices.
 - Sample video (`video/mp4`): `https://storage.googleapis.com/cloud-samples-data/video/animals.mp4`.
-- The docs assume the latest SDK version. Pick a [model](https://firebase.google.com/docs/ai-logic/models) for your use case, and to manage latency and cost set a [thinking level](./thinking.md). Use [Google AI Studio](https://aistudio.google.com) to iterate on prompts.
-- Count tokens before sending long prompts: [Count tokens](./count-tokens.md). For large files, consider [Cloud Storage for Firebase](https://firebase.google.com/docs/ai-logic/solutions/cloud-storage).
-- For production (see the [production checklist](https://firebase.google.com/docs/ai-logic/production-checklist)): enforce [App Check](./app-check.md) as early as possible, and use [Remote Config](./change-model-name-remotely.md) or [server prompt templates](./server-prompt-templates-get-started.md) to change settings such as the model name without a new app release.
+- The docs assume the latest SDK version. Pick a [model](./models.md) for your use case, and to manage latency and cost set a [thinking level](./thinking.md). Use [Google AI Studio](https://aistudio.google.com) to iterate on prompts.
+- Count tokens before sending long prompts: [Count tokens](./count-tokens.md). For large files, consider [Cloud Storage for Firebase](./solutions-cloud-storage.md).
+- For production (see the [production checklist](./production-checklist.md)): enforce [App Check](./app-check.md) as early as possible, and use [Remote Config](./change-model-name-remotely.md) or [server prompt templates](./server-prompt-templates-get-started.md) to change settings such as the model name without a new app release.
 - The official page shows Gemini Developer API code. In the SDK, the Agent Platform Gemini API is selected with `AgentPlatformBackend` instead of `GoogleAIBackend`.
 
 ## Related

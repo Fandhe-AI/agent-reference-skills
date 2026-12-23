@@ -109,7 +109,7 @@ console.log(result.response.text());
 - The size of the response schema counts towards the input token limit.
 - The model uses field names and prompt context, so use a clear structure, unambiguous names, and descriptions where needed.
 - Supported models: `gemini-helium`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.8-flash`, `gemini-3.5-flash-lite` (and the older `gemini-3.1-flash-lite`). Older general-use Gemini 3.x Flash models also support it but are no longer recommended because of upcoming shutdown dates and/or automatic routing to newer models.
-- Replace `GEMINI_MODEL_NAME` with a supported [model](https://firebase.google.com/docs/ai-logic/models). To manage latency and cost, set a [thinking level](./thinking.md).
+- Replace `GEMINI_MODEL_NAME` with a supported [model](./models.md). To manage latency and cost, set a [thinking level](./thinking.md).
 - The official page shows Gemini Developer API code. In the SDK, the Agent Platform Gemini API is selected with `AgentPlatformBackend` instead of `GoogleAIBackend`.
 
 ## Related

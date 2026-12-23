@@ -206,7 +206,7 @@ if (response?.usageMetadata?.thoughtsTokenCount != null) {
 
 - Test prompts in [Google AI Studio](https://aistudio.google.com) or [Agent Studio](https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio/quickstart), where you can view the full thinking process.
 - Start with a general prompt describing the desired outcome. If results fall short, give step-by-step instructions, input-output examples, output format guidance, or verification steps.
-- Use [system instructions](./system-instructions.md) to steer behavior, and enable [AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring#ai-monitoring-in-console) to watch thinking token counts, latency, and thought summaries.
+- Use [system instructions](./system-instructions.md) to steer behavior, and enable [AI monitoring](./monitoring.md) to watch thinking token counts, latency, and thought summaries.
 
 ### About thought summaries
 
@@ -224,7 +224,7 @@ if (response?.usageMetadata?.thoughtsTokenCount != null) {
 
 ### Pricing
 
-Thinking tokens use the same [pricing](https://firebase.google.com/docs/ai-logic/pricing) as text output tokens.
+Thinking tokens use the same [pricing](./pricing.md) as text output tokens.
 
 ## Related
 

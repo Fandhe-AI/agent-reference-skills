@@ -81,7 +81,7 @@ For example:
 {{userPrompt}}
 ```
 
-`name` can also be a [dynamic input variable](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples#gemini-input-variables), such as `{{cachedContent name=someVariable}}`, so your app passes the cache name in the request.
+`name` can also be a [dynamic input variable](https://firebase.google.com/docs/ai-logic/server-prompt-templates/syntax-and-examples), such as `{{cachedContent name=someVariable}}`, so your app passes the cache name in the request.
 
 ### 3. Use the template from your app
 
@@ -224,7 +224,7 @@ curl \
 
 - **Important:** Firebase AI Logic can access explicit caches only through [server prompt templates](./server-prompt-templates-get-started.md).
 - **Important:** Firebase strongly recommends using explicit caches only with the Agent Platform Gemini API (formerly Vertex AI), so that you do not have to use, or accidentally expose, a Gemini API key when creating and managing them. Firebase states it is working on improving this workflow.
-- A cache is specific to a Gemini API provider, a model, and (on Agent Platform) a location. The app request must use the same provider and model, and the cache location must match the [template location](./server-prompt-templates-advanced-workflows.md) and the [location where you access the model](https://firebase.google.com/docs/ai-logic/locations).
+- A cache is specific to a Gemini API provider, a model, and (on Agent Platform) a location. The app request must use the same provider and model, and the cache location must match the [template location](./server-prompt-templates-advanced-workflows.md) and the [location where you access the model](./locations.md).
 - After creation, only the TTL or expiration time can be changed.
 - You can cache any [supported input file MIME type](./input-file-requirements.md), or just text in the creation request.
 - A cached file must be given as a Cloud Storage URI, not a browser or YouTube URL.

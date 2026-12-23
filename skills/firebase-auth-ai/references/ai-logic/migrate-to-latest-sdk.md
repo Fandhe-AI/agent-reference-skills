@@ -83,7 +83,7 @@ const model = getGenerativeModel(ai, { model: "gemini-4-hydrogen" });
 
 - Source: https://firebase.google.com/docs/ai-logic/migrate-to-latest-sdk (retrieved 2026-12-23)
 - Corrected: the migration page still says that the console generates a Gemini API key. The official [FAQ](./faq-and-troubleshooting-2.md#how-to-migrate-a-gemini-api-key-to-an-auth-key) says that Firebase stopped creating these standard keys after late July 2026 and now provisions only the service account. A project set up earlier can still contain the auto-created key.
-- This guide covers GA "Vertex AI in Firebase" SDKs. For a Preview version ("beta" or "preview" in the version or package name), use the [preview migration guide](https://firebase.google.com/docs/ai-logic/migrate-from-preview).
+- This guide covers GA "Vertex AI in Firebase" SDKs. For a Preview version ("beta" or "preview" in the version or package name), use the [preview migration guide](./migrate-from-preview.md).
 - The services were renamed and repackaged as Firebase AI Logic. The old SDKs could only use the Agent Platform Gemini API.
 - The Step 4 code is for the Gemini Developer API. To stay on the Agent Platform Gemini API, the SDK provides `AgentPlatformBackend` (optional `location`, default `global`) in place of `GoogleAIBackend`.
 

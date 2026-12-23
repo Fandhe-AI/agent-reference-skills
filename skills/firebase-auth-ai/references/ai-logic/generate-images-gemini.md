@@ -272,7 +272,7 @@ const model = getGenerativeModel(ai, {
 
 - Source: https://firebase.google.com/docs/ai-logic/generate-images-gemini (retrieved 2026-12-23)
 - **Preview**: not subject to any SLA or deprecation policy, and may change in backwards-incompatible ways.
-- The Nano Banana models require the **pay-as-you-go Blaze pricing plan** regardless of Gemini API provider. See [billing setup and pricing](https://firebase.google.com/docs/ai-logic/pricing).
+- The Nano Banana models require the **pay-as-you-go Blaze pricing plan** regardless of Gemini API provider. See [billing setup and pricing](./pricing.md).
 - General-use Gemini models (such as `gemini-4-hydrogen` and `gemini-3.8-flash`) do **not** support image generation.
 - Size strings need an uppercase `K`; a lowercase `k` (for example `1k`) is rejected. `512` takes no suffix.
 - Default output format: JPEG (`image/jpeg`) for `gemini-nano-banana-3`, PNG (`image/png`) for earlier models. Configuring the output format is not supported yet.

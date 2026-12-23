@@ -56,7 +56,7 @@ A session is a persistent connection; exceeding any limit terminates it.
 | Video + audio input | About 2 minutes |
 | Connection length | About 10 minutes, with a *going away* notification about 60 seconds before the end |
 
-Compress the context window or resume the session to handle these limits ([session management](https://firebase.google.com/docs/ai-logic/live-api/sessions)).
+Compress the context window or resume the session to handle these limits ([session management](./live-api-sessions.md)).
 
 ### Rate limits
 

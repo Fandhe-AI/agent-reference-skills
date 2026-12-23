@@ -100,11 +100,12 @@ const model = getGenerativeModel(ai, {
 
 | Parameter name | Type | Default value | Description |
 | --- | --- | --- | --- |
-| `model_name` | String | `gemini-4-hydrogen` | [Model name](https://firebase.google.com/docs/ai-logic/models) |
+| `model_name` | String | `gemini-4-hydrogen` | [Model name](./models.md) |
 
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/change-model-name-remotely (retrieved 2026-12-23)
+- The snippets use both `app` (step 2) and `firebaseApp` (step 6); use the variable that holds your initialized app, and initialize it before `getRemoteConfig`.
 - **Caution:** implement Remote Config as early as possible, even during development, so that you can update the model name remotely in every version of your app.
 - Fetch interval: the example sets 3600 seconds, but the guide recommends a relatively low minimum fetch interval in code during development.
 - Don't store confidential data in Remote Config; see the warning in [the Remote Config solution](./solutions-remote-config.md).
