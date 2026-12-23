@@ -59,12 +59,14 @@ cursor-agent worker --pool start
 
 - Key features: no extra seat; usage counts against the team pool and appears in analytics and billing; cloud agent runs initiated by service accounts are visible to all team admins.
 - Repository access: a key can start cloud agent runs only on repositories in its scope that are authorized via the Cursor GitHub App; the GitHub integration must be connected at the team level (Grok Dashboard -> Settings -> Integrations), otherwise service accounts can't start runs.
-- Permissions cover members, usage and spend, audit logs, settings, repositories, Bugbot, security findings, and Cloud Agents; Run Cloud Agents is selected by default. Copy the key immediately; if lost, rotate.
+- Permissions cover members, usage and spend, audit logs, settings, repositories, Bugbot, security findings, Cloud Agents, and self-hosted pools; Run Cloud Agents is selected by default. Copy the key immediately; if lost, rotate.
+- To run on a restricted self-hosted pool, a service account needs its own entry on the pool's access list; group entries don't cover service accounts. A key with View pool access or Manage pool access can read or change pool access from a script only if the key has no repository limit.
+- Projects: a service account can open chats in a person's team Project once the owner turns on Service Accounts in the Project's invite menu, or create a Project of its own (no switch needed) and open chats there (Cloud Agents API Projects endpoints).
 - When a service account reaches its limit, requests are blocked with "Service account spend limit reached" for the rest of the billing period; a team admin can raise or remove the limit. Spend limits don't apply to Bugbot.
 - For headless agent runs in CI, use the Grok Build TUI's headless mode with an `XAI_API_KEY`.
 - Best practices: rotate keys regularly, use descriptive names, one service account per workflow, monitor usage in analytics, archive unused accounts.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/enterprise/service-accounts (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/enterprise/service-accounts (retrieved 2026-12-24)
 
 ## Related
 

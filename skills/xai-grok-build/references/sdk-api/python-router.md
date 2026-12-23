@@ -98,9 +98,9 @@ run = agent.send(
 - The Grok Build SDK is an agent SDK, not a standalone model-inference or chat-completions API; no raw Router endpoint for arbitrary model calls is documented.
 - Always pass `optimize_for`. Use **Balance** in product copy and `balanced` only as the SDK wire value.
 - Per-run model overrides are sticky; later sends without an override keep using the new selection.
-- All Auto modes bill at the list price of the model each request is routed to; the underlying model can change between requests. Enterprise model allowlists shape the routing pool; blocking required models can disable Router.
+- All Auto modes bill at the list price of the model each request is routed to; the underlying model can change between requests. Enterprise model allowlists shape the routing pool. Blocking every model a mode routes to sends requests back to classic Auto routing.
 - Troubleshooting missing Router: call `Cursor.models.list()`, confirm `auto-smart` and the `optimize_for` value, confirm Router is enabled for the key's team (and team context for multi-team users), and check team model-access policy.
-- Source: https://docs.grok.com/build/agents-window/sdk/python (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/sdk/python (retrieved 2026-12-24)
 
 ## Related
 

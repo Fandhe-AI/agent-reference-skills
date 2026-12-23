@@ -120,7 +120,7 @@ The `containers` entry can also set instance type, maximum running instances, im
 - `class_name` in `containers` and in `durable_objects.bindings`, and the key in `exports`, must match the exported Durable Object class in your Worker.
 - Existing applications using the legacy `migrations` array can keep it. Do not configure `exports` and `migrations` together.
 - The cloudflare-wrangler skill (`wrangler.jsonc` keys for containers) is the authoritative key table, including defaults not repeated here (for example the `max_instances` default and the allowed values of `rollout_step_percentage`); where this page and that skill differ, defer to that skill.
-- The placement page lists jurisdictions `eu`, `us`, and `fedramp`; the Wrangler key reference lists `eu` and `fedramp`. Check the cloudflare-wrangler skill before relying on `us`.
+- The placement page lists jurisdictions `eu`, `us`, and `fedramp`; the Wrangler key reference lists `eu` and `fedramp`. The wrangler 4.176.0 release notes also list `us` for `constraints.jurisdiction` (https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0), while the key reference is unchanged. Check the cloudflare-wrangler skill before relying on `us`.
 - Source: https://developers.cloudflare.com/containers/configuration/wrangler/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 
 ## Related

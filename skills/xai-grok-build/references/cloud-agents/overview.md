@@ -29,7 +29,7 @@ Ways to start a cloud agent:
 
 - Grok Build Cloud Agents are a different product from Claude Code on the web (skill `anthropic-claude-code-surfaces`) and OpenAI Codex cloud (skill `openai-codex`).
 - Before anyone can start a cloud agent from a repository, a Grok Build account admin needs to connect source control for the account (GitHub Cloud and Enterprise Server, GitLab Cloud and Self-Hosted, Bitbucket Cloud, or Azure DevOps). To start without a repository, use Start from scratch (see [setup.md](./setup.md)).
-- The native app is on the App Store and Google Play. On Android, you can also open cursor.com/agents in Chrome and tap **Install App** for a Progressive Web App (PWA).
+- The native app is on the App Store and Google Play; on Android you can also open cursor.com/agents in Chrome and tap **Install App** for a Progressive Web App (PWA).
 - Formerly called Background Agents.
 - Source text keeps the Cursor names and URLs (`@Cursor`, `cursor.com/agents`, `.cursor/*`) verbatim; no relationship to another product is stated here.
 

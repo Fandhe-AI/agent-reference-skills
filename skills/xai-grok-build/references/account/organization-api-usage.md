@@ -113,7 +113,7 @@ curl -X POST https://api.cursor.com/organizations/spend \
 ### Response fields
 
 - `pooled-usage`: `pool` (`limitCents`, `usedCents`, `remainingCents`, `contractStartDate`, `contractEndDate`; `null` dates when no contract dates are set) and `teams[]` (`teamId`, `usedCents`, optional `budgetLimitCents`). Sum of every `usedCents` equals `pool.usedCents`. Monetary fields are in cents.
-- `filtered-usage-events`: `totalUsageEventsCount`, `pagination` (`numPages`, `currentPage`, `pageSize`, `hasNextPage`, `hasPreviousPage`), `usageEvents[]` and `period`. Each event: `teamId`, `timestamp` (epoch ms string), `userEmail`, `serviceAccountId`, `serviceAccountName`, `prAuthor`, `repo`, `prNumber` (Bugbot reviews of pull requests), `model`, `kind`, `maxMode`, `requestsCosts`, `isTokenBasedCall`, `isChargeable`, `isHeadless`, `tokenUsage` (`inputTokens`, `outputTokens`, `cacheWriteTokens`, `cacheReadTokens`, `totalCents`, `discountPercentOff`), `chargedCents`, `cursorTokenFee`, `product`.
+- `filtered-usage-events`: `totalUsageEventsCount`, `pagination` (`numPages`, `currentPage`, `pageSize`, `hasNextPage`, `hasPreviousPage`), `usageEvents[]` and `period`. Each event: `teamId`, `timestamp` (epoch ms string), `userEmail`, `serviceAccountId`, `serviceAccountName`, `projectId`, `projectName` (only for cloud agent usage in a Project on a covered team; reflects the agent's current Project), `prAuthor`, `repo`, `prNumber` (Bugbot reviews of pull requests), `model`, `kind`, `maxMode`, `requestsCosts`, `isTokenBasedCall`, `isChargeable`, `isHeadless`, `tokenUsage` (`inputTokens`, `outputTokens`, `cacheWriteTokens`, `cacheReadTokens`, `totalCents`, `discountPercentOff`), `chargedCents`, `cursorTokenFee`, `product`.
 - `daily-usage-data`: `data[]` rows tagged with `teamId` (same fields as the team daily usage endpoint, e.g. `userId`, `day`, `date`, `email`, `isActive`, `totalLinesAdded`, `totalLinesDeleted`, `acceptedLinesAdded`, `acceptedLinesDeleted`, `totalApplies`, `totalAccepts`, `totalRejects`, `totalTabsShown`, `totalTabsAccepted`, `composerRequests`, `chatRequests`, `agentRequests`, `cmdkUsages`, `subscriptionIncludedReqs`, `apiKeyReqs`, `usageBasedReqs`, `bugbotUsages`, `mostUsedModel`, `applyMostUsedExtension`, `tabMostUsedExtension`, `clientVersion`), plus `pagination` (`page`, `pageSize`, `totalUsers`, `totalPages`, `hasNextPage`, `hasPreviousPage`) and `period`.
 - `spend`: `teamMemberSpend[]` (`userId`, `teamId`, `name`, `email`, `role`, `spendCents`), `totalMembers`, `totalPages`, `period` (organization contract window).
 
@@ -126,7 +126,7 @@ curl -X POST https://api.cursor.com/organizations/spend \
 - `daily-usage-data`: date range cannot exceed 30 days; `subscriptionIncludedReqs`, `usageBasedReqs`, and `apiKeyReqs` count raw usage events, not billable request units in older request-based pricing.
 - `spend` is reported over the organization contract window and omits the single-team fields `subscriptionCycleStart`, `overallSpendCents`, `fastPremiumRequests`, `hardLimitOverrideDollars`, and `monthlyLimitDollars` from `/teams/spend`.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-24)
 
 ## Related
 

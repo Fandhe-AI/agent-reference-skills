@@ -43,13 +43,14 @@ Minimum storage duration:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/pricing/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Class A operations: `ListBuckets`, `PutBucket`, `ListObjects`, `PutObject`, `CopyObject`, `CompleteMultipartUpload`, `CreateMultipartUpload`, `LifecycleStorageTierTransition`, `ListMultipartUploads`, `UploadPart`, `UploadPartCopy`, `ListParts`, `PutBucketEncryption`, `PutBucketCors`, `PutBucketLifecycleConfiguration`.
 - Class B operations: `HeadBucket`, `HeadObject`, `GetObject`, `UsageSummary`, `GetBucketEncryption`, `GetBucketLocation`, `GetBucketCors`, `GetBucketLifecycleConfiguration`.
 - Free operations: `DeleteObject`, `DeleteBucket`, `AbortMultipartUpload`.
 - Usage is rounded up to the next billing unit (one million and one operations bills as two million; 1.1 GB-month bills as 2 GB-month; 1.1 GB retrieved bills as 2 GB). All included usage is monthly.
 - Infrequent Access is charged for the minimum duration even if deleted, moved, or replaced earlier; data retrieval fees apply whenever objects are read or copied.
 - Standard storage pricing change: R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month. New pay-as-you-go subscriptions (subscribe or re-subscribe on or after January 1, 2027) pay $0.0185 from the start; existing pay-as-you-go subscriptions that started before January 1, 2027 keep $0.015 / GB-month until March 15, 2027, then pay $0.0185; contract customers keep current rates until renewal. All other R2 rates stay the same, and egress remains free. The table above shows the new rate.
-- Bandwidth: each account has a default R2 bandwidth limit of up to 100 Gbps for uploads and 100 Gbps for downloads. Faster throughput options (reserved bandwidth through dedicated network links in 100 Gbps increments, or a higher bandwidth limit) are available through the Cloudflare Sales team or your account team; see `platform-limits.md`.
+- Bandwidth: each account has a default R2 bandwidth limit of up to 100 Gbps for uploads and 100 Gbps for downloads. Faster throughput options are a higher bandwidth limit on Cloudflare's shared network (requested from the dashboard, see `platform-limits.md`) or reserved bandwidth through dedicated network links in 100 Gbps increments (contact the Cloudflare Sales team or your account team).
 - Egress directly from R2 (Workers API, S3 API, `r2.dev`) is free; other metered services connected to a bucket may charge.
 - Super Slurper and Sippy are free; you pay for the Class A operations they make (objects under 100 MiB for Super Slurper, 200 MiB for Sippy, use a single Class A operation; larger objects use multipart and several). Source buckets may incur their own charges.
 - Basin Catalog charges for catalog operations and compaction data processed on top of standard R2 charges.

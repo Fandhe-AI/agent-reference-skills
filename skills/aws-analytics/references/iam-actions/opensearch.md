@@ -47,11 +47,14 @@ Use `opensearch:<Action>` in the `Action` element of an IAM policy. The tables b
 | `AttachDataSource` | not listed | `es:AttachDataSource` |
 | `AuthorizeVpcEndpointAccess` | not listed | `es:AuthorizeVpcEndpointAccess` |
 | `CancelDomainConfigChange` | not listed | `es:CancelDomainConfigChange` |
+| `CancelIngestionJob` | not listed | `es:CancelIngestionJob` |
 | `CancelServiceSoftwareUpdate` | not listed | `es:CancelElasticsearchServiceSoftwareUpdate`, `es:CancelServiceSoftwareUpdate` |
 | `CompareDomainConfiguration` | not listed | `es:CompareDomainConfiguration` |
 | `CreateApplication` | not listed | `es:AddTags`, `es:CreateApplication`, `iam:PassRole` |
 | `CreateDomain` | not listed | `es:AddTags`, `es:CreateDomain`, `es:CreateElasticsearchDomain`, `iam:PassRole` |
 | `CreateIndex` | not listed | `es:CreateIndex` |
+| `CreateIngestionJob` | not listed | `es:AddTags`, `es:CreateIngestionJob` |
+| `CreateIngestionStream` | not listed | `es:AddTags`, `es:CreateIngestionStream`, `iam:PassRole` |
 | `CreateOutboundConnection` | not listed | `es:CreateOutboundConnection`, `es:CreateOutboundCrossClusterSearchConnection` |
 | `CreatePackage` | not listed | `es:CreatePackage` |
 | `CreateVpcEndpoint` | not listed | `es:CreateVpcEndpoint` |
@@ -61,6 +64,7 @@ Use `opensearch:<Action>` in the `Action` element of an IAM policy. The tables b
 | `DeleteDomain` | not listed | `es:DeleteDomain`, `es:DeleteElasticsearchDomain` |
 | `DeleteInboundConnection` | not listed | `es:DeleteInboundConnection` |
 | `DeleteIndex` | not listed | `es:DeleteIndex` |
+| `DeleteIngestionStream` | not listed | `es:DeleteIngestionStream` |
 | `DeleteOutboundConnection` | not listed | `es:DeleteOutboundConnection`, `es:DeleteOutboundCrossClusterSearchConnection` |
 | `DeletePackage` | not listed | `es:DeletePackage` |
 | `DeleteVpcEndpoint` | not listed | `es:DeleteVpcEndpoint` |
@@ -95,6 +99,8 @@ Use `opensearch:<Action>` in the `Action` element of an IAM policy. The tables b
 | `GetDirectQueryDataSource` | not listed | `es:GetDirectQueryDataSource` |
 | `GetDomainMaintenanceStatus` | not listed | `es:GetDomainMaintenanceStatus` |
 | `GetIndex` | not listed | `es:GetIndex` |
+| `GetIngestionJob` | not listed | `es:GetIngestionJob` |
+| `GetIngestionStream` | not listed | `es:GetIngestionStream` |
 | `GetMigration` | not listed | `es:GetMigration` |
 | `GetPackageVersionHistory` | not listed | `es:GetPackageVersionHistory` |
 | `GetUpgradeHistory` | not listed | `es:GetUpgradeHistory` |
@@ -107,6 +113,8 @@ Use `opensearch:<Action>` in the `Action` element of an IAM policy. The tables b
 | `ListDomainMaintenances` | not listed | `es:ListDomainMaintenances` |
 | `ListDomainNames` | not listed | `es:ListDomainNames` |
 | `ListDomainsForPackage` | not listed | `es:ListDomainsForPackage` |
+| `ListIngestionJobs` | not listed | `es:ListIngestionJobs` |
+| `ListIngestionStreams` | not listed | `es:ListIngestionStreams` |
 | `ListInsights` | not listed | `es:ListInsights` |
 | `ListInstanceTypeDetails` | not listed | `es:ListElasticsearchInstanceTypeDetails`, `es:ListInstanceTypeDetails` |
 | `ListMigrations` | not listed | `es:ListMigrations` |
@@ -143,7 +151,7 @@ Use `opensearch:<Action>` in the `Action` element of an IAM policy. The tables b
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `opensearch:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

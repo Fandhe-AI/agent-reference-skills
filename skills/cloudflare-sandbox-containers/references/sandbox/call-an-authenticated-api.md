@@ -195,6 +195,8 @@ export default defineConfig({
 - An already-running instance keeps the Internet access it started with, so `enableInternet: false` applies only to an instance this method starts; use a sandbox name of its own (`github`).
 - Authenticate callers of your Worker first, otherwise anyone can spend the quota of your token. The Dynamic Worker pattern: the method and the loader decide what code can do; documentation for Dynamic Workers bindings and egress control is at https://developers.cloudflare.com/dynamic-workers/. Store the token as a Worker secret (https://developers.cloudflare.com/workers/configuration/secrets/); never in env passed to the sandbox.
 - `interceptOutboundHttps()` is documented in the `containers` category of this skill. `WorkerEntrypoint` and `ctx.exports` belong to the Workers runtime (cloudflare-workers skill).
+- Avoid static secrets for cloud and AI APIs: if the API your entrypoint calls supports OpenID Connect (OIDC) federation (AWS, Google Cloud, Anthropic, OpenAI, or another OIDC provider), use a federated credential binding (`this.env.<BINDING>.fetch()`) instead of storing a static secret, so neither the sandbox nor your Worker ever sees a token. See https://developers.cloudflare.com/workers/configuration/federated-credentials/
+- Source: https://developers.cloudflare.com/sandbox/network/call-an-authenticated-api/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24).
 
 ## Related
 

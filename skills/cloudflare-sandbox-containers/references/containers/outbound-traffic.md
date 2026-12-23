@@ -107,7 +107,7 @@ export class MyContainer extends DurableObject<Env> {
 ## Notes
 
 - Adapted from the official docs: each `startContainer()` example shares one startup promise between concurrent callers (the official version checks `running`, awaits the intercept registrations and then calls `start()`, so overlapping calls can both pass the check and the second `start()` throws).
-- Source: https://developers.cloudflare.com/containers/configuration/outbound-traffic/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
+- Source: https://developers.cloudflare.com/containers/configuration/outbound-traffic/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24).
 - `enableInternet` takes effect when the container starts. You can register intercepts before or after `start()`, and changes to intercepts affect a running container without a restart.
 - Handler precedence: (1) `interceptOutboundHttp()` and `interceptAllOutboundHttp()` handle HTTP, `interceptOutboundHttps()` handles HTTPS. (2) A hostname intercept registered before `interceptAllOutboundHttp()` or a `*` target receives requests for that hostname; one registered after the broader rule on the same protocol and port receives no requests, so register specific hostnames first. (3) If no intercept matches, the request reaches the public Internet when the container started with `enableInternet: true`, otherwise it is denied.
 - A container has a limit of 128 intercept entries.
@@ -115,8 +115,11 @@ export class MyContainer extends DurableObject<Env> {
 - Calls to `http://my.worker` (a hostname that need not exist in public DNS) invoke the handler, which runs inside the Workers runtime, outside the container sandbox.
 - Credentials: check the hostname and protocol of every request before you add a credential. The intercept matches the TLS server name, but the request URL comes from the `Host` header, which code in the container controls. `redirect: "manual"` returns redirects to the container, so the credential does not follow a redirect to another host.
 - With the credential-injection pattern: no token is exposed to the container, no token rotation inside the container, and per-host and per-instance rules are possible via `props`.
+- Avoid static secrets in the Worker too: when calling AWS, Google Cloud, Anthropic, OpenAI, or another OIDC-capable API from an outbound handler, forward validated requests through a federated credential binding (`this.env.<BINDING>.fetch()`) instead of storing a static secret on your Worker, so neither the container nor your Worker holds credentials. See https://developers.cloudflare.com/workers/configuration/federated-credentials/
 - `interceptOutboundHttp()` and `interceptAllOutboundHttp()` do not intercept HTTPS. When HTTPS interception is active, an ephemeral CA file is created at `/etc/cloudflare/certs/cloudflare-containers-ca.crt`; register HTTPS intercepts before `start()` so the file exists when the entrypoint runs.
-- The CA is ephemeral and only exists at runtime, so do not bake it into the image during `docker build`. Copy it into the distro trust store and refresh the trust store from the container `entrypoint` before the application starts; install the distro's `ca-certificates` package first if the base image lacks the tooling. Most runtimes then trust it through the system root store; runtimes with their own bundle can point at the CA file, for example with `NODE_EXTRA_CA_CERTS` or `REQUESTS_CA_BUNDLE`. Replace `node server.js` with your start command.
+- Clients that use a bundled CA store do not pick up OS trust store updates by default; configure them to trust the interception CA.
+- Node.js: `NODE_EXTRA_CA_CERTS` adds the interception CA to Node.js's default trust roots. After updating the OS trust store, you can instead start Node.js with `--use-system-ca` on Node.js 24 or later, or on the Node.js 22 release line starting with 22.15.0.
+- Python Requests: `REQUESTS_CA_BUNDLE` replaces the default bundle. Point it to a bundle that contains both your usual trust roots and the interception CA. If you updated the OS trust store, you can use its combined bundle, such as `/etc/ssl/certs/ca-certificates.crt` on Debian or Ubuntu.
 - Non-HTTP traffic: outbound intercepts only handle HTTP and HTTPS; other traffic never reaches a handler and is denied with `enableInternet: false`. DNS lookups never reach a public resolver; the container network answers only for hostnames your intercepts cover, with a placeholder address routing to your Worker. With `interceptAllOutboundHttp()` or a `*` target every hostname resolves; with only hostname intercepts only those resolve; other lookups time out.
 - Runtime changes: registering a target again replaces its handler and open connections use the new handler without being dropped. You cannot remove an intercept while the container runs, so replace it with a handler that denies requests. To change per-request behavior without a new target, register the target again with new `props`.
 - Uploads: an HTTP upload forwarded through an outbound handler can fail with `413 Payload Too Large` when its body exceeds the 100 MiB default outbound limit (see limits.md); raising Maximum Upload Size on the custom domain does not help. Check the incoming and outbound legs and the destination's limits; send smaller multipart or resumable parts, or contact Cloudflare for larger single requests. `Can't read from request stream after responding with an exception.` can accompany an upload failure or follow unrelated exceptions.
@@ -403,6 +406,8 @@ await this.ctx.container!.interceptOutboundHttps(
 
 ### Intercept HTTPS and trust the CA
 
+Your HTTPS client must trust the CA file at `/etc/cloudflare/certs/cloudflare-containers-ca.crt`. Cloudflare creates the file at runtime, so do not bake it into your image.
+
 ```ts
 // Make sure the container trusts /etc/cloudflare/certs/cloudflare-containers-ca.crt
 await this.ctx.container!.interceptOutboundHttps(
@@ -410,6 +415,53 @@ await this.ctx.container!.interceptOutboundHttps(
 	this.ctx.exports.OutboundHandler,
 );
 ```
+
+#### Trust the CA in the managed Node.js image
+
+With the Cloudflare-managed `cloudflare/debian-trixie` image, set `NODE_EXTRA_CA_CERTS` when you launch Node.js. Node.js adds the interception CA to its default trust roots, so you do not need to install `ca-certificates` or update the OS trust store. Use this code in a method in your Durable Object; it uses the `OutboundHandler` entrypoint (define outbound handlers as shown above) and logs the HTTP status of the intercepted request:
+
+```ts
+const container = this.ctx.container!;
+if (!container.running) {
+	await container.interceptOutboundHttps(
+		"example.com",
+		this.ctx.exports.OutboundHandler,
+	);
+	if (!container.running) {
+		container.start({
+			image: "cloudflare/debian-trixie",
+			entrypoint: ["sleep", "infinity"],
+			enableInternet: false,
+		});
+	}
+}
+
+const process = await container.exec(
+	[
+		"node",
+		"--input-type=module",
+		"--eval",
+		'const response = await fetch("https://example.com"); console.log(response.status);',
+	],
+	{
+		env: {
+			NODE_EXTRA_CA_CERTS: "/etc/cloudflare/certs/cloudflare-containers-ca.crt",
+		},
+	},
+);
+const output = await process.output();
+const decoder = new TextDecoder();
+if (output.exitCode !== 0) {
+	throw new Error(`HTTPS request failed: ${decoder.decode(output.stderr)}`);
+}
+console.log(decoder.decode(output.stdout).trim());
+```
+
+Check `running` again after registering the handler: another request to the same Durable Object can start the container while the registration is pending. Pass `NODE_EXTRA_CA_CERTS` in the `env` option of each relevant `exec()` call. In production, `exec()` does not inherit variables from `start()` or the image, except `PATH`. Local Docker development can inherit them, so testing locally without the `env` option may hide a production failure.
+
+#### Update the OS trust store
+
+If your HTTPS client uses the OS trust store, copy the CA file into your distro's trust store and refresh it from the container `entrypoint` before your application starts. If your base image does not include the trust-store tooling, install the distro's `ca-certificates` package in your image first.
 
 Pass the entrypoint for your distro to `start()`:
 
@@ -423,7 +475,7 @@ container.start({
 });
 ```
 
-Debian and Ubuntu:
+Debian, Ubuntu, and Alpine:
 
 ```ts
 const entrypoint = [
@@ -432,6 +484,7 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /usr/local/share/ca-certificates/cloudflare-containers-ca.crt",
 		"update-ca-certificates",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
@@ -446,6 +499,7 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /etc/pki/ca-trust/source/anchors/cloudflare-containers-ca.crt",
 		"update-ca-trust",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
@@ -460,10 +514,13 @@ const entrypoint = [
 	[
 		"cp /etc/cloudflare/certs/cloudflare-containers-ca.crt /etc/ca-certificates/trust-source/anchors/cloudflare-containers-ca.crt",
 		"trust extract-compat",
+		"export NODE_EXTRA_CA_CERTS=/etc/cloudflare/certs/cloudflare-containers-ca.crt",
 		"exec node server.js",
 	].join(" && "),
 ];
 ```
+
+Replace `node server.js` with the command that starts your application. Tools that read the OS trust store then trust the interception CA. The examples also set `NODE_EXTRA_CA_CERTS` for Node.js, which uses its own trust roots by default.
 
 ### Change policies at runtime
 

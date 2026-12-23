@@ -40,9 +40,10 @@ Project and personal store paths used by agents:
 - Multiplayer projects: invite teammates (requires a team account and Grok Build 3.26.13 or later). Each member gets their own chat, coordinator and workers, which run and bill as them; members share the task board and shared context. Coordinators message each other directly; messages are labeled as agent input and treated as untrusted, delivered to a side chat named **Chat with \{name}'s agent** that only answers, never shares secrets, credentials, or tokens, can read but not change the task board, and cannot ask you questions, request access, connect source control, or manage routines.
 - Joining: Projects are shared within a Grok Build team, via **Invite** (**Accept Invite** by the teammate) or the Project link (**Copy link**; the owner can **Reset Share Link**). A teammate needs access to the Project's repository. Joining isn't available with Privacy Mode (Legacy), on a Project that runs on a self-hosted machine, or on an archived Project. **Leave Project** from the sidebar menu; the owner can **Remove** members.
 - Your personal store holds your preferences and skills, follows you between Projects, and is not visible to teammates; your coordinator can offer to copy approved entries into the Project's rules when a teammate joins.
+- Service accounts: turn on **Service Accounts** in the Project's invite menu and a service account can open its own chats there (Project chats endpoints of the Cloud Agents API); a service account can also create a Project of its own (Service Account Projects).
 - The source text still contains Cursor paths (`/cursor/stores/...`).
 - Distinct from Claude Code, OpenAI Codex, and OpenCode; Projects here are a Grok Build Cloud Agents feature.
-- Source: https://docs.grok.com/build/agents-window/agent/projects (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent/projects (retrieved 2026-12-24)
 
 ## Related
 
