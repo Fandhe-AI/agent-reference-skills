@@ -51,7 +51,7 @@ EXAMPLES
 
         $ gcloud alpha mldiagnostics monitored-events describe \
           slice-check-1 --location=us-central1 \
-          --machine-learning-run=my-run-123 \
+          --machine-learning-run=MACHINE_LEARNING_RUN_ID \
           --project=PROJECT_ID
 ```
 
