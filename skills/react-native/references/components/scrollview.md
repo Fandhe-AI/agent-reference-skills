@@ -159,6 +159,7 @@ scrollToEnd(options?: {animated?: boolean});
 - This is the React Native core `ScrollView` (imported from `react-native`, rendered as a native view). It is distinct from same-named parts in apple-swiftui / apple-uikit, android-compose-components / android-compose-ui, windows-winui-controls, and the web UI libraries ark-ui / chakra-ui / fandhe-frontend.
 - 0.89 (iOS, `contentInsetAdjustmentBehavior` set): `contentContainerStyle` padding behaves as a minimum at safe area edges. Pixel values: if a safe area inset applies on an edge, the greater of the `padding` or the inset is used; an edge without an inset, such as the top of a scroll view below a header, keeps its full `padding`. Percentage values: across the scrollable axis the `padding` is used directly in place of the safe area inset; along it the safe area inset still applies and the `padding` adds to it.
 - 0.89: the release blog lists this as a breaking change for `ScrollView` and `FlatList` with `contentInsetAdjustmentBehavior="automatic"` (check list spacing at safe area edges after upgrading); it also lets apps drop the nested `SafeAreaView` on most lists and handles horizontal safe areas such as the iPhone Duo rail ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)). `ScrollView` `unstable_getScrollParent` is removed.
+- 0.89.1 (iOS): safe area content padding is applied in the first frame a scroll view draws, not one frame later ([0.89.1 release notes](https://github.com/react/react-native/releases/tag/v0.89.1)).
 
 ## Related
 

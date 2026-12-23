@@ -29,6 +29,7 @@ Sources: Cmd + P / Ctrl + P navigates to a source file.
 - Reconnecting: DevTools can disconnect when the app is closed, rebuilt, crashes natively, Metro is quit, or a physical device is disconnected. A "Debugging connection was closed" dialog offers Dismiss or "Reconnect DevTools".
 - Distinct from the browser Chrome DevTools used for web apps and from React DevTools browser extension; the React panels here are integrated (react).
 - 0.89: the Performance panel gains a Frames track and an optional Screenshots toggle (the app records screenshots for changed frames, shown in a filmstrip with frame duration and other metadata); the Network panel records WebSocket events; React DevTools 8 adds the Suspense panel ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)). The 0.89 docs integrated panel list is Components, Profiler and Suspense, and drop the "Since 0.83" labels and the "Expo Network" panel differences. The release blog also states these features are available to agents debugging over CDP.
+- 0.89.1: the `react-devtools-core` dependency is upgraded to 8.0.0 (react-native 0.89.0 `package.json` declares `^6.1.5`) ([0.89.1 release notes](https://github.com/react/react-native/releases/tag/v0.89.1)).
 
 ## Related
 
