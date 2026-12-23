@@ -51,7 +51,7 @@ import type { EntityA } from "entities/A/@x/B";
 - Segments: you can also create custom segments. The most common places for them are the App and Shared layers, where slices don't make sense. See the Layers page for examples of what each standard segment might be used for on different layers.
 - Segment naming: the name should describe the purpose of the content, not its essence. `components`, `hooks`, and `types` are bad segment names because they aren't that helpful when you're looking for code.
 - `@x`: the notation `A/@x/B` is read as "A crossed with B". Keep cross-imports to a minimum and only use this notation on the Entities layer (see [Public API](./public-api.md)).
-- Source: https://fsd.how/docs/reference/slices-segments (documentation repository commit 3a5a3a3).
+- Source: https://fsd.how/docs/reference/slices-segments (documentation repository commit c944721).
 
 ## Related
 

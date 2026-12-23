@@ -181,6 +181,16 @@ If the same record is refetched while the user edits it, decide whether to repla
 - `reset(freshValues)` replaces all values and makes them the new baseline.
 - `reset(freshValues, { keepDirtyValues: true })` updates fields the user hasn't touched and keeps edited ones. Read `formState.dirtyFields` in the component for this option to work.
 
+**Lists are matched by position, not by ID.** If the server returns rows in a different order, or adds or removes one, `keepDirtyValues` puts the user's edit on whichever row now has that index. For example, after editing the first of rows A, B, and C, a refetch that returns C, A, B leaves the edit on row C. For forms with a [field array](../api/usefieldarray.md), update the form only when there are no unsaved changes:
+
+```tsx
+const { isDirty } = formState
+
+useEffect(() => {
+  if (!isDirty) reset(freshValues)
+}, [freshValues, isDirty, reset])
+```
+
 Do not call `reset` on every render, or every time a query library returns a new object with the same data.
 
 ### Other ways to load data
@@ -190,7 +200,7 @@ Do not call `reset` on every render, or every time a query library returns a new
 
 ## Notes
 
-- Source: https://react-hook-form.com/advanced-usage/editing-saved-data (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/advanced-usage/editing-saved-data (documentation master 7126dbe, fetched 2026-12-23)
 - Caveat on the official example (verbatim): inputs stay editable while `saveProfile` is pending, so edits typed during the request are overwritten by `reset(saved)` and `isDirty` becomes false. Disable the inputs while saving or reset only to the saved values you want to keep as the new baseline.
 - `defaultValues` is read once at mount, so load the record in a parent and key the form by record id; `dirtyFields` and `isDirty` compare against `defaultValues`.
 - `reset` is called in an effect, not in the submit handler, because `handleSubmit` updates the submission state after the handler returns.

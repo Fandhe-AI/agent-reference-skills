@@ -1,6 +1,6 @@
 # useFormState
 
-Custom hook to subscribe to each form state and isolate re-renders at the custom hook level. It has its own scope for form state subscription, so it does not affect other `useFormState` or `useForm` hooks. Can reduce re-render impact on large and complex forms.
+Custom hook that lets a component subscribe to selected form state properties. When one changes, the component using that `useFormState` call re-renders. Each call has its own subscription, so it does not change the subscriptions of other `useFormState` calls or `useForm`. This can reduce re-renders in large forms.
 
 ## Signature / Usage
 
@@ -47,7 +47,7 @@ Return (`FormState`):
 
 | Name | Type | Description |
 |------|------|-------------|
-| `isDirty` | `boolean` | `true` after the user modifies any input. Provide all inputs' `defaultValues` at `useForm`. File-type inputs must be managed at the app level. Does not support custom objects, classes, or File objects. |
+| `isDirty` | `boolean` | `true` when current form values differ from `defaultValues`. Provide all inputs' `defaultValues` at `useForm`, so the form has a single source of truth for comparison. File-type inputs need app-level handling because file selection can be cancelled and the browser returns a `FileList`. Custom objects, classes, and File objects are not supported for dirty comparison. |
 | `dirtyFields` | `object` | User-modified fields. May not match `isDirty` (e.g. adding or removing entries in a field array can change `isDirty` without any field in `dirtyFields` being dirty). |
 | `touchedFields` | `object` | All the inputs the user has interacted with. |
 | `defaultValues` | `object` | Since 7.37.0. Value set at `useForm`'s `defaultValues` or updated via `reset`. |
@@ -79,7 +79,7 @@ Return (`FormState`):
 
 - Pass `name` to scope the subscription to one field or one section. Use it with [`getFieldState`](./useform-getfieldstate.md) to read that field's `error`, `isDirty`, and `isTouched`.
 - You can call `useFormState` more than once in the same component. Each call has its own subscription and does not affect the others.
-- Source: https://react-hook-form.com/docs/useformstate (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useformstate (documentation master 7126dbe, fetched 2026-12-23)
 - Adapted from the official docs: `Saving…` is written as `Saving...` in the `SubmitButton` example.
 
 ### Submit button in a `FormProvider`

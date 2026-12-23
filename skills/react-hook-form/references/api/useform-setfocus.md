@@ -1,6 +1,6 @@
 # useForm — setFocus
 
-Programmatically focus on an input. Make sure the input's ref is registered into the hook form.
+Focuses a field by calling `focus()` on its registered ref. For a custom input, pass the registered ref to a focusable ref prop, such as a forwarded `ref` or a component's `inputRef` prop.
 
 ## Signature / Usage
 
@@ -40,9 +40,9 @@ export default function App() {
 
 ## Notes
 
-- This API invokes the focus method from the ref, so it is important to provide `ref` during `register`.
+- Register a ref that exposes `focus()` so React Hook Form can focus the field.
 - Avoid calling `setFocus` right after `reset`, as all input references will be removed by the `reset` API.
-- Source: https://react-hook-form.com/docs/useform/setfocus (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/setfocus (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 

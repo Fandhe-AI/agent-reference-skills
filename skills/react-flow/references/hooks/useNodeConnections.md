@@ -51,7 +51,7 @@ export default function MyNode() {
 - カスタムノードコンポーネント内で使用する場合、`id` は `NodeIdContext` から自動設定される
 - 同種ハンドルが1つだけの場合は `handleId` の指定は不要
 - Successor to `useHandleConnections` (removed in v13). `handleId` can be used only when `handleType` is specified (`UseNodeConnectionsParams`)
-- Source: https://reactflow.dev/api-reference/hooks/use-node-connections (fetched 2026-12-10); callback types verified against `UseNodeConnectionsParams` in the v13.0.3 source (`packages/system/src/types/general.ts`).
+- Source: https://reactflow.dev/api-reference/hooks/use-node-connections (fetched 2026-12-10); callback types verified against `UseNodeConnectionsParams` in the v13.1.0 source (`packages/system/src/types/general.ts`).
 
 ## 関連
 
