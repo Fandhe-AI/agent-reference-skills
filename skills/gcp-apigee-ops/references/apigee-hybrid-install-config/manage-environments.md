@@ -41,12 +41,12 @@ Do these in order: delete the environment in the Apigee UI (its card shows a "Pe
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - The source has no code of its own; the snippet above is borrowed from the `environment-create` page of the same category. The source also shows Console steps (create, edit, delete) that link to the Apigee environment management pages.
 - Deleting an environment is destructive: try it in a disposable project first. After deleting it in the UI you must still delete the environment from the runtime's `overrides.yaml` ("Deleting environments" in the source).
 - Distance line: the management plane (UI, REST) side of environments is covered by `gcp-apigee`.
 - Source inconsistency: this page says "Up to 75" environments per organization, while the Apigee limits page lists "Apigee hybrid: 85" for environments per organization (https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits; `gcp-apigee` covers the limits page). Both values are shown in the table because no other source settles which one applies.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/manage-environments (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/manage-environments (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

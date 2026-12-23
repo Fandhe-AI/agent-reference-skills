@@ -81,7 +81,6 @@ LEFTHOOK_OUTPUT=false
 ```bash
 $ LEFTHOOK_OUTPUT=summary lefthook run pre-commit
 ✓ 1 passed · 520ms
-  ✓ lint · 520ms
 ```
 
 You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
@@ -89,6 +88,26 @@ You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
 ### 関連設定
 
 利用可能な出力値と設定オプションの詳細については、[`output`](../configuration/global-settings.md) 設定（`## output` 節）を参照。
+
+## LEFTHOOK_OTEL_METRICS
+
+Source: https://lefthook.dev/usage/envs/LEFTHOOK_OTEL_METRICS
+
+> **Warning (Experimental):** This feature is experimental. Its configuration, metric names and attributes may change or be removed in any release.
+
+Use `LEFTHOOK_OTEL_METRICS=1` (or `true`) to export OpenTelemetry metrics for a run, and `LEFTHOOK_OTEL_METRICS=0` (or `false`) to turn export off. This overrides the [`telemetry.metrics`](../configuration/telemetry.md) config option. Values are case-insensitive, and surrounding whitespace is ignored. When the variable is unset or has any other value, the config value applies. `OTEL_SDK_DISABLED=true` turns export off whatever this variable says.
+
+The exporter is configured with the standard `OTEL_EXPORTER_OTLP_*` variables. See [`telemetry`](../configuration/telemetry.md) for details.
+
+### 使用例
+
+```bash
+LEFTHOOK_OTEL_METRICS=1 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 lefthook run pre-commit
+```
+
+### 注意事項
+
+インストール方法によっては何も送信されない。詳細は [telemetry](../configuration/telemetry.md) の Notes を参照。
 
 ## LEFTHOOK_NO_AUTO_INSTALL
 

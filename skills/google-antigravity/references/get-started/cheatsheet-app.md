@@ -112,7 +112,7 @@ Available in the App (not the CLI):
 
 | Command | What it does | Available on |
 | :-- | :-- | :-- |
-| `/automation` | Sets up a recurring background task that you manage in the Automations tab. | App |
+| `/automation` | Sets up a recurring background task that you manage in the Automations tab. | App, Web |
 | `/generative_ui` | Builds an interactive widget, such as a diagram, chart, or explainer, in the side panel or inline in the conversation. | App |
 | `/mcp-app-development` | Loads the MCP Apps development guide so the agent can build, theme, package, or debug interactive MCP App plugins. | App |
 
@@ -121,7 +121,7 @@ Available in the App (not the CLI):
 - **Customize shortcuts**: In Antigravity App `v2.29.0` and later, you can edit shortcuts directly in **Settings** > **Shortcuts**. The list groups shortcuts into **Recommended**, **Navigation**, **Conversation**, and **Layout Controls**. Select any command to record a new key combination, add or remove bindings, or reset shortcuts back to their defaults. If a combination conflicts with another command, the recorder highlights the conflict before saving.
 - **Using Antigravity on the web**: Installing as a standalone desktop PWA uses the same shortcuts above. In a regular browser tab, browser-reserved keys switch to these alternates: focus, quote, or mention uses Cmd + I (Ctrl + I) instead of L; new conversation uses Cmd + Shift + O or L (Ctrl + Shift + O or L) instead of N; show or hide side panel uses Cmd + Option + B (Ctrl + Alt + B); next or previous side panel tab uses Cmd + Shift + . and , (Ctrl + Shift + . and ,) instead of Ctrl + Tab. New/reopen/close tab (T, Shift + T, W), maximize side panel (Shift + M), back/forward, and zoom are handled by your browser.
 - If the side panel is closed, Cmd + W (Ctrl + W) closes the focused split pane instead, or leaves the conversation if the view isn't split.
-- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-23)
 
 ## Related
 

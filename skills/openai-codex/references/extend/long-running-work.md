@@ -13,6 +13,13 @@ Start with `/goal` in the desktop app, Codex CLI, or IDE extension; the goal tex
 
 ## Options / Props
 
+### Persistent mode (GPT-6.3 Astra)
+
+| Surface | How |
+|---------|-----|
+| Desktop app | Off by default: turn on **Settings > General > Persistent mode**, select GPT-6.3 Astra, then the infinity (∞) button next to the reasoning slider. Reasoning effort is fixed while it is active. |
+| CLI | `/persistent` toggles it; `Tab` steers the current turn, even while it sleeps (CLI 0.178.0). |
+
 ### Define what done means
 
 | Goal element | What to include |
@@ -32,11 +39,13 @@ Start with `/goal` in the desktop app, Codex CLI, or IDE extension; the goal tex
 
 ## Notes
 
+- On supported models `/persistent` and `/goal` both turn on Persistent mode: keep typing `/goal` followed by your request; there is no separate goal to manage. From CLI 0.178.0 you can also run `/goal` on its own and then send the task. If Persistent mode is not available, `/goal` starts Goal mode (pause, resume, edit, clear).
+- Persistent mode can use substantially more tokens. In the app, **Resting** means Codex is waiting between checks and uses no model tokens. Tell Codex what to check, what to do when something changes, and when to stop. Permissions and approvals still apply.
 - If the outcome is unclear, start with `/plan`, have ChatGPT interview you and turn the result into a goal with measurable criteria, then start it with `/goal`.
 - Starting a goal does not grant broader access; the same sandbox and approval policy applies and it pauses for decisions. With automatic approval reviews, a separate reviewer can evaluate eligible requests without expanding boundaries.
 - Each chat keeps its own context, messages, results, and goal. Run chats in parallel but avoid two chats changing the same files; use worktrees for separate checkouts. On web, avoid giving two tasks write access to the same connected source.
 - Pause the goal before you expect to lose connectivity, then resume.
-- Source: https://learn.chatgpt.com/docs/long-running-work (retrieved 2026-11-14).
+- Source: https://learn.chatgpt.com/docs/long-running-work (retrieved 2026-12-23); CLI behavior: https://github.com/openai/codex/releases/tag/rust-v0.178.0
 
 ## Related
 

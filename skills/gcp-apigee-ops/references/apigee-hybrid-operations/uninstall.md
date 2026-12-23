@@ -18,9 +18,7 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 helm uninstall -n APIGEE_NAMESPACE ENV_GROUP_RELEASE_NAME ENV_RELEASE_NAME "${ORG_NAME}" ingress-manager telemetry redis datastore
 ```
 
-If `helm list -n APIGEE_NAMESPACE` also shows a `valkey` release (hybrid 1.17.4 and later install the `apigee-valkey` chart under the release name `valkey`; see upgrade-install-runtime.md), uninstall it as well. The source does not list it, so it does not say where it goes in the order:
-
-Adapted (not in the official docs): a separate step for the `valkey` release; the source does not list it.
+In version 1.17.4 and later, also uninstall the `valkey` release. If you run an earlier 1.17 version, skip this command.
 
 ```bash
 helm uninstall -n APIGEE_NAMESPACE valkey
@@ -81,11 +79,10 @@ kubectl get secrets -n cert-manager
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/uninstall (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/uninstall (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the certificate deletion step read `kubectl delete secret -n APIGEE_NAMESPACE apigee-ca`.
 - These commands are for hybrid installations managed with Helm. For an earlier version managed with `apigeectl`, the source points to "Uninstall hybrid runtime" in the hybrid v1.11 documentation (https://docs.cloud.google.com/apigee/docs/hybrid/v1.11/uninstall#apigeectl-installations).
 - Destructive: `helm uninstall` removes the runtime releases, and `kubectl delete -k apigee-operator/etc/crds/default/` deletes the Apigee CRDs. The source does not say whether data is kept; back up Cassandra first (see Cassandra backup and recovery in the v1.17 docs) and try this in a disposable cluster first.
-- Adapted from the official docs: the source's `helm uninstall` command lists `redis` and does not list a `valkey` release, although hybrid 1.17.4 and later install the `apigee-valkey` chart with the release name `valkey` (`helm upgrade valkey apigee-valkey/` in https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade); a conditional `helm uninstall ... valkey` step is added. It is kept out of the one-line command because installs before 1.17.4 have no such release.
 - Removing cert-manager resources permanently removes the `apigee-ca` certificate and secret from the cert-manager namespace. If you run cert-manager in a custom namespace, replace `cert-manager` with that namespace (see Install cert-manager in a custom namespace in the v1.17 docs). After the certificate is deleted it is not recreated and the secret remains until you delete it. The source shows the sample output of the verification commands.
 - For a multi-region installation where you want to install Apigee hybrid again in the same region, follow the instructions for copying the `apigee-ca` secret in the Multi-region deployment on GKE and GKE on-prem page of the v1.17 docs.
 - Deprecated: `apigeectl` is deprecated as of April 17, 2024, with a shutdown date of April 17, 2025 (https://docs.cloud.google.com/apigee/docs/deprecations, retrieved 2026-11-30).

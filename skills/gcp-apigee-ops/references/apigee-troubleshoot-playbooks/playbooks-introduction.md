@@ -54,6 +54,7 @@ The index lists, per playbook, the error message to look for. Example error mess
 | Runtime | API requests fail with TARGET CONNECT HOST NOT REACHABLE error | Apigee and Apigee hybrid |
 | Runtime | Troubleshoot private DNS resolution timeouts and SERVFAIL errors (`protocol.http.NoResolvedHost`) | Apigee only |
 | Runtime | API requests fail with 502 Bad Gateway "Unexpected EOF at target" error | Apigee and Apigee hybrid |
+| Runtime | 503 Service Unavailable - SSL handshake failed (`SslHandshakeFailed`) | Apigee and Apigee hybrid |
 | Other | Message processor troubleshooting guide (`Readiness probe failed: HTTP probe failed with statuscode: 500`) | Apigee hybrid only |
 | Other | Print build info (`buildinfo` API) | Apigee hybrid only |
 | Other | StreamingPull errors 100% (`google.pubsub.vl.Subscriber.StreamingPull`; expected behavior, can be safely ignored) | Apigee hybrid only |
@@ -78,7 +79,7 @@ Runtime errors occur while a policy executes in an API proxy flow; the flow ente
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/introduction (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/introduction (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/policies/introduction (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/network-configuration/connectivity-with-sb-psc-targets (the same error message is shown in the index table).
 - The automated issue surfacing playbooks start from the output of `kubectl -n apigee get apigeeissues`.

@@ -76,7 +76,7 @@ kotlinx-io:
 // build.gradle(.kts)
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0")
-    implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
 }
 ```
 
@@ -86,11 +86,11 @@ Okio:
 // build.gradle(.kts)
 dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json-okio:1.13.0")
-    implementation("com.squareup.okio:okio:3.16.2")
+    implementation("com.squareup.okio:okio:3.18.2")
 }
 ```
 
-Maven uses the same coordinates (`org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0` with `kotlinx-io-core:0.9.1`; `kotlinx-serialization-json-okio:1.13.0` with `com.squareup.okio:okio:3.16.2`).
+Maven uses the same coordinates (`org.jetbrains.kotlinx:kotlinx-serialization-json-io:1.13.0` with `kotlinx-io-core:0.9.3`; `kotlinx-serialization-json-okio:1.13.0` with `com.squareup.okio:okio:3.18.2`).
 
 ## Notes
 
@@ -98,6 +98,7 @@ Maven uses the same coordinates (`org.jetbrains.kotlinx:kotlinx-serialization-js
 - A sequence returned by `decodeToSequence()` / `decodeSourceToSequence()` can be iterated only once because it is tied to the underlying stream or source, and may throw if the stream is closed before the sequence is fully evaluated.
 - `decodeToSequence()` handles multiple JSON objects in a top-level array or as whitespace-separated objects.
 - The `-json-io` / `-json-okio` artifacts are separate from `kotlinx-serialization-json`.
+- Source: https://kotlinlang.org/docs/_llms/serialization-json-io-sources.txt (retrieved 2026-12-23).
 
 ## Related
 

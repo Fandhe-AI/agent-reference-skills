@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/classes.html
 
 # Classes
 
-Kotlin classes encapsulate data (properties) and behavior (functions). A class declaration consists of a header (`class` keyword, name, type parameters, optional primary constructor) and an optional body in `{}`.
+Kotlin classes encapsulate data (properties) and behavior (member functions). A class declaration consists of a header (`class` keyword, name, type parameters, optional primary constructor) and an optional body in `{}`.
 
 ## Signature / Usage
 
@@ -28,16 +28,51 @@ fun main() {
 }
 ```
 
-### Primary constructor
+### Member functions and state
+
+The state of an instance is the set of values stored in the properties with backing fields, declared by the class or inherited from its superclasses. Each instance keeps its own state. Member functions can update `var` properties but can't reassign `val` properties.
 
 ```kotlin
-class Person constructor(name: String) { /*...*/ }
+// Class with a mutable balance property
+class BankAccount(val owner: String, var balance: Int = 0) {
+    // Member function that updates the state
+    fun deposit(amount: Int) {
+        balance += amount
+    }
 
-// `constructor` keyword can be omitted when there are no annotations or visibility modifiers
-class Person(name: String) { /*...*/ }
+    // Member function that updates the state only if it's valid,
+    // and reports whether the update succeeded
+    fun withdraw(amount: Int): Boolean {
+        if (amount > balance) return false
+        balance -= amount
+        return true
+    }
 
-// `val` / `var` declare properties; defaults are allowed; trailing commas are allowed
-class Person(val name: String = "John", var age: Int = 30) { /*...*/ }
+    // Member function that reads the state
+    fun describe(): String = "$owner has $balance coins"
+}
+```
+
+`val` makes the variable read-only, not the object it points to: calling a member function on an instance assigned to a `val` variable can still change that instance's state.
+
+### Primary constructor
+
+The primary constructor declaration only lists parameters and can't contain code; put code that must run during construction into initializer blocks.
+
+```kotlin
+class Person constructor(name: String) { /* Class body */ }
+```
+
+The `constructor` keyword can be omitted when there are no annotations or visibility modifiers:
+
+```kotlin
+class Person(name: String) { /* Class body */ }
+```
+
+`val` / `var` declare the parameters as properties; default values and trailing commas are allowed:
+
+```kotlin
+class Person(val name: String = "John", var age: Int = 30) { /* Class body */ }
 ```
 
 Parameters without `val` / `var` are not stored in the instance and are available only within the class body (for example, to initialize other properties).
@@ -58,14 +93,15 @@ class Person(val age: Int) {
 
 ```kotlin
 class Person(val name: String, var age: Int) {
-    // Secondary constructor that takes age as a String and converts it to an Int
+    // Secondary constructor that takes age as a
+    // String and converts it to an Int
     constructor(name: String, age: String) : this(name, age.toIntOrNull() ?: 0) {
         println("$name created with converted age: ${this.age}")
     }
 }
 ```
 
-Secondary constructors must delegate to the primary constructor (directly via `this(...)`, or indirectly through another secondary constructor). Initializer blocks and property initializers run before the body of the secondary constructor. Even without a primary constructor the delegation happens implicitly.
+If the class has a primary constructor, every secondary constructor must delegate to it (directly via `this(...)`, or indirectly through another secondary constructor). Initializer blocks and property initializers run before the body of the secondary constructor. Even without a primary constructor the delegation happens implicitly.
 
 ### Classes without constructors
 
@@ -75,14 +111,49 @@ A class with no declared constructor has an implicit public primary constructor 
 class Person private constructor() { /*...*/ }
 ```
 
+### Inheritance
+
+If the derived class has a primary constructor, the base class must be initialized there. Without a primary constructor, each secondary constructor must initialize the base class with `super(...)` or delegate to another secondary constructor that does:
+
+```kotlin
+// Base class open for inheritance
+open class Person(val name: String) {
+    init {
+        println("Person $name created")
+    }
+}
+
+// Derived class with no primary constructor
+class Student : Person {
+    var school: String
+
+    // Secondary constructor that initializes 
+    // the base class with the super keyword
+    constructor(name: String) : super(name) {
+        school = "Unknown"
+    }
+
+    // Secondary constructor that delegates to the other
+    // secondary constructor, which calls the super class
+    constructor(name: String, school: String) : this(name) {
+        this.school = school
+    }
+}
+```
+
 ### Abstract classes
 
 ```kotlin
-abstract class Person(val name: String, val age: Int) {
-    // Abstract member: no implementation, must be implemented by subclasses
+abstract class Person(
+    val name: String,
+    val age: Int
+) {
+    // Abstract member 
+    // Doesn't provide implementation,
+    // and it must be implemented by subclasses
     abstract fun introduce()
 
-    // Non-abstract member
+    // Non-abstract member (has an implementation)
     fun greet() {
         println("Hello, my name is $name.")
     }
@@ -104,10 +175,11 @@ val anonymous = Person.createAnonymous()
 ## Notes
 
 - Kotlin has no `new` keyword; create instances with `Person()` / `Person("Joe")`.
-- A class must have at least one constructor (primary or secondary); both are optional to declare.
+- Primary and secondary constructors are both optional; a class that declares no constructor has an implicit primary constructor with no parameters.
 - On the JVM, if all primary constructor parameters have default values, the compiler implicitly provides a parameterless constructor that uses those defaults (helps libraries such as Jackson or Spring Data JPA).
 - Abstract classes and abstract members do not need `open`; they are implicitly inheritable. Abstract members must be marked `abstract` explicitly.
-- Before creating a class to store data, consider a data class; to add behavior to an existing class, consider an extension.
+- Before creating a class to store data, consider a data class (its `copy()` creates a modified copy without changing the original); to add behavior to an existing class, consider an extension.
+- Source: https://kotlinlang.org/docs/classes.html (`JetBrains/kotlin-web-site` commit `a0c743f34a7408bb00adfbd40f390d728e17ba93`, retrieved 2026-12-23).
 
 ## Related
 

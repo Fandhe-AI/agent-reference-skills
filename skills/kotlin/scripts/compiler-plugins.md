@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/kapt.html
 
 # Compiler Plugins
 
-Command-line options for kapt and the compiler plugins (all-open, no-arg, SAM with receiver, Lombok) (Kotlin 2.4.21).
+Command-line options for kapt and the compiler plugins (all-open, no-arg, SAM with receiver, Lombok) (Kotlin 2.5.0, retrieved 2026-12-23).
 
 ## Run kapt from the CLI
 
@@ -44,7 +44,7 @@ All valid Kotlin compiler options can also be passed (see `kotlinc -help`).
 
 Option fragments passed as `kotlinc` arguments. Source: https://kotlinlang.org/docs/all-open-plugin.html
 
-The command-line section was commented out in the official `all-open-plugin` page source as of kotlin-web-site 2f28ab9 (2026-11-14, was published in 0b10373); the fragment above is kept from the earlier official text.
+The command-line section was commented out in the official `all-open-plugin` page source as of kotlin-web-site a0c743f (2026-12-22, was published in 0b10373); the fragment above is kept from the earlier official text.
 
 ## Specify the no-arg plugin
 
@@ -56,7 +56,7 @@ The command-line section was commented out in the official `all-open-plugin` pag
 
 Option fragments passed as `kotlinc` arguments. Source: https://kotlinlang.org/docs/no-arg-plugin.html
 
-The command-line section was commented out in the official `no-arg-plugin` page source as of kotlin-web-site 2f28ab9 (2026-11-14, was published in 0b10373); the fragment above is kept from the earlier official text.
+The command-line section was commented out in the official `no-arg-plugin` page source as of kotlin-web-site a0c743f (2026-12-22, was published in 0b10373); the fragment above is kept from the earlier official text.
 
 ## Specify the SAM with receiver plugin
 

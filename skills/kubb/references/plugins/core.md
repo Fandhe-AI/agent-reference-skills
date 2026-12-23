@@ -4,7 +4,7 @@ Kubb's core engine (plugin driver, file manager and build control layer). Based 
 
 ## Signature / Usage
 
-Core engine for Kubb's plugin-based code generation system. It provides `createKubb`, the plugin `Driver`, `definePlugin`, `defineExtension`, the built-in storages (`fsStorage`, `memoryStorage`) and reporters (`cliReporter`, `jsonReporter`), and `Diagnostics`. Every Kubb plugin runs on it. It is an internal library: install the `kubb` meta-package instead. It provides `defineConfig`, and its `kubb/kit` subpath re-exports the authoring surface of this package for plugins, templates, resolvers, parsers, and adapters.
+Core engine for Kubb's plugin-based code generation system. It provides `createKubb`, the plugin `Driver`, `definePlugin`, `defineExtension`, the built-in storages (`fsStorage`, `memoryStorage`), and `Diagnostics`. Every Kubb plugin runs on it. It is an internal library: install the `kubb` meta-package instead. It provides `defineConfig`, and its `kubb/kit` subpath re-exports the authoring surface of this package for plugins, templates, resolvers, parsers, and adapters.
 
 ```bash
 npm install -D kubb
@@ -22,6 +22,7 @@ import { createKubb } from '@kubb/core'
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: `createReporter`, `cliReporter`, `jsonReporter`, and the `Reporter` types were removed from `@kubb/core`; `printSummary` prints one config's summary (5.41.6, #5012).
 - `defineConfig` is imported from `kubb/config` in v5, not from `@kubb/core`
 - The v4 `build({ config })` function and its `{ error, files, driver }` result are not documented in the 5.40.0 README. Use `createKubb(...).safeBuild()` which returns `{ files, storage, diagnostics, input, sources }` (`driver` is deprecated) (see samples/programmatic-build.md and kit-api.md)
 - The previous page listed the storage helpers (`defineStorage`, `fsStorage`, `memoryStorage`) and `URLPath` as `@kubb/core` exports (v4.36.0+ / v4.36.1+). The 5.40.0 core README lists `fsStorage` and `memoryStorage` among the built-in storages of `@kubb/core`, but authoring helpers are imported from `kubb/kit` in v5 (migration guide: "Move to top-level `storage` and import helpers from `kubb/kit`"; see ../kit/storage.md)

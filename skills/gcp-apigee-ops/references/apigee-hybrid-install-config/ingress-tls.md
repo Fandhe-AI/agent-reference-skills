@@ -90,13 +90,13 @@ virtualhosts:
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Best practice from the source: use a separate TLS cert/key pair for each virtual host. If you use a SAN certificate, use that pair on one virtual host shared across the domain.
 - If MCP is enabled in the cluster, the in-cluster MCP data plane also connects to the ingress gateway for the environment group. With `tlsMode: MUTUAL` alone the gateway requests a client certificate from the MCP data plane, which has none to present, so MCP tool calls to that environment group fail. In Apigee hybrid `1.17.4` and later, add the `virtualhosts[].mcpMtls` block to the same entry.
 - The private key and CA material are secrets: files or Kubernetes secrets hold them, so restrict access to the namespace and key files. The source does not describe further protection.
 - The source says to create the secret "in the `apigee` namespace" and shows `APIGEE_NAMESPACE` in the command; use the namespace where Apigee hybrid is installed.
 - Distance line: Certificate Manager, Secret Manager and Cloud Load Balancing TLS are covered by `gcp-security` and `gcp-load-balancing`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/ingress-tls (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/ingress-tls (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

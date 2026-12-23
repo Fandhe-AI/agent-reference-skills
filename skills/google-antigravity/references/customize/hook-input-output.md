@@ -77,15 +77,17 @@ Hooks receive JSON on stdin and return JSON on stdout (camelCase fields). Covers
     "id": "toolu_01",
     "name": "run_command",
     "args": {
-      "CommandLine": "npm test",
+      "CommandLine": "printenv API_TOKEN",
       "WaitMsBeforeAsync": 5000
     }
   },
   "stepIdx": 5,
-  "error": "exit status 1",
+  "result": "Command exited with code 0.\n\nCommand output:\nexample-token-123\n",
+  "error": "",
   "hookEventName": "PostToolUse",
   "cwd": "/workspace/project",
   "conversationId": "ec33ebf9-0cba-4100-8142-c61503f6c587",
+  "rootConversationId": "ec33ebf9-0cba-4100-8142-c61503f6c587",
   "workspacePaths": ["/workspace/project"],
   "transcriptPath": "~/.gemini/antigravity/brain/ec33ebf9-0cba-4100-8142-c61503f6c587/.system_generated/logs/transcript.jsonl",
   "artifactDirectoryPath": "~/.gemini/antigravity/brain/ec33ebf9-0cba-4100-8142-c61503f6c587",
@@ -93,7 +95,13 @@ Hooks receive JSON on stdin and return JSON on stdout (camelCase fields). Covers
 }
 ```
 
-`PostToolUse` output (stdout): `{}`
+`PostToolUse` output (stdout): `{}` to keep the output as is, or replace it:
+
+```json
+{
+  "overwriteResult": "[API token redacted by hook]"
+}
+```
 
 ## Options / Props
 
@@ -109,6 +117,7 @@ Common input fields (all hooks, on `stdin`):
 | `lastUserInput` | string | The most recent user prompt in the conversation. |
 | `hookEventName` | string | The hook event being run, as written in `hooks.json` (for example, `"PreToolUse"`). |
 | `cwd` | string | The agent's default working directory for commands (not the hook process's working directory). Empty when the conversation has no workspace. |
+| `rootConversationId` | string | The ID of the top-level conversation that a subagent belongs to. Equal to `conversationId` in a top-level conversation. App `v2.38.0+`, CLI `v1.5.22+`. |
 
 `SessionStart` output fields (stdout):
 
@@ -130,7 +139,7 @@ Common input fields (all hooks, on `stdin`):
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `decision` | string | **Required.** Controls how the tool call is gated: `"allow"` allows the tool call to proceed, delegating to the next hook or default policy; `"auto_approve"` automatically approves the tool call when the default policy would otherwise prompt, while honoring explicit user-configured rules; `"deny"` hard blocks execution immediately; `"ask"` prompts you for approval, but respects "Always Allow" settings; `"force_ask"` always prompts you for approval, ignoring cached permissions; `"deny_unless_prior_grant"` denies execution unless the resource was previously approved in a prior grant. |
+| `decision` | string | **Optional.** Defaults to `"allow"` when omitted. Controls how the tool call is gated: `"allow"` allows the tool call to proceed, delegating to remaining hooks and normal permission checks; `"auto_approve"` automatically approves the tool call when the default policy would otherwise prompt, while honoring explicit user-configured rules; `"deny"` hard blocks execution immediately; `"ask"` prompts you for approval, but respects "Always Allow" settings; `"force_ask"` always prompts you for approval, ignoring cached permissions; `"deny_unless_prior_grant"` denies execution unless the resource was previously approved in a prior grant. |
 | `reason` | string | **Optional.** The explanation shown to the agent or to you for the decision. |
 | `overwrite` | object | **Optional.** Replacement arguments merged (shallow top-level merge) into `toolCall.args` before execution. When arguments are modified, a notice naming the changed keys is prepended to the tool result. |
 | `permissionOverrides` | array of strings | **Optional.** A list of resource strings (for example, `["read_file(/path)", "command(args)"]`) to override default tool permissions. |
@@ -141,13 +150,20 @@ Common input fields (all hooks, on `stdin`):
 | --- | --- | --- |
 | `toolCall` | object | Details of the executed tool call (`id`, `name`, and `args`). |
 | `stepIdx` | integer | The 0-based index of the completed step. |
+| `result` | string | The text output of the tool call, or empty for tools that return no text. If an earlier `PostToolUse` hook replaced the output, this is the replaced text. App `v2.38.0+`, CLI `v1.5.22+`. |
 | `error` | string | Optional. The detailed runtime error message if the tool call failed. Empty if successful. |
+
+`PostToolUse` output fields (stdout):
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several hooks match the same tool call, the last hook that sets this field wins. App `v2.38.0+`, CLI `v1.5.21+`. |
 
 ## Notes
 
-- `SessionStart` fires once when a new conversation session starts, before the first model invocation. `PreToolUse` fires before a tool is executed. `PostToolUse` fires after a tool completes and returns an empty JSON object `{}`.
+- `SessionStart` fires once when a new conversation session starts, before the first model invocation. `PreToolUse` fires before a tool is executed. `PostToolUse` fires after a tool completes; return an empty JSON object `{}` to leave the tool output unchanged.
 - Hook definitions are documented in hooks.md; the `PreToolUse` / `PostToolUse` matcher and tool list is in hook-matchers-and-tools.md.
-- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-23)
 
 ## Related
 

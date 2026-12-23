@@ -51,7 +51,7 @@ request.execute('master..sp_who')      // an omitted schema is fine
 - The `msnodesqlv8` driver builds the procedure name into the statement it sends; `tedious` sends a bound remote procedure call. Both validate, so acceptance is the same with either driver.
 - Failures raise `EINJECT`: `RequestError` ("Parameter name, table name, column name or type is not a valid identifier."), `TransactionError` ("Transaction name is not a string, or is longer than 32 characters.") and `PreparedStatementError` ("Parameter name is not a valid identifier.").
 - With the `msnodesqlv8` driver, a bulk load into a column whose name holds a `]` raises `EINJECT`, because that driver cannot write such a name.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

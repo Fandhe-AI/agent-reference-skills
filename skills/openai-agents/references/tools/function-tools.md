@@ -86,7 +86,7 @@ Custom tool (free-form text input) with a Lark grammar:
 
 ```javascript
 const response = await client.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Use the math_exp tool to add four plus four.",
   tools: [
     {

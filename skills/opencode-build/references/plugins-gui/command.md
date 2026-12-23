@@ -1,124 +1,117 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#commands
+source: https://opencode.ai/docs/build/plugins/gui/#contributions
 ---
 
 # Command
 
-`Command` adds an action to the command palette, **Settings > Shortcuts**, and optionally the composer's `/` menu.
+Add a command to the palette, with an optional keybind and slash command, and run commands by id.
 
 ## Signature / Usage
 
-`Command` adds an action to the command palette, **Settings > Shortcuts**, and optionally the composer's `/` menu. The
-host publishes the command as `<plugin id>.<command id>`.
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/session-stats/init.js
 
-```ts
-import { Command } from "@opencode/plugin/gui"
-
-ctx.add(
-  Command,
-  (): Command => ({
-    id: "toggle",
-    title: ctx.t("command.toggle"),
-    keywords: "notes scratch",
-    group: ctx.t("command.category.view"),
-    section: "terminal",
-    bind: "ctrl+`",
-    slash: { name: "notes", after: "open" },
-    featured: true,
-    enabled: !!ctx.sessions.current(),
+```js
+ctx.AddCommand({
+    id: "open",
+    title: "Session stats: Toggle panel",
+    description: "Show token usage, spend and recent tool calls",
+    keywords: "tokens cost tools usage stats",
+    section: "session",
+    bind: "mod+shift+s",
+    slash: { name: "stats" },
+    requiresSession: true,
     run: () => {
-      const session = ctx.sessions.current()
-
-      if (session) ctx.layout.toggle(`${ctx.id}:main`, session)
+        Layout.TogglePanel("main", { transition: "default" });
     },
-  }),
-)
+});
 ```
 
-- `title` is the palette label, `description` its second line, and `group` its category, as translated text.
-- `keywords` holds extra words the palette matches, separated by spaces.
-- `section` is the **Settings > Shortcuts** section. It defaults to `general`.
-- `bind` is the default keybind, for example `mod+shift+t`. Users can change it.
-- `slash` also offers the command in the `/` menu. With `arguments: true`, the text after the name goes to
-  `run(input)`.
-- `hidden` keeps the command out of the palette, but its keybind still works.
-- `suggested` also lists the command under **Suggested** while it is enabled. `featured` lists it when the palette opens
-  without a query.
-- `enabled: false` takes the command out of the palette and turns its keybind off. It is reactive.
-- `scope` is a CSS selector that keyboard focus must be inside for the binding to apply. With `editable`, the binding
-  also fires while a text field has focus.
-- To run a command from your own code, use `ctx.commands.run`; see [Run commands](./run-commands.md).
+Run one of the app's commands:
 
-From a keybind, `run` can return `false` to decline the key. The event then goes on to its target, as if the command
-had no keybind. This command continues the session when the user presses Enter in an empty prompt, and leaves every
-other Enter to the prompt:
+Snippet taken from https://opencode.ai/docs/build/plugins/gui/#host-services-and-commands
 
 ```ts
-ctx.add(Command, () => ({
-  id: "continue",
-  title: ctx.t("command.continue"),
-  bind: "enter",
-  editable: true,
-  hidden: true,
-  run: () => {
-    const composer = ctx.screen.current()?.composer
-    const session = ctx.sessions.current()
+const Theme = ctx.GetService("Theme")
+const Sessions = ctx.GetService("Sessions")
+const Commands = ctx.GetService("Commands")
 
-    if (!composer?.focused() || composer.text().trim() || !session) return false
-    void session.server.client.session.prompt({ sessionID: session.id, text: ctx.t("continue") })
-  },
-}))
+Theme.SetScheme("dark")
+Sessions.SetOwner(sessionId, { badge: "Acme", hideFromList: false })
+Commands.Run("settings")
 ```
 
-- Return `false` synchronously; a promise handles the key.
-- `false` from the palette or a slash command does nothing more.
-
-#### Reference
-
-```ts
-interface Command {
-  id: string
-  title: string
-  description?: string
-  keywords?: string
-  group?: string
-  section?: "general" | "session" | "navigation" | "model" | "terminal" | "prompt"
-  bind?: string
-  slash?: { name: string; arguments?: true; after?: string }
-  hidden?: true
-  suggested?: boolean
-  featured?: true
-  enabled?: boolean
-  scope?: string
-  editable?: true
-  run(input?: string): void | false | Promise<void>
-}
-```
+For `Commands.Run`, unprivileged plugins can pass `input` only to their own commands. Host calls reject `input`. The
+four mutating host commands (`session.undo`, `session.redo`, `session.compact`, and `prompt.stop`) require
+`server-write`. Thirty-nine navigation, picker, and drawer commands run without extra capabilities.
 
 ## Options / Props
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| title | string | — | Palette label. |
-| description | string | — | Second line in the palette. |
-| group | string | — | Palette category. |
-| keywords | string | — | Extra words the palette matches, separated by spaces. |
-| section | "general" \| "session" \| "navigation" \| "model" \| "terminal" \| "prompt" | `general` | **Settings > Shortcuts** section. |
-| bind | string | — | Default keybind, for example `mod+shift+t`. |
-| slash | { name: string; arguments?: true; after?: string } | — | Also offers the command in the `/` menu. |
-| hidden | true | — | Keeps the command out of the palette; keybind still works. |
-| suggested | boolean | — | Also lists under **Suggested** while enabled. |
-| featured | true | — | Lists when the palette opens without a query. |
-| enabled | boolean | — | `false` removes it from the palette and turns the keybind off. Reactive. |
-| scope | string | — | CSS selector keyboard focus must be inside for the binding to apply. |
-| editable | true | — | Binding also fires while a text field has focus. |
+### CommandSpec
+
+A command in the palette, with an optional keybind and slash command. Published as `<plugin>.<id>`. Desktop's plugin API calls it `Command`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Its id within the plugin. |
+| `title` | `string` | The palette label. |
+| `description` | `string \| undefined` | The palette's second line. |
+| `keywords` | `string \| undefined` | More words the palette matches, separated by spaces. |
+| `group` | `string \| undefined` | The palette category. |
+| `order` | `number \| undefined` | Palette order, ascending. Commands without an order are listed after ordered commands. Since 1.5. |
+| `section` | `CommandSection \| undefined` | The Settings › Shortcuts section. Defaults to `general`. |
+| `bind` | `string \| undefined` | The default keybind, such as `"mod+shift+t"`. |
+| `follows` | `string \| undefined` | The id of the command whose keybind this one shares, such as `"tab.close"`: Settings > Shortcuts lists that one and leaves this one out, unless the user has bound this one itself (Desktop's `follows`). Since 1.7. |
+| `slash` | `CommandSlash \| undefined` | Also offers it as a slash command. |
+| `hidden` | `boolean \| (() => boolean) \| undefined` | Keeps it out of the palette. The keybind still works. A function makes it reactive: the host calls it as it lists commands, and again only once something it read changes. Keep it cheap and synchronous. |
+| `suggested` | `boolean \| undefined` | Also lists it under Suggested. |
+| `featured` | `boolean \| undefined` | Lists it when the palette opens without a query. |
+| `enabled` | `boolean \| (() => boolean) \| undefined` | False takes it out of the palette and the slash list and turns its keybind off, and `Commands.Run` declines it. Defaults to true. A function makes it reactive, as Desktop's command accessor is: the host calls it as it lists commands or matches a key, and again only once something it read changes (`Layout.Narrow`, the routed session, a store value). Keep it cheap and synchronous. |
+| `editable` | `boolean \| undefined` | The keybind also fires while a text field has focus. |
+| `requiresSession` | `boolean \| undefined` | Offered only while a session is open. |
+| `run` | `(input?: string) => any` | Runs it (may be `async`). `input` is the slash command's arguments. Return `false` synchronously to decline the key, so it reaches its target; any other return handles it. |
+
+### CommandSlash
+
+A command's slash form in the composer.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `name` | `string` | The name after the slash, such as `open` for `/open`. |
+| `arguments` | `boolean \| undefined` | The text after the name goes to `run`. |
+| `after` | `string \| undefined` | Lists the entry right after the slash entry with this name. |
+
+### CommandSection
+
+The section of Settings › Shortcuts that lists a command.
+
+| Value | Meaning |
+| --- | --- |
+| `"general"` | App-wide commands. |
+| `"session"` | Commands on the current session. |
+| `"navigation"` | Moving between views and tabs. |
+| `"model"` | Model and agent choice. |
+| `"terminal"` | The terminal. |
+| `"prompt"` | The composer. |
+
+### Commands service
+
+Published commands, as the palette runs them. Halves: window.
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `.Run` | `(commandId: string, input?: string) => boolean` | Runs a command by id: `<plugin>.<id>` or one of the app's. False when it is unknown or disabled. Unprivileged (`User`/`Package`) plugins may pass `input` only to their own commands; host calls disallow `input` and allow non-destructive UI/navigation commands without extra capabilities, while `session.undo`, `session.redo`, `session.compact`, and `prompt.stop` require `server-write`. |
+| `.Keybind` | `(commandId: string) => string \| null` | A command's effective keybind. |
 
 ## Notes
 
+- The host publishes a command as `<plugin id>.<command id>`.
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#contributions (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode commands and keybinds are distinct from Claude Code commands and keybindings (anthropic-claude-code / anthropic-claude-code-extend).
 
 ## Related
 
-- [Run commands](./run-commands.md)
-- [Keybinds](./keybinds.md)
-- [Registries](./registries.md)
+- [Contributions](./registries.md)
+- [Capabilities](./capabilities.md)
+- [Layout, tabs and windows](./layout.md)

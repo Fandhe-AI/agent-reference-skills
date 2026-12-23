@@ -63,9 +63,9 @@ request.input("name", sql.DateTime2(5), new Date())     // datetime2(5)
 ## Notes
 
 - Use `sql.MAX` as the length for `VarChar`, `NVarChar` and `VarBinary` to set up MAX length
-- Source inconsistency: the v12.8.4 README lists `sql.Binary ([length])`, while `@types/mssql` 12.3.2 declares `Binary` as a factory without parameters (`ISqlTypeFactoryWithNoParams`). The runtime `lib/datatypes.js` of mssql 12.8.4 defines `Binary (length)` and declares it as `binary (length)` (1 when omitted), so the `length` argument works at runtime.
+- Source inconsistency: the v12.8.9 README lists `sql.Binary ([length])`, while `@types/mssql` 12.3.2 declares `Binary` as a factory without parameters (`ISqlTypeFactoryWithNoParams`). The runtime `lib/datatypes.js` of mssql 12.8.9 defines `Binary (length)` and declares it as `binary (length)` (1 when omitted), so the `length` argument works at runtime.
 - `sql.XML` and `sql.Variant` are not supported as input parameters
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

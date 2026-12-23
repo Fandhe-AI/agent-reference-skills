@@ -1,60 +1,79 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#link-handlers
+source: https://opencode.ai/docs/build/plugins/gui/#contributions
 ---
 
 # LinkHandler
 
-`LinkHandler` opens local file or custom links that users click in messages or composer chips.
+Open the links that your plugin matches.
 
 ## Signature / Usage
 
-`LinkHandler` opens local file or custom links that users click in messages or composer chips. The handler with the
-highest `priority` whose `match` returns true opens the link.
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/workbench/init.js
 
-```ts
-import { LinkHandler } from "@opencode/plugin/gui"
-
-ctx.add(LinkHandler, {
-  priority: 10,
-  match: (link) => link.href.endsWith(".acme"),
-  open: (link) => openAcmeFile(link.href, link.session),
-  exists: (link) => acmeFileExists(link.href),
-})
+```js
+ctx.AddLinkHandler({
+    id: "localhost",
+    priority: 10,
+    match: (link) => /^https?:\/\/localhost[:/]/.test(link.href),
+    open: (link) => {
+        task.spawn(async () => {
+            if (preview) {
+                preview.Navigate(link.href);
+            } else {
+                preview = await Browser.OpenAsync({ url: link.href, sessionId: link.sessionId });
+            }
+            Layout.OpenPanel("preview", { sessionId: link.sessionId, background: link.background });
+        });
+    },
+});
 ```
 
-- `href` is the target: a path, a URL, or a `file://` link.
-- `origin` is the plugin that produced the linked item.
-- `exact` means the path is a known workspace file, not a guess from text.
-- A `background` link must not switch the narrow-screen view.
-- `base` is the workspace-relative directory the link was written in.
-- Without `exists`, `ctx.links.exists` answers `false`, so text never looks like a link the handler cannot open.
+## Options / Props
 
-#### Reference
+### LinkHandlerSpec
 
-```ts
-interface LinkHandler {
-  priority?: number
-  match(link: Link): boolean
-  open(link: Link): void
-  exists?(link: Link): boolean | Promise<boolean>
-}
+Opens local links it matches. The matching handler with the highest priority wins. Desktop's plugin API calls it `LinkHandler`.
 
-interface Link {
-  href: string
-  origin?: string
-  exact?: boolean
-  background?: boolean
-  base?: string
-  session?: SessionRef
-}
-```
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Its id within the plugin. |
+| `priority` | `number \| undefined` | Higher wins. Defaults to 0. |
+| `match` | `(link: Link) => boolean` | Whether it opens the link. Must be synchronous. |
+| `open` | `(link: Link) => void` | Opens a link `match` accepted. |
+| `exists` | `((link: Link) => boolean) \| undefined` | Whether the target exists, so text renders as a link. It must not read file contents. |
+
+### Link
+
+A local link the app routes to a link handler.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `href` | `string` | The target: a path, a URL or a `file://` link. |
+| `origin` | `string \| undefined` | The plugin that produced the linked item. |
+| `exact` | `boolean \| undefined` | The path is a known workspace file, not a guess from text. |
+| `background` | `boolean \| undefined` | Must not switch the narrow-screen view. |
+| `base` | `string \| undefined` | The workspace-relative folder the link was written in. |
+| `sessionId` | `string \| undefined` | The session the link belongs to. |
+
+### Links service
+
+Routes local links to the plugins that handle them. Halves: window.
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `.Open` | `(link: Link) => boolean` | Opens a link with the best handler. False when no handler matches. |
+| `.Exists` | `(link: Link) => boolean` | Whether a handler matches and says the target exists. |
 
 ## Notes
 
+- The link text and target come from a message and are untrusted. Validate the scheme and path before opening them.
+- The `Browser` service that the snippet calls needs the `embeds` capability in `plugin.toml`. The official sample targets contract 1.0 and declares none; see [Capabilities](./capabilities.md).
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#contributions (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
-- `link.href` is text from a message and is untrusted; validate its scheme and path before opening it.
 
 ## Related
 
-- [System and environment](./system-environment.md)
-- [Code blocks](./code-block.md)
+- [Browser and embeds](./embeds.md)
+- [File viewers and workspace](./file-viewer.md)

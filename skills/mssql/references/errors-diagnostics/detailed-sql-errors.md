@@ -41,7 +41,7 @@ class RequestError extends MSSQLError {
 ## Notes
 
 - Detailed explanation of error class (severity) can be found at Microsoft's `sys.messages` / severity level documentation (referenced as `https://msdn.microsoft.com/en-us/library/dd304156.aspx` in the original docs).
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

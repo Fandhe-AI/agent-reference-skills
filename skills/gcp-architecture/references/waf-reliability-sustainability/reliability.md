@@ -69,8 +69,9 @@ The recommendations in the reliability pillar are mapped to these core principle
 ## Notes
 
 - Google also publishes these guidelines as Agent Skills (`google-cloud-waf-*`), installed with the command above; this page is this repository's own distillation of the same official page.
+- For how Google Cloud manages code changes and rollouts across its own products and services, the pillar page points to "Google Cloud's approach to change": https://docs.cloud.google.com/docs/cloud-approach-to-change
 - The pillar page points to the Google Cloud infrastructure reliability guide for the building blocks of infrastructure reliability: https://docs.cloud.google.com/architecture/infra-reliability-guide
-- Source: https://docs.cloud.google.com/architecture/framework/reliability (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/framework/reliability (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

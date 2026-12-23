@@ -10,7 +10,7 @@ Console works like any other provider in OpenCode. It's **completely optional**,
 
 ## Signature / Usage
 
-1. Sign in to the [console](https://opencode.ai/console) and add your billing details and credits.
+1. Sign in to the [Console](https://opencode.ai/console) and open **Billing** to [add credits](../workspace/billing.md#add-credits).
 2. Run `/connect` in the TUI, select **OpenCode**, and sign in with your OpenCode account.
 
    ```text
@@ -27,7 +27,7 @@ You are charged per request and can add credits to your account.
 
 ### For teams
 
-Share Console models with your team from a [workspace](../workspace/workspaces.md). Owners and admins can [invite members](../workspace/members.md), choose which models are enabled from the **Models** tab, set [budgets](../workspace/budgets.md), and connect [their own providers](./providers.md).
+Share Console models with your team from a [workspace](../workspace/workspaces.md). Owners and admins can [invite members](../workspace/members.md), choose which models are enabled in **API › Models**, set [budgets](../workspace/budgets.md), and connect [their own providers](./providers.md).
 
 ### Background
 
@@ -54,7 +54,7 @@ We built Console to:
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/models/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/models/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Console is a gateway to third-party models; the provider APIs themselves are covered by openai-api-core / anthropic-api-core / google-gemini-api.
 - Endpoint list, model IDs and AI SDK packages are in [Model endpoints](./models-endpoints.md); prices, free models and privacy are in [Model pricing](./models-pricing.md).
 

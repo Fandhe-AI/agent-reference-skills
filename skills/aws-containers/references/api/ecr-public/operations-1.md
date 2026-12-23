@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
 ---
 
 # Amazon Elastic Container Registry Public operations (ecr-public) (part 1/2)
@@ -16,7 +16,7 @@ Operations of `ecr-public` (sdkId `ECR PUBLIC`, protocol `awsJson1_1`), from the
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.AssociateRepositories`
 - CLI: `aws ecr-public associate-repositories`
 - boto3: `associate_repositories` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:AssociateRepositories`
 
 Request (`AssociateRepositoriesRequest`):
 
@@ -150,7 +150,7 @@ Errors: [`EmptyUploadException`](shapes-1.md#emptyuploadexception), [`InvalidLay
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.CreatePremiumRepository`
 - CLI: `aws ecr-public create-premium-repository`
 - boto3: `create_premium_repository` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:CreatePremiumRepository`, `ecr-public:TagResource`
 
 Request (`CreatePremiumRepositoryRequest`):
 
@@ -257,7 +257,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DeletePremiumRepository`
 - CLI: `aws ecr-public delete-premium-repository`
 - boto3: `delete_premium_repository` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DeletePremiumRepository`
 
 Request (`DeletePremiumRepositoryRequest`):
 
@@ -301,7 +301,7 @@ Example from the model (`smithy.api#examples` of `DeletePremiumRepository`, line
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DeletePremiumRepositoryPolicy`
 - CLI: `aws ecr-public delete-premium-repository-policy`
 - boto3: `delete_premium_repository_policy` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DeletePremiumRepositoryPolicy`
 
 Request (`DeletePremiumRepositoryPolicyRequest`):
 
@@ -392,7 +392,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DescribeEntitledImageTags`
 - CLI: `aws ecr-public describe-entitled-image-tags`
 - boto3: `describe_entitled_image_tags` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DescribeEntitledImageTags`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `imageTagDetails`, pageSize `maxResults`
 - Read-only
 
@@ -453,7 +453,7 @@ Example from the model (`smithy.api#examples` of `DescribeEntitledImageTags`, li
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DescribeEntitledImages`
 - CLI: `aws ecr-public describe-entitled-images`
 - boto3: `describe_entitled_images` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DescribeEntitledImages`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `imageDetails`, pageSize `maxResults`
 - Read-only
 
@@ -516,7 +516,7 @@ Example from the model (`smithy.api#examples` of `DescribeEntitledImages`, lines
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DescribeEntitledRepositories`
 - CLI: `aws ecr-public describe-entitled-repositories`
 - boto3: `describe_entitled_repositories` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DescribeEntitledRepositories`
 - Also named in the description (not mapped to this operation by the Service Authorization Reference): `aws-marketplace:SearchAgreements`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `repositories`, pageSize `maxResults`
 - Read-only
@@ -565,7 +565,7 @@ Example from the model (`smithy.api#examples` of `DescribeEntitledRepositories`,
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DescribeImageScanFindings`
 - CLI: `aws ecr-public describe-image-scan-findings`
 - boto3: `describe_image_scan_findings` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DescribeImageScanFindings`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `imageScanFindings.findings`, pageSize `maxResults`
 - Read-only
 
@@ -726,7 +726,7 @@ Errors: [`ImageNotFoundException`](shapes-1.md#imagenotfoundexception), [`Invali
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DescribePremiumRepositories`
 - CLI: `aws ecr-public describe-premium-repositories`
 - boto3: `describe_premium_repositories` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DescribePremiumRepositories`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `repositories`, pageSize `maxResults`
 - Read-only
 
@@ -837,7 +837,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.DisassociateRepositories`
 - CLI: `aws ecr-public disassociate-repositories`
 - boto3: `disassociate_repositories` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:DisassociateRepositories`
 
 Request (`DisassociateRepositoriesRequest`):
 
@@ -909,7 +909,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.GetDownloadUrlForPublisherReport`
 - CLI: `aws ecr-public get-download-url-for-publisher-report`
 - boto3: `get_download_url_for_publisher_report` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:GetDownloadUrlForPublisherReport`
 - Read-only
 
 Request (`GetDownloadUrlForPublisherReportRequest`):
@@ -949,7 +949,7 @@ Example from the model (`smithy.api#examples` of `GetDownloadUrlForPublisherRepo
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.GetPremiumRepositoryCatalogData`
 - CLI: `aws ecr-public get-premium-repository-catalog-data`
 - boto3: `get_premium_repository_catalog_data` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:GetPremiumRepositoryCatalogData`
 - Read-only
 
 Request (`GetPremiumRepositoryCatalogDataRequest`):
@@ -1005,7 +1005,7 @@ Example from the model (`smithy.api#examples` of `GetPremiumRepositoryCatalogDat
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.GetPremiumRepositoryPolicy`
 - CLI: `aws ecr-public get-premium-repository-policy`
 - boto3: `get_premium_repository_policy` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:GetPremiumRepositoryPolicy`
 - Read-only
 
 Request (`GetPremiumRepositoryPolicyRequest`):
@@ -1141,7 +1141,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.ListPublisherReports`
 - CLI: `aws ecr-public list-publisher-reports`
 - boto3: `list_publisher_reports` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:ListPublisherReports`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `reports`, pageSize `maxResults`
 - Read-only
 
@@ -1247,7 +1247,7 @@ Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ImageAlreadyExis
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.PutPremiumRepositoryCatalogData`
 - CLI: `aws ecr-public put-premium-repository-catalog-data`
 - boto3: `put_premium_repository_catalog_data` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:PutPremiumRepositoryCatalogData`
 
 Request (`PutPremiumRepositoryCatalogDataRequest`):
 
@@ -1317,7 +1317,7 @@ Example from the model (`smithy.api#examples` of `PutPremiumRepositoryCatalogDat
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.PutPremiumRepositoryProducts`
 - CLI: `aws ecr-public put-premium-repository-products`
 - boto3: `put_premium_repository_products` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:PutPremiumRepositoryProducts`
 
 Request (`PutPremiumRepositoryProductsRequest`):
 
@@ -1415,7 +1415,7 @@ Errors: [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`
 - HTTP: `POST /` with `X-Amz-Target: SpencerFrontendService.SetImageStatus`
 - CLI: `aws ecr-public set-image-status`
 - boto3: `set_image_status` (client `ecr-public`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ecr-public:SetImageStatus`
 
 Request (`SetImageStatusRequest`):
 
@@ -1469,14 +1469,14 @@ Example from the model (`smithy.api#examples` of `SetImageStatus`, lines 6396-64
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: the model description of the operation `SetImageStatus` says "Sets the status of an image in a premium repository to ACTIVE or DEPRECATED. When you deprecate an image, Amazon ECR deletes it after the deprecation period ends. You can't use this operation while the repository is in the DRAFT state." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: input members of the operation `SetImageStatus`: the model description of `status` says "DEPRECATED: Schedules the image for deletion after the deprecation period." and "If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to ACTIVE while it references deprecated images. Requests that break these rules fail with ValidationException." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `SetImageStatus`: the model description of `status` says "DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted."; the model description of `scheduledDeletionAt` says "The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr-public.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecr-public/2020-10-30/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 18 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ecr-public/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr-public.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ecr-public/2020-10-30/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ecr-public/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -1,91 +1,123 @@
 # kubb add
 
-Kubb registry が pin したバージョンで extension（plugin / adapter / parser）をインストールするコマンド。id 省略時は registry を検索して選ぶ。Kubb と Node.js のバージョン対応を確認し、インストールするパッケージと config に追加する行を表示して、確認後に devDependency としてインストールする。plugin と parser は `kubb.config.ts` に書き込み、adapter は追加すべきコードを表示する。config に `parsers` が無い状態で parser を追加すると、デフォルトの `parserTs()` / `parserTsx()` / `parserMd()` も書き込む。
-
 ## Signature / Usage
 
-```shell
-# registry を検索して選択
-kubb add
+`kubb add` installs extensions at the version the registry pins and adds each plugin or parser to `kubb.config.ts`. For an adapter, it prints the code to add by hand. See [Extension commands](../helpers/cli.md).
 
-# 公式プラグインを slug で追加
-kubb add plugin-zod
-
-# コミュニティプラグインを完全な id で、確認無しで追加
-kubb add acme/plugin-graphql --yes
-
-# パッケージはインストールせず config のみ編集
-kubb add plugin-zod --no-install
-
-# 追加されるパッケージと config 行を表示するだけ（インストール・書き込みなし）
-kubb add plugin-zod --dry-run
+```shell [Usage]
+kubb add [ids...] [options]
 ```
 
-パッケージマネージャー（`npm` / `pnpm` / `yarn` / `bun`）はプロジェクトから自動検出する。npm 上の extension は `<package>@<version>`、GitHub release に pin された extension は `github:<owner>/<repo>#<commit>` としてインストールされる。
+### Examples
 
-```shell
-npx kubb add plugin-zod                 # @kubb/plugin-zod@<version>
-npx kubb add acme/kubb-plugin-example   # github:acme/kubb-plugin-example#<commit>
+```shell [Terminal]
+kubb add plugin-zod plugin-faker     # two official plugins by slug
+kubb add acme/plugin-graphql --yes   # a community plugin, no prompt
 ```
 
-```shell
-kubb add plugin-zod plugin-faker     # two plugins, one after the other
+Before it asks, the CLI previews the required plugins, the packages, the missing runtime libraries (not with `--no-install`), and the config lines:
+
+```text [Output]
+◇  Plugin plugin-mcp v5.9.5 · Generates a Model Context Protocol server from your OpenAPI spe…
+│  Needs     plugin-zod + adding
+│  Installs  @kubb/plugin-zod@5.13.5  @kubb/plugin-mcp@5.9.5
+│  Runtime   zod@^4.2.0  @modelcontextprotocol/server@^2.0.0
+│  Config    kubb.config.ts
+│    + import { pluginZod } from '@kubb/plugin-zod'
+│    + import { pluginMcp } from '@kubb/plugin-mcp'
+│    + plugins: [pluginTs(), pluginZod(), pluginMcp()],
+◆  Add it?
 ```
-
-When several ids are passed, they are added in order, with the plugins each id needs first. Each has its own preview, questions, installation, and summary. Answering No skips that id and does not ask again even if a later id needs it. Ctrl+C / Esc stops everything.
-
-## Arguments
-
-| Name | Required | Description |
-| --- | --- | --- |
-| `[ids...]` | `false` | Registry id (`<owner>/<slug>`, e.g. `kubb-labs/plugin-react-query`). A bare `<slug>` means `kubb-labs/<slug>`. Both parts are lowercase letters and digits joined by single hyphens. When omitted, the CLI asks you to pick several from a searchable list |
-
-### Pick extensions
-
-Without an id, it lists the registry extensions not yet installed in the project (official first, then community, each ordered by id). Each row shows the id, `(community)` for community extensions, and the first sentence of the description; installed ones and those bundled with `kubb` are excluded. If everything is installed, it prints `No extensions to add` and asks nothing. Type to filter by id, display name, and description, select with Tab, and press Enter to add the selected ones in order. If nothing is selected, it prints `Add canceled` and changes nothing. The list needs a terminal; `--yes` without an id, or running outside a terminal (such as CI), exits with code 2.
 
 ## Options / Props
 
-| Name | Default | Description |
-| --- | --- | --- |
-| `--config <path>`, `-c` | | Path of the Kubb config to edit. Targets plugins and parsers. When omitted, it looks for the same config file as `kubb generate` in the current directory, then in each parent directory. If the config has several entries, the first one is edited |
-| `--yes`, `-y` | `false` | Skip confirmation and also add the required plugins. Requires an id |
-| `--no-install` | | パッケージをインストールしない。plugin / parser は config に追加される |
-| `--dry-run` | `false` | 追加されるパッケージと config 行を表示して終了。インストールも書き込みも行わない |
+### Arguments
 
-## Config changes
+| Argument   | What it does                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `[ids...]` | The [registry ids](../helpers/cli.md). Without ids, the CLI asks you to pick extensions. |
 
-plugin の場合、import と `plugins` 配列末尾への呼び出しを追加する。parser は `parsers` 配列に同様に追加する。既に配列にある extension は変更しない。config を編集できない場合（`plugins` が配列リテラルでない、export 名が別モジュールから import 済み等）は `Could not edit <file>: <reason>` と手動追加用スニペットを表示し、終了コード 1 で終わる。
+Several ids are added in turn, each after the plugins it needs, with its own preview, question, install, and summary. Other ids keep your order. Answering no skips that id. Ctrl+C or Esc stops the run.
 
-### Required plugins
+### Options
 
-manifest の `dependencies` が `kubb.config.ts` に無い場合、CLI は一緒に追加するか尋ねる。`Yes, add both` は extension と並べてインストール・追加し、`Only <id>` は extension のみ追加する（残りを足すまで `kubb generate` は失敗する）。`--yes` では依存も追加する。
-
-### Runtime libraries
-
-Some plugins declare, in the manifest's `runtimeDependencies`, the libraries that the generated code imports (`zod` for `@kubb/plugin-zod`). After installing the plugin, `kubb add` installs declared libraries missing from the project's `dependencies` / `devDependencies` as regular dependencies, since they ship with the app (excluded with `--no-install`). A library the project already has keeps its version, and a warning is shown if it is outside the plugin's range. If two plugins declare the same library, the narrower range is used; if the ranges partially overlap, a version both allow is used, and if they do not overlap, the specified plugin's range is used with a warning. If installation fails, the plugin is still set in the config, and a warning is shown and it exits with code 1. This step is skipped for plugins without `runtimeDependencies`.
-
-### Unknown ids
-
-For an id not in the registry, it prints `No extension named <id>`, the `kubb add <id>` commands for close ids (up to 3), and a link to https://kubb.dev/extensions.
-
-## Environment variables
-
-| Name | Default | Description |
-| --- | --- | --- |
-| `KUBB_REGISTRY` | `https://kubb.dev/registry` | 読み込む registry のベース URL。`http://` または `https://` で始まる必要がある。末尾スラッシュは除去される |
+| Flag             | Default | What it does                                             |
+| ---------------- | ------- | -------------------------------------------------------- |
+| `--config`, `-c` |         | Path to the Kubb config to edit.                         |
+| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                      |
+| `--no-install`   |         | Edit the config only. A plugin or parser is still added. |
+| `--dry-run`      | `false` | Show what the command would install or write, then stop. |
 
 ## Notes
 
-- スクリプトや CI では `--yes` を付ける（プロンプトに答えられないため）。
-- Exit code 1: id not registered, registry unreadable, extension unsupported by the running Kubb / Node.js, plugin / parser config not found, installation failed, config edit failed (the config is still edited when runtime library installation fails). Exit code 2: id not of the form `owner/slug` / `slug` (nothing is added), `--yes` without an id or outside a terminal, unknown flag. Exit code 0: added successfully, prompt canceled, adapter not written to the config. With several ids, the failed id determines the exit code, and later ids are still processed.
-- The completion summary title is `Plugin ready` / `Plugin configured` (`--no-install`) / `Plugin already configured` / `Plugin needs configuration` (the config must be changed manually) / `Plugin configured; dependencies missing` (a required plugin was declined) / `Plugin configured; runtime libraries missing` (runtime library installation failed) / `Adapter needs configuration; runtime libraries missing`, and for adapters and parsers it is `Adapter` / `Parser` (`dependencies missing` is common to all kinds).
+- Migration (5.40 → 5.42): `kubb add` adds only the ids you pass and warns about a missing required plugin instead of adding it (5.41.6, #5010). Extensions can declare `requires` / `provides` capabilities (5.41.0, #4972). `kubb search` / `kubb list` were removed (5.41.7, #5030).
+- The official `[Output]` sample above still shows `Needs     plugin-zod + adding`, which does not match the current text ("adds only the ids you pass"). It is kept verbatim.
 - Migration (5.20 → 5.40): multiple ids, and a searchable multi-select list when no id is given (5.33.1, #4909). Installation of `runtimeDependencies` (5.33.0, #4902). camelCase flags were removed in 5.34.0 (#4921).
 - Migration (5.11 → 5.20): `kubb add` writes parsers into `kubb.config.ts` (5.13.1 changelog, @kubb/cli, #4431) and gains `--dry-run`; since 5.13.1 it stops before installing a parser when there is no config (#4435). The registry-search prompt now shows the id and filters on id, display name and description.
-- Source: https://kubb.dev/docs/5.x/reference/commands/add (kubb@5.40.0 docs/5.x/reference/commands/add.md, retrieved 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/reference/commands/add (kubb@5.42.0 docs/5.x/reference/commands/add.md, retrieved 2026-12-23)
+
+### Pick extensions
+
+Without ids, `kubb add` lists the registry extensions the project has not installed, official ones first, then community ones, each sorted by id. A row reads `plugin-zod · Zod schemas from your spec`, with `(community)` after an id outside `kubb-labs`.
+
+- Extensions that ship with `kubb` are left out. With nothing left, the summary says `No extensions to add`.
+- Typing filters on the id, display name, and description. A section title shows only while one of its extensions matches.
+- Tab picks, and Enter adds the picked ones in turn. Picking nothing ends with `Add canceled`.
+- The list needs a terminal. Without ids, `--yes` or a run outside a terminal, such as in CI, exits with code 2.
+
+### Required plugins
+
+`kubb add` adds only the ids you pass. The preview's `Needs` line lists the manifest's `dependencies` and a plugin for each [`requires`](../kit/manifest.md) capability. Each one is marked `✓ installed` when the config calls it, or `missing`. A plugin the config calls that provides the capability under any option counts.
+
+When something is missing, the summary says `Plugin configured; dependencies missing` and names it. Add it with `kubb add`. To add both at once, pass both ids, such as `kubb add plugin-ts plugin-zod`.
+
+### Runtime libraries
+
+Some plugins generate code that imports a library, such as `zod`, and list it in their manifest's [`runtimeDependencies`](../kit/manifest.md). After the plugins install, `kubb add` installs each listed library the project's `dependencies` and `devDependencies` lack, as a regular dependency, because the app ships it.
+
+- A library the project already lists keeps its version. Kubb warns when it is outside the plugin's range.
+- When two plugins list one library, the narrower range wins, such as `^4.2.0` over `^4.0.0`. Partly overlapping ranges install what both allow. Without overlap, the plugin you asked for wins, with a warning.
+- When the library install fails, `kubb add` still configures the plugins, warns, and exits with code 1. The summary names the libraries to add by hand, as with `--no-install`.
+
+### Config changes
+
+| Extension | Change                                                                                                                                            |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Plugin    | Adds its import and a call at the end of `plugins`.                                                                                               |
+| Parser    | Adds its import and a call at the end of `parsers`. Without `parsers`, it also writes the defaults `parserTs()`, `parserTsx()`, and `parserMd()`. |
+| Adapter   | Changes nothing and prints the `adapter` line to add by hand, without exit code 1.                                                                |
+
+An extension already in its array is left alone.
+
+> [!WARNING]
+> When `plugins` is not an array literal, or an export name is already imported from another module, the CLI prints `Could not edit <file>: <reason>` and the snippet to add by hand, then exits with code 1.
+
+### Exit codes
+
+| Code | When                                                                                                                                                                                                         |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `0`  | The extensions are added, or a prompt was canceled.                                                                                                                                                          |
+| `1`  | An id is not in the registry, the registry is unreadable, the extension does not support the Kubb or Node.js version, no config is found for a plugin or parser, an install fails, or the config edit fails. |
+| `2`  | An id is not `owner/slug` or `slug` (nothing is added), no id is passed with `--yes` or outside a terminal, or a flag is unknown.                                                                            |
+
+With several ids, a failing id sets the exit code, and later ids still run.
+
+### Less common cases
+
+The summary lists the packages, the added calls, the next step, and the options page. Adapters and parsers say `Adapter` or `Parser` instead of `Plugin`, except in `Plugin configured; dependencies missing`.
+
+| Summary title                                            | When                                                                       |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `Plugin ready`                                           | Installed and configured.                                                  |
+| `Plugin configured`                                      | Configured with `--no-install`.                                            |
+| `Plugin already configured`                              | Already in the config.                                                     |
+| `Plugin needs configuration`                             | Installed, but the snippet must be added by hand.                          |
+| `Plugin configured; dependencies missing`                | A required plugin, or a provider of a required capability, is missing.     |
+| `Plugin configured; runtime libraries missing`           | Configured, but the runtime library install failed.                        |
+| `Adapter needs configuration; runtime libraries missing` | The snippet must be added by hand, and the runtime library install failed. |
 
 ## Related
 
 - [update](./update.md)
-- [list](./list.md)
+- [remove](./remove.md)
 - [init](./init.md)

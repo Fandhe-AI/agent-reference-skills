@@ -51,10 +51,13 @@ curl https://opencode.ai/inference/go/systemone/v1/systemone \
 
 | Model | Model ID | Input | Output | Cached Read | Cached Write |
 | --- | --- | --- | --- | --- | --- |
+| Jev 1.16 (50% off) | jev-1.16 | ~~$0.042~~ $0.021 | Free | - | - |
 | Jev 1.14 | jev-1.14 | $0.042 | Free | - | - |
 | Gemini Decision 1 | gemini-decision-1 | $0.10 | Free | - | - |
 | GPT 6 Luna Decision (≤ 272K tokens) | gpt-6-luna-decision | $0.10 | Free | $0.01 | $0.125 |
 | GPT 6 Luna Decision (> 272K tokens) | gpt-6-luna-decision | $0.20 | Free | $0.02 | $0.25 |
+
+**Jev 1.16:** The 50% discount applies through December 31, 2026.
 
 - Prices are per 1M tokens.
 - Requests in OpenAI's Decisions format work at `https://opencode.ai/inference/go/openai/v1/decisions`.
@@ -120,7 +123,7 @@ Requests without a valid key return HTTP `401`. Keys Go doesn't cover return HTT
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/go/#endpoints (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/go/#endpoints (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo covers the Go web framework).
 - Go endpoints live under `/inference/go/...`; pay-as-you-go endpoints are under `/inference/...` (see [Model endpoints](./models-endpoints.md)).
 - Since v2.5.1 the docs no longer include the per-model table of Go model IDs, endpoints and AI SDK packages (it was in this section up to v2.3.0). Use `curl https://opencode.ai/inference/go/v1/models` or the live Console Go page (https://opencode.ai/console/go#api); each model's `api` entry carries its `base_url` and AI SDK package. See [Model list API](../api/models.md).

@@ -97,7 +97,8 @@ Key methods (JSON-RPC):
 - `configRequirements/read` returns the effective admin requirements from `requirements.toml` and/or MDM (`null` when none). `windowsSandbox/setupStart` takes `mode` `elevated` or `unelevated` and later emits `windowsSandbox/setupCompleted`.
 - `codex mcp-server` has been removed in favor of app-server; adapt integrations to the JSON-RPC protocol instead of MCP tool calls. External MCP servers are still managed via `codex mcp`.
 - This page is condensed; the official page contains full per-method request/response examples.
-- Source: https://learn.chatgpt.com/docs/app-server (retrieved 2026-10).
+- Source: https://learn.chatgpt.com/docs/app-server (retrieved 2026-10; only the items in the next bullet were added from the 2026-12-23 retrieval).
+- Added since the 2026-11-12 version of the page: `model/list` accepts `modelProvider` (unknown provider returns `-32600` with `data.type` `modelProviderNotConfigured`); `apps.<id>.tools.<tool>.approvals_reviewer` picks the reviewer for one tool; experimental `account/bedrock/setup` and login types `amazonBedrock` / `amazonBedrockAccessKeys` (`providerId: "amazon-bedrock-runtime"` selects Bedrock Runtime, omitted or `null` selects `amazon-bedrock`; needs `capabilities.experimentalApi`); gateway sign-in: set `capabilities.explicitGatewayOauth` at `initialize`, call `account/gatewayOAuth/read` successfully before authenticated requests, then `account/gatewayOAuth/login` (`deviceAuth: true` when `supportsDeviceAuth`) and wait for `account/gatewayOAuth/changed` with the matching `loginId`. The page also now has full Python and Go client examples.
 
 ## Related
 
