@@ -51,8 +51,13 @@ turbo run web#build docs#lint
 
 # 除外
 turbo run build --filter=./apps/* --filter=!./apps/admin
+```
 
-# toolchain を限定（接頭辞なしの名前は有効な全 toolchain に一致）
+## toolchain によるフィルター
+
+接頭辞（`javascript:` / `rust:` / `python:` / `go:`）で toolchain を限定する。接頭辞なしの名前は有効な全 toolchain に一致。
+
+```sh
 turbo run build --filter=rust:vercel-blob
 turbo run python:vercel-blob#build
 turbo run build --filter='go:*'

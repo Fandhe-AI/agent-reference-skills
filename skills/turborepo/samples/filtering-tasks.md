@@ -36,13 +36,16 @@ turbo run test --filter=@acme/web --filter=@acme/api
 # Exclude a package
 turbo run lint --filter=!@acme/docs
 
-# Select one toolchain when a name is shared
+# Shorthand: run specific package#task pairs (v2.2.4+)
+turbo run web#build docs#lint
+```
+
+Select one toolchain when a package name is shared:
+
+```bash
 turbo run build --filter=rust:vercel-blob
 turbo run python:vercel-blob#build
 turbo run build --filter='go:*'
-
-# Shorthand: run specific package#task pairs (v2.2.4+)
-turbo run web#build docs#lint
 ```
 
 Root `package.json` scripts for common workflows:
