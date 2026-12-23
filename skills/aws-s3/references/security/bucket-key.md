@@ -17,10 +17,12 @@ Workloads that access millions or billions of objects encrypted with SSE-KMS can
 
 When you configure your bucket to use an S3 Bucket Key for SSE-KMS, AWS generates a short-lived bucket-level key from AWS KMS, then temporarily keeps it in S3. This bucket-level key will create data keys for new objects during its lifecycle. S3 Bucket Keys are used for a limited time period within Amazon S3, reducing the need for S3 to make requests to AWS KMS to complete encryption operations. This reduces traffic from S3 to AWS KMS, allowing you to access AWS KMS-encrypted objects in Amazon S3 at a fraction of the previous cost.
 
-Unique bucket-level keys are fetched at least once per requester to ensure that the requester's access to the key is captured in an AWS KMS CloudTrail event. Amazon S3 treats callers as different requesters when they use different roles or accounts, or the same role with different scoping policies. AWS KMS request savings reflect the number of requesters, request patterns, and relative age of the objects requested. For example, a fewer number of requesters, requesting multiple objects in a limited time window, and encrypted with the same bucket-level key, results in greater savings.
+Unique bucket-level keys are fetched at least once per requester to ensure that the requester's access to the key is captured in an AWS KMS CloudTrail event. Amazon S3 treats callers as different requesters when they use different roles or accounts, or the same role with different IAM session policies. Separate sessions of the same IAM role with the same IAM session policies can reuse a cached S3 Bucket Key. A different role session name alone does not make a session a different requester.
+
+AWS KMS request savings reflect the number of requesters, request patterns, and the relative age of the objects requested. Savings are greater when fewer requesters access multiple objects encrypted with the same bucket-level key within a limited time window.
 
 > [!NOTE]
-> Using S3 Bucket Keys allows you to save on AWS KMS request costs by decreasing your requests to AWS KMS for `Encrypt`, `GenerateDataKey`, and `Decrypt` operations through the use of a bucket-level key. By design, subsequent requests that take advantage of this bucket-level key do not result in AWS KMS API requests or validate access against the AWS KMS key policy.
+> When Amazon S3 uses a cached S3 Bucket Key, it doesn't call AWS KMS for that key. AWS KMS doesn't check its key policy for that use.
 
 When you configure an S3 Bucket Key, objects that are already in the bucket do not use the S3 Bucket Key. To configure an S3 Bucket Key for existing objects, you can use a `CopyObject` operation. For more information, see [Configuring an S3 Bucket Key at the object level](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html).
 
@@ -72,6 +74,10 @@ If your existing AWS Identity and Access Management (IAM) policies or AWS KMS ke
 
 For more information about the encryption context and S3 Bucket Keys, see [Encryption context](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html#encryption-context).
 
+If access to your objects depends on session tags, source identity, network context, or the time of the request, then enforce those conditions on the relevant Amazon S3 actions, for example in a bucket policy. Because Amazon S3 doesn't call AWS KMS to reuse a cached S3 Bucket Key, AWS KMS doesn't evaluate its key policy for that use. For more information, see [Using session-specific context with AWS services that cache data keys](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-aws.html#conditions-aws-session-data-key-caching) in the *AWS Key Management Service Developer Guide*.
+
+For general purpose buckets, changing the bucket's S3 Bucket Key setting doesn't rewrite existing objects. You can [copy an existing object without an S3 Bucket Key](https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key-object.html#copy-object-without-bucket-key).
+
 #### CloudTrail events for AWS KMS
 
 After you enable an S3 Bucket Key, your AWS KMS CloudTrail events log your bucket ARN instead of your object ARN. Additionally, you see fewer KMS CloudTrail events for SSE-KMS objects in your logs. Because key material is time-limited in Amazon S3, fewer requests are made to AWS KMS.
@@ -117,8 +123,8 @@ aws s3api put-bucket-encryption --bucket {{amzn-s3-demo-bucket}} --server-side-e
 
 - Omitted: the diagram image (S3-Bucket-Keys.png), because this skill does not keep images.
 - Adapted (not in the official docs): the indentation of the borrowed `put-bucket-encryption` example contains no-break spaces (U+00A0) in the source, which JSON does not accept as whitespace; they are replaced with ASCII spaces.
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
-- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html (retrieved 2026-12-02): the page describes how S3 Bucket Keys are configured for default bucket encryption, and the `put-bucket-encryption` example with `BucketKeyEnabled` is borrowed from the page "Configuring an S3 Bucket Key for your bucket" of this skill.
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-bucket-key.html (retrieved 2026-12-24): the page describes how S3 Bucket Keys are configured for default bucket encryption, and the `put-bucket-encryption` example with `BucketKeyEnabled` is borrowed from the page "Configuring an S3 Bucket Key for your bucket" of this skill.
 
 ## Related
 

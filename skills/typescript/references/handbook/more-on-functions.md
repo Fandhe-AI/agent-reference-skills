@@ -53,7 +53,8 @@ function makeDate(mOrTimestamp: number, d?: number, y?: number): Date {
 - Rest parameters (`...m: number[]`) and spread arguments; use `as const` to make `[8, 5]` a 2-tuple for `Math.atan2(...args)`.
 - Parameter destructuring takes the type annotation after the pattern: `function sum({ a, b, c }: { a: number; b: number; c: number })`.
 - Assignability: a contextual `() => void` function type may be implemented by a function returning a value (ignored), but a literal function declared with return type `void` must not return a value.
-- Deprecated (6.0) / Removed (7.0): the source notes that rest arguments "may require turning on `downlevelIteration` when targeting older runtimes". `downlevelIteration` is deprecated in 6.0 and no longer supported in 7.0 (it only affected ES5 emit, and `target: es5` is gone). Source: TypeScript 6.0 and 7.0 announcements.
+- Deprecated (6.0) / Removed (7.0): earlier versions of the source noted that rest arguments may require `downlevelIteration` when targeting older runtimes; the current one no longer mentions it. `downlevelIteration` is deprecated in 6.0 and no longer supported in 7.0 (it only affected ES5 emit, and `target: es5` is gone). Source: TypeScript 6.0 and 7.0 announcements.
+- Source: https://www.typescriptlang.org/docs/handbook/2/functions.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

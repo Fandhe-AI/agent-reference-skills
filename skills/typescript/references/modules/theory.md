@@ -26,15 +26,16 @@ To check this file the compiler must answer: which module system loads the file,
 | `es2020` | Adds `import.meta` and `export * as ns from "mod"` |
 | `es2022` | Adds top-level `await` |
 | `esnext` | Currently identical to `es2022`; moving target incl. Stage 3+ module proposals |
-| `commonjs`, `system`, `amd`, `umd` | Emit everything in the named module system; no longer recommended for new projects |
+| `commonjs` | Emits CommonJS output |
+| `system`, `amd`, `umd` | TypeScript 6.0 and below: legacy module formats, deprecated in 6.0 and removed in 7.0 |
 
 | `moduleResolution` value | Description |
 |-------|-------------|
-| `classic` | Oldest mode; unfortunate default when `module` is not `commonjs` / `node16` / `nodenext`; should not be used for new projects |
-| `node10` | Formerly `node`; default when `module` is `commonjs`; models Node.js older than v12; supports `node_modules`, directory `index.js`, omitted `.js` extensions |
 | `node16` | Counterpart of `--module node16` / `node18`; ESM imports require extensions, `require` calls may omit them |
-| `nodenext` | Currently identical to `node16`; counterpart of `--module nodenext` |
-| `bundler` | Base algorithm for bundler-targeted code; supports `package.json` `"exports"` / `"imports"` by default; requires `module` `esnext` |
+| `nodenext` | Counterpart of `--module nodenext`; forward-looking mode that tracks new Node.js module resolution features |
+| `bundler` | The default when not using a Node `module` mode; base algorithm for bundler-targeted code; supports `package.json` `"exports"` / `"imports"` by default; works with `module` `esnext`, `preserve`, `commonjs`, or `es2015`+ |
+| `node10` | TypeScript 6.0 and below. Formerly `node`; models Node.js older than v12; deprecated in 6.0 and removed in 7.0 |
+| `classic` | TypeScript 6.0 and below. Oldest mode, originally for RequireJS / AMD; deprecated in 6.0 and removed in 7.0 |
 
 Declaration file extensions imply the JavaScript file:
 
@@ -57,9 +58,10 @@ Declaration file extensions imply the JavaScript file:
 - The compiler always looks for TypeScript and declaration files first; a `.d.ts` implies a sibling JS file with the same name and matching extension. `@arethetypeswrong/cli` can catch mismatches in hand-written declarations.
 - Direct `.ts` imports (`allowImportingTsExtensions`) require `noEmit` or `emitDeclarationOnly`, unless `rewriteRelativeImportExtensions` (TypeScript 5.7) is enabled, in which case `allowImportingTsExtensions` defaults to `true` and relative `.ts` / `.tsx` / `.mts` / `.cts` specifiers are rewritten to JS extensions on emit (source: https://www.typescriptlang.org/tsconfig/#rewriteRelativeImportExtensions, https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-7.html); for bundlers and Bun use `moduleResolution: bundler`.
 - Libraries: `"module": "node18"` (implying `"moduleResolution": "node16"`) maximizes compatibility; `bundler` "is infectious" (`export * from "./utils"` works in bundlers but fails in Node.js with `ERR_MODULE_NOT_FOUND`; `./utils.js` works in both).
-- Deprecated (6.0) / Removed (7.0): `moduleResolution: classic` and `node10` (theory text says `classic` "is scheduled for deprecation in TypeScript 6.0"); `module: amd` / `umd` / `system` (`systemjs`) are no longer supported in 7.0 (6.0 release notes, TypeScript 7.0 announcement).
-- "Identical" for `node16` / `nodenext` in the table above refers to the `moduleResolution` algorithm only. Whether CommonJS can `require()` an ES module is set by `--module`: `nodenext` (TS 5.8+, Node.js v22.12+) allows it, `node16` / `node18` do not (see module-option.md; source: https://www.typescriptlang.org/docs/handbook/modules/reference.html).
+- Deprecated (6.0) / Removed (7.0): `moduleResolution: classic` and `node10`; `module: amd` / `umd` / `system` (`systemjs`) are no longer supported in 7.0 (6.0 release notes, TypeScript 7.0 announcement).
+- `node16` and `nodenext` share the resolution rules described above. Whether CommonJS can `require()` an ES module is set by `--module`: `nodenext` (TS 5.8+, Node.js v22.12+) allows it, `node16` / `node18` do not (see module-option.md; source: https://www.typescriptlang.org/docs/handbook/modules/reference.html).
 - Original twoslash `// @Filename:` markers were converted to plain file-name comments.
+- Source: https://www.typescriptlang.org/docs/handbook/modules/theory.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

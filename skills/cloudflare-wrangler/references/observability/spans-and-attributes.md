@@ -159,15 +159,11 @@ RPC call attributes:
 
 ### Durable Object spans
 
+The SQL API and the synchronous KV methods on `ctx.storage.kv` run against the SQLite database embedded in the Durable Object without waiting on I/O, so they do not emit spans. To trace a query, wrap it in a custom span (see [custom-spans.md](./custom-spans.md)).
+
 | Span | Attributes | Description |
 |------|------------|-------------|
 | `durable_object_subrequest` | none | Durable Object API; no listed attributes |
-| `durable_object_storage_exec` | `db.system.name`, `db.operation.name`, `db.query.text`, `cloudflare.durable_object.query.bindings`, `cloudflare.durable_object.response.rows_read`, `cloudflare.durable_object.response.rows_written` | Storage SQL API `exec` |
-| `durable_object_storage_getDatabaseSize` | `db.operation.name`, `cloudflare.durable_object.response.db_size` | Storage SQL API database size |
-| `durable_object_storage_kv_get` | `cloudflare.durable_object.kv.query.keys`, `cloudflare.durable_object.kv.query.keys.count` | Storage SQL API KV `get` |
-| `durable_object_storage_kv_put` | `cloudflare.durable_object.kv.query.keys`, `cloudflare.durable_object.kv.query.keys.count` | Storage SQL API KV `put` |
-| `durable_object_storage_kv_delete` | `cloudflare.durable_object.kv.query.keys`, `cloudflare.durable_object.kv.query.keys.count`, `cloudflare.durable_object.kv.response.deleted_count` | Storage SQL API KV `delete` |
-| `durable_object_storage_kv_list` | `cloudflare.durable_object.kv.query.start`, `cloudflare.durable_object.kv.query.startAfter`, `cloudflare.durable_object.kv.query.end`, `cloudflare.durable_object.kv.query.prefix`, `cloudflare.durable_object.kv.query.reverse`, `cloudflare.durable_object.kv.query.limit` | Storage SQL API KV `list` |
 | `durable_object_storage_get` | none | Storage KV API (legacy); no listed attributes |
 | `durable_object_storage_put` | none | Storage KV API (legacy); no listed attributes |
 | `durable_object_storage_delete` | none | Storage KV API (legacy); no listed attributes |
@@ -194,6 +190,7 @@ RPC call attributes:
 
 - Span and attribute names may change during the tracing beta (see [traces.md](./traces.md)).
 - Docs inconsistency: the official `kv_delete` entry spells `cloudflare.kv.query.keys.colunt`; it is likely a typo of `count`, but kept verbatim.
+- Source: https://developers.cloudflare.com/workers/observability/traces/spans-and-attributes/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

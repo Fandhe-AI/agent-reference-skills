@@ -25,7 +25,7 @@ SYNOPSIS
           | --disable-private-environment | --enable-high-resilience
           | --enable-logs-in-cloud-logging-only | --enable-private-environment
           | --environment-size=ENVIRONMENT_SIZE | --node-count=NODE_COUNT
-          | --support-web-server-plugins
+          | --rollback-image-version | --support-web-server-plugins
           | --web-server-machine-type=WEB_SERVER_MACHINE_TYPE
           | --airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION
           | --clear-maintenance-window
@@ -161,6 +161,10 @@ REQUIRED FLAGS
 
        --node-count=NODE_COUNT
           The new number of nodes running the environment. Must be >= 3.
+
+       --rollback-image-version
+          Roll back the environment to the previous image version in-place,
+          supported in Composer 3 environments or greater.
 
        --support-web-server-plugins
           Enable the support for web server plugins, supported in Composer 3 or
@@ -683,7 +687,7 @@ SYNOPSIS
           | --disable-private-environment | --enable-high-resilience
           | --enable-logs-in-cloud-logging-only | --enable-private-environment
           | --environment-size=ENVIRONMENT_SIZE | --node-count=NODE_COUNT
-          | --support-web-server-plugins
+          | --rollback-image-version | --support-web-server-plugins
           | --web-server-machine-type=WEB_SERVER_MACHINE_TYPE
           | --airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION
           | --clear-maintenance-window
@@ -748,7 +752,7 @@ SYNOPSIS
           | --disable-private-environment | --enable-high-resilience
           | --enable-logs-in-cloud-logging-only | --enable-private-environment
           | --environment-size=ENVIRONMENT_SIZE | --node-count=NODE_COUNT
-          | --support-web-server-plugins
+          | --rollback-image-version | --support-web-server-plugins
           | --web-server-machine-type=WEB_SERVER_MACHINE_TYPE
           | --airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION
           | --clear-maintenance-window
@@ -812,6 +816,7 @@ SYNOPSIS
 | `gcloud composer environments update` | `--enable-private-environment` | REQUIRED FLAGS | Disable internet connection from any Composer component, supported in Composer 3 environments or greater. |
 | `gcloud composer environments update` | `--environment-size=ENVIRONMENT_SIZE` | REQUIRED FLAGS | Size of the environment. |
 | `gcloud composer environments update` | `--node-count=NODE_COUNT` | REQUIRED FLAGS | The new number of nodes running the environment. |
+| `gcloud composer environments update` | `--rollback-image-version` | REQUIRED FLAGS | Roll back the environment to the previous image version in-place, supported in Composer 3 environments or greater. |
 | `gcloud composer environments update` | `--support-web-server-plugins` | REQUIRED FLAGS | Enable the support for web server plugins, supported in Composer 3 or greater. |
 | `gcloud composer environments update` | `--web-server-machine-type=WEB_SERVER_MACHINE_TYPE` | REQUIRED FLAGS | machine type used by the Airflow web server. |
 | `gcloud composer environments update` | `--airflow-version=AIRFLOW_VERSION` | REQUIRED FLAGS | Upgrade the environment to a later Apache Airflow version in-place. |
@@ -877,12 +882,12 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud composer environments update` (added: `ENVIRONMENT_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud composer environments update --disable-triggerer`: "This flag is deprecated. Use --triggerer-count 0 instead."; `gcloud composer environments update --enable-triggerer`: "This flag is deprecated. Use --triggerer-count instead.".
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud composer environments update --disable-triggerer`: "This flag is deprecated. Use --triggerer-count 0 instead."; `gcloud composer environments update --enable-triggerer`: "This flag is deprecated. Use --triggerer-count instead.".
 - Incompatible flags: the `gcloud composer environments update env-1 --node-count=8 --remove-labels=production` example combines `--node-count` and `--remove-labels`, which belong to the group that the help heads "Exactly one of these must be specified"; gcloud 593.0.0 rejects it ("Exactly one of (...) must be specified."). Run one command per change: `--node-count=8` in one `update` and `--remove-labels=production` in another (with the same `--location` and project).
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

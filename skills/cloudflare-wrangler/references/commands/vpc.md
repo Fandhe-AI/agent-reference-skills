@@ -35,7 +35,9 @@ Create a new VPC service
 | `--hostname` | string | no | Hostname for the host |
 | `--resolver-ips` | string | no | Comma-separated list of resolver IPs |
 | `--tunnel-id` | string | yes | UUID of the Cloudflare tunnel |
-| `--cert-verification-mode` | string | no | TLS certificate verification mode for the connection to the origin |
+| `--cert-verification-mode` | string | no | Origin verification: verify_full checks chain and hostname; verify_ca checks chain only; disabled skips verification and cannot be used with a custom CA. Required when providing certificates. On update, TLS options you omit are cleared |
+| `--certificate-authority` | string | no | UUID returned by wrangler cert upload certificate-authority |
+| `--client-certificate` | string | no | UUID returned by wrangler cert upload mtls-certificate |
 
 ### `vpc service delete`
 
@@ -75,12 +77,15 @@ Update a VPC service
 | `--hostname` | string | no | Hostname for the host |
 | `--resolver-ips` | string | no | Comma-separated list of resolver IPs |
 | `--tunnel-id` | string | yes | UUID of the Cloudflare tunnel |
-| `--cert-verification-mode` | string | no | TLS certificate verification mode for the connection to the origin |
+| `--cert-verification-mode` | string | no | Origin verification: verify_full checks chain and hostname; verify_ca checks chain only; disabled skips verification and cannot be used with a custom CA. Required when providing certificates. On update, TLS options you omit are cleared |
+| `--certificate-authority` | string | no | UUID returned by wrangler cert upload certificate-authority |
+| `--client-certificate` | string | no | UUID returned by wrangler cert upload mtls-certificate |
 
 ## Notes
 
 - Each command also accepts the global flags; see the global flags page.
-- The official page does not enumerate valid values for `--type`, `--app-protocol`, or `--cert-verification-mode`.
+- The official page does not enumerate valid values for `--type` or `--app-protocol`.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/vpc/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

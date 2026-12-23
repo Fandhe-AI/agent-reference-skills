@@ -183,9 +183,9 @@ Use the summary and CPU profile to understand where your Worker spends time duri
 | `--jsx-fragment` | string | — | The function that is called for each JSX fragment |
 | `--tsconfig` | string | — | Path to a custom tsconfig.json file |
 | `--minify` | boolean | — | Minify the Worker |
-| `--upload-source-maps` | boolean | — | Include source maps when uploading this Worker (defaults to true) |
+| `--upload-source-maps` | boolean | — | Include source maps when uploading this Worker (defaults to true when observability is enabled) |
 | `--dry-run` | boolean | — | Compile a project and run checks without actually uploading the Worker |
-| `--secrets-file` | string | — | Path to a file containing secrets to upload with the version (JSON or .env format). Applies additively with secrets from previous deployments - omitted secrets will not be deleted. |
+| `--secrets-file` | string | — | Path to a file containing secrets to upload with the version (JSON or .env format). Dotenv values expand $VAR and ${VAR}; process environment values override file values. Only use trusted dotenv secrets files; they can read and upload any process environment value. Escape literal dollar signs with `\$` or use JSON. Applies additively with secrets from previous deployments - omitted secrets will not be deleted. |
 | `--keep-vars` | boolean | false | When not used (or set to false), Wrangler will delete all vars before setting those found in the Wrangler configuration. When used (and set to true), the environment variables are not deleted before the deployment. If you set variables via the dashboard you probably want to use this flag. Note that secrets are never deleted by deployments. |
 | `--strict` | boolean | false | Enables strict mode, which prevents uploads when there are conflicting remote changes. |
 | `--preview-alias` | string | — | Name of an alias for this Worker version |
@@ -241,6 +241,7 @@ Use the summary and CPU profile to understand where your Worker spends time duri
 
 | Flag | Type | Default | Description |
 | --- | --- | --- | --- |
+| `--show-diff` | boolean | false | Show changes to routes, custom domains, cron schedules, workers.dev, and Preview URLs before deploying |
 | `--name` | string | — | Name of the worker |
 | `--triggers` (aliases `--schedule`, `--schedules`) | string | — | cron schedules to attach |
 | `--routes` (alias `--route`) | string | — | Routes to upload |
@@ -293,6 +294,8 @@ Use the summary and CPU profile to understand where your Worker spends time duri
 - Docs inconsistency: the `wrangler types` `--config` description in the official page's Options list restates the multi-config example with `-c wrangler.toml`; the `--check` flag is listed under Options with no minimum version.
 - `wrangler types --include-main-module` is documented only in the wrangler 4.159.0 release notes (https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.159.0); the official commands page does not list it. The default `true` is inferred from the release note's wording ("explicit opt-out"), not stated verbatim.
 - `versions secret put|delete|bulk` only create a new version (use `wrangler secret ...` to create and deploy immediately).
+- Corrected from the official docs: the `versions upload` `--secrets-file` description on the official commands page reads "Escape literal dollar signs with $ or use JSON", dropping the backslash. The help string in the published wrangler 4.177.0 package (`wrangler-dist/cli.js`) says to escape them with `\$`, which is what the table above shows.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/workers/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

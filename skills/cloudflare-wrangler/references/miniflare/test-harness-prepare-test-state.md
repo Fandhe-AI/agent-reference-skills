@@ -92,7 +92,7 @@ const server = createTestHarness({
 			configPath: "./workers/web/wrangler.jsonc",
 			bindingOverrides: { BROWSER: "mock-browser" },
 		},
-		// The test Worker (mock-browser) that replaces the Browser Rendering binding
+		// The test Worker (mock-browser) that replaces the Browser Run binding
 		{ configPath: "./workers/mock-browser/wrangler.jsonc" },
 	],
 });
@@ -124,7 +124,7 @@ expect(await response.bytes()).toEqual(Uint8Array.from([137, 80, 78, 71]));
 - The harness proxies outbound `fetch()` from Workers through `globalThis.fetch()` in the Node environment, so it can be mocked with `vi.spyOn()` or MSW.
 - Call `applyD1Migrations()` after storage is reset so migrations that have not already run are applied.
 - Test runner APIs (describe/it/expect): see the vitest skill.
-- Source: https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/testing/test-server/prepare-test-state/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

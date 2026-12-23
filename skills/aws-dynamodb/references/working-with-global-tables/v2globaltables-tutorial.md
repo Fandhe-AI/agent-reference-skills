@@ -244,14 +244,20 @@ aws dynamodb delete-table --table-name MusicTable --region us-east-2
 echo "Global table demonstration complete."
 ```
 
+For instructions on keeping a replica's table and data after you stop replication, see [Disassociating a global table replica](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-disassociate.html). Disassociation applies to MREC global tables.
+
 ### Creating a global table configured for MRSC
 
-This section shows you how to create a Multi-Region Strong Consistency (MRSC) global table. MRSC global tables synchronously replicate item changes across Regions, ensuring that strongly consistent read operations on any replica always return the latest version of an item. When converting a single-Region table to a MRSC global table, you must make sure that the table is empty. Converting a single-Region table to a MRSC global table with existing items is not supported. Make sure that no data is written into the table during the conversion process.
+This section shows you how to create a Multi-Region Strong Consistency (MRSC) global table. MRSC global tables synchronously replicate item changes across Regions, ensuring that strongly consistent read operations on any replica always return the latest version of an item.
+
+You can convert an existing single-Region table to MRSC even when it contains data. The original table continues serving non-transactional reads and writes during conversion.
 
 You can configure a MRSC global table with three replicas, or two replicas and one witness. When creating a MRSC global table, you choose the Regions where replicas and an optional witness are deployed. The following example creates an MRSC global table with replicas in the US East (N. Virginia) and US East (Ohio) Regions, with a witness in the US West (Oregon) Region.
 
 > [!NOTE]
 > Before creating a global table, verify that the Service Quota throughput limits are consistent across all target Regions, as this is required to create a global table. For more information about global table throughput limits, see [Global tables quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html#gt-limits-throughput).
+
+For an existing table, confirm that it is `ACTIVE`, Time to Live (TTL) is disabled, and it has no local secondary indexes. Ensure that the application does not issue `TransactWriteItems` or `TransactGetItems` requests against the table, because MRSC does not support these operations. Test the intended MRSC Region configuration and its write and strongly consistent read latency before converting a production table.
 
 #### Creating a MRSC global table using the DynamoDB Console
 
@@ -261,7 +267,7 @@ Follow these steps to create about MRSC global table using the AWS Management Co
 
 1. From the Region selector in the navigation bar, choose a Region where global tables with MRSC is [supported](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html#V2globaltables_HowItWorks.consistency-modes), such as **us-east-2**.
 
-1. In the navigation pane, choose **Tables**.
+1. In the navigation pane, choose **Tables**. If you are converting an existing single-Region table, select it from the **Tables** list and continue with its **Global tables** tab, and skip the steps for creating a new table.
 
 1. Choose **Create table**.
 
@@ -293,7 +299,7 @@ Follow these steps to create about MRSC global table using the AWS Management Co
 
    1. Choose **Create replicas**.
 
-1. Wait for the replica and witness creation process to complete. The replica status will show as **Active** when the table is ready to use.
+1. Wait for the replica and witness creation process to complete. The replica status will show as **Active** when the table is ready to use. When converting a table that contains data, preparation can take hours. Do not direct application traffic to the new replica until it is `ACTIVE`. The original table might report `ACTIVE` before conversion finishes, so also check the new replica and witness status.
 
 #### Creating a MRSC global table using the AWS CLI or Java
 
@@ -468,17 +474,55 @@ aws dynamodb delete-table \
     --region us-east-2
 ```
 
+If the table already exists and is `ACTIVE`, skip the create-table step. The table can contain data.
+
+Adapted (not in the official docs): do not run the preceding script against an existing table, because its status waits, reads, writes and cleanup deletes all name `MusicTable`. Run only the following conversion and status check instead, with `TABLE_NAME` set to the existing table in US East (Ohio); if you stop the conversion, use the same name in place of `MusicTable` in the command of the next subsection.
+
+```bash
+TABLE_NAME="<your-existing-table>"
+
+# Convert the existing table: add one replica and one witness with strong consistency
+aws dynamodb update-table \
+    --table-name "$TABLE_NAME" \
+    --replica-updates '[{"Create": {"RegionName": "us-east-1"}}]' \
+    --global-table-witness-updates '[{"Create": {"RegionName": "us-west-2"}}]' \
+    --multi-region-consistency STRONG \
+    --region us-east-2
+
+# Check the status. Run this command again until the replica and the witness are ACTIVE
+aws dynamodb describe-table \
+    --table-name "$TABLE_NAME" \
+    --region us-east-2 \
+    --query 'Table.{TableName:TableName,TableStatus:TableStatus,MultiRegionConsistency:MultiRegionConsistency,Replicas:Replicas[*].{Region:RegionName,Status:ReplicaStatus},GlobalTableWitnesses:GlobalTableWitnesses[*].{Region:RegionName,Status:WitnessStatus}}'
+```
+
+The conversion is complete when `MultiRegionConsistency` is `STRONG`, and the one new replica (`us-east-1`) and the one witness (`us-west-2`) are `ACTIVE`. `TableStatus` being `ACTIVE` alone does not indicate completion, and preparing a table that contains data can take hours.
+
+##### Stop an in-progress conversion
+
+While the new replica is `CREATING`, you can stop conversion by deleting the new replica and witness in one `UpdateTable` request from the original table Region. DynamoDB preserves the original table and its data. After the new replica becomes `ACTIVE`, deleting it is not cancellation and deletes that replica table.
+
+```bash
+aws dynamodb update-table \
+    --table-name MusicTable \
+    --replica-updates '[{"Delete":{"RegionName":"us-east-1"}}]' \
+    --global-table-witness-updates '[{"Delete":{"RegionName":"us-west-2"}}]' \
+    --region us-east-2
+```
+
 ## Notes
 
 - Adapted (not in the official docs): the scripts run with `set -e`, and `wait_active` checks the expected replica / witness counts and consistency mode, to avoid acting on a stale `DescribeTable` snapshot or on a pre-existing table after a failed `create-table`.
 - Adapted from the official docs: the MREC CLI create and delete sequences run `create-table` and `update-table` back to back in the source; a `wait_active` function and `wait_active` calls were added after each, which return only once the table status and every replica status are `ACTIVE`.
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables.tutorial.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Dropped languages: Java (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The headings "using the AWS CLI or Java" are kept as in the source although the Java tabs are dropped.
-- The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation.
+- The commands that delete resources (`aws dynamodb delete-table`, and `update-table` with a `Delete` replica update) remove the resources they name, so run them only against the resources that this page creates for the walkthrough, and keep the `--table-name` / `--region` arguments as written. Deleting a table or a replica is an unrecoverable operation. The cleanup at the end of the scripts deletes `MusicTable`, the original table, so do not run it against an existing table that you converted.
 - Caution: the commands of the source script run `update-table` requests back to back; https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateTable.html (referenced from this skill's api/dynamodb/operations-2.md) states that while a table is `UPDATING` you can't issue another `UpdateTable` request, so wait until the table (and each replica) is `ACTIVE` again (the `wait_active` function does this) before running the next `update-table` command.
-- Adapted (not in the official docs): the MRSC CLI query read the witness status from `ReplicaStatus`; it now reads `WitnessStatus` (`GlobalTableWitnesses[*].WitnessStatus`), because `ReplicaStatus` is not a field of the witness description and the query would return null. The MRSC create and delete steps also wait with `wait_active` instead of reading the status once or using a fixed `sleep 30`.
-- Source inconsistency: the cleanup of both scripts deletes the table that was used as the source of the new replicas, while this skill's globaltables-coreconcepts.md and v2globaltables-howitworks.md (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html, retrieved 2026-12-02) state that "You can't delete a table used to add a new global table replica until 24 hours have elapsed since the new replica was created." Run the cleanup 24 hours or more after the replicas were added.
+- Adapted (not in the official docs): the MRSC CLI query read the witness status from `ReplicaStatus`; it now reads `WitnessStatus` (`GlobalTableWitnesses[*].WitnessStatus`), because `ReplicaStatus` is not a field of the witness description and the query would return null. The MRSC create and delete steps also wait with `wait_active` instead of reading the status once or using a fixed `sleep 30`. `wait_active` stops after about 15 minutes, while the source says of converting a table that contains data that "preparation can take hours", so it can stop the script before the conversion completes.
+- Adapted from the official docs: the source says "If the table already exists and is `ACTIVE`, skip the create-table step in the preceding example. The table can contain data; use its table name in the `update-table` command." Changing only the `update-table` name leaves the other commands of the script on `MusicTable`, so this page gives a separate conversion and status check for an existing table. The completion condition follows the MRSC section of global-tables-mrsc.md (`ACTIVE` table status alone does not indicate completion).
+- Source inconsistency: the cleanup of both scripts deletes the table that was used as the source of the new replicas, while this skill's globaltables-coreconcepts.md (https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-CoreConcepts.html, retrieved 2026-12-02) states that "You can't delete a table used to add a new global table replica until 24 hours have elapsed since the new replica was created." Run the cleanup 24 hours or more after the replicas were added.
+- Source inconsistency: the MRSC script comment says "Table must be empty when enabling MRSC", while the text of the same page says "You can convert an existing single-Region table to MRSC even when it contains data." The comment is kept as in the source.
 - The AWS CLI in general is covered by the aws-cli skill and the AWS SDKs by aws-sdk-js, aws-sdk-python and aws-sdk-rust; this skill covers DynamoDB only.
 
 ## Related
@@ -486,5 +530,7 @@ aws dynamodb delete-table \
 - [working-with-global-tables](./README.md)
 - [globaltables](./globaltables.md)
 - [v2globaltables-howitworks](./v2globaltables-howitworks.md)
+- [global-tables-mrec](./global-tables-mrec.md)
+- [global-tables-mrsc](./global-tables-mrsc.md)
 - [globaltables-security](./globaltables-security.md)
 - [globaltables-disassociate](./globaltables-disassociate.md)

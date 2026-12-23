@@ -1,6 +1,6 @@
 # Code Connect Integration
 
-Enhances Figma MCP server output with real implementation details from your codebase. When components are connected via Code Connect, the server wraps generated code in `<CodeConnectSnippet>` with design properties, import statements, usage examples, and custom instructions.
+Enhances Figma MCP server output with real implementation details from your codebase. When components are connected via Code Connect, the server wraps each connected component in a `<CodeConnectSnippet>` marker in the context it sends your agent. Each marker can include design properties, import statements, a component snippet, and custom instructions.
 
 ## Signature / Usage
 
@@ -57,7 +57,10 @@ If a component is connected to more than one framework (for example React and Sw
 - Document component-specific patterns using custom instructions in Code Connect UI
 - Keep mappings synchronized with codebase changes to prevent stale suggestions
 - Test and refine instructions using the Code Connect UI preview before rolling out
-- Components must be published in Figma before Code Connect integration takes effect with write-to-canvas
+- With write to canvas, components must be published manually before Code Connect mappings can be completed
+- Source: https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/write-to-canvas/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (fetched 2026-12-24)
 
 ## Related
 

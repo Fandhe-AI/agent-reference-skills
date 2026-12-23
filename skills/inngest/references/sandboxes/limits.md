@@ -27,7 +27,7 @@ await sandbox.commands.run("agent", "node agent.js", {
 | Limit | Current beta value and scope | If you reach it |
 |-------|------------------------------|-----------------|
 | Access | Inngest Cloud account on Pro or above. | `403 access_denied` means the plan does not include Sandboxes. |
-| Size | 1, 2, or 4 vCPU with 1, 2, or 4 GiB of memory per vCPU. A clone inherits its snapshot's size. | Other sizes return `400 invalid_field_format`. Entitlement or capacity can still reject a supported size. |
+| Size | 1, 2, 4, 8, or 16 vCPU with 1, 2, or 4 GiB of memory per vCPU. A clone inherits its snapshot's size. | Other sizes return `400 invalid_field_format`. Missing capacity can still reject a supported size with `503 compute_unavailable`; contact Inngest for other sizes. |
 | Custom images | One `linux/amd64` image per upload, up to 5 GiB uploaded and 5 GiB expanded. At most 10 unfinished builds per workspace; builds count against Sandbox concurrency. | Too many unfinished builds returns `429 rate_limited`. |
 | Active name | 1-255 Unicode characters, unique among active Sandboxes in a workspace. | Reusing a name with the same configuration returns the existing Sandbox. Conflicting configuration returns `409 sandbox_name_taken`. |
 | Create readiness wait | TypeScript SDK waits 120 seconds by default. `runningTimeout` changes the wait; `false` returns before readiness. | A wait timeout does not cancel Create or destroy the Sandbox. Get its state and clean up if needed. |
@@ -39,11 +39,11 @@ await sandbox.commands.run("agent", "node agent.js", {
 | File upload or download | 100 MiB per regular file, through the direct SDK or REST. Unavailable through `step.sandbox` in the beta. | `413 sandbox_file_too_large`. Split it or use external storage. |
 | Snapshot readiness wait | TypeScript SDK waits up to five minutes for a new snapshot to become `READY`. | A timeout stops polling, not snapshot creation. List or Get recent snapshots before creating another. |
 | Snapshot quota and retention | Account-specific count and stored-byte quotas, with no published numeric values. Each snapshot has a server-defined `expiresAt`. | `403 sandbox_snapshot_limit_exceeded`. Delete unneeded snapshots or ask Inngest about your entitlement. |
-| Runtime, disk, and concurrent Sandbox quota | One hour of active runtime per Sandbox in the newer beta reference. Paused time does not count. Disk and concurrent-Sandbox quotas have no published numeric beta values. No user-configurable lifetime, disk size, or resizing. | The runtime timeout requests an automatic Pause (see Runtime expiry). Destroy Sandboxes when work ends. |
+| Runtime, disk, and concurrent Sandbox quota | Runtime per Sandbox is set by your plan, up to 24 hours. Each Resume starts a new runtime window. Disk and concurrent-Sandbox quotas have no published numeric beta values. No user-configurable lifetime, disk size, or resizing. | The runtime timeout requests an automatic Pause (see Runtime expiry). Too many active Sandboxes returns `429 sandbox_concurrency_limit_exceeded`; paused Sandboxes do not count. Destroy Sandboxes when work ends. |
 
 ### Runtime expiry
 
-When a Sandbox reaches its entitled runtime, Inngest requests an automatic Pause. The normal transition is `RUNNING` → `PAUSING` → `PAUSED`. Reaching the runtime limit does not itself destroy the Sandbox or mark it `FAILED`. The timeout and pause run asynchronously and can be retried, so the state change is not guaranteed at the exact second the limit is reached.
+When a Sandbox reaches its entitled runtime, Inngest requests an automatic Pause. The Sandbox moves from `RUNNING` to `PAUSED`; while the pause is in progress, the API reports it as `STARTING`. Reaching the runtime limit does not itself destroy the Sandbox or mark it `FAILED`. The timeout and pause run asynchronously and can be retried, so the state change is not guaranteed at the exact second the limit is reached.
 
 Pause saves memory and disk in a private checkpoint and releases the live runtime. The Sandbox keeps its ID and can be resumed while its checkpoint is retained. Pause checkpoints have a separate retention period and are not permanent storage.
 
@@ -57,7 +57,7 @@ Pause saves memory and disk in a private checkpoint and releases the live runtim
 - New Sandboxes use the default image or a custom image you publish to the workspace and choose at create, and the workspace's default egress-allowed network. The beta does not expose template, VPC, or public ingress selection. The beta also limits argument, environment, process specification, and JSON body sizes.
 - A snapshot captures memory, disk, environment, image, and resources. A clone has a new Sandbox ID and captured filesystem. Pause and Resume preserve the same Sandbox ID and filesystem; a private pause checkpoint does not count as a user snapshot. Snapshots are crash-consistent, expire, and are not permanent storage. Destroy removes the Sandbox filesystem and process output.
 - After a Pause, use Get to inspect the current state and wait for Resume to return `RUNNING` before issuing commands, files, logs, or process calls. Save lasting artifacts externally.
-- Source: https://www.inngest.com/docs-markdown/sandboxes/limits (retrieved 2026-11-14)
+- Source: https://www.inngest.com/docs-markdown/sandboxes/limits (retrieved 2026-12-24)
 
 ## Related
 

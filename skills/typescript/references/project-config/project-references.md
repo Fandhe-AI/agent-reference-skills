@@ -53,7 +53,7 @@ The `path` of each reference can point to a directory containing a `tsconfig.jso
 - MSBuild: add `<TypeScriptBuildMode>true</TypeScriptBuildMode>` to the proj file to enable build mode; existing TypeScript project properties are not respected, manage settings in tsconfig.
 - To disable the in-memory `.d.ts` generation in VS Code for very large composite projects, use `disableSourceOfProjectReferenceRedirect`.
 - Changed (7.0): `--builders` controls the number of parallel project reference builders under `--build`; it multiplies with `--checkers` (e.g. `--checkers 4 --builders 4` allows up to 16 type-checkers). Varying builders should not change results. Source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/.
-- The "Structuring for outFiles" layout in the original page applies to TypeScript 6.0 and below. The 6.0 release notes state `outFile` has been removed from TypeScript 6.0. The two official descriptions disagree on whether `outFile` is still available in 6.0.
+- The "Structuring for outFiles" layout in the original page applies to TypeScript 6.0 and below. The tsconfig reference says `outFile` was deprecated in 6.0 and removed in 7.0, while the 6.0 release notes state it has been removed from TypeScript 6.0.
 - Source: https://www.typescriptlang.org/docs/handbook/project-references.html (retrieved 2026-12-23, TypeScript-Website `0f42ac7`).
 - `typescript-go` README lists "Build mode / project references" as done in 7.0.
 

@@ -24,7 +24,7 @@ const server = createTestHarness({
 - Complete example (Wrangler variant): https://github.com/cloudflare/workers-sdk/tree/wrangler@4.168.0/fixtures/create-test-harness-example
 - API reference lives in the Wrangler API docs (`createTestHarness`).
 - Test runner APIs (describe/it/expect): see the vitest skill.
-- Renamed in the 2026-12-10 revision: the official "Integration test harness" pages moved from `/workers/testing/test-harness/` to `/workers/testing/test-server/` ("Integration test server"). Each page now has two variants: Wrangler (`createTestHarness()` from `wrangler`, documented on this and the other `test-harness-*` pages) and Cloudflare CLI (`cf`) (`createTestServer()` from `@cloudflare/test-server`, for `cloudflare.config.ts` projects; see `test-server-cf.md` and `test-server-migrate-from-create-test-harness.md`). Wrangler 4.172.1 still exports `createTestHarness`.
+- Renamed in the 2026-12-10 revision: the official "Integration test harness" pages moved from `/workers/testing/test-harness/` to `/workers/testing/test-server/` ("Integration test server"). Each page now has two variants: Wrangler (`createTestHarness()` from `wrangler`, documented on this and the other `test-harness-*` pages) and Cloudflare CLI (`cf`) (`createTestServer()` from `@cloudflare/test-server`, for `cloudflare.config.ts` projects; see `test-server-cf.md` and `test-server-migrate-from-create-test-harness.md`). Wrangler 4.177.0 still exports `createTestHarness`.
 - The Wrangler variant's page set additionally gained a "Migrate from createTestHarness()" guide for moving to the `cf` variant.
 - Source: https://developers.cloudflare.com/workers/testing/test-server/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
 
