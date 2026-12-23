@@ -17,7 +17,7 @@ Grant the principal the Cloud SQL Client role (`cloudsql.instances.connect`, opt
 Adapted (not in the official docs): added `-f` (fail on HTTP errors) and `-L` (follow redirects) to `curl` so an error page is never saved as the executable.
 
 ```bash
-curl -fL -o cloud-sql-proxy https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.28.0/cloud-sql-proxy.linux.amd64
+curl -fL -o cloud-sql-proxy https://storage.googleapis.com/cloud-sql-connectors/cloud-sql-proxy/v2.28.4/cloud-sql-proxy.linux.amd64
 chmod +x cloud-sql-proxy
 ```
 
@@ -77,7 +77,7 @@ TCP; always publish with the `127.0.0.1` prefix. `--address 0.0.0.0` is needed o
 docker run -d \
   -v PATH_TO_KEY_FILE:/path/to/service-account-key.json \
   -p 127.0.0.1:5432:5432 \
-  gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.28.0 \
+  gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.28.4 \
   --address 0.0.0.0 --port 5432 \
   --credentials-file /path/to/service-account-key.json INSTANCE_CONNECTION_NAME
 ```
@@ -173,6 +173,7 @@ Roles with `cloudsql.instances.connect`: Cloud SQL Client (`roles/cloudsql.clien
 - The source also shows Linux 32-bit, macOS 64-bit and Windows downloads, PowerShell, REST curl and PowerShell requests, a Node.js Knex TCP pool sample, Python / Java / Go / C# / Ruby / PHP samples and Unix-socket application samples, the Docker Unix-socket `docker run` block, separate `--credentials-file` / `gcloud auth application-default login` blocks (see the authentication table), and Console service-account steps; omitted.
 - Managed PostgreSQL on Google Cloud, distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle` (those skills cover client code, not the managed service). ADC and service accounts are in `gcp-foundation`; gcloud setup in `gcp-cli`; Dockerfile basics in `docker`.
 - Source: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the proxy version 2.28.4)
 
 ## Related
 

@@ -18,7 +18,7 @@ The Cloud SQL Auth Proxy is a Cloud SQL connector that gives secure, IAM-authori
 ### Pull the Docker image
 
 ```sh
-docker pull gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.28.0
+docker pull gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.28.4
 ```
 
 Step-by-step download, start and connect commands are on [connect-auth-proxy.md](./connect-auth-proxy.md).
@@ -78,6 +78,7 @@ The proxy can't be used with context-aware access and IAM database authenticatio
 - The source also shows Linux, macOS and Windows download commands (see [connect-auth-proxy.md](./connect-auth-proxy.md)); the v1 binary (`cloud_sql_proxy`, `-instances=`) is not shown in this page.
 - Managed PostgreSQL / MySQL / SQL Server on Google Cloud, distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle` (those skills cover client code, not the managed service). Service accounts and IAM basics are in `gcp-foundation`.
 - Source: https://docs.cloud.google.com/sql/docs/postgres/sql-proxy (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sql/docs/postgres/sql-proxy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the proxy version 2.28.4)
 
 ## Related
 
