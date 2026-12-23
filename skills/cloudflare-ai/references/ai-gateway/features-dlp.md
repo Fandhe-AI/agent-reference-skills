@@ -41,6 +41,8 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-gateway/gatew
 
 Handling blocks in a Worker:
 
+`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```ts
 try {
   const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
@@ -105,6 +107,7 @@ try {
 - Policies are gateway-wide; there is no per-request header to select profiles or bypass DLP. Use separate gateways for different policies (e.g. per-tenant).
 - Start with Flag before Block. Filter logs with **DLP Action** (FLAG/BLOCK). Log fields: DLP Action, Policies Matched, Profiles Matched, Entries Matched, Check.
 - Troubleshooting: if DLP is not triggering, verify the toggle and that profiles fit your test data; for unexpected blocking, review the logs for the triggered profiles.
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

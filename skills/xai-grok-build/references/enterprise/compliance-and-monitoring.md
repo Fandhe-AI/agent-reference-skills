@@ -101,7 +101,7 @@ exit 0
 
 ## Notes
 
-- Not logged: agent responses, prompts, and generated code (use hooks to log development activity); Grok Bot actions such as shell commands and browser navigation (Action Recording events, delivered over OpenTelemetry Export); Cloud Agent automation runs (`grok_bot_routine` covers Grok Bot routines only); failed sign-in attempts (`login` records successful sign-ins); secret values (`cloud_agent_secret` records the secret name and scope; `cloud_agent_secret_read` records only a count).
+- Not logged: agent responses, prompts, and generated code (use hooks to log development activity); Grok Bot actions such as shell commands and browser navigation (Action Recording events, delivered over OpenTelemetry Export); Cloud Agent automation runs (`grok_bot_routine` covers Grok Bot routines only); failed sign-in attempts (`login` records successful sign-ins); secret values (`cloud_agent_secret` records the secret name and scope; `cloud_agent_secret_read` records only a count; `grok_bot_resource` records a Bot secret's name).
 - Streamed messages also carry `metadata.context` (`request_id`, the actor's `auth_id` at `metadata.context.auth_id`, and the `ghost_mode` and `privacy_mode` flags in effect) and `customer_actor_display` (`Cursor Support` when Grok Build Support acted for you, `<email> (performed via App: <id>)` or `<email> (performed via Service Account: <id>)` for Origin app or service-account actions, empty otherwise). The REST audit log endpoints don't return `auth_id`.
 - Audit logs don't include OpenTelemetry trace or span ids. To group recorded Grok Bot actions by Bot or turn, use OpenTelemetry Export.
 - Viewing: team dashboard (https://grok.com/dashboard/audit-logs), Enterprise plan and admin access required. Filter by date range, event type, actor, or application, then export to CSV (includes Application and User ID columns).
@@ -112,10 +112,10 @@ exit 0
 - Adapted from the official docs: both compliance logging hooks in the source interpolate `$user_id` / `$file_path` directly into the JSON request body, so a value containing `"` produces invalid or altered JSON; the body is built with `jq -n --arg` instead.
 - Hooks: be careful logging actual code or prompts, which may contain sensitive information; log metadata (who, when, what file) rather than content when possible. Grok Build hooks are distinct from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Certifications: SOC 2 Type II, GDPR, and more; the Trust Center (https://trust.cursor.com/) offers SOC 2 reports, penetration test summaries, security architecture documentation, and data flow diagrams.
-- Responsible disclosure: email security-reports@cursor.com with a detailed description, steps to reproduce, and any screenshots or proof of concept.
+- Responsible disclosure: submit a report through the public bug bounty program on HackerOne (https://hackerone.com/spacexsi) with a detailed description, steps to reproduce, and any screenshots or proof of concept.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Adapted from the official docs: the source hooks run `curl -X POST "https://compliance.company.com/log" ...` without `-o`, so a response body from the log endpoint would be written to stdout ahead of the hook's `{"continue": true}` and break the JSON the agent reads; the examples add `-sS -o /dev/null`.
-- Source: https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring (retrieved 2026-12-24)
 
 ## Related
 

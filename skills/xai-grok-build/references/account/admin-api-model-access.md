@@ -20,7 +20,7 @@ curl -X PUT https://api.cursor.com/teams/model-access/configuration \
   }'
 ```
 
-Return the team to unrestricted:
+Return the team to unrestricted (this clears the custom policy and the legacy allowed/blocked lists):
 
 ```bash
 curl -X PUT https://api.cursor.com/teams/model-access/configuration \

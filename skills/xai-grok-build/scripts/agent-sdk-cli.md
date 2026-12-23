@@ -88,6 +88,8 @@ agent-sdk deploy [--dir <path>] [--slug <slug> | --all] [--team <id>]
   [--cursor-events-repo <repo>]... [--no-wait] [--json]
 ```
 
+Each deploy replaces the whole event repository list, so repeat every `--cursor-events-repo` on each deploy. Without the flag, the deployment watches only its source repository.
+
 ```text
 agent-sdk deployment list [--team <id>] [--limit <n>] [--page-token <token>]
   [--json [--fields <a,b.c>]]

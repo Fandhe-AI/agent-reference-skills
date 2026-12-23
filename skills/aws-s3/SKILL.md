@@ -37,7 +37,7 @@ skills/aws-s3/
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
     logging-and-monitoring/  # S3 Tables の CloudTrail・server access logging・CloudWatch・EventBridge・Storage Lens（README + 40）
     s3-logging-and-monitoring/  # 汎用バケットの CloudTrail・server access logging・CloudWatch メトリクス・Event Notifications・EventBridge・Storage Lens・S3 Inventory（README + 93）
-    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
+    working-with-s3-vectors-and-vector/  # S3 Vectors（README + 46）
     working-with-amazon-s3-files/  # S3 Files（README + 36）
     optimizing-performance/  # 性能ガイドライン・設計パターン（README + 1）
     hosting-a-static-website/  # 静的サイトホスティング・リダイレクト・CORS（README + 16）
@@ -91,7 +91,7 @@ skills/aws-s3/
 | 性能ガイドライン（503 監視・接続の水平スケール・byte-range fetch・retry・同一 Region・Transfer Acceleration・SDK）、設計パターン（キャッシュ・timeout / retry・並列化・高リクエストレートの prefix 分散） | optimizing-performance | [optimizing-performance](references/optimizing-performance/README.md) |
 | 静的 website endpoint、website hosting の有効化、index / error document、公開アクセス権限、ログ、redirect（routing rules）、CORS（設定要素・設定・テスト・トラブルシューティング）、チュートリアル、CloudFront、クリーンアップ、Amplify Hosting | hosting-a-static-website | [hosting-a-static-website](references/hosting-a-static-website/README.md) |
 | 汎用バケットのタグ（作成時のタグ・追加・表示・削除）、ABAC の有効化（`PutBucketAbac` / `GetBucketAbac`） | tagging-buckets | [tagging-buckets](references/tagging-buckets/README.md) |
-| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
+| S3 Vectors のベクトルバケット・インデックス（作成・削除・ポリシー・タグ・index mode）、ベクトルの挿入・クエリ・削除、metadata filtering、全文 / hybrid 検索、quota、暗号化・PrivateLink・IAM ポリシー例・CloudTrail・server access logging（有効化・ログ形式・Athena）、OpenSearch / Bedrock KB / Glue 連携 | working-with-s3-vectors-and-vector | [working-with-s3-vectors-and-vector](references/working-with-s3-vectors-and-vector/README.md) |
 | S3 Files の前提・入門、EC2 / Lambda / EKS / ECS へのマウント、クロスアカウント、file system・mount target・access point・ポリシー・タグ、同期、CloudWatch・CloudTrail、性能、暗号化・IAM・POSIX 権限、S3 Files Endpoints・ネットワーク経路、課金、ベストプラクティス、クォータ、トラブルシューティング | working-with-amazon-s3-files | [working-with-amazon-s3-files](references/working-with-amazon-s3-files/README.md) |
 | IAM と S3、リクエスト認可の評価、API 操作の必要権限、バケットポリシー（追加・例・VPC endpoint・condition key）、identity-based policy、user policy の walkthrough、policy walkthrough（Example 1〜4）、AWS managed policies、Storage Lens の service-linked role、403 / IAM のトラブルシューティング、アクセスポイント（命名・alias・互換性・ポリシー・VPC・BPA・作成 / 一覧 / 詳細 / 削除・アクセスポイント経由のオブジェクト操作・タグ）、S3 Access Grants（インスタンス・ロケーション・grant・認証情報の発行・クロスアカウント・ディレクトリ ID・制限）、ACL（概要・設定・ポリシー例）、Block Public Access（アカウント / バケット設定）・public access の付与、IAM Access Analyzer for S3、bucket owner condition（expected bucket owner）、Object Ownership（ACL 無効化の前提・作成時 / 既存バケットへの設定・確認・新規バケットでの強制・トラブルシューティング） | access-control | [access-control](references/access-control/README.md) |
 | S3 のセキュリティベストプラクティス、データ保護、デフォルト暗号化（設定・FAQ・CloudTrail 監視）、保存時の暗号化の更新（UpdateObjectEncryption）、SSE-S3、SSE-KMS（暗号化コンテキスト・クロスアカウント）、S3 Bucket Key（設定・確認・レプリケーション）、DSSE-KMS、SSE-C（ヘッダー・ブロック / 解除・既定の無効化 FAQ）、転送中の暗号化（TLS 1.2 / 1.3・`aws:SecureTransport`・`s3:TlsVersion`）、ハイブリッド post-quantum TLS（PQ-TLS）、インターネットワーク通信の保護、PrivateLink（インターフェイス VPC エンドポイント・private DNS・エンドポイントポリシー）、インフラストラクチャセキュリティ、コンプライアンス検証、レジリエンス、アクセス管理ツール一覧、データインベントリ | security | [security](references/security/README.md) |

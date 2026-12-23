@@ -113,9 +113,11 @@ export class TcpSession extends DurableObject<Env> {
 
 - RPC is supported as of compatibility date 2024-04-03; RPC methods are preferred over `fetch()` when the application does not follow an HTTP request/response flow.
 - `webSocketClose` and compatibility dates: with the `web_socket_auto_reply_to_close` compatibility flag (enabled by default on compatibility dates on or after `2026-04-07`) the runtime sends the reciprocal Close frame and moves `readyState` to `CLOSED` before the handler runs; calling `ws.close()` is then safe and silently ignored. On older compatibility dates you must call `ws.close(code, reason)` inside the handler, otherwise clients see `1006` abnormal-closure errors.
+- `webSocketClose` is not a shutdown hook (see [durable-object-lifecycle.md](./durable-object-lifecycle.md)). A client reporting `1006` does not establish whether this handler ran. For recovery guidance see Handle disconnects in [websockets.md](./websockets.md).
+- `alarmInfo` also has `scheduledTime` according to the Alarms API page (the base class page lists only the two properties above); see [alarms.md](./alarms.md).
 - Compatibility flags are set in the Wrangler configuration; the flags and `wrangler` options themselves are documented in the cloudflare-wrangler skill, and the Worker-side handler model in cloudflare-workers.
 - The Agents SDK is built on Durable Objects and is covered by the cloudflare-agents skill (https://developers.cloudflare.com/agents/).
-- Source: https://developers.cloudflare.com/durable-objects/api/base/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/durable-objects/api/base/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

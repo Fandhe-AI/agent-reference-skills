@@ -36,14 +36,14 @@ Subrequest limit raised:
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| Workflow class definitions per script | size | Free: 3MB max script size; Paid: 10MB | Per Worker size limits |
+| Workflow class definitions per script | size | Free and Paid: 64 MiB max script size (uncompressed) | Per Worker size limits |
 | Total scripts per account | count | Free: 100; Paid: 500 (shared with Worker script limits) | — |
 | Compute time per step | time | Free: 10 ms; Paid: 30 seconds (default), configurable to 5 minutes of active CPU time | CPU time, not I/O wait |
 | Duration (wall clock) per step | time | Unlimited on both | For example waiting on network I/O or a database |
 | Maximum non-stream step result per step | size | 1 MiB (2^20 bytes) on both | Streamed JS output is also supported |
 | Maximum event payload size | size | 1 MiB (2^20 bytes) on both | — |
 | Maximum state persisted per Workflow instance | size | Free: 100MB; Paid: 1GB | Includes persisted bytes from streamed step outputs |
-| Maximum `step.sleep` duration | time | 365 days (1 year) on both | — |
+| Maximum `step.sleep`, `step.sleepUntil`, and `step.waitForEvent` timeout duration | time | 5 years on both | — |
 | Maximum steps per Workflow | count | Free: 1,024; Paid: 10,000 (default), configurable up to 25,000 | `step.sleep` does not count |
 | Maximum Workflow executions | count | Free: 100,000 per day (shared with Workers daily limit); Paid: Unlimited | — |
 | Concurrent Workflow instances per account | count | Free: 100; Paid: 50,000 | `waiting` and `paused` instances do not count |
@@ -92,10 +92,10 @@ export default defineConfig({
 	},
 });
 ```
-- Source: https://developers.cloudflare.com/workflows/reference/limits/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workflows/reference/limits/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 - Exceeding CPU time throws `Error: Worker exceeded CPU time limit.` (`exceededCpu` in `wrangler tail`, `exceededResources` in Workers metrics). Exceeding subrequests throws `Error: Too many subrequests.` (`exception` in `wrangler tail`). Workers Free keeps 50 external subrequests and 1,000 subrequests to Cloudflare services per invocation.
 - A Workflow instance can run forever as long as each step stays within the CPU limit and the step count limit. For large binary output in JavaScript, return a `ReadableStream<Uint8Array>`; for very large or long-lived artifacts use external storage such as R2.
-- Request a higher limit with Cloudflare's Limit Increase Request Form (linked from the official page).
+- Request a higher limit from Limits in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage; **Settings** > **Limits** under **Manage account**): select **Request increase**, then the product and limit (select **Other** if the limit is missing).
 - Historical values (4,500 concurrent instances in 2025, 1,024 steps in late 2024) are in [changelog.md](./changelog.md); the table above is current.
 
 ## Related

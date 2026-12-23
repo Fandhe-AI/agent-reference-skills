@@ -28,9 +28,11 @@ struct DocumentView: View {
 - Each scene has its own isolated storage — data is not shared across scenes.
 - Store only lightweight data (not large model data).
 - Data is **destroyed** when a scene is explicitly closed (iPadOS switcher dismiss, macOS window close) — do not store sensitive data.
-- Supported value types mirror `AppStorage`: `Bool`, `Int`, `Double`, `String`, `URL`, `Data`, and `RawRepresentable` types.
+- Main supported value types: `Bool`, `Int`, `Double`, `String`, `URL`, `Data`, `Date` (iOS 18.0+ / macOS 15.0+ / tvOS 18.0+ / watchOS 11.0+ / visionOS 2.0+), and `RawRepresentable` types whose `RawValue` is `Int` or `String`.
 - `projectedValue` is a `Binding<Value>` accessible via `$`.
 - Conforms to `DynamicProperty`.
+- Source: https://developer.apple.com/documentation/swiftui/scenestorage/init(wrappedvalue:_:)-3a2up (DocC JSON fetched 2026-12-24)
+- Source: https://developer.apple.com/documentation/swiftui/scenestorage/init(wrappedvalue:_:) (DocC JSON fetched 2026-12-24)
 
 ## Related
 
