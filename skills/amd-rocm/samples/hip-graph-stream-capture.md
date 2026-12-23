@@ -4,6 +4,8 @@ Record a sequence of asynchronous operations on a stream into a `hipGraph_t` wit
 
 The complete sample:
 
+Adapted (not in the official docs): `HIP_CHECK` exits on an error instead of continuing.
+
 ```cpp
 #include <hip/hip_runtime.h>
 
@@ -18,6 +20,7 @@ The complete sample:
     if (status != hipSuccess) {                                                \
       std::cerr << "HIP error " << status << ": " << hipGetErrorString(status) \
                 << " at " << __FILE__ << ":" << __LINE__ << std::endl;         \
+      std::exit(EXIT_FAILURE);                                                 \
     }                                                                          \
   }
 
@@ -154,7 +157,7 @@ int main() {
 - Synchronous calls that are implicitly assigned to the default stream, such as `hipMalloc`, `hipMemcpy`, and `hipFree`, are not permitted during capture and return an error. Use the asynchronous versions.
 - Host code is executed immediately and not captured unless it is assigned to the stream with `hipLaunchHostFunc`.
 - Launching a graph takes a single call, and most of the initialization is done beforehand, which reduces the overhead of launching the same work repeatedly.
-- `HIP_CHECK` in this sample prints the error and continues; it does not exit.
+- Adapted: the official macro prints the error and continues, so a failed call would leave later statements working on uninitialized pointers or handles. The added `std::exit(EXIT_FAILURE);` is the line that the official `HIP_CHECK` has in the multi-GPU sample <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/Multi-Device-Management/p2p_memory_access/main.hip>.
 - This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent is covered by the separate nvidia-cuda skill's `cuda-graph-stream-capture.md`.
 - Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/HIP-Graphs/graph_capture/main.hip> (MIT License)
 - Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/hip_runtime_api/hipgraph.rst>

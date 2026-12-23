@@ -44,6 +44,7 @@ __device__ __hip_fp8_storage_t d_convert_float_to_fp8(
 - RDNA4 supports fp8 (`e4m3`/`e5m2`, non-`_fnuz`) on its matrix cores; RDNA2 and RDNA3 support no fp4, fp6 or fp8 type.
 - Integer types (int8-int64) and the fp16, bf16, fp32 and fp64 types are supported across every listed generation; only the reduced-precision fp4/fp6/fp8 matrix types vary.
 - `tensorfloat32` has no HIP C++ type. The official table lists it as an internal matrix-core type on CDNA3 and CDNA4, and hipBLASLt offers it as an internal compute type only. On CDNA4 it is not a hardware format: the CDNA 4 white paper says it is supported through software emulation using BF16. Source: https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf
+- The types and support levels here describe AMD CDNA/RDNA hardware and are distinct from NVIDIA tensor core precision support, which is defined per compute capability.
 
 ## Related
 

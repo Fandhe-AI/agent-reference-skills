@@ -4,9 +4,12 @@ Allocate memory accessible from both host and device with `hipMallocManaged`, th
 
 Managed memory with prefetching (the complete sample):
 
+Adapted (not in the official docs): `HIP_CHECK` exits on an error instead of continuing, and `<cstdlib>` is included for it.
+
 ```cpp
 #include <hip/hip_runtime.h>
 
+#include <cstdlib>
 #include <iostream>
 
 #define HIP_CHECK(expression)                                                  \
@@ -15,6 +18,7 @@ Managed memory with prefetching (the complete sample):
     if (err != hipSuccess) {                                                   \
       std::cerr << "HIP error: " << hipGetErrorString(err) << " at "           \
                 << __LINE__ << "\n";                                           \
+      std::exit(EXIT_FAILURE);                                                 \
     }                                                                          \
   }
 
@@ -89,7 +93,8 @@ Memory advice, from the `main()` of a second sample that uses the same `a`, `b`,
 ## Notes
 
 - With HMM support and `HSA_XNACK=1`, managed memory is placed at first touch and migrates on page faults. Without them it is allocated as pinned host memory, and the device accesses it with zero copy.
-- `hipMallocManaged` can be used without `HSA_XNACK=1`, but access-driven migration is then disabled; the HIP documentation calls the variable and a driver with HMM support essential for managed memory to function properly. Passing memory from `new` or `malloc()` to a kernel does: it works on CDNA2 and later only, with `HSA_XNACK=1` and a kernel that supports HMM, and not on CDNA2 in SR-IOV configurations. The official `standard_unified_memory` sample shows that case.
+- `hipMallocManaged` can be used without `HSA_XNACK=1`, but access-driven migration is then disabled; the HIP documentation calls the variable and a driver with HMM support essential for managed memory to function properly. Passing memory from `new` or `malloc()` to a kernel, in contrast, requires `HSA_XNACK=1` and a Linux kernel that supports HMM; it works on CDNA2 and later only, and not on CDNA2 in SR-IOV configurations. The official `standard_unified_memory` sample shows that case.
+- Adapted: the official macro prints the error and continues, so a failed call would leave later statements working on uninitialized pointers or handles. The added `std::exit(EXIT_FAILURE);` is the line that the official `HIP_CHECK` has in the multi-GPU sample <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/Multi-Device-Management/p2p_memory_access/main.hip>.
 - Prefetching is not always an optimization and can slow down execution; the HIP documentation recommends profiling.
 - `hipMemAdvise` gives the runtime hints about how the memory is used.
 - This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent is covered by the separate nvidia-cuda skill's `unified-memory.md`.

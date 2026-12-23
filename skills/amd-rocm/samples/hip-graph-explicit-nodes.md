@@ -4,6 +4,8 @@ Build a `hipGraph_t` node-by-node with `hipGraphAddKernelNode`, `hipGraphAddMemc
 
 The complete sample:
 
+Adapted (not in the official docs): `HIP_CHECK` exits on an error instead of continuing.
+
 ```cpp
 #include <hip/hip_runtime.h>
 
@@ -18,6 +20,7 @@ The complete sample:
     if (status != hipSuccess) {                                                \
       std::cerr << "HIP error " << status << ": " << hipGetErrorString(status) \
                 << " at " << __FILE__ << ":" << __LINE__ << std::endl;         \
+      std::exit(EXIT_FAILURE);                                                 \
     }                                                                          \
   }
 
@@ -222,7 +225,7 @@ int main() {
 - The dependency array and count passed to each `hipGraphAdd{Type}Node` call define the edges of the graph; the order of the calls does not.
 - `hipGraphAddMemAllocNode` writes the device address to the `dptr` member of its parameters, so the sample can pass `allocArrayAParams.dptr` to the nodes it adds afterwards.
 - `args` and `h_array` must stay alive until the launched graph has finished, because the host node and the copy nodes refer to them.
-- `HIP_CHECK` in this sample prints the error and continues; it does not exit.
+- Adapted: the official macro prints the error and continues, so a failed call would leave later statements working on uninitialized pointers or handles. The added `std::exit(EXIT_FAILURE);` is the line that the official `HIP_CHECK` has in the multi-GPU sample <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/Multi-Device-Management/p2p_memory_access/main.hip>.
 - This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent is covered by the separate nvidia-cuda skill's `cuda-graph-explicit-nodes.md`.
 - Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/HIP-Graphs/graph_creation/main.hip> (MIT License)
 - Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/hip_runtime_api/hipgraph.rst>
