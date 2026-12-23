@@ -40,7 +40,7 @@ jobs:
 - Not for debugging native code locally (use local builds or your own tooling).
 - `eas build --local` runs builds on your machine.
 - Infrastructure: Android builds run on Linux runners hosted in Google Cloud Platform; iOS builds run on macOS runners hosted in Expo's macOS cloud.
-- The docs page shows an "Expo Simulators" callout (cloud Android and iOS simulators for you and your agents; https://docs.expo.dev/eas/simulators/get-started/) from 2026-11-12 18:00 UTC; it is not covered by this skill (source: docs/ui/components/SimulatorsLaunchCallout/index.tsx at tag expo@58.0.25).
+- The docs page shows an "Expo Simulators" callout (cloud Android and iOS simulators for you and your agents; https://docs.expo.dev/eas/simulators/get-started/) from 2026-11-12 18:00 UTC; see the [Expo Simulators pages](../eas-simulators/get-started.md) (source: docs/ui/components/SimulatorsLaunchCallout/index.tsx at tag expo@58.0.25).
 - The source page also advertises an Expo agent-tooling package; it is out of scope here.
 - Source: https://docs.expo.dev/build/introduction/ (docs/pages/build/introduction.mdx at tag expo@58.0.25).
 
