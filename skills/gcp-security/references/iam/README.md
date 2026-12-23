@@ -10,6 +10,7 @@
 | Cloud Key Management Service | 33 roles, permission index: 86 rows | [cloudkms.md](./cloudkms.md) |
 | Artifact Analysis | 10 roles, permission index: 16 rows | [containeranalysis.md](./containeranalysis.md) |
 | Container Scanning | 1 role | [containerscanning.md](./containerscanning.md) |
+| Fault Injection Testing | 3 roles, permission index: 40 rows | [faulttesting.md](./faulttesting.md) |
 | Identity-Aware Proxy | 10 roles, permission index: 41 rows | [iap.md](./iap.md) |
 | On-Demand Scanning API | 2 roles, permission index: 8 rows | [ondemandscanning.md](./ondemandscanning.md) |
 | Parameter Manager | 10 roles, permission index: 28 rows | [parametermanager.md](./parametermanager.md) |

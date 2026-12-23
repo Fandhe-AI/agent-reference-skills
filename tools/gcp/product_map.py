@@ -53,7 +53,7 @@ a('gcp-hybrid-migration','vmmigration migrationcenter cloudmigration gdchardware
 a('gcp-vmware-engine','vmwareengine')
 # 対象外: endpointsportal（Cloud Endpoints Portal は 2023-03-21 に終了）、rapidmigrationassessment（Rapid Migration Assessment は 2025-06-30 に終了）
 a('OUT','endpointsportal rapidmigrationassessment')
-a('OUT','datastudio cloudtestservice cloudtoolresults devicestreaming firebase firebaseabt firebaseanalytics firebaseappcheck firebaseappdistro firebaseapphosting firebaseauth firebasecloudmessaging firebasecrash firebasedatabase firebasedataconnect firebasedynamiclinks firebaseextensions firebaseextensionspublisher firebasehosting firebaseinappmessaging firebasemessagingcampaigns firebaseml firebasemods firebaseperformance firebaserules firebasestorage firebasevertexai fcmdata chat gsuiteaddons workspacemarketplace looker chronicle chroniclesm healthcare carestudio lifesciences financialservices issuerswitch androidmanagement mapsadmin mapsanalytics mapsplatformdatasets earth earthengine nestconsole proximitybeacon gameservices enterpriseknowledgegraph marketplacesolutions paymentsresellersubscription readerrevenuesubscriptionlinking subscribewithgoogledeveloper spectrumsas blockchainnodeengine blockchainvalidatormanager  actions browser aiedgeportal remotingcloud cloudconfig  ')
+a('OUT','datastudio cloudtestservice cloudtoolresults devicestreaming firebase firebaseabt firebaseanalytics firebaseappcheck firebaseappdistro firebaseapphosting firebaseauth firebasecloudmessaging firebasecrash firebasedatabase firebasedataconnect firebasedynamiclinks firebaseextensions firebaseextensionspublisher firebasehosting firebaseinappmessaging firebasemessagingcampaigns firebaseml firebasemods firebaseperformance firebaserules firebasestorage firebasevertexai fcmdata chat gsuiteaddons workspacemarketplace looker chronicle chroniclesm healthcare carestudio lifesciences financialservices issuerswitch androidmanagement mapsadmin mapsanalytics mapsplatformdatasets earth earthengine nestconsole proximitybeacon gameservices enterpriseknowledgegraph marketplacesolutions paymentsresellersubscription readerrevenuesubscriptionlinking subscribewithgoogledeveloper spectrumsas blockchainnodeengine blockchainvalidatormanager  actions aiedgeportal remotingcloud cloudconfig  ')
 
 # Discovery API 名 → 担当スキル（IAM サービス名と一致しないもの）
 D = {}
@@ -87,6 +87,10 @@ def skill_for_api(api):
     return D.get(api) or P.get(api)
 
 # 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
+a('gcp-foundation','workloadidentity fpnv browser')
+a('gcp-security','faulttesting')
+a('gcp-security-compliance','externalexposure threatintelligence wiz workspacekeyaccess')
+a('gcp-storage','ftp storagebatchoperations')
 a('gcp-agent-platform','agentgateway agentidentity iamconnectors agentregistry mcp generativelanguage businessaicode')
 
 # 2026-12-23 追加分。製品ページで所属を確認できないサービスは、生成ページの Notes に推定と記す
