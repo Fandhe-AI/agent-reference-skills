@@ -61,6 +61,8 @@ A `deployModel` request body with `dedicatedResources.machineSpec` (from the aut
 
 ### Machine types: CPU, N1
 
+Using a CPU-only N1 machine type in `me-west1` isn't supported.
+
 | Name | vCPUs | Memory (GB) |
 |---|---|---|
 | `n1-standard-2` | 2 | 7.5 |

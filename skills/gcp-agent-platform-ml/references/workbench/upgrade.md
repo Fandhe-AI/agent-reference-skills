@@ -15,6 +15,16 @@ gcloud workbench instances upgrade example-instance \
   --location=us-central1-a
 ```
 
+Without `--image-family`, the instance is upgraded to the latest image in its current image family. To move to another image family (for example from `workbench-instances` to `workbench-instances-2603`) without recreating the instance, specify the target family. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions:
+
+```bash
+gcloud workbench instances upgrade INSTANCE_NAME \
+  --location=LOCATION \
+  --image-family=projects/IMAGE_PROJECT/global/images/family/IMAGE_FAMILY
+```
+
+`IMAGE_PROJECT` is the project that hosts the image family (for example `cloud-notebooks-managed`), and `IMAGE_FAMILY` is the target family (for example `workbench-instances-2603`).
+
 Console: **Instances** page, click the instance name, **Upgrade** on the **Instance details** page, confirm your data is backed up, then **Upgrade**. To roll back, use **Rollback** under **Upgrade history**; the instance is rolled back to the previous version.
 
 Check whether an instance can be upgraded, using the Python client library (`notebooks_v2`; authenticate with Application Default Credentials).
@@ -175,12 +185,14 @@ def rollback_instance(
 - Backward compatibility isn't guaranteed: make a copy of your data before upgrading, and check the release notes first. Upgrades can affect user operations that are running.
 - An upgrade replaces the boot disk (the data disk is kept); try upgrade and rollback in a disposable project first. If upgrading isn't an option, migrate your data to a new instance.
 - pip libraries installed with the `--user` flag go to `/home/jupyter/` and are preserved. In a kernel created from a custom container, pip or Conda libraries persist only while the kernel runs; add installations to your Dockerfile for persistent libraries, or use `--user` to persist them until instance restart.
-- Workbench only upgrades an instance if there is a newer environment version for the VM image it is based on; the version is shown in the **Version** column.
+- Upgrading across image families with Terraform isn't supported; use the gcloud CLI. A new family can change the OS, Python version and frameworks, so back up your data and test first.
+- Within the current image family, Workbench only upgrades an instance if there is a newer environment version for the VM image it is based on; the version is shown in the **Version** column.
 - To check for a newer version in the Console, open **VM details > View in Compute Engine**; the message "This instance needs to be upgraded" appears if one is available.
-- The gcloud command above is from the gcloud help; the Python samples are from the source page.
+- The first gcloud command above is from the gcloud help, and the `--image-family` one from the manage-image-versions page; the Python samples are from the source page.
 - Instances that have Secure Boot enabled and use a custom container that runs on Container-Optimized OS (COS) can be upgraded and rolled back (November 16, 2026). Workbench replaces the VM during these operations: the instance keeps its name, data disk and reserved IP addresses, and gets a new Compute Engine VM ID and new ephemeral IP addresses. If the replacement VM can't be created, the instance enters the `ORPHANED` state; retry the upgrade or roll back.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/upgrade (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/manage-image-versions (upgrade across image families; retrieved 2026-12-24)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/upgrade (gcloud 593.0.0 help)
 
 ## Related

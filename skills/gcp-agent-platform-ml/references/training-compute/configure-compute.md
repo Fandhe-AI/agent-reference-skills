@@ -99,6 +99,7 @@ N1 machine types (empty = not supported):
   - `HyperparameterTuningJob`: `HyperparameterTuningJob.trialJobSpec.workerPoolSpecs` (gcloud: `--config` on `gcloud ai hp-tuning-jobs create`)
   - `TrainingPipeline` without hyperparameter tuning: `TrainingPipeline.trainingTaskInputs.workerPoolSpecs`
   - `TrainingPipeline` with hyperparameter tuning: `TrainingPipeline.trainingTaskInputs.trialJobSpec.workerPoolSpecs`
+- Corrected from the official docs: the source writes `gcloud ai hpt-tuning-jobs create`; the command group in the gcloud reference is `gcloud ai hp-tuning-jobs`.
 - GPU requirements: GPUs require an A2, N1 or G2 machine type per the prose (the compatibility table also lists A3, A4, A4X and G4). Smaller machine types such as `n1-highmem-2` with GPUs might cause logging to fail for some workloads because of CPU constraints; if logs stop, choose a larger machine type. The GPU type must be available in the job's location, and the configuration must provide enough vCPUs and memory (for example `n1-standard-32` has 32 vCPUs and 120 GB, each `NVIDIA_TESLA_V100` provides up to 12 vCPUs and 76 GB, so at least 4 V100 are needed). 4 `NVIDIA_TESLA_P100` provide only up to 64 vCPUs and up to 208 GB in all regions and zones.
 - Machine types (`machineSpec.machineType`) (Each replica runs on a separate VM of the given type. `*` = must be used with certain GPUs or TPUs. `†` = available only in `us-central1`, `us-east1` and `us-west1`.):
   - A4X (`*`): `a4x-highgpu-4g`
@@ -153,7 +154,7 @@ N1 machine types (empty = not supported):
   - `a3-megagpu-8g`: Hardware: 8 NVIDIA H100 GPUs; Networking: GPUDirect-TCPXO; up to 200 Gbps on the primary NIC; 8 secondary NICs, each up to 200 Gbps for GPU data transfer
   - `a4x-highgpu-4g`: Hardware: 4 GB200 GPUs; Networking: GPUDirect-RDMA (RoCE); 2 host NICs at 400 Gbps; 6 NICs up to 2400 Gbps for GPU data transfer
   - `a3-ultragpu-8g`, `a4-highgpu-8g`: Hardware: 8 NVIDIA H200 / B200 GPUs; Networking: GPUDirect-RDMA (RoCE); 2 host NICs at 400 Gbps; 8 NICs up to 3200 Gbps for GPU data transfer
-- Boot disk (`diskSpec`):
+- Boot disk (`diskSpec`); data written to the boot disk is temporary and can't be retrieved after training completes:
   - `diskSpec.bootDiskType`: Values: `pd-standard`, `pd-ssd`, `hyperdisk-balanced`; Default: `pd-ssd`; `hyperdisk-balanced` for `a3-ultragpu-8g`, `a4-highgpu-8g` and the N4D, C4 and C4D machine types
   - `diskSpec.bootDiskSizeGb`: Values: integer from 100 to 64,000 inclusive; Default: `100`
 - The source also shows Console steps and Java, Node.js and Python (`aiplatform.gapic.JobServiceClient`) CustomJob samples; they were omitted. The gapic samples use `NVIDIA_TESLA_K80`, which the `aiplatform` v1 Discovery document describes as "Deprecated: Nvidia Tesla K80 GPU has reached end of support, see https://cloud.google.com/compute/docs/eol/k80-eol."
