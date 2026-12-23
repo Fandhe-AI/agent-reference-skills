@@ -226,7 +226,7 @@ Delete a backend (this disables its domains and deletes the Cloud Run service):
 firebase apphosting:backends:delete BACKEND_ID --project PROJECT_ID
 ```
 
-Then remove the images in `firebaseapphosting-images` in Artifact Registry and the secrets with `apphosting` in the name, after checking that no other backend uses them.
+Then, optionally, delete the image of this backend (only this one) in `firebaseapphosting-images` in Artifact Registry, and delete the secrets with `apphosting` in the name after checking that no other backend uses them.
 
 ## Options / Props
 
@@ -255,7 +255,7 @@ Then remove the images in `firebaseapphosting-images` in Artifact Registry and t
 - The CLI commands `apphosting:backends:create` and `delete` need `firebase-tools` 13.15.4 or later.
 - Corrected: the official page repeats the "Variable hierarchy" section and writes `firebase_config json` and `firebase_webapp_config` there; the two sections are merged and use `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG`.
 - Adapted: the `fetchData` example checks `response.ok`, because `fetch` does not reject on HTTP error statuses.
-- Corrected: the `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG` samples have leftover markup on the official page (backticks around the bucket name, and a `</span>` in the second one), which makes the JSON invalid.
+- Corrected: the `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG` samples have leftover markup on the official page: backticks inside the bucket name string (a wrong value) in both, and a trailing `</span>` in the second one, which makes that JSON invalid.
 - Corrected: the official `apphosting:secrets:grantaccess` command names no backend or user. `firebase-tools` 16.0.1 requires `--backend` or `--emails`.
 - Corrected: the `gcloud` grants follow `firebase-tools` 16.0.1 (`lib/apphosting/secrets/index.js`), which gives `secretAccessor` to the build and run service accounts, `viewer` to the build service account, and `secretVersionManager` to the service agent. Cloud Run requires `secretAccessor` on the [service identity](https://docs.cloud.google.com/run/docs/configuring/services/secrets).
 - Source: https://firebase.google.com/docs/app-hosting/configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

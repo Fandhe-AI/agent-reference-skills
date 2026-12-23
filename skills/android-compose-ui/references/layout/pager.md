@@ -18,6 +18,8 @@ public fun HorizontalPager(
     userScrollEnabled: Boolean = true,
     reverseLayout: Boolean = false,
     key: ((index: Int) -> Any)? = null,
+    pageNestedScrollConnection: NestedScrollConnection =
+        PagerDefaults.pageNestedScrollConnection(state, Orientation.Horizontal),
     snapPosition: SnapPosition = SnapPosition.Start,
     overscrollEffect: OverscrollEffect? = rememberOverscrollEffect(),
     bringIntoViewSpec: BringIntoViewSpec = PagerDefaults.bringIntoViewSpec(state),
@@ -55,6 +57,7 @@ HorizontalPager(state = pagerState) { page ->
 | `userScrollEnabled` | `Boolean` | `true` | Whether user gestures can scroll. |
 | `reverseLayout` | `Boolean` | `false` | Reverses layout direction. |
 | `key` | `((index: Int) -> Any)?` | `null` | Stable key per page. |
+| `pageNestedScrollConnection` | `NestedScrollConnection` | `PagerDefaults.pageNestedScrollConnection(state, Orientation.Horizontal)` | How the pager interacts with nested scrolling; `VerticalPager` defaults to `Orientation.Vertical`. |
 | `snapPosition` | `SnapPosition` | `SnapPosition.Start` | Where a settled page snaps within the viewport. |
 | `bringIntoViewSpec` | `BringIntoViewSpec` | `PagerDefaults.bringIntoViewSpec(state)` | Overrides how pages are scrolled into view. Added in Compose Foundation 1.13.0-alpha01; not in 1.12.1. |
 | `pageContent` | `@Composable PagerScope.(page: Int) -> Unit` | — | Content for each page. |
@@ -71,9 +74,9 @@ HorizontalPager(state = pagerState) { page ->
 
 - Distinct from the Paging 3 `Pager` class (`androidx.paging.Pager`) documented in the `android-architecture` skill — that one produces paginated data streams, this one lays out swipeable pages.
 - `PagerState` key members: `currentPage: Int` (closest page to snapped position), `currentPageOffsetFraction: Float` (-0.5..0.5), `pageCount: Int`, `suspend fun animateScrollToPage(page, pageOffsetFraction, animationSpec)`, `suspend fun scrollToPage(page, pageOffsetFraction)`.
-- `VerticalPager` mirrors `HorizontalPager` with `horizontalAlignment` in place of `verticalAlignment`.
+- `VerticalPager` mirrors `HorizontalPager` with `horizontalAlignment` in place of `verticalAlignment`, and its `pageNestedScrollConnection` default uses `Orientation.Vertical` instead of `Orientation.Horizontal`.
 - Package: `androidx.compose.foundation.pager`.
-- Source: https://developer.android.com/jetpack/androidx/releases/compose-foundation (1.13.0-alpha01, retrieved 2026-12-10); the `bringIntoViewSpec` parameter is verified in the 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar) and absent from 1.12.1.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-foundation (1.13.0-alpha01, retrieved 2026-12-10); the `bringIntoViewSpec` parameter is verified in the 1.13.1 sources jar (https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar) and absent from 1.12.1. The `HorizontalPager` / `VerticalPager` parameter lists were re-checked against the same jar (retrieved 2026-12-24).
 
 ## Related
 

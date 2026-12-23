@@ -33,19 +33,22 @@ intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE
 | Background activity launch hardening for `IntentSender` | target 37 | Migrate away from `MODE_BACKGROUND_ACTIVITY_START_ALLOWED` to granular modes such as `MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE`. |
 | Orientation, resizability, aspect-ratio restrictions ignored on large screens (sw >= 600dp) | target 37 (the opt-out available when targeting SDK 36 is no longer available) | Support all orientations and resizable windows. |
 | `ACCESS_LOCAL_NETWORK` runtime permission | target 37 | See the Nearby Devices Permissions page. |
+| No activity restart by default for `CONFIG_KEYBOARD`, `CONFIG_KEYBOARD_HIDDEN`, `CONFIG_NAVIGATION`, `CONFIG_TOUCHSCREEN`, `CONFIG_COLOR_MODE`, and desk-mode `CONFIG_UI_MODE` changes | Android 17 (`targetSdkVersion` condition not stated) | Handle them in `onConfigurationChanged()`, or declare `android:recreateOnConfigChanges`. See the Configuration Changes page. |
+| Widget `RemoteViews` bitmap memory limit | target 37 (lower targets only get a warning log) | Downsample widget images. See the Glance widget-updates page. |
 | Handoff | new feature | Call `setHandoffEnabled()` on the activity and implement `onHandoffActivityDataRequested()` returning a `HandoffActivityData`. |
 | Live Update semantic color API | new feature | See the Live Update page. |
 
 ## Notes
 
-- Source: https://developer.android.com/about/versions/17/behavior-changes-all (fetched 2026-11-14).
-- Source: https://developer.android.com/about/versions/17/behavior-changes-17 (fetched 2026-11-14).
-- Source: https://developer.android.com/about/versions/17/features (fetched 2026-11-14).
 - The official behavior-changes page spells the heading "usesClearTraffic deprecation plan" while the text refers to `usesCleartextTraffic`; the manifest attribute is `android:usesCleartextTraffic`.
 - The official text for the implicit URI grant change says the system stops granting automatically "starting in Android 18"; Android 17 itself still grants.
 - The official features page for Handoff names only `setHandoffEnabled()`, `onHandoffActivityDataRequested()`, and `HandoffActivityData`; no code sample is published there.
 - Certain apps (for example the default SMS app and connected device companion apps) are exempt from the SMS OTP delay.
-- Other Android 17 behavior changes (memory limits, keystore limits, cross-profile loopback traffic, background audio hardening, Bluetooth, ECH) are outside this skill's scope.
+- Other Android 17 behavior changes are outside this skill's scope. All apps: app memory limits, per-app keystore limits, cross-profile loopback traffic blocking, touchpad relative events during pointer capture, background audio hardening (base restrictions), Bluetooth re-pairing. Target 37: lock-free `MessageQueue`, unmodifiable static final fields, complex IME physical keyboard typing accessibility, ECH, hiding passwords from physical devices, certificate transparency by default, safer native dynamic code loading, Contacts Provider 2 PII column restrictions and strict SQL checks, `setContentCaptureEnabled` deprecation, background audio hardening (stricter foreground-service requirements), `BluetoothSocket.read()` behavior for RFCOMM.
+- Source: https://developer.android.com/guide/topics/resources/runtime-changes (activity-restart row; fetched 2026-12-23).
+- Source: https://developer.android.com/about/versions/17/behavior-changes-17 (widget-limit row and out-of-scope list fetched 2026-12-23; other rows fetched 2026-11-14).
+- Source: https://developer.android.com/about/versions/17/behavior-changes-all (out-of-scope list fetched 2026-12-23; table rows fetched 2026-11-14).
+- Source: https://developer.android.com/about/versions/17/features (fetched 2026-11-14).
 
 ## Related
 
@@ -53,3 +56,4 @@ intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE
 - [common-intents](./common-intents.md)
 - [configuration-changes](./configuration-changes.md)
 - [background-activity-launch](./background-activity-launch.md)
+- [widget-updates](../glance-widgets/widget-updates.md)

@@ -4,7 +4,9 @@ source: https://orm.drizzle.team/docs/cache
 
 # Cache
 
-Drizzle sends every query straight to your database by default. There is no hidden caching or invalidation unless you opt in. The default strategy is `explicit` (`global: false`); flipping to `all` (`global: true`) makes every select look in cache first.
+**Not available on `drizzle-orm@1.0.0-rc.6`: this page applies to rc.5 and earlier only (see Notes).**
+
+Drizzle sends every query straight to your database by default. There is no hidden caching or invalidation unless you opt in. The default strategy is `explicit` (`global: false`); flipping to `all` (`global: true`) makes every select and relational query look in cache first.
 
 ## Signature / Usage
 
@@ -51,6 +53,26 @@ await db.$cache.invalidate({ tables: ["usersTable", "postsTable"] });
 await db.$cache.invalidate({ tags: ["custom_key", "custom_key1"] });
 ```
 
+Relational-query caching, including the effect of `global: true` on relational queries, applies to rc.5 only: rc.4 and earlier do not cache relational queries.
+
+Relational queries use the same cache; set `withCache` in the root config of `findMany` or `findFirst`. With `global: false` (default), pass `withCache: true`:
+
+```ts
+const res = await db.query.users.findMany({
+  with: { posts: true },
+  withCache: true,
+});
+```
+
+With `global: true`, pass `withCache: false` to send the query to the database:
+
+```ts
+const res = await db.query.users.findMany({
+  with: { posts: true },
+  withCache: false,
+});
+```
+
 Custom cache implementations extend the `Cache` class and implement `strategy()`, `get()`, `put()`, and `onMutate()`:
 
 ```ts
@@ -81,7 +103,10 @@ const db = drizzle(process.env.DB_URL!, { cache: new TestGlobalCache() });
 
 - The `upstashCache()` helper wires Drizzle to Upstash Redis; the underlying Upstash Redis client/API itself is covered by the separate `upstash` skill
 - Not handled by the cache extension: raw queries (`db.execute(sql\`...\`)`) and queries inside transactions
-- Temporary limitations (may be lifted): Relational Queries (`db.query.*.findMany()`), AWS Data API drivers, and views are not cached
+- Temporary limitations (may be lifted): AWS Data API drivers and views are not cached
+- A cached relational query is invalidated like a cached select: a mutation on any table the query reads, including tables of nested relations, removes it from the cache.
+- `withCache` on relational queries takes only `true` or `false`. For a custom `tag`, `config` or `autoInvalidate`, use a select query with `.$withCache()`.
+- Dialect differences (official pages at docs commit db7f140): `cockroach` and `mssql` have no relational-query section and list relational queries as not yet supported. `sqlite` lists `batch` in `d1` / `libsql` as not handled, and `better-sqlite3`, Durable Objects and Expo SQLite as not yet supported. `singlestore` carries the same `batch` limitation text (naming `d1` and `libsql`). The AWS Data API limitation appears on the pg page.
 - Transcribed from `pg/cache.mdx` (pg is the canonical dialect)
 
 ### rc.5 changes
@@ -97,8 +122,9 @@ db.query.users.findMany({ with: { posts: true }, withCache: true })
 ### rc.6 changes
 
 - Migration (rc.5 → rc.6): query caching was removed from `drizzle-orm`: the `drizzle-orm/cache/core` and `drizzle-orm/cache/upstash` modules, the `cache` option of the `drizzle()` constructors, `db.$cache`, `.$withCache()` of select queries, the `withCache` option of relational queries, the `EffectCache` service of the Effect drivers and the `drizzle-orm/used-tables` module (rc.6 release notes, "Breaking changes").
-- Source inconsistency: the official `pg/cache.mdx` page (docs commit 5b71f3f) is unchanged and still documents `upstashCache()` / `global` / `$withCache()`, but the rc.6 release notes list the removal and the published `drizzle-orm@1.0.0-rc.6` package (checked with `npm pack`) has no `./cache/*` or `./used-tables` entry in `package.json` `exports` and no `upstashCache` / `$withCache` declaration. The page body and the rc.5 section above are kept verbatim and apply to rc.5 and earlier only; on rc.6 these APIs are not available.
+- Source inconsistency: the official cache pages at docs commit db7f140 gained a relational-queries section and still document `upstashCache()` / `global` / `$withCache()` / `withCache`, but the rc.6 release notes list the removal and the published `drizzle-orm@1.0.0-rc.6` package (checked with `npm pack`, 2026-12-24) has no `./cache/*` or `./used-tables` entry and no `upstashCache` / `$withCache` declaration. The page body and the rc.5 section above apply to rc.5 and earlier only; on rc.6 these APIs are not available.
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc6 (docs repo commit 5b71f3f, retrieved 2026-12-10)
+- Source: https://orm.drizzle.team/docs/cache (docs repo commit db7f140, retrieved 2026-12-24; transcribed from pg/cache.mdx)
 
 ## Related
 
