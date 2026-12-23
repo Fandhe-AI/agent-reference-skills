@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys, https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys, https://platform.claude.com/docs/en/manage-claude/enterprise-admin-api-key-scopes / last verified: 2026-12-23 -->
 
 # Admin API keys and tokens
 
@@ -26,26 +26,18 @@ https://claude.ai/admin-settings/api-access
 https://admin.claude.com/api-keys
 ```
 
-Install the `ant` CLI (latest version required) on Linux/WSL:
+Install the `ant` CLI (latest version required; compare `ant --version` with the newest release at https://github.com/anthropics/anthropic-cli/releases) on macOS, Linux, or WSL.
 
-Adapted (not in the official docs): the official one-line `curl ... | sudo tar -xz -C /usr/local/bin` is split into download, inspect, and run, installs to the user directory without `sudo`, and stops on an unsupported architecture.
+Adapted (not in the official docs): the official one-line `curl -fsSL https://platform.claude.com/install/ant.sh | sh` is split into download, inspect, and run.
 
 ```bash
-VERSION=2.18.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-  *) echo "unsupported architecture: $(uname -m)" >&2; exit 1 ;;
-esac
 TMP=$(mktemp -d)
-curl -fsSL -o "${TMP}/ant.tar.gz" "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz"
-tar -tzf "${TMP}/ant.tar.gz"
-mkdir -p "${HOME}/.local/bin"
-tar -xzf "${TMP}/ant.tar.gz" -C "${HOME}/.local/bin" ant
+curl -fsSL -o "${TMP}/ant.sh" https://platform.claude.com/install/ant.sh
+less "${TMP}/ant.sh"
+sh "${TMP}/ant.sh"
 ```
 
-macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest` (Go 1.26.10 or later).
+macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest` (Go 1.26.11 or later).
 
 ## Options / Props
 
@@ -73,7 +65,7 @@ macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/an
 
 - Only a Console Admin API key (not a token) reads the Compliance API Activity Feed; only a token with the `org:admin` scope manages service accounts and federation
 - Enable the Compliance API before creating a Console key that must read the Activity Feed; a key created earlier cannot read it and must be replaced
-- Console key creation: **Create admin key**, name, select a key expiration, **Add**; the full secret is shown only once. A Console Admin API key created while the Safety Cases API is available to the organization can also read flagged messages and respond to Safety Cases, and that access cannot be left out, so limit who can create and hold a key
+- Console key creation: **Create admin key**, name, select a key expiration, **Add**; the full secret is shown only once. A Console Admin API key created while the Safety Cases API is available to the organization can also read and respond to that organization's Safety Cases, and that access cannot be left out, so limit who can create and hold a key
 - `org:admin` token: needs the admin role (service accounts: see the WIF reference permission boundaries). For automated jobs on a platform with an identity provider, use Workload Identity Federation with a federation rule that grants `org:admin`. `--admin` adds the `org:admin` scope to the scopes a sign-in already requests; the sign-in also makes the `admin` profile the active profile in all shells
 - Renew: the token in `ANTHROPIC_AUTH_TOKEN` is not renewed automatically. On 401, rerun the `export`; if it still fails, rerun `ant auth login` and `export`. Clean up with `ant profile activate default` (if another profile exists), `ant auth logout --profile admin`, or `ant auth logout --all` (removes every profile)
 - Organization webhooks need an `org:admin` token scoped to the default workspace or no workspace: use `--scope "org:admin"` instead of `--admin` and another profile name such as `webhooks`
@@ -85,7 +77,7 @@ macOS: `brew install anthropics/tap/ant`. From source: `go install github.com/an
 - Send a key or token as `Authorization: Bearer <credential>`; a key also works in `x-api-key`
 - Replace a key: create a new one, switch the program and check calls succeed, then delete the old one (Console: Admin keys page; Enterprise: API settings in claude.ai)
 - On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, use that platform's credentials instead of an Admin API key
-- Source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/admin-api-keys (retrieved 2026-12-23)
 
 ### Keys under Centralized Management
 

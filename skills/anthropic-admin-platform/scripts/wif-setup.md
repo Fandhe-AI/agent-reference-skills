@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/workload-identity-federation, https://platform.claude.com/docs/en/manage-claude/wif-admin-api, https://platform.claude.com/docs/en/api/admin/federation_issuers, https://platform.claude.com/docs/en/api/admin/federation_rules / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/workload-identity-federation, https://platform.claude.com/docs/en/manage-claude/wif-admin-api, https://platform.claude.com/docs/en/api/organization/federation/issuers/create, https://platform.claude.com/docs/en/api/organization/federation/rules/create / last verified: 2026-12-10 -->
 
 # wif-setup
 

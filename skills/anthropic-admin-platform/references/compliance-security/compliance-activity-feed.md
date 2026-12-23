@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed / last verified: 2026-12-23 -->
 
 # Query the Activity Feed
 
@@ -37,6 +37,7 @@ curl --fail-with-body -sS -G \
 ### Activities copied to each organization
 
 - Sign-ins, sign-outs, and some setting changes are recorded once for the parent organization; the feed also records a copy (own `id`, `organization_id` = the linked organization) for each linked organization the activity applies to. A key restricted to one organization reads its copies; a key for the parent organization never returns copies, even with `organization_ids[]` (leave that filter out to read originals). The feed does not backfill copies: activities from before December 2026 have none.
+- To read an organization's sign-ins and sign-outs, use a key restricted to it; activities recorded for a member on a domain you have not verified have placeholders (`ip_address` `0.0.0.0`, `user_agent` `UNKNOWN`, `null` previous / current values in `claude_user_settings_updated`).
 - A page can hold fewer than `limit` activities while `has_more` is `true`; keep paging until `has_more` is `false`.
 
 | Activity | Types | Organizations that get a copy |
@@ -47,16 +48,19 @@ curl --fail-with-body -sS -G \
 
 ### Activities that belong to an account
 
-- Activities tied to a member's account (`organization_id` is `null`) are recorded only for members whose email address is on a domain the parent organization has verified: `magic_link_login_succeeded`, `social_login_succeeded`, `user_logged_out`, `account_deleted`, `trusted_device_enrolled` / `_credential_rotated` / `_revoked`, `step_up_authentication_succeeded` / `_failed`, `step_up_credential_enrolled`, `user_consent_recorded` / `_revoked`, `claude_user_settings_updated`. SSO sign-ins (`sso_login_*`) are unaffected. Until about 17:00 UTC on November 13, 2026 the feed recorded them for all members; earlier activities stay.
+- Activities tied to a member's account (`organization_id` is `null`) are recorded only for members whose email address is on a domain the parent organization has verified: `magic_link_login_succeeded`, `social_login_succeeded`, `user_logged_out`, `account_deleted`, `trusted_device_enrolled` / `_credential_rotated` / `_revoked`, `step_up_authentication_succeeded` / `_failed`, `step_up_credential_enrolled`, `claude_user_settings_updated`. SSO sign-ins (`sso_login_*`) are unaffected. Until about 17:00 UTC on November 13, 2026 the feed recorded them for all members; earlier activities stay.
 - Only a key for the parent organization returns them. Each subdomain is verified separately (`example.com` does not cover `eu.example.com`); recording starts when a domain is verified, with no backfill. Verifying a domain on a parent that requires SSO makes that domain require SSO too.
 
 ### Other notes
 
 - `filename` and `title` fields on file, project document, and artifact activities are always `null`, an empty string, or omitted (as of September 24, 2026, including earlier activities). Look names up by ID via the metadata endpoints in `compliance-content-data.md` with `read:compliance_user_data`; not possible after deletion.
+- Consent activities (`user_consent_recorded`, `user_consent_revoked`) are returned only when they have an `organization_id`, whenever they were recorded.
+- `platform_telemetry_destination_created` / `_updated` record only the scheme, host and port of each destination URL (activities recorded before this change keep the whole URL; Claude Platform release notes, https://platform.claude.com/docs/en/release-notes/overview).
+- On the `platform_memory_*` activities an `ip_address` of `0.0.0.0` means no client address was recorded; it does not show whether the user or Anthropic acted.
 - `system_actor` (field `service`, nullable) denotes automated Anthropic processing; `user_actor` can also appear for processes Anthropic runs on a user's behalf. Memory activities from the bulk memory migration carry `system_actor` with `service` `memory-migration`.
 - Activities show Microsoft Purview sensitivity labels (MIP labels) of files members upload to a chat or project (beta); see `compliance-content-data.md`.
 - `ccr_session_deleted` can arrive hours or days late (re-query older windows and deduplicate on `id`). Retention-policy deletions of chats, projects, and published artifacts record no `*_deleted` activity; `claude_*_viewed` means an app loaded content, not that a person viewed it.
-- Source: https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed (retrieved 2026-12-23)
 
 ## Related
 

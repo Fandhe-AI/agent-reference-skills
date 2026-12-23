@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise / last verified: 2026-12-23 -->
 
 # What CMEK covers on Claude Enterprise
 
@@ -28,7 +28,7 @@ Encrypted with your key:
 | Scheduled tasks in the unified Claude experience: each task's name and instructions, and the content of its runs |
 | Claude in Chrome |
 | Claude Science (beta) |
-| Plugins API (beta) plugin versions: description, release notes, components, files |
+| Plugins API plugin versions: description, release notes, components, files |
 | Compliance API local session transcripts from sessions on users' machines; if the key can't be used the messages endpoint returns 503 Service Unavailable instead of transcript content, session metadata is still listed |
 | Backups and snapshots (inherit the key) |
 
@@ -64,7 +64,7 @@ Encrypted with Anthropic's key (features stay available; you can turn off some i
 ## Notes
 
 - For Claude Platform see the Claude Platform coverage page.
-- Source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/cmek-coverage-claude-enterprise (retrieved 2026-12-23)
 - Source (snippet): https://platform.claude.com/docs/en/manage-claude/cmek-troubleshooting (retrieved 2026-11-14)
 
 ## Related

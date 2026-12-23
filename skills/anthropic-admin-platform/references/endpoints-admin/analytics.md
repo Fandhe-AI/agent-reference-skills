@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/analytics, https://platform.claude.com/docs/en/api/beta/organization/analytics/artifacts/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/cost_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/user_cost_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/summaries/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/skills/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/user_usage_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list, https://platform.claude.com/docs/en/manage-claude/analytics-api / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/analytics, https://platform.claude.com/docs/en/api/beta/organization/analytics/artifacts/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/apps/chat/projects/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/cost_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/user_cost_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/plugins/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/summaries/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/skills/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/user_usage_report/list, https://platform.claude.com/docs/en/api/beta/organization/analytics/users/list, https://platform.claude.com/docs/en/manage-claude/analytics-api / last verified: 2026-12-23 -->
 
 # Analytics Admin API
 
@@ -21,10 +21,11 @@ Organization-wide activity, cost, and usage analytics across claude.ai, Claude C
 | GET | `/v1/organizations/analytics/user_usage_report` | Get Per-User Token Usage |
 | GET | `/v1/organizations/analytics/users` | List User Activity |
 
-```http
-curl "https://api.anthropic.com/v1/organizations/analytics/usage_report?starting_at=2026-08-01T00:00:00Z" \
-    -H 'anthropic-version: 2023-06-01' \
-    -H "Authorization: Bearer $ANTHROPIC_API_KEY"
+```bash
+curl -G https://api.anthropic.com/v1/organizations/analytics/usage_report \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
+    -d 'starting_at=2026-09-01T00:00:00Z'
 ```
 
 ## Options / Props
@@ -49,10 +50,10 @@ Two families of endpoints:
 | cost_report | `data[]`: `{ starting_at, ending_at, results[] }`; `results[]`: `amount`/`list_amount` (fractional cents), `currency`, `cost_type`, `context_window`, `inference_geo`, `model`, `product`, `rbac_group_id`, `requests`, `slack_channel_id`, `speed`, `token_type`. Plus `data_refreshed_at`, `organization_id` |
 | user_cost_report | Same result shape as `cost_report` but per-`actor` (`AnalyticsUserActor`: `deleted`, `email`, `name`, `user_id`); `order_by` = `"amount"`\|`"list_amount"` |
 | plugins | `data[]`: `plugin_name`, `plugin_id`, `install_count`, `invocation_count`, `distinct_user_count`, `claude_code_metrics`/`cowork_metrics`. `plugin_name: "third-party"` is an aggregate bucket for unnamed activity |
-| summaries | `summaries[]`: `starting_at`/`ending_at`, `assigned_seat_count`, `pending_invite_count`, `daily`/`weekly`/`monthly_active_user_count` + `*_adoption_rate`, plus optional per-product breakdowns (`chat_*`, `claude_code_*`, `cowork_*`, `claude_design_*`, `office_agent_*`, `science_*`) omitted when not enabled for the org |
+| summaries | `data[]` (with `anthropic-version: 2026-10-21`, `summaries` is no longer returned): `starting_at`/`ending_at`, `assigned_seat_count`, `pending_invite_count`, `daily`/`weekly`/`monthly_active_user_count` + `*_adoption_rate`, plus optional per-product breakdowns (`chat_*`, `claude_code_*`, `cowork_*`, `claude_design_*`, `office_agent_*`, `science_*`) omitted when not enabled for the org |
 | skills | `data[]`: `skill_name`, `skill_display_name`, `invocation_count`, `enable_count`, `distinct_user_count`, `share_status`, `estimated_overage_spend`, `attributed_list_price`, `chat_metrics`/`claude_code_metrics`/`cowork_metrics`/`office_metrics`. A skill counts as "used" only on explicit activation (slash command or model invocation), not mere install |
 | usage_report | `data[]`: `{ starting_at, ending_at, results[] }`; `results[]`: `cache_creation`, `cache_read_input_tokens`, `uncached_input_tokens`, `output_tokens`, `context_window`, `inference_geo`, `model`, `product`, `rbac_group_id`, `requests`, `server_tool_use`, `slack_channel_id`, `speed`. Plus `data_refreshed_at`, `organization_id` |
-| user_usage_report | Same result shape as `usage_report` but per-`actor`; adds `total_tokens`; `order_by` defaults to `"total_tokens"` |
+| user_usage_report | Same result shape as `usage_report` but per-`actor` (with `2026-10-21`, `actor.email` is replaced by `actor.email_address`, also in `user_cost_report`); adds `total_tokens`; `order_by` defaults to `"total_tokens"` |
 | users | `data[]`: per-user `chat_metrics`/`claude_code_metrics`/`cowork_metrics`/`design_metrics`/`office_metrics`/`science_metrics`, `web_search_count`, `last_activity_date`, `user` (`AnalyticsUser`), optional `distinct_user_count`/`rbac_group_id` when grouped |
 
 ## Notes
@@ -66,8 +67,10 @@ Two families of endpoints:
 - `/v1/organizations/analytics/projects` reports the new projects experience (a project is one ongoing conversation that starts a thread per task). The classic `apps/chat/projects` endpoint reports classic projects only; no project ID appears on both, so call both for full coverage. Filtering `users` by `project_id` takes classic project IDs only (a `chan_` ID returns 400); on `/projects` the `project_id` filter takes `chan_` IDs only. An upgraded classic project can appear on both under two IDs with no linking field.
 - Chat and Cowork unified: a chat counts as a session starting the first time on a UTC day that Claude successfully runs a Bash command, creates a file, or edits a file in it (new rule, rolled out gradually from 2026-11-20; the API does not show which rule a chat follows). This shifts `chat_cowork_unified_metrics` `chat` / `sessions` counts and can leave out names of third-party skills (`distinct_skills_used_count`; `plugin_name: "third-party"`) and lower `individual_auth_distinct_user_count` / `managed_auth_distinct_user_count` on `connectors`.
 - Fixes (counts can rise, not restated for earlier days): `users` `web_search_count` now includes all search tools (data from 2026-11-17 UTC); `connectors` distinct-user counts fixed (data from 2026-11-19 UTC); a 2026-11-24 fix for undercounted project messages (`apps/chat/projects`, and `users` filtered by `project_id`; data from 2026-11-20 UTC). `connectors_used_count` for Cowork cloud sessions rose on 2026-11-09 and earlier dates are not comparable.
+- Before 2026-12-14, `connectors` `distinct_user_count` / `unclassified_call_count` leave out most connector use in cloud sessions (not restated); `read_call_count` / `write_call_count` can fall from that date.
+- Rows with no model or product (both Analytics APIs): grouped by `model`, usage or cost not attributed to a model has `model: null` (`context_window` can be `null` too); before 2026-11-01 (UTC) some of these rows have `model: "no-model"`, so treat both the same. Grouped by `product`, rows not attributed to a known product have `product: null`; some recent hours can be in them, without a user (so `user_usage_report` / `user_cost_report` leave it out) until a later data refresh. When you request recent days again, replace your stored rows instead of merging.
 - With customer-managed encryption keys, `claude_code_metrics.core_metrics` `lines_of_code` and `commit_count` can be zero, `pull_request_count` can be low, and skills started by slash command are not counted.
-- Source: https://platform.claude.com/docs/en/manage-claude/analytics-api (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/analytics-api, https://platform.claude.com/docs/en/api/versioning, https://platform.claude.com/docs/en/api/beta/organization/analytics/usage_report/list (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/api/beta/organization/analytics/cost_report/list and sibling per-endpoint pages (retrieved 2026-12-10)
 - Source: https://platform.claude.com/docs/en/release-notes/overview (2026-11-20, 2026-11-23, 2026-11-30 entries; retrieved 2026-12-10)
 
