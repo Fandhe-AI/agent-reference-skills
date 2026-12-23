@@ -233,7 +233,7 @@ By default users see `PROJECT_ID.firebaseapp.com` during the OAuth redirect. To 
 - Source: https://firebase.google.com/docs/auth/web/google-signin (retrieved 2026-12-23)
 - The official example of the manual flow declares `credential` again inside the `catch` handler to read the failed credential.
 - Adapted: `getRedirectResult` resolves to `null` when no redirect sign-in took place (<https://firebase.google.com/docs/reference/js/auth#getredirectresult_c35dc1f>), so the official redirect-result example throws on an ordinary page load.
-- For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
+- For Chrome extensions, use offscreen documents: [Chrome extensions](./web-chrome-extension.md#use-offscreen-documents)
 - To sign out, call `signOut(auth)`.
 - Adapted: the `catch` handlers read `error.customData?.email` instead of `error.customData.email`, so that an error without `customData` (for example one thrown by your own code in `then`) does not raise a `TypeError` inside the handler.
 
