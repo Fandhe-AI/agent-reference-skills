@@ -25,7 +25,7 @@ Alternatively, submissions can be created programmatically via the Microsoft Sto
 - Win32 and Desktop Bridge products always need a privacy policy URL (Microsoft Store Policies 10.5.1: https://learn.microsoft.com/en-us/windows/apps/publish/store-policies). The Store readiness checklist names packaged WinUI 3, WPF, and Windows Forms apps among them.
 - A developer account in Partner Center is required to submit apps.
 - Any user added to a developer account can submit or modify MSI/EXE apps — role/permission restrictions do not currently apply to MSI/EXE app management.
-- Source (privacy policy requirement): https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist (ms.date 2026-11-10, windows-dev-docs `9faccce`; fetched 2026-12-23).
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/store-readiness-checklist (privacy policy requirement; ms.date 2026-11-10, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 
