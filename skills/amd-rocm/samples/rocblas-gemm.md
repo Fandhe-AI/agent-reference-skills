@@ -1,70 +1,98 @@
 # rocBLAS GEMM
 
-Perform a matrix-matrix multiply on device memory with `rocblas_sgemm`, using a `rocblas_handle` created once and reused across calls.
+Perform a matrix-matrix multiply on device memory with `rocblas_sgemm`, passing `alpha` and `beta` from host memory.
+
+Setting the operation and the matrix dimensions:
 
 ```cpp
-#include <hip/hip_runtime.h>
-#include <rocblas/rocblas.h>
-#include <vector>
+  // Set scalar values used for multiplication.
+  const rocblas_float h_alpha = parser.get<float>("a");
+  const rocblas_float h_beta = parser.get<float>("b");
 
-int main()
-{
-    const rocblas_int m = 5, n = 5, k = 5;
-    const float h_alpha = 1.f, h_beta = 1.f;
-    const rocblas_operation trans_a = rocblas_operation_none;
-    const rocblas_operation trans_b = rocblas_operation_none;
+  // Set GEMM operation as identity operation: $op(X) = X$
+  const rocblas_operation trans_a = rocblas_operation_none;
+  const rocblas_operation trans_b = rocblas_operation_none;
 
-    const rocblas_int lda = m, ldb = k, ldc = m;
-    const int size_a = k * lda, size_b = n * ldb, size_c = n * ldc;
+  rocblas_int lda, ldb, ldc, size_a, size_b, size_c;
+  int stride1_a, stride2_a, stride1_b, stride2_b;
 
-    // Host-side operands: A and C filled with 1s, B set to identity so the
-    // expected result is easy to check by hand.
-    std::vector<float> h_a(size_a, 1.f);
-    std::vector<float> h_b(size_b, 0.f);
-    for (int i = 0; i < k && i < n; ++i) {
-        h_b[i * ldb + i] = 1.f;
-    }
-    std::vector<float> h_c(size_c, 1.f);
+  // Set up matrix dimension variables
+  if (trans_a == rocblas_operation_none) {
+    lda = m;
+    size_a = k * lda;
+    stride1_a = 1;
+    stride2_a = lda;
+  } else {
+    lda = k;
+    size_a = m * lda;
+    stride1_a = lda;
+    stride2_a = 1;
+  }
+  if (trans_b == rocblas_operation_none) {
+    ldb = k;
+    size_b = n * ldb;
+    stride1_b = 1;
+    stride2_b = ldb;
+  } else {
+    ldb = n;
+    size_b = k * ldb;
+    stride1_b = ldb;
+    stride2_b = 1;
+  }
+  ldc = m;
+  size_c = n * ldc;
+```
 
-    float *d_a{}, *d_b{}, *d_c{};
-    hipMalloc(&d_a, size_a * sizeof(float));
-    hipMalloc(&d_b, size_b * sizeof(float));
-    hipMalloc(&d_c, size_c * sizeof(float));
+Allocating and filling the device buffers, calling GEMM, and cleaning up:
 
-    // Copy host data into device memory before invoking the GEMM.
-    hipMemcpy(d_a, h_a.data(), sizeof(float) * size_a, hipMemcpyHostToDevice);
-    hipMemcpy(d_b, h_b.data(), sizeof(float) * size_b, hipMemcpyHostToDevice);
-    hipMemcpy(d_c, h_c.data(), sizeof(float) * size_c, hipMemcpyHostToDevice);
+```cpp
+  // Allocate device memory.
+  float *d_a{};
+  float *d_b{};
+  float *d_c{};
+  HIP_CHECK(hipMalloc(&d_a, size_a * sizeof(float)));
+  HIP_CHECK(hipMalloc(&d_b, size_b * sizeof(float)));
+  HIP_CHECK(hipMalloc(&d_c, size_c * sizeof(float)));
 
-    rocblas_handle handle;
-    rocblas_create_handle(&handle);
+  // Copy data from CPU to device.
+  HIP_CHECK(hipMemcpy(d_a, static_cast<void *>(h_a.data()),
+                      sizeof(float) * size_a, hipMemcpyHostToDevice));
+  HIP_CHECK(hipMemcpy(d_b, static_cast<void *>(h_b.data()),
+                      sizeof(float) * size_b, hipMemcpyHostToDevice));
+  HIP_CHECK(hipMemcpy(d_c, static_cast<void *>(h_c.data()),
+                      sizeof(float) * size_c, hipMemcpyHostToDevice));
 
-    // Alpha/beta are passed from host memory; rocblas_pointer_mode_device
-    // would instead require them to live in device memory.
-    rocblas_set_pointer_mode(handle, rocblas_pointer_mode_host);
+  // Use rocBLAS API.
+  rocblas_handle handle;
+  ROCBLAS_CHECK(rocblas_create_handle(&handle));
 
-    // C = alpha * op(A) * op(B) + beta * C, dispatched asynchronously on
-    // the handle's associated stream.
-    rocblas_sgemm(handle, trans_a, trans_b, m, n, k,
-                  &h_alpha, d_a, lda, d_b, ldb, &h_beta, d_c, ldc);
+  // Enable passing alpha and beta parameters from pointer to host memory.
+  ROCBLAS_CHECK(rocblas_set_pointer_mode(handle, rocblas_pointer_mode_host));
 
-    // hipMemcpy back from d_c blocks until the GEMM (and any prior stream
-    // work) has completed, so no separate hipDeviceSynchronize is needed
-    // before reading the result via a blocking copy.
-    hipMemcpy(h_c.data(), d_c, sizeof(float) * size_c, hipMemcpyDeviceToHost);
+  // Asynchronous matrix multiplication calculation on device.
+  ROCBLAS_CHECK(rocblas_sgemm(handle, trans_a, trans_b, m, n, k, &h_alpha, d_a,
+                              lda, d_b, ldb, &h_beta, d_c, ldc));
 
-    rocblas_destroy_handle(handle);
-    hipFree(d_a);
-    hipFree(d_b);
-    hipFree(d_c);
-    return 0;
-}
+  // Fetch device memory results, automatically blocked until results ready
+  HIP_CHECK(hipMemcpy(h_c.data(), d_c, sizeof(float) * size_c,
+                      hipMemcpyDeviceToHost));
+
+  // Destroy the rocBLAS handle.
+  ROCBLAS_CHECK(rocblas_destroy_handle(handle));
+
+  // Free device memory as it is no longer required.
+  HIP_CHECK(hipFree(d_a));
+  HIP_CHECK(hipFree(d_b));
+  HIP_CHECK(hipFree(d_c));
 ```
 
 ## Notes
 
-- `rocblas_sgemm` computes `C = alpha * op(A) * op(B) + beta * C` for single-precision matrices; `trans_a`/`trans_b` select whether `A`/`B` are used as-is (`rocblas_operation_none`) or transposed.
-- `rocblas_set_pointer_mode(handle, rocblas_pointer_mode_host)` is required when `alpha`/`beta` are ordinary host-memory floats (as in this snippet); with `rocblas_pointer_mode_device` they would instead need to be device pointers.
-- A `rocblas_handle` carries the library's internal stream/workspace state; create it once with `rocblas_create_handle` and reuse it across calls rather than recreating it per GEMM.
-- This is the HIP/rocBLAS API (`rocblas_handle`, `rocblas_sgemm`) for AMD GPUs, not the CUDA/cuBLAS API of the same shape; the closest nvidia-cuda counterpart (`cutlass-cpp-device-gemm.md`) uses CUTLASS rather than cuBLAS directly, so the API surfaces differ beyond just the AMD/NVIDIA naming.
-- Derived from the official ROCm/rocm-examples sample "Libraries/rocBLAS/level_3/gemm" (MIT License), tag `therock-7.14`.
+- The excerpts are verbatim. `parser`, `m`, `n`, and `k` are set up earlier in the full file, and the host vectors are filled between the two excerpts; `HIP_CHECK` and `ROCBLAS_CHECK` come from the repository's `Common/` directory. The excerpts do not compile on their own.
+- `rocblas_sgemm` computes `C = alpha * op(A) * op(B) + beta * C`. Matrices are column-major: with `rocblas_operation_none`, `lda` is `m`, `ldb` is `k`, and `ldc` is `m`.
+- With `rocblas_pointer_mode_host` the scalars are read from host memory; with `rocblas_pointer_mode_device` they must be in device memory.
+- Creating a handle has a startup cost, so reuse it across calls. The handle uses the default stream unless `rocblas_set_stream` is called. Call `hipSetDevice()` before creating the handle to use a non-default device.
+- This is the rocBLAS API for AMD GPUs, not cuBLAS; the nvidia-cuda skill's `cutlass-cpp-device-gemm.md` covers GEMM with CUTLASS.
+- Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/Libraries/rocBLAS/level_3/gemm/main.cpp> (MIT License)
+- Source: <https://github.com/ROCm/rocm-libraries/blob/therock-10.2/projects/rocblas/docs/how-to/Programmers_Guide.rst>
+- Source: <https://github.com/ROCm/rocm-libraries/blob/therock-10.2/projects/rocblas/docs/conceptual/rocblas-design-notes.rst>

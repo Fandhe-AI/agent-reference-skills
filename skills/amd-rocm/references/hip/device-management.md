@@ -29,7 +29,7 @@ for (int deviceId = 0; deviceId < deviceCount; ++deviceId)
 | `hipGetDevice(int* deviceId)` | Returns the current default device for this thread |
 | `hipDeviceSynchronize()` | Blocks the host thread until all commands on the current device complete |
 | `hipDeviceReset()` | Discards device state, deleting all associated streams, memory allocations, and events |
-| `hipGetDeviceProperties(hipDeviceProp_t* prop, int deviceId)` | Populates a struct with device properties (note: the header lists a known bug that HIP-Clang always returns 0 for `maxThreadsPerMultiProcessor`, `regsPerBlock`, and `l2CacheSize`) |
+| `hipGetDeviceProperties(hipDeviceProp_t* prop, int deviceId)` | Populates a struct with device properties (the header lists a bug that HIP-Clang always returns 0 for `maxThreadsPerMultiProcessor`, `regsPerBlock`, and `l2CacheSize`, but the implementation fills them; see Notes) |
 | `hipDeviceGetAttribute(int* pi, hipDeviceAttribute_t attr, int deviceId)` | Queries a single device attribute |
 | `hipChooseDevice(int* device, const hipDeviceProp_t* prop)` | Selects a device matching the given property criteria |
 | `hipDeviceGetDefaultMemPool` / `hipDeviceSetMemPool` | Get/set the device's default memory pool (Beta); used with `hipMallocAsync` |
@@ -46,6 +46,7 @@ for (int deviceId = 0; deviceId < deviceCount; ++deviceId)
 - IPC functions for sharing memory handles/events across processes (`hipIpc*`) are also part of this module.
 - Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/device_management.html
 - Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
+- The `@bug` entries of `hipGetDeviceProperties` in the header do not match the therock-10.2 implementation, which sets `maxThreadsPerMultiProcessor`, `regsPerBlock`, and `l2CacheSize` from the device information (`maxThreadsPerCU_`, `availableRegistersPerCU_`, `l2CacheSize_`). `hipDeviceGetAttribute` reads the same values. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device.cpp and https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device_runtime.cpp
 
 ## Related
 

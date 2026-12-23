@@ -81,7 +81,7 @@ skills/aws-well-architected/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` と、operation ページ `references/api/wellarchitected/operations-1.md`・`operations-2.md`・`operations-3.md` の「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（`docs.aws.amazon.com` の内容を追加収録する際も同様）
-- AWS ドキュメントのコードは MIT-0（現在の収録ページにポリシー例・コード例は無い）
+- AWS ドキュメントのコードは MIT-0（`references/iam-actions/wellarchitected.md` のポリシー例。AWS Well-Architected Tool User Guide の `security_iam_id-based-policy-examples` から転記、取得 2026-12-24）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

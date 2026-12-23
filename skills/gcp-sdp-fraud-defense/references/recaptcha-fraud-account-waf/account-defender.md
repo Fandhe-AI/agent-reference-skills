@@ -187,18 +187,34 @@ If `accountDefenderAssessment` is empty, Account defense did not have anything t
 
 Both risk and trust reasons can appear for any given risk score.
 
-| Reason | Type | Interpretation |
-|:---|:---|:---|
-| `PROFILE_MATCH` | Trust | The request matches a trusted profile associated with this account. Equivalent to the `AccountDefenderLabel.PROFILE_MATCH` label. |
-| `ACCOUNT_HISTORY_REPUTABLE` | Trust | The account's historical activity is reputable; unlikely to have been compromised in the past. |
-| `CLIENT_HISTORICAL_BOT_ACTIVITY` | Risk | The client has been observed sending bot-like traffic to this site in the past; indicates a client known to use bots, even if the current request is made by a human. |
-| `ACCOUNT_IN_LARGE_RELATED_GROUP` | Risk | The account is part of a large group of related accounts (similar traffic patterns and request characteristics), possibly a fraudulent network. |
-| `CLIENT_ACCESSED_MANY_ACCOUNTS` | Risk | The client has been observed accessing many accounts on this site. |
-| `DISPOSABLE_EMAIL_DOMAIN` | Risk | The email address belongs to a known or suspected provider of temporary, disposable email domains. |
+| Reason | Console label | Type | Interpretation |
+|:---|:---|:---|:---|
+| `PROFILE_MATCH` | Profile match | Trust | The request matches a trusted profile associated with this account. Equivalent to the `AccountDefenderLabel.PROFILE_MATCH` label. |
+| `ACCOUNT_HISTORY_REPUTABLE` | Trusted account | Trust | The account's historical activity is reputable; unlikely to have been compromised in the past. |
+| `IDENTITY_GLOBAL_ACTIVITY_REPUTABLE` | Global trust | Trust | The identity shows a global pattern of reputable activity based on `userInfo` and associated identifiers. |
+| `IDENTITY_HISTORY_REPUTABLE` | Trusted identity | Trust | The identity shows a long-standing history of reputable activity based on `userInfo` and associated identifiers. |
+| `CLIENT_HISTORICAL_BOT_ACTIVITY` | Past bot traffic | Risk | The client has been observed sending bot-like traffic to this site in the past; indicates a client known to use bots, even if the current request is made by a human. |
+| `ACCOUNT_IN_LARGE_RELATED_GROUP` | Related group | Risk | The account is part of a large group of related accounts (similar traffic patterns and request characteristics), possibly a fraudulent network. |
+| `CLIENT_ACCESSED_MANY_ACCOUNTS` | Many accounts | Risk | The client has been observed accessing many accounts on this site. |
+| `DISPOSABLE_EMAIL_DOMAIN` | Disposable email | Risk | The email address belongs to a known or suspected provider of temporary, disposable email domains. |
+
+### ATO analytics in the console
+
+Generally available for projects with an Enterprise subscription and Account defense enabled: **Key details** > **Accounts** tab > **Account takeover (ATO) analytics**, for the selected time range.
+
+| Chart | Content |
+|---|---|
+| Risk distribution | Pie chart of all assessments with an ATO risk score (including those not categorized as Risky or Safe in the Account defense summary): high risk 0.9 to 1.0 (inclusive), medium risk 0.5 up to 0.9 (exclusive), low risk 0.0 up to 0.5 (exclusive) |
+| Top reasons | Up to 10 of the most frequent risk and trust explainability reasons, shown by console label; point to a bar to see the API enum name and assessment count |
+
+The data can take up to 24 hours to appear.
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/recaptcha/docs/account-defender (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/recaptcha/docs/account-defender (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the identity trust reasons)
+- Source: https://docs.cloud.google.com/recaptcha/docs/key-details-dashboards (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the ATO analytics section)
+- Source: https://docs.cloud.google.com/recaptcha/docs/release-notes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; ATO analytics GA on December 16, 2026)
 - Prerequisites: prepare your environment for Google Cloud Fraud Defense and create a score-based site key. The API stays `recaptchaenterprise.googleapis.com`, gcloud `recaptcha`, IAM `roles/recaptchaenterprise.*`.
 - For critical user events, create an assessment to assess the results of the `grecaptcha.enterprise.execute()` call; the assessment provides the risk verdict (`accountDefenderAssessment`) and the assessment ID (`name`) that you use when annotating. Act on the ATO risk score with a check in your backend.
 - Use the ATO risk score as an alternative to the `SUSPICIOUS_LOGIN_ACTIVITY` label; do not use both to trigger enforcement on the same assessment. Evaluate the score with a threshold on your own traffic before enforcement; performance can vary.
