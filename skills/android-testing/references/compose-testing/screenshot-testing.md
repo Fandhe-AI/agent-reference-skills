@@ -5,7 +5,8 @@ Captures the rendered pixels of a matched node as a `Bitmap`, for use inside an 
 ## Signature / Usage
 
 ```kotlin
-fun SemanticsNodeInteraction.captureToImage(): ImageBitmap
+@RequiresApi(Build.VERSION_CODES.O)
+fun SemanticsNodeInteraction.captureToImage(timeoutMillis: Long = 2_000): ImageBitmap
 ```
 
 ```kotlin
@@ -26,6 +27,8 @@ fun screenshotTest() {
 - Convert with `ImageBitmap.asAndroidBitmap()` for `Bitmap`-based comparison/golden-image libraries.
 - For host-side, `@Preview`-driven screenshot testing (no device/emulator, Gradle-task based), see `preview-screenshot-testing.md` instead — the two approaches are complementary.
 - Package: `androidx.compose.ui.test`. Artifact: `androidx.compose.ui:ui-test-junit4`.
+- `captureToImage` requires API 26+ and throws `ComposeTimeoutException` when drawing does not complete within `timeoutMillis`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-android/1.13.1/ui-test-android-1.13.1-sources.jar (fetched 2026-12-23)
 
 ## Related
 
