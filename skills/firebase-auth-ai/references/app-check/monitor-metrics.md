@@ -31,18 +31,18 @@ labels.firebase-log-type="callable-request-verification"
 | Invalid | Invalid App Check token; possibly an inauthentic client or an emulated environment |
 | Reused token | Token already used by a previous request. With replay protection enforced, a token can be used only once |
 
-### When to enforce
-
-- Almost all recent requests are from verified clients: consider enabling enforcement.
-- A significant portion are likely from outdated clients: wait for more users to update, because enforcing breaks app versions without the App Check SDK.
-- The app has not launched yet: enable enforcement immediately.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/app-check/monitor-metrics (retrieved 2026-12-23)
 - Enforce App Check as early as possible. With Firebase AI Logic, enforce it before you commit the app to a public source repository, share it, or make it public.
 - Replay protection monitoring is available only for Firebase AI Logic. For custom backends (beta) you need your own monitoring.
 - The official page says the metrics are broken down into four categories but lists five, including "Reused token"; the table lists all five.
+
+### When to enforce
+
+- Almost all recent requests are from verified clients: consider enabling enforcement.
+- A significant portion are likely from outdated clients: wait for more users to update, because enforcing breaks app versions without the App Check SDK.
+- The app has not launched yet: enable enforcement immediately.
 
 ## Related
 

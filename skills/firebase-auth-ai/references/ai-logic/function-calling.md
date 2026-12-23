@@ -134,12 +134,6 @@ console.log(result.response.text());
 | `ANY` | The model must use function calls (forced function calling); limit them with `allowedFunctionNames`. The official page calls this the most useful mode |
 | `NONE` | The model must not use function calls, as if there were no declarations |
 
-### Schema rules
-
-- Declarations use a schema compatible with the OpenAPI schema. Agent Platform supports only part of it: `type`, `nullable`, `required`, `format`, `description`, `properties`, `items`, `enum` are supported; `default`, `optional`, `maximum`, `oneOf` are not.
-- In Firebase AI Logic SDKs all fields are required unless listed in `optionalProperties`, the opposite of the default in the Gemini API server SDKs and REST API.
-- Describe the function and each parameter in as much detail as possible. You can provide up to 128 declarations.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/function-calling (retrieved 2026-12-23)
@@ -147,7 +141,14 @@ console.log(result.response.text());
 - The declaration needs `import { Schema } from "firebase/ai";` and the `FunctionDeclarationsTool` type from the same package; its fence is marked `ts` because of the type annotation.
 - Model-provided arguments are untrusted input. Validate them before you use them in queries or other side effects (this advice is not from the official page).
 - Adapted: `tools` is typed as `Tool[]` in `@firebase/ai` 3.2.0, `functionCalls()` returns `FunctionCall[] | undefined`, and the official page says the app must accommodate additional and parallel calls and provide all responses back to the model. The official snippets pass an object, read `.length` directly, and keep only the last result.
+- Adapted: each response returns the call `id`, which `@firebase/ai` 3.2.0 documents as "must be sent back in the associated FunctionResponse". The limit of 5 follow-up turns is an editorial safeguard, not from the official page.
 - For the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
+
+### Schema rules
+
+- Declarations use a schema compatible with the OpenAPI schema. Agent Platform supports only part of it: `type`, `nullable`, `required`, `format`, `description`, `properties`, `items`, `enum` are supported; `default`, `optional`, `maximum`, `oneOf` are not.
+- In Firebase AI Logic SDKs all fields are required unless listed in `optionalProperties`, the opposite of the default in the Gemini API server SDKs and REST API.
+- Describe the function and each parameter in as much detail as possible. You can provide up to 128 declarations.
 
 ## Related
 

@@ -52,6 +52,17 @@ const ai = getAI(firebaseApp, {
 | Replay protection: Monitoring only | Use while many users may run versions without limited-use tokens; watch **Unverified: Reused token** |
 | Replay protection: Enforced | Blocks session tokens and reused tokens |
 
+## Notes
+
+- Source: https://firebase.google.com/docs/ai-logic/app-check (retrieved 2026-12-23)
+- Enforce App Check as early as possible, before you commit the app to a public source repository, share it, or make it public. All app versions that use Firebase AI Logic need it.
+- The Firebase AI Logic API (`firebasevertexai.googleapis.com`) must be enabled in the project.
+- Limited-use tokens have a fixed TTL of 5 minutes and are not cached. If you only enable them without enforcing replay protection, they can be re-used until they expire, and session tokens are still accepted.
+- Consider controlling limited-use tokens with a Remote Config parameter rather than hard-coding the setting.
+- `firebaseApp` and `app` are your Firebase app; import `getAI` and `GoogleAIBackend` from `firebase/ai`. With the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
+- App Check does not authenticate users.
+- For the `403 PERMISSION_DENIED` errors that App Check causes, see [Error codes](./error-codes.md).
+
 ### Enforcement deadline
 
 - Unenforcing App Check is strongly **not** recommended. You can unenforce it only until January 21, 2027 (**Set up** > **Baseline protection: Unenforced (monitoring only)**, replay protection **Disabled** or **Monitoring only**). On January 21, 2027, Firebase automatically re-enforces App Check, and it cannot be unenforced after that.
@@ -66,17 +77,6 @@ Released versions without App Check send unverified requests, which are blocked 
 2. Ship a production attestation provider as soon as possible, ideally with limited-use tokens enabled.
 3. [Monitor request metrics](../app-check/monitor-metrics.md).
 4. Enforce App Check (and optionally replay protection) once almost all requests are verified, and before January 21, 2027.
-
-## Notes
-
-- Source: https://firebase.google.com/docs/ai-logic/app-check (retrieved 2026-12-23)
-- Enforce App Check as early as possible, before you commit the app to a public source repository, share it, or make it public. All app versions that use Firebase AI Logic need it.
-- The Firebase AI Logic API (`firebasevertexai.googleapis.com`) must be enabled in the project.
-- Limited-use tokens have a fixed TTL of 5 minutes and are not cached. If you only enable them without enforcing replay protection, they can be re-used until they expire, and session tokens are still accepted.
-- Consider controlling limited-use tokens with a Remote Config parameter rather than hard-coding the setting.
-- `firebaseApp` and `app` are your Firebase app; import `getAI` and `GoogleAIBackend` from `firebase/ai`. With the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
-- App Check does not authenticate users.
-- For the `403 PERMISSION_DENIED` errors that App Check causes, see [Error codes](./error-codes.md).
 
 ## Related
 

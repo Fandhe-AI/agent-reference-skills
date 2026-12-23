@@ -30,6 +30,13 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Co
 | 429 `You exceeded your current quota...` / `Resource exhausted...` | Over quota or an overloaded model ([quotas](https://firebase.google.com/docs/ai-logic/quotas)), or a model or feature that needs billing while on the Spark plan |
 | Timeouts or slow responses | Often a higher thinking level than the task needs; set a lower one that the model supports |
 
+## Notes
+
+- Source: https://firebase.google.com/docs/ai-logic/error-codes (retrieved 2026-12-23)
+- Firebase API keys identify the project or app; they do not authorize calls. Keep API restrictions on them.
+- `$(gcloud auth print-access-token)` expands to a live access token. Do not paste the expanded command into logs or issues.
+- For service incidents, see the [status dashboards](https://firebase.google.com/docs/ai-logic/faq-and-troubleshooting#status-dashboards).
+
 ### 403: App Check is required
 
 Both messages mean that requests lack a valid App Check token. The first is returned for models that are commonly abused. The second is returned for inactive projects (Firebase AI Logic enabled, no recent usage). Firebase enforced App Check for Firebase AI Logic in all projects on November 2, 2026, so this error means it was unenforced or the app does not implement it properly.
@@ -48,13 +55,6 @@ Both messages mean that requests lack a valid App Check token. The first is retu
 ### 429: billing
 
 With the Gemini Developer API free tier, some models require the paid tier (the Blaze plan), including most preview and experimental models and media-generating models such as Nano Banana. Some models offer basic features for free but need billing for advanced ones, for example Grounding with Google Search or Google Maps on most Gemini 3.x models.
-
-## Notes
-
-- Source: https://firebase.google.com/docs/ai-logic/error-codes (retrieved 2026-12-23)
-- Firebase API keys identify the project or app; they do not authorize calls. Keep API restrictions on them.
-- `$(gcloud auth print-access-token)` expands to a live access token. Do not paste the expanded command into logs or issues.
-- For service incidents, see the [status dashboards](https://firebase.google.com/docs/ai-logic/faq-and-troubleshooting#status-dashboards).
 
 ## Related
 

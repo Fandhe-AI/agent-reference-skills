@@ -12,8 +12,6 @@ Inline data is base64-encoded in transit, which increases its size. **The total 
 
 When a prompt has several images that you want to refer to, index them:
 
-Snippet taken from <https://firebase.google.com/docs/ai-logic/input-file-requirements>.
-
 ```text
 image 1
 image 2
@@ -56,6 +54,12 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 | `.odp` | `application/vnd.oasis.opendocument.presentation` |
 | `.ods` | `application/vnd.oasis.opendocument.spreadsheet` |
 
+## Notes
+
+- Source: https://firebase.google.com/docs/ai-logic/input-file-requirements (retrieved 2026-12-23)
+- The URL table combines the two provider views of the official page (the Agent Platform view is selected with `?api=vertex`).
+- To send large files, the official page suggests the Agent Platform Gemini API, which accepts Cloud Storage URLs.
+
 ### Token counting
 
 - **Images**: 258 tokens if both dimensions are 384 pixels or less. Otherwise the image is cropped into tiles (by default the smaller dimension divided by 1.5, kept between 256 and 768 pixels), each resized to 768x768 and counted as 258 tokens. Images are scaled down to fit 3072x3072.
@@ -68,12 +72,6 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 - Use higher-resolution, correctly rotated, sharp images, and include a few examples in the prompt. For long documents, split them into several PDFs; prefer PDFs with real text over scans.
 - Ask for timestamps in the format described in "Timestamp format" for video with audio. To get accurate timestamps for audio-only files, configure `audio_timestamp` in `generation_config`.
 - Models refuse content that violates safety policies, are not precise at locating or counting objects, and may hallucinate on handwriting or low-quality images. They are not suitable for medical images or advice, or for identifying non-celebrities. Non-speech sounds may be misrecognized.
-
-## Notes
-
-- Source: https://firebase.google.com/docs/ai-logic/input-file-requirements (retrieved 2026-12-23)
-- The URL table combines the two provider views of the official page (the Agent Platform view is selected with `?api=vertex`).
-- To send large files, the official page suggests the Agent Platform Gemini API, which accepts Cloud Storage URLs.
 
 ## Related
 

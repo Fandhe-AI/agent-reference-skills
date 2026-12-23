@@ -43,17 +43,17 @@ const appCheck = initializeAppCheck(app, {
 | Disable domain verification | Leave off. Turning it on lets anyone use the key |
 | Test key score | Fixed score returned for assessments of a testing key |
 
-### Recommendations
-
-- There is no limit on the number of keys. Create one key per registered Firebase App, including apps of the same platform that share a project.
-- Use separate keys for development, staging, and production (each in its own Firebase project), so that non-production data does not pollute the risk analysis.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/app-check/recaptcha-keys (retrieved 2026-12-23)
 - Never add `localhost` as a domain to a key that is used, or will be used, for production. Use a separate test key or the [debug provider](./web-debug-provider.md).
 - Do not commit a test key to a public repository or ship it in builds. Use test keys only with non-production versions; for local testing of a production build that uses a production key, use the debug provider.
 - App Check does not support web apps that serve on more than 250 domains.
+
+### Recommendations
+
+- There is no limit on the number of keys. Create one key per registered Firebase App, including apps of the same platform that share a project.
+- Use separate keys for development, staging, and production (each in its own Firebase project), so that non-production data does not pollute the risk analysis.
 
 ## Related
 

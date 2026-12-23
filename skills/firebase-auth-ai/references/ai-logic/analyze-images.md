@@ -154,11 +154,6 @@ run();
 | MIME types | `image/png`, `image/jpeg`, `image/webp` |
 | Limits | 3,000 images per request; 20 MB total request size; images are scaled to fit 3072x3072 |
 
-### Bounding box coordinates
-
-- Boxes are `[y_min, x_min, y_max, x_max]`, integers normalized from 0 to 1000 relative to the image height and width, with `[0, 0]` at the top left.
-- Convert to pixels with `x_pixel = (x / 1000) * width` and `y_pixel = (y / 1000) * height`.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/analyze-images (retrieved 2026-12-23)
@@ -167,6 +162,11 @@ run();
 - Sample image: `https://storage.googleapis.com/cloud-samples-data/generative-ai/image/scones.jpg` (`image/jpeg`).
 - Code here uses the Gemini Developer API; for the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
 - Excerpts omit the initialization and helper code shown in the first example.
+
+### Bounding box coordinates
+
+- Boxes are `[y_min, x_min, y_max, x_max]`, integers normalized from 0 to 1000 relative to the image height and width, with `[0, 0]` at the top left.
+- Convert to pixels with `x_pixel = (x / 1000) * width` and `y_pixel = (y / 1000) * height`.
 
 ## Related
 

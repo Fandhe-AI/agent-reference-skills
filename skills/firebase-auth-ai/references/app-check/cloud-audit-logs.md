@@ -18,8 +18,6 @@ To filter by method, use `protoPayload.methodName="<full method name>"`, for exa
 
 ## Options / Props
 
-The permission type of a method decides the log category: `ADMIN_READ`, `DATA_READ`, and `DATA_WRITE` produce Data Access logs, and `ADMIN_WRITE` produces Admin Activity logs. None of the methods below is a long-running or streaming operation.
-
 ### ConfigService (v1)
 
 Method names are prefixed with `google.firebase.appcheck.v1.ConfigService.`.
@@ -119,6 +117,7 @@ Method names are prefixed with `google.firebase.appcheck.v1beta.TokenVerificatio
 - Source: https://firebase.google.com/docs/app-check/cloud-audit-logs (retrieved 2026-12-23)
 - Data Access audit logs must be [enabled](https://cloud.google.com/logging/docs/audit/configure-data-access).
 - The official per-method sections are condensed here into tables (66 methods); each section's filter is `protoPayload.methodName="<full method name>"`.
+- The permission type of a method decides the log category: `ADMIN_READ`, `DATA_READ`, and `DATA_WRITE` produce Data Access logs, and `ADMIN_WRITE` produces Admin Activity logs. None of the methods in the tables above is a long-running or streaming operation.
 
 ### Methods that don't produce audit logs
 

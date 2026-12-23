@@ -111,17 +111,17 @@ Compress the context window or resume the session to handle these limits ([sessi
 | `Zephyr` | Bright | Female |
 | `Zubenelgenubi` | Casual | Male |
 
-### Languages
-
-Supported by all audio-generating models: Arabic (Egyptian) `ar-EG`, German (Germany) `de-DE`, English (US) `en-US`, Spanish (US) `es-US`, French (France) `fr-FR`, Hindi (India) `hi-IN`, Indonesian (Indonesia) `id-ID`, Italian (Italy) `it-IT`, Japanese (Japan) `ja-JP`, Korean (Korea) `ko-KR`, Portuguese (Brazil) `pt-BR`, Russian (Russia) `ru-RU`, Dutch (Netherlands) `nl-NL`, Polish (Poland) `pl-PL`, Thai (Thailand) `th-TH`, Turkish (Turkey) `tr-TR`, Vietnamese (Vietnam) `vi-VN`, Romanian (Romania) `ro-RO`, Ukrainian (Ukraine) `uk-UA`, Bengali (Bangladesh) `bn-BD`, English (India) `en-IN & hi-IN bundle`, Marathi (India) `mr-IN`, Tamil (India) `ta-IN`, Telugu (India) `te-IN`.
-
-Additionally supported by audio-generating 3.x models: Afrikaans `af`, Filipino `fil`, Albanian `sq`, Finnish `fi`, Amharic `am`, Galician `gl`, Armenian `hy`, Georgian `ka`, Azerbaijani `az`, Greek `el`, Basque `eu`, Gujarati `gu`, Belarusian `be`, Haitian Creole `ht`, Bulgarian `bg`, Hebrew `he`, Burmese `my`, Hungarian `hu`, Catalan `ca`, Icelandic `is`, Cebuano `ceb`, Javanese `jv`, Chinese, Mandarin `cmn`, Kannada `kn`, Croatian `hr`, Konkani `kok`, Czech `cs`, Lao `lo`, Danish `da`, Latin `la`, Estonian `et`, Latvian `lv`, Lithuanian `lt`, Luxembourgish `lb`, Macedonian `mk`, Maithili `mai`, Malagasy `mg`, Malay `ms`, Malayalam `ml`, Mongolian `mn`, Nepali `ne`, Norwegian, Bokmål `nb`, Norwegian, Nynorsk `nn`, Odia `or`, Pashto `ps`, Persian `fa`, Punjabi `pa`, Serbian `sr`, Sindhi `sd`, Sinhala `si`, Slovak `sk`, Slovenian `sl`, Swahili `sw`, Swedish `sv`, Urdu `ur`.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/live-api/limits-and-specs (retrieved 2026-12-23)
 - The [configuration guide](https://firebase.google.com/docs/ai-logic/live-api/configuration) states that the default voice is `Fola` for `gemini-4-live` and `Puck` for `gemini-3.8-live`, while this page says `Puck`. It also lists Extended Voice Library and custom voices for `gemini-4-live` only.
 - In the snippet, `VOICE_NAME` and `GEMINI_LIVE_API_MODEL_NAME` are placeholders, and `firebaseApp` plus the `firebase/ai` imports come from your setup.
+
+### Languages
+
+Supported by all audio-generating models: Arabic (Egyptian) `ar-EG`, German (Germany) `de-DE`, English (US) `en-US`, Spanish (US) `es-US`, French (France) `fr-FR`, Hindi (India) `hi-IN`, Indonesian (Indonesia) `id-ID`, Italian (Italy) `it-IT`, Japanese (Japan) `ja-JP`, Korean (Korea) `ko-KR`, Portuguese (Brazil) `pt-BR`, Russian (Russia) `ru-RU`, Dutch (Netherlands) `nl-NL`, Polish (Poland) `pl-PL`, Thai (Thailand) `th-TH`, Turkish (Turkey) `tr-TR`, Vietnamese (Vietnam) `vi-VN`, Romanian (Romania) `ro-RO`, Ukrainian (Ukraine) `uk-UA`, Bengali (Bangladesh) `bn-BD`, English (India) `en-IN & hi-IN bundle`, Marathi (India) `mr-IN`, Tamil (India) `ta-IN`, Telugu (India) `te-IN`.
+
+Additionally supported by audio-generating 3.x models: Afrikaans `af`, Filipino `fil`, Albanian `sq`, Finnish `fi`, Amharic `am`, Galician `gl`, Armenian `hy`, Georgian `ka`, Azerbaijani `az`, Greek `el`, Basque `eu`, Gujarati `gu`, Belarusian `be`, Haitian Creole `ht`, Bulgarian `bg`, Hebrew `he`, Burmese `my`, Hungarian `hu`, Catalan `ca`, Icelandic `is`, Cebuano `ceb`, Javanese `jv`, Chinese, Mandarin `cmn`, Kannada `kn`, Croatian `hr`, Konkani `kok`, Czech `cs`, Lao `lo`, Danish `da`, Latin `la`, Estonian `et`, Latvian `lv`, Lithuanian `lt`, Luxembourgish `lb`, Macedonian `mk`, Maithili `mai`, Malagasy `mg`, Malay `ms`, Malayalam `ml`, Mongolian `mn`, Nepali `ne`, Norwegian, Bokmål `nb`, Norwegian, Nynorsk `nn`, Odia `or`, Pashto `ps`, Persian `fa`, Punjabi `pa`, Serbian `sr`, Sindhi `sd`, Sinhala `si`, Slovak `sk`, Slovenian `sl`, Swahili `sw`, Swedish `sv`, Urdu `ur`.
 
 ## Related
 

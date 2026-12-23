@@ -148,11 +148,6 @@ run();
 | `PREFER_IN_CLOUD`, `PREFER_ON_DEVICE` | Do not wait; fall back to the cloud-hosted model |
 | `ONLY_IN_CLOUD` | Fall back to the cloud-hosted model |
 
-### Not yet supported
-
-- Hybrid (neither on device nor through cloud fallback): Gemini Live API, server prompt templates, and count tokens (counts differ between models, so do not rely on them).
-- On device only (cloud models support them): image generation with Nano Banana models, image types other than JPEG and PNG, audio, video, and PDF input, files by URL (use inline data), multi-turn chat, tools (function calling, code execution, URL context, Grounding), and AI monitoring of on-device requests. With `PREFER_ON_DEVICE`, many of these fall back to the cloud; `ONLY_ON_DEVICE` throws.
-
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/hybrid/web/get-started (retrieved 2026-12-23)
@@ -162,6 +157,11 @@ run();
 - Do not add `localhost` to the reCAPTCHA allowed domains. Do not commit the debug token or ship it or a debug build in production; register a production attestation provider before release (see [Protect AI Logic with App Check](./app-check.md)).
 - `firebaseApp` in the debug snippet comes from `initializeApp`; `initializeAppCheck` is imported from `firebase/app-check`.
 - Code here uses the Gemini Developer API; for the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
+
+### Not yet supported
+
+- Hybrid (neither on device nor through cloud fallback): Gemini Live API, server prompt templates, and count tokens (counts differ between models, so do not rely on them).
+- On device only (cloud models support them): image generation with Nano Banana models, image types other than JPEG and PNG, audio, video, and PDF input, files by URL (use inline data), multi-turn chat, tools (function calling, code execution, URL context, Grounding), and AI monitoring of on-device requests. With `PREFER_ON_DEVICE`, many of these fall back to the cloud; `ONLY_ON_DEVICE` throws.
 
 ## Related
 
