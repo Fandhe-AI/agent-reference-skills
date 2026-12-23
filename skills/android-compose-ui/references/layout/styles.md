@@ -7,7 +7,7 @@ Experimental, CSS-like paradigm for styling composables: a single `Style` value 
 Signatures checked against the `androidx.compose.foundation:foundation` 1.13.1 sources (written from 1.12.1; 1.13.1 adds explicit `public` modifiers and the new `CommonStyle` family, see Notes) (package `androidx.compose.foundation.style`; every API below is annotated `@ExperimentalFoundationStyleApi`, opt-in required):
 
 ```kotlin
-fun interface CustomStyle<ScopeT : CustomStyleScope> { fun ScopeT.applyStyle() }
+fun interface CustomStyle<in ScopeT : CustomStyleScope> { fun ScopeT.applyStyle() }
 fun interface Style : CustomStyle<StyleScope> {
     companion object : Style // the empty style; `style: Style = Style` is the default-parameter idiom
 }

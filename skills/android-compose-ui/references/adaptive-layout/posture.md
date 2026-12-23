@@ -6,9 +6,9 @@ Describes the physical folding posture of the current window, exposed as `Window
 
 ```kotlin
 @Immutable
-public class Posture(
-    public val isTabletop: Boolean = false,
-    public val hingeList: List<HingeInfo> = emptyList(),
+class Posture(
+    val isTabletop: Boolean = false,
+    val hingeList: List<HingeInfo> = emptyList(),
 )
 ```
 
@@ -22,7 +22,7 @@ val posture = windowAdaptiveInfo.windowPosture
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `isTabletop` | `Boolean` | `false` | Whether the window is in tabletop posture. |
-| `hingeList` | `List<HingeInfo>` | `emptyList()` | Hinges that are relevant to layout decisions. |
+| `hingeList` | `List<HingeInfo>` | `emptyList()` | All hinges that are relevant to the posture. |
 
 ## Notes
 
