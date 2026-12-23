@@ -92,6 +92,7 @@ npx skills update
 | Perspective | Description |
 | --- | --- |
 | AI and ML | A cross-pillar view of technology-specific recommendations for AI and ML workloads. |
+| Agentic AI | A cross-pillar view of technology-specific recommendations for agentic AI workloads. |
 | Financial services | A cross-pillar view of recommendations for FS workloads. |
 
 ## Notes
@@ -99,10 +100,11 @@ npx skills update
 - Google also publishes these guidelines as Agent Skills (`google-cloud-waf-*`), installed with the command above; this page is this repository's own distillation of the same official page.
 - The tables in Options / Props summarize the source's definition lists and its pillar / `SKILL_NAME` table; the source has no pillar-focus table.
 - The source's footnote on the agent skills standard points to Agent Skills Overview (https://agentskills.io/home).
-- Source: https://docs.cloud.google.com/architecture/framework (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/framework (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
 - [operational-excellence.md](./operational-excellence.md)
 - [cost-optimization.md](./cost-optimization.md)
 - [performance-optimization.md](./performance-optimization.md)
+- [agentic-ai.md](../waf-agentic-ai-perspective/agentic-ai.md)
