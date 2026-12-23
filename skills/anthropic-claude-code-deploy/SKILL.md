@@ -1,11 +1,8 @@
 ---
 name: anthropic-claude-code-deploy
 description: >
-  Claude Code (code.claude.com) デプロイ・CI/CD (2.1.357)。
-  Amazon Bedrock/Vertex AI (Agent Platform)/Microsoft Foundry/Claude Platform on AWS、
-  Claude apps/LLM gateway、GitHub Actions (claude-code-action)/GitLab CI/CD/GHES、
-  Code Review (REVIEW.md・@claude review always)、/code-review、/eval-builder、ultrareview、
-  Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments、Agent Proxy。
+  Claude Code(code.claude.com) デプロイ・CI/CDリファレンス2.1.357。/eval-builder、Agent Proxy、Amazon Bedrock/Vertex AI(Agent Platform)/Microsoft Foundry/Claude Platform on AWS、Claude apps gateway、LLM gateway、
+  GitHub Actions(claude-code-action)/GitLab CI/CD/GHES、Code Review(REVIEW.md・@claude review always)、/code-review、ultrareview、Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments
 user-invocable: false
 ---
 

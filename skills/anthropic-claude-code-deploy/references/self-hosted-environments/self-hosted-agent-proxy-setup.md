@@ -16,55 +16,34 @@ Turn off auto-update for the proxy account (`~/.claude/settings.json`):
 }
 ```
 
-Create the key file, then enter the key in a prompt that does not echo it:
+Create an empty key file at the path that the systemd unit names (to replace a key, skip this step, because the command empties a file that already exists):
+
+```bash
+sudo install -m 600 -o agent-proxy -g agent-proxy /dev/null /etc/agent-proxy/agent-proxy-key
+```
+
+Save the key script as `/usr/local/sbin/save-agent-proxy-key`, owned by root at mode 755:
 
 ```bash
 #!/bin/bash
-set -euo pipefail
-umask 077
-PROXY_SAN='DNS:<proxy-host>'
-DEST=/etc/agent-proxy
-OWNER=agent-proxy
-WORK=$(mktemp -d)
-trap 'status=$?; rm -rf "$WORK"; [ "$status" = 0 ] && echo OK || echo FAIL' EXIT
-case $PROXY_SAN in *'<'*) echo 'Set PROXY_SAN first' >&2; exit 1 ;; esac
-if [ -e "$DEST/interception-ca.pem" ] || [ -e "$DEST/tls.crt" ]; then
-  echo "$DEST already holds certificates" >&2; exit 1
-fi
-case $DEST in /*) ;; *) echo 'Set DEST to a full path' >&2; exit 1 ;; esac
-GROUP=$(id -gn "$OWNER")
-[ -d "$DEST" ] || install -d -m 755 "$DEST"
-if [ ! -O "$DEST" ] || [ -n "$(find "$DEST" -prune \( -perm -020 -o -perm -002 \))" ]; then
-  echo "Another account owns or can write $DEST" >&2; exit 1
-fi
-[ -w "$DEST" ]
-cd "$WORK"
-
-printf '%s\n' '[req]' 'distinguished_name=dn' '[dn]' '[ca]' 'basicConstraints=critical,CA:TRUE' \
-  'keyUsage=critical,keyCertSign,cRLSign' 'subjectKeyIdentifier=hash' > ca-conf
-for ca in interception-ca serving-ca; do
-  openssl req -x509 -config ca-conf -extensions ca -newkey rsa:3072 -nodes -days 1825 \
-    -subj "/CN=Agent proxy $ca $(date -u +%Y%m%d%H%M%S)" -keyout "${ca}-key" -out "${ca}.crt"
-done
-cat interception-ca-key interception-ca.crt > interception-ca.pem
-
-openssl req -new -config ca-conf -newkey rsa:2048 -nodes -subj "/CN=agent proxy" \
-  -keyout tls.key -out tls-request
-printf '%s\n' "subjectAltName=$PROXY_SAN" 'extendedKeyUsage=serverAuth' \
-  'authorityKeyIdentifier=keyid' > tls-ext
-openssl x509 -req -in tls-request -CA serving-ca.crt -CAkey serving-ca-key \
-  -set_serial "0x$(openssl rand -hex 16)" -days 1825 -extfile tls-ext -out tls.crt
-openssl verify -CAfile serving-ca.crt -purpose sslserver tls.crt
-if grep -l 'PRIVATE KEY' ./*.crt; then exit 1; fi
-
-install -m 644 interception-ca.crt serving-ca.crt "$DEST"
-install -m 600 -o "$OWNER" -g "$GROUP" tls.key interception-ca.pem "$DEST"
-install -m 644 tls.crt "$DEST"
+set -eu
+KEY_FILE=/etc/agent-proxy/agent-proxy-key
+[ -t 0 ] || { echo 'Run this in a terminal' >&2; exit 1; }
+[ -f "$KEY_FILE" ] && [ -w "$KEY_FILE" ] || { echo "Can't write $KEY_FILE" >&2; exit 1; }
+read -rs -p 'Agent proxy key: ' KEY
+echo
+[ -n "$KEY" ] || { echo 'No key entered' >&2; exit 1; }
+printf '%s' "$KEY" > "$KEY_FILE"
+echo Saved
 ```
+
+Start the script as the proxy's account, and wait for `Agent proxy key:` before you issue the key. If `sudo -l` lists `log_input`, `log_ttyin`, or `LOG_INPUT`, `sudo` can record the key: sign in as root without `sudo`, and replace `sudo -u agent-proxy` with `runuser --pty -u agent-proxy --`:
 
 ```bash
 sudo -u agent-proxy bash /usr/local/sbin/save-agent-proxy-key
 ```
+
+Then issue the key at claude.ai under **Organization settings > Cloud environments** (your self-hosted environment, **Configuration** tab, **Agent proxy keys**, **Issue agent proxy key**) and enter it at the script's prompt; the script prints `Saved`.
 
 Download the proxy:
 

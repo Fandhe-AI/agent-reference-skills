@@ -3,7 +3,7 @@
 <!-- source: https://code.claude.com/docs/en/github-enterprise-server.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/gitlab-ci-cd.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/code-review.md / last verified: 2026-11-14 -->
-<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/code-review-local.md / last verified: 2026-12-23 -->
 <!-- source: https://code.claude.com/docs/en/code-review-pull-requests.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/ultrareview.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/slack.md / last verified: 2026-12-10 -->

@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/amazon-bedrock.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/amazon-bedrock.md / last verified: 2026-12-23 -->
 <!-- source: https://code.claude.com/docs/en/claude-platform-on-aws.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/google-vertex-ai.md / last verified: 2026-11-14 -->
 <!-- source: https://code.claude.com/docs/en/microsoft-foundry.md / last verified: 2026-11-14 -->
