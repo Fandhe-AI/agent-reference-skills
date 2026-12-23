@@ -8,7 +8,7 @@ Tutorial for using pre-built Agent Skills (PowerPoint, Excel, Word, PDF) with th
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=16000,
     container={
         "skills": [{"type": "anthropic", "skill_id": "pptx", "version": "latest"}]

@@ -34,9 +34,17 @@ Answer a slow custom-tool call on the Messages API right away with a running res
 | Async call | A call whose first result is a running result; running until its final result is in `messages` |
 | Progress update | A late result that is a running result |
 
-### Supported models (Claude API)
+### Supported models
 
-claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude-fable-5, claude-mythos-5, claude-opus-5-5, claude-opus-5, claude-sonnet-5-5, claude-sonnet-5, claude-haiku-5-5, claude-opus-4-8. Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic / Google managed) and Microsoft Foundry list subsets; Amazon Bedrock (bedrock-runtime) is InvokeModel only (not Converse) and unavailable in AWS GovCloud. The official page lists the per-platform model table.
+Supported models differ by platform:
+
+- Claude API, Claude Models on Google Cloud (Anthropic managed and Google managed), Microsoft Foundry (hosted on Anthropic): Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+- Amazon Bedrock: Claude Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5
+- Amazon Bedrock (bedrock-runtime): Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+- Claude Platform on AWS: Claude Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+- Microsoft Foundry (hosted on Azure): Claude Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+
+Amazon Bedrock (bedrock-runtime) is InvokeModel only (not Converse) and unavailable in AWS GovCloud. On the Claude API, read `capabilities.async_tools.supported` from the Models API to check a model in code.
 
 ## Notes
 
@@ -47,7 +55,7 @@ claude-fable-5-2, claude-mythos-5-2, claude-fable-5-1, claude-mythos-5-1, claude
 - Read handle-async-tool-output-safely.md before building, especially if a tool takes a risky step such as a deploy or payment.
 - Reading path: make-tool-calls-async.md (changes every loop needs), async-tool-loop.md (complete program), handle-async-tool-output-safely.md, manage-async-tool-calls.md (progress updates, show Claude's text, end a call early), async-tools-with-other-features.md, async-tool-errors.md (400 errors).
 - Distinct from Claude Managed Agents async tools (`async_tools: {"type": "enabled"}` on session creation, beta), which are covered by the anthropic-managed-agents skill.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools (fetched 2026-12-10)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools (fetched 2026-12-10; supported models updated 2026-12-23)
 
 ## Related
 

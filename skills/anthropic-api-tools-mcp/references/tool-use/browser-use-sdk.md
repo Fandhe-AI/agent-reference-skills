@@ -13,7 +13,7 @@ from example_browser_provider import ExampleBrowser  # made-up provider
 client = Anthropic()
 with ExampleBrowser() as browser:
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[browser],
         messages=[
@@ -34,7 +34,7 @@ const client = new Anthropic();
 const browser = new ExampleBrowser();
 try {
   const runner = client.beta.messages.toolRunner({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     tools: [browser],
     messages: [{ role: "user", content: "Open example.com and tell me its heading." }]
@@ -118,9 +118,13 @@ Error handling:
 
 ## Notes
 
-- Availability (Messages API, beta): Claude API and Google Cloud (Google managed) with Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Mythos Preview, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Opus 4.8; Claude Platform on AWS and Microsoft Foundry with the same list minus Mythos Preview; Amazon Bedrock with Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5, Haiku 5.5, Opus 4.8. For another platform create that platform's SDK client instead of the Claude API client. Not available in Managed Agents.
+- Availability (Messages API, beta), by platform. For a platform other than the Claude API, create that platform's SDK client instead. Not available in Managed Agents.
+  - Claude API, Claude Models on Google Cloud (Anthropic managed and Google managed), Microsoft Foundry (hosted on Anthropic): Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+  - Amazon Bedrock: Claude Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5
+  - Claude Platform on AWS: Claude Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
+  - Microsoft Foundry (hosted on Azure): Claude Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Haiku 5.5
 - Errors: the SDK raises `ToolsetUsageError` for configuration errors, SDK misuse during a call, a call after `close`, and when `_browser_state` / `browserState` raises any exception (even `ToolError`); the tool runner does not catch it. It does not hide local paths in error text, so leave local paths out of `ToolError` messages from your URL policy, file policy, or `confirm`. `BetaNavigationRefused` is reported as one line without URL; only the first three `BetaDialogDismissed` get a line each, then a count.
-- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk (fetched 2026-11-14)
+- Source: https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk (fetched 2026-11-14; supported models and example model ID updated 2026-12-23)
 - The browser toolset class is in beta in the Python and TypeScript SDKs; the computer toolset class is also beta in the same SDKs. Other SDK languages have no toolset class on the source page. The SDK ships no browser, desktop, ready-made driver, or URL policy; you supply them.
 - Partner drivers: Browser Use and Browserbase (Stagehand) for the browser toolset, Daytona for the computer toolset, E2B for both. An example CDP browser driver (`browser-toolset`) and a minimal VNC desktop driver (`computer-toolset`) are in the `anthropics/claude-quickstarts` repository; neither is production code.
 - Pass the driver instance itself as the `tools` entry (`browser.toJSON()` in TypeScript when calling `messages.create` directly). The runner never closes the toolset; close it yourself. Call `super.close()` first in an overridden `close`.

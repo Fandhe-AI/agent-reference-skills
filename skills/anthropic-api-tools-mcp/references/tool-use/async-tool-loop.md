@@ -57,7 +57,7 @@ MAX_IDLE_SECONDS = 1800
 def run_loop() -> None:
     while True:
         response = client.messages.create(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=1024,
             tools=tools,
             messages=messages,
