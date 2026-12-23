@@ -271,6 +271,7 @@ db.ref("baskets").orderByChild("owner")
 - Cloud Firestore and Cloud Storage rules for the CLI must be kept in separate files.
 - Very deep expressions can fail deployment (`HTTP 503`, or `HTTP 400` when the compiled ruleset exceeds 250 KB). Helpers at the root `service` scope are compiled into every child `match`.
 - Recursive wildcards propagate permissive rules to all nested paths.
+- The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
 - Source: https://firebase.google.com/docs/reference/rules/rules.String (`matches`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (`match /b/{bucket}/o`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-language (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

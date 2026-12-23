@@ -145,7 +145,7 @@ service firebase.storage {
 }
 ```
 
-Adapted (not in the official docs): the missing `;` is added after the `allow write` condition.
+Adapted (not in the official docs): the missing `;` is added after the `allow write` condition, and `resource == null` allows the first upload.
 
 ```
 service firebase.storage {
@@ -154,13 +154,13 @@ service firebase.storage {
       // Allow write files to the path "images/*", subject to the constraints:
       // 1) File is less than 5MB
       // 2) Content type is an image
-      // 3) Uploaded content type matches existing content type
+      // 3) Uploaded content type matches existing content type, if the file exists
       // 4) Filename (stored in imageId wildcard variable) is less than 32 characters
       match /{imageId} {
         allow read;
         allow write: if request.resource.size < 5 * 1024 * 1024
                      && request.resource.contentType.matches('image/.*')
-                     && request.resource.contentType == resource.contentType
+                     && (resource == null || request.resource.contentType == resource.contentType)
                      && imageId.size() < 32;
       }
     }
@@ -182,8 +182,11 @@ service firebase.storage {
 - Realtime Database `.validate` runs after `.write` grants access, does not cascade, and is skipped for deletes.
 - Server-side validation does not replace client-side input validation.
 - The Realtime Database examples set `".write": true` at the root, so anyone can write. They only illustrate validation; in production, restrict `.write` with authentication conditions.
-- The storage image example requires `request.resource.contentType == resource.contentType`. `resource` describes the file already at the path, so test a first-time upload in the emulator before relying on this condition.
+- Adapted: the official storage image example compares `request.resource.contentType` with `resource.contentType` unconditionally. `resource` is the file already at the path, so the comparison denies every first upload. Splitting the rule into `create` and `update` does not help: `create` covers all writes to file contents, overwrites included, and `update` covers metadata only.
+- `allow write` also covers deletes, and the docs do not say what `request.resource` holds for a delete. If clients must delete files, add a separate `allow delete` condition and test it in the emulator.
 - Adapted: several official examples omit the `;` or a closing quote.
+- The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Source: https://firebase.google.com/docs/storage/security/core-syntax (`create` / `update`) and https://firebase.google.com/docs/reference/security/storage (`resource == null`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-behavior (`resource`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/data-validation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
