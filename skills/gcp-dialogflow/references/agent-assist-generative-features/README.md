@@ -8,3 +8,4 @@
 | Smart Reply | Suggested responses from a model trained on your conversations | [smart-reply.md](./smart-reply.md) |
 | Supervisor assist overview | Supervisor monitoring of conversational agents (limited access) | [sa-overview.md](./sa-overview.md) |
 | Real-time entity extraction | Preview: system entity extraction from end-user messages | [entity-extract.md](./entity-extract.md) |
+| Live chat translation | Real-time bi-directional translation between agents and customers in chat | [live-translation.md](./live-translation.md) |

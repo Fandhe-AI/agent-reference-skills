@@ -9,5 +9,5 @@
 | OpenAPI tool for a data store | Cloud Run functions wrapper and OpenAPI schema for a Datastore search | [tools-data-store.md](./tools-data-store.md) |
 | Virtual Agent Assist | Enable Virtual Agent Assist through conversations, participants and analyzeContent | [virtual-agent-assist.md](./virtual-agent-assist.md) |
 | AI coach generators | Create and configure AI coach generators in the Agent Assist console | [ai-coach-usage.md](./ai-coach-usage.md) |
-| Sentiment analysis | Enable sentiment analysis and interpret score and magnitude | [sentiment-analysis.md](./sentiment-analysis.md) |
+| Sentiment analysis | Enable sentiment analysis (V4) and interpret score and magnitude | [sentiment-analysis.md](./sentiment-analysis.md) |
 | Knowledge assist filters | Document filters (SearchConfig) and RAI safety filters for GKA and PGKA | [ka-filters.md](./ka-filters.md) |

@@ -67,8 +67,10 @@ folder entityTypes
 
 - Import entity entries: imports into an existing entity type; the file format is the same as for importing entity types, but the file can contain only 1 entity type and all its entries are imported into the selected entity type. Duplicate entries are not duplicated and their synonyms are merged. Console action: **Import to entity**.
 - Replacing existing entity types on import overwrites them; try it in a disposable project first.
+- `EntityTypes.ImportEntityTypes` checks (release notes, December 14, 2026): canonical `parent` and `targetEntityType` resource names are validated, and `targetEntityType`, when set, must belong to the same project, location and agent as `parent`. Authorization evaluates against the parent agent: `dialogflow.entityTypes.update` on both `parent` and `targetEntityType` when it is set, and `dialogflow.entityTypes.update` in addition to `dialogflow.entityTypes.create` on `parent` when it is omitted with `mergeOption` `MERGE` or `REPLACE` (all predefined roles that grant `create` already include `update`).
 - The source also shows Console steps for create, export and import, and a client library link table (see flow.md).
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/entity-custom (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

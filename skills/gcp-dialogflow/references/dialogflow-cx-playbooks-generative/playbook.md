@@ -91,9 +91,11 @@ For each conversational turn, Dialogflow CX builds an LLM prompt from design-tim
 - Task playbooks model compositional stages with input/output parameters; any routine or task playbook can call a task playbook, but a task playbook can't call a routine playbook.
 - Routine playbooks model sequential stages and can call task playbooks or transition to other routine playbooks or flows. On entry, input parameters take the values of same-named session parameters; on exit, output parameters are written to same-named session parameters. If a routine playbook doesn't transition, the session returns to the last active flow or ends if there isn't one.
 - The Default Generative Playbook is created automatically with a generative agent made in the Conversational Agents console. It receives no summary of preceding turns and can't define or receive input parameters.
+- Import (release notes, December 14, 2026): `Playbooks.ImportPlaybook` clears embedded raw authentication credentials from imported playbook tools (including playbooks exported before December 14, 2026), retaining only Secret Manager references and pure `$session.params.<path>` or `$request.payload.<path>` references for bearer tokens and connector end-user authentication. For imported OAuth tools, `client_id` is also cleared and must be re-entered, even when `client_secret` uses Secret Manager.
 - CX Agent Studio is a different product (covered by gcp-gemini-enterprise-cx).
 - Deprecated: the model table above lists `gemini-2.5-flash` and `gemini-2.5-flash-lite`; the Dialogflow release notes (September 30, 2026) say "`gemini-2.5-flash` and `gemini-2.5-flash-lite` models will be deprecated by Dec 23, 2026. Upgrade to newer Gemini models such as `gemini-3.1-flash-lite` before the deprecation date." Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (retrieved 2026-11-28)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

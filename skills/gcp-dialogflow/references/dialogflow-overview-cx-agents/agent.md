@@ -67,15 +67,17 @@ Intents, entity types, webhooks, flows, pages and route groups are associated wi
 
 ## Notes
 
-- Warning: "We will no longer export raw value credentials for OpenAPI Tools and Webhooks, starting Aug 15, 2025. You should migrate to store your credentials in Secret Manager." (see the Webhook and Tool documentation; Secret Manager itself is in `gcp-security`).
+- Warning: "Google will no longer export raw value credentials for OpenAPI Tools and Webhooks, starting Dec 14, 2026. You should migrate to store your credentials in Secret Manager." (see the Webhook and Tool documentation; Secret Manager itself is in `gcp-security`).
+- If you previously exported agents, flows, playbooks or tools containing raw credentials, review those exports and rotate the exposed credentials (release notes, December 14, 2026).
 - Caution: deleting an agent cannot be undone; export the agent for a backup first. Try deletion in a disposable project first. Deleting a project deletes all Dialogflow CX agents and data associated with the project immediately.
 - Data store references on restore: if the target agent is not associated with an App, restoring an agent with data store references fails with an error. If it is associated, data store references get the target App's project ID and location; the collection ID and data store ID stay the same, so add matching data stores to the target App before the restore. Example: `projects/123/locations/eu-west2/collections/default_collection/dataStores/myDataStore1` becomes `projects/321/locations/us-east1/collections/default_collection/dataStores/myDataStore1`.
 - To restore a data store agent, the target agent must have been created as a data store agent.
 - In the API and exported data a Vertex AI Agents App is called a GenAppBuilder Engine (`genAppBuilderSettings.engine` in `agent.json`).
 - The source also shows a GitHub export / restore guide (https://docs.cloud.google.com/dialogflow/cx/docs/concept/github).
-- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent (retrieved 2026-11-28; export warning re-checked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/how/long-running-operation (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/how/long-running-operation
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

@@ -39,6 +39,13 @@ The Dialogflow CX Phone Gateway built-in integration populates the `WebhookReque
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/phone-gateway
 
+### Inbound request verification
+
+- These rules apply to requests that Google Chat or Slack send to Dialogflow CX, not to fulfillment webhooks that Dialogflow calls.
+- Google Chat (release notes, December 2, 2026): legacy Google Chat HTTP webhooks verify incoming Google Chat bearer tokens against Google Chat public certificates and require the token audience to match the agent's Google Cloud project number, rejecting requests with HTTP `401` or `403` when verification fails or project-number authentication is missing. The Google Chat app and the Dialogflow CX agent must belong to the same Google Cloud project.
+- Slack (release notes, December 2, 2026): webhooks validate the `X-Slack-Request-Timestamp` header and reject requests with invalid timestamps, or timestamps more than five minutes from the current request time, with HTTP `403`.
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 2, 2026; retrieved 2026-12-24)
+
 ## Related
 
 - [phone-gateway.md](./phone-gateway.md)
