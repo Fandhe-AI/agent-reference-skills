@@ -65,6 +65,8 @@ A result builder that combines tools and other content into dynamic instructions
 | Body | `associatedtype Body : DynamicInstructions` | The type of dynamic instructions that represent these instructions. |
 | DynamicInstructions.ForEach | `typealias ForEach = DynamicInstructionsForEach` | A shorthand for producing content for each element of a collection. |
 | DynamicInstructions.SessionProperty | `typealias SessionProperty = LanguageModelSession.SessionProperty` | A property wrapper that provides access to a session property within dynamic instructions. |
+| DynamicInstructions.SessionState | `typealias SessionState = LanguageModelSession.SessionState` | A property wrapper that stores session state. |
+| DynamicInstructions.SessionBinding | `typealias SessionBinding = LanguageModelSession.SessionBinding` | A property wrapper that provides a binding to session state from a parent scope. |
 | DynamicInstructions.Group | `typealias Group = DynamicInstructionsGroup` | Alias for `DynamicInstructionsGroup` (iOS 27.2+). |
 | onActivate(perform:) | `func onActivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some DynamicInstructions` | Runs an action when these dynamic instructions become active (iOS 27.2+). |
 | onDeactivate(perform:) | `func onDeactivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some DynamicInstructions` | Runs an action when these dynamic instructions become inactive (iOS 27.2+). |
@@ -96,3 +98,4 @@ A result builder that combines tools and other content into dynamic instructions
 - [Builder helper types](./dynamic-instructions-types.md)
 - [LanguageModelSession.DynamicProfile](./dynamic-profile.md)
 - [LanguageModelSession.Profile](./profile.md)
+- [SessionState / SessionBinding](../sessions/session-state.md)

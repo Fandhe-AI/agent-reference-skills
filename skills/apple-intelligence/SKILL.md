@@ -30,7 +30,7 @@ Apple Intelligence の開発者向け API を扱うリファレンススキル�
 skills/apple-intelligence/
   SKILL.md
   references/
-    sessions/             # LanguageModelSession, Instructions, Prompt, GenerationOptions (13 ページ)
+    sessions/             # LanguageModelSession, Instructions, Prompt, GenerationOptions, SessionState (14 ページ)
       README.md
     dynamic-profiles/     # DynamicInstructions, Profile, DynamicProfile (7 ページ)
       README.md
@@ -103,7 +103,7 @@ skills/apple-intelligence/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| セッション生成・プロンプト送信・応答ストリーム・生成オプション・トークン使用量 | sessions | [references/sessions/README.md](references/sessions/README.md) |
+| セッション生成・プロンプト送信・応答ストリーム・生成オプション・セッション状態・トークン使用量 | sessions | [references/sessions/README.md](references/sessions/README.md) |
 | 実行時に instructions / profile を切り替える動的セッション | dynamic-profiles | [references/dynamic-profiles/README.md](references/dynamic-profiles/README.md) |
 | Tool 定義・ツール呼び出しモード・ツールエラー・OCR / バーコード読取ツール | tools | [references/tools/README.md](references/tools/README.md) |
 | `@Generable` による型付き出力・スキーマ・動的スキーマ・部分生成 | structured-output | [references/structured-output/README.md](references/structured-output/README.md) |

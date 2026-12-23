@@ -45,7 +45,9 @@ struct FindContacts: Tool {
 | description | property | A natural language description of when and how to use the tool. |
 | parameters | property | A schema for the parameters this tool accepts. |
 | includesSchemaInInstructions | property | A Boolean value that indicates whether the framework includes this tool's definition in the session's instructions. |
-| Tool.SessionProperty | typealias (`LanguageModelSession.SessionProperty`) | A property wrapper that provides access to a session property from within a tool. iOS 27.0+, watchOS 27.0+. |
+| Tool.SessionProperty | typealias (`LanguageModelSession.SessionProperty`) | A property wrapper that provides access to a session property from within a tool. iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+. |
+| Tool.SessionState | typealias (`LanguageModelSession.SessionState`) | A property wrapper that stores session state. Same availability as `Tool.SessionProperty`. |
+| Tool.SessionBinding | typealias (`LanguageModelSession.SessionBinding`) | A property wrapper that provides a binding to session state from a parent scope. Same availability as `Tool.SessionProperty`. |
 
 ## Notes
 
@@ -64,3 +66,4 @@ struct FindContacts: Tool {
 - [LanguageModelSession.ToolCallError](./tool-call-error.md)
 - [OCRTool](./ocr-tool.md)
 - [BarcodeReaderTool](./barcode-reader-tool.md)
+- [SessionState / SessionBinding](../sessions/session-state.md)

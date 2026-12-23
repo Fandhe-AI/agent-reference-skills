@@ -42,6 +42,22 @@ Each case has an associated information type of the same name (capitalized).
 | unsupportedGenerationGuide(_:) | An unsupported generation guide was used. |
 | unsupportedLanguageOrLocale(_:) | The model was prompted to respond in a language that it does not support. |
 
+### Associated Information Types
+
+Each type also has `debugDescription` and `metadata`.
+
+| Type | Description | Specific properties |
+|------|-------------|---------------------|
+| LanguageModelError.ContextSizeExceeded | Information about exceeding the context window size. | `contextSize`, `tokenCount` |
+| LanguageModelError.RateLimited | Information about a rate limiting event. | `resetDate` |
+| LanguageModelError.Refusal | Information about a model refusal. | `explanation`, `explanationStream` |
+| LanguageModelError.Timeout | Information about a timeout. | - |
+| LanguageModelError.GuardrailViolation | Information about a guardrail violation. | - |
+| LanguageModelError.UnsupportedCapability | Information about an unsupported capability. | `capability` |
+| LanguageModelError.UnsupportedTranscriptContent | Information about unsupported prompt content. | `unsupportedContent` |
+| LanguageModelError.UnsupportedGenerationGuide | Information about an unsupported generation guide. | `schemaName` |
+| LanguageModelError.UnsupportedLanguageOrLocale | Information about an unsupported language or locale. | `languageCode` |
+
 ## Notes
 
 - Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.

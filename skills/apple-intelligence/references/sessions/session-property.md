@@ -34,4 +34,5 @@ var history
 ## Related
 
 - [SessionPropertyKey / SessionPropertyValues / SessionPropertyEntry()](./session-property-key.md)
+- [SessionState / SessionBinding](./session-state.md)
 - [LanguageModelSession](./languagemodelsession.md)

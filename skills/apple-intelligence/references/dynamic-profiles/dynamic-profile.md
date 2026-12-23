@@ -61,6 +61,8 @@ A type that represents a dynamic profile builder.
 | DynamicProfile | `typealias DynamicProfile = LanguageModelSession.DynamicProfile` | The dynamic profile type that a dynamic profile's body composes. |
 | Profile | `typealias Profile = LanguageModelSession.Profile` | The profile type that a dynamic profile activates. |
 | SessionProperty | `typealias SessionProperty = LanguageModelSession.SessionProperty` | A property wrapper that provides access to a session property from within a dynamic profile. |
+| SessionState | `typealias SessionState = LanguageModelSession.SessionState` | A property wrapper that stores session state. |
+| SessionBinding | `typealias SessionBinding = LanguageModelSession.SessionBinding` | A property wrapper that provides a binding to session state from a parent scope. |
 | historyTransform(_:) | `func historyTransform(_ transform: @escaping ([Transcript.Entry]) -> [Transcript.Entry]) -> some LanguageModelSession.DynamicProfile` | Applies a transformation to the history prior to invoking the model. |
 | onActivate(perform:) | `func onActivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action when this dynamic profile becomes active. |
 | onDeactivate(perform:) | `func onDeactivate(perform action: sending @escaping @isolated(any) () async -> Void) -> some LanguageModelSession.DynamicProfile` | Runs an action when this dynamic profile becomes inactive. |
@@ -110,3 +112,4 @@ A type that represents a dynamic profile builder.
 - [LanguageModelSession.DynamicProfileModifier](./dynamic-profile-modifier.md)
 - [Dynamic profile helper types](./dynamic-profile-types.md)
 - [DynamicInstructions](./dynamic-instructions.md)
+- [SessionState / SessionBinding](../sessions/session-state.md)

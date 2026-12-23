@@ -46,7 +46,7 @@ Members (titles as listed on the official page).
 | Transcript | `var transcript: Transcript` | A full history of interactions, including user inputs and model responses. |
 | Feedback | `logFeedbackAttachment(sentiment:issues:desiredOutput:)`, `logFeedbackAttachment(sentiment:issues:desiredResponseContent:)`, `logFeedbackAttachment(sentiment:issues:desiredResponseText:)` | Logs and serializes a feedback attachment that can be submitted to Apple. |
 
-Nested types listed on the page: `LanguageModelSession.Response`, `.ResponseStream`, `.Usage`, `.SessionProperty`, `.Error`, `.ToolCallError`, `.GenerationError` (deprecated), `.DynamicProfile`, `.DynamicProfileModifier`, `.ConditionalDynamicProfile`, `.DynamicProfileBuilder`, `.DynamicProfileModifierContent`, `.ModifiedDynamicProfile`, `.AnyDynamicProfile`, `.Profile`.
+Nested types listed on the page: `LanguageModelSession.Response`, `.ResponseStream`, `.Usage`, `.SessionProperty`, `.SessionState`, `.SessionBinding`, `.Error`, `.ToolCallError`, `.GenerationError` (deprecated), `.DynamicProfile`, `.DynamicProfileModifier`, `.ConditionalDynamicProfile`, `.DynamicProfileBuilder`, `.DynamicProfileModifierContent`, `.ModifiedDynamicProfile`, `.AnyDynamicProfile`, `.Profile`.
 
 ## Notes
 
@@ -69,4 +69,5 @@ Nested types listed on the page: `LanguageModelSession.Response`, `.ResponseStre
 - [TranscriptErrorHandlingPolicy](./transcript-error-handling-policy.md)
 - [LanguageModelFeedback](./language-model-feedback.md)
 - [SessionProperty](./session-property.md)
+- [SessionState / SessionBinding](./session-state.md)
 - [Session errors](./session-errors.md)
