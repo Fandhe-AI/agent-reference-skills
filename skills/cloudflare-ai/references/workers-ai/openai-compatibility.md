@@ -71,7 +71,7 @@ const response = await openai.responses.create({
 | --- | --- | --- | --- |
 | baseURL | string | — | `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1`. |
 | apiKey | string | — | Workers AI API token. |
-| model | string | — | Workers AI model ID, for example `@cf/meta/llama-3.1-8b-instruct`. |
+| model | string | — | Workers AI model ID, for example `@cf/zai-org/glm-4.7-flash`. |
 | options.rejectIfBusy | boolean | — | Top-level request-body field for synchronous Chat Completions; fails fast when capacity is unavailable. |
 | stream | boolean | — | Responses requests must use `stream: false`; only `false` is supported. |
 

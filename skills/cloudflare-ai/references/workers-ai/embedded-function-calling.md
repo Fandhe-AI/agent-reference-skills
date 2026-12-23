@@ -131,7 +131,7 @@ export default {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | AI Binding | Ai | — | The AI binding, such as `env.AI`. |
-| model | BaseAiTextGenerationModels | — | ID of a model that supports function calling, for example `@hf/nousresearch/hermes-2-pro-mistral-7b`. |
+| model | BaseAiTextGenerationModels | — | ID of a model that supports function calling, for example `@cf/zai-org/glm-4.7-flash`. |
 | input.messages | RoleScopedChatInput[] | — | Messages. |
 | input.tools | AiTextGenerationToolInputWithFunction[] | — | Tool definitions plus the `function` to run. |
 | config.streamFinalResponse | boolean | — | Optional. Stream the final response. |
