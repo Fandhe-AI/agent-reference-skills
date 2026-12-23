@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
 ---
 
 # Elastic Load Balancing operations (elastic-load-balancing-v2) (part 1/2)
@@ -116,7 +116,7 @@ Request (`CreateListenerInput`):
 | `LoadBalancerArn` | string | yes |  | The Amazon Resource Name (ARN) of the load balancer. |
 | `Protocol` | [ProtocolEnum](shapes-1.md#protocolenum) | no |  | The protocol for connections from clients to the load balancer. For Application Load Balancers, the supported protocols are HTTP and HTTPS. For Network Load Balancers, the supported protocols are TCP, TLS, UDP, TCP_UDP, QUIC, and TCP_QUIC. You can’t specify the UDP, TCP_UDP, QUIC, or TCP_QUIC protocol if dual-stack mode is enabled. You can't specify a protocol for a Gateway Load Balancer. |
 | `Port` | integer | no | range 1..65535 | The port on which the load balancer is listening. You can't specify a port for a Gateway Load Balancer. |
-| `SslPolicy` | string | no |  | [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.<br>For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the Application Load Balancers Guide and [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the Network Load Balancers Guide. |
+| `SslPolicy` | string | no |  | [HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.<br>We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see [Migrating to quantum-resistant cryptography](http://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/) on the Amazon Web Services website.<br>- If you need a FIPS security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.<br>- [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.<br>For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the Application Load Balancers Guide and [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the Network Load Balancers Guide. |
 | `Certificates` | list<[Certificate](shapes-1.md#certificate)> | no |  | [HTTPS and TLS listeners] The default certificate for the listener. You must provide exactly one certificate. Set `CertificateArn` to the certificate ARN but do not set `IsDefault`. |
 | `DefaultActions` | list<[Action](shapes-1.md#action)> | yes |  | The actions for the default rule. |
 | `AlpnPolicy` | list<string> | no |  | [TLS listeners] The name of the Application-Layer Protocol Negotiation (ALPN) policy. You can specify one policy name. The following are the possible values:<br>- `HTTP1Only`<br>- `HTTP2Only`<br>- `HTTP2Optional`<br>- `HTTP2Preferred`<br>- `None`<br>For more information, see [ALPN policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-listeners.html#alpn-policies) in the Network Load Balancers Guide. |
@@ -498,6 +498,7 @@ Request (`CreateTargetGroupInput`):
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 1.. | The tags to assign to the target group. |
 | `IpAddressType` | [TargetGroupIpAddressTypeEnum](shapes-1.md#targetgroupipaddresstypeenum) | no |  | The IP address type. The default value is `ipv4`. |
 | `TargetControlPort` | integer | no | range 1..65535 | The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature. |
+| `QuicCidEncryptionEnabled` | boolean | no |  | Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is `QUIC` or `TCP_QUIC` and the IP address type is `ipv4`. The default is `false`.<br>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see [Encrypt QUIC connection IDs for your Network Load Balancer target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html). |
 
 Response (`CreateTargetGroupOutput`):
 
@@ -589,7 +590,7 @@ Response (`DeleteListenerOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`ResourceInUseException`](shapes-1.md#resourceinuseexception)
 
-Example from the model (`smithy.api#examples` of `DeleteListener`, lines 2171-2177 of the model file, verbatim): To delete a listener
+Example from the model (`smithy.api#examples` of `DeleteListener`, lines 2177-2183 of the model file, verbatim): To delete a listener
 
 ```json
           {
@@ -621,7 +622,7 @@ Response (`DeleteLoadBalancerOutput`):
 
 Errors: [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`OperationNotPermittedException`](shapes-1.md#operationnotpermittedexception), [`ResourceInUseException`](shapes-1.md#resourceinuseexception)
 
-Example from the model (`smithy.api#examples` of `DeleteLoadBalancer`, lines 2226-2232 of the model file, verbatim): To delete a load balancer
+Example from the model (`smithy.api#examples` of `DeleteLoadBalancer`, lines 2232-2238 of the model file, verbatim): To delete a load balancer
 
 ```json
           {
@@ -653,7 +654,7 @@ Response (`DeleteRuleOutput`):
 
 Errors: [`OperationNotPermittedException`](shapes-1.md#operationnotpermittedexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteRule`, lines 2278-2284 of the model file, verbatim): To delete a rule
+Example from the model (`smithy.api#examples` of `DeleteRule`, lines 2284-2290 of the model file, verbatim): To delete a rule
 
 ```json
           {
@@ -686,7 +687,7 @@ Response (`DeleteSharedTrustStoreAssociationOutput`):
 
 Errors: [`DeleteAssociationSameAccountException`](shapes-1.md#deleteassociationsameaccountexception), [`TrustStoreAssociationNotFoundException`](shapes-1.md#truststoreassociationnotfoundexception), [`TrustStoreNotFoundException`](shapes-1.md#truststorenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteSharedTrustStoreAssociation`, lines 2333-2340 of the model file, verbatim): Delete a shared trust store association
+Example from the model (`smithy.api#examples` of `DeleteSharedTrustStoreAssociation`, lines 2339-2346 of the model file, verbatim): Delete a shared trust store association
 
 ```json
           {
@@ -719,7 +720,7 @@ Response (`DeleteTargetGroupOutput`):
 
 Errors: [`ResourceInUseException`](shapes-1.md#resourceinuseexception)
 
-Example from the model (`smithy.api#examples` of `DeleteTargetGroup`, lines 2391-2397 of the model file, verbatim): To delete a target group
+Example from the model (`smithy.api#examples` of `DeleteTargetGroup`, lines 2397-2403 of the model file, verbatim): To delete a target group
 
 ```json
           {
@@ -772,7 +773,7 @@ Response (`DeregisterTargetsOutput`):
 
 Errors: [`InvalidTargetException`](shapes-1.md#invalidtargetexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeregisterTargets`, lines 2486-2497 of the model file, verbatim): To deregister a target from a target group
+Example from the model (`smithy.api#examples` of `DeregisterTargets`, lines 2492-2503 of the model file, verbatim): To deregister a target from a target group
 
 ```json
           {
@@ -859,7 +860,7 @@ Response (`DescribeListenerAttributesOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeListenerAttributes`, lines 2670-2677 of the model file, verbatim): Describe listener attributes
+Example from the model (`smithy.api#examples` of `DescribeListenerAttributes`, lines 2676-2683 of the model file, verbatim): Describe listener attributes
 
 ```json
           {
@@ -925,7 +926,7 @@ Response (`DescribeListenersOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`UnsupportedProtocolException`](shapes-2.md#unsupportedprotocolexception)
 
-Example from the model (`smithy.api#examples` of `DescribeListeners`, lines 2803-2827 of the model file, verbatim): To describe a listener
+Example from the model (`smithy.api#examples` of `DescribeListeners`, lines 2809-2833 of the model file, verbatim): To describe a listener
 
 ```json
           {
@@ -977,7 +978,7 @@ Response (`DescribeLoadBalancerAttributesOutput`):
 
 Errors: [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeLoadBalancerAttributes`, lines 2904-2934 of the model file, verbatim): To describe load balancer attributes
+Example from the model (`smithy.api#examples` of `DescribeLoadBalancerAttributes`, lines 2910-2940 of the model file, verbatim): To describe load balancer attributes
 
 ```json
           {
@@ -1040,7 +1041,7 @@ Response (`DescribeLoadBalancersOutput`):
 
 Errors: [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeLoadBalancers`, lines 2984-3022 of the model file, verbatim): To describe a load balancer
+Example from the model (`smithy.api#examples` of `DescribeLoadBalancers`, lines 2990-3028 of the model file, verbatim): To describe a load balancer
 
 ```json
           {
@@ -1111,7 +1112,7 @@ Response (`DescribeRulesOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception), [`UnsupportedProtocolException`](shapes-2.md#unsupportedprotocolexception)
 
-Example from the model (`smithy.api#examples` of `DescribeRules`, lines 3207-3238 of the model file, verbatim): To describe a rule
+Example from the model (`smithy.api#examples` of `DescribeRules`, lines 3213-3244 of the model file, verbatim): To describe a rule
 
 ```json
           {
@@ -1148,7 +1149,7 @@ Example from the model (`smithy.api#examples` of `DescribeRules`, lines 3207-323
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeRules`, lines 3239-3299 of the model file, verbatim): To describe rules for a Network Load Balancer listener
+Example from the model (`smithy.api#examples` of `DescribeRules`, lines 3245-3305 of the model file, verbatim): To describe rules for a Network Load Balancer listener
 
 ```json
           {
@@ -1240,7 +1241,7 @@ Response (`DescribeSSLPoliciesOutput`):
 
 Errors: [`SSLPolicyNotFoundException`](shapes-1.md#sslpolicynotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeSSLPolicies`, lines 3376-3474 of the model file, verbatim): To describe a policy used for SSL negotiation
+Example from the model (`smithy.api#examples` of `DescribeSSLPolicies`, lines 3382-3480 of the model file, verbatim): To describe a policy used for SSL negotiation
 
 ```json
           {
@@ -1366,7 +1367,7 @@ Response (`DescribeTagsOutput`):
 
 Errors: [`ListenerNotFoundException`](shapes-1.md#listenernotfoundexception), [`LoadBalancerNotFoundException`](shapes-1.md#loadbalancernotfoundexception), [`RuleNotFoundException`](shapes-1.md#rulenotfoundexception), [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception), [`TrustStoreNotFoundException`](shapes-1.md#truststorenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeTags`, lines 3558-3583 of the model file, verbatim): To describe the tags assigned to a load balancer
+Example from the model (`smithy.api#examples` of `DescribeTags`, lines 3564-3589 of the model file, verbatim): To describe the tags assigned to a load balancer
 
 ```json
           {
@@ -1419,7 +1420,7 @@ Response (`DescribeTargetGroupAttributesOutput`):
 
 Errors: [`TargetGroupNotFoundException`](shapes-1.md#targetgroupnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeTargetGroupAttributes`, lines 3633-3659 of the model file, verbatim): To describe target group attributes
+Example from the model (`smithy.api#examples` of `DescribeTargetGroupAttributes`, lines 3639-3665 of the model file, verbatim): To describe target group attributes
 
 ```json
           {
@@ -1453,11 +1454,11 @@ Example from the model (`smithy.api#examples` of `DescribeTargetGroupAttributes`
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb-v2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/elbv2/2015-12-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb-v2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/elbv2/2015-12-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/elbv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/elbv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
