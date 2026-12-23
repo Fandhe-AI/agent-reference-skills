@@ -59,7 +59,7 @@ On macOS 15 or later with Claude Code v2.1.340 or later you can keep using your 
 - Holds a machine-wide lock from first action until the session exits (not just until the task finishes); only one session can control the machine at a time. A second session fails with an error naming the holder; the lock is released automatically if the holder crashed.
 - When Claude has full control of your screen, other visible apps are hidden and restored when the turn finishes; the terminal window stays visible and is excluded from screenshots. Large screenshots are downscaled; enlarge on-screen text in the app if too small to read.
 - Stop: press `Esc` in the terminal (with full control, also in an approved app); if Claude keeps working, press `Ctrl+C` in the terminal. The session keeps the lock until it exits.
-- Unlike the sandboxed Bash tool, computer use runs on your actual desktop with the apps you approve. Guardrails: per-app approval, sentinel warnings, terminal excluded from screenshots, `Esc`, lock file.
+- Unlike the sandboxed Bash tool, computer use runs on your actual desktop with the apps you approve. Claude also checks each action and flags potential prompt injection from on-screen content. Guardrails: per-app approval, sentinel warnings, terminal excluded from screenshots, `Esc`, lock file.
 - Distinct from the Claude API's `computer_use` tool, which is a raw model tool for building your own agent loop; this page covers the Claude Code CLI's built-in `computer-use` MCP server.
 - Source: https://code.claude.com/docs/en/computer-use.md (fetched 2026-12-23)
 
