@@ -1,3 +1,7 @@
+---
+source: https://ai-sdk.dev/cookbook/next/compact-agent-context-with-summaries
+---
+
 # Compact Agent Context with Summaries
 
 A `ToolLoopAgent` appends every tool call and tool result to its message history, so a long run can outgrow the context window. This recipe compacts the history between steps by replacing older messages with a summary once the context crosses a token threshold. Helpers (all work on `ModelMessage[]`): `tokenUsage` (real context size), `splitMessages` (cut without separating a tool call from its result), `extractSummary` / `createSummaryMessage` (update one summary instead of stacking them), `validateModelMessages` (check the rewritten history before the provider does).

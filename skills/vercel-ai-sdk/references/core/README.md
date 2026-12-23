@@ -4,7 +4,7 @@
 |------|-------------|------|
 | Compaction | Composable, typesafe helpers over `ModelMessage[]` for compacting long-running conversations: `tokenUsage`, summary messages (`createSummaryMessage` / `extractSummary`), `splitMessages` along exchange boundaries, `mapToolResults`, `validateModelMessages`. Usable in `prepareStep` or custom agent loops. | [compaction.md](./compaction.md) |
 | createIdGenerator | Creates a customizable ID generator function. You can configure the alphabet, prefix, separator, and default size of the generated IDs. | [create-id-generator.md](./create-id-generator.md) |
-| DefaultGeneratedFile | A concrete implementation of the `GeneratedFile` interface that provides lazy conversion between base64 and Uint8Array formats. | [default-generated-file.md](./default-generated-file.md) |
+| DefaultGeneratedFile | A concrete implementation of the `GeneratedFile` interface that provides lazy conversion between base64, Uint8Array, and UTF-8 text formats. | [default-generated-file.md](./default-generated-file.md) |
 | generateId | Generates a unique identifier. This is the same id generator used by the AI SDK. | [generate-id.md](./generate-id.md) |
 | generateText | Generates text and calls tools for a given prompt using a language model. Ideal for non-interactive use cases such as automation tasks (drafting emails, summarizing web pages) and for agents that use tools. | [generate-text.md](./generate-text.md) |
 | Generating and Streaming Text | AI SDK Core provides `generateText` (generate text for a given prompt and model) and `streamText` (stream text from a given prompt and model). Tool calling and structured data generation are built on top of text generation. | [generating-text.md](./generating-text.md) |
