@@ -175,7 +175,7 @@ You can run the bq command-line tool in a script, as you would run a
 [Google Cloud CLI command](https://docs.cloud.google.com/sdk/docs/scripting-gcloud). The following is an
 example of `gcloud` and `bq` commands in a bash script:
 
-```sh
+```bash
 #!/bin/bash
 gcloud config set project myProject
 bq query --use_legacy_sql=false --destination_table=myDataset.myTable \
@@ -303,7 +303,8 @@ Cloud Customer Care.
 Setting `--apilog` to `stderr` outputs to the standard error file. To log more
 requests, use the `--httplib2_debuglevel=LOG_LEVEL` flag.
 A higher `LOG_LEVEL` logs more information about the HTTP
-requests.
+requests. The `--httplib2_debuglevel` flag prints to standard output, regardless
+of the value of the `--apilog` flag.
 
 To troubleshoot errors:
 
@@ -433,11 +434,16 @@ informational printing is lowered. The default value is `false`.
 
 :   Specifies whether to show HTTP debugging information.
 If `DEBUG_LEVEL`
-is greater than `0`, then the command logs HTTP server requests and responses to
-stderr, in addition to
+is greater than `0`, then the command logs HTTP server requests and responses
+to standard output, in addition to
 error messages. If `DEBUG_LEVEL` is not \> 0,
 or if the `--httplib2_debuglevel` flag is not used, then only
 error messages are provided.
+
+The logged requests and responses include HTTP headers and bodies, which can
+contain sensitive information such as credentials. Before you share the
+output, for example with Cloud Customer Care, review it and remove any sensitive
+information.
 
 For example:
 
@@ -603,7 +609,7 @@ the bq command-line tool. The default value is `''`. For more information, see
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-11-19).
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (Markdown twin and rendered page fetched 2026-12-24).
 - Converted mechanically from the official Markdown twin: headings are one level lower than on the page; definition-list bodies are un-indented by four spaces so that they are not read as code; the `:` markers of the twin are kept (GitHub Markdown has no definition lists); indented code blocks are fenced; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
 - The official page is split into 3 files at section boundaries; this is part 1.
