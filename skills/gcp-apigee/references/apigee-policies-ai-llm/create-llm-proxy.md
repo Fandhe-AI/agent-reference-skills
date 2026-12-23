@@ -185,6 +185,7 @@ Set `<StatusCode>` to `400` or higher to return the provider's error envelope:
 - Set `defaultFormat` on `<ProxyOperationMode>` so that request-path faults (Quota, VerifyAPIKey, OAuth, SpikeArrest) use the provider's format.
 - `<LLMResponse>` cannot be written inline in RaiseFault; put it in a named AssignMessage policy and reference that from a `<FaultRule>` or from RaiseFault.
 - `<ProxyOperationMode>` is stored per revision; an unsupported value returns HTTP `400` and creates no revision. `gcloud` and Terraform need no new flag because the element travels in the bundle XML.
+- The source page does not state whether it applies to Apigee hybrid.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/create-llm-proxy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

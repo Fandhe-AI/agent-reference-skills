@@ -1,7 +1,7 @@
 ---
 name: gcp-apigee
 description: >
-  Google Cloud (GCP) の Apigee (Apigee / Apigee hybrid) API プロキシ開発。flows・shared flows・ポリシー (Quota・SpikeArrest・OAuthv2・VerifyAPIKey・JWT・AssignMessage・SemanticCache・LLMTokenQuota・DecisionCallout)・YAML プロキシ・AI gateway・MCP・Advanced API Security・API products・monetization・Apigee in VS Code、gcloud apigee、REST apigee。Edge・hybrid 運用・API Gateway・API hub は別
+  Google Cloud (GCP) の Apigee (Apigee / Apigee hybrid) API プロキシ開発。flows・shared flows・ポリシー (DecisionCallout・Quota・SpikeArrest・OAuthv2・VerifyAPIKey・JWT・AssignMessage・SemanticCache・LLMTokenQuota)・YAML プロキシ・AI gateway・MCP・Advanced API Security・API products・monetization・Apigee in VS Code、gcloud apigee、REST apigee。Edge・hybrid 運用・API Gateway・API hub は別
 user-invocable: false
 ---
 

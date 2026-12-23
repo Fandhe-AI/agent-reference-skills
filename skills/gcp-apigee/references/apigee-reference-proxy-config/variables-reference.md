@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/variabl
 
 # Flow variables reference
 
-Common Apigee flow variables: `apigee`, `apiproduct`, `apiproxy`, `client`, `current`, `environment`, `error`, `fault`, `is`, `loadbalancing`, `message`, `messageid`, `organization`, `proxy`, `publishmessage`, `ratelimit`, `request`, `response`, `route`, `servicecallout`, `system`, `target` and `variable` (plus `graphql` and `mint`, see Notes). Applies to Apigee and Apigee hybrid (Apigee Edge is documented separately).
+Common Apigee flow variables: `ai`, `apigee`, `apiproduct`, `apiproxy`, `client`, `current`, `environment`, `error`, `fault`, `is`, `loadbalancing`, `message`, `messageid`, `organization`, `proxy`, `publishmessage`, `ratelimit`, `request`, `response`, `route`, `servicecallout`, `system`, `target` and `variable` (plus `graphql` and `mint`, see Notes). Applies to Apigee and Apigee hybrid (Apigee Edge is documented separately).
 
 ## Signature / Usage
 
