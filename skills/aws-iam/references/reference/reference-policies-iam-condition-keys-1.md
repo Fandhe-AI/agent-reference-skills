@@ -669,7 +669,7 @@ GitHub Actions workflows and Google are some examples of IdPs that use the defau
 | AWS STS condition key | IdP JWT claim | Available in session | 
 | --- | --- | --- | 
 | amr | amr | Yes | 
-| aud | azp<br />If no value is set for `azp`, the `aud` condition key maps to the `aud` claim. | Yes | 
+| aud | azp<br />If no value is set for `azp`, the `aud` condition key maps to the `aud` claim.<br />If `azp` is set, AWS STS matches it against the registered client IDs. | Yes | 
 | email | email | No | 
 | oaud | aud | No | 
 | sub | sub | Yes | 
@@ -684,12 +684,27 @@ Authentication Methods Reference includes login information about the user. The 
 - If the user is authenticated, the key contains the value `authenticated` and the name of the login provider used in the call (`accounts.google.com`).
 
 **aud**  
-Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
+Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String). The key is single-valued. If the `aud` claim in the token contains more than one value, the token must also contain an `azp` claim. In that case, the `aud` condition key contains the `azp` value. Don't use the `ForAllValues` or `ForAnyValue` condition set operators with this key. For more information, see [Single-valued vs. multivalued context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html).  
 **Examples**:   
 - `accounts.google.com:aud`
 - `token.actions.githubusercontent.com:aud`
-Use the `aud` condition key to verify that the audience matches the one you specify in the policy. You can use the aud key with the sub key for the same identity provider.  
-This condition key is set from the following token fields:  
+Use the `aud` condition key to verify that the audience matches the one you specify in the policy. You can use the `aud` condition key with the `sub` condition key for the same identity provider.  
+For identity providers that use the default mapping, the following table shows which claim AWS STS matches against the client IDs that you registered for the IAM OIDC identity provider, and which claim each condition key contains.  
+
+<table>
+<thead>
+  <tr><th>ID token</th><th>Claim matched against client IDs</th><th><code>aud</code> condition key</th><th><code>oaud</code> condition key</th></tr>
+</thead>
+<tbody>
+  <tr><td>No <code>azp</code> claim (single <code>aud</code> value)</td><td><code>aud</code></td><td><code>aud</code></td><td><code>aud</code></td></tr>
+  <tr><td><code>azp</code> claim present</td><td><code>azp</code></td><td><code>azp</code></td><td><code>aud</code> (first value if multi-valued)</td></tr>
+  <tr><td>No <code>azp</code> claim (more than one <code>aud</code> value)</td><td>None. The request fails with <code>InvalidIdentityToken</code>.</td><td>Not applicable</td><td>Not applicable</td></tr>
+</tbody>
+</table>
+
+A token with more than one `aud` value must contain an `azp` claim. Otherwise, the request fails with `InvalidIdentityToken`. If the `azp` claim doesn't match a registered client ID, the request fails with `InvalidIdentityToken`, even if the `aud` claim matches. To accept the token, add the `azp` value as a client ID. For more information, see [Creating and managing an OIDC provider (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_create_oidc.html#manage-oidc-provider-console).  
+If tokens from your identity provider can contain an `azp` claim, review the `aud` conditions in your role trust policies. To verify the token audience in that case, see the guidance for the [`oaud`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-wif-oaud) condition key.
+For Google, the `aud` condition key is set from the following token fields:  
 - `aud` for OAuth 2.0 Google client IDs of your application, when the `azp` field is not set. When the `azp` field is set, the `aud` field matches the `accounts.google.com:oaud` condition key.
 - `azp` when the `azp` field is set. This can happen for hybrid apps where a web application and Android app have a different OAuth 2.0 Google client ID but share the same Google APIs project. 
 When you write a policy using the `accounts.google.com:aud` condition key, you must know whether the app is a hybrid app that sets the `azp` field.   
@@ -742,9 +757,10 @@ Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/r
 This condition key validates the user's email address. The value of this claim might not be unique to this account and could change over time, therefore you should not use this value as the primary identifier to verify your user record.
 
 **oaud**  
-Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
+Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String). The key is single-valued. For more information, see [Single-valued vs. multivalued context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-single-vs-multi-valued-context-keys.html).  
 **Example**: `accounts.google.com:oaud`  
-This key specifies the other audience (`aud`) that this ID token is intended for. It must be one of the OAuth 2.0 client IDs of your application.
+This key always contains the `aud` (audience) claim of the ID token. If the `aud` claim has more than one value, `oaud` contains only the first value. The OIDC specification doesn't guarantee the order of `aud` values. When the token contains an `azp` claim, AWS STS doesn't check this value against your registered client IDs.  
+When the token contains an `azp` claim, the client ID that you registered for the IAM OIDC identity provider is the `azp` value. The `aud` claim can contain a different value, such as an API or resource identifier. To make sure that the token was issued for your application, add a condition that matches the `oaud` condition key (for example, `accounts.google.com:oaud`) to the value that your identity provider issues in the `aud` claim, along with a condition on the `sub` condition key. Use `oaud` conditions only when the `aud` claim contains a single value.
 
 **sub**  
 Works with [string operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html#Conditions_String).  
@@ -1255,8 +1271,8 @@ The following example trust policy uses the `rpst_id` claim to limit access to a
 - Corrected from the official docs: `www.amazon.com:sub` is combined with `www.amazon.com:app_id` (not `aud`) for application restriction, and `graph.facebook.com:id` is the Facebook user ID (the application ID is `graph.facebook.com:app_id`), matching the `sts` condition-key table and `identities/id-roles-create-for-idp-oidc.md`.
 - Corrected from the official docs: `cognito-identity.amazonaws.com:sub` is the identity pool identity ID, not a user pool user `sub`, and `cognito-identity.amazonaws.com:oaud` is not a user pool app client ID of the identity pool. For `www.amazon.com:user_id`, the source describes it as an audience context and mentions an `id` key; neither matches the mapping table above (`user_id` = User ID, `app_id` = Application ID, and no `id` key is listed), so the text was corrected to the table.
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Part 1 of 2 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (input lines 1-1275 of the twin).
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
+- Part 1 of 2 of https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html (input lines 1-1291 of the twin).
 - Corrected from the official docs: the source says "Yes **in"; the stray space before the closing bold marker was moved after it so that the Markdown renders and passes lint.
 - Some example policies are intentionally broad (for example a wildcard `Resource`, `Principal` or `Action`) and must be narrowed for real use.
 - Corrected from the official docs: the source says "(id_roles_providers_tip.html)"; this relative link does not resolve from this page, so it now points to "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip.html" (the guide base URL plus the same file name).
