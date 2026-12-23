@@ -6,7 +6,7 @@ Summary of notable features added in recent Syncpack releases. Applies to syncpa
 
 ## v15.6.0
 
-**Release age settings are inherited** by `update` from `.npmrc`, `pnpm-workspace.yaml`, `.yarnrc.yml` or `bunfig.toml` when the rcfile does not set `minimumReleaseAge`; the new `minimumReleaseAgeExclude` exempts packages from it. An invalid value fails `update` with `Invalid <key> in <source>`. See [minimumReleaseAge](../config/minimum-release-age.md) and [minimumReleaseAgeExclude](../config/minimum-release-age-exclude.md).
+**Release age settings are inherited** by `update` from `.npmrc`, `pnpm-workspace.yaml`, `.yarnrc.yml` or `bunfig.toml` when the rcfile does not set `minimumReleaseAge`; the new `minimumReleaseAgeExclude` exempts packages from it. Before, only `pnpm-workspace.yaml` was read, and not the exclude list. An invalid value fails `update` with `Invalid <key> in <source>`. See [minimumReleaseAge](../config/minimum-release-age.md) and [minimumReleaseAgeExclude](../config/minimum-release-age-exclude.md).
 
 **Override keys are read as the dependency they override**: `qar@1>zoo`, `zoo@<2`, `zoo:prod` and `qar/zoo` are all instances of `zoo`. An override which applies only to some dependents is a scoped override (`IsScopedOverride`): valid, left out of version mismatch checks, and selected only by a `dependencies` pattern that matches its key. See [dependency types](../reference/dependency-types.md#pnpm-override-keys).
 

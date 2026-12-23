@@ -58,7 +58,8 @@ syncpack fix --reporter json
 - Source: https://syncpack.dev/command/fix/ and https://syncpack.dev/guide/whats-new/ (tag `15.6.0`, retrieved 2026-12-23)
 - A [scoped override](../reference/dependency-types.md#pnpm-override-keys) is only included by a `--dependencies` pattern that matches its key, such as `qar@1>zoo` or `**>zoo`: `--dependencies zoo` leaves out `qar@1>zoo`, and a query which only excludes, such as `'!zoo'`, leaves out every scoped override. Without `--dependencies`, every instance is included (15.6.0)
 - `--reporter json` output includes a `key` field (added in 15.6.0), see [json](./json.md)
-- `fix` writes a nested npm override value in place and does not overwrite a `"-"` or `$zoo` override value
+- `fix` writes a nested npm override value in place
+- A pnpm override value of `"-"` (an npm override of `-` is treated as any other version) and a `$zoo` override value (pnpm or npm) are left as they are by version mismatch fixes, and [semver groups](../config/semver-groups.md) do not change them. A pinned [version group](../version-groups/README.md) overwrites the value, a banned group removes the instance and an ignored group ignores it, see [IsOverrideRemoval and IsOverrideReference](../reference/status.md)
 
 ## Related
 
