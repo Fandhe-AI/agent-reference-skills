@@ -390,7 +390,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/securi
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 316 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [rds-1.md](rds-1.md).
-- Interim update: the rows for `CreateDBCluster`, `ModifyDBCluster` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
+- Interim update: the `docdb` row for `CreateDBCluster` and the rows for `ModifyDBCluster` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
 
 ## Related
 
