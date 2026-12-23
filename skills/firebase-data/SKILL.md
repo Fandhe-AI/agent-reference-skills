@@ -64,8 +64,8 @@ references/
 
 ## 他スキルとの使い分け
 
-- Security Rules 全般（言語・条件・認証連携・テスト・デプロイ）は `rules/`、Firestore 固有の落とし穴とテストは `firestore/security-*`。
-- Firestore のサーバー側・運用（IAM、バックアップ、ロケーション、TTL、サーバー向けのインデックス管理）は `gcp-databases-nosql`。
+- 製品共通の Security Rules（言語・挙動・認証連携・テスト・デプロイ）は `rules/`、Firestore 固有の落とし穴とテストは `firestore/security-*`。
+- Firestore のサーバー側・運用（IAM、バックアップ、ロケーション、TTL、サーバー向けのインデックス管理）と、Firestore 用 Rules の詳細ガイド（構造・条件・フィールド単位の制御・クエリとの関係）は `gcp-databases-nosql`。
 - Cloud Run functions そのものは `gcp-run`。
 - Gemini Developer API は `google-gemini-api`。
 
