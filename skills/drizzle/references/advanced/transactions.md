@@ -57,10 +57,14 @@ const newBalance: number = await db.transaction(async (tx) => {
 });
 ```
 
-Relational queries can also run inside a transaction:
+Relational queries can also run inside a transaction.
+
+Corrected: `drizzle()` receives `relations` instead of `schema` (see Notes).
 
 ```ts
-const db = drizzle({ schema })
+import { relations } from './relations';
+
+const db = drizzle(process.env.DATABASE_URL!, { relations });
 
 await db.transaction(async (tx) => {
   await tx.query.users.findMany({
@@ -95,8 +99,9 @@ await db.transaction(
 
 - Transcribed from `pg/transactions.mdx` (pg is the canonical dialect)
 - Official example references `users.name` without joining `users`; rewritten to filter on `accounts` columns so the snippet executes
+- Corrected from the official docs: the official example calls `drizzle({ schema })`. In `1.0.0-rc.6` `DrizzleConfig` has no `schema` option, and `tx.query` is built from `relations` (`defineRelations()`)
 
 ## Related
 
-- [Batch API](./batch-api.md)
+- [Batch](./batch.md)
 - [Cache](./cache.md)

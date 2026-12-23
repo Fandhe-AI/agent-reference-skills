@@ -127,7 +127,7 @@ setInterval(() => {
 - `JSON.parse()` throws if the parameter is empty or not valid JSON, so handle that error in production code. A parameter that has no value and no default gives an empty string, `0`, or `false`.
 - Official text corrections (Admin SDK 14.7.0): defaults alone do not keep the server running when the backend is unreachable, because `evaluate()` throws `remote-config/failed-precondition` until a template is loaded or set; the page says that options are read from `GOOGLE_APPLICATION_CREDENTIALS`, but that variable names the credential file, and options come from `FIREBASE_CONFIG` (see [Modify templates programmatically](./automate-rc.md)).
 - Omitted: the Python, Java, and Go examples.
-- Conditions in server templates: [Parameters and conditions in server templates](https://firebase.google.com/docs/remote-config/parameters/server).
+- Conditions in server templates: [Parameters and conditions in server templates](./parameters-server.md).
 - Source: https://firebase.google.com/docs/remote-config/server (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -39,10 +39,11 @@ contentVisual.StartAnimation("Offset", positionExpression);
 
 ## Notes
 
-- Namespace: `Windows.UI.Composition.Interactions` (UWP-origin WinRT API, also usable from Windows App SDK / WinUI 3 desktop apps). Inherits from `CompositionObject`.
+- Namespace: `Microsoft.UI.Composition.Interactions` (Windows App SDK / WinUI 3). The UWP equivalent is `Windows.UI.Composition.Interactions.InteractionTracker`. Inherits from `CompositionObject`.
 - Four states: **Idle**, **Interacting** (active user input), **Inertia** (post-release momentum), **CustomAnimation** (driven by an explicit `TryUpdate*WithAnimation` call). Runs in a separate process from the app, so all method calls and callbacks are asynchronous.
 - Must be paired with one or more [VisualInteractionSource](./visual-interaction-source.md)s and, for touch, `VisualInteractionSource.TryRedirectForManipulation` to actually receive input.
 - `Position` increases with up/left motion (screen-coordinate convention); commonly negated when driving a `Visual.Offset`.
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.interactions.interactiontracker (fetched 2026-12-23)
 
 ## Related
 
