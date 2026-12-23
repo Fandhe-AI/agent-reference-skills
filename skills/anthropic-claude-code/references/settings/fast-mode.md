@@ -2,7 +2,7 @@
 
 # Speed up responses with fast mode
 
-A high-speed configuration for supported models, up to 2.5x faster at a higher cost per token. Fast mode for Claude Fable 5.2 and Claude Opus 5.5 is available; fast mode for Claude Opus 5 is in research preview. Toggle with `/fast` for interactive work (rapid iteration, live debugging); toggle off when cost matters more than latency. Fast mode is not a different model. On the Anthropic API it is supported on Fable 5.2, Opus 5.5, and Opus 5, and isn't generally available for Opus 5.6 (not Sonnet or Haiku). Fast mode for Opus 4.8 was deprecated on October 30, 2026, and removed on November 30, 2026: if Opus 4.8 is still your model with fast mode on, the API rejects requests, so switch with `/model claude-opus-5-5` (Claude Code v2.1.280 or later) or run `/fast off`. Fast mode for Opus 4.7 was deprecated June 25, 2026 and removed July 24, 2026.
+A high-speed configuration for supported models, up to 2.5x faster at a higher cost per token. Fast mode for Claude Fable 5.2 and Claude Opus 5.5 is available; fast mode for Claude Opus 5 is in research preview. Toggle with `/fast` for interactive work (rapid iteration, live debugging); toggle off when cost matters more than latency. Fast mode is not a different model. On the Anthropic API it is supported on Fable 5.2, Opus 5.5, and Opus 5, and isn't generally available for Opus 5.6. Fast mode for Opus 4.8 was deprecated on October 30, 2026, and removed on November 30, 2026: if Opus 4.8 is still your model with fast mode on, the API rejects requests, so switch with `/model claude-opus-5-5` (Claude Code v2.1.280 or later) or run `/fast off`. Fast mode for Opus 4.7 was deprecated June 25, 2026 and removed July 24, 2026.
 
 ## Signature / Usage
 

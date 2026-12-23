@@ -1,4 +1,5 @@
 <!-- source: https://code.claude.com/docs/en/cli-reference.md / last verified: 2026-10-17 -->
+<!-- source: https://code.claude.com/docs/en/desktop.md / last verified: 2026-12-23 -->
 <!-- source: https://code.claude.com/docs/en/quickstart.md / last verified: 2026-08-07 -->
 
 # cli-commands

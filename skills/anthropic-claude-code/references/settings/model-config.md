@@ -217,7 +217,7 @@ A level the model doesn't support falls back to the highest supported level at o
 1. `CLAUDE_CODE_EFFORT_LEVEL`
 2. A level you pick in the session (`/effort`, the `/model` picker, or `applyFlagSettings()`)
 3. Launching with `--effort`
-4. Your settings: the level saved per model under `modelSettings`, or `effortLevel`
+4. Your settings: the level saved per model under `modelSettings`, or `effortLevel`. If an Owner turns on **Always start with the default model and effort level**, any default level they set overrides the level in user, project, and local settings, for the organization default model only
 5. The model's default: `medium` for Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later, and Haiku 5.5; `xhigh` for Opus 4.7; `high` for other models (an organization can set a default effort for its organization default model)
 
 A top-level `effortLevel` in user settings is ignored for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, and newer models; one in project, local, or managed settings or `--settings` applies to every model. A level or auto-compact window saved for Opus 5.5 or Sonnet 5.5 doesn't carry over to 5.6 (changelog 2.1.354).
@@ -234,7 +234,7 @@ A top-level `effortLevel` in user settings is ignored for Opus 5.5, Sonnet 5.5, 
 
 `ultracode` is a Claude Code setting, not a level: with it on, Claude orchestrates dynamic workflows for substantive tasks. Turn it on with `/effort ultracode` (off: `/effort ultracode off`), the slider's Ultracode toggle (`Tab`), `claude --effort ultracode` (also sets `xhigh`; v2.1.203+), or the `ultracode` setting (`--settings` or an Agent SDK request). `/effort ultracode off`, the toggle, and keeping ultracode on at levels other than `xhigh` require v2.1.284 or later. Unavailable when workflows are turned off or the model doesn't support `xhigh`.
 
-Include `ultrathink` anywhere in a prompt for one-off deeper reasoning without changing the session effort setting. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later always use adaptive reasoning; on Opus 4.6 and Sonnet 4.6 `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1` reverts to the fixed `MAX_THINKING_TOKENS` budget. Opus 5.5 at `medium` matches or exceeds Opus 5 at `high` on coding and knowledge-work evaluations (Anthropic's testing); start at `medium` when moving from Opus 5.
+Include `ultrathink` anywhere in a prompt for one-off deeper reasoning without changing the session effort setting. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later always use adaptive reasoning; on Opus 4.6 and Sonnet 4.6 `CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1` reverts to the fixed `MAX_THINKING_TOKENS` budget.
 
 ### Extended thinking
 
@@ -248,7 +248,7 @@ You can't turn thinking off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5
 
 ### Extended context
 
-Fable 5.1, Fable 5, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support a 1M-token context window. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with 1M by default (no `[1m]` suffix), including on Bedrock, Agent Platform, Foundry, and Claude apps gateway sessions. Opus 4.6 and Sonnet 4.6 reach 1M only through `[1m]` (e.g. `/model claude-opus-4-6[1m]`); Opus 4.6 1M is included on Max / Ultra / Team / Enterprise (usage credits on Pro), Sonnet 4.6 1M requires usage credits on every subscription plan. On the Anthropic API 1M uses standard pricing with no premium beyond 200K, except Haiku 5.5. Disable entirely with `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` (sessions then compact at the 200K boundary). Behind an LLM gateway, set `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` if the gateway rejects requests above 200K tokens.
+Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support a 1M-token context window. Fable models, Sonnet 5 and later, Haiku 5.5, and Opus 4.7 and later run with 1M by default (no `[1m]` suffix), including on Bedrock, Agent Platform, Foundry, and Claude apps gateway sessions. Opus 4.6 and Sonnet 4.6 reach 1M only through `[1m]` (e.g. `/model claude-opus-4-6[1m]`); Opus 4.6 1M is included on Max / Ultra / Team / Enterprise (usage credits on Pro), Sonnet 4.6 1M requires usage credits on every subscription plan. On the Anthropic API 1M uses standard pricing with no premium beyond 200K, except Haiku 5.5. Disable entirely with `CLAUDE_CODE_DISABLE_1M_CONTEXT=1` (sessions then compact at the 200K boundary). Behind an LLM gateway, set `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` if the gateway rejects requests above 200K tokens.
 
 #### Haiku 5.5 context window and pricing
 
