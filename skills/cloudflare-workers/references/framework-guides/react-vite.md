@@ -8,8 +8,32 @@ Deploy a React + Vite SPA, optionally with an API Worker, using the Cloudflare V
 
 ## Signature / Usage
 
+Create a new React SPA with the Cloudflare CLI (`cf`; install it first). Scaffold with Vite, then configure the project for Workers:
+
 ```sh
-npm create cloudflare@latest -- my-react-app --framework=react
+npm create vite@latest -- my-react-app --template react-ts --no-interactive
+```
+
+```sh
+cd my-react-app
+```
+
+```sh
+npm install
+```
+
+```sh
+cf init .
+```
+
+Review and confirm the detected settings: `cf` adds the Cloudflare Vite plugin to `vite.config.ts` and creates `cloudflare.config.ts`. Develop and deploy:
+
+```sh
+cf dev
+```
+
+```sh
+cf deploy
 ```
 
 Adapt an existing project:
@@ -104,6 +128,8 @@ Worker TypeScript config (`tsconfig.worker.json`):
 
 ## Notes
 
+- For a React SPA, `cf init .` sets `worker.assets.notFoundHandling` to `"single-page-application"` in `cloudflare.config.ts`; with Wrangler set `assets.not_found_handling` yourself.
+- A full-stack template with a Workers API, CI/CD, and previews is available through the **Deploy to Workers** button on the source page.
 - `not_found_handling = "single-page-application"` is required for React Router and other client-side routing.
 - The `assets.directory` field is not used with the Vite plugin; it points at the client build output automatically.
 - `vite build` writes an output `wrangler.json` snapshot into `dist`; `wrangler deploy` uses it automatically.
@@ -112,6 +138,7 @@ Worker TypeScript config (`tsconfig.worker.json`):
 - Docs inconsistency: the Vue page writes `not_found_handling = "single_page_application"` (underscores) in prose; the valid value is `single-page-application`.
 - The `tsconfig.worker.json` example pins a dated entrypoint (`@cloudflare/workers-types/2023-07-01`). `@cloudflare/workers-types` version 5 and later removed dated entrypoints (see `../languages/typescript.md`); with v5+ use `@cloudflare/workers-types` or generate `worker-configuration.d.ts` with `wrangler types` instead.
 - React APIs: see the react skill. Vite config: see the vite skill; the Cloudflare Vite plugin is covered by cloudflare-wrangler.
+- Source: https://developers.cloudflare.com/workers/framework-guides/web-apps/react/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

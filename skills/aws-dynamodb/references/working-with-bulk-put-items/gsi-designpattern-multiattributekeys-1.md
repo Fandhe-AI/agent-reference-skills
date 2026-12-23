@@ -123,7 +123,7 @@ Before you begin, make sure you have:
   - `dynamodb:BatchWriteItem`
 
 > [!NOTE]
-> **Security Note:** For production use, create a custom IAM policy with only the permissions you need. For this tutorial, you can use the AWS managed policy `AmazonDynamoDBFullAccessV2`.
+> **Security Note:** For production use, create a custom IAM policy with only the permissions you need. For this tutorial, you can use the AWS managed policy `AmazonDynamoDBFullAccess_v2`.
 
 #### Development Environment
 - Node.js installed on your machine
@@ -1058,7 +1058,7 @@ multiAttributeKeysDemo().catch(console.error);
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPattern.MultiAttributeKeys.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.DesignPatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Design patterns" (decision 2026-12-02).
 - Omitted: the "Traditional Global Secondary Index approach (concatenated keys)" example, its label and the sentence that introduces it together with the multi-attribute example ("The key difference between traditional and multi-attribute approaches ..."). Its template literals use `tournamentId`, `region`, `round`, `bracket` and `matchId`, which the snippet declares only as properties of `item`, not as variables, so it does not run as written.
 - Omitted: the Step 1 code example (`CreateTableCommand` for `TournamentMatches`). It does not wait for the table to become `ACTIVE` before the writes of Step 2; the Complete example on this page creates the same table and calls `waitUntilTableExists` before it writes items.
@@ -1066,7 +1066,7 @@ multiAttributeKeysDemo().catch(console.error);
 - Omitted: the Step 3 code example and its "Expected output". Its `ExpressionAttributeNames` defines `#tournament`, which `KeyConditionExpression` does not use.
 - Omitted: the code example of "Hierarchical organization data". It lists `employeeId`, the partition key of the `Employees` table, in `NonKeyAttributes` of `SkillsIndex`; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html (retrieved 2026-12-02) states that "The partition key and sort key of the table are always projected into the index".
 - Destructive command: the `cleanup` function in the example code calls `DeleteTableCommand` to delete the `TournamentMatches` table; the call to it is commented out in the source and must stay deliberate.
-- The prerequisites grant the AWS managed policy `AmazonDynamoDBFullAccessV2`, which the source describes as suitable for this tutorial only; for production, narrow it to the permissions you need, as the source's own security note says.
+- The prerequisites grant the AWS managed policy `AmazonDynamoDBFullAccess_v2`, which the source describes as suitable for this tutorial only; for production, narrow it to the permissions you need, as the source's own security note says.
 - The `export AWS_ACCESS_KEY_ID=your_access_key_here` and `AWS_SECRET_ACCESS_KEY=your_secret_key_here` lines are the page's own placeholders, not credentials.
 
 ## Related

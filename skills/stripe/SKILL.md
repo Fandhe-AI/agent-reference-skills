@@ -1,8 +1,8 @@
 ---
 name: stripe
 description: >
-  Stripe 決済プラットフォームリファレンス (API 2026-11-18.endive)。
-  PaymentIntents, Checkout, Payment Links, Elements, Link, Managed Payments,
+  Stripe 決済プラットフォームリファレンス (API 2026-12-16.endive)。
+  PaymentIntents, Checkout, Signals, Payment Links, Elements, Link, Managed Payments,
   Subscriptions, Invoices, Connect (Accounts v2), Radar, Terminal, Tax,
   Issuing, Treasury, Capital, Financial Connections, Climate,
   Revenue Recognition, Crypto Onramp, stablecoin, Identity, Webhooks,
@@ -10,9 +10,9 @@ description: >
 user-invocable: false
 ---
 
-対象 API バージョン 2026-11-18.endive（docs.stripe.com 取得日 2026-12-10。2026-10-28.endive と 2026-11-18.endive の変更はすべて非 breaking。変更ログ由来の 2026-11-18 分は該当ページの Notes に追記、他ページの本文は 2026-11-14 取得のまま）。v2 系（Accounts v2 等）の公式例は `Stripe-Version: 2026-11-18.preview` を使用。最新の stripe-node は 23.3.0（`ApiVersion = "2026-11-18.endive"`）。
+対象 API バージョン 2026-12-16.endive（docs.stripe.com 取得日 2026-12-24。2026-10-28.endive・2026-11-18.endive・2026-12-16.endive の変更はすべて非 breaking。変更ログ由来の 2026-12-16 分は該当ページの Notes と radar の新規 2 ページに反映。今回は変更ログ起点の更新で、それ以外のガイド本文は全文突合していない。再取得していないページの取得日は各ページの記載どおり）。Accounts v2 の公式例は `Stripe-Version: 2026-12-16.preview` を使用。最新の stripe-node は 23.4.0（`ApiVersion = "2026-12-16.endive"`）。
 
-未追従: 2026-10-28.preview / 2026-11-18.preview 限定の変更（Wero・Balance Settings の精算通貨・Plaid processor token・Queries and Reports API・v2 money management の breaking 変更、顧客残高の請求書への手動適用・Received Debits の拡張・マイクロデポジット到着日の null 化・Activity Logs 等）は `references/api-core/api-versioning.md` の Notes に一覧のみ。samples / scripts は Stripe-Version 例を含まず変更なし。treasury の公式ガイド（`references/treasury/`）の `Stripe-Version` 例は公式どおり `2026-10-28.endive`（ガイド本文は 2026-11-14 取得のまま）。
+未追従: 2026-10-28.preview / 2026-11-18.preview / 2026-12-16.preview 限定の変更（Plaid processor token・Queries and Reports API・v2 money management の breaking 変更、顧客残高の請求書への手動適用・Received Debits の拡張・マイクロデポジット到着日の null 化・Activity Logs、Contracts API・Off Session Payments v2・Vipps・Currency Conversions API・領収書 URL の移動等）は `references/api-core/api-versioning.md` の Notes に一覧のみ（Wero と Balance Settings の精算通貨は 2026-12-16.endive で GA となり反映済み）。samples / scripts は Stripe-Version 例を含まない。treasury の公式ガイド（`references/treasury/`）の `Stripe-Version` 例は公式どおり `2026-10-28.endive`（ガイド本文は 2026-11-14 取得のまま）。
 
 ## ディレクトリ構成
 
@@ -56,6 +56,8 @@ skills/stripe/
       rules.md
       reviews.md
       early-fraud-warnings.md
+      account-signals.md
+      payment-evaluations.md
     climate/
       README.md
       climate-orders.md
@@ -204,6 +206,8 @@ skills/stripe/
 | Accounts v2 で新規連結アカウントを作成したい（configuration / responsibilities） | connect | [references/connect/README.md](references/connect/README.md) |
 | 不正検知ルール・レビューキュー・早期詐欺警告を管理したい | radar | [references/radar/README.md](references/radar/README.md) |
 | カスタム Radar ルールを作成・更新したい | radar | [references/radar/README.md](references/radar/README.md) |
+| アカウント不正シグナル（Signals API）を使いたい | radar | [references/radar/README.md](references/radar/README.md) |
+| 他社決済の支払いを Payment Evaluations で評価したい | radar | [references/radar/README.md](references/radar/README.md) |
 | カーボンリムーバル（気候変動対策）の注文を購入したい | climate | [references/climate/README.md](references/climate/README.md) |
 | Climate コミットメント・Climate Orders の Webhook を扱いたい | climate | [references/climate/README.md](references/climate/README.md) |
 | 本人確認（KYC/IDV）のセッションを作成・管理したい | identity | [references/identity/README.md](references/identity/README.md) |

@@ -97,7 +97,8 @@ SELECT * FROM Employees where LastName=?
 - Not all connection types support entities or actions.
 - Integration Connectors are managed connections used from Application Integration, not Workflows connectors or Kafka Connect connectors (`gcp-messaging-workflows`).
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-connectors-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- The Connectors task has a limit on the data size it can process, so a task with a large result set might fail; break the result set into pages with `listEntitiesPageSize` and `listEntitiesPageToken`.
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-connectors-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

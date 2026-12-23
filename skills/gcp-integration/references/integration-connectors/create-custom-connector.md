@@ -129,7 +129,7 @@ curl -X POST \
 - Corrected from the official docs: `-H "Content-Type: application/json"` without a trailing `\` and `-d '{"customConnectorType":"OPEN_API", \` (backslashes inside the JSON body); `"https://connectors.googleapis.comv1/projects/PROJECT_ID/locations/global/customConnectors/openapi-customconnector/customConnectorVersions?custom_connector_version_id=VERSION_NUMBER"` with `-d '{"spec_location": "SPECIFICATION_URL",}'` (trailing comma); `.../customConnectors/facade-connector/customConnectorVersions?custom_connector_version_id=...` and the snake_case body keys (`spec_location`, `service_account`, `enable_backend_destination_config`, `auth_config`, `auth_type`, `auth_key`, `user_password`, `secret_version`, `backend_variable_templates`, `value_type`, `display_name`, `location_type`, `destination_configs`); `?custom_connector_id=UNIQUE_IDENTIFIER`. Field and parameter names follow the connectors v1 Discovery document; the enum values `OPEN_API`, `USER_PASSWORD`, `SECRET` and `HEADER` are as in the source and in Discovery.
 - The indirect-connectivity create call is identical to the direct one and is shown once.
 - Omitted: Console click-paths for creating the connector and connection.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

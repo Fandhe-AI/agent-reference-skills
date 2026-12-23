@@ -40,7 +40,8 @@ cudaGraphAddNode(&node, graph, deps, /*dependencyData=*/NULL, numDeps, &nodePara
 | `cudaGraphLaunch` | Launches an instantiated `cudaGraphExec_t` onto a stream. |
 | `cudaGraphUpload` | Uploads a `cudaGraphExec_t`'s data to the device ahead of the first launch, hiding upload latency. |
 | `cudaGraphExecUpdate` | Updates a whole instantiated graph in place from a new `cudaGraph_t`, avoiding re-instantiation. |
-| `cudaGraphExecKernelNodeSetParams` (and `Memcpy`/`Memset`/`Host`/`ChildGraph`/`EventRecord`/`EventWait`/`ExternalSemaphoresSignal`/`ExternalSemaphoresWait` variants) | Updates parameters of one node in an already-instantiated graph without rebuilding it. |
+| `cudaGraphExecKernelNodeSetParams` (and `Memcpy`/`Memset`/`Host`/`ChildGraph`/`ExternalSemaphoresSignal`/`ExternalSemaphoresWait` variants) | Updates parameters of one node in an already-instantiated graph without rebuilding it. |
+| `cudaGraphExecEventRecordNodeSetEvent` / `cudaGraphExecEventWaitNodeSetEvent` | Sets the event of an event record / event wait node in an instantiated graph. |
 | `cudaGraphNodeSetEnabled` / `cudaGraphNodeGetEnabled` | Enables/disables an individual node in an instantiated graph without removing it. |
 | `cudaGraphConditionalHandleCreate` + `cudaGraphCondTypeIf` / `_While` / `_Switch` | Conditional graph nodes: a node's subgraph executes only if a device-set condition handle matches the condition type. |
 | `cudaGraphNodeTypeMemAlloc` / `_MemFree` | Graph memory nodes: allocate/free device memory as part of the graph itself, with lifetime tied to graph execution. |

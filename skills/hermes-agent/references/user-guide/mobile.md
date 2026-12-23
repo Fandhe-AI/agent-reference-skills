@@ -54,7 +54,7 @@ Your phone connects to the **Hermes gateway** running on your host machine. Rece
 
 **Platform notes:**
 
-- **Linux (systemd):** `hermes gateway install` tries `loginctl enable-linger <user>` without `sudo` first so the user service survives logout and starts at boot. Only if your system denies non-root lingering (or `loginctl` fails) do you need to run `sudo loginctl enable-linger $USER` manually.
+- **Linux (systemd):** `hermes gateway install` tries `loginctl enable-linger <user>` without `sudo` first so the user service survives logout and starts at boot. Only if your system denies non-root lingering (or `loginctl` fails) do you need to run `sudo loginctl enable-linger "$USER"` manually.
 - **macOS (launchd):** Installs a LaunchAgent (`~/Library/LaunchAgents/ai.hermes.gateway.plist`) that starts automatically when you sign in.
 - **Windows (Task Scheduler):** Installs a Scheduled Task triggered **at login, not at boot**. After a reboot, sign in to your Windows account so the gateway starts.
 

@@ -69,7 +69,7 @@ s3.delete_bucket_policy(Bucket='BUCKET_NAME')
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-bucket-policies.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/s3-example-bucket-policies.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/s3-example-bucket-policies.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/s3-example-bucket-policies.rst, tag 1.45.7; retrieved 2026-12-24)
 - The example policy allows `s3:GetObject` to `Principal: '*'`, which makes the objects publicly readable on purpose; restrict the principal and resource in real use.
 - `delete_bucket_policy` in the example removes the bucket policy; run it only against a bucket you intend to change.
 

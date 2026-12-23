@@ -42,6 +42,8 @@ Add `"@tailwindcss/postcss": {}` to `plugins` in `postcss.config.mjs`, write `@i
 npm run dev
 ```
 
+For the Turbopack loader (`@tailwindcss/turbopack`), see [Using Turbopack](../references/getting-started/using-turbopack.md).
+
 ## Install and build with the Tailwind CLI
 
 Source: https://tailwindcss.com/docs/installation/tailwind-cli

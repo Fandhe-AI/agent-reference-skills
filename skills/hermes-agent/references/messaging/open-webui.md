@@ -40,10 +40,10 @@ docker run -d -p 3000:8080 \
 - Open WebUI talks server-to-server, so `API_SERVER_CORS_ORIGINS` is not needed.
 - Open WebUI env vars apply only on first launch; later change connections in Admin Settings -> Connections (or reset the data volume).
 - API Type: Chat Completions (default, recommended) or Responses (experimental, structured `function_call` / `function_call_output` SSE items; Open WebUI still sends full history client-side).
-- Multi-user (v1.0.8): enable the API server only on the default agent (it owns the listener, port `8642` by default); give each named agent only its own `API_SERVER_KEY` in its `.env` (no `API_SERVER_ENABLED` / `API_SERVER_PORT`), and add one connection per agent with the URL `http://host.docker.internal:8642/p/<agent>/v1`.
+- Multi-user (v1.0.8): one gateway serves every agent on the host. Enable the API server only on the default agent (it owns the listener, port `8642` by default); give each named agent only its own `API_SERVER_KEY` in its `.env` (no `API_SERVER_ENABLED` / `API_SERVER_PORT`). Generate a separate random key per agent (`openssl rand -hex 32`), replace existing variables instead of appending duplicates, and keep the `.env` files private. Then run `hermes gateway restart` from the default agent and add one connection per agent with the URL `http://host.docker.internal:8642/p/<agent>/v1` and that agent's `API_SERVER_KEY`. Each agent appears under its own name in the model dropdown.
 - "No models": check the `/v1` suffix and Docker networking (`host.docker.internal`, `--network=host`, or `172.17.0.1` on Linux).
 - Adapted: On Linux without Docker Desktop, `host-gateway` resolves to the bridge address, so the default loopback bind (`API_SERVER_HOST=127.0.0.1`) is not reachable from the container. Use the upstream Option 2 (`docker run --network=host -e OPENAI_API_BASE_URL=http://localhost:8642/v1 ...`), or bind `API_SERVER_HOST` to an address the container can reach and restrict access (firewall), keeping `API_SERVER_KEY` set (required for every deployment).
-- Source: https://hermesagent.com/docs/user-guide/messaging/open-webui (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/messaging/open-webui (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

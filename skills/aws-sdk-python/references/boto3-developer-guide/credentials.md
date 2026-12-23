@@ -329,7 +329,7 @@ If you want to interoperate with multiple AWS SDKs (e.g Java, JavaScript, Ruby, 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/credentials.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/credentials.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/credentials.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/credentials.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted from the official docs: the second key of the `[development]` profile is `aws_secret_access_key` (the official sample repeats `aws_access_key_id`).
 
 ## Related

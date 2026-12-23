@@ -51,7 +51,7 @@ function Client() {
 ```
 
 - Recommended approach for better UX (pre-rendering the outer shell): keep `page.tsx` as a server component (no `'use client'` directive), move client-side features into a separate client file, and wrap the client component in a `<Suspense>` boundary.
-- Source: https://nuqs.dev/docs/troubleshooting (nuqs v2.10.2).
+- Source: https://nuqs.dev/docs/troubleshooting (nuqs v2.10.3).
 
 ## Related
 

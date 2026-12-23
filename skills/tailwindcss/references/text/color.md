@@ -312,7 +312,7 @@ Utilities for controlling the text color of an element.
 
 ## Notes
 
-- The color rows above are the default palette expanded from `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.3`, the same data source the docs site uses (`Object.entries(colors)` over the `--color-*` variables, with `black` and `white` first).
+- The color rows above are the default palette expanded from `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.5`, the same data source the docs site uses (`Object.entries(colors)` over the `--color-*` variables, with `black` and `white` first).
 - Use utilities like `text-blue-600` and `text-sky-400` to control the text color of an element.
 - Use the color opacity modifier to control the text color opacity of an element:
 

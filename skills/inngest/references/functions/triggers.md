@@ -63,7 +63,7 @@ inngest.createFunction(
 - Cron format supports standard 5-field unix-cron plus the `TZ=` prefix, e.g. `"TZ=America/New_York 0 9 * * *"`.
 - Cron triggers with overlapping schedules for the same function are automatically deduplicated.
 - Functions can be triggered by webhook events by routing webhook payloads as Inngest events from your serve handler.
-- In the handler, cron-triggered runs receive a synthetic event with `name: "inngest/scheduled.timer"`.
+- In the handler, cron-triggered runs receive a synthetic event with `name: "inngest/scheduled.timer"`; `data.cron` is the expression that fired, including any `TZ=` prefix. In TypeScript the payload type is `ScheduledTimerEventPayload`. See [Cron event type](./schedules-and-delayed-starts.md).
 - Jitter spreads out cron functions that share a schedule (they otherwise all fire at once). In Go use `inngestgo.CronTriggerWithJitter("0 * * * *", 5*time.Minute)`; in Python `inngest.TriggerCron(cron="0 * * * *", jitter="5m")`.
 - Several cron triggers on one function can overlap; Inngest runs only one cron job for a given second.
 

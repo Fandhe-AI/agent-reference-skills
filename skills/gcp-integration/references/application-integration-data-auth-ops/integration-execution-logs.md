@@ -100,8 +100,8 @@ jsonPayload.integration_connectors_trace_id="9db51e4b-7d57-473d-931f-cc27b282dfa
 - Source inconsistency: the `filter` parameter description in the `integrations` v1 Discovery document names `workflow_name`, `CreateTimestamp`, `event_execution_state`, `execution_id`, `trigger_id` and `parameter_type`, while the source page lists `execution_id`, `workflow_name`, `trigger_id`, `state`, `create_timestamp` and `update_time` (the table above follows the source page).
 - Adapted from the official docs: the first `curl` call was shown as `curl -v -X GET -G ...`; `-v` was dropped because it would echo the `Authorization` header.
 - To send execution logs to Cloud Logging, see the cloud-logging page in this category.
-- Omitted: Console click-paths for filtering and the Troubleshoot-with-AI page (https://docs.cloud.google.com/application-integration/docs/troubleshoot-failed-execution-logs).
-- Source: https://docs.cloud.google.com/application-integration/docs/integration-execution-logs (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Omitted: Console click-paths for filtering and the Troubleshoot-with-AI page (https://docs.cloud.google.com/application-integration/docs/troubleshoot-execution-logs-using-AI).
+- Source: https://docs.cloud.google.com/application-integration/docs/integration-execution-logs (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

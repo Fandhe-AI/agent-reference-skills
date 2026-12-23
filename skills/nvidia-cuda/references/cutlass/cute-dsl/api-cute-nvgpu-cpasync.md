@@ -2,12 +2,24 @@
 
 ## Signature / Usage
 
-```python
-import cutlass.cute.nvgpu.cpasync as cpasync
+Adapted (not in the official docs): the two import lines and the three calls are taken from separate places of `fp16_gemm_4_iket.py` and reordered into one block, so the definitions of `c`, `epi_smem_layout_staged`, `epi_tile`, the CTA layout values and the other surrounding setup are omitted.
 
-tma_atom, tma_tensor = cpasync.make_tiled_tma_atom(gmem_tensor, smem_layout)
-mask = cpasync.create_tma_multicast_mask(cta_layout, coord)
-cpasync.prefetch_descriptor(tma_atom)
+```python
+import cutlass.cute as cute
+from cutlass.cute.nvgpu import cpasync, tcgen05
+
+tma_mcast_mask_a = cute.nvgpu.cpasync.create_tma_multicast_mask(
+    cta_layout_vmnk, cta_in_cluster_coord_vmnk, mcast_mode=2
+)
+
+tma_c = cute.nvgpu.cpasync.make_tiled_tma_atom(
+    cute.nvgpu.cpasync.CopyBulkTensorTileS2GOp(),
+    c,
+    epi_smem_layout_staged,
+    epi_tile,
+)
+
+cpasync.prefetch_descriptor(tma_c.atom)
 ```
 
 ## Options / Props
@@ -36,6 +48,12 @@ cpasync.prefetch_descriptor(tma_atom)
 | `fence_tma_desc_acquire()` / `fence_tma_desc_release()` | Memory fences for TMA descriptor acquire/release |
 | `cp_fence_tma_desc_release()` | Tensormap-copy fence proxy for descriptor release |
 | `group_bulk_copy_modes()` | Groups mode 0 to acquire the whole tensor for bulk copy |
+
+## Notes
+
+- Signatures: `make_tiled_tma_atom(op, gmem_tensor, smem_layout_, cta_tiler, num_multicast=1, *, ...)`, `create_tma_multicast_mask(cta_layout_vmnk, cta_coord_vmnk, mcast_mode)`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/examples/python/CuTeDSL/dsl_tutorials/fp16_gemm_4_iket.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/cute/nvgpu/cpasync/helpers.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

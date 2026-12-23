@@ -243,7 +243,7 @@ For custom domains, the DNS record can use Route 53 or any third-party DNS prov
 
 If you use the Amazon Cognito APIs or SDKs, there's no usage of a custom domain and your application is responsible for routing traffic to the Amazon Cognito service regional endpoint to handle authentication and other API calls.
 
-If you only have an application frontend using a public client, such as a single-page application (SPA) or mobile app, your application needs to be dynamic to route the API calls accordingly. Consider a serverless application back end to help determine which Region authentication with Amazon Cognito should begin against.
+If you only have an application frontend using a public client, such as a single-page application (SPA) or mobile app, your application needs to be dynamic to route the API calls accordingly. The Amazon Cognito Identity SDK for JavaScript can route API calls to a replica Region and fail over with its `mrrConfig` option. Consider a serverless application back end to help determine which Region authentication with Amazon Cognito should begin against.
 
 If you have an application with a back end, the logic to determine which user pool to authenticate against can be determined here.
 
@@ -273,7 +273,7 @@ For information about routing API and SDK traffic, see [Failover for Amazon Cogn
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-multi-region.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Corrected from the official docs: the source says "[AssociateWebACL](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateWebACL.html)"; https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11) states that "Amazon Cognito doesn't have a separate API operation that associates a web ACL" and points to the AWS WAF API operation, so the link points to the AWS WAF API reference.
 - Corrected from the official docs: the source says "[DisassociateWebACL](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DisassociateWebACL.html)"; the API reference models of this skill (`references/api/cognito-identity-provider/`, retrieved 2026-12-11) define no `DisassociateWebACL` operation, and the example policy on https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html (retrieved 2026-12-11), which the page introduces with "To work with a web ACL in your user pool, your AWS Identity and Access Management (IAM) principal must have the following Amazon Cognito and AWS WAF permissions", lists `wafv2:DisassociateWebACL`, so the link points to the AWS WAF API reference.
 - Added: the label "(AWS WAF API)" after both links marks that they point to the AWS WAF API reference, not the Amazon Cognito API reference.

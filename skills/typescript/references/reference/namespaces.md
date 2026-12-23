@@ -51,7 +51,7 @@ namespace Validation {
 }
 ```
 
-- To load multiple outputs: concatenate with `outFile` (ordered by reference tags), or use per-file compilation and `<script>` tags in order.
+- To load multiple outputs: use per-file compilation and `<script>` tags in order. In TypeScript 6.0 and below you could also concatenate them with `outFile` (ordered by reference tags):
 
 ```Shell
 tsc --outFile sample.js Test.ts
@@ -87,7 +87,8 @@ declare var d3: D3.Base;
 ```
 
 - Deprecated (6.0) / Removed (7.0): using the legacy `module` keyword where `namespace` is expected (`module Foo {}`) is a hard deprecation in 6.0 and not allowed in 7.0; the ambient `declare module "some-module"` form still works (6.0 release notes, 7.0 announcement). The page's terminology note refers to `module X {` as equivalent to `namespace X {`; use `namespace`.
-- Removed (6.0): `outFile` (used in this page's multi-file example) has been removed from TypeScript 6.0 (6.0 release notes: use an external bundler).
+- Deprecated (6.0) / Removed (7.0): `outFile` (used in this page's multi-file example). The page limits it to "TypeScript 6.0 and below"; the 6.0 release notes say it was removed from 6.0. Use an external bundler.
+- Source: https://www.typescriptlang.org/docs/handbook/namespaces.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

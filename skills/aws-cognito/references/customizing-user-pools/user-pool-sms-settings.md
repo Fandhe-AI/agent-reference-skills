@@ -33,14 +33,14 @@ Amazon Cognito sends SMS messages to your users with a code that they can enter.
 | Invitation | [AdminCreateUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html) | Email, SMS | code | Yes | Invitation message |
 | Self-registration | [SignUp](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SignUp.html), [ResendConfirmationCode](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ResendConfirmationCode.html) | Email, SMS | code, link | Yes | Verification message |
 | Email address or phone number verification | [UpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserAttributes.html), [AdminUpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUpdateUserAttributes.html), [GetUserAttributeVerificationCode](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUserAttributeVerificationCode.html) | Email, SMS | code | Yes | Verification message |
-| Multi-factor authentication (MFA) | [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html), [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) | Email¹, SMS, authenticator app | code | Yes² | MFA message |
-| One-time password authentication (OTP) | [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html), [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) | Email¹, SMS | code | Yes | MFA message³ |
+| Multi-factor authentication (MFA) | [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html), [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) | Email (Essentials plan), SMS, authenticator app | code | Yes, for SMS and email messages | MFA message |
+| One-time password authentication (OTP) | [AdminInitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminInitiateAuth.html), [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) | Email (Essentials plan), SMS | code | Yes | MFA message (customization limits) |
 
-¹ Requires Essentials [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) or higher and [Amazon SES email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html#user-pool-email-developer).
+**Email delivery option**  
+Email delivery for MFA and one-time password (OTP) authentication requires the Essentials [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) or higher and [Amazon SES email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html#user-pool-email-developer).
 
-² For SMS and email messages.
-
-³ You can only customize the MFA message template when MFA is required or optional in your user pool. When MFA is inactive, Amazon Cognito sends one-time passwords with the default template.
+**Customizing the MFA message template**  
+You can only customize the MFA message template when MFA is required or optional in your user pool. When MFA is inactive, Amazon Cognito sends one-time passwords with the default template.
 
 AWS End User Messaging SMS charges for SMS messages. For more information, see [AWS End User Messaging SMS pricing](https://aws.amazon.com/end-user-messaging/pricing/).
 
@@ -326,7 +326,7 @@ For more information, see [SmsConfigurationType](https://docs.aws.amazon.com/cog
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the definition lists of the SMS configuration paths and the `EumsSms` members are written as tables in Options / Props; the missing space after the list numbers `1.` in the setup procedure is added; the tab markers around the trust policy are replaced by the heading "JSON"; the wording is unchanged.
 - Omitted: the example "The following example shows the minimum `EumsSms` configuration" is not reproduced, because its `ExternalId` value (`a1b2c3d4-5678-90ab-cdef-EXAMPLE11111`) differs from the `sts:ExternalId` value of the trust policy on the same page (`a1b2c3d4-5678-90ab-cdef-EXAMPLE22222`), and the page states that "The value of this condition must match the `ExternalId` property of the SmsConfiguration of your user pool". The `EumsSmsConfigurationType` members are listed in Options / Props.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-sms-settings.html (retrieved 2026-12-11) states "In November 2024, AWS replaced Amazon SNS SMS messaging with AWS End User Messaging SMS."

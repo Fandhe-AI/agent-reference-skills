@@ -69,7 +69,7 @@ Mobile apps and other *client-side* application types are installed on users' de
 - They invoke [managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) for authentication, or use public and token-authorized operations in the user pools API with an AWS SDK.
 - They serve public customers and permit anyone to sign up and sign in.
 
-Client-side operations with the user pools API can use passwords, one-time passwords, or passkeys as the primary sign-in factor. The following process works for user client-side apps that you create with [AWS Amplify](https://docs.amplify.aws/javascript/start/getting-started/) or the [AWS SDKs](https://aws.amazon.com/developer/tools/).
+Client-side operations with the user pools API can use passwords, one-time passwords, or passkeys as the primary sign-in factor. The following process works for user client-side apps that you create with [AWS Amplify](https://docs.amplify.aws/javascript/start/getting-started/), the [Amazon Cognito Identity SDK for JavaScript](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.html#cognito-integrate-apps-identity-js), or the [AWS SDKs](https://aws.amazon.com/developer/tools/).
 
 1. The user enters their username and password into the app.
 
@@ -289,33 +289,34 @@ To send these requests in a public client that you developed with an AWS SDK, yo
 
 | Token-authorized user operations | AccessToken | Session | 
 | --- |--- |--- |
-| [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) |  | ✓ | 
-| [ChangePassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ChangePassword.html) | ✓ |  | 
-| [GetUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html) | ✓ |  | 
-| [StartWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html) | ✓ |  | 
-| [CompleteWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CompleteWebAuthnRegistration.html) | ✓ |  | 
-| [DeleteWebAuthnCredential](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteWebAuthnCredential.html) | ✓ |  | 
-| [ListWebAuthnCredentials](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListWebAuthnCredentials.html) | ✓ |  | 
-| [UpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserAttributes.html) | ✓ |  | 
-| [DeleteUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUserAttributes.html) | ✓ |  | 
-| [DeleteUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUser.html) | ✓ |  | 
-| [ConfirmDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ConfirmDevice.html) | ✓ |  | 
-| [ForgetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ForgetDevice.html) | ✓ |  | 
-| [GetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDevice.html) | ✓ |  | 
-| [ListDevices](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListDevices.html) | ✓ |  | 
-| [UpdateDeviceStatus](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateDeviceStatus.html) | ✓ |  | 
-| [GetUserAttributeVerificationCode](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUserAttributeVerificationCode.html) | ✓ |  | 
-| [VerifyUserAttribute](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifyUserAttribute.html) | ✓ |  | 
-| [SetUserSettings](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserSettings.html) | ✓ |  | 
-| [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html) | ✓ |  | 
-| [GlobalSignOut](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GlobalSignOut.html) | ✓ |  | 
-| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) |  |  | 
-| [AssociateSoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateSoftwareToken.html) | ✓ | ✓ | 
-| [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) | ✓ | ✓ | 
-| [RevokeToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeToken.html)¹ |  |  | 
-| [GetTokensFromRefreshToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetTokensFromRefreshToken.html)¹ |  |  | 
+| [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html) | No | Yes ✓ | 
+| [ChangePassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ChangePassword.html) | Yes ✓ | No | 
+| [GetUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html) | Yes ✓ | No | 
+| [StartWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_StartWebAuthnRegistration.html) | Yes ✓ | No | 
+| [CompleteWebAuthnRegistration](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CompleteWebAuthnRegistration.html) | Yes ✓ | No | 
+| [DeleteWebAuthnCredential](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteWebAuthnCredential.html) | Yes ✓ | No | 
+| [ListWebAuthnCredentials](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListWebAuthnCredentials.html) | Yes ✓ | No | 
+| [UpdateUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserAttributes.html) | Yes ✓ | No | 
+| [DeleteUserAttributes](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUserAttributes.html) | Yes ✓ | No | 
+| [DeleteUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUser.html) | Yes ✓ | No | 
+| [ConfirmDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ConfirmDevice.html) | Yes ✓ | No | 
+| [ForgetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ForgetDevice.html) | Yes ✓ | No | 
+| [GetDevice](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetDevice.html) | Yes ✓ | No | 
+| [ListDevices](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListDevices.html) | Yes ✓ | No | 
+| [UpdateDeviceStatus](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateDeviceStatus.html) | Yes ✓ | No | 
+| [GetUserAttributeVerificationCode](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUserAttributeVerificationCode.html) | Yes ✓ | No | 
+| [VerifyUserAttribute](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifyUserAttribute.html) | Yes ✓ | No | 
+| [SetUserSettings](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserSettings.html) | Yes ✓ | No | 
+| [SetUserMFAPreference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_SetUserMFAPreference.html) | Yes ✓ | No | 
+| [GlobalSignOut](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GlobalSignOut.html) | Yes ✓ | No | 
+| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) | No | No | 
+| [AssociateSoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateSoftwareToken.html) | Yes ✓ | Yes ✓ | 
+| [VerifySoftwareToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_VerifySoftwareToken.html) | Yes ✓ | Yes ✓ | 
+| [RevokeToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RevokeToken.html) (refresh token authorization) | No | No | 
+| [GetTokensFromRefreshToken](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetTokensFromRefreshToken.html) (refresh token authorization) | No | No | 
 
-¹ `RevokeToken` and `GetTokensFromRefreshToken` take refresh tokens as the authorization parameter. The refresh token serves as the authorizing token, and as the target resource.
+**Refresh token authorization**  
+`RevokeToken` and `GetTokensFromRefreshToken` take refresh tokens as the authorization parameter. The refresh token serves as the authorizing token, and as the target resource.
 
 Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-implement.html
 
@@ -325,14 +326,14 @@ Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/aut
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-implement.html (retrieved 2026-12-11): the source page has no code, so the `AuthFlow` request parameter of `InitiateAuth`, which corresponds to the authorization models for API requests described on this page, is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: IAM, IAM Identity Center and AWS STS (IAM authorization, AWS Signature Version 4) are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
-- Corrected from the official docs: the source says "The app generates SRP details with the Amazon Cognito SRP features that are built in to AWS SDKs."; https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html (retrieved 2026-12-11) states that "The low-level AWS SDKs expose the `InitiateAuth` and `RespondToAuthChallenge` API operations but don't compute the SRP values for you. Higher-level libraries that implement SRP—such as the Amplify libraries—perform these calculations."; that sentence replaces the note.
+- Corrected from the official docs: the source says "The app generates SRP details with the Amazon Cognito SRP features that are built in to AWS SDKs."; https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html (retrieved 2026-12-24) states that "The low-level AWS SDKs expose the `InitiateAuth` and `RespondToAuthChallenge` API operations but don't compute the SRP values for you. Higher-level libraries that implement SRP—such as the Amplify libraries and the Amazon Cognito Identity SDK for JavaScript—perform these calculations."; that sentence replaces the note.
 - Omitted: the sentence that says to include the access token of a token-authorized operation as an `Authorization` header in the format `Bearer <Base64-encoded access token>`, because the preceding paragraph of the same page states "To authorize a request to a service endpoint, include the access or session token in the POST body of your request", and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html (retrieved 2026-12-11) shows `AccessToken` as a required request body parameter.
-- Corrected from the official docs: the source says "| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) |  | ✓ |"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html (retrieved 2026-12-11) shows that the request has no `Session` parameter and requires `FeedbackToken`, "an encrypted object generated by Amazon Cognito and passed to your user in the notification email message from the event", so the `Session` mark of that row is removed.
+- Corrected from the official docs: the source says "| [UpdateAuthEventFeedback](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html) | No | Yes ✓ |"; https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateAuthEventFeedback.html (retrieved 2026-12-24) shows that the request has no `Session` parameter and requires `FeedbackToken`, "an encrypted object generated by Amazon Cognito and passed to your user in the notification email message from the event", so the `Session` mark of that row is removed.
 - Corrected from the official docs: the source says "the authorization comes from a session token or an access token included in the `Authorization` header of the request."; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-public-server-side.html, retrieved 2026-12-11) states "To authorize a request to a service endpoint, include the access or session token in the POST body of your request", and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_GetUser.html and https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html (retrieved 2026-12-11) show `AccessToken` and `Session` as request body parameters.
 
 ## Related

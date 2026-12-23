@@ -3,9 +3,15 @@
 ## Signature / Usage
 
 ```python
-import cutlass.cute.nvgpu.warp as warp
+import cutlass
+import cutlass.cute as cute
+from cutlass.cute.nvgpu import warp
 
-op = warp.MmaF16BF16Op(shape=(16, 8, 16))   # SM80+
+op = warp.MmaF16BF16Op(
+    cutlass.Float16,     # A/B element type
+    cutlass.Float32,     # accumulator type
+    (16, 8, 16),         # instruction shape (M, N, K)
+)
 ```
 
 ## Options / Props
@@ -25,6 +31,10 @@ op = warp.MmaF16BF16Op(shape=(16, 8, 16))   # SM80+
 | `LdMatrix16x16x8bOp` | `ldmatrix.m16n16` with `.b4x16_p64` / `.b6x16_p32` / `.b8` unpacking modes |
 | `StMatrix8x8x16bOp` | `stmatrix.m8n8`, optional transpose/unpacking |
 | `StMatrix16x8x8bOp` | `stmatrix.m16n8`, transpose/unpacking configurations |
+
+## Notes
+
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/wmma_programming.rst (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

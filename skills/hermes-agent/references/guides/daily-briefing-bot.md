@@ -41,13 +41,13 @@ hermes cron status
 ## Notes
 
 - Cron jobs run in a completely fresh session: the prompt must be self-contained (what to search, how many articles, format, tone). "Do my usual morning briefing." is a bad prompt.
-- Natural language also works in chat; Hermes creates the job with the unified `cronjob_manage` tool.
+- Natural language also works in chat; Hermes creates the job with the unified `cronjob_manage` tool, and finds and deletes it with `cronjob_manage(action="list")` and `cronjob_manage(action="remove")`.
 - Without messaging, use `deliver: "local"`; output is saved to `~/.hermes/cron/output/`.
 - Set a global default model and provider before creating jobs; per-job model/provider overrides are available.
 - For parallel research, tell the prompt to delegate each topic to a sub-agent and combine the results.
 - Personal context (role, interests, what to skip) must be baked into the prompt because cron sessions have no conversational memory.
 - If the gateway is not running, jobs do not execute.
-- Source: https://hermesagent.com/docs/guides/daily-briefing-bot (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/daily-briefing-bot (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

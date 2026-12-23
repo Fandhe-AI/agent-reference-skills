@@ -63,7 +63,7 @@ Log and data locations:
 - Keep the bot token secret; `/revoke` in BotFather rotates it.
 - `/sethome` in a chat sets the home channel; without one, scheduled tasks have nowhere to deliver.
 - On macOS the launchd plist captures PATH at install time; re-run `hermes gateway install` after installing new tools.
-- On Linux, `sudo loginctl enable-linger $USER` keeps the user service running after SSH logout.
+- On Linux, `sudo loginctl enable-linger "$USER"` keeps the user service running after SSH logout.
 - Use the Docker terminal backend on shared bots so commands run in a container. Config form: `terminal.backend: docker`, `container_cpu: 1`, `container_memory: 5120`, `container_persistent: true`.
 - `/update` from Telegram pulls the latest version and restarts; or `hermes update`.
 - Cron prompts run in fresh sessions; include all context.

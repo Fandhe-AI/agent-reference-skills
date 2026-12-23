@@ -15,7 +15,6 @@ let sessionParams = MLTrainingSessionParameters(
 
 let job = try MLImageClassifier.train(
     trainingData: .labeledDirectories(at: url),
-    parameters: .init(),
     sessionParameters: sessionParams
 )
 ```
@@ -33,6 +32,8 @@ let job = try MLImageClassifier.train(
 
 - macOS 11.0+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - Persisting `sessionDirectory` to a stable path enables resuming training after an app restart
+- The examples omit `parameters:` because it has a default value in the SDK declarations (checked against the Xcode 27.3 SDK)
+- Source: https://developer.apple.com/documentation/createml/mltrainingsessionparameters (retrieved 2026-12-24)
 
 ## Related
 

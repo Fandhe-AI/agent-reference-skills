@@ -18,7 +18,7 @@ cudaFuncSetAttribute(
 |------|-------------|
 | HBM3 / HBM3e | B200 GPU memory subsystem; up to 180 GB capacity on a single B200 GPU |
 | L2 cache capacity | 126 MB, as reported for the GB200 Superchip (Grace CPU + 2x B200 GPUs) configuration — not a per-single-B200-GPU figure; increased L2 capacity vs. prior generations |
-| L2 cache persistence | Controlled via the same CUDA APIs used since Ampere (e.g. `cudaStreamSetAttribute` / `cudaCtxSetAttribute` with `cudaAccessPolicyWindow`) |
+| L2 cache persistence | Can be controlled by CUDA users, similar to the Ampere architecture; see [L2 Cache Control](../advanced/features/l2-cache-control.md) for the CUDA Programming Guide mechanism (`cudaStreamSetAttribute` with `cudaAccessPolicyWindow`) |
 | Unified shared memory/L1/texture cache | Combined capacity of 256 KB per SM on compute capability 10.0 (B200), same maximum as Hopper |
 | `cudaFuncSetAttribute` + `cudaFuncAttributePreferredSharedMemoryCarveout` | Configures the runtime split between shared memory and L1/texture cache within the unified 256 KB |
 | Supported carveout values | 0, 8, 16, 32, 64, 100, 132, 164, 196, 228 KB per SM |

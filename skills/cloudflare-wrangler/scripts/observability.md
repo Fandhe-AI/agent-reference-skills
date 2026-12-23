@@ -35,6 +35,8 @@ npx wrangler tail --format pretty
 | `--ip` `string` | Filter by the IP address the request originates from. Use "self" to filter for your own IP |
 | `--version-id` `string` | Filter by Worker version |
 
+From wrangler 4.174.0, `--sampling-rate` rejects `0`, non-numbers and other values outside the range between 0 and 1 (source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0).
+
 Pass these to `npx wrangler tail`. Use them when a high-volume Worker enters sampling mode (messages dropped); it may take up to 60 seconds to exit sampling mode after adding a filter. `--env` is a global flag for selecting the environment.
 
 ## Query tail output with jq

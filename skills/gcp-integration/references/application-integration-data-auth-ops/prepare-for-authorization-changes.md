@@ -52,8 +52,8 @@ gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_
 - Troubleshooting: https://docs.cloud.google.com/application-integration/docs/authorization-changes-troubleshoot. Service accounts and IAM are covered by `gcp-foundation`.
 - The grant above is set on the service account itself, not on the project. Which principals need it (users, and the service accounts your triggers and automation use) and how to grant it are in https://docs.cloud.google.com/application-integration/docs/authorization-changes-grant-access.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/authentication
-- Source: https://docs.cloud.google.com/application-integration/docs/authentication (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/authentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/prepare-for-authorization-changes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

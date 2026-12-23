@@ -24,12 +24,12 @@ skills/gcp-foundation/
       <group>/
         README.md
         <group>-<sub>.md          # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
         <api>[-<N>].md            # 大きい API は分割（例: rest/iam/iam-1.md・iam-2.md）
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md
@@ -188,9 +188,9 @@ skills/gcp-foundation/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-14 / 2026-12-01、gcloud 593.0.0。`browser` / `fpnv` / `workloadidentity` の IAM ページは 2026-12-23
+- 取得日: 2026-11-14 / 2026-12-01 / 2026-12-23、gcloud 593.0.0。2026-12-23 は REST / REST スキーマの更新分と、`browser` / `fpnv` / `workloadidentity` の IAM ページ
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01。`browser` / `fpnv` / `workloadidentity` の IAM ページは 2026-12-23）
+- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - ガイドは主要ページの要約で、公式の全ページではない
 - 変更ログ（release notes）と言語別サンプルは未収録（言語別コードは `gcp-client-libraries`）

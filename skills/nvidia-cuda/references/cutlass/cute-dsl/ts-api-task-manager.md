@@ -15,12 +15,15 @@ class cutlass.experimental.task_scheduling.task_manager.TaskManager(
     skip_validation: bool = False,
     smem_allocator: SmemAllocator | None = None,
     tmem_allocator: TmemAllocator | None = None,
+    barrier_allocator: BarrierAllocator | None = None,
     tmem_ptr_i32: Any | None = None,
     verbose: bool = True,
     smem_capacity_bytes: int | None = None,
     tmem_capacity_columns: int | None = None,
     exhaustive_deadlock_race_check: bool = True,
     assume_pdl_wait_completed: bool = False,
+    num_cta_ranks: int | None = None,
+    hoist_setmaxregister_dec: bool = False,
 )
 ```
 
@@ -43,6 +46,9 @@ class cutlass.experimental.task_scheduling.task_manager.TaskManager(
 | `tmem_capacity_columns` | Maximum TMEM columns per SM; default `512` (SM100). |
 | `exhaustive_deadlock_race_check` | Runs the exhaustive BFS interleaving checker (`check_all_interleavings`); significantly more expensive than the structural checks; pass `False` for performance-sensitive paths (e.g. FMHA). Default `True`. |
 | `assume_pdl_wait_completed` | Treat PDL wait as already executed before the TS schedule; for kernels emitting `griddepcontrol.wait` before a PDL-dependent access outside TS. |
+| `barrier_allocator` | Coalesced mbarrier allocator; when set, `setup_resources_and_tasks()` emits one mbarrier array and resolves each registered barrier onto its resource's `PipelineConfig`. |
+| `num_cta_ranks` | Number of CTA ranks in the cluster; when set, warp-group coverage is checked per `(warp, CTA rank)`. Must be positive. |
+| `hoist_setmaxregister_dec` | Emits one `DECREASE` to the smallest task budget before dispatch, then only task-local `INCREASE` requests; requires an explicit register budget on every task (default `False`). |
 
 Methods and properties: `tasks`, `resources` (de-duplicated union of every task's `src_resources` and `dst_resources`, first-seen order), `smem_allocator`, `print_and_verify()`, `setup_resources_and_tasks()`, `run()`, `get_marmaid_string_dependency_graph(direction: str = 'TD', include_resource_details: bool = True, collapse_work_queue_edges: bool = True) -> str`.
 
@@ -65,7 +71,9 @@ Also in this module: `DependencyGraphEdge(upstream, downstream, backing_tasks, e
 - `print_and_verify()` false-positive caveat: when a task `domain` or `domain_start` is a runtime value (not a Python `int`), the deadlock simulation falls back to `domain=1` and `domain_start=0`, which can produce false-positive deadlock reports; use validate-only mode with realistic Python `int` domains for accurate verification.
 - `get_marmaid_string_dependency_graph` (spelling as in the official page) returns a Mermaid flowchart string; edge labels identify the realizing task(s) and edge kind: `data`, `ordering`, `ping-pong`, or `work-queue`; with `collapse_work_queue_edges=True` WorkQueue control-token dependencies collapse into one edge to all persistent tasks.
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [task_manager](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/task_manager.html) (source: [ts_api/task_manager.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/task_manager.rst))
+- Official page: [task_manager](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/task_manager.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/task_manager.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 

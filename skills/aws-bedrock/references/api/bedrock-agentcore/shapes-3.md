@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
 ---
 
 # Amazon Bedrock AgentCore data types (bedrock-agentcore) (part 3/4)
@@ -8,14 +8,14 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L24227-L24233 (shape `StripeTokenRequestInput`, lines 24227-24233 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L24253-L24259 (shape `StripeTokenRequestInput`, lines 24253-24259 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcore#StripeTokenRequestInput": {
       "type": "structure",
       "members": {},
       "traits": {
-        "smithy.api#documentation": "Stripe token request. Intentionally empty: the vend takes no parameters.\n\nThe member exists because paymentTokenRequest is @required and a union needs exactly one member\nset, so a Stripe caller has to select this one. Nothing about the request varies the result.\n\nNo requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path\ncannot constrain anything. A signature is valid only over the call it was computed for; a\nrestricted key is not, and the caller can send it to any path Stripe accepts. What limits a\nrestricted key is the scope the merchant set on it in the Stripe Dashboard.\n\nNo requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and\nthe mode comes from the key rather than from the caller."
+        "smithy.api#documentation": "<p>Stripe token request parameters. This structure has no members. Set it to request the Stripe restricted key that the payment credential provider stores.</p> <p>A Stripe restricted key can access only the resources that the merchant granted it in the Stripe Dashboard.</p>"
       }
     },
 ```
@@ -478,8 +478,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `coinbaseCdpTokenRequest` | [CoinbaseCdpTokenRequestInput](shapes-2.md#coinbasecdptokenrequestinput) | no |  | The Coinbase CDP token request. |
 | `stripePrivyTokenRequest` | [StripePrivyTokenRequestInput](shapes-3.md#stripeprivytokenrequestinput) | no |  | The Stripe Privy token request. |
-| `stripeTokenRequest` | [StripeTokenRequestInput](shapes-3.md#stripetokenrequestinput) | no |  | Request for the Stripe restricted key that the credential provider stores. |
-| `payPalTokenRequest` | [PayPalTokenRequestInput](shapes-2.md#paypaltokenrequestinput) | no |  | Request for a short-lived PayPal OAuth2 access token. |
+| `stripeTokenRequest` | [StripeTokenRequestInput](shapes-3.md#stripetokenrequestinput) | no |  | The Stripe token request. Returns the Stripe restricted key that the payment credential provider stores. |
+| `payPalTokenRequest` | [PayPalTokenRequestInput](shapes-2.md#paypaltokenrequestinput) | no |  | The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token. |
 
 ### PaymentTokenResponseOutput
 
@@ -490,8 +490,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `coinbaseCdpTokenResponse` | [CoinbaseCdpTokenResponseOutput](shapes-1.md#coinbasecdptokenresponseoutput) | no |  | The Coinbase CDP token response. |
 | `stripePrivyTokenResponse` | [StripePrivyTokenResponseOutput](shapes-3.md#stripeprivytokenresponseoutput) | no |  | The Stripe Privy token response. |
-| `stripeTokenResponse` | [StripeTokenResponseOutput](shapes-3.md#stripetokenresponseoutput) | no |  | The Stripe restricted key that the credential provider stores. |
-| `payPalTokenResponse` | [PayPalTokenResponseOutput](shapes-2.md#paypaltokenresponseoutput) | no |  | The short-lived PayPal OAuth2 access token and the environment it is valid in. |
+| `stripeTokenResponse` | [StripeTokenResponseOutput](shapes-3.md#stripetokenresponseoutput) | no |  | The Stripe token response, containing the Stripe restricted key. |
+| `payPalTokenResponse` | [PayPalTokenResponseOutput](shapes-2.md#paypaltokenresponseoutput) | no |  | The PayPal token response, containing a short-lived OAuth 2.0 access token and its PayPal environment. |
 
 ### ProxyConfiguration
 
@@ -1185,19 +1185,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### StripeTokenRequestInput
 
 - Kind: structure
-- Stripe token request. Intentionally empty: the vend takes no parameters. The member exists because paymentTokenRequest is @required and a union needs exactly one member set, so a Stripe caller has to select this one. Nothing about the request varies the result. No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path cannot constrain anything. A signature is valid only over the call it was computed for; a restricted key is not, and the caller can send it to any path Stripe accepts. What limits a restricted key is the scope the merchant set on it in the Stripe Dashboard. No requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and the mode comes from the key rather than from the caller.
+- Stripe token request parameters. This structure has no members. Set it to request the Stripe restricted key that the payment credential provider stores.<br>A Stripe restricted key can access only the resources that the merchant granted it in the Stripe Dashboard.
 
 (no members)
 
 ### StripeTokenResponseOutput
 
 - Kind: structure
-- Stripe token response carrying the bearer credential for the Authorization header. One member, because that is all a bearer partner needs. A MANUAL restricted key does not expire and only the merchant can revoke it, so there is no expiry to report. Task 06's QUICK_CREATE tokens do expire; adding an optional expiry member then is additive and breaks no client.
+- Stripe token response, containing the restricted key and, when the payment credential provider stores one, the publishable key.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bearerToken` | string | yes | length 1..8192; sensitive | Bearer credential for the Authorization header. A merchant-created restricted key (rk_live\_\* or rk_test\_\*) for a MANUAL connector. The caller applies it as `Authorization: Bearer <bearerToken>`. |
-| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | Stripe publishable key (pk_live\_\* or pk_test\_\*). Present only when one is stored on the provider. Public by design, so the caller returns it to the browser for the Payment Element. |
+| `bearerToken` | string | yes | length 1..8192; sensitive | The Stripe restricted key that the payment credential provider stores, with the `rk_live_` or `rk_test_` prefix. Send it in the `Authorization` header of Stripe API requests as a bearer token. |
+| `publishableKey` | string | no | length 1..512; pattern `^pk_(live\|test)_[A-Za-z0-9]+$` | The Stripe publishable key, with the `pk_live_` or `pk_test_` prefix. Returned only when the payment credential provider stores one. A publishable key is meant for browser code, such as the Stripe Payment Element. |
 
 ### SubscriptionRequiredException
 
@@ -1460,7 +1460,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
