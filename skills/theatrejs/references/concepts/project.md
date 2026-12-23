@@ -30,7 +30,7 @@ project.ready.then(() => sheet.sequence.play({ iterationCount: Infinity }))
 
 ## Notes
 
-- Calling `getProject()` with the same name returns the existing instance; passing a different `config` object for that name throws an error in development builds
+- Calling `getProject()` with the same name returns the existing instance; passing a `config` with different contents for that name throws an error in development builds
 - While Studio is active, state is automatically persisted to `localStorage`. The storage key is Studio's `persistenceKey` option (not the project name); projects are kept apart by id inside it
 - Export state via Studio UI ("Export" button); embed the resulting JSON at runtime
 - `project.ready` is a `Promise`; `project.isReady` is a synchronous boolean

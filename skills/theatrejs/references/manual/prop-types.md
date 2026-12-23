@@ -32,7 +32,7 @@ const obj = sheet.object('My Object', {
 | `types.string(default, opts?)` | Free-form string; `opts.label` |
 | `types.stringLiteral(default, labels, opts?)` | Predefined string options rendered as menu or radio; `opts.as: 'switch'` for toggle |
 | `types.compound(props, opts?)` | Groups related props; shown as expandable section in Details Panel |
-| `types.rgba(default?)` | Color value stored as `{r, g, b, a}`; the Studio editor UI accepts `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA` |
+| `types.rgba(default?, opts?)` | Color value stored as `{r, g, b, a}`; the Studio editor UI accepts `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA` |
 | `types.image(default, opts?)` | Image asset reference; empty string or `undefined` means no asset assigned |
 | `types.file(default, opts?)` | Arbitrary file asset reference (v0.7.0+); empty string or `undefined` means no asset assigned |
 

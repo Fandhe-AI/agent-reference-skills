@@ -33,7 +33,7 @@ const unsubscribe = obj.onValuesChange((newValues) => {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `obj.value` | `this['value']` | Current snapshot of all prop values |
+| `obj.value` | `PropsValue<Props>` | Current snapshot of all prop values |
 | `obj.props` | `Pointer<this['value']>` | Reactive pointer to the object's props (for use with `val` / `onChange`) |
 | `obj.initialValue` | `DeepPartialOfSerializableValue<this['value']>` (write-only) | Overrides default prop values without creating keyframes; accepts a partial value |
 | `obj.sheet` | `ISheet` | Parent sheet reference |
@@ -43,7 +43,7 @@ const unsubscribe = obj.onValuesChange((newValues) => {
 
 ## Notes
 
-- Calling `sheet.object()` again with the same `key` and the same props returns the existing object. Different props without `reconfigure: true` throw an error in development builds; with it, the same reference is returned and its props are replaced
+- Calling `sheet.object()` again with the same `key` and the same props returns the existing object. Different props without `reconfigure: true` throw an error in development builds; with it, the same reference is returned and its props are replaced. The replacement also happens only in development builds: production builds ignore `reconfigure` and silently return the existing object with its old props
 - Use `obj.onValuesChange` to drive DOM/Three.js updates whenever values change
 - `obj.initialValue` sets values that are used when no keyframe exists, without recording animation data
 - Call `sheet.detachObject(key)` to remove the object; unsubscribe listeners first to avoid memory leaks

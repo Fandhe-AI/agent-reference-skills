@@ -32,7 +32,7 @@ obj.onValuesChange(({ texture }) => {
 
 | Name | Type | Description |
 |------|------|-------------|
-| `assets.baseUrl` | `string` | Base URL where exported assets are hosted (default `'/'`) |
+| `assets.baseUrl` | `string` | Base URL where exported assets are hosted (default `'/'` per the manual; see Notes) |
 
 `types.image(default, opts?)`:
 
