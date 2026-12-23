@@ -19,3 +19,5 @@
 | Transform and Parse | Convert between input strings and stored types in a `Controller` wrapper or custom hook. | [transform-and-parse.md](./transform-and-parse.md) |
 | Virtualized lists | Keep values and validation for rows unmounted by virtualization. | [virtualized-lists.md](./virtualized-lists.md) |
 | Multi-step forms | Collect one typed payload across steps (wizard / funnel), with saved drafts and server validation. | [wizard-form.md](./wizard-form.md) |
+| File uploads | Upload files as they are chosen, and submit when they are ready | [file-uploads.md](./file-uploads.md) |
+| Multiple submit buttons | Run a different action for each button, such as Publish and Save draft | [multiple-submit-buttons.md](./multiple-submit-buttons.md) |
