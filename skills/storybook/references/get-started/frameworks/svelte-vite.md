@@ -54,7 +54,8 @@ Native Svelte stories via the built-in Svelte CSF (Storybook 11 ships it with th
 - Svelte CSF is built in to the Svelte frameworks in Storybook 11; the community `@storybook/addon-svelte-csf` addon (and its `legacyTemplate` option and the "Upgrade to Svelte CSF addon v5" guide) is no longer documented. Migrate with the `addon-svelte-csf-to-core` automigration. Svelte CSF supports only stories defined with `defineMeta` (Svelte CSF 3) or `preview.meta` (Svelte CSF 4); `<Meta>`, `<Template>`, `let:args`, and the `id` / `autodocs` / `source` props on `<Story>` must be migrated by hand (use `tags` instead of `autodocs`). A stories file needing a preprocessor outside `<style>` (e.g. TypeScript enums) must move that code to a separate module.
 - Component documentation (Storybook 11): server-side docgen reads Svelte props with `svelte2tsx` and `typescript` 5.9 or 6 (JSDoc in JavaScript projects); it also improves skill output. Projects on TypeScript 7 get no docgen (both docgen paths need TypeScript 5.9 or 6). Builder docgen needs `features.docgenServer: false` and is deprecated.
 - Disabling docgen completely (both `docgenServer` and `docgen`) improves build performance but argTypes are no longer inferred, so Controls and docs need manually defined `argTypes`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/svelte-vite (Storybook v11.0.3 docs)
+- Source inconsistency: this page says projects on TypeScript 7 get no docgen, while the TypeScript configuration page and `MIGRATION.md` (Storybook 11.1.0, https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md) say Svelte projects can use TypeScript 7.1 with `@sveltejs/ts-content-mapper` (see [TypeScript](../../configure/typescript.md)).
+- Source: https://storybook.js.org/docs/get-started/frameworks/svelte-vite (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related
 
