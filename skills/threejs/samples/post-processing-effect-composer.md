@@ -59,4 +59,5 @@ animate();
 - `RenderPass` は常に最初のパスとして追加する。これが基本レンダリングを担う
 - `renderer.render()` は呼ばず、`composer.render()` のみを呼ぶ
 - リサイズ時は `composer.setSize()` も忘れずに呼ぶ
-- 他のパス例: `OutputPass`（色空間変換）、`SSAOPass`（環境遮蔽）、`OutlinePass`（輪郭線）など
+- 他のパス例: `OutputPass`（色空間変換）、`OutlinePass`（輪郭線）など
+- r188 で `SSAOPass` / `SAOPass` / `GTAOPass` は削除（https://github.com/mrdoob/three.js/pull/36077）。画面空間の環境遮蔽は `WebGPURenderer`（自動で WebGL 2 にフォールバック）+ `RenderPipeline` で `GTAONode` / `SSAONode` を使う（公式 manual `how-to-use-post-processing`、r188）

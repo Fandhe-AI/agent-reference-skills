@@ -51,8 +51,8 @@ renderer.setAnimationLoop(animate);
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `outputColorSpace` | `SRGBColorSpace` \| `LinearSRGBColorSpace` | `SRGBColorSpace` | Output color space. |
-| `toneMapping` | ToneMappingMode | `NoToneMapping` | Tone mapping mode (NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, CustomToneMapping). |
+| `outputColorSpace` | `SRGBColorSpace` \| `LinearSRGBColorSpace` | `SRGBColorSpace` | Output color space. Applied only when rendering to the screen or an XR render target. |
+| `toneMapping` | ToneMappingMode | `NoToneMapping` | Tone mapping mode (NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, AgXToneMapping, NeutralToneMapping, CustomToneMapping). Applied only when rendering to the screen or an XR render target. |
 | `toneMappingExposure` | number | `1` | Exposure level for tone mapping. |
 | `transmissionResolutionScale` | number | `1` | Resolution scale for transmission render target (fraction of viewport). |
 
@@ -90,14 +90,14 @@ renderer.setAnimationLoop(animate);
 | `getMaxPrecision(shaderType)` | string | Maximum precision for given shader type. |
 | `logarithmicDepthBuffer` | boolean | Whether logarithmic depth buffer is active (`true` if set in the constructor and no reversed depth buffer is in use). |
 | `maxAttributes` | number | Maximum vertex attributes. |
-| `maxCubemapSize` | number | Maximum cube map texture size. |
-| `maxFragmentUniforms` | number | Maximum fragment shader uniforms. |
+| `maxCubemapSize` | number | Maximum width or height of a cube map face. |
+| `maxFragmentUniforms` | number | Uniform vectors (vec4) usable in a fragment shader. |
 | `maxSamples` | number | Maximum MSAA samples. |
 | `maxTextures` | number | Maximum texture units. |
-| `maxTextureSize` | number | Maximum texture size. |
+| `maxTextureSize` | number | Maximum width or height of a texture. |
 | `maxVaryings` | number | Maximum varyings. |
 | `maxVertexTextures` | number | Maximum vertex texture units. |
-| `maxVertexUniforms` | number | Maximum vertex shader uniforms. |
+| `maxVertexUniforms` | number | Maximum uniform vectors (vec4) usable in a vertex shader. |
 | `precision` | string | Actual shader precision in use. |
 | `reversedDepthBuffer` | boolean | Whether reversed depth buffer is active. |
 
@@ -133,7 +133,7 @@ renderer.setAnimationLoop(animate);
 | `clearColor()` | Clear color buffer only. |
 | `clearDepth()` | Clear depth buffer only. |
 | `clearStencil()` | Clear stencil buffer only. |
-| `setClearColor(color, alpha?)` | Set clear color and alpha. |
+| `setClearColor(color, alpha?)` | Set clear color (`number`, `Color` or `string`) and alpha. |
 | `getClearColor(target)` | Get current clear color into `target`. |
 | `setClearAlpha(alpha)` | Set clear alpha (0–1). |
 | `getClearAlpha()` | Get current clear alpha. |
@@ -196,6 +196,7 @@ renderer.setAnimationLoop(animate);
 | `forceContextRestore()` | Restore WebGL context (requires `WEBGL_lose_context`). |
 | `getActiveCubeFace()` | Get current active cube face index. |
 | `getActiveMipmapLevel()` | Get current active mipmap level. |
+| `getCurrentViewport(target: Vector4)` | Current viewport definition in physical pixels. |
 
 ### Sorting
 
@@ -220,12 +221,15 @@ renderer.setAnimationLoop(animate);
 - `setSize` also updates the CSS size by default. Pass `updateStyle: false` to skip the CSS update (e.g. when using a fixed CSS size).
 - Shadow maps are disabled by default. Enable with `renderer.shadowMap.enabled = true` and set `castShadow`/`receiveShadow` on objects.
 - `toneMapping` defaults to `NoToneMapping`; for PBR scenes use `ACESFilmicToneMapping` or `AgXToneMapping`.
-- Source: https://threejs.org/docs/pages/WebGLRenderer.html (three.js r187, `src/renderers/WebGLRenderer.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/WebGLRenderer.html (three.js r188, `src/renderers/WebGLRenderer.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): `setViewport()` and `setScissor()` no longer scale by the pixel ratio when a render target is bound; the pixel ratio is applied only for the canvas (https://github.com/mrdoob/three.js/pull/34460).
 - Migration (r186 → r187): `render()` with an `ArrayCamera` (e.g. XR) culls objects against a `FrustumArray` (one frustum per sub camera) instead of a single frustum.
 - Migration (r186 → r187): `setEffects()` supports effects that declare `needsDepthTexture` (https://github.com/mrdoob/three.js/pull/34858).
 - Migration (r186 → r187): `logarithmicDepthBuffer` is ignored when `reversedDepthBuffer` is in use.
 - Migration (r186 → r187): `copyTextureToTexture()` only generates mipmaps for the destination when both `generateMipmaps` and `mipmapsAutoUpdate` are `true`.
+
+- Migration (r187 → r188): `iblIrradiance` was removed from the shader chunks; environment irradiance is now added to `irradiance`, and `RE_IndirectSpecular()` lost its `irradiance` parameter. Rough materials lit by an environment map may look slightly different (https://github.com/mrdoob/three.js/pull/35570).
+- Migration (r187 → r188): `MeshStandardMaterial` / `MeshPhysicalMaterial` use multi-bounce ambient occlusion, which noticeably weakens occlusion on bright and metallic surfaces (https://github.com/mrdoob/three.js/pull/35586).
 
 ## Related
 
