@@ -19,7 +19,7 @@
 | Connect a custom domain | DNS records A, CNAME, TXT, CAA, migrate without downtime, SSL status | [custom-domain.md](./custom-domain.md) |
 | Cache app content | Cloud CDN cacheability, Cache-Control directives, Next.js and Angular headers | [optimize-cache.md](./optimize-cache.md) |
 | Configure server caching on Next.js | isrFlushToDisk, memory limit exceeded, cacheMaxMemorySize | [configure-server-caching.md](./configure-server-caching.md) |
-| Optimize image loading on Next.js | Image Processing API extension, custom image loader, rewrites | [optimize-image-loading.md](./optimize-image-loading.md) |
+| Optimize image loading on Next.js | Built-in image optimization, `remotePatterns` allowlist, why the Image Processing Extension setup is omitted | [optimize-image-loading.md](./optimize-image-loading.md) |
 | View logs and metrics | Overview, Logs, Usage tabs, console.log levels, Error Reporting | [logging.md](./logging.md) |
 | Route-based monitoring | Register routes, URL patterns, p95 latency, errors, CDN hit rate | [monitor-routes.md](./monitor-routes.md) |
 | Cloud Audit Logs for App Hosting | firebaseapphosting.googleapis.com, audited methods, roles, gcloud logging read | [cloud-audit-logs.md](./cloud-audit-logs.md) |
