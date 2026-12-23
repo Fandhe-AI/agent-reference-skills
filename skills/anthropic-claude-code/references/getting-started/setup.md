@@ -67,9 +67,10 @@ claude update
 - `claude update` output: `Successfully updated from <old version> to version <new version>`, or `Claude Code is up to date (<version>)` when already newest; installs managed by Homebrew, WinGet, or apk report `Claude is up to date!` instead.
 - `minimumVersion` sets a floor auto-update won't downgrade below; managed settings `requiredMinimumVersion`/`requiredMaximumVersion` make Claude Code refuse to start outside a version range.
 - `DISABLE_AUTOUPDATER=1` stops only the background check; `DISABLE_UPDATES` blocks all update paths including manual ones.
-- npm install (`npm install -g @anthropic-ai/claude-code`) requires Node.js 22+ for the package manager itself but installs a native binary that doesn't use Node.js at runtime; never use `sudo npm install -g`.
+- npm install (`npm install -g @anthropic-ai/claude-code`) requires Node.js 22+ for the package manager itself but installs a native binary that doesn't use Node.js at runtime; never use `sudo npm install -g`. npm 12 and later skip the postinstall step unless allowed (see troubleshooting/troubleshoot-install.md, "npm 12").
 - Releases publish a signed `manifest.json` (GPG key fingerprint `31DD DE24 DDFA B679 F42D 7BD2 BAA9 29FF 1A7E CACE`) for binary integrity verification; macOS/Windows binaries also carry platform-native code signatures.
 - Uninstalling requires removing the binary/version files, then optionally `~/.claude`, `~/.claude.json`, project `.claude/`, and `.mcp.json` (deletes all settings, allowed tools, MCP config, and session history).
+- Source: https://code.claude.com/docs/en/setup.md (retrieved 2026-12-23; the npm 12 guidance in the npm install section was re-checked, not the whole page, so `last verified` is unchanged)
 
 ## Related
 

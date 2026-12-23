@@ -5,7 +5,7 @@ Playing DASH streams with ExoPlayer via `MediaItem` or `DashMediaSource`. Source
 ## Signature / Usage
 
 ```kotlin
-implementation("androidx.media3:media3-exoplayer-dash:1.11.1")
+implementation("androidx.media3:media3-exoplayer-dash:1.11.2")
 ```
 
 ```kotlin
@@ -61,7 +61,7 @@ player.addListener(
 - If the URI does not end with `.mpd`, pass `MimeTypes.APPLICATION_MPD` to `MediaItem.Builder.setMimeType`.
 - ExoPlayer automatically adapts between representations, taking bandwidth and device capabilities into account.
 - `Player.getCurrentManifest` returns a `DashManifest` for DASH; `onTimelineChanged` is called whenever the manifest is loaded (once for on-demand, possibly many times for live).
-- Artifact version shown (1.11.1) is as given on the source page.
+- Artifact version shown (1.11.2) is as given on the source page.
 
 ## Related
 

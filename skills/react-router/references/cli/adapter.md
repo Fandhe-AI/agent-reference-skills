@@ -65,6 +65,8 @@ export default {
 - `@react-router/node` is not itself an adapter but supplies Node-specific utilities consumed by Node-based adapters
 - Node version support: React Router officially supports all Active LTS versions and the latest minor of the current Maintenance LTS line; minimum Maintenance LTS minor bumps can ship in a minor release, dropping an EOL Node major always ships in a major release
 - v8: unchanged from v7 — same adapter set (`architect`, `cloudflare`, `express`, `node`) and API shape
+- 8.5.4 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15760](https://github.com/remix-run/react-router/pull/15760)): `@react-router/express` uses the port from `X-Forwarded-Host` when Express trusts the connection (`trust proxy`). The proxy must include any non-default public port in `X-Forwarded-Host` so that the request URL matches the action origin
+- 8.5.5 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15934](https://github.com/remix-run/react-router/pull/15934)): with `trust proxy` enabled, only `http` or `https` from `X-Forwarded-Proto` is used for `request.url`; other values fall back to the connection's protocol
 
 ## Related
 

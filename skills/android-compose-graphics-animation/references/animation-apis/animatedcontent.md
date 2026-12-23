@@ -90,3 +90,4 @@ fun SizeTransform(
 - [Crossfade](./crossfade.md)
 - [EnterTransition / ExitTransition](./enterexittransition.md)
 - [AnimatedVisibility](./animatedvisibility.md)
+- [DeferredAnimatedContent](./deferredtransition.md)

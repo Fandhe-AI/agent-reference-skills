@@ -32,6 +32,14 @@ export default function Book() {
 }
 ```
 
+### `unstable_promise`
+
+```tsx
+<Await unstable_promise={reviewsPromise} errorElement={<ReviewsError />}>
+  {(reviews) => <Reviews items={reviews} />}
+</Await>
+```
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -39,7 +47,7 @@ export default function Book() {
 | `resolve` | `Promise<Resolve>` | The Promise to resolve. Typically an unawaited value from `useLoaderData()`. |
 | `children` | `ReactNode \| (resolvedValue: Resolve) => ReactNode` | Content to render when resolved. Accepts a render function that receives the resolved value, or a React element that calls `useAsyncValue()`. |
 | `errorElement` | `ReactNode` | Rendered when the Promise rejects. Use `useAsyncError()` inside it for the rejection value. |
-| `unstable_promise` | `Promise<Resolve>` | Experimental (8.5.1). A promise (or value) to read using React's `use()` API in client components. Accepts promise-like values without modifying the source promise. Pass exactly one of `unstable_promise` or `resolve`. |
+| `unstable_promise` | `Promise<Resolve>` | Unstable (added in 8.5.1). A promise (or value) to read using React's `use()` API in client components. Unlike `resolve` in client components, this accepts promise-like values without modifying the source promise. Pass exactly one of `unstable_promise` or `resolve`. |
 
 ## Notes
 
@@ -47,9 +55,10 @@ export default function Book() {
 - Unawaited loader Promises enable streaming (data arrives after initial HTML). Awaited Promises block navigation until resolved.
 - If `errorElement` is omitted, a rejected Promise bubbles to the nearest route-level `ErrorBoundary` (accessible via `useRouteError()`).
 - Available in Framework and Data modes; **not** available in Declarative mode.
-- `unstable_promise` (8.5.1, experimental, may change in minor or patch releases) opts into React's `use()` implementation instead of `resolve`. With it, `errorElement` handles only promise rejections, while errors thrown by children bubble to the nearest React error boundary. In React Server Components, `resolve` already has this error-handling behavior
-- Both props accept promise-like values without modifying the source promise and treat a falsy `errorElement` as absent (the rejection propagates); pass an empty fragment to handle a rejection without rendering any content
-- Source: https://reactrouter.com/api/components/Await (docs/api/components/Await.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/api/components/Await.md)
+- Passing the promise through `resolve` uses React Router-specific promise tracking, while passing it through `unstable_promise` uses React's built-in `use()` API
+- `errorElement` handles promise rejections with both props. With `resolve`, errors thrown while rendering `children` are also caught and rendered there; with `unstable_promise`, they bubble to the nearest React error boundary
+- `unstable_promise` is unstable and may change in minor or patch releases. The plan is to stabilize `<Await promise>` and deprecate `<Await resolve>` during v8, then drop `<Await resolve>` in v9
+- Source: https://reactrouter.com/api/components/Await (docs/api/components/Await.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/components/Await.md)
 
 ## Related
 

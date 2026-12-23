@@ -128,6 +128,8 @@ Box(Modifier.graphicsLayer { alpha = animatedAlpha })
 - If `targetValue` changes mid-animation, the animation is retargeted, preserving current value and velocity (no restart).
 - Prefer `animate*AsState` over `Animatable` unless you need different initial/target values, `snapTo`, or `animateDecay`.
 - All overloads except `animateColorAsState` live in `androidx.compose.animation.core.AnimateAsState.kt` (module `compose.animation:animation-core`); `animateColorAsState` lives separately in `androidx.compose.animation.SingleValueAnimation.kt` (module `compose.animation:animation`), reusing `AnimationSpec`/`State` from `animation-core`.
+- Compose Animation 1.13.1 fixed `animateValueAsState` not invalidating readers when `label` or `typeConverter` changes.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation (1.13.1 release notes, retrieved 2026-12-23)
 
 ## Related
 
