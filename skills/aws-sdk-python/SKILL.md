@@ -52,7 +52,7 @@ skills/aws-sdk-python/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日を記載）:
 
-- boto3 ユーザーガイド: boto/boto3 1.44.15 の `docs/source/guide/*.rst`（Apache-2.0、LICENSE.md の 6 章）、取得 2026-12-02。各ページの `source:` は `docs.aws.amazon.com/boto3/latest/guide/<file>.html`
+- boto3 ユーザーガイド: boto/boto3 1.45.7 の `docs/source/guide/*.rst`（Apache-2.0、LICENSE.md の 6 章）、取得 2026-12-24。各ページの `source:` は `docs.aws.amazon.com/boto3/latest/guide/<file>.html`
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

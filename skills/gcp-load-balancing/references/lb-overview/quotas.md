@@ -144,12 +144,22 @@ Exceeding a quota with gcloud prints `quota exceeded` and exits with code `1`; a
 
 | Item | Limit |
 |------|-------|
-| Client request URL plus headers, global external | 60 KiB (up to 6 KiB used internally) |
-| Client request URL plus headers, classic | 64 KiB (up to 6 KiB used internally) |
+| Client request URL plus headers (including all `Cookie` headers), global external | 60 KiB (up to 6 KiB used internally) |
+| Client request URL plus headers (including all `Cookie` headers), classic | 64 KiB (up to 6 KiB used internally) |
+| Client request URL plus headers, regional external / regional internal / cross-region internal | 60 KiB; HTTP/1.1 includes `Cookie` headers, HTTP/2 excludes the `cookie` header |
+| Client `Cookie` header, global external / classic | No separate limit; counts toward 60 KiB / 64 KiB (HTTP/1.1, HTTP/2, HTTP/3) |
+| Client `Cookie` header, regional external / regional internal / cross-region internal | HTTP/1.1: shared within 60 KiB; HTTP/2: 180 KiB (separate limit) |
 | Backend response headers, external | About 128 KB |
 | Backend request / response headers, internal | 60 KB each |
 | Custom request / response headers per backend service | 16 each; 8 KB total each (before variable expansion) |
 | Header lowercasing | Always, except classic with HTTP/1.1 |
+
+### Persistent connections (Application LBs)
+
+| Item | Behavior |
+|------|----------|
+| HTTP requests per client keepalive connection | No fixed limit by default; keepalive timeouts and maximum active client connection age govern reuse |
+| Requests per backend connection | Regional external Application LBs and internal Application LBs can set `circuitBreakers.maxRequestsPerConnection` |
 
 ### Queries per second
 
@@ -165,7 +175,7 @@ Exceeding a quota with gcloud prints `quota exceeded` and exits with code `1`; a
 |------|-------|
 | ServiceLbPolicies | Quota, per project (classic and global external Application LBs) |
 | Server TLS policies | Global quota per project (classic, global external, cross-region internal); regional quota per region per project (regional external and internal) |
-| Authorization policies | Quotas per project per scope; forwarding rules per policy 50; policies per forwarding rule 5; HTTP rules per policy 5; sources per rule 1; operations per rule 1; principals 25 (global external) or 50 (others); IP blocks, resources, headers, hosts, methods, paths 10 each; authorization extensions per policy 1 |
+| Authorization policies | Quotas per project per scope; forwarding rules per policy 50; policies per forwarding rule 5; HTTP rules per policy 5; sources per rule 1; operations per rule 1; principals 25 (global external) or 50 (others); IP blocks, resources, headers, hosts, methods, paths 10 each; authorization extensions per policy 1; `DENY_BY_DEFAULT` policies per forwarding rule 1 (counts toward the 5) |
 | Service rate limiting policies (Preview, regional internal Application) | Quota per region per project; targets per policy 50; policies per target 1; HTTP rules 5; matchers per type 10 (principal 30); buckets 10; actions per rule 10; keys per bucket 3 (min 1); user overrides per bucket 10 |
 | Trust config (classic and global external Application) | 1 trust store; 200 trust anchors plus intermediates (100 intermediates); 10 name constraints; 10 intermediates sharing Subject and SPKI; chain depth 10; 100 intermediate evaluations; allowlist 500 certificates; key types RSA-2048, RSA-3072, RSA-4096, ECDSA P-256, ECDSA P-384 |
 | Public delegated prefixes with variable prefix length | Quota per project; default 40 |
@@ -184,6 +194,9 @@ Exceeding a quota with gcloud prints `quota exceeded` and exits with code `1`; a
 - Google Cloud Load Balancing is not Cloudflare (`cloudflare-workers`, `cloudflare-pages`) or Vercel (`vercel`).
 - Source inconsistency: this page says "Number of backend services per proxy Network Load Balancer: 1" and "This limit cannot be changed", but the backend services overview (https://docs.cloud.google.com/load-balancing/docs/backend-service, retrieved 2026-11-17) lists "1 without TLS routes; multiple with TLS routes" for the regional external, regional internal and cross-region internal proxy Network Load Balancers. Read the limit of 1 as applying when the target proxy references a backend service directly; with TLS routes, each route maps SNI hostnames to a backend service.
 - Source: https://docs.cloud.google.com/load-balancing/docs/quotas (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Header size: the 180 KiB HTTP/2 `cookie` limit is enforced since 2026-12-08 (Breaking) on regional external, regional internal and cross-region internal Application Load Balancers and Secure Web Proxy. Over the limit, the load balancer resets the stream (`RST_STREAM`) or returns `431`; over the 60 KiB limit it returns `431` (HTTP/1.1) or resets the stream (HTTP/2). Backend `Set-Cookie` response headers aren't affected. The source recommends keeping the total request headers, `cookie` included, under 60 KiB where possible.
+- Source: https://docs.cloud.google.com/load-balancing/docs/quotas (header size, persistent connections and authorization policy sections, retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/load-balancing/docs/release-notes (2026-12-08, retrieved 2026-12-24)
 
 ## Related
 

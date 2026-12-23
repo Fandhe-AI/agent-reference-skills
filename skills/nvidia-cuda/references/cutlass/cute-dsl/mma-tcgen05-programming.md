@@ -2,8 +2,10 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): illustrative outline condensed from the v4.9.0 guide, with qualified names from the source.
+
 ```python
-mma_op = cute.nvgpu.MmaTF32Op(...)   # or MmaF16BF16Op, MmaI8Op, MmaF8F6F4Op,
+mma_op = cute.nvgpu.tcgen05.MmaTF32Op(...)   # or MmaF16BF16Op, MmaI8Op, MmaF8F6F4Op,
                                        # MmaMXF8F6F4Op / MmaMXF4Op / MmaMXF4NVF4Op (block-scaled)
 
 # tensor partitioning: local-tile then MMA-partition

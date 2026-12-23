@@ -171,6 +171,7 @@ The breakdown also creates: the `etlpipeline` service account, a Composer enviro
 - The Cloud Run and Cloud Storage components here: see the `gcp-run` and `gcp-storage` skills for product details; Terraform / IaC in general: `gcp-iac` skill.
 - Source: https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/cost-sentry (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- On 2026-12-24 the `etl-pipeline` URL below redirected to the DeployStack overview and the index no longer listed the stack, so the ETL section was not re-compared.
 - Source: https://docs.cloud.google.com/shell/docs/cloud-shell-tutorials/deploystack/etl-pipeline (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

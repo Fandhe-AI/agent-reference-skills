@@ -38,6 +38,8 @@ Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values
 | `acm:DeleteAcmeEndpoint` | Grants permission to delete an ACME endpoint | Write | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:DeleteAcmeExternalAccountBinding` | Grants permission to delete an ACME external account binding | Write | acme-external-account-binding\* | `aws:ResourceTag/${TagKey}` |
 | `acm:DeleteCertificate` | Grants permission to delete a certificate and its associated private key | Write | certificate\* | `acm:CertificateKeyPairOrigin`, `aws:ResourceTag/${TagKey}` |
+| `acm:DeleteMemberCertificate` | Grants permission to delete a certificate in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
+| `acm:DeleteMemberCertificateAuthority` | Grants permission to delete a certificate authority in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
 | `acm:DescribeAcmeAccount` | Grants permission to retrieve details of an ACME account | Read | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:DescribeAcmeDomainValidation` | Grants permission to retrieve details of an ACME domain validation | Read | acme-domain-validation\* | `aws:ResourceTag/${TagKey}` |
 | `acm:DescribeAcmeEndpoint` | Grants permission to retrieve details of an ACME endpoint | Read | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
@@ -47,6 +49,8 @@ Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values
 | `acm:GetAccountConfiguration` | Grants permission to retrieve account level configuration from AWS Certificate Manager | Read | not listed | not listed |
 | `acm:GetAcmeExternalAccountBindingCredentials` | Grants permission to retrieve credentials for an ACME external account binding | Read | acme-external-account-binding\* | `aws:ResourceTag/${TagKey}` |
 | `acm:GetCertificate` | Grants permission to retrieve a certificate and certificate chain for a certificate ARN | Read | certificate\* | `aws:ResourceTag/${TagKey}` |
+| `acm:GetInventoryConfiguration` | Grants permission to retrieve the certificate inventory configuration for the organization | Read | not listed | not listed |
+| `acm:GetInventoryInsights` | Grants permission to retrieve certificate inventory insights for the organization | Read | not listed | not listed |
 | `acm:ImportCertificate` | Grants permission to import a 3rd party certificate into AWS Certificate Manager (ACM) | Write | certificate\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `acm:ListAcmeAccounts` | Grants permission to list ACME accounts | List | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:ListAcmeDomainValidations` | Grants permission to list ACME domain validations | List | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
@@ -54,23 +58,34 @@ Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values
 | `acm:ListAcmeExternalAccountBindings` | Grants permission to list ACME external account bindings | List | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:ListCertificateDomainValidations` | Grants permission to list domain validation methods for a certificate | List | certificate\* | `aws:ResourceTag/${TagKey}` |
 | `acm:ListCertificates` | Grants permission to retrieve a list of certificates for specific certificate parameters | List | not listed | not listed |
+| `acm:ListInventoryFindings` | Grants permission to retrieve certificate inventory health findings for the organization | Read | not listed | not listed |
+| `acm:ListInventoryRelatedResources` | Grants permission to list related resources for a certificate in the organization inventory | List | not listed | not listed |
+| `acm:ListInventoryUsages` | Grants permission to list certificate usages in the organization inventory | List | not listed | not listed |
 | `acm:ListTagsForCertificate` | Grants permission to lists the tags that have been associated with a certificate | Read | certificate\* | `aws:ResourceTag/${TagKey}` |
 | `acm:ListTagsForResource` | Grants permission to list tags for a resource | Read | acme-domain-validation, acme-endpoint, acme-external-account-binding | `aws:ResourceTag/${TagKey}` |
 | `acm:PutAccountConfiguration` | Grants permission to update account level configuration in AWS Certificate Manager | Write | not listed | not listed |
+| `acm:PutInventoryConfiguration` | Grants permission to update the certificate inventory configuration for the organization | Write | not listed | not listed |
 | `acm:RemoveTagsFromCertificate` | Grants permission to remove one or more tags from a certificate | Tagging, Write | certificate\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `acm:RenewCertificate` | Grants permission to renew an eligible private certificate | Write | certificate\* | `aws:ResourceTag/${TagKey}` |
+| `acm:RenewMemberCertificate` | Grants permission to renew a certificate in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
 | `acm:RequestCertificate` | Grants permission to requests a public or private certificate | Write | not listed | `acm:CertificateAuthority`, `acm:CertificateKeyPairOrigin`, `acm:CertificateTransparencyLogging`, `acm:DomainNames`, `acm:Export`, `acm:KeyAlgorithm`, `acm:ValidationMethod`, `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `acm:ResendValidationEmail` | Grants permission to resend an email to request domain ownership validation | Write | certificate\* | `aws:ResourceTag/${TagKey}` |
+| `acm:RestoreMemberCertificateAuthority` | Grants permission to restore a certificate authority in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
 | `acm:RevokeAcmeAccount` | Grants permission to revoke an ACME account | Write | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:RevokeAcmeExternalAccountBinding` | Grants permission to revoke an ACME external account binding | Write | acme-external-account-binding\* | `aws:ResourceTag/${TagKey}` |
 | `acm:RevokeCertificate` | Grants permission to revoke an exportable certificate | Write | certificate\* | `acm:CertificateKeyPairOrigin`, `acm:DomainNames`, `aws:ResourceTag/${TagKey}` |
+| `acm:RevokeMemberCertificate` | Grants permission to revoke a certificate in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
+| `acm:RevokeMemberIssuedCertificate` | Grants permission to revoke a certificate issued by a certificate authority in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
 | `acm:SearchCertificates` | Grants permission to retrieve a list of certificates matching search criteria | List | not listed | not listed |
+| `acm:SearchInventory` | Grants permission to search certificate inventory across the organization | List | not listed | not listed |
 | `acm:TagResource` | Grants permission to add tags to a resource | Tagging, Write | acme-domain-validation, acme-endpoint, acme-external-account-binding | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `acm:UntagResource` | Grants permission to remove tags from a resource | Tagging, Write | acme-domain-validation, acme-endpoint, acme-external-account-binding | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `acm:UpdateAcmeDomainValidation` | Grants permission to update an ACME domain validation | Write | acme-domain-validation\* | `aws:ResourceTag/${TagKey}` |
 | `acm:UpdateAcmeEndpoint` | Grants permission to update an ACME endpoint | Write | acme-endpoint\* | `aws:ResourceTag/${TagKey}` |
 | `acm:UpdateCertificate` | Grants permission to update a certificate | Write | certificate\* | `acm:CertificateKeyPairOrigin`, `aws:ResourceTag/${TagKey}` |
 | `acm:UpdateCertificateOptions` | Grants permission to update a certificate configuration. Use this to specify whether to opt in to or out of certificate transparency logging or to update the certificate domain validation method | Write | certificate\* | `acm:ValidationMethod`, `aws:ResourceTag/${TagKey}` |
+| `acm:UpdateMemberCertificateAuthority` | Grants permission to update a certificate authority in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
+| `acm:UpdateMemberCertificateOptions` | Grants permission to update certificate options in a member account | Write | not listed | `acm:MemberAccountId`, `acm:MemberRegion`, `acm:MemberResourceArn` |
 
 ### Resource types
 
@@ -91,6 +106,9 @@ Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values
 | `acm:DomainNames` | Filters access by domainNames in the request. This key can be used to restrict which domains can be in certificate requests | ArrayOfString |
 | `acm:Export` | Filters access by the export option in the request. Can be used to restrict creation of certificates that can be exported | String |
 | `acm:KeyAlgorithm` | Filters access by keyAlgorithm in the request | String |
+| `acm:MemberAccountId` | Filters access by the account ID of the member account that owns the resource | String |
+| `acm:MemberRegion` | Filters access by the AWS Region of the resource in the member account | String |
+| `acm:MemberResourceArn` | Filters access by the ARN of the resource in the member account | ARN |
 | `acm:ValidationMethod` | Filters access by validationMethod in the request. Default 'EMAIL' if no key is present in the request | String |
 | `aws:RequestTag/${TagKey}` | Filters access by the presence of tag key-value pairs in the request | String |
 | `aws:ResourceTag/${TagKey}` | Filters access by tag key-value pairs attached to the resource | String |
@@ -124,11 +142,11 @@ Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/acm/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/acm/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
 - Adapted from the official docs: in lines 156-163 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
-- Not published: the Service Authorization Reference JSON lists 15 actions, 3 condition keys for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
-- API operations without an entry: the "API operations defined by" section of the reference has 21 entries for this prefix (the rows of "API operations and the actions they authorize"). For 19 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 21 entries for this prefix (the rows of "API operations and the actions they authorize"). For 34 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

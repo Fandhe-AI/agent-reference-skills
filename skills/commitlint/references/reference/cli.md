@@ -120,4 +120,5 @@ npx commitlint --cwd packages/a --path .
 
 ## Notes
 
-- Source: https://commitlint.js.org/reference/cli (docs of v21.3.0, retrieved 2026-12-10). `--path` was added in v21.3.0; confirmed in `@commitlint/cli/src/cli.ts` (option `path`, type array).
+- Source: https://commitlint.js.org/reference/cli (docs of v21.3.0, retrieved 2026-12-24). `--path` was added in v21.3.0; confirmed in `@commitlint/cli/src/cli.ts` (option `path`, type array).
+- Source inconsistency: the `--config` help says result code 9 if the config is missing, but at v21.3.0 a path that does not exist throws `ENOENT` and exits with code 1. Code 9 is returned when no rules are found, and when `--from` and `--to` are the same (`@commitlint/cli/src/cli.ts`, `cli-error.ts`).

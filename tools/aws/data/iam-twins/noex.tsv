@@ -39,11 +39,9 @@ aws-marketplace-management	none	1	655	0	0			2026-12-01
 aws-portal	none	2	655	0	0			2026-12-01
 awsconnector	unreachable	0	655	0	0			
 b2bi	none	1	655	0	0			2026-12-01
-backup	excluded	1	655	0	2	https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md	Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service. | IAM Access Analyzer returns findings for the service actions that are not supported.	2026-12-01
 backup-external	unpublished	0	655	0	0			
 backup-gateway	none	1	655	0	0			2026-12-01
 backup-search	none	1	655	0	0			2026-12-01
-backup-storage	none	1	655	0	0			2026-12-01
 batch	none	2	655	0	0			2026-12-01
 bcm-pricing-calculator	none	2	655	0	0			2026-12-01
 bcm-recommended-actions	none	2	655	0	0			2026-12-01
@@ -74,14 +72,12 @@ controltower	none	1	655	0	0			2026-12-01
 cost-optimization-hub	none	3	655	0	0			2026-12-01
 cur	excluded	1	655	0	1	https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.md	The SummaryAllElements policy is not intended for you to use to define permissions in your account. Rather, it is included to demonstrate the errors and warnings that you might encounter while viewing a policy summary.	2026-12-01
 dataexchange	none	1	655	0	0			2026-12-01
-datasync	none	1	655	0	0			2026-12-01
 datazone	none	1	655	0	0			2026-12-01
 dax	unreachable	0	655	0	0			
 dbqms	unpublished	0	655	0	0			
 dlm	none	1	655	0	0			2026-12-01
 dms	none	1	655	0	0			2026-12-01
 docdb-elastic	none	2	655	0	0			2026-12-01
-drs	none	1	655	0	0			2026-12-01
 ds	none	1	655	0	0			2026-12-01
 ds-data	none	1	655	0	0			2026-12-01
 ebs	none	1	655	0	0			2026-12-01
@@ -92,7 +88,6 @@ ecr-public	unreachable	0	655	0	0
 eks-auth	none	2	655	0	0			2026-12-01
 eks-mcp	none	1	655	0	0			2026-12-01
 elasticache	none	2	655	0	0			2026-12-01
-elasticfilesystem	none	1	655	0	0			2026-12-01
 elasticmapreduce	none	1	655	0	0			2026-12-01
 elastictranscoder	unreachable	0	655	0	0			
 elemental-activations	none	1	655	0	0			2026-12-01
@@ -106,12 +101,10 @@ entityresolution	none	1	655	0	0			2026-12-01
 events	none	1	655	0	0			2026-12-01
 eventsbilltoaws	none	1	655	0	0			2026-12-01
 execute-api	none	1	655	0	0			2026-12-01
-finops-agent	none	1	655	0	0			2026-12-01
 finspace	unreachable	0	655	0	0			
 finspace-api	none	1	655	0	0			2026-12-01
 freertos	unreachable	0	655	0	0			
 freetier	none	3	655	0	0			2026-12-01 2026-12-17
-fsx	none	2	655	0	0			2026-12-01
 globalaccelerator	unreachable	0	655	0	0			
 grafana	none	2	655	0	0			2026-12-01
 greengrass	none	2	655	0	0			2026-12-01
@@ -126,7 +119,6 @@ inspector	unpublished	0	655	0	0
 inspector-scan	none	2	655	0	0			2026-12-01
 inspector2-telemetry	none	2	655	0	0			2026-12-01
 internetmonitor	none	3	655	0	0			2026-12-01
-invoicing	none	2	655	0	0			2026-12-01
 iot	none	1	655	0	0			2026-12-01
 iot-device-tester	none	1	655	0	0			2026-12-01
 iotanalytics	unreachable	0	655	0	0			
@@ -193,7 +185,6 @@ opsworks	unreachable	0	655	0	0
 opsworks-cm	unreachable	0	655	0	0			
 panorama	unreachable	0	655	0	0			
 partnercentral-account-management	none	1	655	0	0			2026-12-01
-payments	excluded	2	655	0	1	https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_understand-policy-summary.md	The SummaryAllElements policy is not intended for you to use to define permissions in your account. Rather, it is included to demonstrate the errors and warnings that you might encounter while viewing a policy summary.	2026-12-01
 pca-connector-ad	none	1	655	0	0			2026-12-01
 pca-connector-scep	none	1	655	0	0			2026-12-01
 pcs	none	2	655	0	0			2026-12-01
@@ -249,7 +240,6 @@ shield	none	2	655	0	0			2026-12-01
 signin	none	3	655	0	0			2026-12-01
 simspaceweaver	unreachable	0	655	0	0			
 sms	unreachable	0	655	0	0			
-snowball	none	1	655	0	0			2026-12-01
 social-messaging	none	2	655	0	0			2026-12-01
 sqlworkbench	none	1	655	0	0			2026-12-01
 ssm-guiconnect	none	2	655	0	0			2026-12-01
@@ -258,7 +248,6 @@ ssm-sap	none	1	655	0	0			2026-12-01
 ssmmessages	none	1	655	0	0			2026-12-01
 sso-oauth	none	3	655	0	0			2026-12-01
 states	none	1	655	0	0			2026-12-01
-storagegateway	none	1	655	0	0			2026-12-01
 support-console	none	1	655	0	0			2026-12-01
 supportapp	none	2	655	0	0			2026-12-01
 supportauthz	none	2	655	0	0			2026-12-01

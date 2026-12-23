@@ -18,7 +18,7 @@ Automates updating dependencies, migrating the config file to CSS, and changing 
 
 ## Flags
 
-Source: `tailwindlabs/tailwindcss@v4.3.3` `packages/@tailwindcss-upgrade/src/index.ts` (not covered by the docs site)
+Source: `tailwindlabs/tailwindcss@v4.3.5` `packages/@tailwindcss-upgrade/src/index.ts` (not covered by the docs site)
 
 | Flag | Alias | Description |
 | --- | --- | --- |

@@ -29,7 +29,7 @@ watch_dir = "build_watch_dir"
 
 | Name | Type | Description |
 |------|------|-------------|
-| `command` | `string` optional | The command used to build your Worker. On Linux and macOS, the command is executed in the `sh` shell and the `cmd` shell for Windows. The `&&` and `||` shell operators may be used. Run as part of `wrangler dev` and `npx wrangler deploy`. |
+| `command` | `string` optional | The command used to build your Worker. On Linux and macOS, the command is executed in the `sh` shell and the `cmd` shell for Windows. The `&&` and `\|\|` shell operators may be used. Run as part of `wrangler dev` and `npx wrangler deploy`. |
 | `cwd` | `string` optional | The directory in which the command is executed. |
 | `watch_dir` | `string \| string[]` optional | The directory to watch for changes while using `wrangler dev`. Defaults to the current working directory. |
 

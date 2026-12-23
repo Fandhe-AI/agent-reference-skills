@@ -28,7 +28,7 @@ skills/aws-dynamodb/
   coverage.md                     # 収録範囲の詳細（手書きガイド第 1〜22 部。SKILL.md から分離）
   task-map.md                     # タスク → カテゴリ マッピング（手書きガイド。SKILL.md から分離）
   references/
-    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ（README + 12 ページ）
+    overview/                     # 手書きガイド: 概要・移行・入門・容量・DAX・データモデリング・運用・クォータ・Glue Data Catalog / AWS Context（README + 13 ページ）
     getting-started-with-dynamodb/ # 手書きガイド: アクセス・setup・ExtendDB・DynamoDB local・Step 1〜6・Console-to-Code（README + 18 ページ）
     how-it-works/                 # 手書きガイド: cheat sheet・core components・API・データ型・パーティション・SQL → NoSQL・学習リソース（README + 17 ページ）
     dynamodb-throughput-capacity/ # 手書きガイド: 読み取り整合性・容量モード・auto scaling・reserved capacity・warm throughput・burst / adaptive capacity（README + 15 ページ）

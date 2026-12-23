@@ -26,7 +26,7 @@ export MAX_MCP_OUTPUT_TOKENS=50000
 | `get_design_context` response exceeds maximum allowed tokens (Claude Code) | The response is larger than Claude Code accepts by default | Select a smaller part of the design or set `MAX_MCP_OUTPUT_TOKENS` |
 | Tool calls fail in Cursor | Often expired or corrupted sign-in tokens | Command Palette → Clear All MCP Tokens → sign in again; restart Cursor if it still fails |
 | Figma plugin or tools missing in Codex | Third-party plugins or Figma tools may not be allowed | Ask the Codex administrator to check both |
-| Client cannot connect | Only clients in the Figma MCP catalog can connect | See the supported clients list |
+| Client cannot connect | Only clients in the Figma MCP catalog can connect | See the [supported clients list](./overview.md#client-support-summary) |
 | Request hangs, is slow, or returns incomplete results | The selection is usually too large | Select a smaller section or single component |
 | "lost connection to MCP server" | Comes from the agent: usually a timeout or misread context | Retry with a smaller selection or clearer prompt |
 | Tools not loading (desktop server) | App, file, or server not ready | Open the Figma desktop app with a Design file; in Dev Mode click Enable desktop MCP server; restart the app and client |

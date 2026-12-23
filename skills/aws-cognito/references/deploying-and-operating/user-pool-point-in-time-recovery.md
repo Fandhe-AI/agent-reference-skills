@@ -35,6 +35,7 @@ A point-in-time recovery reverts changes to user data that occurred between the 
 
 Point-in-time recovery restores the following user data:
 - User profiles, including standard and custom attribute values
+- Whether each user is enabled or disabled. A user that you disabled after the recovery point is enabled again, and a user that you enabled after the recovery point is disabled again.
 - Groups and group memberships
 - Passwords of re-created users. When Amazon Cognito re-creates a user that was deleted after the recovery point, it also restores the password of the user.
 - User MFA settings, including authenticator app (TOTP) MFA
@@ -42,6 +43,9 @@ Point-in-time recovery restores the following user data:
 
 > [!NOTE]
 > Point-in-time recovery doesn't revert password changes. Users who changed their password after the recovery point keep their existing password. To require users to reset their password after a recovery, use the [AdminResetUserPassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminResetUserPassword.html) API operation.
+
+> [!IMPORTANT]
+> If you disabled or deleted users after the recovery point, for example to contain compromised accounts, the recovery enables or re-creates them. Users that you disabled keep any password that was set after the recovery point, and re-created users get back the password they had at the recovery point. After the recovery completes, check these users against your incident timeline. Disable them again with [AdminDisableUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminDisableUser.html), and sign them out with [AdminUserGlobalSignOut](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUserGlobalSignOut.html).
 
 The following resources and settings aren't restored and keep their current state after a recovery:
 - User pool configuration, including the attribute schema, password and MFA policies, Lambda triggers, message templates, threat protection settings, and multi-Region replication settings
@@ -307,7 +311,7 @@ A recovery has one of the following statuses:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-point-in-time-recovery.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-point-in-time-recovery.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-point-in-time-recovery.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-point-in-time-recovery.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; tabbed sections are written as sub-sections named after the tabs; the recovery-window and recovery-status sections are placed under Options / Props; callouts are written as GitHub alerts; list markers `+` are written as `-`; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill. IAM principals and policies are covered by the `aws-iam` skill.
 

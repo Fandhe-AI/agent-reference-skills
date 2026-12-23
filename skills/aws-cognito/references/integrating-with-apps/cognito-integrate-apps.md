@@ -12,6 +12,8 @@ The lowest-effort integration you can create with Amazon Cognito user pools is w
 
 You can also add an AWS SDK to your application, custom-build authentication interfaces, and invoke API operations for authentication and authorization of your users. [AWS Amplify](https://docs.amplify.aws/) is an AWS service for building full-stack applications, with Amazon Cognito authentication in the back end.
 
+To build your own sign-in interface in a JavaScript app without Amplify, use the Amazon Cognito Identity SDK for JavaScript. For more information, see [Authentication with the Amazon Cognito Identity SDK for JavaScript](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.html#cognito-integrate-apps-identity-js).
+
 For example, your app might invoke managed login for user sign-in, then call the token endpoint from your app code to exchange your user's authorization code for tokens. Then your app must interpret and store your user's tokens, and present them in the appropriate context for authentication and authorization. Amplify adds guided integration tools with built-in functions for these processes.
 
 You can also build your Amazon Cognito resources entirely in code. Identity pools don't have the same managed authentication options as user pools—for access to AWS credentials in your applications, implement identity pools operations in imported SDK modules. To get started with your own custom-built application code, visit the Amazon Cognito [code examples](https://docs.aws.amazon.com/cognito/latest/developerguide/service_code_examples.html) for [AWS SDKs](https://aws.amazon.com/developer/tools/). For integration with the Amazon Cognito as an OpenID Connect identity provider, use [OpenID Connect developer tools](https://openid.net/certified-open-id-developer-tools/).
@@ -52,6 +54,19 @@ To get started with your custom authentication component, visit the following do
 - [Authenticator for React Native](https://ui.docs.amplify.aws/react-native/connected-components/authenticator)
 - [Authenticator for Swift](https://ui.docs.amplify.aws/swift/connected-components/authenticator)
 - [Authenticator for Vue](https://ui.docs.amplify.aws/vue/connected-components/authenticator)
+
+### Authentication with the Amazon Cognito Identity SDK for JavaScript
+
+The Amazon Cognito Identity SDK for JavaScript (`amazon-cognito-identity-js`) signs users in to a user pool from your app's own sign-in interface. It runs in browsers, on Node.js servers, and in React Native apps, and it doesn't depend on Amplify or the AWS SDKs. It supports password and SRP sign-in, passkeys, one-time passwords by email or SMS, MFA, token refresh, and multi-Region replication.
+
+In a browser or mobile app, use an app client without a client secret. On a server, use the `amazon-cognito-identity-js/server` entry, which supports app clients with a client secret and keeps user sessions in HttpOnly cookies.
+
+The SDK doesn't sign users in through managed login, and it doesn't get AWS credentials from an identity pool. For those, use Amplify or an AWS SDK.
+
+For more information, see the following resources:
+- [amazon-cognito-identity-js](https://www.npmjs.com/package/amazon-cognito-identity-js) on npm
+- [Documentation and examples](https://github.com/aws/amazon-cognito-identity-js) on GitHub
+- [Migrating from version 6](https://github.com/aws/amazon-cognito-identity-js#migrating-from-version-6) on GitHub
 
 ### Authentication with AWS SDKs
 
@@ -103,8 +118,8 @@ scope=openid+profile+aws.cognito.signin.user.admin
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/sdk-general-information-section.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/sdk-general-information-section.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10): merged as "Using this service with an AWS SDK" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-integrate-apps.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/sdk-general-information-section.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/sdk-general-information-section.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14): merged as "Using this service with an AWS SDK" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11): the source page has no code, so the request that starts an authorization code grant at the authorize endpoint, which the page describes as the way that an app invokes managed login, is borrowed.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link list is omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.
@@ -114,5 +129,6 @@ scope=openid+profile+aws.cognito.signin.user.admin
 ## Related
 
 - [README](./README.md)
+- [Testing your application locally with AWS Emulator](./cognito-test-locally.md)
 - [How authentication works with Amazon Cognito](./cognito-how-to-authenticate.md)
 - [Authorization with Amazon Verified Permissions](./amazon-cognito-authorization-with-avp.md)

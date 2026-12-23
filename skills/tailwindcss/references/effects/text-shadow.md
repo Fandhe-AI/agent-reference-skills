@@ -94,7 +94,7 @@ Now the `text-shadow-xl` utility can be used in your markup. Use the `--color-*`
 
 Now the `text-shadow-regal-blue` utility can be used in your markup.
 
-Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/text-shadow.mdx` (fetched 2026-10-16); palette values from `tailwindlabs/tailwindcss@v4.3.3` `packages/tailwindcss/theme.css`.
+Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/text-shadow.mdx` (fetched 2026-10-16); palette values from `tailwindlabs/tailwindcss@v4.3.5` `packages/tailwindcss/theme.css`.
 
 ## Related
 

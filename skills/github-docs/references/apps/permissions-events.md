@@ -2,7 +2,7 @@
 
 ## 権限の種類
 
-GitHub App の権限は 3 つのカテゴリに分類される。各権限には **No access**、**Read-only**、**Read & write** のアクセスレベルを設定できる。
+GitHub App の権限は repository / organization / enterprise / account の 4 つのカテゴリに分類される。各権限には **No access**、**Read-only**、**Read & write** のアクセスレベルを設定できる。
 
 ## リポジトリ権限
 
@@ -61,7 +61,11 @@ GitHub App の権限は 3 つのカテゴリに分類される。各権限には
 | **Variables** | Organization Actions 変数の管理 |
 | **Webhooks** | Organization Webhook の管理 |
 
-## ユーザー権限
+## Enterprise 権限
+
+enterprise アカウントにインストールされた App が enterprise を管理するための権限。enterprise installation で付与されるのは enterprise 権限のみ。enterprise 権限を持つ App を enterprise にインストールするには、App が `public` または `internal` である必要がある。権限の一覧は公式の [Permissions required for GitHub Apps（Enterprise Cloud 版）](https://docs.github.com/en/enterprise-cloud@latest/rest/authentication/permissions-required-for-github-apps) を参照（本スキルは free-pro-team 版が対象のため、表は載せない。2026-12-24 確認）。
+
+## ユーザー（account）権限
 
 | 権限 | 説明 |
 |------|------|

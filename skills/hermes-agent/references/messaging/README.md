@@ -15,7 +15,7 @@
 | LINE | Hermes Agent runs as a LINE Messaging API bot through the bundled platform plugin `plugins/platforms/line/`. | [line.md](./line.md) |
 | Matrix | Hermes Agent connects to any Matrix homeserver (Synapse, Conduit, Dendrite, matrix.org) via the `mautrix` Python SDK, with threads, reactions-based approvals, native voice messages and optional end-to-end encryption. | [matrix.md](./matrix.md) |
 | Mattermost | Hermes Agent runs as a Mattermost bot over the REST API (v4) and WebSocket, using `aiohttp` (no extra library). | [mattermost.md](./mattermost.md) |
-| Messaging Gateway | A single background process that connects to all configured platforms (25+), handles sessions, runs cron jobs, delivers voice messages, and includes circuit breakers that automatically pause adapters during sustained platform outages. | [messaging.md](./messaging.md) |
+| Messaging Gateway | A single background process that connects to all configured platforms (25+), handles sessions, runs cron jobs, delivers voice messages, and keeps retrying a failing platform until it recovers or you pause it. | [messaging.md](./messaging.md) |
 | Microsoft Graph Webhook Listener | The `msgraph_webhook` gateway platform is an inbound event listener for Microsoft Graph change notifications (meeting transcripts, calendar, chat). | [msgraph-webhook.md](./msgraph-webhook.md) |
 | ntfy | ntfy is an HTTP pub-sub notification service (public `ntfy.sh` or self-hosted). | [ntfy.md](./ntfy.md) |
 | Open WebUI | Use Open WebUI as a web frontend for Hermes Agent through the built-in OpenAI-compatible API server (`POST /v1/chat/completions`, SSE streaming; optional `/v1/responses`). | [open-webui.md](./open-webui.md) |

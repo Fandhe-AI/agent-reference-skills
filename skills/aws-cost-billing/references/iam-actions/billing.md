@@ -70,13 +70,19 @@ Snippet taken from https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/
 | `billing:GetBillingView` | Grants permission to get the metadata for a specified billing view | Read | billingview\* | `aws:ResourceTag/${TagKey}` |
 | `billing:GetCreditAllocationHistory` | Grants permission to view a credit allocation history | Read | not listed | not listed |
 | `billing:GetCredits` | Grants permission to view credits that have been redeemed | Read | not listed | not listed |
+| `billing:GetCumulativeTracking` | Grants permission to get cumulative spend tracking for a contract | Read | contract\* | not listed |
 | `billing:GetEnterpriseSupportChargeSummary` | Grants permission to view Enterprise Support charge summary data | Read | not listed | not listed |
 | `billing:GetEnterpriseSupportContractDetails` | Grants permission to view Enterprise Support contract details | Read | not listed | not listed |
+| `billing:GetForecastTracking` | Grants permission to get forecasted spend tracking for a contract | Read | contract\* | not listed |
+| `billing:GetMonthlyTracking` | Grants permission to get monthly spend tracking for a contract | Read | contract\* | not listed |
+| `billing:GetPayerTracking` | Grants permission to get payer-level spend tracking for a contract | Read | contract\* | not listed |
 | `billing:GetResourcePolicy` | Grants permission to get the resource policy specified billing view | Permissions management, Write | billingview\* | `aws:ResourceTag/${TagKey}` |
+| `billing:ListAccountContractMappings` | Grants permission to list the mappings between accounts and contracts | List | not listed | not listed |
 | `billing:ListBillingViewSegments` | Grants permission to get the list of billing view segments for a specified billing view | List | not listed | not listed |
 | `billing:ListBillingViews` | Grants permission to get a list of all your available billing views | Read | not listed | not listed |
 | `billing:ListBusinessSupportAccountCharges` | Grants permission to view Business Support charges broken down by linked account | List | not listed | not listed |
 | `billing:ListBusinessSupportSubscriptionHistory` | Grants permission to view Business Support subscription contract history | List | not listed | not listed |
+| `billing:ListContractClins` | Grants permission to list the contract line item numbers (CLINs) of a contract | Read | contract\* | not listed |
 | `billing:ListContracts` | Grants permission to list the contracts visible to the caller's account | List | not listed | not listed |
 | `billing:ListContractualInvestmentAttestations` | Grants permission to list the investment attestations submitted under a Private Pricing Addendum | Read | contract\* | not listed |
 | `billing:ListContractualInvestmentSummaries` | Grants permission to list the investment summaries within a Private Pricing Addendum | Read | contract\* | not listed |
@@ -98,7 +104,7 @@ Snippet taken from https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/
 | `billing:GetBillingDetails` | Grants permission to view detailed line item billing information | Read | billingview | `aws:ResourceTag/${TagKey}` |
 | `billing:GetBillingNotifications` | Grants permission to view notifications sent by AWS related to your accounts billing information | Read | not listed | not listed |
 | `billing:GetBillingViewData` | Grants permission to get cost and usage data for a specified billng view | Read | billingview\* | `aws:ResourceTag/${TagKey}` |
-| `billing:GetContractInformation` | Grants permision to retrieve your contract information such as the contract's Legal Entity Name, term and accounts | Read | contract | not listed |
+| `billing:GetContractInformation` | Grants permission to retrieve your contract information such as the contract's Legal Entity Name, term and accounts | Read | contract | not listed |
 | `billing:GetIAMAccessPreference` | Grants permission to retrieve the state of the Allow IAM Access billing preference | Read | not listed | not listed |
 | `billing:GetSellerOfRecord` | Grants permission to retrieve the account's default Seller of Record | Read | not listed | not listed |
 | `billing:PutContractInformation` | Grants permission to set the account's contract information end-user organization names and if the account is used to service public-sector customers | Write | not listed | not listed |
@@ -162,7 +168,7 @@ Snippet taken from https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_billing.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_billing.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

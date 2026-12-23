@@ -70,6 +70,8 @@ const search = toolSearch({
 - In both modes search loads up to five matches by default, respects `activeTools` and caller routing, and keeps discovered tools available for the rest of the generation. MCP client tools work too: add `deferLoading: true` to the tools returned by `client.tools()`.
 - `maxResults` (e.g. `toolSearch({ maxResults: 10 })`) must be a positive safe integer; it does not change matching or ranking. The SDK filters unknown names and duplicates before keeping the first `maxResults`. Without a `search` callback, default keyword matching and ranking apply.
 - Code mode is experimental (see the Code Mode page).
+- When you pass previous messages to `generateText` or `streamText`, the next turn restores deferred tools listed in direct search results or used in successful direct calls with matching results. In code mode, the history records only the `code` call and its result, so the model needs to search again on the next turn.
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/tool-search (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

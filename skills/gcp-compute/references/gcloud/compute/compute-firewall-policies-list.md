@@ -45,10 +45,17 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --folder=FOLDER
-          Folder in which firewall policies are listed
+          Numeric ID of the folder from which to list firewall policies. This
+          value must be a valid Google Cloud folder ID string (for example,
+          123456789012). When specified, the command restricts the returned
+          output to include only the firewall policies directly associated with
+          this specific folder.
 
        --organization=ORGANIZATION
-          Organization in which firewall policies are listed
+          Numeric Google Cloud organization ID for which to list hierarchical
+          firewall policies. This value must be a valid, numerical organization
+          ID (for example, 123456789012). When specified, the command retrieves
+          all firewall policies associated directly with this organization.
 
 FLAGS
      --regexp=REGEXP, -r REGEXP
@@ -148,8 +155,8 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute firewall-policies list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
-| `gcloud compute firewall-policies list` | `--folder=FOLDER` | REQUIRED FLAGS | Folder in which firewall policies are listed |
-| `gcloud compute firewall-policies list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Organization in which firewall policies are listed |
+| `gcloud compute firewall-policies list` | `--folder=FOLDER` | REQUIRED FLAGS | Numeric ID of the folder from which to list firewall policies. |
+| `gcloud compute firewall-policies list` | `--organization=ORGANIZATION` | REQUIRED FLAGS | Numeric Google Cloud organization ID for which to list hierarchical firewall policies. |
 | `gcloud compute firewall-policies list` | `--regexp=REGEXP, -r REGEXP` | FLAGS | (DEPRECATED) Regular expression to filter the names of the results on. |
 | `gcloud compute firewall-policies list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
 | `gcloud compute firewall-policies list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
@@ -159,9 +166,9 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute firewall-policies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute firewall-policies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute firewall-policies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute firewall-policies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/firewall-policies/list (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

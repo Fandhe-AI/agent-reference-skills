@@ -72,13 +72,13 @@ Status (auto-refresh 5 s, resource pressure banner), Chat (embedded TUI over `/a
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/status` | Version, gateway status, `auth_required`, `auth_providers`, `memory` and `disk` pressure blocks |
-| `GET /api/sessions`, `/api/sessions/{id}`, `/api/sessions/{id}/messages`, `/api/sessions/search?q=` | Session data (messages page: `limit` max 500, `offset`, `order=oldest|latest`) |
+| `GET /api/sessions`, `/api/sessions/{id}`, `/api/sessions/{id}/messages`, `/api/sessions/search?q=` | Session data (messages page: `limit` max 500, `offset`, `order=oldest\|latest`) |
 | `GET/PUT /api/config`, `GET /api/config/defaults`, `GET /api/config/schema` | Config |
 | `GET/PUT/DELETE /api/env` | Environment variables |
 | `DELETE /api/sessions/{id}` | Delete a session; needs the mutation identity from `GET /api/sessions/{id}/mutation-snapshot` (see Notes) |
 | `POST /api/sessions/bulk-delete`, `DELETE /api/sessions/empty`, `POST /api/sessions/prune` (non-dry-run), `POST /api/sessions/owner-backfill` | Offline maintenance; refused with `409` while the profile's gateway runs |
 | `GET /api/logs`, `GET /api/analytics/usage?days=` | Logs and usage |
-| `GET/POST /api/cron/jobs`, `POST /api/cron/jobs/{id}/pause|resume|trigger`, `PUT|DELETE /api/cron/jobs/{id}` | Cron |
+| `GET/POST /api/cron/jobs`, `POST /api/cron/jobs/{id}/pause\|resume\|trigger`, `PUT\|DELETE /api/cron/jobs/{id}` | Cron |
 | `GET /api/skills`, `PUT /api/skills/toggle`, `GET /api/tools/toolsets` | Skills and toolsets |
 | `GET /api/chat/workspaces` | Chat workspaces (`?scan=1` rescans) |
 | `GET /api/gateway/migrate/backends/plan`, `POST .../apply`, `POST .../restore`, `GET .../status` | Move to the gateway (`?profile=<name>`; unknown agent = `404` `unknown_profile`). `apply` sends the plan's `expect_token` as `expect` (`409` `plan_changed` when it no longer matches) and `force_interrupt: true` only when you agree to interruptions; no address is needed |

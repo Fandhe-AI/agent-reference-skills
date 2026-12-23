@@ -361,7 +361,7 @@ Utilities for controlling the accented color of a form control.
 
 Now the `accent-regal-blue` utility can be used in your markup.
 
-- The palette table was expanded from the `--color-*` variables in `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.3` (the docs page builds the rows from `src/docs/utils/colors.ts`, which reads the same file); `black` and `white` come first.
+- The palette table was expanded from the `--color-*` variables in `packages/tailwindcss/theme.css` at `tailwindlabs/tailwindcss@v4.3.5` (the docs page builds the rows from `src/docs/utils/colors.ts`, which reads the same file); `black` and `white` come first.
 - Chakra UI v3 design tokens / `defineConfig` theme are a different system; see the chakra-ui skill. fandhe-frontend themes (Rust) are also separate.
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/accent-color.mdx` (fetched 2026-10-16).
 

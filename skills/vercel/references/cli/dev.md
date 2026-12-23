@@ -28,8 +28,10 @@ vercel dev --yes
 - `--experimental-https` appears on the official page only as a `next dev` flag in a related guide link, not as a `vercel dev` option; not confirmed for `vercel dev`
 - Not confirmed in the current official page: the `-l` shorthand and the default port 3000 for `--listen`
 - Release notes (vercel@67.0.0, 68.0.0, 68.9.0): `vercel dev` pulls the image of an `image` service (`services.<name>.image` in `vercel.json`, a prebuilt Vercel Container Registry image). When the pull fails, it runs a local copy with a warning; with no local copy, it fails and asks you to run `vercel vcr login docker` when the pull isn't authorized. `triggers` in `vercel.json` `functions` is read as `experimentalTriggers`. A `ContainerImage` output returned by a builder is restored by `vercel dev`
+- Release notes (vercel@69.5.0): `vercel dev` refuses to start when the directory is linked to a project in another team than the one selected with `--scope`.
+- Release notes (vercel@69.2.0): `vercel dev --tunnel` and `vercel tunnel` no longer use a proxy deployment or tunnel alias that has a Deployment Protection Exception.
 - Source: https://vercel.com/docs/cli/dev (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

@@ -2,13 +2,15 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the install and profiler commands come from separate places of the heuristics guide; the numbered `#` comments are not official text.
+
 ```bash
 pip install nvidia-matmul-heuristics
 
 # 1. define a problem JSON (dims, dtypes, batch count, layout)
 # 2. configure CMake with the heuristics problem file + per-problem config count
 # 3. profile the generated CSV testlist
-./tools/profiler/cutlass_profiler --kernels-from-csv=heuristics_testlist.csv
+cutlass_profiler --operation=Gemm --testlist-file=<path_to_your_testlist.csv> --profiling-iterations=0 --profiling-duration=50 --verification-enabled=false --output=<path_to_outfile>
 ```
 
 ```python
@@ -28,6 +30,7 @@ from heuristics import filter_manifest_and_write_heuristics_file
 ## Notes
 
 - `cutlass_library`'s heuristics layer is a filtering step ahead of `cutlass_profiler`, not a replacement for it — the output CSV testlist still feeds the profiler for ground-truth measurement.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/cpp/heuristics.md (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

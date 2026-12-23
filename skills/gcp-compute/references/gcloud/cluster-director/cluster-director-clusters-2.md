@@ -50,6 +50,7 @@ SYNOPSIS
           --add-slurm-node-sets=[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[id=ID],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
+          [serviceAccount=SERVICEACCOUNT],
           [staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
           --add-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]
           --add-slurm-prolog-scripts=[ADD_SLURM_PROLOG_SCRIPTS,...]
@@ -58,8 +59,8 @@ SYNOPSIS
           --remove-slurm-partitions=[REMOVE_SLURM_PARTITIONS,...]
           --remove-slurm-prolog-scripts=[REMOVE_SLURM_PROLOG_SCRIPTS,...]
           --slurm-default-partition=SLURM_DEFAULT_PARTITION
-          --update-slurm-login-node=[bootDisk=BOOTDISK],
-          [count=COUNT],[startupScript=STARTUPSCRIPT]
+          --update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT]
           --update-slurm-node-sets=[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[id=ID],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
@@ -522,7 +523,7 @@ REQUIRED FLAGS
 
           For example --add-slurm-epilog-scripts script1.sh,script2.sh
 
-       --add-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
+       --add-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[serviceAccount=SERVICEACCOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
           Parameters to define slurm cluster nodeset config.
 
           Required fields:
@@ -533,8 +534,13 @@ REQUIRED FLAGS
           hello",labels="k1=v1"]
 
           Defaults:
+          + serviceAccount.email: the project's default Compute Engine
+            service account
+          + serviceAccount.scopes: the cloud-platform scope
 
           Note:
+          + serviceAccount:
+            - Cannot be changed after the nodeset is created.
           + startupScript:
             - Either str or file_path
             - For file_path, only bash file format (.sh or .bash) is
@@ -545,11 +551,11 @@ REQUIRED FLAGS
 
           Shorthand Example:
 
-              --add-slurm-node-sets=computeId=string,computeInstance={bootDisk={sizeGb=int,type=string},labels={string=string},startupScript=string},id=string,maxDynamicNodeCount=int,staticNodeCount=int,storageConfigs=[{id=string,localMount=string}] --add-slurm-node-sets=computeId=string,computeInstance={bootDisk={sizeGb=int,type=string},labels={string=string},startupScript=string},id=string,maxDynamicNodeCount=int,staticNodeCount=int,storageConfigs=[{id=string,localMount=string}]
+              --add-slurm-node-sets=computeId=string,computeInstance={bootDisk={sizeGb=int,type=string},labels={string=string},startupScript=string},id=string,maxDynamicNodeCount=int,serviceAccount={email=string,scopes=[string]},staticNodeCount=int,storageConfigs=[{id=string,localMount=string}] --add-slurm-node-sets=computeId=string,computeInstance={bootDisk={sizeGb=int,type=string},labels={string=string},startupScript=string},id=string,maxDynamicNodeCount=int,serviceAccount={email=string,scopes=[string]},staticNodeCount=int,storageConfigs=[{id=string,localMount=string}]
 
           JSON Example:
 
-              --add-slurm-node-sets='[{"computeId": "string", "computeInstance": {"bootDisk": {"sizeGb": int, "type": "string"}, "labels": {"string": "string"}, "startupScript": "string"}, "id": "string", "maxDynamicNodeCount": int, "staticNodeCount": int, "storageConfigs": [{"id": "string", "localMount": "string"}]}]'
+              --add-slurm-node-sets='[{"computeId": "string", "computeInstance": {"bootDisk": {"sizeGb": int, "type": "string"}, "labels": {"string": "string"}, "startupScript": "string"}, "id": "string", "maxDynamicNodeCount": int, "serviceAccount": {"email": "string", "scopes": ["string"]}, "staticNodeCount": int, "storageConfigs": [{"id": "string", "localMount": "string"}]}]'
 
           File Example:
 
@@ -604,22 +610,27 @@ REQUIRED FLAGS
 
           For example --slurm-default-partition p1
 
-       --update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],[startupScript=STARTUPSCRIPT]
-          Parameters to update slurm cluster login node. Only bootDisk, count
-          and startupScript can be updated.
+       --update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],[serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT]
+          Parameters to update slurm cluster login node. Only bootDisk, count,
+          serviceAccount, and startupScript can be updated.
 
           For example --update-slurm-login-node count=2,startupScript="echo
-          hello".
+          hello"
 
-          Sets update_slurm_login_node value.
+          Note:
+          + serviceAccount:
+            - Changing the service account restarts the login nodes and
+              changes their SSH host keys.
+
+            Sets update_slurm_login_node value.
 
           Shorthand Example:
 
-              --update-slurm-login-node=bootDisk={sizeGb=int,type=string},count=int,startupScript=string
+              --update-slurm-login-node=bootDisk={sizeGb=int,type=string},count=int,serviceAccount={email=string,scopes=[string]},startupScript=string
 
           JSON Example:
 
-              --update-slurm-login-node='{"bootDisk": {"sizeGb": int, "type": "string"}, "count": int, "startupScript": "string"}'
+              --update-slurm-login-node='{"bootDisk": {"sizeGb": int, "type": "string"}, "count": int, "serviceAccount": {"email": "string", "scopes": ["string"]}, "startupScript": "string"}'
 
           File Example:
 
@@ -688,6 +699,14 @@ GUIDANCE
   Using flags files
     Store reusable cluster update flags in a YAML or JSON file and pass
     --flags-file=FILE to apply repeatable modifications across clusters.
+
+  Imported clusters
+    The --add-existing-instances and --remove-existing-instances flags (in
+    ALPHA and BETA) correspond to the Imported Clusters feature of Cluster
+    Director, allowing you to attach or remove existing Compute Engine
+    instances (by project, zonal or regional managed instance group,
+    reservation, reservation block, or reservation sub-block, optionally
+    filtered by labels) on an imported cluster.
 
 NOTES
     These variants are also available:
@@ -779,7 +798,13 @@ SYNOPSIS
           --create-network=[description=DESCRIPTION],[name=NAME]
           | [--network=NETWORK --subnet=SUBNET
           : --network-project=NETWORK_PROJECT]
-          --managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
+          --existing-instances=[id=ID],
+          [instanceGroupManager=INSTANCEGROUPMANAGER],[labels=LABELS],
+          [project=PROJECT],
+          [regionInstanceGroupManager=REGIONINSTANCEGROUPMANAGER],
+          [reservation=RESERVATION],[reservationBlock=RESERVATIONBLOCK],
+          [reservationSubBlock=RESERVATIONSUBBLOCK]
+          | --managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
           [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
           [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
           [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
@@ -792,11 +817,13 @@ SYNOPSIS
           --slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
           [enableOsLogin=ENABLEOSLOGIN],[enablePublicIps=ENABLEPUBLICIPS],
           [labels=LABELS],[machineType=MACHINETYPE],[networkTags=NETWORKTAGS],
-          [startupScript=STARTUPSCRIPT],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT],
           [storageConfigs=STORAGECONFIGS],[zone=ZONE]
           --slurm-node-sets=[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[id=ID],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
+          [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
+          [serviceAccount=SERVICEACCOUNT],
           [staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
           --slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]
           --slurm-prolog-scripts=[SLURM_PROLOG_SCRIPTS,...]) [--async]
@@ -909,7 +936,14 @@ SYNOPSIS
           --remove-reserved-instances=[REMOVE_RESERVED_INSTANCES,...]
           --remove-spot-instances=[REMOVE_SPOT_INSTANCES,...]
           --remove-storage-buckets=[REMOVE_STORAGE_BUCKETS,...]
-          --add-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
+          --add-existing-instances=[id=ID],
+          [instanceGroupManager=INSTANCEGROUPMANAGER],[labels=LABELS],
+          [project=PROJECT],
+          [regionInstanceGroupManager=REGIONINSTANCEGROUPMANAGER],
+          [reservation=RESERVATION],[reservationBlock=RESERVATIONBLOCK],
+          [reservationSubBlock=RESERVATIONSUBBLOCK]
+          --remove-existing-instances=[REMOVE_EXISTING_INSTANCES,...]
+          | --add-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
           [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
           [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
           [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
@@ -919,16 +953,18 @@ SYNOPSIS
           [storageConfigs=STORAGECONFIGS],[targetSize=TARGETSIZE]
           --remove-managed-instance-groups=[REMOVE_MANAGED_INSTANCE_GROUPS,...]
           --update-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
-          [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
-          [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
-          [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
-          [metadata=METADATA],[startupScript=STARTUPSCRIPT],
+          [bootDisk=BOOTDISK],[computeId=COMPUTEID],
+          [enableOsLogin=ENABLEOSLOGIN],[enablePublicIps=ENABLEPUBLICIPS],
+          [id=ID],[labels=LABELS],[metadata=METADATA],
+          [startupScript=STARTUPSCRIPT],
           [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
           [storageConfigs=STORAGECONFIGS],[targetSize=TARGETSIZE]
           | --add-slurm-epilog-scripts=[ADD_SLURM_EPILOG_SCRIPTS,...]
           --add-slurm-node-sets=[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[id=ID],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
+          [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
+          [serviceAccount=SERVICEACCOUNT],
           [staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
           --add-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]
           --add-slurm-prolog-scripts=[ADD_SLURM_PROLOG_SCRIPTS,...]
@@ -937,11 +973,12 @@ SYNOPSIS
           --remove-slurm-partitions=[REMOVE_SLURM_PARTITIONS,...]
           --remove-slurm-prolog-scripts=[REMOVE_SLURM_PROLOG_SCRIPTS,...]
           --slurm-default-partition=SLURM_DEFAULT_PARTITION
-          --update-slurm-login-node=[bootDisk=BOOTDISK],
-          [count=COUNT],[startupScript=STARTUPSCRIPT]
+          --update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT]
           --update-slurm-node-sets=[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[id=ID],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
+          [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
           [staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]
           --update-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]) [--async]
         [GCLOUD_WIDE_FLAG ...]
@@ -983,10 +1020,38 @@ SYNOPSIS
           --spot-instances=[id=ID],[machineType=MACHINETYPE],
           [networkTags=NETWORKTAGS],
           [terminationAction=TERMINATIONACTION],[zone=ZONE]
-          --create-network=[description=DESCRIPTION],[name=NAME]
-          | [--network=NETWORK --subnet=SUBNET
-          : --network-project=NETWORK_PROJECT]
-          --managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
+          --controller-version=CONTROLLER_VERSION
+          --no-enable-slurm-health-check --slurm-config=[SLURM_CONFIG,...]
+          --slurm-default-partition=SLURM_DEFAULT_PARTITION
+          --slurm-epilog-scripts=[SLURM_EPILOG_SCRIPTS,...]
+          --slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
+          [enableOsLogin=ENABLEOSLOGIN],[enablePublicIps=ENABLEPUBLICIPS],
+          [labels=LABELS],[machineType=MACHINETYPE],[networkTags=NETWORKTAGS],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT],
+          [storageConfigs=STORAGECONFIGS],[zone=ZONE]
+          --slurm-node-sets=[bootDisk=BOOTDISK],[computeId=COMPUTEID],
+          [computeInstance=COMPUTEINSTANCE],[config=CONFIG],
+          [container-resource-labels=CONTAINER-RESOURCE-LABELS],
+          [container-startup-script=CONTAINER-STARTUP-SCRIPT],
+          [containerNodePool=CONTAINERNODEPOOL],
+          [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
+          [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
+          [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT],
+          [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
+          [staticNodeCount=STATICNODECOUNT],
+          [storageConfigs=STORAGECONFIGS],[type=TYPE]
+          --slurm-partitions=[config=CONFIG],[id=ID],[nodeSetIds=NODESETIDS]
+          --slurm-prolog-scripts=[SLURM_PROLOG_SCRIPTS,...]
+          --slurm-task-epilog-scripts=[SLURM_TASK_EPILOG_SCRIPTS,...]
+          --slurm-task-prolog-scripts=[SLURM_TASK_PROLOG_SCRIPTS,...]
+          | --existing-instances=[id=ID],
+          [instanceGroupManager=INSTANCEGROUPMANAGER],[labels=LABELS],
+          [project=PROJECT],
+          [regionInstanceGroupManager=REGIONINSTANCEGROUPMANAGER],
+          [reservation=RESERVATION],[reservationBlock=RESERVATIONBLOCK],
+          [reservationSubBlock=RESERVATIONSUBBLOCK]
+          | --managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
           [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
           [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
           [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
@@ -994,31 +1059,10 @@ SYNOPSIS
           [startupScript=STARTUPSCRIPT],
           [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
           [storageConfigs=STORAGECONFIGS],[targetSize=TARGETSIZE]
-          | --controller-version=CONTROLLER_VERSION
-          --no-enable-slurm-health-check --slurm-config=[SLURM_CONFIG,...]
-          --slurm-default-partition=SLURM_DEFAULT_PARTITION
-          --slurm-epilog-scripts=[SLURM_EPILOG_SCRIPTS,...]
-          --slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
-          [enableOsLogin=ENABLEOSLOGIN],[enablePublicIps=ENABLEPUBLICIPS],
-          [labels=LABELS],[machineType=MACHINETYPE],[networkTags=NETWORKTAGS],
-          [startupScript=STARTUPSCRIPT],
-          [storageConfigs=STORAGECONFIGS],[zone=ZONE]
-          --slurm-node-sets=[bootDisk=BOOTDISK],[computeId=COMPUTEID],
-          [computeInstance=COMPUTEINSTANCE],[config=CONFIG],
-          [container-resource-labels=CONTAINER-RESOURCE-LABELS],
-          [container-startup-script=CONTAINER-STARTUP-SCRIPT],
-          [containerNodePool=CONTAINERNODEPOOL],[id=ID],[labels=LABELS],
-          [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
-          [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
-          [startupScript=STARTUPSCRIPT],
-          [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
-          [staticNodeCount=STATICNODECOUNT],
-          [storageConfigs=STORAGECONFIGS],[type=TYPE]
-          --slurm-partitions=[config=CONFIG],[id=ID],[nodeSetIds=NODESETIDS]
-          --slurm-prolog-scripts=[SLURM_PROLOG_SCRIPTS,...]
-          --slurm-task-epilog-scripts=[SLURM_TASK_EPILOG_SCRIPTS,...]
-          --slurm-task-prolog-scripts=[SLURM_TASK_PROLOG_SCRIPTS,...])
-        [--async] [GCLOUD_WIDE_FLAG ...]
+          --create-network=[description=DESCRIPTION],[name=NAME]
+          | [--network=NETWORK --subnet=SUBNET
+          : --network-project=NETWORK_PROJECT]) [--async]
+        [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha cluster-director clusters delete
@@ -1171,7 +1215,14 @@ SYNOPSIS
           --remove-reserved-instances=[REMOVE_RESERVED_INSTANCES,...]
           --remove-spot-instances=[REMOVE_SPOT_INSTANCES,...]
           --remove-storage-buckets=[REMOVE_STORAGE_BUCKETS,...]
-          --add-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
+          --add-existing-instances=[id=ID],
+          [instanceGroupManager=INSTANCEGROUPMANAGER],[labels=LABELS],
+          [project=PROJECT],
+          [regionInstanceGroupManager=REGIONINSTANCEGROUPMANAGER],
+          [reservation=RESERVATION],[reservationBlock=RESERVATIONBLOCK],
+          [reservationSubBlock=RESERVATIONSUBBLOCK]
+          --remove-existing-instances=[REMOVE_EXISTING_INSTANCES,...]
+          | --add-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
           [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
           [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
           [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
@@ -1181,10 +1232,10 @@ SYNOPSIS
           [storageConfigs=STORAGECONFIGS],[targetSize=TARGETSIZE]
           --remove-managed-instance-groups=[REMOVE_MANAGED_INSTANCE_GROUPS,...]
           --update-managed-instance-groups=[acceleratorTopology=ACCELERATORTOPOLOGY],
-          [additionalDisks=ADDITIONALDISKS],[bootDisk=BOOTDISK],
-          [computeId=COMPUTEID],[enableOsLogin=ENABLEOSLOGIN],
-          [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
-          [metadata=METADATA],[startupScript=STARTUPSCRIPT],
+          [bootDisk=BOOTDISK],[computeId=COMPUTEID],
+          [enableOsLogin=ENABLEOSLOGIN],[enablePublicIps=ENABLEPUBLICIPS],
+          [id=ID],[labels=LABELS],[metadata=METADATA],
+          [startupScript=STARTUPSCRIPT],
           [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
           [storageConfigs=STORAGECONFIGS],[targetSize=TARGETSIZE]
           | --add-slurm-epilog-scripts=[ADD_SLURM_EPILOG_SCRIPTS,...]
@@ -1192,10 +1243,11 @@ SYNOPSIS
           [computeInstance=COMPUTEINSTANCE],[config=CONFIG],
           [container-resource-labels=CONTAINER-RESOURCE-LABELS],
           [container-startup-script=CONTAINER-STARTUP-SCRIPT],
-          [containerNodePool=CONTAINERNODEPOOL],[id=ID],[labels=LABELS],
+          [containerNodePool=CONTAINERNODEPOOL],
+          [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
           [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
-          [startupScript=STARTUPSCRIPT],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT],
           [startupScriptTimeout=STARTUPSCRIPTTIMEOUT],
           [staticNodeCount=STATICNODECOUNT],
           [storageConfigs=STORAGECONFIGS],[type=TYPE]
@@ -1204,6 +1256,7 @@ SYNOPSIS
           --add-slurm-prolog-scripts=[ADD_SLURM_PROLOG_SCRIPTS,...]
           --add-slurm-task-epilog-scripts=[ADD_SLURM_TASK_EPILOG_SCRIPTS,...]
           --add-slurm-task-prolog-scripts=[ADD_SLURM_TASK_PROLOG_SCRIPTS,...]
+          --controller-version=CONTROLLER_VERSION
           --no-enable-slurm-health-check
           --remove-slurm-epilog-scripts=[REMOVE_SLURM_EPILOG_SCRIPTS,...]
           --remove-slurm-node-sets=[REMOVE_SLURM_NODE_SETS,...]
@@ -1214,13 +1267,14 @@ SYNOPSIS
           --remove-slurm-task-prolog-scripts=[REMOVE_SLURM_TASK_PROLOG_SCRIPTS,
           ...] --slurm-default-partition=SLURM_DEFAULT_PARTITION
           --update-slurm-config=[SLURM_CONFIG,...]
-          --update-slurm-login-node=[bootDisk=BOOTDISK],
-          [count=COUNT],[startupScript=STARTUPSCRIPT]
+          --update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],
+          [serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT]
           --update-slurm-node-sets=[bootDisk=BOOTDISK],[computeId=COMPUTEID],
           [computeInstance=COMPUTEINSTANCE],[config=CONFIG],
           [container-resource-labels=CONTAINER-RESOURCE-LABELS],
           [container-startup-script=CONTAINER-STARTUP-SCRIPT],
-          [containerNodePool=CONTAINERNODEPOOL],[id=ID],[labels=LABELS],
+          [containerNodePool=CONTAINERNODEPOOL],
+          [enablePublicIps=ENABLEPUBLICIPS],[id=ID],[labels=LABELS],
           [maxDynamicNodeCount=MAXDYNAMICNODECOUNT],
           [resourcePolicyConfig=RESOURCEPOLICYCONFIG],
           [startupScript=STARTUPSCRIPT],
@@ -1258,7 +1312,7 @@ SYNOPSIS
 | `gcloud cluster-director clusters update` | `--remove-spot-instances=[REMOVE_SPOT_INSTANCES,...]` | REQUIRED FLAGS | Parameters to remove spot instance config by compute id. |
 | `gcloud cluster-director clusters update` | `--remove-storage-buckets=[REMOVE_STORAGE_BUCKETS,...]` | REQUIRED FLAGS | Parameters to remove Google Cloud Storage bucket by bucket name. |
 | `gcloud cluster-director clusters update` | `--add-slurm-epilog-scripts=[ADD_SLURM_EPILOG_SCRIPTS,...]` | REQUIRED FLAGS | Slurm epilog bash scripts. |
-| `gcloud cluster-director clusters update` | `--add-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]` | REQUIRED FLAGS | Parameters to define slurm cluster nodeset config. |
+| `gcloud cluster-director clusters update` | `--add-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[serviceAccount=SERVICEACCOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]` | REQUIRED FLAGS | Parameters to define slurm cluster nodeset config. |
 | `gcloud cluster-director clusters update` | `--add-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]` | REQUIRED FLAGS | Parameters to define slurm cluster partitions. |
 | `gcloud cluster-director clusters update` | `--add-slurm-prolog-scripts=[ADD_SLURM_PROLOG_SCRIPTS,...]` | REQUIRED FLAGS | Slurm prolog bash scripts. |
 | `gcloud cluster-director clusters update` | `--remove-slurm-epilog-scripts=[REMOVE_SLURM_EPILOG_SCRIPTS,...]` | REQUIRED FLAGS | Scripts to remove from Slurm epilog bash scripts. |
@@ -1266,7 +1320,7 @@ SYNOPSIS
 | `gcloud cluster-director clusters update` | `--remove-slurm-partitions=[REMOVE_SLURM_PARTITIONS,...]` | REQUIRED FLAGS | Parameters to remove slurm partition config by partition id. |
 | `gcloud cluster-director clusters update` | `--remove-slurm-prolog-scripts=[REMOVE_SLURM_PROLOG_SCRIPTS,...]` | REQUIRED FLAGS | Scripts to remove from Slurm prolog bash scripts. |
 | `gcloud cluster-director clusters update` | `--slurm-default-partition=SLURM_DEFAULT_PARTITION` | REQUIRED FLAGS | Parameters to define slurm cluster default partition. |
-| `gcloud cluster-director clusters update` | `--update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],[startupScript=STARTUPSCRIPT]` | REQUIRED FLAGS | Parameters to update slurm cluster login node. |
+| `gcloud cluster-director clusters update` | `--update-slurm-login-node=[bootDisk=BOOTDISK],[count=COUNT],[serviceAccount=SERVICEACCOUNT],[startupScript=STARTUPSCRIPT]` | REQUIRED FLAGS | Parameters to update slurm cluster login node. |
 | `gcloud cluster-director clusters update` | `--update-slurm-node-sets=[computeId=COMPUTEID],[computeInstance=COMPUTEINSTANCE],[id=ID],[maxDynamicNodeCount=MAXDYNAMICNODECOUNT],[staticNodeCount=STATICNODECOUNT],[storageConfigs=STORAGECONFIGS]` | REQUIRED FLAGS | Parameters to define and update slurm cluster nodeset config. |
 | `gcloud cluster-director clusters update` | `--update-slurm-partitions=[id=ID],[nodeSetIds=NODESETIDS]` | REQUIRED FLAGS | Parameters to define and update slurm cluster partition config. |
 | `gcloud cluster-director clusters update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
@@ -1278,7 +1332,7 @@ SYNOPSIS
 | `gcloud alpha cluster-director clusters ssh` | `--container=CONTAINER` | OPTIONAL FLAGS | The name or ID of a container inside of the virtual machine instance to connect to. |
 | `gcloud alpha cluster-director clusters ssh` | `--dry-run` | OPTIONAL FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
 | `gcloud alpha cluster-director clusters ssh` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
-| `gcloud alpha cluster-director clusters ssh` | `--force-key-file-overwrite` | OPTIONAL FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud alpha cluster-director clusters ssh` | `--force-key-file-overwrite` | OPTIONAL FLAGS | If set, regenerates and overwrites the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
 | `gcloud alpha cluster-director clusters ssh` | `--output-directory=OUTPUT_DIRECTORY` | OPTIONAL FLAGS | Path to the directory to output the logs of the commands. |
 | `gcloud alpha cluster-director clusters ssh` | `--plain` | OPTIONAL FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
 | `gcloud alpha cluster-director clusters ssh` | `--ssh-flag=SSH_FLAG` | OPTIONAL FLAGS | Additional flags to be passed to ssh(1). |
@@ -1292,14 +1346,14 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `ssh` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`), also in their descriptions.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the partition examples write the key as `nodesetIds`, while the SYNOPSIS, the Shorthand Example and the JSON Example of the partition flags use `nodeSetIds`; the runnable form uses `nodeSetIds`.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the update example passes `--add-new-lustre-instances=lustre=...`, a key the flag does not define (`[capacityGb=...],[description=...],[filesystem=...],[id=ID],[name=NAME],[perUnitStorageThroughput=...]`, "Required fields: + id + name + capacityGb + filesystem"), and passes only a name to `--add-lustre-instances` (`[id=ID],[name=NAME]`); the runnable form uses `id=lustre1,name=...` and `id=lustre0,name=...`.
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/cluster-director/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

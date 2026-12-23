@@ -25,7 +25,7 @@ AWS (Amazon Web Services) の機械学習・AI サービス向けスキル。**�
 - 収録済み: `sagemakertrainingsessionruntime`（SageMaker Training Session Runtime、6 operation）の operation・データ型・エラー型（全ページ）
 - 収録済み: `transcribe-streaming`（Amazon Transcribe Streaming Service、5 operation）の operation・データ型・enum・エラー型（全ページ）。CLI 未掲載で boto3 のクライアントが無い旨を `operations-1.md` の `## Notes` に記載
 - 収録済み: `transcribe`（Amazon Transcribe Service、45 operation）・`translate`（Amazon Translate、19 operation）の operation・データ型・enum・エラー型（全ページ）
-- 収録済み: `references/iam-actions/` の全 24 ページ（21 サービス prefix）。`comprehend`・`forecast`・`frauddetector`・`groundtruthlabeling`・`kendra`・`kendra-ranking`・`lex`（V1 と V2 を 1 ページ）・`lookoutequipment`・`machinelearning`・`personalize`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker`（490 actions、`sagemaker-1.md`〜`sagemaker-4.md` の 4 分割）・`sagemaker-data-science-assistant`・`sagemaker-geospatial`（19）・`sagemaker-mlflow`（61）・`textract`（38）・`transcribe`（53）・`translate`（19）。うち `groundtruthlabeling`・`sagemaker-data-science-assistant`・`sagemaker-mlflow` の 3 prefix は IAM のみで API モデル無し
+- 収録済み: `references/iam-actions/` の全 24 ページ（21 サービス prefix）。`comprehend`・`forecast`・`frauddetector`・`groundtruthlabeling`・`kendra`・`kendra-ranking`・`lex`（V1 と V2 を 1 ページ）・`lookoutequipment`・`machinelearning`・`personalize`・`polly`・`qapps`・`qbusiness`・`rekognition`・`sagemaker`（518 actions、`sagemaker-1.md`〜`sagemaker-4.md` の 4 分割）・`sagemaker-data-science-assistant`・`sagemaker-geospatial`（19）・`sagemaker-mlflow`（61）・`textract`（38）・`transcribe`（53）・`translate`（19）。うち `groundtruthlabeling`・`sagemaker-data-science-assistant`・`sagemaker-mlflow` の 3 prefix は IAM のみで API モデル無し
 - 手書きガイド: 未収録（範囲は未定）
 
 参照本文は英語（Smithy モデル等からの生成物）。

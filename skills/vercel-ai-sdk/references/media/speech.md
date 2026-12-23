@@ -196,10 +196,12 @@ A small subset of the speech models supported by the AI SDK providers (see the r
 | Fish Audio | `s2-pro` |
 | Fish Audio | `s2.1-pro` |
 | AssemblyAI | `assemblyai-tts-1` |
+| Inworld | `inworld-tts-2` |
+| Inworld | `inworld-tts-2-flash` |
 
 ### General notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-core/speech (ai@7.1.4, retrieved 2026-12-10)
+- Source: https://ai-sdk.dev/docs/ai-sdk-core/speech (ai@7.1.19, retrieved 2026-12-24)
 - Streaming: `experimental_streamSpeech` is experimental; see its reference page.
 - Stability: `generateSpeech` has no `experimental_` prefix (stable).
 - This page covers the AI SDK function via provider packages, not the raw provider TTS APIs. For raw OpenAI TTS / realtime audio see openai-realtime-audio and openai-api-core.

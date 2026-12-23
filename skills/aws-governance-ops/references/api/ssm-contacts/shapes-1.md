@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json
 ---
 
 # AWS Systems Manager Incident Manager Contacts data types (ssm-contacts)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ssm-contacts`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json#L453-L466 (shape `ContactChannelAddress`, lines 453-466 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json#L453-L466 (shape `ContactChannelAddress`, lines 453-466 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ssmcontacts#ContactChannelAddress": {
@@ -503,7 +503,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ssm-contacts/service/2021-05-03/ssm-contacts-2021-05-03.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -90,7 +90,7 @@ Methods
 | `execute()` | Executes the command, waits for it to finish and collects all of its output. |
 | `Child.write(data)` | Writes `data` (string or byte array) to the `stdin`. |
 | `Child.kill()` | Kills the child process. |
-| `open(path, openWith?)` | Opens a path or URL with the system default app, or `openWith`, which must be one of `firefox`, `google chrome`, `chromium` `safari`, `open`, `start`, `xdg-open`, `gio`, `gnome-open`, `kde-open` or `wslview`. `path` is matched against the regex defined on `tauri.conf.json > plugins > shell > open`, default `^((mailto:\w+)|(tel:\w+)|(https?://\w+)).+`. |
+| `open(path, openWith?)` | Opens a path or URL with the system default app, or `openWith`, which must be one of `firefox`, `google chrome`, `chromium` `safari`, `open`, `start`, `xdg-open`, `gio`, `gnome-open`, `kde-open` or `wslview`. `path` is matched against the regex defined on `tauri.conf.json > plugins > shell > open`, default `^((mailto:\w+)\|(tel:\w+)\|(https?://\w+)).+`. |
 
 ## Notes
 

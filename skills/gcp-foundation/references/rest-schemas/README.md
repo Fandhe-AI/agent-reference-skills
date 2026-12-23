@@ -3,12 +3,12 @@
 | Name | Description | Path |
 |---|---|---|
 | Advisory Notifications API (advisorynotifications) | 11 schemas | [advisorynotifications/README.md](./advisorynotifications/README.md) |
-| Agent Identity API (agentidentity) | 41 schemas | [agentidentity/README.md](./agentidentity/README.md) |
+| Agent Identity API (agentidentity) | 42 schemas | [agentidentity/README.md](./agentidentity/README.md) |
 | Agent Identity Credentials API (agentidentitycredentials) | 27 schemas | [agentidentitycredentials/README.md](./agentidentitycredentials/README.md) |
 | API Keys API (apikeys) | 14 schemas | [apikeys/README.md](./apikeys/README.md) |
 | Cloud Billing Budget API (billingbudgets) | 22 schemas | [billingbudgets/README.md](./billingbudgets/README.md) |
 | Cloud Asset API (cloudasset) | 159 schemas | [cloudasset/README.md](./cloudasset/README.md) |
-| Cloud Billing API (cloudbilling) | 139 schemas | [cloudbilling/README.md](./cloudbilling/README.md) |
+| Cloud Billing API (cloudbilling) | 79 schemas | [cloudbilling/README.md](./cloudbilling/README.md) |
 | Cloud Channel API (cloudchannel) | 141 schemas | [cloudchannel/README.md](./cloudchannel/README.md) |
 | Cloud Commerce Partner Procurement API (cloudcommerceprocurement) | 15 schemas | [cloudcommerceprocurement/README.md](./cloudcommerceprocurement/README.md) |
 | Cloud Identity API (cloudidentity) | 157 schemas | [cloudidentity/README.md](./cloudidentity/README.md) |

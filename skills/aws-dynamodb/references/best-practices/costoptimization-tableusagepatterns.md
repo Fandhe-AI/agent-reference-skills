@@ -22,7 +22,7 @@ DynamoDB allows you to group certain actions in an all-or-nothing manner, which 
 
 A [transactional read operation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html#transaction-capacity-handling.title) of up to 4 KB consumes 2 RCUs as opposed to the default 0.5 RCUs for reading the same amount of data in an eventually consistent manner. The costs are doubled in write operations which means, a transactional write of up to 1 KB equates to 2 WCUs.
 
-To determine if all operations on your tables are transactions, CloudWatch metrics for the table can be filtered down to the transaction APIs. If transaction APIs are the only graphs available under the `SuccessfulRequestLatency` metrics for the table, this would confirm that every operation is a transaction for this table. Alternatively, if the overall capacity utilization trend matches the transaction API trend, consider revisiting the application design as it seems dominated by transactional APIs.
+To determine if all operations on your tables are transactions, CloudWatch metrics for the table can be filtered down to the transaction APIs. If transaction APIs are the only graphs available under the `SuccessfulRequestLatency` metrics for the table, most operations on the table are likely transactions. The per-table `SuccessfulRequestLatency` metrics don't include `BatchGetItem`, `BatchWriteItem`, or `BatchExecuteStatement` requests that specify more than one table, so also check which API calls your application makes. Alternatively, if the overall capacity utilization trend matches the transaction API trend, consider revisiting the application design as it seems dominated by transactional APIs.
 
 ### Perform fewer scans
 
@@ -58,7 +58,7 @@ aws dynamodb update-time-to-live --table-name TTLExample --time-to-live-specific
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/CostOptimization_TableUsagePatterns.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Source inconsistency: the source says "deleting items through TTL comes at no additional cost — it does not consume capacity"; https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html (retrieved 2026-12-08) states that "The initial TTL delete does not consume Write Capacity Units (WCU) in the region in which the TTL expiry occurs. However, the replicated TTL delete to the replica table(s) consumes a replicated Write Capacity Unit when using provisioned capacity, or Replicated Write Unit when using on-demand capacity mode, in each of the replica regions and applicable charges will apply."
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/time-to-live-ttl-how-to.html (retrieved 2026-12-02): the page recommends enabling Time to Live (TTL) to remove unneeded data, and the donor snippet enables TTL with the AWS CLI.
 

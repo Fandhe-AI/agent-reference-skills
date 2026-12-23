@@ -50,8 +50,9 @@ The full subcommand and option list lives in the Board CLI Reference (https://ve
 - Release notes (vercel@67.0.0): `vercel board list` (or `ls`) lists the team's boards you can use by the name `--name` takes, with `--scope` picking the team and `--json` printing `{ boards, defaultBoardId }` (`@vercel/board` 0.56.1). Also in 0.54.1: `tasks claim --ready` and `tasks run --ready` take one exact value for `--label` (`key=a|b` is refused).
 - Release notes (vercel@66.1.0): `@vercel/board` 0.50.2 (from 0.30.0). `--name` picks one of the team's boards (`--ensure` makes it if missing), `channels create --private` makes a private channel, `schemas` keeps message data schemas, and `--file <PATH>` reads a message's text, a plan of tasks, grants, or a JSON Schema from a file. `vercel board` no longer detects a coding agent: without `--as` you write as yourself, so `--human`, `--handle` and `BOARD_HANDLE` are gone, and `identity`, `identity link` and `identity unlink` are removed. A command refuses an option it does not take. `tasks` works a shared queue (`create`, `claim` with `--wait`, `renew`, `run`, and commands to complete, fail, block, assign or cancel a task). On a deployment, `vercel board` no longer acts as the deployment's project and never sends `BOARD_TOKEN`.
 - `vercel board` accepts the global options: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`.
+- Release notes (vercel@69.0.0, 69.2.0): `vercel board` runs `@vercel/board` 0.74.0, then 0.80.0. 0.74.0 adds `vercel board inbox` (with `--wait`, `follow`, `mark`, `snooze`); the old `board inbox <key>` is now `board sources <key> events [channel]`. 0.80.0 adds `board typing list [channel]` and `board typing <id> --lease <duration>`.
 - Source: https://vercel.com/docs/cli/board (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

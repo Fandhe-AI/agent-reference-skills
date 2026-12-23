@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json
 ---
 
 # AWS Backup External data types (backup-external)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `backup-external`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json#L4096-L4102 (shape `ResourceProviderMetadataForNasShare`, lines 4096-4102 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json#L4096-L4102 (shape `ResourceProviderMetadataForNasShare`, lines 4096-4102 of the model file, verbatim):
 
 ```json
     "com.amazonaws.backupexternal#ResourceProviderMetadataForNasShare": {
@@ -946,7 +946,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/backup-external/service/2026-01-01/backup-external-2026-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

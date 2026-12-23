@@ -25,7 +25,7 @@ Utilities for controlling the color of an element's outline.
 | `outline-(<custom-property>)` | `outline-color: var(<custom-property>);` |
 | `outline-[<value>]` | `outline-color: <value>;` |
 
-`outline-<name>` is generated for `black`, `white`, and `<family>-<shade>` for each family and shade below (for example `outline-red-50` is `outline-color: var(--color-red-50);`). The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.3; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
+`outline-<name>` is generated for `black`, `white`, and `<family>-<shade>` for each family and shade below (for example `outline-red-50` is `outline-color: var(--color-red-50);`). The palette is the `--color-*` set from `theme.css` at tailwindcss v4.3.5; the `mauve`, `olive`, `mist`, and `taupe` palettes were added in v4.2.0 (CHANGELOG 4.2.0).
 
 | Name | 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 950 |
 |------|----|-----|-----|-----|-----|-----|-----|-----|-----|-----|-----|

@@ -125,7 +125,7 @@ git merge --ff-only feature-branch
 
 ### 前提条件
 
-- リポジトリ設定で **Allow auto-merge** が有効
+- リポジトリ設定で **Allow auto-merge** が有効（マージキュー必須のブランチでは、この設定は適用されない）
 - ブランチ保護ルールが設定されていること（最低限必須）
 
 ### 設定方法
@@ -175,8 +175,10 @@ Web UI: PR ページの **Enable auto-merge** ボタンをクリックし、マ�
 
 ```bash
 # マージキューに追加
-gh pr merge 123 --merge-queue
+gh pr merge 123
 ```
+
+マージキューを必須とするブランチでは、`gh pr merge` が必須チェック通過済みの PR をキューに追加し、未通過なら auto-merge を有効にする（マージ方法の指定は不要。`--admin` はキューを迂回して直接マージする）。Web UI の **Merge when ready** は、すぐにキューへ追加できない PR には auto-merge を有効にする。**Allow auto-merge** が無効でも使える。
 
 ## マージ方法の選択ガイド
 
@@ -208,6 +210,10 @@ PR の head ブランチが、外部的に base ブランチに直接または�
 ## 必要な権限
 
 すべてのマージ方法には、リポジトリへの **Write** アクセス権限が必要です。
+
+## Notes
+
+- Source: https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request-with-a-merge-queue （2026-12-24 取得）
 
 ## 参考リンク
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json
 ---
 
 # AWS Resilience Hub data types (resiliencehub)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `resiliencehub`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json#L9883-L9893 (shape `SopServiceType`, lines 9883-9893 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json#L9883-L9893 (shape `SopServiceType`, lines 9883-9893 of the model file, verbatim):
 
 ```json
     "com.amazonaws.resiliencehub#SopServiceType": {
@@ -1306,7 +1306,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehub/service/2020-04-30/resiliencehub-2020-04-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `AlarmRecommendation`: `appComponentName` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "An alarm recommendation can be attached to multiple Application Components, hence this property will be replaced by the new property 'appComponentNames'.").
 - Corrected from the official docs: the model documentation of `PermissionModel.crossAccountRoleArns` says "iam:AssumeRole"; the action is `sts:AssumeRole`. The User Guide (https://docs.aws.amazon.com/resilience-hub/latest/userguide/security-iam-resilience-cross-account-roles.html, retrieved 2026-12-19) states "Action": "sts:AssumeRole". The table shows the corrected text "Defines a list of role Amazon Resource Names (ARNs) to be used in other accounts. These ARNs are used for querying purposes while importing resources and assessing your application.<br>Note:<br>- These ARNs are required only when your resources are in other accounts and you have different role name in these accounts. Else, the invoker role name will be used in the other accounts.<br>- These roles must have a trust policy with `sts:AssumeRole` permission to the invoker role in the primary account." instead of the model text.
 - Source inconsistency: the model documentation of `ResourceDrift.appArn` says `app-assessment/app-id`; the API Reference (https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_App.html, retrieved 2026-12-19) states ":app/`app-id`". The table keeps the model text.

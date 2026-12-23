@@ -8,6 +8,23 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `states:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `states` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.html (lines 12-21 of its Markdown twin https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 3 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "states:CreateStateMachineAlias",
+      "Resource": "arn:aws:states:us-east-1:123456789012:stateMachine:myStateMachine"
+    }
+  ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -123,8 +140,9 @@ Use `states:<Action>` in the `Action` element of an IAM policy. The tables below
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `states:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/step-functions/latest/dg/auth-version-alias.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 12-21 the Markdown twin wraps 3 placeholder values of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

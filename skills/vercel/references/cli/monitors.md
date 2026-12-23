@@ -21,8 +21,7 @@ vercel monitors schema --type built-in
 vercel monitors schema --type custom --format json
 vercel monitors inspect ar_abc123 --format json
 vercel monitors rm ar_abc123
-vercel monitors rm ar_abc123 --yes
-vercel monitors delete ar_abc123 --yes
+vercel monitors remove ar_abc123 --confirm-name ar_abc123
 vercel monitors update ar_abc123 --body ./patch.json
 vercel monitors patch ar_abc123 --body ./patch.json
 vercel monitors update ar_abc123 --project my-app
@@ -59,7 +58,7 @@ Custom threshold monitor body (`monitor.json`):
     "query": {
       "metrics": {
         "errors": {
-          "metric": "vercel.request.count",
+          "metric": "vercel.cdn_request.count",
           "aggregation": "count",
           "filter": "httpStatus >= 500"
         }
@@ -162,8 +161,9 @@ vercel monitors notifications unlink ar_example --slack-channel C123
 - `notifications`: sign in with `vercel login` or a token; no linked project needed; in non-interactive mode pass `--scope` unless linked. With no subcommand it runs `ls`; without a monitor ID it lists destinations for every readable monitor. Link a Slack channel only after installing the Vercel app and inviting it to the channel. Link webhooks by ID (find with `vercel webhooks list`). `link`/`update`/`unlink` apply without confirmation; unlink doesn't delete the webhook or uninstall Slack. `update` needs exactly one of `--critical-only` / `--no-critical-only`; its `patch` alias is deprecated. Each mutation takes one monitor ID and exactly one destination. In non-interactive mode JSON also includes `status`, `message`, `next`, per-monitor `monitorId`, and mutation `action`.
 - Release notes (vercel@68.7.0): `vercel monitors remove` now takes an approval that names the monitor, `--confirm-name <ID>`, in place of `--yes`. Before it asks, it shows the monitor's name and type, that it stops sending alerts, and that the removal can't be undone. The deprecated `vercel alerts rules remove` gets the same approval. Agents can no longer remove a monitor with `--yes`. Without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes and piped answers, and `--yes` still works for them with a deprecation warning until the next major. With `--json`, the deprecation goes in the result's `warnings`. Without an approval, the suggested command adds `--confirm-name` instead of `--yes`. With `--yes`, the command now reads the monitor before it removes it, so a missing monitor gets its not-found error first. The receipts of `vercel monitors add` and `vercel monitors update` now show the monitor name, ID, type and scope as remote text, so control characters in a name can no longer reach the terminal
 - Release notes (vercel@68.1.0): `vercel monitors add` and `vercel monitors update` gained canonical `--file <PATH>` and inline JSON `--data <JSON>` options (with `-` for stdin), keeping `--body <PATH>` as a hidden deprecated alias for backwards compatibility
-- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.7.0): metric names in help examples changed from `vercel.request.*` to `vercel.cdn_request.*`.
+- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-10; metric names re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

@@ -1097,7 +1097,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | query | string | yes | Required. Parent (Batch) resource reference. |
 | `stageAttemptId` | query | integer (int32) | yes | Required. Stage Attempt ID |
 | `stageId` | query | string (int64) | yes | Required. Stage ID |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.batches.sparkApplications.accessStageRddGraph` parameters
 
@@ -1202,7 +1202,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageToken` | query | string | no | Optional. A page token received from a previous SearchSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`SearchSparkApplicationStageAttemptsResponse`); pass its value as `pageToken`. |
 | `parent` | query | string | yes | Required. Parent (Batch) resource reference. |
 | `stageId` | query | string (int64) | yes | Required. Stage ID for which attempts are to be fetched |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.batches.sparkApplications.searchStages` parameters
 
@@ -1213,7 +1213,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageToken` | query | string | no | Optional. A page token received from a previous FetchSparkApplicationStagesList call. Provide this token to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`SearchSparkApplicationStagesResponse`); pass its value as `pageToken`. |
 | `parent` | query | string | yes | Required. Parent (Batch) resource reference. |
 | `stageStatus` | query | string enum | no | Optional. List only stages in the given state. Values: `STAGE_STATUS_UNSPECIFIED`, `STAGE_STATUS_ACTIVE`, `STAGE_STATUS_COMPLETE`, `STAGE_STATUS_FAILED`, `STAGE_STATUS_PENDING`, `STAGE_STATUS_SKIPPED`. |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.batches.sparkApplications.summarizeExecutors` parameters
 
@@ -1277,7 +1277,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | The standard list filter. |
 | `pageSize` | query | integer (int32) | no | The standard list page size. |
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |
-| `returnPartialSuccess` | query | boolean | no | When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field.This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-".This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. |
+| `returnPartialSuccess` | query | boolean | no | When set to true, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be true when reading across collections. This field is not supported by default and will result in an UNIMPLEMENTED error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`. The generic example `projects/example/locations/-` of the text is omitted because `name` on this route takes the form above; whether this route supports reading across collections is not documented, see Notes.) |
 
 ### `dataproc.projects.locations.sessionTemplates.create` parameters
 
@@ -1405,7 +1405,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | query | string | yes | Required. Parent (Session) resource reference. |
 | `stageAttemptId` | query | integer (int32) | yes | Required. Stage Attempt ID |
 | `stageId` | query | string (int64) | yes | Required. Stage ID |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.sessions.sparkApplications.accessStageRddGraph` parameters
 
@@ -1503,7 +1503,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageToken` | query | string | no | Optional. A page token received from a previous SearchSessionSparkApplicationStageAttempts call. Provide this token to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`SearchSessionSparkApplicationStageAttemptsResponse`); pass its value as `pageToken`. |
 | `parent` | query | string | yes | Required. Parent (Session) resource reference. |
 | `stageId` | query | string (int64) | yes | Required. Stage ID for which attempts are to be fetched |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.sessions.sparkApplications.searchStages` parameters
 
@@ -1515,7 +1515,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | query | string | yes | Required. Parent (Session) resource reference. |
 | `stageIds` | query | repeated string (int64) | no | Optional. List of Stage IDs to filter by if provided. |
 | `stageStatus` | query | string enum | no | Optional. List only stages in the given state. Values: `STAGE_STATUS_UNSPECIFIED`, `STAGE_STATUS_ACTIVE`, `STAGE_STATUS_COMPLETE`, `STAGE_STATUS_FAILED`, `STAGE_STATUS_PENDING`, `STAGE_STATUS_SKIPPED`. |
-| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field |
+| `summaryMetricsMask` | query | string (google-fieldmask) | no | Optional. The list of summary metrics fields to include. Empty list will default to skip all summary metrics fields. Example, if the response should include TaskQuantileMetrics, the request should have task_quantile_metrics in summary_metrics_mask field. In the REST URL, send each path in lowerCamelCase: `taskQuantileMetrics` (see Notes). |
 
 ### `dataproc.projects.locations.sessions.sparkApplications.summarizeExecutors` parameters
 
@@ -1878,6 +1878,9 @@ Authorization: Bearer ACCESS_TOKEN
 - Regional endpoints: the Discovery document (`dataproc` v1, revision 20261201) also lists 46 endpoints of the form `https://dataproc.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://dataproc.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://dataproc.europe-west3.rep.googleapis.com/`) and keep the path.
 - Corrected from the source proto: the `sessionId` description of `dataproc.projects.locations.sessions.create` reads "Valid characters are /a-z-/." in the Discovery document; the proto comment reads "Valid characters are `/[a-z][0-9]-/`." (backticks added; `google/cloud/dataproc/v1/sessions.proto`, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/cloud/dataproc/v1/sessions.proto, commit `97f6460`, retrieved 2026-11-28), the text of the `batchId` description of the same document.
 - Source: https://dataproc.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
+- Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` method marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be true when reading across collections. For example, when parent is set to "projects/example/locations/-"." On this route the example value does not match the method's `flatPath` (the form of `name` in the table), and the Discovery document does not say whether this route supports reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise.
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
+- Corrected from the Discovery document: the `summaryMetricsMask` descriptions name the parameter by its proto field name, `summary_metrics_mask`; the Discovery document defines the query parameter as `summaryMetricsMask` (the name in the table), so use that name in the URL.
 
 ## Related
 

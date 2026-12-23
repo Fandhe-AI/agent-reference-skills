@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
 ---
 
 # AWS DevOps Agent Service data types (devops-agent) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `devops-agent`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json#L11455-L11461 (shape `RemoteAgentSigV4Configuration`, lines 11455-11461 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json#L11736-L11742 (shape `RemoteAgentSigV4Configuration`, lines 11736-11742 of the model file, verbatim):
 
 ```json
     "com.amazonaws.devopsagent#RemoteAgentSigV4Configuration": {
@@ -36,6 +36,38 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `agentElevatedRoleArnStatus` | [ValidationStatus](shapes-2.md#validationstatus) | no |  | Validation status of the agentElevatedRoleArn. Updated asynchronously after the customer registers an elevated role. Possible values: PENDING_CONFIRMATION (validation in progress), VALID (role validated), INVALID (validation failed). |
 | `serviceManagementRoleArn` | string | no | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization. |
 
+### AgentSpaceConfiguration
+
+- Kind: structure
+- Configuration for linking this AgentSpace to another AgentSpace. Specify the target AgentSpace and the type of relationship to establish.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `targetAgentSpaceArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):aidevops:[a-z0-9-]+:\d{12}:agentspace/[a-z0-9-]+$` | The Amazon Resource Name (ARN) of the target AgentSpace resource to associate. |
+| `relationshipType` | [AgentSpaceRelationshipType](shapes-2.md#agentspacerelationshiptype) | yes |  | The type of relationship to establish with the target AgentSpace. |
+| `targetAgentSpaceName` | string | no | length 1..255; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$` | The name of the target AgentSpace resource. |
+| `targetAgentSpaceDescription` | string | no | length 1..1000; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive | The description of the target AgentSpace resource. |
+
+### AgentSpaceRelationshipType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `lead` |  |
+| `member` |  |
+| `dependency` |  |
+| `consumer` |  |
+
+### AgentSpaceServiceDetails
+
+- Kind: structure
+- Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `assumableRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces. |
+
 ### Association
 
 - Kind: structure
@@ -51,11 +83,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `serviceId` | string | yes | length 1..255; pattern `^[a-zA-Z0-9_-]+$` | The identifier for associated service |
 | `configuration` | [ServiceConfiguration](shapes-2.md#serviceconfiguration) | yes |  | The configuration that directs how AgentSpace interacts with the given service. |
 | `capabilities` | map<[CapabilityType](shapes-1.md#capabilitytype), [CapabilityConfiguration](shapes-2.md#capabilityconfiguration)> | no |  | Enabled capabilities for this association. |
+| `notificationPolicy` | [NotificationPolicy](shapes-2.md#notificationpolicy) | no |  | The notification policy stored on the association, if it has one. |
 
 ### CapabilityConfiguration
 
 - Kind: structure
-- Capability configuration for the AWS DevOps Agent.
+- Capability configuration for the AWS Ops Agent.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -191,6 +224,57 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `userMessage` | list<[UserMessageBlock](shapes-2.md#usermessageblock)> | no |  | A message from the user. |
 | `assistantMessage` | list<[AssistantMessageBlock](shapes-1.md#assistantmessageblock)> | no |  | A message from the assistant. |
 
+### NotificationDeliveryStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
+
+### NotificationFilter
+
+- Kind: structure
+- Criteria that choose which investigations post to an integration, by priority, source integration and triage outcome. A field that you omit doesn't filter.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `priorities` | list<[NotificationFilterPriority](shapes-2.md#notificationfilterpriority)> | no | length 1..5 | The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority isn't in this list. |
+| `sourceAssociationIds` | list<string> | no | length 1..25 | The IDs of the associations, in the same agent space, whose investigations post to the integration. An investigation's source is the integration that started it. An investigation without a source always matches. Valid only on Slack and Microsoft Teams associations. |
+| `excludedTriageOutcomes` | list<[NotificationFilterTriageOutcome](shapes-2.md#notificationfiltertriageoutcome)> | no | length 1..2 | The triage outcomes whose notices AWS Ops Agent leaves out. `LINKED` leaves out notices that triage linked an incident to another investigation, and `SKIPPED` leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the incident is unlinked, unskipped or canceled. |
+
+### NotificationFilterPriority
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `CRITICAL` |  |
+| `HIGH` |  |
+| `MEDIUM` |  |
+| `LOW` |  |
+| `MINIMAL` |  |
+
+### NotificationFilterTriageOutcome
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `LINKED` |  |
+| `SKIPPED` |  |
+
+### NotificationPolicy
+
+- Kind: structure
+- Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `delivery` | [NotificationDeliveryStatus](shapes-2.md#notificationdeliverystatus) | no |  | Whether AWS Ops Agent posts notifications to the integration. `DISABLED` stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on. |
+| `filter` | [NotificationFilter](shapes-2.md#notificationfilter) | no |  | Chooses which investigations post to the integration. A post goes to the integration only when it matches every field that you set. If you omit this field, every investigation posts. The filter doesn't apply to custom agent notifications. |
+
 ### PendingMessage
 
 - Kind: structure
@@ -240,6 +324,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `weekly` | [WeeklyRecurrence](shapes-2.md#weeklyrecurrence) | no |  | The window recurs once per week |
 | `monthly` | [MonthlyRecurrence](shapes-1.md#monthlyrecurrence) | no |  | The window recurs once per month |
 
+### RegisteredAgentSpaceServiceDetails
+
+- Kind: structure
+- Contains the configuration details for a service of type AgentSpace that has been registered.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `assumableRoleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces. |
+
 ### RegisteredService
 
 - Kind: structure
@@ -256,6 +349,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `privateConnectionName` | string | no | length 3..30; pattern `^[a-z0-9]([a-z0-9-]*[a-z0-9])?$` | The name of the private connection used for VPC connectivity. |
 | `createdAt` | timestamp | yes |  | The timestamp when the service was registered. |
 | `updatedAt` | timestamp | yes |  | The timestamp when the service was last updated. |
+
+### RemoteAgentServiceDetails
+
+- Kind: structure
+- Complete service details for token-based remote A2A agent integration.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `name` | string | yes | length 1..128; pattern `^[a-zA-Z0-9_-]+$` |  |
+| `endpoint` | string | yes | length 1..2048; pattern `^https://[a-zA-Z0-9.-]+(?::[0-9]+)?(?:/.*)?$` |  |
+| `description` | string | no | length ..500; pattern `^[\p{L}\p{N}\p{P}\p{S}\p{Z}]+$`; sensitive |  |
+| `authorizationConfig` | [RemoteAgentAuthorizationConfig](shapes-1.md#remoteagentauthorizationconfig) | yes |  | Remote agent authorization configuration. |
 
 ### RemoteAgentSigV4AuthorizationConfig
 
@@ -537,6 +642,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `mcpserversigv4` | SigV4-authenticated MCP server. |
 | `remoteagent` | Remote A2A agent with token-based authentication (API key or OAuth). |
 | `remoteagentsigv4` | Remote A2A agent with SigV4 authentication. |
+| `agentspace` |  |
 
 ### ServiceConfiguration
 
@@ -566,6 +672,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `remoteagent` | [RemoteAgentConfiguration](shapes-1.md#remoteagentconfiguration) | no |  | Remote A2A agent integration configuration (token-based auth). |
 | `remoteagentsigv4` | [RemoteAgentSigV4Configuration](shapes-2.md#remoteagentsigv4configuration) | no |  | Remote A2A agent integration configuration (SigV4 auth). |
 | `msteams` | [MSTeamsConfiguration](shapes-1.md#msteamsconfiguration) | no |  | The configuration for connecting a Microsoft Teams team to the DevOps Agent service. |
+| `agentspace` | [AgentSpaceConfiguration](shapes-2.md#agentspaceconfiguration) | no |  | The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service. |
 | `releaseManagement` | [ReleaseManagementConfiguration](shapes-1.md#releasemanagementconfiguration) | no |  | Release management network environment configuration |
 
 ### ServiceDetails
@@ -587,8 +694,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `pagerduty` | [PagerDutyDetails](shapes-1.md#pagerdutydetails) | no |  | PagerDuty specific service details. |
 | `azureidentity` | [RegisteredAzureIdentityDetails](shapes-1.md#registeredazureidentitydetails) | no |  | Azure integration with AWS Outbound Identity Federation specific service details. |
 | `mcpserversigv4` | [MCPServerSigV4ServiceDetails](shapes-1.md#mcpserversigv4servicedetails) | no |  | SigV4-authenticated MCP server-specific service details. |
-| `remoteagent` | [RemoteAgentServiceDetails](shapes-1.md#remoteagentservicedetails) | no |  | Remote A2A agent service details (token-based auth). |
+| `remoteagent` | [RemoteAgentServiceDetails](shapes-2.md#remoteagentservicedetails) | no |  | Remote A2A agent service details (token-based auth). |
 | `remoteagentsigv4` | [RemoteAgentSigV4ServiceDetails](shapes-2.md#remoteagentsigv4servicedetails) | no |  | Remote A2A agent service details (SigV4 auth). |
+| `agentspace` | [AgentSpaceServiceDetails](shapes-2.md#agentspaceservicedetails) | no |  | The service-specific configuration details to use when registering a service of type AgentSpace. |
 
 ### ServiceManagedInput
 
@@ -664,7 +772,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `roleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association. |
+| `roleArn` | string | yes | length 1..255; pattern `^arn:(aws\|aws-cn\|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+$` | IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association. |
 | `enabled` | boolean | no |  | Whether bidirectional communication is enabled for this association. When you set this value to true, you can mention the agent in a configured Slack channel and it responds in that channel. When you omit this value or set it to false, the agent ignores mentions and only sends notifications. |
 
 ### SlackChannel
@@ -1015,7 +1123,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

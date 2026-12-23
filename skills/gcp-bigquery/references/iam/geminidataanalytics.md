@@ -13,37 +13,37 @@ Predefined roles of `geminidataanalytics` (role ID, description, included permis
 #### Gemini Data Analytics Admin (`roles/geminidataanalytics.admin`)
 
 - Admin role for Gemini Data Analytics
-- Permissions (18): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.create`, `geminidataanalytics.dataAgents.delete`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.setIamPolicy`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.locations.useDataEngineeringAgent`, `geminidataanalytics.operations.cancel`, `geminidataanalytics.operations.delete`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
+- Permissions (20): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.create`, `geminidataanalytics.dataAgents.delete`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.setIamPolicy`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.locations.useDataEngineeringAgent`, `geminidataanalytics.operations.cancel`, `geminidataanalytics.operations.delete`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### Gemini Data Analytics Viewer (`roles/geminidataanalytics.viewer`)
 
 - Viewer role for Gemini Data Analytics
-- Permissions (12): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.locations.useDataEngineeringAgent`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
+- Permissions (14): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.locations.useDataEngineeringAgent`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`, `resourcemanager.projects.get`, `resourcemanager.projects.list`
 
 #### Gemini Data Analytics Data Agent Creator (`roles/geminidataanalytics.dataAgentCreator`)
 
 - Create access to Gemini Data Analytics resources.
-- Permissions (3): `geminidataanalytics.dataAgents.create`, `geminidataanalytics.locations.chat`, `geminidataanalytics.operations.get`
+- Permissions (5): `geminidataanalytics.dataAgents.create`, `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.operations.get`
 
 #### Gemini Data Analytics Data Agent Editor (`roles/geminidataanalytics.dataAgentEditor`)
 
 - Chat and Edit access to Gemini Data Analytics resources.
-- Permissions (5): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.operations.get`
+- Permissions (7): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.operations.get`
 
 #### Gemini Data Analytics Data Agent Owner (`roles/geminidataanalytics.dataAgentOwner`)
 
 - Full access to existing Gemini Data Analytics resources.
-- Permissions (13): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.delete`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.setIamPolicy`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.operations.cancel`, `geminidataanalytics.operations.delete`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`
+- Permissions (15): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.delete`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.getIamPolicy`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.dataAgents.setIamPolicy`, `geminidataanalytics.dataAgents.update`, `geminidataanalytics.locations.get`, `geminidataanalytics.locations.list`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.operations.cancel`, `geminidataanalytics.operations.delete`, `geminidataanalytics.operations.get`, `geminidataanalytics.operations.list`
 
 #### Gemini Data Analytics Stateless Chat User (`roles/geminidataanalytics.dataAgentStatelessUser`)
 
 - Stateless access to Gemini Data Analytics chat.
-- Permissions (2): `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.useDataEngineeringAgent`
+- Permissions (4): `geminidataanalytics.locations.chat`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`, `geminidataanalytics.locations.useDataEngineeringAgent`
 
 #### Gemini Data Analytics Data Agent User (`roles/geminidataanalytics.dataAgentUser`)
 
 - Chat and View access to Gemini Data Analytics resources.
-- Permissions (3): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.list`
+- Permissions (5): `geminidataanalytics.dataAgents.chat`, `geminidataanalytics.dataAgents.get`, `geminidataanalytics.dataAgents.list`, `geminidataanalytics.locations.queryData`, `geminidataanalytics.locations.suggestContext`
 
 #### Gemini Data Analytics Data Agent Viewer (`roles/geminidataanalytics.dataAgentViewer`)
 
@@ -54,7 +54,7 @@ Predefined roles of `geminidataanalytics` (role ID, description, included permis
 
 - Launch stage: Beta
 - Access to use Gemini Data Analytics query data.
-- Permissions: none listed on the source page.
+- Permissions (1): `geminidataanalytics.locations.queryData`
 
 ### Example: inspect a role
 
@@ -83,6 +83,8 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `geminidataanalytics.locations.chat` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.jobUser`, `roles/bigquery.studioAdmin`, `roles/bigquery.studioUser`, `roles/bigquery.user`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/dlp.orgdriver`, `roles/dlp.projectdriver`, `roles/geminidataanalytics.dataAgentCreator`, `roles/geminidataanalytics.dataAgentStatelessUser`, `roles/iam.dataScientist`, `roles/iam.supportUser` (+6 service agent roles) |
 | `geminidataanalytics.locations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.studioAdmin`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/geminidataanalytics.dataAgentOwner`, `roles/iam.supportUser` |
 | `geminidataanalytics.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.studioAdmin`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/geminidataanalytics.dataAgentOwner`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
+| `geminidataanalytics.locations.queryData` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.studioAdmin`, `roles/bigquery.studioUser`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/geminidataanalytics.dataAgentCreator`, `roles/geminidataanalytics.dataAgentEditor`, `roles/geminidataanalytics.dataAgentOwner`, `roles/geminidataanalytics.dataAgentStatelessUser`, `roles/geminidataanalytics.dataAgentUser`, `roles/geminidataanalytics.queryDataUser`, `roles/iam.dataScientist`, `roles/iam.supportUser` |
+| `geminidataanalytics.locations.suggestContext` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.studioAdmin`, `roles/bigquery.studioUser`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/geminidataanalytics.dataAgentCreator`, `roles/geminidataanalytics.dataAgentEditor`, `roles/geminidataanalytics.dataAgentOwner`, `roles/geminidataanalytics.dataAgentStatelessUser`, `roles/geminidataanalytics.dataAgentUser`, `roles/iam.dataScientist`, `roles/iam.supportUser` |
 | `geminidataanalytics.locations.useDataEngineeringAgent` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/bigquery.studioAdmin`, `roles/bigquery.studioUser`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.viewer`, `roles/geminidataanalytics.dataAgentStatelessUser`, `roles/iam.dataScientist`, `roles/iam.supportUser` |
 | `geminidataanalytics.operations.cancel` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/bigquery.studioAdmin`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.dataAgentOwner` |
 | `geminidataanalytics.operations.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/bigquery.studioAdmin`, `roles/geminidataanalytics.admin`, `roles/geminidataanalytics.dataAgentOwner` |
@@ -91,7 +93,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `geminidataanalytics` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `geminidataanalytics` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics (CC BY 4.0; https://developers.google.com/site-policies)
 

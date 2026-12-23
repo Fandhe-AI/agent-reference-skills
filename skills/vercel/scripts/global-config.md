@@ -47,10 +47,10 @@ vercel global-config update flags --patch '{"items":[{"operation":"upsert","key"
 > **警告**: ストアを削除するとアイテムも含めて完全に削除される。
 
 ```sh
-vercel global-config delete flags --yes
+vercel global-config delete flags --confirm-name flags --scope my-team
 ```
 
-vercel@68.7.0 のリリースノート: `delete` は `--yes` に代えて承認 `--confirm-name`（ストアの slug、slug が 1 語でなければストア ID）を取る。端末では y/N でなく slug の入力が必要。エージェントは `--yes` では削除できず、承認なしでは `confirmation_required`（exit 2）になり、`--effects-digest` も渡す。人とスクリプトでは `--yes` が次のメジャーまで警告付きで動く。公式ページは `--yes` のまま。
+`--yes` は非推奨。承認は `--confirm-name`（ストアの slug、slug が 1 語でなければストア ID）で指定し、端末なしでは `--scope` も指定する。エージェントは人の承認後にのみ実行し、`--effects-digest` も渡す。
 
 ## アイテムの参照
 
@@ -85,10 +85,10 @@ vercel global-config tokens flags --add "Production read"
 > **警告**: 失効させたトークンはランタイムからの読み取りに使用できなくなる。
 
 ```sh
-vercel global-config tokens flags --remove tok_abc123 --yes
+vercel global-config tokens flags --remove tok_abc123 --confirm-name tok_abc123
 ```
 
-vercel@68.7.0 のリリースノート: `tokens --remove` も `--yes` に代えて `--confirm-name`（失効させる各トークン ID）を取る。`--yes` は次のメジャーまで警告付きで動く。公式ページは `--yes` のまま。
+`--yes` は非推奨。`--confirm-name` には失効させる各トークン ID を指定する。
 
 ## バックアップの管理
 
@@ -106,10 +106,10 @@ vercel global-config backups flags --backup-version backup_version_abc123
 
 バックアップから復元。
 
-> **警告**: 復元は本番の Global Config アイテムを即座に上書きする。
+> **警告**: 復元は本番の Global Config アイテムを即座に置き換え、バックアップに無いアイテムは削除される。人の承認後に、プレビューが返した digest を `EFFECTS_DIGEST` に設定して実行する。
 
 ```sh
-vercel global-config backups flags --restore backup_version_abc123 --yes
+vercel global-config backups flags --restore backup_version_abc123 --confirm-name flags --effects-digest "$EFFECTS_DIGEST"
 ```
 
 ## スナップショットの書き出し
@@ -119,3 +119,7 @@ vercel global-config backups flags --restore backup_version_abc123 --yes
 ```sh
 vercel global-config prepare
 ```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/global-config (last verified 2026-12-24)

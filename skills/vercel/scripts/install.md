@@ -2,6 +2,27 @@
 
 Vercel CLI のインストール・更新・バージョン確認
 
+## インストール（standalone installer、macOS / Linux 推奨）
+
+対象は macOS / Linux の x64・arm64。Bash・curl・tar が必要。シェルの起動ファイルや `~/.local/bin` の `vercel` / `vc` リンクを更新する場合あり。
+
+Adapted (not in the official docs): the official `curl -fsSL https://vercel.com/setup.sh | bash` is split into download, inspect, and run.
+
+```sh
+curl -fsSL https://vercel.com/setup.sh -o vercel-setup.sh
+less vercel-setup.sh
+bash vercel-setup.sh
+```
+
+新しいターミナルで確認。`installationType` が `installer` であること。
+
+```sh
+vercel --version
+vercel upgrade --dry-run --json
+```
+
+npm 版（Windows、またはパッケージマネージャーを使う場合）は Node.js 22 以上が必要。
+
 ## インストール（npm）
 
 ```sh
@@ -91,3 +112,8 @@ vercel help
 ```sh
 vercel help [command]
 ```
+
+## Notes
+
+- Adapted from the official docs: the standalone installer example splits `curl -fsSL https://vercel.com/setup.sh | bash` into download, inspect, and run.
+- Source: https://vercel.com/docs/cli (last verified 2026-12-24)

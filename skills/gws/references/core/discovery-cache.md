@@ -27,7 +27,7 @@ Output is structured JSON describing the method's parameters and response schema
 ## Notes
 
 - The 24-hour cache applies per service. Different services have independent cache entries.
-- Time-aware helper commands (e.g., `+agenda`, `+standup-report`, `+weekly-digest`, `+meeting-prep`) also cache your Google account timezone from Calendar Settings for 24 hours. Override with `--timezone <tz>`.
+- Time-aware helper commands (e.g., `+agenda`, `+standup-report`, `+weekly-digest`, `+meeting-prep`) also cache your Google account timezone from Calendar Settings for 24 hours. Only `+agenda` accepts an override (`--timezone` / `--tz`).
 - Exit code `4` is returned when the Discovery Document cannot be fetched.
 - Cache storage location follows `GOOGLE_WORKSPACE_CLI_CONFIG_DIR` if set; otherwise uses the OS default config directory.
 - This project is not an officially supported Google product. Breaking changes are expected before v1.0.

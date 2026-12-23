@@ -48,7 +48,9 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:CreateServiceFunction` | Grants permission to create a service function | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:CreateServiceFunctionResources` | Grants permission to create service function resources | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:CreateSystem` | Grants permission to create a system that represents a logical grouping of services | Write | system\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `resiliencehub:CreateTest` | Grants permission to create a test instance | Write | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:CreateTest` | Grants permission to create a test instance | Write | service\*, test-template\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:CreateTestTemplate` | Grants permission to create a custom test template | Write | test-template\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `resiliencehub:CreateTestTemplateVersion` | Grants permission to create a new version of a test template | Write | test-template\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:CreateUserJourney` | Grants permission to create a user journey within a system | Write | policy, system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DeleteApp` | Grants permission to batch delete application | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DeleteAppAssessment` | Grants permission to batch delete application assessment | Write | application\* | `aws:ResourceTag/${TagKey}` |
@@ -66,6 +68,7 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:DeleteSystem` | Grants permission to delete a system | Write | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DeleteTest` | Grants permission to delete a test | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DeleteTestSources` | Grants permission to delete test sources from a test | Write | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:DeleteTestTemplate` | Grants permission to delete a test template | Write | test-template\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DeleteUserJourney` | Grants permission to delete a user journey | Write | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DescribeApp` | Grants permission to describe application | Read | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:DescribeAppAssessment` | Grants permission to describe application assessment | Read | application\* | `aws:ResourceTag/${TagKey}` |
@@ -81,11 +84,13 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:GetDependencyInsights` | Grants permission to retrieve dependency insights for a service | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetFailureModeFinding` | Grants permission to retrieve a failure mode finding | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetPolicy` | Grants permission to retrieve a resilience policy | Read | policy\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:GetResilienceScore` | Grants permission to get the resilience score of a service, or its score under a proposed scoring configuration | Read | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:GetScoringConfiguration` | Grants permission to get the active resilience scoring configuration for the account | Read | not listed | not listed |
 | `resiliencehub:GetService` | Grants permission to retrieve a service | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetSystem` | Grants permission to retrieve a system | Read | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetTest` | Grants permission to retrieve a test | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetTestRun` | Grants permission to retrieve a test run | Read | service\* | `aws:ResourceTag/${TagKey}` |
-| `resiliencehub:GetTestTemplate` | Grants permission to retrieve a test template | Read | not listed | not listed |
+| `resiliencehub:GetTestTemplate` | Grants permission to retrieve a test template | Read | test-template\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:GetUserJourney` | Grants permission to retrieve a user journey | Read | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ImportApp` | Grants permission to import a V1 app into the V2 resource model | Write | application\*, service\* | `aws:ResourceTag/${TagKey}`, `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `resiliencehub:ImportPolicy` | Grants permission to import a V1 policy into V2 | Write | policy\*, resiliency-policy\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -118,13 +123,14 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:ListResources` | Grants permission to list resources for a service | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListServiceEvents` | Grants permission to list events for a service | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListServiceFunctions` | Grants permission to list service functions | Read | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:ListServiceScoreEvents` | Grants permission to list the resilience score events of a service | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListServiceTopologyEdges` | Grants permission to list service topology edges | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListServices` | Grants permission to list services | Read | not listed | not listed |
 | `resiliencehub:ListSopRecommendations` | Grants permission to list SOP recommendations | List | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListSuggestedResiliencyPolicies` | Grants permission to list suggested resiliency policies | List | not listed | not listed |
 | `resiliencehub:ListSystemEvents` | Grants permission to list events for a system | Read | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListSystems` | Grants permission to list systems | Read | not listed | not listed |
-| `resiliencehub:ListTagsForResource` | Grants permission to list tags for a resource | Read | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:ListTagsForResource` | Grants permission to list tags for a resource | Read | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system, test-template | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestRecommendations` | Grants permission to list test recommendations | List | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestRunDependencies` | Grants permission to list snapshotted dependencies for a test run | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestRunEvents` | Grants permission to list events for a test run | Read | service\* | `aws:ResourceTag/${TagKey}` |
@@ -132,12 +138,14 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:ListTestRunSources` | Grants permission to list test run source snapshots | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestRuns` | Grants permission to list test runs for a target | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestSources` | Grants permission to list test sources on a test | Read | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:ListTestTemplateVersions` | Grants permission to list the versions of a test template | Read | test-template\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListTestTemplates` | Grants permission to list available test templates | Read | not listed | not listed |
 | `resiliencehub:ListTests` | Grants permission to list tests for a target | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListUnsupportedAppVersionResources` | Grants permission to list unsupported application version resources | List | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:ListUserJourneys` | Grants permission to list user journeys for a system | Read | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:PublishAppVersion` | Grants permission to publish application version | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:PutDraftAppVersionTemplate` | Grants permission to put draft application version template | Write | application\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:PutScoringConfiguration` | Grants permission to set the resilience scoring configuration for the account | Write | not listed | not listed |
 | `resiliencehub:PutTestSources` | Grants permission to put test sources on a test | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:RejectResourceGroupingRecommendations` | Grants permission to reject resource grouping recommendations | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:RemoveDraftAppVersionResourceMappings` | Grants permission to remove draft application version mappings | Write | application\* | `aws:ResourceTag/${TagKey}` |
@@ -149,8 +157,8 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:StartResourceGroupingRecommendationTask` | Grants permission to start the grouping recommendation generation process | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:StartTestRun` | Grants permission to start a test run | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:StopTestRun` | Grants permission to stop a test run | Write | service\* | `aws:ResourceTag/${TagKey}` |
-| `resiliencehub:TagResource` | Grants permission to assign a resource tag | Tagging, Write | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `resiliencehub:UntagResource` | Grants permission to untag a resource | Tagging, Write | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `resiliencehub:TagResource` | Grants permission to assign a resource tag | Tagging, Write | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system, test-template | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `resiliencehub:UntagResource` | Grants permission to untag a resource | Tagging, Write | app-assessment, application, policy, recommendation-template, resiliency-policy, service, system, test-template | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `resiliencehub:UpdateApp` | Grants permission to update application | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:UpdateAppVersion` | Grants permission to update application version | Write | application\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:UpdateAppVersionAppComponent` | Grants permission to update application app component | Write | application\* | `aws:ResourceTag/${TagKey}` |
@@ -164,6 +172,7 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliencehub:UpdateServiceFunction` | Grants permission to update a service function | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:UpdateSystem` | Grants permission to update a system | Write | system\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:UpdateTest` | Grants permission to update a test | Write | service\* | `aws:ResourceTag/${TagKey}` |
+| `resiliencehub:UpdateTestTemplate` | Grants permission to update the description and sharing of a test template | Write | test-template\* | `aws:ResourceTag/${TagKey}` |
 | `resiliencehub:UpdateUserJourney` | Grants permission to update a user journey | Write | policy, system\* | `aws:ResourceTag/${TagKey}` |
 
 ### Resource types
@@ -177,7 +186,7 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `resiliency-policy` | `arn:${Partition}:resiliencehub:${Region}:${Account}:resiliency-policy/${ResiliencyPolicyId}` | `aws:ResourceTag/${TagKey}` |
 | `service` | `arn:${Partition}:resiliencehub:${Region}:${Account}:service/${ServiceId}` | `aws:ResourceTag/${TagKey}` |
 | `system` | `arn:${Partition}:resiliencehub:${Region}:${Account}:system/${SystemId}` | `aws:ResourceTag/${TagKey}` |
-| `test-template` | `arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId}` | not listed |
+| `test-template` | `arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId}` | `aws:ResourceTag/${TagKey}` |
 
 ### Condition keys
 
@@ -263,6 +272,8 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `CreateServiceFunctionResources` | `resiliencehubv2` | `resiliencehub:CreateServiceFunctionResources` |
 | `CreateSystem` | `resiliencehubv2` | `resiliencehub:CreateSystem`, `resiliencehub:TagResource` |
 | `CreateTest` | `resiliencehubv2` | `resiliencehub:CreateTest`, `iam:PassRole` |
+| `CreateTestTemplate` | `resiliencehubv2` | `resiliencehub:CreateTestTemplate`, `resiliencehub:TagResource` |
+| `CreateTestTemplateVersion` | `resiliencehubv2` | `resiliencehub:CreateTestTemplateVersion` |
 | `CreateUserJourney` | `resiliencehubv2` | `resiliencehub:CreateUserJourney` |
 | `DeleteAssertion` | `resiliencehubv2` | `resiliencehub:DeleteAssertion` |
 | `DeleteInputSource` | `resiliencehubv2` | `resiliencehub:DeleteInputSource` |
@@ -273,10 +284,13 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `DeleteSystem` | `resiliencehubv2` | `resiliencehub:DeleteSystem` |
 | `DeleteTest` | `resiliencehubv2` | `resiliencehub:DeleteTest` |
 | `DeleteTestSources` | `resiliencehubv2` | `resiliencehub:DeleteTestSources` |
+| `DeleteTestTemplate` | `resiliencehubv2` | `resiliencehub:DeleteTestTemplate` |
 | `DeleteUserJourney` | `resiliencehubv2` | `resiliencehub:DeleteUserJourney` |
 | `GetDependencyInsights` | `resiliencehubv2` | `resiliencehub:GetDependencyInsights` |
 | `GetFailureModeFinding` | `resiliencehubv2` | `resiliencehub:GetFailureModeFinding` |
 | `GetPolicy` | `resiliencehubv2` | `resiliencehub:GetPolicy` |
+| `GetResilienceScore` | `resiliencehubv2` | `resiliencehub:GetResilienceScore` |
+| `GetScoringConfiguration` | `resiliencehubv2` | `resiliencehub:GetScoringConfiguration` |
 | `GetService` | `resiliencehubv2` | `resiliencehub:GetService` |
 | `GetSystem` | `resiliencehubv2` | `resiliencehub:GetSystem` |
 | `GetTest` | `resiliencehubv2` | `resiliencehub:GetTest` |
@@ -297,6 +311,7 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `ListResources` | `resiliencehubv2` | `resiliencehub:ListResources` |
 | `ListServiceEvents` | `resiliencehubv2` | `resiliencehub:ListServiceEvents` |
 | `ListServiceFunctions` | `resiliencehubv2` | `resiliencehub:ListServiceFunctions` |
+| `ListServiceScoreEvents` | `resiliencehubv2` | `resiliencehub:ListServiceScoreEvents` |
 | `ListServiceTopologyEdges` | `resiliencehubv2` | `resiliencehub:ListServiceTopologyEdges` |
 | `ListServices` | `resiliencehubv2` | `resiliencehub:ListServices` |
 | `ListSystemEvents` | `resiliencehubv2` | `resiliencehub:ListSystemEvents` |
@@ -308,9 +323,11 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `ListTestRunSources` | `resiliencehubv2` | `resiliencehub:ListTestRunSources` |
 | `ListTestRuns` | `resiliencehubv2` | `resiliencehub:ListTestRuns` |
 | `ListTestSources` | `resiliencehubv2` | `resiliencehub:ListTestSources` |
+| `ListTestTemplateVersions` | `resiliencehubv2` | `resiliencehub:ListTestTemplateVersions` |
 | `ListTestTemplates` | `resiliencehubv2` | `resiliencehub:ListTestTemplates` |
 | `ListTests` | `resiliencehubv2` | `resiliencehub:ListTests` |
 | `ListUserJourneys` | `resiliencehubv2` | `resiliencehub:ListUserJourneys` |
+| `PutScoringConfiguration` | `resiliencehubv2` | `resiliencehub:PutScoringConfiguration` |
 | `PutTestSources` | `resiliencehubv2` | `resiliencehub:PutTestSources` |
 | `StartDependencyInsights` | `resiliencehubv2` | `resiliencehub:StartDependencyInsights` |
 | `StartFailureModeAssessment` | `resiliencehubv2` | `resiliencehub:StartFailureModeAssessment` |
@@ -326,11 +343,12 @@ Snippet taken from https://docs.aws.amazon.com/resilience-hub/latest/userguide/s
 | `UpdateServiceFunction` | `resiliencehubv2` | `resiliencehub:UpdateServiceFunction` |
 | `UpdateSystem` | `resiliencehubv2` | `resiliencehub:UpdateSystem` |
 | `UpdateTest` | `resiliencehubv2` | `resiliencehub:UpdateTest`, `iam:PassRole` |
+| `UpdateTestTemplate` | `resiliencehubv2` | `resiliencehub:UpdateTestTemplate` |
 | `UpdateUserJourney` | `resiliencehubv2` | `resiliencehub:UpdateUserJourney` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there, except the rows of "API operations and the actions they authorize" named under "Checked against the actions table" below. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/resilience-hub/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/resilience-hub/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Checked against the actions table: the "API operations defined by" entry of the reference lists same-named operations of several APIs under one item. For the rows of `ListTagsForResource` (SDK client `resiliencehub`), `TagResource` (SDK client `resiliencehub`), `UntagResource` (SDK client `resiliencehub`), the entry lists actions whose own entries in the actions table link to an operation of another API. Those actions are left out of these rows, the other actions of the entry are kept, and actions whose entries in the actions table link to this API's operation are added (the same mapping as the API reference pages generated from the service models). "not listed" in these rows means that no action remains.
