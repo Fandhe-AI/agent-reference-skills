@@ -46,6 +46,7 @@ Mapping between Biome rules and rules of other tools. Rules are enabled in `lint
 | selector-complexity | noExcessiveSelectorComplexity |
 | use-baseline | useBaseline (inspired) |
 | use-layers | useLayeredStyles (inspired) |
+| use-layers | useNamedLayer (inspired) |
 
 ### @html-eslint/eslint-plugin equivalents
 
@@ -63,6 +64,7 @@ Mapping between Biome rules and rules of other tools. Rules are enabled in `lint
 
 | Stylelint ルール | Biome ルール |
 |---|---|
+| at-rule-descriptor-no-unknown | noUnknownAtRuleDescriptor (inspired) |
 | at-rule-no-unknown | noUnknownAtRules |
 | block-no-empty | noEmptyBlock |
 | color-no-hex | noHexColors |
@@ -111,10 +113,11 @@ Mapping between Biome rules and rules of other tools. Rules are enabled in `lint
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/css/sources/`) redirects to `/linter/rules/#css`-style URLs on the new site. The 2.6 official page is a single table shared by all languages; this page extracts only the CSS-related entries from the "Sources" lines of each rule page (`rules/<kebab>/css.mdx`)
-- Targets Biome 2.6.10. 55 mapping rows (@eslint/css 13, @html-eslint/eslint-plugin 1, ESLint 1, Stylelint 37, stylelint-scss 3) and 8 exclusive rules
+- Source: https://biomejs.dev/linter/rules/#rule-sources (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/css/sources/`) redirects to `/linter/rules/#css`-style URLs on the new site. The 2.6 official page is a single table shared by all languages; this page extracts only the CSS-related entries from the "Sources" lines of each rule page (`rules/<kebab>/css.mdx`)
+- Targets Biome 2.6.12. 57 mapping rows (@eslint/css 14, @html-eslint/eslint-plugin 1, ESLint 1, Stylelint 38, stylelint-scss 3) and 8 exclusive rules
 - Some Biome rules have fewer options than the original rules. `(inspired)` means the rule is inspired by the original and the behavior does not match exactly ("Inspired from" on the rule page). Entries without a mark are "Same as"
 - Differences (additions) from the old page at 2.5.15: @eslint/css `selector-complexity` → `noExcessiveSelectorComplexity`; ESLint `unicode-bom` → `useConsistentUnicodeBom`; Stylelint `csstools/use-logical` → `useLogicalProperties`; Stylelint `font-weight-notation` → `useConsistentFontWeightNotation`; Stylelint `length-zero-no-unit` → `noZeroLengthUnit`; Stylelint `liberty/use-logical-spec` → `useLogicalProperties`; Stylelint `lightness-notation` → `useConsistentLightnessNotation`; Stylelint `max-nesting-depth` → `noExcessiveNestedBlocks`; Stylelint `time-min-milliseconds` → `noShortTimeValues`; stylelint-scss `at-if-no-null` → `noScssNullComparison`; stylelint-scss `dollar-variable-no-missing-interpolation` → `noMissingScssInterpolation`; stylelint-scss `function-color-channel` → `noScssDeprecatedColorFunctions`
+- Since 2.6.10: Stylelint `at-rule-descriptor-no-unknown` to `noUnknownAtRuleDescriptor` was added. The @eslint/css `use-layers` to `useNamedLayer` row was missing from this page and was added from the "Sources" line of the rule page
 
 ## Related
 

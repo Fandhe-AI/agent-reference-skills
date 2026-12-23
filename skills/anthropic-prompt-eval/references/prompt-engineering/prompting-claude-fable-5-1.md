@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 / last verified: 2026-12-23 -->
 
 # Prompting Claude Fable 5.1
 
@@ -40,7 +40,7 @@ Only you see that command's output — the user's terminal shows at most a few l
 
 - Parallel calls work when a request names several things; in coding / computer-use loops where next calls are implied, it may issue one per turn.
 - Append the batching nudge (above) after each tool-result user message as a turn-scoped system message: a `role: "system"` entry with `clear_at: "next_user_message"`. Beta header `mid-conversation-system-clear-at-2026-08-21`. Without the beta, put the sentence in a text block after the `tool_result` blocks in the same user message.
-- Append a fresh copy each turn and leave earlier copies byte-for-byte; deleting or rewriting restarts the prompt cache and invalidates later thinking blocks.
+- Append a fresh copy each turn and leave earlier copies where they are, unchanged; deleting or rewriting them is an edit to earlier turns and invalidates the thinking blocks that came after them.
 
 ```python
 messages.append({"role": "user", "content": tool_results})
@@ -54,10 +54,10 @@ messages.append(
 ## Keep the conversation history append-only
 
 - Append each assistant turn exactly as returned, thinking blocks included; don't edit earlier turns.
-- For new accounts created on or after August 31, 2026, thinking blocks are valid only in the exact conversation that produced them: replaying a thinking block after the prefix (system prompt, tool list, earlier message) changed returns a 400, or drops the blocks with `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` (beta, `thinking-binding-controls-2026-08-01` header). Adopt the pattern on every account.
-- Edits that trip the check are the same that restart the prompt cache: per-turn reminders injected/removed, in-place summarization, mid-session system prompt changes. Use turn-scoped system messages, mid-conversation system messages, server-side compaction or context editing instead.
-- Client-side compaction: replace the whole history with one summary message plus the new user turn. Cache reads are cheaper, so experiment with later compaction points.
-- Detect existing edits: run with `prefix_mismatch_behavior: "drop_block"` and log `input_transformations`, or confirm consecutive requests are byte-identical up to appended turns.
+- The API's prefix check passes a thinking block only while everything before it is unchanged (system prompt, tool list, every earlier message). Failing it might or might not return a 400 error. `thinking.block_binding.prefix_mismatch_behavior` (beta, `thinking-binding-controls-2026-08-01` header) chooses: `"error"` rejects the request with a 400, `"drop_block"` drops the invalid blocks.
+- Injecting and removing per-turn reminders, summarizing older turns in place, and changing the system prompt mid-session fail the check and invalidate the prompt cache from the changed point. Use turn-scoped system messages, mid-conversation system messages, and server-side compaction or context editing instead.
+- Client-side compaction: replace the whole history with one summary message plus the new user turn. Cache reads on this model cost $0.25 per million tokens (2.5 percent of the input price), so compacting early to save cost can be the wrong trade-off; experiment with later compaction points.
+- Detect existing edits: run with `prefix_mismatch_behavior: "drop_block"` and log `input_transformations`, or confirm consecutive requests are the same up to the appended turns.
 
 ## Writing density
 
@@ -149,6 +149,8 @@ The official note continues: for long deliverables spend effort on understanding
 - Claude Fable 5.1 runs safety classifiers; prompts, skills, and tool descriptions asking the model to write out its thinking/reasoning may be declined with the `reasoning_extraction` category. Ask for a short explanation or summary of actions, or read `thinking` blocks with `display: "summarized"`.
 - Beta features named here (`thinking-display-updates-2026-08-18`, `mid-conversation-system-clear-at-2026-08-21`, `thinking-binding-controls-2026-08-01`) are beta headers as stated on the source page.
 - The model's capabilities, API changes, pricing, and availability are on the separate "What's new in Claude Fable 5.1" page (models docs), covered by anthropic-models-sdks / anthropic-api-core; effort, thinking, and compaction API details are an anthropic-api-core topic.
+
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1> (retrieved 2026-12-23).
 
 ## Related
 

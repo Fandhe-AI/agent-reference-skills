@@ -24,10 +24,11 @@ session.run(configuration, options: [.resetTracking, .removeExistingAnchors])
 
 ## Notes
 
-- iOS 11.0+, iPadOS 11.0+, Mac Catalyst 13.1+, visionOS 1.0+
+- iOS 11.0+, iPadOS 11.0+; visionOS introduced 1.0 and deprecated 1.0. The type page's platform metadata lists no Mac Catalyst version, but the declaration on the same page includes Mac Catalyst among its platforms.
 - If using `ARView`, `ARSCNView`, or `ARSKView`, the renderer owns and manages the session automatically.
 - Delegate methods are called on `delegateQueue` if set; otherwise on an arbitrary background queue.
 - Key methods: `run(_:options:)`, `pause()`, `add(anchor:)`, `remove(anchor:)`, `raycast(_:)`, `trackedRaycast(_:updateHandler:)`, `getCurrentWorldMap(completionHandler:)`, `setWorldOrigin(relativeTransform:)`.
+- Source: https://developer.apple.com/documentation/arkit/arsession (platform availability only, fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 

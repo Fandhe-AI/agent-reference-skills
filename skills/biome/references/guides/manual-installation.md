@@ -97,7 +97,7 @@ GitHub の [latest release](https://github.com/biomejs/biome/releases) からプ
 
 ```bash
 # macOS (Apple silicon)
-curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64 -o biome
+curl -L https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-darwin-arm64 -o biome
 chmod +x biome
 ```
 
@@ -111,5 +111,5 @@ For the upgrade procedure (package manager / `biome upgrade` / `biome migrate --
 
 - 公式の `/guides/manual-installation` は `/installation/install-biome` へリダイレクトされる
 - Source: https://biomejs.dev/installation/install-biome/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
-- The 2.6.10 release URL `https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.10/biome-darwin-arm64` was confirmed to return HTTP 200. The code examples on the official page embed the version at runtime
+- The 2.6.12 release URL `https://github.com/biomejs/biome/releases/download/@biomejs/biome@2.6.12/biome-darwin-arm64` was confirmed to return HTTP 200 (2026-12-23). The code examples on the official page embed the version at runtime
 - パスに空白を含む場合に備えて `$(pwd)` をクォートする（`"$(pwd)"`）

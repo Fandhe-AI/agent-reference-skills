@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart / last verified: 2026-12-23 -->
 
 # CLI quickstart
 
@@ -11,24 +11,29 @@ The `ant` CLI provides access to the Claude API from your terminal. Every API re
 Installation:
 
 ```bash
-# Homebrew (macOS)
 brew install anthropics/tap/ant
+```
 
-# curl (Linux/WSL)
-VERSION=2.18.0
-OS=$(uname -s | tr '[:upper:]' '[:lower:]')
-case $(uname -m) in
-  x86_64) ARCH=amd64 ;;
-  aarch64) ARCH=arm64 ;;
-esac
-curl -fsSL "https://github.com/anthropics/anthropic-cli/releases/download/v${VERSION}/ant_${VERSION}_${OS}_${ARCH}.tar.gz" \
-  | sudo tar -xz -C /usr/local/bin ant
-
-# Go (Go 1.26.10 or later)
+```bash
 go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
+```
 
-# Check the installation
+```bash
+export PATH="$PATH:$(go env GOPATH)/bin"
+```
+
+```bash
 ant --version
+```
+
+The official curl installation (macOS, Linux, WSL) pipes the install script into a shell. Download it, inspect it, then run it, pinning the version:
+
+Adapted (not in the official docs): download, inspect, then run instead of piping into `sh`.
+
+```bash
+curl -fsSL -o ant-install.sh https://platform.claude.com/install/ant.sh
+less ant-install.sh
+sh ant-install.sh 2.24.0
 ```
 
 Authenticate and send a request:
@@ -37,7 +42,7 @@ Authenticate and send a request:
 ant auth login
 
 ant messages create \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --max-tokens 1024 \
   --message '{role: user, content: "Hello, Claude"}'
 ```
@@ -46,6 +51,11 @@ Shell completion is available for bash, zsh, fish, and PowerShell via `ant @comp
 
 ## Notes
 
+- `go install` requires Go 1.26.11 or later and puts the binary in `$(go env GOPATH)/bin`.
+- On Windows, install the CLI inside WSL; if you sign in there, run your code there too so that it finds the sign-in.
+- To update a curl installation, run the install command again. A version from the GitHub releases page can be given to the script as an argument.
+- The curl installation commands above are adapted from the official `curl ... | sh` one-liners so the script can be inspected before it runs.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart (retrieved 2026-12-23).
 - Compared to `curl`, `ant` builds request bodies from typed flags or piped YAML instead of hand-written JSON, inlines file contents into string fields with an `@path` reference, extracts response fields with `--transform` (no separate `jq` needed), and auto-paginates list endpoints.
 - This is the CLI for the Claude API (platform.claude.com). It is a different product from the Claude Code CLI (see anthropic-claude-code).
 

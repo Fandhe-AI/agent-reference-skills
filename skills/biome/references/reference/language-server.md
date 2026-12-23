@@ -108,6 +108,8 @@ biome explain daemon-logs
 ## Notes
 
 - If you use the daemon, you're responsible for restarting/killing the process with `biome stop`, to avoid ghost processes.
+- 2.6.11 fixed format on type and format range for Markdown and YAML ([#13689](https://github.com/biomejs/biome/pull/13689))
+- Since 2.6.12, range and on-type formatting requests for HTML files (and for Vue / Svelte / Astro files when Full Support is enabled) are answered with no edits, because Biome formats these files only as a whole ([#13639](https://github.com/biomejs/biome/pull/13639)). Source of both items: https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.12/packages/%40biomejs/biome/CHANGELOG.md (retrieved 2026-12-23)
 - Source: https://biomejs.dev/reference/language-server/ (website commit 7e55b3de, 2.6.10, fetched 2026-12-10). 2.6 only reworded the page (the daemon-logs section moved to the Troubleshooting guide); methods and settings are unchanged
 
 ## Related

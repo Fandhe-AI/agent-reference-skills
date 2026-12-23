@@ -23,6 +23,8 @@ var verticalBarCompressionBehavior: UIVerticalBarCompressionBehavior
 // UIView.LayoutRegion
 static func bar(onEdge: NSDirectionalRectEdge, extent: CGFloat) -> UIView.LayoutRegion
 static func bar(onEdge: UIRectEdge, extent: CGFloat) -> UIView.LayoutRegion
+static func bar(onEdge edge: UIRectEdge) -> UIView.LayoutRegion
+static func bar(onEdge edge: NSDirectionalRectEdge) -> UIView.LayoutRegion
 ```
 
 ## Options / Props
@@ -78,16 +80,19 @@ The bar axis behavior of the item. `enum`, `init?(rawValue: Int)`. The default v
 | axisBehavior | UIBarButtonItem | Whether the item appears on the vertical or horizontal axis. |
 | verticalBarCompressionBehavior | UINavigationItem | When the tab bar and navigation/toolbar items are both rendered together in the vertical bar, controls which items compress first. Default `automatic`. |
 | bar(onEdge:extent:) | UIView.LayoutRegion | Static factory returning a `UIView.LayoutRegion`; overloads take `NSDirectionalRectEdge` or `UIRectEdge`. |
+| bar(onEdge:) | UIView.LayoutRegion | iOS / iPadOS / Mac Catalyst / tvOS / visionOS 27.2+. The same factory without `extent`; overloads take `UIRectEdge` or `NSDirectionalRectEdge`. |
 
 ## Notes
 
-- iOS 27.1+, iPadOS 27.1+, Mac Catalyst 27.1+; the types (`UIVerticalBarBehavior`, `UIVerticalBarEdge`, `UIVerticalBarCompressionBehavior`, `UIBarButtonItem.AxisBehavior`) are also marked tvOS 27.1+ and visionOS 27.1+, but the cases that choose a concrete edge, compression preference, or axis (`leading`, `trailing`, `prefersTabBar`, `prefersBarItems`, `horizontalOnly`, `verticalPreferred`) are listed for iOS, iPadOS, and Mac Catalyst only.
+- iOS 27.1+, iPadOS 27.1+, Mac Catalyst 27.1+; the types (`UIVerticalBarBehavior`, `UIVerticalBarEdge`, `UIVerticalBarCompressionBehavior`, `UIBarButtonItem.AxisBehavior`) are also marked tvOS 27.1+ and visionOS 27.1+, but the cases that choose a concrete edge, compression preference, or axis (`leading`, `trailing`, `prefersTabBar`, `prefersBarItems`, `horizontalOnly`, `verticalPreferred`) are listed for iOS, iPadOS, and Mac Catalyst only. The exception to 27.1+ is `UIView.LayoutRegion.bar(onEdge:)`, which requires 27.2+.
+- `bar(onEdge:)` returns a bar layout region that uses the default system bar extent, and only a single edge is allowed per region. The symbol pages have no description; this comes from the comments in `UIViewLayoutRegion.h` of the Xcode 27.3 SDK.
 - `preferredVerticalBarBehavior`: disable the vertical bar only for UIs that are better served by horizontal bars; do not toggle it for a single view controller as a function of that view's state. To hide the bars and status bar on a given screen rather than change the layout, use the visibility APIs instead.
 - When the resolved configuration changes, the system animates the transition: content reflows to or from the horizontal bars while the status bar changes axis and the leading or trailing safe area inset for the vertical bar is added or removed.
 - `childForPreferredVerticalBarBehavior`: return a child to defer the configuration to it. System container view controllers forward to their active content by default (`UINavigationController` to its top view controller, `UITabBarController` to its selected view controller), so a content view controller's preference flows up to the window of the app or the nearest container.
 - `verticalBarEdge` reflects the system's preferred edge regardless of whether a vertical bar is currently visible; it returns `unspecified` on devices and contexts where the system never places a vertical bar (for example hardware without a vertical bar, or a size class or orientation in which no vertical bar is used).
 - Call `setNeedsUpdateOfVerticalBarConfiguration()` after changes to any state that affects the return values of methods like `preferredVerticalBarBehavior`.
 - Source: the UIKit "Controls on the vertical axis" and "Bar items" sections of https://developer.apple.com/documentation/updates/uikit, plus the symbol pages https://developer.apple.com/documentation/uikit/uiverticalbarbehavior , https://developer.apple.com/documentation/uikit/uiverticalbaredge and https://developer.apple.com/documentation/uikit/uiverticalbarcompressionbehavior
+- Source: https://developer.apple.com/documentation/uikit/uiview/layoutregion/bar(onedge:)-4937k and https://developer.apple.com/documentation/uikit/uiview/layoutregion/bar(onedge:)-52kes (DocC JSON fetched 2026-12-23)
 
 ## Related
 

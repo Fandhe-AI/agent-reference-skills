@@ -58,3 +58,4 @@ var body: some View {
 - It can take some time for the model to download and become available after a person turns on Apple Intelligence.
 - Availability depends on whether the device and region support Apple Intelligence.
 - The second listing is from the sample-code page (iOS 26.0+, Xcode 26.0+) and does not cover every `Availability` case; the article listing above shows `deviceNotEligible` and a catch-all.
+- `UnavailableReason` also has `appleIntelligenceNotEnabled`, which occurs in OS 26. In OS 27 and later Apple Intelligence is on by default and can no longer be turned off. Source: https://developer.apple.com/documentation/foundationmodels/detecting-available-apple-foundation-models (fetched 2026-12-23).

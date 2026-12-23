@@ -145,7 +145,9 @@ claude plugin eval . \
 - Option details: `--no-scaffold` also exists (see `--help`); `--max-cost-usd` is checked before each run starts, runs already started finish, and an unstarted run makes the command exit 2; `--mocks record` does not start the plugin's real MCP servers; `--allow-real-servers` starts real servers for servers without a mock. `--eval-dir` takes a relative path of plain directory names; an unusable `experimental.evals` value prints a `Warning:` line and the run uses `evals/`. Results for a named installed plugin go under `./evals/results/` in the current directory.
 - Changelog 2.1.325: `claude plugin eval --output-dir ''` exits with an error instead of writing the report into the current folder.
 - Changelog 2.1.319: `claude plugin eval` warnings no longer suggest `max: 0` for a tool that must not be called, which could never pass (use `min: 0` and `max: 0` on `tool_used`).
+- The eval target can also be `name@inline`: every case of a plugin folder loaded with `--plugin-dir`, using the name in its `plugin.json`, as in `claude --plugin-dir ./src plugin eval my-plugin@inline` (v2.1.349+).
 - Source: https://code.claude.com/docs/en/plugin-evals.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugin-evals.md (retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.319, 2.1.325, retrieved 2026-11-14)
 
 ## Related

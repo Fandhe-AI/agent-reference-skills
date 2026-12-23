@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations / last verified: 2026-12-23 -->
 
 # Reduce hallucinations
 
@@ -22,6 +22,7 @@ Even advanced models can generate text that is factually incorrect or inconsiste
 ## Notes
 
 - These techniques significantly reduce but do not eliminate hallucinations — always validate critical information for high-stakes decisions.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations> (retrieved 2026-12-23).
 
 ## Related
 

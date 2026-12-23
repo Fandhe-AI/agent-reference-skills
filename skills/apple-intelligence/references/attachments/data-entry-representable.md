@@ -20,13 +20,13 @@ Conform to this protocol to describe how a value serializes into, and deserializ
 
 | Name | Signature | Description |
 |------|-----------|-------------|
-| `init(_:)` | `init(Transcript.DataEntry) throws` | Rehydrate this type from its transcript representation. Beta. |
-| `transcriptRepresentation` | `var transcriptRepresentation: Transcript.DataEntry` | How this type appears when recorded in a session transcript. Beta. |
+| `init(_:)` | `init(Transcript.DataEntry) throws` | Rehydrate this type from its transcript representation. |
+| `transcriptRepresentation` | `var transcriptRepresentation: Transcript.DataEntry` | How this type appears when recorded in a session transcript. |
 
 ## Notes
 
-- Availability: Beta: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
-- Source fetched 2026-10-16 (DocC JSON; no version in URL). The page carries no code listing, so the declaration above is the only snippet.
+- Availability: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- Source fetched 2026-12-23 (DocC JSON; no version in URL). The page carries no code listing, so the declaration above is the only snippet.
 
 ## Related
 

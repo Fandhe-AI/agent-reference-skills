@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python / last verified: 2026-12-23 -->
 
 # Python SDK
 
@@ -20,7 +20,7 @@ client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 message = client.messages.create(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 )
 for block in message.content:
     if block.type == "text":
@@ -39,7 +39,7 @@ async def main() -> None:
     message = await client.messages.create(
         max_tokens=1024,
         messages=[{"role": "user", "content": "Hello, Claude"}],
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
     )
     print(message.content)
 
@@ -52,7 +52,7 @@ Streaming with helpers:
 async with client.messages.stream(
     max_tokens=1024,
     messages=[{"role": "user", "content": "Say hello there!"}],
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
 ) as stream:
     async for text in stream.text_stream:
         print(text, end="", flush=True)
@@ -83,10 +83,11 @@ async with client.messages.stream(
 - File uploads accept `PathLike`, `(filename, content, content_type)` tuples, or `BinaryIO`.
 - All responses expose a public `_request_id` property (from the `request-id` header).
 - Auto-pagination via `for`/`async for` over list methods, or manual `.has_next_page()` / `.get_next_page()`.
-- Platform clients in the base package: `AnthropicVertex`, `AnthropicBedrockMantle` (new projects) / `AnthropicBedrock` (legacy `bedrock-runtime`), `AnthropicAWS` (beta, needs `workspace_id`), `AnthropicFoundry`.
+- Platform clients in the base package: `AnthropicVertex`, `AnthropicBedrockMantle` (new projects) / `AnthropicBedrock` (legacy `bedrock-runtime`), `AnthropicAWS` (beta, needs `workspace_id`), `AnthropicFoundry`. Claude Models on Google Cloud (Anthropic managed) has a separate client, in beta.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/python (retrieved 2026-12-23).
 
 ## Related
 
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)
 - [TypeScript SDK](./sdk-typescript.md)
 - [SDK middleware](./middleware.md)
