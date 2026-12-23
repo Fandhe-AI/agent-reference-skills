@@ -24,12 +24,12 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json` (Vue / Svelte / A
 |---------|---------|
 | a11y | 37 |
 | correctness | 17 |
-| nursery | 77 |
+| nursery | 79 |
 | performance | 2 |
 | security | 2 |
 | style | 5 |
 | suspicious | 1 |
-| Total | 141 |
+| Total | 143 |
 
 ### a11y
 
@@ -154,8 +154,10 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json` (Vue / Svelte / A
 | useConsistentBlockLang | — | Use one language across the top-level blocks of Vue / Svelte components |
 | useConsistentUnicodeBom | — | Require or disallow a Unicode BOM at the start of the file |
 | useControlLabel | — | Require an accessible label on interactive elements |
+| useFormMethod | — | Require an explicit, valid `method` attribute on every `<form>` element. |
 | useSvelteKitResolve | — | Require paths built with `resolve()` for SvelteKit internal navigation |
 | useSvelteShorthandDirective | — | Enforce the shorthand for Svelte `bind:` / `class:` / `style:` |
+| useSvgViewBox | — | Require a non-empty `viewBox` attribute on `<svg>` elements. |
 | useTailwindShorthandClasses | — | Shorten multiple equivalent Tailwind utilities |
 | useTailwindSortedClasses | — | Enforce the order of Tailwind classes |
 | useTailwindStaticClassStrings | — | Require fully static class name strings |
@@ -209,11 +211,14 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json` (Vue / Svelte / A
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/html/rules/`) redirects to `/linter/rules/#html` on the new site.
-- Targets Biome 2.6.10. Rows in the HTML section were counted per group (a11y 37 / correctness 17 / nursery 77 / performance 2 / security 2 / style 5 / suspicious 1, total 141; the individual pages `rules/*/html.mdx` also number 141). Rules for Vue / Svelte / Astro templates are included in this section.
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/html/rules/`) redirects to `/linter/rules/#html` on the new site.
+- Targets Biome 2.6.12. Rows in the HTML section were counted per group (a11y 37 / correctness 17 / nursery 79 / performance 2 / security 2 / style 5 / suspicious 1, total 143; the individual pages `rules/*/html.mdx` also number 143). Rules for Vue / Svelte / Astro templates are included in this section.
 - In a11y, all rules except `noNoninteractiveElementInteractions` are recommended. In 2.5.0, many of the JSX a11y rules were ported to HTML. In correctness, all rules except `noRestrictedElements` are recommended. The recommended flags follow the official rule list. `(info)` / `(warn)` mark recommended rules whose default severity is information / warning (unmarked means error).
 - Differences from the 2.5.15 list: `noVueVOnNumberValues` and `useVueValidVFor` moved from nursery to correctness, `useIframeSandbox` from nursery to security, `noInlineStyles` from nursery to style, and `useScopedStyles` from nursery to suspicious. `noRestrictedElements` (correctness) and 59 rules in nursery (Vue / Tailwind / Svelte and others) were added. `useSvelteRequireEachKey` dropped out of the HTML section list (it remains in nursery in the JavaScript section).
 - `noTailwindArbitraryValue` / `noTailwindRawColors` / `useTailwindShorthandClasses` / `noUndeclaredClasses` and others also remain in the HTML section (nursery). The counterpart of `useSortedClasses` on the old page is `useTailwindSortedClasses` (the official rename history is unconfirmed).
+- `useFormMethod` and `useSvgViewBox` (nursery, HTML and JSX) were added in 2.6.12 ([#13732](https://github.com/biomejs/biome/pull/13732), [#13731](https://github.com/biomejs/biome/pull/13731))
+- `noAutofocus` allows `autofocus` on `dialog` elements, elements with a `popover` attribute, and their descendants (rule page; 2.6.12, [#13805](https://github.com/biomejs/biome/pull/13805))
+- Behavior changes in 2.6.12 for Vue / Svelte / Astro files with Full Support enabled: `useButtonType` / `useIframeTitle` / `useValidAnchor` / `useMediaCaption` / `useIframeSandbox` ignore elements whose spread attribute can provide the missing attribute (`useMediaCaption` still reports an `audio`), and `useHeadingContent` / `useAnchorContent` / `useControlLabel` accept `<slot>` as content ([#13640](https://github.com/biomejs/biome/pull/13640)); `noDuplicateAttributes` allows several Svelte `on:` directives for the same event ([#13640](https://github.com/biomejs/biome/pull/13640))
 
 ## Related
 

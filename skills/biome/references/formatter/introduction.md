@@ -96,4 +96,5 @@ glob は shell が展開する（`biome format ./src/**/*.test.{js,ts}` は shel
 
 - In 2.6 the official page moved from `/formatter` to `/guides/formatter` and merged configuration, suppression, "Why Biome has few options" and "Coming from Prettier" (about 97% of the output matches; for migration see `guides/migrate-eslint-prettier.md`). The 2.6 official page has no table of default values (the text states tab indentation, line width 80 and double quotes for JavaScript); the table on this page keeps the previous content. For all options and defaults see `reference/configuration.md`
 - For the full suppression comment syntax see `analyzer/suppressions.md`
+- 2.6.11 fixed `biome check` reporting formatting diagnostics for files inside a folder excluded by `formatter.includes`, such as `"!**/folder"` ([#13668](https://github.com/biomejs/biome/pull/13668)). Source: https://github.com/biomejs/biome/blob/%40biomejs/biome%402.6.12/packages/%40biomejs/biome/CHANGELOG.md (retrieved 2026-12-23)
 - Source: https://biomejs.dev/guides/formatter/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
