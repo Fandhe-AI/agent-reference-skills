@@ -22,9 +22,6 @@ winapp ui record -a myapp --duration-sec 10 --fps 15 --output demo.mp4
 # Add agent-readable frames
 winapp ui record -a myapp --frames --duration-sec 10 --fps 10 --output evidence.mp4 --json
 
-# Stop an unbounded recording through stdin
-"" | winapp ui record -a myapp --json --output capture.mp4
-
 # Include overlays from other processes (foregrounds the window)
 winapp ui record -a myapp --capture-screen --duration-sec 5 --output with-overlays.mp4
 
@@ -39,6 +36,12 @@ winapp ui record -a myapp --padding 40 --background "#1e1e1e" --output framed.mp
 
 # Green screen: remove the green border in a video editor
 winapp ui record -a myapp --padding 40 --background "#00FF00" --output green-screen.mp4
+```
+
+Stop an unbounded recording through stdin (PowerShell):
+
+```powershell
+"" | winapp ui record -a myapp --json --output capture.mp4
 ```
 
 Record while driving the app from the same shell:

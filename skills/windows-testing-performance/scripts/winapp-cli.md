@@ -88,18 +88,30 @@ winapp ui record -a myapp --duration-sec 10 --fps 15 --output demo.mp4
 
 ## `winapp ui`: 待機・CI
 
+Adapted (not in the official docs): 途中の失敗で止まるように `Assert-ExitCode` を追加。PowerShell はネイティブコマンドが非ゼロで終了しても続行するため、公式例のままでは後続の成功で失敗が隠れる。
+
 ```powershell
+function Assert-ExitCode([string]$Step) {
+    if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
+}
+
 # Launch
 $app = winapp run .\build-output --detach --json | ConvertFrom-Json
+Assert-ExitCode "Launch"
 
 # Verify app loaded
 winapp ui wait-for "Main Page" -a $app.ProcessId -t 30000
+Assert-ExitCode "Wait for main page"
 
 # Interact and assert
 winapp ui invoke "Add Item" -a $app.ProcessId
+Assert-ExitCode "Add item"
 winapp ui set-value "Item Name" "Test Item" -a $app.ProcessId
+Assert-ExitCode "Set item name"
 winapp ui invoke "Save" -a $app.ProcessId
+Assert-ExitCode "Save"
 winapp ui wait-for "Test Item" -a $app.ProcessId -t 5000              # assert item appeared in list
+Assert-ExitCode "Wait for item"
 ```
 
 `wait-for` は一致で exit 0、タイムアウトで exit 1。PowerShell では `&&` ではなく `;` でコマンドを連結する（`&&` はネイティブ CLI の stderr 出力や ANSI エスケープで固まることがある）。

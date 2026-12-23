@@ -45,22 +45,36 @@ winapp ui invoke SubmitButton -a myapp
 
 Smoke test in CI (each `wait-for` asserts through its exit code):
 
+Adapted (not in the official docs): added `Assert-ExitCode` so that a failed command stops the script. PowerShell keeps running after a native command returns a non-zero exit code.
+
 ```powershell
+function Assert-ExitCode([string]$Step) {
+    if ($LASTEXITCODE -ne 0) { throw "$Step failed with exit code $LASTEXITCODE" }
+}
+
 # Launch
 $app = winapp run .\build-output --detach --json | ConvertFrom-Json
+Assert-ExitCode "Launch"
 
 # Verify app loaded
 winapp ui wait-for "Main Page" -a $app.ProcessId -t 30000
+Assert-ExitCode "Wait for main page"
 
 # Interact and assert
 winapp ui invoke "Add Item" -a $app.ProcessId
+Assert-ExitCode "Add item"
 winapp ui set-value "Item Name" "Test Item" -a $app.ProcessId
+Assert-ExitCode "Set item name"
 winapp ui invoke "Save" -a $app.ProcessId
+Assert-ExitCode "Save"
 winapp ui wait-for "Test Item" -a $app.ProcessId -t 5000              # assert item appeared in list
+Assert-ExitCode "Wait for item"
 winapp ui wait-for "Save" -a $app.ProcessId --gone -t 3000            # assert save dialog closed
+Assert-ExitCode "Wait for save dialog to close"
 
 # Visual verification
 winapp ui screenshot -a $app.ProcessId -o smoke-test.png
+Assert-ExitCode "Screenshot"
 ```
 
 ## Options / Props
@@ -156,6 +170,7 @@ winapp ui invoke --on sandbox SubmitButton -a MyApp
 
 - v0.9.0 docs: `inspect` and `search` leave the DevTools in-app toolbar out of results, but other UI Automation tools (Narrator, Appium, WinAppDriver, etc.) still see it. For your own UI tests, run the app with `winapp run . --devtools off`.
 - In `--json` mode, a `search` with no match and a timed-out `wait-for` still write a parseable envelope to stdout and return exit code 1.
+- Adapted from the official docs: the CI smoke test checks `$LASTEXITCODE` after every command. In the official example a timed-out `wait-for` in the middle does not stop the script, so a later successful command can hide the failure.
 - Chain PowerShell commands with `;`, not `&&`: PowerShell's `&&` can freeze when a native CLI writes to stderr or uses ANSI escape sequences.
 - `winapp ui` is a direct CLI, unlike WinAppDriver / Appium, which use a WebDriver server and session.
 - `dump` is not a command; the official page uses `winapp ui dump` as an example of an unknown command (exit code 1 with suggestions).

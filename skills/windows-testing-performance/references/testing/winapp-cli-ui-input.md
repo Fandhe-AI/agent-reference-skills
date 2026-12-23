@@ -113,8 +113,10 @@ winapp ui scroll pn-timeline-c3d4 --wheel-horizontal 3 -a myapp
 
 ### post-message vs send-input
 
-- `post-message` is HWND-targeted and works across integrity levels, but cannot trigger low-level hook hotkeys. WinUI 3 / UWP controls have no child window, so posted keys are dropped while the command still exits 0 (with a warning). Use `send-input` to drive WinUI 3, UWP, and WPF apps.
-- `send-input` types into whatever window is foreground and fails with `foreground_not_target` if the target cannot be focused. It is blocked by UIPI when injecting from an elevated process into a lower-integrity (AppContainer / AppX) target.
+- `post-message` is HWND-targeted and does not need the window in the foreground, but cannot trigger low-level hook hotkeys. WinUI 3 / UWP controls have no child window, so posted keys are dropped while the command still exits 0 (with a warning). Use `send-input` to drive WinUI 3, UWP, and WPF apps.
+- `send-input` types into whatever window is foreground and fails with `foreground_not_target` if the target cannot be focused.
+- Both transports are subject to User Interface Privilege Isolation (UIPI): a process can post messages or inject input only to processes at an equal or lower integrity level. To drive an elevated app, run the CLI at the same or a higher integrity level; switching the transport does not help. `SendInput` does not report that UIPI caused a failure.
+- Corrected from the official docs: the winapp CLI page says that `post-message` bypasses UIPI and that `send-input` is blocked from an elevated process into a lower-integrity target. The Win32 references for [PostMessage](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-postmessagew) and [SendInput](https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-sendinput) (fetched 2026-12-23) state the rule above.
 - `send-input` rejects system-reserved combos (`win+l`, `win+r`, `ctrl+shift+esc`, `ctrl+alt+del`, `alt+tab`, `alt+f4`, `ctrl+esc`, lone `win` / `printscreen`, ...) by default because they act on the OS or shell, not only the target window. `--allow-system-keys` opts in, except `win+l` and `ctrl+alt+del`, which stay rejected. A posted `alt+f4` still closes the target window.
 
 ### Scrolling and sources
