@@ -139,9 +139,11 @@ fun DeferredTargetAnimationPresentInDrawSample() {
 ## Notes
 
 - `updateTarget` returns the current value of the animation.
+- The samples need no enclosing `LookaheadScope`: when a layout has an `approachLayout` modifier and no lookahead root above it, `LayoutNode` makes that layout its own lookahead root.
 - Package: `androidx.compose.animation.core`.
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/animation-core-android-1.13.1-sources.jar (`DeferredTargetAnimation.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/animation-core-android-1.13.1-samples-sources.jar (`AnimatableSamples.kt`, retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (`node/LayoutNode.kt`, Compose UI 1.13.1, retrieved 2026-12-23); lookahead root note only.
 
 ## Related
 

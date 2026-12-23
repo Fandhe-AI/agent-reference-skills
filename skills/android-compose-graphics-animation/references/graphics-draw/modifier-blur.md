@@ -89,19 +89,23 @@ public class BlurStop(
 )
 ```
 
+Adapted (not in the official docs): place `blur` before `background`.
+
 ```kotlin
 @Composable
 fun ProgressiveBlurSample() {
     Box(
         Modifier.size(200.dp)
-            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
             // Sharp at the top, increasingly blurred toward the bottom.
             .blur(BlurRadiusSpec.verticalGradient(startRadius = 0.dp, endRadius = 24.dp))
+            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
     )
 }
 ```
 
 Animating the radius inside the `blur` block:
+
+Adapted (not in the official docs): place `blur` before `background`.
 
 ```kotlin
 @Composable
@@ -110,13 +114,13 @@ fun AnimatedProgressiveBlurSample() {
     val blurRadius by animateDpAsState(if (blurred) 24.dp else 0.dp, label = "blurRadius")
     Box(
         Modifier.size(200.dp)
-            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
             // blurRadius is read inside the draw-time block, so the animation invalidates only the
             // draw phase.
             .blur {
                 blurRadiusSpec =
                     BlurRadiusSpec.verticalGradient(startRadius = 0.dp, endRadius = blurRadius)
             }
+            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
             .clickable { blurred = !blurred }
     )
 }
@@ -124,12 +128,13 @@ fun AnimatedProgressiveBlurSample() {
 
 Multiple stops:
 
+Adapted (not in the official docs): place `blur` before `background`.
+
 ```kotlin
 @Composable
 fun MultiStopProgressiveBlurSample() {
     Box(
         Modifier.size(200.dp)
-            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
             .blur {
                 blurRadiusSpec =
                     BlurRadiusSpec.verticalGradient(
@@ -140,6 +145,7 @@ fun MultiStopProgressiveBlurSample() {
                         )
                     )
             }
+            .background(Brush.verticalGradient(listOf(Color.Red, Color.Blue)))
     )
 }
 ```
@@ -161,6 +167,7 @@ fun MultiStopProgressiveBlurSample() {
 - Only supported on Android 12 (API 31) and above; on lower API levels the modifier has no visible effect.
 - `BlurredEdgeTreatment` is a value class wrapping an optional `Shape` used for the clip bound.
 - Progressive blur (the `blurRadiusSpec` and block overloads) was added in Compose UI 1.13.0. A uniform radius renders on API 31 and above; gradient and shader radii require API 33 and above. Below these versions the modifier is ignored.
+- Adapted: the official samples put `background` before `blur`. `blur` renders only what comes after it in the modifier chain into its layer, so that order leaves the background sharp and blurs an empty `Box`.
 - When the block assigns `blurRadiusSpec` several times, the last assignment wins. The block can read animated state without recomposition.
 - Gradient geometry is in `Dp` against the layer's size; the `shader` mask is evaluated in layer pixels and its alpha (`0..1`) scales `maxRadius`. Spatially-varying radii are capped at 150px; uniform radii are not.
 - Packages: `androidx.compose.ui.draw` (`blur`, `BlurScope`, `BlurredEdgeTreatment`) and `androidx.compose.ui.graphics.blur` (`BlurRadiusSpec`, `BlurStop`).

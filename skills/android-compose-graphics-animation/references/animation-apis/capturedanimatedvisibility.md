@@ -47,13 +47,15 @@ fun CapturedAnimatedVisibilitySample() {
 
 With a `MutableTransitionState`:
 
+Adapted (not in the official docs): set the initial `targetState` inside `remember`.
+
 ```kotlin
 @Composable
 fun CapturedAnimatedVisibilityMutableTransitionStateSample() {
     // MutableTransitionState allows observing the animation status (currentState, targetState, and
     // isIdle) as well as setting an initial currentState = false and targetState = true to animate
     // in immediately upon entering composition.
-    val visibleState = remember { MutableTransitionState(false) }.apply { targetState = true }
+    val visibleState = remember { MutableTransitionState(false).apply { targetState = true } }
 
     Column {
         Button(onClick = { visibleState.targetState = !visibleState.targetState }) {
@@ -98,6 +100,7 @@ fun CapturedAnimatedVisibilityMutableTransitionStateSample() {
 - When `visible` becomes `false`, the child composition is disposed at once, so the caller does not need to keep the content's data during the exit.
 - The exiting frame is a captured graphics layer: it does not respond to gestures, and internal animations do not continue. `AnimatedVisibility` keeps its content live until the exit finishes.
 - The content lambda has no `AnimatedVisibilityScope`, so `Modifier.animateEnterExit` and `transition` are not available.
+- Adapted: the official sample calls `.apply { targetState = true }` outside `remember`. The function reads `visibleState.targetState`, so pressing "Hide" recomposes it and the assignment sets the target back to `true`.
 - Package: `androidx.compose.animation`.
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`CapturedAnimatedVisibility.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-samples-sources.jar (`AnimatedVisibilitySamples.kt`, retrieved 2026-12-23)
