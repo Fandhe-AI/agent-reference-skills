@@ -4,90 +4,54 @@ source: https://antigravity.google/docs/ide/extensions/android-studio
 
 # Android Studio
 
-In Android Studio, Antigravity is available directly via the ACP Registry (https://agentclientprotocol.com/get-started/registry).
+Antigravity inside the Android Studio Agent tool window.
 
 ## Signature / Usage
+
+Snippet taken from https://antigravity.google/docs/ide/extensions/acp (the command any ACP client runs to launch Antigravity CLI):
+
+```bash
+agy acp
+```
+
+In **Android Studio**, Antigravity is available directly from the ACP Registry (https://agentclientprotocol.com/get-started/registry).
+
+### Prerequisites
+
+Ensure that you meet the following prerequisites before installing the agent:
+
+- **Android Studio**: An Android Studio release with Bring Your Own Agent (https://developer.android.com/studio/releases#bring-your-own-agent) (ACP) support.
+- **Antigravity entitlement**: A Google Account with any Antigravity plan (including the free tier) or **Gemini Enterprise**.
+
+### Installation and setup
 
 To start a session:
 
 1. Open the **Agent** tool window.
-2. Click the agent picker at the top of the panel and choose **Google Antigravity**. If it isn't installed yet, Android Studio installs it for you.
+2. Click the agent picker at the top of the panel and choose **Google Antigravity**. If it isn’t installed yet, Android Studio installs it for you.
 3. Sign in when prompted.
 4. Type a prompt. The model and thinking level pickers appear below the prompt box.
 
-You can also install and manage agents in **Settings > Tools > AI > Agents**, on the **Marketplace** tab.
+You can also install and manage agents in **Settings > Tools > AI > Agents**, on the **Marketplace** tab. To learn more, refer to Bring Your Own Agent (https://developer.android.com/studio/releases#bring-your-own-agent) in the Android Studio documentation.
 
-Authentication for individual Google AI subscription plans (including Free, Pro, and Ultra):
+> **Note**: **Upgrading from an earlier ACP extension release?** Android Studio now runs on the Antigravity CLI ACP server (`agy acp`). Sign in once when prompted after updating; your existing conversations are imported automatically when you reopen them.
 
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
+### Permissions and file access
 
-## Options / Props
+Antigravity in Android Studio uses the Antigravity CLI permission model to control which files, directories, and tools the agent can access.
 
-| Auth method | `auth.type` | Extra settings | Description |
-| --- | --- | --- | --- |
-| Individual Google AI plans (Free, Pro, Ultra) | `oauth-personal` | — | See the example under Signature / Usage |
-| Gemini Enterprise | `oauth-business` | `gcp.project`, `gcp.location` | Ask your cloud administrator for the GCP Project ID and Region (Preview in Android Studio) |
-| Gemini API | `gemini-api-key` | — | Authenticate using a Gemini API key |
-| API / ADC | `agent-platform` | `gcp.project`, `gcp.location` (when using ADC) | Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview) |
+To configure allow/deny rules or restrict access to sensitive files, see [Antigravity CLI permissions](../customize/permissions-cli.md).
+
+> **Note**: `.aiexclude` files are not used by the Antigravity agent’s built-in tools. Use Antigravity permission rules to restrict file access instead.
 
 ## Notes
 
-- **Prerequisites**: An Android Studio release with Bring Your Own Agent (ACP) support (https://developer.android.com/studio/releases#bring-your-own-agent); a Google Account with any Antigravity plan (including the free tier) or Gemini Enterprise (enterprise support is in Preview).
-- Gemini Enterprise authentication for Android Studio is currently in **Preview**.
 - This page covers Antigravity as an ACP agent in Android Studio; for Android app development APIs see the android-* skills.
-- Source: https://antigravity.google/docs/ide/extensions/android-studio (retrieved 2026-12-07)
-
-### Gemini Enterprise
-
-Reach out to your cloud administrator for your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-### Gemini API
-
-Authenticate using a Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-### API / ADC
-
-Authenticate with Gemini Enterprise using an API Key or Application Default Credentials (ADC) (Preview). When using ADC, specify your GCP Project ID and Region:
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
+- Source: https://antigravity.google/docs/ide/extensions/android-studio (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 
 ## Related
 
-- [acp](./acp.md)
-- [extensions](./extensions.md)
+- [ACP](./acp.md)
+- [ACP authentication](./acp-authentication.md)
+- [Extensions overview](./extensions.md)
+- [Antigravity CLI permissions](../customize/permissions-cli.md)

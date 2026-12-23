@@ -49,17 +49,13 @@ Example `sidecar.json` configurations:
 }
 ```
 
-Sidecars are disabled unless you enable them in `~/.gemini/config/config.json`:
+Global sidecars are disabled until you turn them on, either on the **Automations** page in the App or in `~/.gemini/config/config.json`:
 
 ```json
 {
   "sidecars": {
     "sidecar1": {
       "enabled": true
-    },
-    "my-plugin/plugin-sidecar": {
-      "enabled": true,
-      "projectId": "<projectId>"
     }
   }
 }
@@ -83,16 +79,16 @@ User configuration (`~/.gemini/config/config.json`, per sidecar ID under `sideca
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `enabled` | boolean | Whether the sidecar is enabled. |
-| `projectId` | string | Optional. The ID of the project where `agentapi` creates conversations. |
+| `enabled` | boolean | Whether the global sidecar is enabled. Ignored for sidecars bundled in a plugin, which follow the plugin's enabled state. |
+| `projectId` | string | The ID of the sidecar's dedicated project where `agentapi` creates conversations. Antigravity creates the project and writes this value when the sidecar is enabled. |
 
 ## Notes
 
 - Available on: Antigravity App.
-- Global sidecars live under `~/.gemini/config/sidecars/`; plugin sidecars under `~/.gemini/config/plugins/<pluginName>/sidecars/`. Each sidecar has its own directory, and the directory name is the sidecar's ID. Sidecars loaded from plugins have the ID `<pluginName>/<sidecarName>`. The directory must contain a `sidecar.json` file and may contain helper files such as scripts; it also acts as the current working directory for the sidecar's command.
+- Global sidecars live under `~/.gemini/config/sidecars/`; plugin sidecars under `~/.gemini/config/plugins/<plugin-folder>/sidecars/`. Each sidecar has its own directory, and the directory name is the sidecar's ID. Sidecars loaded from plugins have the ID `<plugin-name>/<sidecar-folder>`. Sidecars in workspace plugins (`.agents/plugins/`) never run. The directory must contain a `sidecar.json` file and may contain helper files such as scripts; it also acts as the current working directory for the sidecar's command.
 - Runtime data is stored in `~/.gemini/antigravity/sidecar_data/<sidecarId>/` with subdirectories `data/` (persistent data; path available through the `ANTIGRAVITY_EXECUTABLE_DATA_DIR` environment variable), `logs/` (auto-generated timestamped logs from stdout and stderr), and `events/` (JSON files recorded for `agentapi` calls).
 - Sidecars here are Antigravity background processes, not Claude Code hooks or subagents (anthropic-claude-code-extend), nor OpenAI Codex or OpenCode features.
-- Source: https://antigravity.google/docs/sidecars (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/sidecars (retrieved 2026-12-23)
 
 ## Related
 

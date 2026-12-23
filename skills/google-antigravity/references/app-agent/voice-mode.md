@@ -46,7 +46,7 @@ Spoken progress updates:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI. Voice mode (`/voice live`) and voice dictation (`/voice dictate`, `/record`) aren't available in remote CLI sessions yet.
+- Available on: Antigravity App, Antigravity CLI. Voice mode (`/voice live`) isn't available in remote CLI sessions yet. Voice dictation (`/voice`, `/voice dictate`, `/record`) is supported there according to the Remote Agents page (https://antigravity.google/docs/remote-agents) and the CLI 1.5.24 changelog (https://antigravity.google/docs/changelog), although the voice mode page still says it isn't.
 
 ### Start voice mode
 
@@ -77,12 +77,12 @@ By default, the agent works quietly and speaks only when it has an answer or nee
 
 ### Limitations
 
-- In the App, voice mode is available only in local conversations; not in Remote Control sessions or conversations that run in the cloud.
+- In the App, voice mode is available only in local conversations; not in Remote Control sessions or conversations that run in the cloud. The App v2.43.0 changelog lists voice dictation and Live Voice as added to Remote Agents on the web for personal Google Accounts.
 - Voice mode can be on in only one conversation at a time.
 - You can't start voice mode in a subagent's conversation or in a side question.
 - In the CLI, voice mode isn't available in print mode or in sessions with a remote agent.
 - **Start Voice mode** appears only when you can send a message (for example, not when signed out or at your usage limit).
-- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-23)
 
 ## Related
 

@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/install
 
 # Authentication
 
-Commands and settings to sign in to Antigravity CLI with Application Default Credentials (ADC), a Gemini API key, or the ACP login flow, and to sign out.
+Commands and settings to sign in to Antigravity CLI with Application Default Credentials (ADC), a Gemini API key, `agy login`, or the ACP login flow, and to sign out.
 
 ## Signature / Usage
 
@@ -82,60 +82,33 @@ export GOOGLE_GEMINI_BASE_URL="https://your-endpoint.example.com"
 /logout
 ```
 
+### Sign in and check status from the shell
+
+```bash
+# Open a browser to sign in
+agy login
+
+# Print the sign-in URL and paste the authorization code (for headless or SSH environments)
+agy login --no-browser
+
+# Check whether you are signed in (exits 0 if signed in, 1 otherwise)
+agy login --status
+```
+
+`--no-browser` and `--status` cannot be combined.
+
+### Sign out from the shell
+
+> **Warning**: This clears active credentials and local cache directories.
+
+```bash
+agy logout
+```
+
 ### Log in through ACP
 
 ```bash
 agy acp --login
-```
-
-### Configure `auth.type` for JSON-configured IDE agents
-
-For IntelliJ-based IDEs, Zed, and Xcode. Individual Google AI plans:
-
-```json
-{
-  "auth": {
-    "type": "oauth-personal"
-  }
-}
-```
-
-Gemini Enterprise (ask your cloud administrator for the project ID and region):
-
-```json
-{
-  "auth": {
-    "type": "oauth-business"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
-```
-
-Gemini API key:
-
-```json
-{
-  "auth": {
-    "type": "gemini-api-key"
-  }
-}
-```
-
-API key or ADC with Gemini Enterprise Agent Platform (Preview):
-
-```json
-{
-  "auth": {
-    "type": "agent-platform"
-  },
-  "gcp": {
-    "project": "<YOUR_GCP_PROJECT_ID>",
-    "location": "<YOUR_GCP_REGION>"
-  }
-}
 ```
 
 ## Notes
@@ -143,13 +116,14 @@ API key or ADC with Gemini Enterprise Agent Platform (Preview):
 - `modelProvider` accepts only `gemini`. If you unset `GEMINI_API_KEY` but leave `modelProvider` set to `gemini`, the CLI cannot start; remove `modelProvider` and restart to revert to account sign-in.
 - The CLI reads the key only from `GEMINI_API_KEY` in the environment; `GOOGLE_API_KEY` and `.env` files have no effect.
 - `/logout` has no effect when authenticating with `GEMINI_API_KEY` because there is no stored session to clear.
-- Interactive sign-in flows (browser OAuth, Use a Google Cloud project, BYOID / WIF) have no shell commands in the source; see the references.
+- `agy login` starts the browser sign-in from the shell. The choices made during an interactive sign-in (**Continue with Google** and its **Other billing options**, or **Use Advanced SSO** for BYOID / WIF) have no separate shell commands in the source; see the references.
 - For SDK authentication commands, see `sdk-setup-and-run.md`.
-- Source: https://antigravity.google/docs/install (retrieved 2026-12-07); `agy acp --login` from https://antigravity.google/docs/cli/acp (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/install (retrieved 2026-12-23); `agy acp --login` from https://antigravity.google/docs/ide/extensions/acp (retrieved 2026-12-23)
 
 ## Related
 
 - [Authenticate the CLI](../references/get-started/authenticate-cli.md)
 - [Authenticate the CLI with a Gemini API key](../references/get-started/authenticate-cli-gemini-api-key.md)
+- [ACP authentication](../references/ide/acp-authentication.md)
 - [Authenticate IDE extensions](../references/get-started/authenticate-ide-extensions.md)
 - [Authenticate the SDK](../references/get-started/authenticate-sdk.md)

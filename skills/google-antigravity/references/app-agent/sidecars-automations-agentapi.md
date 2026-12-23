@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/sidecars
 
 # Sidecars: schedule builtin, Automations, and agentapi
 
-The `schedule` builtin runs recurring commands, Automations are scheduled sidecars that start a new agent conversation on each run, and `agentapi` lets sidecars interact with Antigravity programmatically.
+The `schedule` builtin runs recurring commands, Automations are scheduled sidecars that continue their latest unarchived conversation or start a new one on each run, and `agentapi` lets sidecars interact with Antigravity programmatically.
 
 ## Signature / Usage
 
@@ -56,16 +56,16 @@ Additional Automation fields (on top of the `schedule` builtin with `agentapi ne
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `arguments` | array of objects | Optional. Inputs you provide when you turn the automation on. Each entry has a `key`, a `description`, and either a `string_arg` (text, with an optional `default_value`) or a `workspace_arg` (a workspace folder). Reference a value as `${key}` in the prompt or in `workspace_uris`. |
+| `arguments` | array of objects | Optional. Inputs you provide when you turn the automation on. Each entry has a `key`, a `description`, and either a `string_arg` (text, with an optional `default_value`) or a `workspace_arg` (a workspace folder). Reference a value as `${key}` in other string fields, such as `args`, `env`, or `agent_permissions`. |
 | `agent_permissions` | object | Optional. What the unattended agent may do without asking. |
-| `agent_permissions.workspace_uris` | array of strings | Workspace folders the agent can access. |
+| `agent_permissions.workspace_uris` | array of strings | Folder URIs the agent can access. |
 | `agent_permissions.access_grants` | array of strings | Scoped, pre-approved permissions, such as `command(gh issue list)`, `read_file(/abs/path)`, `write_file(/abs/path)`, `mcp(<server>/<tool>)`, or `read_url(github.com)`. |
 
 `agentapi` subcommands (the executable is automatically added to the sidecar's path):
 
 | Subcommand | Description |
 | --- | --- |
-| `agentapi new-conversation <prompt>` | Creates a new conversation. Sidecars creating conversations must have a `projectId` set. |
+| `agentapi new-conversation <prompt>` | Creates a new conversation in the sidecar's dedicated project. |
 | `agentapi send-message <conversation_id> <prompt>` | Sends a message to an existing conversation. |
 
 ## Notes
@@ -74,7 +74,7 @@ Additional Automation fields (on top of the `schedule` builtin with `agentapi ne
 - The first `schedule` argument is a standard five-field cron expression. The remaining arguments are the command and arguments to run on that schedule. To pin the schedule to a timezone, prefix the expression with `CRON_TZ=<IANA zone>` (for example, `CRON_TZ=America/Los_Angeles 0 9 * * 1`).
 - For `"builtin": "schedule"`, keep `restart_policy` at `always` (the default). `on-failure` and `never` only apply to one-shot `command` sidecars.
 - The `/automation` command creates automations at `~/.gemini/config/sidecars/<automation-id>/sidecar.json`, and they're listed in the **Automations** tab.
-- Source: https://antigravity.google/docs/sidecars (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/sidecars (retrieved 2026-12-23)
 
 ## Related
 

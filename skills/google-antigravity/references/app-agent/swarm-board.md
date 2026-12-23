@@ -35,7 +35,7 @@ CLI live board keys:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI. Swarm is in preview.
+- Available on: Antigravity App, Antigravity CLI, Web. Swarm is in preview.
 
 ### Antigravity App: Swarm pane
 
@@ -48,11 +48,11 @@ CLI live board keys:
 ### Antigravity CLI
 
 - Live status line: while a swarm is active, a status row appears below the prompt box, above a row for each running worker. It shows the swarm's title, the latest post and who wrote it, the post count, and an `alt+s board` hint. Once the coordinator finishes its turn, press Alt+X to dismiss the row; a new post brings it back.
-- Live board: press Alt+S or run `/swarm board`. To type it quickly, enter `/swarm`, press Tab, type `b`, and press Tab again. You can also press ↓ from the prompt to move to the status rows, select the swarm's row, and press Enter. On macOS, Alt+S works only if your terminal sends Option as Alt (Meta); `/swarm board` and the status row work in every terminal.
+- Live board: press Alt+S or run `/swarm board`. To type it quickly, enter `/swarm`, press Tab, type `b`, and press Tab again. You can also press ↓ from the prompt to move to the status rows, select the swarm's row, and press Enter. On macOS, press Option+S: the CLI reference (https://antigravity.google/docs/cli/reference) says Alt shortcuts use the Option key without changing terminal Option-as-Meta settings, unless `AGY_CLI_MAC_OPTION_AS_ALT=0` is set. The swarm page still says Alt+S works only if your terminal sends Option as Alt (Meta). `/swarm board` and the status row work in every terminal.
 - The board shows the swarm's title, the post count, and whether follow mode is on, then three panes: the **Roster** (each member's state `working`, `waiting`, or `killed`, when it last posted, and which model it runs on), the **Posts** feed, and the **Message** pane (the selected post in full).
 - If a worker is waiting for a tool approval or an answer while the board is open, the footer shows how many requests are waiting. Press q to return to the prompt and respond.
 - Workers and approvals: run `/agents` to see the swarm's workers by name and open any worker's conversation; press Alt+J to jump to the next worker waiting for a tool approval, or Ctrl+K to approve a pending request without leaving the main conversation; ask the coordinator what each worker is doing or what's blocking progress.
-- Source: https://antigravity.google/docs/swarm (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/swarm (retrieved 2026-12-23)
 
 ## Related
 

@@ -15,7 +15,7 @@
 | Screenshots | Browser subagent screenshots of the visible page or a single element | [screenshots.md](./screenshots.md) |
 | Review changes | Review agent diffs file by file, send line feedback, and commit to Git from the App | [review-changes.md](./review-changes.md) |
 | Side panel and Overview panel | Side panel tabs for artifacts, files, diffs, terminals, and subagent conversations, plus the Overview panel | [side-panel.md](./side-panel.md) |
-| Search and command palette | Command palette full-text conversation search; in the CLI, `/resume` and `/codesearch` | [search.md](./search.md) |
+| Search and command palette | Command palette full-text conversation search; in the CLI, `/resume` (`/codesearch` removed) | [search.md](./search.md) |
 | Voice mode | Talk with the agent out loud via Gemini Live, steer work, and answer permission prompts | [voice-mode.md](./voice-mode.md) |
 | Voice mode controls, settings, and troubleshooting | Voice mode controls, keyboard shortcuts, settings, and troubleshooting for the App and CLI | [voice-mode-controls-settings.md](./voice-mode-controls-settings.md) |
 | Fork conversations | Branch a conversation into an independent copy via App Fork or CLI `/fork` | [fork.md](./fork.md) |
