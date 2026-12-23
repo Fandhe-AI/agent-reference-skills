@@ -8,14 +8,19 @@ Index of Workers AI tutorials, the image generator playground video series, and 
 
 ## Signature / Usage
 
-Snippet taken from https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/ (text-to-image call):
+Snippet taken from https://developers.cloudflare.com/workers-ai/guides/tutorials/explore-workers-ai-models-using-a-jupyter-notebook/ (translation call):
 
 ```python
-data = client.workers.ai.with_raw_response.run(
-    "@cf/lykon/dreamshaper-8-lcm",
+result = client.workers.ai.run(
+    "@cf/meta/m2m100-1.2b",
     account_id=account_id,
-    prompt="A software developer incredibly excited about AI, huge smile",
+    text="Artificial intelligence is pretty impressive these days. It is a bonkers time to be a builder",
+    source_lang="english",
+    target_lang="spanish"
 )
+
+
+print(result["translated_text"])
 ```
 
 ## Options / Props

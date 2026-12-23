@@ -81,6 +81,7 @@ Response (truncated list of languages):
 - Workers AI cannot guarantee that the model responds according to the schema. In extreme cases the error `JSON Mode couldn't be met` is returned and must be handled.
 - JSON Mode currently does not support streaming.
 - Schema validation libraries (zod) belong to zod; the AI SDK `Output.object` route is on the ai-sdk page.
+- `@cf/deepseek-ai/deepseek-r1-distill-qwen-32b` is still on the official JSON Mode list but was retired on 2026-11-20 (HTTP `410` / error `5028`). Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
 
 ## Related
 
