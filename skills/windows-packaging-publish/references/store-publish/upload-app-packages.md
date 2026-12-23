@@ -22,8 +22,8 @@ Drag-and-drop or browse to upload `.msix`, `.msixupload`, `.msixbundle`, `.appx`
 - Xbox launch requires a neutral or x64 package compiled with Windows SDK 14393+ to be the highest-ranked package applicable to Xbox.
 - Device family selections apply only to new acquisitions — existing customers keep the app and continue receiving updates even if their device family is later unchecked.
 - If the app does not offer a good experience on Surface Hub, you can uncheck the **Windows 10 Team** box; new customers on those devices then cannot acquire it.
-- Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/upload-app-packages (ms.date 2026-12-02, windows-dev-docs `9faccce`; fetched 2026-12-23).
 - `.xap` package versions are not considered for ranking; remove old `.xap` files explicitly to migrate customers.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msix/upload-app-packages (ms.date 2026-12-02, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 
