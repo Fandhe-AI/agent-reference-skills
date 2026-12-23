@@ -30,7 +30,7 @@ Google Cloud (GCP) の事前学習済み AI API 群のスキル。収録範囲�
 
 - **API の版を取り違えない**: Speech-to-Text は v1 と v2（recognizer ベース）、Translation は Basic (v2) と Advanced (v3)、Talent Solution は v4 が現行。各ページの版・Preview / GA の表記を確認してから使う
 - **Speech-to-Text v2・Agent Platform Vision・Translation Hub は Discovery document が無い**。REST ページ（`references/rest/`）を持たず、v2 の REST は手書きガイドの記述のみ。Agent Platform Vision は機械生成に IAM ページだけがある。Timeseries Insights も Discovery document が無く IAM ページのみ
-- `gcloud ml` は language / speech / translate / video / vision を 1 グループに持つ。GA・beta・alpha でコマンドが異なり、`ml speech recognizers` は alpha のみ、`ml vision product-search` と `ml translate` は beta / alpha のみ
+- `gcloud ml` は language / speech / translate / video / vision を 1 グループに持つ。GA・beta・alpha でコマンドが異なり、`ml speech recognizers`・`ml vision product-search`・`ml translate` は beta / alpha のみ
 - Gemini-TTS は Cloud Text-to-Speech API の機能で、`google-gemini-api`（Gemini Developer API の音声生成）とは別
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -53,7 +53,7 @@ Google Cloud (GCP) の事前学習済み AI API 群のスキル。収録範囲�
 skills/gcp-ai-apis/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0 の help（ml グループ）
+    gcloud/                          # 機械生成: gcloud 593.0.0 / 596.0.1 の help（ml グループ。版は各ページの Notes）
       README.md
       ml/                            # ml-language・ml-speech で始まる 4・ml-translate・ml-video・ml-vision で始まる 18 の 25 ファイル
         README.md
@@ -95,7 +95,7 @@ skills/gcp-ai-apis/
 
 手書きの 20 カテゴリが合計 146 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算）: `ml` 143（language 15 / speech 19 / translate 8 / video 21 / vision 80。GA 27・beta 54・alpha 62）
+- `references/gcloud/` のコマンド数（リリーストラック合算）: `ml` 150（language 15 / speech 26 / translate 8 / video 21 / vision 80。GA 27・beta 61・alpha 62）
 - `references/rest/` `references/rest-schemas/` の API（10）と版: `speech`（v1 / v1p1beta1）/ `texttospeech`（v1 / v1beta1）/ `translate`（v2 / v3 / v3beta1）/ `vision`（v1 / v1p1beta1 / v1p2beta1）/ `videointelligence`（v1 と beta 4 版）/ `language`（v1 / v1beta2 / v2）/ `documentai`（v1 / v1beta3）/ `retail`（v2 / v2alpha / v2beta）/ `recommendationengine`（v1beta1）/ `jobs`（v3 / v3p1beta1 / v4）。各メソッドの `Versions` 行で版を確認する
 - `references/iam/` は `speech`・`cloudtranslate`・`translationhub`・`clouddocumentai`・`visionai`（2 ファイル）・`retail`・`cloudjobdiscovery`・`timeseriesinsights` のロールと権限
 
@@ -179,7 +179,8 @@ skills/gcp-ai-apis/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`translationhub.md` の Notes の非推奨告知のみ 2026-11-28）
-- gcloud は 593.0.0 の help（グループ `ml`。`dialogflow` / `dlp` / `media` が alpha のみなのと異なり、`ml` は GA・beta・alpha の 3 トラックを持つ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- gcloud は 593.0.0 の help（`ml-speech-recognizers.md` は 596.0.1、取得 2026-12-23。グループ `ml`。`dialogflow` / `dlp` / `media` が alpha のみなのと異なり、`ml` は GA・beta・alpha の 3 トラックを持つ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 20 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
