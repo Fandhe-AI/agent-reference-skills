@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/effort-per-message / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/effort-per-message / last verified: 2026-12-23 -->
 
 # Per-message effort (beta)
 
@@ -47,14 +47,14 @@ A `user` turn holding only `tool_result` blocks is not new input. The level stay
 |---|---|
 | 400 `messages.N.output_config: Extra inputs are not permitted` | Per-message `output_config` without the beta header |
 | 400 `output_config.effort requires a model that supports per-turn effort; this model does not` | Model without per-message effort (e.g. Claude Fable 5); on Amazon Bedrock those models and Claude Opus 5 return `Extra inputs are not permitted` instead |
-| 400 | Changing the level on Claude Sonnet 5.5 with `thinking: {"type": "between_tools"}`, or Claude Haiku 5.5 with `thinking: {"type": "disabled"}`; use adaptive thinking to vary effort per turn |
+| 400 | Changing the level with thinking off: Claude Opus 5 or Haiku 5.5 with `thinking: {"type": "disabled"}`, or Claude Sonnet 5.5 with `thinking: {"type": "between_tools"}`; use adaptive thinking to vary effort per turn |
 
 ## Notes
 
 - Put the message after everything already sent and keep it in place on later requests; inserting it earlier, moving, or removing it invalidates thinking blocks in later `assistant` turns on models with preserved thinking.
 - Prefer per-message effort over changing the top-level value between requests: a top-level change can invalidate part or all of the cache (and steers Fable 5.1 less reliably).
-- Beta on the Claude API, Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud, Microsoft Foundry (hosted on Anthropic); supported models are Fable 5.1 and Opus 5.5 there (Opus 5.5 only on Foundry hosted on Azure); Bedrock `bedrock-runtime` lists Fable 5.2, Mythos 5.2, Fable 5.1, Opus 5.5 and others and takes the beta in the `anthropic_beta` body array. Check the official Availability table for the full model list.
-- Source: https://platform.claude.com/docs/en/build-with-claude/effort-per-message (retrieved 2026-12-10)
+- Beta on the Claude API, Claude Models on Google Cloud, and Microsoft Foundry (hosted on Anthropic): the supported list includes Fable 5.2 / 5.1, Mythos 5.2 / 5.1, Opus 5.6 / 5.5 / 5, Sonnet 5.6 / 5.5, and Haiku 5.5. Other platforms list fewer models (e.g. Amazon Bedrock: Fable 5.1, Mythos 5.1, Opus 5.5); on Bedrock `bedrock-runtime` send the beta value in the `anthropic_beta` body array. Check the official Availability tables.
+- Source: https://platform.claude.com/docs/en/build-with-claude/effort-per-message (retrieved 2026-12-23)
 
 ## Related
 
