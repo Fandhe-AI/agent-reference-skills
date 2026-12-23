@@ -8,7 +8,7 @@ Step 1 of the Apigee hybrid v1.17 installation: create the Kubernetes cluster th
 
 ## Signature / Usage
 
-Before you begin, review: Minimum cluster configurations; Configuring dedicated node pools; Configure Cassandra for production; Configuring authentication for Cassandra; StorageClass configuration; Secure ports usage. If you are upgrading to Apigee hybrid version 1.17.5, see "Upgrading Apigee hybrid" instead; for a new installation continue here.
+Before you begin, review: Minimum cluster configurations; Configuring dedicated node pools; Configure Cassandra for production; Configuring authentication for Cassandra; StorageClass configuration; Secure ports usage. If you are upgrading to Apigee hybrid version 1.17.8, see "Upgrading Apigee hybrid" instead; for a new installation continue here.
 
 ### GKE: environment variables used by the gcloud commands
 

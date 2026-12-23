@@ -85,7 +85,6 @@ Support follows the Runtime plane version support policy: Apigee "supports a Api
 | 1.16 | 2025-12-19 | - |
 | 1.15 | 2025-06-04 | 2027-09-14 |
 
-
 ### Unsupported versions (EOL)
 
 If you are on an unsupported version of Apigee hybrid, then you must upgrade to a supported version (see "Upgrading Apigee hybrid").

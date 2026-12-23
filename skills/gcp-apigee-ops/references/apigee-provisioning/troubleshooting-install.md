@@ -18,9 +18,37 @@ Adapted (not in the official docs): `AUTH` holds only the access token, as on th
 AUTH="$(gcloud auth print-access-token)"
 ```
 
+### Inspect the long-running operation
+
+Instance, organization and environment provisioning run as long-running operations. If one fails with a generic error, list the operations, then describe the failed one; when `done` is `true`, read the `error` object. With data residency, the API equivalent (`organizations.operations.get`) uses the regional endpoint.
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud beta apigee operations list --organization="${PROJECT_ID}"
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud beta apigee operations describe OPERATION_ID --organization="${PROJECT_ID}"
+```
+
+### Locked resource: wait, then retry serially
+
+A `400` / `FAILED_PRECONDITION` error with `the resource is locked by another operation` means that another operation is in progress on the organization or instance (common with concurrent Terraform requests). Wait until it finishes, then retry.
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud beta apigee operations list \
+  --organization="${PROJECT_ID}" \
+  --filter="metadata.state=IN_PROGRESS"
+```
+
 ### RANGES_EXHAUSTED: request a new peering range
 
-The range of IP addresses initially requested (in the networking step) could not be accommodated. Set variables, verify the existing ranges do not overlap with the new one, request a second range and update the peering connection.
+The range of IP addresses initially requested (in the networking step) could not be accommodated (also reported as `couldn't find a free IP space of /22 to launch an instance`). Paid instances with VPC peering each need a dedicated, non-overlapping `/22` and `/28` range, which cannot be changed after the instance is created. Set variables, verify the existing ranges do not overlap with the new one, request a second range and update the peering connection.
 
 ```bash
 RANGE_NAME_1=YOUR_RANGE_NAME_1
@@ -88,7 +116,7 @@ If you enabled this API recently, wait a few minutes for the action to propagate
 | `RANGES_EXHAUSTED` | Creating an instance | The requested IP range could not be accommodated; request a new range (see above). |
 | API not enabled message | Creating an organization | One or more required APIs are not enabled; enable all APIs listed in the enable-APIs step. |
 | `404 (Not Found)` | Creating an organization | Wrong endpoint or URL (use `apigee.googleapis.com` for the API call's domain; for an organization with data residency, use the regional endpoint, see drz-concepts.md), or your project might not yet be provisioned (contact Apigee Sales). |
-| `409 (Conflict)` | Creating an organization | Usually the organization name already exists; names must be globally unique. The organization must have the same name as your project, so this should not happen unless there is a typo. |
+| `409 (Conflict)` | Creating an organization | `org ORG_NAME already associated with another project` or `ALREADY_EXISTS`: the project is already bound to an organization (active, soft-deleted paid one still in retention, or an expired evaluation one). The organization name must match the project ID. |
 | `403 (Permission Denied)` | Checking organization status | The organization may not yet be created; wait another minute and try again. A `403` on first creation can mean one or more APIs are not enabled. |
 | `502 (Bad Gateway)` | Deploying a sample proxy | Load balancer not healthy: check load balancer health (a yellow triangle indicates the backend service is unhealthy), check the VMs of your runtime instance, look at the logs, and do a rolling restart of the instance group (**Rolling Restart/Replace**, then **Restart**, which restarts the Envoy instance). |
 | Incorrect instance IP | Deploying samples | If you delete and recreate the Apigee instance, its IP changes and can become out of sync with the managed instance group (MIG) template's `ENDPOINT` IP (under **Custom metadata** of the instance template). Change the template IP to match the instance IP (see Changing instance IPs in the Apigee documentation). |
@@ -104,7 +132,7 @@ If you enabled this API recently, wait a few minutes for the action to propagate
 - Corrected from the official docs: the source renews the token with `AUTH="Authorization: Bearer $(gcloud auth print-access-token)"`, which stores the whole header, while the CLI provisioning pages set `AUTH="$(gcloud auth print-access-token)"` and send `-H "Authorization: Bearer $AUTH"` (see the `apigee-provisioning-cli` category); renewing with the source's form makes those requests send `Bearer Bearer ...`. The bare-token form is shown.
 - Adapted from the official docs: the `404` row adds the data residency regional endpoint (`CONTROL_PLANE_LOCATION-apigee.googleapis.com` or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com`, https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts, retrieved 2026-11-30); the source names only `apigee.googleapis.com`.
 - The source also shows Console click-paths for the load balancer and instance group steps.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/troubleshooting-install (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/troubleshooting-install (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
