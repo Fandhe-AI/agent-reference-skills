@@ -19,13 +19,13 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 | [Inference](./inference.md) | `https://opencode.ai/inference/...` |
 | [Responses WebSocket](./responses-websocket.md) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
 | [Images](./images.md) | Provider-specific native APIs |
-| [Videos](./videos.md) | Provider-specific native APIs |
+| [Videos](https://opencode.ai/docs/console/api/videos/) | Provider-specific native APIs |
 | [Batches](./batches.md) | `https://opencode.ai/inference/v1/batches` |
 | [AI SDK](./ai-sdk.md) | `@opencode/ai-sdk-provider` |
 | [Providers](./providers.md) | `https://opencode.ai/inference/custom/...` |
 | [Web search](../console/websearch.md#http-api) | `https://opencode.ai/console/api/websearch` |
 | [Usage export](./usage-export.md) | `https://opencode.ai/console/api/v2/usage/export` |
-| [Budget policies](./budget-policies.md) | `https://opencode.ai/console/api/v2/budget-policies` |
+| [Budget policies](https://opencode.ai/docs/console/api/budget-policies/) | `https://opencode.ai/console/api/v2/budget-policies` |
 | [Management](./management.md) | `https://opencode.ai/console/api/v2/...` |
 
 ### Discovery
@@ -199,8 +199,6 @@ Revoked and expired keys stop working immediately and return HTTP `401`.
 - [Usage export API](./usage-export.md)
 - [Responses WebSocket](./responses-websocket.md)
 - [Images API](./images.md)
-- [Videos API](./videos.md)
-- [Budget policies API](./budget-policies.md)
 - [Management API](./management.md)
 - [Web search HTTP API](../console/websearch.md#http-api)
 - [Harnesses](../harnesses/overview.md)

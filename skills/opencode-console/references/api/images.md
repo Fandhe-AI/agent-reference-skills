@@ -4,7 +4,7 @@ source: https://opencode.ai/docs/console/api/images/
 
 # Images API
 
-Console serves image models on each provider's native image API. Image generation is not a job. By default an image request returns one JSON response with base64 image bytes. OpenAI can stream with `stream: true`, and Google can stream with `:streamGenerateContent`; both finish in that same response. Video generation is a job instead, so start with [Videos API](./videos.md) when the output is a video.
+Console serves image models on each provider's native image API. Image generation is not a job. By default an image request returns one JSON response with base64 image bytes. OpenAI can stream with `stream: true`, and Google can stream with `:streamGenerateContent`; both finish in that same response. Video generation is a job instead, so start with [Videos API](https://opencode.ai/docs/console/api/videos/) when the output is a video.
 
 ```bash
 curl https://opencode.ai/inference/openai/v1/images/generations \
@@ -586,4 +586,4 @@ A failed image never bills. Console does not store generated images; keep the ba
 
 - [Batch API](./batches.md#generate-images) generates images from prompts on batch-capable image models at a batch price.
 - [`generate_image`](https://opencode.ai/docs/tools/#image-generate) uses an image model from an OpenCode session.
-- [Videos API](./videos.md) creates asynchronous video jobs.
+- [Videos API](https://opencode.ai/docs/console/api/videos/) creates asynchronous video jobs.

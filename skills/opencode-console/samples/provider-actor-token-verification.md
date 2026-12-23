@@ -36,4 +36,4 @@ export async function sender(request: Request) {
 - Turn on **Send identity** on the provider's page first; it is off by default and changing the base URL turns it off.
 - Set `audience` to the provider's base URL as saved in Console, without trailing slashes, and replace `org_...` with the workspace ID from your Console URL.
 - Look keys up by `kid` (as `createRemoteJWKSet` does) so rotations keep working; JWKS is served with `Cache-Control: public, max-age=300`.
-- Console strips any client-sent `x-opencode-*` header. `Test connection` and model listing call `GET <base URL>/models` without the header, so do not require it on that route.
+- Console strips any client-sent `x-opencode-*` header. **Test provider** and model listing call `GET <base URL>/models` without the header, so do not require it on that route.

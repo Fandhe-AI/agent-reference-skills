@@ -18,5 +18,4 @@
 | SCIM Directory Sync | Point an Okta, Microsoft Entra ID, or other SCIM 2.0 identity provider at the Console SCIM base URL with a bearer token. | [scim-directory-sync.md](./scim-directory-sync.md) |
 | Hosted Web Search | Use hosted web search from OpenCode, or call its HTTP API from your own code. | [hosted-web-search.md](./hosted-web-search.md) |
 | Responses WebSocket Turn | Send one Responses turn over a WebSocket with the `ws` package, then continue the conversation on the same connection. | [responses-websocket-turn.md](./responses-websocket-turn.md) |
-| Video Job Lifecycle | Create an xAI video job, poll it until it is `done`, and download the result. | [video-job-lifecycle.md](./video-job-lifecycle.md) |
 | Workspace Management Requests | Check what a key may do, read members, invite someone, and change tags safely with the Management API. | [workspace-management-requests.md](./workspace-management-requests.md) |

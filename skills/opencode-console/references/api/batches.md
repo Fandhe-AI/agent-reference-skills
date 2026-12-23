@@ -122,7 +122,7 @@ Every result comes back in OpenAI's Images format, whichever provider ran it, wi
 ```
 
 - Image batches generate from a prompt only. Image edits (`image`, `images`, `mask`) and `partial_images` return `400`. Generate and edit images outside a batch with the [Images API](./images.md).
-- `response_format: "url"` returns `400` in a batch. The [Images API](./images.md) also returns base64, so leave it out there too.
+- `response_format: "url"` returns `400` in a batch. Outside a batch, the default depends on the provider: MiniMax returns URLs unless you send `response_format: "b64_json"` (see [Images API](./images.md#minimax-images)).
 - Gemini models make one image per request: send `n: 1`, or leave it out, and add a request for each image. `size` sets the aspect ratio and resolution (`1024x1024` is 1:1 at 1K, `1536x1024` is 3:2 at 2K), and OpenAI-only fields such as `quality` and `background` return `400`.
 - A request that returns no image, such as one Gemini blocks for safety, has an `error` row and isn't charged.
 - Images as input work in text batches: send them in `/v1/messages`, `/v1/chat/completions`, or `/v1/responses` requests as you would on their own.
@@ -359,9 +359,8 @@ Errors return `{ "error": { "code", "message" } }`, and the message names the fi
 
 ## Notes
 
-- The advice to leave `response_format` out of Images API requests does not hold for every provider: MiniMax defaults to `url` there, so send `response_format: "b64_json"` when you need base64 (see [Images API](./images.md)).
 - Source: https://opencode.ai/docs/console/api/batches/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
-- The statement that the Images API "also returns base64" is verbatim, but the [Images API](./images.md#minimax-images) documents `response_format: "url"` as the default for `minimax-h3-image`. Batches still refuse `"url"`.
+- Corrected from the official docs: the source says the Images API "also returns base64, so leave [`response_format`] out there too", but its [Images API](./images.md#minimax-images) page documents `url` as the default for `minimax-h3-image`.
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - The request formats are the vendors' own Batch / Messages APIs; vendor batch details are covered by openai-api-core and anthropic-api-core.
 

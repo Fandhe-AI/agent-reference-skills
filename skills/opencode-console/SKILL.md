@@ -11,14 +11,14 @@ user-invocable: false
 
 # OpenCode Console リファレンス
 
-OpenCode Console（opencode.ai/console）を扱う。従量課金モデルのゲートウェイ（モデル ID・エンドポイント・料金・System One モデル・画像 / 動画 / 音声 / Embedding モデル）、自前プロバイダー接続と `x-opencode-actor` JWT、ホスト型 web search とその HTTP API、OpenCode Go サブスクリプション（Go / Go Plus / Go Teams、利用上限、プライバシー）、ワークスペース管理（メンバー・SSO・SCIM・予算・課金）、Console の Inference API / Responses WebSocket / Images API / Videos API / Batch API / Model list API / AI SDK provider / Providers API / Usage export API / Budget policies API / Management API / API キー、外部 harness（Claude Code / Codex / Hermes / OpenClaw / Pi / Raycast、Console CLI による一括設定）からの接続を参照する。
+OpenCode Console（opencode.ai/console）を扱う。従量課金モデルのゲートウェイ（モデル ID・エンドポイント・料金・System One モデル・画像 / 動画 / 音声 / Embedding モデル）、自前プロバイダー接続と `x-opencode-actor` JWT、ホスト型 web search とその HTTP API、OpenCode Go サブスクリプション（Go / Go Plus / Go Teams、利用上限、プライバシー）、ワークスペース管理（メンバー・SSO・SCIM・予算・課金）、Console の Inference API / Responses WebSocket / Images API / Batch API / Model list API / AI SDK provider / Providers API / Usage export API / Management API / API キー、外部 harness（Claude Code / Codex / Hermes / OpenClaw / Pi / Raycast、Console CLI による一括設定）からの接続を参照する。
 
 ## 対象バージョン
 
 - 出典: https://opencode.ai/docs/console/
 - 原本: `anomalyco/opencode` タグ `v2.6.7`（commit `e78283a`、取得 2026-12-23）の `services/site/src/docs/content/console/**/*.mdx`（30 ファイル。旧 pin は `v2.5.1` / `d98c6c1`）
 - v2.5.1 で Go のモデル別表（ID・エンドポイント・価格・月間上限・見積りリクエスト数）は docs から消え、ライブの Console Go ページ（opencode.ai/console/go）と `/inference/go/v1/models` に移った。`go-endpoints` / `go-usage-limits` / `go-privacy` はその旨を Notes に記載
-- v2.6.7 で Images / Videos / Responses WebSocket / Management / Budget policies の各 API ページと web search の HTTP API が加わった。API キーの権限は **All** / **Restricted** から **Full access** / **Custom** に改名され、新規キーの既定は **Models only**
+- v2.6.7 で Images / Responses WebSocket / Management の各 API ページと web search の HTTP API が加わった。API キーの権限は **All** / **Restricted** から **Full access** / **Custom** に改名され、新規キーの既定は **Models only**
 
 ## 他スキルとの使い分け
 
@@ -65,12 +65,10 @@ skills/opencode-console/
       inference.md
       responses-websocket.md
       images.md
-      videos.md
       batches.md
       ai-sdk.md
       providers.md
       usage-export.md
-      budget-policies.md
       management.md
     harnesses/
       README.md
@@ -99,7 +97,6 @@ skills/opencode-console/
     scim-directory-sync.md
     hosted-web-search.md
     responses-websocket-turn.md
-    video-job-lifecycle.md
     workspace-management-requests.md
   scripts/
     README.md
@@ -131,8 +128,8 @@ skills/opencode-console/
 | API キー（個人 / service account）・権限・失効を知りたい | api | [references/api/README.md](references/api/README.md) |
 | Inference API（OpenAI / Anthropic / Gemini 互換・System One・Embeddings・音声認識 / 音声合成）とコスト取得を知りたい | api | [references/api/README.md](references/api/README.md) |
 | 1 本の WebSocket で Responses のターンを続けたい（`previous_response_id`・中断） | api | [references/api/README.md](references/api/README.md) |
-| 画像の生成・編集（Images API）、動画ジョブの作成・ポーリング・ダウンロード（Videos API）をしたい | api | [references/api/README.md](references/api/README.md) |
-| メンバー・タグ・ロール・招待（Management API）や予算上限（Budget policies API）をスクリプトから管理したい | api | [references/api/README.md](references/api/README.md) |
+| 画像の生成・編集（Images API）をしたい | api | [references/api/README.md](references/api/README.md) |
+| メンバー・タグ・ロール・招待（Management API）をスクリプトから管理したい | api | [references/api/README.md](references/api/README.md) |
 | モデル一覧 API・Batch API・AI SDK provider・使用量 CSV エクスポートを知りたい | api | [references/api/README.md](references/api/README.md) |
 | Providers API で接続済みプロバイダーを呼びたい | api | [references/api/README.md](references/api/README.md) |
 | Claude Code / Codex / Hermes / OpenClaw / Pi / Raycast から Console を使いたい（Console CLI 含む） | harnesses | [references/harnesses/README.md](references/harnesses/README.md) |
