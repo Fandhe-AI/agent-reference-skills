@@ -202,7 +202,7 @@ Match these by `code` and `data` shape when peers may run pre-brand SDK copies o
 
 ## Notes
 
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/errors.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related

@@ -14,8 +14,8 @@ user-invocable: false
 TanStack Table (`@tanstack/react-table`) v9 の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: `@tanstack/react-table` / `@tanstack/table-core` 9.3.1 (2026-10-12)
-出典: タグ `@tanstack/react-table@9.3.1`（commit `95c4768`）、リリース https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.1
+対象: `@tanstack/react-table` / `@tanstack/table-core` 9.3.7 (2026-12-22)
+出典: タグ `@tanstack/react-table@9.3.7`（commit `32ff83b`）、リリース https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.7
 
 ## ディレクトリ構成
 

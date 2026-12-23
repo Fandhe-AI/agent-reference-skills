@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/column-r
 Resize columns with no React re-renders by subscribing to the column sizing atom outside React and writing CSS variables.
 
 ```tsx
-import React from 'react'
 import {
   columnResizingFeature,
   columnSizingFeature,
@@ -15,6 +14,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
 import type { Table } from '@tanstack/react-table'
 import type { Person } from './makeData'

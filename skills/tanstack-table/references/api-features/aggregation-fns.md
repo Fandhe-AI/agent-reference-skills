@@ -72,7 +72,13 @@ type BuiltInAggregationFn = keyof typeof aggregationFns;
 - `aggregationFns` (the full built-in registry) is deprecated: import individual `aggregationFn_*` definitions instead for a smaller bundle. The registry remains available for compatibility.
 - `AggregationFns` is a declaration-merging fallback interface for named aggregation definitions.
 - `AggregationFnOption` is a scalar aggregation reference or a list that produces a keyed object. `AggregationResult<TOption, TFeatures>` infers the scalar or keyed result produced by an option.
-- Source: tanstack-table docs reference for table-core 9.3.1.
+- Since 9.3.6, `aggregationFn_min` / `aggregationFn_max` / `aggregationFn_extent` / `aggregationFn_median` skip `NaN`. Previously a group whose first value was `NaN` aggregated to `NaN` with `min` / `max` / `extent`, and the `median` result depended on row order.
+- `aggregationFn_median` also skips values that are not numbers.
+- `aggregationFn_sum` is different: `NaN` is a number and still propagates through the sum.
+- Since 9.3.6, `aggregationFn: 'auto'` is inferred from the first non-nullish core row value: a number resolves to the registered `sum`, a valid `Date` to the registered `extent`, and other values resolve nothing. Previously only the first row was checked, so a leading `null` or `undefined` turned off automatic aggregation for the whole column.
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-aggregation/aggregationFns.ts
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/docs/reference/index/variables/aggregationFns.md
 
 ## Related
 

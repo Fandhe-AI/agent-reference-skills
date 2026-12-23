@@ -13,14 +13,14 @@ npm install @tanstack/react-devtools @tanstack/react-table-devtools
 ```
 
 ```tsx
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import { useTable } from '@tanstack/react-table'
 import { TanStackDevtools } from '@tanstack/react-devtools'
+import { useTable } from '@tanstack/react-table'
 import {
   tableDevtoolsPlugin,
   useTanStackTableDevtools,
 } from '@tanstack/react-table-devtools'
+import React from 'react'
+import ReactDOM from 'react-dom/client'
 
 function App() {
   const table = useTable({

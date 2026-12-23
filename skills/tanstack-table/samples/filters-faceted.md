@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/filters-
 Drive per-column filter UIs (range, select, autocomplete) from faceted min/max and unique values.
 
 ```tsx
-import React from 'react'
 import {
   columnFacetingFeature,
   columnFilteringFeature,
@@ -25,6 +24,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
 import type { Column } from '@tanstack/react-table'
 import type { Person } from './makeData'
