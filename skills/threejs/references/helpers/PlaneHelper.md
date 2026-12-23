@@ -5,7 +5,7 @@ Visualizes a mathematical `Plane` object as a grid of lines in 3D space.
 ## Signature / Usage
 
 ```js
-const plane = new THREE.Plane(new THREE.Vector3(1, 1, 0.2), 3);
+const plane = new THREE.Plane(new THREE.Vector3(1, 1, 0.2).normalize(), 3);
 const helper = new THREE.PlaneHelper(plane, 1, 0xffff00);
 scene.add(helper);
 ```
@@ -30,6 +30,10 @@ scene.add(helper);
 | Name | Signature | Description |
 |------|-----------|-------------|
 | `.dispose()` | `()` | Frees GPU-related resources |
+
+## Notes
+
+- Source: https://threejs.org/docs/pages/PlaneHelper.html (three.js r188, `src/helpers/PlaneHelper.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

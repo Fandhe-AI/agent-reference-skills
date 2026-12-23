@@ -38,7 +38,12 @@ Not instantiated directly — platform-specific subclasses (e.g. `WebGLNodeBuild
 
 | Method | Description |
 |--------|-------------|
-| `build()` / `buildAsync(yieldFn)` | Run the build process; `buildAsync()` takes the function used to yield to the main thread (default `yieldToMain`) |
+| `build()` | Run the build process |
+| `addCode(codeNode)` | Adds the code of a node to the current shader stage, after the code of its includes |
+| `addSamplerNode(textureNode)` | Abstract. Requests a sampler for the texture node's binding |
+| `getFunctionNode(functionNode)` / `getTextureParameters(name, textureNode)` | Function node to call in the current stage / parameters passing a texture to a function |
+| `hasReadUsage(node)` / `isGlobalVariable(node)` | Whether the node is read in any stage / is a variable declared outside the TSL function being built |
+| `resolveNode(node, isTarget, callback)` | Follows the node's setup output until `isTarget()` accepts a node and returns `callback( target )`, or `null` |
 | `setShaderStage()` / `getShaderStage()` / `setBuildStage()` / `getBuildStage()` | Stage management |
 | `flowNode(node)` / `flowChildNode(node, output)` / `flowStagesNode(node, output)` | Flow a node through the build |
 | `addFlowCode(code)` / `addLineFlowCode(code)` | Append generated code (the second `node` argument of `addLineFlowCode()` is unused in r187) |
@@ -64,9 +69,10 @@ Not instantiated directly — platform-specific subclasses (e.g. `WebGLNodeBuild
 - Abstract class; do not instantiate directly.
 - Build proceeds through three sequential stages: `setup` (node discovery), `analyze` (dependency analysis), `generate` (final code emission).
 - `NodeCache` is used internally to avoid rebuilding equivalent nodes.
-- Source: https://threejs.org/docs/pages/NodeBuilder.html (three.js r187, `src/nodes/core/NodeBuilder.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/NodeBuilder.html (three.js r188, `src/nodes/core/NodeBuilder.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): `getSharedDataFromNode()` has been removed (https://github.com/mrdoob/three.js/pull/34857), and the shared bind groups cache moved into `Bindings` (https://github.com/mrdoob/three.js/pull/34707). `addFlowCodeHierarchy()` and `addLineFlowCodeBlock()` were removed together with the node-block based code flow; the builder tracks the current code block (`flowBlock`) instead.
 - Migration (r186 → r187): `NodeBuilder` also gained the abstract helpers `getSubgroupSize()`, `getInvocationSubgroupIndex()`, `getSubgroupIndex()`, `enableSubGroups()`, `enableShaderF16()` and `enableDualSourceBlending()`.
+- Migration (r187 → r188): `buildAsync()` was removed; `globalVars` holds main-function and address-space variables, and `hashNodes` / `types` are `Map`s.
 
 ## Related
 

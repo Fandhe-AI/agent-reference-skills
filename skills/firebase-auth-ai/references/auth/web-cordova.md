@@ -32,7 +32,7 @@ function handleCredentialResponse(response) {
 }
 ```
 
-Manual flows are described on each provider's page: [Google](./web-google-signin.md), [GitHub](./web-github-auth.md), [Yahoo](./web-yahoo-oauth.md), and Facebook, Twitter, Microsoft, and Apple under <https://firebase.google.com/docs/auth/web/facebook-login> and siblings. For Apple, obtain the Apple ID token with [Sign in with Apple JS](https://developer.apple.com/documentation/signinwithapplejs/configuring_your_webpage_for_sign_in_with_apple), then build a credential from it.
+Manual flows are described on each provider's page: [Google](./web-google-signin.md), [GitHub](./web-github-auth.md), [Yahoo](./web-yahoo-oauth.md), [Facebook](./web-facebook-login.md), [Twitter](./web-twitter-login.md), [Microsoft](./web-microsoft-oauth.md), and Apple (<https://firebase.google.com/docs/auth/web/apple>). For Apple, obtain the Apple ID token with [Sign in with Apple JS](https://developer.apple.com/documentation/signinwithapplejs/configuring_your_webpage_for_sign_in_with_apple), then build a credential from it.
 
 ## Notes
 

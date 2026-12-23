@@ -22,9 +22,10 @@ scene.add(mesh);
 
 | Name | Type | Description |
 |------|------|-------------|
-| `count` | number | Number of instances to render |
+| `count` | number | Number of instances to render. Can be lowered at runtime but must not exceed the instance count passed to the constructor |
 | `instanceMatrix` | BufferAttribute | Per-instance transformation matrices (Float32Array, 16 floats each) |
 | `instanceColor` | BufferAttribute \| null | Per-instance colors (`null` until `setColorAt()` is first called) |
+| `previousMorphTexture` | DataTexture \| null | Morph target weights of the previous frame, required for computing velocity (default: `null`) |
 | `isInstancedMesh` | boolean (readonly) | Always `true`; used for type testing |
 | `boundingBox` | Box3 \| null | Bounding box (not auto-computed) |
 | `boundingSphere` | Sphere \| null | Bounding sphere (not auto-computed) |
@@ -42,9 +43,10 @@ scene.add(mesh);
 ## Notes
 
 - After calling `setMatrixAt()` or `setColorAt()`, set `instanceMatrix.needsUpdate = true` or `instanceColor.needsUpdate = true` to apply changes.
-- Instance `count` cannot be changed after construction. For dynamic counts, use `BatchedMesh`.
+- `count` can be lowered at runtime but cannot exceed the count passed to the constructor. For dynamic counts, use `BatchedMesh`.
 - Bounding box and sphere are not automatically computed.
 - Use `dispose()` when the mesh is removed from the scene.
+- Source: https://threejs.org/docs/pages/InstancedMesh.html (three.js r188, `src/objects/InstancedMesh.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

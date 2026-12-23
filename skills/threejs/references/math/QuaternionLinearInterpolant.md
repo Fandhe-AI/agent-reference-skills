@@ -17,14 +17,14 @@ const interpolant = new THREE.QuaternionLinearInterpolant(
 
 | Name | Type | Description |
 |------|------|-------------|
-| parameterPositions | TypedArray | The parameter positions hold the interpolation factors. |
+| parameterPositions | TypedArray | The ascending parameter positions of the samples, e.g. keyframe times. |
 | sampleValues | TypedArray | The sample values. |
 | sampleSize | number | The sample size. |
 | resultBuffer | TypedArray | The result buffer. |
 
 ## Notes
 
-- Source: `src/math/interpolants/QuaternionLinearInterpolant.js`. Official docs: https://threejs.org/docs/pages/QuaternionLinearInterpolant.html
+- Source: https://threejs.org/docs/pages/QuaternionLinearInterpolant.html (three.js r188, `src/math/interpolants/QuaternionLinearInterpolant.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

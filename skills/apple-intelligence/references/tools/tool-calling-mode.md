@@ -45,10 +45,11 @@ struct RecipeDynamicProfile: LanguageModelSession.DynamicProfile {
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - Use this to control how the model interacts with tools for a given request. Per the overview, the "may call tools" mode is the default behavior.
 - When the mode is `required`, you must define an exit condition by either throwing an error from a tool's `call(arguments:)` method or by changing the mode dynamically using a `LanguageModelSession.DynamicProfile`; otherwise, the model continues to call the tool.
 - Conforms to `Equatable` and `Sendable`. Set via `GenerationOptions.toolCallingMode`.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

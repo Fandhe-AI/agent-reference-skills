@@ -14,13 +14,13 @@ ShapeUtils.triangulateShape( contour : Array<Vector2>, holes : Array<Array<Vecto
 
 | Name | Description | Returns |
 |------|-------------|---------|
-| `area(contour)` | Calculates the area of a 2D contour polygon | The area |
+| `area(contour)` | Calculates the signed area of a 2D contour polygon (negative for clockwise winding) | The signed area |
 | `isClockWise(pts)` | Whether the contour uses a clockwise winding order | boolean |
 | `triangulateShape(contour, holes)` | Triangulates the shape; `holes` is an array of arrays of 2D points | For each face an array with three indices |
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/ShapeUtils.html (three.js r186, `src/extras/ShapeUtils.js`)
+- Source: https://threejs.org/docs/pages/ShapeUtils.html (three.js r188, `src/extras/ShapeUtils.js`)
 
 ## Related
 

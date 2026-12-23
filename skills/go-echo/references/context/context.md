@@ -18,7 +18,7 @@ func Hello(c *echo.Context) error {
 | --- | --- | --- |
 | `Echo() *Echo` | method | Returns the `*echo.Echo` instance that is handling the request |
 | `Request() *http.Request` | method | Returns the underlying `*http.Request` |
-| `SetRequest(r *http.Request)` | method | Replaces the request on the context |
+| `SetRequest(r *http.Request)` | method | Replaces the request and clears the cached query parameters; the matched route, path and path values are unchanged |
 | `Response() http.ResponseWriter` | method | Returns the underlying `http.ResponseWriter` |
 | `SetResponse(w http.ResponseWriter)` | method | Replaces the response writer; a custom writer must implement `Unwrap() http.ResponseWriter` if middleware (e.g. gzip) needs to unwrap it |
 | `Reset(r *http.Request, w http.ResponseWriter)` | method | Resets the context for reuse; called internally when Echo returns a `Context` to its pool |
@@ -36,6 +36,8 @@ func Hello(c *echo.Context) error {
 - Only one goroutine should access a given `Context`; some of its methods are not safe to call concurrently.
 - Since v5.1.0, `RealIP()` uses the direct peer address by default and ignores client-supplied IP headers. Set `Echo#IPExtractor` (`echo.ExtractIPFromXFFHeader(...)` or `echo.ExtractIPFromRealIPHeader(...)`) only when a trusted proxy supplies the client IP in a header; the old header-trusting behavior is available as `echo.LegacyIPExtractor()` (spoofable). Always configure the outermost proxy to strip client-supplied `X-Forwarded-For` / `X-Real-IP` headers, otherwise a client can forge its IP. See [IP Address Resolution](../getting-started/ip-address.md).
 - In Echo v5, `Context` is a concrete struct rather than the `echo.Context` interface used in Echo v4; the v4 pattern of embedding `echo.Context` in a custom struct to add methods no longer applies. Attach request-scoped custom data via `c.Set()` / `c.Get()` (see [storage.md](./storage.md)) instead.
+- Since v5.5.0, `SetRequest` clears the cached query parameters, so `QueryParam`, `QueryParams` and query binding see the new request. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/context.go (fetched 2026-12-23).
+- Since v5.5.0, `Reset` clears the path value backing array, so a pooled context no longer keeps strings from earlier request paths. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/context.go (fetched 2026-12-23).
 
 ## Related
 

@@ -20,7 +20,7 @@ helper.update();
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `light` | `DirectionalLight` | — | The light to visualize |
-| `size` | `number` | `1` | Size of the plane mesh |
+| `size` | `number` | `1` | Half the side length of the plane |
 | `color` | `number \| Color \| string` | (light color) | Override color; defaults to the light's color |
 
 ## Properties
@@ -42,6 +42,7 @@ helper.update();
 ## Notes
 
 - Call `.update()` whenever the light, its target, or light properties change.
+- Source: https://threejs.org/docs/pages/DirectionalLightHelper.html (three.js r188, `src/helpers/DirectionalLightHelper.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 
