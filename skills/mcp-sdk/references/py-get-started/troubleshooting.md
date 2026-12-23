@@ -669,6 +669,7 @@ mcp = MCPServer("Weather", request_state_security=RequestStateSecurity(keys=[key
   ```
 
   Do what it says.
+- Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/troubleshooting.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1/docs_src/troubleshooting (`tutorial001.py`, `tutorial009.py`, `tutorial002.py`, `tutorial003.py`, `tutorial004.py`, `tutorial005.py`, `tutorial007.py`, `tutorial006.py`, `tutorial008.py`; pinned to v2.4.1, retrieved 2026-12-23)
 
