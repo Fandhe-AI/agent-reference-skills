@@ -126,7 +126,7 @@ gcloud database-migration connection-profiles fetch-static-ips \
 
 ### gcloud: connection profiles
 
-Source profile. `PRIVATE_CONN` is the private connection created above.
+Source profile. `PRIVATE_CONN` is the name of the private connection created above; after the public IP steps, pass that `CONNECTION_ID` to `--private-connection`.
 
 Adapted (not in the official docs): replaced --password=SOURCE_PASSWORD with --prompt-for-password so the password is not stored in shell history.
 
@@ -143,7 +143,7 @@ gcloud database-migration connection-profiles create postgresql \
   --no-async
 ```
 
-Destination profile, for a new instance you created first or an existing one:
+Destination profile, for a new instance you created first or an existing one. `DEST_USER` is the migration user on the destination, and `REGION` must be the destination instance's region:
 
 Adapted (not in the official docs): replaced --password=DEST_PASSWORD with --prompt-for-password so the password is not stored in shell history.
 
@@ -158,6 +158,8 @@ gcloud database-migration connection-profiles create postgresql DEST_CONN_ID \
 ```
 
 ### gcloud: create and start the migration job
+
+`DATABASES_LIST` is a comma-separated list of the databases to migrate.
 
 ```bash
 gcloud database-migration migration-jobs create \

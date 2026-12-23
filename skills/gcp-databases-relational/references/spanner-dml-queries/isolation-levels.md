@@ -12,32 +12,40 @@ The isolation levels page has no code for setting the level; it points to the re
 
 ### Database-wide defaults
 
-Set the default isolation level for transactions that don't specify one, with `ALTER DATABASE` (`my-database` is the source's database name; see Notes about the hyphen).
+Set the default isolation level for transactions that don't specify one, with `ALTER DATABASE` (`my-database` is the source's database name).
 
 GoogleSQL:
 
+Adapted (not in the official docs): quoted the hyphenated `my-database` in backticks.
+
 ```googlesql
-ALTER DATABASE my-database SET OPTIONS (
+ALTER DATABASE `my-database` SET OPTIONS (
   default_transaction_isolation = 'repeatable read'
 );
 ```
 
 PostgreSQL:
 
+Adapted (not in the official docs): quoted the hyphenated `my-database` in double quotes.
+
 ```sql
-ALTER DATABASE my-database SET default_transaction_isolation = 'repeatable read';
+ALTER DATABASE "my-database" SET default_transaction_isolation = 'repeatable read';
 ```
 
 The default read lock mode is a separate option, `default_read_lock_mode` (GoogleSQL) or `spanner.default_read_lock_mode` (PostgreSQL):
 
+Adapted (not in the official docs): quoted `my-database` in backticks.
+
 ```googlesql
-ALTER DATABASE my-database SET OPTIONS (
+ALTER DATABASE `my-database` SET OPTIONS (
   default_read_lock_mode = 'optimistic'
 );
 ```
 
+Adapted (not in the official docs): quoted `my-database` in double quotes.
+
 ```sql
-ALTER DATABASE my-database SET spanner.default_read_lock_mode = 'optimistic';
+ALTER DATABASE "my-database" SET spanner.default_read_lock_mode = 'optimistic';
 ```
 
 Check the current default in `INFORMATION_SCHEMA.DATABASE_OPTIONS` (GoogleSQL, then PostgreSQL); use `default_read_lock_mode` as the option name for the lock mode:
@@ -206,7 +214,7 @@ With `default_transaction_isolation` set and no isolation level from the client,
 - Changing a database default changes the behavior of every transaction that doesn't set its own level or lock mode; review those transactions first (Not from the source).
 - Setting the isolation option to `null` (GoogleSQL) or `DEFAULT` (PostgreSQL) uses serializable; for the lock mode option it restores the per-level system default. PostgreSQL also has `ALTER DATABASE name RESET ...`.
 - Set the database defaults with DDL. In REST, `Database.defaultTransactionIsolation` and `Database.defaultReadLockMode` are output only.
-- The GoogleSQL DDL reference says to enclose a database name that is a reserved word or contains a hyphen in backticks, so for `my-database` write the name in backticks in GoogleSQL; the guide's examples are kept verbatim and were not run (https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database).
+- Adapted from the official docs: the source writes `my-database` unquoted in the `ALTER DATABASE` statements. A hyphenated name needs backticks in GoogleSQL (https://docs.cloud.google.com/spanner/docs/reference/standard-sql/data-definition-language#alter-database) and double quotes in PostgreSQL, where unquoted identifiers allow only letters, numbers and underscores (https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical). The statements were not run.
 - Database-wide defaults are in the December 16, 2026 release note (https://docs.cloud.google.com/spanner/docs/release-notes).
 - Write skew example from the source: a hospital needs at least one doctor on call; if both Dr. Richards and Dr. Smith, scheduled for the same shift, concurrently request to go off call, under repeatable read both requests succeed because each transaction saw another on-call doctor at its start. Serializable isolation detects the anomaly and aborts, accepting a higher abort rate.
 - `SELECT ... FOR UPDATE` verifies at commit time that data read at the snapshot is unchanged. DML statements and mutations that read data internally also verify this at commit time. With pessimistic concurrency, `FOR UPDATE` reads and DML writes take exclusive locks, which blocks a conflicting transaction until the first one commits.
@@ -217,6 +225,7 @@ With `default_transaction_isolation` set and no isolation level from the client,
 - Source: https://docs.cloud.google.com/spanner/docs/use-repeatable-read-isolation (retrieved 2026-12-24; database defaults and isolation precedence; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/concurrency-control (retrieved 2026-12-24; read lock mode defaults and precedence; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/data-definition-language#alter-database (retrieved 2026-12-24; `DEFAULT` and `RESET`)
+- Source: https://docs.cloud.google.com/spanner/docs/reference/postgresql/lexical (retrieved 2026-12-24; quoted identifiers)
 
 ## Related
 
