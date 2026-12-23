@@ -3,6 +3,7 @@
 使い方: HELP=<help-text-dir> python3 -I gen_machine.py <skill> <skills_root> [--only gcloud,rest,iam] [--groups a,b] [--apis x,y] [--iam svc,svc] [--tag SUFFIX]
 出力: <skills_root>/<skill>/references/{gcloud,rest,rest-schemas,iam}/...（README 含む）。SKILL.md は触らない。
 --tag を付けると PR 分割用に出力ディレクトリ名のみ変えず、対象を絞る（--groups/--apis/--iam で絞る）。"""
+import glob
 import sys, os, re, json, glob, argparse, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from product_map import P, D, skill_for_api
@@ -10,12 +11,12 @@ from group_map import M
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, 'data')
-DATE = '2026-11-14'
+DATE = '2026-12-23'
 # gcloud の help（`gcloud meta generate-help-docs`）を取得した日。スキルごとに環境変数 GCP_HELP_DATE で渡す（既定は従来どおり DATE）。
 # Discovery / IAM の取得日（DATE）とは別（gcp-data-pipelines は help を 2026-11-28 に取り直した）
 HELP_DATE = os.environ.get('GCP_HELP_DATE', DATE)
 assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', HELP_DATE), HELP_DATE
-GCLOUD_VER = '593.0.0'
+GCLOUD_VER = '596.0.1'
 LIMIT = 1500  # 1 ページの目安行数
 IAM_PAGE_BYTES = 60000  # IAM ロールページ 1 枚の上限バイト数（長い 1 行が多いため行数ではなくバイトで分割）
 
@@ -33,6 +34,13 @@ def w(path, text):
     text = '\n'.join(l.rstrip() for l in text.split('\n'))
     text = re.sub(r'\n{3,}', '\n\n', text)
     open(path, 'w', encoding='utf-8').write(text.rstrip('\n') + '\n')
+
+def _dot_before(cell_text, extra):
+    """説明に後ろの文（In the REST JSON response ... / In the REST URL ...）を足すとき、説明が文末記号で終わっていなければ `.` を足す
+    （Discovery の説明にはピリオドが無いものがあり、`results In the REST JSON response` と文が連結する）。"""
+    if extra and extra.startswith(' In the ') and cell_text and cell_text.strip() != '—' and not re.search(r'[.!?:;)]$|[.!?]`$', cell_text.rstrip()):
+        return cell_text.rstrip() + '.'
+    return cell_text
 
 def fence(body, lang='text'):
     n = 3
@@ -102,14 +110,68 @@ def paginate(blocks, limit=LIMIT):
 # alpha / beta のコマンドのうち、help の DESCRIPTION が (DEPRECATED) で始まるもの（full → 冒頭の段落）。add_runnable.py の minex() は
 # この Notes 行（DEP_PREVIEW_HEAD）に挙がったコマンドに最小の例を作らない
 DEP_PREVIEW = {}
-DEP_PREVIEW_HEAD = ('- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page '
+DEP_PREVIEW_HEAD = ('- Deprecated alpha / beta commands (the 596.0.1 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page '
                     'leaves out for alpha and beta commands; quoted verbatim): ')
 
 def _md_lit(q):
     """help の原文を Markdown の本文に置くとき、記号（バッククォート・強調・角括弧）を文字として残す。"""
-    for a in ('\\', '`', '*', '_', '[', ']'):
+    for a in ('\\', '`', '*', '[', ']'):
         q = q.replace(a, '\\' + a)
-    return q
+    # `_` は語の内側（URL のアンカー `#assets_page`・`my_table`）ではエスケープしない（強調と誤認されるのは語の端の `_` だけ。#assets\\_page に戻る型の修正）
+    return re.sub(r'(?<![\w\\])_(?=\S)|(?<=\S)_(?![\w])', r'\\_', q)
+
+# path 変数の説明が「A or B」と小文字の or で 2 つの形（projects/{id} と projects/{id}/locations/{loc}）を挙げる API。別メソッドと URL テンプレートを共有する
+# メソッドに、flatPath の実ルートを Notes に出す（#2372〜#2420 の再生成でレビューが足した行が消えた型。全 API に広げると他スキルで過剰になるため API を限る）
+ROUTE_NOTE_APIS = ('clouderrorreporting.',)
+
+# ---------------------------------------------------------------- ページ割りの固定（rest / rest-schemas）
+# GCP_PIN_ROOT=<スキルの references ディレクトリ> を渡すと、既存ページの割り付け（どのメソッド・型がどのファイルにあるか）を読んで維持する。
+# 規則: (1) 既存の項目は元のファイルから動かさない（増えた分でページが LIMIT を超えても分けない）。(2) 新しい項目は、並び順で直前か直後の
+# 項目のページに入れる（LIMIT 内に収まる方。どちらも超えるなら直前）。末尾の追加ページは作らない: 索引は各ページを先頭と末尾の名前の範囲で
+# 示すため、並び順から外れた追加ページの項目は名前から引けない（PR #3965 のレビュー）
+# (3) 項目が無くなったページは作らない（残るファイル名は変えない）。未指定なら従来どおり paginate() で詰め直す。
+PIN_ROOT = os.environ.get('GCP_PIN_ROOT')
+
+def pin_read(kind, name):
+    """戻り: (番号順のファイル名, {キー: ファイル名})。"""
+    d = os.path.join(PIN_ROOT, kind, name)
+    rx = re.compile(re.escape(name) + r'(?:-(\d+))?\.md')
+    files = sorted((int(m.group(1) or 0), f) for f in (os.listdir(d) if os.path.isdir(d) else []) for m in [rx.fullmatch(f)] if m)
+    at = {}
+    for _, f in files:
+        body = open(os.path.join(d, f), encoding='utf-8').read().split('\n## Options / Props\n')[0].split('\n## Notes\n')[0]
+        for m in re.finditer(r'^### `([^`]+)`(?: \(([^()`]+)\))?$', body, re.M):
+            at.setdefault(m.group(1) + (f' ({m.group(2)})' if m.group(2) else ''), f)
+    return [f for _, f in files], at
+
+def pin_pages(kind, name, blocks, keyf):
+    """戻り: (ページの列, 同じ順のファイル名)。"""
+    files, at = pin_read(kind, name) if PIN_ROOT else ([], {})
+    if not files:
+        pages = paginate(blocks)
+        return pages, [f'{name}.md' if len(pages) == 1 else f'{name}-{i}.md' for i in range(1, len(pages) + 1)]
+    keys = [keyf(k, x) for k, x in blocks]
+    size = [x.count('\n') + 1 for _, x in blocks]
+    where = [at.get(k) for k in keys]
+    # 版違いの型は、優先版が替わるとキー（`名前` / `名前 (版)`）が替わる。同じ名前の未使用のキーがあれば引き継ぐ
+    left = {k: f for k, f in at.items() if k not in set(keys)}
+    for i, k in enumerate(keys):
+        if where[i] is None:
+            alt = [x for x in left if x.split(' ')[0] == k.split(' ')[0]]
+            if len(alt) == 1: where[i] = left.pop(alt[0])
+    total = {f: 0 for f in files}
+    for i, f in enumerate(where):
+        if f: total[f] += size[i]
+    old = list(where)
+    for i in range(len(blocks)):
+        if old[i]: continue
+        prev = next((where[j] for j in range(i - 1, -1, -1) if where[j]), None)
+        nxt = next((old[j] for j in range(i + 1, len(blocks)) if old[j]), None)
+        near = [c for c in (prev, nxt) if c]
+        f = next((c for c in near if total[c] + size[i] <= LIMIT), near[0] if near else files[-1])
+        where[i] = f; total[f] += size[i]
+    order = [f for f in files if f in where]
+    return [[b for b, w_ in zip(blocks, where) if w_ == f] for f in order], order
 
 # ---------------------------------------------------------------- gcloud
 def gen_gcloud():
@@ -307,10 +369,15 @@ def type_of(p):
     return t
 
 _DEP_RX = re.compile(r'(?i)^\W*\[?(?:pick one\]\s*)?deprecated\b|\[deprecated\]|\bthis (?:field|property) is deprecated|\bdeprecated:|\bfield is deprecated')
-_DEP_HOW = re.compile(r'(?i)\b(?:use|instead|manage \w+ through|rather than|(?:and|or) (?:above|later|newer)|starting (?:in|with)|prefer|in favou?r of|replac\w*|supersed\w*|canonical|no effect|no longer|not be explicitly set|does not contain|avoid|set the `\w+` field on|migrate to|for more information|will be removed|unused|never populate|backward-compatibility|end of life|now available|should now provide)\b')
+_DEP_HOW = re.compile(r'(?i)\b(?:use|instead|manage \w+ through|rather than|(?:and|or) (?:above|later|newer)|starting (?:in|with)|prefer|in favou?r of|replac\w*|supersed\w*|canonical|no effect|no longer|not be explicitly set|does not contain|avoid|set the `\w+` field on|migrate to|for more information|will be removed|unused|never populate|backward-compatibility|end of life|now available|should now provide|now tells you)\b')
 
 # #1470 r1 の Codex P1: apigee `ApiDoc.graphql*` の "DEPRECATED: manage documentation through the `getDocumentation` and `updateDocumentation` methods" と
 # `Deployment.pods` の "Runtime versions 1.3 and above report instance level status rather than pod status." も移行先・現状を述べる文として拾う
+def _dep_how(x):
+    """移行先・現状を述べる文か。「Use the following format: ...」のような書式の案内は移行先ではない（2026-12 の gcp-networking 再生成のレビュー:
+    networkservices の `MulticastGroupConsumerActivation.multicastGroup`）。"""
+    return bool(_DEP_HOW.search(re.sub(r'(?i)\buse (?:the )?(?:following |this )?format\b', '', x)))
+
 def is_dep(p):
     return bool(p.get('deprecated')) or bool(_DEP_RX.search(p.get('description') or ''))
 
@@ -383,7 +450,7 @@ def dep_schema_notes(items, names=()):
         nm, props0 = it[0], it[1]; vl = f' ({it[2]})' if len(it) > 2 and it[2] else ''
         sd = one_line(it[3] if len(it) > 3 else '', 10000)
         if sd and _SCHEMA_DEP_RX.search(sd):
-            how = [x for x in re.split(r'(?<=[.!?])\s+', sd) if _DEP_HOW.search(x)]
+            how = [x for x in re.split(r'(?<=[.!?])\s+', sd) if _dep_how(x)]
             # 説明が proto のメッセージ名で書いた移行先（"Please use AuthConfig ... instead."）に、同じ版の REST の型名があれば添える
             pre = re.match(r'(.*?V\d+(?:alpha|beta)?\d*)[A-Z]', nm)
             rn = [f'{pre.group(1)}{x}' for x in dict.fromkeys(re.findall(r'\b[Uu]se\s+`?([A-Z][A-Za-z0-9]+)`?', ' '.join(how)))
@@ -394,7 +461,7 @@ def dep_schema_notes(items, names=()):
         for pn, p, props in walk_props(props0):
             if not is_dep(p): continue
             d = one_line(p.get('description') or '', 10000)
-            how = [x for x in re.split(r'(?<=[.!?])\s+', d) if _DEP_HOW.search(x)]
+            how = [x for x in re.split(r'(?<=[.!?])\s+', d) if _dep_how(x)]
             src = '`deprecated: true` in the Discovery document' + (' and its description' if _DEP_RX.search(d) else '') if p.get('deprecated') else 'its Discovery description'
             out.append(f'- Deprecated: `{nm}.{pn}`{vl} ({src}). ' + ('Replacement or status stated in the description: ' + ' '.join(f'"{esc(x)}"' for x in how) if how else 'The Discovery document states no replacement.') + rest_name_note(p, props))
     return out
@@ -451,11 +518,8 @@ EX_OVERRIDE = {
                     'The values are taken from the example in the `AuditConfig` description ("An AuditConfig must have one or more AuditLogConfigs"), with the REST JSON (camelCase) field names. The proto (snake_case) names `audit_log_configs`, `log_type` and `exempted_members` are in the original Discovery description; both JSON examples on this page (this one and the `Policy` example under `AuditConfig`) use the REST JSON names.'),
 }
 
-def binding_role(api):
-    """Binding の値の例に使うロール。そのサービスの IAM ロール一覧（data/iam_pages）に `roles/<api>.viewer` があればそれ、無ければ基本ロール Viewer。"""
-    try: t = open(f'{DATA}/iam_pages/{api}.md.txt', encoding='utf-8').read()
-    except OSError: t = ''
-    return f'roles/{api}.viewer' if f'roles/{api}.viewer' in t else 'roles/viewer'
+BINDING_NOTE = ('- Generated from the field types (not in the official docs): the example `Binding` value shows only the JSON shape, with an empty `role`, an empty `members` array and an empty `condition` object. '
+                'The Discovery `Policy.bindings` description says that each binding must contain at least one principal, so fill in `role` and `members` before you use the value in a policy.')
 
 def ref_of(p):
     """フィールドの型が参照するスキーマ名（配列の要素・マップの値も辿る）。"""
@@ -556,11 +620,10 @@ def oneof_notes(api, items):
 # 説明が許容値を列挙する文字列（enum ではない）: 例は最初の値にする（空文字列だと説明の制約に反する）
 _VV_RE = re.compile(r'(?i)valid values are "([^"]+)"')
 # 説明が未来の時刻を求める時刻フィールド: 例は 2099 年にする（取得時点で過去の日時は説明に反する）
-_FUT_RE = re.compile(r'(?i)must be in the future')
 def ex_vv(p):
     return p.get('type') == 'string' and not p.get('enum') and _VV_RE.search(p.get('description') or '')
 def ex_fut(p):
-    return p.get('type') == 'string' and p.get('format') in ('date-time', 'google-datetime') and bool(_FUT_RE.search(p.get('description') or ''))
+    return False  # 日付・時刻は型から決める空文字列（AGENTS.md の例外 (1)）。「未来の時刻」の説明があっても 2099 年の値は作らない
 
 # 必須の文字列フィールド（format 無し・enum 無し）の例は空文字列でなく、フィールド名の大文字のプレースホルダーにする（#1244 の Codex P1）
 _PH_RE = re.compile(r'[A-Z][A-Z0-9_]*')
@@ -579,7 +642,7 @@ def ex_enum_avoided(p):
     return next((x for x in p['enum'] if x in EX_ENUM_AVOID and x != v), None)
 
 def ex_value(p, depth=0):
-    """スキーマ表の型に適合する最小の値（空文字列・0・false・空の配列 / オブジェクト。enum は UNSPECIFIED 以外の最初の値）。"""
+    """スキーマ表の型に適合する最小の値（空文字列・0・false・空の配列 / オブジェクト。enum は最初の値、日付・時刻は空文字列。AGENTS.md の gcp-* 例外 (1)）。"""
     t = p.get('type'); f = p.get('format')
     if p.get('$ref'): return {}
     if t == 'array': return []
@@ -591,17 +654,12 @@ def ex_value(p, depth=0):
     if t == 'any': return None
     if t == 'string':
         if p.get('enum'):
-            # 非推奨の値（enumDeprecated、または説明が "Deprecated" で始まるもの）も例に使わない（#1247 の Codex P2）
-            _ds, _dp = p.get('enumDescriptions') or [], p.get('enumDeprecated') or []
-            _isdep = lambda i: (i < len(_dp) and _dp[i]) or (i < len(_ds) and _ds[i].lower().startswith('deprecated'))
-            ev = [x for i, x in enumerate(p['enum']) if not x.endswith('_UNSPECIFIED') and not _isdep(i)]
-            ev = ev or [x for x in p['enum'] if not x.endswith('_UNSPECIFIED')]
-            ev = [x for x in ev if x not in EX_ENUM_AVOID] or ev
-            return (ev or p['enum'])[0]
+            # AGENTS.md の gcp-* 例外 (1): 値は型から決める（enum は先頭値）。UNSPECIFIED や非推奨の値を飛ばして別の値を選ばない
+            return next((x for x in p['enum'] if x not in EX_ENUM_AVOID), p['enum'][0])  # 上書きになる値（EX_ENUM_AVOID）だけは避ける（安全性の訂正）
         if _pos and f in ('int64', 'uint64'): return '1'
         if ex_vv(p): return ex_vv(p).group(1)
         if ex_fut(p): return '2099-01-01T00:00:00Z'
-        return {'int64': '0', 'uint64': '0', 'date-time': '2026-01-01T00:00:00Z', 'google-datetime': '2026-01-01T00:00:00Z', 'google-duration': '0s', 'date': '2026-01-01'}.get(f, '')
+        return {'int64': '0', 'uint64': '0', 'google-duration': '0s'}.get(f, '')  # 日付・時刻（date / date-time / google-datetime）は空文字列（AGENTS.md の例外 (1): 空文字列・0・false・空の配列とオブジェクト）
     return None
 
 def tcell(p):
@@ -757,18 +815,25 @@ def flat_form(m, pn):
     return f if '{' in f and '{+' not in f else None
 
 
-def with_flat_form(m, pn, desc, meths=None):
+def with_flat_form(m, pn, desc, meths=None, orig=None):
     """説明が汎用の命名ガイド（apis/design/resource_names）を案内するだけの path 変数と、同じ API の別メソッドと
     URL テンプレートが同じで flatPath だけが違うメソッドの path 変数に、flatPath から取った書式を書き足す。"""
     shared = any(o['m'] is not m and o['m'].get('httpMethod') == m.get('httpMethod') and o['m'].get('path') == m.get('path')
                  and o['m'].get('flatPath') != m.get('flatPath') for o in (meths or {}).values())
     f = flat_form(m, pn)
     if not f: return desc
+    # flatPath が変数 1 つだけ（`v1/{v1Id}:getIamPolicy` の `{v1Id}`）のときは、リソース名の書式を示さない（コレクション名が無く、書き足しても情報にならない）
+    if re.fullmatch(r'\{[^{}/]+\}', f): return desc
     # 説明が書式を示さない（または flatPath の一部のコレクションしか示さない）`{+pn}` の path 変数にも書式を足す。
     # 例: 「The project resource name」だけの parent に `projects/{project}` を代入すると `locations/{location}` が欠ける
     _cols = [c for c in f.split('/') if c and not c.startswith('{')]
     _named = all(f'{c}/' in (desc or '') for c in _cols)
     if 'apis/design/resource_names' not in (desc or '') and not shared and _named:
+        return desc
+    # 説明が、このメソッドの flatPath と同じコレクション列の書式（`locations/global/metricsScopes/{ID}/projects/{ID}` 等、末尾の句点を除く）を
+    # そのまま示しているなら、書き足さず原文のままにする（切り詰めると `.../projects/{M}Authorization` のように文が壊れる）
+    _fr = re.sub(r'\\\{[^/]*?\\\}', r'\\{[^/\\s}]+\\}', re.escape(f))
+    if _named and re.search(r'(?<![\w/])' + _fr + r'(?=\.(?:\s|$))', desc or ''):
         return desc
     # URL テンプレートを共有する別メソッドがあるときは、このメソッドが受け付ける書式に限定し、説明が併記する別の書式はそのメソッドへ案内する
     # （`{+parent}` に別の書式を代入すると、別メソッドのルートに送られる）
@@ -781,16 +846,19 @@ def with_flat_form(m, pn, desc, meths=None):
     # 説明自体が複数のリソース名の書式を併記するもの（`projects/{project_id}` or `projects/{project_id}/locations/{location_id}` 等）に限る
     if shared and alts and len(re.findall(r'projects/\{', desc or '')) >= 2:
         # 説明が両ルートの書式を並べているため、書式を含む文を除き、このルートの書式だけを示す（原文の扱いは Notes の '*' 項目）
-        keep = [t for t in re.split(r'(?<=\.)\s+', desc) if 'projects/{' not in t and not re.search(r'\bfollowing forms?\b|\bin the form\b|\bin the format\b', t)]
+        keep = [t for t in re.split(r'(?<=\.)\s+|(?<=`)\s+(?=(?:Examples?:|In |For |See )\b)', desc) if 'projects/{' not in t and not re.search(r'\bfollowing forms?\b|\bin the form\b|\bin the format\b', t)]
         us = ' On this route (no location in the name), the location must be `US`.' if 'the location must be `US`' in desc and '/locations/' not in f else ''
         return (' '.join(keep) + ' ' if keep else '') + f'This route takes `{f}` (from its `flatPath`); for ' + '; for '.join(f'`{af}`, use `{i}`' for i, af in sorted(alts)) + '.' + us + \
             ' (Shortened from the Discovery description, which lists the forms of both routes; see Notes.)'
     # 説明の `Format:` が同じ API の別ルート（`collections/` の無い名前・`engines/` 配下等）の書式だけを示すときは、その書式を表から外し、
     # このメソッドの flatPath の書式を示す（表で先に出た書式を選ぶと別ルートに送られる。#1238 の Codex P1。原文は Notes の '*' 項目）
-    _cs = lambda x: [c for i, c in enumerate(x.split('/')) if i % 2 == 0]
+    # 変数 `{project_number/id}` の中の `/` は区切りではない（コレクション列の比較で変数を 1 つの要素として数える）
+    _cs = lambda x: [c for i, c in enumerate(re.sub(r'\{[^}]*\}', '{}', x).split('/')) if i % 2 == 0]
     _rx = r'`((?:projects|organizations|folders|billingAccounts)/[^`\s]+)`'
     _other = lambda x: len(_cs(x)) >= 3 and _cs(x) != _cs(f) and _cs(x) != _cs(f)[:len(_cs(x))] and _cs(f) != _cs(x)[:len(_cs(f))]
-    _fs = re.findall(_rx, desc or '')
+    # `An example name would be: `projects/123/...`` の例の名前は書式ではない。外すと「An example name would be.」の断片が残る
+    # （収録済み main の gcp-foundation serviceusage は原文のまま）。直前の 60 字に "example" があるバッククォート付きの名前は対象外にする
+    _fs = [x for x in re.findall(_rx, desc or '') if not re.search(r'(?i)\bexample (?:resource )?names?\b[^`]{0,40}`' + re.escape(x) + '`', desc or '')]
     if _fs and all(_other(x) for x in _fs):
         cut = desc
         # 書式を外すときは導入句（`Format:` / `such as` / `of the form` 等）と書式の間の `or` / `,` も外し、
@@ -798,9 +866,9 @@ def with_flat_form(m, pn, desc, meths=None):
         for x in _fs:
             cut = cut.replace(f'`{x}`', '\x00')
         cut = re.sub(r'\x00(?:\s*(?:,\s*(?:or|and)\b|,|\bor\b|\band\b)\s*\x00)+', '\x00', cut)
-        cut = re.sub(r'[,:]?\s*(?:\b(?:such as|for example|e\.g\.,?|of the form|in the form(?: of)?|in the format(?: of)?|(?:[Tt]he )?format is|Follows pattern|Formats?)\s*:?\s*)?\x00', '', cut)
+        cut = re.sub(r'[,:]?\s*(?:\b(?:such as|for example|e\.g\.,?|of the form|in the form(?: of)?|in the format(?: of)?|(?:[Tt]he )?format is|Follows pattern|Acceptable formats?|Examples?|Formats?)\s*:?\s*)?\x00', '', cut)
         cut = re.sub(r'\s+([.,;])', r'\1', re.sub(r'\.{2,}', '.', cut))
-        cut = re.sub(r'\s{2,}', ' ', cut).rstrip()
+        cut = _drop_stub(re.sub(r'\s{2,}', ' ', cut).rstrip())
         if cut and not cut.endswith('.'): cut += '.'
         if not re.findall(_rx, cut):
             return cut + f' Format for this method (from its `flatPath`): `{f}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.)'
@@ -808,14 +876,24 @@ def with_flat_form(m, pn, desc, meths=None):
     # 表から外して flatPath の書式を示す（短い書式を `{+name}` に入れると別ルートに届く。#1252 の Codex P0。原文は Notes の '*' 項目）
     # 書式は単一引用符で囲まれることもある（`Format: 'projects/{project_id}/.../AutoMigrationConfig'`）。末尾の単独の区間（`/AutoMigrationConfig`）も
     # 書式に含め、引用符と導入句（`in the format:`）も一緒に外す（#2179 のレビュー: `in the format: ''.` / `Format: '/AutoMigrationConfig'.` の断片が残った）
-    _plain_rx = r'["\']?(projects/\{[^}\s"\']+\}(?:/[A-Za-z]+/\{[^}\s"\']+\})*(?:/[A-Za-z]+(?![/\w{}]))?)["\']?'
+    # 末尾の `/gatewaySecurityPolicies/*` のような `*` の区間も書式に含める（含めないと「... created./gatewaySecurityPolicies/\*.」の断片が残る。
+    # 2026-12 の gcp-networking 再生成のレビュー）
+    _plain_rx = r'(?<![\w/}])["\']?(projects/\{[^}\s"\']+\}(?:/[A-Za-z]+/(?:\{[^}\s"\']+\}|\*(?![\w*])))*(?:/[A-Za-z]+(?![/\w{}]))?)["\']?'
     _plain = re.findall(_plain_rx, re.sub(r'`[^`]*`', '', desc or ''))
-    if _plain and not _fs and all(_cs(x) != _cs(f) for x in _plain):
-        cut = re.sub(r'[,:]?\s*(?:\b(?:in the format(?: of)?|Format|format is|such as|e\.g\.,?)\s*:?\s*)?' + _plain_rx, '', desc)
+    # 説明が projects/ 以外の書式（folders/ organizations/）も並べるときは、projects/ の書式だけを切ると「This may be, "folders/{folder}"」のように文が壊れる。
+    # 切らずに原文を残し、別ルートの書式を「In the text, ... name other routes」で名指す（下の _oth の規則。#2372〜#2420 でレビューが直した形）
+    _scoped = [x for x in re.findall(r'(?<![\w/])((?:projects|folders|organizations)/\{[^}\s"\']+\}(?:/[A-Za-z]+/\{[^}\s"\']+\})*(?:/[A-Za-z]+(?![/\w{}]))?)', re.sub(r'`[^`]*`', '', desc or ''))]
+    _multi = len({x.split('/')[0] for x in _scoped}) >= 2
+    if _plain and not _fs and not _multi and all(_cs(x) != _cs(f) for x in _plain):
+        cut = re.sub(r'[,:]?\s*(?:\b(?:in the format(?: of)?|Acceptable formats?|Examples?|Format|format is|such as|e\.g\.,?)\s*:?\s*)?' + _plain_rx, '', desc)
         cut = re.sub(r'\s+([.,;])', r'\1', re.sub(r'\.{2,}', '.', cut))
-        cut = re.sub(r'\s{2,}', ' ', cut).rstrip()
+        cut = _drop_stub(re.sub(r'\s{2,}', ' ', cut).rstrip())
         if cut and not cut.endswith('.'): cut += '.'
         if not re.search(_plain_rx, cut):
+            # 書式の違いが `locations` を `location` と書く誤記だけなら、別ルートとは言わない（2026-12 の gcp-networking 再生成のレビュー:
+            # networksecurity の `gatewaySecurityPolicies.rules.create` / `rules.get`）
+            if all(_cs(x.replace('/location/', '/locations/')) == _cs(f) for x in _plain):
+                return cut + f' Format for this method (from its `flatPath`): `{f}`. (Shortened from the Discovery description, whose resource-name format writes `location` instead of `locations`; this page shows the format from the method\'s `flatPath`.)'
             return cut + f' Format for this method (from its `flatPath`): `{f}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.)'
     # 説明が自ルートの書式と別ルートの書式を併記するときは、別ルートの書式を名指しし、同じ動詞で同じコレクション列の
     # flatPath を持つメソッドがあればその ID を添える（#1238 の Codex P1。原文は残し、Notes の '*' 項目で説明する）
@@ -826,6 +904,8 @@ def with_flat_form(m, pn, desc, meths=None):
     _sib = lambda x: _cs(x) != _cs(f) and any(o['m'] is not m and '.'.join(o['m']['id'].split('.')[-2:]) == _tail and flat_form(o['m'], pn)
                                             and _cs(flat_form(o['m'], pn)) == _cs(x) for o in (meths or {}).values())
     _oth = list(dict.fromkeys(x for x in _fs if _other(x) or _sib(x)))
+    if not _fs and _multi:
+        _oth = list(dict.fromkeys(x for x in _scoped if _cs(x) != _cs(f)))
     if _oth:
         # 同じリソース・動詞（ID の末尾 2 区間）→ 同じ動詞 → 単数リソースの動詞（`get` と `getCmekConfig`、`patch` と
         # `updateCmekConfig`）の順に、コレクション列が一致するメソッドを探し、1 件に絞れたときだけ ID を添える
@@ -840,12 +920,32 @@ def with_flat_form(m, pn, desc, meths=None):
         _named = ', '.join(f'`{x}`' + _route(x) for x in _oth) + (' name other routes' if len(_oth) > 1 else ' names another route')
         # 説明の書式がすべて別ルートのものなら、このメソッドの書式を欄の先頭に置き、原文は後ろに引用として回す
         # （冒頭の「Required. ... of the form <別ルート>」を先に読むと別ルートに送られる。#1240 の Codex P1）
-        if set(_fs) <= set(_oth):
+        if _fs and set(_fs) <= set(_oth):
             _req = re.match(r'\s*Required\.\s*', desc)
-            return ('Required. ' if _req else '') + f'Format for this method (from its `flatPath`): `{f}`. The Discovery description reads "{desc[_req.end():] if _req else desc}"; ' + \
+            # 引用は Discovery の原文から取る（`outonly_cell` が Output only を「Required in the URL: ...」に書き換えた後の文を「Discovery description reads」に入れると、
+            # 原文に無い文を引用符で囲むことになる）
+            _q = orig if orig and orig != desc else desc
+            _qr = re.match(r'\s*Required\.\s*', _q)
+            _pfx = 'Required. ' if _req else ('Required in the URL: names the resource that this method acts on. ' if desc.startswith('Required in the URL: names the resource that this method acts on. ') else '')
+            return _pfx + f'Format for this method (from its `flatPath`): `{f}`. The Discovery description reads "{_q[_qr.end():] if _qr else _q}"; ' + \
                 'in it, ' + _named + ', not this method (see Notes).'
-        return desc + f' Format for this method (from its `flatPath`): `{f}`. In the text, ' + _named + ', not this method (see Notes).'
-    return desc + f' Format for this method (from its `flatPath`): `{f}`.'
+        return _endsent(desc) + f' Format for this method (from its `flatPath`): `{f}`. In the text, ' + _named + ', not this method (see Notes).'
+    return _endsent(desc) + f' Format for this method (from its `flatPath`): `{f}`.'
+
+
+def _drop_stub(cut):
+    """書式を外した後に残る、目的語の無い文（「Must be.」「It matches pattern.」「Format:.」）を外す（2026-12 の gcp-networking 再生成のレビュー:
+    networksecurity の addressGroups、networkservices の lbTcpExtensions）。"""
+    cut = re.sub(r'\s+in the following format\s*:?\s*\.$', '.', cut)
+    out = re.sub(r'(?:(?<=[.;])|^)\s*(?:It |This )?(?:[Mm]ust be|[Ss]hould be|[Mm]atches pattern|must match(?: the)? pattern|[Ff]ormat(?: is)?)(?: in the format(?: of)?| of the form)?\s*:?\s*\.(?=\s|$)', '', cut)
+    return re.sub(r'\s{2,}', ' ', out).strip()
+
+
+def _endsent(desc):
+    """説明の末尾に句点が無ければ足す（`Format: projects/.../{outboundEndpoint}` の後に「Format for this method」の文が続くと、2 つの文が
+    つながって読める。2026-12 の gcp-networking 再生成のレビューで 58 箇所を手で補った）。"""
+    d = (desc or '').rstrip()
+    return d if not d or d.endswith(('.', '!', '?')) else d + '.'
 
 
 _SCOPE_RX = re.compile(r'\b(?:(?:in|under) (?:a|the)(?: given| specified)?(?: parent)? project(?: and location)?|for the admin project)\b')
@@ -868,6 +968,23 @@ def _scope_parent(m):
     return (mo, f) if f else None
 
 
+def _created_fix(m):
+    """`Creates a new X in ...` の X が parent（pattern の最後のコレクション）そのもので、要求本文の型が X で始まる別の型（X + Rule 等）のとき、
+    (X, 要求本文の型) を返す（2026-12 の gcp-networking 再生成のレビュー: `gatewaySecurityPolicies.rules.create` の説明は
+    「Creates a new GatewaySecurityPolicy」だが、作るのは GatewaySecurityPolicyRule）。該当しなければ None。"""
+    mo = re.match(r'\s*Creates? (?:a )?(?:new )?([A-Z][A-Za-z0-9]*)\b', m.get('description') or '')
+    rq = (m.get('request') or {}).get('$ref') or ''
+    pat = ((m.get('parameters') or {}).get('parent') or {}).get('pattern') or ''
+    cols = [x for x in pat.strip('^$').split('/') if re.fullmatch(r'[A-Za-z]+', x)]
+    if not mo or not rq or not cols:
+        return None
+    x = mo.group(1)
+    last = cols[-1][0].upper() + cols[-1][1:]
+    if rq != x and rq.startswith(x) and (last == x + 's' or last == x[:-1] + 'ies' or last == x + 'es'):
+        return x, rq
+    return None
+
+
 def scope_corr(m):
     """_scope_parent に当たるメソッドの説明の範囲の語句を、pattern が受け付ける親に置き換えた概要を返す（原文は scope_notes で Notes に残す）。"""
     r = _scope_parent(m)
@@ -875,6 +992,10 @@ def scope_corr(m):
         return None
     mo, f = r
     desc = one_line(m.get('description'))
+    _cf = _created_fix(m)
+    if _cf:
+        desc = re.sub(r'\b' + re.escape(_cf[0]) + r'\b', _cf[1], desc, count=1)
+        mo = _SCOPE_RX.search(desc)
     rep_ = f'for the admin project, in the parent `{f}`' if mo.group(0) == 'for the admin project' else f'in the parent `{f}`'
     return esc(desc[:mo.start()]) + rep_ + esc(desc[mo.end():]) + ' (Corrected from the Discovery document; the original description is quoted in Notes.)'
 
@@ -887,7 +1008,8 @@ def scope_notes(onpage, meths):
             continue
         out.append(f'- Corrected from the Discovery document: the description of `{mid}` is "{one_line(m.get("description"))}", '
                    f'but the path pattern of `parent` is `{m["parameters"]["parent"]["pattern"]}`, so a call covers only that parent; '
-                   'the summary of this method on this page names that parent.')
+                   'the summary of this method on this page names that parent'
+                   + (f' and the resource it creates (`{_created_fix(m)[1]}`, the request type; the original text says {_created_fix(m)[0]}).' if _created_fix(m) else '.'))
     return out
 
 
@@ -1684,7 +1806,7 @@ REST_ERRATA += [
 
 # 生成に使った Discovery document の版（`_/tools/gcp/data/discovery/*.json` の 537 件は、取得日 2026-11-14 時点で
 # google-api-python-client のタグ v2.202.0 の同梱ファイルと git blob が一致することを確認済み。#1238 の Codex P1）
-DISC_PIN = ('google-api-python-client', 'v2.202.0', 'ff2498706a01b02e92e687e892d14c84772c5107')
+DISC_PIN = ('google-api-python-client', 'v2.204.1', 'e891d4cc165f399f9f2619e4ad62095154e634a7')
 
 def disc_pin(name, used, revs):
     """Notes の 1 行目に、生成元の Discovery document のファイル・タグ・commit と各版の revision を出す。"""
@@ -2421,6 +2543,10 @@ SRC_FIX = [
 # 原文は googleapis commit 97f6460（bigtableadmin / datastore / firestore / google.rpc の同型の訂正と同じ commit）の各 proto。表のセルも原典の形に戻す
 _GA97 = 'https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/'
 _DP_WT = (_GA97 + 'google/cloud/dataproc/v1/workflow_templates.proto')
+# monitoring.v1 の MonitoredProject の name の説明は「...{MONITORED_PROJECT_ID_OR_NUMBER}Authorization requires」と文の区切りを欠く（原文の誤り。レビューで句点と空白を足した）
+SRC_FIX += [
+    ('monitoring', '{MONITORED_PROJECT_ID_OR_NUMBER}Authorization requires', '{MONITORED_PROJECT_ID_OR_NUMBER}. Authorization requires', ''),
+]
 SRC_FIX += [
     ('dataproc', 'Values in maps can be referenced by key:', 'Values in maps can be referenced by key (brackets restored from the source proto; see Notes):',
      'Corrected from the source proto: in the `fields` description of `TemplateParameter` the Discovery document lost the square brackets of the field path '
@@ -2529,14 +2655,21 @@ _NB = _life_q('notebooks', _NB_Q1, _NB_Q2, _NB_Q3)
 _NB_UM_DATES = 'user-managed notebooks: deprecated January 16, 2024, shutdown April 14, 2025'
 assert _NB_UM_DATES in _NB['dates'], _NB['dates']
 _NB_DISC = json.load(open(os.path.join(DATA, 'discovery', 'notebooks.v1.json'), encoding='utf-8'))
-_NB_RT = _NB_DISC['schemas']['Runtime']['description']
+# notebooks v1 の `Runtime` は Discovery の版によって無い（google-api-python-client v2.204.1 で消えた）。ある版でだけ引用する
+_NB_RT = _NB_DISC['schemas'].get('Runtime', {}).get('description')
 _NB_MIG = _NB_DISC['resources']['projects']['resources']['locations']['resources']['instances']['methods']['migrate']['description']
-assert _NB_RT == 'The definition of a Runtime for a managed notebook instance.', _NB_RT
+assert _NB_RT in (None, 'The definition of a Runtime for a managed notebook instance.'), _NB_RT
+_NB_RT_Q = f'`Runtime` is "{_NB_RT}" and ' if _NB_RT else ''
+# `gcloud notebooks` の runtimes / instances / environments は 595.0.0 で削除された（gcloud release notes）。
+# 同梱のコマンド一覧に instances が無ければ、残るのが locations だけであることを書く
+_NB_CMDS = open(os.path.join(DATA, 'cmds.txt'), encoding='utf-8').read().split('\n')
+_NB_GONE = 'gcloud notebooks instances' not in _NB_CMDS
+if _NB_GONE: assert 'gcloud notebooks locations list' in _NB_CMDS
 assert _NB_MIG == 'Migrates an existing User-Managed Notebook to Workbench Instances.', _NB_MIG
 _NB_HEAD = ('Lifecycle (Vertex AI Workbench managed notebooks and user-managed notebooks only, not Workbench instances): the Agent Platform deprecations page '
             f'says "{_NB_Q1}" and "{_NB_Q2}", lists user-managed notebooks with the same dates (deprecated January 16, 2024, shutdown April 14, 2025), and says '
             f'"{_NB_Q3}" ({_life_src(_NB)}; the page still uses the future tense after that date). The successor is {_NB["successor"]}, which continue')
-NOTEBOOKS_LIFE = (_NB_HEAD + f'. In the v1 Discovery document, `Runtime` is "{_NB_RT}" and `instances.migrate` "{_NB_MIG}"; the v2 `instances` methods '
+NOTEBOOKS_LIFE = (_NB_HEAD + f'. In the v1 Discovery document, {_NB_RT_Q}`instances.migrate` {"" if _NB_RT else "is "}"{_NB_MIG}"; the v2 `instances` methods '
                   '(Workbench instances; a method whose `Versions` line lists v2 shows the v2 URL) continue. The Discovery documents do not say which product '
                   'the other v1 resources belong to')
 REST_ERRATA += [('notebooks', re.compile(r'\A'), NOTEBOOKS_LIFE)]
@@ -2566,8 +2699,10 @@ REST_ERRATA += [
 ]
 # gcloud notebooks は v1 / v1beta1、gcloud workbench は v2 を呼ぶ（同梱 gcloud の api_lib の ApiVersionSelector）。workbench には出さない
 NOTEBOOKS_GCLOUD_LIFE = (_NB_HEAD + '. `gcloud notebooks` calls the Notebooks API v1 (GA) or v1beta1 (alpha, beta) (`ApiVersionSelector` in '
-                         f'`googlecloudsdk/api_lib/notebooks/util.py` of Google Cloud CLI {GCLOUD_VER}); in the v1 Discovery document, `Runtime` is "{_NB_RT}" '
-                         f'and `instances.migrate` "{_NB_MIG}". `gcloud workbench` calls v2 (`googlecloudsdk/api_lib/workbench/util.py`), the version of '
+                         f'`googlecloudsdk/api_lib/notebooks/util.py` of Google Cloud CLI {GCLOUD_VER}); in the v1 Discovery document, {_NB_RT_Q}'
+                         f'`instances.migrate` {"" if _NB_RT else "is "}"{_NB_MIG}". ' + ('The Google Cloud CLI 595.0.0 release notes (2026-12-08) say "Removed gcloud notebooks runtimes, '
+                         'gcloud notebooks instances and gcloud notebooks environments command groups"; `gcloud notebooks` keeps `locations list`. ' if _NB_GONE else '')
+                         + f'`gcloud workbench` calls v2 (`googlecloudsdk/api_lib/workbench/util.py`), the version of '
                          'Workbench instances')
 # gcloud のグループの全ページの Notes に出す lifecycle の行
 GCLOUD_LIFE = {'composer': COMPOSER_LIFE, 'notebooks': NOTEBOOKS_GCLOUD_LIFE}
@@ -2915,9 +3050,88 @@ def _a2a_note(text):
             '(the part after `/a2a/`, without the suffix that `path` adds), is: ' + '; '.join(bad) + '. The descriptions in the table are verbatim')
 
 
+_PT_ADDS = [
+    ('pageToken', re.compile(r' In the REST JSON response the field is `nextPageToken` \(`[^`]+`\); pass its value as `pageToken`\.'),
+     '"In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."'),
+    ('pageSize', re.compile(r' In the REST JSON response the field is `nextPageToken` \(`[^`]+`\)\.'),
+     '"In the REST JSON response the field is `nextPageToken` (...)."'),
+    ('nextPageToken', re.compile(re.escape(' In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name).')),
+     '"In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."'),
+    ('nextPageToken', re.compile(re.escape(' In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter).')),
+     '"In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter)."'),
+    ('nextPageToken', re.compile(re.escape(' In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name).')),
+     '"In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."'),
+]
+
+_NPT_QUERY = ' In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name).'
+_NPT_BODY = ' In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name).'
+# discoveryengine の search / searchLite は POST。配布ページで手直しした文をそのまま生成する（PR #3965 のレビュー）
+_NPT_SEARCH = (' In REST, `servingConfigs.search` and `servingConfigs.searchLite` are POST methods, so pass the value as the `pageToken` field in the '
+               'JSON request body (`SearchRequest`) of the next request, not as a query parameter (`page_token` is the proto field name).')
+_PT_ADDS.append(('nextPageToken', re.compile(re.escape(_NPT_SEARCH)),
+                 'the sentence that starts "In REST, `servingConfigs.search` and `servingConfigs.searchLite` are POST methods"'))
+
+_PT_PLACES = {}
+def page_token_places(api, schema):
+    """その型を応答に持つメソッド（API の全版）ごとに (pageToken がクエリ, pageToken が要求本文) を返す。"""
+    if api not in _PT_PLACES:
+        out = {}
+        for f in sorted(glob.glob(f'{DATA}/discovery/{api}.*.json')):
+            d = json.load(open(f, encoding='utf-8'))
+            todo = [d]
+            while todo:
+                r = todo.pop()
+                todo += list((r.get('resources') or {}).values())
+                for m in (r.get('methods') or {}).values():
+                    req = (d.get('schemas') or {}).get((m.get('request') or {}).get('$ref')) or {}
+                    out.setdefault((m.get('response') or {}).get('$ref'), []).append(
+                        ('pageToken' in (m.get('parameters') or {}), 'pageToken' in (req.get('properties') or {})))
+        _PT_PLACES[api] = out
+    return _PT_PLACES[api].get(schema, [])
+
+def pagetoken_notes(text):
+    """生成器が pageToken / pageSize / nextPageToken の行に足した REST の名前の補足を Notes で開示する（足した文は Discovery に無い。
+    2026-12 の gcp-networking 再生成のレビュー: vpcaccess の REST、apim / ids / networksecurity の rest-schemas）。"""
+    out = []
+    for fld, rx, quote in _PT_ADDS:
+        owners, cur = [], None
+        for ln in text.split('\n'):
+            mh = re.match(r'### `([^`]+)`(?: parameters| fields)?(?: \([^)]*\))?$', ln)
+            if mh: cur = mh.group(1); continue
+            if cur and ln.startswith(f'| `{fld}` |') and rx.search(ln) and cur not in owners: owners.append(cur)
+        if not owners: continue
+        rest = fld != 'nextPageToken'
+        who = (f'`{owners[0]}`' if len(owners) == 1 else ', '.join(f'`{o}`' for o in owners[:-1]) + f' and `{owners[-1]}`') if len(owners) <= 6 else f'{len(owners)} {"methods" if rest else "types"} (`{owners[0]}` … `{owners[-1]}`)'
+        if 'searchLite' in quote:
+            req = ' and '.join(f'`{o[:-len("Response")]}Request`' for o in owners)
+            out.append(f'- Added to the Discovery description: the `{fld}` row{"s" if len(owners) > 1 else ""} of {who} end{"" if len(owners) > 1 else "s"} with {quote}; the Discovery description'
+                       + ('s do' if len(owners) > 1 else ' does') + ' not say this. It follows from the same Discovery document, where both methods are POST and '
+                       f'`pageToken` is a field of {req}, not a query parameter.')
+            continue
+        out.append(f'- Added to the Discovery description: the `{fld}` row{"s" if len(owners) > 1 else ""} of {who} end{"" if len(owners) > 1 else "s"} with {quote}; the Discovery description'
+                   + ('s do' if len(owners) > 1 else ' does') + ' not say this. '
+                   + ('The name and the response type come from the same method in the Discovery document.' if rest else 'It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.' if 'request body' in quote else 'It restates the `pageToken` query parameter that the list methods define in the same Discovery document.'))
+    # 非推奨のフィールドの行に足した移行先の REST JSON の名前（rest_name_note）も開示する（networksecurity の `wildfireInlineMlSettings`）
+    owners, cur = [], None
+    for ln in text.split('\n'):
+        mh = re.match(r'### `([^`]+)` fields(?: \([^)]*\))?$', ln)
+        if mh: cur = mh.group(1); continue
+        mr = re.match(r'\| `([^`]+)` \|', ln)
+        if cur and mr and ' REST JSON field name of the replacement' in ln and f'{cur}.{mr.group(1)}' not in owners: owners.append(f'{cur}.{mr.group(1)}')
+    if owners:
+        who = ', '.join(f'`{o}`' for o in owners[:-1]) + f' and `{owners[-1]}`' if len(owners) > 1 else f'`{owners[0]}`'
+        out.append(f'- Added to the Discovery description: the {who} row{"s end" if len(owners) > 1 else " ends"} with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) '
+                   'field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.')
+    return out
+
+
 def page_notes(text, name=''):
     """生成済み本文から、上流 Discovery の欠落・置換に関する Notes 行を返す。"""
-    n = [f'- {t}.' for api, trig, t in REST_ERRATA if api in (name, '*') and (trig.search(text) if isinstance(trig, re.Pattern) else trig in text)]
+    n = pagetoken_notes(text) + [f'- {t}.' for api, trig, t in REST_ERRATA if api in (name, '*') and (trig.search(text) if isinstance(trig, re.Pattern) else trig in text)]
+    # 「single resource such as `cmekConfig`」の例は、そのページに cmekConfig のメソッドがあるときだけ書く（無いページでは読者が例を特定できない。
+    # 2026-12 の gcp-networking 再生成のレビュー: networksecurity）
+    if not re.search(r'[Cc]mekConfig', text):
+        n = [x.replace(', or for a single resource such as `cmekConfig` the matching `get...` / `update...` method', '') for x in n]
     if name == 'aiplatform' and 'a2aEndpoint' in text:
         _an = _a2a_note(text)
         if _an:
@@ -2968,7 +3182,11 @@ def enum_of(p):
         if m: return f'`{x}` (deprecated; use `{m.group(1)}`, see Notes)'
         if (i < len(dp) and dp[i]) or d.lower().startswith('deprecated'): return f'`{x}` (deprecated, see Notes)'
         return f'`{x}`'
-    dflt = ''.join(f' `{x}` defaults to `{m.group(1)}`.' for x, d in zip(e, ds) for m in [_ENUM_DEF_RE.search(d)] if m and m.group(1) in e)
+    # フィールドの説明が既定値を（条件付きで）述べていれば、値の説明から引いた「`X` defaults to `Y`.」を足さない。足すと説明と重複し、
+    # 条件（`policy_mode = PRESET` のときだけ等）の無い断定になる（2026-12 の gcp-networking 再生成のレビュー: networkconnectivity の Hub）
+    _fd = (p.get('description') or '') + ' ' + ((p.get('items') or {}).get('description') or '')
+    dflt = ''.join(f' `{x}` defaults to `{m.group(1)}`.' for x, d in zip(e, ds) for m in [_ENUM_DEF_RE.search(d)] if m and m.group(1) in e
+                   and not re.search(r'\b[Dd]efaults? to `?' + re.escape(m.group(1)) + r'\b', _fd))
     return ' Values: ' + ', '.join(one(i, x) for i, x in enumerate(e)) + '.' + dflt
 
 def sig(s):
@@ -3027,13 +3245,19 @@ def gen_rest():
                 # 同じ API の別メソッドと URL テンプレートが同じで flatPath だけが違う場合は、このメソッドの実ルートを示す
                 # （path 変数の説明が複数の種類のリソース名を挙げ、どちらを展開するか説明だけでは決まらないものに限る）
                 _pv = [p.get('description') or '' for p in (m.get('parameters') or {}).values() if p.get('location') == 'path']
-                if any(re.search(r'\b(?:either|OR)\b', x) for x in _pv) and m.get('flatPath') and m['path'] in url and any(o['m'] is not m and o['m'].get('httpMethod') == m['httpMethod'] and o['m'].get('path') == m['path']
+                if (any(re.search(r'\b(?:either|OR)\b', x) for x in _pv) or mid.startswith(ROUTE_NOTE_APIS)) and m.get('flatPath') and m['path'] in url and any(o['m'] is not m and o['m'].get('httpMethod') == m['httpMethod'] and o['m'].get('path') == m['path']
                                                                   and o['m'].get('flatPath') != m['flatPath'] for o in meths.values()):
                     L.append(f'- Route of this method (from its `flatPath`; another method shares the URL template above): `{m["httpMethod"]} {url.replace(m["path"], m["flatPath"])}`')
                 # google.cloud.location.Locations の共通説明は「name が空なら公開ロケーション」と書くが、REST ルートの name は必須のパス変数
                 _np = (m.get('parameters') or {}).get('name') or {}
                 if mid.endswith('.locations.list') and 'If `name` is empty' in (m.get('description') or '') and _np.get('location') == 'path':
-                    L.append('- In the REST route above, `name` is a required path variable: set it to the project (`projects/{project}`, path pattern `' + (_np.get('pattern') or '') + '`). The Discovery document defines no URL for the empty-`name` case in the description above.')
+                    # 親は pattern の先頭のコレクションから決める（`organizations.locations.list` の pattern は `^organizations/[^/]+$` で、
+                    # 「set it to the project」は誤り。2026-12 の gcp-networking 再生成のレビュー）
+                    _top = re.match(r'\^?([a-z][A-Za-z]*)/', _np.get('pattern') or '')
+                    _tc = _top.group(1) if _top else 'projects'
+                    _tn = {'projects': 'project', 'organizations': 'organization', 'folders': 'folder', 'billingAccounts': 'billing account'}.get(_tc, _tc[:-1] if _tc.endswith('s') else _tc)
+                    _tv = {'billingAccounts': 'billingAccount'}.get(_tc, _tc[:-1] if _tc.endswith('s') else _tc)
+                    L.append(f'- In the REST route above, `name` is a required path variable: set it to the {_tn} (`{_tc}/{{{_tv}}}`, path pattern `' + (_np.get('pattern') or '') + '`). The Discovery document defines no URL for the empty-`name` case in the description above.')
                 if mid in META_UPLOAD:
                     _rq0 = (m.get('request') or {}).get('$ref')
                     L.append(f'- Upload URI: the two MIME parts described above are the `uploadType=multipart` form. With `uploadType=resumable`, the request that starts the session carries the `{_rq0}` configuration as its JSON body, and the data is sent to the session URI that the response returns (see the Media upload lines below).')
@@ -3107,14 +3331,35 @@ def gen_rest():
                         _r = (mm.get('request') or {}).get('$ref')
                         if _r: _fs[vv] = set((((_dv[vv].get('schemas') or {}).get(_r) or {}).get('properties') or {}).keys())
                     if len(_fs) > 1 and len({frozenset(x) for x in _fs.values()}) > 1:
-                        _all = set().union(*_fs.values()); _grp = {}
+                        _all = set().union(*_fs.values()); _grp = {}; _ogrp = {}
+                        # 版の型で `Output only` と定義されたフィールドは、要求本文に送るフィールドではない（2026-12 の gcp-networking 再生成のレビュー:
+                        # networksecurity の `explicitPrivateServiceConnectAttachment` を「Request body fields」に並べていた）。持つ版すべてで
+                        # Output only のものは、応答のフィールドとして別の行に書く
+                        def _oo(vv, f):
+                            _pr = ((((_dv[vv].get('schemas') or {}).get((_mv[vv].get('request') or {}).get('$ref')) or {}).get('properties') or {}).get(f)) or {}
+                            return bool(_pr.get('readOnly')) or bool(re.match(r'\s*(?:\[Output only\]|Output only\b)', _pr.get('description') or ''))
                         for f in sorted(_all):
                             hv = tuple(vv for vv in _fs if f in _fs[vv])
-                            if len(hv) < len(_fs): _grp.setdefault(hv, []).append(f)
+                            if len(hv) < len(_fs):
+                                (_ogrp if all(_oo(vv, f) for vv in hv) else _grp).setdefault(hv, []).append(f)
                         _parts = []
                         for hv, fl in sorted(_grp.items(), key=lambda kv: (len(kv[0]), kv[0])):
                             _parts.append(', '.join(f'`{f}`' for f in fl[:12]) + (f' and {len(fl) - 12} more' if len(fl) > 12 else '') + f' ({", ".join(hv)} only)')
-                        L.append('- Request body fields that not every version has (Discovery documents): ' + '; '.join(_parts) + '. Send only the fields of the version you call.')
+                        if _parts:
+                            L.append('- Request body fields that not every version has (Discovery documents): ' + '; '.join(_parts) + '. Send only the fields of the version you call.')
+                        _oparts, _on = [], 0
+                        for hv, fl in sorted(_ogrp.items(), key=lambda kv: (len(kv[0]), kv[0])):
+                            _on += len(fl)
+                            _oparts.append(', '.join(f'`{f}`' for f in fl[:12]) + (f' and {len(fl) - 12} more' if len(fl) > 12 else '')
+                                           + f' ({", ".join(hv)} only; defined as `Output only` in the {", ".join(hv)} schema, so do not send '
+                                           + ('them' if len(fl) > 1 else 'it') + ' in a request body)')
+                        if _oparts:
+                            _ol = 'Output-only response field' + ('s' if _on > 1 else '') + ' that not every version has (Discovery documents): ' + '; '.join(_oparts) + '.'
+                            # 要求本文のフィールドの行があれば同じ行に続ける（行を増やすと paginate() の行数が変わり、分割ページの境界が動く）
+                            if _parts:
+                                L[-1] += ' ' + _ol
+                            else:
+                                L.append('- ' + _ol)
                 # パラメータ表はテンプレートの ## Options / Props に置く（ページ組み立て時に OPTSEP で分ける）
                 P = []
                 if m.get('parameters'):
@@ -3137,7 +3382,32 @@ def gen_rest():
                         if p.get('format') == 'google-fieldmask':
                             # 説明の例文がパラメータ自身の名前（`update_mask`）を挙げることがある。フィールドのパスではないので一覧から外す（#1372 の Codex P0）
                             _self = {pn, re.sub(r'([A-Z])', lambda _m: '_' + _m.group(1).lower(), pn)}
-                            _snake = list(dict.fromkeys(x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', p.get('description') or '') if '_' in x and x not in _self))
+                            # 要求本文の型そのものの名前（`vpc_flow_logs_config`、`intercept_deployment.description` の先頭）は、リソースを包む名前で
+                            # FieldMask の経路ではない（経路はリソースからの相対。2026-12 の gcp-networking 再生成のレビュー: networkmanagement の
+                            # `vpcFlowLogsConfig` を送る経路として挙げていた）
+                            _rqs = re.sub(r'(?<!^)([A-Z])', lambda _m: '_' + _m.group(1).lower(), (m.get('request') or {}).get('$ref') or '').lower()
+                            if _rqs:
+                                _self |= {x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', p.get('description') or '') if x == _rqs or x.startswith(_rqs + '.')}
+                            _fd = p.get('description') or ''
+                            # 説明に `updateMask=output_config` のような例があれば、その経路だけを挙げる（`trace_sink` のようなラッパー名・更新できない `writer_identity` を並べない）
+                            _ex = [x.strip() for e in re.findall(r'`updateMask=([^`\s]+)`', _fd) for x in e.split(',')]
+                            _snake = list(dict.fromkeys(x for x in _ex if '_' in x and x not in _self))
+                            # 説明が「(e.g. `description`; *not* `intercept_deployment.description`)」のように否定で挙げる経路は、送る経路ではない
+                            # （2026-12 の gcp-networking 再生成のレビュー: `interceptDeployment.description` を送る経路として挙げていた）。
+                            # 否定の経路があれば、それ以外に挙がる経路（リソースからの相対パス）だけを示す
+                            _neg = set(re.findall(r'\*?\bnot\b\*?\s*`([a-z][a-z0-9_.]*)`', _fd))
+                            if _neg and not _snake:
+                                _rel = list(dict.fromkeys(x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', _fd) if x not in _neg and x not in _self))
+                                if _rel:
+                                    _pt += ' In the REST URL, send each path in lowerCamelCase, relative to the resource: ' + ', '.join(
+                                        '`' + re.sub(r'_([a-z0-9])', lambda _m: _m.group(1).upper(), x) + '`' for x in _rel) + '.'
+                                _snake = ['']  # 下の一般規則（否定の経路を拾う）を当てない
+                            _snake = [x for x in _snake if x]
+                            if not _snake and not _neg:
+                                _snake = list(dict.fromkeys(x for x in re.findall(r'`([a-z][a-z0-9_.]*)`', _fd) if '_' in x and x not in _self))
+                            if not _snake and not _neg:
+                                # コードスパンの無い平文の `profile_bytes and labels fields are supported`（`field_mask.proto` のような拡張子付きの語は除く）
+                                _snake = list(dict.fromkeys(x for x in re.findall(r'(?<![\w`.])([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?![\w`]|\.[a-z])', _fd) if x not in _self))
                             if _snake:
                                 _pt += ' In the REST URL, send each path in lowerCamelCase: ' + ', '.join('`' + re.sub(r'_([a-z0-9])', lambda _m: _m.group(1).upper(), x) + '`' for x in _snake) + ' (see Notes).'
                         if (mid, pn) in PARAM_SEE_NOTE:
@@ -3170,11 +3440,11 @@ def gen_rest():
                             _d1 = _d0.replace('Full resource name of parent data store.', 'Full resource name of the parent Engine (corrected from the Discovery document, which names a data store; see Notes).').replace('The data store resource name.', 'The Engine resource name (corrected from the Discovery document, which names a data store; see Notes).')
                             if _d1 != _d0: p = dict(p, description=_d1)
                             else: _pt += ' For this method `parent` is an Engine (corrected from the Discovery document, which names a data store; see Notes).'
-                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {'conditional' if (mid, pn) in OPT_PATH_ALT else ('yes' if nested_req(mid, pn) else req_of(p, '.' in pn))} | {(' '.join(PARAM_CORR[(mid, pn)]) if isinstance(PARAM_CORR[(mid, pn)], tuple) else PARAM_CORR[(mid, pn)] + ' (Corrected from the Discovery document; the original description is quoted in Notes.)') if (mid, pn) in PARAM_CORR else cell(with_flat_form(m, pn, outonly_cell(p, opt_path_desc(mid, pn, p, one_line(p.get("description"), 300))), meths))}{_pt}{enum_of(p)} |')
+                        P.append(f'| `{pn}` | {p.get("location", "")} | {tcell(p)} | {'conditional' if (mid, pn) in OPT_PATH_ALT else ('yes' if nested_req(mid, pn) else req_of(p, '.' in pn))} | {(' '.join(PARAM_CORR[(mid, pn)]) if isinstance(PARAM_CORR[(mid, pn)], tuple) else PARAM_CORR[(mid, pn)] + ' (Corrected from the Discovery document; the original description is quoted in Notes.)') if (mid, pn) in PARAM_CORR else _dot_before(cell(with_flat_form(m, pn, outonly_cell(p, opt_path_desc(mid, pn, p, one_line(p.get("description"), 300))), meths, one_line(p.get("description"), 300))), _pt)}{_pt}{enum_of(p)} |')
                 blocks.append((gk, '\n'.join(L) + (OPTSEP + '\n'.join(P) if P else '')))
-        pages = paginate(blocks)
+        pages, _rfns = pin_pages('rest', name, blocks, lambda k, x: x.split('`', 2)[1])
         for i, pb in enumerate(pages, 1):
-            fn = f'{name}.md' if len(pages) == 1 else f'{name}-{i}.md'
+            fn = _rfns[i - 1]
             used = sorted({v for k, _ in pb for mid in groups[k] for v in meths[mid]['v']}, key=vkey, reverse=True)
             src = src_url(name, used[0])
             srcs = ', '.join(src_url(name, v) for v in used)
@@ -3190,6 +3460,11 @@ def gen_rest():
             # 優先版（vers[0]）にあるメソッドを例に使う（停止済みの旧版だけのメソッドを例にしない。#1405 の Codex P0: jobs の v3）
             _live = [mid for mid in _live if vers[0] in (meths[mid].get('mv') or {vers[0]: 1})] or _live
             ex = next(((mid, meths[mid]) for mid in _live if meths[mid]['m']['httpMethod'] == 'GET'), None) or next(((mid, meths[mid]) for mid in _live), None)
+            # `### Example request` はページの最後のメソッドの節の直後に置かれるため、最後のメソッドが GET ならその要求行にする（別のリソースの
+            # メソッドの例が無関係なメソッドの直下に置かれ、そのメソッドの例に読めた。2026-12 の gcp-networking 再生成のレビュー: networksecurity-1）
+            # （リソースの `get` に限る。`operations.list` 等の一覧はそのまま先頭の GET にする）
+            if onpage and onpage[-1] in _live and onpage[-1].endswith('.get') and meths[onpage[-1]]['m']['httpMethod'] == 'GET':
+                ex = (onpage[-1], meths[onpage[-1]])
             opts = []
             for _, t in pb:
                 sg, _sep, op = t.partition(OPTSEP)
@@ -3255,8 +3530,13 @@ def gen_rest():
                             _k = f'{_r} ({_v})' if f'{_r} ({_v})' in schemas else next((k for k in schemas if k.split(' ')[0] == _r and _v in svers.get(k, [])), _r)
                             if _k not in _keys: _keys.append(_k)
                         _vr = ' \x01' + '\x02'.join(_keys) + '\x01'
-                    _npt = (' In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name).'
-                            if pn == 'nextPageToken' and re.search(r'`page_token`|\b\w+Request\.page_token\b', p.get('description') or '') else '')
+                    _npt = ''
+                    if pn == 'nextPageToken' and re.search(r'`page_token`|\b\w+Request\.page_token\b', p.get('description') or ''):
+                        _rm = page_token_places(name, nm)
+                        _q, _b = any(x[0] for x in _rm), any(x[1] for x in _rm)
+                        if _b and not _q: _npt = _NPT_SEARCH if name == 'discoveryengine' and nm.endswith('SearchResponse') else _NPT_BODY
+                        elif _q and not _b: _npt = _NPT_QUERY
+                        elif not _rm: _npt = _NPT_QUERY  # この型を直接返すメソッドが無い型は従来どおり
                     # 説明が応答側の proto 名（"Token that can be sent as `next_page_token`"）で次の要求に渡す名前を書くもの（#1470 r1 の Codex P1: apigee）
                     # 補うのは、この型を応答に持つメソッドに `pageToken` パラメーターがある場合だけ（Discovery で確かめられる範囲）
                     if pn == 'nextPageToken' and not _npt and re.search(r'\bnext_page_token\b', p.get('description') or '') and any(
@@ -3281,8 +3561,8 @@ def gen_rest():
             elif s.get('type') and s['type'] != 'object': L.append(f'- Type: {s["type"]}')
             if s.get('additionalProperties'): L.append(f'- Map values: {tcell(s["additionalProperties"])}')
             sb.append((sn, '\n'.join(L) + (OPTSEP + '\n'.join(P) if P else '')))
-        _pages = paginate(sb)
-        _file_of = {sn: (f'{name}.md' if len(_pages) == 1 else f'{name}-{i}.md') for i, pb in enumerate(_pages, 1) for sn, _ in pb}
+        _pages, _sfns = pin_pages('rest-schemas', name, sb, lambda k, x: k)
+        _file_of = {sn: _sfns[i] for i, pb in enumerate(_pages) for sn, _ in pb}
         def _vlink(m, fn_here):
             out = []
             for k in m.group(1).split('\x02'):
@@ -3293,7 +3573,7 @@ def gen_rest():
             return ('(definition for this version: ' if len(out) == 1 else '(definitions by version: ') + ', '.join(out) + ')'
         for i, pb in enumerate(_pages, 1):
             n = len(_pages)
-            fn = f'{name}.md' if n == 1 else f'{name}-{i}.md'
+            fn = _sfns[i - 1]
             # 型の見出しの版（優先版）に加え、「same fields in ...」に挙げる版（svers）も生成元に含める。分割したページでは、そのページに
             # 見出しの無い版が本文の注記と型の定義リンクにだけ現れ、生成元の説明・固定リンク・source から落ちていた（#1362 の Codex P1: metastore の v1alpha）
             used = sorted({v for sn, _ in pb for v in [schemas[sn][0]] + list(svers.get(sn, []))}, key=vkey, reverse=True)
@@ -3307,26 +3587,25 @@ def gen_rest():
                 L += [sg, '']
                 if op: opts.append((sg.split('\n', 1)[0][4:], op))
             sk = next((sn for sn, _ in pb if schemas[sn][1].get('properties')), None)
+            # その型の節に公式の例（Discovery の説明の例を引いた fence）が既にあれば生成例を足さない（AGENTS.md の gcp の例外は公式例の無い型に限る。
+            # 2026-12 の gcp-networking 再生成のレビューの P0: networkservices-2 の Policy）
+            if sk and '```' in dict(pb)[sk].partition(OPTSEP)[0]:
+                sk = None
             if sk:
                 shape = {pn: type_of(p) for pn, p in schemas[sk][1]['properties'].items()}
                 _og0 = oneofs_of(name, sk.split(' ')[0], svers.get(sk, [schemas[sk][0]]))
-                L += ['### Shape of `' + sk.split(' ')[0] + '`' + (f' ({schemas[sk][0]})' if ' ' in sk else ''), '', 'Generated from the Discovery schema (not in the official docs); values show each field type' + ('; it lists every field, including mutually exclusive ones (proto `oneof`; set at most one of each set, see the table)' if _og0 else '') + ':', '', fence(json.dumps(shape, indent=2), 'json'), '']
+                L += ['### Shape of `' + sk.split(' ')[0] + '`' + (f' ({schemas[sk][0]})' if ' ' in sk else ''), '', 'Generated from the Discovery schema (not in the official docs); values show each field type, and the JSON shows the shape only (not a request to send as is)' + ('; it lists every field, including mutually exclusive ones (proto `oneof`; set at most one of each set, see the table)' if _og0 else '') + ':', '', fence(json.dumps(shape, indent=2), 'json'), '']
                 # 型名の図に加え、型表に適合する最小の値の例（JSON として有効。値は空・0・false 等で、送信するリクエストの例ではない）
                 _ov = EX_OVERRIDE.get(sk.split(' ')[0])
-                if sk.split(' ')[0] == 'Binding' and not _ov:
-                    _vr = binding_role(name)
-                    _ov = ({'role': _vr, 'members': ['user:jose@example.com']},
-                           f'Adapted (not in the official docs): `role` is `{_vr}`, ' + ('a predefined role of this service listed under `references/iam/`' if _vr != 'roles/viewer' else 'the basic Viewer role') +
-                           ', and `members` has one placeholder principal (`user:jose@example.com`, the address used in the IAM examples of the Discovery descriptions), because the `Policy.bindings` description requires at least one principal per binding. '
-                           'Check which roles can be granted on the resource of the method before you use the value.')
+                # Binding の値は型由来の空の値のまま出し、`role` と `members` を埋める旨は Notes（binding_note）に書く
                 # 非推奨のフィールドは値の例から除く（表と Shape には残す）
                 _og = oneofs_of(name, sk.split(' ')[0], svers.get(sk, [schemas[sk][0]]))
                 _ooff = [x for g in _og for x in [y for y in g['fields'] if not is_dep(schemas[sk][1]['properties'].get(y, {}))][1:]]
                 inst = _ov[0] if _ov else {pn: ex_req_ph(pn, p, ex_value(p)) for pn, p in schemas[sk][1]['properties'].items() if not is_dep(p) and pn not in _ooff}
                 _depo = [pn for pn, p in schemas[sk][1]['properties'].items() if is_dep(p)]
                 L += ['### Example `' + sk.split(' ')[0] + '` value' + (f' ({schemas[sk][0]})' if ' ' in sk else ''), '',
-                      ((_ov[1] + ' The value matches the table; it is not a request to send as is.' if _ov[1].startswith('Adapted') else 'A JSON value that matches the table (not a request to send as is). ' + _ov[1]) if _ov else
-                       'Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. '
+                      ((_ov[1] + ' The value matches the table; it is not a request to send as is.' if _ov[1].startswith('Adapted') else 'Adapted (not in the official docs): a JSON value that matches the table, written from the example in the Discovery description (not a request to send as is). ' + _ov[1]) if _ov else
+                       'Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value. '
                        'int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).'
                        + (' Deprecated fields are left out (' + ', '.join(f'`{x}`' for x in _depo) + '; see the table and Notes).' if _depo else '')
                        + (' Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (' + ', '.join(f'`{x}`' for x in _ooff) + ' are left out; see the table and Notes).' if _ooff and not _ov else '')
@@ -3338,7 +3617,7 @@ def gen_rest():
             if opts:
                 L += ['## Options / Props', '']
                 for oh, op in opts: L += [f'### {oh} fields', '', op, '']
-            L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + f'); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
+            L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + f'); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BINDING_NOTE] if '### Example `Binding` value' in '\n'.join(L) else []) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
             _txt = re.sub('\x01([^\x01]+)\x01', lambda m: _vlink(m, fn), '\n'.join(L))
             _txt = re.sub('\x03([^\x03]+)\x03', lambda m: f'[`{m.group(1)}`](' + ('' if _file_of[m.group(1)] == fn else './' + _file_of[m.group(1)]) + '#' + m.group(1).lower() + ')', _txt)
             w(os.path.join(OUT, 'rest-schemas', name, fn), _txt)
@@ -3836,12 +4115,15 @@ def gen_iam():
                     where = (f'on the {ov[0].lower()} ({ov[1]})' if ov else
                              'on the narrowest resource the role supports (this role entry does not list its lowest-level resources)' if not low_found else
                              f'{at}' if known else f'on its lowest-level resource ({low})')
+                    # 付与先の階層（組織専用ロールは組織、フォルダーはフォルダー）より狭いリソースを案内する（常に「the project」と書くと、組織に付与するページの文が食い違う）
+                    _lvl = (ov[0] if ov else (low if low_found and known else 'Project'))
+                    _narrow = _lvl.lower() if _lvl in ('Organization', 'Folder', 'Project') else 'project'
                     L += ['', '### Example: inspect a role', '',
                           f'Generated example (not in the official docs) describing {which}; it reads the role definition and does not change any IAM policy:', '',
                           fence(f'gcloud iam roles describe {rid0}', 'bash'), '',
                           'This page gives no grant command: choose the least-privileged role that covers the task, and grant it ' + where +
                           (f' with `{cmd}`' if (ov or (low_found and known)) else '') + '. '
-                          'To check whether a role can be granted on a specific resource narrower than the project, '
+                          f'To check whether a role can be granted on a specific resource narrower than the {_narrow}, '
                           'list the roles grantable on that resource with `gcloud iam list-grantable-roles RESOURCE`, '
                           'where `RESOURCE` is the full resource name or URI (the command is covered by the gcp-foundation skill).']
                 else:

@@ -69,6 +69,7 @@ PY
 | `add_options_table.py`・`gcloud_readme_counts.py`・`add_preview_examples.py` | gcloud ページの `## Options / Props` 表、README のコマンド数、alpha / beta の例 | 同上 |
 | `gen_index.py` | `gcp-services-index` の references（製品 → 担当スキル・gcloud グループ・IAM role prefix・旧名・Lifecycle・対象外） | `gcp-services-index` |
 | `gen_sqlref.py` | GoogleSQL の関数・構文・INFORMATION_SCHEMA・BigQuery ML の SQL・GQL・legacy SQL・bq CLI・Dataform CLI（訂正は `SQL_FIXES`） | `gcp-bigquery` |
+| `derive_block_modes.py`・`block_modes.json` | gcloud の例の書き換えモード表（`add_runnable.py` が読む）と、その作成 | gcloud ページの再生成 |
 | `gen_oneofs.py` | `data/oneofs.json`（proto の oneof → REST スキーマ表の「同時に指定できるのは 1 つまで」） | `gen_machine.py` の入力 |
 | `check_gcp_skills.py` | 構造検査（frontmatter・description・禁止 lead word・旧名・`source:` と fenced code・`.md.txt` 残存・ルート外リンク） | 全 `gcp-*` |
 | `check_gcp_coverage.py` | 網羅照合（gcloud コマンド・REST method id・IAM role の欠落、割り当て表の孤児） | 全 `gcp-*` |
@@ -87,9 +88,9 @@ PY
 
 | 出典 | pin | 用途 |
 | --- | --- | --- |
-| 同梱 gcloud（Google Cloud CLI） | 593.0.0（`gen_machine.py` の `GCLOUD_VER`）。`gcloud meta generate-help-docs --help-text-dir` の出力を `HELP` に渡す。取得日はスキルごとに `GCP_HELP_DATE`（`durable/regen/bin/skills.tsv`） | `references/gcloud/`・`commands/`、help の例のパース検査 |
-| Discovery document | `google-api-python-client` v2.202.0、commit `ff2498706a01b02e92e687e892d14c84772c5107`（`gen_machine.py` の `DISC_PIN`）。同梱の `discovery_cache/documents` | `references/rest/`・`rest-schemas/` |
-| IAM roles and permissions | `docs.cloud.google.com/iam/docs/roles-permissions/<service>` の twin、取得 2026-11-14（`gen_machine.py` の `DATE`） | `references/iam/` |
+| 同梱 gcloud（Google Cloud CLI） | 596.0.1（`gen_machine.py` の `GCLOUD_VER`。下の手順の 593.0.0 のラッパーは 2026-12 より前の生成のもの）。`gcloud meta generate-help-docs --help-text-dir` の出力を `HELP` に渡す。取得日はスキルごとに `GCP_HELP_DATE`（`durable/regen/bin/skills.tsv`） | `references/gcloud/`・`commands/`、help の例のパース検査 |
+| Discovery document | `google-api-python-client` v2.204.1、commit `e891d4cc165f399f9f2619e4ad62095154e634a7`（`gen_machine.py` の `DISC_PIN`）。同梱の `discovery_cache/documents` | `references/rest/`・`rest-schemas/` |
+| IAM roles and permissions | `docs.cloud.google.com/iam/docs/roles-permissions/<service>` の twin、取得 2026-12-23（`gen_machine.py` の `DATE`） | `references/iam/` |
 | `googleapis/googleapis` | commit `97f6460c3558c1435d7fd001a9251f8df058ae2f`（`SRC_FIX`・REST_ERRATA の根拠、`gen_oneofs.py`） | Discovery が落とした記述の訂正、oneof |
 | 手書きガイドの twin | `docs.cloud.google.com/<path>.md.txt`。URL に版が無いため取得日で pin（スキル・波ごとに 2026-11-14〜2026-12-01。各ページの `source:` と `## Notes`） | 手書きガイド |
 | BigQuery の SQL リファレンス | twin と HTML（`gen_sqlref.py --fetched`）。取得日は `gcp-bigquery` の各ページ | `gcp-bigquery` の機械変換ページ |
