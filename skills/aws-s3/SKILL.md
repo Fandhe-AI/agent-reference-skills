@@ -33,9 +33,9 @@ skills/aws-s3/
     s3-tables-maintenance/   # S3 Tables のメンテナンス・名前空間（README + 10）
     tables/                  # テーブル・移行・タグ（README + 16）
     accessing-tables/        # テーブルへのアクセス・統合（README + 13）
-    directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・PutRows（README + 16）
+    directly-ingest-data-into-s3-tables/  # Iceberg V3・replication・Aurora PostgreSQL 連携・PutRows（README + 18）
     security-for-s3-tables/  # S3 Tables の暗号化・アクセス管理（README + 10）
-    logging-and-monitoring/  # S3 Tables の CloudTrail・server access logging・CloudWatch・Storage Lens（README + 39）
+    logging-and-monitoring/  # S3 Tables の CloudTrail・server access logging・CloudWatch・EventBridge・Storage Lens（README + 40）
     s3-logging-and-monitoring/  # 汎用バケットの CloudTrail・server access logging・CloudWatch メトリクス・Event Notifications・EventBridge・Storage Lens・S3 Inventory（README + 93）
     working-with-s3-vectors-and-vector/  # S3 Vectors（README + 45）
     working-with-amazon-s3-files/  # S3 Files（README + 36）
@@ -84,9 +84,9 @@ skills/aws-s3/
 | S3 Tables のメンテナンス（compaction・snapshot 管理・未参照ファイル削除・record expiration）・ジョブ状態・名前空間・制限 | s3-tables-maintenance | [s3-tables-maintenance](references/s3-tables-maintenance/README.md) |
 | テーブルの作成・削除・詳細・ポリシー・タグ、Glue テーブルからの移行（migration・型対応・レポート） | tables | [tables](references/tables/README.md) |
 | テーブルへのアクセス: Glue Data Catalog 統合・Iceberg REST endpoint・クライアントカタログ、Athena / Redshift / EMR / Quick / Firehose / Glue ETL / SageMaker Unified Studio / MSK | accessing-tables | [accessing-tables](references/accessing-tables/README.md) |
-| Iceberg V3、S3 Tables のレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [directly-ingest-data-into-s3-tables](references/directly-ingest-data-into-s3-tables/README.md) |
+| Iceberg V3、S3 Tables のレプリケーション、レプリケーションメトリクス、Aurora PostgreSQL からのレプリケーション、PutRows（設定・書き込み・JSON / Avro・監視）、Regions・quota、IPv6 | directly-ingest-data-into-s3-tables | [directly-ingest-data-into-s3-tables](references/directly-ingest-data-into-s3-tables/README.md) |
 | S3 Tables の SSE-KMS、アクセス管理（ポリシー・AWS 管理ポリシー・SQL semantics・Lake Formation）、VPC エンドポイント、制限事項 | security-for-s3-tables | [security-for-s3-tables](references/security-for-s3-tables/README.md) |
-| S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
+| S3 Tables の CloudTrail・server access logging（Athena 集計）・CloudWatch メトリクス・EventBridge・Storage Lens for Tables（dashboard・権限・タグ・export） | logging-and-monitoring | [logging-and-monitoring](references/logging-and-monitoring/README.md) |
 | 汎用バケットのログ・監視: CloudTrail（イベント・ログ例・有効化・リクエスト識別）、server access logging（有効化・ログ形式・保持・CloudWatch Logs 配信とクエリ・トラブルシューティング）、CloudWatch メトリクス（dimensions・metrics configuration・フィルター）、Event Notifications（種類・送信先、SQS / SNS / Lambda の設定・宛先権限・walkthrough・key name filtering・message structure）、EventBridge（有効化・event structure・mapping）、汎用バケットの S3 Storage Lens（metrics・glossary・権限・dashboard の作成 / 更新 / 無効化 / 削除 / 一覧 / 表示・タグ・helper files・metrics 閲覧・export 暗号化・export manifest / schema・CloudWatch publishing・Billing and Cost Management publishing・use cases（コスト / data protection / Object Ownership / パフォーマンス）・S3 Tables への export（naming / schema / permissions / query / AI assistants）・Organizations（trusted access・delegated admin）・Storage Lens groups（タグの追加 / 更新 / 削除 / 一覧・一覧 / 詳細表示 / 削除））、S3 Inventory（概要・設定・destination bucket policy・KMS・保存先と manifest・完了通知・Athena クエリ・Batch Operations 用の version ID の null 変換・Object ACL フィールド） | s3-logging-and-monitoring | [s3-logging-and-monitoring](references/s3-logging-and-monitoring/README.md) |
 | 性能ガイドライン（503 監視・接続の水平スケール・byte-range fetch・retry・同一 Region・Transfer Acceleration・SDK）、設計パターン（キャッシュ・timeout / retry・並列化・高リクエストレートの prefix 分散） | optimizing-performance | [optimizing-performance](references/optimizing-performance/README.md) |
 | 静的 website endpoint、website hosting の有効化、index / error document、公開アクセス権限、ログ、redirect（routing rules）、CORS（設定要素・設定・テスト・トラブルシューティング）、チュートリアル、CloudFront、クリーンアップ、Amplify Hosting | hosting-a-static-website | [hosting-a-static-website](references/hosting-a-static-website/README.md) |
@@ -118,7 +118,7 @@ skills/aws-s3/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`s3-control` 2018-08-20・`s3` 2006-03-01・`s3files` 2025-05-05・`s3tables` 2018-05-10・`s3vectors` 2025-07-15）
 - IAM アクション・リソース型・condition key（`references/iam-actions/`）と operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_s3*.html`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
-- 手書きガイド: Amazon S3 User Guide (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: Amazon S3 User Guide (`https://docs.aws.amazon.com/AmazonS3/latest/userguide/`) の Markdown twin、取得 2026-12-02・2026-12-23・2026-12-24（ページごと）（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: Amazon Simple Storage Service Developer Guide (`https://docs.aws.amazon.com/AmazonS3/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `s3control` / `s3api` / `s3files` / `s3tables` / `s3vectors` ページに載るコマンドのみ

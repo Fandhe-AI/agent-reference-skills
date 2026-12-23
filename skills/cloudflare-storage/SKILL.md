@@ -15,9 +15,10 @@ Cloudflare 開発者プラットフォームのストレージ 4 製品 — Work
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin、取得日 2026-12-10）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621b82009740ec8458ee720b6e94f949b787`（2026-12-09）で pin（2026-11-14 の `34d908abc615fdf22eeb386b171b9657b9abcf38` からの更新。この間に KV / D1 / R2 / Hyperdrive 配下で変更のあったページのみ再取得し、未変更ページは旧 pin の内容がそのまま有効。ページ内の `34d908a` 表記は旧 pin のまま）
+- 出典: developers.cloudflare.com（公式 Markdown twin、取得日 2026-12-24）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`（2026-12-23）で pin（旧 pin `9849621b82009740ec8458ee720b6e94f949b787`、取得日 2026-12-10。その前は `34d908abc615fdf22eeb386b171b9657b9abcf38`、2026-11-14）。差分のあったページ（CLI リファレンス 4 ページを含む）だけを更新し、他のページは再取得していないため、ページ内の旧 pin 表記のまま
+- 2026-12-24 追従: Hyperdrive の証明書はアップロード後に `cf hyperdrive mtls bind` で有効化が必要、Postgres.js の `prepare: false` による pool 枯渇、制限引き上げ申請はダッシュボードの Limits へ（KV / D1 / R2 / Hyperdrive）、R2 のバケット上限は既定 1,000,000、バケットを空にする手順と background delete job、event notifications のルール追加・削除、公開バケットのキャッシュ注意、API トークンの roll、D1 REST API のクエリ例、AWS SDK の `cf` 向け回避策を反映
 - 2026-12-10 追従: Cloudflare CLI `cf`（GA）が Wrangler と並んで先頭に載る構成へ変更。`cf kv` / `cf d1` / `cf r2` / `cf hyperdrive` コマンド、`cloudflare.config.ts` の `bindings.kv()` / `d1()` / `r2()` / `hyperdrive()`、`cf dev`（`dev: { remote: true }`）を各ページに追記。`wrangler-commands` ページは `cli-commands` に改名（KV は `kv-commands`）。KV `cacheTtl` の既定 60 秒・最小 30 秒、D1 `batch()` の単一トランザクション・制限値・Time Travel 保持期間（Free 7 日 / Paid 30 日）・index recommendations（新規）・冪等な書き込み、R2 Standard 料金改定（$0.0185 / GB-月、2027 年適用）・帯域 100 Gbps・range request・`cf dev` のローカル開発、Hyperdrive の接続上限（Paid 最大 1,500、設定数 100）・`cf hyperdrive restart`・remote binding を反映。D1 の community-projects / remix 連携 / REST import tutorial は上流で削除され、`d1-and-vinext` を追加
-- 参考: wrangler 4.172.1 / `cf` 1.0.0（npm latest。`wrangler kv` / `d1` / `r2` / `hyperdrive` と `cf` の各コマンドは公式 CLI リファレンスページに従う。wrangler 5.0.0 は未リリース）
+- 参考: 公式 docs の CLI リファレンスの生成元は `cf` 1.2.0 / `wrangler` 4.176.1（docs リポジトリの依存）。2026-12-24 時点の npm latest は `cf` 1.4.0 / `wrangler` 4.177.0（`wrangler kv` / `d1` / `r2` / `hyperdrive` と `cf` の各コマンドは公式 CLI リファレンスページに従う。wrangler 5.0.0 は未リリース）
 - 未追従: KV の samples（`cloudflare.config.ts` タブ）、D1 の `local-development` / `use-indexes` / `find-expensive-queries` / `metrics-analytics` の `cf` タブ、`scripts/` の `cf` 版、`local_dev.experimental_s3_credentials` を含む Wrangler 設定キー仕様（`workers/wrangler/configuration` の担当は cloudflare-wrangler。`cloudflare.config.ts` 側は R2 `local-development` に記載）
 
 ## 他スキルとの使い分け

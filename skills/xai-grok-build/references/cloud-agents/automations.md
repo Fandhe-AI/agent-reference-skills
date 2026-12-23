@@ -39,7 +39,7 @@ Repository setting: **No repository** (no clone; cannot edit code or open PRs), 
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/automations (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/automations (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 - Automations here are Grok Build features; they differ from Claude Code routines / hooks (skill `anthropic-claude-code-extend`), Codex automations (`openai-codex`), and OpenCode commands (`opencode-usage`). The `/automate` skill is a Grok Build skill, and its MCP / memories behavior is specific to Grok Build.
 - Triggers are described in [automations-triggers.md](./automations-triggers.md).
 - The Automations page also includes three managed agents under **From Grok Build** (they don't appear in **Mine** or **Team**): Bugbot (reviews pull requests for bugs and code quality), Security Review / Vulnerability Remediation, and PR Routing & Approval.
@@ -61,7 +61,7 @@ Automations can have tools for GitHub, Slack, memory, MCP, and more, plus the sa
 ### Automation settings
 
 - **Repositories**: for Slack or cron triggers Grok Build defaults to no repository; if the automation should make code changes, specify repositories. For source control triggers, specifying a repo or multiple repos is required (the repository is inferred from the pull request for single-repo source control triggers).
-- On Self-Hosted Machines an automation uses only the environment's repositories; an any-repo pool worker started with `--clone-git-repos` checks out all of them. When a team admin turns off **Allow Personal Machines**, automation runs can't use a worker registered with a personal login; use a pool worker registered with a service account.
+- On Self-Hosted Machines an automation uses only the environment's repositories; an any-repo pool worker started with `--clone-git-repos` checks out all of them. When a team admin turns off **Allow Personal Machines**, automation runs can't use a worker registered with a personal login; use a pool worker registered with a service account. On a restricted pool, an automation's runs are checked as its **Run as** identity, so that person or service account must be on the pool's list.
 
 ### Service accounts for automations
 
