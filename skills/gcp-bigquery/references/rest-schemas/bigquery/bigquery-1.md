@@ -60,17 +60,17 @@ Message types referenced by the methods listed under `references/rest/bigquery/`
 
 ### `ArrowRecordBatch`
 
-- Arrow RecordBatch. This feature is not yet available.
+- Arrow RecordBatch. Preview (https://cloud.google.com/products/#product-launch-stages)
 - Version: v2
 
 ### `ArrowSchema`
 
-- Arrow schema as specified in https://arrow.apache.org/docs/python/api/datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See code samples on how this message can be deserialized. This feature is not yet available.
+- Arrow schema as specified in https://arrow.apache.org/docs/python/api/datatypes.html and serialized to bytes using IPC: https://arrow.apache.org/docs/format/Columnar.html#serialization-and-interprocess-communication-ipc See code samples on how this message can be deserialized. Preview (https://cloud.google.com/products/#product-launch-stages)
 - Version: v2
 
 ### `ArrowSerializationOptions`
 
-- Contains options specific to Arrow Serialization. This feature is not yet available.
+- Contains options specific to Arrow Serialization. Preview (https://cloud.google.com/products/#product-launch-stages)
 - Version: v2
 
 ### `AuditConfig`
@@ -529,6 +529,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - Details about the input data change insight.
 - Version: v2
 
+### `InstalledPackage`
+
+- Information about a package installed in the routine execution environment.
+- Version: v2
+
 ### `IntArray`
 
 - An array of int.
@@ -814,6 +819,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `connectionId` | string | Optional. The connection specifying the credentials to be used to read and write to external storage, such as Cloud Storage. The connection_id can have the form `{project}.{location}.{connection_id}` or \`projects/{project}/locations/{location}/connections/{connection_id}". |
 | `fileFormat` | string enum | Optional. The file format the table data is stored in. Values: `FILE_FORMAT_UNSPECIFIED`, `PARQUET`. |
+| `metadataExportMode` | string enum | Optional. The type of Metadata Export for BigLake Managed Tables. Values: `METADATA_EXPORT_MODE_UNSPECIFIED`, `ASYNC`, `MANUAL`. `METADATA_EXPORT_MODE_UNSPECIFIED` defaults to `ASYNC`. |
 | `storageUri` | string | Optional. The fully qualified location prefix of the external folder where table data is stored. The '\*' wildcard character is not allowed. The URI should be in the format `gs://bucket/path_to_table/` |
 | `tableFormat` | string enum | Optional. The table format the metadata only snapshots are stored in. Values: `TABLE_FORMAT_UNSPECIFIED`, `ICEBERG`. |
 
@@ -1061,6 +1067,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | Output only. A hash of the resource. |
 | `externalCatalogDatasetOptions` | ExternalCatalogDatasetOptions | Optional. Options defining open source compatible datasets living in the BigQuery catalog. Contains metadata of open source database, schema or namespace represented by the current dataset. |
 | `externalDatasetReference` | ExternalDatasetReference | Optional. Reference to a read-only external dataset defined in data catalogs outside of BigQuery. Filled out when the dataset type is EXTERNAL. |
+| `failoverReservationId` | string | Optional. The failover reservation associated with the dataset in the regionless format. Example: `{admin_project}.{failover_reservation}`. To learn about about failover reservations see: https://docs.cloud.google.com/bigquery/docs/managed-disaster-recovery#overview |
 | `friendlyName` | string | Optional. A descriptive name for the dataset. |
 | `id` | string | Output only. The fully-qualified unique name of the dataset in the format projectId:datasetId. The dataset name without the project name is given in the datasetId field. When creating a new dataset, leave this field blank, and instead specify the datasetId field. |
 | `isCaseInsensitive` | boolean | Optional. TRUE if the dataset and its table names are case-insensitive, otherwise FALSE. By default, this is FALSE, which means the dataset and its table names are case-sensitive. This field does not affect routine references. |
@@ -1071,6 +1078,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `linkedDatasetSource` | LinkedDatasetSource | Optional. The source dataset reference when the dataset is of type LINKED. For all other dataset types it is not set. This field cannot be updated once it is set. Any attempt to update this field using Update and Patch API Operations will be ignored. |
 | `location` | string | The geographic location where the dataset should reside. See https://cloud.google.com/bigquery/docs/locations for supported locations. |
 | `maxTimeTravelHours` | string (int64) | Optional. Defines the time travel window in hours. The value can be from 48 to 168 hours (2 to 7 days). The default value is 168 hours if this is not set. |
+| `replicas` | `array<Replica>` | Optional. The list of replicas in a cross region replicated or disaster recovery dataset. |
 | `resourceTags` | `map<string, string>` | Optional. The tags (https://cloud.google.com/bigquery/docs/tags) attached to this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for example "123456789012/environment" where 123456789012 is the ID of the parent organization or project resource for this tag key. Tag value is expected to be the short name, for example "Production". See Tag definitions (https://cloud.google.com/iam/docs/tags-access-control#definitions) for more details. |
 | `restrictions` | RestrictionConfig | Optional. Output only. Restriction config for all tables and dataset. If set, restrict certain accesses on the dataset and all its tables based on the config. See Data egress (https://cloud.google.com/bigquery/docs/analytics-hub-introduction#data_egress) for more details. |
 | `satisfiesPzi` | boolean | Output only. Reserved for future use. |
@@ -1583,6 +1591,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `recordsReadDiffPercentage` | number (float) | Output only. Records read difference percentage compared to a previous run. |
 
+### `InstalledPackage` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `name` | string | Output only. The name of the installed package. |
+| `sourceRepository` | string | Output only. The source repository from which this package was installed. Populated only when the package was installed from an additional package repository. E.g. 'https://my-region-python.pkg.dev/my-project/my-repo/simple' |
+| `version` | string | Output only. The version of the installed package. |
+
 ### `IntArray` fields
 
 | Field | Type | Description |
@@ -1848,9 +1864,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigquery.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261009) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquery.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/bigquery.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261107) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/bigquery.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
+- Corrected from the source proto: the example in the `failoverReservationId` description of `Dataset` lost its placeholders in the Discovery document (shown as `..`); the proto comment reads "For example, `{admin_project}.{failover_reservation}`." (`google/cloud/bigquery/v2/dataset.proto`, https://github.com/googleapis/googleapis/blob/8630e245fdf1c06def10bc50bbe77ced58ba537c/google/cloud/bigquery/v2/dataset.proto, commit `8630e24`, retrieved 2026-12-23).
 - Corrected from the source proto: the two `connectionId` formats of `ExternalCatalogTableOptions` (`..` and `projects//locations//connections/`) lost their placeholders in the Discovery document; the proto comment reads "The connection_id format must be either `<project_id>.<location_id>.<connection_id>` or `projects/<project_id>/locations/<location_id>/connections/<connection_id>`." (`google/cloud/bigquery/v2/external_catalog_table_options.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/external_catalog_table_options.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the source proto: in the `BigtableColumn` and `BigtableColumnFamily` descriptions the Discovery document lost the family field name placeholders (shown as `.` and `.Column`) and the bracket expressions of the identifier pattern (shown as `a-zA-Z*`); the proto comments read "exposed as `<family field name>.<column field name>` field" (`BigtableColumn.qualifier_encoded`), "can be accessed as `<family field name>.<column field name>`" and "the `<family field name>.Column` field" (`BigtableColumnFamily.columns`, where Discovery shows `.Column`) and "does not match `[a-zA-Z][a-zA-Z0-9_]*`" (`qualifier_encoded` and `field_name`; backticks added) (`google/cloud/bigquery/v2/external_data_config.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/external_data_config.proto, commit `5ce0245`, retrieved 2026-11-19).
 - Corrected from the source proto: the feature name format `.` in the `featureName` description of `Explanation` lost its placeholders in the Discovery document; the proto comment reads "For non-numerical features, will be formatted like `<column_name>.<encoded_feature_name>`." (`google/cloud/bigquery/v2/model.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/model.proto, commit `5ce0245`, retrieved 2026-11-19).
