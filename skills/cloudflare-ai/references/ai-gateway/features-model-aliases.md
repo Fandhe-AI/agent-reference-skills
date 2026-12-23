@@ -67,7 +67,7 @@ Create or replace an alias (`POST` / `PUT`; name without `custom/`):
 
 ### Management API
 
-Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`; requires AI Gateway permissions (not the Workers AI permission used for inference).
+Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`; requires AI Gateway permissions.
 
 | Method | Path suffix | Operation |
 |--------|-------------|-----------|
@@ -91,9 +91,9 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changelog https://developers.cloudflare.com/changelog/ai-gateway/2026-11-04-model-aliases/.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production 41582ade, retrieved 2026-12-23); changelog https://developers.cloudflare.com/changelog/post/2026-11-04-model-aliases/.
 - Dashboard: gateway > **Routing** > **Create alias**; enter a name (the dashboard adds `custom/`), pick models (drag to order; **Add model** for fallbacks), choose a routing algorithm. Renaming changes the name the application must request. Config changes can take time to reach other locations; a request may use a cached alias configuration while it refreshes.
-- Prerequisites: a gateway with authentication on, plus Unified Billing or stored provider keys for the models. Calling the REST API needs a Cloudflare API token with **Account** > **Workers AI** > **Read**, which differs from the AI Gateway permissions used to manage aliases. Not every catalog model is available as an alias target.
+- Prerequisites: a gateway with authentication on, plus Unified Billing or stored provider keys for the models. Create a Cloudflare API token with the **AI Gateway Run** and **AI Gateway Edit** permissions: Run lets you call aliases through the REST API, and Edit lets you create and manage them. Not every catalog model is available as an alias target.
 - Routing options supplied with a request override the alias's saved algorithm. Only models and providers that support the request format and pass gateway checks are eligible; fallback does not bypass authentication, billing, or gateway policies.
 - `PUT` replaces the whole configuration; include every model and provider restriction to keep. Omitting `routing`, or setting it to `null` or `{}`, clears routing preferences. Each model's optional `providers` list restricts its providers and sets their order (API only; the dashboard selects models only).
 - An alias does not make model-specific input formats interchangeable. For conditional branches, percentage splits, or limits use dynamic routes instead; for catalog-wide automatic selection use Auto Router (`cloudflare/auto`).
