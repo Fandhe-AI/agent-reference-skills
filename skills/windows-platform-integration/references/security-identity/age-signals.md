@@ -1,16 +1,54 @@
 # Age signals (User.GetUserAgeRangeAsync / GetAgeVerificationStatusAsync)
 
-Privacy-preserving Windows Age APIs on `Windows.System.User` that return a coarse age group and an age-verification status so apps can adapt content, features, or access controls.
+Privacy-preserving Windows Age APIs on `Windows.System.User` that return a coarse age group and an adult-verification status so apps can adapt content, features, or access controls.
 
 ## Signature / Usage
 
-The page defines the API surface and return values but provides no code sample; the following only restates the documented members.
+Get the age range for the user running the current process (from the [GetUserAgeRangeAsync](https://learn.microsoft.com/en-us/uwp/api/windows.system.user.getuseragerangeasync) reference):
 
 ```csharp
-// Windows.System.User (Windows Runtime)
-// GetUserAgeRangeAsync    -> UserAgeRange (Lower, Upper), or null when unknown
-// GetAgeVerificationStatusAsync -> UserAgeVerificationStatus
-//   Verified | Unverified | OptedOut | TemporarilyUnavailable | NotApplicable
+User user = User.GetDefault();
+UserAgeRange range = await user.GetUserAgeRangeAsync();
+
+if (range != null)
+{
+    int lower = range.Lower;
+    int upper = range.Upper;
+
+    // Use the inclusive age bucket.
+}
+else
+{
+    // Use the app's fallback experience.
+}
+```
+
+Get the adult-verification status (from the [GetAgeVerificationStatusAsync](https://learn.microsoft.com/en-us/uwp/api/windows.system.user.getageverificationstatusasync) reference):
+
+```csharp
+User user = User.GetDefault();
+UserAgeVerificationStatus status =
+    await user.GetAgeVerificationStatusAsync();
+
+switch (status)
+{
+    case UserAgeVerificationStatus.Verified:
+        break;
+    case UserAgeVerificationStatus.Unverified:
+        break;
+    case UserAgeVerificationStatus.OptedOut:
+        break;
+    case UserAgeVerificationStatus.TemporarilyUnavailable:
+        break;
+    case UserAgeVerificationStatus.NotApplicable:
+        break;
+}
+```
+
+A UWP app declares the capability in its package manifest:
+
+```xml
+<uap:Capability Name="userAccountInformation" />
 ```
 
 ## Options / Props
@@ -41,6 +79,8 @@ Platform requirements:
 | Requirement | Details |
 |-------------|---------|
 | Minimum OS version | Windows 11 |
+| Supported retail builds (generally available) | Windows 11 24H2 build 26100.9550 or later; 25H2 build 26200.9550 or later |
+| Windows SDK | 10.0.26100.9169 or later |
 | API surface | Windows Runtime methods on `Windows.System.User` |
 | User context | Calls apply only to the user running the current process |
 | App capability | Package must declare `userAccountInformation` |
@@ -55,10 +95,15 @@ Platform requirements:
 - Identity-provider age signals are currently retrieved only for Microsoft accounts; for other account types without an administrative default, the unavailable values above apply.
 - No exact age or date of birth is ever returned. The APIs return an age bucket and an adult-verification status; age groups are generic and communicate common groups for use cases such as gaming or regional law.
 - Typical uses: user-generated content, social/communication features, in-app purchases or virtual currencies, media with maturity ratings.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/ (ms.date 2026-10-29, last updated 2026-11-03; fetched 2026-11-14). Wording of the three status descriptions refreshed from this revision (adult verification, not age verification).
-- Signatures beyond the members listed are not confirmed in the source.
+- A change to the Microsoft account birth date, or a birthday, is reflected within 24 hours after the last age-signal fetch. Forced refresh isn't supported.
+- Avoid unnecessarily persisting age signals; retrieve them when needed, because age group, verification status, account state, or administrative policy can change.
+- Check for API availability before calling, because an API can be absent on an older or unserviced system. Treat a valid signal, an unavailable or indeterminate signal, and an access-denied error as distinct states.
+- The API reference describes `Verified` as "The user's age has been verified"; the overview and FAQ describe verified **adult** status. This page follows the latter.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/ (ms.date 2026-10-29; fetched 2026-12-23).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/faq (ms.date 2026-11-03; fetched 2026-12-23).
 
 ## Related
 
 - [App capabilities](./app-capabilities.md)
+- [Official docs: Age Signals FAQ](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/faq)
 - [Official docs: Age signals](https://learn.microsoft.com/en-us/windows/apps/develop/security/age-signals/)

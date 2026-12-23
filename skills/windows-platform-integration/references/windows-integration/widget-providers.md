@@ -47,7 +47,7 @@ Implementation paths (each covered by its own how-to, not duplicated here): Win3
 
 ## Notes
 
-- `Microsoft.Windows.Widgets.Providers` (Windows App SDK). These are Windows Widgets Board widgets rendered from Adaptive Cards, distinct from Android's Glance app widgets (`androidx.glance`, compiled to `RemoteViews`) and from the People Widget (`cross-device-people-api.md`).
+- `Microsoft.Windows.Widgets.Providers` (Windows App SDK). These are Windows Widgets Board widgets rendered from Adaptive Cards, distinct from Android's Glance app widgets (`androidx.glance`, compiled to `RemoteViews`) and from the People Widget (Windows People, `cross-device-people-api.md`).
 - Only packaged Win32 desktop apps and PWAs can currently implement a widget provider.
 - For design guidance (not implementation), see the "Windows widgets" design guide rather than this developer-facing overview.
 - The base `IWidgetProvider` interface remains required when you add the optional interfaces above (customization, web content). The SDK versions in the capability rows identify when an API became available, not which release to install; use a currently supported stable Windows App SDK release and test on your target device and widget host. The PWA service-worker API is a separate implementation path from the desktop provider APIs.
