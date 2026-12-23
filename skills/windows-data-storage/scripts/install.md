@@ -19,14 +19,34 @@ dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 
 公式ページ SQLite data access（https://learn.microsoft.com/en-us/windows/apps/develop/data-access/sqlite-data-access）は Windows 同梱の SQLite を使う前提で説明している。ただし `Microsoft.Data.Sqlite` パッケージは標準で `SQLitePCLRaw.bundle_e_sqlite3` に依存し、SQLite ネイティブライブラリ（e_sqlite3）をアプリに同梱する。特定バージョンの SQLite を使う場合はライブラリをパッケージに含める。
 
-OS 同梱の `winsqlite3.dll` を使う場合は、`Microsoft.Data.Sqlite` の代わりに `Microsoft.Data.Sqlite.Core` と `SQLitePCLRaw.bundle_winsqlite3` を導入する。
+### OS 同梱の `winsqlite3.dll` を使う場合
 
-```sh
-dotnet add package Microsoft.Data.Sqlite.Core
-dotnet add package SQLitePCLRaw.bundle_winsqlite3
+`Microsoft.Data.Sqlite` の代わりに `Microsoft.Data.Sqlite.Core` を参照する。SQLite 側のパッケージは版で異なる。
+
+**11.0 以降**: `SQLitePCLRaw.provider.winsqlite3` の 3.x を併せて参照し、SQLite を使う前に provider を設定する。
+
+```xml
+<PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="3.x.x" />
 ```
 
-出典: Custom SQLite versions（https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/custom-versions）。
+```csharp
+// For winsqlite3
+static void Init()
+{
+    SQLitePCL.raw.SetProvider(new SQLitePCL.SQLite3Provider_winsqlite3());
+}
+```
+
+`Microsoft.Data.Sqlite` 11.0 の対象は `net10.0` のみ（10.0 までは `netstandard2.0` でも参照可能）。
+
+**10.0.x 以前**（SQLitePCLRaw 2.x）: `SQLitePCLRaw.bundle_winsqlite3` を併せて参照する構成。この bundle は更新終了で最終版は 2.1.11、`SQLitePCLRaw.Core` 3.0 以降と非互換。`Microsoft.Data.Sqlite.Core` 11.0.1 は `SQLitePCLRaw.core` 3.0.5 に依存するため、この構成では `Microsoft.Data.Sqlite.Core` の版を 10.0.x に指定する（版指定なしでは 11 系が入り競合する）。
+
+Custom SQLite versions のページは bundle を現在も掲載しているが、EF Core 11 の breaking changes の記述を優先している。
+
+出典:
+
+- Breaking changes in EF Core 11（https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/breaking-changes 、2026-12-23 取得）
+- Custom SQLite versions（https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/custom-versions 、2026-12-23 取得）
 
 ## SQL Server クライアントの追加（Package Manager Console）
 
