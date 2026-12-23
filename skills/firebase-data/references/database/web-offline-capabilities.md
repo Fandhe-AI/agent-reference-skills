@@ -77,7 +77,7 @@ onValue(offsetRef, (snap) => {
 
 ### Presence
 
-Adapted (not in the official docs): both `onDisconnect` operations are registered before `set()` marks the user online.
+Adapted (not in the official docs): the callback waits until both `onDisconnect` operations are registered before `set()` marks the user online, and it handles errors.
 
 ```js
 import { getDatabase, ref, onValue, push, onDisconnect, set, serverTimestamp } from "firebase/database";
@@ -91,20 +91,24 @@ const myConnectionsRef = ref(db, 'users/joe/connections');
 const lastOnlineRef = ref(db, 'users/joe/lastOnline');
 
 const connectedRef = ref(db, '.info/connected');
-onValue(connectedRef, (snap) => {
+onValue(connectedRef, async (snap) => {
   if (snap.val() === true) {
     // We're connected (or reconnected)! Do anything here that should happen only if online (or on reconnect)
     const con = push(myConnectionsRef);
 
-    // When I disconnect, remove this device
-    onDisconnect(con).remove();
+    try {
+      // When I disconnect, remove this device
+      await onDisconnect(con).remove();
 
-    // When I disconnect, update the last time I was seen online
-    onDisconnect(lastOnlineRef).set(serverTimestamp());
+      // When I disconnect, update the last time I was seen online
+      await onDisconnect(lastOnlineRef).set(serverTimestamp());
 
-    // Add this device to my connections list
-    // this value could contain info about the device or a timestamp too
-    set(con, true);
+      // Add this device to my connections list
+      // this value could contain info about the device or a timestamp too
+      await set(con, true);
+    } catch (err) {
+      console.error("could not register presence", err);
+    }
   }
 });
 ```
@@ -121,7 +125,7 @@ onValue(connectedRef, (snap) => {
 ## Notes
 
 - `onDisconnect` operations live on the server and run after a clean disconnect, a crash or a timeout. Security Rules are checked when the operation is registered and again when it runs.
-- Adapted: the official text asks to queue the disconnect operations before marking the user online, but its example sets the connection first and registers `lastOnline` afterwards.
+- Adapted: the official text asks to queue the disconnect operations before marking the user online, but its example sets the connection first, registers `lastOnline` afterwards and does not wait for the results. If a registration failed, the user would stay online after disconnecting.
 - `serverTimeOffset` is affected by network latency. Use it to detect clock differences above 1 second.
 - `users/joe` is a fixed sample path. Build it from the signed-in user's ID and allow only that user to write it.
 - Source: https://firebase.google.com/docs/database/web/offline-capabilities (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

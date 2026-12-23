@@ -138,18 +138,18 @@ Adapted (not in the official docs): the key `messages` is quoted, as JSON requir
 }
 ```
 
-Adapted (not in the official docs): the queries are rewritten from the namespaced API to the modular API.
+Adapted (not in the official docs): the queries are rewritten from the namespaced API to the modular API, and `orderByKey()` is added to the allowed query.
 
 ```js
-import { getDatabase, ref, query, limitToFirst, onValue } from "firebase/database";
+import { getDatabase, ref, query, orderByKey, limitToFirst, onValue } from "firebase/database";
 
 const db = getDatabase();
 
 // Would fail with PermissionDenied
 onValue(ref(db, "messages"), cb);
 
-// Would succeed (default order by key)
-onValue(query(ref(db, "messages"), limitToFirst(1000)), cb);
+// Would succeed
+onValue(query(ref(db, "messages"), orderByKey(), limitToFirst(1000)), cb);
 ```
 
 ## Options / Props
@@ -176,8 +176,10 @@ onValue(query(ref(db, "messages"), limitToFirst(1000)), cb);
 - The multi-line strings follow the official page. They are rules, not strict JSON.
 - Rules do not replace input validation in the client.
 - Corrected: the official text introduces the user as `request.auth`. That variable belongs to Cloud Firestore and Cloud Storage rules; Realtime Database rules use `auth`, as all examples on the page do.
+- Corrected: the official query for `messages` relies on a "default order by key". A query without an order-by function uses the priority index in `@firebase/database` 1.1.8, so the example calls `orderByKey()` to satisfy `query.orderByKey`.
 - Corrected: the official text describes the `messages` rule as ordered by priority. The rule checks `query.orderByKey`.
 - Source: https://firebase.google.com/docs/reference/security/database (variables, retrieved 2026-12-23)
+- Source: https://www.npmjs.com/package/@firebase/database/v/1.1.8 (default query index, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/database/security/rules-conditions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
