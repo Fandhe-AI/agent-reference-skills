@@ -4,8 +4,8 @@ description: >
   OpenAI API (developers.openai.com) の Responses API。
   text generation,embeddings,gpt-6.3-astra/gpt-6.2-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna,
   structured outputs,streaming,function calling,
-  conversation state,prompt caching,persistent reasoning,audio input,
-  background,WebSocket mode,
+  conversation state,prompt caching,reasoning(persistent),
+  audio,background mode,WebSocket mode,
   webhooks,error codes,rate limits,
   公式SDK(Python/JS/.NET/Java/Go/Ruby),openai CLI,
   Chat Completions/Assistants 移行。

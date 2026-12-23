@@ -48,7 +48,6 @@ const response = await openai.responses.create({
 - Multi-agent (beta) does not support `/responses/compact`, `reasoning.summary`, or `max_tool_calls`; the server auto-compacts root and subagent contexts instead.
 - The assistant `phase` row follows this checklist page (`gpt-5.3-codex` and later); the reasoning guide separately scopes `phase` to GPT-5.5 / GPT-5.4 (see [reasoning](./reasoning.md)). The two official pages differ; check the model page.
 - On GPT-5.6+, cache writes cost 1.25x the uncached input token rate (2.5x with `prompt_cache_options.ttl: "12h"` in the Responses API) — log `cached_tokens` and `cache_write_tokens` to measure net cost.
-
 - GPT-6.3 Astra does not support Pro mode (use [persistent reasoning](./persistent-reasoning.md)) or Ultrafast mode. When moving from GPT-6.2 Astra, remove `reasoning.mode: "pro"` and change `service_tier: "ultrafast"` to `"fast"` or omit it.
 - Source for the GPT-6.3 Astra items: https://developers.openai.com/api/docs/guides/deployment-checklist and https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra (Markdown twins, retrieved 2026-12-23; only those items were re-checked).
 

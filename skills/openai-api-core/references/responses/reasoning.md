@@ -34,7 +34,6 @@ print(response.output_text)
 - In stateless mode (`store: false` or ZDR orgs), reasoning items include `encrypted_content` by default — replay them to preserve reasoning continuity without server-side storage.
 - `reasoning.context: all_turns` only has an effect when the request can see earlier response items (`previous_response_id`, a Conversation, or manually replayed history); on the first request `current_turn` and `all_turns` behave the same.
 - Organization verification may be required before using reasoning summaries with the latest models.
-
 - Source for the GPT-6.3 Astra items: https://developers.openai.com/api/docs/guides/reasoning and https://developers.openai.com/api/docs/guides/deployment-checklist (Markdown twins, retrieved 2026-12-23; only those items were re-checked).
 
 ## Related

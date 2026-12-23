@@ -28,7 +28,7 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 | prompt_cache_key | string | — | Combined with the prefix hash to influence cache routing. Optional on GPT-5.6+ (routing is automatic): use it to keep separate cache accounting per customer/user/workspace, which also helps prevent cache-hit probing. Before GPT-5.6 a stable key is important for routing — keep traffic to ~15 req/min per key and partition higher volume across keys |
 | prompt_cache_options.mode | `implicit` \| `explicit` | `implicit` | `implicit` places a breakpoint at the latest message plus any explicit ones; `explicit` disables the implicit breakpoint |
 | prompt_cache_options.ttl | `30m` \| `12h` | `30m` | Minimum cache lifetime for breakpoints written by the request (GPT-5.6+; `12h` is available in the Responses API). Applies to the implicit breakpoint and to explicit breakpoints without their own `ttl` |
-| prompt_cache_breakpoint.mode | `explicit` | — | Marks the end of a reusable prefix on a supported content block (`input_text`, `input_image`, `input_file` in Responses API) |
+| prompt_cache_breakpoint.mode | `explicit` | — | Marks the end of a reusable prefix on a supported content block (`input_text`, `input_image`, `input_file` in Responses API; the [audio understanding](./audio-understanding.md) guide also adds one to an audio item) |
 | prompt_cache_breakpoint.ttl | `30m` \| `12h` | request-level `ttl` | Overrides `prompt_cache_options.ttl` for one explicit breakpoint |
 | prompt_cache_retention | `in_memory` \| `24h` | model-dependent | Maximum-retention policy for models before the GPT-5.6 family (deprecated for GPT-5.6+) |
 
