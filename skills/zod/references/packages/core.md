@@ -37,7 +37,7 @@ z.$ZodError;
 {} as z.$ZodIssue;
 
 // utils
-z.util.isValidJWT(/* ... */);
+z.isValidJWT(/* ... */);
 ```
 
 ## Schemas
@@ -393,10 +393,10 @@ switch (def.check) {
 
 The base class for all Zod errors.
 
-**Important:** `$ZodError` does **not** extend the built-in `Error` class for performance reasons. `instanceof Error` returns `false`.
+**Important:** `$ZodError` does **not** extend the built-in `Error` class for performance reasons. The errors thrown by `.parse()` and returned by `.safeParse()` are `$ZodRealError` instances, which do, so `instanceof Error` returns `true` for them.
 
 - `zod` implements a subclass `ZodError` with additional convenience methods.
-- `zod/mini` directly uses `$ZodError`.
+- `zod/mini` directly uses `$ZodRealError`.
 
 ```typescript
 export class $ZodError<T = unknown> implements Error {
@@ -433,6 +433,10 @@ export type $ZodIssue =
   | $ZodIssueInvalidValue      // invalid enum/literal value
   | $ZodIssueCustom;           // user-defined custom issue
 ```
+
+## Notes
+
+- Source: https://github.com/colinhacks/zod/blob/03e2223d5bdf5c0ff97d2eeb59ce9aa608d10c4a/packages/docs/content/packages/core.mdx (fetched 2026-12-23)
 
 ## Related
 
