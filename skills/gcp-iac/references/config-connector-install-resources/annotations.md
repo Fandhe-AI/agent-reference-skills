@@ -76,7 +76,7 @@ Modifying them can break reconciliation or cause unexpected updates.
 
 ## Notes
 
-- Resource-specific annotations make Config Connector take actions beyond creating or deleting resources; check each resource's reference page for them. Cloud Storage does not let you delete a `StorageBucket` that contains objects, which is why `force-destroy` exists; it permanently deletes the bucket's objects, so try it on a disposable project first.
+- `force-destroy` permanently deletes the bucket's objects, so try it on a disposable project first.
 - Scope-defining annotations and fields are also covered in [organizing-resources-overview.md](./organizing-resources-overview.md).
 - `ignore-warnings` hides safety warnings and `unmanaged` stops Config Connector from managing the listed schema fields; set them only on the resource that needs it.
 - Controller selection and overrides: https://docs.cloud.google.com/config-connector/docs/concepts/controller-types. `state-into-spec` behavior: https://docs.cloud.google.com/config-connector/docs/concepts/ignore-unspecified-fields
