@@ -73,7 +73,7 @@ Parameter `for axis: NSLayoutConstraint.Axis` accepts `.horizontal` or `.vertica
 
 ## Notes
 
-`safeAreaLayoutGuide` is available iOS 11.0+, all others iOS 6.0+/9.0+ as noted. `safeAreaLayoutGuide` edges equal the view's edges when the view is not in a hierarchy or is fully within the safe area. For root view controllers, the safe area accommodates the status bar and `additionalSafeAreaInsets`. Do not set `translatesAutoresizingMaskIntoConstraints = false` inside a custom view's own initializer on `self`; only the containing view/controller should set it on subviews. Views managed by UIKit (table view cells, stack view arranged subviews, `UIViewController.view`) should not have this property modified.
+`safeAreaLayoutGuide` is available iOS 11.0+; the layout guide and layout margin tables above list the availability of their members. `safeAreaLayoutGuide` edges equal the view's edges when the view is not in a hierarchy or is fully within the safe area. For root view controllers, the safe area accommodates the status bar and `additionalSafeAreaInsets`. Do not set `translatesAutoresizingMaskIntoConstraints = false` inside a custom view's own initializer on `self`; only the containing view/controller should set it on subviews. Views managed by UIKit (table view cells, stack view arranged subviews, `UIViewController.view`) should not have this property modified.
 
 - On iOS 27.1 and later, the default layout margins for a `UIView` are zero.
 - A view controller continues to provide its view with `systemMinimumLayoutMargins`, which vary depending on the presentation context.
