@@ -13,7 +13,7 @@ claude setup-token   # generate a long-lived OAuth token for CI
 export CLAUDE_CODE_OAUTH_TOKEN=your-token
 ```
 
-Account types: Claude Pro/Max subscription, Claude for Teams/Enterprise, Claude Console, cloud providers (Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry), Claude apps gateway (corporate SSO).
+Account types: Claude Pro/Max/Ultra subscription, Claude for Teams/Enterprise, Claude Console, cloud providers (Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry), Claude apps gateway (corporate SSO).
 
 ## Options / Props
 
@@ -44,7 +44,11 @@ Account types: Claude Pro/Max subscription, Claude for Teams/Enterprise, Claude 
 - `/login` renewal warning appears within 3 days of expiry (v2.1.203+); `/status` shows an `Expired` row (v2.1.210+).
 - Enterprise Admin Console (v2.1.330+): if an Owner turned on this sign-in for the organization's provider or gateway, run `claude auth login` and select the organization in the browser; the terminal shows `Signed in to the organization`. See https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code. v2.1.336: `/status` rows show the AWS profile chosen and how the sign-in relates to your own `ANTHROPIC_BASE_URL`; identity provider sign-in for an Amazon Bedrock proxy via `/login` once an admin registered the `/gateway-sign-in/callback` address; base URL support for Bedrock, Mantle, Agent Platform and Foundry connections. v2.1.340: Google sign-in in `/login` for organizations that use Vertex AI (Agent Platform) and are managed in the console; `/logout` is available on Bedrock, Vertex and Foundry in those organizations.
 - v2.1.340: Claude Code usually stops when a Team or Enterprise login expires, instead of continuing on a saved Console sign-in. v2.1.326: fixed `claude auth logout` leaving credentials behind when only a Console profile's credentials are on a drive that rejects folder timestamps.
-- Source: https://code.claude.com/docs/en/authentication.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.336 / 2.1.340, fetched 2026-12-10)
+- v2.1.345 (changelog only for this page): `/login` offers Workforce Identity (Vertex AI) and Microsoft Entra ID (Foundry) sign-in for organizations managed in Anthropic's Enterprise Admin Console. Workforce Identity admins must register the redirect address ending in `/gateway-sign-in/callback` with the identity provider before people update.
+- v2.1.354 (changelog): with `forceLoginOrgUUID` and `forceRemoteSettingsRefresh`, some sessions logged in to another organization no longer start; run `claude auth logout`, then `claude auth login`.
+- v2.1.353 (changelog): with `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, only `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header sets `x-api-key`; set one if the proxy answers 401.
+- Setting `forceLoginOrgUUID` in any settings file stops Claude Code offering the keyless Console sign-in in the sessions that file applies to.
+- Source: https://code.claude.com/docs/en/authentication.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.336 / 2.1.340, fetched 2026-12-10); v2.1.345-2.1.356 items only, checked against the live page and https://code.claude.com/docs/en/changelog.md (fetched 2026-12-23)
 
 ## Related
 
