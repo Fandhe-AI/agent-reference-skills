@@ -133,7 +133,7 @@ done
 
 ### Work in Wrangler projects
 
-The page lists the steps for migrating a project with an agent. Preview the migration without writing files:
+To migrate a project with an agent, ask it to follow these steps. Preview the migration without writing files:
 
 ```sh
 cf migrate --dry-run

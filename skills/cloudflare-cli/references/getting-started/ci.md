@@ -133,7 +133,6 @@ In CI, `cf` replaces account names with `(redacted)`. To fix the error, set `CLO
 
 - Source: https://developers.cloudflare.com/cf/ci/ (cloudflare-docs 0601837, retrieved 2026-12-23)
 - Adapted from the official docs: the workflow gains `permissions: contents: read` to limit the default `GITHUB_TOKEN`, and `actions/checkout` and `actions/setup-node` are pinned to the commit SHAs of their `v6` tags as of 2026-12-23 (tags are mutable).
-- Do not switch the trigger to `pull_request_target`, so secrets are not exposed to fork pull requests.
 - Before you pass `--force` in a job, read the command's `--help` output. For example, `cf deploy --force` replaces an active Worker traffic split without prompting and lets a deployment proceed even when the remote Worker has conflicting changes.
 - In a project without `cloudflare.config.ts`, every command that builds runs automatic configuration first; in CI it accepts the detected settings, installs packages, and edits project files without asking. Run `cf init .` on your own machine, review the result, and commit it. Refer to [Automatic configuration](https://developers.cloudflare.com/cf/projects/#automatic-configuration).
 - In a Wrangler project without `cloudflare.config.ts`, `cf` stops in CI instead. Run `cf migrate` locally and commit the result first; see [migrate.md](../wrangler-migration/migrate.md).
