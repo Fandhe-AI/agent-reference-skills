@@ -143,7 +143,7 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 |---------|------|
 | `supabase migration new` | 新規作成 |
 | `supabase migration up` | 適用 |
-| `supabase migration down` | ロールバック |
+| `supabase migration down` | 直近の migration を戻す（DB を作り直すため全データが失われる） |
 | `supabase migration list` | 一覧 |
 | `supabase migration fetch` | history テーブルから migration ファイルを取得 |
 | `supabase migration repair` | 修復 |
@@ -254,8 +254,7 @@ DNS 解決に問題がある場合（VPN 環境など）に `https` を指定す
 `supabase init` で生成される `supabase/config.jsonc`（v3.4.0 以降。それ以前、および `supabase config convert --to toml` で変換した場合は `supabase/config.toml`）がプロジェクトの設定ファイル。以下の例は TOML 表記。
 
 ```toml
-[project]
-id = "your-project-ref"
+project_id = "your-project-ref"
 
 [api]
 port = 54321

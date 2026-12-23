@@ -164,7 +164,7 @@ migra エンジンは view の owner・grants、view の security invoker、mate
 
 ### pg-delta への切り替え
 
-1. `experimental.pgdelta.enabled = false` を外す（または `true` にする）
+1. `experimental.pgdelta.enabled = false` を外す（または `true` にする）。シェルやプロジェクトの `.env` に `SUPABASE_EXPERIMENTAL_PGDELTA_ENABLED=false` があれば、それも外す
 2. 宣言的スキーマを使っているなら `[db.migrations].schema_paths` を削除する
 3. `supabase db pull --remote` を 1 回実行して catch-up migration を作る
 4. スクリプト・CI の `db diff` を `db schema declarative sync` に置き換える（`supabase stop` は不要になる）

@@ -23,7 +23,7 @@ supabase gen types typescript
 | `--remote` | リモート（リンク済みプロジェクト）から型生成（CLI v3）。`--remote=<ref>` で別プロジェクト、`--remote=<url>` で DB URL を指定 |
 | `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`）。名前を指定したスキーマが出力に無いと v3.2.0 以降は stderr に警告する |
 | `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `csharp` / `json`、既定 `typescript`）。位置引数 `<language>` でも指定できる |
-| `--csharp-namespace <name>` | C# 型の namespace。既定はカレントの唯一の `.csproj` の `<RootNamespace>.Database` |
+| `--csharp-namespace <name>` | C# 型の namespace。既定はカレントの唯一の `.csproj` の `<RootNamespace>.Database`（`.csproj` が無い、または複数ある場合は指定が必要）。C# の生成には `Supabase` 8.17.0 以降と、同じ版の `Supabase.Typegen`（`dotnet tool install`）が要る |
 | `--query-timeout <duration>` | DB クエリの最大タイムアウト（既定 `15s`） |
 | `--swift-access-control <internal\|public>` | Swift 型のアクセス制御（既定 `internal`） |
 | `--swift-typegen-source <version\|branch\|sha\|path>` | 実行する `supabase-typegen` の指定。supabase-swift の版は検証済みの prebuilt binary をダウンロードし、branch / 完全な commit SHA / ローカル checkout はソースからビルドする。省略時は最寄りの `Package.resolved` の pin、無ければ最新の 3.x リリース |

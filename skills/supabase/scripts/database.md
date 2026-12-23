@@ -32,13 +32,17 @@ supabase migration fetch --remote
 
 ## マイグレーションのロールバック
 
-対象はローカル DB が既定。`--remote` を付けるとリモートの migration を巻き戻すため、対象を確かめてから実行する。
+> **警告**: 対象 DB の全データが失われる。ユーザースキーマをすべて drop し、戻した先の version まで migration と seed を適用し直す。
+
+対象はローカル DB が既定で、確認は出ない。`--remote` を付けるとリモートの DB が対象になるため、対象とバックアップを確かめてから実行する。
 
 ```sh
 supabase migration down
 ```
 
 ## 複数件のロールバック
+
+> **警告**: 1 件の場合と同じく、対象 DB の全データが失われる。
 
 ```sh
 supabase migration down --last 3
@@ -53,6 +57,8 @@ supabase migration repair <timestamp> --status applied --remote
 ```
 
 ## マイグレーションの統合
+
+> **警告**: `insert` / `update` / `delete`、cron ジョブ、storage バケット、vault の secret は統合結果から落ちる。新しい migration に手で戻す。
 
 ```sh
 supabase migration squash

@@ -140,7 +140,7 @@ supabase status
 | フラグ | 説明 |
 |-------|------|
 | `-o, --output <format>` | 出力形式（`pretty`, `env`, `json`, `toml`, `yaml`） |
-| `--override-name <name>` | プロジェクト名を上書き |
+| `--override-name <key>=<name>` | 機械可読出力の変数名を変える（例: `api.url=NEXT_PUBLIC_SUPABASE_URL`） |
 
 ### 使用例
 

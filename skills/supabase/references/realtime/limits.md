@@ -30,7 +30,7 @@ Supabase Realtime にはプランごとに異なる制限が設けられてい�
 
 | 項目 | Free | Pro | Team |
 |------|------|-----|------|
-| Peak Connections | 200 まで無料 | 500 まで含む | 1,000+ まで含む |
+| Peak Connections | 200 まで無料 | 500 まで含む | 500 まで含む |
 | Messages | 200万/月まで無料 | 500万/月まで含む | 500万/月まで含む |
 | 追加 Peak Connections | 不可 | $10 / 1,000 接続 | $10 / 1,000 接続 |
 | 追加 Messages | 不可 | $2.50 / 100万メッセージ | $2.50 / 100万メッセージ |
@@ -131,7 +131,8 @@ async function sendWithRateLimit(channel: any, event: string, payload: any) {
 - `eventsPerSecond` のデフォルト値は 10。高頻度の送信が必要な場合は値を増やすことができるが、サーバー側のレート制限も考慮すること
 - Postgres Changes は論理レプリケーションのスロットを消費するため、過度に多くのリスナーを設定するとデータベースのパフォーマンスに影響する
 - 大規模なアプリケーションでは、チャネル設計（粒度）を適切に行い、不要なメッセージの配信を最小限に抑えることが重要
-- Source: https://supabase.com/docs/guides/realtime/limits.md （取得日 2026-12-24）。料金表は今回再確認していない
+- Source: https://supabase.com/docs/guides/realtime/limits.md （取得日 2026-12-24）
+- Source: https://supabase.com/docs/guides/realtime/pricing.md （料金表の Peak Connections と Messages、取得日 2026-12-24）
 
 ## 関連
 

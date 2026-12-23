@@ -49,7 +49,7 @@ await supabase.storage
   ])
 ```
 
-lifecycle policy（非現行の版を期限で削除）:
+lifecycle policy（非現行の版を期限で削除）。バケットの versioning を有効にするまで効果は無い:
 
 ```js
 const { data, error } = await supabase.storage.updateBucketLifecycle('avatars', {

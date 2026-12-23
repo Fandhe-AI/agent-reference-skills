@@ -16,13 +16,13 @@ Supabase Realtime は、既存の Row Level Security（RLS）とカスタム認�
 
 ### Broadcast / Presence の認可
 
-Broadcast と Presence の認可は `realtime.messages` テーブルに RLS ポリシーを設定することで実現する。このテーブルの `extension` カラム（`'broadcast'` または `'presence'`）と `topic` カラムでチャネルごとのアクセスを制御できる。
+Broadcast と Presence の認可は `realtime.messages` テーブルに RLS ポリシーを設定することで実現する。このテーブルの `extension` カラム（`'broadcast'`・`'presence'`・`'persistence'`）と `topic` カラムでチャネルごとのアクセスを制御できる。
 
-重要: Realtime は `realtime.messages` テーブルに実際にはメッセージを保存しない。ポリシーチェックのためだけにクエリを実行し、その後ロールバックする。ストレージではなくアクセス検証の仕組みである。
+ポリシーの判定では `realtime.messages` へのクエリを実行し、その後ロールバックする。メッセージが保存されるのは、送信側が `persist` を指定してポリシーが許可した場合と、Database 経由の Broadcast の場合だけ。
 
 ### プライベートチャネルの設定
 
-プライベートチャネルを有効にするには以下の両方が必要:
+プライベートチャネルだけに限定するには以下の両方が必要（1 を行わないと、public チャネルには引き続き誰でも参加できる）:
 
 1. ダッシュボードの Realtime 設定で「Allow public access」を無効化する
 2. クライアントコードでチャネルを `private: true` で作成する
@@ -73,9 +73,6 @@ supabase.realtime.setAuth('new-jwt-token')
 
 ```sql
 -- === Broadcast / Presence の認可ポリシー ===
-
--- realtime.messages テーブルの RLS を有効化
-ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY;
 
 -- 認証済みユーザーのみ Broadcast を使用可能にする
 CREATE POLICY "Authenticated users can use broadcast"
@@ -145,7 +142,9 @@ USING (user_id = auth.uid());
 
 ## 注意点
 
-- Broadcast / Presence の認可は `realtime.messages` テーブルに RLS ポリシーを設定しない限り、全ユーザーがアクセスできる（デフォルトは未制限）
+- `realtime.messages` の RLS は有効化済み。migration に `ALTER TABLE realtime.messages ENABLE ROW LEVEL SECURITY` を書くと `42501 must be owner of table messages` で失敗し、後続の `create policy` も実行されない
+- private チャネルは、`realtime.messages` に policy が無ければ参加も送信もできない（参加には `select` policy が要る）。public チャネルは policy の対象外で誰でも参加できる
+- Source: https://supabase.com/docs/guides/realtime/authorization.md 、 https://supabase.com/docs/guides/realtime/broadcast.md （取得日 2026-12-24）
 - `realtime.messages` はアクセス検証に使うほか、Database 経由の Broadcast と `persist` を指定した送信を保存する。保存には `persistence` extension を許可する policy が要り、`broadcast` だけを許可した場合は配信のみで保存されない。匿名サインインのユーザーも `authenticated` ロールを持つ
 - Postgres Changes の認可は対象テーブルの RLS ポリシーに完全に依存する。RLS が無効なテーブルは全変更が全クライアントに配信される
 - `setAuth()` は JWT トークンの更新に使用する。Supabase Auth を使用している場合、トークンの更新は `onAuthStateChange` で自動的に処理される

@@ -203,7 +203,7 @@ const result = await channel.httpSend(
 console.log(result) // { success: true } when Realtime accepts it
 ```
 
-保存には `broadcast` に加えて `persistence` extension の `insert` policy が要る。匿名サインインのユーザーも `authenticated` ロールを持つため、除外するときは `is_anonymous` claim を確認する。
+保存には `broadcast` に加えて `persistence` extension の `insert` policy が要る。WebSocket での送信と replay の受信では private チャネルに参加するため、`select` policy も要る。REST（`httpSend`）の送信は参加しないため `insert` policy だけでよい。匿名サインインのユーザーも `authenticated` ロールを持つため、除外するときは `is_anonymous` claim を確認する。
 
 ```sql
 create policy "authenticated can send and store broadcast on topic"

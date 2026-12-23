@@ -38,7 +38,7 @@ Edge Functions にはメモリ、実行時間、関数サイズ、関数数な�
 
 ### Wall Clock Time vs CPU Time
 
-- **Wall Clock Time**: 関数が呼び出されてからレスポンスを返すまでの実際の経過時間。外部 API の待ち時間を含む
+- **Wall Clock Time**: worker が動き続ける実際の時間。複数のリクエストやバックグラウンドタスク、外部 API の待ち時間を含む。1 リクエストの応答待ちには、別に 150 秒の idle timeout がある
 - **CPU Time**: JavaScript/TypeScript コードが実際に CPU を使用した時間。I/O 待ちは含まない
 
 ### 料金

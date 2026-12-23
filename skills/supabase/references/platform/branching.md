@@ -51,12 +51,7 @@ supabase branches delete my-feature
 ### supabase/config.toml
 
 ```toml
-[project]
-id = "<project-ref>"
-
-# ブランチング設定
-[db.branching]
-enabled = true
+project_id = "<project-ref>"
 ```
 
 ### supabase/seed.sql

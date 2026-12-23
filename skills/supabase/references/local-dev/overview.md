@@ -153,8 +153,7 @@ supabase db pull --remote
 主要な設定項目:
 
 ```toml
-[project]
-id = "<project-ref>"
+project_id = "<project-ref>"
 
 [api]
 enabled = true

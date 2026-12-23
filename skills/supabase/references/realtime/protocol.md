@@ -130,6 +130,7 @@ protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間
 // Broadcast メッセージの送信
 // Client -> Server
 ["1", "2", "realtime:room-1", "broadcast", {
+  "type": "broadcast",
   "event": "chat-message",
   "payload": { "user": "alice", "message": "Hello!" }
 }]
@@ -137,6 +138,7 @@ protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間
 // Broadcast メッセージの受信
 // Server -> Client
 [null, null, "realtime:room-1", "broadcast", {
+  "type": "broadcast",
   "event": "chat-message",
   "payload": { "user": "alice", "message": "Hello!" }
 }]
@@ -163,7 +165,7 @@ protocol `2.0.0` の Broadcast は metadata に `persist`（`true` は 72 時間
 // Presence の状態追跡
 // Client -> Server
 ["1", "3", "realtime:room-1", "presence", {
-  "type": "track",
+  "type": "presence",
   "event": "track",
   "payload": {
     "user_id": "user-123",

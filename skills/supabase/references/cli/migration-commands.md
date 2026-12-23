@@ -111,9 +111,10 @@ supabase migration down --last 3
 
 ### 注意事項
 
-- ロールバック用 SQL は自動生成されない
-- マイグレーションファイルに `-- down` セクションを記述するか、別途 down ファイルを用意する必要がある場合がある
-- ロールバック SQL がない場合はエラーになる
+- **DB の全データが失われる**。ユーザースキーマをすべて drop し、`--last` で戻した先の version まで migration と seed を適用し直す。down 用の SQL は使わない
+- `--last` は適用済みの migration 数より小さくする。全件を戻すときは `supabase db reset` を使う
+- ローカル対象では確認が出ない。`--remote` では確認が出る（非対話では `--yes`）。リモートで実行する前に対象とバックアップを確かめる
+- Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/src/commands/migration/down/down.handler.ts 、 https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 
 ## supabase migration list
 
@@ -245,6 +246,7 @@ supabase migration squash --remote
 ### 注意事項
 
 - `--remote` はリモートの履歴を書き換えるだけで統合後の SQL は適用しないため、統合対象がリモートで適用済みであることを事前に確認する
+- 統合結果は schema だけのダンプに相当する。`insert` / `update` / `delete`、cron ジョブ、storage バケット、vault の secret は落ちるため、新しい migration に手で戻す
 - 統合後はロールバックが難しくなる
 - チーム開発では他メンバーと調整の上で実行すること
 - Source: https://github.com/supabase/cli/blob/v3.8.0/apps/cli/docs/supabase/migration/squash.md （取得日 2026-12-24）。フラグは `supabase@3.8.0` の `migration squash -h` で確認
