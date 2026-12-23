@@ -52,7 +52,8 @@ Settings > Tailscale > Enable Tailscale
 - Earlier docs (0.117.3-9) advised removing devices from the Tailscale administration console before disabling the integration; the current page says to remove the devices through Sync.
 - Release 0.100.18: Tailscale unexpected-error messages include more detail.
 - Release 0.148.0-153: on macOS the Tailscale enrollment terminal stays open until enrollment finishes; the sign-in screen notes the browser can take a few minutes to open.
-- Source: https://docs.nvidia.com/sync/latest/tailscale.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- Release 0.162.0-9: NVIDIA Sync reports a session timeout when sign-in takes too long while you enable Tailscale.
+- Source: https://docs.nvidia.com/sync/latest/tailscale.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 
