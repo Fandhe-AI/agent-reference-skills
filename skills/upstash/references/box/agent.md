@@ -100,7 +100,7 @@ Provider-specific `options` shape:
 - Source: https://upstash.com/docs/box/overall/agent (fetched 2026-11-14; no version pin on the site).
 - Choose `run()` to wait for completion and read the final typed result, or `stream()` for real-time output
 - Python SDK option keys are snake_case (`max_turns`, `max_budget_usd`, `model_reasoning_effort`, `web_search`, `reasoning_effort`)
-- `responseSchema` (Zod v3/v4 or pydantic) parses the result before returning it, so a successful call always yields data in the requested shape
+- `responseSchema` (Zod imported from `zod/v3` in TypeScript, or pydantic) parses the result before returning it, so a successful call always yields data in the requested shape
 - Built-in harnesses verified against the current docs: `Agent.ClaudeCode`, `Agent.Codex`, `Agent.OpenCode`, `Agent.Cursor`, `Agent.Antigravity` (Cursor runs require your own key; `.env` var `CURSOR_API_KEY`)
 - Antigravity: Gemini models use the `google/` prefix (e.g. `google/gemini-4-neon`) and the harness approves every tool call on its own. Cursor and Gemini (`google/`) models are not supported by the browser AI actions (see browser-ai-actions)
 - Source: https://upstash.com/docs/box/overall/agent (re-fetched 2026-12-10 from upstash/docs `cf874bcd`; adds the Antigravity harness)

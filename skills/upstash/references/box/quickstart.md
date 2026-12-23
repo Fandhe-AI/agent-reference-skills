@@ -67,7 +67,7 @@ box.agent.run(prompt="create an index.txt saying 'hello world'")
 | `agent.harness` | `Agent.ClaudeCode \| Agent.Codex \| Agent.OpenCode \| Agent.Cursor \| Agent.Antigravity` | Built-in agent harness |
 | `agent.model` | `string` | Provider-prefixed model id, e.g. `"anthropic/claude-opus-4-6"` |
 | `agent.apiKey` | `string` | API key for the agent's provider. Omit it (or pass `BoxApiKey.StoredKey`) to use the key saved for that provider in the Upstash Console; the box then fails agent runs with `agent API key is required` if none is saved |
-| `keepAlive` | `boolean` | Keeps the box on between sessions and can run an `initCommand` at startup |
+| `keepAlive` | `boolean` | Keeps the box on between sessions instead of auto-pausing. Requires a paid plan |
 | `initCommand` | `string` (Python: `init_command`) | Startup script run from `/workspace/home` once per container start: on create, on resume, and after a snapshot restore. Use it to start a server that should come back with the box |
 
 ## Notes

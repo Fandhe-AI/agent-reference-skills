@@ -40,7 +40,7 @@ Upstash Redis security features: TLS encryption, ACL, IP allowlisting, encryptio
 - **VPC Peering** and **AWS PrivateLink**: bypass the public internet for database access; available on the Enterprise plan upon request (contact support@upstash.com to enable)
 
 ### HIPAA
-- Supported on the Enterprise plan. Before storing or processing protected health information (PHI): sign a Business Associate Agreement (BAA) with Upstash, enable HIPAA for each database that will handle PHI, and meet the requirements of Managing Healthcare Data (for example MFA on all console accounts)
+- Supported on the Enterprise plan. Before storing or processing protected health information (PHI): sign a Business Associate Agreement (BAA) with Upstash, enable HIPAA for each database that will handle PHI, and follow Managing Healthcare Data: enforce MFA on all console accounts, enable Prod Pack, Credential Protection, an IP allowlist and daily backups, store PHI only in values (never in keys, identifiers or resource names), do not process PHI through public endpoints, and do not transfer the database to a non-HIPAA organization
 - Source: https://upstash.com/docs/common/help/compliance (fetched 2026-12-24 from upstash/docs `1edb649b`)
 - Source: https://upstash.com/docs/redis/help/managing-healthcare-data (fetched 2026-12-24 from upstash/docs `1edb649b`)
 

@@ -132,6 +132,8 @@ upstash redis create-branch --db-id "${DB_ID}" --name "${BRANCH_NAME}"
 
 ## Redis バックアップの操作
 
+> **警告**: `backup restore` は、復元の前に対象 DB の既存データをすべて削除する。`--db-id` が復元先であることを確かめ、必要なら先に `backup create` で退避する。
+
 ```sh
 upstash redis backup list --db-id "${DB_ID}"
 upstash redis backup create --db-id "${DB_ID}" --name "${NAME}"
@@ -141,7 +143,7 @@ upstash redis backup enable-daily --db-id "${DB_ID}"
 upstash redis backup disable-daily --db-id "${DB_ID}"
 ```
 
-`backup delete` は `--dry-run` で確認してから `--dry-run` なしで実行する。`enable-daily` / `disable-daily` は CLI 1.6.0 以降 PATCH で送信される。
+Source: https://upstash.com/docs/redis/features/backup （取得日 2026-12-24）。`backup delete` は `--dry-run` で確認してから `--dry-run` なしで実行する。`enable-daily` / `disable-daily` は CLI 1.6.0 以降 PATCH で送信される。
 
 ## Redis コマンドの実行（REST API 経由）
 
@@ -170,6 +172,8 @@ upstash search list
 ```
 
 ## Search インデックスの作成
+
+新しい Upstash Search DB の作成は終了している（コマンドは CLI 1.9.0 に残る）。新規のプロジェクトでは Redis Search を使う。Source: https://upstash.com/docs/search/overall/getstarted （取得日 2026-12-24）
 
 ```sh
 upstash search create --name <INDEX_NAME> --region <REGION> --type DENSE

@@ -81,6 +81,7 @@ print(invite.stdout)
 
 ## Notes
 
+- Keep-alive boxes require a paid plan; on the free plan `keepAlive: true` fails with a `403` error (Source: https://upstash.com/docs/box/overall/keep-alive, fetched 2026-12-24 from upstash/docs `1edb649b`)
 - The public URL has no bearer or basic auth; access control is Paperclip's login, so keep `--bind lan` and treat the invite URL as a secret
 - Other visitors see a sign-in page; new members join by invitation from Paperclip
 - If Claude runs fail with "requires Claude Code 2.1.280 or newer", add `CLAUDE_CODE_EXECUTABLE=/opt/runner/bin/claude` as a plain environment variable under the agent's **Secrets & variables** and send a new message

@@ -20,7 +20,7 @@
 | Connection & Authentication | How to obtain credentials and connect to an Upstash Redis database from various clients and environments. | [connection-auth.md](./connection-auth.md) |
 | Connect a TCP Client | Endpoint / Port / Token mapping and go-redis (pool settings), redigo, redis-rs, fred over `rediss://`. | [connect-client.md](./connect-client.md) |
 | Deployment Environments | Platform-specific configuration for `@upstash/redis` across Node.js, Cloudflare Workers, Fastly, and Deno/edge runtimes. | [deployment.md](./deployment.md) |
-| Durability | Upstash Redis uses always-on persistence backed by cloud block storage (AWS EBS). Data is written to both memory and block storage on every write. | [durability.md](./durability.md) |
+| Durability | Upstash Redis uses always-on persistence backed by cloud block storage (such as AWS EBS). Data is written to both memory and block storage on every write. | [durability.md](./durability.md) |
 | Eviction | Upstash Redis supports an optional eviction policy that automatically removes keys when the database reaches its size limit. | [eviction.md](./eviction.md) |
 | Global Replication (Read Regions) | Read regions (formerly Global Database): replicate a database across regions, reads routed to the nearest region, writes to the primary region. | [global-replication.md](./global-replication.md) |
 | Key-Based Locking | Hash-tag based locks that let independent keys run in parallel; Lua scripts and Redis functions opt in with the `allow-key-locking` flag. | [key-locking.md](./key-locking.md) |

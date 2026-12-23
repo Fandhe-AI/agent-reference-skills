@@ -46,6 +46,7 @@ TUNNEL_TRANSPORT_PROTOCOL=http2 nohup ~/.local/bin/t3 serve --no-lan > /tmp/t3.l
 
 ## Notes
 
+- Keep-alive boxes require a paid plan; on the free plan `keepAlive: true` fails with a `403` error (Source: https://upstash.com/docs/box/overall/keep-alive, fetched 2026-12-24 from upstash/docs `1edb649b`)
 - History: earlier versions of this guide used a public pairing URL, then the desktop app over SSH; the current guide uses T3 Connect
 - Adapted: the installer is downloaded and inspected before running, instead of piping it into `sh`
 - Source: https://upstash.com/docs/box/guides/t3-code-setup (fetched 2026-12-24 from upstash/docs `1edb649b`)
