@@ -216,6 +216,8 @@ Add `refundOrder: refundOrder(thread.key)` to the object the agent's `tools` fun
 
 The run's steps:
 
+Adapted (not in the official docs): adds the `load-customer` step of the ownership check.
+
 ```text
 model call        the model asks for refundOrder
 load-customer     refundOrder
@@ -502,7 +504,7 @@ Agents are Inngest functions, so an agent and your plain functions can live in t
 ## Notes
 
 - Inngest Agents is an Inngest Labs project: the APIs are experimental and can change between releases.
-- Adapted: the support assistant's tools take the ticket from `thread.key` instead of the model and check that an order belongs to that ticket's customer (`order.customerId` and `customer.id` stand for your own fields).
+- Adapted: the support assistant's tools take the ticket from `thread.key` instead of the model and check that an order belongs to that ticket's customer (`order.customerId` and `customer.id` stand for your own fields). The `refundOrder` run listing adds the matching `load-customer` step.
 - Requires `inngest` 4.28.0 or newer (`inngest/experimental/agents`), the Dev Server 1.56.0 or newer, and Zod 4 for tool schemas.
 - inngest@4.28.1: old agent history is trimmed when thread state exceeds 2 MiB. The thread keeps pending messages, the latest context and existing summaries; evicted messages cannot be retrieved. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.1
 - inngest@4.28.1: when `message_agent` continues a completed thread, the specialist's result is returned to the parent agent; messages handled in one run produce one reply per parent. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.1

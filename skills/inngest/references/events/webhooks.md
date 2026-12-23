@@ -161,7 +161,7 @@ Each action needs its own permission: `webhooks:write:create` to create and `web
 ## Notes
 
 - Inngest generates a unique webhook URL per configured webhook. Share this URL with the provider.
-- **Transform requirements**: return an object with `name` and `data`. Returning without `name`/`data` (or throwing) responds with HTTP 400.
+- **Transform requirements**: return an object with `name` and `data`. A transform that throws responds with HTTP 400; on `POST`, a transform that produces no event name responds with HTTP 406.
 - **Error handling**: wrap the transform body in try/catch and return a fallback event to always respond HTTP 200.
 - **Provider-specific patterns**:
   - GitHub: extract `X-Github-Event` header for the event name.
