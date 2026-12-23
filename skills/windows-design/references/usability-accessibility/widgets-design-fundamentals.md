@@ -23,6 +23,19 @@ Widgets support three sizes — small, medium, large — as declared in the prov
 | Profile picture sizes | 96x96, 48x48, 32x32, or 24x24 px circular |
 | Typography | Segoe UI; ramp: Caption 12/16, Body 14/20, Body Strong 14/20 (bolder), Body Large 18/24, Body Largest 18/24 (bolder), Subtitle 20/28 (bolder), Title 28/36 (bolder), all in epx |
 
+### Type ramp (Adaptive Cards)
+
+| Example | Size / Line height | Adaptive cards formula |
+|---------|--------------------|------------------------|
+| Caption | 12/16 epx | Small, Lighter |
+| Body | 14/20 epx | Default, Lighter |
+| Body (for hyperlinks) | 14/20 epx | Default, Lighter, Accent |
+| Body Strong | 14/20 epx | Default, Bolder |
+| Body Large | 18/24 epx | Medium, Lighter |
+| Body Largest | 18/24 epx | Medium, Bolder |
+| Subtitle | 20/28 epx | Large, Bolder |
+| Title | 28/36 epx | Extra Large, Bolder |
+
 ## Notes
 
 - Widgets support light and dark color modes with neutral color values auto-adjusted for optimal contrast; design separate light/dark visuals for each size.
@@ -30,7 +43,7 @@ Widgets support three sizes — small, medium, large — as declared in the prov
 - Titles and body copy use the default theme color; body copy may use the subtle version if it keeps sufficient contrast. Reserve the accent color for hyperlinks, and check the result in both light and dark themes in the Widgets Board.
 - Where header customization is supported, a provider can set `header` to `null` to extend content into the header region, but that region isn't clickable.
 - In the illustrated layout, only pagination dots occupy the right and bottom margins.
-- The Adaptive Cards column of the official type ramp gives the corresponding template properties; the target host controls their rendered appearance.
+- The "Adaptive cards formula" column of the type ramp table gives the corresponding template properties; the target host controls their rendered appearance.
 - Tooltips may be used only for truncated title text, not for body text.
 - Adaptive Card examples use host-rendered controls. Apply the same design principles to HTML web widgets, but verify their layout in the target host rather than relying on an Adaptive Cards Designer preview.
 - Source: https://learn.microsoft.com/en-us/windows/apps/design/widgets/widgets-design-fundamentals (retrieved 2026-12-23, windows-dev-docs main 9faccce8e)
