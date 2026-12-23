@@ -53,6 +53,7 @@ skills/anthropic-admin-platform/
       wif-kubernetes.md
       wif-spiffe.md
       wif-okta.md
+      sign-in-with-claude.md
     admin-api/
       README.md
       admin-api.md
