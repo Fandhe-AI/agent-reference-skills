@@ -72,7 +72,7 @@ Constructor `options` (optional object):
 - Notifications for a target are generated when any of the thresholds specified in `rnRootThresholds` or `thresholds` are crossed for that target.
 - Page for `IntersectionObserverEntry`: https://reactnative.dev/docs/0.89/global-intersectionobserverentry
 - 0.89: the docs add the `scrollMargin` option and property.
-- Source inconsistency: the 0.89 docs describe `scrollMargin` as supported, but react-native 0.89.0 `src/private/webapis/intersectionobserver/IntersectionObserver.js` throws `Failed to construct 'IntersectionObserver': The 'scrollMargin' option is not supported.` when the option is passed, and the `scrollMargin` getter always throws `This property is not supported.`. Do not rely on `scrollMargin` at runtime in 0.89.0.
+- Source inconsistency: the 0.89 docs describe `scrollMargin` as supported, but react-native 0.89.0 and 0.89.1 `src/private/webapis/intersectionobserver/IntersectionObserver.js` throws `Failed to construct 'IntersectionObserver': The 'scrollMargin' option is not supported.` when the option is passed, and the `scrollMargin` getter always throws `This property is not supported.`. Do not rely on `scrollMargin` at runtime in 0.89.0 / 0.89.1.
 
 ## Related
 

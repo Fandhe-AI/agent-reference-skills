@@ -96,7 +96,7 @@ Inherits [View Props](./view.md#options--props).
 | clearButtonMode | enum('never', 'while-editing', 'unless-editing', 'always') | `never` | iOS | When the clear button appears on the right side. Only for single-line TextInput. |
 | clearTextOnFocus | bool | | iOS | If `true`, clears the text field automatically when editing begins. |
 | contextMenuHidden | bool | `false` | | If `true`, context menu is hidden. |
-| dataDetectorTypes | enum or array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'none', 'all') | none | iOS | Types of data converted to clickable URLs. Only valid if `multiline={true}` and `editable={false}`. |
+| dataDetectorTypes | enum or array of enum('phoneNumber', 'link', 'address', 'calendarEvent', 'trackingNumber', 'flightNumber', 'lookupSuggestion', 'none', 'all') | none | iOS | Types of data converted to clickable URLs. Only valid if `multiline={true}` and `editable={false}`. |
 | defaultValue | string | | | Initial value that changes when the user starts typing. Useful when you do not want to listen to events and update `value` to keep controlled state in sync. |
 | disableKeyboardShortcuts | bool | `false` | iOS | If `true`, the keyboard shortcuts (undo/redo and copy buttons) are disabled. |
 | cursorColor | color | | Android | Sets the color of the cursor (caret), independently of the text selection box color. |
@@ -123,6 +123,7 @@ Inherits [View Props](./view.md#options--props).
 | onChangeText | function | | | Called when the text changes; the changed text is passed as a single string argument. |
 | onContentSizeChange | `({nativeEvent: {contentSize: {width, height}}}) => void` | | | Called when the content size changes. Only for multiline text inputs. |
 | onEndEditing | function | | | Called when text input ends. |
+| onPress | `({nativeEvent: PressEvent}) => void` | | | Called when a single tap gesture is detected. |
 | onPressIn | `({nativeEvent: PressEvent}) => void` | | | Called when a touch is engaged. |
 | onPressOut | `({nativeEvent: PressEvent}) => void` | | | Called when a touch is released. |
 | onFocus | `({nativeEvent: TargetEvent}) => void` | | | Called when the text input is focused. |
@@ -149,6 +150,7 @@ Inherits [View Props](./view.md#options--props).
 | spellCheck | bool | inherited from `autoCorrect` | iOS | If `false`, disables spell-check style (red underlines). |
 | submitBehavior | enum('submit', 'blurAndSubmit', 'newline') | | | What happens when return is pressed. Single line: `'newline'` and `undefined` default to `'blurAndSubmit'`. Multiline: `'newline'` adds a newline; `undefined` defaults to `'newline'`. Both: `'submit'` sends a submit event and does not blur; `'blurAndSubmit'` blurs and sends a submit event. |
 | textAlign | enum('left', 'center', 'right', 'start', 'end') | | | Align the input text. `start` and `end` align the text to the start or end edge based on the layout direction; unlike `left` and `right`, they adapt to right-to-left layouts. |
+| textAlignVertical | enum('auto', 'top', 'bottom', 'center') | `auto` | Android | Align the input text to the top, center, or bottom of the field. |
 | textContentType | enum (see below) | | iOS | Gives the keyboard and system information about the expected semantic meaning of the content. |
 | passwordRules | string | | iOS | With `textContentType` `newPassword`, lets the OS know the minimum requirements of the password so it can generate one that satisfies them. |
 | style | Text style | | | Not all Text styles are supported; an incomplete list of unsupported ones: `borderLeftWidth`, `borderTopWidth`, `borderRightWidth`, `borderBottomWidth`, `borderTopLeftRadius`, `borderTopRightRadius`, `borderBottomRightRadius`, `borderBottomLeftRadius`. |
@@ -162,11 +164,11 @@ iOS only: `cc-family-name` (iOS 17+), `cc-given-name` (iOS 17+), `cc-middle-name
 
 Android only: `2fa-app-otp`, `email-otp`, `flight-confirmation-code`, `flight-number`, `gift-card-number`, `gift-card-pin`, `gender`, `loyalty-account-number`, `name-family`, `name-given`, `name-middle`, `name-middle-initial`, `name-prefix`, `name-suffix`, `password`, `password-new`, `postal-address`, `postal-address-country`, `postal-address-dependent-locality`, `postal-address-extended`, `postal-address-extended-postal-code`, `postal-address-locality`, `postal-address-region`, `postal-address-unit`, `promo-code`, `sms-otp`, `tel-country-code`, `tel-device`, `tel-national`, `upi-vpa`, `username-new`, `wifi-password`.
 
-`keyboardType` values: cross-platform `default`, `number-pad`, `decimal-pad`, `numeric`, `email-address`, `phone-pad`, `url`; iOS only `ascii-capable`, `numbers-and-punctuation`, `name-phone-pad`, `twitter`, `web-search`; Android only `visible-password`.
+`keyboardType` values: cross-platform `default`, `number-pad`, `decimal-pad`, `numeric`, `email-address`, `phone-pad`, `url`; iOS only `ascii-capable`, `ascii-capable-number-pad`, `numbers-and-punctuation`, `name-phone-pad`, `twitter`, `web-search`; Android only `visible-password`.
 
 `returnKeyType` values: cross-platform `done`, `go`, `next`, `search`, `send`; Android only `none`, `previous`; iOS only `default`, `emergency-call`, `google`, `join`, `route`, `yahoo`.
 
-`textContentType` values: `none`, `addressCity`, `addressCityAndState`, `addressState`, `birthdate` (iOS 17+), `birthdateDay` (iOS 17+), `birthdateMonth` (iOS 17+), `birthdateYear` (iOS 17+), `countryName`, `creditCardExpiration` (iOS 17+), `creditCardExpirationMonth` (iOS 17+), `creditCardExpirationYear` (iOS 17+), `creditCardFamilyName` (iOS 17+), `creditCardGivenName` (iOS 17+), `creditCardMiddleName` (iOS 17+), `creditCardName` (iOS 17+), `creditCardNumber`, `creditCardSecurityCode` (iOS 17+), `creditCardType` (iOS 17+), `emailAddress`, `familyName`, `fullStreetAddress`, `givenName`, `jobTitle`, `location`, `middleName`, `name`, `namePrefix`, `nameSuffix`, `newPassword`, `nickname`, `oneTimeCode`, `organizationName`, `password`, `postalCode`, `streetAddressLine1`, `streetAddressLine2`, `sublocality`, `telephoneNumber`, `URL`, `username`. Set `username` or `password` to enable autofill of login details from the device keychain; `newPassword` for a new password the user may want to save; `oneTimeCode` for codes arriving by SMS; `none` to disable autofill.
+`textContentType` values: `none`, `addressCity`, `addressCityAndState`, `addressState`, `birthdate` (iOS 17+), `birthdateDay` (iOS 17+), `birthdateMonth` (iOS 17+), `birthdateYear` (iOS 17+), `cellularEID` (iOS 17.4+), `cellularIMEI` (iOS 17.4+), `countryName`, `creditCardExpiration` (iOS 17+), `creditCardExpirationMonth` (iOS 17+), `creditCardExpirationYear` (iOS 17+), `creditCardFamilyName` (iOS 17+), `creditCardGivenName` (iOS 17+), `creditCardMiddleName` (iOS 17+), `creditCardName` (iOS 17+), `creditCardNumber`, `creditCardSecurityCode` (iOS 17+), `creditCardType` (iOS 17+), `dateTime`, `emailAddress`, `familyName`, `flightNumber`, `fullStreetAddress`, `givenName`, `jobTitle`, `location`, `middleName`, `name`, `namePrefix`, `nameSuffix`, `newPassword`, `nickname`, `oneTimeCode`, `organizationName`, `password`, `postalCode`, `shipmentTrackingNumber`, `streetAddressLine1`, `streetAddressLine2`, `sublocality`, `telephoneNumber`, `URL`, `username`. Set `username` or `password` to enable autofill of login details from the device keychain; `newPassword` for a new password the user may want to save; `oneTimeCode` for codes arriving by SMS; `none` to disable autofill.
 
 ### Methods
 
