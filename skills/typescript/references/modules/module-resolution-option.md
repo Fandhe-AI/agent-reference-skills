@@ -26,15 +26,15 @@ source: https://www.typescriptlang.org/docs/handbook/modules/reference.html#the-
 |------|---------|
 | `node16`, `nodenext` | Node.js v12+; `import` and `require` use different algorithms; must pair with `module` `node16` / `node18` / `node20` / `nodenext` |
 | `bundler` | Models common bundler behavior; node_modules lookups, directory modules, extensionless paths, plus `"exports"` / `"imports"`; must pair with `module` `esnext` or `preserve` (6.0 also allows `commonjs`); implies `allowSyntheticDefaultImports` |
-| `node10` | Formerly `node` (renamed in 5.0, `node` kept as alias); pre-v12 CommonJS algorithm; "should no longer be used" |
-| `classic` | "Do not use `classic`." |
+| `node10` | Formerly `node` (renamed in 5.0, `node` kept as alias); pre-v12 CommonJS algorithm; TypeScript 6.0 and below only |
+| `classic` | "Do not use `classic`."; TypeScript 6.0 and below only |
 
 Supported features (in order of precedence):
 
 | Feature | node16 / nodenext `import` | node16 / nodenext `require` | bundler | node10 |
 |---------|----|----|----|----|
 | `paths` | yes | yes | yes | yes |
-| `baseUrl` | yes | yes | yes | yes |
+| `baseUrl` (6.0 and below) | yes | yes | yes | yes |
 | `node_modules` package lookups | yes | yes | yes | yes |
 | package.json `"exports"` | yes (`types`, `node`, `import`) | yes (`types`, `node`, `require`) | yes (`types`, `import`/`require` by syntax) | no |
 | package.json `"imports"` / self-name | yes (`types`, `node`, `import`) | yes (`types`, `node`, `require`) | yes | no |
@@ -143,6 +143,7 @@ import pkg2 = require("pkg"); // Resolved with "require" condition
 
 - Deprecated (6.0) / Removed (7.0): `moduleResolution node` / `node10` is deprecated in 6.0 (migrate to `nodenext` or `bundler`) and no longer supported in 7.0.
 - Deprecated (6.0) / Removed (7.0): `moduleResolution classic` is removed in 6.0 per the release notes and no longer supported in 7.0; use `bundler` or `nodenext`.
+- Source: https://www.typescriptlang.org/docs/handbook/modules/reference.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

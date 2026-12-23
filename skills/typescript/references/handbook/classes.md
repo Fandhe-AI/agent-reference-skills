@@ -54,7 +54,7 @@ class Derived extends Base implements Pingable {
 - `extends`: derived classes must remain subtypes of the base class. Overriding may use `super.method()`.
 - Type-only field declarations: `declare resident: Dog;` emits no JavaScript (relevant when `target >= ES2022` or `useDefineForClassFields` is `true`).
 - Initialization order: base fields, base constructor, derived fields, derived constructor.
-- Inheriting built-ins (`Error`, `Array`, `Map`) can break `instanceof` and methods when targeting ES5; set the prototype after `super(...)` with `Object.setPrototypeOf(this, MsgError.prototype)`.
+- Inheriting built-ins (`Error`, `Array`, `Map`) can break `instanceof` and methods when targeting ES5 (TypeScript 6.0 and below); set the prototype after `super(...)` with `Object.setPrototypeOf(this, MsgError.prototype)`.
 - Visibility: `public` (default), `protected` (subclasses only; sibling-class access is not allowed; derived class may widen to public), `private` (not even subclasses; cross-instance access of the same class is allowed). TypeScript visibility is checked only at type check time (bracket notation `s["secretKey"]` is allowed for `private`); JavaScript `#private` fields are hard private (WeakMaps are used when compiling to ES2021 or less).
 - `static` members (`private static`, inherited); names like `name`, `length`, `call` cannot be static; no "static class" construct; `static { ... }` blocks can access private fields. Static members cannot reference class type parameters.
 - `this` at runtime depends on how a function is called. Arrow-function properties keep `this` (more memory per instance; no `super.getName`). A `this` parameter (`getName(this: MyClass)`) enforces the call context statically.

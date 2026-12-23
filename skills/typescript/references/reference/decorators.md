@@ -9,13 +9,13 @@ Annotating and modifying classes and class members with `@expression`. This page
 ## Signature / Usage
 
 ```shell
-tsc --target ES5 --experimentalDecorators
+tsc --target ES2022 --experimentalDecorators
 ```
 
 ```json
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2022",
     "experimentalDecorators": true
   }
 }
@@ -89,17 +89,20 @@ function enumerable(value: boolean) {
 
 - Metadata: examples use the `reflect-metadata` library (`npm i reflect-metadata --save`, a polyfill for an experimental metadata API not part of ECMAScript). With `emitDecoratorMetadata` enabled and `reflect-metadata` imported, design-time type information is exposed at runtime (e.g. `Reflect.getMetadata("design:type", target, propertyKey)`). Decorator metadata is experimental and may introduce breaking changes.
 
+Adapted (not in the official docs): `target` changed from `ES5` to `ES2022`, because 7.x rejects `ES5`.
+
 ```json
 {
   "compilerOptions": {
-    "target": "ES5",
+    "target": "ES2022",
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   }
 }
 ```
 
-- Deprecated (6.0) / Removed (7.0): `target: es5`, used in this page's examples, is deprecated in 6.0 and no longer supported in 7.0 (6.0 release notes, 7.0 announcement); the page's own tsconfig snippets still show it. The page does not state a 6.0 / 7.0 change for `experimentalDecorators` itself.
+- Deprecated (6.0) / Removed (7.0): `target: es5` is deprecated in 6.0 and no longer supported in 7.0 (6.0 release notes, 7.0 announcement). The page now uses `ES2022` in its first examples, but its metadata example still shows `ES5`. The page does not state a 6.0 / 7.0 change for `experimentalDecorators` itself.
+- Source: https://www.typescriptlang.org/docs/handbook/decorators.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

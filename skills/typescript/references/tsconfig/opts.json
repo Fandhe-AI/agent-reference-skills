@@ -1,0 +1,557 @@
+{
+ "files": {
+  "Related": "include , exclude ,",
+  "Released": "1.5"
+ },
+ "extends": {
+  "Released": "2.1"
+ },
+ "include": {
+  "Default": "`[]` if `files` is specified; `**/*` otherwise.",
+  "Related": "files , exclude ,",
+  "Released": "2.0"
+ },
+ "exclude": {
+  "Default": "node_modules bower_components jspm_packages `outDir`",
+  "Related": "include , files ,",
+  "Released": "2.0"
+ },
+ "references": {
+  "Released": "3.0"
+ },
+ "contentMappers": {
+  "Released": "7.1"
+ },
+ "allowUnreachableCode": {
+  "Released": "1.8"
+ },
+ "allowUnusedLabels": {
+  "Released": "1.8"
+ },
+ "alwaysStrict": {
+  "Deprecated": "",
+  "Default": "`true`",
+  "Released": "2.1"
+ },
+ "exactOptionalPropertyTypes": {
+  "Recommended": "",
+  "Default": "`false`",
+  "Released": "4.4"
+ },
+ "noFallthroughCasesInSwitch": {
+  "Default": "`false`",
+  "Released": "1.8"
+ },
+ "noImplicitAny": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "1.0"
+ },
+ "noImplicitOverride": {
+  "Default": "`false`",
+  "Released": "4.3"
+ },
+ "noImplicitReturns": {
+  "Default": "`false`",
+  "Released": "1.8"
+ },
+ "noImplicitThis": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "2.0"
+ },
+ "noPropertyAccessFromIndexSignature": {
+  "Default": "`false`",
+  "Released": "4.2"
+ },
+ "noUncheckedIndexedAccess": {
+  "Default": "`false`",
+  "Released": "4.1"
+ },
+ "noUnusedLocals": {
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "noUnusedParameters": {
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "strict": {
+  "Recommended": "",
+  "Default": "`true`",
+  "Related": "strictNullChecks , strictBindCallApply , strictBuiltinIteratorReturn , strictFunctionTypes , strictPropertyInitialization , noImplicitAny , noImplicitThis , useUnknownInCatchVariables ,",
+  "Released": "2.3"
+ },
+ "strictBindCallApply": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "3.2"
+ },
+ "strictBuiltinIteratorReturn": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "5.6"
+ },
+ "strictFunctionTypes": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "2.6"
+ },
+ "strictNullChecks": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "2.0"
+ },
+ "strictPropertyInitialization": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "2.7"
+ },
+ "useUnknownInCatchVariables": {
+  "Recommended": "",
+  "Default": "`true`, unless `strict` is `false`",
+  "Related": "strict ,",
+  "Released": "4.4"
+ },
+ "allowArbitraryExtensions": {
+  "Default": "`false`",
+  "Released": "5.0"
+ },
+ "allowImportingTsExtensions": {
+  "Default": "`false`",
+  "Released": "5.0"
+ },
+ "allowUmdGlobalAccess": {
+  "Default": "`false`",
+  "Released": "3.5"
+ },
+ "baseUrl": {
+  "Deprecated": "",
+  "Released": "2.0"
+ },
+ "customConditions": {
+  "Related": "moduleResolution , resolvePackageJsonExports , resolvePackageJsonImports ,",
+  "Released": "5.0"
+ },
+ "disableDynamicImportExtensionRewriting": {
+  "Default": "`false`",
+  "Released": "7.1"
+ },
+ "module": {
+  "Allowed": "`commonjs` , `es6` , `es2015` , `es2020` , `es2022` , `esnext` , `node16` , `node18` , `node20` , `nodenext` , `preserve` ,",
+  "Related": "moduleResolution , allowImportingTsExtensions , allowArbitraryExtensions , resolveJsonModule ,",
+  "Released": "1.0"
+ },
+ "moduleResolution": {
+  "Default": "`nodenext` if `module` is `nodenext`; `node16` if `module` is `node16` or `node18`; otherwise, `bundler`.",
+  "Allowed": "`node16` , `nodenext` , `bundler` ,",
+  "Related": "module , paths , rootDirs , moduleSuffixes , customConditions , resolvePackageJsonExports , resolvePackageJsonImports ,",
+  "Released": "1.6"
+ },
+ "moduleSuffixes": {
+  "Released": "4.7"
+ },
+ "noResolve": {
+  "Default": "`false`",
+  "Released": "1.0"
+ },
+ "noUncheckedSideEffectImports": {
+  "Default": "`true`",
+  "Released": "5.6"
+ },
+ "paths": {
+  "Released": "2.0"
+ },
+ "resolveJsonModule": {
+  "Default": "`false`",
+  "Released": "2.9"
+ },
+ "resolvePackageJsonExports": {
+  "Default": "`true` when 'moduleResolution' is 'node16', 'nodenext', or 'bundler'; otherwise `false`.",
+  "Related": "moduleResolution , customConditions , resolvePackageJsonImports ,",
+  "Released": "5.0"
+ },
+ "resolvePackageJsonImports": {
+  "Default": "`true` when 'moduleResolution' is 'node16', 'nodenext', or 'bundler'; otherwise `false`.",
+  "Related": "moduleResolution , customConditions , resolvePackageJsonExports ,",
+  "Released": "5.0"
+ },
+ "rewriteRelativeImportExtensions": {
+  "Default": "`false`",
+  "Released": "5.7"
+ },
+ "rootDir": {
+  "Default": "Computed from the list of input files",
+  "Released": "1.5"
+ },
+ "rootDirs": {
+  "Default": "Computed from the list of input files",
+  "Released": "2.0"
+ },
+ "typeRoots": {
+  "Related": "types ,",
+  "Released": "2.0"
+ },
+ "types": {
+  "Related": "typeRoots ,",
+  "Released": "2.0"
+ },
+ "declaration": {
+  "Default": "`false`, unless `composite` is set",
+  "Related": "declarationDir , emitDeclarationOnly ,",
+  "Released": "1.0"
+ },
+ "declarationDir": {
+  "Related": "declaration ,",
+  "Released": "2.0"
+ },
+ "declarationMap": {
+  "Default": "`false`",
+  "Released": "2.9"
+ },
+ "downlevelIteration": {
+  "Deprecated": "",
+  "Default": "`false`",
+  "Related": "importHelpers ,",
+  "Released": "2.3"
+ },
+ "emitBOM": {
+  "Default": "`false`",
+  "Released": "1.0"
+ },
+ "emitDeclarationOnly": {
+  "Default": "`false`",
+  "Related": "declaration ,",
+  "Released": "2.8"
+ },
+ "importHelpers": {
+  "Default": "`false`",
+  "Related": "noEmitHelpers ,",
+  "Released": "2.1"
+ },
+ "inlineSourceMap": {
+  "Default": "`false`",
+  "Released": "1.5"
+ },
+ "inlineSources": {
+  "Default": "`false`",
+  "Released": "1.5"
+ },
+ "mapRoot": {
+  "Released": "1.0"
+ },
+ "newLine": {
+  "Default": "`lf`",
+  "Allowed": "`crlf` , `lf` ,",
+  "Released": "1.5"
+ },
+ "noEmit": {
+  "Default": "`false`",
+  "Released": "1.5"
+ },
+ "noEmitHelpers": {
+  "Default": "`false`",
+  "Related": "importHelpers ,",
+  "Released": "1.5"
+ },
+ "noEmitOnError": {
+  "Default": "`false`",
+  "Released": "1.4"
+ },
+ "outDir": {
+  "Released": "1.0"
+ },
+ "outFile": {
+  "Deprecated": "",
+  "Related": "out , outDir ,",
+  "Released": "1.6"
+ },
+ "preserveConstEnums": {
+  "Default": "`false`",
+  "Released": "1.4"
+ },
+ "removeComments": {
+  "Default": "`false`",
+  "Released": "1.0"
+ },
+ "sourceMap": {
+  "Default": "`false`",
+  "Released": "1.0"
+ },
+ "sourceRoot": {
+  "Released": "1.0"
+ },
+ "stripInternal": {
+  "Internal": "",
+  "Default": "`false`",
+  "Released": "1.5"
+ },
+ "allowJs": {
+  "Default": "`false`, unless `checkJs` is set",
+  "Related": "checkJs , emitDeclarationOnly ,",
+  "Released": "1.8"
+ },
+ "checkJs": {
+  "Default": "`false`",
+  "Related": "allowJs , emitDeclarationOnly ,",
+  "Released": "2.3"
+ },
+ "maxNodeModuleJsDepth": {
+  "Default": "`0`",
+  "Released": "2.0"
+ },
+ "disableSizeLimit": {
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "plugins": {
+  "Released": "2.2"
+ },
+ "allowSyntheticDefaultImports": {
+  "Deprecated": "",
+  "Default": "`true`",
+  "Related": "esModuleInterop ,",
+  "Released": "1.8"
+ },
+ "erasableSyntaxOnly": {
+  "Default": "`false`",
+  "Released": "5.8"
+ },
+ "esModuleInterop": {
+  "Deprecated": "",
+  "Default": "`true`",
+  "Related": "allowSyntheticDefaultImports ,",
+  "Released": "2.7"
+ },
+ "forceConsistentCasingInFileNames": {
+  "Recommended": "",
+  "Default": "`true`",
+  "Released": "1.8"
+ },
+ "isolatedDeclarations": {
+  "Default": "`false`",
+  "Released": "5.5"
+ },
+ "isolatedModules": {
+  "Default": "`false`",
+  "Released": "1.5"
+ },
+ "preserveSymlinks": {
+  "Default": "`false`",
+  "Released": "2.5"
+ },
+ "verbatimModuleSyntax": {
+  "Default": "`false`",
+  "Released": "5.0"
+ },
+ "charset": {
+  "Deprecated": "",
+  "Released": "1.0"
+ },
+ "importsNotUsedAsValues": {
+  "Deprecated": "",
+  "Allowed": "`remove` , `preserve` , `error` ,",
+  "Related": "preserveValueImports , verbatimModuleSyntax ,",
+  "Released": "3.8"
+ },
+ "keyofStringsOnly": {
+  "Deprecated": "",
+  "Released": "2.9"
+ },
+ "noImplicitUseStrict": {
+  "Deprecated": "",
+  "Released": "1.8"
+ },
+ "noStrictGenericChecks": {
+  "Deprecated": "",
+  "Released": "2.5"
+ },
+ "out": {
+  "Deprecated": "",
+  "Related": "outDir , outFile ,",
+  "Released": "1.0"
+ },
+ "preserveValueImports": {
+  "Deprecated": "",
+  "Related": "isolatedModules , importsNotUsedAsValues , verbatimModuleSyntax ,",
+  "Released": "4.5"
+ },
+ "suppressExcessPropertyErrors": {
+  "Deprecated": "",
+  "Released": "1.6"
+ },
+ "suppressImplicitAnyIndexErrors": {
+  "Deprecated": "",
+  "Related": "noImplicitAny ,",
+  "Released": "1.4"
+ },
+ "emitDecoratorMetadata": {
+  "Default": "`false`",
+  "Related": "experimentalDecorators ,",
+  "Released": "1.5"
+ },
+ "experimentalDecorators": {
+  "Default": "`false`",
+  "Related": "emitDecoratorMetadata ,",
+  "Released": "1.5"
+ },
+ "jsx": {
+  "Allowed": "`preserve` , `react-native` , `react-jsx` , `react-jsxdev` , `react` ,",
+  "Related": "jsxFactory , jsxFragmentFactory , jsxImportSource ,",
+  "Released": "1.6"
+ },
+ "jsxFactory": {
+  "Default": "`React.createElement`",
+  "Allowed": "Any identifier or dotted identifier. ,",
+  "Related": "jsx , jsxFragmentFactory , jsxImportSource ,",
+  "Released": "2.2"
+ },
+ "jsxFragmentFactory": {
+  "Default": "`React.Fragment`",
+  "Related": "jsx , jsxFactory , jsxImportSource ,",
+  "Released": "4.0"
+ },
+ "jsxImportSource": {
+  "Default": "`react`",
+  "Related": "jsx , jsxFactory ,",
+  "Released": "4.1"
+ },
+ "lib": {
+  "Related": "noLib ,",
+  "Released": "2.0"
+ },
+ "libReplacement": {
+  "Default": "`false`",
+  "Released": "5.8"
+ },
+ "moduleDetection": {
+  "Default": "\"auto\": Treat files with imports, exports, import.meta, jsx (with jsx: react-jsx), or esm format (with module: node16+) as modules.",
+  "Allowed": "`auto` , `legacy` , `force` ,",
+  "Released": "4.7"
+ },
+ "noLib": {
+  "Default": "`false`",
+  "Related": "lib ,",
+  "Released": "1.0"
+ },
+ "reactNamespace": {
+  "Default": "`React`",
+  "Released": "1.8"
+ },
+ "target": {
+  "Default": "`es2026`",
+  "Allowed": "`es6` , `es2015` , `es2016` , `es2017` , `es2018` , `es2019` , `es2020` , `es2021` , `es2022` , `es2023` , `es2024` , `es2025` , `es2026` , `esnext` ,",
+  "Released": "1.0"
+ },
+ "useDefineForClassFields": {
+  "Default": "`true` for ES2022 and above, including ESNext.",
+  "Released": "3.7"
+ },
+ "diagnostics": {
+  "Default": "`false`",
+  "Related": "extendedDiagnostics ,",
+  "Released": "1.0"
+ },
+ "explainFiles": {
+  "Default": "`false`",
+  "Released": "4.2"
+ },
+ "extendedDiagnostics": {
+  "Default": "`false`",
+  "Related": "diagnostics ,",
+  "Released": "2.0"
+ },
+ "generateCpuProfile": {
+  "Default": "`profile.cpuprofile`",
+  "Released": "3.7"
+ },
+ "generateTrace": {
+  "Released": "4.1"
+ },
+ "listEmittedFiles": {
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "listFiles": {
+  "Default": "`false`",
+  "Related": "explainFiles ,",
+  "Released": "1.5"
+ },
+ "noCheck": {
+  "Default": "`false`",
+  "Released": "5.6"
+ },
+ "traceResolution": {
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "composite": {
+  "Default": "`false`",
+  "Related": "incremental , tsBuildInfoFile ,",
+  "Released": "3.0"
+ },
+ "disableReferencedProjectLoad": {
+  "Default": "`false`",
+  "Released": "4.0"
+ },
+ "disableSolutionSearching": {
+  "Default": "`false`",
+  "Released": "3.8"
+ },
+ "disableSourceOfProjectReferenceRedirect": {
+  "Default": "`false`",
+  "Released": "3.7"
+ },
+ "incremental": {
+  "Default": "`false`, unless `composite` is set",
+  "Related": "composite , tsBuildInfoFile ,",
+  "Released": "3.4"
+ },
+ "tsBuildInfoFile": {
+  "Default": "`.tsbuildinfo`",
+  "Related": "incremental , composite ,",
+  "Released": "3.4"
+ },
+ "noErrorTruncation": {
+  "Default": "`false`",
+  "Released": "1.0"
+ },
+ "preserveWatchOutput": {
+  "Internal": "",
+  "Default": "`false`",
+  "Released": "2.8"
+ },
+ "pretty": {
+  "Default": "`true`",
+  "Released": "1.8"
+ },
+ "skipDefaultLibCheck": {
+  "Default": "`false`",
+  "Released": "1.6"
+ },
+ "skipLibCheck": {
+  "Recommended": "",
+  "Default": "`false`",
+  "Released": "2.0"
+ },
+ "assumeChangesOnlyAffectDirectDependencies": {
+  "Default": "`false`",
+  "Released": "3.8"
+ },
+ "type-enable": {
+  "Default": "`false`"
+ },
+ "type-include": {},
+ "type-exclude": {},
+ "type-disableFilenameBasedTypeAcquisition": {
+  "Default": "`false`",
+  "Released": "4.1"
+ }
+}
