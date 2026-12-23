@@ -199,6 +199,8 @@ skills/figma/
 | MCP で generative plugin / shader のソースを読み書きしたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | MCP から Figma Weave の tool / model を実行したい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | MCP での効果的なプロンプトの書き方・カスタムルールを知りたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
+| MCP でコメントの取得・解決、branch / 版の保存、動画の書き出しをしたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
+| MCP のエラー・tool が出ない・遅いを解決したい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | Code Connect を template files（推奨）または legacy parser（React / SwiftUI / Compose / HTML）で導入したい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |
 | parser ベースの Code Connect を template file へ移行したい・publish エラー（413 等）を解決したい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |
 | Code Connect の CLI コマンド・config ファイルを調べたい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |
@@ -209,7 +211,5 @@ skills/figma/
 | Widget から fetch したい・networkAccess の allowedDomains を設定したい | widget-api | [references/widget-api/README.md](references/widget-api/README.md) |
 | Widget の UI コンポーネント (AutoLayout, Text, Input 等) を使いたい | widget-api | [references/widget-api/README.md](references/widget-api/README.md) |
 | usePropertyMenu・useEffect・useWidgetId を調べたい | widget-api | [references/widget-api/README.md](references/widget-api/README.md) |
-| MCP でコメントの取得・解決、branch / 版の保存、動画の書き出しをしたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
-| MCP のエラー・tool が出ない・遅いを解決したい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
