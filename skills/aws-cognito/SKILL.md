@@ -119,9 +119,9 @@ skills/aws-cognito/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する（現在の収録ページでは `references/api/` の `IAM actions` 行、`references/iam-actions/`、および手書きガイドが該当）
-- AWS ドキュメントのコードは MIT-0（手書きガイドのコード例・IAM ポリシー例が該当。`references/iam-actions/` の 3 ページの Notes には No policy example と記載。`references/api/` 中の JSON は Smithy モデルの `smithy.api#examples`）
+- AWS ドキュメントのコードは MIT-0（手書きガイドのコード例・IAM ポリシー例が該当。`references/iam-actions/` は 3 ページともポリシー例あり。`references/api/` 中の JSON は Smithy モデルの `smithy.api#examples`）
 - Smithy モデル由来の `references/api/`（`smithy.api#examples` の例を含む）と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）、手書きガイドでの短いページの統合・定義リストの表化・自ページ内リンクの絶対 URL 化・タブの小節化・callout の GitHub alert 化・見出し階層の調整・破壊的な例の省略（各ページの `## Notes` に記載）。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）、手書きガイドでの短いページの統合・定義リストの表化・自ページ内リンクの絶対 URL 化・タブの小節化・callout の GitHub alert 化・見出し階層の調整・破壊的な例の省略（各ページの `## Notes` に記載）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
