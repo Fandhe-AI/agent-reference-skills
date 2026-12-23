@@ -1769,6 +1769,8 @@ def pin_pages(pin, items, name_of, size_of, cap, byte_cap, label):
     for k in grown:
         pages[k].sort(key=lambda x: order[name_of(x)])
     STATS['pin_dropped_page_' + label] += sum(1 for c in pages if not c)
+    # 節は分割しないため、1 節だけで上限を超えるページは残る（固定しない詰め方と同じ）。件数を出力に残す
+    STATS['pin_oversize_page_' + label] += sum(1 for c in pages if len(c) == 1 and over(*(size_of(c[0]))))
     return [c for c in pages if c]
 
 

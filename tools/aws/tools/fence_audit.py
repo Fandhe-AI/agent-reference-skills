@@ -275,6 +275,8 @@ def classify_waiter(prev, body):
             return 'A', 'CLI reference twin, contiguous lines (indentation ignored)'
     if prev.startswith('Adapted (not in the official docs)'):
         rv = os.path.join(here, 'data', 'guides', 'cli', 'waiters-review.tsv')
+        if not os.path.isfile(rv):
+            return 'C', 'cli-waiters: data/guides/cli/waiters-review.tsv is missing'
         for r in open(rv, encoding='utf-8').read().split('\n'):
             c = r.split('\t')
             if len(c) < 3 or c[0] != os.path.basename(CUR_PAGE):

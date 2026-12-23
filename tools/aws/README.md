@@ -62,7 +62,7 @@ shasum -a 256 _/tools/aws/data/botocore-1.45.7-handlers.py.txt
 `LICENSE.draft.prev.md` は、再生成前の `aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻したもの。新しい pin のページが 1 つも無いスキルの `LICENSE.md` はこの草案と照合する。収録しない。2026-12-23 の再生成前の main から作る。
 
 ```bash
-git show 368886548:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev.md
+git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev.md
 ```
 
 `run_checks.sh` の実行には、この草案と上の `handlers.py` の写しの両方が要る。
@@ -157,6 +157,8 @@ cat "$W/checks/exits.txt"
 
 - `check_doc_tokens exit 1`: `check_doc_tokens.txt` の `LOST` が `macie2` の 1 件（`<para/>`）だけ
 - `secret_gate stdin exit 1`: `secret_gate_stdin.txt` の要確認が 43 行（公式のモデルにある例示値・正規表現。増減したら中身を確かめる）
+
+`aws-cli` の waiter ページ（`gen_cli_waiters.py`）とその fence の監査には、収録していない `data/guides/cli/`（CLI reference の twin `raw/`・`cli-measure.tsv`・`waiters-review.tsv`）が別に要る。無いと監査は該当の fence をすべて C にする。上の手順の `run_checks.sh` は waiter ページを生成しないので要らない。固定した waiter が上流から消えると生成は止まる（確かめたうえで `--allow-removed-waiters` を付ける）。
 
 確認の範囲: 2〜4 は上のコマンドで取り直した。5 は作業時に保存した取得物を使った（取り直しは未検証）。Service Authorization Reference の `full.md` は同じ日の取り直しでも内容が変わったため、同じ生成物にはならない。取り直した場合は `SAR_DATE` を取得日に合わせ、件数の期待値も確かめ直す。
 

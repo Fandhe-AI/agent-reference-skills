@@ -536,7 +536,7 @@ def bh_page_problems(rel, body, model_file, table):
         line, fn = b.group(1), table.get((ev, _snake(op)))
         if fn:
             # 1.44.15 の表記は、直前の pin のままのページだけに許す
-            old = ('not listed (botocore 1.44.15 removes the client method',) if PREV_MODEL_PIN in body else ()
+            old = ('not listed (botocore 1.44.15 removes the client method',) if re.search(r'^source: \S*/' + PREV_MODEL_PIN + '/', body, re.M) else ()
             if not line.startswith(('not listed (botocore 1.45.7 removes the client method',) + old):
                 out.append(f'{op}: botocore deletes the client method `{_snake(op)}` ({fn}) but the boto3 line is "{line[:60]}"')
             if not any(f'`{op}`' in l and f'`{fn}`' in l and 'botocore/handlers.py' in l for l in nlines):

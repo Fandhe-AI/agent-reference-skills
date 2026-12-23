@@ -259,6 +259,9 @@ def load_split(d):
 
 
 def main():
+    allow_removed = "--allow-removed-waiters" in sys.argv
+    if allow_removed:
+        sys.argv.remove("--allow-removed-waiters")
     if "--split-from" in sys.argv:
         i = sys.argv.index("--split-from")
         load_split(sys.argv[i + 1])
@@ -387,6 +390,10 @@ def main():
         if ns in PIN_SPLIT:
             # --split-from: 既に main に入ったページの分け方（waiter -> ページ）を変えない（2026-12-02、表にしてページの
             # 行数が変わっても ec2-1〜6 / dms-1・2 のファイル名と中身の waiter を動かさない）
+            # 固定した waiter が無くなった・改名された場合は止める（意図して受け入れるときだけ --allow-removed-waiters）
+            gone = sorted(set(PIN_SPLIT[ns]) - {x["name"] for x in blocks})
+            if gone and not allow_removed:
+                raise SystemExit(f"--split-from: pinned waiter not found: {ns} {gone}")
             byfile, new = {}, []
             for x in blocks:
                 pf = PIN_SPLIT[ns].get(x["name"])
