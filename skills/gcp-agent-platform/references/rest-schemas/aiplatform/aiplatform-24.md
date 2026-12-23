@@ -332,6 +332,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
+### `GoogleCloudAiplatformV1beta1SearchAgentsResponse`
+
+- Response message for AgentService.SearchAgents.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1SearchDataItemsResponse`
 
 - Response message for DatasetService.SearchDataItems.
@@ -455,6 +460,27 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1SemanticGovernancePolicyMcpTool`
 
 - Represents a governance policy applied to MCP tools used by an Agent.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest`
+
+- Request for TaskService.SendEnvironmentIceCandidates.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesResponse`
+
+- Response for TaskService.SendEnvironmentIceCandidates.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest`
+
+- Request for TaskService.SendEnvironmentSdpOffer.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferResponse`
+
+- Response for TaskService.SendEnvironmentSdpOffer.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1ServiceAccountSpec`
@@ -587,6 +613,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Structured Metadata Sub-Message for Part
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1SpreadsheetMetadata`
+
+- Metadata describes the input spreadsheet content. Set this in `Part.spreadsheet_metadata` or `FunctionResponsePart.spreadsheet_metadata` when `inline_data` or `file_data` contains a spreadsheet to configure static spreadsheet preprocessing.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1StartNotebookRuntimeOperationMetadata`
 
 - Metadata information for NotebookService.StartNotebookRuntime.
@@ -597,6 +628,22 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Request message for NotebookService.StartNotebookRuntime.
 - Version: v1beta1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1SteerTaskRequest`
+
+- Request for TaskService.SteerTask.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1SteerTaskRequestTriggerNow`
+
+- Fires an immediate execution of a scheduled task. Carries no fields yet; it is a message so that trigger-specific options can be added later without a breaking change.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
+### `GoogleCloudAiplatformV1beta1SteerTaskResponse`
+
+- Response for TaskService.SteerTask.
+- Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1StepBasedLlmMetricSpec`
 
@@ -1322,6 +1369,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `multiLabel` | boolean | Whether or not the classification label is multi_label. |
 
+### `GoogleCloudAiplatformV1beta1SearchAgentsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agents` | `array<GoogleCloudAiplatformV1beta1Agent>` | The agents matching the request. |
+| `nextPageToken` | string | A token to retrieve the next page of results. |
+
 ### `GoogleCloudAiplatformV1beta1SearchDataItemsResponse` fields
 
 | Field | Type | Description |
@@ -1528,6 +1582,29 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `mcpServer` | string | Required. The resource name of the McpServer in Agent Registry that is affected by this policy. Format: `projects/{project}/locations/{location}/mcpServers/{mcp_server}` |
 | `tools` | `array<string>` | Required. The resource names of the tools used by the Agent that is affected by this policy. Currently, exactly one tool must be specified. |
 
+### `GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `candidates` | `array<GoogleCloudAiplatformV1beta1IceCandidate>` | Required. The client's newly gathered ICE candidates. |
+| `connectionId` | string | Required. The connection, from SendEnvironmentSdpOfferResponse.connection_id. |
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `offerType` | string | Optional. The SDP type of the offer (`RTCSessionDescription.type`). Must be "offer" when set. |
+| `sdpOffer` | string | Required. The client's SDP offer (`RTCSessionDescription.sdp`). |
+
+### `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `answerType` | string | The SDP type of the answer. Always "answer". |
+| `connectionId` | string | Identifies the stream's connection. Pass it to SendEnvironmentIceCandidates. |
+| `environmentIceCandidates` | `array<GoogleCloudAiplatformV1beta1IceCandidate>` | The relay candidates the environment gathered before it answered. The client adds each with `RTCPeerConnection.addIceCandidate`. |
+| `sdpAnswer` | string | The environment's SDP answer (`RTCSessionDescription.sdp`). |
+
 ### `GoogleCloudAiplatformV1beta1ServiceAccountSpec` fields
 
 | Field | Type | Description |
@@ -1544,7 +1621,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | Optional. The description of the ServingProfile. |
 | `displayName` | string | Required. The display name of the ServingProfile. The name can be up to 128 characters long and can consist of any UTF-8 characters. |
 | `name` | string | Identifier. The resource name of the ServingProfile. |
-| `scope` | string enum | Required. The specific API this ServingProfile applies to. Values: `SERVING_PROFILE_SCOPE_UNSPECIFIED`, `GEMINI_LIVE`, `INTERACTIONS_API`, `RESPONSE_API`. |
+| `scope` | string enum | Required. The specific API this ServingProfile applies to. Values: `SERVING_PROFILE_SCOPE_UNSPECIFIED`, `GEMINI_LIVE`, `INTERACTIONS_API`, `RESPONSE_API`, `VOICES_API`. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the ServingProfile was last updated. |
 
 ### `GoogleCloudAiplatformV1beta1ServingProfileCmekConfig` fields
@@ -1745,6 +1822,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `languageCode` | string | Optional. The language code (ISO 639-1) for the speech synthesis. |
 | `multiSpeakerVoiceConfig` | GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig | The configuration for a multi-speaker text-to-speech request. This field is mutually exclusive with `voice_config`. |
+| `textNormalization` | string enum | Optional. Controls text normalization before speech synthesis. Values: `TEXT_NORMALIZATION_UNSPECIFIED`, `AUTO`, `ENABLED`, `DISABLED`. `TEXT_NORMALIZATION_UNSPECIFIED` defaults to `AUTO`. |
 | `voiceConfig` | GoogleCloudAiplatformV1beta1VoiceConfig | The configuration for the voice to use. |
 
 ### `GoogleCloudAiplatformV1beta1SpeechMetadata` fields
@@ -1754,12 +1832,36 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `speaker` | string | Optional. Identifies which speaker is speaking this turn. |
 | `style` | string | Optional. Natural language description of the vocal style (e.g., "cheerful"). |
 
+### `GoogleCloudAiplatformV1beta1SpreadsheetMetadata` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `contentLayers` | `array<string enum>` | Optional. Content layers to return. If empty, defaults to \[DATA, FORMULAS\] when SpreadsheetMetadata is set. Values: `CONTENT_LAYER_UNSPECIFIED`, `DATA`, `FORMULAS`, `VISUAL`. |
+| `sheetIndex` | integer (int32) | Optional. The 1-indexed index of the sheet to extract, in workbook order. If not set, all sheets are extracted. |
+| `visibleCells` | string | Optional. The range of cells to extract, in A1 notation (e.g. "A1:D10"). If not set, the full occupied area of the sheet is used. |
+
 ### `GoogleCloudAiplatformV1beta1StartNotebookRuntimeOperationMetadata` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The operation generic information. |
 | `progressMessage` | string | A human-readable message that shows the intermediate progress details of NotebookRuntime. |
+
+### `GoogleCloudAiplatformV1beta1SteerTaskRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `eventId` | string | Optional. Opaque, client-chosen identifier for this steering action, capped at 128 characters (see `TaskClientEvent.event_id`). Serves both correlation and retry deduplication: \* Echoed on `SteerTaskResponse.event_id`. When `input` is set, also echoed on the `TaskServerEvent`s derived from this input, so observers on `StreamTask` can match the steered input and resulting reply turn without inspecting content. \* Retrying `SteerTask` on the same task with an `event_id` already accepted for that task returns the existing `SteerTaskResponse` without injecting a duplicate step or firing a duplicate scheduled run. When `input` is set, echoed to every subscriber of the task and persisted with the interaction; do not put sensitive data in it. |
+| `input` | GenaiStep | Optional. A client input step to deliver to an execution task (for example, a `ContentStep` carrying follow-up instructions or clarification), matching `TaskClientEvent.input`. Exactly one of `input` and `trigger_now` must be set. |
+| `triggerNow` | GoogleCloudAiplatformV1beta1SteerTaskRequestTriggerNow | Optional. Triggers an immediate run of a scheduled task (`Task.spec.schedule` set) without waiting for its next scheduled firing time. Exactly one of `input` and `trigger_now` must be set. |
+| `userContext` | GoogleCloudAiplatformV1beta1UserContext | Optional. Context about the end user who produced this steering input, matching `TaskClientEvent.user_context`. Honored only when `input` is set (ignored on `trigger_now`), made available to the agent runtime for the steered turn only, and not echoed on `TaskServerEvent`s. |
+
+### `GoogleCloudAiplatformV1beta1SteerTaskResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `eventId` | string | The identifier assigned to the accepted steering action: echoes `SteerTaskRequest.event_id` when supplied by the caller, or a server-generated identifier otherwise. When `input` was sent, matches `TaskServerEvent.event_id` on the resulting trajectory events. |
+| `task` | GoogleCloudAiplatformV1beta1Task | The target task resource after accepting the steering action. |
 
 ### `GoogleCloudAiplatformV1beta1StepBasedLlmMetricSpec` fields
 
@@ -1988,7 +2090,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Source inconsistency: the `ReinforcementTuningParseResponseConfig` description says that, for the sample response "<ans>Yes</ans>", the parse config `{ "parseType": "REGEX_EXTRACT", "regexExtractExpression": ".*(.*?)" }` gives `"Yes"`, but the expression has no tag parts: in Python, `re.search(r'.*(.*?)', '<ans>Yes</ans>').group(1)` is the empty string (measured), not `Yes`. The same expression `".*(.*?)"` is in the `autoraterResponseParseConfig` description of `ReinforcementTuningAutoraterScorer` (a score "stored in the `2.0` block") and in the `parseResponseConfig` description of `SingleReinforcementTuningRewardConfig` ("the text only between `` and ``"), where the tag names are dropped as well. The public googleapis protos have no reinforcement tuning messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1; the descriptions of `ReinforcementTuningParseResponseConfig` and `ReinforcementTuningCodeExecutionRewardScorer` in the java-genai SDK, commit f0114a755612c2f92a0cc351ad7fa15ca32d0e91, have the same text), so the full original form is not confirmed here; write an expression that matches the tags of your responses, and do not copy the example. The descriptions are verbatim.
 - Corrected from the Discovery document: the `steps` description of `StepBasedLlmMetricSpec` and the `promptTemplate` and `stepId` descriptions of `StepBasedLlmMetricSpecStep` write the reference to the output of an earlier step as `{step..output}`, with the step ID dropped, so it cannot be used in this form. The public googleapis protos have no step-based metric messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1); the Gen AI SDK types in python-aiplatform (`StepBasedLLMMetricStep` and `StepBasedLLMMetric` in https://github.com/googleapis/python-aiplatform/blob/5f33314b8afacd02b390ad9c1bbf9fbd10101a94/agentplatform/_genai/types/common.py, generated by the Google Gen AI SDK generator) write it as `{step.<step_id>.output}` ("Later steps reference its output as `{step.<step_id>.output}`."), where `<step_id>` is the `stepId` of that step. The descriptions in the table are verbatim.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

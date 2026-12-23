@@ -23,6 +23,16 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Metadata on the usage of the cached content.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1CallMcpToolRequest`
+
+- Request for TaskService.CallMcpTool. The bounds in the field comments are the server's. Clients should check the same bounds before they send a request.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CallMcpToolResponse`
+
+- Response for TaskService.CallMcpTool.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest`
 
 - Request message for ReasoningEngineExecutionService.CancelAsyncQueryReasoningEngine.
@@ -225,6 +235,51 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Scopes a task to a `CollaborativeProject` . Starts with the collaborative project resource reference; extensible with per-task collaborative project settings without a breaking change.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
+
+- A memory that belongs to a `CollaborativeProject`.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryContent`
+
+- The body of a `CollaborativeProjectMemory`. A oneof so it can grow beyond text (multimodal) without changing the resource.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenance`
+
+- Provenance the service observed and recorded itself on a `CollaborativeProjectMemory`'s latest write. Never settable by a caller.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenancePrincipal`
+
+- An authenticated identity the service verified.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenance`
+
+- How a `CollaborativeProjectMemory` was created, as reported by the writer: who created it, the inputs it was derived from, and how it was produced. The writer is the agent that wrote the memory, not a caller of this API, and none of these fields can be set through this API. The service does not verify these claims; what it observed itself is in `CollaborativeProjectMemoryObservedProvenance`.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceExecutionContext`
+
+- The pipeline, run, or environment that produced a memory.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceIdentityAttribution`
+
+- Who created a memory and in what context, as reported by the writer.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceMemoryEntrySource`
+
+- A specific revision of another memory used as an input.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceSource`
+
+- An input a memory was derived from.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1CometInput`
 
 - Input for Comet metric.
@@ -395,6 +450,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response message for PredictionService.CountTokens.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1CreateCollaborativeProjectMemoryRequest`
+
+- Request message for CollaborativeProjectService.CreateCollaborativeProjectMemory.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1CreateDatasetOperationMetadata`
 
 - Runtime operation information for DatasetService.CreateDataset.
@@ -539,11 +599,6 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1CreateServingProfileOperationMetadata`
 
 - Runtime operation metadata for ServingProfileService.CreateServingProfile.
-- Version: v1beta1
-
-### `GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata`
-
-- Runtime operation information for SolverService.CreateSolver.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1CreateSpecialistPoolOperationMetadata`
@@ -711,6 +766,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Specification for scale-to-zero feature.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1DeleteCollaborativeProjectMemoryRequest`
+
+- Request message for CollaborativeProjectService.DeleteCollaborativeProjectMemory.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1DeleteFeatureValuesOperationMetadata`
 
 - Details of operations that delete Feature values.
@@ -862,6 +922,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `textCount` | integer (int32) | Number of text characters. |
 | `totalTokenCount` | integer (int32) | Total number of tokens that the cached content consumes. |
 | `videoDurationSeconds` | integer (int32) | Duration of video in seconds. |
+
+### `GoogleCloudAiplatformV1beta1CallMcpToolRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `argumentsJson` | string | Optional. The tool arguments as the text of a JSON object, at most 65,536 bytes long and nested at most 32 levels deep (the top-level object is level 1), with no repeated key in any object. Empty means no arguments, the same as `{}`. |
+| `callId` | string | Optional. The id of the tool call that launched the MCP App, as the app's launch record `.mcp_apps/calls/{call_id}.json` in the task workspace names it. Set by MCP Apps: when set, it must be exactly 32 lowercase hexadecimal characters, it identifies the launch for rate limiting and audit logging, and only app-visible tools may be called. Unset by HTML apps (Connected HTML Apps and Dashboards generated in the task), which have no launch record: the call is then keyed by `task` alone for rate limiting and audit logging, and any tool the server lists may be called. |
+| `mcpServer` | string | Required. The MCP server of the app: an Agent Registry `projects/{project}/locations/{location}/mcpServers/{mcp_server}` resource name, as the app's launch record names it. Treated as an untrusted selector: the server admits it only when it names an MCP server registered for the agent and in the task's tool scope. Raw URLs are rejected. 1 to 512 bytes long, with no whitespace or control characters and no `://`. |
+| `toolName` | string | Required. The tool name on the verified MCP server, 1 to 256 bytes of visible ASCII (no whitespace, control or non-ASCII characters). When `call_id` is set, the tool must advertise `"app"` in `_meta.ui.visibility` (`_meta["ui/visibility"]`). |
+
+### `GoogleCloudAiplatformV1beta1CallMcpToolResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `isError` | boolean | True when the tool returned an application-level MCP tool error (`CallToolResult.isError == true`). |
+| `resultJson` | string | The MCP JSON-RPC `result` object of `tools/call` (`CallToolResult`, which has a `content` array) as the text of a JSON object. Always set on success. |
 
 ### `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest` fields
 
@@ -1064,6 +1140,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `archived` | boolean | Optional. Whether the owner archived the project. |
 | `createTime` | string (google-datetime) | Output only. The time the project was created. |
 | `displayName` | string | Required. The user-visible name of the project. At most 256 characters. |
 | `emoji` | string | Optional. The emoji shown as the project's icon. |
@@ -1077,6 +1154,94 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `collaborativeProject` | string | Optional. The resource name of the `CollaborativeProject` this task is scoped to: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}` The `{project}` segment must match the task's own Google Cloud project. Empty when the task is not scoped to a collaborative project. Only a root task (`parent_task_id` unset) may set or update this field; when `parent_task_id` is set, the subtask automatically inherits its root task's collaborative project (setting a different value is rejected with `INVALID_ARGUMENT`). Updating or clearing this field via `UpdateTask` is only allowed while the task is in the `IDLE` state (attempts in any other state are rejected with `FAILED_PRECONDITION`). |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `category` | string | Required. Immutable. Category of the memory, for example "knowledge". Set when the memory is created, where it selects the category to create the memory in. Cannot be changed afterwards. |
+| `content` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryContent | Optional. The memory body. Not populated by `ListCollaborativeProjectMemories`; fetch it with `GetCollaborativeProjectMemory`. |
+| `createTime` | string (google-datetime) | Output only. Creation time. |
+| `deleteTime` | string (google-datetime) | Output only. Set once the memory has been deleted; unset otherwise. A deleted memory is excluded from `ListCollaborativeProjectMemories` but remains retrievable by `GetCollaborativeProjectMemory` and can be restored with `UndeleteCollaborativeProjectMemory` until `purge_time`. |
+| `etag` | string | Opaque revision identifier for optimistic concurrency control. Echo the value read back on `UpdateCollaborativeProjectMemory` or `DeleteCollaborativeProjectMemory` to detect a concurrent write. A strong etag: it changes on every write, so equal values mean an identical memory. Values are quoted as in RFC 7232, for example `"a1b2c3"`. |
+| `memoryType` | string | Output only. Per-entry classification, for example "person" or "runbook", set by the agent that wrote the memory. It cannot be set through this API. Not populated by `ListCollaborativeProjectMemories`. |
+| `name` | string | Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. |
+| `observedProvenance` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenance | Output only. Facts the service recorded on the memory's latest write. Not populated by `ListCollaborativeProjectMemories`, or by `GetCollaborativeProjectMemory` with `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. |
+| `path` | string | Required. Immutable. POSIX-style path of the memory, for file-tree display, for example `User/Imported/notes.md`. Set when the memory is created; cannot be changed afterwards. |
+| `provenance` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenance | Output only. How the memory was created, as reported by the agent that wrote it. It cannot be set through this API. Not populated by `ListCollaborativeProjectMemories`, or by `GetCollaborativeProjectMemory` with `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. |
+| `purgeTime` | string (google-datetime) | Output only. Set once the memory has been deleted, to the time at which the service permanently removes it. After `purge_time`, `UndeleteCollaborativeProjectMemory` can no longer recover it and `GetCollaborativeProjectMemory` returns `NOT_FOUND`. Unset otherwise. |
+| `summary` | string | Optional. Short summary of the memory. Not populated by `ListCollaborativeProjectMemories`, since `summary` carries the same exposure risk as `content`; fetch it with `GetCollaborativeProjectMemory`. |
+| `title` | string | Optional. Human-readable title of the memory. |
+| `updateTime` | string (google-datetime) | Output only. Last update time. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryContent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `mimeType` | string | Output only. IANA MIME type of the set oneof member (e.g. "text/markdown" for `text`); unset is equivalent to "text/plain". |
+| `text` | string | Optional. The memory body as text. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenance` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `caller` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenancePrincipal | Output only. Authenticated service or workload that made the call. |
+| `currentEtag` | string | Output only. The memory's `etag` after this write. |
+| `endUser` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenancePrincipal | Output only. Authenticated end user, when the call used delegated end-user credentials. Unset if the caller authenticated only with its own credentials. |
+| `operation` | string enum | Output only. The write the service performed. Values: `OPERATION_UNSPECIFIED`, `CREATE`, `UPDATE`, `DELETE`, `UNDELETE`. |
+| `previousEtag` | string | Output only. The memory's `etag` before this write. Empty when the write created the memory. |
+| `recordTime` | string (google-datetime) | Output only. When the service committed the write. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryObservedProvenancePrincipal` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `identity` | string | Output only. Identifier from the authentication layer (for example, a service account email, SPIFFE ID, or user email). |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenance` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `assertTime` | string (google-datetime) | Output only. When the memory was created, as reported by the writer. Can differ from `CollaborativeProjectMemoryObservedProvenance.record_time`, such as when importing or migrating existing data. |
+| `elidedSourceCount` | integer (int32) | Output only. Number of sources dropped from `sources` to stay within the 128-source limit. 0 means `sources` is complete. |
+| `executionContext` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceExecutionContext | Output only. The pipeline, run, or environment that produced the memory. |
+| `identityAttribution` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceIdentityAttribution | Output only. Who created the memory, as reported by the writer. For the identity the service verified, see `CollaborativeProjectMemoryObservedProvenance`. |
+| `schemaVersion` | integer (int32) | Output only. Version of the provenance schema. Readers should reject versions they do not recognize. |
+| `sources` | `array<GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceSource>` | Output only. Direct inputs used to create the memory. Only immediate parents are listed. At most 128 are kept; any excess is counted in `elided_source_count`. A source that is another memory is listed only when it can be opened with `GetCollaborativeProjectMemory`; others are omitted and not counted. |
+| `tags` | `array<string>` | Output only. Tags for filtering memories: user, agent, or system tags. |
+| `trustClass` | string enum | Output only. Overall trust level of the memory. A derived memory is only as trusted as its least-trusted source in `sources`. Values: `TRUST_CLASS_UNSPECIFIED`, `TRUSTED_SYSTEM`, `VERIFIED_USER_INPUT`, `INTERNAL_TOOL_OUTPUT`, `UNTRUSTED_EXTERNAL`. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceExecutionContext` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `attributes` | `map<string, string>` | Output only. Writer-defined key-value attributes describing the execution environment (for example, pipeline name, prompt version, run ID, or experiment IDs), stored as-is. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceIdentityAttribution` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentId` | string | Output only. Opaque identifier of the agent that created the memory, as the writer reports it. |
+| `invokerId` | string | Output only. Identity of the service or job that called the write method (for example, a SPIFFE ID). |
+| `principal` | string | Output only. End user the memory was created for, as reported by the writer. |
+| `sessionId` | string | Output only. ID of the user session, conversation, or interaction where the memory was created. |
+| `taskId` | string | Output only. ID of the task that created the memory. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceMemoryEntrySource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `etag` | string | Output only. `etag` of the source memory's revision that was read. |
+| `memory` | string | Output only. Resource name of the source memory, to open with `GetCollaborativeProjectMemory`. Always set: a source without one is omitted from `sources`. |
+| `path` | string | Output only. `path` of the source memory, for display. |
+
+### `GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceSource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `entry` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemoryProvenanceMemoryEntrySource | Output only. Another memory that was used as an input. |
+| `trustClass` | string enum | Output only. Trust level of this source when it was read. Values: `TRUST_CLASS_UNSPECIFIED`, `TRUSTED_SYSTEM`, `VERIFIED_USER_INPUT`, `INTERNAL_TOOL_OUTPUT`, `UNTRUSTED_EXTERNAL`. |
+| `uri` | string | Output only. URI of an external or context source available to the writer when the memory was created. |
 
 ### `GoogleCloudAiplatformV1beta1CometInput` fields
 
@@ -1338,6 +1503,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `totalBillableCharacters` | integer (int32) | The total number of billable characters counted across all instances from the request. |
 | `totalTokens` | integer (int32) | The total number of tokens counted across all instances from the request. |
 
+### `GoogleCloudAiplatformV1beta1CreateCollaborativeProjectMemoryRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `collaborativeProjectMemory` | GoogleCloudAiplatformV1beta1CollaborativeProjectMemory | Required. The memory to create. `path` and `category` are required; `content`, `title` and `summary` are used; output-only fields are ignored. |
+| `parent` | string | Required. The project to create the memory in. Inside `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if set, it must equal the batch's `parent`. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. |
+
 ### `GoogleCloudAiplatformV1beta1CreateDatasetOperationMetadata` fields
 
 | Field | Type | Description |
@@ -1522,12 +1694,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | Output only. The standard operation metadata for Vertex AI. |
-
-### `GoogleCloudAiplatformV1beta1CreateSolverOperationMetadata` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `genericMetadata` | GoogleCloudAiplatformV1beta1GenericOperationMetadata | The generic operation information. |
 
 ### `GoogleCloudAiplatformV1beta1CreateSpecialistPoolOperationMetadata` fields
 
@@ -1849,6 +2015,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `idleScaledownPeriod` | string (google-duration) | Optional. Duration of no traffic before scaling to zero. \[MinValue=300\] (5 minutes) \[MaxValue=28800\] (8 hours) |
 | `minScaleupPeriod` | string (google-duration) | Optional. Minimum duration that a deployment will be scaled up before traffic is evaluated for potential scale-down. \[MinValue=300\] (5 minutes) \[MaxValue=28800\] (8 hours) |
 
+### `GoogleCloudAiplatformV1beta1DeleteCollaborativeProjectMemoryRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `etag` | string | Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's `etag`. |
+| `name` | string | Required. The name of the memory to delete. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. |
+
 ### `GoogleCloudAiplatformV1beta1DeleteFeatureValuesOperationMetadata` fields
 
 | Field | Type | Description |
@@ -1971,7 +2144,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the `parent` field of `GoogleCloudAiplatformV1beta1CreateModelMonitoringJobRequest` gives the format `projects/{project}/locations/{location}/modelMoniitors/{model_monitor}`, with the collection misspelled as `modelMoniitors`; the collection is `modelMonitors` (the path pattern of `parent` in `aiplatform.projects.locations.modelMonitors.modelMonitoringJobs.create` is `^projects/[^/]+/locations/[^/]+/modelMonitors/[^/]+$`). The description in the table is verbatim.
 - Corrected from the Discovery document: the `evaluationFunction` description of `CustomCodeExecutionSpec` gives the example function line as "if instance'response' == instance'reference':", with the square brackets dropped. The v1beta1 proto (the `evaluation_function` comment of `CustomCodeExecutionSpec` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/evaluation_service.proto) writes it as `if instance['response']['text'] == instance['reference']['text']:`, which compares the `text` values of the converted input (`{'response': {'text': 'The answer is 4.'}, 'reference': {'text': '4'}}` in the same comment). The public googleapis protos have no v1 `CustomCodeExecutionSpec` (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1); the v1 Discovery description is the same text. The description in the table is verbatim.
 - Corrected from the Discovery document: the `baseOutputDirectory` description of `CustomJobSpec` gives the environment variables as "AIP_MODEL_DIR = `/model/`", "AIP_CHECKPOINT_DIR = `/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `/logs/`" (and `//model/`, `//checkpoints/` and `//logs/` for a Trial), with the placeholders dropped. The proto comment (`CustomJobSpec.base_output_directory` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/custom_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/custom_job.proto) gives "AIP_MODEL_DIR = `<base_output_directory>/model/`", "AIP_CHECKPOINT_DIR = `<base_output_directory>/checkpoints/`" and "AIP_TENSORBOARD_LOG_DIR = `<base_output_directory>/logs/`" for a CustomJob, and `<base_output_directory>/<trial_id>/model/`, `<base_output_directory>/<trial_id>/checkpoints/` and `<base_output_directory>/<trial_id>/logs/` for a CustomJob backing a Trial of HyperparameterTuningJob. "a subdirectory of name id" in the same description is "a subdirectory of name `[id][google.cloud.aiplatform.v1.Trial.id]`" in the v1 proto (`v1beta1.Trial.id` in the v1beta1 proto), the ID of the Trial. The description in the table is verbatim.

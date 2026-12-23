@@ -31,7 +31,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.notebookExecutionJobs.operations.list`
@@ -71,7 +71,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.notebookRuntimeTemplates.operations.list`
@@ -111,7 +111,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.notebookRuntimes.operations.list`
@@ -151,7 +151,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.onlineEvaluators.operations.list`
@@ -191,7 +191,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.operations.list`
@@ -231,7 +231,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.persistentResources.operations.list`
@@ -271,7 +271,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.pipelineJobs.operations.list`
@@ -308,35 +308,35 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 
 ### `aiplatform.projects.locations.agentAnomalyDetectionScopes.create`
 
-- Versions: v1beta1
-- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/agentAnomalyDetectionScopes`
+- Versions: v1, v1beta1
+- `POST https://aiplatform.googleapis.com/v1/{+parent}/agentAnomalyDetectionScopes`
 - Creates a new AgentAnomalyDetectionScope.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope`; Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1AgentAnomalyDetectionScope` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1agentanomalydetectionscope), [`GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1agentanomalydetectionscope); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.agentAnomalyDetectionScopes.delete`
 
-- Versions: v1beta1
-- `DELETE https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `DELETE https://aiplatform.googleapis.com/v1/{+name}`
 - Deletes a specific AgentAnomalyDetectionScope.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.agentAnomalyDetectionScopes.get`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the details of a specific AgentAnomalyDetectionScope.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope`
+- Request: —; Response: [`GoogleCloudAiplatformV1AgentAnomalyDetectionScope` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1agentanomalydetectionscope), [`GoogleCloudAiplatformV1beta1AgentAnomalyDetectionScope` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1agentanomalydetectionscope)
 
 ### `aiplatform.projects.locations.agentAnomalyDetectionScopes.list`
 
-- Versions: v1beta1
-- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/agentAnomalyDetectionScopes`
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/agentAnomalyDetectionScopes`
 - Lists AgentAnomalyDetectionScopes in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1beta1ListAgentAnomalyDetectionScopesResponse`
+- Request: —; Response: [`GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listagentanomalydetectionscopesresponse), [`GoogleCloudAiplatformV1beta1ListAgentAnomalyDetectionScopesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listagentanomalydetectionscopesresponse)
 
 ### `aiplatform.projects.locations.agents.create`
 
@@ -399,7 +399,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.agents.operations.list`
@@ -426,6 +426,14 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`GoogleCloudAiplatformV1Agent` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1agent), [`GoogleCloudAiplatformV1beta1Agent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1agent); Response: `GoogleLongrunningOperation`
 
+### `aiplatform.projects.locations.agents.search`
+
+- Versions: v1, v1beta1
+- `GET https://aiplatform.googleapis.com/v1/{+parent}/agents:search`
+- Searches the agents in a location that the caller has access to.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: [`GoogleCloudAiplatformV1SearchAgentsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1searchagentsresponse), [`GoogleCloudAiplatformV1beta1SearchAgentsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1searchagentsresponse)
+
 ### `aiplatform.projects.locations.agents.setIamPolicy`
 
 - Versions: v1, v1beta1
@@ -434,12 +442,20 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GoogleIamV1SetIamPolicyRequest`; Response: `GoogleIamV1Policy`
 
+### `aiplatform.projects.locations.agents.tasks.acquireEnvironmentControl`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:acquireEnvironmentControl`
+- Gives the user control of the browser in a task's computer-use environment through one live view connection: the environment takes mouse and keyboard input from that connection only, keeps the task's other connections view-only, and refuses the agent's browser actions until ReleaseEnvironmentControl. If that connection closes, or sends no input for two minutes, the environment gives the browser back to the agent. An agent that is mid-turn is told the user is in control and ends its turn. Fails with `FAILED_PRECONDITION` when the task has no running computer-use environment, the environment does not support takeover, or another connection holds the browser, and for callers in a VPC Service Controls perimeter.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1AcquireEnvironmentControlRequest`; Response: `GoogleCloudAiplatformV1beta1EnvironmentControl`
+
 ### `aiplatform.projects.locations.agents.tasks.artifacts.add`
 
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+task}/artifacts:add`
 - Adds a file, folder or site stored in Google Drive, OneDrive, SharePoint or another third-party store as an artifact. The service persists `link_json_metadata` to Cloud Storage as a JSON metadata reference (a `.link.json` file), and links it to a parent resource: a task, named by `task`, or a collaborative project, named by `collaborative_project`. This method is idempotent with respect to the linked entity, identified by `link_json_metadata.provider` and `link_json_metadata.source_artifact_id`, or `link_json_metadata.uri` when `source_artifact_id` is unset: adding an entity that the parent already has does not add another artifact, and returns the same `artifact_id`.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1AddArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1AddArtifactResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.artifacts.list`
@@ -447,15 +463,23 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts`
 - Lists the files and directories in a task's workspace. By default only the immediate children of `path` are returned; set `recursive` to descend into subdirectories. Entries that match `filter` are returned in breadth-first order. While the task's sandbox is running, paths it writes locally are read from the sandbox so the listing reflects files not yet synced to storage; otherwise they are read from storage. Which one served a request is not visible to the caller.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse`
+
+### `aiplatform.projects.locations.agents.tasks.artifacts.move`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts:move`
+- Moves a file, including a `.link.json` link, from `path` in a task's workspace to `destination_path` in `destination_parent`'s workspace.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1MoveArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1MoveArtifactResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.artifacts.preview`
 
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts:preview`
 - Returns a file converted for a preview, such as a PDF of a .pptx. A server-streaming RPC. The response body is the converted file's bytes, with its media type as the `Content-Type`. The server converts the file as it is stored now, on every call, and stores nothing. A PDF asked for as a PDF is returned as stored. Fails with `INVALID_ARGUMENT` or `FAILED_PRECONDITION` when the file cannot be converted (an unsupported format, too large, or unreadable), with `DEADLINE_EXCEEDED` when the conversion takes too long, and with `UNAVAILABLE` when conversion is busy or not available; the last two may succeed on a retry.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleApiHttpBody`
 
 ### `aiplatform.projects.locations.agents.tasks.artifacts.remove`
@@ -463,8 +487,16 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts:remove`
 - Deletes a file from a task's workspace. `path` must be an absolute path to a file in the task's workspace, under `/workspace/`, e.g. `/workspace/userdata/input.csv`. A path outside `/workspace/`, including a relative path, or a path with a `..` segment fails with `INVALID_ARGUMENT`. A directory path, or a task in a terminal state, fails with `FAILED_PRECONDITION`. A missing file fails with `NOT_FOUND` unless `allow_missing` is `true`, in which case the call succeeds and changes nothing.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactResponse`
+
+### `aiplatform.projects.locations.agents.tasks.callMcpTool`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:callMcpTool`
+- Calls a tool (MCP `tools/call`) on an MCP server of `task`, for the client that renders an app of the task: an MCP App that a tool call of the task launched, or an HTML app (a Connected HTML App or a Dashboard) generated in the task. `mcp_server` names the app's MCP server. The server admits only MCP servers registered for the agent and in the task's tool scope, and the caller must be the agent's owner. `call_id` tells the two kinds of app apart: an MCP App sets it to the id of the tool call that launched it, and may call only tools that the server's live `tools/list` marks app-visible (`_meta.ui.visibility` includes `app`); an HTML app has no launch record, leaves it unset, and may call any tool the server lists. Errors carry a `google.rpc.ErrorInfo` with domain `aiplatform.googleapis.com` and one of these reasons: \* `MCP_APP_EGRESS_DISABLED` (`FAILED_PRECONDITION`): MCP App actions are turned off in this deployment. \* `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled for this request's project or user yet. \* `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the caller has too many MCP App actions in flight. \* `MCP_APP_UNREGISTERED_SERVER` (`PERMISSION_DENIED`): `mcp_server` is not in the task's tool scope or is not registered for the agent. \* `MCP_APP_RESIDENCY_MISMATCH` (`FAILED_PRECONDITION`): the task's location and the egress region of the agent's AI Application disagree. \* `MCP_APP_TOOL_NOT_ALLOWED` (`PERMISSION_DENIED`): the server does not list `tool_name` (as an app-visible tool, when `call_id` is set), or the task scope excludes it. \* `MCP_APP_CONNECTOR_AUTH_REQUIRED` (`PERMISSION_DENIED`): the user has to authorize the server's connector first. \* `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED` when the call is not eligible for an automatic answer, `FAILED_PRECONDITION` when it is but the server's confirmation request could not be answered automatically): the call needs a confirmation that was not answered for the user. \* `MCP_APP_HITL_ROUND_CAP_EXCEEDED` (`PERMISSION_DENIED`): the server asked for more confirmations than the server answers. \* `MCP_APP_REDIRECT_REJECTED` (`PERMISSION_DENIED`): the server answered with an HTTP redirect, which is never followed. \* `MCP_APP_RESULT_TOO_LARGE` (`RESOURCE_EXHAUSTED`): the server's response is larger than the limit. \* `MCP_APP_RESULT_DEPTH_EXCEEDED` (`ABORTED`): the server's response nests deeper than the limit; the tool may have run. \* `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED` before the call was sent to the server, `ABORTED` after; the tool may then have run): the call did not finish before the deadline. \* `MCP_APP_UPSTREAM_FAILED` (`ABORTED` for a failure at the MCP server, when the tool may have run; `FAILED_PRECONDITION`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or `UNAVAILABLE` for a failure before the server was reached): the MCP server or the Agent Registry failed the request. A malformed request fails with `INVALID_ARGUMENT`, and a caller who is not the agent's owner with `PERMISSION_DENIED`, without a reason.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1CallMcpToolRequest`; Response: `GoogleCloudAiplatformV1beta1CallMcpToolResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.cancel`
 
@@ -472,7 +504,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1beta1/{+name}:cancel`
 - Deprecated: use `CancelTaskLro` instead. This method keeps the same cancellation semantics but returns `Task` directly, which forecloses the future cascade behaviour on recurring parents that only an `Operation` return type can express. Cancels a task, out-of-band by id. Drains any in-progress work and moves the task to CANCELLED. Use this when there is no active stream (e.g. a scheduled or background task) or when a caller other than the streaming client cancels. A task may also be cancelled in-band via the bidi cancel_task end_request; the two paths are equivalent. Cancellation semantics: \* Idempotent: cancelling an already-terminal task is a no-op that returns the current Task; concurrent/duplicate cancels collapse to one CANCELLED. \* First terminal state wins: once the task is CANCELLED/COMPLETED/FAILED, later cancels have no effect. \* Cancel takes precedence over complete_task: a cancel arriving while (or after) a client half-closes with complete_task still drives the task to CANCELLED rather than letting it finish.
 - Deprecated: `deprecated: true` in the Discovery document
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1CancelTaskRequest`; Response: `GoogleCloudAiplatformV1beta1Task`
 
 ### `aiplatform.projects.locations.agents.tasks.create`
@@ -480,7 +512,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/tasks`
 - Creates a task without opening a live channel. Convenient for scheduled/background tasks where the caller does not need to drive the execution interactively; observe progress later via StreamTask (or by reconnecting to CreateTaskBidiStream with a `subscribe_task` request).
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1Task`; Response: `GoogleCloudAiplatformV1beta1Task`
 
 ### `aiplatform.projects.locations.agents.tasks.delete`
@@ -488,7 +520,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `DELETE https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Deletes a task. Long-running because deletion cascades: it cancels any active run (WORKING / REQUIRES_ACTION / SUSPENDED tasks are cancelled-then-deleted, not rejected), and cleans up the task's bound resources -- environment, generated artifacts, and the runtime trajectory/sessions. The operation completes when the cascade finishes; on success the response is google.protobuf.Empty.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.agents.tasks.deleteArtifact`
@@ -496,7 +528,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+task}:deleteArtifact`
 - Deletes a file from a task's workspace. `path` must be an absolute path to a file under `/workspace/userdata/` (for example, `/workspace/userdata/input.csv`). Paths outside `/workspace/userdata/`, `/workspace/userdata` itself, relative paths, or paths with `.` or `..` segments fail with `INVALID_ARGUMENT`. Directory paths and tasks in a terminal state fail with `FAILED_PRECONDITION`. A missing file fails with `NOT_FOUND` unless `allow_missing` is true, in which case the call succeeds with an empty response.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1DeleteTaskArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1DeleteTaskArtifactResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.download`
@@ -504,23 +536,32 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}:download`
 - Downloads a file. The response body is the file's bytes, with the file's own media type as the `Content-Type` and a `Content-Disposition` that names the file. Media is the default and only representation, so no `alt` parameter is needed. A preview sets `processing_config` and gets a rendition of the file in place of the file, such as a PDF of a .pptx: the response body is the rendition, with its own media type as the `Content-Type` and a `Content-Disposition` name that ends in its extension. Without `processing_config` the response is always the stored file.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GdataMedia`
 
 ### `aiplatform.projects.locations.agents.tasks.downloadArtifact`
 
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+task}:downloadArtifact`
-- Downloads a file from a task's workspace as a stream of chunks. A server-streaming RPC. The response body is the file's raw bytes, with the file's own media type as the `Content-Type`. At most 1 GiB. Like ListTaskArtifacts, reads from the running sandbox when there is one, so a file the agent has just written is returned even before it reaches storage.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Deprecated: use `ArtifactService.DownloadArtifact` instead. Pass this request's `task` as its `name`, the same `path`, and, for a preview, the same `processing_config.output_mime_type`; the file is served as media through Scotty rather than streamed through this service, without this method's 1 GiB cap. `ArtifactService.PreviewArtifact` also returns a converted file as a stream. This method keeps working unchanged while callers migrate. Downloads a file from a task's workspace as a stream of chunks. A server-streaming RPC. The response body is the file's raw bytes, with the file's own media type as the `Content-Type`. At most 1 GiB. Like ListTaskArtifacts, reads from the running sandbox when there is one, so a file the agent has just written is returned even before it reaches storage.
+- Deprecated: `deprecated: true` in the Discovery document
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleApiHttpBody`
+
+### `aiplatform.projects.locations.agents.tasks.fetchEnvironmentIceConfig`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:fetchEnvironmentIceConfig`
+- Returns the STUN and TURN servers a client passes to its RTCPeerConnection to stream the screen of a task's computer-use environment. The TURN credentials are short-lived: call it right before SendEnvironmentSdpOffer. This method and the other live view methods (SendEnvironmentSdpOffer, SendEnvironmentIceCandidates, AcquireEnvironmentControl and ReleaseEnvironmentControl) may be temporary on TaskService: the long-term plan is to move them to EnvironmentService. Fails with `FAILED_PRECONDITION` when the task has no computer-use environment, and for callers in a VPC Service Controls perimeter.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigRequest`; Response: `GoogleCloudAiplatformV1beta1FetchEnvironmentIceConfigResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.get`
 
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets a task.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1Task`
 
 ### `aiplatform.projects.locations.agents.tasks.list`
@@ -528,7 +569,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/tasks`
 - Lists tasks under a parent. Supports filtering (e.g. by status or assigned_agent) so a surface can show "my tasks".
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1ListTasksResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.listArtifacts`
@@ -536,31 +577,79 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+task}:listArtifacts`
 - Lists the files in a task's workspace. By default only the immediate children of `path` are returned; set `recursive` to descend into subdirectories. Entries are returned in breadth-first order. While the task's sandbox is running, paths it writes locally are read from the sandbox so the listing reflects files not yet synced to storage; otherwise they are read from storage. Which one served a request is not visible to the caller.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1ListTaskArtifactsResponse`
+
+### `aiplatform.projects.locations.agents.tasks.listEvents`
+
+- Versions: v1beta1
+- `GET https://aiplatform.googleapis.com/v1beta1/{+task}:listEvents`
+- Lists a task's execution events -- trajectory steps, status changes, and task detail and artifact updates -- one page at a time. The unary counterpart of StreamTask with `snapshot` set: it reads the same stored events, in the same order and with the same content, and returns them in pages instead of on a stream, for callers that cannot hold a stream open. Like StreamTask, it reads the task's trajectory from interaction storage and never restores the runtime actor. Unlike StreamTask, it never waits: a task that has not started running yet returns no events. Storage can trail the live stream by a few seconds, so the newest events a participant sees on CreateTaskBidiStream may not be listed yet.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: —; Response: `GoogleCloudAiplatformV1beta1ListTaskEventsResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.patch`
 
 - Versions: v1beta1
 - `PATCH https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Updates a task's mutable fields (e.g. schedule, priority, title). Typically allowed while the task is IDLE.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1Task`; Response: `GoogleCloudAiplatformV1beta1Task`
+
+### `aiplatform.projects.locations.agents.tasks.readMcpAppResource`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:readMcpAppResource`
+- Reads a `ui://` resource (MCP `resources/read`) from the MCP server of an MCP App that a tool call of `task` launched, for the client that renders the app. `call_id` names that tool call and `mcp_server` the app's MCP server. The server admits only MCP servers registered for the agent and in the task's tool scope, and serves only resources that the server's live `tools/list` declares in `_meta.ui.resourceUri`. The caller must pass the agent owner check that the other `TaskService` methods apply. Errors carry a `google.rpc.ErrorInfo` with domain `aiplatform.googleapis.com` and one of these reasons: \* `MCP_APP_EGRESS_DISABLED` (`FAILED_PRECONDITION`): MCP App actions are turned off in this deployment. \* `MCP_APP_NOT_ENABLED` (`FAILED_PRECONDITION`): MCP App actions are not enabled for this request's project or user yet. \* `MCP_APP_RATE_LIMITED` (`RESOURCE_EXHAUSTED`): the caller has too many MCP App actions in flight. \* `MCP_APP_UNREGISTERED_SERVER` (`PERMISSION_DENIED`): `mcp_server` is not in the task's tool scope or is not registered for the agent. \* `MCP_APP_RESIDENCY_MISMATCH` (`FAILED_PRECONDITION`): the task's location and the egress region of the agent's AI Application disagree. \* `MCP_APP_RESOURCE_NOT_AUTHORIZED` (`PERMISSION_DENIED`): no app-visible tool of the server declares `uri`. \* `MCP_APP_CONNECTOR_AUTH_REQUIRED` (`PERMISSION_DENIED`): the user has to authorize the server's connector first. \* `MCP_APP_ELICITATION_REQUIRED` (`PERMISSION_DENIED`): the server asked for a confirmation, which a read never answers. \* `MCP_APP_REDIRECT_REJECTED` (`PERMISSION_DENIED`): the server answered with an HTTP redirect, which is never followed. \* `MCP_APP_RESULT_TOO_LARGE` (`RESOURCE_EXHAUSTED`): the server's response is larger than the limit. \* `MCP_APP_RESULT_DEPTH_EXCEEDED` (`RESOURCE_EXHAUSTED`): the server's response nests deeper than the limit. \* `MCP_APP_UPSTREAM_TIMEOUT` (`DEADLINE_EXCEEDED`): the request did not finish before the deadline. \* `MCP_APP_UPSTREAM_FAILED` (`FAILED_PRECONDITION`, `INVALID_ARGUMENT`, `NOT_FOUND`, `PERMISSION_DENIED`, `RESOURCE_EXHAUSTED` or `UNAVAILABLE`): the MCP server or the Agent Registry failed the request; the code says how. A malformed request fails with `INVALID_ARGUMENT`, and a caller the owner check rejects with `PERMISSION_DENIED`, without a reason.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest`; Response: `GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponse`
+
+### `aiplatform.projects.locations.agents.tasks.releaseEnvironmentControl`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:releaseEnvironmentControl`
+- Gives control of the browser in a task's computer-use environment back to the agent: the environment stops taking the connection's input and runs the agent's browser actions again. Only the connection that holds the browser can release it; releasing a browser the agent already holds succeeds. The client then sends the user's message that the agent may continue; the agent looks at the page before it acts. Fails with `FAILED_PRECONDITION` when the task has no running computer-use environment, the environment does not support takeover, or another connection holds the browser, and for callers in a VPC Service Controls perimeter.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest`; Response: `GoogleCloudAiplatformV1beta1EnvironmentControl`
 
 ### `aiplatform.projects.locations.agents.tasks.resume`
 
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+name}:resume`
 - Resumes a suspended task, transitioning it back to an active state (WORKING or QUEUED).
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1ResumeTaskRequest`; Response: `GoogleCloudAiplatformV1beta1Task`
+
+### `aiplatform.projects.locations.agents.tasks.sendEnvironmentIceCandidates`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:sendEnvironmentIceCandidates`
+- Sends the client's ICE candidates for a stream started by SendEnvironmentSdpOffer. Call it as the client gathers candidates. Fails with `NOT_FOUND` when the environment no longer has the connection, for example after the environment was paused, and with `FAILED_PRECONDITION` for callers in a VPC Service Controls perimeter.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesRequest`; Response: `GoogleCloudAiplatformV1beta1SendEnvironmentIceCandidatesResponse`
+
+### `aiplatform.projects.locations.agents.tasks.sendEnvironmentSdpOffer`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+task}:sendEnvironmentSdpOffer`
+- Starts a view-only WebRTC stream of the screen of a task's computer-use environment: passes the client's SDP offer to the environment and returns its SDP answer, its ICE candidates, and a connection id for SendEnvironmentIceCandidates. Fails with `FAILED_PRECONDITION` when the task has no computer-use environment or the environment is not running, for example because it was paused while the agent was idle, and for callers in a VPC Service Controls perimeter. Starting a stream does not resume the environment.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferRequest`; Response: `GoogleCloudAiplatformV1beta1SendEnvironmentSdpOfferResponse`
+
+### `aiplatform.projects.locations.agents.tasks.steer`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+name}:steer`
+- Steers an existing task without opening a bidirectional stream, either by delivering a follow-up client `input` step (the unary counterpart of connecting to `CreateTaskBidiStream` with `subscribe_task` and sending a `TaskClientEvent` carrying `input`) or by triggering an immediate run of a scheduled task (`trigger_now`). The call returns once the steering action is durably accepted, without waiting for the resulting agent turn or triggered run to complete; observe progress via `StreamTask`. Does not displace an active `CreateTaskBidiStream` participant. Behavior when `input` is set (by task status): \* `IDLE`: dispatches a new turn on the task (transitioning it to `WORKING`, or `QUEUED` when deferred admission applies), preserving its prior trajectory, workspace files, approvals, and creation-time `TaskSpec.scope`. \* `WORKING` or `QUEUED`: enqueues the input step in arrival order to be delivered to the runtime before its next model call, without aborting an in-flight tool execution. \* `REQUIRES_ACTION` or `SUSPENDED`: rejected with `FAILED_PRECONDITION`. Resolve pending elicitations via `ElicitationService` and resume suspended tasks via `ResumeTask`. \* Terminal (`COMPLETED`, `FAILED`, `CANCELLED`), scheduled task templates (`Task.spec.schedule` set; steer a concrete spawned run with `input`, or use `trigger_now` on the scheduled task), or live-mode tasks (`INTERACTION_MODE_LIVE`): rejected with `FAILED_PRECONDITION`. Behavior when `trigger_now` is set: \* Active scheduled tasks (`Task.spec.schedule.recurring` with `Task.schedule_state` `SCHEDULE_ACTIVE`, or a pending `Task.spec.schedule.one_off` schedule): fires an immediate scheduled run without waiting for `next_run_time` or the remaining delay. \* Unscheduled tasks, paused or finished schedules (`SCHEDULE_PAUSED`, `SCHEDULE_FINISHED`), `SUSPENDED` schedules, or terminal tasks: rejected with `FAILED_PRECONDITION`. Steering never widens or mutates `Task.spec.scope`. When invoked by a task workload identity, only the target task's direct parent (`parent_task_id`) may steer it.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1SteerTaskRequest`; Response: `GoogleCloudAiplatformV1beta1SteerTaskResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.stream`
 
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}:stream`
 - Read-only server-stream of a task's execution by id: trajectory steps and status changes, resumable from a step sequence number. Unlike CreateTaskBidiStream, it does not accept client inputs -- use it to observe or replay a task (the trajectory is not stored on the Task resource). This is the entry point for \*observers\*: it tails the trajectory from interaction storage without restoring the runtime actor, so it adds no restore latency and continues to follow output that a participant driving the task on a CreateTaskBidiStream connection produces. Observe-only clients should prefer this over a subscribe_task connect on CreateTaskBidiStream, which restores the actor and is meant for clients that will send input.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1TaskServerEventBatch`
 
 ### `aiplatform.projects.locations.agents.tasks.suspend`
@@ -568,7 +657,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+name}:suspend`
 - Suspends a task, pausing its active turn or scheduling loop and transitioning the status to SUSPENDED. The underlying runtime session remains resumable.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1SuspendTaskRequest`; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.agents.tasks.upload`
@@ -578,15 +667,16 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Uploads a file. The file is sent as media: post it to this method's URL with an `/upload` prefix, e.g. `/upload/v1beta1/{name}:upload`, carrying `path` as request metadata and the file's bytes as the media content. The task must not be in a terminal state, and an existing file at `path` is replaced. At most 10 GiB.
 - Media upload (simple): `POST https://aiplatform.googleapis.com/upload/v1beta1/{+name}:upload` with `uploadType=media` (the body is the file content only) or `uploadType=multipart` (a `multipart/related` body with the JSON metadata part followed by the content part)
 - Media upload limits: accepted media types: `*/*`; maximum size: 10737418240 bytes
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1UploadArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1UploadArtifactResponse`
 
 ### `aiplatform.projects.locations.agents.tasks.uploadArtifact`
 
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+task}:uploadArtifact`
-- Uploads a file into a task's workspace. A client-streaming RPC: the request body is the file's raw bytes, relayed to storage a chunk at a time, so neither ESF nor this server holds the whole file. A broken connection restarts the upload from zero. `path` must be an absolute path under `/workspace/userdata/`. The task must not be in a terminal state. An existing file at `path` is replaced. At most 1 GiB.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Deprecated: use `ArtifactService.UploadArtifact` instead. Pass this request's `task` as its `name` and the same `path`, and send the file as media to `POST /upload/v1beta1/{name}:upload`. UploadArtifact stores the file through Scotty, takes files up to 10 GiB, and returns the stored `path`; `ArtifactService.ListWorkspaceArtifacts` returns the rest of the file's `TaskArtifactFile`. This method keeps working unchanged while callers migrate. Uploads a file into a task's workspace. A client-streaming RPC: the request body is the file's raw bytes, relayed to storage a chunk at a time, so neither ESF nor this server holds the whole file. A broken connection restarts the upload from zero. `path` must be an absolute path under `/workspace/userdata/`. The task must not be in a terminal state. An existing file at `path` is replaced. At most 1 GiB.
+- Deprecated: `deprecated: true` in the Discovery document
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleApiHttpBody`; Response: `GoogleCloudAiplatformV1beta1TaskArtifactFile`
 
 ### `aiplatform.projects.locations.agents.testIamPermissions`
@@ -618,7 +708,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.apps.operations.list`
@@ -747,7 +837,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+collaborativeProject}/artifacts:add`
 - Adds a file, folder or site stored in Google Drive, OneDrive, SharePoint or another third-party store as an artifact. The service persists `link_json_metadata` to Cloud Storage as a JSON metadata reference (a `.link.json` file), and links it to a parent resource: a task, named by `task`, or a collaborative project, named by `collaborative_project`. This method is idempotent with respect to the linked entity, identified by `link_json_metadata.provider` and `link_json_metadata.source_artifact_id`, or `link_json_metadata.uri` when `source_artifact_id` is unset: adding an entity that the parent already has does not add another artifact, and returns the same `artifact_id`.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1AddArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1AddArtifactResponse`
 
 ### `aiplatform.projects.locations.collaborativeProjects.artifacts.list`
@@ -755,7 +845,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts`
 - Lists the files and directories in a task's workspace. By default only the immediate children of `path` are returned; set `recursive` to descend into subdirectories. Entries that match `filter` are returned in breadth-first order. While the task's sandbox is running, paths it writes locally are read from the sandbox so the listing reflects files not yet synced to storage; otherwise they are read from storage. Which one served a request is not visible to the caller.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse`
 
 ### `aiplatform.projects.locations.collaborativeProjects.artifacts.preview`
@@ -763,7 +853,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts:preview`
 - Returns a file converted for a preview, such as a PDF of a .pptx. A server-streaming RPC. The response body is the converted file's bytes, with its media type as the `Content-Type`. The server converts the file as it is stored now, on every call, and stores nothing. A PDF asked for as a PDF is returned as stored. Fails with `INVALID_ARGUMENT` or `FAILED_PRECONDITION` when the file cannot be converted (an unsupported format, too large, or unreadable), with `DEADLINE_EXCEEDED` when the conversion takes too long, and with `UNAVAILABLE` when conversion is busy or not available; the last two may succeed on a retry.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleApiHttpBody`
 
 ### `aiplatform.projects.locations.collaborativeProjects.artifacts.remove`
@@ -771,7 +861,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/artifacts:remove`
 - Deletes a file from a task's workspace. `path` must be an absolute path to a file in the task's workspace, under `/workspace/`, e.g. `/workspace/userdata/input.csv`. A path outside `/workspace/`, including a relative path, or a path with a `..` segment fails with `INVALID_ARGUMENT`. A directory path, or a task in a terminal state, fails with `FAILED_PRECONDITION`. A missing file fails with `NOT_FOUND` unless `allow_missing` is `true`, in which case the call succeeds and changes nothing.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactRequest`; Response: `GoogleCloudAiplatformV1beta1RemoveWorkspaceArtifactResponse`
 
 ### `aiplatform.projects.locations.collaborativeProjects.create`
@@ -779,7 +869,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/collaborativeProjects`
 - Creates a project owned by the caller.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1CollaborativeProject`; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.collaborativeProjects.delete`
@@ -787,7 +877,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `DELETE https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Deletes a project.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.collaborativeProjects.get`
@@ -795,16 +885,104 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets a project.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1CollaborativeProject`
+
+### `aiplatform.projects.locations.collaborativeProjects.getIamPolicy`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+resource}:getIamPolicy`
+- Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `GoogleIamV1Policy`
 
 ### `aiplatform.projects.locations.collaborativeProjects.list`
 
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/collaborativeProjects`
 - Lists the caller's projects in a location, most recently created first.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudAiplatformV1beta1ListCollaborativeProjectsResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchCreate`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/memories:batchCreate`
+- Creates up to 100 memories. Either every memory is created or none is; the request fails with `ALREADY_EXISTS` if any path is already taken.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesRequest`; Response: `GoogleCloudAiplatformV1beta1BatchCreateCollaborativeProjectMemoriesResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchDelete`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/memories:batchDelete`
+- Deletes up to 100 memories of a project, each as `DeleteCollaborativeProjectMemory` does. Either every memory is deleted or none is; the request fails with `NOT_FOUND` if any memory does not exist or is already deleted, and with `ABORTED` if any `etag` does not match.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesRequest`; Response: `GoogleCloudAiplatformV1beta1BatchDeleteCollaborativeProjectMemoriesResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchGet`
+
+- Versions: v1beta1
+- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/memories:batchGet`
+- Gets up to 100 memories of a project, including deleted ones (AIP-164). Either every memory is returned or the request fails; it fails with `NOT_FOUND` if any memory does not exist.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `GoogleCloudAiplatformV1beta1BatchGetCollaborativeProjectMemoriesResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchUpdate`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/memories:batchUpdate`
+- Updates up to 100 memories of a project. Either every memory is updated or none is; the request fails with `ABORTED` if any `etag` does not match.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesRequest`; Response: `GoogleCloudAiplatformV1beta1BatchUpdateCollaborativeProjectMemoriesResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.create`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+parent}/memories`
+- Creates a memory at `collaborative_project_memory.path` in the category named by `collaborative_project_memory.category`. Fails with `ALREADY_EXISTS` if a memory already has that path.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`; Response: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.delete`
+
+- Versions: v1beta1
+- `DELETE https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Soft-deletes a memory (AIP-164): sets `delete_time` and excludes it from `ListCollaborativeProjectMemories`, but it remains gettable and can be restored with `UndeleteCollaborativeProjectMemory` until its `purge_time`, when it is permanently removed. Fails with `NOT_FOUND` if the memory does not exist or is already deleted.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: —; Response: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.get`
+
+- Versions: v1beta1
+- `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Gets a memory, including a deleted one (AIP-164), so a client can inspect it before calling `UndeleteCollaborativeProjectMemory`.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: —; Response: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.list`
+
+- Versions: v1beta1
+- `GET https://aiplatform.googleapis.com/v1beta1/{+parent}/memories`
+- Lists a project's memories. Excludes deleted memories unless `show_deleted` is set.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: —; Response: `GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.patch`
+
+- Versions: v1beta1
+- `PATCH https://aiplatform.googleapis.com/v1beta1/{+name}`
+- Updates the editable fields of a memory: `content`, `title` and `summary`.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
+- Request: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`; Response: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.undelete`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+name}:undelete`
+- Restores a memory soft-deleted by `DeleteCollaborativeProjectMemory`. If the memory is not deleted, the service responds with `ALREADY_EXISTS` (AIP-164). Fails with `NOT_FOUND` if the memory does not exist or has been purged.
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleCloudAiplatformV1beta1UndeleteCollaborativeProjectMemoryRequest`; Response: `GoogleCloudAiplatformV1beta1CollaborativeProjectMemory`
 
 ### `aiplatform.projects.locations.collaborativeProjects.operations.cancel`
 
@@ -827,7 +1005,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `GET https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.collaborativeProjects.operations.wait`
@@ -843,8 +1021,24 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1beta1
 - `PATCH https://aiplatform.googleapis.com/v1beta1/{+name}`
 - Updates a project's display name or trusted participants.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: `GoogleCloudAiplatformV1beta1CollaborativeProject`; Response: `GoogleLongrunningOperation`
+
+### `aiplatform.projects.locations.collaborativeProjects.setIamPolicy`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+resource}:setIamPolicy`
+- Sets the access control policy on the specified resource. Replaces any existing policy. Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED` errors.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: `GoogleIamV1SetIamPolicyRequest`; Response: `GoogleIamV1Policy`
+
+### `aiplatform.projects.locations.collaborativeProjects.testIamPermissions`
+
+- Versions: v1beta1
+- `POST https://aiplatform.googleapis.com/v1beta1/{+resource}:testIamPermissions`
+- Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `GoogleIamV1TestIamPermissionsResponse`
 
 ### `aiplatform.projects.locations.corroborateContent`
 
@@ -915,7 +1109,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.customJobs.operations.list`
@@ -995,7 +1189,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Versions: v1, v1beta1
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets the latest state of a long-running operation. Clients can use this method to poll the operation result at intervals as recommended by the API service.
-- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.dataLabelingJobs.operations.list`
@@ -1300,7 +1494,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The resource name of the Location to list the AgentAnomalyDetectionScopes from. Format: `projects/{project}/locations/{location}` |
 | `pageSize` | query | integer (int32) | no | Optional. The standard list page size. The maximum value is 100; values above 100 will be coerced to 100. If unspecified, at most 10 AgentAnomalyDetectionScopes will be returned. |
-| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListAgentAnomalyDetectionScopesResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. The standard list page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1ListAgentAnomalyDetectionScopesResponse`); pass its value as `pageToken`. |
 
 ### `aiplatform.projects.locations.agents.create` parameters
 
@@ -1380,11 +1574,27 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Identifier. The resource name of the agent. Format: `projects/{project}/locations/{location}/agents/{agent}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. If not present, all fields are updated. |
 
+### `aiplatform.projects.locations.agents.search` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The resource name of the location to search agents in. Format: `projects/{project}/locations/{location}`. |
+| `filter` | query | string | no | Optional. An AIP-160 (https://google.aip.dev/160) filter over the returned agents. |
+| `orderBy` | query | string | no | Optional. A comma-separated list of fields to order by, such as `created desc`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of agents to return. The maximum page size is 100. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous AgentService.SearchAgents call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1SearchAgentsResponse`); pass its value as `pageToken`. |
+
 ### `aiplatform.projects.locations.agents.setIamPolicy` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}`. |
+
+### `aiplatform.projects.locations.agents.tasks.acquireEnvironmentControl` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose environment's browser the user takes. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
 
 ### `aiplatform.projects.locations.agents.tasks.artifacts.add` parameters
 
@@ -1398,10 +1608,17 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The task or collaborative project whose workspace to list. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}/tasks/{tasksId}`. |
 | `filter` | query | string | no | Optional. An AIP-160 filter expression that entries must match, e.g. `type = FILE AND mime_type = "image/*"`. Empty matches every entry. Supported fields: \* `type` -- `FILE` or `DIRECTORY` (see `TaskArtifactFile.Type`), case-sensitive. \* `mime_type` -- a media type in double quotes, e.g. `"text/csv"`. `*` is a wildcard, so `"image/*"` matches every image type. Directories have an empty `mime_type`. Comparisons use `=` or `!=` and combine with `AND`, `OR`, `NOT` (or `-`) and parentheses. A filter that is not valid AIP-160, or that uses another field or operator, is rejected with `INVALID_ARGUMENT`. The filter selects which entries are returned, not which directories are walked: with `recursive`, `type = FILE` still returns the files in subdirectories. |
+| `includeHidden` | query | boolean | no | Optional. If `true`, also lists hidden entries, as `ls -a` does: files and directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With `recursive`, hidden directories are then descended into like any other. If `false` (the default), hidden entries are omitted and, with `recursive`, hidden directories are not descended into. A hidden directory named by `path` itself, e.g. `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted. Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/` (tool outputs, generated artifacts), which can be large. Prefer naming the hidden directory you need in `path` over a `recursive` listing of `/workspace` with `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field says: the link files beside it already list what it names. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of entries to return. The service may return fewer than this value, including none on a page that is not the last. If unspecified or 0, at most 100 are returned. The maximum is 1000; values above 1000 are coerced to 1000. A negative value is rejected with `INVALID_ARGUMENT`. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous ListWorkspaceArtifacts call. Provide this to retrieve the subsequent page. When paginating, all other fields of the request except `page_size` must match the call that provided the page token. The workspace is live: the agent can write between pages, so a paged listing is not a snapshot. An entry added during the walk may or may not appear, and one removed may still be listed and then fail to download. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 | `path` | query | string | no | Optional. Absolute path of the directory to list, e.g. `/workspace/userdata`. Must be `/workspace` or under it, at most 1024 characters, and not contain a `..` segment. Defaults to `/workspace`. |
 | `recursive` | query | boolean | no | Optional. If `true`, descends into subdirectories. Results are breadth-first. |
+
+### `aiplatform.projects.locations.agents.tasks.artifacts.move` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The task whose workspace holds the file. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
 
 ### `aiplatform.projects.locations.agents.tasks.artifacts.preview` parameters
 
@@ -1416,6 +1633,12 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The task or collaborative project whose workspace holds the file. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}/tasks/{tasksId}`. |
+
+### `aiplatform.projects.locations.agents.tasks.callMcpTool` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task that owns the app (the task whose tool call launched the MCP App, or in which the HTML app was generated), at most 256 bytes long. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
 
 ### `aiplatform.projects.locations.agents.tasks.cancel` parameters
 
@@ -1462,6 +1685,12 @@ Authorization: Bearer ACCESS_TOKEN
 | `path` | query | string | yes | Required. Absolute path of the file to read, e.g. "/workspace/report.md". Must be under "/workspace", at most 1024 characters, and not contain a ".." segment. |
 | `processingConfig.outputMimeType` | query | string | conditional | Required. The media type to return: \* `application/pdf`: the file as a PDF, e.g. a .docx or .pptx. \* `application/json`: a spreadsheet, e.g. a .xlsx, as JSON describing its sheets and cells, from which a client draws the workbook as a grid. Any other value fails with `INVALID_ARGUMENT`. |
 
+### `aiplatform.projects.locations.agents.tasks.fetchEnvironmentIceConfig` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose environment the client will stream. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
 ### `aiplatform.projects.locations.agents.tasks.get` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1473,7 +1702,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent to list tasks under. Both forms are accepted and scope the listing differently: \* projects/{project}/locations/{location}/agents/{agent} -- tasks assigned to that agent. \* projects/{project}/locations/{location} -- all tasks in the location. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}`. |
-| `filter` | query | string | no | Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of a task tree to fetch: \* "parent_task_id=" -- direct children only (progressive disclosure, one level per call). \* "root_task_id=" -- the whole tree in one flat collection. Label filters support filtering by task labels: \* "labels.=" -- match tasks with the given label key and value. Multiple label filters can be combined with AND. Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given statuses: \* "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time desc"), not by tree shape. A whole-tree page is therefore not a subtree: a child can arrive before its parent, so the client buffers by `parent_task_id` and renders as parents resolve. |
+| `filter` | query | string | no | Optional. A filter expression, e.g. "status=WORKING". Lineage filters pick how much of a task tree to fetch: \* "parent_task=" -- direct children only, excluding the parent itself (progressive disclosure, one level per call). \* "root_task_id=" -- all descendants at any depth in one flat collection, excluding the root task itself (use `GetTask` for the root). Label filters support filtering by task labels: \* "labels.=" -- match tasks with the given label key and value. Multiple label filters can be combined with AND. Multiple values for the same key can be combined with OR, e.g., "labels.foo=bar OR labels.foo=baz". Status filters restrict the listing to tasks in the given statuses: \* "status=" -- e.g. "status=WORKING". Multiple statuses can be combined with OR, e.g., "status=WORKING OR status=IDLE". Both page normally via `page_size`/`page_token`, and both are ordered by `order_by` (default "create_time desc"), not by tree shape. A `root_task_id` page is therefore not a subtree: a child can arrive before its parent, so the client buffers by `parent_task_id` and renders as parents resolve. |
 | `orderBy` | query | string | no | Optional. Sort order, e.g. "create_time desc". The sortable fields are `create_time` and `update_time`. Defaults to "create_time desc". |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of tasks to return. The service may return fewer. If unspecified (or <= 0), at most 50 are returned. The maximum is 100; larger values are capped to 100. |
 | `pageToken` | query | string | no | Optional. A page token from a previous ListTasks call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListTasksResponse`); pass its value as `pageToken`. |
@@ -1488,6 +1717,14 @@ Authorization: Bearer ACCESS_TOKEN
 | `path` | query | string | no | Optional. Absolute path of the directory to list, e.g. "/workspace/userdata". Must be "/workspace" or under it, at most 1024 characters, and not contain a ".." segment. Defaults to "/workspace". |
 | `recursive` | query | boolean | no | Optional. If true, descends into subdirectories. Results are breadth-first. |
 
+### `aiplatform.projects.locations.agents.tasks.listEvents` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose events to list. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of events to return. The service may return fewer. If unspecified (or <= 0), at most 100 are returned. The maximum is 1000; larger values are capped to 1000. |
+| `pageToken` | query | string | no | Optional. A page token from a previous ListTaskEvents call. Listing continues immediately after the last event of that page. Following `next_page_token` from page to page never skips or repeats an event. This token is the same token that the StreamTask API uses and hence could be used interchangeably. Opaque: pass it back unchanged and send it only to the task it was issued for. A token this call cannot redeem is rejected with INVALID_ARGUMENT rather than listing from the start. When paginating, all other parameters except `page_size` must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListTaskEventsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
+
 ### `aiplatform.projects.locations.agents.tasks.patch` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1495,11 +1732,41 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Identifier. Resource name of the task. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/agents/{agentsId}/tasks/{tasksId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to update. |
 
+### `aiplatform.projects.locations.agents.tasks.readMcpAppResource` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose tool call launched the MCP App, at most 256 bytes long. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
+### `aiplatform.projects.locations.agents.tasks.releaseEnvironmentControl` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose environment's browser goes back to the agent. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
 ### `aiplatform.projects.locations.agents.tasks.resume` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the task to resume. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
+### `aiplatform.projects.locations.agents.tasks.sendEnvironmentIceCandidates` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose environment the stream shows. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
+### `aiplatform.projects.locations.agents.tasks.sendEnvironmentSdpOffer` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `task` | path | string | yes | Required. The task whose environment to stream. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
+
+### `aiplatform.projects.locations.agents.tasks.steer` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the task to steer. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} |
 
 ### `aiplatform.projects.locations.agents.tasks.stream` parameters
 
@@ -1668,6 +1935,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The task or collaborative project whose workspace to list. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
 | `filter` | query | string | no | Optional. An AIP-160 filter expression that entries must match, e.g. `type = FILE AND mime_type = "image/*"`. Empty matches every entry. Supported fields: \* `type` -- `FILE` or `DIRECTORY` (see `TaskArtifactFile.Type`), case-sensitive. \* `mime_type` -- a media type in double quotes, e.g. `"text/csv"`. `*` is a wildcard, so `"image/*"` matches every image type. Directories have an empty `mime_type`. Comparisons use `=` or `!=` and combine with `AND`, `OR`, `NOT` (or `-`) and parentheses. A filter that is not valid AIP-160, or that uses another field or operator, is rejected with `INVALID_ARGUMENT`. The filter selects which entries are returned, not which directories are walked: with `recursive`, `type = FILE` still returns the files in subdirectories. |
+| `includeHidden` | query | boolean | no | Optional. If `true`, also lists hidden entries, as `ls -a` does: files and directories whose own name starts with `.`, such as `/workspace/.mcp_apps`. With `recursive`, hidden directories are then descended into like any other. If `false` (the default), hidden entries are omitted and, with `recursive`, hidden directories are not descended into. A hidden directory named by `path` itself, e.g. `/workspace/.mcp_apps`, is still listed; only hidden entries below it are omitted. Hidden directories hold the agent runtime's own state, e.g. `/workspace/.gemini/` (tool outputs, generated artifacts), which can be large. Prefer naming the hidden directory you need in `path` over a `recursive` listing of `/workspace` with `include_hidden`. `deliverables/manifest.json` is never listed, whatever this field says: the link files beside it already list what it names. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of entries to return. The service may return fewer than this value, including none on a page that is not the last. If unspecified or 0, at most 100 are returned. The maximum is 1000; values above 1000 are coerced to 1000. A negative value is rejected with `INVALID_ARGUMENT`. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous ListWorkspaceArtifacts call. Provide this to retrieve the subsequent page. When paginating, all other fields of the request except `page_size` must match the call that provided the page token. The workspace is live: the agent can write between pages, so a paged listing is not a snapshot. An entry added during the walk may or may not appear, and one removed may still be listed and then fail to download. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListWorkspaceArtifactsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 | `path` | query | string | no | Optional. Absolute path of the directory to list, e.g. `/workspace/userdata`. Must be `/workspace` or under it, at most 1024 characters, and not contain a `..` segment. Defaults to `/workspace`. |
@@ -1705,6 +1973,13 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the project. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
 
+### `aiplatform.projects.locations.collaborativeProjects.getIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
+| `options.requestedPolicyVersion` | query | integer (int32) | conditional | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
+
 ### `aiplatform.projects.locations.collaborativeProjects.list` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1712,6 +1987,76 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The location to list projects from. Format: `projects/{project}/locations/global`. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of projects to return. The maximum is 100; larger values are coerced to 100. If not set, the default is 50. |
 | `pageToken` | query | string | no | Optional. A page token from a previous call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListCollaborativeProjectsResponse`); pass its value as `pageToken`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchCreate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project to create the memories in. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchDelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project the memories belong to. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchGet` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project the memories belong to. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. |
+| `names` | query | repeated string | yes | Required. The names of the memories to get, 1 to 100. Every memory must belong to `parent`. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. |
+| `view` | query | string enum | no | Optional. The view of the memories to return (AIP-157). Defaults to `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`. Values: `COLLABORATIVE_PROJECT_MEMORY_VIEW_UNSPECIFIED`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.batchUpdate` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project the memories belong to. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project to create the memory in. Inside `BatchCreateCollaborativeProjectMemoriesRequest.requests` it may be left empty; if set, it must equal the batch's `parent`. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the memory to delete. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}/memories/{memoriesId}`. |
+| `etag` | query | string | no | Optional. If set, the request fails with `ABORTED` unless this matches the stored memory's `etag`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the memory. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}/memories/{memoriesId}`. |
+| `view` | query | string enum | no | Optional. The view of the memory to return (AIP-157). Defaults to `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`. Values: `COLLABORATIVE_PROJECT_MEMORY_VIEW_UNSPECIFIED`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The project whose memories to list. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
+| `filter` | query | string | no | Optional. A single predicate on `category`, for example `category = "knowledge"` or `category != "knowledge"`. Any other filter fails with `INVALID_ARGUMENT`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of memories to return. The maximum is 100; larger values are coerced to 100. If not set, the default is 50. Negative values fail with `INVALID_ARGUMENT`. |
+| `pageToken` | query | string | no | Optional. A page token from a previous call. In the REST JSON response the field is `nextPageToken` (`GoogleCloudAiplatformV1beta1ListCollaborativeProjectMemoriesResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. If true, deleted memories are included in the results (AIP-164). Defaults to false. |
+| `view` | query | string enum | no | Optional. The view of the memories to return (AIP-157). Defaults to `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`. `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL` is not supported; use `GetCollaborativeProjectMemory` for the full memory. Values: `COLLABORATIVE_PROJECT_MEMORY_VIEW_UNSPECIFIED`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_BASIC`, `COLLABORATIVE_PROJECT_MEMORY_VIEW_FULL`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}/memories/{memoriesId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to replace all three. If not set, every mutable field populated on `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A path naming `category` or `path` is ignored if the value is unchanged and fails with `INVALID_ARGUMENT` otherwise; output-only paths are ignored. In the REST URL, send each path in lowerCamelCase: `collaborativeProjectMemory` (see Notes). |
+
+### `aiplatform.projects.locations.collaborativeProjects.memories.undelete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The name of the memory to restore. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. |
 
 ### `aiplatform.projects.locations.collaborativeProjects.operations.cancel` parameters
 
@@ -1744,6 +2089,19 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name of the project. The service assigns the final ID segment. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The fields to update: `display_name`, `trusted_participants`, or `*` for both. In the REST URL, send each path in lowerCamelCase: `displayName`, `trustedParticipants` (see Notes). |
+
+### `aiplatform.projects.locations.collaborativeProjects.setIamPolicy` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy is being specified. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
+
+### `aiplatform.projects.locations.collaborativeProjects.testIamPermissions` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}`. |
+| `permissions` | query | repeated string | no | The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see IAM Overview (https://cloud.google.com/iam/docs/overview#permissions). |
 
 ### `aiplatform.projects.locations.corroborateContent` parameters
 
@@ -1885,14 +2243,15 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: notebookExecutionJobs, notebookRuntimeTemplates, notebookRuntimes, onlineEvaluators, operations, persistentResources, pipelineJobs, projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: notebookExecutionJobs, notebookRuntimeTemplates, notebookRuntimes, onlineEvaluators, operations, persistentResources, pipelineJobs, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Deprecated methods (`deprecated: true` in Discovery): `aiplatform.projects.locations.agents.tasks.cancel`. Avoid them in new code.
+- Deprecated methods (`deprecated: true` in Discovery): `aiplatform.projects.locations.agents.tasks.cancel`, `aiplatform.projects.locations.agents.tasks.downloadArtifact`, `aiplatform.projects.locations.agents.tasks.uploadArtifact`. Avoid them in new code.
 - Corrected from the Discovery document: the description of `aiplatform.projects.locations.cachedContents.list` is "Lists cached contents in a project", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `task` in `aiplatform.projects.locations.agents.tasks.artifacts.add`, `collaborativeProject` in `aiplatform.projects.locations.collaborativeProjects.artifacts.add`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Corrected from the Discovery document: the description of `name` in `aiplatform.projects.fetchPublisherModelConfig` gives the resource name format `projects/{project}/locations/{location}/publishers/{publisher}/models/{model}`, but the path pattern of `name` is `^projects/[^/]+$`; a value must match the pattern to reach the route.
-- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261106, v1beta1 revision 20261106) each list 50 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`aiplatform` v1 revision 20261201, v1beta1 revision 20261201) each list 52 endpoints of the form `https://LOCATION-aiplatform.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`, `https://aiplatform.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us` and `https://aiplatform-preprod.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `eu`, `us`. The method URLs above use the global host `https://aiplatform.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://africa-south1-aiplatform.googleapis.com/`) and keep the path.
+- Added to the Discovery description: the `pageToken` rows of 25 methods (`aiplatform.notebookExecutionJobs.operations.list` … `aiplatform.projects.locations.dataLabelingJobs.operations.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)

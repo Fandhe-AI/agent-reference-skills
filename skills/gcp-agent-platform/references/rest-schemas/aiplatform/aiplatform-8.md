@@ -103,6 +103,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Response message for ModelService.ListModels
 - Version: v1
 
+### `GoogleCloudAiplatformV1ListMonitoredAgentsResponse`
+
+- Response message for AgentAnomalyDetectionService.ListMonitoredAgents.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1ListNasJobsResponse`
 
 - Response message for JobService.ListNasJobs
@@ -703,6 +708,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Describes the machine learning model version checkpoint.
 - Version: v1
 
+### `GoogleCloudAiplatformV1MonitoredAgent`
+
+- Represents a monitored agent in a specific Location.
+- Version: v1
+
 ### `GoogleCloudAiplatformV1MultiSpeakerVoiceConfig`
 
 - Configuration for a multi-speaker text-to-speech request.
@@ -904,6 +914,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `models` | `array<GoogleCloudAiplatformV1Model>` | List of Models in the requested page. |
 | `nextPageToken` | string | A token to retrieve next page of results. Pass to ListModelsRequest.page_token to obtain that page. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+
+### `GoogleCloudAiplatformV1ListMonitoredAgentsResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `monitoredAgents` | `array<GoogleCloudAiplatformV1MonitoredAgent>` | A list of MonitoredAgents that matches the specified filter in the request. |
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `totalSize` | integer (int32) | The total number of MonitoredAgents matching the request, after any `filter` is applied. |
 
 ### `GoogleCloudAiplatformV1ListNasJobsResponse` fields
 
@@ -1896,11 +1914,23 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `epoch` | string (int64) | The epoch of the checkpoint. |
 | `step` | string (int64) | The step of the checkpoint. |
 
+### `GoogleCloudAiplatformV1MonitoredAgent` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `agentResource` | GoogleCloudAiplatformV1AgentResource | Required. The configuration for the agent being monitored. |
+| `createTime` | string (google-datetime) | Output only. The time the MonitoredAgent was created. |
+| `displayName` | string | Optional. The display name of the MonitoredAgent. |
+| `name` | string | Identifier. The resource name of the MonitoredAgent. |
+| `state` | string enum | Output only. The current state of the agent's enablement. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ACTIVE`, `ENABLING`, `DISABLED`. |
+| `statusMessage` | string | Output only. A brief message explaining the current state. |
+| `updateTime` | string (google-datetime) | Output only. The time the MonitoredAgent was last updated. |
+
 ### `GoogleCloudAiplatformV1MultiSpeakerVoiceConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `speakerVoiceConfigs` | `array<GoogleCloudAiplatformV1SpeakerVoiceConfig>` | Required. A list of configurations for the voices of the speakers. Exactly two speaker voice configurations must be provided. |
+| `speakerVoiceConfigs` | `array<GoogleCloudAiplatformV1SpeakerVoiceConfig>` | Required. A list of configurations for the voices of the speakers. Between two and ten speaker voice configurations must be provided. |
 
 ### `GoogleCloudAiplatformV1MutateDeployedIndexOperationMetadata` fields
 
@@ -1969,7 +1999,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of 41 types (`GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` … `GoogleCloudAiplatformV1ListTrialsResponse`) end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `bigqueryTablePath` description of `ModelDeploymentMonitoringBigQueryTable` gives the format `bq://.model_deployment_monitoring_._`, with the placeholders dropped; the proto comment (`ModelDeploymentMonitoringBigQueryTable.bigquery_table_path` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_deployment_monitoring_job.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_deployment_monitoring_job.proto) gives `bq://<project_id>.model_deployment_monitoring_<endpoint_id>.<tolower(log_source)>_<tolower(log_type)>`.
 - Corrected from the Discovery document: the `sliceDimensions` description of `ModelEvaluation` gives the filter as `slice.dimension = `, with the value dropped; the proto comment (`ModelEvaluation.slice_dimensions` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation.proto) gives `slice.dimension = <dimension>`.
