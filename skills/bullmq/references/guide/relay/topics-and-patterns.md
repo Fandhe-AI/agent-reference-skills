@@ -67,11 +67,11 @@ Wildcards (valid in subscriptions only):
 - The hierarchy only exists in the names: a message published to `orders.42.status` is not delivered to a subscription to `orders.42`; subscribe to `orders.42.>`. You always publish to a concrete topic.
 - Numeric ids and UUIDs are valid segments as they are; percent-encode anything else (`decodeURIComponent` reverses it). Never put unencoded user input in a topic: a value containing `.` creates extra levels and a subscription built from it could observe more than intended.
 - Design guidance: put the most general segment first; keep identifiers in their own segment; use one topic per resource when receivers care about specific resources; subscribe as narrowly as needed (every matching message is written to the node's inbox, including ones the handler ignores); prefer exact topics for per-resource subscriptions (a direct lookup, whereas wildcard patterns are matched one by one against publishes whose first segment they could match); use namespaces, not topic prefixes, to isolate environments.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/topics-and-patterns.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/topics-and-patterns
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/topics-and-patterns.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/topics-and-patterns
 
 ## Related
 
 - [getting-started.md](./getting-started.md)
 - [messages.md](./messages.md)
 - [retained-messages.md](./retained-messages.md)
-- [Relay: topics and patterns (official, v6.7.6)](https://docs.bullmq.io/guide/relay/topics-and-patterns)
+- [Relay: topics and patterns (official, v6.9.1)](https://docs.bullmq.io/guide/relay/topics-and-patterns)

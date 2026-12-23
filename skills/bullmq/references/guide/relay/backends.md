@@ -76,7 +76,7 @@ PostgreSQL tables:
 
 - All the logic is implemented inside the datastore (Lua scripts on Redis, SQL functions on PostgreSQL) behind the `IRelayBackend` interface; both backends behave identically (the same test suite runs against each).
 - Redis: works with ioredis, node-redis, Bun's Redis client and Valkey GLIDE, with Redis 6.2+ and compatible servers (Valkey, Dragonfly). Queues still run on Redis 5.0; only the relay needs 6.2 and checks it at startup. An existing client instance can be passed as `connection`: the relay duplicates it for blocking inbox reads and leaves it open on close.
-- Redis version requirements (v6.7.6): the code enforces a hard minimum of Redis 5.0.0 (`RedisConnection.minimumVersion`) and treats 6.2.0 as the recommended minimum (`recommendedMinimumVersion`), warning below it; only the Relay refuses to start below 6.2. The introduction and Relay pages therefore state different numbers ("6.2 or newer" is the recommended version for queues, "queues still run on 5.0" is the hard minimum) (source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/src/classes/redis-connection.ts).
+- Redis version requirements (v6.9.1): the code enforces a hard minimum of Redis 5.0.0 (`RedisConnection.minimumVersion`) and treats 6.2.0 as the recommended minimum (`recommendedMinimumVersion`), warning below it; only the Relay refuses to start below 6.2. The introduction and Relay pages therefore state different numbers ("6.2 or newer" is the recommended version for queues, "queues still run on 5.0" is the hard minimum) (source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/src/classes/redis-connection.ts).
 - Redis inboxes are streams read with `XREAD BLOCK`; consumed entries are removed on every heartbeat and each inbox keeps at most `inboxMaxLength` unread entries. The empty segment after the prefix keeps relay keys out of queue keys (`{prefix}:{queue name}:…`), and relay keys end with a fixed word no queue key uses.
 - Every Redis key expires on its own; when the last node closes only retained messages (and the message id counter) remain until they expire. Nodes refuse to join a namespace with an incompatible data layout (`RelayErrorCode.IncompatibleLayout`), so rolling upgrades never mix layouts silently.
 - Redis Cluster: the namespace is a hash tag in the key names, so all keys of a namespace are in one hash slot; no configuration is needed. All traffic of a namespace goes to one shard, so the namespace is the unit of scale. If the prefix has a hash tag of its own it takes precedence and every namespace shares the prefix's slot.
@@ -84,7 +84,7 @@ PostgreSQL tables:
 - PostgreSQL cleanup: rows do not expire by themselves; every sweep removes expired nodes and expired retained messages of every namespace. Publishers send `NOTIFY` to wake nodes; a node that misses one still reads its inbox after `blockTimeout` (default 5 seconds). Each node uses the pool plus one dedicated `LISTEN` connection (account for it in `max_connections`; an existing `pg.Pool` needs `max >= 2`).
 - PostgreSQL throughput: every listening node receives every `NOTIFY` of the namespace (it reads its inbox only when the notification is for it). This fits typical deployments; for very large fleets with heavy traffic the official docs recommend Redis.
 - A custom backend implements `IRelayBackend` (register a node, renew its lease, sweep, subscribe, remove a subscription, publish, read the inbox; each atomic, plus the read-only getters). The official suite `tests/relay.test.ts` (harness `tests/utils/relay.ts`) is the recommended check.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/backends.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/backends
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/backends.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/backends
 
 ## Related
 
@@ -92,4 +92,4 @@ PostgreSQL tables:
 - [nodes-and-failures.md](./nodes-and-failures.md)
 - [../postgresql-backend/postgresql-backend.md](../postgresql-backend/postgresql-backend.md)
 - [../redis-compatibility/redis-compatibility.md](../redis-compatibility/redis-compatibility.md)
-- [Relay: backends (official, v6.7.6)](https://docs.bullmq.io/guide/relay/backends)
+- [Relay: backends (official, v6.9.1)](https://docs.bullmq.io/guide/relay/backends)
