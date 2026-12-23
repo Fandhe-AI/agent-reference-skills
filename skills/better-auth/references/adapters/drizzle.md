@@ -103,3 +103,5 @@ npx drizzle-kit migrate
   ```
 
 - セットアップ前に Drizzle のインストールと設定を確認。追加のガイダンスは [Drizzle ドキュメント](https://orm.drizzle.team/docs/overview/) を参照。
+- **文字列フィルタ**: `contains` / `starts_with` / `ends_with` はフィールドの部分一致・前方一致・後方一致。値は `_`、`%`、`\` も含めて書いたとおりに照合する（v1.7.31 で修正、#12935。以前は `%` と `_` が SQL `LIKE` のワイルドカードとして働いた）。
+- Source: https://www.better-auth.com/docs/adapters/drizzle (better-auth v1.7.31 docs)

@@ -12,7 +12,7 @@ user-invocable: false
 # Better Auth API リファレンス
 
 Better Auth — TypeScript 向けフレームワーク非依存の認証・認可フレームワーク。
-対象 Better Auth v1.7.30（docs: GitHub tag v1.7.30、取得 2026-12-10。v1.7.23 と v1.7.10 の docs 全体を v1.7.30 と diff し、差分のあった全ページを反映。1.8.0-beta は対象外）。1.6 からの移行は `references/guides/1-7-upgrade-guide.md`。
+対象 Better Auth v1.7.31（docs: GitHub tag v1.7.31、取得 2026-12-23。v1.7.30 との docs 全体の diff を反映。1.8.0-beta は対象外）。ページの `Source` にある `v1.7.30 docs` は取得版の記録で、該当ページの原文は v1.7.31 でも同一。1.6 からの移行は `references/guides/1-7-upgrade-guide.md`。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
