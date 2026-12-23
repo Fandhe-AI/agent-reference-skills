@@ -41,7 +41,7 @@ initializeApp({
 - Targets: topic name, condition, FCM registration token, or device group name (deprecated, removed on September 29, 2027). Payloads can be a notification, data, or both.
 - Enable the Firebase Cloud Messaging API (V1) in the Cloud Messaging settings of the project before using the Admin SDK.
 - Both the Admin SDK and the v1 protocol require the project ID and authorized send requests; see [HTTP v1 authorization](./send-v1-api.md).
-- The official credential table is broken in both the Markdown and HTML renderings; it is rebuilt here with the official wording.
+- The official credential table is broken in both the Markdown and HTML renderings; it is rebuilt here in condensed form.
 - The server environment page contains no code; the initialization above is borrowed (it also shows the cross-project `projectId` option).
 - Source: https://firebase.google.com/docs/cloud-messaging/server-environment (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

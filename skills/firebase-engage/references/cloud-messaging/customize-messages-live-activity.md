@@ -151,6 +151,7 @@ curl -X POST -H "Authorization: Bearer OAUTH2_ACCESS_TOKEN" -H "Content-Type: ap
 
 - Requires iOS 16.1 for Live Activities and iOS 17.2 to start one remotely; the client app must have FCM set up on Apple platforms.
 - Apple token acquisition and the client code are outside this skill; see Apple's ActivityKit documentation.
+- `TIMESTAMP` and `DISMISSAL_DATE` are kept unquoted as in the official examples, so the bodies are not valid JSON until you replace them with numbers (UNIX time in seconds).
 - The update and end cURL forms follow the start form with their JSON bodies.
 - Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/live-activity (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

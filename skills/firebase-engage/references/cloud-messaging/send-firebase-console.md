@@ -43,7 +43,7 @@ Payload shape corresponding to the composer's title, text, and custom data field
 - Scheduled messages that are not yet in progress can be cancelled. Once a fanout is in progress it cannot be cancelled by you or by Firebase support.
 - AI insights: requires Gemini in Firebase enabled, FCM or In-App Messaging enabled, and at least one campaign. In DevOps & Engagement, Messaging, click Generate AI insights after campaign data loads. See [pricing](https://firebase.google.com/docs/ai-assistance/gemini-in-firebase#pricing).
 - `sound` and `time_to_live` are the key names in the official console table, not fields of the HTTP v1 `Message`. When you send with the API, set the sound in `android.notification.sound` or `apns.payload.aps.sound`, and the lifespan in `android.ttl`, the `apns-expiration` header in `apns.headers`, or the `TTL` header in `webpush.headers` (see [Message lifespan](./customize-messages-setting-message-lifespan.md)).
-- The official key table is broken in both renderings; it is rebuilt here with the official wording.
+- The official key table is broken in both renderings; it is rebuilt here in condensed form.
 - Neither source page contains code; the payload above is borrowed.
 - Source: https://firebase.google.com/docs/cloud-messaging/send/firebase-console (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/cloud-messaging/ai-insights (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

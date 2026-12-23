@@ -134,7 +134,7 @@ Authorization: Bearer ya29.ElqKBGN2Ri_Uz...HnS_uNreA
 - Grant a dedicated service account `roles/firebasecloudmessaging.admin` and request the `firebase.messaging` scope when minting tokens.
 - End-to-end encrypted notifications: send `mutable_content: true` with ciphertext in `data` and a generic backup `notification`; the app decrypts in `onNotificationReceived()`.
 - Omitted: Android client setup (EAP SDK `firebase-messaging:26.1.0-eap01`) and the Kotlin/Java callback code; see the official page.
-- The official comparison table is broken in both renderings; it is rebuilt here with the official wording.
+- The official comparison table is broken in both renderings; it is rebuilt here in condensed form.
 - Source: https://firebase.google.com/docs/cloud-messaging/send/v2-api (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

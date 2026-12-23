@@ -60,7 +60,7 @@ getMessaging().unsubscribeFromTopic(registrationTokens, topic)
   });
 ```
 
-Server API, subscribe (POST) and response:
+Server API, subscribe (POST):
 
 ```http
 POST https://fcm.googleapis.com/v1/projects/${PROJECT_ID}/registrations/${REGISTRATION_ID}/topicSubscriptions?topicName=${TOPIC_NAME}
