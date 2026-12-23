@@ -90,16 +90,16 @@ class MyCameraControls extends CameraControlsImpl {
 
 Event callbacks: see <https://github.com/yomotsu/camera-controls#events>
 
-### Breaking changes in 10.5.0
-
-This drei version includes camera-controls v3: see the [migration guide](https://github.com/yomotsu/camera-controls?tab=readme-ov-file#v3-migration-guide)
-
 ## Notes
 
 - The published type block writes the callbacks as `(e? { type })`, which is not valid TypeScript. It also omits `regress`, `events`, `onStart`, `onEnd` and `onChange`. The table follows the implementation.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/CameraControls.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/controls/camera-controls.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
+
+### Breaking changes in 10.5.0
+
+This drei version includes camera-controls v3: see the [migration guide](https://github.com/yomotsu/camera-controls?tab=readme-ov-file#v3-migration-guide)
 
 ## Related
 
