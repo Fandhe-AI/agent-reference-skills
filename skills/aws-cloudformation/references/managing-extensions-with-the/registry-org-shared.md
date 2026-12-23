@@ -58,7 +58,7 @@ The following type policy allows all accounts in the organization to use the typ
 ```
 
 **Example: Share with an OU and its child OUs**  
-The following type policy allows accounts in an OU and in all of its child OUs to use the type. To match only accounts directly in the OU, use `ForAnyValue:StringEquals` and remove the trailing `/*`.
+The following type policy allows accounts in an OU and in all of its child OUs to use the type. To match only accounts directly in the OU, use `ForAnyValue:StringEquals` and remove only the trailing `*`, keeping the trailing `/`.
 
 ```json
 {
@@ -201,6 +201,7 @@ You can't deregister a type while it has a type policy. Delete the type policy f
 
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-org-shared.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-org-shared.md; retrieved 2026-12-23; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
+- Corrected from the official docs: the source says "To match only accounts directly in the OU, use `ForAnyValue:StringEquals` and remove the trailing `/*`."; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.md (retrieved 2026-12-23) shows that the `ForAnyValue:StringEquals` condition for accounts attached directly to an OU uses a path value that ends with `/`, so only the trailing `*` is removed.
 
 ## Related
 
