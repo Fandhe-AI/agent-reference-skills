@@ -16,11 +16,11 @@ If a kit's lifecycle step (for example resource provisioning) fails or does not 
 2. Confirm that the caller has `roles/cloudtasks.enqueuer` permissions.
 3. Rerun the lifecycle command. This runs the kit's setup task in the deployed project, so confirm the project the CLI targets first.
 
-Adapted (not in the official docs): the hook name `afterInstall` is replaced with `afterFirstDeploy`.
+   Adapted (not in the official docs): the hook name `afterInstall` is replaced with `afterFirstDeploy`.
 
-```bash
-firebase functions:lifecycle:run afterFirstDeploy KIT_INSTANCE_ID
-```
+   ```bash
+   firebase functions:lifecycle:run afterFirstDeploy KIT_INSTANCE_ID
+   ```
 
 4. Check Cloud Logging for both the trigger function and the task queue execution.
 
