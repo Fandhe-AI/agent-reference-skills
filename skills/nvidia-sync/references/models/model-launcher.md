@@ -63,7 +63,6 @@ Inference API base URL (ends in `/v1`):
 - If Sync disconnects: with Localhost, closing the SSH tunnel stops access from your laptop until you reconnect to the device or primary node. With LAN, the endpoint stays available until Sync or you explicitly stop the container.
 - Earlier docs (0.148.0-153) said LAN access listens on every network the device is connected to, including VPNs. The current page does not restate this; treat LAN access as exposed accordingly.
 - Added in NVIDIA Sync 0.148.0-153 (beta). Release 0.162.0-9 adds download percentage, time remaining, and download rate. See [troubleshooting.md](./troubleshooting.md) for recovery actions, model status meanings, and remote file locations.
-- For other models, see the NVIDIA Playbooks (dgx-spark skill).
 - Source: https://docs.nvidia.com/sync/latest/models.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 - Source: https://docs.nvidia.com/sync/latest/models/troubleshooting.html (changing the access mode while disconnected; last updated Dec 10, 2026, retrieved 2026-12-23).
 

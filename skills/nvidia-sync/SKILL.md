@@ -1,10 +1,10 @@
 ---
 name: nvidia-sync
 description: >
-  NVIDIA Syncリモート接続アプリ。DGX Spark、DGX Station、Jetson (NV Dashboard)、SSH Linux ホスト管理。
+  NVIDIA Sync リモート接続アプリ。DGX Spark、DGX Station、Jetson/NV Dashboard、SSH Linux ホスト管理。
   Model Launcher (vLLM/SGLang、OpenCode、Localhost/LAN、API key)、mDNS 自動検出、
   手動 IP、SSH config インポート、docker group、Tailscale、自動ネットワーク切替。
-  Cluster Assistant、ConnectX-7/8クラスタトポロジ、netplan 検証。
+  Cluster Assistant、ConnectX-7/8 クラスタトポロジ、netplan 検証。
   Resource Monitor (CPU/GPU/memory)、release notes。
   Codex、VS Code、VS Code Insiders、Cursor、NVIDIA AI Workbench 起動、
   カスタムアプリ、ポートフォワード、SSH トンネル。
