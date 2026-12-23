@@ -244,6 +244,8 @@ aws dynamodb delete-table --table-name MusicTable --region us-east-2
 echo "Global table demonstration complete."
 ```
 
+For instructions on keeping a replica's table and data after you stop replication, see [Disassociating a global table replica](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables-disassociate.html). Disassociation applies to MREC global tables.
+
 ### Creating a global table configured for MRSC
 
 This section shows you how to create a Multi-Region Strong Consistency (MRSC) global table. MRSC global tables synchronously replicate item changes across Regions, ensuring that strongly consistent read operations on any replica always return the latest version of an item.
