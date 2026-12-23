@@ -396,7 +396,6 @@ Continue to the next topic [Registering a custom Hook with CloudFormation](https
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)
