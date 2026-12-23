@@ -7,13 +7,13 @@ user-invocable: false
 
 # aws-sam
 
-AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` のプロパティの一部（11 件）、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
+AWS (Amazon Web Services) の AWS SAM と AWS Serverless Application Repository のスキル。**収録しているのは AWS SAM のテンプレート仕様、`AWS::Serverless::Function` のプロパティの一部（38 件）、`serverlessapplicationrepository` の operation とデータ型、`serverlessrepo:` の IAM アクション**。
 
 - 収録済み: テンプレート仕様（`references/template-specification/`、23 ページ）。テンプレートの構成、`Globals`、組み込み関数、`AWS::LanguageExtensions`、リソース属性、API Gateway 拡張、生成される CloudFormation リソース
-- 収録済み: `AWS::Serverless::Function` のプロパティ型（`references/resources-function/`、11 ページ）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`・`DeadLetterQueue`・`DeploymentPreference`
+- 収録済み: `AWS::Serverless::Function` のプロパティ型（`references/resources-function/`、38 ページ）: `AcceleratorConfig`・`AlexaSkill`・`Api`・`ApiFunctionAuth`・`CapacityProviderConfig`・`CloudWatchEvent`・`CloudWatchLogs`・`Cognito`・`DeadLetterConfig`（`EventBridgeRule` 用）・`DeadLetterConfig`（`Schedule`・`ScheduleV2` 用）・`DeadLetterQueue`・`DeploymentPreference`・`DocumentDB`・`DurableConfig`・`DynamoDB`・`EventBridgeRule`・`EventInvokeConfiguration`・`EventInvokeDestinationConfiguration`・`EventSource`・`FunctionCode`・`FunctionScalingConfig`・`FunctionUrlConfig`・`Hooks`・`HttpApi`・`HttpApiFunctionAuth`・`IoTRule`・`Kinesis`・`MQ`・`MSK`・`OnFailure`・`OnSuccess`・`RequestModel`・`RequestParameter`・`ResourcePolicyStatement`・`RuntimeConfig`・`S3`・`Schedule`・`ScheduleV2`
 - 収録済み: `serverlessapplicationrepository` の全 operation（14 件、`operations-1.md`）とデータ型・エラー型（`shapes-1.md`）。各 operation に HTTP の要求行・CLI 名・boto3 メソッド名・IAM アクションの行がある
 - 収録済み: IAM アクション（`references/iam-actions/serverlessrepo.md`）
-- 未収録: AWS SAM CLI のコマンド、`AWS::Serverless::*` の各リソースページ、残りの Function プロパティ、開発ガイド
+- 未収録: AWS SAM CLI のコマンド、`AWS::Serverless::*` の各リソースページ、残りの Function プロパティ型（`SelfManagedKafka`・`SNS`・`SQS`・`SqsSubscriptionObject`・`Target`）、開発ガイド
 
 参照本文は英語。`template-specification/` と `resources-function/` は AWS SAM Developer Guide の転記、`api/` と `iam-actions/` は Smithy モデル・Service Authorization Reference からの生成物。
 
@@ -25,7 +25,7 @@ skills/aws-sam/
   LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
   references/
     template-specification/       # 手書き: README.md + テンプレート仕様 23 ページ
-    resources-function/           # 手書き: README.md + Function プロパティ 11 ページ
+    resources-function/           # 手書き: README.md + Function プロパティ 38 ページ
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
       serverlessapplicationrepository/  # README.md + operations-1.md + shapes-1.md
@@ -48,7 +48,7 @@ skills/aws-sam/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | テンプレートの構成、`Globals`、組み込み関数、`Fn::ForEach` などの言語拡張、リソース属性、API Gateway 拡張、生成される CloudFormation リソースと LogicalId | template-specification | [template-specification](references/template-specification/README.md) |
-| Function のイベントソース（`Api`・`Cognito`・`CloudWatchLogs` など）、API の認可、`DeploymentPreference`、デッドレター、キャパシティープロバイダーの指定 | resources-function | [resources-function](references/resources-function/README.md) |
+| Function のイベントソース（`Api`・`HttpApi`・`Cognito`・`CloudWatchLogs`・`S3`・DynamoDB / Kinesis / MSK / MQ / DocumentDB、EventBridge とスケジュール）、API の認可、関数 URL、非同期呼び出しの送信先、`DeploymentPreference`、デッドレター、durable 実行、customer-managed runtime、キャパシティープロバイダーの指定 | resources-function | [resources-function](references/resources-function/README.md) |
 | 収録モデルの索引 | api | [api](references/api/README.md) |
 | CreateApplication / CreateApplicationVersion / CreateCloudFormationChangeSet / CreateCloudFormationTemplate / DeleteApplication / GetApplication / GetApplicationPolicy / GetCloudFormationTemplate / ListApplicationDependencies / ListApplicationVersions / ListApplications / PutApplicationPolicy / UnshareApplication / UpdateApplication の入出力・エラー、データ型 | api (serverlessapplicationrepository) | [serverlessapplicationrepository](references/api/serverlessapplicationrepository/README.md) |
 | `serverlessrepo:` の IAM アクションのアクセスレベル・リソース型・ARN・condition key、operation との対応 | iam-actions | [iam-actions](references/iam-actions/README.md) |
