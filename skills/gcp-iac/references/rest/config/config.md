@@ -100,7 +100,7 @@ Base URL: `https://config.googleapis.com`. Methods are listed by `id`; the `Vers
 
 - Versions: v1
 - `POST https://config.googleapis.com/v1/{+name}:deleteState`
-- Deletes Terraform state file in a given deployment.
+- Deletes state file in a given deployment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `DeleteStatefileRequest`; Response: `Empty`
 
@@ -116,7 +116,7 @@ Base URL: `https://config.googleapis.com`. Methods are listed by `id`; the `Vers
 
 - Versions: v1
 - `POST https://config.googleapis.com/v1/{+parent}:exportState`
-- Exports Terraform state file from a given deployment.
+- Exports state file from a given deployment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ExportDeploymentStatefileRequest`; Response: `Statefile`
 
@@ -140,7 +140,7 @@ Base URL: `https://config.googleapis.com`. Methods are listed by `id`; the `Vers
 
 - Versions: v1
 - `POST https://config.googleapis.com/v1/{+parent}:importState`
-- Imports Terraform state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.
+- Imports state file in a given deployment. The state file does not take effect until the Deployment has been unlocked.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ImportStatefileRequest`; Response: `Statefile`
 
@@ -172,7 +172,7 @@ Base URL: `https://config.googleapis.com`. Methods are listed by `id`; the `Vers
 
 - Versions: v1
 - `POST https://config.googleapis.com/v1/{+parent}:exportState`
-- Exports Terraform state file from a given revision.
+- Exports state file from a given revision.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ExportRevisionStatefileRequest`; Response: `Statefile`
 
@@ -742,10 +742,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `config` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/config.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/config.v1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1 of `config` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/config.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/config.v1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/config/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Regional endpoints: the Discovery document (`config` v1, revision 20261016) also lists 11 endpoints of the form `https://config.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://config.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://config.us-central1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`config` v1, revision 20261202) also lists 11 endpoints of the form `https://config.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://config.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://config.us-central1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Source: https://config.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

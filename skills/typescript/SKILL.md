@@ -13,8 +13,8 @@ user-invocable: false
 ## 対象バージョン
 
 - tsc 本体: TypeScript 7.1.2（npm latest、Go 製ネイティブ版）。原本は microsoft/TypeScript のタグ `v7.1.2` の [README.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/README.md) / [tsc/CHANGES.md](https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/CHANGES.md) と公式ブログ [Announcing TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)（取得日 2026-12-23）
-- `project-config`・`content-mappers`・`scripts`・`samples` のうち再取得したページ（取得日を記載したページ）: microsoft/TypeScript-Website の commit [`0f42ac73308b35e5d595f1a6d8c593e59be05054`](https://github.com/microsoft/TypeScript-Website/tree/0f42ac73308b35e5d595f1a6d8c593e59be05054)（取得日 2026-12-23）
-- `tsconfig`・`reference`・handbook 系（未追従、後続で更新）: TypeScript 6.0 記述。同リポジトリの commit [`04569788cf46f97e2f16356639bc9635c88c0a61`](https://github.com/microsoft/TypeScript-Website/tree/04569788cf46f97e2f16356639bc9635c88c0a61)（取得日 2026-10-16）
+- 公式ドキュメント（`versions` 以外）: microsoft/TypeScript-Website の commit [`0f42ac73308b35e5d595f1a6d8c593e59be05054`](https://github.com/microsoft/TypeScript-Website/tree/0f42ac73308b35e5d595f1a6d8c593e59be05054)（取得日 2026-12-23 / 2026-12-24。ページに取得日の記載が無いものは、旧 pin の commit `0456978`（2026-10-16 取得）との差分に、反映の必要な変更が無いことを確認したページ）
+- `tsconfig` の既定値・許可値: 公式の [TSConfig Reference](https://www.typescriptlang.org/tsconfig/)（TypeScript 7.1 時点の表示。取得日 2026-12-24）。`watchOptions` は 7.0 で削除されたため 6.0 時点の記述
 - 7.0 の型・エラーの挙動は、おおむね 6.0 と同じ（typescript-go `typescript/v7.0.2` の README）。ただし意図的な差がある: テンプレートリテラル型の推論、JS / JSDoc の型検査、`"strict": false` での引数の省略、競合する宣言のエラー報告など。一覧は [references/versions/typescript-7-0.md](references/versions/typescript-7-0.md) と上記の `tsc/CHANGES.md`。7.1 の差は [references/versions/typescript-7-1.md](references/versions/typescript-7-1.md)
 
 ## ディレクトリ構成

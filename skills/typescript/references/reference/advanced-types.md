@@ -27,7 +27,7 @@ function move(pet: Fish | Bird) {
 }
 ```
 
-- Nullable types: with `strictNullChecks`, `null` and `undefined` must be included explicitly in unions; `string | null` differs from `string | undefined`. Optional parameters / properties add `| undefined`. Eliminate with a guard, `??`, or postfix `!` (`user!.email!.length`).
+- Nullable types: with `strictNullChecks` (included in `strict`, which is on by default), `null` and `undefined` must be included explicitly in unions; `string | null` differs from `string | undefined`. Optional parameters / properties add `| undefined`. Eliminate with a guard, `??`, or postfix `!` (`user!.email!.length`).
 - Type aliases name any type (primitives, unions, tuples), can be generic and self-referencing; interfaces are always extendable while a type cannot be re-opened. The page recommends interfaces where possible and type aliases when a union or tuple is needed.
 
 ```ts
@@ -74,6 +74,7 @@ type ReturnType<T> = T extends (...args: any[]) => infer R ? R : any;
 ```
 
 - Predefined conditional types are listed in Utility Types.
+- Source: https://www.typescriptlang.org/docs/handbook/advanced-types.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 
