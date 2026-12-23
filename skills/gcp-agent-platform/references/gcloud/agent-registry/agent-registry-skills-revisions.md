@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud agent-registry skills revisions create
 
@@ -357,6 +357,94 @@ NOTES
         $ gcloud alpha agent-registry skills revisions describe
 ```
 
+### gcloud agent-registry skills revisions download
+
+Adapted (not in the official docs): in this help text, the `download` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SKILL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud agent-registry skills revisions download - download the payload of a
+        Skill Revision
+
+SYNOPSIS
+    gcloud agent-registry skills revisions download
+        (REVISION : --location=LOCATION --skill=SKILL)
+        --destination=DESTINATION [--allow-overwrite] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Downloads the raw ZIP archive of a skill revision. The skill must be in the
+    ACTIVE or DEPRECATED state to download revision content.
+
+EXAMPLES
+    To download a revision named 'v1' for a skill named SKILL_ID in us-central1
+    to the local path ./my-skill-payload.zip:
+
+        $ gcloud agent-registry skills revisions download v1 \
+          --skill=SKILL_ID --location=us-central1 \
+          --destination="./my-skill-payload.zip" \
+          --project=PROJECT_ID
+
+POSITIONAL ARGUMENTS
+     Revision resource - The Skill Revision to download. The arguments in this
+     group can be used to specify the attributes of this resource. (NOTE) Some
+     attributes are not given arguments in this group but can be set in other
+     ways.
+
+     To set the project attribute:
+      * provide the argument revision on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       REVISION
+          ID of the revision or fully qualified identifier for the revision.
+
+          To set the revision attribute:
+          + provide the argument revision on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --location=LOCATION
+          The Cloud location for the revision.
+
+          To set the location attribute:
+          + provide the argument revision on the command line with a fully
+            specified name;
+          + provide the argument --location on the command line.
+
+       --skill=SKILL
+          The Skill ID for the revision.
+
+          To set the skill attribute:
+          + provide the argument revision on the command line with a fully
+            specified name;
+          + provide the argument --skill on the command line.
+
+REQUIRED FLAGS
+     --destination=DESTINATION
+        The path (directory or file) where you want to download the payload.
+
+OPTIONAL FLAGS
+     --allow-overwrite
+        Overwrite the local file if it already exists.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+NOTES
+    This variant is also available:
+
+        $ gcloud alpha agent-registry skills revisions download
+```
+
 ### gcloud agent-registry skills revisions list
 
 Adapted (not in the official docs): in this help text, the `gcloud agent-registry skills revisions list` example adds the arguments that the SYNOPSIS requires (`--skill=SKILL --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
@@ -526,8 +614,6 @@ SYNOPSIS
 
 ### gcloud alpha agent-registry skills revisions download
 
-Adapted (not in the official docs): in this help text, the `download` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SKILL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud alpha agent-registry skills revisions download - download the
@@ -537,15 +623,6 @@ SYNOPSIS
     gcloud alpha agent-registry skills revisions download
         (REVISION : --location=LOCATION --skill=SKILL)
         --destination=DESTINATION [--allow-overwrite] [GCLOUD_WIDE_FLAG ...]
-
-EXAMPLES
-    To download a revision named 'v1' for a skill named SKILL_ID in us-central1
-    to the local path ./my-skill-payload.zip:
-
-        $ gcloud alpha agent-registry skills revisions download v1 \
-          --skill=SKILL_ID --location=us-central1 \
-          --destination="./my-skill-payload.zip" \
-          --project=PROJECT_ID
 ```
 
 ### gcloud alpha agent-registry skills revisions list
@@ -584,6 +661,11 @@ SYNOPSIS
 | `gcloud agent-registry skills revisions describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the revision resource. |
 | `gcloud agent-registry skills revisions describe` | `--skill=SKILL` | POSITIONAL ARGUMENTS | The skill id of the revision resource. |
 | `gcloud agent-registry skills revisions describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud agent-registry skills revisions download` | `REVISION` | POSITIONAL ARGUMENTS | ID of the revision or fully qualified identifier for the revision. |
+| `gcloud agent-registry skills revisions download` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the revision. |
+| `gcloud agent-registry skills revisions download` | `--skill=SKILL` | POSITIONAL ARGUMENTS | The Skill ID for the revision. |
+| `gcloud agent-registry skills revisions download` | `--destination=DESTINATION` | REQUIRED FLAGS | The path (directory or file) where you want to download the payload. |
+| `gcloud agent-registry skills revisions download` | `--allow-overwrite` | OPTIONAL FLAGS | Overwrite the local file if it already exists. |
 | `gcloud agent-registry skills revisions list` | `--skill=SKILL` | REQUIRED FLAGS | ID of the skill or fully qualified identifier for the skill. |
 | `gcloud agent-registry skills revisions list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the skill resource. |
 | `gcloud agent-registry skills revisions list` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
@@ -592,19 +674,13 @@ SYNOPSIS
 | `gcloud agent-registry skills revisions list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
 | `gcloud agent-registry skills revisions list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud agent-registry skills revisions list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
-| `gcloud alpha agent-registry skills revisions download` | `REVISION` | POSITIONAL ARGUMENTS | ID of the revision or fully qualified identifier for the revision. |
-| `gcloud alpha agent-registry skills revisions download` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the revision. |
-| `gcloud alpha agent-registry skills revisions download` | `--skill=SKILL` | POSITIONAL ARGUMENTS | The Skill ID for the revision. |
-| `gcloud alpha agent-registry skills revisions download` | `--destination=DESTINATION` | REQUIRED FLAGS | The path (directory or file) where you want to download the payload. |
-| `gcloud alpha agent-registry skills revisions download` | `--allow-overwrite` | OPTIONAL FLAGS | Overwrite the local file if it already exists. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `download` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SKILL_ID`), also in their descriptions.
 - Corrected from the official docs (examples that give only the command): the examples of `gcloud agent-registry skills revisions create` (added: `REVISION --location=LOCATION --skill=SKILL`); `gcloud agent-registry skills revisions delete` (added: `REVISION --location=LOCATION --skill=SKILL`); `gcloud agent-registry skills revisions describe` (added: `REVISION --location=LOCATION --skill=SKILL`); `gcloud agent-registry skills revisions list` (added: `--skill=SKILL --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/skills/revisions (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
