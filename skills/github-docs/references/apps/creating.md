@@ -28,7 +28,7 @@
 | フィールド | 必須 | 説明 |
 |-----------|------|------|
 | **Callback URL** | No | OAuth ベースのユーザー認証フローで使用するリダイレクト URL（最大 10 個）。ユーザー代理で動作しない場合は不要 |
-| **Token expiration** | 推奨 | ユーザーアクセストークンの有効期限設定。GitHub は有効化を強く推奨。2027-01-05 から新規登録の App は無効化できない |
+| **Token expiration** | 推奨 | ユーザーアクセストークンの有効期限設定。GitHub は有効化を強く推奨。2027-01-05 から、新規登録する App ではトークンの有効期限を無効化（期限なしに設定）できない |
 | **Request user authorization during installation** | No | インストール時に OAuth 認証を要求するかどうか |
 | **Enable Device Flow** | No | デバイスフロー認証のサポート |
 

@@ -18,4 +18,4 @@
 
 ## Notes
 
-- 例のアクションには `node20` を宣言する旧版（`@v4` 等）が残る。実際のワークフローでは Node 24 対応版を使う。対象と理由は [runners.md の Notes](../references/actions/runners.md#runner-images-and-node-versions) を参照
+- 例のアクションには `node20` を宣言する旧版（`@v4` 等のタグと、`# v4.x` のように注記した commit SHA）が残る。ランナーは Node 24 で実行する。`setup-node` の `node-version` は、アクション自身の実行環境とは別の設定。実際のワークフローでは Node 24 対応版を使う。対象と理由は [runners.md の Notes](../references/actions/runners.md#runner-images-and-node-versions) を参照
