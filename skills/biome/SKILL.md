@@ -14,7 +14,7 @@ user-invocable: false
 Biome（biomejs.dev）の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Biome 2.6.10（`@biomejs/biome@2.6.10`、npm 公開日 2026-12-03、2026-12-10 時点の latest）。ドキュメントは biomejs/website commit `7e55b3de`（2.6.10 release sync 後、取得日 2026-12-10）に pin。2.6 でサイトが再編され、言語別の linter / assist ページが全ルール一覧（`/linter/rules/`）・全アクション一覧（`/assist/actions/`）に統合された。ディレクトリ名は旧構成のまま維持し、各ページの Notes に新 URL を記す。changelog の 2.6.0 / 2.6.1 の個別差分は未切り分け（`references/internals/changelog.md` 参照）。
+対象 Biome 2.6.12（`@biomejs/biome@2.6.12`、npm 公開日 2026-12-22、2026-12-23 時点の latest）。ドキュメントは biomejs/website commit `b83164e00b`（2.6.12 release sync 後、取得日 2026-12-23）に pin。2.6.10 以降に公式本文の差分が無いページの出典行は `7e55b3de`（取得日 2026-12-10）のまま。2.6 でサイトが再編され、言語別の linter / assist ページが全ルール一覧（`/linter/rules/`）・全アクション一覧（`/assist/actions/`）に統合された。ディレクトリ名は旧構成のまま維持し、各ページの Notes に新 URL を記す。changelog の 2.6.0 / 2.6.1 の個別差分は未切り分け（`references/internals/changelog.md` 参照）。
 
 ## ディレクトリ構成
 

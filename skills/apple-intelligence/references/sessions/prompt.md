@@ -80,10 +80,11 @@ let response = try await LanguageModelSession().respond {
 
 ## Notes
 
-- Availability (all three types): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability (all three types): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - If your prompt includes input from people, consider wrapping the input in a string template with your own prompt to better steer the model's response.
 - Prompting the same session eventually exceeds the context window size. You can recover from this error by removing entries from the transcript and trying again.
 - Conformance to `PromptRepresentable` is provided automatically by the `@Generable` macro; you should not override its implementations (overriding may negatively impact runtime performance and cause bugs). For types that are not `Generable`, you may provide your own implementation.
+- Availability checked against DocC JSON fetched 2026-12-23 (no version in URL).
 
 ## Related
 

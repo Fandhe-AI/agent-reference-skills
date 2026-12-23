@@ -116,14 +116,14 @@ const users = await auth.api.listUsers({
 Query parameters:
 - `searchValue` (string): search term
 - `searchField` ("email" | "name"): field to search
-- `searchOperator` ("contains" | "starts_with" | "ends_with"): search type
+- `searchOperator` ("contains" | "starts_with" | "ends_with"): search type. Matches the value as written
 - `limit` (string | number): number of rows to return (default: 100)
 - `offset` (string | number): start position
 - `sortBy` (string): sort field
 - `sortDirection` ("asc" | "desc"): sort order
 - `filterField` (string): filter field
 - `filterValue` (string | number | boolean | string[] | number[]): filter value
-- `filterOperator` ("eq" | "ne" | "lt" | "lte" | "gt" | "gte" | "in" | "not_in" | "contains" | "starts_with" | "ends_with"): filter operator
+- `filterOperator` ("eq" | "ne" | "lt" | "lte" | "gt" | "gte" | "in" | "not_in" | "contains" | "starts_with" | "ends_with"): filter operator. `contains`, `starts_with`, and `ends_with` match the value as written
 
 Response: `{ users: User[], total: number, limit: number | undefined, offset: number | undefined }`
 
@@ -453,7 +453,8 @@ Additional fields on the session table:
 ### Notes (v1.7.23)
 
 - The default `user` resource permissions include `set-phone` (added since the v1.7.10 docs), alongside `set-email`, `get`, and `update`
-- Source: https://www.better-auth.com/docs/plugins/admin (better-auth v1.7.30 docs)
+- Exception to the "matches the value as written" rule: with the Prisma adapter on SQLite or SQL Server, `_` and `%` still act as patterns, and on SQL Server `[` can also match a set of characters (see [prisma.md](../adapters/prisma.md))
+- Source: https://www.better-auth.com/docs/plugins/admin (better-auth v1.7.31 docs)
 - `authClient.admin.listUsers` returns `{ data, error }`; the pagination sample reads `data.total` after an error check instead of `users.total` (Adapted from the official docs)
 
 ## Related

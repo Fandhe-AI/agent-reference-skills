@@ -103,3 +103,5 @@ npx drizzle-kit migrate
   ```
 
 - セットアップ前に Drizzle のインストールと設定を確認。追加のガイダンスは [Drizzle ドキュメント](https://orm.drizzle.team/docs/overview/) を参照。
+- **String filters**: `contains` / `starts_with` / `ends_with` match a substring, prefix, or suffix of the field. The value is matched as written, including `_`, `%`, and `\` (fixed for the default Relations v1 adapter in v1.7.31, #12935; before that, `%` and `_` acted as SQL `LIKE` wildcards in that adapter. The relations-v2 adapter already matched as written in v1.7.30).
+- Source: https://www.better-auth.com/docs/adapters/drizzle (better-auth v1.7.31 docs)

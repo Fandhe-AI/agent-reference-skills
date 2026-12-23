@@ -31,6 +31,7 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 | usePackageJsonValidCpu | — | Require package.json `cpu` to be a list of valid processor types |
 | usePackageJsonValidEngines | — | Enforce that the package.json `engines` field is valid |
 | usePackageJsonValidLicense | — | Require package.json `license` to be a valid license |
+| usePackageJsonValidOs | — | Require the `os` field in `package.json` to be a valid list of operating systems. |
 
 ### style
 
@@ -53,10 +54,11 @@ Enable rules via `linter.rules.<group>.<rule>` in `biome.json`. The following is
 
 ## Notes
 
-- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit 7e55b3de, retrieved 2026-12-10). The old URL (`/linter/json/rules/`) redirects to `/linter/rules/#json` on the new site
-- Targets Biome 2.6.10. Rows in the JSON section: nursery 9 / style 1 / suspicious 8, total 18 (the individual `rules/*/json.mdx` pages also number 18)
+- Source: https://biomejs.dev/linter/rules/ (biomejs/website commit b83164e00b, retrieved 2026-12-23). The old URL (`/linter/json/rules/`) redirects to `/linter/rules/#json` on the new site
+- Targets Biome 2.6.12. Rows in the JSON section: nursery 10 / style 1 / suspicious 8, total 19 (the individual `rules/*/json.mdx` pages also number 19)
+- `usePackageJsonValidOs` (nursery) was added in 2.6.11 ([#13529](https://github.com/biomejs/biome/pull/13529))
 - Differences from the 2.5.15 list: `noTopLevelLiterals` moved from nursery to style, and `noEmptyObjectKeys` and `noUntrustedLicenses` moved from nursery to suspicious. These were added to nursery: `useConsistentUnicodeBom` / `usePackageJsonCpu` / `usePackageJsonEngines` / `usePackageJsonValidCpu` / `usePackageJsonValidEngines` / `usePackageJsonValidLicense`
-- `useRequiredScripts` has moved from nursery to suspicious (also suspicious in the 2.6.10 list)
+- `useRequiredScripts` has moved from nursery to suspicious (also suspicious in the 2.6.12 list)
 - `(error)` / `(info)` / `(warn)` are the default severity from each rule page
 
 ## Related
