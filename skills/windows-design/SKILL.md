@@ -16,7 +16,7 @@ Windows アプリの Fluent Design ガイドライン公式ドキュメントを
 ユーザビリティ／アクセシビリティ・シグネチャエクスペリエンス（haptics）の7カテゴリで構成し、WinUI 3 アプリの UI/UX 設計判断を支える。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-出典: learn.microsoft.com en-us、取得日 2026-10-16、MicrosoftDocs/windows-dev-docs の `docs` ブランチ (commit `a3812316d9d6678be4e526ffb4b1c4f3958d956d`)。コントロール・モーションのガイドは現在 `/windows/apps/develop/*`（例: `develop/ui/controls/navigationview`、`develop/motion/parallax`）配下に置かれている。レンダリング HTML の meta は非公開 -pr ミラーの git_commit_id `f202a4ffce14` を記録し、navigationview と parallax の ms.date は 2026-10-02。
+出典: learn.microsoft.com en-us、取得日 2026-12-23、MicrosoftDocs/windows-dev-docs の `main` ブランチ (learn.microsoft.com の各ページが編集元として示すブランチ、commit `9faccce8e799865138ad3d9833c2e553cefeebbc`)。コントロール・モーションのガイドは現在 `/windows/apps/develop/*`（例: `develop/ui/controls/navigationview`、`develop/motion/parallax`）配下に置かれている。
 
 ## ディレクトリ構成
 
