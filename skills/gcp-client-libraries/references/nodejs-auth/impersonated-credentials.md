@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#impersonated-credentials-client
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#impersonated-credentials-client
 ---
 
 # Impersonated credentials (Impersonated)
@@ -80,14 +80,14 @@ Methods: `getRequestHeaders()`, `fetch()`, `sign(blobToSign)` (returns `SignBlob
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`. `Impersonated` and `ImpersonatedOptions` are exported from the package index.
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`. `Impersonated` and `ImpersonatedOptions` are exported from the package index.
 - The source project must enable the IAM Credentials API ("IAMCredentials"), and the target service account must grant the originating principal the "Service Account Token Creator" role (`impersonated.d.ts` JSDoc).
 - Passing an `Impersonated` client via `auth: { getClient: () => targetClient }` works only with Cloud client libraries that use gRPC (for example Secret Manager, KMS, AI Platform), not with REST-based libraries such as Storage or Compute (README).
 - Security: the constructor does not validate the credential configuration. If the configuration comes from an untrusted source, validate it before use (see `jwt-service-account.md`).
 - Adapted from the official docs: original lines `const responsePayload = accessResponse.payload.data.toString('utf8');` and `` // Do something with the secret contained in `responsePayload`. ``, plus `projectId: anotherProjectID,` (undeclared in the README), `const url = 'https://www.googleapis.com/storage/v1/b?project=anotherProjectID'` (a literal, not the variable), `for (const bucket of resp.data.items) {`, and `main();` (no rejection handler). Never print or log secret payloads, and never log `authHeaders` (they contain the bearer token).
 - `lifetime: 30` is verbatim from the README (the property is described as seconds).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/impersonated.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/impersonated.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 
