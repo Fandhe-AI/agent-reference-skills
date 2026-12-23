@@ -18,3 +18,7 @@
 | Reserved URLs | /__/ namespace, init.js, init.json, auth helpers, service workers | [reserved-urls.md](./reserved-urls.md) |
 | Hosting usage and pricing | storage, data transfer, quotas, budget alerts, controlling usage | [usage-quotas-pricing.md](./usage-quotas-pricing.md) |
 | Hosting FAQ | file counts, file size limit, blocked executables on Spark, site limit, deferred default site | [faq-and-troubleshooting.md](./faq-and-troubleshooting.md) |
+| Serve dynamic content and host microservices | Hosting with Cloud Functions or Cloud Run, co-location regions, how to choose | [serverless-overview.md](./serverless-overview.md) |
+| Test locally, preview, and deploy | emulators:start, preview channels, hosting:clone, deploy, predeploy hooks | [test-preview-deploy.md](./test-preview-deploy.md) |
+| Web request logs and metrics | Link Cloud Logging, log fields, filters, log-based metrics, export | [web-request-logs-and-metrics.md](./web-request-logs-and-metrics.md) |
+| Default Hosting site | Default subdomains, on-demand creation since 2026-10-15, site ID rules | [default-site.md](./default-site.md) |

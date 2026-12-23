@@ -17,8 +17,8 @@ What you can host with Firebase Hosting and which features support production wo
 
 - View and test changes locally with emulated backend resources, share temporary preview URLs, and deploy from pull requests with the [GitHub integration](./github-integration.md).
 - [Multiple sites](./multisites.md) in one project each have their own content, configuration, and domains, and share the project's resources.
-- [Link to Cloud Logging](https://firebase.google.com/docs/hosting/web-request-logs-and-metrics) to view, filter, chart, and export the CDN web request logs of each site.
-- Automate continuous deployment with [Cloud Build](https://cloud.google.com/cloud-build/). For full-stack Next.js or Angular apps, see [Firebase App Hosting](https://firebase.google.com/docs/app-hosting).
+- [Link to Cloud Logging](./web-request-logs-and-metrics.md) to view, filter, chart, and export the CDN web request logs of each site.
+- Automate continuous deployment with [Cloud Build](https://cloud.google.com/cloud-build/). For full-stack Next.js or Angular apps, see [Firebase App Hosting](../app-hosting/overview.md).
 - Build custom workflows with the [Hosting REST API](./api-deploy.md) or the [`firebase-tools` Node.js module](https://github.com/firebase/firebase-tools).
 
 ### Customize

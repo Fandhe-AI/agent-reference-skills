@@ -10,7 +10,7 @@ Firebase Hosting is production-grade web content hosting: static files and singl
 
 Though Firebase Hosting is optimized for static and
 single-page web apps, you can also [pair Firebase Hosting with
-Cloud Functions or Cloud Run](https://firebase.google.com/docs/hosting/serverless-overview) to
+Cloud Functions or Cloud Run](./serverless-overview.md) to
 build and host dynamic content and microservices on Firebase.
 
 ### How does it work?
@@ -18,7 +18,7 @@ build and host dynamic content and microservices on Firebase.
 Using the [Firebase CLI](https://firebase.google.com/docs/cli), you deploy files from local directories
 on your computer to our Hosting servers. Beyond serving static content, you
 can use Cloud Functions for Firebase or Cloud Run to
-[serve dynamic content and host microservices](https://firebase.google.com/docs/hosting/serverless-overview)
+[serve dynamic content and host microservices](./serverless-overview.md)
 on your sites. All content is
 served over an SSL connection from the closest edge server on our global CDN.
 
