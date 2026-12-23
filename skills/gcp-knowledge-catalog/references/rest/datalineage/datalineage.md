@@ -45,7 +45,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}:batchSearchLinkProcesses`
 - Retrieve information about LineageProcesses associated with specific links. LineageProcesses are transformation pipelines that result in data flowing from \*\*source\*\* to \*\*target\*\* assets. Links between assets represent this operation. If you have specific link names, you can use this method to verify which LineageProcesses contribute to creating those links. See the SearchLinks method for more information on how to retrieve link name. You can retrieve the LineageProcess information in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: `GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest`; Response: `GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse`
 
 ### `datalineage.projects.locations.config.get`
@@ -101,7 +101,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}:processOpenLineageRunEvent`
 - Creates new lineage events together with their parents: process and run. Updates the process and run if they already exist. Mapped from Open Lineage specification: https://github.com/OpenLineage/OpenLineage/blob/main/spec/OpenLineage.json.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: a JSON object (no named type in the Discovery document); Response: `GoogleCloudDatacatalogLineageV1ProcessOpenLineageRunEventResponse`
 
 ### `datalineage.projects.locations.processes.create`
@@ -109,7 +109,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}/processes`
 - Creates a new process.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: `GoogleCloudDatacatalogLineageV1Process`; Response: `GoogleCloudDatacatalogLineageV1Process`
 
 ### `datalineage.projects.locations.processes.delete`
@@ -125,7 +125,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `GET https://datalineage.googleapis.com/v1/{+name}`
 - Gets the details of the specified process.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: —; Response: `GoogleCloudDatacatalogLineageV1Process`
 
 ### `datalineage.projects.locations.processes.list`
@@ -133,7 +133,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `GET https://datalineage.googleapis.com/v1/{+parent}/processes`
 - List processes in the given project and location. List order is descending by insertion time.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: —; Response: `GoogleCloudDatacatalogLineageV1ListProcessesResponse`
 
 ### `datalineage.projects.locations.processes.patch`
@@ -141,7 +141,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `PATCH https://datalineage.googleapis.com/v1/{+name}`
 - Updates a process.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: `GoogleCloudDatacatalogLineageV1Process`; Response: `GoogleCloudDatacatalogLineageV1Process`
 
 ### `datalineage.projects.locations.processes.runs.create`
@@ -149,7 +149,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}/runs`
 - Creates a new run.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: `GoogleCloudDatacatalogLineageV1Run`; Response: `GoogleCloudDatacatalogLineageV1Run`
 
 ### `datalineage.projects.locations.processes.runs.delete`
@@ -165,7 +165,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `GET https://datalineage.googleapis.com/v1/{+name}`
 - Gets the details of the specified run.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: —; Response: `GoogleCloudDatacatalogLineageV1Run`
 
 ### `datalineage.projects.locations.processes.runs.lineageEvents.create`
@@ -173,7 +173,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}/lineageEvents`
 - Creates a new lineage event.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: `GoogleCloudDatacatalogLineageV1LineageEvent`; Response: `GoogleCloudDatacatalogLineageV1LineageEvent`
 
 ### `datalineage.projects.locations.processes.runs.lineageEvents.delete`
@@ -189,7 +189,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `GET https://datalineage.googleapis.com/v1/{+name}`
 - Gets details of a specified lineage event.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: —; Response: `GoogleCloudDatacatalogLineageV1LineageEvent`
 
 ### `datalineage.projects.locations.processes.runs.lineageEvents.list`
@@ -197,7 +197,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `GET https://datalineage.googleapis.com/v1/{+parent}/lineageEvents`
 - Lists lineage events in the parent `projects/{projectsId}/locations/{locationsId}/processes/{processesId}/runs/{runsId}`. The list order is not defined. (Corrected from the Discovery document; the original description is quoted in Notes.)
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: —; Response: `GoogleCloudDatacatalogLineageV1ListLineageEventsResponse`
 
 ### `datalineage.projects.locations.processes.runs.list`
@@ -213,7 +213,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `PATCH https://datalineage.googleapis.com/v1/{+name}`
 - Updates a run.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`
 - Request: `GoogleCloudDatacatalogLineageV1Run`; Response: `GoogleCloudDatacatalogLineageV1Run`
 
 ### `datalineage.projects.locations.searchLineageStreaming`
@@ -229,7 +229,7 @@ Base URL: `https://datalineage.googleapis.com`. Methods are listed by `id`; the 
 - Versions: v1
 - `POST https://datalineage.googleapis.com/v1/{+parent}:searchLinks`
 - Retrieve a list of links connected to a specific asset. Links represent the data flow between \*\*source\*\* (upstream) and \*\*target\*\* (downstream) assets in transformation pipelines. Links are stored in the same project as the Lineage Events that create them. You can retrieve links in every project where you have the `datalineage.events.get` permission. The project provided in the URL is used for Billing and Quota.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/datalineage.read-write`, `https://www.googleapis.com/auth/datalineage.readonly`
 - Request: `GoogleCloudDatacatalogLineageV1SearchLinksRequest`; Response: `GoogleCloudDatacatalogLineageV1SearchLinksResponse`
 
 ### Example request
@@ -436,12 +436,12 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `datalineage` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datalineage.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datalineage.v1.json). Resources on this page: folders, organizations, projects.
+- Generated from the Discovery document(s) v1 of `datalineage` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/datalineage.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/datalineage.v1.json). Resources on this page: folders, organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/datalineage/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `datalineage.projects.locations.processes.runs.lineageEvents.list` is "Lists lineage events in the given project and location. The list order is not defined.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/processes/[^/]+/runs/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `datalineage.projects.locations.processes.runs.list` is "Lists runs in the given project and location. List order is descending by `start_time`.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/processes/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Regional endpoints: the Discovery document (`datalineage` v1, revision 20261030) also lists 49 endpoints of the form `https://datalineage.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `asia-southeast4`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://datalineage.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://datalineage.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`datalineage` v1, revision 20261202) also lists 49 endpoints of the form `https://datalineage.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `asia-southeast4`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://datalineage.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://datalineage.africa-south1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Clarified from the Discovery document: where a path variable's description lists resource-name forms of several routes, the sentence "In the text, `X` names another route, not this method" names the forms whose collections differ from the method's `flatPath`; where every form in the description belongs to another route, the cell starts with the format for this method and quotes the Discovery description after it ("The Discovery description reads ..."); substituting such a form into this method's URL sends the request to the other route. The method ID in parentheses is the one method of this Discovery document whose `flatPath` has those collections and that has the same resource and verb (or the same verb, or for a single resource such as `cmekConfig` the matching `get...` / `update...` method); without one, use only the format for this method.
 - The request body of `datalineage.projects.locations.processOpenLineageRunEvent` is the OpenLineage run event itself: the Discovery document gives it no named type (an object with any fields), and the source proto maps the body to the field `open_lineage` ("Required. OpenLineage message following OpenLineage format: https://github.com/OpenLineage/OpenLineage/blob/main/spec/OpenLineage.json", a `google.protobuf.Struct`; `body: "open_lineage"` in `ProcessOpenLineageRunEvent`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/datacatalog/lineage/v1/lineage.proto, commit `5ce0245`, retrieved 2026-11-19). An example request with `eventTime`, `eventType`, `run`, `job`, `inputs` and `outputs` is in [open-lineage.md](../../data-lineage/open-lineage.md).
