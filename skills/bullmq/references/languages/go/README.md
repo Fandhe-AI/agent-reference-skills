@@ -2,10 +2,10 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Introduction (Go) | Native Go package on Redis or PostgreSQL: installation, `Queue` / `Worker` basics, connection options, auto-pipelining, differences from Node.js, testing, limitations. | [introduction.md](./introduction.md) |
-| Queues and Jobs | Adding jobs with BullMQ for Go: `JobOptions`, delayed and prioritized jobs, deduplication and queue operations. | [queues-and-jobs.md](./queues-and-jobs.md) |
-| Workers | Processing jobs: concurrency, events, pausing, shutdown, cancellation, retries and backoff, rate limiting, manual fetching, `WorkerOptions`. | [workers.md](./workers.md) |
-| Queue Events | Listening to the global events of a queue, custom events, trimming the event stream. | [queue-events.md](./queue-events.md) |
-| Flows | Adding trees of parent and child jobs with `FlowProducer`, child results, failure options, children added at runtime. | [flows.md](./flows.md) |
-| Job Schedulers | Repeating jobs on a cron pattern or at a fixed interval, custom repeat strategies, job templates. | [job-schedulers.md](./job-schedulers.md) |
-| PostgreSQL | Running BullMQ for Go on PostgreSQL: options, migrations, connections and known issues. | [postgresql.md](./postgresql.md) |
+| Introduction (Go) | インストール、Queue / Worker の基本、Redis 接続設定、auto-pipelining、Node.js 版との違い、テスト、制限事項。 | [introduction.md](./introduction.md) |
+| Queues and Jobs | ジョブの追加（`JobOptions`、`AddBulk`）、遅延・優先度、重複排除、キュー操作。 | [queues-and-jobs.md](./queues-and-jobs.md) |
+| Workers | 並行数、イベント、一時停止、シャットダウン、キャンセル、再試行とバックオフ、レート制限、手動取得、`WorkerOptions`。 | [workers.md](./workers.md) |
+| Queue Events | キュー全体のイベント購読、カスタムイベント、イベントストリームの切り詰め。 | [queue-events.md](./queue-events.md) |
+| Flows | `FlowProducer` による親子ジョブ、子の結果の取得、失敗時のオプション、実行中の子の追加。 | [flows.md](./flows.md) |
+| Job Schedulers | cron / 固定間隔の繰り返しジョブ、独自の repeat strategy、ジョブテンプレート、スケジューラの管理。 | [job-schedulers.md](./job-schedulers.md) |
+| PostgreSQL | PostgreSQL バックエンドのオプション、マイグレーション、必要な権限、接続、既知の問題。 | [postgresql.md](./postgresql.md) |

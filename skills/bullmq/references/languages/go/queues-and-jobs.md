@@ -36,28 +36,7 @@ stores a job without data), and a processor decodes it with
 `job.DecodeData(&v)`. Several options are pointers, so that an explicit zero
 can override a queue default; `bullmq.Int64` and `bullmq.Bool` build them.
 
-| Option | Meaning |
-| --- | --- |
-| `JobID` | Custom id. Adding a job whose id exists does nothing and returns that id. Custom ids can't be integers nor contain `:` |
-| `Delay` | Milliseconds before the job can be processed |
-| `Priority` | 1 (highest) to 2,097,151; 0 means no priority |
-| `LIFO` | Add the job to the front of the wait list |
-| `Attempts`, `Backoff` | Retries; see [Workers](./workers.md#retries-and-backoff) |
-| `RemoveOnComplete`, `RemoveOnFail` | `bullmq.RemoveAll()`, `bullmq.KeepCount(n)`, `bullmq.KeepAge(seconds)`, or a `RemoveOnFinish` with `Count`, `Age` and `Limit` |
-| `KeepLogs` | How many log rows to keep |
-| `SizeLimit` | Reject jobs whose encoded data is larger than this many bytes |
-| `StackTraceLimit` | How many failure traces to keep; every one by default |
-| `Deduplication` | See [Deduplication](#deduplication) |
-| `Parent` and the failure options | See [Flows](./flows.md) |
-
-Times and delays stored with a job keep the units every port stores:
-`JobOptions.Delay`, `Backoff.Delay`, `DeduplicationOptions.TTL` and the
-`RepeatOptions` fields are `int64` milliseconds (`time.Minute.Milliseconds()`;
-dates with `UnixMilli()`), and `RemoveOnFinish.Age` is in seconds. Method
-parameters and worker settings are `time.Duration`s: `job.ChangeDelay`,
-`job.MoveToDelayed`, `job.ExtendLock`, `Worker.RateLimit`, the grace period of
-`Clean` and the durations of `WorkerOptions`. So `ChangeDelay(ctx, 4000)` is
-4 µs; write `4*time.Second`.
+The options are listed under [Job options](#job-options).
 
 `AddBulk` adds several jobs in one round trip (a single `MULTI`/`EXEC` on
 Redis, a single transaction on PostgreSQL). On PostgreSQL a failed batch adds
@@ -294,6 +273,33 @@ scripts the module embeds, so dashboards enable the matching features; and
 `QueueOptions.EventsMaxLen` (10,000 by default). Set
 `QueueOptions.SkipMetasUpdate` for a role that may only read. `queue.Meta`
 reads the metadata back.
+
+## Options / Props
+
+### Job options
+
+| Option | Meaning |
+| --- | --- |
+| `JobID` | Custom id. Adding a job whose id exists does nothing and returns that id. Custom ids can't be integers nor contain `:` |
+| `Delay` | Milliseconds before the job can be processed |
+| `Priority` | 1 (highest) to 2,097,151; 0 means no priority |
+| `LIFO` | Add the job to the front of the wait list |
+| `Attempts`, `Backoff` | Retries; see [Workers](./workers.md#retries-and-backoff) |
+| `RemoveOnComplete`, `RemoveOnFail` | `bullmq.RemoveAll()`, `bullmq.KeepCount(n)`, `bullmq.KeepAge(seconds)`, or a `RemoveOnFinish` with `Count`, `Age` and `Limit` |
+| `KeepLogs` | How many log rows to keep |
+| `SizeLimit` | Reject jobs whose encoded data is larger than this many bytes |
+| `StackTraceLimit` | How many failure traces to keep; every one by default |
+| `Deduplication` | See [Deduplication](#deduplication) |
+| `Parent` and the failure options | See [Flows](./flows.md) |
+
+Times and delays stored with a job keep the units every port stores:
+`JobOptions.Delay`, `Backoff.Delay`, `DeduplicationOptions.TTL` and the
+`RepeatOptions` fields are `int64` milliseconds (`time.Minute.Milliseconds()`;
+dates with `UnixMilli()`), and `RemoveOnFinish.Age` is in seconds. Method
+parameters and worker settings are `time.Duration`s: `job.ChangeDelay`,
+`job.MoveToDelayed`, `job.ExtendLock`, `Worker.RateLimit`, the grace period of
+`Clean` and the durations of `WorkerOptions`. So `ChangeDelay(ctx, 4000)` is
+4 µs; write `4*time.Second`.
 
 ## Notes
 

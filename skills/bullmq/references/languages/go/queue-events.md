@@ -52,13 +52,6 @@ The helpers parse the fields that Node's `QueueEvents` parses:
 number or any JSON value), and `ev.DelayedUntil()` reads the `delay` of
 `delayed`, which is when the job is due (Unix milliseconds), not a duration.
 
-| Option | Default | Meaning |
-| --- | --- | --- |
-| `Backend` | | Required: the datastore backend factory |
-| `LastEventID` | `$` | Where to start: `$` for the events published after `Run` starts, `0` for the oldest one kept |
-| `BlockingTimeout` | 5 s | The longest a single read waits for new events |
-| `BufferSize` | 128 | Size of the `Events()` channel |
-
 `Run` blocks until its context is cancelled or `Close` is called, and then
 closes `Events()`. It returns nil after `Close` and the context's error when
 the context is done, as `worker.Run` does. Unlike worker events, the channel
@@ -120,6 +113,17 @@ error matching `bullmq.ErrNotSupported`, as Node's does; it trims the stream
 to `EventsMaxLen` as it adds events.
 
 See also the [Events guide](../../guide/events/README.md).
+
+## Options / Props
+
+### QueueEvents options
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `Backend` | | Required: the datastore backend factory |
+| `LastEventID` | `$` | Where to start: `$` for the events published after `Run` starts, `0` for the oldest one kept |
+| `BlockingTimeout` | 5 s | The longest a single read waits for new events |
+| `BufferSize` | 128 | Size of the `Events()` channel |
 
 ## Notes
 

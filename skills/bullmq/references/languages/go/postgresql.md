@@ -46,8 +46,8 @@ if _, err := queue.Add(ctx, "welcome", data, nil); errors.As(err, &versionErr) {
 
 An up-to-date schema needs no DDL, so the application's role doesn't need to
 own it. It needs `USAGE` and `CREATE` on the schema (each queue gets a job id
-sequence on first use) and `SELECT`, `INSERT`, `UPDATE` and `DELETE` on its
-tables and sequences. To migrate as a deployment step, as the Node.js backend
+sequence on first use), `SELECT`, `INSERT`, `UPDATE` and `DELETE` on its
+tables, and `USAGE` on its sequences. To migrate as a deployment step, as the Node.js backend
 does with `runMigrations`, run `postgresbackend.Migrate` with a role that owns
 the schema, and set `SkipMigrations` in the application, which then refuses
 a schema that isn't up to date:
@@ -125,6 +125,7 @@ The backend of a queue built with `postgresbackend.New` is a
 ## Notes
 
 - Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/golang/postgresql.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/golang/postgresql .
+- Corrected from the official docs: the application role needs `USAGE` on the sequences. The official page lists `SELECT`, `INSERT`, `UPDATE` and `DELETE` for "tables and sequences", but PostgreSQL has no `INSERT` or `DELETE` privilege on sequences, and the [migrations](https://github.com/taskforcesh/bullmq/tree/v6.9.1/src/postgres/migrations) read them with `nextval`, which [`USAGE` allows](https://www.postgresql.org/docs/current/ddl-priv.html).
 
 ### Differences from Redis
 

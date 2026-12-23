@@ -167,6 +167,60 @@ defer queue.Close()
 The `bullmq` schema is created and migrated by the first operation. See
 [PostgreSQL](./postgresql.md).
 
+### Testing
+
+Run integration tests against a real Redis or PostgreSQL server, with a
+unique queue name per test, and remove the queue afterwards:
+
+```go
+func TestWelcomeEmail(t *testing.T) {
+	ctx := context.Background()
+	backend := redisbackend.New(redisbackend.Options{Addr: "127.0.0.1:6379"})
+	name := fmt.Sprintf("emails-test-%d", time.Now().UnixNano())
+
+	queue, err := bullmq.NewQueue(name, &bullmq.QueueOptions{Backend: backend})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		_ = queue.Obliterate(context.Background(), &bullmq.ObliterateOptions{Force: true})
+		_ = queue.Close()
+	})
+
+	worker, err := bullmq.NewWorker(name, sendWelcome, &bullmq.WorkerOptions{Backend: backend})
+	if err != nil {
+		t.Fatal(err)
+	}
+	go func() { _ = worker.Run(ctx) }()
+	t.Cleanup(func() { _ = worker.Close() })
+
+	job, err := queue.Add(ctx, "welcome", map[string]string{"to": "ada@example.com"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	deadline := time.Now().Add(10 * time.Second)
+	for {
+		state, err := queue.JobState(ctx, job.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if state == bullmq.StateCompleted {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("job is %s, want completed", state)
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+}
+```
+
+To unit test a processor on its own, call it with a `&bullmq.Job{Data: ...}`
+built in the test. Methods that reach the datastore, such as `UpdateProgress`,
+return `bullmq.ErrNoContext` on such a job.
+
+## Options / Props
+
 ### Connection configuration
 
 `redisbackend.Options` holds the Redis settings: `Addr` (`localhost:6379` by
@@ -229,58 +283,6 @@ lost, which can run a BullMQ command twice (as with a plain client). go-redis
 can change these options in a minor release. See the
 [README](https://github.com/taskforcesh/bullmq/tree/v6.9.1/golang#auto-pipelining)
 for the details.
-
-### Testing
-
-Run integration tests against a real Redis or PostgreSQL server, with a
-unique queue name per test, and remove the queue afterwards:
-
-```go
-func TestWelcomeEmail(t *testing.T) {
-	ctx := context.Background()
-	backend := redisbackend.New(redisbackend.Options{Addr: "127.0.0.1:6379"})
-	name := fmt.Sprintf("emails-test-%d", time.Now().UnixNano())
-
-	queue, err := bullmq.NewQueue(name, &bullmq.QueueOptions{Backend: backend})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() {
-		_ = queue.Obliterate(context.Background(), &bullmq.ObliterateOptions{Force: true})
-		_ = queue.Close()
-	})
-
-	worker, err := bullmq.NewWorker(name, sendWelcome, &bullmq.WorkerOptions{Backend: backend})
-	if err != nil {
-		t.Fatal(err)
-	}
-	go func() { _ = worker.Run(ctx) }()
-	t.Cleanup(func() { _ = worker.Close() })
-
-	job, err := queue.Add(ctx, "welcome", map[string]string{"to": "ada@example.com"}, nil)
-	if err != nil {
-		t.Fatal(err)
-	}
-	deadline := time.Now().Add(10 * time.Second)
-	for {
-		state, err := queue.JobState(ctx, job.ID)
-		if err != nil {
-			t.Fatal(err)
-		}
-		if state == bullmq.StateCompleted {
-			return
-		}
-		if time.Now().After(deadline) {
-			t.Fatalf("job is %s, want completed", state)
-		}
-		time.Sleep(20 * time.Millisecond)
-	}
-}
-```
-
-To unit test a processor on its own, call it with a `&bullmq.Job{Data: ...}`
-built in the test. Methods that reach the datastore, such as `UpdateProgress`,
-return `bullmq.ErrNoContext` on such a job.
 
 ## Notes
 
