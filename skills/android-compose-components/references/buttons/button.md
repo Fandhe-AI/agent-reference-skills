@@ -44,7 +44,7 @@ Button(onClick = { /* action */ }) {
 ## Notes
 
 - Default text style is `Typography.labelLarge`.
-- Minimum touch target enforced via `ButtonDefaults.MinWidth` / `ButtonDefaults.MinHeight`.
+- The default minimum size is `ButtonDefaults.MinWidth` / `ButtonDefaults.MinHeight`.
 - Package: `androidx.compose.material3`.
 
 ## Related

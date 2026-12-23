@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/agents/agent-class/queue-tasks/
 
 # Queue tasks (queue / dequeue / getQueue)
 
-A built-in FIFO queue in the base `Agent` class. Tasks are stored in the `cf_agents_queues` SQLite table, flushed automatically in `created_at` order and survive restarts.
+A built-in FIFO queue in the base `Agent` class. Tasks are stored in the Lifecycle job queue in SQLite (see [job-queue.md](../runtime/job-queue.md)), flushed automatically in `created_at` order and survive restarts.
 
 ## Signature / Usage
 
@@ -26,8 +26,8 @@ async queue<T>(
 dequeue(id: string): void
 dequeueAll(): void
 dequeueAllByCallback(callback: string): void
-getQueue<T>(id: string): QueueItem<T> | undefined
-getQueues<T>(key: string, value: string): QueueItem<T>[]
+async getQueue<T>(id: string): Promise<QueueItem<T> | undefined>
+async getQueues<T>(key: string, value: string): Promise<QueueItem<T>[]>
 
 async callbackMethod(payload: unknown, queueItem: QueueItem): Promise<void>
 ```
@@ -100,6 +100,21 @@ class RobustAgent extends Agent {
 }
 ```
 
+Look up queued tasks:
+
+```ts
+const task = await agent.getQueue("abc123def");
+if (task) {
+	console.log(`Task callback: ${task.callback}`);
+	console.log(`Task payload:`, task.payload);
+}
+```
+
+```ts
+// Find all tasks for a specific user
+const userTasks = await agent.getQueues("userId", "12345");
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -112,8 +127,8 @@ Queue vs schedule:
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| Queue | `cf_agents_queues` | — | Immediate FIFO execution; background processing |
-| Schedule | `cf_agents_schedules` | — | Specific time, cron or recurring |
+| Queue | Shared Lifecycle job queue | — | Immediate FIFO execution; background processing |
+| Schedule | Shared Lifecycle job queue | — | Specific time, delay, interval, or cron; delayed or recurring tasks |
 
 ## Notes
 
@@ -121,9 +136,13 @@ Queue vs schedule:
 
 - Corrected from the official docs: the first example used `onMessage(message)`; the Agent hook is `onMessage(connection, message)`. Other source examples referencing helpers such as `this.notificationService` or `this.heavyComputation` are illustrative and omitted here.
 - Placeholders: `Agent`, `Connection`, `WSMessage`, `QueueItem` and `RetryOptions` come from the `agents` package imports (omitted in the snippets); `https://api.example.com/data` and `user@example.com` are example values.
-- `dequeue`, `dequeueAll`, `dequeueAllByCallback`, `getQueue` and `getQueues` are synchronous. `getQueues` fetches all items and filters in memory by parsing each payload.
-- Each queued task runs with the same agent context (connection, request, email). Successful tasks are dequeued automatically; a missing callback at execution time is logged and the task skipped.
+- `getQueue` and `getQueues` are asynchronous. Always `await` the call before checking for absence: testing an unawaited `Promise` in `if (task)` always evaluates to truthy, even when no task exists. `getQueues` fetches all items and filters in memory by parsing each payload.
+- The official page documents `dequeue`, `dequeueAll` and `dequeueAllByCallback` as synchronous (`void`); the `Agent` type declarations in `agents` 0.38.1 return `Promise<boolean>`, `Promise<number>` and `Promise<number>`, so `await` them when the next step depends on the removal.
+- Each queued callback runs in the Agent instance's context (`this` and `getCurrentAgent()` expose the `agent` instance), but it does not retain the originating `request`, `connection`, or `email` (those fields are `undefined`). Pass any serializable identifiers or job inputs you need in the task `payload` or store them in durable state.
+- Legacy `cf_agents_queues` and `cf_agents_schedules` tables are migrated automatically. Use the SDK queue and schedule APIs for inspection and cleanup instead of querying private internal tables.
+- Successful tasks are dequeued automatically; a missing callback at execution time is logged and the task skipped.
 - Limitations: tasks run sequentially, FIFO only (no priority), processing happens during agent execution. Keep payloads small and callbacks idempotent. Retry head-of-line blocks the queue (see [retries.md](./retries.md)).
+- Source: https://developers.cloudflare.com/agents/agent-class/queue-tasks/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 
 ## Related
 

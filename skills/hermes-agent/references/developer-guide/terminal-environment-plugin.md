@@ -10,14 +10,17 @@ from agent.terminal_env_provider import TerminalEnvironmentProvider
 
 
 class AcmeBoxEnvironment:
-    """Must satisfy the BaseEnvironment duck-typed contract."""
+    """A provider with its own command runner."""
 
     def __init__(self, cwd, timeout, task_id):
         self.cwd, self.timeout, self.task_id = cwd, timeout, task_id
 
-    def execute(self, command, timeout=None, **kwargs):
+    def get_temp_dir(self):
+        return "/sandbox/scratch"  # inside the remote sandbox
+
+    def execute(self, command, cwd="", *, timeout=None, **kwargs):
         ...  # run the command in the sandbox
-        return {"output": "...", "exit_code": 0}
+        return {"output": "...", "returncode": 0}
 
     def cleanup(self):
         ...  # tear down / detach
@@ -93,10 +96,10 @@ Core surfaces driven by provider attributes:
 - `is_available()` / `probe()` must be cheap with no network calls.
 - Fail-soft: a provider attribute that raises is treated as its default (a raising `skip_container_guards` keeps approvals on).
 - Put vendor tokens in `strip_env_keys` so model-authored shell commands cannot read them.
-- Environment object contract: `execute(command, timeout=None, ...)` returns `{"output": str, "exit_code": int}`; `cleanup()` is called on session teardown / idle reaping. Subclassing `tools.environments.base.BaseEnvironment` is recommended but not required.
+- Environment object contract: `execute(command, cwd="", timeout=None, ...)` returns `{"output": str, "returncode": int}` (v1.0.8; `cwd` and `get_temp_dir()` refer to paths inside the environment); `cleanup()` is called on session teardown / idle reaping. Existing subclasses of `BaseEnvironment` remain supported; new providers do not need to subclass core implementations.
 - If the sandbox is resumed by name (durable VM), set `session_isolated_when_nonpersistent = True` so each session gets its own sandbox under `terminal.container_persistent: false`.
 - Mirrors the Browser Provider Plugins guide (same registration flow and scope semantics).
-- Source: https://hermesagent.com/docs/developer-guide/terminal-environment-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/terminal-environment-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

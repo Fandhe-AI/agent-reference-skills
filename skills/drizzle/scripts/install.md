@@ -8,6 +8,31 @@ source: https://orm.drizzle.team/docs/get-started-postgresql
 
 Package installation commands for `drizzle-orm` / `drizzle-kit` (1.0.0-rc.6) with each PostgreSQL driver.
 
+## Drizzle Postgres (bundled driver)
+
+Corrected: the example below uses `ssl: 'verify-full'`; the official example uses `ssl: 'require'`, which encrypts but does not verify the server certificate (`rejectUnauthorized: false` in `drizzle-orm@1.0.0-rc.6`) and overrides a stricter `sslmode` in the URL. For a private CA, pass Node TLS options such as `ssl: { ca }`.
+
+The driver ships inside `drizzle-orm`; no separate driver package (official recommendation for new projects).
+
+```sh
+npm i drizzle-orm@rc
+npm i -D drizzle-kit@rc
+```
+
+```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle({
+  connection: {
+    url: process.env.DATABASE_URL!,
+    ssl: 'verify-full',
+    max: 10, // pool size
+  },
+});
+
+const result = await db.execute('select 1');
+```
+
 ## node-postgres
 
 ```sh

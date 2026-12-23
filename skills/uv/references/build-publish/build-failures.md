@@ -74,9 +74,10 @@ numpy<1.23; python_version < "3.10"
 ## Notes
 
 - When disabling build isolation, install the missing package (e.g., `pip`) and all the other build dependencies of the package (e.g., `setuptools`).
-- Changed in 0.13.0: `tar-codec` is used for extracting tar archives by default, with stricter validation (archives with hard links or unsupported tar extensions may be rejected). If a source distribution fails to extract after upgrading, `UV_LEGACY_TAR_BACKEND=1` opts out (environment variable added in 0.13.0).
+- Changed in 0.13.0: `tar-codec` is used for extracting tar archives by default, with stricter validation (archives with hard links or unsupported tar extensions may be rejected). The `UV_LEGACY_TAR_BACKEND=1` opt-out introduced in 0.13.0 was removed in 0.14.0; uv ignores the variable and always uses `tar-codec`. If uv rejects a source distribution that worked with the legacy backend, report it upstream with the package name and version.
 - Fixed in 0.13.1: support restored for source distributions containing hard links or full-length tar user or group names.
 - The troubleshooting section also links to a reproducible-examples page for reporting uv issues.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
@@ -84,3 +85,4 @@ numpy<1.23; python_version < "3.10"
 - [Build backend](./build-backend.md)
 - [Reproducible examples](../getting-started/reproducible-examples.md)
 - [Breaking changes in 0.13.0](../getting-started/breaking-changes-0-13.md)
+- [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md)

@@ -125,12 +125,17 @@ Sudo prompts are handled interactively (password cached for the session) or via 
 - Repeated waits on a quiet process: two `process(action="wait")` / `poll` calls in a row on a still-running process with no new output turn on `notify_on_complete` for it, and the result tells the agent to stop checking (the exit arrives later as its own message). New output, exit, or any other action resets the count. Applies where a completion can reach the agent (interactive CLI, TUI, desktop app, messaging chats, and one-shot runs); cron, Kanban workers, stateless API requests, delegated subagents and `display.background_process_notifications: off` keep plain polling (there a second unchanged `poll` gets a note pointing at a blocking `wait`). To keep plain polling everywhere: `terminal.process_wait_auto_notify: false`.
 - v1.0.3: one-shot runs (non-interactive `hermes chat -q`, `hermes -z`) now deliver the completion themselves (v1.0.2 kept plain polling there). When the model gives its final answer while a `notify_on_complete` process it started is still running, the turn waits for that process (bounded by `terminal.oneshot_completion_wait_seconds` and `--run-budget`), hands the model the exit code and output, and continues. That allowance is one deadline for the turn, not a fresh wait each time the model ends its answer again, and a one-shot run sends no `heartbeat_seconds` updates.
 - `singularity` and `sprites` are plugin terminal backends (`terminal.backend: singularity` / `sprites`); `terminal.backend` built-ins are local, docker, ssh, modal, daytona, vercel_sandbox. The Sprites setup is described in the Configuration page ("Sprites Backend").
-- Source: https://hermesagent.com/docs/user-guide/features/tools (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/tools (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - The Singularity backend moved from built in to the official `singularity` plugin.
 - Browser tools listed on the Tools page changed from `browser_navigate` / `browser_snapshot` / `browser_vision` to `browser_exec`, `browser_cdp`, `browser_dialog`, `browser_vault` (v0.23.1 upstream table); the older names are not re-verified against v0.23.1 here.
+
+### v1.0.8 additions
+
+- Toolset names include `terminal`, `process_manage`, `todo_list`, `cronjob_manage`, `manage_connections` (every change asks first) and `connections`; outbound delivery from cron is not an agent-callable tool.
+- Phone access: the Hermes Mobile plugin `hermes-mobile-app-connector` (installed by default from 0.23.6) adds the `mobile_device` toolset. Device results (calendar, health, contacts, location) enter the conversation and are sent to the model provider; revoke grants, unpair, or run `hermes plugins disable hermes-mobile-app-connector` to turn it off.
 
 ## Related
 

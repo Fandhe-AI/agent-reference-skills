@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| BigQuery Reservation API (bigqueryreservation) | 32 schemas | [bigqueryreservation.md](./bigqueryreservation.md) |
+| BigQuery Reservation API (bigqueryreservation) | 34 schemas | [bigqueryreservation.md](./bigqueryreservation.md) |

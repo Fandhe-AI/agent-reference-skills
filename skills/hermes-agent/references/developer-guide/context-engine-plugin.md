@@ -76,7 +76,12 @@ Lifecycle: instantiate, `on_session_start()`, `update_from_response()` after eac
 - Tests: see `tests/agent/test_context_engine.py` for the ABC contract suite.
 - Manual `/compress` on every surface (classic CLI, TUI, Desktop, messaging, ACP) calls your engine's `compress()` with `force=True` and the optional focus topic, never the built-in compressor. Once the compacted history is committed, the engine receives `on_session_start(session_id, boundary_reason="compression", old_session_id=...)` (the same id twice for in-place compaction). A session with no live agent may get a fresh engine instance for that compression, which then also receives `on_session_end()`.
 - Session storage: `bind_session_state(session_db, session_id, persistence=None)`, when defined, runs each time an agent binds a session to the engine (agent start, after `/new` / `/resume` / `/branch`, gateway hygiene pass, cold `/compress` one-off engine). `on_session_start(session_id, **kwargs)` carries `session_db` and `persistence` in `kwargs` only when an agent adopts a continuation another compression already created, so keep the handle `bind_session_state` received. `persistence` (`persistence_assembly.Persistence`, e.g. `persistence.sessions.get(session_id)`, `persistence.messages.read_transcript(session_id)`) is passed only to a hook whose signature names `persistence` or takes `**kwargs`. `session_db` is the deprecated `hermes_state.SessionDB`, removed with `hermes_state` in v0.27.0; read through `persistence`. A session hook that cannot take `persistence` gets a `DeprecationWarning` once per process.
-- Source: https://hermesagent.com/docs/developer-guide/context-engine-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/context-engine-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- `bind_host(host)` is called once per engine before `on_session_start()`: `host.owner()` returns `ContextOwner` (`session_id`, `parent_session_id`, `role`, `delegate_depth`) and `host.stock_compressor()` builds a built-in compressor from `compression.*`.
+- `on_compaction_started(event)` / `on_compaction_ended(event)` report whether Hermes kept the rows `compress()` returned.
 
 ## Related
 

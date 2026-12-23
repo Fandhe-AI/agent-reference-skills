@@ -37,7 +37,7 @@ print([(k, v["title"]) for k, v in data.items()][:10])
 ```
 
 - Legacy setuptools scripts on Windows (`.venv\Scripts`) are supported for `.ps1`, `.cmd`, and `.bat` extensions only; the extension may be omitted and uv looks for those extensions in that order: `uv run --with nuitka==2.6.7 -- nuitka --version`.
-- Signal handling: uv does not cede control of the process to the spawned command, so it forwards some signals. On Unix, uv forwards most signals (except SIGKILL, SIGCHLD, SIGIO, and SIGPOLL); SIGINT is forwarded only if sent more than once or the child process group differs from uv's. On Windows, uv ignores Ctrl-C events, deferring handling to the child process.
+- Signal handling: uv does not cede control of the process to the spawned command, so it forwards some signals. On Unix, uv forwards most signals (except SIGKILL, SIGCHLD, SIGIO, and SIGPOLL); SIGINT is forwarded only if sent more than once or the child process group differs from uv's. On Windows, uv ignores Ctrl-C and Ctrl-Break events so the child process can handle them. uv waits for the child to exit and returns its exit code.
 - Distinct from task runners such as make: `uv run` executes a command inside the uv-managed Python environment and does not define targets or dependencies between tasks.
 
 ## Related

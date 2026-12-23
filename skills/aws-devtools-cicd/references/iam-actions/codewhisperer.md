@@ -54,6 +54,7 @@ Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-b
 | `codewhisperer:ListCustomizations` | Grants permission to invoke ListCustomizations on CodeWhisperer | List | customization\* | `aws:ResourceTag/${TagKey}` |
 | `codewhisperer:ListProfiles` | Grants permission to invoke ListProfiles on CodeWhisperer | List | not listed | not listed |
 | `codewhisperer:ListTagsForResource` | Grants permission to invoke ListTagsForResource on CodeWhisperer | List | customization, profile | `aws:ResourceTag/${TagKey}` |
+| `codewhisperer:StartEnterpriseManagementOptIn` | Grants permission to move a profile from its legacy settings to Kiro enterprise management | Write | profile\* | `aws:ResourceTag/${TagKey}` |
 | `codewhisperer:TagResource` | Grants permission to invoke TagResource on CodeWhisperer | Tagging, Write | customization, profile | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `codewhisperer:TestOtelConnection` | Grants permission to test the OpenTelemetry export connection of a profile | Read | profile\* | `aws:ResourceTag/${TagKey}` |
 | `codewhisperer:UntagResource` | Grants permission to invoke UntagResource on CodeWhisperer | Tagging, Write | customization, profile | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -77,7 +78,7 @@ Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-b
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codewhisperer.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codewhisperer.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/id-based-policy-examples-users.md). The policy example in Signature / Usage is copied from this page of the Amazon Q Developer User Guide, the guide of the successor service: the service's own guide states the move on https://docs.aws.amazon.com/codewhisperer/latest/userguide/whisper-legacy.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/codewhisperer/latest/userguide/whisper-legacy.md): "All of the features of CodeWhisperer are moving to Amazon Q Developer." (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

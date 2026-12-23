@@ -29,10 +29,10 @@ pdftoppm -jpeg -r 150 -f 92 -l 94 document.pdf "${TMPDIR:-/tmp}/page"
 - `read_file` flags unresolved git merge conflicts with `conflict_blocks: N` when the returned range contains balanced `<<<<<<< ` / `>>>>>>> ` markers.
 - Output is Markdown paginated via `offset` / `limit`. East Asian phonetic guides (XLSX `rPh`, DOCX ruby text) are not part of the extracted value. Documents over 50 MB are refused. Notebook cell outputs over 20,000 characters are truncated with a `jq` hint.
 - Works with remote terminal backends (Docker, Modal, SSH): bytes are transferred and converted host-side.
-- PDF conversion reads the text layer only. When over 20% of pages (or 10+ pages) yield no text, `read_file` prepends an `EXTRACTION COVERAGE WARNING` listing unreadable page ranges, each labeled with the last text extracted before it. Recovery: render a few pages with `pdftoppm` and use `vision_analyze`; for many pages use the `ocr-and-documents` skill (marker-pdf, ~3-5 GB install).
+- PDF conversion reads the text layer only. When over 20% of pages (or 10+ pages) yield no text, `read_file` prepends an `EXTRACTION COVERAGE WARNING` listing unreadable page ranges, each labeled with the last text extracted before it. Recovery: render a few pages with `pdftoppm` and use `vision_analyze`; for many pages use the `pdf` skill (marker-pdf, ~3-5 GB install).
 - Detection uses poppler's `pdftotext`; if poppler is missing, extraction still works and the coverage check is silently skipped.
 - Upstream example uses unquoted `$TMPDIR/page`; quoted with a `/tmp` fallback here.
-- Source: https://hermesagent.com/docs/user-guide/features/document-extraction (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/document-extraction (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

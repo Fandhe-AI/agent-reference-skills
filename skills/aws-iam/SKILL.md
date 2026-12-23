@@ -1,7 +1,7 @@
 ---
 name: aws-iam
 description: >
-  AWS (Amazon Web Services) の IAM・STS・IAM Roles Anywhere・IAM Identity Center(sso-admin・sso・sso-oidc)・Sign-In・Access Analyzer・Account Access・CredentialBroker・IAM Toolbox。CreateRole・AssumeRole・GetCallerIdentity・CreateTrustAnchor・CreateProfile・CreatePermissionSet・CreateAccountAssignment・CreateAnalyzer・ValidatePolicy・GetRoleCredentials・CreateToken、IAM アクション(sts:*)・condition key・ARN、データ型、boto3・AWS CLI 名。
+  AWS (Amazon Web Services) の IAM・STS・IAM Roles Anywhere・IAM Identity Center(sso-admin・sso・sso-oidc)・Sign-In・Access Analyzer・Account Access・CredentialBroker・IAM Toolbox・IAM CODA。CreateRole・AssumeRole・GetCallerIdentity・CreateTrustAnchor・CreatePermissionSet・CreateAccountAssignment・CreateAnalyzer・ValidatePolicy・GetRoleCredentials・CreateToken、IAM アクション(sts:*)・condition key・ARN、データ型、boto3・AWS CLI 名。
 user-invocable: false
 ---
 
@@ -27,7 +27,7 @@ skills/aws-iam/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      <model>/                    14 モデル
+      <model>/                    16 モデル
     overview/                     # 手書きガイド: 概要・Identities・Access management・Access Analyzer・Query API・トラブルシューティング（README + 9）
     getting-started/              # 手書きガイド: 入門・ベストプラクティス・チュートリアル（README + 30）
     identities/                   # 手書きガイド: root user・IAM ユーザー・アクセスキー・MFA・グループ・ロール・EC2 ロール・OIDC / SAML フェデレーション・TIP・outbound federation・STS 一時的認証情報・タグ・セッションタグ（README + 154）
@@ -46,7 +46,7 @@ skills/aws-iam/
     identity-center-application-access/  # 手書きガイド（IAM Identity Center User Guide）: AWS managed applications・identity-enhanced console sessions・customer managed applications（SAML 2.0 / OAuth 2.0）・trusted identity propagation（simplified / legacy experience・IAM ポリシー・Redshift / EMR / Athena / SageMaker Studio・Lake Formation / S3 Access Grants・customer managed OAuth 2.0 アプリ・trusted token issuer・identity-enhanced IAM role session）・SAML アプリの証明書ローテーション・プロパティ・ユーザー割り当て・属性マッピング（README + 25）
     identity-center-security/     # 手書きガイド（IAM Identity Center User Guide）: IAM によるアクセス管理（identity-based / resource-based ポリシー例）・AWS managed policies・service-linked role・コンソールと API の認可・STS の condition key（identitystore / identitycenter）・Identity Store の event notifications（EventBridge・message structure・別アカウントと Region での受信）・CloudTrail ログ（use cases・イベントの一覧と例・sign-in イベント・UserName・SCIM）・configurable AD sync のエラーログ・compliance・resilience・infrastructure security・AWS PrivateLink（interface VPC endpoints・endpoint policy・ネットワーク制御）（README + 22）
     identity-center-tagging-resources/  # 手書きガイド（IAM Identity Center User Guide）: data protection・encryption at rest・customer managed KMS key（baseline / advanced key policy・考慮事項）・tagging（console / CLI）・troubleshooting（customer managed key・マルチ Region）（README + 11）
-    identity-center-scim/         # 手書きガイド（IAM Identity Center SCIM Implementation Developer Guide）: SCIM v2.0 実装の概要・bearer token 認証・SCIM 仕様との差分（制限・対応属性）・users / groups の CRUD・filter / pagination・Schemas / ResourceTypes / ServiceProviderConfig（README + 15）
+    identity-center-scim/         # 手書きガイド（IAM Identity Center SCIM Implementation Developer Guide）: SCIM v2.0 実装の概要・bearer token 認証・SCIM 仕様との差分（制限・対応属性）・users / groups の CRUD・filter / pagination・Schemas / ResourceTypes / ServiceProviderConfig（README + 16）
     roles-anywhere/               # 手書きガイド（IAM Roles Anywhere User Guide）: 概要・PKI・getting started・credential helper・aliases・quotas・trust model・属性マッピング・trusted identity propagation・CreateSession 認証と署名・data protection・IAM・service-linked role・VPC endpoint・IP アクセス・通知設定・監視（CloudWatch / EventBridge / Health / CloudTrail）（README + 28）
     sign-in/                      # 手書きガイド（AWS Sign-In User Guide）: 概要・ユーザー種別・サインイン URL・CLI サインイン・condition keys・console access control・AWS Builder ID・トラブルシューティング・project / access portal のサインイン・OAuth 2.0（セッション管理・AWS MCP Server・Glue Iceberg REST Catalog・enterprise-managed authorization）・PrivateLink（README + 34）
     organizations-policies/       # 手書きガイド（AWS Organizations User Guide）: authorization policies・SCP / RCP（評価・構文・例）・SCP のトラブルシューティング・declarative policy の継承・effective policy・invalid policy alerts（README + 12）
@@ -95,16 +95,16 @@ skills/aws-iam/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、credentialbroker・credentialbroker-control・account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）（版は各ページの `- Source:` 行）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23）
 - 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center SCIM Implementation Developer Guide (`https://docs.aws.amazon.com/singlesignon/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Roles Anywhere User Guide (`https://docs.aws.amazon.com/rolesanywhere/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS Sign-In User Guide (`https://docs.aws.amazon.com/signin/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: AWS Organizations User Guide (`https://docs.aws.amazon.com/organizations/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデルのページに載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

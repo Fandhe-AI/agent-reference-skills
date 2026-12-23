@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dsql/service/2018-05-10/dsql-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/dsql/service/2018-05-10/dsql-2018-05-10.json
 ---
 
 # Amazon Aurora DSQL operations (dsql)
@@ -12,11 +12,11 @@ Operations of `dsql` (sdkId `DSQL`, protocol `restJson1`), from the Smithy model
 
 ### `CreateCluster`
 
-- The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the multiRegionProperties parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.<br>Note:<br>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.<br>Required permissions<br>dsql:CreateCluster<br>Required to create a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:TagResource<br>Permission to add tags to a resource.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:PutMultiRegionProperties<br>Permission to configure multi-Region properties for a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:AddPeerCluster<br>When specifying `multiRegionProperties.clusters`, permission to add peer clusters.<br>Resources:<br>- Local cluster: `arn:aws:dsql:region:account-id:cluster/*`<br>- Each peer cluster: exact ARN of each specified peer cluster<br>dsql:PutWitnessRegion<br>When specifying `multiRegionProperties.witnessRegion`, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>Condition Keys: `dsql:WitnessRegion` (matching the specified witness region)<br>Important:<br>- The witness Region specified in `multiRegionProperties.witnessRegion` cannot be the same as the cluster's Region.
+- The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the multiRegionProperties parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.<br>Note:<br>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the Required permissions section below.<br>Required permissions<br>dsql:CreateCluster<br>Required to create a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:TagResource<br>Permission to add tags to a resource.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:PutMultiRegionProperties<br>Permission to configure multi-Region properties for a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:AddPeerCluster<br>When specifying `multiRegionProperties.clusters`, permission to add peer clusters.<br>Resources:<br>- Local cluster: `arn:aws:dsql:region:account-id:cluster/*`<br>- Each peer cluster: exact ARN of each specified peer cluster<br>dsql:UpdateClusterRecoveryConfiguration<br>With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>dsql:CreateClusterFromSource<br>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify `source`.<br>Resources: exact ARN of the source cluster<br>dsql:PutWitnessRegion<br>When specifying `multiRegionProperties.witnessRegion`, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.<br>Resources: `arn:aws:dsql:region:account-id:cluster/*`<br>Condition Keys: `dsql:WitnessRegion` (matching the specified witness region)<br>Important:<br>- The witness Region specified in `multiRegionProperties.witnessRegion` cannot be the same as the cluster's Region.
 - HTTP: `POST /cluster` (success 200)
 - CLI: `aws dsql create-cluster`
 - boto3: `create_cluster` (client `dsql`)
-- IAM actions: `dsql:AddPeerCluster`, `dsql:CreateCluster`, `dsql:DeleteClusterPolicy`, `dsql:PutClusterPolicy`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:TagResource`
+- IAM actions: `dsql:AddPeerCluster`, `dsql:CreateCluster`, `dsql:CreateClusterFromSource`, `dsql:DeleteClusterPolicy`, `dsql:PutClusterPolicy`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:TagResource`, `dsql:UpdateClusterRecoveryConfiguration`
 
 Request (`CreateClusterInput`):
 
@@ -26,10 +26,15 @@ Request (`CreateClusterInput`):
 | `kmsEncryptionKey` | string | body | no | length 1..2048; pattern `^[a-zA-Z0-9:/_-]+$` | The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you. |
 | `tags` | map<string, string> | body | no | length 0..200 | A map of key and value pairs to use to tag your cluster. |
 | `clientToken` | string | body | no | length 1..128; pattern `^[!-~]+$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect.<br>If you don't specify a client token, the Amazon Web Services SDK automatically generates one. |
-| `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body | no |  | The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties. |
+| `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body | no |  | Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology. |
 | `policy` | string | body | no | length 1..20480 | An optional resource-based policy document in JSON format that defines access permissions for the cluster. |
-| `metricGroups` | list<[MetricGroupRequest](shapes-1.md#metricgrouprequest)> | body | no | length ..20 | The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled. |
+| `recoveryPeriodInDays` | integer | body | no | range 0..35 | The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.<br>If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.<br>You can't recover an ephemeral cluster to an earlier point in time. If you specify `ephemeral`, the recovery period is 0, even if you create the cluster from a source cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater than 0, the request fails. |
+| `source` | [ClusterSource](shapes-1.md#clustersource) | body | no |  | The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify `pointInTime`. If you omit this parameter, the cluster is created empty.<br>Creating a cluster from a source doesn't change the source cluster. The new cluster is `CREATING` until its data is restored. While it is, GetCluster returns its progress in `creationProgressPercent`.<br>To create an ephemeral copy of the source cluster, also specify `ephemeral` and `earlyAccess`.<br>To create a multi-Region cluster from a multi-Region source, call CreateCluster in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and GetCluster returns the reason in `statusReason`. |
+| `metricGroups` | list<[MetricGroupRequest](shapes-1.md#metricgrouprequest)> | body | no | length ..20 | The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled. |
 | `bypassPolicyLockoutSafetyCheck` | boolean | body | no | model default `false` | An optional field that controls whether to bypass the lockout prevention check. When set to true, this parameter allows you to apply a policy that might lock you out of the cluster. Use with caution. |
+| `ephemeral` | string | body | no | length 1..64; pattern `^P(?:\d+W\|(?:\d+D)?(?:T(?:\d+H)?(?:\d+M)?(?:\d+S)?)?)$` | The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as `PT12H` or `P3D`. The maximum is 7 days (`P7D`). If you omit this parameter, the cluster isn't ephemeral.<br>If you specify `ephemeral`, you must also specify at least one feature in `earlyAccess`. You can't create an ephemeral multi-Region cluster, and you can't change how long an ephemeral cluster exists after you create it.<br>You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater than 0, the request fails. |
+| `earlyAccess` | list<string> | body | no | length ..32 | The early-access features to enable for the cluster. Each feature can appear only once. For example:<br>version-upgrades<br>Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.<br>preview-versions<br>You can create the cluster on a preview major version. You must specify the preview version in `versions`.<br>Both `version-upgrades` and `preview-versions` require an ephemeral cluster, so you must also specify `ephemeral`:<br>- To create an ephemeral cluster on a preview version, specify `ephemeral`, `preview-versions` in `earlyAccess`, and one preview version in `versions`.<br>- To create an ephemeral cluster from a source, specify `ephemeral` and `version-upgrades` in `earlyAccess`, and omit `versions`. You can't specify `preview-versions` together with `source`.<br>You can't add or remove early-access features after you create the cluster. |
+| `versions` | list<[CreateClusterVersionEntry](shapes-1.md#createclusterversionentry)> | body | no |  | The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.<br>To create a cluster on a preview version, such as `MVR.2026.1`, also specify `preview-versions` in `earlyAccess` and a duration in `ephemeral`.<br>You can't specify `versions` together with `source`. A cluster that you create from a source uses the source cluster's version. |
 
 Response (`CreateClusterOutput`):
 
@@ -38,16 +43,21 @@ Response (`CreateClusterOutput`):
 | `identifier` | string | body | pattern `^[a-z0-9]{26}$` | The ID of the created cluster. |
 | `arn` | string | body | pattern `^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}$` | The ARN of the created cluster. |
 | `status` | [ClusterStatus](shapes-1.md#clusterstatus) | body |  | The status of the created cluster. |
-| `creationTime` | timestamp | body |  | The time of when created the cluster. |
+| `creationTime` | timestamp | body |  | The time when Aurora DSQL created the cluster. |
 | `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body |  | The multi-Region cluster configuration details that were set during cluster creation |
 | `encryptionDetails` | [EncryptionDetails](shapes-1.md#encryptiondetails) | body |  | The encryption configuration for the cluster that was specified during the creation process, including the KMS key identifier and encryption state. |
 | `deletionProtectionEnabled` | boolean | body |  | Whether deletion protection is enabled on this cluster. |
 | `endpoint` | string | body | pattern `^[a-zA-Z0-9.-]+$` | The connection endpoint for the created cluster. |
+| `recoveryDetails` | [RecoveryDetails](shapes-1.md#recoverydetails) | body |  | The point-in-time recovery settings of the created cluster. |
+| `source` | [ClusterSourceDetails](shapes-1.md#clustersourcedetails) | body |  | The source cluster that you created the cluster from. Absent if you created an empty cluster. |
 | `metricGroups` | list<[MetricGroupResponse](shapes-1.md#metricgroupresponse)> | body | length ..20 | The metric groups that you enabled for advanced monitoring on the created cluster. |
+| `versions` | list<[VersionEntryResponse](shapes-1.md#versionentryresponse)> | body |  | The major versions of the created cluster, with the action and status of each. |
+| `ephemeral` | [EphemeralDetails](shapes-1.md#ephemeraldetails) | body |  | When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral. |
+| `earlyAccess` | list<string> | body | length ..32 | The early-access features that you requested for the created cluster. |
 
-Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ValidationException`](shapes-1.md#validationexception)
+Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `CreateCluster`, lines 297-305 of the model file, verbatim): Create Cluster
+Example from the model (`smithy.api#examples` of `CreateCluster`, lines 437-445 of the model file, verbatim): Create Cluster
 
 ```json
           {
@@ -63,7 +73,7 @@ Example from the model (`smithy.api#examples` of `CreateCluster`, lines 297-305 
 
 ### `CreateStream`
 
-- Creates a new change data capture (CDC) stream for a cluster. The stream captures database changes and delivers them to the specified target destination.<br>Required permissions<br>dsql:CreateStream<br>Permission to create a new stream.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>iam:PassRole<br>Permission to pass the IAM role specified in the target definition to the service.<br>Resources: ARN of the IAM role specified in `targetDefinition.kinesis.roleArn`<br>kms:Decrypt<br>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.<br>Resources: ARN of the KMS key used by the cluster
+- Creates a new change data capture (CDC) stream for an Aurora DSQL cluster. The stream captures database changes and delivers them to the specified target destination.<br>Required permissions<br>dsql:CreateStream<br>Permission to create a new stream.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>iam:PassRole<br>Permission to pass the IAM role specified in the target definition to the Aurora DSQL service.<br>Resources: ARN of the IAM role specified in `targetDefinition.kinesis.roleArn`<br>kms:Decrypt<br>Required when the cluster uses a customer managed KMS key (CMK). Permission to decrypt data using the cluster's CMK.<br>Resources: ARN of the KMS key used by the cluster
 - HTTP: `POST /stream/{clusterIdentifier}` (success 200)
 - CLI: `aws dsql create-stream`
 - boto3: `create_stream` (client `dsql`)
@@ -89,7 +99,7 @@ Response (`CreateStreamOutput`):
 | `streamIdentifier` | string | body | pattern `^[a-z0-9]{26}$` | The ID of the created stream. |
 | `arn` | string | body | pattern `^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}/stream/[a-z0-9]{26}$` | The ARN of the created stream. |
 | `status` | [StreamStatus](shapes-1.md#streamstatus) | body |  | The status of the created stream. |
-| `creationTime` | timestamp | body |  | The time when created the stream. |
+| `creationTime` | timestamp | body |  | The time when Aurora DSQL created the stream. |
 | `ordering` | [StreamOrdering](shapes-1.md#streamordering) | body |  | The ordering mode of the created stream. |
 | `format` | [StreamFormat](shapes-1.md#streamformat) | body |  | The format of the created stream records. |
 
@@ -122,7 +132,7 @@ Response (`DeleteClusterOutput`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteCluster`, lines 1016-1021 of the model file, verbatim): Delete Cluster
+Example from the model (`smithy.api#examples` of `DeleteCluster`, lines 1251-1256 of the model file, verbatim): Delete Cluster
 
 ```json
           {
@@ -201,6 +211,7 @@ Request (`GetClusterInput`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `identifier` | string | uri | yes | pattern `^[a-z0-9]{26}$` | The ID of the cluster to retrieve. |
+| `includeDeleted` | boolean | query `include-deleted` | no |  | Specifies whether to return a deleted cluster that you can still recover. If `true`, a deleted cluster is returned with the status `DELETED` until its `recoverableUntil` time. If you omit this parameter or specify `false`, a deleted cluster isn't found. |
 
 Response (`GetClusterOutput`):
 
@@ -211,15 +222,23 @@ Response (`GetClusterOutput`):
 | `status` | [ClusterStatus](shapes-1.md#clusterstatus) | body |  | The status of the retrieved cluster. |
 | `creationTime` | timestamp | body |  | The time of when the cluster was created. |
 | `deletionProtectionEnabled` | boolean | body |  | Whether deletion protection is enabled in this cluster. |
-| `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body |  | Returns the current multi-Region cluster configuration, including witness region and linked cluster information. |
+| `deletionTime` | timestamp | body |  | The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is `DELETING` or `DELETED`. |
+| `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body |  | The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region. |
 | `tags` | map<string, string> | body | length 0..200 |  |
 | `encryptionDetails` | [EncryptionDetails](shapes-1.md#encryptiondetails) | body |  | The current encryption configuration details for the cluster. |
 | `endpoint` | string | body | pattern `^[a-zA-Z0-9.-]+$` | The connection endpoint for the cluster. |
+| `recoveryDetails` | [RecoveryDetails](shapes-1.md#recoverydetails) | body |  | The point-in-time recovery settings and recovery window of the cluster. |
+| `source` | [ClusterSourceDetails](shapes-1.md#clustersourcedetails) | body |  | The source cluster that you created the cluster from. Absent if you created an empty cluster. |
+| `creationProgressPercent` | integer | body | range 0..100 | The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is `CREATING`. |
+| `statusReason` | [ClusterStatusReason](shapes-1.md#clusterstatusreason) | body |  | The reason that the cluster is in its current status. Present only when the status is `FAILED`. |
 | `metricGroups` | list<[MetricGroupResponse](shapes-1.md#metricgroupresponse)> | body | length ..20 | The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty. |
+| `versions` | list<[VersionEntryResponse](shapes-1.md#versionentryresponse)> | body |  | The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action. |
+| `ephemeral` | [EphemeralDetails](shapes-1.md#ephemeraldetails) | body |  | When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters. |
+| `earlyAccess` | list<string> | body | length ..32 | The early-access features that are in effect on the cluster. |
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetCluster`, lines 1377-1382 of the model file, verbatim): Get Cluster
+Example from the model (`smithy.api#examples` of `GetCluster`, lines 1658-1663 of the model file, verbatim): Get Cluster
 
 ```json
           {
@@ -311,7 +330,7 @@ Response (`GetVpcEndpointServiceNameOutput`):
 
 Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetVpcEndpointServiceName`, lines 1782-1787 of the model file, verbatim): Get VPC Endpoint Service Name
+Example from the model (`smithy.api#examples` of `GetVpcEndpointServiceName`, lines 2127-2132 of the model file, verbatim): Get VPC Endpoint Service Name
 
 ```json
           {
@@ -338,6 +357,7 @@ Request (`ListClustersInput`):
 |---|---|---|---|---|---|
 | `maxResults` | integer | query `max-results` | no | range 1..100; model default `20` | An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results. |
 | `nextToken` | string | query `next-token` | no |  | If your initial ListClusters operation returns a nextToken, you can include the returned nextToken in following ListClusters operations, which returns results in the next page. |
+| `includeDeleted` | boolean | query `include-deleted` | no |  | Specifies whether to include deleted clusters that you can still recover. If `true`, the list includes deleted clusters whose `recoverableUntil` time hasn't passed. If you omit this parameter or specify `false`, deleted clusters aren't listed. |
 
 Response (`ListClustersOutput`):
 
@@ -348,7 +368,7 @@ Response (`ListClustersOutput`):
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListClusters`, lines 1947-1952 of the model file, verbatim): List Clusters
+Example from the model (`smithy.api#examples` of `ListClusters`, lines 2298-2303 of the model file, verbatim): List Clusters
 
 ```json
           {
@@ -409,7 +429,7 @@ Response (`ListTagsForResourceOutput`):
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 2128-2133 of the model file, verbatim): List Tags For Resource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 2486-2491 of the model file, verbatim): List Tags For Resource
 
 ```json
           {
@@ -467,7 +487,7 @@ Response: none
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 2820-2828 of the model file, verbatim): Tag Resource
+Example from the model (`smithy.api#examples` of `TagResource`, lines 3289-3297 of the model file, verbatim): Tag Resource
 
 ```json
           {
@@ -501,7 +521,7 @@ Response: none
 
 Errors: [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 2943-2952 of the model file, verbatim): Untag Resource
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 3442-3451 of the model file, verbatim): Untag Resource
 
 ```json
           {
@@ -518,11 +538,11 @@ Example from the model (`smithy.api#examples` of `UntagResource`, lines 2943-295
 
 ### `UpdateCluster`
 
-- The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. With the multiRegionProperties parameter, you can add or modify witness Region support and manage peer relationships with clusters in other Regions.<br>Note:<br>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.<br>Required permissions<br>dsql:UpdateCluster<br>Permission to update a DSQL cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:PutMultiRegionProperties<br>Permission to configure multi-Region properties for a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:GetCluster<br>Permission to retrieve cluster information.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:AddPeerCluster<br>Permission to add peer clusters.<br>Resources:<br>- Local cluster: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>- Each peer cluster: exact ARN of each specified peer cluster<br>dsql:RemovePeerCluster<br>Permission to remove peer clusters. When you list peer clusters in `multiRegionProperties.clusters`, you need this permission for each current peer cluster that your list omits.<br>Resources:<br>- Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region<br>dsql:PutWitnessRegion<br>Permission to set a witness Region.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)<br>This permission is checked both in the cluster Region and in the witness Region.<br>Important:<br>- The witness Region specified in `multiRegionProperties.witnessRegion` cannot be the same as the cluster's Region.<br>- When you list peer clusters in `multiRegionProperties.clusters`, you need `dsql:AddPeerCluster` for every peer cluster in your request. You need `dsql:RemovePeerCluster` only for the peer clusters that the update removes.
+- The UpdateCluster API allows you to modify both single-Region and multi-Region cluster configurations. Use the multiRegionProperties parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.<br>Note:<br>UpdateCluster accepts multiRegionProperties when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, UpdateCluster rejects any request that includes multiRegionProperties. To use a different witness Region or peer clusters, create a new multi-Region cluster.<br>Note that updating multi-Region clusters requires additional IAM permissions beyond those needed for standard cluster updates, as detailed in the Permissions section.<br>Required permissions<br>dsql:UpdateCluster<br>Permission to update a DSQL cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:UpdateClusterRecoveryConfiguration<br>With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:PutMultiRegionProperties<br>Permission to configure multi-Region properties for a cluster.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:GetCluster<br>Permission to retrieve cluster information.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>dsql:AddPeerCluster<br>Permission to add peer clusters.<br>Resources:<br>- Local cluster: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>- Each peer cluster: exact ARN of each specified peer cluster<br>dsql:RemovePeerCluster<br>Permission to remove peer clusters. When you list peer clusters in `multiRegionProperties.clusters`, you need this permission for each current peer cluster that your list omits.<br>Resources:<br>- Each removed peer cluster: exact ARN of each removed peer cluster, in its own Region<br>dsql:PutWitnessRegion<br>Permission to set a witness Region.<br>Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`<br>Condition Keys: dsql:WitnessRegion (matching the specified witness Region)<br>This permission is checked both in the cluster Region and in the witness Region.<br>Important:<br>- The witness Region specified in `multiRegionProperties.witnessRegion` cannot be the same as the cluster's Region.<br>- When you list peer clusters in `multiRegionProperties.clusters`, you need `dsql:AddPeerCluster` for every peer cluster in your request. You need `dsql:RemovePeerCluster` only for the peer clusters that the update removes.
 - HTTP: `POST /cluster/{identifier}` (success 200)
 - CLI: `aws dsql update-cluster`
 - boto3: `update_cluster` (client `dsql`)
-- IAM actions: `dsql:AddPeerCluster`, `dsql:GetCluster`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:RemovePeerCluster`, `dsql:UpdateCluster`
+- IAM actions: `dsql:AddPeerCluster`, `dsql:GetCluster`, `dsql:PutMultiRegionProperties`, `dsql:PutWitnessRegion`, `dsql:RemovePeerCluster`, `dsql:UpdateCluster`, `dsql:UpdateClusterRecoveryConfiguration`
 
 Request (`UpdateClusterInput`):
 
@@ -533,6 +553,7 @@ Request (`UpdateClusterInput`):
 | `kmsEncryptionKey` | string | body | no | length 1..2048; pattern `^[a-zA-Z0-9:/_-]+$` | The KMS key that encrypts and protects the data on your cluster. You can specify the ARN, ID, or alias of an existing key or have Amazon Web Services create a default key for you.<br>To switch to the key owned by Amazon Web Services, specify the reserved value `AWS_OWNED_KMS_KEY`. |
 | `clientToken` | string | body | no | length 1..128; pattern `^[!-~]+$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully. The subsequent retries with the same client token return the result from the original successful request and they have no additional effect.<br>If you don't specify a client token, the Amazon Web Services SDK automatically generates one. |
 | `multiRegionProperties` | [MultiRegionProperties](shapes-1.md#multiregionproperties) | body | no |  | The new multi-Region cluster configuration settings to be applied during an update operation. |
+| `recoveryPeriodInDays` | integer | body | no | range 0..35 | The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.<br>You can't specify a value greater than 0 for an ephemeral cluster. |
 | `metricGroups` | list<[MetricGroupRequest](shapes-1.md#metricgrouprequest)> | body | no | length ..20 | The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (`[]`). If you omit this parameter, the current setting doesn't change.<br>To view the metric groups enabled on a cluster, use GetCluster. |
 
 Response (`UpdateClusterOutput`):
@@ -546,7 +567,7 @@ Response (`UpdateClusterOutput`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 3010-3016 of the model file, verbatim): Update Cluster
+Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 3509-3515 of the model file, verbatim): Update Cluster
 
 ```json
           {
@@ -560,11 +581,11 @@ Example from the model (`smithy.api#examples` of `UpdateCluster`, lines 3010-301
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/dsql/service/2018-05-10/dsql-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/dsql/2018-05-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/dsql/service/2018-05-10/dsql-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_dsql.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/dsql/2018-05-10/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/dsql/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

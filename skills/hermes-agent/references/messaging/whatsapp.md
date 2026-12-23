@@ -27,7 +27,7 @@ hermes gateway
 | `WHATSAPP_ALLOW_ALL_USERS` | env | Allow all senders |
 | `WHATSAPP_GROUP_POLICY` / `whatsapp.group_policy` | `pairing` (default, forwards nothing) / `allowlist` / `open` | Group gating |
 | `WHATSAPP_GROUP_ALLOWED_USERS` / `whatsapp.group_allow_from` | group JIDs | e.g. `120363001234567890@g.us` |
-| `WHATSAPP_REQUIRE_MENTION` / `require_mention` | bool | Answer only @mentions, replies to the bot, or `/commands` (`free_response_chats` exempt) |
+| `WHATSAPP_REQUIRE_MENTION` / `require_mention` | bool | Answer only @mentions, replies to the bot, or slash commands such as `/help` (`free_response_chats` exempt) |
 | `whatsapp.unauthorized_dm_behavior` | `pair` / `ignore` | `ignore` keeps a private number silent |
 | `whatsapp.reply_prefix` | string | Header on replies (default `☤ **Hermes Agent**`; empty disables) |
 | `whatsapp.send_read_receipts` | bool (default `false`) | Mark accepted inbound messages read |
@@ -47,7 +47,9 @@ hermes gateway
 - Responses split at 4,096 characters; Markdown converted (`**bold**` -> `*bold*`, `# Heading` -> `*Heading*`, links -> `text (url)`).
 - Voice in: `.ogg` opus transcribed by STT; voice out: MP3 attachments. Native polls (clarify-as-poll; never for approvals) and location pins supported in bot mode.
 - For a stable business bot see the Cloud API page (official Meta path, needs a public webhook URL).
-- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.3, retrieved 2026-12-13)
+- Further `.env` variables (v1.0.8 table): `WHATSAPP_DM_POLICY` (`pairing`), `WHATSAPP_REPLY_PREFIX` (empty disables), `WHATSAPP_SEND_READ_RECEIPTS` (`false`), `WHATSAPP_FORWARD_OWNER_MESSAGES` (`false`), `WHATSAPP_MAX_MESSAGE_LENGTH` (`4096`), `WHATSAPP_CHUNK_DELAY_MS` (`300`), `WHATSAPP_SEND_TIMEOUT_MS` (`60000`), `WHATSAPP_NPM_INSTALL_TIMEOUT` (`300`).
+- `hermes send --to whatsapp:<group>@g.us --mention <number> "@<number> ..."` mentions group participants natively.
+- Source: https://hermesagent.com/docs/user-guide/messaging/whatsapp (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Changes in v1.0.0 (from v0.23.1)
 

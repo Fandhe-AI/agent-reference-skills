@@ -112,8 +112,7 @@ Base URL: `https://networkservices.googleapis.com`. Methods are listed by `id`; 
 - `POST https://networkservices.googleapis.com/v1/{+parent}/wasmPlugins`
 - Creates a new `WasmPlugin` resource in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`WasmPlugin` (v1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin), [`WasmPlugin` (v1beta1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `kmsKeyName`, `kmsKeyVersion` (v1beta1 only). Send only the fields of the version you call.
+- Request: `WasmPlugin`; Response: `Operation`
 
 ### `networkservices.projects.locations.wasmPlugins.delete`
 
@@ -129,7 +128,7 @@ Base URL: `https://networkservices.googleapis.com`. Methods are listed by `id`; 
 - `GET https://networkservices.googleapis.com/v1/{+name}`
 - Gets details of the specified `WasmPlugin` resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`WasmPlugin` (v1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin), [`WasmPlugin` (v1beta1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin-v1beta1)
+- Request: —; Response: `WasmPlugin`
 
 ### `networkservices.projects.locations.wasmPlugins.list`
 
@@ -137,7 +136,7 @@ Base URL: `https://networkservices.googleapis.com`. Methods are listed by `id`; 
 - `GET https://networkservices.googleapis.com/v1/{+parent}/wasmPlugins`
 - Lists `WasmPlugin` resources in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListWasmPluginsResponse`](../../rest-schemas/networkservices/networkservices-1.md#listwasmpluginsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListWasmPluginsResponse`
 
 ### `networkservices.projects.locations.wasmPlugins.patch`
 
@@ -145,8 +144,7 @@ Base URL: `https://networkservices.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://networkservices.googleapis.com/v1/{+name}`
 - Updates the parameters of the specified `WasmPlugin` resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`WasmPlugin` (v1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin), [`WasmPlugin` (v1beta1)](../../rest-schemas/networkservices/networkservices-2.md#wasmplugin-v1beta1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `kmsKeyName`, `kmsKeyVersion` (v1beta1 only). Send only the fields of the version you call.
+- Request: `WasmPlugin`; Response: `Operation`
 
 ### `networkservices.projects.locations.wasmPlugins.versions.create`
 
@@ -297,15 +295,15 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. A name of the `WasmPlugin` resource to get. Must be in the format `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/wasmPlugins/{wasmPluginsId}`. |
-| `view` | query | string enum | no | Determines how much data must be returned in the response. See AIP-157 (https://google.aip.dev/157). Values: `WASM_PLUGIN_VIEW_UNSPECIFIED`, `WASM_PLUGIN_VIEW_BASIC`, `WASM_PLUGIN_VIEW_FULL`. |
+| `view` | query | string enum | no | Optional. Determines how much data must be returned in the response. See AIP-157 (https://google.aip.dev/157). Values: `WASM_PLUGIN_VIEW_UNSPECIFIED`, `WASM_PLUGIN_VIEW_BASIC`, `WASM_PLUGIN_VIEW_FULL`. |
 
 ### `networkservices.projects.locations.wasmPlugins.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The project and location from which the `WasmPlugin` resources are listed, specified in the following format: `projects/{project}/locations/global`. |
-| `pageSize` | query | integer (int32) | no | Maximum number of `WasmPlugin` resources to return per call. If not specified, at most 50 `WasmPlugin` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. |
-| `pageToken` | query | string | no | The value returned by the last `ListWasmPluginsResponse` call. Indicates that this is a continuation of a prior `ListWasmPlugins` call, and that the next page of data is to be returned. In the REST JSON response the field is `nextPageToken` (`ListWasmPluginsResponse`); pass its value as `pageToken`. |
+| `pageSize` | query | integer (int32) | no | Optional. Maximum number of `WasmPlugin` resources to return per call. If not specified, at most 50 `WasmPlugin` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. |
+| `pageToken` | query | string | no | Optional. The value returned by the last `ListWasmPluginsResponse` call. Indicates that this is a continuation of a prior `ListWasmPlugins` call, and that the next page of data is to be returned. In the REST JSON response the field is `nextPageToken` (`ListWasmPluginsResponse`); pass its value as `pageToken`. |
 
 ### `networkservices.projects.locations.wasmPlugins.patch` parameters
 
@@ -338,17 +336,17 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The `WasmPlugin` resource whose `WasmPluginVersion`s are listed, specified in the following format: `projects/{project}/locations/global/wasmPlugins/{wasm_plugin}`. |
-| `pageSize` | query | integer (int32) | no | Maximum number of `WasmPluginVersion` resources to return per call. If not specified, at most 50 `WasmPluginVersion` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. |
-| `pageToken` | query | string | no | The value returned by the last `ListWasmPluginVersionsResponse` call. Indicates that this is a continuation of a prior `ListWasmPluginVersions` call, and that the next page of data is to be returned. In the REST JSON response the field is `nextPageToken` (`ListWasmPluginVersionsResponse`); pass its value as `pageToken`. |
+| `pageSize` | query | integer (int32) | no | Optional. Maximum number of `WasmPluginVersion` resources to return per call. If not specified, at most 50 `WasmPluginVersion` resources are returned. The maximum value is 1000; values above 1000 are coerced to 1000. |
+| `pageToken` | query | string | no | Optional. The value returned by the last `ListWasmPluginVersionsResponse` call. Indicates that this is a continuation of a prior `ListWasmPluginVersions` call, and that the next page of data is to be returned. In the REST JSON response the field is `nextPageToken` (`ListWasmPluginVersionsResponse`); pass its value as `pageToken`. |
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261027) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261101) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/networkservices/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `networkservices.projects.locations.wasmPlugins.versions.create` is "Creates a new `WasmPluginVersion` resource in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/wasmPlugins/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `networkservices.projects.locations.wasmPlugins.versions.list` is "Lists `WasmPluginVersion` resources in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/wasmPlugins/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
-- Regional endpoints: the Discovery documents (`networkservices` v1 revision 20261027, v1beta1 revision 20261101) each list 12 endpoints of the form `https://networkservices.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://networkservices.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://networkservices.us-central1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery documents (`networkservices` v1 revision 20261130, v1beta1 revision 20261130) each list 12 endpoints of the form `https://networkservices.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us-central1`, `us-central2`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8`. The method URLs above use the global host `https://networkservices.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://networkservices.us-central1.rep.googleapis.com/`) and keep the path.
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Source: https://networkservices.googleapis.com/$discovery/rest?version=v1, https://networkservices.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 

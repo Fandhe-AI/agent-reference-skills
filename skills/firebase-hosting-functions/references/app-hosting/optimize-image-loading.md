@@ -10,7 +10,9 @@ Built-in Next.js image optimization is disabled on App Hosting unless you explic
 
 Turn on the built-in optimization in `next.config.js`, and allow only the image sources that you use. Replace `example.com` and `/account123/**` with your own host and path.
 
-Adapted (not in the official docs): `unoptimized: false`, which the App Hosting page names, is added to the `remotePatterns` example. Snippet taken from https://nextjs.org/docs/app/api-reference/components/image
+Adapted (not in the official docs): `unoptimized: false`, which the App Hosting page names, is added to the `remotePatterns` example.
+
+Snippet taken from https://nextjs.org/docs/app/api-reference/components/image
 
 ```javascript
 module.exports = {

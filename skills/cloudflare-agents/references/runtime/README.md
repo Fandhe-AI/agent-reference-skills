@@ -20,5 +20,5 @@
 | Streams | Durable replayable chunk log (experimental) | [streams.md](./streams.md) |
 | Sessions | Tree-shaped conversation store (experimental) | [sessions.md](./sessions.md) |
 | Build a capability | Write your own LifecycleCapability | [build-a-capability.md](./build-a-capability.md) |
-| Tracing | Workers traces for model calls, tools, approvals | [tracing.md](./tracing.md) |
+| Tracing | Agent traces over the `otlp` binding for model calls, tool calls, approvals | [tracing.md](./tracing.md) |
 | Diagnostics channels | Structured events and channel reference | [diagnostics-channels.md](./diagnostics-channels.md) |

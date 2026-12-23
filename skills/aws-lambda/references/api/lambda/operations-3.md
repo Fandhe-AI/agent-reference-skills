@@ -1,14 +1,193 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json
 ---
 
-# AWS Lambda operations (lambda) (part 3/3)
+# AWS Lambda operations (lambda) (part 3/4)
 
 ## Signature / Usage
 
 Operations of `lambda` (sdkId `Lambda`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
 ## Options / Props
+
+### `CancelDurableExecutionJob`
+
+- Cancels a job. The job status changes to `CANCELLING`, and then to `CANCELLED`. If the job finishes before Lambda processes the cancellation, its status changes to `COMPLETED`, `FAILED`, or `TIMED_OUT` instead. Executions that the job already stopped stay stopped.<br>If the job status is already `CANCELLING` or `CANCELLED`, this operation returns a successful response with the current status. If the job already finished with the status `COMPLETED`, `FAILED`, or `TIMED_OUT`, this operation returns a `ResourceConflictException`.<br>For more information, see [Cancelling a job](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-cancel).
+- HTTP: `POST /2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel` (success 200)
+- CLI: `aws lambda cancel-durable-execution-job`
+- boto3: `cancel_durable_execution_job` (client `lambda`)
+- IAM actions: `lambda:CancelDurableExecutionJob`
+
+Request (`CancelDurableExecutionJobRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `FunctionName` | string | uri | yes | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:<br>- Function name, such as `my-function` or `my-function:1` with a version.<br>- Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.<br>- Partial ARN, such as `123456789012:function:my-function`.<br>You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.<br>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a `ResourceNotFoundException`. |
+| `JobId` | string | query `JobId` | yes | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The ID of the job. `StopDurableExecutionsByFunction` returns this ID when it starts the job. |
+
+Response (`CancelDurableExecutionJobResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `JobId` | string | body | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The ID of the job. |
+| `JobStatus` | [DurableExecutionJobStatus](shapes-2.md#durableexecutionjobstatus) | body |  | The status of the job: `CANCELLING` or `CANCELLED`. |
+| `JobType` | [DurableExecutionJobType](shapes-2.md#durableexecutionjobtype) | body |  | The type of job. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+
+### `CreateLayer`
+
+- Creates an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see [Define permissions based on attributes with ABAC authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html). To add a version to the layer, use PublishLayerVersion.<br>If the layer name has versions but no layer resource, those versions become versions of the new layer. Lambda uses the layer's tags for ABAC on requests for those versions. The versions and their permissions don't change. If a layer with this name already exists, `CreateLayer` returns `ResourceConflictException`.<br>The layer's `State` is `Pending` until the layer is ready. Use GetLayer to check when the `State` is `Active`.
+- HTTP: `POST /2018-10-31/layers` (success 202)
+- CLI: `aws lambda create-layer`
+- boto3: `create_layer` (client `lambda`)
+- IAM actions: `lambda:CreateLayer`, `lambda:TagResource`
+- Idempotent
+
+Request (`CreateLayerRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `LayerName` | string | body | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
+| `Description` | string | body | no | length 0..256 | A description of the layer. |
+| `Tags` | map<string, string> | body | no |  | A list of tags to apply to the layer. |
+
+Response (`CreateLayerResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `LayerName` | string | body | length 1..140; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+)\|[a-zA-Z0-9-_]+$` | The name of the layer. |
+| `LayerArn` | string | body | length 1..2048; pattern `^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+$` | The ARN of the layer. |
+| `Description` | string | body | length 0..256 | The description of the layer. |
+| `State` | [LayerState](shapes-2.md#layerstate) | body |  | The current state of the layer. Possible values are `Pending`, `Active`, `Failed`, and `Deleting`. |
+| `LastModified` | string | body | length 0..100; pattern `^.*$` | The date and time that the layer was last modified. |
+| `StateReason` | string | body |  | The reason for the layer's current state. You get this value only when `State` is `Failed`. |
+| `StateReasonCode` | [LayerStateReasonCode](shapes-2.md#layerstatereasoncode) | body |  | The reason code for the layer's current state. You get this value only when `State` is `Failed`. |
+| `LastUpdateStatus` | [LastUpdateStatus](shapes-2.md#lastupdatestatus) | body |  | The status of the last update to the layer. CreateLayer doesn't return this value. |
+| `LastUpdateStatusReason` | string | body |  | The reason for the last update to the layer. You get this value only when `LastUpdateStatus` is `Failed`. |
+| `LastUpdateStatusReasonCode` | [LayerLastUpdateStatusReasonCode](shapes-2.md#layerlastupdatestatusreasoncode) | body |  | The reason code for the last update to the layer. You get this value only when `LastUpdateStatus` is `Failed`. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+
+### `DeleteLayer`
+
+- Deletes an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer.<br>The layer enters the `Deleting` state and might not be deleted immediately. You can't recover a deleted layer. After you delete a layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer resource, `DeleteLayer` returns `ResourceNotFoundException`.
+- HTTP: `DELETE /2018-10-31/layers/{LayerName}` (success 202)
+- CLI: `aws lambda delete-layer`
+- boto3: `delete_layer` (client `lambda`)
+- IAM actions: `lambda:DeleteLayer`
+- Idempotent
+
+Request (`DeleteLayerRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
+
+Response (`DeleteLayerResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `LayerName` | string | body | length 1..140; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+)\|[a-zA-Z0-9-_]+$` | The name of the layer. |
+| `LayerArn` | string | body | length 1..2048; pattern `^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+$` | The ARN of the layer. |
+| `Description` | string | body | length 0..256 | The description of the layer. |
+| `State` | [LayerState](shapes-2.md#layerstate) | body |  | The current state of the layer. Possible values are `Pending`, `Active`, `Failed`, and `Deleting`. |
+| `LastModified` | string | body | length 0..100; pattern `^.*$` | The date and time that the layer was last modified. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+
+### `GetDurableExecutionJob`
+
+- Returns details about a job, including its status. For a `StopDurableExecutionsByFunction` job, the response also includes the filters that you specified and how many executions the job has stopped. Lambda keeps a job for at least 90 days after it finishes.<br>For more information, see [Tracking jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+- HTTP: `GET /2025-12-01/functions/{FunctionName}/durable-execution-jobs/job` (success 200)
+- CLI: `aws lambda get-durable-execution-job`
+- boto3: `get_durable_execution_job` (client `lambda`)
+- IAM actions: `lambda:GetDurableExecutionJob`
+- Read-only
+
+Request (`GetDurableExecutionJobRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `FunctionName` | string | uri | yes | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:<br>- Function name, such as `my-function` or `my-function:1` with a version.<br>- Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.<br>- Partial ARN, such as `123456789012:function:my-function`.<br>You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.<br>You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation returns a `ResourceNotFoundException`. |
+| `JobId` | string | query `JobId` | yes | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The ID of the job. `StopDurableExecutionsByFunction` returns this ID when it starts the job. |
+
+Response (`GetDurableExecutionJobResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `JobId` | string | body | length 1..64; pattern `^[a-zA-Z0-9-_]+$` | The ID of the job. |
+| `JobStatus` | [DurableExecutionJobStatus](shapes-2.md#durableexecutionjobstatus) | body |  | The job has one of the following statuses:<br>- `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.<br>- `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.<br>- `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.<br>- `COMPLETED` – The job processed every matching execution that it found.<br>- `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.<br>- `TIMED_OUT` – The job didn't finish within 12 hours. |
+| `JobType` | [DurableExecutionJobType](shapes-2.md#durableexecutionjobtype) | body |  | The type of job. |
+| `StartTimestamp` | timestamp | body |  | The date and time when the job started, in Unix timestamp format. |
+| `EndTimestamp` | timestamp | body |  | The date and time when the job finished, in Unix timestamp format. This field isn't present until the job reaches a final status. |
+| `FailureReason` | string | body | length 0..1024 | The reason that the job failed or timed out. This field is only present when the job status is `FAILED` or `TIMED_OUT`. For more information, see [Find out why a job failed](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-why-failed). |
+| `StopDurableExecutionsByFunctionDetails` | [StopDurableExecutionsByFunctionDetails](shapes-2.md#stopdurableexecutionsbyfunctiondetails) | body |  | The filters and progress of a `StopDurableExecutionsByFunction` job. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+
+### `GetLayer`
+
+- Gets information about an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource, including its state and description. To get information about a version of the layer, use GetLayerVersion.<br>If the layer name has versions but no layer resource, GetLayer returns `ResourceNotFoundException`. To get information about those versions, use ListLayerVersions and GetLayerVersion.
+- HTTP: `GET /2018-10-31/layers/{LayerName}` (success 200)
+- CLI: `aws lambda get-layer`
+- boto3: `get_layer` (client `lambda`)
+- IAM actions: `lambda:GetLayer`
+- Read-only
+
+Request (`GetLayerRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
+
+Response (`GetLayerResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `LayerName` | string | body | length 1..140; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+)\|[a-zA-Z0-9-_]+$` | The name of the layer. |
+| `LayerArn` | string | body | length 1..2048; pattern `^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]+$` | The ARN of the layer. |
+| `Description` | string | body | length 0..256 | The description of the layer. |
+| `State` | [LayerState](shapes-2.md#layerstate) | body |  | The current state of the layer. Possible values are `Pending`, `Active`, `Failed`, and `Deleting`. |
+| `LastModified` | string | body | length 0..100; pattern `^.*$` | The date and time that the layer was last modified. |
+| `StateReason` | string | body |  | The reason for the layer's current state. You get this value only when `State` is `Failed`. |
+| `StateReasonCode` | [LayerStateReasonCode](shapes-2.md#layerstatereasoncode) | body |  | The reason code for the layer's current state. You get this value only when `State` is `Failed`. |
+| `LastUpdateStatus` | [LastUpdateStatus](shapes-2.md#lastupdatestatus) | body |  | The status of the last update to the layer. |
+| `LastUpdateStatusReason` | string | body |  | The reason for the last update to the layer. You get this value only when `LastUpdateStatus` is `Failed`. |
+| `LastUpdateStatusReasonCode` | [LayerLastUpdateStatusReasonCode](shapes-2.md#layerlastupdatestatusreasoncode) | body |  | The reason code for the last update to the layer. You get this value only when `LastUpdateStatus` is `Failed`. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+
+### `ListDurableExecutionJobs`
+
+- Returns the jobs for a Lambda durable function, newest first. You can filter the results by job status, job type, and whether the job is a dry run.<br>If you specify a version in `FunctionName` or `Qualifier`, this operation returns only the jobs that you started for that version, not jobs that cover all versions. If you don't specify a version, this operation returns every job for the function. A job that you just started might not appear right away. To get a job by ID, call `GetDurableExecutionJob`.<br>For more information, see [Tracking jobs](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs.html#durable-execution-jobs-track).
+- HTTP: `GET /2025-12-01/functions/{FunctionName}/durable-execution-jobs` (success 200)
+- CLI: `aws lambda list-durable-execution-jobs`
+- boto3: `list_durable_execution_jobs` (client `lambda`)
+- IAM actions: `lambda:ListDurableExecutionJobs`
+- Paginated: inputToken `Marker`, outputToken `NextMarker`, pageSize `MaxItems`, items `Jobs`
+- Read-only
+
+Request (`ListDurableExecutionJobsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `FunctionName` | string | uri | yes | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:<br>- Function name, such as `my-function` or `my-function:1` with a version.<br>- Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.<br>- Partial ARN, such as `123456789012:function:my-function`.<br>You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length. |
+| `Qualifier` | string | query `Qualifier` | no | length 1..128; pattern `^\$(LATEST(\.PUBLISHED)?)\|[a-zA-Z0-9-_$]+$` | Return only the jobs that you started for this function version. Specify a version number or `$LATEST`. For a function that uses Lambda Managed Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you also specify a version in `FunctionName`, the two values must match. |
+| `JobStatuses` | list<[DurableExecutionJobStatus](shapes-2.md#durableexecutionjobstatus)> | query `JobStatuses` | no | length 1..6 | Return only the jobs that have one of these statuses. Each status can appear only once. Specify any of the following values:<br>- `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.<br>- `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`, `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.<br>- `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.<br>- `COMPLETED` – The job processed every matching execution that it found.<br>- `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.<br>- `TIMED_OUT` – The job didn't finish within 12 hours. |
+| `JobType` | [DurableExecutionJobType](shapes-2.md#durableexecutionjobtype) | query `JobType` | no |  | Return only the jobs of this type. |
+| `DryRun` | boolean | query `DryRun` | no |  | Specifies whether to return only dry-run jobs (`true`) or only jobs that stop executions (`false`). If you don't specify this parameter, the response includes both. |
+| `Marker` | string | query `Marker` | no |  | Specify the pagination token that's returned by a previous request to retrieve the next page of results. Use the same `FunctionName`, `Qualifier`, and filters as the previous request. A pagination token expires after 24 hours. |
+| `MaxItems` | integer | query `MaxItems` | no | range 1..1000; model default `100` | The maximum number of jobs to return (1-1000). The default is 100. |
+
+Response (`ListDurableExecutionJobsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `Jobs` | list<[DurableExecutionJob](shapes-2.md#durableexecutionjob)> | body |  | A list of jobs. |
+| `NextMarker` | string | body |  | The pagination token that's included if more results are available. |
+
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
 ### `PauseDurableExecution`
 
@@ -32,7 +211,7 @@ Response (`PauseDurableExecutionResponse`):
 
 (no members)
 
-Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`KMSAccessDeniedException`](shapes-2.md#kmsaccessdeniedexception), [`KMSDisabledException`](shapes-2.md#kmsdisabledexception), [`KMSInvalidStateException`](shapes-2.md#kmsinvalidstateexception), [`KMSNotFoundException`](shapes-2.md#kmsnotfoundexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`KMSAccessDeniedException`](shapes-2.md#kmsaccessdeniedexception), [`KMSDisabledException`](shapes-2.md#kmsdisabledexception), [`KMSInvalidStateException`](shapes-2.md#kmsinvalidstateexception), [`KMSNotFoundException`](shapes-2.md#kmsnotfoundexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
 ### `PublishLayerVersion`
 
@@ -46,7 +225,7 @@ Request (`PublishLayerVersionRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `Description` | string | body | no | length 0..256 | The description of the version. |
 | `Content` | [LayerVersionContentInput](shapes-2.md#layerversioncontentinput) | body | yes |  | The function layer archive. |
 | `CompatibleArchitectures` | list<[Architecture](shapes-1.md#architecture)> | body | no | length 0..2 | A list of compatible [instruction set architectures](https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html). |
@@ -69,7 +248,7 @@ Response (`PublishLayerVersionResponse`):
 
 Errors: [`CodeStorageExceededException`](shapes-1.md#codestorageexceededexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `PublishLayerVersion`, lines 21215-21248 of the model file, verbatim): To create a Lambda layer version
+Example from the model (`smithy.api#examples` of `PublishLayerVersion`, lines 22703-22736 of the model file, verbatim): To create a Lambda layer version
 
 ```json
           {
@@ -171,11 +350,11 @@ Response (`FunctionConfiguration`):
 | `ConfigSha256` | string | body |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Errors: [`CodeStorageExceededException`](shapes-1.md#codestorageexceededexception), [`FunctionVersionsPerCapacityProviderLimitExceededException`](shapes-1.md#functionversionspercapacityproviderlimitexceededexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `PublishVersion`, lines 21467-21502 of the model file, verbatim): To publish a version of a Lambda function
+Example from the model (`smithy.api#examples` of `PublishVersion`, lines 22955-22990 of the model file, verbatim): To publish a version of a Lambda function
 
 ```json
           {
@@ -263,7 +442,7 @@ Response (`Concurrency`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `PutFunctionConcurrency`, lines 21738-21748 of the model file, verbatim): To configure a reserved concurrency limit for a function
+Example from the model (`smithy.api#examples` of `PutFunctionConcurrency`, lines 23226-23236 of the model file, verbatim): To configure a reserved concurrency limit for a function
 
 ```json
           {
@@ -309,7 +488,7 @@ Response (`FunctionEventInvokeConfig`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `PutFunctionEventInvokeConfig`, lines 21829-21847 of the model file, verbatim): To configure error handling for asynchronous invocation
+Example from the model (`smithy.api#examples` of `PutFunctionEventInvokeConfig`, lines 23317-23335 of the model file, verbatim): To configure error handling for asynchronous invocation
 
 ```json
           {
@@ -410,7 +589,7 @@ Response (`PutProvisionedConcurrencyConfigResponse`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `PutProvisionedConcurrencyConfig`, lines 22162-22176 of the model file, verbatim): To allocate provisioned concurrency
+Example from the model (`smithy.api#examples` of `PutProvisionedConcurrencyConfig`, lines 23650-23664 of the model file, verbatim): To allocate provisioned concurrency
 
 ```json
           {
@@ -462,7 +641,7 @@ Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexce
 - HTTP: `PUT /2021-07-20/functions/{FunctionName}/runtime-management-config` (success 200)
 - CLI: `aws lambda put-runtime-management-config`
 - boto3: `put_runtime_management_config` (client `lambda`)
-- IAM actions: `lambda:PutRuntimeManagementConfig`
+- IAM actions: `lambda:AssociateRuntimeVersion`, `lambda:PutRuntimeManagementConfig`
 
 Request (`PutRuntimeManagementConfigRequest`):
 
@@ -495,7 +674,7 @@ Request (`RemoveLayerVersionPermissionRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. |
+| `LayerName` | string | uri | yes | length 1..2048; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}\|[a-zA-Z0-9-_]{1,140})$` | The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length. |
 | `VersionNumber` | long | uri | yes |  | The version number. |
 | `StatementId` | string | uri | yes | length 1..100; pattern `^([a-zA-Z0-9-_]+)$` | The identifier that was specified when the statement was added. |
 | `RevisionId` | string | query `RevisionId` | no |  | Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it. |
@@ -504,7 +683,7 @@ Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `RemoveLayerVersionPermission`, lines 22716-22724 of the model file, verbatim): To delete layer-version permissions
+Example from the model (`smithy.api#examples` of `RemoveLayerVersionPermission`, lines 24204-24212 of the model file, verbatim): To delete layer-version permissions
 
 ```json
           {
@@ -537,9 +716,9 @@ Request (`RemovePermissionRequest`):
 
 Response: none
 
-Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`PublicPolicyException`](shapes-2.md#publicpolicyexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
+Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`PublicPolicyException`](shapes-2.md#publicpolicyexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `RemovePermission`, lines 22836-22844 of the model file, verbatim): To remove a Lambda function's permissions
+Example from the model (`smithy.api#examples` of `RemovePermission`, lines 24327-24335 of the model file, verbatim): To remove a Lambda function's permissions
 
 ```json
           {
@@ -663,7 +842,7 @@ Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexce
 
 ### `TagResource`
 
-- Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, or code signing configuration.
+- Adds [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
 - HTTP: `POST /2017-03-31/tags/{Resource}` (success 204)
 - CLI: `aws lambda tag-resource`
 - boto3: `tag_resource` (client `lambda`)
@@ -673,14 +852,14 @@ Request (`TagResourceRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). |
+| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|layer:([a-zA-Z0-9-_]+)\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases. |
 | `Tags` | map<string, string> | body | yes |  | A list of tags to apply to the resource. |
 
 Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 26114-26123 of the model file, verbatim): To add tags to an existing Lambda function
+Example from the model (`smithy.api#examples` of `TagResource`, lines 27917-27926 of the model file, verbatim): To add tags to an existing Lambda function
 
 ```json
           {
@@ -697,7 +876,7 @@ Example from the model (`smithy.api#examples` of `TagResource`, lines 26114-2612
 
 ### `UntagResource`
 
-- Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, or code signing configuration.
+- Removes [tags](https://docs.aws.amazon.com/lambda/latest/dg/tagging.html) from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
 - HTTP: `DELETE /2017-03-31/tags/{Resource}` (success 204)
 - CLI: `aws lambda untag-resource`
 - boto3: `untag_resource` (client `lambda`)
@@ -707,14 +886,14 @@ Request (`UntagResourceRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
-| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). |
+| `Resource` | string | uri | yes | length 1..10000; pattern `^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:(function:[a-zA-Z0-9-_]+(:(\$LATEST\|[a-zA-Z0-9-_]+))?\|layer:([a-zA-Z0-9-_]+)\|code-signing-config:csc-[a-z0-9]{17}\|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\|(capacity-provider\|network-connector):[a-zA-Z0-9-_]{1,64})$` | The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases. |
 | `TagKeys` | list<string> | query `tagKeys` | yes |  | A list of tag keys to remove from the resource. |
 
 Response: none
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 26759-26768 of the model file, verbatim): To remove tags from an existing Lambda function
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 28571-28580 of the model file, verbatim): To remove tags from an existing Lambda function
 
 ```json
           {
@@ -761,7 +940,7 @@ Response (`AliasConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UpdateAlias`, lines 26853-26878 of the model file, verbatim): To update a function alias
+Example from the model (`smithy.api#examples` of `UpdateAlias`, lines 28665-28690 of the model file, verbatim): To update a function alias
 
 ```json
           {
@@ -857,13 +1036,13 @@ Request (`UpdateEventSourceMappingRequest`):
 | `UUID` | string | uri | yes | length 36..36 | The identifier of the event source mapping. |
 | `FunctionName` | string | body | no | length 1..256; pattern `^(arn:(aws[a-zA-Z-]*)?:lambda:)?((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1}:)?(\d{12}:)?(function:)?([a-zA-Z0-9-_\.]+)(:(\$LATEST(\.PUBLISHED)?\|[a-zA-Z0-9-_]+))?$` | The name or ARN of the Lambda function.<br>Name formats<br>- Function name – `MyFunction`.<br>- Function ARN – `arn:aws:lambda:us-west-2:123456789012:function:MyFunction`.<br>- Version or Alias ARN – `arn:aws:lambda:us-west-2:123456789012:function:MyFunction:PROD`.<br>- Partial ARN – `123456789012:function:MyFunction`.<br>The length constraint applies only to the full ARN. If you specify only the function name, it's limited to 64 characters in length. |
 | `Enabled` | boolean | body | no |  | When true, the event source mapping is active. When false, Lambda pauses polling and invocation.<br>Default: True |
-| `BatchSize` | integer | body | no | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>- Amazon Kinesis – Default 100. Max 10,000.<br>- Amazon DynamoDB Streams – Default 100. Max 10,000.<br>- Amazon Simple Queue Service – Default 10. For standard queues the max is 10,000. For FIFO queues the max is 10.<br>- Amazon Managed Streaming for Apache Kafka – Default 100. Max 10,000.<br>- Self-managed Apache Kafka – Default 100. Max 10,000.<br>- Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000.<br>- DocumentDB – Default 100. Max 10,000. |
+| `BatchSize` | integer | body | no | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>- Amazon Kinesis – Default 100. Max 10,000.<br>- Amazon DynamoDB Streams – Default 100. Max 10,000.<br>- Amazon Simple Queue Service – Default 10. For standard queues the max is 10,000. For FIFO queues, the max is 10,000 if the event source mapping uses provisioned mode. Otherwise, the max is 10.<br>- Amazon Managed Streaming for Apache Kafka – Default 100. Max 10,000.<br>- Self-managed Apache Kafka – Default 100. Max 10,000.<br>- Amazon MQ (ActiveMQ and RabbitMQ) – Default 100. Max 10,000.<br>- DocumentDB – Default 100. Max 10,000. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body | no |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html). |
 | `KMSKeyArn` | string | body | no | length 0..10000; pattern `^(arn:(aws[a-zA-Z-]*)?:[a-z0-9-.]+:.*)\|()$` | The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's [filter criteria](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html#filtering-basics). By default, Lambda does not encrypt your filter criteria object. Specify this property to encrypt data using your own customer managed key. |
 | `MetricsConfig` | [EventSourceMappingMetricsConfig](shapes-1.md#eventsourcemappingmetricsconfig) | body | no |  | The metrics configuration for your event source. For more information, see [Event source mapping metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html#event-source-mapping-metrics). |
 | `LoggingConfig` | [EventSourceMappingLoggingConfig](shapes-1.md#eventsourcemappingloggingconfig) | body | no |  |  |
 | `ScalingConfig` | [ScalingConfig](shapes-2.md#scalingconfig) | body | no |  | (Amazon SQS only) The scaling configuration for the event source. For more information, see [Configuring maximum concurrency for Amazon SQS event sources](https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-max-concurrency). |
-| `MaximumBatchingWindowInSeconds` | integer | body | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
+| `MaximumBatchingWindowInSeconds` | integer | body | no | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode.<br>Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`. |
 | `ParallelizationFactor` | integer | body | no | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process from each shard concurrently. |
 | `DestinationConfig` | [DestinationConfig](shapes-1.md#destinationconfig) | body | no |  | (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) A configuration object that specifies the destination of an event after Lambda processes it. |
 | `MaximumRecordAgeInSeconds` | integer | body | no | range -1..604800 | (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records older than the specified age. The default value is infinite (-1). |
@@ -885,7 +1064,7 @@ Response (`EventSourceMappingConfiguration`):
 | `StartingPosition` | [EventSourcePosition](shapes-1.md#eventsourceposition) | body |  | The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. `AT_TIMESTAMP` is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. |
 | `StartingPositionTimestamp` | timestamp | body |  | With `StartingPosition` set to `AT_TIMESTAMP`, the time from which to start reading. `StartingPositionTimestamp` cannot be in the future. |
 | `BatchSize` | integer | body | range 1..10000 | The maximum number of records in each batch that Lambda pulls from your stream or queue and sends to your function. Lambda passes all of the records in the batch to the function in a single call, up to the payload limit for synchronous invocation (6 MB).<br>Default value: Varies by service. For Amazon SQS, the default is 10. For all other services, the default is 100.<br>Related setting: When you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
-| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1. |
+| `MaximumBatchingWindowInSeconds` | integer | body | range 0..300 | The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure `MaximumBatchingWindowInSeconds` to any value from 0 seconds to 300 seconds in increments of seconds.<br>For streams and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change `MaximumBatchingWindowInSeconds` in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.<br>Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set `MaximumBatchingWindowInSeconds` to at least 1.<br>For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned mode. |
 | `ParallelizationFactor` | integer | body | range 1..10 | (Kinesis and DynamoDB Streams only) The number of batches to process concurrently from each shard. The default value is 1. |
 | `EventSourceArn` | string | body | length 0..10000; pattern `^arn:(aws[a-zA-Z0-9-]*):([a-zA-Z0-9\-])+:((eusc-)?[a-z]{2}((-gov)\|(-iso([a-z]?)))?-[a-z]+-\d{1})?:(\d{12})?:(.*)$` | The Amazon Resource Name (ARN) of the event source. |
 | `FilterCriteria` | [FilterCriteria](shapes-1.md#filtercriteria) | body |  | An object that defines the filter criteria that determine whether Lambda should process an event. For more information, see [Lambda event filtering](https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html).<br>If filter criteria is encrypted, this field shows up as `null` in the response of ListEventSourceMapping API calls. You can view this field in plaintext in the response of GetEventSourceMapping and DeleteEventSourceMapping calls if you have `kms:Decrypt` permissions for the correct KMS key. |
@@ -917,7 +1096,7 @@ Response (`EventSourceMappingConfiguration`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceInUseException`](shapes-2.md#resourceinuseexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UpdateEventSourceMapping`, lines 27228-27247 of the model file, verbatim): To update a Lambda function event source mapping
+Example from the model (`smithy.api#examples` of `UpdateEventSourceMapping`, lines 29040-29059 of the model file, verbatim): To update a Lambda function event source mapping
 
 ```json
           {
@@ -1013,11 +1192,11 @@ Response (`FunctionConfiguration`):
 | `ConfigSha256` | string | body |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Errors: [`CodeSigningConfigNotFoundException`](shapes-1.md#codesigningconfignotfoundexception), [`CodeStorageExceededException`](shapes-1.md#codestorageexceededexception), [`CodeVerificationFailedException`](shapes-1.md#codeverificationfailedexception), [`InvalidCodeSignatureException`](shapes-1.md#invalidcodesignatureexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UpdateFunctionCode`, lines 27519-27545 of the model file, verbatim): To update a Lambda function's code
+Example from the model (`smithy.api#examples` of `UpdateFunctionCode`, lines 29331-29357 of the model file, verbatim): To update a Lambda function's code
 
 ```json
           {
@@ -1083,7 +1262,7 @@ Request (`UpdateFunctionConfigurationRequest`):
 | `CapacityProviderConfig` | [CapacityProviderConfig](shapes-1.md#capacityproviderconfig) | body | no |  | Configuration for the capacity provider that manages compute resources for Lambda functions. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body | no |  | Configuration settings for [durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html), including execution timeout, retention period for execution history, and an optional ARN of the Key Management Service (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body | no |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body | no |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body | no |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Response (`FunctionConfiguration`):
 
@@ -1130,11 +1309,11 @@ Response (`FunctionConfiguration`):
 | `ConfigSha256` | string | body |  | The SHA256 hash of the function configuration. |
 | `DurableConfig` | [DurableConfig](shapes-1.md#durableconfig) | body |  | The function's durable execution configuration settings, if the function is configured for durability. |
 | `RuntimeConfig` | [FunctionRuntimeConfig](shapes-1.md#functionruntimeconfig) | body |  | The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses. |
-| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment. |
+| `AcceleratorConfig` | [AcceleratorConfig](shapes-1.md#acceleratorconfig) | body |  | The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances. |
 
 Errors: [`CodeSigningConfigNotFoundException`](shapes-1.md#codesigningconfignotfoundexception), [`CodeVerificationFailedException`](shapes-1.md#codeverificationfailedexception), [`InvalidCodeSignatureException`](shapes-1.md#invalidcodesignatureexception), [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`PreconditionFailedException`](shapes-2.md#preconditionfailedexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UpdateFunctionConfiguration`, lines 27750-27783 of the model file, verbatim): To update a Lambda function's configuration
+Example from the model (`smithy.api#examples` of `UpdateFunctionConfiguration`, lines 29562-29595 of the model file, verbatim): To update a Lambda function's configuration
 
 ```json
           {
@@ -1203,7 +1382,7 @@ Response (`FunctionEventInvokeConfig`):
 
 Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexception), [`ResourceConflictException`](shapes-2.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceException`](shapes-2.md#serviceexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `UpdateFunctionEventInvokeConfig`, lines 28052-28075 of the model file, verbatim): To update an asynchronous invocation configuration
+Example from the model (`smithy.api#examples` of `UpdateFunctionEventInvokeConfig`, lines 29864-29887 of the model file, verbatim): To update an asynchronous invocation configuration
 
 ```json
           {
@@ -1266,19 +1445,18 @@ Errors: [`InvalidParameterValueException`](shapes-1.md#invalidparametervalueexce
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lambda/service/2015-03-31/lambda-2015-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: input members of the operation `PublishLayerVersion`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime deprecation policy." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `PublishLayerVersion`: the model description of `CompatibleRuntimes` says "The following list includes deprecated runtimes. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `PublishVersion`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `UpdateFunctionCode`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: input members of the operation `UpdateFunctionConfiguration`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: output members of the operation `UpdateFunctionConfiguration`: the model description of `Runtime` says "The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `PauseDurableExecution`: `lambda:PauseDurableExecution` (linked to https://docs.aws.amazon.com/lambda/latest/dg/API_PauseDurableExecution.html) | `ResumeDurableExecution`: `lambda:ResumeDurableExecution` (linked to https://docs.aws.amazon.com/lambda/latest/dg/API_ResumeDurableExecution.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/lambda/2015-03-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `EventSourceMappingConfiguration.FilterCriteria` says "response of ListEventSourceMapping API calls"; the operation is `ListEventSourceMappings`; the model has no operation `ListEventSourceMapping`. The AWS Lambda API Reference (ListEventSourceMappings) (https://docs.aws.amazon.com/lambda/latest/dg/API_ListEventSourceMappings.html, retrieved 2026-12-02) states "Lists event source mappings.". The table keeps the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/lambda/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

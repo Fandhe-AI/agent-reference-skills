@@ -24,7 +24,7 @@ Running `hermes profile` without a subcommand shows help.
 | `rename <old-name> <new-name>` | Rename a profile (directory and alias). |
 | `migrate-identity <old-name> <new-name>` | Retry the session/routing identity migration of a completed rename. |
 | `purge-identity <name>` | Retry the identity purge of a completed delete. |
-| `export <name> [-o <path>]` | Export a profile to a tar.gz archive (default `<name>.tar.gz`). |
+| `export <name> [-o <path>]` | Export a profile to a tar.gz archive (default `~/.hermes/profile-exports/<name>-<timestamp>.tar.gz`, never the current directory). |
 | `import <archive> [--name <name>]` | Import a profile from a tar.gz archive as a new profile. |
 | `install <source> [--name <name>] [--alias] [--force] [--yes]` | Install a profile distribution from a git URL or local directory. |
 | `update <name> [--force-config] [--yes]` | Re-pull a distribution-managed profile and re-apply its bundle. |
@@ -108,7 +108,11 @@ distribution_owned:   # optional
 - Private git repositories work with no extra configuration; install shells out to the normal `git` binary.
 - `hermes completion <shell>` supports `bash`, `zsh`, `fish`, with completion for profile names and subcommands.
 - v1.0: the official page now calls a profile an "agent" in prose ("Agent Commands Reference"); the `hermes profile` command, `-p` / `--profile` flag and `profile.yaml` names are unchanged.
-- Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.3, retrieved 2026-12-13); `--isolated-auth` / `--no-credentials` from https://hermesagent.com/docs/reference/cli-commands.
+- Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23); `--isolated-auth` / `--no-credentials` from https://hermesagent.com/docs/reference/cli-commands.
+
+### v1.0.8 additions
+
+- `hermes profile create` flags: `--clone-channels` (also copies bot tokens; refused while a running multiplexed gateway serves the source), `--sync-imports`, `--isolated-auth`, `--no-credentials` (not combinable with `--clone*`).
 
 ## Related
 

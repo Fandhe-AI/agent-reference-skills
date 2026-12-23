@@ -64,11 +64,15 @@ hermes gateway status
 - Browser tool (`browser_exec`) is part of Hermes's Python environment. The self-contained MSIX ships the driver (`browser-harness`) and the pinned Chromium in its payload, signed with the app's certificate so Smart App Control allows it. Without the MSIX, Hermes launches the pinned Chromium that PM installs (`hermes pm install chromium` if missing); that build is unsigned and Smart App Control can block it. Set `browser.executable_path` to use another Chromium-family binary. Cloud browsers are selected in `hermes tools`. On Windows ARM64 the pinned Chromium is the x64 build and runs under x64 emulation. For timeouts run `hermes doctor` and `hermes pm doctor`; a slow first Chromium start can be given more time with `browser.command_timeout` (the launch timeout floor, in seconds).
 - Source note: the WSL2 guide states the dashboard `/chat` embedded terminal pane is WSL2-only, while this page states it works natively through ConPTY. The two pages differ; treat the native availability as dependent on a working `pywinpty`.
 - Adapted: the official page shows a plain `irm | iex` form and `& ([scriptblock]::Create((irm https://hermesagent.com/install.ps1))) -NonInteractive -Channel main` for options (v0.22.2: `-Branch main`); this page uses the canonical `hermesagent.com/install.ps1` URL and saves the script with `-OutFile` for review before running instead of piping into `iex`. The BOM pitfall above applies to the official scriptblock form.
-- Source: https://hermesagent.com/docs/user-guide/windows-native (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/windows-native (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): installer gains `-Channel stable|main` (default `stable`); `-Branch` still works. The `agent-browser` Node-version troubleshooting entry was removed from the v0.23.1 page, which now describes the browser tool as part of Hermes's Python environment.
+
+### v1.0.8 additions
+
+- `hermes gateway install` asks whether to start now and at login (both default yes). Hermes never autostarts `hermes dashboard` / `serve`; `hermes gateway migrate --backends` previews moving them.
 
 ## Related
 

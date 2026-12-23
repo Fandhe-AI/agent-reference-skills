@@ -54,11 +54,17 @@ worktrees:
 - Each worktree writes checkpoints under a different shadow hash derived from its path, so `/rollback` is independent per worktree.
 - Cleanup: `git worktree remove ../repo-feature` refuses with uncommitted changes unless forced; it does not delete the branch. `~/.hermes/checkpoints/` data is not pruned automatically on removal.
 - Avoid running Hermes from the bare repo root when using worktrees.
-- Source: https://hermesagent.com/docs/user-guide/git-worktrees (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/git-worktrees (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): on exit, v0.22.2 kept a worktree only if it had unpushed commits; v0.23.1 removes a clean, pushed tree and asks keep / archive / remove for dirty or unpushed trees, and adds the stale-worktree sweep with `hermes worktree list|prune|restore`.
+
+### v1.0.8 additions
+
+- A new worktree is refused unless `worktree_min_free_gb` (default 2) plus twice the checkout size stays free; `/worktree new --anyway [name]` or `hermes config set worktree_min_free_gb 0` bypasses it.
+- `hermes -w` on a terminal offers to run `hermes worktree prune --emergency`, create anyway, or cancel (exits 1 without a terminal). A subagent asked for a worktree falls back to the parent directory.
+- `hermes worktree list` (`ls`, `audit`) and `prune` accept `--repo`, `--json`; `prune` also `--dry-run`, `--older-than DAYS`, `--trees-only`.
 
 ## Related
 

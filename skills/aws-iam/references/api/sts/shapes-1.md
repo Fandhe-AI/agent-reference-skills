@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sts/service/2011-06-15/sts-2011-06-15.json
 ---
 
 # AWS Security Token Service data types (sts)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sts`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json#L4335-L4348 (shape `PolicyDescriptorType`, lines 4335-4348 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sts/service/2011-06-15/sts-2011-06-15.json#L4715-L4728 (shape `PolicyDescriptorType`, lines 4715-4728 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sts#PolicyDescriptorType": {
@@ -106,6 +106,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | no |  |  |
 
+### InvalidAttestationDocumentException
+
+- Kind: structure (error, client, HTTP 400)
+- Amazon Web Services STS can't use the attestation document in the request. The `reason` member says why. Correct the attestation document and then retry the request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | yes |  |  |
+| `reason` | [invalidAttestationDocumentReason](shapes-1.md#invalidattestationdocumentreason) | yes |  | Why Amazon Web Services STS can't use the attestation document. The value is one of the following:<br>- `providerNotFound` – Amazon Web Services STS has no attestation rules for the calling service, so the calling service can't attest workloads.<br>- `cannotParse` – The document is empty or isn't a single JSON object.<br>- `tooLarge` – The document is longer than 2,048 characters. This reason is also returned when the context assertion built from the document is too large to pass to `AssumeRole`.<br>- `invalidKey` – A key isn't in a valid format.<br>- `unexpectedAttestation` – The document contains a key that the calling service can't attest.<br>- `invalidValue` – The document has no keys, or a value is empty, isn't of the type that the key expects, or contains characters that aren't allowed.<br>- `duplicateKey` – Two keys are the same when you ignore case. This reason is also returned when the document repeats a key that the workload identity template uses.<br>- `unresolvedTemplateVariable` – The workload identity template uses an attested value that the document doesn't contain. |
+
 ### InvalidAuthorizationMessageException
 
 - Kind: structure (error, client, HTTP 400)
@@ -142,10 +152,29 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | no |  |  |
 
+### InvalidWorkloadIdentityConfigurationException
+
+- Kind: structure (error, client, HTTP 400)
+- Amazon Web Services STS can't issue a workload identity context because the workload identity template or workload identity provider has a configuration that Amazon Web Services STS can't use, or that doesn't work with the values in the request. The `reason` member says why. Ask the administrator of the resource to correct it, and then retry the request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | yes |  |  |
+| `reason` | [invalidWorkloadIdentityConfigurationReason](shapes-1.md#invalidworkloadidentityconfigurationreason) | yes |  | Why Amazon Web Services STS can't issue the context. The value is one of the following:<br>- `unrenderableTemplate` – Amazon Web Services STS can't build a valid workload identifier. For example, the template uses a condition key that isn't available for the request or that has more than one value, a value isn't a valid path segment, or the domain of the workload identity provider isn't a valid trust domain.<br>- `identifierTooLarge` – The workload identifier is longer than 256 characters.<br>- `caseOnlyDuplicateTagKeys` – The template has tag keys that differ only in case.<br>- `unsupportedTagKeyCharacters` – A tag key on the template contains a character that Amazon Web Services STS doesn't support. |
+
 ### JWTPayloadSizeExceededException
 
 - Kind: structure (error, client, HTTP 400)
 - The requested token payload size exceeds the maximum allowed size. Reduce the number of request tags included in the `GetWebIdentityToken` API call to reduce the token payload size.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### MalformedCertificateSigningRequestException
+
+- Kind: structure (error, client, HTTP 400)
+- The certificate signing request (CSR) isn't valid. The CSR is blank, isn't a valid PEM-encoded PKCS #10 request, has a signature that doesn't verify, or uses a key type or key size that the signer doesn't support. Correct the CSR and then retry the request.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -218,6 +247,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `message` | string | no |  |  |
 
+### RegionalSignerUnavailableException
+
+- Kind: structure (error, client, HTTP 404)
+- The workload identity provider has a signer of the requested type, but no signer in the Amazon Web Services Region that you sent the request to can sign it right now. This can happen for the following reasons:<br>- The signer isn't active yet. A newly added signer doesn't start signing until its scheduled start time. Retry the request after that time.<br>- The certificate authority (CA) that the signer uses for `GetCertificate` can't issue certificates in this Region, for example because you disabled the CA, it expired, or it doesn't exist in this Region. Make sure that the signing CA is active and properly configured, or ask your administrator to check its status.<br>- The account that owns the workload identity provider for `GetCertificate` isn't active. For example, the account is suspended or closed.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### ResourceNotFoundException
+
+- Kind: structure (error, client, HTTP 404)
+- The specified resource doesn't exist, or you don't have access to it. Verify that the resource identifier is correct and that you have permission to access the resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+| `ResourceId` | string | no |  | The identifier of the resource that wasn't found, as you specified it in the request. |
+| `ResourceType` | string | no |  | The type of the resource that wasn't found. |
+
 ### ScopedSession
 
 - Kind: structure
@@ -232,6 +281,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 - Kind: structure (error, client, HTTP 403)
 - The requested token duration would extend the session beyond its original expiration time. You cannot use this operation to extend the lifetime of a session beyond what was granted when the session was originally created.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### SignerNotConfiguredException
+
+- Kind: structure (error, client, HTTP 404)
+- The workload identity provider for the calling session doesn't have a signer for the type of credential that you requested. To call `GetCertificate`, the provider must have an X.509 signer. To call `GetWebIdentityToken` with a `TokenType` of `JWT_SVID`, the provider must have a JWT signer. Add a signer of that type to the provider, or ask your administrator to add one, and then retry the request.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -256,6 +314,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `IdentityProvider` | map<string, string> | no |  | The session's `aws:TransactionContext/IdentityProvider/*` keys, keyed by the part of the key name after `aws:TransactionContext/IdentityProvider/`. Each value is up to 128 characters.<br>The number of entries is bounded twice. IAM limits how many keys a context provider maps when you configure it on the identity provider, and Amazon Web Services STS rejects a session whose session token exceeds the maximum size with `PackedPolicyTooLarge`. |
 
+### TrustBundleEntry
+
+- Kind: structure
+- A SPIFFE trust bundle and the trust domain that it belongs to.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `TrustDomain` | string | yes |  | The SPIFFE trust domain that the trust bundle is for, for example `example.org`. The SPIFFE IDs of workloads in this trust domain begin with `spiffe://` followed by the trust domain. |
+| `Bundle` | string | yes |  | The SPIFFE trust bundle for the trust domain, as a JSON document. The document is a JSON Web Key (JWK) Set, as defined in [RFC 7517](https://tools.ietf.org/html/rfc7517), with the following members:<br>- `spiffe_refresh_hint` – How often, in seconds, to get the trust bundle again.<br>- `keys` – The public keys for the trust domain. A key with a `use` value of `x509-svid` verifies X509-SVIDs, and its `x5c` member contains the root certificate authority (CA) certificate. A key with a `use` value of `jwt-svid` verifies JWT-SVIDs, and its `kid` member matches the `kid` header of the JWT-SVIDs that it signs.<br>For more information, see [SPIFFE Trust Domain and Bundle](https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Trust_Domain_and_Bundle.md). |
+
 ### TrustedIdentityPropagationContext
 
 - Kind: structure
@@ -266,6 +334,32 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `OriginIdentity` | [OriginIdentity](shapes-1.md#originidentity) | no |  | The identity of the end user on whose behalf the session acts. |
 | `TransactionContext` | [TransactionContext](shapes-1.md#transactioncontext) | no |  | Additional claims about the request that the identity provider asserted. |
 
+### invalidAttestationDocumentReason
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `providerNotFound` |  |
+| `cannotParse` |  |
+| `duplicateKey` |  |
+| `invalidKey` |  |
+| `invalidValue` |  |
+| `tooLarge` |  |
+| `unexpectedAttestation` |  |
+| `unresolvedTemplateVariable` |  |
+
+### invalidWorkloadIdentityConfigurationReason
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `unrenderableTemplate` |  |
+| `identifierTooLarge` |  |
+| `caseOnlyDuplicateTagKeys` |  |
+| `unsupportedTagKeyCharacters` |  |
+
 ### webIdentityTokenSubjectModeType
 
 - Kind: enum
@@ -275,9 +369,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AWSIdentity` |  |
 | `OriginIdentity` |  |
 
+### webIdentityTokenTypeType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `AWSIdentity` |  |
+| `JWT_SVID` |  |
+
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sts/service/2011-06-15/sts-2011-06-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sts/service/2011-06-15/sts-2011-06-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
