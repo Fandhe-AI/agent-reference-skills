@@ -353,6 +353,20 @@ export default {
 
 `ingest()` rejects the call if any span is not an agent span or if agent tracing is not turned on for your account.
 
+### View, sample, and export
+
+- Open the Agents tab in the Cloudflare dashboard. The overview shows each agent's model, session count, runs, and total token usage. A trace can be inspected as Activity (session replay; what appears depends on content recording settings) or Timeline (trace waterfall). Session replay does not display images.
+- If a trace is missing, allow a few minutes for indexing, and confirm that agent tracing is turned on in Observability settings, that the deployed Worker has the `otlp` binding, and that model calls go through the integration you configured.
+- To query traces from your terminal or coding agent, use `cf sql query` or `cf o11y agents traces` in the Cloudflare CLI (`cf`), or call the SQL API:
+
+```sh
+cf o11y agents traces list
+cf o11y agents traces events <TRACE_ID>
+```
+
+- Sampling: set the sample rate for agent traces in your account's Observability settings. By default, every run is traced. Cloudflare samples by trace ID so each run is kept or dropped as a whole. The sampling rate for Workers traces in your Worker configuration does not apply to agent traces.
+- Export: spans follow the OpenTelemetry GenAI semantic conventions. To send agent traces to an external destination, create an OpenTelemetry destination for traces and select it in your agent tracing settings. You can store them in Cloudflare, export them, or both. Exported spans include the content you record.
+
 ## Options / Props
 
 ### Content recording
@@ -423,20 +437,6 @@ For Think, `wrapAISDK()`, and `piTracing()`, override a field by setting `agentN
 | `gen_ai.conversation.id` | string | — | The conversation, session, or thread identifier. |
 
 Add these to the `invoke_agent` and `chat` spans. Add `gen_ai.request.model`, `gen_ai.response.model`, `gen_ai.provider.name`, `gen_ai.usage.input_tokens`, and `gen_ai.usage.output_tokens` to `chat` spans to display the model and token usage. To record content, add `gen_ai.input.messages`, `gen_ai.output.messages`, `gen_ai.system_instructions`, and `gen_ai.tool.definitions` to `chat` spans, and `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` to `execute_tool` spans. Only record content that is safe to store.
-
-### View, sample, and export
-
-- Open the Agents tab in the Cloudflare dashboard. The overview shows each agent's model, session count, runs, and total token usage. A trace can be inspected as Activity (session replay; what appears depends on content recording settings) or Timeline (trace waterfall). Session replay does not display images.
-- If a trace is missing, allow a few minutes for indexing, and confirm that agent tracing is turned on in Observability settings, that the deployed Worker has the `otlp` binding, and that model calls go through the integration you configured.
-- To query traces from your terminal or coding agent, use `cf sql query` or `cf o11y agents traces` in the Cloudflare CLI (`cf`), or call the SQL API:
-
-```sh
-cf o11y agents traces list
-cf o11y agents traces events <TRACE_ID>
-```
-
-- Sampling: set the sample rate for agent traces in your account's Observability settings. By default, every run is traced. Cloudflare samples by trace ID so each run is kept or dropped as a whole. The sampling rate for Workers traces in your Worker configuration does not apply to agent traces.
-- Export: spans follow the OpenTelemetry GenAI semantic conventions. To send agent traces to an external destination, create an OpenTelemetry destination for traces and select it in your agent tracing settings. You can store them in Cloudflare, export them, or both. Exported spans include the content you record.
 
 ## Notes
 
