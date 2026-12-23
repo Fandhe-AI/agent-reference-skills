@@ -19,7 +19,7 @@ Windows AI Foundry を中心とした Windows 上の AI/ML 開発機能の公式
 
 対象版: MS Learn 取得日 2026-12-23 / 2026-12-10 以前 (en-us、各ページ Notes の Source 行)、公式ソース `MicrosoftDocs/windows-ai-docs` コミット `07040c3`、Windows ML 2.6.93 stable (ORT 1.30.1) / Windows ML Runtime API・Task APIs・CGC backend 2.9.42-experimental (ORT 1.30.1)、winml-cli 0.5.0、Windows App SDK 2.6.4 (Phi Silica のトークン不要アクセスの下限)、Foundry Local CLI は preview (新 `server` コマンド体系)。
 
-未追従 (2026-12-23 時点): Windows ML の platform card (`cards/windows-ml-platform-card`) はページ無し。VSR の device-selection ページは専用ページ無し (video-scaler.md に要点のみ)。`winml-cli-samples.md` の `windowsml==2.7.2021a0` は当該公式サンプルページの記載どおり (2.9.42a0 へ未更新)。出典行の無いページと取得日が 2026-12-23 より前のページは、今回の差分確認で変更が無いと判断したものを含め全文は再確認していない。
+未追従 (2026-12-23 時点): Windows ML の platform card (`cards/windows-ml-platform-card`) はページ無し。VSR の device-selection ページは専用ページ無し (video-scaler.md に要点のみ)。`winml-cli-samples.md` の `windowsml==2.7.2021a0` は当該公式サンプルページの記載どおり (2.9.42a0 へ未更新)。出典行の無いページと取得日が 2026-12-23 より前のページは、上流の差分 (`9c12477`..`07040c3`) を確認して必要な箇所を反映したが、全文は再確認していない。上流の `get-help`、PyTorch / ML.NET チュートリアル、`models/get-started-*` は対応ページ無し。
 
 ## ディレクトリ構成
 

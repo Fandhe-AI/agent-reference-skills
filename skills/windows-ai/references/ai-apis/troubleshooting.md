@@ -21,7 +21,7 @@ Diagnostic checklist for Windows AI API hardware/software requirements, Limited 
 | Phi Silica | Copilot+ PC (NPU), or a Windows 11 device with a supported GPU (NVIDIA RTX 30 series+ with 6+ GB vRAM; AMD Radeon with latest driver) |
 | Text Recognition (OCR) | Copilot+ PC (NPU) |
 | Speech Recognition | Copilot+ PC (NPU), or a device meeting recommended CPU specs |
-| Video Super Resolution | Copilot+ PC (NPU), or a device meeting recommended CPU specs |
+| Video Super Resolution | Copilot+ PC (NPU), a device with a supported GPU, or a CPU device, depending on the scenario |
 | Imaging APIs | Copilot+ PC (NPU) |
 
 ## Notes

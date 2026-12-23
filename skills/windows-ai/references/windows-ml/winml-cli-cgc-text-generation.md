@@ -54,14 +54,6 @@ winml perf -m models\qwen2.5-0.5b-instruct-q4_k_m.gguf --backend cgc `
 | --- | --- |
 | `--ep`, `--ep-options`, `--input-data`, `--module`, `--submodel`, `--evidence`, `--memory-backend dxgi`, `--etw-tracing`, `--warmup-seconds` | `--precision`, `--task`, `--compile`, `--op-tracing`, `--duration`, `--batch-size`, `--monitor`, `--config` |
 
-### Checkpoint folder contents
-
-`config.json`, safetensors weights (one `*.safetensors`, or `model.safetensors.index.json` with every shard), `tokenizer.json`, `tokenizer_config.json`. Review a model's license before downloading it.
-
-### Report
-
-JSON goes to `~/.cache/winml/perf/<name>/<timestamp>.json` unless `--output`. `schema_version: 3`; `benchmark_info.runtime` / `backend` = `winml-runtime` / `cgc`, `api` `windowsml.tasks`, `experimental` `true`, `ep` `null`, plus `adapter`, `context_length`, `vocabulary_size`, `program_cache_dir`, `stop_reason`. `load.session_create_duration_ms` is the first session (GPU compile, or cache load). `weight_upload_*` and the GPU memory baseline, peak, and load/total deltas are `null`; `_mb` fields are MiB.
-
 ## Notes
 
 - **Experimental**, not supported for production use. Requires Windows 11 version 24H2 or later, x64, Python 3.11, a hardware GPU, winml-cli 0.5.0+, and the compatible experimental `windowsml` package; this path doesn't use a llama.cpp package.
@@ -71,6 +63,14 @@ JSON goes to `~/.cache/winml/perf/<name>/<timestamp>.json` unless `--output`. `s
 - The official page's numeric examples were recorded with Windows ML `2.8.183.dev0` and Windows ML CLI `0.4.0` on one machine (RTX 5080) and aren't performance or compatibility guarantees. There a split GGUF model and an encoder-only checkpoint failed with "cannot run this model".
 - A run that reports `text generation needs windowsml 2.8.183.dev0 or newer` names a CLI API floor, not the recommended release.
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/samples/text-generation-gpu (retrieved 2026-12-23; page updated 2026-11-20)
+
+### Checkpoint folder contents
+
+`config.json`, safetensors weights (one `*.safetensors`, or `model.safetensors.index.json` with every shard), `tokenizer.json`, `tokenizer_config.json`. Review a model's license before downloading it.
+
+### Report
+
+JSON goes to `~/.cache/winml/perf/<name>/<timestamp>.json` unless `--output`. `schema_version: 3`; `benchmark_info.runtime` / `backend` = `winml-runtime` / `cgc`, `api` `windowsml.tasks`, `experimental` `true`, `ep` `null`, plus `adapter`, `context_length`, `vocabulary_size`, `program_cache_dir`, `stop_reason`. `load.session_create_duration_ms` is the first session (GPU compile, or cache load). `weight_upload_*` and the GPU memory baseline, peak, and load/total deltas are `null`; `_mb` fields are MiB.
 
 ## Related
 
