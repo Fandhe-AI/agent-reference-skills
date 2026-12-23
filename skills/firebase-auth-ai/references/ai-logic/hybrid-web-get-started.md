@@ -137,22 +137,23 @@ run();
 | --- | --- |
 | `PREFER_ON_DEVICE` | On-device model if available, otherwise the cloud-hosted model |
 | `ONLY_ON_DEVICE` | On-device model if available, otherwise throws |
-| `PREFER_IN_CLOUD` | Cloud-hosted model if available, otherwise the on-device model |
+| `PREFER_IN_CLOUD` | Cloud-hosted model if available, otherwise the on-device model if it is ready |
 | `ONLY_IN_CLOUD` | Cloud-hosted model if available, otherwise throws |
 
 ### Behavior while the on-device model downloads
 
 | Mode | Requests sent before the download completes |
 | --- | --- |
-| `ONLY_ON_DEVICE` | Wait for the download, then run on device (may take minutes) |
+| `ONLY_ON_DEVICE` | Wait for the download, then run on device (may take minutes). Throws if `initializeDeviceModel()` was not called |
 | `PREFER_IN_CLOUD`, `PREFER_ON_DEVICE` | Do not wait; fall back to the cloud-hosted model |
-| `ONLY_IN_CLOUD` | Fall back to the cloud-hosted model |
+| `ONLY_IN_CLOUD` | Use the cloud-hosted model, as always |
 
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/hybrid/web/get-started (retrieved 2026-12-23)
 - On-device inference supports only single-turn text generation (not chat): text, or text and images, including structured output. It has a maximum of 9216 tokens and needs free storage for the model.
 - Benefits of on-device inference: privacy, local context, no inference cost, offline use.
+- The "if it is ready" and "throws" conditions are from the source of `@firebase/ai` 3.2.0. `PREFER_IN_CLOUD` falls back only after network errors, general request errors, or a disabled API, not after every failure.
 - The default cloud-hosted model is `gemini-3.5-flash-lite`.
 - Do not add `localhost` to the reCAPTCHA allowed domains. Do not commit the debug token or ship it or a debug build in production; register a production attestation provider before release (see [Protect AI Logic with App Check](./app-check.md)).
 - `firebaseApp` in the debug snippet comes from `initializeApp`; `initializeAppCheck` is imported from `firebase/app-check`.

@@ -133,13 +133,14 @@ try {
 | `startChat({ history, generationConfig })` | Starts a chat session, optionally with prior turns |
 | `sendMessage(parts)` | Sends a new `user` message and returns the response |
 | `sendMessageStream(parts)` | Same, returning a `stream` of chunks |
-| `role: "user"` | Provides prompts. Default of `sendMessage()`, which throws if another role is passed |
+| `role: "user"` | Provides prompts; usable in `history`. `sendMessage()` always sends this role and takes no role argument |
 | `role: "model"` | Provides responses; usable in `history` |
 
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/chat (retrieved 2026-12-23)
 - For `gemini-helium`, `gemini-4-hydrogen`, `gemini-4-neon`, `gemini-4-argon`, `gemini-4-carbon`, `gemini-3.5-flash-lite`, and the `gemini-3.x-flash` models except `gemini-3.5-flash`, prefilling model turns is not supported: a request whose last non-empty turn is a `model` turn fails with a 400 error.
+- Corrected: the official page says that `user` is the default role of `sendMessage()` and that it throws for another role. In `@firebase/ai` 3.2.0, `sendMessage(request, singleRequestOptions)` accepts a string or parts, has no role parameter, and sends all parts, including function responses, as `user`.
 - Image output is supported by Nano Banana models (such as `gemini-nano-banana-3`), not by general-use Gemini models. Keep all turns of a chat on the same model; thought signatures of `gemini-nano-banana-3` are not compatible with earlier Nano Banana models.
 - Code here uses the Gemini Developer API. For the Agent Platform Gemini API, the official page replaces `GoogleAIBackend` with `AgentPlatformBackend`.
 - The image editing excerpt also needs `ResponseModality`, imported from `firebase/ai` together with `getAI`, `getGenerativeModel`, and `GoogleAIBackend`.

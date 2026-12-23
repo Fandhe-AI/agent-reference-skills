@@ -72,7 +72,7 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 
 - Put a single image, video, or PDF before the text prompt. For text detection in an image, use one image per prompt.
 - Use higher-resolution, correctly rotated, sharp images, and include a few examples in the prompt. For long documents, split them into several PDFs; prefer PDFs with real text over scans.
-- Ask for timestamps in the format described in "Timestamp format" for video with audio. To get accurate timestamps for audio-only files, configure `audio_timestamp` in `generation_config`.
+- Ask for timestamps in the format described in "Timestamp format" for video with audio. For audio-only files, the official page requires `audio_timestamp` in `generation_config`, which the web SDK types do not have (see above), so do not rely on exact timestamps there.
 - Models refuse content that violates safety policies, are not precise at locating or counting objects, and may hallucinate on handwriting or low-quality images. They are not suitable for medical images or advice, or for identifying non-celebrities. Non-speech sounds may be misrecognized.
 
 ## Related

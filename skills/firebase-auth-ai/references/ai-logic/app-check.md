@@ -58,7 +58,7 @@ const ai = getAI(firebaseApp, {
 - Enforce App Check as early as possible, before you commit the app to a public source repository, share it, or make it public. All app versions that use Firebase AI Logic need it.
 - The Firebase AI Logic API (`firebasevertexai.googleapis.com`) must be enabled in the project.
 - Limited-use tokens have a fixed TTL of 5 minutes and are not cached. If you only enable them without enforcing replay protection, they can be re-used until they expire, and session tokens are still accepted.
-- Consider controlling limited-use tokens with a Remote Config parameter rather than hard-coding the setting.
+- Consider controlling limited-use tokens with a Remote Config parameter rather than hard-coding the setting. Read the value before the first `getAI()` call: in `@firebase/ai` 3.2.0 the option is fixed when the instance for an app and backend is created, and a later `getAI()` call with a different value throws.
 - `firebaseApp` and `app` are your Firebase app; import `getAI` and `GoogleAIBackend` from `firebase/ai`. With the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
 - App Check does not authenticate users.
 - For the `403 PERMISSION_DENIED` errors that App Check causes, see [Error codes](./error-codes.md).
