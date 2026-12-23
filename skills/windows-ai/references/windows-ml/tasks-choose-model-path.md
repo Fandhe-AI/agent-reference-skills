@@ -149,7 +149,7 @@ With greedy decoding the text stays the same apart from a rare near tie between 
 
 ### llama.cpp engine
 
-- Query the runtime for `IWinMLLlamaModelLoader` (`Runtime.load_llama_model` in Python), load the model and optionally a smaller draft model (same tokenizer, same loader), then call `SetModel` (the tokenizer is read from the GGUF file).
+- Query the runtime for `IWinMLLlamaModelLoader` (`Runtime.load_llama_model` in Python), load the model and optionally a smaller draft model (same tokenizer, same loader), then call `SetModel`, passing the draft model in the model options and selecting the `DRAFT_MODEL` speculative method (the tokenizer is read from the GGUF file).
 - The backend is app-local. Without the payload `SetModel` succeeds but the first `CreateSession` fails with `HRESULT_FROM_WIN32(ERROR_FILE_NOT_FOUND)`. C++: reference NuGet `Microsoft.Windows.AI.MachineLearning.LibLlama.Core` (experimental channel in 2.9, llama.cpp build 11847). Python: install `windowsml-llama-core` `2.9.42a0`, matching the `windowsml` wheel.
 - The package has only a CPU backend. For GPU, build a ggml backend (such as CUDA or Vulkan) for the same llama.cpp build and backend API version and place it next to the app; without it `CreateSession` for a GPU target fails with `HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED)`. Rebuild it after updating the package.
 - GGUF files using the `W3_G32` tensor type of earlier Windows ML releases no longer load; requantize with a standard llama.cpp type.
