@@ -132,7 +132,7 @@ skills/aws-lambda/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`lambda-web` は `models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json`、`lambda-core` は `models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json`、`lambda-microvms` は `models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json`、`lambda` は `models/lambda/service/2015-03-31/lambda-2015-03-31.json`（Apache-2.0）
+- API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。各モデルは `models/<model>/service/<version>/<model>-<version>.json`
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（`lambda-edge`）: Amazon CloudFront Developer Guide (`https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/`) の Lambda@Edge 章の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
