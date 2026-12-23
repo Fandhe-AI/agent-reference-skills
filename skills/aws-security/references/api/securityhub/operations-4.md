@@ -1,14 +1,364 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
-# AWS SecurityHub operations (securityhub) (part 4/4)
+# AWS SecurityHub operations (securityhub) (part 4/5)
 
 ## Signature / Usage
 
 Operations of `securityhub` (sdkId `SecurityHub`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
 ## Options / Props
+
+### `CreateProviderDeployment`
+
+- Creates a provider deployment. A provider deployment is a configuration that you can deploy to the accounts in your organization. It deploys one capability of an Extended plan product.<br>Only the Security Hub delegated administrator account can call this operation. For more information, see [Deploying Extended plan products with auto deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html) in the Security Hub User Guide.
+- HTTP: `POST /providerdeployments` (success 201)
+- CLI: `aws securityhub create-provider-deployment`
+- boto3: `create_provider_deployment` (client `securityhub`)
+- IAM actions: `securityhub:CreateProviderDeployment`
+
+Request (`CreateProviderDeploymentRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `TenantId` | string | body | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant to create the deployment for. The tenant must be in your account. |
+| `CapabilityId` | string | body | yes | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability to include in the provider deployment. The capability must belong to the product of the tenant that you specify in `TenantId`. For the capabilities of each product, see [Supported products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products) in the Security Hub User Guide. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body | yes |  | The organizational units (OUs) or the organization root to deploy to. |
+| `TargetRegions` | list<string> | body | yes | length 1..50 | The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | no | length 0..100 | Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template. For the parameters of each capability, see [Tenant data and deployment parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys) in the Security Hub User Guide. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body | no |  | Specifies whether Security Hub starts the deployment automatically. If the value is `ENABLED`, Security Hub starts the deployment after the provider completes the provisioning. If the value is `DISABLED`, you start the deployment with `StartProviderDeployment`. |
+| `InvokerRoleArn` | string | body | yes | length 20..2048 | The ARN of the deployment invoker role. The principal that calls this operation must have `iam:PassRole` permission on this role. For more information, see [Prerequisites for auto deployment of Extended plan products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html) in the Security Hub User Guide. |
+| `CrossAccountRoleArns` | list<string> | body | no | length 0..1 | The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If the capability deploys from the management account, you must specify this parameter. Otherwise, don't specify it. For the account that each capability deploys from, see [Supported products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products) in the Security Hub User Guide. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+| `Tags` | map<string, string> | body | no | length 1..50 | The tags to add to the provider deployment. |
+
+Response (`CreateProviderDeploymentResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant that the deployment is for. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the deployment is for. |
+| `CapabilityId` | string | body | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability that the deployment deploys. |
+| `CapabilityVersion` | string | body | length 1..64 | The version of the capability template that the deployment uses. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body |  | The organizational units (OUs) or the organization root that the deployment targets. |
+| `TargetRegions` | list<string> | body | length 1..50 | The Amazon Web Services Regions that the deployment targets. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | length 0..100 | The values that you specified for the parameters of the capability template. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body |  | Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning. |
+| `InvokerRoleArn` | string | body | length 20..2048 | The ARN of the deployment invoker role. |
+| `CrossAccountRoleArns` | list<string> | body | length 0..1 | The ARN of the management account role. This parameter is present only if the deployment uses a management account role. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | body |  | The status of the deployment. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide. |
+| `DeploymentStatusReason` | string | body | length 0..1024 | Describes why the deployment is in a failed status. This parameter is present when `DeploymentStatus` is `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or `DELETE_FAILED`. |
+| `DeploymentResourceArn` | string | body | length 20..2048 | The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time. |
+| `DeploymentRequestToken` | string | body | pattern `\S` | The `ClientRequestToken` that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation. |
+| `StartedAt` | timestamp | body |  | The date and time when the most recent deployment started.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `CreatedAt` | timestamp | body |  | The date and time when the deployment was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the deployment was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `CreateProviderTenant`
+
+- Creates a provider tenant for an Extended plan product. A provider tenant registers your organization with the provider of the product. Security Hub sends the tenant data to the provider, and the provider provisions your tenant.<br>Only the Security Hub delegated administrator account can call this operation. Your organization can have only one tenant for each product. For more information, see [Deploying Extended plan products with auto deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html) in the Security Hub User Guide.
+- HTTP: `POST /providertenants` (success 201)
+- CLI: `aws securityhub create-provider-tenant`
+- boto3: `create_provider_tenant` (client `securityhub`)
+- IAM actions: `securityhub:CreateProviderTenant`
+
+Request (`CreateProviderTenantRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `ProductId` | string | body | yes | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product. Your account must be subscribed to the product. |
+| `TenantData` | list<[TenantDataItem](shapes-9.md#tenantdataitem)> | body | no | length 0..20 | The provider sign-up information, as a list of key-value pairs. The product sets the keys that it requires and the format of each value. You can specify up to 20 items. You can't change the tenant data after you create the tenant. For the keys that each product requires, see [Tenant data and deployment parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys) in the Security Hub User Guide. |
+| `KmsEncryptionKeyId` | string | body | no | length 1..2048; pattern `^[a-zA-Z0-9:/_-]+$` | The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:<br>- The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`<br>- The key ARN, for example `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`<br>- The alias name, for example `alias/ExampleAlias`<br>- The alias ARN, for example `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`<br>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. If you specify this parameter, you must also specify `TenantData`. For more information, see [Key requirements](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements) in the Security Hub User Guide. |
+| `EncryptionKeyType` | [EncryptionKeyType](shapes-9.md#encryptionkeytype) | body | no |  | The type of key that Security Hub uses to encrypt the tenant data. If you specify `CUSTOMER_MANAGED_KEY`, you must also specify `KmsEncryptionKeyId`. If you specify `AWS_OWNED_KEY`, don't specify `KmsEncryptionKeyId`.<br>If you don't specify this parameter and you specify `KmsEncryptionKeyId`, Security Hub uses `CUSTOMER_MANAGED_KEY`. If you specify neither parameter, Security Hub uses `AWS_OWNED_KEY`. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+| `Tags` | map<string, string> | body | no | length 1..50 | The tags to add to the provider tenant. |
+
+Response (`CreateProviderTenantResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider tenant. |
+| `TenantArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider tenant. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the tenant is for. |
+| `TenantData` | list<[TenantDataItem](shapes-9.md#tenantdataitem)> | body | length 0..20 | The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant. |
+| `EncryptionKeyType` | [EncryptionKeyType](shapes-9.md#encryptionkeytype) | body |  | The type of key that Security Hub uses to encrypt the tenant data. |
+| `KmsEncryptionKeyArn` | string | body | length 20..2048 | The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if `EncryptionKeyType` is `CUSTOMER_MANAGED_KEY`. |
+| `TenantStatus` | [TenantStatus](shapes-9.md#tenantstatus) | body |  | The status of the tenant. For the meaning of each status, see [Tenant statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status) in the Security Hub User Guide. |
+| `TenantStatusReason` | string | body | length 0..1024 | Describes why the tenant is in a failed status. This parameter is present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`. |
+| `CreatedAt` | timestamp | body |  | The date and time when the tenant was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the tenant was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `DeleteProviderDeployment`
+
+- Deletes a provider deployment and the resources that it deployed to the accounts in your organization. The deletion runs asynchronously. To check the progress, call `GetProviderDeployment`.<br>Only the Security Hub delegated administrator account can call this operation. You can't delete a deployment if its status is `DEPLOYING` or `DELETING`. If you started the deployment before, you also can't delete it if its status is `CAPABILITY_PROVISIONING_IN_PROGRESS`. For more information, see [Deleting a deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-deployment) in the Security Hub User Guide.
+- HTTP: `DELETE /providerdeployments/{DeploymentId}` (success 202)
+- CLI: `aws securityhub delete-provider-deployment`
+- boto3: `delete_provider_deployment` (client `securityhub`)
+- IAM actions: `securityhub:DeleteProviderDeployment`
+
+Request (`DeleteProviderDeploymentRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DeploymentId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider deployment to delete. |
+| `ClientToken` | string | query `ClientToken` | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`DeleteProviderDeploymentResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | body |  | The status of the deployment after the delete request. For a new request, the value is `DELETING` if you started the deployment before, or `DELETED` if you didn't. For a repeated request with the same `ClientToken`, the value is the current status. |
+| `DeploymentStatusReason` | string | body | length 0..1024 | Describes why the deletion failed. This parameter is present when `DeploymentStatus` is `DELETE_FAILED`. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `DeleteProviderTenant`
+
+- Deletes a provider tenant. Security Hub tells the provider to remove your sign-up. Delete all provider deployments of the tenant before you delete the tenant.<br>Only the Security Hub delegated administrator account can call this operation. You can't delete a tenant if its status is `PROVIDER_PROVISIONING_IN_PROGRESS`. For more information, see [Deleting a tenant](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-delete.html#securityhub-v2-extended-plan-deployment-delete-tenant) in the Security Hub User Guide.
+- HTTP: `DELETE /providertenants/{TenantId}` (success 200)
+- CLI: `aws securityhub delete-provider-tenant`
+- boto3: `delete_provider_tenant` (client `securityhub`)
+- IAM actions: `securityhub:DeleteProviderTenant`
+
+Request (`DeleteProviderTenantRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `TenantId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant to delete. |
+| `ClientToken` | string | query `ClientToken` | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`DeleteProviderTenantResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider tenant. |
+| `TenantArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider tenant. |
+| `TenantStatus` | [TenantStatus](shapes-9.md#tenantstatus) | body |  | The status of the tenant after the delete request. The value is `DELETED`. |
+| `TenantStatusReason` | string | body | length 0..1024 | The cause of the current status, if one is available. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `GetProviderDeployment`
+
+- Returns the details of a provider deployment, including its status. Only the Security Hub delegated administrator account that owns the deployment can call this operation. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide.
+- HTTP: `GET /providerdeployments/{DeploymentId}` (success 200)
+- CLI: `aws securityhub get-provider-deployment`
+- boto3: `get_provider_deployment` (client `securityhub`)
+- IAM actions: `securityhub:GetProviderDeployment`
+- Read-only
+
+Request (`GetProviderDeploymentRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DeploymentId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider deployment to retrieve. |
+
+Response (`GetProviderDeploymentResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant that the deployment is for. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the deployment is for. |
+| `CapabilityId` | string | body | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability that the deployment deploys. |
+| `CapabilityVersion` | string | body | length 1..64 | The version of the capability template that the deployment uses. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body |  | The organizational units (OUs) or the organization root that the deployment targets. |
+| `TargetRegions` | list<string> | body | length 1..50 | The Amazon Web Services Regions that the deployment targets. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | length 0..100 | The values that you specified for the parameters of the capability template. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body |  | Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning. |
+| `InvokerRoleArn` | string | body | length 20..2048 | The ARN of the deployment invoker role. |
+| `CrossAccountRoleArns` | list<string> | body | length 0..1 | The ARN of the management account role. This parameter is present only if the deployment uses a management account role. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | body |  | The status of the deployment. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide. |
+| `DeploymentStatusReason` | string | body | length 0..1024 | Describes why the deployment is in a failed status. This parameter is present when `DeploymentStatus` is `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or `DELETE_FAILED`. |
+| `DeploymentResourceArn` | string | body | length 20..2048 | The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time. |
+| `DeploymentRequestToken` | string | body | pattern `\S` | The `ClientRequestToken` that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation. |
+| `StartedAt` | timestamp | body |  | The date and time when the most recent deployment started.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `CreatedAt` | timestamp | body |  | The date and time when the deployment was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the deployment was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `GetProviderTenant`
+
+- Returns the details of a provider tenant, including the tenant data.<br>The Security Hub delegated administrator account that owns the tenant can call this operation. The provider of the product can also call it through the tenant access role. For more information, see [Prerequisites for auto deployment of Extended plan products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html) in the Security Hub User Guide.<br>If the customer managed key that encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a `ConflictException`. For how to restore access, see [Key availability](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability) in the Security Hub User Guide.
+- HTTP: `GET /providertenants/{TenantId}` (success 200)
+- CLI: `aws securityhub get-provider-tenant`
+- boto3: `get_provider_tenant` (client `securityhub`)
+- IAM actions: `securityhub:GetProviderTenant`
+- Read-only
+
+Request (`GetProviderTenantRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `TenantId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant to retrieve. |
+
+Response (`GetProviderTenantResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider tenant. |
+| `TenantArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider tenant. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the tenant is for. |
+| `TenantData` | list<[TenantDataItem](shapes-9.md#tenantdataitem)> | body | length 0..20 | The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant. |
+| `EncryptionKeyType` | [EncryptionKeyType](shapes-9.md#encryptionkeytype) | body |  | The type of key that Security Hub uses to encrypt the tenant data. |
+| `KmsEncryptionKeyArn` | string | body | length 20..2048 | The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if `EncryptionKeyType` is `CUSTOMER_MANAGED_KEY` and you call the operation from the delegated administrator account. The response to the provider doesn't include this parameter. |
+| `TenantStatus` | [TenantStatus](shapes-9.md#tenantstatus) | body |  | The status of the tenant. For the meaning of each status, see [Tenant statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status) in the Security Hub User Guide. |
+| `TenantStatusReason` | string | body | length 0..1024 | Describes why the tenant is in a failed status. This parameter is present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`. |
+| `CreatedAt` | timestamp | body |  | The date and time when the tenant was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the tenant was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `GetProviderTenant`, lines 34293-34318 of the model file, verbatim): To get the details of a provider tenant
+
+```json
+          {
+            "title": "To get the details of a provider tenant",
+            "documentation": "The following example retrieves a provider tenant that the provider has provisioned.",
+            "input": {
+              "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+            },
+            "output": {
+              "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "ProductId": "prod-1234567890abc",
+              "TenantData": [
+                {
+                  "Key": "CompanyName",
+                  "Value": "AnyCompany"
+                },
+                {
+                  "Key": "AdminEmail",
+                  "Value": "mary_major@example.com"
+                }
+              ],
+              "EncryptionKeyType": "AWS_OWNED_KEY",
+              "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+              "CreatedAt": "2026-12-14T18:04:11Z",
+              "UpdatedAt": "2026-12-14T18:06:30Z"
+            }
+          }
+```
+
+### `ListProviderDeployments`
+
+- Returns a list of the provider deployments in your account. The results don't include deleted deployments. Only the Security Hub delegated administrator account can call this operation.
+- HTTP: `GET /providerdeployments` (success 200)
+- CLI: `aws securityhub list-provider-deployments`
+- boto3: `list_provider_deployments` (client `securityhub`)
+- IAM actions: `securityhub:ListProviderDeployments`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `ProviderDeployments`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListProviderDeploymentsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `TenantId` | string | query `TenantId` | no | length 1..64; pattern `^[a-z0-9]{1,64}$` | Filters the results to deployments for the specified provider tenant. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100 | The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25. |
+| `NextToken` | string | query `NextToken` | no |  | The token required for pagination. On your first call, set the value of this parameter to `NULL`. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results. |
+
+Response (`ListProviderDeploymentsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `ProviderDeployments` | list<[ProviderDeploymentSummary](shapes-9.md#providerdeploymentsummary)> | body |  | The provider deployments in your account, as `ProviderDeploymentSummary` objects. |
+| `NextToken` | string | body |  | The pagination token to use to request the next page of results. Otherwise, this parameter is null. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `ListProviderDeployments`, lines 38232-38256 of the model file, verbatim): To list the provider deployments of a provider tenant
+
+```json
+          {
+            "title": "To list the provider deployments of a provider tenant",
+            "documentation": "The following example lists the provider deployments of one provider tenant.",
+            "input": {
+              "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+              "MaxResults": 10
+            },
+            "output": {
+              "ProviderDeployments": [
+                {
+                  "DeploymentId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                  "DeploymentArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-deployment/0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+                  "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                  "ProductId": "prod-1234567890abc",
+                  "CapabilityId": "BASE_NATIVE",
+                  "CapabilityVersion": "1.0",
+                  "DeploymentStatus": "DEPLOYED",
+                  "AutoDeploymentMode": "DISABLED",
+                  "CreatedAt": "2026-12-14T18:10:00Z",
+                  "UpdatedAt": "2026-12-14T18:32:45Z",
+                  "StartedAt": "2026-12-14T18:20:00Z"
+                }
+              ]
+            }
+          }
+```
+
+### `ListProviderTenants`
+
+- Returns a list of the provider tenants in your account. The results don't include deleted tenants. Only the Security Hub delegated administrator account can call this operation.
+- HTTP: `GET /providertenants` (success 200)
+- CLI: `aws securityhub list-provider-tenants`
+- boto3: `list_provider_tenants` (client `securityhub`)
+- IAM actions: `securityhub:ListProviderTenants`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `ProviderTenants`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListProviderTenantsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `ProductId` | string | query `ProductId` | no | length 1..255; pattern `^[\w\-]+$` | Filters the results to tenants for the specified product. |
+| `MaxResults` | integer | query `MaxResults` | no | range 1..100 | The maximum number of results to return in a single call. Valid range is 1–100. The default value is 25. |
+| `NextToken` | string | query `NextToken` | no |  | The token required for pagination. On your first call, set the value of this parameter to `NULL`. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. If you don't specify this parameter, the operation returns the first page of results. |
+
+Response (`ListProviderTenantsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `ProviderTenants` | list<[ProviderTenantSummary](shapes-9.md#providertenantsummary)> | body |  | The provider tenants in your account, as `ProviderTenantSummary` objects. |
+| `NextToken` | string | body |  | The pagination token to use to request the next page of results. Otherwise, this parameter is null. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `ListProviderTenants`, lines 38348-38367 of the model file, verbatim): To list the provider tenants for a product
+
+```json
+          {
+            "title": "To list the provider tenants for a product",
+            "documentation": "The following example lists the provider tenants in the account for one product.",
+            "input": {
+              "ProductId": "prod-1234567890abc",
+              "MaxResults": 10
+            },
+            "output": {
+              "ProviderTenants": [
+                {
+                  "TenantId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                  "TenantArn": "arn:aws:securityhub:aa-example-1:111122223333:provider-tenant/a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                  "ProductId": "prod-1234567890abc",
+                  "TenantStatus": "PROVIDER_PROVISIONING_COMPLETED",
+                  "CreatedAt": "2026-12-14T18:04:11Z",
+                  "UpdatedAt": "2026-12-14T18:06:30Z"
+                }
+              ]
+            }
+          }
+```
 
 ### `ListStandardsControlAssociations`
 
@@ -58,7 +408,7 @@ Response (`ListTagsForResourceResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 36965-36977 of the model file, verbatim): To get a list of tags for a resource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 38800-38812 of the model file, verbatim): To get a list of tags for a resource
 
 ```json
           {
@@ -75,6 +425,34 @@ Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 36
             }
           }
 ```
+
+### `PutProviderParameters`
+
+- Reports the status of a provisioning request to Security Hub, and sends the provider parameters. Security Hub sends a provisioning request to the provider for a provider tenant or a provider deployment. Call this operation to respond to it.<br>Only the provider of an Extended plan product can call this operation, from its registered Amazon Web Services account.
+- HTTP: `POST /providerparameters/{MessageId}` (success 200)
+- CLI: `aws securityhub put-provider-parameters`
+- boto3: `put_provider_parameters` (client `securityhub`)
+- IAM actions: `securityhub:PutProviderParameters`
+
+Request (`PutProviderParametersRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `MessageId` | string | uri | yes | length 36..36; pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The identifier of the provisioning request that Security Hub sent to the provider. Use the value from the provisioning request. |
+| `CustomerAccountId` | string | body | yes | length 12..12; pattern `^[0-9]{12}$` | The Amazon Web Services account ID of the customer that the provisioning request is for. The value must match the account in the provisioning request. |
+| `ProvisioningStatus` | [ProvisioningStatus](shapes-9.md#provisioningstatus) | body | yes |  | The status of the provisioning.<br>Send `ACKNOWLEDGED` first, then `IN_PROGRESS` zero or more times, and then `COMPLETED` or `FAILED`. `COMPLETED` and `FAILED` are final, and you can't change one to the other. If you send any other status that doesn't follow the current status, Security Hub ignores the request and returns a successful response. |
+| `FailedReason` | string | body | no | length 0..1024 | The reason that the provisioning failed. Specify this parameter only if `ProvisioningStatus` is `FAILED`. Your customer can see this value. The value can be up to 1,024 characters. It can't contain control characters, for example, tabs or line breaks. |
+| `ProviderParameters` | list<[ProviderParameter](shapes-9.md#providerparameter)> | body | no | length 0..100 | The values of the provider parameters that the capability template declares, as key-value pairs. You can specify up to 100 parameters. Security Hub doesn't store a key that the template doesn't declare. If you specify such a key, the response includes `Error`, which names the key. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`PutProviderParametersResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `MessageId` | string | body | length 36..36; pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$` | The identifier of the provisioning request. |
+| `Error` | string | body | pattern `\S` | A message that names the keys in `ProviderParameters` that the capability template doesn't declare. Security Hub doesn't store these keys, and stores the other provider parameters. The response includes this parameter only if the request contains a key that the template doesn't declare. If Security Hub ignores the request, or if the request repeats the `ClientToken` of a previous request, the response doesn't include this parameter. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
 ### `RegisterConnectorV2`
 
@@ -129,7 +507,7 @@ Response (`StartConfigurationPolicyAssociationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `StartConfigurationPolicyAssociation`, lines 47075-47093 of the model file, verbatim): To associate a configuration with a target
+Example from the model (`smithy.api#examples` of `StartConfigurationPolicyAssociation`, lines 49373-49391 of the model file, verbatim): To associate a configuration with a target
 
 ```json
           {
@@ -174,7 +552,7 @@ Response (`StartConfigurationPolicyDisassociationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `StartConfigurationPolicyDisassociation`, lines 47207-47216 of the model file, verbatim): To disassociate a configuration from a target
+Example from the model (`smithy.api#examples` of `StartConfigurationPolicyDisassociation`, lines 49505-49514 of the model file, verbatim): To disassociate a configuration from a target
 
 ```json
           {
@@ -216,7 +594,7 @@ Response (`StartExportJobV2Response`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`OrganizationalUnitNotFoundException`](shapes-6.md#organizationalunitnotfoundexception), [`OrganizationNotFoundException`](shapes-6.md#organizationnotfoundexception), [`ServiceQuotaExceededException`](shapes-7.md#servicequotaexceededexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 47291-47344 of the model file, verbatim): Example – Starting a CSV export of critical findings
+Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 49589-49642 of the model file, verbatim): Example – Starting a CSV export of critical findings
 
 ```json
           {
@@ -275,7 +653,7 @@ Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 47291
           },
 ```
 
-Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 47345-47391 of the model file, verbatim): Example – Starting an OCSF JSON export scoped to an organizational unit
+Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 49643-49689 of the model file, verbatim): Example – Starting an OCSF JSON export scoped to an organizational unit
 
 ```json
           {
@@ -327,6 +705,47 @@ Example from the model (`smithy.api#examples` of `StartExportJobV2`, lines 47345
           }
 ```
 
+### `StartProviderDeployment`
+
+- Starts a provider deployment. Security Hub assumes the deployment invoker role, and then creates or updates an CloudFormation stack from the template of the provider. The deployment runs asynchronously. Use `GetProviderDeployment` to monitor the status.<br>Only the Security Hub delegated administrator account can call this operation. You can start a deployment if its status is `PENDING_DEPLOYMENT`, `DEPLOYED`, or `DEPLOY_FAILED`. Start a deployment that is `DEPLOYED` to run it again with the current provider parameters. For more information, see [Deploying Extended plan products with auto deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html) in the Security Hub User Guide.
+- HTTP: `POST /providerdeployments/{DeploymentId}/start` (success 202)
+- CLI: `aws securityhub start-provider-deployment`
+- boto3: `start_provider_deployment` (client `securityhub`)
+- IAM actions: `securityhub:StartProviderDeployment`
+
+Request (`StartProviderDeploymentRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DeploymentId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider deployment to start. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`StartProviderDeploymentResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant that the deployment is for. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the deployment is for. |
+| `CapabilityId` | string | body | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability that the deployment deploys. |
+| `CapabilityVersion` | string | body | length 1..64 | The version of the capability template that the deployment uses. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body |  | The organizational units (OUs) or the organization root that the deployment targets. |
+| `TargetRegions` | list<string> | body | length 1..50 | The Amazon Web Services Regions that the deployment targets. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | length 0..100 | The values that you specified for the parameters of the capability template. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body |  | Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning. |
+| `InvokerRoleArn` | string | body | length 20..2048 | The ARN of the deployment invoker role. |
+| `CrossAccountRoleArns` | list<string> | body | length 0..1 | The ARN of the management account role. This parameter is present only if the deployment uses a management account role. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | body |  | The status of the deployment. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide. |
+| `DeploymentStatusReason` | string | body | length 0..1024 | Describes why the deployment is in a failed status. This parameter is present when `DeploymentStatus` is `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or `DELETE_FAILED`. |
+| `DeploymentResourceArn` | string | body | length 20..2048 | The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time. |
+| `DeploymentRequestToken` | string | body | pattern `\S` | The `ClientRequestToken` that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation. |
+| `StartedAt` | timestamp | body |  | The date and time when the most recent deployment started.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `CreatedAt` | timestamp | body |  | The date and time when the deployment was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the deployment was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
 ### `TagResource`
 
 - Adds one or more tags to a resource.
@@ -348,7 +767,7 @@ Response (`TagResourceResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 47760-47770 of the model file, verbatim): To tag a resource
+Example from the model (`smithy.api#examples` of `TagResource`, lines 50312-50322 of the model file, verbatim): To tag a resource
 
 ```json
           {
@@ -385,7 +804,7 @@ Response (`UntagResourceResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 48393-48402 of the model file, verbatim): To remove tags from a resource
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 51014-51023 of the model file, verbatim): To remove tags from a resource
 
 ```json
           {
@@ -422,7 +841,7 @@ Response (`UpdateActionTargetResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateActionTarget`, lines 48506-48514 of the model file, verbatim): To update the name and description of a custom action target
+Example from the model (`smithy.api#examples` of `UpdateActionTarget`, lines 51127-51135 of the model file, verbatim): To update the name and description of a custom action target
 
 ```json
           {
@@ -521,7 +940,7 @@ Response (`UpdateConfigurationPolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateConfigurationPolicy`, lines 48857-48930 of the model file, verbatim): To update a configuration policy
+Example from the model (`smithy.api#examples` of `UpdateConfigurationPolicy`, lines 51478-51551 of the model file, verbatim): To update a configuration policy
 
 ```json
           {
@@ -625,7 +1044,7 @@ Response (`UpdateConnectorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateConnector`, lines 49063-49090 of the model file, verbatim): To update a CSPM connector
+Example from the model (`smithy.api#examples` of `UpdateConnector`, lines 51684-51711 of the model file, verbatim): To update a CSPM connector
 
 ```json
           {
@@ -660,7 +1079,7 @@ Example from the model (`smithy.api#examples` of `UpdateConnector`, lines 49063-
 
 ### `UpdateConnectorV2`
 
-- Grants permission to update a connectorV2 based on its id and input parameters.
+- Grants permission to update a connectorV2 based on its id and input parameters.<br>To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an `AccessDeniedException`.
 - HTTP: `PATCH /connectorsv2/{ConnectorId+}` (success 200)
 - CLI: `aws securityhub update-connector-v2`
 - boto3: `update_connector_v2` (client `securityhub`)
@@ -710,7 +1129,7 @@ Response (`UpdateFindingAggregatorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateFindingAggregator`, lines 49263-49283 of the model file, verbatim): To update cross-Region aggregation settings
+Example from the model (`smithy.api#examples` of `UpdateFindingAggregator`, lines 51884-51904 of the model file, verbatim): To update cross-Region aggregation settings
 
 ```json
           {
@@ -781,7 +1200,7 @@ Response (`UpdateInsightResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateInsight`, lines 49451-49472 of the model file, verbatim): To update an insight
+Example from the model (`smithy.api#examples` of `UpdateInsight`, lines 52072-52093 of the model file, verbatim): To update an insight
 
 ```json
           {
@@ -830,7 +1249,7 @@ Response (`UpdateOrganizationConfigurationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateOrganizationConfiguration`, lines 49556-49566 of the model file, verbatim): To update organization configuration
+Example from the model (`smithy.api#examples` of `UpdateOrganizationConfiguration`, lines 52177-52187 of the model file, verbatim): To update organization configuration
 
 ```json
           {
@@ -845,6 +1264,87 @@ Example from the model (`smithy.api#examples` of `UpdateOrganizationConfiguratio
             }
           }
 ```
+
+### `UpdateProviderDeployment`
+
+- Updates a provider deployment. Specify only the parameters that you want to change. The update doesn't change the resources in your accounts. The changes apply the next time the deployment starts, when you call `StartProviderDeployment` or when Security Hub starts it automatically.<br>Only the Security Hub delegated administrator account can call this operation. You can't update a deployment if its status is `CAPABILITY_PROVISIONING_IN_PROGRESS`, `DEPLOYING`, `DELETING`, or `DELETE_FAILED`. For more information, see [Updating a deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-update.html#securityhub-v2-extended-plan-deployment-setup-update) in the Security Hub User Guide.
+- HTTP: `PATCH /providerdeployments/{DeploymentId}` (success 200)
+- CLI: `aws securityhub update-provider-deployment`
+- boto3: `update_provider_deployment` (client `securityhub`)
+- IAM actions: `securityhub:UpdateProviderDeployment`
+
+Request (`UpdateProviderDeploymentRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DeploymentId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider deployment to update. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body | no |  | The organizational units (OUs) or the organization root to deploy to. This value replaces the current targets. If you don't specify this parameter, the current targets don't change. |
+| `TargetRegions` | list<string> | body | no | length 1..50 | The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise, specify only the Region of the endpoint that you call. This list replaces the current Regions. If you don't specify this parameter, the current Regions don't change. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | no | length 0..100 | Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates the parameters against the capability template version of the deployment. This list replaces all current deployment parameters. Include each parameter that you want to keep. If you don't specify this parameter, the current deployment parameters don't change. For the parameters of each capability, see [Tenant data and deployment parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys) in the Security Hub User Guide. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body | no |  | Specifies whether Security Hub starts the deployment automatically after the provider completes the provisioning. If you don't specify this parameter, the current mode doesn't change. |
+| `InvokerRoleArn` | string | body | no | length 20..2048 | The ARN of the deployment invoker role. The principal that calls this operation must have `iam:PassRole` permission on this role. If you don't specify this parameter, the current role doesn't change. For more information, see [Prerequisites for auto deployment of Extended plan products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html) in the Security Hub User Guide. |
+| `CrossAccountRoleArns` | list<string> | body | no | length 0..1 | The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment invoker role. If you don't specify this parameter, the current role doesn't change. If you specify it and the capability deploys from the management account, the list must contain one ARN in the management account of your organization. If the capability doesn't deploy from the management account, don't specify an ARN. For the account that each capability deploys from, see [Supported products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products) in the Security Hub User Guide. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`UpdateProviderDeploymentResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `DeploymentId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider deployment. |
+| `DeploymentArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider deployment. |
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant that the deployment is for. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the deployment is for. |
+| `CapabilityId` | string | body | length 1..64; pattern `^[A-Z][A-Z0-9_]*$` | The identifier of the capability that the deployment deploys. |
+| `CapabilityVersion` | string | body | length 1..64 | The version of the capability template that the deployment uses. |
+| `DeploymentTargets` | [DeploymentTargets](shapes-9.md#deploymenttargets) | body |  | The organizational units (OUs) or the organization root that the deployment targets. |
+| `TargetRegions` | list<string> | body | length 1..50 | The Amazon Web Services Regions that the deployment targets. |
+| `DeploymentParameters` | list<[DeploymentParameter](shapes-9.md#deploymentparameter)> | body | length 0..100 | The values that you specified for the parameters of the capability template. |
+| `AutoDeploymentMode` | [AutoDeploymentMode](shapes-9.md#autodeploymentmode) | body |  | Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning. |
+| `InvokerRoleArn` | string | body | length 20..2048 | The ARN of the deployment invoker role. |
+| `CrossAccountRoleArns` | list<string> | body | length 0..1 | The ARN of the management account role. This parameter is present only if the deployment uses a management account role. |
+| `DeploymentStatus` | [DeploymentStatus](shapes-9.md#deploymentstatus) | body |  | The status of the deployment. For the meaning of each status, see [Deployment statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status) in the Security Hub User Guide. |
+| `DeploymentStatusReason` | string | body | length 0..1024 | Describes why the deployment is in a failed status. This parameter is present when `DeploymentStatus` is `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or `DELETE_FAILED`. |
+| `DeploymentResourceArn` | string | body | length 20..2048 | The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the first time. |
+| `DeploymentRequestToken` | string | body | pattern `\S` | The `ClientRequestToken` that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the matching CloudFormation stack operation. |
+| `StartedAt` | timestamp | body |  | The date and time when the most recent deployment started.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `CreatedAt` | timestamp | body |  | The date and time when the deployment was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the deployment was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+
+### `UpdateProviderTenant`
+
+- Updates a provider tenant. Use this operation to change the key that Security Hub uses to encrypt your tenant data, or to try again after the tenant status is `PROVIDER_PROVISIONING_FAILED`. You can't change the tenant data.<br>Only the Security Hub delegated administrator account can call this operation. You can update a tenant only if its status is `PROVIDER_PROVISIONING_COMPLETED` or `PROVIDER_PROVISIONING_FAILED`. For more information, see [Encryption at rest for Extended plan tenant data](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html) in the Security Hub User Guide.<br>If the customer managed key that currently encrypts the tenant data is disabled, scheduled for deletion, or deleted, this operation returns a `ConflictException`. For how to restore access, see [Key availability](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-availability) in the Security Hub User Guide.
+- HTTP: `PATCH /providertenants/{TenantId}` (success 200)
+- CLI: `aws securityhub update-provider-tenant`
+- boto3: `update_provider_tenant` (client `securityhub`)
+- IAM actions: `securityhub:UpdateProviderTenant`
+
+Request (`UpdateProviderTenantRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `TenantId` | string | uri | yes | length 1..64; pattern `^[a-z0-9]{1,64}$` | The identifier of the provider tenant to update. |
+| `KmsEncryptionKeyId` | string | body | no | length 1..2048; pattern `^[a-zA-Z0-9:/_-]+$` | The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the following:<br>- The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`<br>- The key ARN, for example `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`<br>- The alias name, for example `alias/ExampleAlias`<br>- The alias ARN, for example `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`<br>The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. To change from an Amazon Web Services owned key to a customer managed key, you must also set `EncryptionKeyType` to `CUSTOMER_MANAGED_KEY`. If you specify neither this parameter nor `EncryptionKeyType`, the encryption settings don't change. |
+| `EncryptionKeyType` | [EncryptionKeyType](shapes-9.md#encryptionkeytype) | body | no |  | The type of key that Security Hub uses to encrypt the tenant data. To change to an Amazon Web Services owned key, specify `AWS_OWNED_KEY` and don't specify `KmsEncryptionKeyId`. To change to a customer managed key, specify `CUSTOMER_MANAGED_KEY` and `KmsEncryptionKeyId`. If you specify neither this parameter nor `KmsEncryptionKeyId`, the encryption settings don't change. |
+| `ClientToken` | string | body | no | length 1..63; pattern `^[\x21-\x7E]{1,64}$` | A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again. |
+
+Response (`UpdateProviderTenantResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `TenantId` | string | body | length 1..64; pattern `^[a-z0-9]{1,64}$` | The unique identifier of the provider tenant. |
+| `TenantArn` | string | body | length 20..2048 | The Amazon Resource Name (ARN) of the provider tenant. |
+| `ProductId` | string | body | length 1..255; pattern `^[\w\-]+$` | The identifier of the Extended plan product that the tenant is for. |
+| `TenantData` | list<[TenantDataItem](shapes-9.md#tenantdataitem)> | body | length 0..20 | The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant. |
+| `EncryptionKeyType` | [EncryptionKeyType](shapes-9.md#encryptionkeytype) | body |  | The type of key that Security Hub uses to encrypt the tenant data. |
+| `KmsEncryptionKeyArn` | string | body | length 20..2048 | The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if `EncryptionKeyType` is `CUSTOMER_MANAGED_KEY`. |
+| `TenantStatus` | [TenantStatus](shapes-9.md#tenantstatus) | body |  | The status of the tenant. For the meaning of each status, see [Tenant statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status) in the Security Hub User Guide. |
+| `TenantStatusReason` | string | body | length 0..1024 | Describes why the tenant is in a failed status. This parameter is present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`. |
+| `CreatedAt` | timestamp | body |  | The date and time when the tenant was created.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+| `UpdatedAt` | timestamp | body |  | The date and time when the tenant was last updated.<br>For more information about the validation and formatting of timestamp fields in Security Hub, see [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps). |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
 ### `UpdateSecurityControl`
 
@@ -868,7 +1368,7 @@ Response (`UpdateSecurityControlResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceInUseException`](shapes-7.md#resourceinuseexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSecurityControl`, lines 49641-49657 of the model file, verbatim): To update security control properties
+Example from the model (`smithy.api#examples` of `UpdateSecurityControl`, lines 52746-52762 of the model file, verbatim): To update security control properties
 
 ```json
           {
@@ -911,7 +1411,7 @@ Response (`UpdateSecurityHubConfigurationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateSecurityHubConfiguration`, lines 49734-49741 of the model file, verbatim): To update Security Hub settings
+Example from the model (`smithy.api#examples` of `UpdateSecurityHubConfiguration`, lines 52839-52846 of the model file, verbatim): To update Security Hub settings
 
 ```json
           {
@@ -946,7 +1446,7 @@ Response (`UpdateStandardsControlResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `UpdateStandardsControl`, lines 49805-49813 of the model file, verbatim): To update the enablement status of a standard control
+Example from the model (`smithy.api#examples` of `UpdateStandardsControl`, lines 52977-52985 of the model file, verbatim): To update the enablement status of a standard control
 
 ```json
           {
@@ -962,12 +1462,14 @@ Example from the model (`smithy.api#examples` of `UpdateStandardsControl`, lines
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: the model description of the operation `UpdateFindings` says "UpdateFindings is a deprecated operation. Instead of UpdateFindings, use the BatchUpdateFindings operation." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `CreateProviderDeployment`: `securityhub:CreateProviderDeployment` (linked to https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderDeployment.html) | `CreateProviderTenant`: `securityhub:CreateProviderTenant` (linked to https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderTenant.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- 10 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
