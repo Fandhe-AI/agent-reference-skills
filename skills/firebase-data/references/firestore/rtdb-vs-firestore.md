@@ -79,9 +79,11 @@ exports.onUserStatusChanged = functions.database
 - A Cloud Firestore query fails entirely if it could return documents the user cannot read.
 - Realtime Database query performance degrades as the data grows.
 - Source: https://firebase.google.com/docs/firestore/solutions/presence (retrieved 2026-12-23)
+- Source: https://firebase.google.com/docs/database/rtdb-vs-firestore (the Realtime Database edition of this page, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/firestore/rtdb-vs-firestore (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
 - [Presence](./solutions-presence.md)
 - [Data model](./data-model.md)
+- [Realtime Database](../database/overview.md)
