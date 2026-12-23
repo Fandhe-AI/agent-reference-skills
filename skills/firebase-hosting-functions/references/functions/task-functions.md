@@ -58,9 +58,9 @@ $ firebase deploy --only functions:backupapod
 ```
 When deploying a task queue function for the first time, the CLI creates a task queue in Cloud Tasks with options (rate limiting and retry) specified in your source code.
 
-If you encounter permissions errors when deploying functions, make sure that the appropriate [IAM roles](https://firebase.google.com/docs/projects/iam/permissions#functions) are assigned to the user running the deployment commands.
+If you encounter permissions errors when deploying functions, make sure that the appropriate [IAM roles](../projects/iam-permissions.md) are assigned to the user running the deployment commands.
 ### Enqueue with the Admin SDK
-Task queue functions can be enqueued in Cloud Tasks from a trusted server environment like Cloud Functions for Firebase using the Firebase Admin SDK for Node.js or Google Cloud libraries for Python. If you're new to the Admin SDKs, see [Add Firebase to a server](https://firebase.google.com/docs/admin/setup) to get started.
+Task queue functions can be enqueued in Cloud Tasks from a trusted server environment like Cloud Functions for Firebase using the Firebase Admin SDK for Node.js or Google Cloud libraries for Python. If you're new to the Admin SDKs, see [Add Firebase to a server](../admin-setup/setup.md) to get started.
 
 A typical flow creates a new task, enqueues it in Cloud Tasks, and sets the configuration for the task:
 ```javascript

@@ -26,7 +26,7 @@ Then add Firebase:
 firebase projects:addfirebase PROJECT_ID
 ```
 
-In the Firebase console, click the button to create a project, then **Add Firebase to Google Cloud project** at the bottom of the page. For code, see the [Management REST API](./api-workflow_set-up-and-manage-project.md); for Terraform, enable `firebase.googleapis.com` and use the [`google_firebase_project`](https://firebase.google.com/docs/projects/terraform/get-started) resource.
+In the Firebase console, click the button to create a project, then **Add Firebase to Google Cloud project** at the bottom of the page. For code, see the [Management REST API](./api-workflow_set-up-and-manage-project.md); for Terraform, enable `firebase.googleapis.com` and use the [`google_firebase_project`](./terraform-get-started-1.md) resource.
 
 ## Options / Props
 
