@@ -1,9 +1,10 @@
 ---
 name: mcp-sdk
 description: >
-  MCP 公式 SDK（Model Context Protocol、TypeScript SDK v2 = 2.6.0）リファレンス。@modelcontextprotocol/server / client、McpServer,
-  registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler, inputRequired / elicitInput,
-  completable, TasksExtension, EventsExtension, loadSkills, ProtocolError, requireBearerAuth, OAuthClientProvider, versionNegotiation。プロトコル仕様は mcp-spec。
+  MCP 公式 SDK（TypeScript SDK v2 = 2.6.0）リファレンス。@modelcontextprotocol/server / client、McpServer,
+  requireBearerAuth, OAuthClientProvider, versionNegotiation, registerTool / registerResource / registerPrompt,
+  serveStdio, createMcpHandler, inputRequired / elicitInput, completable, TasksExtension, EventsExtension,
+  loadSkills, ProtocolError。Model Context Protocol の仕様は mcp-spec。
 user-invocable: false
 ---
 
