@@ -109,16 +109,18 @@ curl --fail --compressed -D headers -H "Authorization: Bearer token" -X GET http
 
 Validate without publishing.
 
-Adapted (not in the official docs): the publish command with the documented `validate_only` parameter, a quoted URL, and saved headers.
+Adapted (not in the official docs): the publish command with the documented `validate_only` parameter, a quoted URL, saved headers, and a failing exit code for HTTP errors.
 
 ```bash
-curl --compressed -D headers -H "Content-Type: application/json; UTF8" -H "If-Match: last-returned-etag" -H "Authorization: Bearer token" -X PUT "https://firebaseremoteconfig.googleapis.com/v1/projects/my-project-id/remoteConfig?validate_only=true" -d @filename
+curl --fail-with-body --compressed -D headers -H "Content-Type: application/json; UTF8" -H "If-Match: last-returned-etag" -H "Authorization: Bearer token" -X PUT "https://firebaseremoteconfig.googleapis.com/v1/projects/my-project-id/remoteConfig?validate_only=true" -d @filename
 ```
 
-Publish. This replaces the entire template:
+Publish. This replaces the entire template.
+
+Adapted (not in the official docs): HTTP errors make the command fail, so that a rejected template is noticed.
 
 ```bash
-curl --compressed -H "Content-Type: application/json; UTF8" -H "If-Match: last-returned-etag" -H "Authorization: Bearer token" -X PUT https://firebaseremoteconfig.googleapis.com/v1/projects/my-project-id/remoteConfig -d @filename
+curl --fail-with-body --compressed -H "Content-Type: application/json; UTF8" -H "If-Match: last-returned-etag" -H "Authorization: Bearer token" -X PUT https://firebaseremoteconfig.googleapis.com/v1/projects/my-project-id/remoteConfig -d @filename
 ```
 
 Template JSON with conditions.
@@ -246,6 +248,7 @@ firebase remoteconfig:rollouts:delete ROLLOUT_ID
 - Keep key files out of source control. The official page recommends the environment variable over a path in code.
 - Updating audience or user property conditions with REST also needs the permission `firebaseanalytics.resources.googleAnalyticsReadAndAnalyze`.
 - Official text corrections: the CLI option is `--version-number` (`firebase-tools` 16.0.1), not `--version_number`; the page describes 401 as an authorization and 403 as an authentication error, which is the wrong way round; it gives 2,000 parameter keys as the limit, while [Quotas and limits](./quotas-limits.md) says 3,000 per template type.
+- `--fail-with-body` prints the error response and ends with a non-zero exit code. It needs curl 7.76.0 or later.
 - `validate_only` is the documented spelling, also used by the Admin SDK; the REST definition names the parameter `validateOnly`.
 - Omitted: Java, Python, Go, and C# examples, and the raw HTTP requests, which repeat the `curl` commands.
 - Source: https://firebase.google.com/docs/remote-config/automate-rc (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
