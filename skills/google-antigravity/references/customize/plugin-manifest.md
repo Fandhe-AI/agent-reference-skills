@@ -153,13 +153,153 @@ Plugin path variables:
 | `${PLUGIN_DATA}` | The absolute path of a persistent, writable data directory created for the plugin outside your workspace. Expanded in `args`, `cwd`, and custom `env` values in MCP server definitions, and automatically exported as `PLUGIN_DATA` in every plugin MCP server environment. |
 | `${VARIABLE_NAME}` | A user-supplied credential or configuration value declared in `mcpServers.<server>.variables` (expanded in `command`, `args`, `env`, `url`, `headers`, and `oauth`). |
 
+### Agent plugins specification (1.0.0 and 1.1.0)
+
+In addition to the native Antigravity plugin format, Antigravity supports portable plugins that follow the open Agent Plugins specification (https://agent-plugins.org/specification) (`agent-plugins.org`). Use this format when you want to distribute a single plugin package across multiple compatible AI coding tools while keeping Antigravity-specific settings isolated in the `com.google.antigravity` namespace.
+
+- **Agent Plugins 1.0.0**: Supported in Antigravity App `v2.29.0` and later and Antigravity CLI `v1.5.9` and later.
+- **Agent Plugins 1.1.0** (adds portable `hooks.json`, including `UserPromptSubmit`): Supported in Antigravity App `v2.39.0` and later.
+
+#### Specification `$schema` URLs
+
+Antigravity detects an Agent Plugins package from the `$schema` URL in `plugin.json`. Any `mcp.json` or `hooks.json` in the plugin must declare the matching release version. Plugins declaring an unsupported `agent-plugins.org` schema version are rejected and do not load.
+
+| File | Agent Plugins 1.0.0 `$schema` | Agent Plugins 1.1.0 `$schema` |
+| --- | --- | --- |
+| `plugin.json` | `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json` | `https://agent-plugins.org/schemas/1.1.0/plugin.schema.json` |
+| `mcp.json` | `https://agent-plugins.org/schemas/1.0.0/mcp.schema.json` | `https://agent-plugins.org/schemas/1.1.0/mcp.schema.json` |
+| `hooks.json` | _(Not supported in 1.0.0)_ | `https://agent-plugins.org/schemas/1.1.0/hooks.schema.json` |
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "acme-portable",
+  "version": "1.0.0",
+  "description": "Cross-client Acme Cloud plugin.",
+  "extensions": {
+    "com.google.antigravity": {}
+  }
+}
+```
+
+When a plugin declares an Agent Plugins `$schema`, skills load only from `skills/<skill-name>/SKILL.md` (the native `plugin.json` `skills` path list is ignored).
+
+#### Portable MCP servers (`mcp.json`) and Antigravity overlays
+
+Agent Plugins packages declare MCP servers in `<plugin-root>/mcp.json` under `mcpServers`. Each server must specify a `type`:
+
+| Transport (`type`) | Supported `mcp.json` fields |
+| --- | --- |
+| `"stdio"` | `type`, `command`, `args`, `env`, `cwd` |
+| `"streamable-http"` | `type`, `url`, `headers` |
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/mcp.schema.json",
+  "mcpServers": {
+    "acme-api": {
+      "type": "streamable-http",
+      "url": "https://mcp.acme.example.com/v1/mcp"
+    },
+    "acme-local": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/scripts/mcp-server.mjs"]
+    }
+  }
+}
+```
+
+To configure Antigravity-specific MCP fields that `mcp.json` cannot express, add an overlay file at `<plugin-root>/com.google.antigravity/mcp_config.json` using the same server names as `mcp.json`. Antigravity merges these overlay fields onto the matching `mcp.json` servers:
+
+| Overlay field | Purpose |
+| --- | --- |
+| `authProviderType` | Selects a built-in authentication provider type for the server. |
+| `oauth` | Configures OAuth client metadata (such as `clientId`). |
+| `tools`, `enabledTools`, `disabledTools` | Controls which tools from the server are exposed to the agent. |
+| `timeoutSeconds` | Sets the per-call request timeout in seconds. |
+| `disabled` | Disables the server by default when `true`. |
+
+`mcp.json` remains authoritative for transport fields (`command`, `args`, `url`, and `headers`). Servers listed in `com.google.antigravity/mcp_config.json` that are not declared in `mcp.json` are ignored.
+
+#### Portable hooks (`hooks.json`, 1.1.0)
+
+In Agent Plugins 1.1.0, `<plugin-root>/hooks.json` uses the portable Agent Plugins hooks format (https://agent-plugins.org/plugin-authors/hooks) (`https://agent-plugins.org/schemas/1.1.0/hooks.schema.json`) with a top-level `hooks` object mapping event names to handler arrays. Each handler specifies a `command` (a bare executable name on `PATH` or a `./` path that resolves inside `<plugin-root>`), an optional `args` array, and an optional `extensions` object (ignored by Antigravity). `command` is executed directly rather than as a shell command string, with each `args` entry passed as a separate argument. Antigravity expands `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` only in `args` (not in `command`), exports `PLUGIN_ROOT` and `PLUGIN_DATA` in the environment, sets the working directory to `<plugin-root>`, and applies a `30`\-second timeout.
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "command": "node",
+        "args": ["${PLUGIN_ROOT}/scripts/check-prompt.mjs"]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "command": "./scripts/guard-tool.sh"
+      }
+    ]
+  }
+}
+```
+
+Portable hooks use a `snake_case` JSON protocol on `stdin` and `stdout` and apply to all tools for tool events (there is no `matcher` field). `session_id` is always the root conversation ID, including for subagent tool calls. Return empty (or whitespace-only) output for no opinion, or a single JSON object matching one of the event’s result shapes below; unlike native hooks, `{}` is not a valid no-opinion output. Execution errors, non-zero exit codes, timeouts, or invalid JSON fail open (logged and ignored).
+
+| Event | Key `stdin` fields | Supported `stdout` JSON (exit `0`) | Behavior |
+| --- | --- | --- | --- |
+| `SessionStart` | `hook_event_name`, `session_id`, `cwd` | `{"additional_context": "..."}` | Injects context before the first model call. Does not run for subagents or workflow workers. |
+| `UserPromptSubmit` | `hook_event_name`, `session_id`, `cwd`, `prompt` | `{"additional_context": "..."}` or `{"decision": "deny", "reason": "..."}` | Runs before the user message reaches the agent. A denied prompt is never queued or added to the conversation. |
+| `PreToolUse` | `hook_event_name`, `session_id`, `cwd`, `tool_use_id`, `tool_name`, `tool_input` | `{"decision": "allow"}` or `{"decision": "deny", "reason": "..."}` | `"allow"` defers to remaining hooks and permission checks; any `"deny"` blocks the tool call and returns every deny reason to the agent. |
+| `PostToolUse` | `hook_event_name`, `session_id`, `cwd`, `tool_use_id`, `tool_name`, `tool_input`, `tool_result` | `{"additional_context": "..."}` | Appends context to the tool result shown to the agent (skipped if the tool failed or returned no text). |
+| `Stop` | `hook_event_name`, `session_id`, `cwd`, `continuation_active` | `{"decision": "continue", "reason": "..."}` | Keeps the agent running with every returned reason. Runs only on normal completion for top-level conversations. |
+
+Note
+
+Antigravity does not currently send the specification’s optional `tool_profile` field on `PreToolUse` or `PostToolUse` events. Handlers receive the native `tool_name`, `tool_input`, and (for `PostToolUse`) `tool_result` fields.
+
+#### Validating portable plugin packages
+
+`agy plugin validate` detects the 1.0.0 and 1.1.0 `$schema` in `plugin.json` and validates the plugin against the matching specification rules, including:
+
+- Checking `mcp.json` against the declared specification version and validating overlay fields in `com.google.antigravity/mcp_config.json`.
+- Validating 1.1.0 portable `hooks.json` files, including `UserPromptSubmit` handlers, command containment rules, invalid arguments, and warnings when a local `./` hook script path does not exist in the plugin.
+
+### Plugin `auth.json` redirect allowlist
+
+Plugins that declare credential providers in `<plugin-root>/auth.json` for sandboxed plugin CLIs can set `additionalAllowedUnauthenticatedHTTPHosts` on a provider entry when the API redirects downloads or asset requests to dynamic hosts (such as per-tenant storage or CDN subdomains) that cannot be listed in `domains`:
+
+```json
+{
+  "providers": {
+    "acme-storage": {
+      "type": "oauth2",
+      "domains": ["api.acme.example.com"],
+      "clis": ["acme"],
+      "additionalAllowedUnauthenticatedHTTPHosts": [
+        "*.sharepoint.com",
+        "downloads.acme-cdn.example.net"
+      ]
+    }
+  }
+}
+```
+
+| Rule | Behavior |
+| --- | --- |
+| **Supported host formats** | Bare ASCII hostnames (no scheme, port, path, whitespace, or userinfo) or a single leading `*.` subdomain wildcard with at least two domain labels after `*.` (for example, `"*.sharepoint.com"`). |
+| **Public suffix restriction** | Wildcards cannot span a public suffix (for example, `"*.co.uk"` is rejected); specify a registered domain under the suffix instead. |
+| **No credential forwarding** | Credentials are never injected or forwarded to hosts in `additionalAllowedUnauthenticatedHTTPHosts`. Only hosts in `domains` receive injected credentials. |
+| **Sandbox scoping** | Widens network access only inside the sandbox of the plugin CLIs served by that provider. The main agent sandbox is unchanged, and hosts gated by other plugin CLIs remain denied. |
+
 ## Notes
 
 - Include the `$schema` key for autocomplete and validation in editors such as VS Code or JetBrains IDEs.
 - Installed plugins are unpacked into a read-only plugin directory (`~/.gemini/config/plugins/<plugin-name>`) that is replaced when the plugin updates; use the variables instead of hardcoding absolute paths.
 - Inside `SKILL.md`, reference bundled helper scripts and docs with paths relative to the skill directory (such as `scripts/check.mjs` or `references/checklist.md`). Inside `hooks.json`, hook commands run with `<plugin-root>` as their working directory and should use relative paths (such as `node ./scripts/policy.mjs`) rather than `${PLUGIN_ROOT}`.
 - The Antigravity plugin manifest is separate from Claude Code's `.claude-plugin/plugin.json` (anthropic-claude-code-extend) and Cursor's `.cursor-plugin/plugin.json`; Codex, OpenCode, and Gemini CLI have their own formats (openai-codex, opencode-usage, google-gemini-cli).
-- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 

@@ -51,7 +51,7 @@ Execution modes (evaluated for operations not covered by an explicit rule):
 
 | Mode | Behavior |
 | --- | --- |
-| `auto` (`--mode=auto` or `"agentMode": "auto"`; default where available in `v1.5.7+`) | Automatically approves workspace file edits, allows reading files outside your workspace without prompting (`v1.5.14+`; creating or editing files outside your workspace still asks for approval, and protected configuration files such as `mcp_config.json`, other projects' conversations, and organization policies requiring outside-workspace file review still apply), and runs terminal commands inside the Terminal sandbox by default. Commands that need to run outside the sandbox are automatically evaluated so safe, reversible commands run without prompting while risky or irreversible commands pause for approval. The status bar shows `auto` and the prompt placeholder reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`. |
+| `auto` (`--mode=auto` or `"agentMode": "auto"`; default where available in `v1.5.7+`) | Automatically approves workspace file edits, allows reading files outside your workspace without prompting (`v1.5.14+`), approves safe edits in other VCS repos and non-replacing additions on safe, non-hidden, non-system paths (overwriting non-VCS files, touching hidden/protected paths such as `.git`, `hooks.json`, or `mcp_config.json`, accessing other projects' conversations, or triggering org review policies still asks), and runs terminal commands inside the Terminal sandbox by default. Commands that need to run outside the sandbox are automatically evaluated so safe, reversible commands run without prompting while risky or irreversible commands pause for approval. The status bar shows `auto` and the prompt placeholder reads `Auto mode: edits & safe commands auto-approved (shift+tab to cycle)`. |
 | `accept-edits` (`--mode=accept-edits`) | Automatically approves workspace file edits and creations while continuing to evaluate shell commands against your `toolPermission` policy and fine-grained rules. |
 | `default` (select `default` in `/config`, or set `agentMode` to `""`) | Prompts for interactive diff review before modifying or creating files, and evaluates shell commands against your `toolPermission` policy (`request-review` by default). |
 
@@ -66,7 +66,7 @@ Execution modes (evaluated for operations not covered by an explicit rule):
 - Interactive prompts: before confirming **Allow** for file, URL, or MCP permissions you can edit the target string to expand scope; scope editing isn't supported for terminal commands.
 - Manage rules interactively with the `/permissions` command (see the CLI references) and switch modes with Shift + Tab, `--mode`, or `/config`.
 - Distinct from Claude Code (anthropic-claude-code-admin), OpenAI Codex approvals (openai-codex), OpenCode permissions (opencode-usage), and Gemini CLI policies (google-gemini-cli).
-- Source: https://antigravity.google/docs/permissions (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/permissions (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 

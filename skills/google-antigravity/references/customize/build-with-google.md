@@ -34,20 +34,21 @@ agy plugin install gdocs
 | Google Maps Platform | `google_maps_platform` | Mobile & Maps | Agent skills covering Maps (2D/3D, Street View, Styling, Clustering), Places, Address Validation, Geocoding, Routes & ETA, Geofencing, and Environmental APIs. | Production-ready code for interactive maps, place search, route optimization, heatmaps, and air quality, solar, or weather insights; guided best practices to restrict API keys before shipping to production. |
 | Google Home Developer | `google-home-developer` | Mobile & Maps | Google Home Developer MCP server covering Google Home APIs, Matter commissioning, Thread networking, and smart home traits. | Implement Matter device commissioning, Cloud-to-cloud SYNC/EXECUTE intents, and OpenThread Border Router configurations with grounded references. |
 | Science | `science-overview` | AI & Science | Science Overview plugin plus dedicated domain plugins for Genomics, Structural Biology, Scientific Literature, and Chemistry. | Analyze DNA variants with AlphaGenome, inspect 3D protein structures with AlphaFold, run RDKit cheminformatics, and search PubMed, clinical trials, and preprints. |
-| Robotics | `robotics` | AI & Science | Curated robotics and MuJoCo simulation skills, SimReady 3D asset auditing workflows, and an interactive MuJoCo Studio 3D web sidecar. | Plan collision-free joint trajectories, train reinforcement learning locomotion policies in MuJoCo Playground, audit physics models, and run visual servoing loops. |
+| Robotics | `robotics-overview` | AI & Science | Curated robotics and MuJoCo simulation skills, SimReady 3D asset auditing workflows, and an interactive MuJoCo Studio 3D web sidecar. | Plan collision-free joint trajectories, train reinforcement learning locomotion policies in MuJoCo Playground, audit physics models, and run visual servoing loops. |
 | Google Health Developer | `google-health-developer` | AI & Science | Google Health Developer MCP server for grounded lookup of endpoints, OAuth scopes, data types, and webhook subscriptions. | Implement health and wellness integrations (sleep stages, heart rate metrics, OAuth authorization, and webhook updates) against current API specs. |
 
 Google Workspace plugins: `gdocs` (Google Docs), `gsheets` (Google Sheets), `gslides` (Google Slides), `gdrive` (Google Drive), `gcalendar` (Google Calendar), `gmail` (Gmail).
 
 ## Notes
 
+- In the Marketplace the former single Robotics plugin is split into five plugins (App v2.43.0); see the catalog page. The bundle link on this page points to `robotics-overview`.
 - Source text: "The Antigravity App and Antigravity CLI make it straightforward to build with popular Google technology stacks." Each bundle can be opened from its card (**Open in Antigravity**) or installed with `agy plugin install <id>` (for example, `agy plugin install gdocs`).
 - How to enable: click **Customizations** in the left sidebar, open the **Marketplace** tab, and browse the **Build with Google** shelf (or run `/plugin` in the CLI); manage installed plugins from **Customizations** > **Installed**.
 - The Science bundle's domain plugins are `genomics`, `structural-biology`, `scientific-literature`, and `chemistry`.
 - To ground answers about any Google developer product in current documentation, pair bundles with the Google Developer Knowledge plugin, which connects with your Google credentials (see mcp.md).
 - Several cards link to external docs (for example, the Firebase Agent Skills Guide, Gemini API documentation at https://aistudio.google.com/docs, the Chrome DevTools MCP repository, and the Antigravity SDK docs); only the bundles themselves are tabulated here.
 - The Gemini API bundle is an Antigravity plugin; for the Gemini Developer API itself use the google-gemini-api skill, and for the Gemini CLI use google-gemini-cli.
-- Source: https://antigravity.google/docs/build-with-google (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-with-google (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 

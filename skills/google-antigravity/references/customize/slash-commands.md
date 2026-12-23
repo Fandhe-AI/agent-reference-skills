@@ -55,7 +55,7 @@ Get help:
 | Command | What it does | Available on |
 | --- | --- | --- |
 | `/btw` | Answers a side question in a read-only fork of the conversation, without interrupting the agent or adding to its history. | App, CLI, IDE extensions |
-| `/codesearch` | Searches the code in your workspace without leaving the session. | CLI |
+| `/codesearch` | Removed from Antigravity CLI; ask the agent to search your workspace instead. | CLI |
 | `/voice` | Talks with the agent out loud in voice mode, or dictates a prompt with a live transcript. | CLI |
 | `/generative_ui` | Builds an interactive widget, such as a diagram, chart, or explainer, in the side panel or inline in the conversation. | App |
 | `/antigravity-guide` | Answers questions about using and configuring Antigravity from the official documentation. | App, CLI |
@@ -96,6 +96,18 @@ Account and updates:
 | `/credits` | Shows your AI credit balance, with links to buy more. | CLI |
 | `/changelog` | Opens the Antigravity CLI release notes in your terminal. | CLI |
 
+### Hide a skill from the `/` menu
+
+To hide a skill from the `/` menu and `/<skill-name>` resolution while keeping it available for the agent to discover and use on its own, set `disable-slash-command: true` in its `SKILL.md` frontmatter:
+
+```yaml
+---
+name: internal-helper
+description: Formats error codes during code generation.
+disable-slash-command: true
+---
+```
+
 ## Notes
 
 - Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE. Type `/` in the prompt box of the App or the CLI to open the command menu and keep typing to filter. "IDE extensions" means VS Code, Visual Studio, and Eclipse unless noted; the standalone Antigravity IDE has the same commands as the VS Code extension.
@@ -103,7 +115,7 @@ Account and updates:
 - To choose between `/boost`, `/swarm`, and `/teamwork`, see the Swarm page section "Choose between Swarm, Teamwork, Boost, and subagents" (https://antigravity.google/docs/swarm#choose-between-swarm-teamwork-boost-and-subagents); orchestration details are in subagent-lifecycle-and-orchestration.md.
 - Every skill is also exposed as a slash command (see skill-locations.md). For keyboard shortcuts, CLI launch flags, and every CLI slash command see the cheat sheet and CLI reference (cli/reference-slash-commands.md).
 - Antigravity slash commands are specific to this product and differ from the slash commands of Claude Code (anthropic-claude-code), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and Gemini CLI (google-gemini-cli).
-- Source: https://antigravity.google/docs/slash-commands (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/slash-commands (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
 
 ## Related
 
