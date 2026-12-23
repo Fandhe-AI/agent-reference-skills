@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json
 ---
 
 # Amazon Elastic Container Registry Public data types (ecr-public)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ecr-public`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json#L2628-L2639 (shape `EmptyUploadException`, lines 2628-2639 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json#L2628-L2639 (shape `EmptyUploadException`, lines 2628-2639 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ecrpublic#EmptyUploadException": {
@@ -968,7 +968,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecr-public/service/2020-10-30/ecr-public-2020-10-30.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `EntitledImageDetail`: the model description of `imageStatus` says "DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted."; the model description of `scheduledDeletionAt` says "The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `ImageDetail`: the model description of `imageStatus` says "DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted."; the model description of `scheduledDeletionAt` says "The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `ReferencedImageDetail`: the model description of `imageStatus` says "DEPRECATED: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted."; the model description of `scheduledDeletionAt` says "The date and time that the deprecated image is scheduled for deletion. This is the time of the SetImageStatus request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is DEPRECATED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).

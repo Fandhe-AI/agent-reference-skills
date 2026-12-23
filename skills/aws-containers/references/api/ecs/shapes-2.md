@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json
 ---
 
 # Amazon EC2 Container Service data types (ecs) (part 2/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ecs`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json#L18447-L18457 (shape `ManagedAgentName`, lines 18447-18457 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json#L18447-L18457 (shape `ManagedAgentName`, lines 18447-18457 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ecs#ManagedAgentName": {
@@ -846,7 +846,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `storageSizeGiB` | integer | no | range 1.. | The size of the data volume. |
+| `storageSizeGiB` | integer | no | range 10.. | The size of the data volume, in GiB. If you don't specify a size, Amazon ECS uses 80 GiB. |
+| `volumeType` | string | no |  | The EBS volume type of the data volume. This parameter maps 1:1 with the `VolumeType` parameter of the CreateVolume API. For more information, see [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html) in the Amazon EC2 API Reference and [Amazon EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html) in the Amazon EC2 User Guide.<br>If you don't specify a volume type, Amazon ECS uses `gp3`. |
+| `iops` | integer | no | range 1.. | The number of I/O operations per second (IOPS) to provision for the data volume. This parameter maps 1:1 with the `Iops` parameter of the CreateVolume API. The supported range depends on the volume type and size. For more information, see [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html) in the Amazon EC2 API Reference.<br>If you don't specify IOPS, Amazon EC2 uses the default for the volume type. |
+| `throughputMiBps` | integer | no | range 1.. | The throughput to provision for the data volume, in MiB/s. This parameter maps 1:1 with the `Throughput` parameter of the CreateVolume API. The supported range depends on the volume type. For more information, see [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html) in the Amazon EC2 API Reference.<br>If you don't specify throughput, Amazon EC2 uses the default for the volume type. |
 
 ### ManagedListener
 
@@ -1455,7 +1458,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the data type `InferenceAccelerator` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This feature is no longer available.", since "2023-04-15").
 - Deprecated: the data type `InferenceAcceleratorOverride` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This feature is no longer available.", since "2023-04-15").
 - Corrected from the official docs: the model documentation of `DockerVolumeConfiguration.driver` says "... the `xxdriver` option to docker volume create."; `docker volume create` has no option `xxdriver`; the option is `--driver`; the Amazon ECS API Reference page of `DockerVolumeConfiguration` (https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DockerVolumeConfiguration.html, retrieved 2026-12-14) repeats the model text. The Docker documentation (docker volume create, Options) (https://docs.docker.com/reference/cli/docker/volume/create/, retrieved 2026-12-14) states "| `-d`, `--driver` | `local` |  Specify volume driver name |". The table shows the corrected text "The Docker volume driver to use. The driver value must match the driver name provided by Docker because it is used for task placement. If the driver was installed using the Docker plugin CLI, use `docker plugin ls` to retrieve the driver name from your container instance. If the driver was installed using another method, use Docker plugin discovery to retrieve the driver name. This parameter maps to `Driver` in the docker container create command and the `--driver` option to docker volume create." instead of the model text.

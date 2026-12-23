@@ -1,49 +1,106 @@
 # Fine-Tune Vision Language Models
 
-Fine-tune Vision-Language Models for image and video understanding with LoRA, GRPO preference optimization, and Streamlit UIs for training and side-by-side base vs fine-tuned inference. Two recipes: Qwen2.5-VL-7B (wildfire detection from satellite imagery, GRPO) and InternVL3-8B (dangerous driving analysis from videos).
+Fine-tune Vision-Language Models for image and video understanding with LoRA, GRPO preference optimization, and Streamlit UIs for training and side-by-side base vs fine-tuned inference. Two recipes: Qwen3.5-9B (wildfire detection from satellite imagery, GRPO with LoRA) and InternVL3.5-8B (dangerous driving analysis and structured video metadata, full-model supervised fine-tuning).
 
 ## Signature / Usage
 
 ```bash
 git clone https://github.com/NVIDIA/dgx-spark-playbooks
 cd dgx-spark-playbooks/nvidia/playbook-vlm-finetuning/assets
+```
+
+```bash
 docker build -t vlm_demo .
+```
+
+`launch.sh` opens a shell inside the container; run everything after it there:
+
+```bash
 sh launch.sh
 cd /vlm_finetuning
-# Authenticate at runtime inside the container
-hf auth login
-# Image recipe
-hf download Qwen/Qwen2.5-VL-7B-Instruct
+```
+
+Image recipe: download the model and create the dataset directory:
+
+```bash
+hf download Qwen/Qwen3.5-9B
+```
+
+```bash
+mkdir -p ui_image/data
+cd ui_image/data
+```
+
+On the Kaggle [Wildfire Prediction Dataset](https://www.kaggle.com/datasets/abdelghaniaaba/wildfire-prediction-dataset) page (log in and accept the terms), use **Download Via** > **cURL**, add `--http1.1 -f`, and set the `-o` destination to `wildfire-prediction-dataset.zip`. Run that command in `ui_image/data`, then unzip; the last `cd ..` leaves you in `ui_image`, where `Image_VLM.py` is:
+
+```bash
+## Paste and run the curl command from Kaggle, then unzip
+unzip -qq wildfire-prediction-dataset.zip
+rm wildfire-prediction-dataset.zip
+cd ..
+```
+
+Start the Streamlit demo (`http://localhost:8501/`):
+
+```bash
 streamlit run Image_VLM.py
+```
+
+Video recipe: download the model and, after your account has access, the public dataset:
+
+```bash
+hf download OpenGVLab/InternVL3_5-8B
+```
+
+```bash
+hf auth login
+hf download empiricearth/nexar_collision_prediction --repo-type dataset \
+  --include "train/**" --local-dir /vlm_finetuning/ui_video/nexar_collision_prediction
+```
+
+Video recipe: inside the container, start the Streamlit demo to evaluate the base model (`http://localhost:8501/`):
+
+```bash
+cd /vlm_finetuning/ui_video
+```
+
+```bash
+streamlit run Video_VLM.py
+```
+
+Stop the demo with `Ctrl+C`, then run the training notebook (`http://localhost:8888`):
+
+```bash
+cd /vlm_finetuning/ui_video/train
+jupyter notebook video_vlm.ipynb
 ```
 
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| Finetuning Method | Full Finetuning / LoRA | Image recipe GRPO Training section; LoRA rank and alpha 8-64 |
+| LoRA | image recipe | LoRA configuration for GRPO training (video recipe trains the full model) |
 | Steps | 1-1000 | Training steps (about 100 steps can take up to about 2 hours) |
-| Batch Size | 1, 2, 4, 8, 16 | Training batch size |
+| Batch Size | 2, 4, 8, 16 | Training batch size |
 | Learning Rate | 1e-6 to 1e-2 | Training learning rate |
 | Optimizer | AdamW / Adafactor | Optimizer choice |
 | Format Reward | 2.0 | GRPO reward for proper reasoning format |
 | Correctness Reward | 5.0 | GRPO reward for correct answers |
-| Number of Generations | 4 | GRPO preference optimization generations |
+| Number of Generations | default 2 | GRPO generations; must divide the batch size |
 | Video Frames | 12 to 16 | Frames per video (video recipe, `ui_video/train/video_vlm.ipynb`) |
 | Port 8501 / 8888 | ports | Streamlit / Jupyter (video recipe) |
 
 ## Notes
 
-- Requires DGX Spark (DGX OS, 64 GB or 128 GB Unified Memory), NVIDIA Container Toolkit, Hugging Face access token (used with `hf auth login`); Weights & Biases optional
-- The same `vlm_demo` Docker image serves both image and video recipes; stop Streamlit or Jupyter and free memory before switching workloads
-- The official playbook passes HF_TOKEN via `--build-arg` at build time (`docker build --build-arg HF_TOKEN=$HF_TOKEN -t vlm_demo .`); this page instead authenticates at runtime with `hf auth login` inside the container (also listed in the playbook's troubleshooting table), because build arguments can persist in image history/provenance.
-- Image recipe: first access starts vLLM servers for the base model (up to about 15 minutes); LoRA weights are merged into the base model after training (about 5 minutes). **Stop Finetuning** does not guarantee checkpoints are stored or adapters merged
-- Image dataset: Kaggle Wildfire Prediction Dataset (Kaggle login and accepted terms required for the cURL download)
-- Video recipe: dataset layout is `dataset/videos/*.mp4` plus `metadata.jsonl` (one structured JSON record per video); usable quality often needs a day or more of training
-- Last Updated 10/09/2026: `peft` pinned in the Dockerfile (`peft==0.17.1`) so GRPO no longer fails with `ImportError: Found an incompatible version of torchao`; rebuild the image if you hit it
-- UMA: flush buffer cache with `sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'` if memory pressure appears within capacity
-- Duration: ~2 hours setup plus short image run; Risk: Medium. Rollback: stop and remove the Docker containers (exit the container; `docker stop` / `docker rm` for a running one), then remove the image if no longer needed (`docker rmi vlm_demo`, Step 7 Cleanup); delete downloaded models, datasets, and checkpoints under the mounted assets directory if needed
-- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/3088315/nvidia/playbook-vlm-finetuning/README.md (commit 3088315, 2026-10-23)
+- Requires DGX Spark (DGX OS, 64 GB or 128 GB Unified Memory; use 128 GB for video full-model training), NVIDIA Container Toolkit, Hugging Face access token (used with `hf auth login`); Weights & Biases optional
+- The same `vlm_demo` Docker image serves both recipes; stop Streamlit or Jupyter and free memory before switching workflows
+- Image recipe: let training finish to export a merged model (**Stop Finetuning** interrupts a run). Move Qwen2.5-VL checkpoints out of `saved_model/` before starting the demo
+- Image dataset: Kaggle Wildfire Prediction Dataset (Kaggle login and accepted terms required). Video dataset: Nexar Collision Prediction Dataset (request access on Hugging Face), or your own `dataset/videos/*.mp4` with `metadata.jsonl` (at least two videos)
+- Video recipe: move InternVL3-8B checkpoints out of `ui_video/saved_model/` before training InternVL3.5-8B; the notebook resumes the newest complete checkpoint
+- GRPO `ImportError: Found an incompatible version of torchao`: rebuild the image with the playbook Dockerfile
+- UMA: after stopping Streamlit or Jupyter, list remaining playbook vLLM servers with `docker ps --filter label=com.nvidia.playbook=vlm-finetuning` and stop them
+- Rollback: exit the container (the launcher removes it), then `docker rmi vlm_demo` if no longer needed
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vlm-finetuning/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related
 

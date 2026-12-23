@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json
 ---
 
 # Amazon EC2 Container Service operations (ecs) (part 3/5)
@@ -1089,7 +1089,7 @@ Response (`PutAccountSettingResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `PutAccountSetting`, lines 20202-20216 of the model file, verbatim): To modify your account settings
+Example from the model (`smithy.api#examples` of `PutAccountSetting`, lines 20226-20240 of the model file, verbatim): To modify your account settings
 
 ```json
           {
@@ -1109,7 +1109,7 @@ Example from the model (`smithy.api#examples` of `PutAccountSetting`, lines 2020
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutAccountSetting`, lines 20217-20232 of the model file, verbatim): To modify the account settings for a specific IAM user or IAM role
+Example from the model (`smithy.api#examples` of `PutAccountSetting`, lines 20241-20256 of the model file, verbatim): To modify the account settings for a specific IAM user or IAM role
 
 ```json
           {
@@ -1153,7 +1153,7 @@ Response (`PutAccountSettingDefaultResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `PutAccountSettingDefault`, lines 20268-20282 of the model file, verbatim): To modify the default account settings for all IAM users or roles on an account
+Example from the model (`smithy.api#examples` of `PutAccountSettingDefault`, lines 20292-20306 of the model file, verbatim): To modify the default account settings for all IAM users or roles on an account
 
 ```json
           {
@@ -1196,7 +1196,7 @@ Response (`PutAttributesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`AttributeLimitExceededException`](shapes-1.md#attributelimitexceededexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`TargetNotFoundException`](shapes-3.md#targetnotfoundexception)
 
-Example from the model (`smithy.api#examples` of `PutAttributes`, lines 20411-20433 of the model file, verbatim): To create or update an attribute on a resource
+Example from the model (`smithy.api#examples` of `PutAttributes`, lines 20435-20457 of the model file, verbatim): To create or update an attribute on a resource
 
 ```json
           {
@@ -1226,11 +1226,11 @@ Example from the model (`smithy.api#examples` of `PutAttributes`, lines 20411-20
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

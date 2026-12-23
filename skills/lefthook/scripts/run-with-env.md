@@ -46,6 +46,14 @@ LEFTHOOK_OUTPUT=summary lefthook run pre-commit
 LEFTHOOK_OUTPUT=false lefthook run pre-commit
 ```
 
+## OpenTelemetry metrics を送信して実行 (experimental)
+
+```sh
+LEFTHOOK_OTEL_METRICS=1 OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318 lefthook run pre-commit
+```
+
+experimental の機能。インストール方法によっては何も送信されない（`references/configuration/telemetry.md` の Notes を参照）。
+
 ## タグ・コマンド名を指定してスキップ
 
 ```sh
