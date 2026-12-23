@@ -40,6 +40,7 @@ func write(to: URL, metadata: MLModelMetadata?) throws
 - Save as an `.mlmodel` file and drag it into the Xcode Project navigator; recommendations then run on-device, keeping user data on the device
 - Deprecated per the source page: `recommendations(fromUsers:maxCount:restrictingToItems:excluding:excludingObserved:)`, `getSimilarItems(fromItems:maxCount:)`, and `MLIdentifier`
 - The `DataFrame`-based `init(trainingData:userColumn:itemColumn:ratingColumn:parameters:)` and `evaluation(on:userColumn:itemColumn:ratingColumn:cutoffs:excludingObserved:)` require macOS 13.0+ (checked against the Xcode 27.3 SDK)
+- Parameter types for the `DataFrame`-based `init` and `evaluation` are taken from the Xcode 27.3 SDK `CreateML.swiftinterface`, not from the source page's declaration fragments
 - Source: https://developer.apple.com/documentation/createml/mlrecommender (retrieved 2026-12-24)
 
 ## Related

@@ -48,6 +48,7 @@ func write(to: URL, metadata: MLModelMetadata?) throws
 - Use a custom word tagger to identify content relevant to your app, like product names and points of interest
 - To use it in the Natural Language framework, save it to a model file, import it into an `NLModel`, then add that `NLModel` to an `NLTagger` with `setModels(_:forTagScheme:)`
 - The table-based `init` and `evaluation(on:tokenColumn:labelColumn:)`, and `predictions(from:)` returning a `DataFrame`, require macOS 13.0+; `predictionWithConfidence(from:)` requires macOS 11.0+ (checked against the Xcode 27.3 SDK)
+- Parameter types for the table-based `init`, `prediction(from:)`, `predictions(from:)`, and `predictionWithConfidence(from:)` are taken from the Xcode 27.3 SDK `CreateML.swiftinterface`, not from the source page's declaration fragments
 - Source: https://developer.apple.com/documentation/createml/mlwordtagger (retrieved 2026-12-24)
 
 ## Related
