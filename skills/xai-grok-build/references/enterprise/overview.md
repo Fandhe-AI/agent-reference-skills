@@ -8,7 +8,7 @@ Grok Build has two surfaces: the Agents Window (the desktop app, cloud agents, a
 
 ## Signature / Usage
 
-Snippet taken from https://docs.grok.com/build/agents-window/enterprise (inline code spans of the page, one per line):
+Snippet taken from https://docs.grok.com/build/agents-window/enterprise/controls-by-surface (inline code spans of the page, one per line):
 
 ```text
 grok login
@@ -49,18 +49,19 @@ All traffic is HTTPS on port 443. Exclude these hosts from TLS inspection, or st
 | `code.grok.com` | Grok Build TUI | Remote session sync, sharing, and the WebSocket relay |
 | `assets.grok.com` | Grok Build TUI | Profile images and UI assets |
 | `x.ai`, `storage.googleapis.com` | Grok Build TUI | `grok` binary install and `grok update` |
-| `docs.grok.com`, `media.x.ai` | Documentation | This documentation and its screenshots, after the move from `cursor.com/docs`. `docs.x.ai` keeps serving the developer docs |
+| `docs.grok.com`, `media.x.ai` | Documentation | This documentation and its screenshots, after the move from `cursor.com/docs` |
 | `*.mux.com`, `image.mux.com` | Documentation | Videos embedded in the documentation. Block them and the pages still read, without the videos |
 | Your identity provider | Both | Enterprise SSO or OIDC sign-in, e.g., `login.microsoftonline.com` |
 
 ## Notes
 
+- The official Enterprise landing page is now an index: the controls table above comes from https://docs.grok.com/build/agents-window/enterprise/controls-by-surface and the network allowlist is the Combined network allowlist section of https://docs.grok.com/build/agents-window/enterprise/network-configuration.
 - In the Agents Window, Privacy Mode is a team setting, on by default for Enterprise, that routes requests under zero-data-retention agreements with model providers. In the Grok Build TUI, Zero Data Retention is enforced at the team level: no prompts, code, or responses persist at the inference layer. Neither covers requests sent with your own API keys.
 - The documentation rows are the hosts that are new at launch, when these pages move from `cursor.com/docs`, `cursor.com/help` and `cursor.com/learn` to `docs.grok.com`.
 - Agents Window administration starts with the admin setup guide and the security hardening checklist. For a security review, see the Trust Center (https://trust.cursor.com/) and the Data Processing Agreement (https://cursor.com/terms/dpa).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Grok Build TUI deployment details are at https://docs.grok.com/build/enterprise (covered outside this category).
-- Source: https://docs.grok.com/build/agents-window/enterprise (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise, https://docs.grok.com/build/agents-window/enterprise/controls-by-surface and https://docs.grok.com/build/agents-window/enterprise/network-configuration (retrieved 2026-12-24)
 
 ## Related
 

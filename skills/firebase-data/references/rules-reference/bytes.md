@@ -32,8 +32,6 @@ b'**'.toHexString() == '2A2A'
 b'€'.toHexString() == 'E282AC'
 ```
 
-Adapted (not in the official docs): the result has four characters. See Notes.
-
 ```
 b'\xFB\xEF\xBE'.toBase64() == '----'
 ```
@@ -50,7 +48,6 @@ b'\xFB\xEF\xBE'.toBase64() == '----'
 ## Notes
 
 - Write two digits for hexadecimal (`b'\x0F'`, not `b'\xF'`) and three for octal (`b'\000'`, not `b'\0'`).
-- Corrected: the official page gives `'---'` for the base64url value of `FB EF BE`. Three bytes make four characters, and each group of six bits is 62, which is `-` in base64url.
 - Source: https://firebase.google.com/docs/reference/rules/rules.Bytes (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

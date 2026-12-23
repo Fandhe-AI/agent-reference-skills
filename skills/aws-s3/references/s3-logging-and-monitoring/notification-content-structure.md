@@ -10,7 +10,7 @@ The notification message that Amazon S3 sends to publish an event is in the JSON
 
 For a general overview and instructions on configuring event notifications, see [Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html).
 
-This example shows *version 2.6* of the event notification JSON structure. Previously, Amazon S3 used different versions for different event types. General events used version 2.1, cross-Region replication events used 2.2, and S3 Lifecycle, S3 Intelligent-Tiering, object ACL, object tagging, and object restoration delete events used version 2.3.
+This example shows *version 2.7* of the event notification JSON structure. Previously, Amazon S3 used different versions for different event types. General events used version 2.1, cross-Region replication events used 2.2, and S3 Lifecycle, S3 Intelligent-Tiering, object ACL, object tagging, and object restoration delete events used version 2.3.
 
 Starting with version 2.4, Amazon S3 uses a single unified version for all event types, and the version increments consistently across all event types whenever the schema evolves. Each event contains extra information specific to the operation.
 
@@ -182,9 +182,8 @@ Adapted (not in the official docs): stray line-number prefixes were removed so t
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-content-structure.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the example JSON was adjusted to be valid JSON: stray line-number prefixes were removed and the unescaped double quotes around the `eventHoldDuration` value were fixed so the block parses.
-- Source inconsistency: the source text says the example shows version 2.6 of the event notification structure, but the JSON examples on the same page use `"eventVersion":"2.7"`. The text and examples are kept as in the source.
 - Corrected from the official docs: the source says "reference_identifiers.html##identifiers-unique-ids"; https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html (retrieved 2026-12-10) has the section id `identifiers-unique-ids`, so the link uses a single `#`.
 
 ## Related

@@ -53,7 +53,7 @@ getMessaging().sendEachForMulticast(message)
 | Topic subscription rate | 3,000 QPS per project | `429` on subscription management calls |
 | Single device (Android) | 240 messages per minute, 5,000 per hour | `Device quota exceeded.` |
 | APNs / Web Push | Third-party limits | `Too many requests to APNs for this device token.` or `Quota exceeded.` |
-| Overload / DoS protection | — | `429`, possibly without `FcmError`, with `retry-after` |
+| Overload / DoS protection | — | `429`; the response may omit `FcmError` details and may include a `retry-after` header |
 | Collapsible messages | Burst of 20 per app per device, refill 1 every 3 minutes | Delayed delivery |
 
 ## Notes

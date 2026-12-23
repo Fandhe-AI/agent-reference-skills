@@ -20,7 +20,7 @@ const rpcResponse = await stub.sayHello();
 
 - Built on the Workers runtime: same code (JavaScript and WASM) and similar memory and CPU limits. Objects are implicitly created on first access and migrate among healthy servers.
 - An object stays alive while requests are processed and for several seconds after being idle before hibernating, allowing in-memory caching across consecutive requests.
-- Storage is durable, transactional, strongly consistent and private to the object. The page states up to 10 GB per object; its footnote says SQLite storage per object is currently 1 GB, to be raised to 10 GB at general availability. Check the limits page for the current figure.
+- Storage is durable, transactional, strongly consistent and private to the object. The page states up to 10 GB per object; see [limits.md](./limits.md) for per-plan figures.
 - Single-threaded, cooperatively multi-tasked concurrency (like browser code). Each instance has a randomly generated or user-generated identifier.
 - Scaling: no hard limit on objects per namespace; you can optionally influence location with a location hint. Durable Objects are not available in every Cloudflare data center (see https://where.durableobjects.live/).
 - Multiple instances of the same Durable Object class can share an isolate; only one thread runs JavaScript in an isolate at a time, so synchronous work in one object can delay others sharing it. Different object IDs do not guarantee separate isolates. Elastic scaling is managed by Cloudflare, but you still need to size and load-test your workloads (see the architecture-guidance page "Shared isolates and event-loop contention" at https://developers.cloudflare.com/durable-objects/best-practices/architecture-guidance/).
@@ -30,7 +30,7 @@ const rpcResponse = await stub.sayHello();
 - Actor model: each instance can be seen as an actor receiving messages (HTTP/RPC requests), running logic in its own single-threaded context, and sending messages (even to another object). Plan architecture around how much work one object can do (see the limits page).
 - Many Cloudflare products use Durable Objects (blog posts listed on the official page, e.g. Cloudflare Queues, AI Gateway, Workers Builds, Workflows, D1).
 - The Agents SDK is covered by the cloudflare-agents skill (https://developers.cloudflare.com/agents/).
-- Source: https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

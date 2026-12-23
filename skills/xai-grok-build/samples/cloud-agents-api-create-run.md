@@ -120,9 +120,9 @@ curl --request GET \
 - Auth accepts Basic and Bearer; generate a user API key from Grok Dashboard → API Keys or use a service account API key.
 - Only one run can be active per agent; a follow-up while busy returns `409 agent_busy` unless sent with `delivery: "steer"`.
 - Run status is `CREATING`, `RUNNING`, or `WAITING_FOR_BACKGROUND_WORK` while active, and `FINISHED`, `ERROR`, `CANCELLED`, or `EXPIRED` once ended.
-- Webhooks are not part of v1 yet; see the webhooks sample for the legacy v0 API.
+- v1 webhooks are listed as coming soon; only Project chats (v1) and the legacy v0 API support them (see the webhooks sample).
 - Cursor hostnames and ID prefixes (`api.cursor.com`, `bc-`) are kept verbatim from the official docs. This API is distinct from Claude Code on the web, OpenAI Codex cloud tasks, and OpenCode.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-24)
 - Source inconsistency: the API examples use `"id": "composer-2"`, while the TypeScript SDK page states that Composer 2 is retired and `composer-2` / `composer-2-fast` requests are rerouted to Composer 2.5; the example value is kept verbatim.
 
 ## Related

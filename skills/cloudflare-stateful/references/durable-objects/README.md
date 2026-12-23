@@ -28,7 +28,7 @@
 | Data security | Encryption at rest and in transit, compliance | [data-security.md](./data-security.md) |
 | In-memory state | Instance variables, initialization from storage, built-in cache | [in-memory-state.md](./in-memory-state.md) |
 | Code updates | deferred and immediate code update strategies, max_delay | [code-updates.md](./code-updates.md) |
-| Limits | Account, storage, SQL, CPU, outbound body and wall time limits | [limits.md](./limits.md) |
+| Limits | Account, storage, SQL, CPU, outbound body, wall time and database export limits | [limits.md](./limits.md) |
 | Pricing | Compute and storage billing with worked examples | [pricing.md](./pricing.md) |
 | Spending limits | Account-wide spending limit: counted charges, blocked operations, alarm recovery | [spend-management.md](./spend-management.md) |
 | Known issues | Global uniqueness, code updates, development tool limitations | [known-issues.md](./known-issues.md) |
@@ -36,4 +36,5 @@
 | Glossary | Definitions of Durable Objects terms | [glossary.md](./glossary.md) |
 | Metrics and analytics | Dashboard metrics, GraphQL datasets, memory usage, logs | [metrics-and-analytics.md](./metrics-and-analytics.md) |
 | Data Studio | Dashboard UI to view and edit SQLite-backed object data | [data-studio.md](./data-studio.md) |
+| Export database | Download one SQLite-backed object's database for debugging with cf or the REST API | [export-database.md](./export-database.md) |
 | Troubleshooting | Debugging and common errors (overload, resets, storage timeouts) | [troubleshooting.md](./troubleshooting.md) |

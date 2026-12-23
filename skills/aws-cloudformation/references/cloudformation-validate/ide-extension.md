@@ -25,13 +25,27 @@ The following IDEs also support the CloudFormation Language Server:
 
 For Visual Studio Code and JetBrains IDEs, install the AWS Toolkit. The Toolkit includes and starts the Language Server, so you don't need to download the server separately.
 
-For another editor that supports LSP, download the file for your computer from the [latest release](https://github.com/aws-cloudformation/cloudformation-languageserver/releases/latest) on GitHub, extract it, and configure your editor to run the following command:
+If you only need local authoring features in Visual Studio Code or a compatible editor, install the standalone AWS CloudFormation extension from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=AmazonWebServices.aws-iac-vscode) or [Open VSX](https://open-vsx.org/extension/amazonwebservices/aws-iac-vscode). The extension installs and starts the Language Server without the AWS Toolkit.
+
+For another editor that supports LSP, install Node.js 20 or later, and then install the [@aws/cloudformation-languageserver](https://www.npmjs.com/package/@aws/cloudformation-languageserver) package globally:
+
+```sh
+npm install --global @aws/cloudformation-languageserver
+```
+
+Configure your editor to run the following command:
+
+```sh
+cloudformation-languageserver --stdio
+```
+
+You can instead download the standalone ZIP archive for your operating system and processor architecture from the [latest release](https://github.com/aws-cloudformation/cloudformation-languageserver/releases/latest) on GitHub, extract it, and configure your editor to run the following command:
 
 ```sh
 node {{/path/to/install-location}}/cfn-lsp-server-standalone.js --stdio
 ```
 
-For supported Node.js versions, available downloads, file verification, and setup examples for different editors, see the [standalone installation guide](https://github.com/aws-cloudformation/cloudformation-languageserver/blob/main/INSTALLATION.md).
+For available downloads, file verification, and setup examples for different editors, see the [standalone installation guide](https://github.com/aws-cloudformation/cloudformation-languageserver/blob/main/INSTALLATION.md).
 
 ### Getting started
 
@@ -42,7 +56,7 @@ The following steps show how to use the Language Server through the AWS Toolkit 
 Before you begin, make sure that:
 - You are using a supported IDE on macOS, Windows, or Linux.
 - For Visual Studio Code or a JetBrains IDE, install or update the AWS Toolkit.
-- For another editor, install a supported Node.js version and download the Language Server file for your computer. The standalone installation guide lists the supported versions and files.
+- For another editor, install Node.js 20 or later and install the Language Server from npm, or download the standalone ZIP archive for your operating system and processor architecture.
 
 You don't need an AWS account or AWS credentials to start the Language Server or use its local authoring and template-checking features. Configure valid AWS credentials in the Toolkit only when you use online workflows that browse resources or stacks, call the CloudFormation service, or deploy a template.
 
@@ -188,7 +202,7 @@ Try the [CloudFormation community](https://repost.aws/tags/TAm3R3LNU3RfSX9L23YIp
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/ide-extension.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/ide-extension.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/ide-extension.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/ide-extension.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation).
 
 ## Related

@@ -30,21 +30,7 @@ curl -X POST https://api.cursor.com/teams/spend \
 | Ultra | $200/user/mo | Ultra weekly pool, 12.5x Premium |
 | Free | $0/user/mo | Any Member or Admin; no team usage allowance (usage draws from the member's personal plan or the small free allowance); assigned through email invites or the Seat menu, not invite links |
 
-| Capability | Individual | Teams | Enterprise |
-| --- | --- | --- | --- |
-| Centralized billing | | Yes | Yes |
-| Usage spend controls | Personal limits | Team limits | Pooled usage + admin-only controls |
-| Billing groups | | | Yes |
-| Team usage analytics | | Analytics dashboard | Analytics dashboard, AI Code Tracking API, Conversation Insights |
-| SSO (SAML/OIDC) | | Yes | Yes |
-| SCIM provisioning | | | Yes |
-| Audit logs | | | Yes |
-| Service accounts | | | Yes |
-| Team marketplaces | | 1 | Unlimited (off-by-default community plugin import; admin-only edits; SCIM access gating) |
-| Privacy Mode | User choice | Enforce org-wide | Enforce org-wide |
-| Agent Sandbox Mode | Yes | Yes | Enforce org-wide |
-| Repository blocklist, model access restrictions, auto-run / browser / network controls | | | Yes |
-| Support | Community and standard | Community and standard | First human response 8 hours (critical), 24 hours (standard) |
+Teams and Enterprise are compared side by side, with every admin control, on the [Teams vs Enterprise](../enterprise/teams-vs-enterprise.md) page.
 
 ## Notes
 
@@ -55,7 +41,7 @@ curl -X POST https://api.cursor.com/teams/spend \
 - Spending controls: one monthly additional usage limit for the team (none or fixed), a default per member, and per-member overrides.
 - Legacy Teams seats: Standard ($40) and Premium ($120, 5x Standard) with two monthly pools and on-demand usage; existing teams can keep adding seats or move to The X Subscription at cursor.com/unify/team.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/teams/pricing (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/teams/pricing (retrieved 2026-12-24)
 
 ## Related
 

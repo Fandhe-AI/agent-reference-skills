@@ -42,6 +42,7 @@ Rate limits for the Admin, Organization, Analytics, AI Code Tracking, Bugbot and
 | **Admin API** | `/v2/teams/billing-items` | 60 requests/minute |
 | **Admin API** | `/teams/user-spend-limit` | 250 requests/minute |
 | **Admin API** | `/teams/user-spend-limits` | 20 requests/minute |
+| **Admin API** | `GET` and `PUT /teams/private-workers/pools/access` | 60 requests/minute each, per team, shared by all of the team's keys |
 | **Organization API** | Most endpoints | 20 requests/minute per endpoint |
 | **Organization API** | `GET /organizations/teams/{teamId}/grok-bot/operations/*` | 120 requests/minute per endpoint |
 | **Analytics API** | Most team-level endpoints | 100 requests/minute |
@@ -80,6 +81,7 @@ Rate limits for the Admin, Organization, Analytics, AI Code Tracking, Bugbot and
 | `GET /v1/environments/{id}/builds` | 300 | 1,200 |
 | `POST /v1/environments/{id}/builds` | 20 | 200 |
 | `GET /v1/environments/{id}/builds/{buildId}` | 300 | 1,200 |
+| `GET /v1/environments/{id}/builds/{buildId}/logs` | 60 | 1,200 |
 | `GET /v1/environments/{id}/builds/active` | 300 | 1,200 |
 | `GET /v1/secrets` | 60 | 1,200 |
 | `GET /v1/environments/{id}/secrets` | 300 | 1,200 |
@@ -102,7 +104,7 @@ Rate limits for the Admin, Organization, Analytics, AI Code Tracking, Bugbot and
 | `GET /v0/private-workers/{id}` with a team service account | 600 | 24,000 |
 | `GET /v0/private-workers/pools` | 300 | 6,000 |
 | `POST /v0/private-workers/pools` | 300 | 6,000 |
-| `DELETE /v0/private-workers/pools` | 30 | 600 |
+| `DELETE /v0/private-workers/pools` | 300 | 6,000 |
 | `GET /v0/private-workers/pending-requests` | 300 | 6,000 |
 | `GET /v0/private-workers/pending-requests/stream` | 200 | 6,000 |
 | `POST /v0/private-workers/claim` | 600 | 12,000 |
@@ -153,7 +155,7 @@ Rate limits for the Admin, Organization, Analytics, AI Code Tracking, Bugbot and
 - `GET /v0/private-workers` with a `workerIds` query draws from its own budget, not the list budget. `GET /v0/private-workers/{id}` with a team service account's credentials (how a pool controller calls it) gets the larger budget; other callers, user API keys included, stay on 60 per minute and 3,600 per hour.
 - The legacy v0 routes share the budget of the matching v1 route, so v0 and v1 calls add up. `DELETE /v0/agents/{id}` archives the agent, so it draws from the archive budget, not the budget of `DELETE /v1/agents/{id}`.
 - Exceeding a limit returns `429 Too Many Requests`. Admin and Organization API responses include `Retry-After: 60` and the first body above. Cloud Agents API responses include the headers above; `/v1` routes return the second body, `/v0` routes (including `/v0/private-workers`) the third. The message names the limit, the window, and the endpoint. Wait for `Retry-After` seconds before retrying the same endpoint.
-- Source: https://docs.grok.com/build/agents-window/api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/api (retrieved 2026-12-24)
 
 ## Related
 

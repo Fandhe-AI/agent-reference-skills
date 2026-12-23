@@ -83,8 +83,6 @@ connectDataConnectEmulator(dataConnect, 'localhost', 9399);
 
 ### Client cache
 
-Adapted (not in the official docs): the two settings are indented below `clientCache`.
-
 ```yaml
 generate:
   javascriptSdk:

@@ -37,11 +37,11 @@ Same as Enterprise except tiered storage node capacity is 64 TB (up to 5 TB SSD)
 
 - HDD supports only 5% of the read rows per second of SSD (individual row reads are slow due to seek time); large multi-row scans are less affected. HDD throughput is limited: it is possible to reach maximum throughput before CPU reaches 100% (monitor the disk load metric).
 - Reads from the infrequent access tier have lower throughput limits than HDD.
-- The in-memory tier (Preview) requires SSD and the Enterprise Plus edition. Tiered storage (Preview) requires SSD.
+- The in-memory tier requires SSD and the Enterprise Plus edition. Tiered storage (Preview) requires SSD.
 - HDD suits workloads that meet all of: write-heavy and data-driven, latency-insensitive, not user-facing, batch scans/writes with occasional point reads, no plan for 2x node scaling, and (Enterprise Plus) Data Boost for HDD.
 - SSD may need more nodes based on stored data (5 TB per node limit), though those nodes are often needed for traffic anyway.
 - The source contains no code samples; the fenced block reproduces the backup-based switching steps verbatim.
-- Source: https://docs.cloud.google.com/bigtable/docs/choosing-ssd-hdd (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/docs/choosing-ssd-hdd (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
