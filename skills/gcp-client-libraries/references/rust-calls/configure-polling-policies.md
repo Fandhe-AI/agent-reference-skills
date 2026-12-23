@@ -123,8 +123,8 @@ Bring `RequestOptionsBuilder` into scope (`use google_cloud_gax::options::Reques
 - Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/options.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
 - Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/client_builder.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
 - Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/polling_backoff_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
-- The twin's `rpc_backoff` and `rpc_errors` samples are described in prose rather than repeated.
 - Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/retry_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- The twin's `rpc_backoff` and `rpc_errors` samples are described in prose rather than repeated.
 
 ## Related
 
