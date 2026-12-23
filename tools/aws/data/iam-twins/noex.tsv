@@ -1,6 +1,7 @@
 prefix	kind	own_pages	iamug_pages	gated	excluded	excluded_urls	excluded_reasons	own_retrieved
 a2c	none	1	655	0	0			2026-12-01
 a4b	unreachable	0	655	0	0			
+account-resolution-center	none	1	655	0	0			2026-12-23
 acm-pca	none	1	655	0	0			2026-12-01
 action-recommendations	none	1	655	0	0			2026-12-01
 activate	unreachable	0	655	0	0			
@@ -39,6 +40,7 @@ aws-portal	none	2	655	0	0			2026-12-01
 awsconnector	unreachable	0	655	0	0			
 b2bi	none	1	655	0	0			2026-12-01
 backup	excluded	1	655	0	2	https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.md	Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service. | IAM Access Analyzer returns findings for the service actions that are not supported.	2026-12-01
+backup-external	unpublished	0	655	0	0			
 backup-gateway	none	1	655	0	0			2026-12-01
 backup-search	none	1	655	0	0			2026-12-01
 backup-storage	none	1	655	0	0			2026-12-01
@@ -113,6 +115,7 @@ fsx	none	2	655	0	0			2026-12-01
 globalaccelerator	unreachable	0	655	0	0			
 grafana	none	2	655	0	0			2026-12-01
 greengrass	none	2	655	0	0			2026-12-01
+greenlight	none	10	655	0	0			2026-12-23
 groundstation	none	2	655	0	0			2026-12-01
 healthlake	unreachable	0	655	0	0			
 honeycode	unreachable	0	655	0	0			

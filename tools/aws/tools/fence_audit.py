@@ -248,7 +248,61 @@ def classify_adapted(before, adl, body, src):
     return 'A', 'smithy.api#examples, model lines with the data/example_fixes.tsv replacement (Adapted)'
 
 
+_waiter_src = {}
+
+
+def classify_waiter(prev, body):
+    """cli-waiters ページ（gen_cli_waiters.py）: fence は、そのページの Notes が挙げる CLI reference の Markdown twin
+    （data/guides/cli/raw）の連続行と一致するときだけ A（箇条書き内の字下げは両側で除いて比べる）。一致しないものは、
+    直前の Adapted 行と fence の本文が、waiters-review.tsv のそのページの行の new 列にある Adapted 行と直後の fence に
+    一致するときだけ A（行頭末の空白は除いて比べる）。引けなければ C（fail-closed）。"""
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    raw = os.path.join(here, 'data', 'guides', 'cli', 'raw')
+    if CUR_PAGE not in _waiter_src:
+        t = open(CUR_PAGE, encoding='utf-8').read()
+        srcs = []
+        for u in re.findall(r'\(Markdown twin (https://docs\.aws\.amazon\.com/cli/latest/reference/\S+?\.md);', t):
+            f = os.path.join(raw, u.split('://', 1)[1].replace('/', '__'))
+            if os.path.isfile(f):
+                srcs.append([x.strip() for x in open(f, encoding='utf-8').read().split('\n')])
+        _waiter_src[CUR_PAGE] = srcs
+    want = [x.strip() for x in body]
+    while want and not want[-1]:
+        want.pop()
+    n = len(want)
+    for ls in _waiter_src[CUR_PAGE]:
+        if n and any(ls[i:i + n] == want for i in range(len(ls) - n + 1) if ls[i] == want[0]):
+            return 'A', 'CLI reference twin, contiguous lines (indentation ignored)'
+    if prev.startswith('Adapted (not in the official docs)'):
+        rv = os.path.join(here, 'data', 'guides', 'cli', 'waiters-review.tsv')
+        if not os.path.isfile(rv):
+            return 'C', 'cli-waiters: data/guides/cli/waiters-review.tsv is missing'
+        for r in open(rv, encoding='utf-8').read().split('\n'):
+            c = r.split('\t')
+            if len(c) < 3 or c[0] != os.path.basename(CUR_PAGE):
+                continue
+            new = [x.strip() for x in c[2].split('\\n')]
+            for i, x in enumerate(new):
+                if x != prev.strip():
+                    continue
+                j = i + 1
+                while j < len(new) and not new[j]:
+                    j += 1
+                if j < len(new) and new[j].startswith('```'):
+                    k = j + 1
+                    while k < len(new) and not new[k].startswith('```'):
+                        k += 1
+                    fence = new[j + 1:k]
+                    while fence and not fence[-1]:
+                        fence.pop()
+                    if k < len(new) and n and fence == want:
+                        return 'A', 'adapted CLI example, same as the fence in waiters-review.tsv'
+    return 'C', 'cli-waiters fence not contiguous in any twin named by the page'
+
+
 def classify(prev, lang, body, src):
+    if '/references/cli-waiters/' in CUR_PAGE:
+        return classify_waiter(prev, body)
     if prev.startswith('Generated example (not in the official docs)'):
         bad = [l for l in body if not any(r.match(l) for r in B_LINE)]
         if not bad:
@@ -332,7 +386,7 @@ for p in sorted(glob.glob(os.path.join(root, '**', '*.md'), recursive=True)):
             j += 1
         prev = next((x for x in reversed(L[:i]) if x.strip()), '')
         body = L[i + 1:j]
-        if prev.startswith('Adapted (not in the official docs): '):
+        if prev.startswith('Adapted (not in the official docs): ') and '/references/cli-waiters/' not in CUR_PAGE:
             c, why = classify_adapted(L[:i], prev, body, src)
         else:
             c, why = classify(prev, lang, body, src)

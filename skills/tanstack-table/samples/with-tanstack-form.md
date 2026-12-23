@@ -9,8 +9,8 @@ Make every cell an editable form field by wrapping the table in a single TanStac
 ```tsx
 import React from 'react'
 import { z } from 'zod'
-import { makeData } from './makeData'
 import { useAppForm } from './form'
+import { makeData } from './makeData'
 import { createAppColumnHelper, useAppTable } from './table'
 import type { Person } from './makeData'
 

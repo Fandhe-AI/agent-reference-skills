@@ -13,6 +13,8 @@ aiops
 amp
 amplify
 amplifybackend
+amplifygen3
+amplifygen3-api
 amplifyuibuilder
 apigateway
 apigatewaymanagementapi
@@ -36,6 +38,7 @@ appsync
 arc-region-switch
 arc-zonal-shift
 artifact
+assurance
 athena
 auditmanager
 autoscaling
@@ -88,6 +91,8 @@ cloudtrail
 cloudtrail-data
 cloudwatch
 cloudwatchomni
+coda
+coda-access
 codeartifact
 codebuild
 codecatalyst
@@ -116,6 +121,7 @@ connectcases
 connecthealth
 connectparticipant
 connectscheduling
+context
 continuum
 controlcatalog
 controltower
@@ -314,6 +320,7 @@ organizations
 osis
 outposts
 partnercentral-account
+partnercentral-analytics
 partnercentral-benefits
 partnercentral-channel
 partnercentral-marketing
@@ -421,6 +428,7 @@ ssm-sap
 sso
 sso-admin
 sso-oidc
+startups
 stepfunctions
 storagegateway
 sts

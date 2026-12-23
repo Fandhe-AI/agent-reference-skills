@@ -3,6 +3,8 @@
 # 使い方: bash gen_all.sh <api-models-aws dir> <botocore data dir> <out dir（存在しないか空）> [<topo skills file>]
 # 2026-12-12: 4 番目の引数（任意）は shapes ページを型の依存順に割り付けるスキルの一覧（1 行 1 スキル）。gen_ops.py の
 # --topo-shapes-skills に渡す。省略時は従来どおり（全スキルがアルファベット順 = gen38 と同じ割り付け）。
+# 環境変数 PIN_ROOT=<リポジトリ>/skills を指定すると、main のページにある operation・型を同じページに置く（gen_ops.py の
+# pinned_alloc）。未指定ではページ割りを固定せず全件を詰め直すため、追従の再生成では必ず指定する。
 # SAR JSON は引数に取らない（sar_json_counts.py が作った data/not_published.tsv の件数だけを読む）。
 set -euo pipefail
 models="$1"; bc="$2"; out="$3"; topo_file="${4:-}"

@@ -7,7 +7,7 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/virtuali
 Combine `useInfiniteQuery`, server-side sorting and a row virtualizer to load more rows as the user scrolls to the bottom.
 
 ```tsx
-import React from 'react'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import {
   columnSizingFeature,
   createColumnHelper,
@@ -19,11 +19,11 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { useVirtualizer } from '@tanstack/react-virtual'
+import React from 'react'
 import { fetchData } from './makeData'
-import type { Person, PersonApiResponse } from './makeData'
 import type { OnChangeFn, SortingState } from '@tanstack/react-table'
+import type { Person, PersonApiResponse } from './makeData'
 
 const fetchSize = 50
 

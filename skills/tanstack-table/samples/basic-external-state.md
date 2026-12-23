@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/basic-ex
 Own the sorting and pagination state in React `useState` and feed it back into the table with `state` and `onXChange`.
 
 ```tsx
-import React from 'react'
 import {
   createColumnHelper,
   createPaginatedRowModel,
@@ -19,6 +18,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
 import type { PaginationState, SortingState } from '@tanstack/react-table'
 

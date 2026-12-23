@@ -253,7 +253,7 @@ Set `ServerOptions.inputRequired.legacyShim: false` to fail loudly instead. Whic
 
 - **Warning**: Sampling and roots are deprecated as of protocol revision 2026-07-28 (SEP-2577) — see [Sampling](./sampling.md). Reach for the elicitation builders first.
 - **Warning**: The codec is signed, not encrypted — the client can base64url-decode the payload. Keep secrets out of it.
-- Omitted: the Recap section; the "Coming from v1?" note (migration is out of scope here).
+- Omitted: the Recap section; the "Coming from v1?" note (see the [migration guides](../ts-migration/overview.md)).
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/input-required.md (pinned to v2.6.0, retrieved 2026-12-23)
 
 ## Related
