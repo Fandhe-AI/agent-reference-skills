@@ -51,7 +51,7 @@ firebase emulators:start
 set GOOGLE_APPLICATION_CREDENTIALS=path\to\key.json
 firebase emulators:start
 ```
-After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](https://firebase.google.com/docs/admin/setup). For example, when testing an Authentication trigger, the emulated function could call `admin.auth().getUserByEmail(email)`.
+After completing these steps, your functions tests can access Firebase and Google APIs using the [Admin SDK](https://firebase.google.com/docs/admin/setup). For example, when testing an Authentication trigger, the emulated function could call `getAuth().getUserByEmail(email)` (`getAuth` from `firebase-admin/auth`).
 
 ## Options / Props
 ### Supported triggers
@@ -101,6 +101,7 @@ Note that emulator output simulates deployment of functions by default in a spec
 
 ## Notes
 - Admin credentials come from a service account key. Do not commit the key file, and prefer least privilege over the App Engine default service account.
+- Corrected: the official page calls `admin.auth()`; the `firebase-admin` 14.7.0 root entry point has no `auth` export, so use `getAuth()` from `firebase-admin/auth`.
 - Omitted: the `.runtimeconfig.json` steps, which apply to `functions.config()` (removed in `firebase-functions` 7.0.0), and the namespaced web API.
 - Emulated triggers default to `us-central1`, which may differ from your production region.
 - Source: https://firebase.google.com/docs/functions/local-emulator (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

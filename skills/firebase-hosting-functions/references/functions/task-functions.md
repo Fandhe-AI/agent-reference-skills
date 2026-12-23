@@ -97,6 +97,8 @@ exports.enqueuebackuptasks = onRequest(async (_request, response) => {
 
 ## Options / Props
 ### Retry and rate limits
+- `retryConfig.maxAttempts=5`: Each task in the task queue is automatically retried up to 5 times. This helps mitigate transient errors like network errors or temporary service disruption of a dependent, external service.
+- `retryConfig.minBackoffSeconds=60`: Each task is retried at least 60 seconds apart from each attempt. This provides a large buffer between each attempt so we don't rush to exhaust the 5 retry attempts too quickly.
 - `rateLimits.maxConcurrentDispatch=6`: At most 6 tasks are dispatched at a given time. This helps ensure a steady stream of requests to the underlying function and helps reduce the number of active instances and cold starts.
 #### Test task queue functions
 For most cases, the Cloud Functions emulator is the best way to test task queue functions. See the Emulator Suite documentation to learn how to [instrument your app for task queue functions emulation](./local-emulator.md).
@@ -137,6 +139,7 @@ gcloud functions add-iam-policy-binding "${FUNCTION_NAME}" \
 
 ## Notes
 - The official IAM examples use the App Engine default service account. 2nd gen functions run as the Compute Engine default service account (`PROJECT_NUMBER-compute@developer.gserviceaccount.com`) unless you set `serviceAccount`, so grant the roles to the identity your functions actually use.
+- The `onTaskDispatched` sample is a fragment: the official page also stops at `async (req) => {`, and the handler body is not included.
 - The text names `rateLimits.maxConcurrentDispatch`; the option in the code is `maxConcurrentDispatches`.
 - The sample code enqueuing function is a public `onRequest` handler. Protect it (for example with IAM or your own authorization check) before production use.
 - Task queue functions can have a timeout of up to 30 minutes.

@@ -117,7 +117,7 @@ exports.countnamechanges = onDocumentUpdated('users/{userId}', (event) => {
 ### Data outside the trigger event
 Cloud Functions execute in a trusted environment. They are authorized as a service account on your project, and you can perform reads and writes using the [Firebase Admin SDK](https://firebase.google.com/docs/reference/admin):
 
-Adapted (not in the official docs): the first function (same export name, `{ ... }` placeholder) is removed.
+Adapted (not in the official docs): the first function (same export name, `{ ... }` placeholder) is removed, and `return` is added.
 ```javascript
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, Timestamp, FieldValue } = require('firebase-admin/firestore');
@@ -126,7 +126,7 @@ initializeApp();
 const db = getFirestore();
 
 exports.writetofirestore = onDocumentWritten('users/{userId}', (event) => {
-    db.doc('some/otherdoc').set({
+    return db.doc('some/otherdoc').set({
       // Update otherdoc
     });
   });
@@ -169,7 +169,7 @@ The `WithAuthContext` variants add `event.authType` and `event.authId` to the ev
 - Corrected: the text says the document reference has `remove()`; the Admin SDK `DocumentReference` method is `delete()`.
 - Omitted: the authentication-context sample, which uses an undefined `data.after.ref` and treats unauthenticated callers as verified admins. In `firebase-functions` 7.4.1, `authType` is one of `service_account`, `api_key`, `system`, `unauthenticated`, or `unknown`.
 - The samples that import `Change` and `FirestoreEvent` with `require` use them as TypeScript types only.
-- The write-back sample in this page does not return the promise; return `db.doc(...).set(...)` in real code.
+- Corrected: the official write-back sample does not return the `set()` promise, so the function can end before the write completes; `return` is added.
 - Server-side Firestore administration is covered by the `gcp-databases-nosql` skill.
 - Source: https://firebase.google.com/docs/functions/firestore-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

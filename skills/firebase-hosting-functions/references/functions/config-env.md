@@ -9,6 +9,7 @@ Parameterized configuration (`defineString`, `defineSecret`, and others), dotenv
 ## Signature / Usage
 ### Parameterized configuration
 Cloud Functions for Firebase provides an interface for defining configuration parameters declaratively inside your codebase. The value of these parameters is available both during function deployment, when setting deployment and runtime options, and during execution. This means that the CLI will block deployment unless all parameters have a valid value.
+Adapted (not in the official docs): `export const` is changed to `exports.` to match the `require` calls.
 ```javascript
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineInt, defineString } = require('firebase-functions/params');
@@ -19,7 +20,7 @@ const welcomeMessage = defineString('WELCOME_MESSAGE');
 
 // To use configured parameters inside the config for a function, provide them
 // directly. To use them at runtime, call .value() on them.
-export const helloWorld = onRequest(
+exports.helloWorld = onRequest(
   { minInstances: minInstancesConfig },
 (req, res) => {
     res.send(`${welcomeMessage.value()}! I am a function.`);
@@ -92,14 +93,15 @@ const storageBucket = defineString('BUCKET', {
 #### Parameters as runtime options
 Additionally, if you need to compare against a parameter in order to know what option to pick, you'll need to use built-in comparators instead of checking the value:
 
-Adapted (not in the official docs): the `params` import is added.
+Adapted (not in the official docs): the `params` import is added, and `export const` is changed to `exports.`.
 ```javascript
 const { onRequest } = require('firebase-functions/v2/https');
+const params = require('firebase-functions/params');
 const environment = params.defineString('ENVIRONMENT', {default: 'dev'});
 
 // use built-in comparators
 const minInstancesConfig = environment.equals('PRODUCTION').thenElse(10, 1);
-export const helloWorld = onRequest(
+exports.helloWorld = onRequest(
   { minInstances: minInstancesConfig },
   (req, res) => {
     //...
@@ -107,12 +109,14 @@ export const helloWorld = onRequest(
 Parameters used only at runtime are read with `.value()`.
 #### Secret parameters
 Secret parameters must be bound to individual functions that should have access to them:
+
+Adapted (not in the official docs): `export const` is changed to `exports.` to match the `require` calls.
 ```javascript
 const { onRequest } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const discordApiKey = defineSecret('DISCORD_API_KEY');
 
-export const postToDiscord = onRequest(
+exports.postToDiscord = onRequest(
   { secrets: [discordApiKey] },
   (req, res) => {
   const apiKey = discordApiKey.value();
@@ -290,6 +294,7 @@ Similar to Cloud Functions emulator support for environment variables, you can o
 - `functions:secrets:destroy` and `functions:secrets:prune` delete secret versions permanently. Check the target project and that no deployed function references the secret.
 - Do not put secrets in `.env` files that are committed to source control; use Secret Manager.
 - The phone validation regex is not anchored; add `^` and `$` to require an exact match.
+- Corrected: some official JavaScript samples use `export const` together with `require`, which fails in both CommonJS (syntax error) and ES modules (`require` is not defined); they use `exports.` here.
 - Omitted: the TypeScript and service account file initialization samples, and the `FIREBASE_CONFIG` and multi-environment output listings.
 - Source: https://firebase.google.com/docs/functions/config-env (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

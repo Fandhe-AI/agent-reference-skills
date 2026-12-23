@@ -51,6 +51,7 @@ adminInitStub = jest
 myFunctions = require("../index");
 ```
 ### Wrap and invoke background functions
+This section, "Construct test data", and "`wrapped` parameters" show the 1st gen call style. For 2nd gen functions, see Notes.
 ```javascript
 // "Wrap" the makeUpperCase function from index.js
 const myFunctions = require('../index.js');
@@ -151,7 +152,7 @@ In online mode, assert by reading the written data back with the `firebase-admin
 ### HTTP functions
 To test HTTP onCall functions, use the same approach as [testing background functions](./unit-testing.md).
 
-For `onRequest` functions, call the exported function with fake request and response objects. `addMessage` also writes to the Realtime Database, so stub `admin.database()` as well.
+For `onRequest` functions, call the exported function with fake request and response objects. `addMessage` also writes to the Realtime Database, so stub `getDatabase()` from `firebase-admin/database` as well.
 ```
 // A fake request object, with req.query.text set to 'input'
 const req = {query: {text: "input"}};
@@ -176,6 +177,7 @@ test.cleanup();
 
 ## Options / Props
 ### `wrapped` parameters
+These parameters apply to 1st gen functions only.
 1. **data** (required): the data to send to `makeUppercase`. This directly corresponds to the first parameter sent to the function handler that you wrote. `firebase-functions-test` provides methods for constructing custom data or example data.
 2. **eventContextOptions** (optional): fields of the event context that you'd like to specify. The event context is the second parameter sent to the function handler that you wrote. If you do not include an `eventContextOptions` parameter when calling `wrapped`, an event context is still generated with sensible fields. You can override some of the generated fields by specifying them here. Note that you only have to include the fields that you'd like to override. Any fields that you did not override are generated.
 ### Test SDK modes
@@ -190,7 +192,8 @@ To get your Firebase configuration values, open the Firebase console **Settings*
 ## Notes
 - `firebase-functions-test` 4.0.0 throws from `mockConfig()` with `firebase-functions` 7 or later because `functions.config()` was removed. The mocking section of the official page is omitted; use params (see [Configure your environment](./config-env.md)).
 - The HTTP sample calls `done()`, which assumes Jest's callback-style test (`test("...", (done) => { ... })`).
-- The `onCreate` and `onWrite` examples use the 1st gen API (`firebase-functions/v1`).
+- The `onCreate` and `onWrite` examples use the 1st gen API (`firebase-functions/v1`), and `wrapped(data, { params })` and `wrapped(snap)` are 1st gen calls. `firebase-functions-test` 4.0.0 routes 2nd gen functions to `wrapV2`: a wrapped event handler takes one partial CloudEvent (such as `{ data, params }`) that is merged into a generated event, and a wrapped callable takes a partial request object.
+- Corrected: the official page stubs `admin.database()`; the `firebase-admin` 14.7.0 root entry point has no `database` export, so use `getDatabase()` from `firebase-admin/database`.
 - Never commit the service account key used in online mode.
 - Source: https://firebase.google.com/docs/functions/unit-testing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
