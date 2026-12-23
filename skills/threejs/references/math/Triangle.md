@@ -36,9 +36,9 @@ const area = tri.getArea();
 | `getMidpoint(target)` | Vector3 | Returns the centroid |
 | `containsPoint(point)` | boolean | Tests if a projected point is inside the triangle |
 | `getBarycoord(point, target)` | Vector3 | Computes barycentric coordinates (returns null if degenerate) |
-| `getInterpolation(point, v1, v2, v3, target)` | Vector3 | Barycentric interpolation of per-vertex values |
+| `getInterpolation(point, v1, v2, v3, target)` | Vector2 \| Vector3 \| Vector4 | Barycentric interpolation of per-vertex values |
 | `closestPointToPoint(p, target)` | Vector3 | Returns closest point on the triangle to a given point |
-| `isFrontFacing(direction)` | boolean | Tests if the triangle faces a given direction |
+| `isFrontFacing(direction)` | boolean | Tests if the triangle is front facing when viewed along the direction (its normal points against `direction`) |
 | `intersectsBox(box)` | boolean | Tests intersection with a Box3 |
 | `clone()` / `copy(tri)` | Triangle | Clone or copy |
 

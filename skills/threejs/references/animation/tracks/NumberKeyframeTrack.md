@@ -24,7 +24,7 @@ new NumberKeyframeTrack(name, times, values, interpolation)
 | name | string | Track name / property path |
 | times | Array\<number\> | Keyframe times in seconds |
 | values | Array\<number\> | Keyframe numeric values (1 number per keyframe) |
-| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth | Interpolation type |
+| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth \| InterpolateBezier | Interpolation type |
 
 ## Properties
 

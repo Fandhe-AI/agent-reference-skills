@@ -20,7 +20,7 @@ const dist = plane.distanceToPoint(someVector3);
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | normal | Vector3 | (1, 0, 0) | Unit-length normal vector defining plane orientation |
-| constant | number | 0 | Signed distance from origin to the plane |
+| constant | number | 0 | Signed distance from the plane to the origin (`normal.dot(p) + constant = 0`) |
 
 ## Key Methods
 
@@ -36,7 +36,7 @@ const dist = plane.distanceToPoint(someVector3);
 | `projectPoint(point, target)` | Vector3 | Projects a point onto the plane |
 | `intersectLine(line, target, clampToLine?)` | Vector3 \| null | Returns line-plane intersection point |
 | `intersectsBox(box)` | boolean | Tests intersection with a Box3 |
-| `applyMatrix4(matrix, normalMatrix?)` | Plane | Applies a 4×4 affine transformation |
+| `applyMatrix4(matrix, normalMatrix?)` | Plane | Applies a 4×4 affine transformation (`normalMatrix` is a `Matrix3`) |
 | `clone()` / `copy(plane)` | Plane | Clone or copy |
 | `toJSON()` | Object | Returns a serialized structure of the plane |
 | `fromJSON(json)` | Plane | Sets the plane properties from the given JSON |

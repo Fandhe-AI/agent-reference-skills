@@ -15,7 +15,7 @@ new CubeRenderTarget( size: number, options: RenderTarget~Options )
 | size | number | Constructor parameter. The size of the render target. Default `1`. |
 | options | RenderTarget~Options | Constructor parameter. The configuration object. |
 | isCubeRenderTarget | boolean (readonly) | Type-test flag. Default `true`. |
-| texture | DataArrayTexture | Overwritten with a different texture type. Overrides `RenderTarget#texture`. |
+| texture | CubeTexture | Overwritten with a different texture type. Overrides `RenderTarget#texture`. |
 
 ## Methods
 
@@ -28,7 +28,7 @@ new CubeRenderTarget( size: number, options: RenderTarget~Options )
 
 - Inherits from `EventDispatcher` -> `RenderTarget`.
 - Use `WebGLCubeRenderTarget` with `WebGLRenderer`; this class is the `WebGPURenderer`-compatible counterpart.
-- Source: https://threejs.org/docs/pages/CubeRenderTarget.html (three.js r186, `src/renderers/common/CubeRenderTarget.js`)
+- Source: https://threejs.org/docs/pages/CubeRenderTarget.html (three.js r188, `src/renderers/common/CubeRenderTarget.js`)
 
 ## Related
 

@@ -70,7 +70,7 @@ renderer.xr.getCamera(); // returns ArrayCamera with per-eye views
 |--------|---------|-------------|
 | `hasDepthSensing()` | boolean | Check if depth sensing is supported in current session. |
 | `getDepthTexture()` | `Texture` | Returns the depth sensing texture. |
-| `getDepthSensingMesh()` | `Mesh` | Returns the depth sensing visualization mesh. |
+| `getDepthSensingMesh()` | `Mesh \| null` | Returns the depth sensing mesh, which writes the environment depth into the depth buffer for occlusion; `null` if depth sensing is not available. |
 
 ### Other
 
@@ -85,7 +85,7 @@ renderer.xr.getCamera(); // returns ArrayCamera with per-eye views
 - Set `renderer.xr.enabled = true` before starting an XR session.
 - Always use `renderer.setAnimationLoop(callback)` instead of `requestAnimationFrame` when XR is enabled.
 - `getController(0)` / `getController(1)` return target-ray spaces; use `getControllerGrip` for attaching virtual objects.
-- Source: https://threejs.org/docs/pages/WebXRManager.html (three.js r187, `src/renderers/webxr/WebXRManager.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/WebXRManager.html (three.js r188, `src/renderers/webxr/WebXRManager.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): the XR camera's transformation and projection matrix are derived from the first sub camera instead of being computed from the left and right cameras (https://github.com/mrdoob/three.js/pull/34275).
 
 ## Related

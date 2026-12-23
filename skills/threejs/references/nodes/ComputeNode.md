@@ -25,7 +25,7 @@ class ComputeNode extends Node {
 | `computeNode` | `Node` | — | The node defining the compute shader logic |
 | `count` | `number \| Array<number>` | — | Total number of thread invocations; auto-generates bounds checks against `instanceIndex` when a number |
 | `countNode` | `UniformNode` | — | Uniform holding the dispatch count, auto-created when `count` is a number |
-| `dispatchSize` | `number \| Array<number>` | — | Workgroup dispatch size on X/Y/Z, used directly if `count` is omitted |
+| `dispatchSize` | `number \| Array<number> \| IndirectStorageBufferAttribute` | — | Workgroup dispatch size on X/Y/Z, used directly if `count` is omitted |
 | `workgroupSize` | `Array<number>` | `[64]` | X, Y, Z workgroup dimensions |
 | `isComputeNode` | `boolean` (readonly) | `true` | Type-testing flag |
 | `onInitFunction` | `function` | — | Callback run once compute node initialization finishes |

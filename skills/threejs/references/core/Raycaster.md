@@ -51,7 +51,7 @@ new Raycaster(origin?, direction?, near?, far?)
 |--------|-------------|
 | `set(origin, direction)` | Update ray origin and direction |
 | `setFromCamera(coords, camera)` | Build ray from NDC mouse coords and camera |
-| `setFromXRController(controller)` | Build ray from a WebXR controller |
+| `setFromXRController(controller)` | Build ray from a WebXR controller's target ray space (`Group`, as returned by `getController()`) |
 | `intersectObject(object, recursive?, intersects?)` | Test one object; returns sorted `Intersection[]` |
 | `intersectObjects(objects, recursive?, intersects?)` | Test multiple objects; returns sorted `Intersection[]` |
 

@@ -16,8 +16,8 @@ stereoCamera.update(camera); // camera is a PerspectiveCamera
 |------|------|---------|-------------|
 | `aspect` | `number` | `1` | Aspect ratio |
 | `eyeSep` | `number` | `0.064` | Eye separation distance (in world units) between left and right cameras |
-| `cameraL` | `PerspectiveCamera` | — | Left eye camera, added to layer 1 |
-| `cameraR` | `PerspectiveCamera` | — | Right eye camera, added to layer 2 |
+| `cameraL` | `PerspectiveCamera` | — | Left eye camera; layer 1 enabled in addition to the default layer 0 |
+| `cameraR` | `PerspectiveCamera` | — | Right eye camera; layer 2 enabled in addition to the default layer 0 |
 | `type` | `string` (readonly) | — | Object type identifier |
 
 ## Methods
@@ -28,7 +28,7 @@ Updates the left and right sub-cameras based on the given `PerspectiveCamera`.
 
 ## Notes
 
-- Objects visible to the left eye must be added to **layer 1**; objects for the right eye to **layer 2**.
+- Objects only on **layer 1** are rendered by the left camera only; objects only on **layer 2** by the right camera only.
 - `eyeSep` affects the perceived depth of the stereoscopic effect.
 
 ## Related

@@ -27,7 +27,7 @@ scene.add( mesh );
 | `steps` | number | `1` | Subdivisions along the extrusion depth |
 | `depth` | number | `1` | Depth to extrude the shape |
 | `bevelEnabled` | boolean | `true` | Apply beveling to the shape |
-| `bevelThickness` | number | `0.2` | Depth the bevel goes into the original shape |
+| `bevelThickness` | number | `0.2` | How far the bevel extends along the extrusion axis, below `z = 0` and beyond `depth` (total thickness `depth + 2 * bevelThickness`) |
 | `bevelSize` | number | `bevelThickness - 0.1` | Distance from the shape outline the bevel extends |
 | `bevelOffset` | number | `0` | Distance from the shape outline where the bevel starts |
 | `bevelSegments` | number | `3` | Number of bevel layers |

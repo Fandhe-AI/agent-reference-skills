@@ -14,7 +14,7 @@ const visible = frustumArray.intersectsObject( object );
 
 | Name | Type | Description |
 |------|------|-------------|
-| coordinateSystem | WebGLCoordinateSystem \| WebGPUCoordinateSystem | The coordinate system to use. Default is `WebGLCoordinateSystem`. |
+| coordinateSystem | WebGLCoordinateSystem \| WebGPUCoordinateSystem | The coordinate system. Not used by the culling tests: each frustum uses the coordinate system of its sub camera. Default is `WebGLCoordinateSystem`. |
 
 ## Methods
 

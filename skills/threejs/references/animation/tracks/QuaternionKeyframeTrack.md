@@ -23,7 +23,7 @@ new QuaternionKeyframeTrack(name, times, values, interpolation)
 | name | string | Track name / property path |
 | times | Array\<number\> | Keyframe times in seconds |
 | values | Array\<number\> | Quaternion components (4 numbers per keyframe: X, Y, Z, W) |
-| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth | Interpolation type |
+| interpolation | InterpolateLinear \| InterpolateDiscrete | Interpolation type. `InterpolateSmooth` is not supported for quaternions |
 
 ## Properties
 

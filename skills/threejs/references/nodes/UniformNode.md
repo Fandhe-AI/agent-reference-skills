@@ -26,7 +26,7 @@ class UniformNode extends InputNode {
 |--------|---------|-------------|
 | `getGroup()` | `UniformGroupNode` | Returns the uniform's group |
 | `getSharedNode(builder)` | `UniformNode` | Uniform nodes with the same hash share a single uniform; returns the node the shared uniform refers to (the first node registered for the hash) |
-| `getUniformHash(builder)` | `string` | Returns the uniform's hash |
+| `getUniformHash(builder)` | `number \| string` | Returns the uniform's hash |
 | `setGroup(group)` | `UniformNode` | Sets `groupNode` |
 | `setName(name)` | `UniformNode` | Sets `name` |
 | `label(name)` | `UniformNode` | Deprecated alias for `setName()` |

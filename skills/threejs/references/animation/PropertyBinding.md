@@ -47,7 +47,7 @@ new PropertyBinding(rootNode, path, parsedPath)
   - `nodeName.subObject.property[index]`
   - `uuid.property[index]`
   - `parentName/nodeName.property`
-  - `.bone[Armature.DEF_cog].position`
+  - `.bones[Armature.DEF_cog].position`
 
 ## Related
 

@@ -40,7 +40,7 @@ new GLBufferAttribute(buffer, type, itemSize, elementSize, count, normalized?)
 | `isGLBufferAttribute` | boolean (readonly) | Type flag |
 | `itemSize` | number | Components per vertex |
 | `name` | string | Attribute name |
-| `needsUpdate` | boolean | Flag GPU re-upload |
+| `needsUpdate` | boolean | Flags that the attribute has changed; setting `true` increments `version` |
 | `normalized` | boolean | Whether data is normalized |
 | `type` | number | Native GL data type |
 | `version` | number | Increments on `needsUpdate` |

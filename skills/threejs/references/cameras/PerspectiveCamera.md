@@ -33,7 +33,7 @@ scene.add(camera);
 | `setFocalLength(focalLength)` | `void` | Sets `fov` from a focal length (based on `filmGauge`) |
 | `getFocalLength()` | `number` | Returns focal length computed from `fov` and `filmGauge` |
 | `getFilmWidth()` | `number` | Returns film width based on `filmGauge` and `aspect` |
-| `getFilmHeight()` | `number` | Returns film height based on `filmGauge` |
+| `getFilmHeight()` | `number` | Returns film height; equals `filmGauge` when `aspect` is less than or equal to one (portrait) |
 | `getViewBounds(distance, minTarget, maxTarget)` | `void` | Computes 2D bounds of the viewable rectangle at a given distance |
 | `getViewSize(distance, target)` | `Vector2` | Returns width and height of the viewable rectangle at a distance |
 | `setViewOffset(fullWidth, fullHeight, x, y, width, height)` | `void` | Sets a frustum offset for multi-window / multi-display setups |

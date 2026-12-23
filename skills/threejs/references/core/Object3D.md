@@ -134,7 +134,7 @@ worldToLocal(vector: Vector3): Vector3
 ```js
 updateMatrix()
 updateMatrixWorld(force?)
-updateWorldMatrix(updateParents, updateChildren, force): boolean  // whether the world matrix has changed (r188)
+updateWorldMatrix(updateParents, updateChildren, force): boolean
 ```
 
 ### Dispose / Frustum Test
@@ -196,6 +196,7 @@ onAfterShadow(renderer, scene, camera, shadowCamera, geometry, depthMaterial, gr
 - `applyMatrix4()` honors `pivot` when decomposing the local matrix: `position` is derived so that the matrix maps the pivot to `position + pivot` (https://github.com/mrdoob/three.js/pull/34811).
 - The second parameter of `onBeforeRender` / `onAfterRender` is the scene (r187 JSDoc; it was documented as `object`).
 - Source: https://threejs.org/docs/pages/Object3D.html (three.js r188, `src/core/Object3D.js`; JSDoc from tag r188 / commit ef8cc64)
+- Since r188, `updateWorldMatrix()` returns whether the world matrix has changed.
 - Since r185, `updateWorldMatrix()` honors `matrixWorldNeedsUpdate`. When `matrixAutoUpdate = false` and `matrix` is updated directly, set `matrixWorldNeedsUpdate = true` (https://github.com/mrdoob/three.js/pull/33746).
 - Migration (r187 → r188): `Object3D.DEFAULT_MATRIX_AUTO_UPDATE` and `Object3D.DEFAULT_MATRIX_WORLD_AUTO_UPDATE` are deprecated. Set the `matrixAutoUpdate` and `matrixWorldAutoUpdate` properties per object instead (https://github.com/mrdoob/three.js/pull/35938).
 - `rotation` and `quaternion` are kept in sync automatically.

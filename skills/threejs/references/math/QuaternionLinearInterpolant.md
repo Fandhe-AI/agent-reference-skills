@@ -17,7 +17,7 @@ const interpolant = new THREE.QuaternionLinearInterpolant(
 
 | Name | Type | Description |
 |------|------|-------------|
-| parameterPositions | TypedArray | The parameter positions hold the interpolation factors. |
+| parameterPositions | TypedArray | The ascending parameter positions of the samples, e.g. keyframe times. |
 | sampleValues | TypedArray | The sample values. |
 | sampleSize | number | The sample size. |
 | resultBuffer | TypedArray | The result buffer. |

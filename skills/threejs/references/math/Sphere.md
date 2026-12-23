@@ -27,7 +27,7 @@ sphere2.setFromPoints(pointsArray);
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `set(center, radius)` | Sphere | Sets center and radius |
-| `setFromPoints(points, optionalCenter?)` | Sphere | Computes minimum bounding sphere from an array of Vector3 |
+| `setFromPoints(points, optionalCenter?)` | Sphere | Computes a bounding sphere from an array of Vector3 (not necessarily the minimal one) |
 | `containsPoint(point)` | boolean | Tests if a point lies inside the sphere |
 | `distanceToPoint(point)` | number | Signed distance from sphere surface to point (negative if inside) |
 | `intersectsSphere(sphere)` | boolean | Tests intersection with another sphere |

@@ -37,7 +37,7 @@ new InterleavedBuffer(array: TypedArray, stride: number)
 | Name | Type | Description |
 |------|------|-------------|
 | `array` | TypedArray | The shared data array |
-| `count` | number (readonly) | Total element count |
+| `count` | number (readonly) | Number of items (vertices): `array` length divided by `stride` |
 | `isInterleavedBuffer` | boolean (readonly) | Type flag |
 | `needsUpdate` | boolean | Set `true` to trigger GPU re-upload |
 | `stride` | number | Elements per vertex |

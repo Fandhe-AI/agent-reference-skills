@@ -20,7 +20,7 @@ helper.update();
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `light` | `DirectionalLight` | — | The light to visualize |
-| `size` | `number` | `1` | Size of the plane mesh |
+| `size` | `number` | `1` | Half the side length of the plane |
 | `color` | `number \| Color \| string` | (light color) | Override color; defaults to the light's color |
 
 ## Properties

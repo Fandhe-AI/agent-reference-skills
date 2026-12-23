@@ -26,7 +26,7 @@ loader.load( 'model.obj', onLoad );
 
 | Method | Returns | Description |
 |--------|---------|-------------|
-| `abort()` | LoadingManager | Abort all ongoing requests |
+| `abort()` | LoadingManager | Abort ongoing requests of loaders that observe `abortController` (e.g. `FileLoader`, `ImageBitmapLoader`) |
 | `addHandler(regex, loader)` | LoadingManager | Register a loader for files matching a regex |
 | `removeHandler(regex)` | LoadingManager | Unregister a previously added handler |
 | `getHandler(file)` | Loader \| null | Get the registered loader for a given file path |

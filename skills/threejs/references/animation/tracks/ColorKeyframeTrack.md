@@ -24,7 +24,7 @@ new ColorKeyframeTrack(name, times, values, interpolation)
 | name | string | Track name / property path |
 | times | Array\<number\> | Keyframe times in seconds |
 | values | Array\<number\> | Keyframe RGB values (3 numbers per keyframe) |
-| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth | Interpolation type |
+| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth \| InterpolateBezier | Interpolation type |
 
 ## Properties
 
