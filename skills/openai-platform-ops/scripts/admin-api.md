@@ -165,7 +165,7 @@ Restrict model access for a project (Python SDK):
 model_permissions = client.admin.organization.projects.model_permissions.update(
     "proj_abc",
     mode="allow_list",
-    model_ids=["gpt-4.1", "o3"],
+    model_ids=["gpt-6-luna", "gpt-6.2-sol"],
 )
 
 print(model_permissions.mode)
@@ -173,6 +173,7 @@ print(model_permissions.mode)
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/admin-apis (`.md` twin retrieved 2026-12-23).
 - Regular API key setup (`OPENAI_API_KEY`) and SDK installation are covered by the `openai-api-core` skill's `scripts/` — not duplicated here.
 - The Administration API's per-endpoint reference pages under `developers.openai.com/api/reference/resources/**` are auto-generated and currently carry no rendered `curl` examples; the commands above come from the Admin APIs guide, the Terraform service-accounts guide, the Private Safety Processing guide, and the OpenAI Cookbook usage-API notebook.
 - Safety alert and safety case lookups use a restricted API key, not an Admin key — see `safety.md`.
