@@ -3,10 +3,9 @@
 使い方: HELP=<help-text-dir> python3 -I gen_machine.py <skill> <skills_root> [--only gcloud,rest,iam] [--groups a,b] [--apis x,y] [--iam svc,svc] [--tag SUFFIX]
 出力: <skills_root>/<skill>/references/{gcloud,rest,rest-schemas,iam}/...（README 含む）。SKILL.md は触らない。
 --tag を付けると PR 分割用に出力ディレクトリ名のみ変えず、対象を絞る（--groups/--apis/--iam で絞る）。"""
-import glob
-import sys, os, re, json, glob, argparse, datetime
+import sys, os, re, json, glob, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from product_map import P, D, skill_for_api
+from product_map import P, skill_for_api
 from group_map import M
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -110,7 +109,7 @@ def paginate(blocks, limit=LIMIT):
 # alpha / beta のコマンドのうち、help の DESCRIPTION が (DEPRECATED) で始まるもの（full → 冒頭の段落）。add_runnable.py の minex() は
 # この Notes 行（DEP_PREVIEW_HEAD）に挙がったコマンドに最小の例を作らない
 DEP_PREVIEW = {}
-DEP_PREVIEW_HEAD = ('- Deprecated alpha / beta commands (the 596.0.1 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page '
+DEP_PREVIEW_HEAD = ('- Deprecated alpha / beta commands (the ' + GCLOUD_VER + ' help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page '
                     'leaves out for alpha and beta commands; quoted verbatim): ')
 
 def _md_lit(q):
@@ -619,12 +618,9 @@ def oneof_notes(api, items):
 
 # 説明が許容値を列挙する文字列（enum ではない）: 例は最初の値にする（空文字列だと説明の制約に反する）
 _VV_RE = re.compile(r'(?i)valid values are "([^"]+)"')
-# 説明が未来の時刻を求める時刻フィールド: 例は 2099 年にする（取得時点で過去の日時は説明に反する）
+# 日付・時刻は型から決める空文字列（AGENTS.md の例外 (1)）。「未来の時刻」の説明があっても未来の値は作らない
 def ex_vv(p):
     return p.get('type') == 'string' and not p.get('enum') and _VV_RE.search(p.get('description') or '')
-def ex_fut(p):
-    return False  # 日付・時刻は型から決める空文字列（AGENTS.md の例外 (1)）。「未来の時刻」の説明があっても 2099 年の値は作らない
-
 # 必須の文字列フィールド（format 無し・enum 無し）の例は空文字列でなく、フィールド名の大文字のプレースホルダーにする（#1244 の Codex P1）
 _PH_RE = re.compile(r'[A-Z][A-Z0-9_]*')
 def ex_req_ph(pn, p, v):
@@ -658,7 +654,6 @@ def ex_value(p, depth=0):
             return next((x for x in p['enum'] if x not in EX_ENUM_AVOID), p['enum'][0])  # 上書きになる値（EX_ENUM_AVOID）だけは避ける（安全性の訂正）
         if _pos and f in ('int64', 'uint64'): return '1'
         if ex_vv(p): return ex_vv(p).group(1)
-        if ex_fut(p): return '2099-01-01T00:00:00Z'
         return {'int64': '0', 'uint64': '0', 'google-duration': '0s'}.get(f, '')  # 日付・時刻（date / date-time / google-datetime）は空文字列（AGENTS.md の例外 (1): 空文字列・0・false・空の配列とオブジェクト）
     return None
 
@@ -2702,7 +2697,7 @@ NOTEBOOKS_GCLOUD_LIFE = (_NB_HEAD + '. `gcloud notebooks` calls the Notebooks AP
                          f'`googlecloudsdk/api_lib/notebooks/util.py` of Google Cloud CLI {GCLOUD_VER}); in the v1 Discovery document, {_NB_RT_Q}'
                          f'`instances.migrate` {"" if _NB_RT else "is "}"{_NB_MIG}". ' + ('The Google Cloud CLI 595.0.0 release notes (2026-12-08) say "Removed gcloud notebooks runtimes, '
                          'gcloud notebooks instances and gcloud notebooks environments command groups"; `gcloud notebooks` keeps `locations list`. ' if _NB_GONE else '')
-                         + f'`gcloud workbench` calls v2 (`googlecloudsdk/api_lib/workbench/util.py`), the version of '
+                         + '`gcloud workbench` calls v2 (`googlecloudsdk/api_lib/workbench/util.py`), the version of '
                          'Workbench instances')
 # gcloud のグループの全ページの Notes に出す lifecycle の行
 GCLOUD_LIFE = {'composer': COMPOSER_LIFE, 'notebooks': NOTEBOOKS_GCLOUD_LIFE}
@@ -3611,13 +3606,12 @@ def gen_rest():
                        + (' Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (' + ', '.join(f'`{x}`' for x in _ooff) + ' are left out; see the table and Notes).' if _ooff and not _ov else '')
                        + (' A string field whose description lists its valid values takes the first value listed.' if not _ov and any(ex_vv(p) for pn, p in schemas[sk][1]['properties'].items() if pn in inst) else '')
                        + (' A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `' + next(v for k, v in inst.items() if isinstance(v, str) and _PH_RE.fullmatch(v) and v == ex_req_ph(k, schemas[sk][1]['properties'][k], '')) + '`; replace it with your value.' if not _ov and any(isinstance(v, str) and _PH_RE.fullmatch(v) and v == ex_req_ph(k, schemas[sk][1]['properties'][k], '') for k, v in inst.items()) else '')
-                       + ''.join(f' `{pn}` takes `{ex_value(p)}` rather than `{ex_enum_avoided(p)}`, {EX_ENUM_AVOID[ex_enum_avoided(p)]}; check the default in the table before you omit the field.' for pn, p in schemas[sk][1]['properties'].items() if not _ov and pn in inst and ex_enum_avoided(p))
-                       + (' A time field whose description requires a time in the future takes `2099-01-01T00:00:00Z`; when you send it, use a time later than the time of the request.' if not _ov and any(ex_fut(p) for pn, p in schemas[sk][1]['properties'].items() if pn in inst) else '')), '',
+                       + ''.join(f' `{pn}` takes `{ex_value(p)}` rather than `{ex_enum_avoided(p)}`, {EX_ENUM_AVOID[ex_enum_avoided(p)]}; check the default in the table before you omit the field.' for pn, p in schemas[sk][1]['properties'].items() if not _ov and pn in inst and ex_enum_avoided(p))), '',
                       fence(json.dumps(inst, indent=2), 'json'), '']
             if opts:
                 L += ['## Options / Props', '']
                 for oh, op in opts: L += [f'### {oh} fields', '', op, '']
-            L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + f'); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BINDING_NOTE] if '### Example `Binding` value' in '\n'.join(L) else []) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
+            L += ['## Notes', '', f'- Generated from the Discovery document(s) {", ".join(used)} of `{name}` (retrieved {DATE}; ' + disc_pin(name, used, revs) + '); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version\'s heading has no suffix, the other versions\' headings have the suffix `(version)`), and each type\'s `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.'] + (['- Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.'] if any(inline_props(p)[0] for sn, _ in pb for p in (schemas[sn][1].get('properties') or {}).values()) else []) + page_notes('\n'.join(L), name) + ([BINDING_NOTE] if '### Example `Binding` value' in '\n'.join(L) else []) + ([BYTE_NOTE] if 'string (byte)' in '\n'.join(L) else []) + dep_schema_notes([(sn.split(' ')[0], schemas[sn][1].get('properties') or {}, ', '.join(svers.get(sn, [schemas[sn][0]])) if len(used) > 1 else '', schemas[sn][1].get('description') or '') for sn, _ in pb], {x.split(' ')[0] for x in schemas}) + oneof_notes(name, [(sn.split(' ')[0], svers.get(sn, [schemas[sn][0]])) for sn, _ in pb]) + [f'- Source: {srcs} (https://developers.google.com/discovery)', '', '## Related', '', '- [README.md](./README.md)']
             _txt = re.sub('\x01([^\x01]+)\x01', lambda m: _vlink(m, fn), '\n'.join(L))
             _txt = re.sub('\x03([^\x03]+)\x03', lambda m: f'[`{m.group(1)}`](' + ('' if _file_of[m.group(1)] == fn else './' + _file_of[m.group(1)]) + '#' + m.group(1).lower() + ')', _txt)
             w(os.path.join(OUT, 'rest-schemas', name, fn), _txt)

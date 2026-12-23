@@ -100,7 +100,7 @@ PY
 
 1. 復元手順のあと、gcloud 593.0.0 を scratch に展開し（`<SCRATCH>/gcp/sdk593/google-cloud-sdk/`）、`gcloud meta generate-help-docs --help-text-dir <dir>` で help を出す（`durable/bin/g1.sh` 経由。`HOME` を scratch に向ける）
 2. `google-api-python-client` v2.202.0 の Discovery document を `data/discovery/` に、IAM の roles-permissions の twin を `data/iam_pages/` に置き、`gcloud` のコマンド一覧を `data/cmds.txt` に作る（`check_gcp_coverage.py` の docstring）
-3. `HELP=<help dir> python3 -I gen_machine.py <skill> <out root>`（全スキルは `durable/regen/bin/gen_all.sh <out root>`）→ `add_runnable.py` → `add_options_table.py` → `gcloud_readme_counts.py`
+3. `HELP=<help dir> python3 -I gen_machine.py <skill> <out root>`（全スキルは `durable/regen/bin/gen_all.sh <out root>`）→ `add_runnable.py` → `add_options_table.py` → `gcloud_readme_counts.py`。収録済みページの割り付けを保つときは `gen_machine.py` に `GCP_PIN_ROOT=<反映前の skills/<skill>/references>` を渡す（未設定だとページを詰め直す）
 4. `check_gcp_skills.py`・`check_gcp_coverage.py`・秘密情報ゲート・markdownlint で検査し、`skills/gcp-*` と差分を取って `pr_plan.py` → `make_pr.py` で分割 PR にする
 
 ## 除外したもの

@@ -2,8 +2,9 @@
 """block_modes.json を作る: main の再生成済みページの `### gcloud ...` ブロックごとに、add_runnable.py の書き換えモード
 （default / noproj / norewrite。add_runnable.py の BLOCK_MODES の説明を参照）のうち main の例と一致するものを選ぶ。
 使い方: derive_block_modes.py <main-root> --lists <merged.lst>... --out <json> --gen <default-root> <noproj-root> <norewrite-root>
+出力は完全一致のキーだけ。収録の block_modes.json は、この出力を人がグループ単位の末尾 `*` キーにまとめたもので、`--out` で上書きすると失われる。
   <x>-root: run.sh の出力ルート（<root>/<skill>/references/gcloud/...）。merged.<skill>.lst は main の `skills/<skill>/references/...` の一覧。"""
-import re, sys, json, collections, argparse
+import re, json, collections, argparse
 ap = argparse.ArgumentParser()
 ap.add_argument('main'); ap.add_argument('--lists', nargs='+'); ap.add_argument('--out')
 ap.add_argument('--gen', nargs=3)
@@ -44,7 +45,9 @@ for lst in a.lists:
 out = {}
 for key, c in sorted(modes.items()):
     # 一意のモードを決められる（複数ブロックで矛盾しない）ものだけ採用
-    singles = {m.rstrip('~'): n for m, n in c.items() if '|' not in m}
+    singles = collections.Counter()  # `noproj` と `noproj~` は同じモードなので件数を合算する
+    for m, n in c.items():
+        if '|' not in m: singles[m.rstrip('~')] += n
     if len(singles) == 1:
         out[key] = next(iter(singles))
     elif not singles and any('default' not in m.split('|') for m in c):
