@@ -86,4 +86,3 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-a
 - [integrating-other-services](./README.md)
 - [services-ec2](./services-ec2.md)
 - [lambda-services](./lambda-services.md)
-- [Migrate cron jobs to EventBridge Scheduler and Lambda](https://docs.aws.amazon.com/scheduler/latest/UserGuide/migrate-from-cron.html)
