@@ -47,6 +47,7 @@ Custom SQLite versions のページは bundle を現在も掲載しているが�
 
 - Breaking changes in EF Core 11（https://learn.microsoft.com/en-us/ef/core/what-is-new/ef-core-11.0/breaking-changes 、2026-12-23 取得）
 - Custom SQLite versions（https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite/custom-versions 、2026-12-23 取得）
+- NuGet: SQLitePCLRaw.bundle_winsqlite3（https://www.nuget.org/packages/SQLitePCLRaw.bundle_winsqlite3 、2026-12-23 取得。最終版 2.1.11 の出典）
 
 ## SQL Server クライアントの追加（Package Manager Console）
 
