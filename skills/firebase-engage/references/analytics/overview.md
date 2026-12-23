@@ -40,7 +40,8 @@ logEvent(analytics, 'notification_received');
 
 | Limit | Value |
 | --- | --- |
-| Distinct event names | 500 (2,000 with Google Analytics 360) |
+| Distinct event names, web data stream | No limit |
+| Distinct event names, app data stream | 500 per app user (2,000 with Google Analytics 360) |
 | User properties | 25 per project |
 
 ## Notes

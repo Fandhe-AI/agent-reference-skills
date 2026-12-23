@@ -33,7 +33,7 @@ Apple: pass `-FIRDebugEnabled` on launch in Xcode, later `-FIRDebugDisabled`.
 | 4 | Parameter value too long | Parameter dropped |
 | 5 | More than 25 parameters | Extra parameters dropped |
 | 6, 7 | User property name invalid, value too long | Change ignored |
-| 8 | More than 500 event types | Extra events dropped |
+| 8 | More than 500 event types in one app instance | Extra events dropped |
 | 9 | More than 25 user properties | Change ignored |
 | 10 | Daily conversion limit exceeded | Logged as a normal event |
 | 11, 12 | Blocked event, blocked user property | Ignored |

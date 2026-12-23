@@ -1,7 +1,7 @@
 ---
 name: firebase-engage
 description: >
-  Firebase の通知・設定配信・分析・品質監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、register、onMessage、send、topic、TTL、優先度、クォータ、FID / 登録トークン。Remote Config の fetchAndActivate、onConfigUpdate、getServerTemplate。Crashlytics の recordError、ソースマップ、アラート、BigQuery。Google Analytics の logEvent、DebugView。Performance Monitoring の trace、Core Web Vitals。App Distribution のテスター管理。
+  Firebase の通知・設定配信・分析・品質監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、FID / 登録トークン。Remote Config の fetchAndActivate、条件式、ロールアウト、パーソナライズ。Crashlytics の recordError、ソースマップ、MCP、BigQuery / Cloud Logging。Google Analytics の logEvent、DebugView。Performance Monitoring の trace、Core Web Vitals。App Distribution。
 user-invocable: false
 ---
 
@@ -29,7 +29,7 @@ Firebase の配信・分析・品質系のリファレンス。分割して追�
 ## 収録範囲外
 
 - iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（サーバーから指定する Android・iOS 向けの配信オプションは収録）
-- モバイル専用の広告収益計測（公式の [measure-ad-revenue](https://firebase.google.com/docs/analytics/measure-ad-revenue)）、ネイティブ側の WebView ブリッジのコード
+- モバイル専用の広告収益計測（`ad_impression`）のネイティブコード（概要は `measure-ecommerce`、コードは公式の [measure-ad-revenue](https://firebase.google.com/docs/analytics/measure-ad-revenue)）、ネイティブ側の WebView ブリッジのコード
 - iOS・Android・Flutter・Unity 向け Crashlytics の導入手順（公式の [get started](https://firebase.google.com/docs/crashlytics/get-started)）
 
 ## 他スキルとの使い分け

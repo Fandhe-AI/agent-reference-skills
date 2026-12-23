@@ -42,7 +42,7 @@ logEvent(analytics, 'goal_completion', { name: 'lever_puzzle'});
 ## Notes
 
 - Some events are logged automatically.
-- Event names are case-sensitive. The limit is 500 event types per app (2,000 with Google Analytics 360); the volume is not limited.
+- Event names are case-sensitive. The official Firebase page gives a limit of 500 event types, but that limit is per app user and only for app data streams. Web data streams have no limit on the number of event names ([collection limits](https://support.google.com/analytics/answer/9267744)).
 - `logEvent()` returns nothing. The SDK writes failures to the console, so check events in [DebugView](./debugview.md).
 - For `select_content`, the type definitions of the SDK declare `item_id`, not `content_id`. `content_id` is accepted as an additional parameter.
 - Do not send personally identifiable information in parameters.
