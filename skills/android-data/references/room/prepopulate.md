@@ -33,7 +33,7 @@ abstract class FallbackAppDatabase : RoomDatabase() {
 
 fun createFallbackDb(appContext: Context) {
     Room.databaseBuilder<FallbackAppDatabase>(appContext, "sample.db")
-            .createFromAsset("database/myapp.db")
+        .createFromAsset("database/myapp.db")
         .fallbackToDestructiveMigration()
         .build()
 }
@@ -55,7 +55,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
 
 fun createMultiStepDb(appContext: Context) {
     Room.databaseBuilder<MultiStepAppDatabase>(appContext, "sample.db")
-            .createFromAsset("database/myapp.db")
+        .createFromAsset("database/myapp.db")
         .addMigrations(MIGRATION_3_4)
         .fallbackToDestructiveMigration()
         .build()
