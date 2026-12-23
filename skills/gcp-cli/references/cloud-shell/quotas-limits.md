@@ -56,6 +56,8 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
 
    Then remove them:
 
+   Adapted (not in the official docs): the official single fence is split so that the preview and the removal are run separately.
+
    ```sh
    # Remove them
    find "/home/${SUDO_USER:-$USER}" -type d -name "__pycache__" -exec rm -rf {} +

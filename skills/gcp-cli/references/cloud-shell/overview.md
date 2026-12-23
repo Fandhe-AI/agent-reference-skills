@@ -96,12 +96,12 @@ cloudshell edit .
 - Authoring tutorials is covered by the `shell-tutorials` category of this skill, not by this directory.
 - On 2026-12-24 the `how-to`, `concepts`, `quickstart`, and `getting-started-with-cloud-code` URLs below redirected to the Cloud Shell documentation landing page, so this page was not re-compared with them.
 - Source: https://docs.cloud.google.com/shell/docs/how-to (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/shell/docs/concepts
-- Source: https://docs.cloud.google.com/shell/docs/resources
-- Source: https://docs.cloud.google.com/shell/docs/apis
-- Source: https://docs.cloud.google.com/shell/docs/quickstart
-- Source: https://docs.cloud.google.com/shell/docs/getting-started-with-cloud-code
-- Source: https://docs.cloud.google.com/shell/docs/getting-support
+- Source: https://docs.cloud.google.com/shell/docs/concepts (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/shell/docs/resources (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/shell/docs/apis (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/shell/docs/quickstart (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/shell/docs/getting-started-with-cloud-code (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/shell/docs/getting-support (retrieved 2026-11-14)
 
 ## Related
 

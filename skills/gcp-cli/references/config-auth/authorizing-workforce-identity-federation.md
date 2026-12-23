@@ -117,7 +117,7 @@ Pass the file you generated (`config.json` or `federation_config.json` above). T
 | `CLOUDSDK_AUTH_LOGIN_CONFIG_FILE` | environment variable | Login configuration file path |
 | `--subject-token-type` | flag (`create-cred-config`) | `...:id_token` (OIDC) or `...:saml2` (SAML) |
 | `--credential-source-file` | flag (`create-cred-config`) | File holding the OIDC token or SAML assertion |
-| `--workforce-pool-user-project` | flag (`create-cred-config`) | Project number or ID used for quota and billing |
+| `--workforce-pool-user-project` | flag (`create-cred-config`) | Client project number used for quota and billing (see Notes about project IDs) |
 | `--cred-file` | flag (`gcloud auth login`) | Credential configuration file |
 
 ## Notes

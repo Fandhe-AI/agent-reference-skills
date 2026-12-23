@@ -24,9 +24,9 @@ The first time you make a Google Cloud API call or use a tool that requires cred
 
 The active project in the Google Cloud console is propagated to your `gcloud` configuration. `GOOGLE_CLOUD_PROJECT` is set to that project. The environment variable `WEB_HOST` points to the hostname of your Cloud Shell VM which you can use to make HTTPS requests to the environment.
 
-### Zone selection
+### Region selection
 
-Cloud Shell is globally distributed across multiple Google Cloud regions. You are assigned to the closest available region; you can't pick your own, and Cloud Shell tries to migrate your VM to a closer region when it isn't in use. To view your current region, run from a Cloud Shell session:
+Cloud Shell is globally distributed across multiple Google Cloud regions. When you first connect, you are automatically assigned to a zone in the closest available region. You can't pick your own region or zone. If regions closer to you were unavailable at that point, Cloud Shell tries to migrate your VM to a closer region when the VM isn't in use. To view your current region and zone, run from a Cloud Shell session:
 
 Adapted (not in the official docs): the Compute Engine metadata server requires the `Metadata-Flavor: Google` request header for `computeMetadata/v1` paths.
 
@@ -106,7 +106,7 @@ To permanently delete all files in your home directory and restore it to a clean
 - Warning (verbatim): If you delete your `$HOME` directory, or if you don't access Cloud Shell for 120 days, Cloud Shell automatically deletes your `$HOME` directory and can't recover your files. You'll receive an email notification before this occurs. Starting a Cloud Shell session prevents the `$HOME` directory persistent storage from being recycled.
 - While `GOOGLE_CLOUD_PROJECT` inherits the active project from the console, your Cloud Shell instance is not directly associated with or managed by this project.
 - Language versions might change; you can install different versions with the environment customization script. Corrected from the official docs: the Java 17 command sets `JAVA_HOME` to `/usr/lib/jvm/java-17-openjdk-amd64/jre`, but OpenJDK 17 ships no separate `jre` directory; the JDK root `/usr/lib/jvm/java-17-openjdk-amd64` is used, matching the Java 11 and 21 commands.
-- Default tools: https://docs.cloud.google.com/shell/docs/release-notes (entries of 2026-12-14 for `minikube` and 2026-06-20 for the Terraform CLI; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/shell/docs/release-notes (default tools: entries of 2026-12-14 for `minikube` and 2026-06-20 for the Terraform CLI; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/shell/docs/how-cloud-shell-works (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
