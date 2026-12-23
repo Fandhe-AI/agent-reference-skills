@@ -33,11 +33,30 @@ pattern = "shop-two.example.com"
 custom_domain = true
 ```
 
+With the Cloudflare CLI, add each hostname to `worker.domains` in `cloudflare.config.ts` and run `cf deploy` (Wrangler: `wrangler deploy`):
+
+```ts
+import { defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+  worker: {
+  	name: "shop",
+  	entrypoint,
+  	// Set this to today's date
+  	compatibilityDate: "2026-12-23",
+  	domains: ["shop.example.com", "shop-two.example.com"],
+  },
+});
+```
+
 Configuration file keys: see the cloudflare-wrangler skill.
 
 ## Notes
 
-- Requirements: an active Cloudflare zone and a Worker. Attach via the dashboard (Worker > Settings > Domains & Routes > Add > Custom Domain), Wrangler (`custom_domain: true` on each pattern under `routes`), or the API. You cannot create a Custom Domain on a hostname with an existing CNAME DNS record or on a zone you do not own.
+- Requirements: an active Cloudflare zone and a Worker. Attach via the dashboard (Worker > Settings > Domains & Routes > Add > Custom Domain), the Cloudflare CLI (`worker.domains`), Wrangler (`custom_domain: true` on each pattern under `routes`), or the API. You cannot create a Custom Domain on a hostname with an existing CNAME DNS record or on a zone you do not own.
+- Cloudflare issues a certificate for the exact hostname you attach, so that hostname can appear in public Certificate Transparency (CT) logs even if you already have a wildcard certificate. This discloses the hostname itself; it does not grant access to the Worker.
+- To move a Custom Domain from another Worker with `PUT /accounts/{account_id}/workers/domains`, set `"override_existing_origin": true` in the request body; otherwise the request returns HTTP `409` (error code `100116`).
 - Custom Domains are the Worker acting as the origin. Use `fetch()` with a `Request` for external dependencies. They can stack: Worker A on `app.example.com` can `fetch()` `api.example.com` served by Worker B.
 - Same-zone Worker-to-Worker: for a Worker on a route or a `workers.dev` subdomain the only way to call it from another Worker in the same zone is a service binding. A same-zone `fetch()` to a Worker on a Custom Domain succeeds without a service binding (for example `fetch("https://shop.example.com")` fails from `worker-a` if `worker-b` is on the route `shop.example.com/*`, but works if `worker-b` is on the Custom Domain).
 - Matching: wildcard DNS records are not supported. A request must exactly match the registered domain or subdomain; path and query are ignored (`api.example.com/login` and `api.example.com/user` invoke the same Worker).
@@ -75,7 +94,7 @@ export default {
 ```
 
 - Security evaluation of same-zone subrequests: a fetch request sent on the same zone to a Worker running on a Custom Domain is a subrequest. WAF custom rules and managed rules on the target hostname are not evaluated for same-zone subrequests; subrequests to a proxied hostname in a different zone are evaluated by that zone's security configuration. Do not rely on custom rules on the target hostname to restrict access to same-zone subrequests: apply protections to the incoming request that triggers the Worker, or validate the request in the target Worker itself.
-- Source: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/configuration/routing/custom-domains/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 
