@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction / last verified: 2026-12-23 -->
 
 # Compaction
 
@@ -33,7 +33,7 @@ Token-threshold compaction (beta header `compact-2026-01-12`, unchanged):
 | What you send back afterward | The returned block first in `messages`, in place of the messages it summarizes | The response, appended as usual. The API drops what came before the block | Your summary, as a message of your own |
 | Recent turns stay word for word | Yes (compaction-keep-recent-turns) | Yes, by pausing after compaction and re-inserting them | Yes |
 | Runs in the background | Yes (compaction-background) | No: it runs inside the request that reaches the threshold | Yes, in your own code |
-| Kept turns keep their thinking (models with preserved thinking) | Yes, under the conditions in compaction-thinking-blocks | No: on Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, remove or drop the thinking in turns you re-insert | No: that thinking fails the check |
+| Kept turns keep their thinking (models with preserved thinking) | Yes, under the conditions in compaction-thinking-blocks | No: strip the thinking from the turns you reinsert, or let the API drop it with `prefix_mismatch_behavior: "drop_block"` | No: that thinking fails the prefix check |
 | Beta header, parameter | `compact-2026-09-04` and the top-level `compaction` parameter | `compact-2026-01-12` and `context_management.edits[{type: compact_20260112}]` | None. It runs in your code |
 | Choose it when | Your application needs to control when compaction happens, can't pause while a summary is written, or must keep recent turns and their thinking | You want the API to manage context inside ordinary requests | You already run your own summarizer and it replaces the whole history with the summary |
 
@@ -44,7 +44,7 @@ Token-threshold compaction (beta header `compact-2026-01-12`, unchanged):
 - You can't send `compaction` and `context_management` on the same request.
 - Each kind has its own beta header and its own compatibility list, on the on-demand and threshold pages respectively.
 - To clear old tool results or old thinking blocks by rule instead of summarizing them, use context editing.
-- Changed from the previous version of this page: it used to document threshold compaction only; that content moved to compaction-threshold.md. Model examples now use `claude-opus-5-5`.
+- Source: https://platform.claude.com/docs/en/build-with-claude/compaction (retrieved 2026-12-23)
 
 ## Related
 
