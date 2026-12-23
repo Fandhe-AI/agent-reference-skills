@@ -58,10 +58,11 @@ isShowing(_ column: Column) -> Bool
 
 ## Notes
 
-- iOS 3.2+, iPadOS 3.2+, Mac Catalyst 13.1+, visionOS 1.0+; not available on tvOS.
+- iOS 3.2+, iPadOS 3.2+, Mac Catalyst 13.1+, tvOS, visionOS 1.0+
 - Typically used as the root view controller of the app's window.
 - The split view controller has no significant visual appearance of its own; appearance is defined by child view controllers.
 - Use `.doubleColumn` for master-detail; `.tripleColumn` for sidebar + content + detail.
+- Source: https://developer.apple.com/documentation/uikit/uisplitviewcontroller (DocC JSON fetched 2026-12-23)
 
 ## Related
 
