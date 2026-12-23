@@ -166,7 +166,7 @@ Resources:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-apifunctionauth.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
-- Adapted (not in the official docs): the last example indents `Properties` under `Type` in `MyFn`, which is not valid YAML, and indents `MyAuthFn` and `MyFn` deeper than `MyApiWithLambdaRequestAuth`, which places them outside the list of resources; the preceding examples on the same page write `Type` and `Properties` at the same level and resources directly under `Resources`. It also writes `swagger: 2-0`, while the second `DefinitionBody` example on the same page writes `swagger: 2.0`.
+- Adapted (not in the official docs): the last example indents `Properties` under `Type` in `MyFn`, which is not valid YAML, and indents `MyAuthFn` and `MyFn` deeper than `MyApiWithLambdaRequestAuth`, which places them outside the list of resources; the preceding examples on the same page write `Type` and `Properties` at the same level and resources directly under `Resources`. It also writes `swagger: 2-0`, while the preceding `DefinitionBody` example on the same page writes `swagger: 2.0`.
 
 ## Related
 

@@ -31,7 +31,7 @@ Resources:
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resources-and-properties.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-resources-and-properties.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html (retrieved 2026-12-24): it declares `AWS::Serverless::SimpleTable` and `AWS::Serverless::Function`, AWS SAM resources listed on this page.
+- Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-connector.html (retrieved 2026-12-24): it declares `AWS::Serverless::SimpleTable` and `AWS::Serverless::Function`, AWS SAM resources listed in the Topics list of the source page (the link list is omitted here).
 
 ## Related
 
