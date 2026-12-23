@@ -8,6 +8,8 @@ Prioritize, debug, and manage issues from an AI development tool through the Fir
 
 ## Signature / Usage
 
+The commands start the newest `firebase-tools` release each time, with your Firebase credentials. To run a version that you have checked, replace `@latest` with it, for example `@16.0.1`.
+
 Claude Code, MCP server only:
 
 ```bash
@@ -70,7 +72,6 @@ VS Code Copilot, `.vscode/mcp.json`:
 - The app must already use Crashlytics. Node.js and npm are required.
 - The server acts with the credentials of the Firebase CLI (logged-in user or Application Default Credentials). Creating, updating, and deleting changes the project, so review those tool calls.
 - Firebase agent skills alone do not contain the MCP server; the official Firebase plugin for Claude Code, Codex, or Cursor does.
-- `firebase-tools@latest` runs the newest release on every start. Pin a version if you need reproducible behavior.
 - If the Crashlytics tools do not load, for example with Unity or unusual dependency managers, add the argument `--only crashlytics` to the server command.
 - Firebase does not charge for the tools. Data use and model costs depend on your AI tool.
 - Source: https://firebase.google.com/docs/crashlytics/ai-assistance-mcp (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

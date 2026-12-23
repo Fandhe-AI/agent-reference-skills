@@ -40,11 +40,11 @@ async function submitPaymentForm() {
 | Report exceptions | Yes, `recordError()` | Yes, as non-fatal events |
 | Force flush of telemetry | Yes, `flush()` | No |
 | Sampling rate | Yes, console or Firebase Telemetry Admin API | No |
-| Disable or enable collection | Yes, Firebase Telemetry Admin API | No |
+| Disable or enable collection | Yes, telemetry endpoints with the Firebase Telemetry Admin API | Yes, automatic collection in the app; see opt-in reporting |
 | Custom log messages | Not listed | Yes |
 | User identifiers | Not listed | Yes |
 | Breadcrumb logs | Not listed | Yes |
-| Opt-in reporting | Not listed | Yes |
+| Opt-in reporting | Not listed | Yes, turn off automatic collection and enable it per user in the app |
 | GWP-ASan reports | No | Android NDK and Unity only |
 
 ## Notes
