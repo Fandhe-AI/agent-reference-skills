@@ -35,7 +35,8 @@ if (openKeyResult.Status == KeyCredentialStatus.Success)
 ## Notes
 
 - The private key material is never exposed to app code; `RequestSignAsync` triggers the Windows Hello PIN/biometric gesture and the OS performs the signing operation internally (in the TPM when available).
-- Server-side, verify the signature against the previously registered public key using standard RSA verification (for example `RSACng.VerifyData` with SHA-256 and PKCS#1 padding on .NET).
+- `RequestSignAsync` signs the raw challenge bytes using RSA with RSASSA-PKCS1-v1_5 padding and the SHA-256 hash algorithm. Server-side, verify the signature against the previously registered public key with exactly those parameters (`HashAlgorithmName.SHA256` and `RSASignaturePadding.Pkcs1` in .NET).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/security/windows-hello (ms.date 2026-12-18; fetched 2026-12-23).
 
 ## Related
 

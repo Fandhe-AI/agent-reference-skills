@@ -32,4 +32,4 @@ sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
 ## Related
 
 - [behaviors/sensor-rotate](../behaviors/sensor-rotate.md)
-- [development/hardware-integration/encoders](../development/hardware-integration/encoders.md)
+- [hardware-integration/encoders](../hardware-integration/encoders.md)

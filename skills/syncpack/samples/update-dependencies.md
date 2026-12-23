@@ -32,3 +32,5 @@ pnpm install
 - `--interactive` allows keyboard selection of which updates to apply
 - Use `updateGroups` in `.syncpackrc` for per-dependency update policies
 - `pnpmCatalog` targets the default catalog; a named catalog is `'pnpmCatalog:<name>'` (e.g. `'pnpmCatalog:react18'`)
+- `yarnCatalog` and `'yarnCatalog:<name>'` target Yarn catalog entries in the root `.yarnrc.yml` (syncpack 15.6.0)
+- A scoped override is offered updates only when `--dependencies` or an update group matches its key, such as `'**>zoo'`

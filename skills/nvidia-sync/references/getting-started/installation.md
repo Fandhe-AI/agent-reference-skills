@@ -26,7 +26,8 @@ The application comes as a Debian package on Ubuntu. The commands above configur
 - Special features for DGX Sparks and Stations: Spark discovery through mDNS without the IP address; the Cluster Assistant sets up the ConnectX-7 network between multiple Sparks; the Model Launcher sets up a containerized model on Sparks or a Station.
 - Selecting Default Applications: when you first install Sync, you are asked to enable installed applications for launch. NVIDIA Sync scans your laptop for a fixed list of applications, and you can add or remove those applications in Settings.
 - Next steps: Adding and Connecting Devices (connections), Applications, Model Launcher (models).
-- Source: https://docs.nvidia.com/sync/latest/getting-started.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- The Getting Started page still words the DGX features as covering multiple Sparks and a Station; the Cluster Assistant and Model Launcher pages also cover two DGX Stations.
+- Source: https://docs.nvidia.com/sync/latest/getting-started.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 

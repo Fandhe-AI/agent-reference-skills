@@ -63,7 +63,7 @@ If you can't verify the client's authenticity, return an error such as HTTP 403.
 - Adapted: `firebase-admin` 14.7.0 has no `admin.appCheck()` on its root entry point (`lib/index.js`); `getAppCheck()` is exported from `firebase-admin/app-check`.
 - Adapted: `require('firebase-functions')` resolves to the 2nd gen API in `firebase-functions` 7.4.1, which exports `https`.
 - Do not mint tokens for requests you have not verified: an open endpoint defeats App Check.
-- For the client side, see the [Web custom provider guide](https://firebase.google.com/docs/app-check/web/custom-provider).
+- For the client side, see the [Web custom provider guide](./web-custom-provider.md).
 
 ## Related
 

@@ -18,7 +18,7 @@ pnpm dlx shadcn@latest add [COMPONENT]
 
 ## Notes
 
-- Official docs (v2.11.11) use `shadcn@latest`; v2.11.8 docs used `shadcn@canary`.
-- Source: https://turborepo.dev/docs/guides/tools/shadcn-ui (vercel/turborepo tag v2.11.11, fetched 2026-11-14).
+- Official docs (v2.11.17) use `shadcn@latest`; v2.11.8 docs used `shadcn@canary`.
+- Source: https://turborepo.dev/docs/guides/tools/shadcn-ui (vercel/turborepo tag v2.11.17, fetched 2026-12-23).
 - Files are copied directly rather than installed as an npm package.
 - Tailwind CSS is a prerequisite.

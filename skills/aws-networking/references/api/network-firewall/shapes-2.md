@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
 ---
 
 # AWS Network Firewall data types (network-firewall) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `network-firewall`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json#L13487-L13498 (shape `ThrottlingException`, lines 13487-13498 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json#L13562-L13573 (shape `ThrottlingException`, lines 13562-13573 of the model file, verbatim):
 
 ```json
     "com.amazonaws.networkfirewall#ThrottlingException": {
@@ -40,6 +40,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Domain` | string | no |  | The most frequently accessed domains. |
 | `Hits` | [Hits](shapes-1.md#hits) | no |  | The number of attempts made to access a observed domain. |
 | `UniqueSources` | [UniqueSources](shapes-2.md#uniquesources) | no |  | The number of unique source IP addresses that connected to a domain. |
+
+### ContainerAttributeFilterGroup
+
+- Kind: structure
+- A group of key-value filters used in container association monitoring configurations to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeFilters` | list<[ContainerAttributePredicate](shapes-2.md#containerattributepredicate)> | no | length 1..10 | The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters. |
+
+### ContainerAttributePredicate
+
+- Kind: structure
+- A key-value filter pair used in container association filter groups to narrow which containers are tracked. The key must match exactly. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set `Negated` to `true`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Key` | string | yes | length 1..256; pattern `^\S+$` | The attribute key to filter on. For Amazon EKS, specify `namespace` to filter by namespace, or specify a Kubernetes label key. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards.<br>Valid characters are letters, numbers, spaces, hyphens (`-`), underscores (`_`), periods (`.`), forward slashes (`/`), and colons (`:`). |
+| `Value` | string | yes | length 1..256; pattern `^\S+$` | The attribute value to match. You can specify an exact value, such as `payments-api`, or a wildcard pattern, such as `payments-*`.<br>Valid characters are letters, numbers, spaces, hyphens (`-`), underscores (`_`), periods (`.`), forward slashes (`/`), colons (`:`), asterisks (`*`), and backslashes (`\`).<br>Network Firewall evaluates the value using the following rules:<br>- An asterisk (`*`) matches zero or more characters. For example, `payments-*` matches `payments-`, `payments-api`, and `payments-api-v2`, and `*-prod` matches `web-prod`.<br>- The pattern must match the entire value. For example, `payments-*` doesn't match `my-payments-api`. To match a value that contains `payments` anywhere, use `*payments*`.<br>- Matching is case sensitive. For example, `Payments-*` doesn't match `payments-api`.<br>- To match a literal asterisk, escape it with a backslash (`\*`). To match a literal backslash, use `\\`. A backslash followed by any other character matches a literal backslash followed by that character.<br>- A wildcard pattern matches only containers that have the attribute. For example, a filter with key `app` and value `*` matches every container that has an `app` label, but doesn't match a container without an `app` label.<br>- A value that doesn't contain `*` or `\` matches only that exact value.<br>A value can contain at most 10 unescaped asterisks. Escaped asterisks (`\*`) don't count toward this limit. A value can't end with a single unescaped backslash. |
+| `Negated` | boolean | no |  | Specifies whether to exclude containers that match the filter. If `false`, a container matches when it has the attribute key and its value matches `Value`. If `true`, a container matches when it has the attribute key and its value doesn't match `Value`. The default is `false`.<br>A container that doesn't have the attribute key doesn't match the filter, whether or not the filter is negated. For example, a container without an `app` label matches neither `app` equal to `payments` nor `app` not equal to `payments`.<br>You can't use a negated filter to match containers that don't have an attribute. For example, a negated filter with key `app` and value `*` doesn't match any containers. |
 
 ### DescribeProxyResource
 
@@ -773,7 +793,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

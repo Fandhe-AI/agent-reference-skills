@@ -37,6 +37,6 @@ test('handle beforeunload dialog', async ({ page }) => {
 ## Notes
 
 - Register the `dialog` event listener before the action that triggers the dialog; dialogs are modal and block execution until handled
-- Playwright automatically dismisses unhandled dialogs — add the listener only when you need to inspect or accept
+- Playwright automatically dismisses unhandled dialogs, except `beforeunload` dialogs, which are automatically accepted — add the listener only when you need a different result or need to inspect the dialog
 - `dialog.accept(promptText)` works for prompt dialogs; `dialog.accept()` clicks OK on alert/confirm
 - `dialog.message()` returns the dialog's displayed text for assertion purposes

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
 ---
 
 # AWS Network Manager data types (networkmanager) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `networkmanager`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json#L1390-L1403 (shape `ConnectAttachmentOptions`, lines 1390-1403 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json#L1524-L1537 (shape `ConnectAttachmentOptions`, lines 1524-1537 of the model file, verbatim):
 
 ```json
     "com.amazonaws.networkmanager#ConnectAttachmentOptions": {
@@ -180,6 +180,43 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Attachment` | [Attachment](shapes-2.md#attachment) | no |  |  |
 | `DirectConnectGatewayArn` | string | no | length 0..500; pattern `^arn:[^:]{1,63}:directconnect::[^:]{0,63}:dx-gateway\/[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$` | The Direct Connect gateway attachment ARN. |
 
+### DryRunChangeState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ADDED` |  |
+| `REMOVED` |  |
+| `UPDATED` |  |
+| `NO_CHANGES` |  |
+
+### DryRunState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `AVAILABLE` |  |
+| `STALE` |  |
+| `FAILED` |  |
+
+### ErrorReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SCOPE_OWNER_NOT_ORGANIZATION_MEMBER` |  |
+| `SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR` |  |
+| `NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED` |  |
+| `NOT_IN_OWNER_ORGANIZATION` |  |
+| `NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE` |  |
+
 ### GlobalNetwork
 
 - Kind: structure
@@ -231,6 +268,136 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DefinitionTimestamp` | timestamp | no |  | The time that the resource definition was retrieved. |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no |  | The tags. |
 | `Metadata` | map<string, string> | no |  | The resource metadata. |
+
+### NetworkScope
+
+- Kind: structure
+- Describes a network scope.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopeId` | string | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `NetworkScopeArn` | string | yes | length 0..500; pattern `^[\s\S]*$` | The Amazon Resource Name (ARN) of the network scope. |
+| `Name` | string | yes | length 1..128; pattern `^[\s\S]*$` | The name of the network scope. |
+| `AccessMode` | [NetworkScopeAccessMode](shapes-2.md#networkscopeaccessmode) | yes |  | How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With `ACCOUNTS`, the account can be any AWS account. With `ORGANIZATIONS`, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it. |
+| `NetworkScopeRegions` | list<string> | yes | length 1..50 | The AWS Regions that the network scope covers. |
+| `State` | [NetworkScopeState](shapes-2.md#networkscopestate) | yes |  | The state of the network scope. The possible values are the following:<br>- `PENDING`: The network scope is being created.<br>- `AVAILABLE`: The network scope is ready to use.<br>- `UPDATING`: A change to the Regions of the network scope is being applied.<br>- `DELETING`: The network scope is being deleted.<br>- `DELETED`: The network scope is deleted. `GetNetworkScope` and `ListNetworkScopes` return it for 2 hours.<br>- `FAILED`: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, `StateReason` describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope `AVAILABLE` with a `StateReason`. If a change fails for another reason, the network scope stays `UPDATING` while the change is retried. |
+| `StateReason` | [NetworkScopeStateReason](shapes-2.md#networkscopestatereason) | no |  | The reason for the current state of the network scope. A `FAILED` network scope always has a reason. An `AVAILABLE` network scope has a reason when there's a prerequisite that you must complete. For an `AVAILABLE` network scope, the reason clears after you resolve the cause and the network scope is next checked. A `FAILED` network scope keeps its reason until you delete it. |
+| `CreatedAt` | timestamp | yes |  | The date and time that the network scope was created. |
+
+### NetworkScopeAccessMode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ACCOUNTS` |  |
+| `ORGANIZATIONS` |  |
+
+### NetworkScopePrincipal
+
+- Kind: structure
+- Describes a principal associated with a network scope.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopeId` | string | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `Principal` | string | yes | length 1..68; pattern `^[\s\S]*$` | The principal. |
+| `PrincipalRegions` | list<string> | yes | length 1..50 | The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, `StateReason` says so. |
+| `State` | [NetworkScopePrincipalState](shapes-2.md#networkscopeprincipalstate) | yes |  | The state of the principal. The possible values are the following:<br>- `ASSOCIATING`: The principal is being associated with the network scope.<br>- `ASSOCIATED`: The principal is associated with the network scope.<br>- `FAILED`: The principal isn't covered in any Region of the network scope. If you must fix the cause, `StateReason` describes it. The association is retried, and the principal becomes `ASSOCIATED` when it's covered in at least one Region.<br>- `DISASSOCIATING`: The principal is being disassociated from the network scope.<br>- `DISASSOCIATED`: The principal is disassociated from the network scope. The network scope then removes the principal, so `ListNetworkScopePrincipals` no longer returns it.<br>- `INACTIVE`: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and `StateReason` describes the cause. The principal returns to `ASSOCIATING` when the cause is resolved. This state applies only to network scopes with the `ORGANIZATIONS` access mode. |
+| `StateReason` | [NetworkScopePrincipalStateReason](shapes-2.md#networkscopeprincipalstatereason) | no |  | The reason for the current state of the principal. A reason is always returned for a principal in the `INACTIVE` state. For a principal in the `FAILED` state, or in the `ASSOCIATED` state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the `DISASSOCIATING` state when you must complete a prerequisite to finish removing it. |
+
+### NetworkScopePrincipalState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ASSOCIATING` |  |
+| `ASSOCIATED` |  |
+| `FAILED` |  |
+| `DISASSOCIATING` |  |
+| `DISASSOCIATED` |  |
+| `INACTIVE` |  |
+
+### NetworkScopePrincipalStateReason
+
+- Kind: structure
+- Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't covered in a Region of the network scope.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Code` | [NetworkScopePrincipalStateReasonCode](shapes-2.md#networkscopeprincipalstatereasoncode) | no |  | A stable code that identifies why the resource is in its current state. Branch on this value rather than on `Message`. |
+| `Message` | string | no | length 0..10000000; pattern `^[\s\S]*$` | A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state. |
+
+### NetworkScopePrincipalStateReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ORGANIZATION_ACCESS_LOST` |  |
+| `SCOPE_OWNER_NOT_ORGANIZATION_MEMBER` |  |
+| `NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED` |  |
+| `SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR` |  |
+| `NOT_IN_OWNER_ORGANIZATION` |  |
+| `ORGANIZATIONAL_UNIT_DELETED` |  |
+| `NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE` |  |
+| `REGION_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED` |  |
+
+### NetworkScopeState
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `AVAILABLE` |  |
+| `UPDATING` |  |
+| `DELETING` |  |
+| `DELETED` |  |
+| `FAILED` |  |
+
+### NetworkScopeStateReason
+
+- Kind: structure
+- Contains a code and a message that describe why a network scope is in its current state.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Code` | [NetworkScopeStateReasonCode](shapes-2.md#networkscopestatereasoncode) | no |  | A stable code that identifies why the resource is in its current state. Branch on this value rather than on `Message`. |
+| `Message` | string | no | length 0..10000000; pattern `^[\s\S]*$` | A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state. |
+
+### NetworkScopeStateReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SCOPE_OWNER_NOT_ORGANIZATION_MEMBER` |  |
+| `NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED` |  |
+| `SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR` |  |
+| `NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED` |  |
+| `NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED` |  |
+| `PRINCIPALS_NOT_FULLY_COVERED` |  |
+
+### NetworkScopeSummary
+
+- Kind: structure
+- Describes a network scope returned by `ListNetworkScopes`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `NetworkScopeId` | string | yes | length 1..50; pattern `^[\s\S]*$` | The ID of the network scope. |
+| `NetworkScopeArn` | string | yes | length 0..500; pattern `^[\s\S]*$` | The Amazon Resource Name (ARN) of the network scope. |
+| `Name` | string | yes | length 1..128; pattern `^[\s\S]*$` | The name of the network scope. |
+| `AccessMode` | [NetworkScopeAccessMode](shapes-2.md#networkscopeaccessmode) | yes |  | How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With `ACCOUNTS`, the account can be any AWS account. With `ORGANIZATIONS`, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it. |
+| `State` | [NetworkScopeState](shapes-2.md#networkscopestate) | yes |  | The state of the network scope. To see the Regions of the network scope, call `GetNetworkScope`. |
+| `StateReason` | [NetworkScopeStateReason](shapes-2.md#networkscopestatereason) | no |  | The reason for the current state of the network scope, if a reason applies. |
+| `CreatedAt` | timestamp | yes |  | The date and time that the network scope was created. |
 
 ### Peering
 
@@ -467,6 +634,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Message` | string | yes | length 0..10000000; pattern `^[\s\S]*$` |  |
 | `Reason` | [ValidationExceptionReason](shapes-2.md#validationexceptionreason) | no |  | The reason for the error. |
 | `Fields` | list<[ValidationExceptionField](shapes-2.md#validationexceptionfield)> | no |  | The fields that caused the error, if applicable. |
+| `ReasonCode` | [ErrorReasonCode](shapes-2.md#errorreasoncode) | no |  | A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way. |
 
 ### ValidationExceptionField
 
@@ -533,7 +701,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json
 ---
 
 # AWS Network Firewall data types (network-firewall) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `network-firewall`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json#L42-L52 (shape `AZSyncState`, lines 42-52 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json#L42-L52 (shape `AZSyncState`, lines 42-52 of the model file, verbatim):
 
 ```json
     "com.amazonaws.networkfirewall#AZSyncState": {
@@ -216,12 +216,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ContainerMonitoringConfiguration
 
 - Kind: structure
-- Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+- Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ClusterArn` | string | yes | length 1..256; pattern `^arn:aws` | The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association. |
-| `AttributeFilters` | list<[ContainerAttribute](shapes-1.md#containerattribute)> | no |  | Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).<br>Attribute values can contain wildcard patterns, for example `payments-*`. Attribute keys must match exactly. |
+| `AttributeFilters` | list<[ContainerAttribute](shapes-1.md#containerattribute)> | no |  | Specifies key-value pairs that filter which containers Network Firewall tracks. Network Firewall tracks a container only if it matches every filter in the list. You can specify either `AttributeFilters` or `AttributeFilterGroups`, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).<br>Attribute values can contain wildcard patterns, for example `payments-*`. Attribute keys must match exactly. |
+| `AttributeFilterGroups` | list<[ContainerAttributeFilterGroup](shapes-2.md#containerattributefiltergroup)> | no | length 0..10 | Specifies groups of key-value filters that select which containers Network Firewall tracks. Network Firewall tracks a container if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either `AttributeFilters` or `AttributeFilterGroups`, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).<br>Attribute values can contain wildcard patterns, for example `payments-*`. Attribute keys must match exactly. |
 
 ### ContainerMonitoringType
 
@@ -1462,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/network-firewall/service/2020-11-12/network-firewall-2020-11-12.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

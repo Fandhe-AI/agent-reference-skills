@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json
 ---
 
 # Amazon Simple Email Service data types (sesv2) (part 2/2)
@@ -8,20 +8,14 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sesv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json#L13187-L13199 (shape `SendingPausedException`, lines 13187-13199 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json#L5018-L5024 (shape `DnsSetupDkim`, lines 5018-5024 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.sesv2#SendingPausedException": {
+    "com.amazonaws.sesv2#DnsSetupDkim": {
       "type": "structure",
-      "members": {
-        "message": {
-          "target": "com.amazonaws.sesv2#ErrorMessage"
-        }
-      },
+      "members": {},
       "traits": {
-        "smithy.api#documentation": "<p>The message can't be sent because the account's ability to send email is currently\n            paused.</p>",
-        "smithy.api#error": "client",
-        "smithy.api#httpError": 400
+        "smithy.api#documentation": "<p>Requests the Easy DKIM CNAME records for the identity. To request these records,\n            include this empty structure in the request.</p>"
       }
     },
 ```
@@ -46,6 +40,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Tracking` | [TrackingConfigurationOverrides](shapes-2.md#trackingconfigurationoverrides) | no |  | An object that overrides the open and click tracking settings that would otherwise apply to the message. |
 
+### ConfigurationSetListManagementOptions
+
+- Kind: structure
+- An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using a configuration set. It has the same members as the `ListManagementOptions` of a send request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ContactListName` | string | yes |  | The name of the contact list. |
+| `TopicName` | string | no |  | The name of the topic. |
+
 ### Contact
 
 - Kind: structure
@@ -54,10 +58,208 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `EmailAddress` | string | no |  | The contact's email address. |
-| `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The contact's preference for being opted-in to or opted-out of a topic. |
-| `TopicDefaultPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The default topic preferences applied to the contact. |
+| `TopicPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`. |
+| `TopicDefaultPreferences` | list<[TopicPreference](shapes-2.md#topicpreference)> | no |  | The default topic preferences applied to the contact. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`. |
 | `UnsubscribeAll` | boolean | no | model default `false` | A boolean value status noting if the contact is unsubscribed from all contact list topics. |
+| `AttributesData` | string | no | length 0..1000; sensitive | The attribute data attached to the contact. In a `ListContacts` response, this value contains only the attributes that the request names in `AttributesToGet`. Without `AttributesToGet`, `ListContacts` doesn't return attribute data, even if the request contains an `AttributeFilter`. |
 | `LastUpdatedTimestamp` | timestamp | no |  | A timestamp noting the last time the contact's information was updated. |
+| `ContactExpiryTime` | timestamp | no |  | The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set `DefaultSubscriptionStatus` to `INHERIT`. `ListContacts` can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call `GetContact`. |
+| `DefaultSubscriptionStatus` | [DefaultContactSubscriptionStatus](shapes-2.md#defaultcontactsubscriptionstatus) | no |  | The default subscription status of the contact. `ListContacts` can omit this value. A missing value means that the value isn't known. It doesn't mean `INHERIT`. |
+
+### ContactAttributeBooleanExpression
+
+- Kind: structure
+- An expression that tests the value of a boolean attribute.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeName` | string | yes | length 1..64; pattern `^\A[^\p{C}\p{Z}$]+\z$` | The name of the attribute. |
+| `Operator` | [ContactAttributeBooleanOperator](shapes-2.md#contactattributebooleanoperator) | yes |  | The operator to apply. `IS_TRUE` matches contacts whose attribute is true. `IS_FALSE` matches contacts that have the attribute and whose attribute is false. |
+
+### ContactAttributeBooleanOperator
+
+- Kind: enum
+- The operator to apply to a boolean attribute: `IS_TRUE` or `IS_FALSE`.
+
+| Value | Description |
+|---|---|
+| `IS_TRUE` |  |
+| `IS_FALSE` |  |
+
+### ContactAttributeDateExpression
+
+- Kind: structure
+- An expression that compares a date attribute with a timestamp.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeName` | string | yes | length 1..64; pattern `^\A[^\p{C}\p{Z}$]+\z$` | The name of the attribute. |
+| `Operator` | [ContactAttributeDateOperator](shapes-2.md#contactattributedateoperator) | yes |  | The operator to apply. `BEFORE` matches contacts whose attribute is before `Value`. `AFTER` matches contacts whose attribute is after `Value`. |
+| `Value` | timestamp | yes | sensitive | The timestamp to compare the attribute with. |
+
+### ContactAttributeDateOperator
+
+- Kind: enum
+- The operator to apply to a date attribute: `BEFORE` or `AFTER`.
+
+| Value | Description |
+|---|---|
+| `BEFORE` |  |
+| `AFTER` |  |
+
+### ContactAttributeExistenceExpression
+
+- Kind: structure
+- An expression that tests whether a contact has an attribute.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeName` | string | yes | length 1..64; pattern `^\A[^\p{C}\p{Z}$]+\z$` | The name of the attribute. |
+| `Operator` | [ContactAttributeExistenceOperator](shapes-2.md#contactattributeexistenceoperator) | yes |  | The operator to apply. `EXISTS` matches contacts that have the attribute. `NOT_EXISTS` matches contacts that don't have the attribute. |
+
+### ContactAttributeExistenceOperator
+
+- Kind: enum
+- The operator that tests whether a contact has an attribute: `EXISTS` or `NOT_EXISTS`.
+
+| Value | Description |
+|---|---|
+| `EXISTS` |  |
+| `NOT_EXISTS` |  |
+
+### ContactAttributeExpression
+
+- Kind: union
+- An expression on one contact attribute. This is a union type, so you specify exactly one of its members.<br>Every `Operator` value except `NOT_EXISTS` matches only contacts that have the attribute. This includes `NOT_EQUALS`, `NOT_CONTAINS`, and `IS_FALSE`. To also match contacts that don't have the attribute, add an `ExistenceExpression` whose `Operator` is `NOT_EXISTS` to the same filter group, and set the `LogicalOperator` of the filter group to `OR`.<br>Amazon SES API v2 rejects the request with a `BadRequestException`, and returns no contacts, if an expression names one of the following attributes:<br>- An attribute that isn't in the contact attributes schema of the contact list. If the contact list has no schema, this applies to every attribute.<br>- An attribute whose status is `PENDING`.<br>- An attribute whose type in the schema doesn't match the type of the expression. An `ExistenceExpression` accepts an attribute of any type.<br>An attribute name that starts with `ses:` is an Amazon SES attribute, and the preceding schema rules don't apply to it. The name must be a supported Amazon SES attribute, the expression must match the type of that attribute unless it is an `ExistenceExpression`, and the attribute must support the `Operator` value. Otherwise, Amazon SES API v2 rejects the request with a `BadRequestException`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `StringExpression` | [ContactAttributeStringExpression](shapes-2.md#contactattributestringexpression) | no |  | An expression on an attribute of type `STRING`. |
+| `NumberExpression` | [ContactAttributeNumberExpression](shapes-2.md#contactattributenumberexpression) | no |  | An expression on an attribute of type `NUMBER`. |
+| `BooleanExpression` | [ContactAttributeBooleanExpression](shapes-2.md#contactattributebooleanexpression) | no |  | An expression on an attribute of type `BOOLEAN`. |
+| `DateExpression` | [ContactAttributeDateExpression](shapes-2.md#contactattributedateexpression) | no |  | An expression on an attribute of type `DATE`. |
+| `ExistenceExpression` | [ContactAttributeExistenceExpression](shapes-2.md#contactattributeexistenceexpression) | no |  | An expression that tests whether a contact has an attribute, for an attribute of any type. |
+
+### ContactAttributeFilter
+
+- Kind: structure
+- A filter that selects contacts by the values of their contact attributes. The filter contains from 1 to 5 filter groups, and each filter group contains from 1 to 30 expressions. If the filter contains more than 30 expressions in total across all of its filter groups, or more than 30 `CONTAINS` values in total, Amazon SES API v2 rejects the request with a `BadRequestException`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `LogicalOperator` | [ContactAttributeLogicalOperator](shapes-2.md#contactattributelogicaloperator) | yes |  | The operator that combines the filter groups. If the value is `AND`, a contact must match every filter group. If the value is `OR`, a contact must match at least one filter group. |
+| `FilterGroups` | list<[ContactAttributeFilterGroup](shapes-2.md#contactattributefiltergroup)> | yes | length 1..5 | The filter groups of the filter. You can specify from 1 to 5 filter groups. |
+
+### ContactAttributeFilterGroup
+
+- Kind: structure
+- A group of expressions on contact attributes.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `LogicalOperator` | [ContactAttributeLogicalOperator](shapes-2.md#contactattributelogicaloperator) | yes |  | The operator that combines the expressions of the filter group. If the value is `AND`, a contact must match every expression. If the value is `OR`, a contact must match at least one expression. |
+| `Expressions` | list<[ContactAttributeExpression](shapes-2.md#contactattributeexpression)> | yes | length 1..30 | The expressions of the filter group. You can specify from 1 to 30 expressions. The filter can have at most 30 expressions across all of its filter groups. |
+
+### ContactAttributeLogicalOperator
+
+- Kind: enum
+- The operator that combines filter groups or expressions: `AND` or `OR`.
+
+| Value | Description |
+|---|---|
+| `AND` |  |
+| `OR` |  |
+
+### ContactAttributeNumberExpression
+
+- Kind: structure
+- An expression that compares a number attribute with one or more values.<br>For the `EQUALS` and `NOT_EQUALS` operators, specify `Values` and not `Value`. For the other operators, specify `Value` and not `Values`. Amazon SES API v2 rejects any other combination with a `BadRequestException`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeName` | string | yes | length 1..64; pattern `^\A[^\p{C}\p{Z}$]+\z$` | The name of the attribute. |
+| `Operator` | [ContactAttributeNumberOperator](shapes-2.md#contactattributenumberoperator) | yes |  | The operator to apply. The following are the possible values:<br>- `EQUALS` – The attribute equals at least one of the `Values`.<br>- `NOT_EQUALS` – The contact has the attribute, and the attribute equals none of the `Values`.<br>- `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and `LESS_THAN_OR_EQUAL` – The attribute is greater than, greater than or equal to, less than, or less than or equal to `Value`, respectively. |
+| `Values` | list<double> | no | length 1..10 | The values to compare the attribute with, for the `EQUALS` and `NOT_EQUALS` operators. You can specify from 1 to 10 values. |
+| `Value` | double | no | sensitive | The value to compare the attribute with, for the `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and `LESS_THAN_OR_EQUAL` operators. |
+
+### ContactAttributeNumberOperator
+
+- Kind: enum
+- The operator to apply to a number attribute: `EQUALS`, `NOT_EQUALS`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, or `LESS_THAN_OR_EQUAL`.
+
+| Value | Description |
+|---|---|
+| `EQUALS` |  |
+| `NOT_EQUALS` |  |
+| `GREATER_THAN` |  |
+| `GREATER_THAN_OR_EQUAL` |  |
+| `LESS_THAN` |  |
+| `LESS_THAN_OR_EQUAL` |  |
+
+### ContactAttributeStringExpression
+
+- Kind: structure
+- An expression that compares a string attribute with one or more values.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `AttributeName` | string | yes | length 1..64; pattern `^\A[^\p{C}\p{Z}$]+\z$` | The name of the attribute. |
+| `Operator` | [ContactAttributeStringOperator](shapes-2.md#contactattributestringoperator) | yes |  | The operator to apply. The following are the possible values:<br>- `EQUALS` – The attribute equals at least one of the values.<br>- `NOT_EQUALS` – The contact has the attribute, and the attribute equals none of the values.<br>- `CONTAINS` – The attribute contains at least one of the values. Each value must have at least 3 characters, or Amazon SES API v2 rejects the request with a `BadRequestException`.<br>- `NOT_CONTAINS` – The contact has the attribute, and the attribute contains none of the values. |
+| `Values` | list<string> | yes | length 1..10 | The values to compare the attribute with. You can specify from 1 to 10 values, and each value can have from 1 to 256 characters. |
+
+### ContactAttributeStringOperator
+
+- Kind: enum
+- The operator to apply to a string attribute: `EQUALS`, `NOT_EQUALS`, `CONTAINS`, or `NOT_CONTAINS`.
+
+| Value | Description |
+|---|---|
+| `EQUALS` |  |
+| `NOT_EQUALS` |  |
+| `CONTAINS` |  |
+| `NOT_CONTAINS` |  |
+
+### ContactAttributeType
+
+- Kind: enum
+- The type of a contact attribute: `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`.
+
+| Value | Description |
+|---|---|
+| `STRING` |  |
+| `NUMBER` |  |
+| `BOOLEAN` |  |
+| `DATE` |  |
+
+### ContactAttributesSchemaDetail
+
+- Kind: structure
+- The details of an attribute in the contact attributes schema of a contact list.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [ContactAttributeType](shapes-2.md#contactattributetype) | yes |  | The type of the attribute: `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`. |
+| `Status` | [ContactAttributesSchemaStatus](shapes-2.md#contactattributesschemastatus) | yes |  | The status of the attribute. The following are the possible values:<br>- `PENDING` – Amazon SES API v2 is indexing the existing contacts of the contact list for this attribute. You can't filter contacts by the attribute yet.<br>- `ACTIVE` – You can filter contacts by the attribute. |
+
+### ContactAttributesSchemaStatus
+
+- Kind: enum
+- The status of an attribute in the contact attributes schema of a contact list: `PENDING` or `ACTIVE`.
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `ACTIVE` |  |
+
+### ContactListOptions
+
+- Kind: union
+- Specifies the contact list, and optionally the topic, that Amazon SES applies to emails that you send using a configuration set. This is a union type, so you specify exactly one of its members.<br>For each email that you send, the `SubscriptionManagement` setting of the topic determines whether Amazon SES manages subscriptions for the email.<br>While a configuration set uses a contact list, a `DeleteContactList` request for that list fails with a `BadRequestException`. While a configuration set uses a topic, an `UpdateContactList` request that removes that topic fails with a `BadRequestException`. To release the list, set each configuration set that uses it to `NoContactListOptions`, or delete the configuration set. To release the topic, set each configuration set that uses it to `NoContactListOptions` or to a different topic, or delete the configuration set.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `NoContactListOptions` | [NoContactListOptions](shapes-2.md#nocontactlistoptions) | no |  | Specifies that Amazon SES applies no contact list or topic to emails that you send using the configuration set. |
+| `ListManagementOptions` | [ConfigurationSetListManagementOptions](shapes-2.md#configurationsetlistmanagementoptions) | no |  | The contact list, and optionally the topic, to apply to emails that you send using the configuration set. |
 
 ### DailyVolume
 
@@ -92,10 +294,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `PoolName` | string | yes |  | The name of the dedicated IP pool. |
 | `ScalingMode` | [ScalingMode](shapes-2.md#scalingmode) | yes |  | The type of the dedicated IP pool.<br>- `STANDARD` – A dedicated IP pool where you can control which IPs are part of the pool.<br>- `MANAGED` – A dedicated IP pool where the reputation and number of IPs are automatically managed by Amazon SES. |
 
+### DefaultContactSubscriptionStatus
+
+- Kind: enum
+- The default subscription status of a contact. It determines the subscription status of the contact for a topic whose `SubscriptionManagement` is `ENABLED` and for which the contact has no explicit preference. It also determines whether an email whose `ListManagementOptions` names the contact list and no topic reaches the contact.<br>- `INHERIT` – The `DefaultSubscriptionStatus` of the topic applies, and an email that names no topic reaches the contact.<br>- `OPT_OUT` – Only explicit opt-ins count. A topic for which the contact has no explicit preference is treated as `OPT_OUT`, an email that names no topic doesn't reach the contact, and `TopicDefaultPreferences` is empty.<br>`UnsubscribeAll` and explicit topic preferences apply with either value. For emails on a topic whose `SubscriptionManagement` is `DISABLED`, Amazon SES doesn't check this value. Sending an email never changes this value. The `TopicFilter` of `ListContacts` doesn't use this value.<br>A contact that Amazon SES adds to a contact list from an email on a topic whose `SubscriptionManagement` is `DISABLED` has the value `OPT_OUT`. Amazon SES deletes that contact at its `ContactExpiryTime`, unless you set the value to `INHERIT` or the contact opts in to a topic.
+
+| Value | Description |
+|---|---|
+| `INHERIT` |  |
+| `OPT_OUT` |  |
+
 ### DeliveryOptions
 
 - Kind: structure
-- Used to associate a configuration set with a dedicated IP pool.
+- The delivery options that apply to email that you send with a configuration set. They include the dedicated IP pool, the TLS policy, the maximum delivery time, and the shared pool delivery mode.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -103,6 +315,121 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SendingPoolName` | string | no |  | The name of the dedicated IP pool to associate with the configuration set. |
 | `MaxDeliverySeconds` | long | no | range 300..50400 | The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes). |
 | `SharedPoolDeliveryMode` | [SharedPoolDeliveryMode](shapes-2.md#sharedpooldeliverymode) | no |  | The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:<br>- `GLOBAL` – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.<br>- `REGIONAL` – Amazon SES delivers your email only from shared IP addresses in your sending Region.<br>- `ACCOUNT` – The configuration set uses the shared pool delivery mode of your account.<br>If you don't specify a value, the configuration set uses the shared pool delivery mode of your account. |
+
+### DnsSetupBimi
+
+- Kind: structure
+- Requests a BIMI record for the identity, that Amazon SES recommends at `default._bimi` below the domain identity.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `LogoUrl` | string | yes | length 1..512 | The HTTPS URL of the brand logo to reference in the BIMI record. This value is required when you request a BIMI record. |
+| `CertificateUrl` | string | no | length 1..512 | The HTTPS URL of the Verified Mark Certificate (VMC) to reference in the BIMI record. This value is optional. |
+
+### DnsSetupDkim
+
+- Kind: structure
+- Requests the Easy DKIM CNAME records for the identity. To request these records, include this empty structure in the request.
+
+(no members)
+
+### DnsSetupDmarc
+
+- Kind: structure
+- Requests a DMARC record for the identity. To request this record, include this empty structure in the request.
+
+(no members)
+
+### DnsSetupMailFrom
+
+- Kind: structure
+- Requests the MX and SPF records for the identity's custom MAIL FROM domain. To request these records, include this empty structure in the request.
+
+(no members)
+
+### DnsSetupNotSupportedException
+
+- Kind: structure (error, client, HTTP 400)
+- The DNS provider of the domain doesn't support automatic setup. This can happen because Amazon SES couldn't identify a provider that offers automatic setup for the domain, or the provider it found isn't one Amazon SES supports.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `message` | string | no |  |  |
+
+### DnsSetupRecords
+
+- Kind: structure
+- The outcome for each requested record set. There is one entry for each block supplied in the request.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Dkim` | [DnsSetupRecordsResult](shapes-2.md#dnssetuprecordsresult) | no |  | The outcome for the Easy DKIM record set. This entry is present only when you request DKIM. The value can be one of the following:<br>- `INCLUDED` – The identity uses Easy DKIM.<br>- `SKIPPED` with the reason `EXTERNAL_KEY` – The identity doesn't use Easy DKIM for signing.<br>- `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no DKIM configured. |
+| `MailFrom` | [DnsSetupRecordsResult](shapes-2.md#dnssetuprecordsresult) | no |  | The outcome for the custom MAIL FROM record set. This entry is present only when you request MAIL FROM. The value can be one of the following:<br>- `INCLUDED` – The identity has a custom MAIL FROM domain below the identity.<br>- `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no custom MAIL FROM domain.<br>- `SKIPPED` with the reason `CONFLICT` – The custom MAIL FROM domain isn't below the identity. |
+| `Dmarc` | [DnsSetupRecordsResult](shapes-2.md#dnssetuprecordsresult) | no |  | The outcome for the DMARC record set. This entry is present only when you request DMARC. The value can be one of the following:<br>- `INCLUDED` – No DMARC record exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.<br>- `SKIPPED` with the reason `EXISTING_RECORD` – A DMARC record already exists there.<br>- `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve the DNS name. |
+| `Tracking` | [DnsSetupRecordsResult](shapes-2.md#dnssetuprecordsresult) | no |  | The outcome for the open and click tracking record set. This entry is present only when you request tracking. The value can be one of the following:<br>- `INCLUDED` – The tracking subdomain holds no record.<br>- `SKIPPED` with the reason `EXISTING_RECORD` – The tracking subdomain already holds a record.<br>- `SKIPPED` with the reason `CONFLICT` – The tracking subdomain is the same as the custom MAIL FROM domain, or Amazon SES can't resolve the DNS name. |
+| `Bimi` | [DnsSetupRecordsResult](shapes-2.md#dnssetuprecordsresult) | no |  | The outcome for the BIMI record set. This entry is present only when you request BIMI. The value can be one of the following:<br>- `INCLUDED` – No BIMI record exists at `default._bimi` below the identity or inherited from its organizational domain.<br>- `SKIPPED` with the reason `EXISTING_RECORD` – A BIMI record already exists there.<br>- `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve the DNS name. |
+
+### DnsSetupRecordsOutcome
+
+- Kind: enum
+- Specifies whether the records for a requested set are included in the URL. The value can be one of the following:<br>- `INCLUDED` – The records for this set are included in the URL.<br>- `SKIPPED` – The records for this set aren't included in the URL. The `Reason` field explains why.
+
+| Value | Description |
+|---|---|
+| `INCLUDED` |  |
+| `SKIPPED` |  |
+
+### DnsSetupRecordsResult
+
+- Kind: structure
+- The outcome for a single requested record set. The `Reason` field is present only when `Outcome` is `SKIPPED`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Outcome` | [DnsSetupRecordsOutcome](shapes-2.md#dnssetuprecordsoutcome) | yes |  | Specifies whether the records for this set are included in the URL. |
+| `Reason` | [DnsSetupSkipReason](shapes-2.md#dnssetupskipreason) | no |  | The reason the record set was skipped. This field is present only when `Outcome` is `SKIPPED`. |
+
+### DnsSetupSkipReason
+
+- Kind: enum
+- The reason a requested record set was skipped. The value can be one of the following:<br>- `EXISTING_RECORD` – The name already holds a record, which Amazon SES keeps.<br>- `CONFLICT` – Amazon SES can't include this record set. Check the conditions documented for the requested record set. Correct the conflicting configuration or resolve the DNS lookup problem, then try again.<br>- `NOT_CONFIGURED` – The identity has nothing to publish for this set, for example when it has no custom MAIL FROM domain.<br>- `EXTERNAL_KEY` – The identity doesn't use Easy DKIM for signing, and you manage its DKIM records yourself.
+
+| Value | Description |
+|---|---|
+| `EXISTING_RECORD` |  |
+| `CONFLICT` |  |
+| `NOT_CONFIGURED` |  |
+| `EXTERNAL_KEY` |  |
+
+### DnsSetupTracking
+
+- Kind: structure
+- Requests the open and click tracking CNAME record for the identity. Amazon SES recommends this record at `SubdomainPrefix` below the domain identity.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SubdomainPrefix` | string | yes | length 1..253; pattern `^\A[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\z$` | The subdomain where the open and click tracking record is published, below the domain identity. |
+
+### EmailAddressValidation
+
+- Kind: structure
+- An object that defines the email address validation options for a contact list import job.<br>When validation is enabled, Amazon SES doesn't import a contact whose email address is on the account-level suppression list, or whose email address validation confidence is below `ConfidenceVerdictThreshold`. Each contact that isn't imported is counted in `FailedRecordsCount` and listed, with the reason, in the failed records file of the import job.<br>To create an import job with validation enabled, you need permission for `ses:GetEmailAddressInsights` and `ses:GetSuppressedDestination`, in addition to `ses:CreateImportJob`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Status` | [FeatureStatus](shapes-1.md#featurestatus) | yes |  | Specifies whether Amazon SES validates the email addresses of the import job. If the value is `ENABLED`, Amazon SES validates each email address before it imports the contact. If the value is `DISABLED`, Amazon SES imports the contacts without validation and ignores `ConfidenceVerdictThreshold`. |
+| `ConfidenceVerdictThreshold` | [EmailAddressValidationConfidenceVerdictThreshold](shapes-2.md#emailaddressvalidationconfidenceverdictthreshold) | no |  | The lowest email address validation confidence for which Amazon SES imports a contact. If you don't specify a value, Amazon SES uses `MANAGED`. |
+
+### EmailAddressValidationConfidenceVerdictThreshold
+
+- Kind: enum
+- The lowest email address validation confidence for which Amazon SES imports a contact:<br>- `MEDIUM` – Imports contacts whose addresses have medium or high delivery likelihood.<br>- `HIGH` – Imports only contacts whose addresses have high delivery likelihood.<br>- `MANAGED` – Amazon SES manages the threshold. Amazon SES imports contacts whose addresses have medium or high delivery likelihood, the same as `MEDIUM`.
+
+| Value | Description |
+|---|---|
+| `MEDIUM` |  |
+| `HIGH` |  |
+| `MANAGED` |  |
 
 ### EmailContent
 
@@ -145,6 +472,67 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SnsDestination` | [SnsDestination](shapes-2.md#snsdestination) | no |  | An object that defines an Amazon SNS destination for email events. You can use Amazon SNS to send notifications when certain email events occur. |
 | `EventBridgeDestination` | [EventBridgeDestination](shapes-1.md#eventbridgedestination) | no |  | An object that defines an Amazon EventBridge destination for email events. You can use Amazon EventBridge to send notifications when certain email events occur. |
 | `PinpointDestination` | [PinpointDestination](shapes-1.md#pinpointdestination) | no |  | An object that defines an Amazon Pinpoint project destination for email events. You can send email event data to a Amazon Pinpoint project to view metrics using the Transactional Messaging dashboards that are built in to Amazon Pinpoint. For more information, see [Transactional Messaging Charts](https://docs.aws.amazon.com/pinpoint/latest/userguide/analytics-transactional-messages.html) in the Amazon Pinpoint User Guide. |
+
+### HealthIssue
+
+- Kind: structure
+- One problem that lowers a vital.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Title` | string | yes | length 1..128 | The problem, in one line. |
+| `Points` | integer | yes | range 0..100 | The number of points this issue deducts from the vital's score. |
+| `RecommendationIds` | list<string> | yes | length 0..100 | Up to 100 IDs of the recommendations that address this problem, one for each affected resource. `ListRecommendations` with the `VITAL` and `STATUS` filters returns all matching recommendations for the vital, including recommendations for other issues. |
+
+### HealthStatus
+
+- Kind: enum
+- The status of the account or of a vital. `HEALTHY` means that there is nothing to fix. `INFO` means that there are some opportunities to improve. `WARNING` means that the account needs attention. `INSUFFICIENT_DATA` means that Amazon SES has insufficient information to assess health. `DISABLED` is reserved.
+
+| Value | Description |
+|---|---|
+| `HEALTHY` |  |
+| `INFO` |  |
+| `WARNING` |  |
+| `INSUFFICIENT_DATA` |  |
+| `DISABLED` |  |
+
+### HealthStatusReason
+
+- Kind: enum
+- Why a vital has the status `INSUFFICIENT_DATA`. `PENDING` means that Amazon SES has not evaluated the account yet. `STALE` means that Amazon SES has no current evaluation of the vital that it can report. `NOT_APPLICABLE` means that no recommendation type applies to the account for the vital. `PROBATION` and `SHUTDOWN` are reserved.
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `STALE` |  |
+| `NOT_APPLICABLE` |  |
+| `PROBATION` |  |
+| `SHUTDOWN` |  |
+
+### HealthVital
+
+- Kind: structure
+- An assessment of one aspect of email deliverability. `READINESS` covers your sending setup, `DELIVERY` covers whether messages reach recipients' mail servers, and `ENGAGEMENT` covers how recipients respond to your messages.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `VitalName` | [HealthVitalName](shapes-2.md#healthvitalname) | yes |  | The name of the vital: `READINESS`, `DELIVERY`, or `ENGAGEMENT`. |
+| `Status` | [HealthStatus](shapes-2.md#healthstatus) | yes |  | The status of the vital. Amazon SES returns `HEALTHY`, `WARNING`, or `INSUFFICIENT_DATA`. |
+| `Reason` | [HealthStatusReason](shapes-2.md#healthstatusreason) | no |  | When present, explains why the vital has the status `INSUFFICIENT_DATA`. |
+| `Score` | integer | no | range 0..100 | The current score for this vital. Absent when `Status` is `INSUFFICIENT_DATA`. |
+| `MaxScore` | integer | no | range 0..100 | The maximum possible score for this vital. For a scored vital, the difference between `MaxScore` and `Score` is the total points deducted by its issues. |
+| `Issues` | list<[HealthIssue](shapes-2.md#healthissue)> | yes | length 0..50 | The issues that lower the vital, one entry for each problem. |
+
+### HealthVitalName
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `READINESS` |  |
+| `DELIVERY` |  |
+| `ENGAGEMENT` |  |
 
 ### IdentityInfo
 
@@ -191,6 +579,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `FilteredStatus` | [SubscriptionStatus](shapes-2.md#subscriptionstatus) | no |  | The status by which you are filtering: `OPT_IN` or `OPT_OUT`. |
 | `TopicFilter` | [TopicFilter](shapes-2.md#topicfilter) | no |  | Used for filtering by a specific topic preference. |
+| `AttributeFilter` | [ContactAttributeFilter](shapes-2.md#contactattributefilter) | no |  | The filter that selects contacts by the values of their contact attributes. You can't use this filter together with `FilteredStatus` or `TopicFilter`. If you do, Amazon SES API v2 rejects the request with a `BadRequestException`.<br>This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A `ListContacts` request that contains this filter therefore also requires permission for `ses:GetContact` on the contact list, in addition to `ses:ListContacts`. Without that permission, the request fails with an `AccessDeniedException`.<br>This filter doesn't return attribute data. To return attributes, use `AttributesToGet`. |
 
 ### MessageSecurityOptions
 
@@ -200,6 +589,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `SigningScheme` | [SigningScheme](shapes-2.md#signingscheme) | no |  | The signing scheme that Amazon SES API v2 applies to messages sent with the configuration set. |
+
+### MessageThreading
+
+- Kind: structure
+- An object that defines the message threading options for a configuration set. When message threading is enabled, Amazon SES API v2 does the following for each email that you send with the configuration set:<br>- Replaces the `Reply-To` header of the email with a unique address. The local part of the address has the format `<prefix>-<token>`. The `<token>` is generated by Amazon SES API v2. If you do not specify a prefix, the local part is the token only. The domain of the address is the custom MAIL FROM domain of the email identity that sends the email.<br>- Adds an `X-SES-CONVERSATION-ID` header that identifies the conversation of the email. To add an email to an existing conversation, set this header to the conversation ID of that conversation.<br>Example: With `ReplyToLocalPartPrefix` set to `support` and the custom MAIL FROM domain `mail.example.com`, the `Reply-To` address is `support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com`.<br>When a recipient replies to the email, Amazon SES API v2 processes the reply with the Mail Manager rule set that you specify in `ReplyRuleSetArn`.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Status` | [FeatureStatus](shapes-1.md#featurestatus) | no |  | Specifies whether message threading is enabled for the configuration set. If the value is `ENABLED`, Amazon SES API v2 applies message threading to the emails that you send using the configuration set. If the value is `DISABLED`, Amazon SES API v2 does not apply message threading, and removes any `X-SES-CONVERSATION-ID` header from your emails. You must specify this value when you create a configuration set that uses message threading. |
+| `ReplyToLocalPartPrefix` | string | no | length 0..16; pattern `^\A([A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?)?\z$` | The prefix of the local part of the `Reply-To` address that Amazon SES API v2 adds to your emails. Amazon SES API v2 adds a hyphen and a unique token after the prefix. For example, the prefix `support` results in a local part such as `support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK`.<br>The prefix can have a maximum of 16 characters. It can contain letters (A-Z, a-z), digits (0-9), hyphens (-), and underscores (\_). It must start and end with a letter or a digit. An empty value, or no value, means that the local part has the token only. |
+| `ReplyToDisplayName` | string | no | length 0..64; pattern `^\A[^\r\n"\\]*\z$` | The display name that Amazon SES API v2 adds to the `Reply-To` header of your emails. Email clients show this name next to the reply address. For example, the display name `Example Support` results in the header `Reply-To: Example Support <support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK@mail.example.com>`.<br>The display name can have a maximum of 64 characters. It cannot contain carriage returns, line feeds, double quotes ("), or backslashes (\). An empty value, or no value, means that Amazon SES API v2 does not add a display name. |
+| `ReplyRuleSetArn` | string | no | length 20..1011; pattern `^arn:(aws\|aws-[a-z-]+):ses:[a-z]{2,4}-[a-z-]+-[0-9]:[0-9]{1,20}:mailmanager-rule-set/rs-[a-z0-9]{24,62}$` | The Amazon Resource Name (ARN) of the Mail Manager rule set that processes the replies to your emails. The rule set must exist in your account, in the same Amazon Web Services Region and partition as the configuration set. For example, `arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-wpdy6onuostm2jc5eluoqv61`.<br>You must specify this value when you create a configuration set that uses message threading. |
 
 ### MultiRegionEndpoint
 
@@ -215,6 +616,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CreatedTimestamp` | timestamp | no |  | The time stamp of when the multi-region endpoint (global-endpoint) was created. |
 | `LastUpdatedTimestamp` | timestamp | no |  | The time stamp of when the multi-region endpoint (global-endpoint) was last updated. |
 
+### NoContactListOptions
+
+- Kind: structure
+- Specifies that Amazon SES applies no contact list or topic to emails that you send using a configuration set.
+
+(no members)
+
 ### OverallVolume
 
 - Kind: structure
@@ -225,6 +633,110 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VolumeStatistics` | [VolumeStatistics](shapes-2.md#volumestatistics) | no |  | An object that contains information about the numbers of messages that arrived in recipients' inboxes and junk mail folders. |
 | `ReadRatePercent` | double | no |  | The percentage of emails that were sent from the domain that were read by their recipients. |
 | `DomainIspPlacements` | list<[DomainIspPlacement](shapes-1.md#domainispplacement)> | no |  | An object that contains inbox and junk mail placement metrics for individual email providers. |
+
+### RecommendationAction
+
+- Kind: structure
+- The change that Amazon SES proposes to fix a recommendation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Description` | string | yes |  | A description of the proposed change. |
+| `ActionType` | [RecommendationActionType](shapes-2.md#recommendationactiontype) | yes |  | Amazon SES returns `SES_MANAGED` for changes it can make. `CUSTOMER_MANAGED` is reserved. |
+| `Status` | [RecommendationActionStatus](shapes-2.md#recommendationactionstatus) | yes |  | The execution status of the action. Amazon SES returns `PENDING`, `IN_PROGRESS`, or `SUCCESS`. `FAILED` is reserved. `SUCCESS` means the action completed. The recommendation becomes `FIXED` when its success condition is met. The recommendation's status reflects its lifecycle, including any decision you record. |
+| `Reversibility` | [RecommendationActionReversibility](shapes-2.md#recommendationactionreversibility) | no |  | Whether the change itself is reversible. Undo through `UpdateRecommendation` is unavailable, including for actions marked `REVERSIBLE`. |
+
+### RecommendationActionMode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `MANUAL` |  |
+| `AUTO` |  |
+
+### RecommendationActionReversibility
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `REVERSIBLE` |  |
+| `NOT_REVERSIBLE` |  |
+
+### RecommendationActionStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `PENDING` |  |
+| `IN_PROGRESS` |  |
+| `SUCCESS` |  |
+| `FAILED` |  |
+
+### RecommendationActionType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SES_MANAGED` |  |
+| `CUSTOMER_MANAGED` |  |
+
+### RecommendationDecision
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ACCEPTED` |  |
+| `REJECTED` |  |
+| `REVERTED` |  |
+
+### RecommendationDetails
+
+- Kind: structure
+- Details about a recommendation, including its deliverability category, success condition, and proposed action.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `RecommendationId` | string | yes | length 1..64 | The ID of the recommendation. |
+| `Title` | string | no | length 1..128 | A one-line summary of the recommendation. |
+| `ResourceArn` | string | no | length 1.. | The optional `ARN` of the resource affected by the recommendation. |
+| `Type` | [RecommendationType](shapes-1.md#recommendationtype) | no |  | The recommendation type. |
+| `Description` | string | no |  | A description of the problem and how to address it. |
+| `Status` | [RecommendationStatus](shapes-1.md#recommendationstatus) | yes |  | The status of the recommendation. |
+| `Impact` | [RecommendationImpact](shapes-1.md#recommendationimpact) | no |  | How much the problem affects your sending: `NONE`, `LOW`, `MEDIUM`, `HIGH`, or `CRITICAL`. |
+| `Vital` | [HealthVitalName](shapes-2.md#healthvitalname) | no |  | The aspect of email deliverability that the recommendation concerns: `READINESS`, `DELIVERY`, or `ENGAGEMENT`. |
+| `SuccessCondition` | string | no |  | The condition that must be met for Amazon SES to mark the recommendation `FIXED`. |
+| `CreatedTimestamp` | timestamp | no |  | The time when Amazon SES first found the problem. |
+| `LastUpdatedTimestamp` | timestamp | no |  | The time when the recommendation last changed. |
+| `Action` | [RecommendationAction](shapes-2.md#recommendationaction) | no |  | The optional change that Amazon SES proposes to fix the recommendation. |
+
+### RecommendationEvent
+
+- Kind: structure
+- An event in the history of a recommendation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EventId` | string | yes |  | The ID of the event. |
+| `Type` | [RecommendationEventType](shapes-2.md#recommendationeventtype) | yes |  | The type of the event: `EVIDENCE`, `ACTION`, or `OUTCOME`. |
+| `Timestamp` | timestamp | yes |  | The time when the event occurred. |
+| `Description` | string | yes |  | A sentence that describes the event. |
+| `Metadata` | map<string, list<string>> | no | length 0..20 | Data about the event that depends on the recommendation type, such as the email addresses or message IDs in the evidence. Each name has one or more values. |
+
+### RecommendationEventType
+
+- Kind: enum
+- The type of a recommendation event. `EVIDENCE` records what Amazon SES observed. `ACTION` records a decision or a change. `OUTCOME` records what Amazon SES observed after a change.
+
+| Value | Description |
+|---|---|
+| `EVIDENCE` |  |
+| `ACTION` |  |
+| `OUTCOME` |  |
 
 ### ReputationEntity
 
@@ -240,6 +752,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AwsSesManagedStatus` | [StatusRecord](shapes-2.md#statusrecord) | no |  | The Amazon Web Services Amazon SES-managed status record for this reputation entity, including the current status, cause description, and last updated timestamp. |
 | `SendingStatusAggregate` | [SendingStatus](shapes-2.md#sendingstatus) | no |  | The aggregate sending status that determines whether the entity is allowed to send emails. This status is derived from both the customer-managed and Amazon Web Services Amazon SES-managed statuses. If either the customer-managed status or the Amazon Web Services Amazon SES-managed status is `DISABLED`, the aggregate status will be `DISABLED` and the entity will not be allowed to send emails. When the customer-managed status is set to `REINSTATED`, the entity can continue sending even if there are active reputation findings, provided the Amazon Web Services Amazon SES-managed status also permits sending. The entity can only send emails when both statuses permit sending. |
 | `ReputationImpact` | [RecommendationImpact](shapes-1.md#recommendationimpact) | no |  | The reputation impact level for this entity, representing the highest impact reputation finding currently active. Reputation findings can be retrieved using the `ListRecommendations` operation. |
+
+### SOARecord
+
+- Kind: structure
+- An object that contains information about the start of authority (SOA) record associated with the identity.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `PrimaryNameServer` | string | no |  | Primary name server specified in the SOA record. |
+| `AdminEmail` | string | no |  | Administrative contact email from the SOA record. |
+| `SerialNumber` | long | no | model default `0` | Serial number from the SOA record. |
 
 ### ScalingMode
 
@@ -337,6 +860,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `TopicArn` | string | yes | length 1.. | The Amazon Resource Name (ARN) of the Amazon SNS topic to publish email events to. For more information about Amazon SNS topics, see the [Amazon SNS Developer Guide](https://docs.aws.amazon.com/sns/latest/dg/CreateTopic.html). |
+
+### SortOrder
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `ASCENDING` |  |
+| `DESCENDING` |  |
 
 ### Status
 
@@ -614,6 +1146,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `DisplayName` | string | yes |  | The name of the topic the contact will see. |
 | `Description` | string | no |  | A description of what the topic is about, which the contact will see. |
 | `DefaultSubscriptionStatus` | [SubscriptionStatus](shapes-2.md#subscriptionstatus) | yes |  | The default subscription status to be applied to a contact if the contact has not noted their preference for subscribing to a topic. |
+| `SubscriptionManagement` | [FeatureStatus](shapes-1.md#featurestatus) | no |  | Specifies whether Amazon SES manages subscriptions for the topic. If the value is `DISABLED`, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses `ENABLED`.<br>You set this value when you create the topic. An `UpdateContactList` request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.<br>A topic whose value is `DISABLED` isn't in `TopicDefaultPreferences`, and isn't in the `TopicPreferences` of a `GetContact` or `ListContacts` response, even when the contact has an explicit preference for it. Amazon SES still stores that preference. |
 
 ### TopicFilter
 
@@ -648,12 +1181,13 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### TrackingOptions
 
 - Kind: structure
-- An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.<br>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.
+- An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.<br>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.<br>This object also holds the message threading options of the configuration set. You must specify `CustomRedirectDomain`, `MessageThreading`, or both.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `CustomRedirectDomain` | string | yes |  | The domain to use for tracking open and click events. |
+| `CustomRedirectDomain` | string | no | model default `""` | The domain to use for tracking open and click events. This value is optional when you specify `MessageThreading`. |
 | `HttpsPolicy` | [HttpsPolicy](shapes-1.md#httpspolicy) | no |  | The https policy to use for tracking open and click events. |
+| `MessageThreading` | [MessageThreading](shapes-2.md#messagethreading) | no |  | An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a `Reply-To` header and an `X-SES-CONVERSATION-ID` header to each email. Replies from your recipients go to the Mail Manager rule set that you specify. |
 
 ### VdmAttributes
 
@@ -703,7 +1237,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `LastCheckedTimestamp` | timestamp | no |  | The last time a verification attempt was made for this identity. |
 | `LastSuccessTimestamp` | timestamp | no |  | The last time a successful verification was made for this identity. |
 | `ErrorType` | [VerificationError](shapes-2.md#verificationerror) | no |  | Provides the reason for the failure describing why Amazon SES was not able to successfully verify the identity. Below are the possible values:<br>- `INVALID_VALUE` – Amazon SES was able to find the record, but the value contained within the record was invalid. Ensure you have published the correct values for the record.<br>- `TYPE_NOT_FOUND` – The queried hostname exists but does not have the requested type of DNS record. Ensure that you have published the correct type of DNS record.<br>- `HOST_NOT_FOUND` – The queried hostname does not exist or was not reachable at the time of the request. Ensure that you have published the required DNS record(s).<br>- `SERVICE_ERROR` – A temporary issue is preventing Amazon SES from determining the verification status of the domain.<br>- `DNS_SERVER_ERROR` – The DNS server encountered an issue and was unable to complete the request.<br>- `REPLICATION_ACCESS_DENIED` – The verification failed because the user does not have the required permissions to replicate the DKIM key from the primary region. Ensure you have the necessary permissions in both primary and replica regions.<br>- `REPLICATION_PRIMARY_NOT_FOUND` – The verification failed because no corresponding identity was found in the specified primary region. Ensure the identity exists in the primary region before attempting replication.<br>- `REPLICATION_PRIMARY_BYO_DKIM_NOT_SUPPORTED` – The verification failed because the identity in the primary region is configured with Bring Your Own DKIM (BYODKIM). DKIM key replication is only supported for identities using Easy DKIM.<br>- `REPLICATION_REPLICA_AS_PRIMARY_NOT_SUPPORTED` – The verification failed because the specified primary identity is a replica of another identity, and multi-level replication is not supported; the primary identity must be a non-replica identity.<br>- `REPLICATION_PRIMARY_INVALID_REGION` – The verification failed due to an invalid primary region specified. Ensure you provide a valid Amazon Web Services region where Amazon SES is available and different from the replica region. |
-| `SOARecord` | [SOARecord](shapes-1.md#soarecord) | no |  | An object that contains information about the start of authority (SOA) record associated with the identity. |
+| `SOARecord` | [SOARecord](shapes-2.md#soarecord) | no |  | An object that contains information about the start of authority (SOA) record associated with the identity. |
 
 ### VerificationStatus
 
@@ -742,7 +1276,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sesv2/service/2019-09-27/sesv2-2019-09-27.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

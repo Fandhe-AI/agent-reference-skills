@@ -32,6 +32,8 @@ Run on each cluster node. Replace `<peer-cluster-ip>` with the actual cluster IP
 
 > **Warning**: Moving `/etc/netplan/99-nvidia-sync-cluster.yaml` disables the ConnectX-7 cluster network configuration. To restore it, move the file back to its original path.
 
+> **Warning**: Applying a network change can interrupt remote access. If you are working remotely, verify that you can reach the node through a separate management connection before continuing.
+
 ```bash
 sudo mkdir -p /root/netplan-disabled
 sudo mv /etc/netplan/99-nvidia-sync-cluster.yaml /root/netplan-disabled/
@@ -79,5 +81,5 @@ Run on each node.
 
 ## Notes
 
-- The netplan, `ip`, and `ping` commands are from https://docs.nvidia.com/sync/latest/cluster-network-inspection.html (NVIDIA Sync 0.148.0-153, retrieved 2026-11-14).
-- The "Unify user information" commands were taken from an earlier version of the Sync docs (0.117.3-9, retrieved 2026-10-17); the current 0.148.0-153 pages do not list them, so they are not re-verified against the current docs.
+- The netplan, `ip`, and `ping` commands are from https://docs.nvidia.com/dgx/dgx-spark/cluster-network-inspection.html (DGX Spark User Guide, last updated Dec 16, 2026, retrieved 2026-12-23). The page moved there from the NVIDIA Sync docs.
+- The "Unify user information" commands are from https://docs.nvidia.com/sync/0.117.3/cluster-assistant.html (NVIDIA Sync 0.117.3, retrieved 2026-12-23); the current NVIDIA Sync pages do not list them.

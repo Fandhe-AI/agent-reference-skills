@@ -49,6 +49,8 @@ test("text locators", async ({ page }) => {
 
 Locates form controls by their associated `<label>` text.
 
+Since v1.66 associated `<label>` elements are also supported for form-associated custom elements.
+
 ```typescript
 test("label locators", async ({ page }) => {
   await page.getByLabel("User Name").fill("John");
@@ -196,6 +198,22 @@ test("filter by visibility", async ({ page }) => {
 `locator.visible()` returns a locator that matches only visible elements, ignoring the invisible ones. Visibility is checked every time the locator is used, and not at the moment of the `visible()` call. To match invisible elements instead, use `locator.filter({ visible: false })`.
 
 Elements inside hidden iframes are considered hidden by actions, `Locator.isVisible()` and `toBeVisible()` (v1.64).
+
+### locateOnlyVisible (v1.66)
+
+`locateOnlyVisible` (test option `use.locateOnlyVisible`, also a `browser.newContext()` / `launchPersistentContext()` option; default `false`) makes locators find only visible elements. Two rules apply:
+
+1. The element that a locator finds must be visible. Actions, assertions and queries behave as if `locator.visible()` was called at the end of the locator chain.
+2. `first()`, `last()` and `nth()` select among visible elements. They behave as if `locator.visible()` was called immediately before them.
+
+```js
+// <div hidden>One</div> <div>Two</div> <div>Three</div>
+await expect(page.locator('div')).toHaveCount(2);
+await expect(page.locator('div').first()).toHaveText('Two');
+await expect(page.locator('div').last()).toHaveText('Three');
+```
+
+An explicit visibility filter always has priority: `page.locator('div').filter({ visible: false }).first()` finds the first hidden element. All other parts of the locator chain are not filtered: in `page.locator('section').getByRole('button')` the button must be visible, but the section can be hidden. The same applies to the inner locators of `filter()`, `and()` and `or()`: only the second rule applies to them. This option does not change the accessibility rules of `getByRole()` or the behavior of selector-based methods such as `page.querySelector()`.
 
 ## Locator Operators
 
@@ -396,3 +414,11 @@ test("Vue locators", async ({ page }) => {
   await page.locator('_vue=[author *= "King"]').click();
 });
 ```
+
+## Notes
+
+- `locateOnlyVisible` and form-associated custom element labels were added in v1.66.
+- Source: https://playwright.dev/docs/locators (microsoft/playwright v1.66.1 `docs/src/locators.md`)
+- Source: https://playwright.dev/docs/api/class-testoptions (microsoft/playwright v1.66.1 `docs/src/test-api/class-testoptions.md`)
+- Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

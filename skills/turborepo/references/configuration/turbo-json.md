@@ -38,7 +38,7 @@
 | Key | Default | Description |
 |---|---|---|
 | `extends` | — | Extends the root `turbo.json` (Package Configurations). Must start with `["//"]`; can also extend other packages (`["//", "shared-config"]`); ignored in the root `turbo.json` |
-| `globalDependencies` | `[]` | Globs (relative to `turbo.json`, inside the repository) included in every task's hash; any change misses all caches. Root `package.json`, lockfile, and source files of internal packages the root depends on are always in the global hash |
+| `globalDependencies` | `[]` | Globs (relative to `turbo.json`, inside the repository) included in every task's hash; any change misses all caches. Root `package.json`, lockfile, and source files of internal packages the root depends on are always in the global hash. Tasks in Rust, Python, and Go packages don't include the root package's internal or external dependencies |
 | `globalEnv` | `[]` | Environment variables that affect every task's hash |
 | `globalPassThroughEnv` | `[]` | Environment variables made available to every task (no hash impact); opts all tasks into Strict mode. Built-in passthrough set includes `HOME`, `PATH`, `APPDATA`, `SHELL`, `PWD` and more |
 | `ui` | `"stream"` | `"tui"` or `"stream"` |
@@ -146,10 +146,25 @@ Requires `futureFlags.experimentalObservability: true` in the root `turbo.json` 
 | `metrics.taskAttributes.id` / `.hashes` | `false` | Adds `turbo.task.id` / `turbo.task.hash` + `turbo.task.external_inputs_hash` (needs `taskDetails`) |
 | `useRemoteCacheToken` | `false` | Adds `Authorization: Bearer <token>` from remote cache credentials (tied to `endpoint`) |
 
+`endpoint` examples:
+
+- Axiom: send metrics to `"https://<edge-domain>/v1/metrics"` with `protocol: "http/protobuf"` and the headers `Authorization: Bearer <API token>` and `x-axiom-metrics-dataset: <metrics dataset>`. Use your dataset's [edge domain](https://axiom.co/docs/reference/edge-deployments), such as `us-east-1.aws.edge.axiom.co`.
+
 Environment variables: `TURBO_EXPERIMENTAL_OTEL_{ENABLED,PROTOCOL,ENDPOINT,TIMEOUT_MS,INTERVAL_MS,HEADERS,RESOURCE,METRICS_RUN_SUMMARY,METRICS_TASK_DETAILS,METRICS_TASK_ATTRIBUTES_ID,METRICS_TASK_ATTRIBUTES_HASHES,USE_REMOTE_CACHE_TOKEN}`. CLI flags: `--experimental-otel-enabled` / `--experimental-otel-protocol` / `--experimental-otel-endpoint` / `--experimental-otel-timeout-ms` / `--experimental-otel-interval-ms` / `--experimental-otel-header KEY=VALUE` (repeatable) / `--experimental-otel-resource KEY=VALUE` (repeatable) / `--experimental-otel-metrics-run-summary` / `--experimental-otel-metrics-task-details` / `--experimental-otel-use-remote-cache-token`. Priority: CLI flags > environment variables > `turbo.json`, deep-merged per field; changing the endpoint from a higher-priority source discards `headers` and `useRemoteCacheToken`.
 
 ## Notes
 
+- Package names shared across toolchains: a `package#task` key applies to all packages with that name. In `dependsOn`, the same selector waits for all matching tasks. Prefix the package name with [a toolchain](https://turborepo.dev/docs/reference/run#filtering-by-toolchain) to target one package.
+  ```json
+  {
+    "tasks": {
+      "vercel-blob#build": { "cache": true },
+      "rust:vercel-blob#build": { "cache": false },
+      "docs#build": { "dependsOn": ["vercel-blob#build"] }
+    }
+  }
+  ```
+  Here, `docs#build` waits for every `vercel-blob` build. The Rust definition overrides `cache` only for the Rust crate. To wait for just that crate, use `"dependsOn": ["rust:vercel-blob#build"]`.
 - `inputs` special values:
   - `$TURBO_DEFAULT$`: retains the default behavior while adding/excluding entries (specifying `inputs` otherwise opts out of `.gitignore` handling)
   - `$TURBO_ROOT$`: glob relative to the repository root

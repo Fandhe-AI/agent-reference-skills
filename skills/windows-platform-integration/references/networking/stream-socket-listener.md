@@ -30,7 +30,7 @@ await listener.BindServiceNameAsync("1234");
 
 ## Notes
 
-- Namespace: `Windows.Networking.Sockets` (WinRT). Requires `internetClientServer` and `privateNetworkClientServer` app capabilities (plus `bluetooth.rfcomm` for Bluetooth).
+- Namespace: `Windows.Networking.Sockets` (WinRT). AppContainer apps require `internetClientServer` and `privateNetworkClientServer` app capabilities (plus `bluetooth.rfcomm` for Bluetooth). Full-trust desktop apps (including MSIX-packaged ones) don't need network capabilities for ordinary network access; see [Networking basics](./networking-basics.md). The official pages disagree about packaged desktop apps; see the notes in [Network capability declarations](./network-capabilities.md).
 - Assign the `ConnectionReceived` event handler before calling a bind method.
 - Over Bluetooth, the only supported `SocketProtectionLevel` values are `PlainSocket`, `BluetoothEncryptionAllowNullAuthentication`, or `BluetoothEncryptionWithAuthentication`; over non-Bluetooth transports only `PlainSocket` is supported.
 

@@ -78,7 +78,7 @@ Customize the agent:
 | `/agy-customizations` | Loads the customization reference so the agent can create, fix, or explain rules, skills, plugins, hooks, and MCP servers. | App, CLI, IDE extensions |
 | `/mcp-app-development` | Loads the MCP Apps development guide so the agent can build, theme, package, or debug interactive MCP App plugins. | App |
 | `/plugin` | Manages your plugins and browses the Marketplace. | App, CLI, IDE extensions |
-| `/theme` | Creates or customizes theme plugins in the App, or switches and manages color schemes in the CLI. | App, CLI |
+| `/theme` | Creates or customizes theme plugins in the App, or switches and manages color schemes in the CLI. See [themes-app.md](./themes-app.md) and [themes-cli.md](./themes-cli.md). | App, CLI |
 
 Configure the CLI:
 

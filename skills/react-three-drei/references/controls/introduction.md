@@ -8,7 +8,7 @@ If available controls have damping enabled by default, they manage their own upd
 
 ## Signature / Usage
 
-[Some controls](https://github.com/search?q=repo%3Apmndrs%2Fdrei+language%3ATSX+path%3A%2F%5Esrc%5C%2F.*Controls%5C.tsx%2F+makeDefault&type=code) allow you to set `makeDefault`, similar to, for instance, `PerspectiveCamera`. This will set [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/api/hooks#usethree)'s `controls` field in the root store. This can make it easier in situations where you want controls to be known and other parts of the app could respond to it. Some drei controls already take it into account, like `CameraShake`, `Gizmo` and `TransformControls`.
+[Some controls](https://github.com/search?q=repo%3Apmndrs%2Fdrei+language%3ATSX+path%3A%2F%5Esrc%5C%2F.*Controls%5C.tsx%2F+makeDefault&type=code) allow you to set `makeDefault`, similar to, for instance, `PerspectiveCamera`. This will set [@react-three/fiber](https://docs.pmnd.rs/react-three-fiber/api/hooks#usethree)'s `controls` field in the root store. This can make it easier in situations where you want controls to be known and other parts of the app could respond to it. Some drei controls already take it into account, like [`CameraShake`](../staging/camera-shake.md), `Gizmo` and `TransformControls`.
 
 ```tsx
 <CameraControls makeDefault />
@@ -28,7 +28,7 @@ But all controls involving a camera, react to the default one. If you have a `<P
 
 ## Notes
 
-- `OrbitControls` and the other controls named here without a page, as well as `CameraShake`, are not covered by this skill yet.
+- `OrbitControls` and the other controls named here without a page have no page in the official docs of v10.7.9, so this skill does not cover them.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/controls/introduction.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
 
@@ -38,3 +38,4 @@ But all controls involving a camera, react to the default one. If you have a `<P
 - [PresentationControls](./presentation-controls.md)
 - [TransformControls](../gizmos/transform-controls.md)
 - [PerspectiveCamera](../cameras/perspective-camera.md)
+- [CameraShake](../staging/camera-shake.md)

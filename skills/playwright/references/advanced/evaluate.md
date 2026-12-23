@@ -60,6 +60,8 @@ const y = 20;
 await page.evaluate(({ x, y }) => x + y, { x, y });
 ```
 
+Playwright drops object properties with the `__proto__` key from evaluation arguments and return values to prevent prototype pollution. To pass such data unchanged, pass it as a JSON string and parse it in the page.
+
 ### Functions as Arguments (v1.62)
 
 Since v1.62, `evaluate` / `evaluateHandle` (Page, Frame, Locator) and `addInitScript` (Page, BrowserContext) accept an `exposeFunctions` option (`boolean`, default `false`) so functions can be passed as arguments. See the API reference page (`api/page.md`) for the signature.
@@ -81,6 +83,8 @@ const result = await page.evaluate(
 `Disposable` "is returned from various methods to allow undoing the corresponding action". For example `page.addInitScript()` returns a `Disposable` that can be used to remove the init script; `disposable.dispose()` "removes the associated resource". Disposables work with `await using` for automatic cleanup, for example `await using script = await page.addInitScript('console.log("init script here")');`.
 
 ## Locator.waitForFunction (v1.62)
+
+Since v1.66 a Promise returned by the predicate is awaited before its value is checked: an async predicate that resolves to `false` keeps waiting instead of succeeding immediately, and a rejected promise fails the call (breaking change).
 
 `locator.waitForFunction(expression, arg?, options?)` returns when `expression` returns a truthy value, called with the matching element as a first argument and `arg` as a second argument. "The locator is re-resolved on each retry, so it tolerates the element being re-rendered while waiting." If `expression` returns a Promise it is awaited; if it throws or rejects, the method throws.
 
@@ -235,3 +239,8 @@ await expect(box).toHaveClass(/highlighted/);
 | Recommendation  | Avoid                                | Use for all new code                     |
 
 ElementHandle fetches via `page.waitForSelector()` or `frame.waitForSelector()` wait for the element to be attached and visible, but the handle becomes stale if the element is later removed and re-added. Locators re-evaluate the selector on each interaction, making tests resilient to DOM changes.
+
+## Notes
+
+- Source: https://playwright.dev/docs/evaluating (microsoft/playwright v1.66.1 `docs/src/evaluating.md`)
+- Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)

@@ -92,6 +92,7 @@ plugins/<plugin-name>/
 
 ## Related
 
+- [themes-app.md](./themes-app.md)
 - [plugin-manifest.md](./plugin-manifest.md)
 - [plugin-component-skills-and-mcp.md](./plugin-component-skills-and-mcp.md)
 - [plugin-validation-and-publishing.md](./plugin-validation-and-publishing.md)

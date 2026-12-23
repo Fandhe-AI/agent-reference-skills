@@ -15,7 +15,7 @@ Nous Research の `hermes-agent`（サードパーティ AI CLI）とは別物�
 
 Agents API（OpenAI が Codex harness をホストする beta の managed agent サービス。`client.beta.agents.*`、ヘッダー `OpenAI-Beta: agents=v1`）も本スキルで扱う（`references/agents-api/`）。名前と概念（sessions / environments / vaults / managed agents）が衝突する `anthropic-managed-agents`（Claude Managed Agents）とは別物。Codex CLI / cloud 自体は `openai-codex` スキルの担当。Agents API の Session webhooks と Responses API の汎用 webhooks（`openai-api-core`）も別物。
 
-出典は developers.openai.com/api/docs の .md twin（取得日 2026-11-14（references 全体を再照合）。2026-12-23 は outcomes / memory・history / prebuilt agents / video understanding の追加と、コード例の公式現行版との突き合わせ。全ページの本文は再照合していない）。Agents API は beta。docs 例のモデルは gpt-6.3-astra（一部の例は gpt-6-astra）、multi-agent / computer use の例は gpt-6.2-sol。
+出典は developers.openai.com/api/docs の .md twin（取得日 2026-11-14（references 全体を再照合）。2026-12-23 は outcomes / memory・history / prebuilt agents / video understanding の追加と、コード例の公式現行版との突き合わせ。全ページの本文は再照合していない。同日に `references/tools/` のモデル ID・数値・識別子を各ページの出典と機械比較し、vector store の ranker と一部の例のモデルを直した）。SDK のパッケージ版は pin しない（参考: 2026-12-23 時点の最新は PyPI `openai-agents` 0.29.0、npm `@openai/agents` 0.25.0。本文はこの版の SDK ソースとは照合していない）。Agents API は beta。docs 例のモデルは gpt-6.3-astra（一部の例は gpt-6-astra）、multi-agent / computer use の例は gpt-6.2-sol。
 
 ## ディレクトリ構成
 

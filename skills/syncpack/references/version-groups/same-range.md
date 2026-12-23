@@ -24,7 +24,7 @@ Set `policy: "sameRange"` in a version group entry.
 | Property | Required | Description |
 |----------|----------|-------------|
 | `policy` | Yes | Must be `"sameRange"` to activate this behavior. |
-| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency. |
+| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency except scoped overrides. |
 | `dependencyTypes` | No | Restricts to specific `package.json` locations. Supports negation. Omitting matches all locations. |
 | `specifierTypes` | No | Filters by version specifier format. Supports negation. Omitting matches all. |
 | `label` | No | Display name in syncpack output. Defaults to `"Version Group N"`. |
@@ -71,6 +71,9 @@ Set `policy: "sameRange"` in a version group entry.
 | Code | Category | Description |
 |------|----------|-------------|
 | `SatisfiesSameRangeGroup` | Valid | All ranges intersect |
+| `IsScopedOverride` | Valid | Override or resolution which applies only to some dependents (15.6.0) |
+| `IsOverrideRemoval` | Valid | pnpm override whose value is `"-"` (15.6.0) |
+| `IsOverrideReference` | Valid | Override whose value is `$name` (15.6.0) |
 | `SemverRangeMismatch` | Fixable | Range format issue that can be auto-corrected |
 | `SameRangeMismatch` | Unfixable | Ranges do not intersect; requires manual resolution |
 
@@ -81,3 +84,5 @@ Set `policy: "sameRange"` in a version group entry.
 - Common use cases:
   - Peer dependencies where packages legitimately need varying ranges
   - Type packages (e.g., `foo` and `@types/foo`) on different release schedules
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/version-groups/same-range/ (tag `15.6.0`, retrieved 2026-12-23)

@@ -24,12 +24,12 @@ Set `preferVersion: "lowestSemver"` in a version group entry.
 | Property | Required | Description |
 |----------|----------|-------------|
 | `preferVersion` | Yes | Must be `"lowestSemver"` to activate this group type. |
-| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency. |
+| `dependencies` | No | Array of dependency names (exact or glob patterns). Omitting matches every dependency except scoped overrides. |
 | `dependencyTypes` | No | Restricts to specific `package.json` locations. Supports negation. Omitting matches all locations. |
 | `specifierTypes` | No | Filters by version specifier format. Supports negation. Omitting matches all. |
 | `label` | No | Display name in syncpack output. Defaults to `"Version Group N"`. |
 | `packages` | No | Array matching `package.json` `name` properties (exact or glob). Supports negation but not mixing specific and negated patterns. |
-| `severity` | No | Overrides the default severity of status codes this group can produce. Permitted keys: `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `DiffersToHighestOrLowestSemver`. |
+| `severity` | No | Overrides the default severity of status codes this group can produce. Permitted keys: `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `MissingFromCatalog`, `DiffersToHighestOrLowestSemver`. |
 
 ### `severity` example
 
@@ -71,14 +71,25 @@ Negation example: `["!dev", "!prod"]`
 | `MatchConflictsWithHighestOrLowestSemver` | Conflict | Incompatible match — requires manual intervention |
 | `MismatchConflictsWithHighestOrLowestSemver` | Conflict | Incompatible mismatch — requires manual intervention |
 
-The 15.5.0 page additionally lists the codes any version group can produce for local, catalog and non-semver instances:
+The 15.6.0 page additionally lists the codes any version group can produce for local, catalog and non-semver instances:
 
 | Code | Category |
 |------|----------|
-| `IsIdenticalToLocal`, `SatisfiesLocal`, `IsLocalAndValid`, `IsNonSemverButIdentical`, `IsCatalog`, `IsCatalogDefinition`, `IsIgnored` | Valid |
-| `DiffersToLocal`, `DiffersToCatalog`, `DiffersToNpmRegistry`, `SemverRangeMismatch` | Fixable |
-| `DependsOnInvalidLocalPackage`, `NonSemverMismatch` | Unfixable |
-| `InvalidLocalVersion` | Suspect |
+| `IsIdenticalToLocal`, `SatisfiesLocal`, `IsLocalAndValid`, `IsNonSemverButIdentical`, `IsCatalog`, `IsCatalogDefinition`, `IsIgnored`, `IsScopedOverride`, `IsOverrideRemoval`, `IsOverrideReference` | Valid |
+| `DiffersToLocal`, `DiffersToCatalog`, `MissingFromCatalog`, `DiffersToNpmRegistry`, `SemverRangeMismatch` | Fixable |
+| `DependsOnInvalidLocalPackage`, `NonSemverMismatch`, `DiffersToCatalogAndCatalogsDisagree`, `MissingFromCatalogAndNonSemverMismatch`, `CannotInferCatalogFile` | Unfixable |
+| `InvalidLocalVersion`, `DependsOnMissingCatalogDefinition` | Suspect |
 | `MatchConflictsWithLocal`, `MismatchConflictsWithLocal` | Conflict |
 
-- Source: https://syncpack.dev/version-groups/lowest-semver/ (tag `15.5.0`, retrieved 2026-12-10)
+## Notes
+
+- A [scoped override](../reference/dependency-types.md#pnpm-override-keys) such as `qar@1>zoo` is only selected by a `dependencies` pattern that matches its key, such as `"qar@1>zoo"` or `"**>zoo"`; omitting `dependencies`, or naming only `zoo`, leaves it out (15.6.0)
+- Source: https://syncpack.dev/version-groups/lowest-semver/ (tag `15.6.0`, retrieved 2026-12-23)
+
+### The `catalog:` protocol
+
+When no locally developed package decides first and any instance uses `catalog:`, the `catalog:` protocol wins over semver. Each `catalog:` instance's catalog is resolved first: pnpm and Bun treat `catalog:` and `catalog:default` as the same catalog, Yarn treats them as different ones.
+
+- Every `catalog:` instance references one catalog which defines the dependency: the other instances are `DiffersToCatalog` and `fix` rewrites them to use it
+- That catalog does not define the dependency: the `catalog:` instances are `DependsOnMissingCatalogDefinition` and the others are `MissingFromCatalog`, which `fix` resolves by adding the lowest version to the catalog
+- The `catalog:` instances reference different catalogs: the others are `DiffersToCatalogAndCatalogsDisagree`

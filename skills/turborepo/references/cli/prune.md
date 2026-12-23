@@ -15,10 +15,11 @@ Generates a partial monorepo for a target package into `out/`: the full source o
 | `--docker` | `false` | Output structure optimized for Docker layer caching |
 | `--out-dir <path>` | `./out` | Path to the output directory |
 | `--use-gitignore[=<bool>]` | `true` | Respect `.gitignore` file(s) when copying files to the output directory |
-| `--production` | `false` | Exclude in-workspace packages listed only in `devDependencies`; only workspace packages reachable through `dependencies` (and non-optional peer workspace dependencies) are included. For Bun repositories, references to excluded workspaces are also removed from the pruned manifests and lockfile so the output can be installed with a frozen lockfile |
+| `--production` | `false` | Exclude in-workspace packages listed only in `devDependencies`; only workspace packages reachable through `dependencies` (and non-optional peer workspace dependencies) are included. For Bun and vlt repositories, references to excluded workspaces are also removed from the pruned manifests and lockfile so the output can be installed with a frozen lockfile |
 
 ## Notes
 
+- If multiple toolchains have a package named `sdk`, `turbo prune sdk` keeps all of them and their dependencies. To keep only the Rust crate and its dependencies, use `turbo prune rust:sdk`. [Toolchain prefixes](https://turborepo.dev/docs/reference/run#filtering-by-toolchain) also work for unique package names.
 - Output structure with `--docker`:
   ```
   out/

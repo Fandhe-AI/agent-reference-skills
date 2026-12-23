@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Age signals (User.GetUserAgeRangeAsync / GetAgeVerificationStatusAsync) | Privacy-preserving Windows Age APIs on Windows.System.User that return a coarse age group and an age-verification status. | [age-signals.md](./age-signals.md) |
+| Age signals (User.GetUserAgeRangeAsync / GetAgeVerificationStatusAsync) | Privacy-preserving Windows Age APIs on Windows.System.User that return a coarse age group and an adult-verification status. | [age-signals.md](./age-signals.md) |
 | App capability declarations | Packaged apps declare the capability needed for protected APIs or resources in the package manifest (Package.appxmanifest). | [app-capabilities.md](./app-capabilities.md) |
 | AppContainer and packaged-app security boundaries | The process-isolation sandbox that packaged apps run in; processes access only resources explicitly granted via declared capabilities. | [appcontainer.md](./appcontainer.md) |
 | AsymmetricKeyAlgorithmProvider | Represents a provider of asymmetric (public/private) key algorithms (RSA, ECDSA, ECDH). | [asymmetric-key-algorithm-provider.md](./asymmetric-key-algorithm-provider.md) |

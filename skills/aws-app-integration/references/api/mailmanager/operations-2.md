@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
 ---
 
 # MailManager operations (mailmanager) (part 2/2)
@@ -263,7 +263,7 @@ Response (`UpdateIngressPointResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10046-10053 of the model file, verbatim): Update Open/Auth IngressPoint with new Name
+Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10499-10506 of the model file, verbatim): Update Open/Auth IngressPoint with new Name
 
 ```json
           {
@@ -276,7 +276,7 @@ Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 100
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10054-10062 of the model file, verbatim): Update Open/Auth IngressPoint with new RuleSetId / TrafficPolicyId
+Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10507-10515 of the model file, verbatim): Update Open/Auth IngressPoint with new RuleSetId / TrafficPolicyId
 
 ```json
           {
@@ -290,7 +290,7 @@ Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 100
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10073-10082 of the model file, verbatim): Update Auth IngressPoint with new SecretArn
+Example from the model (`smithy.api#examples` of `UpdateIngressPoint`, lines 10526-10535 of the model file, verbatim): Update Auth IngressPoint with new SecretArn
 
 ```json
           {
@@ -378,7 +378,7 @@ Response (`UpdateTrafficPolicyResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10295-10302 of the model file, verbatim): Update TrafficPolicy with new Name
+Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10748-10755 of the model file, verbatim): Update TrafficPolicy with new Name
 
 ```json
           {
@@ -391,7 +391,7 @@ Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10303-10328 of the model file, verbatim): Update TrafficPolicy with new PolicyStatements
+Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10756-10781 of the model file, verbatim): Update TrafficPolicy with new PolicyStatements
 
 ```json
           {
@@ -422,7 +422,7 @@ Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10329-10336 of the model file, verbatim): Update TrafficPolicy with new DefaultAction
+Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10782-10789 of the model file, verbatim): Update TrafficPolicy with new DefaultAction
 
 ```json
           {
@@ -437,12 +437,12 @@ Example from the model (`smithy.api#examples` of `UpdateTrafficPolicy`, lines 10
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/mailmanager/2023-10-17/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_pinpoint-email.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_mailmanager.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_sesv2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/mailmanager/2023-10-17/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/mailmanager/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/mailmanager/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

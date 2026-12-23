@@ -9,7 +9,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 let resp = await client.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
 });
@@ -108,6 +108,7 @@ curl "https://api.openai.com/v1/responses/resp_123?stream=true&starting_after=42
 
 ## Notes
 
+- Updated 2026-12-23: the example uses `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/background.
 - Source: https://developers.openai.com/api/docs/guides/background (fetched 2026-11-14).
 - Limits: background requests can use `store=false`, but response data is temporarily stored to support asynchronous execution and polling. To cancel a synchronous (non-background) response, terminate the connection.
 - Cancellation via `POST /v1/responses/{id}/cancel` is idempotent — subsequent calls return the final Response object.
