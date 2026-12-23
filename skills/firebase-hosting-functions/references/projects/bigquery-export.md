@@ -46,6 +46,8 @@ bq mk \
   PROJECT:DATASET
 ```
 
+Snippet taken from https://docs.cloud.google.com/bigquery/docs/managing-datasets
+
 ```bash
 bq mk \
   --transfer_config \

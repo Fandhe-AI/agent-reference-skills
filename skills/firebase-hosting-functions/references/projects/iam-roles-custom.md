@@ -33,6 +33,8 @@ includedPermissions:
 - firebaseauth.users.get
 ```
 
+Adapted (not in the official docs): the `create` command of the same Google Cloud page, with the role and the file of this example.
+
 ```bash
 gcloud iam roles create firebaseAuthReader --project=PROJECT_ID \
     --file=role.yaml

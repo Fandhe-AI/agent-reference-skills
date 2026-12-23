@@ -1,7 +1,7 @@
 ---
 name: firebase-hosting-functions
 description: >
-  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite・CLI・プロジェクト管理。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase init / deploy --only、firebase-functions-test、1st gen 移行、料金、IAM、API キー。Cloud Run functions→gcp-run
+  Cloud Functions for Firebase 2nd gen Node.js JS/TS、Firebase Hosting・App Hosting・Emulator Suite・CLI・プロジェクト管理（料金・IAM・API キー）。onCall・onRequest・onSchedule・onDocumentCreated・onValueWritten・onObjectFinalized・onMessagePublished・onTaskDispatched・beforeUserCreated、firebase.json rewrites、defineSecret、httpsCallable、firebase init / deploy --only、firebase-functions-test、1st gen 移行。Cloud Run functions→gcp-run
 user-invocable: false
 ---
 
@@ -36,7 +36,7 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 
 - `gcp-run` — Cloud Run と Cloud Run functions の gcloud・REST・IAM。Firebase SDK と Firebase CLI で書く関数は本スキル
 - `gcp-databases-nosql` — Cloud Firestore のサーバー側管理
-- `gcp-security` — Identity Platform・Secret Manager・IAM の本体
+- `gcp-security` — Identity Platform・Secret Manager・IAM の本体。本スキルの IAM は、Firebase のロールと権限（`roles/firebase.*` など）をプロジェクトのメンバーに付ける範囲だけ
 - `gcp-observability` — Cloud Audit Logs・Cloud Logging の本体
 - `google-gemini-api` — Genkit などから呼ぶ Gemini モデル API
 - `firebase-auth-ai` — Firebase Authentication の本体
