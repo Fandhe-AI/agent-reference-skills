@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json
 ---
 
 # Amazon DataZone operations (datazone) (part 3/5)
@@ -579,6 +579,7 @@ Response (`GetSubscriptionOutput`):
 | `subscribedListing` | [SubscribedListing](shapes-3.md#subscribedlisting) | body |  | The details of the published asset for which the subscription grant is created. |
 | `subscriptionRequestId` | string | body | pattern `^[a-zA-Z0-9_-]{1,36}$` | The ID of the subscription request. |
 | `retainPermissions` | boolean | body |  | The retain permissions of the subscription. |
+| `defaultSubscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | body |  | The default location in which grants for this subscription are fulfilled. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
@@ -613,6 +614,8 @@ Response (`GetSubscriptionGrantOutput`):
 | `grantedEntity` | [GrantedEntity](shapes-2.md#grantedentity) | body |  | The entity to which the subscription is granted. |
 | `status` | [SubscriptionGrantOverallStatus](shapes-3.md#subscriptiongrantoverallstatus) | body |  | The status of the subscription grant. |
 | `assets` | list<[SubscribedAsset](shapes-3.md#subscribedasset)> | body |  | The assets for which the subscription grant is created. |
+| `subscribedPrincipal` | [SubscribedPrincipal](shapes-4.md#subscribedprincipal) | body |  | The principal that has the subscription grant. |
+| `subscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | body |  | The location in which the subscription grant is fulfilled. |
 | `subscriptionId` | string | body | pattern `^[a-zA-Z0-9_-]{1,36}$`; deprecated: Multiple subscriptions can exist for a single grant | The identifier of the subscription. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
@@ -651,6 +654,7 @@ Response (`GetSubscriptionRequestDetailsOutput`):
 | `decisionComment` | string | body | length 1..4096; sensitive | The decision comment of the subscription request. |
 | `existingSubscriptionId` | string | body | pattern `^[a-zA-Z0-9_-]{1,36}$` | The ID of the existing subscription. |
 | `metadataForms` | list<[FormOutput](shapes-1.md#formoutput)> | body |  | The metadata forms included in the subscription request. |
+| `defaultSubscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | body |  | The default location in which subscription grants for this subscription request are fulfilled. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-4.md#validationexception)
 
@@ -1474,13 +1478,13 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: output members of the operation `GetMetadataGenerationRun`: `type` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types", since "2025-11-21").
 - Deprecated: output members of the operation `GetSubscriptionGrant`: `subscriptionId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Multiple subscriptions can exist for a single grant").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_datazone.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/datazone/2018-05-10/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_datazone.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/datazone/2018-05-10/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/datazone/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/datazone/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
