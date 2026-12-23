@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json
 ---
 
 # AWS Invoicing operations (invoicing)
@@ -94,7 +94,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `CreateProcurementPortalPreference`
 
-- This feature API is subject to changing at any time. For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).<br>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
+- This feature API is subject to changing at any time. For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).<br>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.<br>A `CUSTOM` preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an `Einvoice Issued` event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A `CUSTOM` preference supports e-invoice delivery only. Some required members don't apply to `CUSTOM` and take placeholder values, as described for each member. A `CUSTOM` preference doesn't support Marketplace PunchOut. If you set `MarketplacePunchOutEnabled` to `true` or specify `MarketplacePunchOutPreference`, the request fails with a `ValidationException`.
 - HTTP: `POST /` with `X-Amz-Target: Invoicing.CreateProcurementPortalPreference`
 - CLI: `aws invoicing create-procurement-portal-preference`
 - boto3: `create_procurement_portal_preference` (client `invoicing`)
@@ -105,21 +105,22 @@ Request (`CreateProcurementPortalPreferenceRequest`):
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ProcurementPortalName` | [ProcurementPortalName](shapes-1.md#procurementportalname) | yes |  | The name of the procurement portal. |
-| `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier for the buyer in the procurement portal. |
-| `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the buyer in the procurement portal. |
-| `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier for the supplier in the procurement portal. |
-| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the supplier in the procurement portal. |
+| `ProcurementPortalName` | [ProcurementPortalName](shapes-1.md#procurementportalname) | yes |  | The name of the procurement portal. Valid values:<br>- `SAP_BUSINESS_NETWORK`: Deliver e-invoices to SAP Business Network.<br>- `COUPA`: Deliver e-invoices to Coupa.<br>- `CUSTOM`: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID `TEST-EINVOICE`. |
+| `BuyerDomain` | [BuyerDomain](shapes-1.md#buyerdomain) | yes |  | The domain identifier for the buyer in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`. |
+| `BuyerIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | The unique identifier for the buyer in the procurement portal. For a `CUSTOM` preference, specify a label of your choice, without spaces. |
+| `EinvoiceDeliveryEmail` | string | no | length 1..1024; pattern `^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`; sensitive | The production email address that receives customer invoices for Zip. |
+| `SupplierDomain` | [SupplierDomain](shapes-1.md#supplierdomain) | yes |  | The domain identifier for the supplier in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`. |
+| `SupplierIdentifier` | string | yes | length 0..1024; pattern `^\S+$` | Specifies the supplier identifier in the procurement portal. The value depends on the portal:<br>- For Coupa, specify a free-form value.<br>- For `CUSTOM`, this is a placeholder. Set it to `AWS`.<br>- For all other portals, call `ListProcurementPortals` to get the portal identifier, and then call `ListProcurementPortalSuppliers`. Use the exact `SupplierIdentifier` that the operation returns for the appropriate environment. |
 | `Selector` | [ProcurementPortalPreferenceSelector](shapes-1.md#procurementportalpreferenceselector) | no |  |  |
-| `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$`; sensitive | The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. |
-| `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. |
-| `TestEnvPreference` | [TestEnvPreferenceInput](shapes-1.md#testenvpreferenceinput) | no |  | Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. |
-| `EinvoiceDeliveryEnabled` | boolean | yes |  | Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. |
+| `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$`; sensitive | The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference. |
+| `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference. |
+| `TestEnvPreference` | [TestEnvPreferenceInput](shapes-1.md#testenvpreferenceinput) | no |  | Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a `CUSTOM` preference. |
+| `EinvoiceDeliveryEnabled` | boolean | yes |  | Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A `CUSTOM` preference sends events only when this is `true`. |
 | `EinvoiceDeliveryPreference` | [EinvoiceDeliveryPreference](shapes-1.md#einvoicedeliverypreference) | no |  | Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal. |
-| `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. |
-| `MarketplacePunchOutEnabled` | boolean | no |  | Defaults to false if not provided. |
-| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | Required for Coupa when MarketplacePunchOutEnabled is true. |
-| `Contacts` | list<[Contact](shapes-1.md#contact)> | yes | length 1..1 | List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. |
+| `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be `false` for a `CUSTOM` preference. |
+| `MarketplacePunchOutEnabled` | boolean | no |  | Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false. |
+| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when `MarketplacePunchOutEnabled` is `true`. |
+| `Contacts` | list<[Contact](shapes-1.md#contact)> | no | length 0..1 | List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member. |
 | `ResourceTags` | list<[ResourceTag](shapes-1.md#resourcetag)> | no | length 0..200 | The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value. |
 | `ClientToken` | string | no | length 0..1024; pattern `^\S+$` | A unique, case-sensitive identifier that you provide to ensure idempotency of the request. |
 
@@ -179,6 +180,67 @@ Response (`DeleteProcurementPortalPreferenceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
+### `GetEinvoiceDocument`
+
+- This feature API is subject to changing at any time. For more information, see the [Amazon Web Services Service Terms](https://aws.amazon.com/service-terms/) (Betas and Previews).<br>Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry.<br>You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a `ResourceNotFoundException`. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a `ValidationException`.
+- HTTP: `POST /` with `X-Amz-Target: Invoicing.GetEinvoiceDocument`
+- CLI: `aws invoicing get-einvoice-document`
+- boto3: `get_einvoice_document` (client `invoicing`)
+- IAM actions: `invoicing:GetEinvoiceDocument`
+- Read-only
+
+Request (`GetEinvoiceDocumentRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `EinvoiceId` | string | yes | length 1..255; pattern `^\S+$` | The ID of the e-invoice to get the document for. |
+| `DocumentFormat` | [DocumentFormat](shapes-1.md#documentformat) | yes |  | The standard format to return the e-invoice document in. |
+
+Response (`GetEinvoiceDocumentResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `EinvoiceId` | string | length 1..255; pattern `^\S+$` | The ID of the e-invoice that the document was generated for. |
+| `DocumentFormat` | [DocumentFormat](shapes-1.md#documentformat) |  | The standard format that the document was generated in. |
+| `Document` | string | length 1..10485760; sensitive | The e-invoice document, as an XML string in the requested format. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
+
+Example from the model (`smithy.api#examples` of `GetEinvoiceDocument`, lines 1333-1344 of the model file, verbatim): GetEinvoiceDocument in UBL 2.1 format
+
+```json
+          {
+            "title": "GetEinvoiceDocument in UBL 2.1 format",
+            "input": {
+              "EinvoiceId": "1111111111",
+              "DocumentFormat": "UBL_2_1"
+            },
+            "output": {
+              "EinvoiceId": "1111111111",
+              "DocumentFormat": "UBL_2_1",
+              "Document": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\"><cbc:ID xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">1111111111</cbc:ID></Invoice>"
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `GetEinvoiceDocument`, lines 1345-1357 of the model file, verbatim): GetEinvoiceDocument for an e-invoice that does not belong to the caller
+
+```json
+          {
+            "title": "GetEinvoiceDocument for an e-invoice that does not belong to the caller",
+            "input": {
+              "EinvoiceId": "2222222222",
+              "DocumentFormat": "UBL_2_1"
+            },
+            "error": {
+              "shapeId": "com.amazonaws.invoicing#ResourceNotFoundException",
+              "content": {
+                "message": "The requested e-invoice was not found."
+              }
+            }
+          }
+```
+
 ### `GetInvoicePDF`
 
 - Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the `invoicing:GetInvoicePDF` policy action.
@@ -202,7 +264,7 @@ Response (`GetInvoicePDFResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetInvoicePDF`, lines 1285-1298 of the model file, verbatim): GetInvoicePDF without supplemental documents
+Example from the model (`smithy.api#examples` of `GetInvoicePDF`, lines 1441-1454 of the model file, verbatim): GetInvoicePDF without supplemental documents
 
 ```json
           {
@@ -221,7 +283,7 @@ Example from the model (`smithy.api#examples` of `GetInvoicePDF`, lines 1285-129
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInvoicePDF`, lines 1299-1319 of the model file, verbatim): GetInvoicePDF with supplemental documents
+Example from the model (`smithy.api#examples` of `GetInvoicePDF`, lines 1455-1475 of the model file, verbatim): GetInvoicePDF with supplemental documents
 
 ```json
           {
@@ -277,7 +339,7 @@ Response (`GetInvoiceUnitResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetInvoiceUnit`, lines 1381-1399 of the model file, verbatim): GetInvoiceUnit as of current time
+Example from the model (`smithy.api#examples` of `GetInvoiceUnit`, lines 1537-1555 of the model file, verbatim): GetInvoiceUnit as of current time
 
 ```json
           {
@@ -301,7 +363,7 @@ Example from the model (`smithy.api#examples` of `GetInvoiceUnit`, lines 1381-13
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInvoiceUnit`, lines 1400-1419 of the model file, verbatim): GetInvoiceUnit as of specified time
+Example from the model (`smithy.api#examples` of `GetInvoiceUnit`, lines 1556-1575 of the model file, verbatim): GetInvoiceUnit as of specified time
 
 ```json
           {
@@ -375,7 +437,7 @@ Response (`ListInvoiceSummariesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2684-2789 of the model file, verbatim): ListInvoiceSummaries with InvoiceId as selector
+Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2855-2960 of the model file, verbatim): ListInvoiceSummaries with InvoiceId as selector
 
 ```json
           {
@@ -486,7 +548,7 @@ Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2790-2898 of the model file, verbatim): ListInvoiceSummaries with AccountId as selector and billing period
+Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2961-3069 of the model file, verbatim): ListInvoiceSummaries with AccountId as selector and billing period
 
 ```json
           {
@@ -600,7 +662,7 @@ Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2899-3007 of the model file, verbatim): ListInvoiceSummaries with AccountId as selector and time interval
+Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 3070-3178 of the model file, verbatim): ListInvoiceSummaries with AccountId as selector and time interval
 
 ```json
           {
@@ -714,7 +776,7 @@ Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 2
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 3008-3117 of the model file, verbatim): ListInvoiceSummaries filtered by ReceiverRole
+Example from the model (`smithy.api#examples` of `ListInvoiceSummaries`, lines 3179-3288 of the model file, verbatim): ListInvoiceSummaries filtered by ReceiverRole
 
 ```json
           {
@@ -857,7 +919,7 @@ Response (`ListInvoiceUnitsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListInvoiceUnits`, lines 3444-3477 of the model file, verbatim): ListInvoiceUnits without filters as of current time
+Example from the model (`smithy.api#examples` of `ListInvoiceUnits`, lines 3615-3648 of the model file, verbatim): ListInvoiceUnits without filters as of current time
 
 ```json
           {
@@ -896,7 +958,7 @@ Example from the model (`smithy.api#examples` of `ListInvoiceUnits`, lines 3444-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInvoiceUnits`, lines 3478-3505 of the model file, verbatim): ListInvoiceUnits with filters as of specified time
+Example from the model (`smithy.api#examples` of `ListInvoiceUnits`, lines 3649-3676 of the model file, verbatim): ListInvoiceUnits with filters as of specified time
 
 ```json
           {
@@ -956,7 +1018,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `ListProcurementPortalSuppliers`
 
-- Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+- Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
 - HTTP: `POST /` with `X-Amz-Target: Invoicing.ListProcurementPortalSuppliers`
 - CLI: `aws invoicing list-procurement-portal-suppliers`
 - boto3: `list_procurement_portal_suppliers` (client `invoicing`)
@@ -981,7 +1043,7 @@ Response (`ListProcurementPortalSuppliersResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListProcurementPortalSuppliers`, lines 3838-3863 of the model file, verbatim): ListProcurementPortalSuppliers
+Example from the model (`smithy.api#examples` of `ListProcurementPortalSuppliers`, lines 4009-4034 of the model file, verbatim): ListProcurementPortalSuppliers
 
 ```json
           {
@@ -1038,7 +1100,7 @@ Response (`ListProcurementPortalsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListProcurementPortals`, lines 3948-3995 of the model file, verbatim): ListProcurementPortals
+Example from the model (`smithy.api#examples` of `ListProcurementPortals`, lines 4119-4166 of the model file, verbatim): ListProcurementPortals
 
 ```json
           {
@@ -1114,7 +1176,7 @@ Response (`ListTagsForResourceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 4076-4089 of the model file, verbatim): ListTagsForResource
+Example from the model (`smithy.api#examples` of `ListTagsForResource`, lines 4247-4260 of the model file, verbatim): ListTagsForResource
 
 ```json
           {
@@ -1148,15 +1210,15 @@ Request (`PutProcurementPortalPreferenceRequest`):
 |---|---|---|---|---|
 | `ProcurementPortalPreferenceArn` | string | yes | length 1..256; pattern `^arn:aws:invoicing::[0-9]{12}:procurement-portal-preference/[-a-zA-Z0-9]+$` | The Amazon Resource Name (ARN) of the procurement portal preference to update. |
 | `Selector` | [ProcurementPortalPreferenceSelector](shapes-1.md#procurementportalpreferenceselector) | no |  |  |
-| `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$`; sensitive | The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. |
-| `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. |
-| `TestEnvPreference` | [TestEnvPreferenceInput](shapes-1.md#testenvpreferenceinput) | no |  | Updated configuration settings for the test environment of the procurement portal. |
+| `ProcurementPortalSharedSecret` | string | no | length 0..1024; pattern `^\S+$`; sensitive | The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference. |
+| `ProcurementPortalInstanceEndpoint` | string | no | length 0..1024; pattern `^\S+$` | The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference. |
+| `TestEnvPreference` | [TestEnvPreferenceInput](shapes-1.md#testenvpreferenceinput) | no |  | Updated configuration settings for the test environment of the procurement portal. Not supported for a `CUSTOM` preference. |
 | `EinvoiceDeliveryEnabled` | boolean | yes |  | Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference. |
 | `EinvoiceDeliveryPreference` | [EinvoiceDeliveryPreference](shapes-1.md#einvoicedeliverypreference) | no |  | Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal. |
-| `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. |
-| `MarketplacePunchOutEnabled` | boolean | no |  | Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided. |
-| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true. |
-| `Contacts` | list<[Contact](shapes-1.md#contact)> | yes | length 1..1 | Updated list of contact information for portal administrators and technical contacts. |
+| `PurchaseOrderRetrievalEnabled` | boolean | yes |  | Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be `false` for a `CUSTOM` preference. |
+| `MarketplacePunchOutEnabled` | boolean | no |  | Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false. |
+| `MarketplacePunchOutPreference` | [MarketplacePunchOutPreference](shapes-1.md#marketplacepunchoutpreference) | no |  | The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when `MarketplacePunchOutEnabled` is `true`. |
+| `Contacts` | list<[Contact](shapes-1.md#contact)> | no | length 0..1 | Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member. |
 | `ClientToken` | string | no | length 0..1024; pattern `^\S+$` | A unique, case-sensitive identifier that you provide to ensure idempotency of the request. |
 
 Response (`PutProcurementPortalPreferenceResponse`):
@@ -1191,7 +1253,7 @@ Response (`SendProcurementPortalValidationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `SendProcurementPortalValidation`, lines 5150-5158 of the model file, verbatim): SendProcurementPortalValidation call
+Example from the model (`smithy.api#examples` of `SendProcurementPortalValidation`, lines 5352-5360 of the model file, verbatim): SendProcurementPortalValidation call
 
 ```json
           {
@@ -1226,7 +1288,7 @@ Response (`TagResourceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `TagResource`, lines 5358-5370 of the model file, verbatim): TagResource
+Example from the model (`smithy.api#examples` of `TagResource`, lines 5560-5572 of the model file, verbatim): TagResource
 
 ```json
           {
@@ -1265,7 +1327,7 @@ Response (`UntagResourceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UntagResource`, lines 5635-5644 of the model file, verbatim): UntagResource
+Example from the model (`smithy.api#examples` of `UntagResource`, lines 5849-5858 of the model file, verbatim): UntagResource
 
 ```json
           {
@@ -1360,7 +1422,7 @@ Response (`VerifyProcurementPortalValidationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`ValidationException`](shapes-1.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `VerifyProcurementPortalValidation`, lines 6086-6095 of the model file, verbatim): VerifyProcurementPortalValidation call
+Example from the model (`smithy.api#examples` of `VerifyProcurementPortalValidation`, lines 6300-6309 of the model file, verbatim): VerifyProcurementPortalValidation call
 
 ```json
           {
@@ -1377,12 +1439,12 @@ Example from the model (`smithy.api#examples` of `VerifyProcurementPortalValidat
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/invoicing/2024-12-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/invoicing/service/2024-12-01/invoicing-2024-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_invoicing.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/invoicing/2024-12-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 15 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/invoicing/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/invoicing/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
