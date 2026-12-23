@@ -24,7 +24,7 @@
 | Vim editor mode | Edit prompts with modal Vim keybindings instead of the default text editor | [vim-editor-mode.md](./vim-editor-mode.md) |
 | /agy-customizations | Load the customization reference before creating or changing rules, skills, plugins, hooks, or MCP configs | [command-agy-customizations.md](./command-agy-customizations.md) |
 | /antigravity-guide | Ask how to use Antigravity; answers come from the official product documentation | [command-antigravity-guide.md](./command-antigravity-guide.md) |
-| /automation | Set up a scheduled background automation by describing it to the agent (Antigravity App only, not in the CLI) | [command-automation.md](./command-automation.md) |
+| /automation | Set up a scheduled background automation by describing it to the agent (Antigravity App and Antigravity Web, not in the CLI) | [command-automation.md](./command-automation.md) |
 | /browser | Hand a web task to the browser subagent to open pages, inspect activity, and verify visual fixes | [command-browser.md](./command-browser.md) |
 | /btw | Ask a quick side question while the agent keeps working; it does not join the main conversation | [command-btw.md](./command-btw.md) |
 | /changelog | Browse versioned Antigravity CLI release notes in a scrollable viewer, or print them headlessly | [command-changelog.md](./command-changelog.md) |

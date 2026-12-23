@@ -8,10 +8,12 @@ Build Skycrest Archipelago, a playable low-poly 3D world, from an empty folder u
 
 ## Signature / Usage
 
-Create an empty workspace folder and open it in the Antigravity App (or run `agy` inside it):
+Create an empty `skycrest-archipelago` folder and open it as a new project in the Antigravity App (**New Project** > **Add Folder** > **Create**), or launch `agy` inside it:
 
 ```bash
-mkdir skycrest-archipelago && cd skycrest-archipelago
+mkdir skycrest-archipelago
+cd skycrest-archipelago
+agy
 ```
 
 Run the starter prompt with `skycrest-archipelago` as the active project:
@@ -56,7 +58,7 @@ Run a visual check anytime you edit the scene:
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/build-3d-browser-world (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/learn/build-3d-browser-world (retrieved 2026-12-23)
 - `/swarm` (Preview) is available on all plans in the Antigravity App and CLI (when admin settings allow it on business and enterprise accounts). Parallel workers use quota faster than a single thread.
 - Built-in browser checks require Antigravity App `v2.30.0+` (`v2.31.0+` for download prompts) on a personal Google Account. In the CLI and on business or enterprise accounts, `/browser` uses local Google Chrome `v144+`; turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
 - The guide draws inspiration from Google's Three-Live project (https://github.com/google/three-live).
@@ -103,10 +105,10 @@ In the Antigravity App built-in browser (`v2.31.0+`), `blob:` file downloads pau
 
 ### Troubleshooting
 
-- **Site approval prompt for `localhost:4173`**: under **Default**, **Auto**, or **Request Review**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
+- **Site approval prompt for `localhost:4173`**: under **Request Review** or **Auto**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
 - **Port `4173` is already in use**: `@verifier` may still be serving the folder. Open `http://localhost:4173` directly, or start Python on another port such as `python3 -m http.server 4174`.
 - **CLI or enterprise `/browser` cannot connect**: open local Google Chrome (`v144+`), go to `chrome://inspect/#remote-debugging`, turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
-- **Alt + S does not open the CLI board on macOS**: set your terminal to send Option as Alt (Meta), or run `/swarm board`.
+- **Alt + S does not open the CLI board on macOS**: set your terminal to send Option as Alt (Meta), or run `/swarm board`. (The CLI commands page says that Alt shortcuts use the Option key out of the box unless `AGY_CLI_MAC_OPTION_AS_ALT=0` is set, so treat the terminal setting as a fallback.)
 
 ## Related
 

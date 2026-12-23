@@ -13,7 +13,8 @@ Start your first task in the App (Projects), the CLI (TUI session), or an IDE ex
 Navigate to any codebase directory in your terminal and start a session:
 
 ```bash
-mkdir agy-demo && cd agy-demo
+mkdir agy-demo
+cd agy-demo
 agy
 ```
 
@@ -62,7 +63,7 @@ In the **Knowledge Work** interface layout, conversations run directly in your p
 ## Notes
 
 - Antigravity projects and `.agents/skills` customizations are Antigravity's own; the `.agents/skills/` path coincides with the install location used by Codex and OpenCode for skills installed via `npx skills`, but the contents are separate products' mechanisms.
-- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23)
 
 ## Related
 

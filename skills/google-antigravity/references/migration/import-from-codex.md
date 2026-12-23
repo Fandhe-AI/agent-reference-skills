@@ -22,7 +22,7 @@ Antigravity writes your imported Codex settings into one plugin at `~/.gemini/co
 2. Confirm what to import. The agent inspects `~/.codex/` and lists what it found by count and name (without printing secret values in chat), along with anything that will be skipped. Before writing any files, confirm:
    - Whether to import everything or leave specific items out.
    - What to name the generated plugin (defaults to `migrated-settings`).
-3. Finish and configure MCP variables. Antigravity writes `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and returns a direct link to the plugin in **Customizations**.
+3. Finish and configure MCP variables. Antigravity writes `~/.gemini/config/plugins/<plugin-name>/`, validates `plugin.json` and `mcp_config.json`, and returns a direct link to the plugin in **Plugins**.
    - If no variables are needed, the plugin loads automatically and is ready on your next turn.
    - If any migrated MCP server uses `bearer_token_env_var`, `env_http_headers`, or `${VAR}` placeholders, Antigravity declares those entries in `variables` and starts the plugin **disabled**. Open the plugin page, enter the values, and toggle the plugin on.
 
@@ -42,18 +42,19 @@ The built-in `migrate-agent-settings` skill imports everything below into `~/.ge
 ### What does not migrate automatically
 
 - Legacy SSE MCP servers: servers pointing to a legacy `/sse` endpoint without Streamable HTTP are flagged during discovery. Update them to Streamable HTTP or bridge them via `npx -y mcp-remote <url>`.
+- Project-level `.codex/config.toml` and `AGENTS.override.md`: only the global `~/.codex/config.toml` is read. Add workspace MCP servers to `.agents/mcp_config.json`; Antigravity does not read `AGENTS.override.md`.
 - Instruction files larger than 24 KB: Antigravity caps each rule file at 24 KB. If `~/.codex/AGENTS.md` exceeds 24 KB, the agent informs you rather than truncating it so you can split it into smaller rules or skills.
 - Name collisions: if a Codex MCP server has the same name as an existing Antigravity server, the migrated entry is prefixed (for example, `codex-github`).
 
 ## Notes
 
-- Source: https://antigravity.google/docs/migration/codex (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/migration/codex (retrieved 2026-12-23)
 - Workspace `AGENTS.md` files work automatically: Antigravity natively discovers and loads `AGENTS.md` files inside your open project repositories, so you do not need to migrate per-project `AGENTS.md` files.
 - OpenAI Codex (config.toml, skills, prompts, AGENTS.md) is a different product; see the openai-codex skill for its own behavior. The "skills" and "rules" on this page are Antigravity's.
 - For MCP conversion details see [codex-mcp-conversion.md](./codex-mcp-conversion.md).
 - ### Disable or revert a migration
   - Once created, the migrated plugin works in both the Antigravity App and the Antigravity CLI.
-  - Antigravity App: open **Customizations** > **Installed** to inspect, toggle, configure MCP variables, or uninstall `migrated-settings`.
+  - Antigravity App: open **Plugins** > **Installed** to inspect, toggle, configure MCP variables, or uninstall `migrated-settings`.
   - Antigravity CLI: run `agy plugin list` to view staged components, `agy plugin disable migrated-settings` to pause it, or `agy plugin uninstall migrated-settings` to remove it.
 
 ## Related

@@ -30,6 +30,7 @@ Built-in subagents:
 | --- | --- |
 | `research` | Optimized for codebase research, file navigation, and structural exploration. |
 | `browser` | Opens and interacts with web pages for UI playtesting, visual screenshots, and console or network inspection. |
+| `image-generator` | Invoked automatically when the main agent delegates an image generation or editing request; checks each result against the brief (up to three attempts per image) and saves images to the conversation's artifact directory. |
 | `self` | A direct clone of the calling agent, sharing identical system instructions and toolsets. |
 
 Multi-agent orchestrators:
@@ -42,7 +43,7 @@ Multi-agent orchestrators:
 
 ## Notes
 
-- Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
+- Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
 - Invocation: the parent agent calls `invoke_subagent` to spawn a concurrent session with a dedicated role and initial prompt. The subagent runs at the specified model tier but does not inherit the parent's conversation history. A parent can invoke multiple subagents concurrently. Monitor progress in the subagent panel or press Alt + J in the CLI; to message a subagent directly, open its conversation and type in its message box.
 - `browser` subagent: on personal Google Accounts in the Antigravity App (`v2.30.0+`), the main agent can launch single or parallel `browser` subagents automatically in the built-in browser, or you can invoke `/browser`; in the Antigravity CLI and on business or enterprise accounts, invoke `/browser` to connect to Google Chrome.
 - Lifecycle: **Running** (actively executing; cancel via **Stop Subagent** in the subagent panel or k in the CLI; the parent can interrupt by sending a message or terminating it); **Idle** (completed, sent a result to its parent and paused; auto re-awakens on a message from another agent and retains prior context); **Killed** (permanently terminated, cannot be re-awoken; temporary Git worktrees are cleaned up; transcripts remain readable in JSONL logs).
@@ -53,7 +54,7 @@ Multi-agent orchestrators:
 - `/teamwork` runs a scoping interview, then milestone decomposition, parallel implementation, and independent verification checks (`Critic`, `Challenger`, `Auditor`, and `Success Auditor`).
 - To run the same task across many files or packages, or to chain staged steps, use Dynamic Workflows (`/run-workflow`): the agent writes a short Python script that starts agents in parallel or in sequence and collects a structured result from each.
 - Distinct from Claude Code subagents / agent teams (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), OpenCode agents (opencode-usage), and Gemini CLI subagents (google-gemini-cli).
-- Source: https://antigravity.google/docs/subagents (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/subagents (retrieved 2026-12-23)
 
 ## Related
 

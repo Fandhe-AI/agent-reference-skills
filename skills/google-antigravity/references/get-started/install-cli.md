@@ -8,9 +8,9 @@ Install the `agy` binary with the automated installer for your operating system,
 
 ## Signature / Usage
 
-The official installers are `curl -fsSL https://antigravity.google/cli/install.sh | bash` (macOS / Linux / Googlebook), `irm https://antigravity.google/cli/install.ps1 | iex` (Windows PowerShell), and `curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd` (Windows CMD).
+The official installers are `curl -fsSL https://antigravity.google/cli/install.sh | bash` (macOS / Linux / ChromeOS / Googlebook), `irm https://antigravity.google/cli/install.ps1 | iex` (Windows PowerShell), and `curl -fsSL https://antigravity.google/cli/install.cmd -o install.cmd && install.cmd && del install.cmd` (Windows CMD).
 
-**macOS / Linux / Googlebook**
+**macOS / Linux / ChromeOS / Googlebook**
 
 Adapted (not in the official docs): the official piped one-liner is split into download, inspect, and run steps so the script can be reviewed before execution.
 
@@ -29,7 +29,7 @@ Adapted (not in the official docs): the official piped one-liner is split into d
 ```powershell
 irm https://antigravity.google/cli/install.ps1 -OutFile install.ps1
 Get-Content install.ps1
-.\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 Default binary location: `C:\Users\<username>\AppData\Local\agy\bin`
@@ -70,10 +70,10 @@ Installation flags (append when executing the CLI installation scripts):
 
 ## Notes
 
-- Adapted from the official docs: the piped one-liners were replaced by a download, inspect, run sequence. The `-OutFile` PowerShell variant and the split CMD variant are not in the official docs and were not executed.
-- How the installation flags are passed to the script is not stated in the source; they are listed as documented.
+- Adapted from the official docs: the piped one-liners were replaced by a download, inspect, run sequence. The PowerShell download and run commands come from the install page's flag example; the split sequences themselves are not in the official docs and were not executed.
+- On Windows, download the script first and append the flag to the run step: `powershell -ExecutionPolicy Bypass -File .\install.ps1 --skip-path` or `install.cmd --skip-path`. The install page gives no macOS / Linux example.
 - For authentication options or enterprise configurations, consult the Authenticate guide and the Enterprise guide.
-- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07); installation flags from https://antigravity.google/docs/install
+- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23); installation flags from https://antigravity.google/docs/install
 
 ## Related
 

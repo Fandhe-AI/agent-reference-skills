@@ -93,14 +93,14 @@ echo "$result" | jq -r '.response' > result.txt
 
 ## Notes
 
-- `agy models` prints slugs with labels (for example `gemini-4-hydrogen-medium  Gemini 4 Hydrogen (Medium)`); the list in the source is abbreviated and model names change, so run it for the current list.
+- `agy models` prints slugs with labels (for example `gemini-4-hydrogen-medium  Gemini Hydrogen (Medium)`); the list in the source is abbreviated and model names change, so run it for the current list.
 - Unlike the interactive UI, headless mode doesn't silently fall back when `--model` names an unknown model; it exits non-zero with an `ERROR` status.
 - No interactive prompt exists in headless mode. Since `v1.5.7`, if `agentMode` isn't set, `agy -p` runs in `auto` mode where available, otherwise `default`; pass `--mode` or set `agentMode` to pin a mode in CI. In `default` mode, shell commands default to **Ask**; in `auto` mode, workspace edits, outside-workspace reads (`v1.5.14+`), and sandboxed or safe, reversible commands run automatically, while outside-workspace writes and risky or irreversible actions still require approval. Any tool action needing approval that can't be obtained is soft-denied: the run continues, exits `0`, and prints a notice to `stderr` naming the tool and how to allow it.
-- Warning: `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution. Prefer scoped `permissions.allow` rules unless you fully trust the prompt and environment. Rule syntax: https://antigravity.google/docs/cli/permissions.
+- Warning: `--dangerously-skip-permissions` approves all tool calls, including file writes and command execution. Prefer scoped `permissions.allow` rules unless you fully trust the prompt and environment. Rule syntax: https://antigravity.google/docs/permissions?tab=cli.
 - A successful run exits `0`; a failed run exits non-zero (for example, `exit=1` for an unknown model) and writes the reason to `stderr`; in `json` and `stream-json` modes the failure also appears in `status` and `error`. By default there is no time limit; set `--print-timeout`.
 - Status values are listed in headless.md.
 - Available on: Antigravity CLI.
-- Source: https://antigravity.google/docs/cli/headless (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/headless (retrieved 2026-12-23)
 
 ## Related
 

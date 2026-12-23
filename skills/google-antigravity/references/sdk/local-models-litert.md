@@ -10,7 +10,7 @@ source: https://antigravity.google/docs/sdk/local-models
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
 ```bash
@@ -71,22 +71,22 @@ if __name__ == "__main__":
 ### Allow file creation and shell commands in a project folder
 
 ```python
-    config = LiteRTAgentConfig(
-        model_path=os.path.expanduser(
-            "~/.litert-lm/models/gemma4-26b/model.litertlm"
-        ),
-        workspaces=[workspace],
-        policies=[policy.allow_all(), *policy.workspace_only([workspace])],
-    )
+config = LiteRTAgentConfig(
+    model_path=os.path.expanduser(
+        "~/.litert-lm/models/gemma4-26b/model.litertlm"
+    ),
+    workspaces=[workspace],
+    policies=[policy.allow_all(), *policy.workspace_only([workspace])],
+)
 ```
 
 ### On-device vision
 
 ```python
-        response = await agent.chat([
-            "Inspect this UI screenshot and list any layout issues:",
-            from_file("screenshot.png"),
-        ])
+response = await agent.chat([
+    "Inspect this UI screenshot and list any layout issues:",
+    from_file("screenshot.png"),
+])
 ```
 
 ### Redirect the compilation cache
@@ -127,7 +127,7 @@ In addition to the `LocalAgentConfig` runtime fields, `LiteRTAgentConfig` suppor
 - Multi-turn KV prefix caching is automatic: when the message prefix, tool schemas, and server settings match the previous turn, the managed server reuses its in-memory KV cache. LiteRT-LM compiles the model graph on first launch (one-time warmup) and stores artifacts next to `model_path` by default.
 - The `.lightweight()` preset is applied automatically: `BuiltinTools.minimal()`, `AgentBehavior.MINIMAL`, `enable_subagents=False`, and `CompactionConfig(token_threshold=40960)`. Explicit `capabilities` or `compaction_config` override those defaults.
 - Local on-device inference with Gemma 4 here is the Antigravity SDK's own backend; GPU/NPU stack skills (nvidia-cuda, apple-silicon, amd-rocm) cover the underlying hardware stacks, not LiteRT.
-- Source: https://antigravity.google/docs/sdk/local-models (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/sdk/local-models (retrieved 2026-12-23)
 
 ## Related
 
