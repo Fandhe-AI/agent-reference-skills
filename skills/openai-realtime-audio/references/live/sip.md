@@ -10,7 +10,7 @@ Accept an inbound call (`POST /v1/live/sessions/{session_id}/accept`, `Authoriza
 {
   "session": {
     "type": "live",
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "instructions": "You are answering an inbound support call.",
     "audio": { "output": { "voice": "marin" } },
     "delegation": { "type": "client" }
@@ -26,7 +26,7 @@ jq -n \
   --arg password "$SIP_PASSWORD" \
   '{
     "session": {
-      "model": "gpt-live-1",
+      "model": "gpt-live-1.1",
       "instructions": "Help the user schedule an appointment.",
       "audio": { "output": { "voice": "marin" } },
       "delegation": { "type": "client" }
@@ -36,7 +36,11 @@ jq -n \
       "destination": "+14155550123",
       "trunk": {
         "provider_url": "sips:sip.example.com:5061",
-        "auth": { "type": "digest", "username": $username, "password": $password },
+        "auth": {
+          "type": "digest",
+          "username": $username,
+          "password": $password
+        },
         "caller_number": "+14155550100"
       }
     }

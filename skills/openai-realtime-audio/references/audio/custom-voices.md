@@ -36,7 +36,7 @@ Use the returned ID in a GPT-Live session (include the original description in `
 
 ```json
 {
-  "model": "gpt-live-1",
+  "model": "gpt-live-1.1",
   "instructions": "You are a helpful voice assistant. A calm, reassuring adult voice for a customer support assistant. Speak with an American English accent, a mid-range pitch, a smooth, warm tone, and a steady, conversational pace.",
   "audio": { "output": { "voice": { "id": "voice_123" } } }
 }
@@ -124,7 +124,7 @@ const sessionConfig = JSON.stringify({
 
   ```json
   {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "instructions": "You are a helpful voice assistant. Speak British English.",
     "audio": { "output": { "voice": { "id": "voice_123" } } }
   }

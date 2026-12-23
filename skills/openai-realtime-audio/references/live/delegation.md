@@ -10,7 +10,7 @@ Responses delegation (choose the mode at session creation):
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.2",
     "delegation": {
         "type": "responses",
         "responses": {
@@ -25,6 +25,20 @@ Client delegation:
 
 ```python
 session: SessionConfigParam = {"model": "gpt-live-1", "delegation": {"type": "client"}}
+```
+
+Include the caller's audio in delegated requests (add to `session`):
+
+```json
+{
+  "delegation": {
+    "type": "responses",
+    "responses": {
+      "model": "gpt-6.3-astra",
+      "include_input_audio": true
+    }
+  }
+}
 ```
 
 Return a function result and continue (Responses delegation):
@@ -63,6 +77,7 @@ connection.send({
 | `instructions` | string | Backend prompt |
 | `tools` | array | Hosted tools, MCP, functions and custom tools, tool search, programmatic tool calling, computer use, local shell, apply patch |
 | `tool_choice` | string / object | `"auto"`, `"required"`, `"none"`, or a named function |
+| `include_input_audio` | boolean | Default `false`; each delegated request includes the transcript and up to 15 seconds of audio from the end of the caller's latest turn; needs a model with audio input (e.g. `gpt-6.3-astra`); change only with a new session |
 | `parallel_tool_calls` | boolean | `true` allows multiple tool calls per response; `false` sequential |
 | `max_output_tokens` | integer | At least 16 when set |
 | `service_tier` | string | `auto`, `default`, `flex`, `priority` (subject to model support and project access) |
@@ -119,7 +134,9 @@ Acknowledgements: `session.instructions.appended`, `session.thinking.appended`, 
 - Images: the Live audio frontend does not accept images; send them to a vision-capable backend (Responses image input item via `response.item.create`, or your own backend). `session.input` is text history only.
 - Latency: Live manages persistent WebSocket connections to Responses and reuses prior state when supported; tune `model`, `reasoning.effort`, `service_tier`. For client delegation reuse connections, keep reusable input stable, stream coherent verified chunks. Transcript fragments can drive speculative lookups, guardrails, and UI updates; use a sideband for server-side processing.
 - Track operation IDs and task revisions alongside the delegation ID; verify the backend action and the spoken result separately.
-- Source: https://developers.openai.com/api/docs/guides/live-delegation
+- Video (`gpt-live-1.2`, WebRTC): up to eight sampled camera frames per delegation are sent automatically to the Responses model (needs image input; frames count as input tokens and add latency; `include_input_audio` does not control video). Frames are not replayed in later delegations. In client delegation frames are not sent to your application; send the images your backend needs.
+- When switching models with `session.update` while `include_input_audio` is on, choose a model that supports audio input.
+- Source: https://developers.openai.com/api/docs/guides/live-delegation (audio input and video sections fetched 2026-12-23)
 
 ## Related
 

@@ -29,6 +29,8 @@ const result = await client.live.create({
 
 ## Options / Props
 
+`gpt-live-1.2` (added Dec 18, 2026) accepts live video input over the same WebRTC connection and takes `speech_eagerness`. Input modalities: audio, text, video; output: audio, text; supported features: streaming, function_calling; endpoint `v1/live/sessions`. Pricing: Active $0.05 per minute, Active with video $0.07 per minute, Standby $0.02 per minute. The official quickstart and migration guide set `gpt-live-1.2`.
+
 Model (`gpt-live-1.1`; `gpt-live-1` is deprecated and shuts down Jun 1, 2027):
 
 | Item | Value |
@@ -67,8 +69,8 @@ Connection choices:
 - First-session steps: write a short conversation prompt; connect microphone, playback, and event channel; wait for `session.started`; end the conversation and close the session to collect final usage.
 - Sample apps: OpenAI Live Console (`openai/openai-live-console`, local sample); Switchboard OpenAI Live Toolkit (third-party React Native SDK for iOS).
 - Partner integrations: LiveKit, Twilio, Telnyx, Bandwidth, Daily/Pipecat.
-- Distinct from the Realtime API (`/v1/realtime`); `gpt-live-1.1` and `gpt-live-1` do not support that endpoint.
-- Source: https://developers.openai.com/api/docs/models/gpt-live-1.1 and https://developers.openai.com/api/docs/models/gpt-live-1 (fetched 2026-12-10)
+- Distinct from the Realtime API (`/v1/realtime`); GPT-Live models are served on `v1/live/sessions`, not that endpoint.
+- Source: https://developers.openai.com/api/docs/models/gpt-live-1.1 and https://developers.openai.com/api/docs/models/gpt-live-1 (fetched 2026-12-10); https://developers.openai.com/api/docs/models/gpt-live-1.2 (fetched 2026-12-23)
 - Source: https://developers.openai.com/api/docs/guides/live
 
 ## Related

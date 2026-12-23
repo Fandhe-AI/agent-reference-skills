@@ -10,7 +10,7 @@ Seed history at startup (`session.input`):
 from openai.types.live.session_config_param import SessionConfigParam
 
 session: SessionConfigParam = {
-    "model": "gpt-live-1",
+    "model": "gpt-live-1.1",
     "input": [
         {
             "type": "message",
@@ -88,10 +88,22 @@ Configuration fields:
 | History | `input`, relevant prior text messages; default `[]` | Append events |
 | Voice | `audio.output.voice`; default `marin`; supported voice or authorized custom voice | Start a new session |
 | Delegation | `delegation.type` `client`, `responses`, or `decisions` (Decisions-voice integration); omitted or `null` selects client | The delegation type is fixed for the session; `session.update` changes settings within the existing mode (see decisions-voice.md for Decisions) |
+| Reply timing | `speech_eagerness`: `low`, `medium` (default), `high` | Start a new session |
 | Storage | `store`; default `false`; `true` makes the session forkable | Choose at startup |
 | Standby (WebRTC) | `wake_policy.type` `speech`; optional `wake_policy.vad_threshold` (0 to 1, default 0.5), `idle_timeout_s` (whole number 5 to 60) | Configured at session creation |
 
-Additional voices (API name, language, regional influence, presentation, source): `pearl` (English, Australian, Feminine, Natural), `quartz` (English, Australian, Feminine, Generated), `ripple` (English, Australian, Masculine, Natural), `halo` (English, British, Feminine, Natural), `vesper` (English, British, Masculine, Natural), `willow` (English, Irish, Feminine, Natural), `stone` (English, Irish, Masculine, Natural), `gleam` (English, North American, Feminine, Natural), `meridian` (English, North American, Masculine, Natural), `bossa` (Portuguese, Brazilian, Feminine, Natural), `tempo` (Portuguese, Brazilian, Masculine, Natural), `beacon` (English, Filipino, Masculine, Generated), `delta` (English, Southern U.S., Feminine, Generated), `cinder` (English, Southern U.S., Masculine, Generated), `calandria` (Spanish, Argentine, Feminine, Natural), `compas` (Spanish, Argentine, Masculine, Natural; Compás), `hornero` (Spanish, Argentine, Masculine, Natural), `luciernaga` (Spanish, Mexican, Feminine, Natural; Luciérnaga), `destello` (Spanish, Mexican, Masculine, Natural), `nuri` (German, Feminine, Natural), `juni` (German, Feminine, Natural), `flitz` (German, Masculine, Natural), `brise` (French, Feminine, Natural), `sillage` (French, Masculine, Natural), `nira` (Hindi, Feminine, Natural), `harema` (Japanese, Feminine, Natural), `shida` (Japanese, Masculine, Natural), `noeul` (Korean, Feminine, Natural). The German, French, Hindi, Japanese, and Korean voices were added on Oct 16, 2026 and have no regional influence listed.
+Additional voices (API name, language, regional influence, presentation, source): `pearl` (English, Australian, Feminine, Natural), `quartz` (English, Australian, Feminine, Generated), `ripple` (English, Australian, Masculine, Natural), `halo` (English, British, Feminine, Natural), `vesper` (English, British, Masculine, Natural), `willow` (English, Irish, Feminine, Natural), `stone` (English, Irish, Masculine, Natural), `gleam` (English, North American, Feminine, Natural), `meridian` (English, North American, Masculine, Natural), `bossa` (Portuguese, Brazilian, Feminine, Natural), `tempo` (Portuguese, Brazilian, Masculine, Natural), `beacon` (English, Filipino, Masculine, Generated), `delta` (English, Southern U.S., Feminine, Generated), `cinder` (English, Southern U.S., Masculine, Generated), `calandria` (Spanish, Argentine, Feminine, Natural), `compas` (Spanish, Argentine, Masculine, Natural; Compás), `hornero` (Spanish, Argentine, Masculine, Natural), `luciernaga` (Spanish, Mexican, Feminine, Natural; Luciérnaga), `destello` (Spanish, Mexican, Masculine, Natural), `nuri` (German, Feminine, Natural), `juni` (German, Feminine, Natural), `flitz` (German, Masculine, Natural), `brise` (French, Feminine, Natural), `sillage` (French, Masculine, Natural), `nira` (Hindi, Feminine, Natural), `harema` (Japanese, Feminine, Natural), `shida` (Japanese, Masculine, Natural), `noeul` (Korean, Feminine, Natural), `yomna` (Arabic, Egyptian, Feminine, Natural), `nader` (Arabic, Egyptian, Masculine, Natural), `aabha` (English, Indian, Feminine, Natural), `senda` (Spanish, Spain, Feminine, Natural), `lino` (Spanish, Spain, Masculine, Natural), `sandeul` (Korean, Masculine, Natural), `bailin` (Mandarin Chinese, Feminine, Natural), `tanyang` (Mandarin Chinese, Masculine, Natural), `yaz` (Turkish, Feminine, Natural), `orkun` (Turkish, Masculine, Natural). The German, French, Hindi, Japanese, and Korean voices were added on Oct 16, 2026 and have no regional influence listed.
+
+Reply timing (`session.speech_eagerness`, excerpt):
+
+```json
+{
+  "session": {
+    "model": "gpt-live-1.2",
+    "speech_eagerness": "high"
+  }
+}
+```
 
 Context events:
 
@@ -134,7 +146,9 @@ Fork startup overrides: WebSocket: `store`, Responses delegation settings, `audi
 - Errors: `error.client_event_id` identifies the failed command. Some moderation events end the session; others cut off the current speech and emit `error` without ending it.
 - Usage: `session.usage.updated` reports cumulative seconds; use the latest value (12 then 15 means 15). Track backend token usage separately from nested Responses events.
 - Graceful close: finish needed Responses work, install the `session.closed` listener, send `session.close`, keep connections open while events drain, read final `usage.seconds` / `reason`, then clean up. `session.close` cancels queued Responses and rejects further commands. Without `session.closed`, final usage is unconfirmed; stored sessions can take longer to finalize.
-- Source: https://developers.openai.com/api/docs/guides/live-conversations (Markdown twin, fetched 2026-11-14)
+- `speech_eagerness` controls how readily GPT-Live starts a reply during a pause (not how fast it speaks; prompt for pace): `low` gives callers more time, `high` suits short exchanges. Read the active value from `event.session.speech_eagerness` on `session.started`. WebSocket: set it in the first `session.start`; inbound SIP: set it in `session` when accepting the call.
+- When history is summarized, video frames are not preserved; keep verified facts about things the caller showed in your application. With video input, only microphone speech wakes a standby session, and the first frame after wake can be the last one received during standby.
+- Source: https://developers.openai.com/api/docs/guides/live-conversations (Markdown twin, fetched 2026-11-14; reply timing, voice table, and video notes fetched 2026-12-23)
 - Source: https://developers.openai.com/api/docs/changelog (Oct 16, 2026 entry, fetched 2026-11-14; Nov 19, 2026 entry, fetched 2026-12-10)
 - Source: https://developers.openai.com/api/docs/guides/live-conversations (voice table and Configure standby, fetched 2026-12-10)
 
