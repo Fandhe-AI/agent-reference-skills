@@ -4,7 +4,7 @@ source: https://kotlinlang.org/docs/maven-kotlin-compiler.html
 
 # Maven
 
-Commands for using kotlin-maven-plugin, and running the packaged output (Kotlin 2.4.21).
+Commands for using kotlin-maven-plugin, and running the packaged output (Kotlin 2.5.0, retrieved 2026-12-23).
 
 ## Enable incremental compilation
 

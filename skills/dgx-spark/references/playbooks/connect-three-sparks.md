@@ -4,9 +4,14 @@ Configure three DGX Spark systems in a 200GbE QSFP ring topology for high-speed 
 
 ## Signature / Usage
 
+After connecting the cables and configuring the network on each node (Steps 2 and 3 of the playbook), download the SSH discovery script, inspect it, and run it from one of the nodes. It needs `avahi-utils` on all systems.
+
+Adapted (not in the official docs): the official `nvidia/playbook-connect-three-sparks/assets/discover-sparks` does not exist; the download uses the script in `nvidia/connect-two-sparks/assets`, pinned to commit c2de3ce, with an inspect step because it distributes SSH keys.
+
 ```bash
-# on each node: verify username match, connect QSFP cables in ring, then
-./discover-sparks.sh
+curl -fsSL -o discover-sparks https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/connect-two-sparks/assets/discover-sparks
+less discover-sparks
+bash ./discover-sparks
 ```
 
 ## Notes
@@ -17,7 +22,8 @@ Configure three DGX Spark systems in a 200GbE QSFP ring topology for high-speed 
 - Duration: ~1 hour; Risk: Medium
 - Recommended for DGX Spark: NVIDIA Sync Cluster Assistant configures and validates the three-node ring. If it reports success, skip the manual network and SSH steps in this playbook and continue to your workload playbook.
 - Release notes (June 2026): NCCL 2.30u1 has updated support for connecting three DGX Spark systems in a ring topology (per https://docs.nvidia.com/dgx/dgx-spark/release-notes.html).
-- Source: https://build.nvidia.com/spark/connect-three-sparks (playbook source: NVIDIA/dgx-spark-playbooks@c035e0a nvidia/playbook-connect-three-sparks/README.md).
+- Adapted from the official docs: the download (pinned to commit c2de3ce) and `less` inspect steps were added. At commit c2de3ce `nvidia/playbook-connect-three-sparks/` has no `assets/` and `nvidia/connect-three-sparks/assets/` holds only `cx7-netplan-example.yaml`; `discover-sparks` is in `nvidia/connect-two-sparks/assets/`.
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-connect-three-sparks/README.md (commit c2de3ce, 2026-12-18)
 
 ### Field notes: identity-IP overlay for a switchless 3-node mesh
 

@@ -41,8 +41,8 @@ Set these options explicitly where your application relies on the old behavior. 
 | `output.storage` | Move to top-level `storage` and import helpers from `kubb/kit`. |
 | `hooks.done` | Use an `output.postGenerate` array of strings or `{ name, command }` objects. |
 | `output.override` | Remove it. Use a storage driver to control writes. |
-| `--debug` | `--reporter file`. |
-| `--log-level debug` | `--log-level verbose`, or a reporter. |
+| `--debug` | `--log-level verbose`. |
+| `--log-level debug` | `--log-level verbose`. |
 
 The old input wrapper fails with `KUBB_LEGACY_INPUT`. The old hook failure code `KUBB_HOOK_FAILED` becomes `KUBB_POST_GENERATE_FAILED`. Remove `kubb:debug` hooks and `createDebugger`.
 
@@ -260,6 +260,7 @@ v3 の最小要件は Node.js 20（v18 サポート廃止）。
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. The `--debug` / `--log-level debug` rows follow kubb@5.42.0 `docs/5.x/migrate/from-v4.md`; reporters were removed in 5.41.6.
 - Source: https://kubb.dev/docs/5.x/migrate/from-v4 (docs/5.x/migrate/from-v4.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the page moved from `how-to/migration` to `migrate/from-v4`. It adds the v4 → v5 package table, a "Keep v4 behavior with" column in "Defaults that changed", a side-by-side v4 / v5 config example, a v4 / v5 pair for the client call (`getPet(1)` → `getPet({ path: { petId: 1 } })`), and a "Less common changes" table. `adapterOas` `validate` is now `false` by default (v5.29.3, #4856) where 5.20 said it "still defaults to `true`"; `--log-level debug` maps to `--log-level verbose`; the React Query `client` union adds `'ky'`; the trailing client config excludes `cookies` and `throwOnError`; `generators` is replaced by a custom plugin with templates. The 5.40 verify step names `SchemaType` for renamed Zod type imports, while the Zod table above shows `PetSchema` → `PetSchemaType`.
 - For the other pages under the official migrate/, see [migrate-from-hey-api.md](./migrate-from-hey-api.md), [migrate-from-openapi-typescript.md](./migrate-from-openapi-typescript.md), and [migrate-from-orval.md](./migrate-from-orval.md)

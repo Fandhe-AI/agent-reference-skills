@@ -168,6 +168,8 @@ Path parameters are elided in the retrieved Markdown twin of the official page (
 
 ## Notes
 
+- Not in this table: endpoints added on December 9, 2026 (Batch Get Pull Requests, Refresh Pull Request, Restore Pull Request Branch, Delete Installation, List User Repository Invites, List User External Repositories). See the [changelog](./api-changelog.md) for their paths.
+- Removed on December 5, 2026 (per the [changelog](./api-changelog.md); this page was retrieved earlier and its table is not otherwise updated): the seven inbound IP allowlist endpoints under `/v1/origin/namespaces/{namespaceSlug}/inbound-ip-allowlist` listed under "Grants and inbound IP allowlist". Manage allowed addresses on your team or organization's **Security** page on the Grok Dashboard, or through the Admin API, instead.
 - The per-operation request and response field tables (about 13,000 lines on the official page) are not reproduced; they are generated from the OpenAPI specification. This index records only the operation names, paths, scopes and credential kinds shown on the official page. The scope and credential for Update ruleset / Delete ruleset and the SSH certificate authority rows follow the scope table on the official page; verify against the OpenAPI `x-origin-scopes` extension before relying on them.
 - Every operation carries a unique `operationId`; where one operation answers two URL shapes, the second shape's id takes a `_2` suffix, as in `OriginService_GetRepoTarball_2`.
 - Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-07)

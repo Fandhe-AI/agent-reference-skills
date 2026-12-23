@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Build hybrid and multicloud architectures | Series overview, hybrid cloud vs multicloud terminology | [hybrid-multicloud-patterns.md](./hybrid-multicloud-patterns.md) |
+| Build hybrid and multicloud architectures | Overview, hybrid cloud vs multicloud terminology | [hybrid-multicloud-patterns.md](./hybrid-multicloud-patterns.md) |
 | Hybrid and multicloud architecture patterns | Pattern definition, distributed vs redundant categories, deployment archetypes | [hybrid-multicloud-patterns-and-practices.md](./hybrid-multicloud-patterns-and-practices.md) |
 | Drivers, considerations, strategy, and approaches | Business and technical drivers, multicloud pros and cons | [drivers.md](./drivers.md) |
 | Hybrid and multicloud strategy | Vision, constraints, Assess / Plan / Deploy / Optimize, workload assessment | [strategy.md](./strategy.md) |

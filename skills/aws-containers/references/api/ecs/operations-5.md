@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json
 ---
 
 # Amazon EC2 Container Service operations (ecs) (part 5/5)
@@ -35,7 +35,7 @@ Response (`UpdateContainerInstancesStateResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception)
 
-Example from the model (`smithy.api#examples` of `UpdateContainerInstancesState`, lines 27225-27390 of the model file, verbatim): To update the state of a container instance
+Example from the model (`smithy.api#examples` of `UpdateContainerInstancesState`, lines 27249-27414 of the model file, verbatim): To update the state of a container instance
 
 ```json
           {
@@ -239,7 +239,7 @@ Response (`UpdateDaemonResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`DaemonNotActiveException`](shapes-1.md#daemonnotactiveexception), [`DaemonNotFoundException`](shapes-1.md#daemonnotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`PlatformUnknownException`](shapes-2.md#platformunknownexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateDaemon`, lines 27508-27529 of the model file, verbatim): To update a daemon
+Example from the model (`smithy.api#examples` of `UpdateDaemon`, lines 27532-27553 of the model file, verbatim): To update a daemon
 
 ```json
           {
@@ -326,7 +326,7 @@ Response (`UpdateGatewayResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`GatewayNotFoundException`](shapes-2.md#gatewaynotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateGateway`, lines 27838-27855 of the model file, verbatim): To update a gateway
+Example from the model (`smithy.api#examples` of `UpdateGateway`, lines 27862-27879 of the model file, verbatim): To update a gateway
 
 ```json
           {
@@ -394,7 +394,7 @@ Response (`UpdateServiceResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`NamespaceNotFoundException`](shapes-2.md#namespacenotfoundexception), [`PlatformTaskDefinitionIncompatibilityException`](shapes-2.md#platformtaskdefinitionincompatibilityexception), [`PlatformUnknownException`](shapes-2.md#platformunknownexception), [`ServerException`](shapes-3.md#serverexception), [`ServiceNotActiveException`](shapes-3.md#servicenotactiveexception), [`ServiceNotFoundException`](shapes-3.md#servicenotfoundexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateService`, lines 28126-28134 of the model file, verbatim): To change the task definition used in a service
+Example from the model (`smithy.api#examples` of `UpdateService`, lines 28150-28158 of the model file, verbatim): To change the task definition used in a service
 
 ```json
           {
@@ -408,7 +408,7 @@ Example from the model (`smithy.api#examples` of `UpdateService`, lines 28126-28
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateService`, lines 28135-28143 of the model file, verbatim): To change the number of tasks in a service
+Example from the model (`smithy.api#examples` of `UpdateService`, lines 28159-28167 of the model file, verbatim): To change the number of tasks in a service
 
 ```json
           {
@@ -422,7 +422,7 @@ Example from the model (`smithy.api#examples` of `UpdateService`, lines 28135-28
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateService`, lines 28144-28166 of the model file, verbatim): To update a service to add a pause lifecycle hook
+Example from the model (`smithy.api#examples` of `UpdateService`, lines 28168-28190 of the model file, verbatim): To update a service to add a pause lifecycle hook
 
 ```json
           {
@@ -450,7 +450,7 @@ Example from the model (`smithy.api#examples` of `UpdateService`, lines 28144-28
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateService`, lines 28167-28185 of the model file, verbatim): To update a service with a monitoring configuration
+Example from the model (`smithy.api#examples` of `UpdateService`, lines 28191-28209 of the model file, verbatim): To update a service with a monitoring configuration
 
 ```json
           {
@@ -498,7 +498,7 @@ Response (`UpdateServicePrimaryTaskSetResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ServerException`](shapes-3.md#serverexception), [`ServiceNotActiveException`](shapes-3.md#servicenotactiveexception), [`ServiceNotFoundException`](shapes-3.md#servicenotfoundexception), [`TaskSetNotFoundException`](shapes-3.md#tasksetnotfoundexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateServicePrimaryTaskSet`, lines 28242-28283 of the model file, verbatim): To update the primary task set for a service
+Example from the model (`smithy.api#examples` of `UpdateServicePrimaryTaskSet`, lines 28266-28307 of the model file, verbatim): To update the primary task set for a service
 
 ```json
           {
@@ -571,7 +571,7 @@ Response (`UpdateTaskProtectionResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServerException`](shapes-3.md#serverexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28548-28569 of the model file, verbatim): To set task scale-in protection for a task for 60 minutes
+Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28572-28593 of the model file, verbatim): To set task scale-in protection for a task for 60 minutes
 
 ```json
           {
@@ -598,7 +598,7 @@ Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 2
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28570-28590 of the model file, verbatim): To set task scale-in protection for the default time period in minutes
+Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28594-28614 of the model file, verbatim): To set task scale-in protection for the default time period in minutes
 
 ```json
           {
@@ -624,7 +624,7 @@ Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 2
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28591-28610 of the model file, verbatim): To remove task scale-in protection
+Example from the model (`smithy.api#examples` of `UpdateTaskProtection`, lines 28615-28634 of the model file, verbatim): To remove task scale-in protection
 
 ```json
           {
@@ -674,7 +674,7 @@ Response (`UpdateTaskSetResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ClientException`](shapes-1.md#clientexception), [`ClusterNotFoundException`](shapes-1.md#clusternotfoundexception), [`InvalidParameterException`](shapes-2.md#invalidparameterexception), [`LimitExceededException`](shapes-2.md#limitexceededexception), [`ServerException`](shapes-3.md#serverexception), [`ServiceNotActiveException`](shapes-3.md#servicenotactiveexception), [`ServiceNotFoundException`](shapes-3.md#servicenotfoundexception), [`TaskSetNotFoundException`](shapes-3.md#tasksetnotfoundexception), [`UnsupportedFeatureException`](shapes-3.md#unsupportedfeatureexception)
 
-Example from the model (`smithy.api#examples` of `UpdateTaskSet`, lines 28729-28774 of the model file, verbatim): To update a task set
+Example from the model (`smithy.api#examples` of `UpdateTaskSet`, lines 28753-28798 of the model file, verbatim): To update a task set
 
 ```json
           {
@@ -727,11 +727,11 @@ Example from the model (`smithy.api#examples` of `UpdateTaskSet`, lines 28729-28
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ecs/service/2014-11-13/ecs-2014-11-13.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ecs/2014-11-13/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ecs/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

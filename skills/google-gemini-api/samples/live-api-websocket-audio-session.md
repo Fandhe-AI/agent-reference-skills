@@ -4,7 +4,9 @@ source: https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket
 
 # Live API WebSocket Audio Session
 
-Connect to the Live API over a raw WebSocket, send the setup message, stream 16 kHz PCM audio, and read audio responses.
+Connect to the Live API over a raw WebSocket, send the setup message, send a first text message, and read server responses until the turn completes. `send_audio_chunk` shows how to stream 16 kHz PCM audio; the script does not call it (see Notes).
+
+Adapted (not in the official docs): the connect, send-audio and receive snippets are merged into one script; `receive_loop` replaces the quickstart read loop, `inputAudioTranscription` is added, and the `goAway` and tool-call branches are omitted (see Notes).
 
 ```python
 import asyncio
@@ -14,7 +16,7 @@ import json
 import os
 
 API_KEY = os.environ["GEMINI_API_KEY"]
-MODEL_NAME = "gemini-3.8-live"
+MODEL_NAME = "gemini-live-1"
 WS_URL = f"wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key={API_KEY}"
 
 async def send_audio_chunk(websocket, chunk_bytes):
@@ -54,6 +56,8 @@ async def receive_loop(websocket):
                 print(f"User: {server_content['inputTranscription']['text']}")
             if "outputTranscription" in server_content:
                 print(f"Gemini: {server_content['outputTranscription']['text']}")
+            if server_content.get("turnComplete"):
+                return
 
 async def connect_and_configure():
     async with websockets.connect(WS_URL) as websocket:
@@ -63,7 +67,9 @@ async def connect_and_configure():
         setup_message = {
             "setup": {
                 "model": f"models/{MODEL_NAME}",
-                "generationConfig": {"responseModalities": ["AUDIO"]},
+                "generationConfig": {
+                    "responseModalities": ["AUDIO"]
+                },
                 "inputAudioTranscription": {},
                 "outputAudioTranscription": {},
                 "systemInstruction": {
@@ -74,7 +80,16 @@ async def connect_and_configure():
         await websocket.send(json.dumps(setup_message))
         print("Configuration sent")
 
-        # 2. Read responses (send audio with send_audio_chunk from another task)
+        # 2. Wait for setupComplete before sending input
+        setup_response = json.loads(await websocket.recv())
+        print("Setup response:", setup_response)
+
+        # 3. Send a message so the session does not sit idle
+        await websocket.send(json.dumps({
+            "realtimeInput": {"text": "Hello! Introduce yourself in one sentence."}
+        }))
+
+        # 4. Read responses until the turn completes, then exit cleanly (WS 1000)
         await receive_loop(websocket)
 
 async def main():
@@ -86,11 +101,11 @@ if __name__ == "__main__":
 
 ## Notes
 
-- SDK 2.x to 3.x: this sample uses a raw WebSocket and names `v1beta` explicitly in `WS_URL`, so the SDK 3.x change of the default API version to `v1` does not affect it. If you switch to the GenAI SDK Live client, set `api_version` to `v1beta` (the Live API is `v1beta` only per https://aistudio.google.com/api-reference/api-versions, fetched 2026-11-14).
+- SDK 2.x to 3.x: this sample uses a raw WebSocket and names `v1beta` explicitly in `WS_URL`, so the SDK 3.x change of the default API version to `v1` does not affect it. If you switch to the GenAI SDK Live client, set `api_version` to `v1beta` (the Live API is `v1beta` only per https://aistudio.google.com/api-reference/api-versions, fetched 2026-12-23).
 - Live API is v1beta only. The first message must be `BidiGenerateContentSetup` (`setup`); audio is raw 16-bit PCM, 16 kHz, little-endian with `mimeType: "audio/pcm;rate=16000"`.
-- The official snippet hardcodes the API key and handles `toolCall` with a `handle_tool_call` helper defined in the page's Handle tool calls section; this sample reads the key from `GEMINI_API_KEY` and omits the tool-call branch.
-- The official websocket quickstart puts `responseModalities` directly under `setup`; per the BidiGenerateContentSetup reference it belongs in `generationConfig`, so the sample nests it there.
-- Transcription fields are read only when `inputAudioTranscription` / `outputAudioTranscription` are set at the setup level (per the BidiGenerateContentSetup reference); the official snippet omits them.
-- The sample wires `receive_loop` into the connection instead of the original's `sleep(3600)` placeholder; the three official snippets are merged into one script.
+- The official connect snippet also exits on `goAway`; this sample handles only `turnComplete`, and wires `receive_loop` into the connection.
+- The server closes a session with code `1008` after 120 seconds without client messages or active model output. To stream audio instead of the text message, call `send_audio_chunk` promptly once `setupComplete` arrives and remove the `turnComplete` return to keep the session open.
+- The official receive snippet passes `toolCall` to a `handle_tool_call` helper defined in the page's Handle tool calls section; this sample omits that branch.
+- The official connect snippet sets only `outputAudioTranscription`; the sample also sets `inputAudioTranscription` so that the `inputTranscription` branch of `receive_loop` receives data.
 - With ephemeral tokens, connect to the `BidiGenerateContentConstrained` endpoint with an `access_token` query parameter instead of `key`.
-- Model ID `gemini-3.8-live` is kept as written. For the SDK-based route see the official Live API SDK guide; comparable to Realtime API in openai-realtime-audio but a different protocol.
+- Model ID `gemini-live-1` follows the current official WebSocket quickstart (https://aistudio.google.com/docs/live-api/get-started-websocket, fetched 2026-12-23). For the SDK-based route see the official Live API SDK guide; comparable to Realtime API in openai-realtime-audio but a different protocol.

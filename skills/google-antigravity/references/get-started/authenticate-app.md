@@ -4,11 +4,11 @@ source: https://antigravity.google/docs/install
 
 # Authenticate: Antigravity App
 
-Sign in to the Antigravity App with a personal Google Account, a Gemini Enterprise / Google Cloud business account, or Application Default Credentials.
+Sign in to the Antigravity App with a personal Google Account, a business account (Google Workspace, Gemini Enterprise, or Google Cloud), or Application Default Credentials.
 
 ## Signature / Usage
 
-Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
+Antigravity uses a unified authentication layer across **Antigravity App**, **Antigravity Mobile**, **Antigravity CLI**, and **Antigravity for IDEs**, so signing in on one local surface shares your credentials across your local environment, and signing in with the same Google Account on mobile links your remote sessions and paired Remote Control hosts. The **Antigravity SDK** authenticates per application using API keys, Google Cloud Application Default Credentials (ADC), or local models.
 
 Generate local Application Default Credentials for your project, then enable ADC in Antigravity App:
 
@@ -31,24 +31,23 @@ Launch from a terminal with `export AGY_ADC_AUTH=true`, or enable the `enableAdc
 1. Launch **Antigravity App**.
 2. Click **Sign in** to open the browser authentication flow.
 3. Complete the browser-based OAuth flow using your personal Google Account (Free, Pro, or Ultra plan).
-4. Once authenticated, the browser redirects back to Antigravity App. On first launch (`v2.30.0+`), select what best describes your work (or click **Skip** for the default **Software Engineering** setup) and confirm **Terms & Data Use** to configure your initial interface layout and starter prompts on **Home**.
+4. Once authenticated, the browser redirects back to Antigravity App. On first launch (`v2.30.0+`), pick your work role (or click **Skip** for **Software Engineering**) and confirm **Terms & Data Use** to set your initial interface layout and starter prompts.
 
-Google Workspace plans don't include Antigravity plans. To compare your options, including paying as you go with your own Google Cloud project, refer to the Google Workspace accounts page.
+For a Google Workspace account, follow user onboarding on the Google Workspace accounts page to sign in or request access, or administrator setup to enable pay-as-you-go prepaid credits.
 
-### Gemini Enterprise and Google Cloud account
+### Business, Google Workspace, and Gemini Enterprise account
 
-Google Antigravity uses a single sign-on (SSO) flow for business accounts. You can use a Gemini Enterprise license or pay as you go with your own Google Cloud project:
+Google Antigravity uses a single sign-on (SSO) flow for business accounts across Google Workspace pay-as-you-go, Gemini Enterprise, and Google Cloud projects:
 
-1. Start **Antigravity App** and select **Use Business Account** (subject to the Google Cloud Terms of Service). If you've signed in before, select **Other sign-in options** first.
-2. Under **Business Account Sign In**, choose your organization's sign-in method:
-   - **Standard Google Cloud, Google Workspace, or Cloud Identity accounts**: Click **Continue with Google Cloud**.
-   - **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google Cloud** (selecting it can route you to the wrong tenant). Expand **Use Advanced SSO Config**, paste your administrator's provider resource name into **WIF Config**, and click **Sign In with SSO**.
-3. Complete authentication in your browser.
-4. In **Select Billing Model**, choose how you pay:
-   - **Subscription**: Select the Gemini Enterprise license linked to your project. If it isn't listed, select **Other License** to self-assign a license by entering your Google Cloud Project ID and selecting a location (`global`, `us`, or `eu`).
-   - **Pay As You Go**: Enter your Google Cloud Project ID and choose a region to pay per token without a Gemini Enterprise license.
+1. Start **Antigravity App** and select your sign-in method:
+   - **Google Workspace, Google Cloud, or Cloud Identity**: Click **Continue with Google**.
+   - **BYOID / Workforce Identity Federation (WIF)**: Skip **Continue with Google** (it can route to the wrong tenant). Click **Use enterprise SSO (Workforce Identity Federation)**, paste your organization's **Workforce Identity Federation URL**, and click **Sign in with SSO**.
+2. Complete authentication in your browser.
+3. If your account has multiple business plans, choose how your session is billed on **Select plan** and click **Next** (single-plan accounts are selected automatically):
+   - **Your plans**: Select your Google Workspace pay-as-you-go, Gemini Admin Console, or Google Cloud console Gemini Enterprise license.
+   - **Use a Google Cloud project ID**: Select **Gemini Enterprise** (enter a Project ID and `Global`, `United States`, or `Europe` location) or **Gemini platform API** (Pay As You Go).
 
-**Project Switching & Governance**: To switch to a different Google Cloud project or location, log out of Antigravity App and log back in to select your new project or region. Ensure the **Gemini Enterprise API** (`aiplatform.googleapis.com`) is enabled in your project.
+**Switching plans or projects**: Open **Settings > Account** and click **Manage** next to **Your plan** (or run `/logout` in the CLI). Direct Google Cloud project connections require the **Gemini Platform API** (`aiplatform.googleapis.com`).
 
 ### Bring your own Gemini API key
 
@@ -57,7 +56,7 @@ After signing in with a personal Google Account in the desktop **Antigravity App
 ## Notes
 
 - `GEMINI_API_KEY` and Gemini Developer API billing belong to the Gemini API (google-gemini-api skill); Antigravity only routes local model requests through the key.
-- Source: https://antigravity.google/docs/install (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/install (retrieved 2026-12-23)
 
 ## Related
 

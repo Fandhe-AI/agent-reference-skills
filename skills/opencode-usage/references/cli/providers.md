@@ -108,7 +108,7 @@ opencode auth list
 opencode auth switch anthropic work
 ```
 
-Remove a saved account with `auth logout`. Both commands open pickers when their arguments are omitted.
+Remove a saved account with `auth logout`. Both commands open pickers when their arguments are omitted. Without an interactive terminal, pass both the integration and the account's label or credential ID.
 
 ```bash
 opencode auth logout anthropic work
@@ -130,7 +130,7 @@ V2 imports supported credentials from the legacy `auth.json` in the OpenCode dat
 
 ## Notes
 
-- Source: https://opencode.ai/docs/cli/providers/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/cli/providers/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Passing API keys on the command line or in `service set env` places secrets in shell history; prefer interactive entry where possible.
 
 ## Related

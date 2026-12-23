@@ -23,18 +23,19 @@ console.log("Final status: " + resp.status + "\nOutput:\n" + resp.output_text);
 ```
 
 ```python
-from time import sleep
 from openai import OpenAI
+from time import sleep
 
 client = OpenAI()
 
 resp = client.responses.create(
-    model="gpt-6-astra",
+    model="gpt-6.3-astra",
     input="Write a very long novel about otters in space.",
     background=True,
 )
 
 while resp.status in {"queued", "in_progress"}:
+    print(f"Current status: {resp.status}")
     sleep(2)
     resp = client.responses.retrieve(resp.id)
 
@@ -56,7 +57,7 @@ import OpenAI from "openai";
 const client = new OpenAI();
 
 const stream = await client.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Write a very long novel about otters in space.",
   background: true,
   stream: true,
@@ -84,13 +85,13 @@ curl https://api.openai.com/v1/responses \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY" \
 -d '{
-  "model": "gpt-6-astra",
+  "model": "gpt-6.3-astra",
   "input": "Write a very long novel about otters in space.",
   "background": true,
   "stream": true
 }'
 
-// To resume:
+# To resume:
 curl "https://api.openai.com/v1/responses/resp_123?stream=true&starting_after=42" \
 -H "Content-Type: application/json" \
 -H "Authorization: Bearer $OPENAI_API_KEY"

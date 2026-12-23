@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/gestures/dismissible
 Handle taps with `GestureDetector` and remove list items by swiping with `Dismissible`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MyApp());
@@ -98,3 +98,6 @@ GestureDetector(
 - Each `Dismissible` requires a unique `Key`.
 - Remove the item from the data source inside `setState` in `onDismissed`, otherwise the dismissed widget remains in the tree.
 - Flutter also ships `ElevatedButton`, `TextButton`, and `CupertinoButton`; prefer them over a hand-built `GestureDetector` button when a standard button fits.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/gestures/dismissible (flutter/website `b3fb139`, fetched 2026-12-23).
+- Source: https://docs.flutter.dev/cookbook/gestures/handling-taps (flutter/website `b3fb139`, fetched 2026-12-23).

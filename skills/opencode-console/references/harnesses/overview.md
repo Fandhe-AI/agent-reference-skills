@@ -56,10 +56,9 @@ To set up a harness by hand, or one the CLI doesn't cover, use an API key and th
 
 Harnesses authenticate with a Console API key. The quickest option is a [personal API key](../api/overview.md), which calls models as you.
 
-1. Open **Account** from the account menu in the [Console](https://opencode.ai/console).
-2. Under **Personal API keys**, click **Add API key**.
-3. Choose the workspace, name the key, and click **Create**.
-4. Copy the key. It is shown only once.
+1. Select the workspace in the [Console](https://opencode.ai/console) and choose **API keys** from the account menu.
+2. Click **Create API key** and name the key. If you see **For**, leave **Me** selected.
+3. Click **Create** and copy the key. It is shown only once.
 
 ```text
 oc_sk_1a2b3c4d5e6f_...
@@ -109,7 +108,7 @@ Each harness page shows how to add it. OpenCode adds the server automatically as
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/harnesses/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/harnesses/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 - The harness applications themselves are covered by anthropic-claude-code (Claude Code), openai-codex (Codex) and hermes-agent (Hermes); this page covers only pointing them at the Console gateway.
 - The Console MCP server is a workspace-management endpoint; the protocol spec is mcp-spec, and Claude Code / Codex MCP configuration is covered by their own skills.

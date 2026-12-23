@@ -7,7 +7,7 @@ source: https://docs.flutter.dev/cookbook/navigation/returning-data
 Push a route with `Navigator.push`, close it with `Navigator.pop`, and receive a result through the returned `Future`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   runApp(const MaterialApp(title: 'Returning Data', home: HomeScreen()));
@@ -127,5 +127,9 @@ onPressed: () {
 
 - In Flutter, screens and pages are called routes; a route is just a widget.
 - Check `context.mounted` after an `await` before using a `BuildContext` from a `StatefulWidget`.
-- Use `CupertinoPageRoute` for the iOS-style transition; other `Navigator` methods include `pushReplacement`, `pushAndRemoveUntil`, `popUntil`.
+- For a Material app, use `MaterialPageRoute` on both Android and iOS; the app's `PageTransitionsTheme` picks the animation for the current platform. A Cupertino app uses `CupertinoPageRoute`.
+- Other `Navigator` methods include `pushReplacement`, `pushAndRemoveUntil`, `popUntil`.
 - Flutter `Navigator` (Dart, imperative route stack) is distinct from React Router / TanStack Router and Jetpack Navigation.
+- `flutter pub add material_ui` is required to run this example; the recipe does not list the dependency step.
+- Source: https://docs.flutter.dev/cookbook/navigation/returning-data (flutter/website `b3fb139`, fetched 2026-12-23).
+- Source: https://docs.flutter.dev/cookbook/navigation/navigation-basics (flutter/website `b3fb139`, fetched 2026-12-23).

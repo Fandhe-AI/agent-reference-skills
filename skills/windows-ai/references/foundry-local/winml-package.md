@@ -67,7 +67,7 @@ Equivalent Python packages: `foundry-local-sdk-winml` (Windows, hardware-acceler
 
 - This is the **current SDK generation** described in Foundry Local SDK's "two SDK generations" note (`Configuration`/`CreateAsync`, `catalog.GetModelAsync`, `model.GetChatClientAsync`) — the WinML package is that same generation's Windows-optimized variant, not a third API shape.
 - Prerequisites: Windows 11 24H2 (build 26100)+, .NET 9 SDK+, an x64 or Arm64 device. A dedicated GPU, NPU, or Copilot+ PC isn't required when the selected model has a compatible CPU variant.
-- The quickstart uses Phi-4 Mini (alias `phi-4-mini`, currently the latest Microsoft Phi model in Foundry Local); aliases and recommended models change as the catalog evolves. Phi-4 Mini is separate from Phi Silica (the Windows AI API model shipped with Windows, a Limited Access Feature), which is scheduled to be replaced by Aion Instruct.
+- The quickstart uses Phi-4 Mini (alias `phi-4-mini`, currently the latest Microsoft Phi model in Foundry Local); aliases and recommended models change as the catalog evolves. Phi-4 Mini is separate from Phi Silica (the Windows AI API model shipped with Windows; see [LanguageModel](../ai-apis/language-model.md) for its access requirements), which is scheduled to be replaced by Aion Instruct.
 - `dotnet add package Microsoft.AI.Foundry.Local.WinML` installs the current stable package. The WinUI tutorial uses .NET 10 and pins package versions to be reproducible.
 - Streaming: `await foreach (var chunk in chatClient.CompleteChatStreamingAsync(messages, cancellationToken))`.
 - Tune generation with `chatClient.Settings.Temperature`, `.MaxTokens`, `.TopP`.

@@ -41,7 +41,7 @@ A landing zone, also called a *cloud foundation*, is a modular and scalable conf
 
 ### Identify resources to help implement your landing zone
 
-- Design and deploy a customized landing zone with Google Cloud partners or professional services.
+- Design and deploy a customized landing zone with Google Cloud partners or Google Cloud Consulting.
 - Onboard a workload with the Google Cloud Customer Onboarding program.
 - Deploy a generic landing zone with the setup guide in the Google Cloud console.
 - Deploy a highly opinionated landing zone by using the Terraform example foundation.
@@ -71,7 +71,7 @@ A landing zone, also called a *cloud foundation*, is a modular and scalable conf
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/landing-zones (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/landing-zones (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The source links the "Enterprise foundation blueprint" at https://docs.cloud.google.com/architecture/security-foundations. Per the official page: "The *enterprise foundations blueprint* (formerly known as the *security foundations blueprint*) is intended for architects, security practitioners, and" (https://docs.cloud.google.com/architecture/blueprints/security-foundations).
 - Apigee API Management belongs to `gcp-apigee` and API Gateway to `gcp-api-management`; migration products belong to `gcp-hybrid-migration`.
 - Resource hierarchy, IAM and organization policies belong to gcp-foundation; Terraform and the example foundation to gcp-iac; network products to gcp-networking.

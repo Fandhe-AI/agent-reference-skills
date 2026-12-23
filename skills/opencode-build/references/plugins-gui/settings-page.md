@@ -1,100 +1,140 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#settings-pages
+source: https://opencode.ai/docs/build/plugins/gui/#contributions
 ---
 
 # Settings pages
 
-`SettingsPage` contributes a page to **Settings**, a section on a host page, or rows in the host's General section.
+Add a page to Settings, a section to a host page, or one row to Settings > Plugins.
 
 ## Signature / Usage
 
-`SettingsPage` contributes a page to **Settings**, a section on a host page (`page: "general"` or `page: "servers"`), or
-rows in the host's General section (`page: "general", section: "general"`).
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/wsl-lite/init.js
 
-```tsx
-import { SettingsPage } from "@opencode/plugin/gui"
-import { AcmeSettings } from "./settings"
-
-ctx.add(SettingsPage, {
-  id: "acme",
-  icon: "server",
-  get title() {
-    return ctx.t("title")
-  },
-  get entries() {
-    return [{ id: "sync", title: ctx.t("settings.sync"), keywords: "sync remote" }]
-  },
-  render: (input) => <AcmeSettings highlight={input.target} />,
-})
+```js
+ctx.AddSettingsPage({
+    id: "wsl",
+    title: "WSL",
+    page: "servers",
+    entries: [
+        {
+            id: "wsl-auto-start",
+            title: "Start WSL servers with the app",
+            keywords: "wsl linux distro server start",
+        },
+    ],
+    render: (view) => {
+        let count = 0;
+        for (const server of Servers.List()) {
+            if (server.label === "WSL") count += 1;
+        }
+        return ui.settingsList({ title: `WSL (${count} distros)` }, [
+            ui.settingsRow(
+                {
+                    id: "wsl-auto-start",
+                    title: "Start WSL servers with the app",
+                    description: App.Platform === "windows" ? undefined : "Only on Windows",
+                },
+                ui.switch({
+                    checked: autoStart.Get(),
+                    disabled: App.Platform !== "windows",
+                    onChange: view.Handler((event) => {
+                        autoStart.Set(event.checked === true);
+                    }),
+                })
+            ),
+        ]);
+    },
+});
 ```
 
-- `id` is the page's settings tab value (`/settings?tab=<id>`) and the argument to `ctx.layout.settings`.
-- `page` adds a section to a host page instead of a page. With `section: "general"`, it adds rows to that page's General
-  section.
-- `title` and `icon` are a page's navigation label and icon.
-- `entries` is search metadata, indexed without mounting the page. When search reveals an entry, `render` receives its
-  id as `target`.
-- A settings page has a `render`, so the host keeps it stable. Read its labels and entries from getters.
+A single setting row:
 
-Render the page with the app's settings components, so it looks like the app's own pages and search can reveal its
-rows:
+Snippet taken from https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/samples/session-stats/init.js
 
-```tsx
-const ui = ctx.ui
-
-const AcmeSettings = () => (
-  <ui.SettingsLayout title={ctx.t("title")} description={ctx.t("description")}>
-    <ui.SettingsSection title={ctx.t("settings.section")}>
-      <ui.SettingsRow id="sync" title={ctx.t("settings.sync")} description={ctx.t("settings.sync.description")}>
-        <ui.Switch label={ctx.t("settings.sync")} hideLabel checked={sync()} onChange={setSync} />
-      </ui.SettingsRow>
-    </ui.SettingsSection>
-  </ui.SettingsLayout>
-)
-```
-
-- A page of your own renders `SettingsLayout`, a section on a host page (`page`) renders `SettingsSection`, and rows
-  in a host section (`section`) render `SettingsRow`s.
-- A row's `id` is the `SettingEntry.id` that reveals it: search scrolls to the row and highlights it.
-- See [Settings components](./ui-components.md) for their props.
-
-#### Reference
-
-```ts
-interface SettingsPage {
-  id: string
-  page?: "general" | "servers"
-  section?: "general"
-  title: string
-  icon?: IconName
-  entries?: SettingEntry[]
-  render(input: { target?: string }): JSX.Element
-}
-
-interface SettingEntry {
-  id: string
-  title: string
-  description?: string
-  keywords?: string
-}
+```js
+ctx.AddSetting({
+    id: "show-spend",
+    title: "Show session spend",
+    description: "Display the session's cost in USD in the Session stats panel",
+    keywords: "cost spend usd billing stats",
+    render: (view) =>
+        ui.switch({
+            key: "session-stats-show-spend",
+            label: "Show session spend",
+            checked: showSpend.Get(),
+            onChange: view.Handler((event) => {
+                showSpend.Set(event.checked === true);
+            }),
+        }),
+});
 ```
 
 ## Options / Props
 
-| Name | Type | Default | Description |
-| --- | --- | --- | --- |
-| id | string | — | Settings tab value (`/settings?tab=<id>`) and argument to `ctx.layout.settings`. |
-| page | "general" \| "servers" | — | Adds a section to a host page instead of a page. |
-| section | "general" | — | With `page: "general"`, adds rows to the General section. |
-| title | string | — | Navigation label. |
-| icon | IconName | — | Navigation icon. |
-| entries | SettingEntry[] | — | Search metadata, indexed without mounting the page. |
+### SettingsPageSpec
+
+A settings page, or a section on a host page. Desktop's plugin API calls it `SettingsPage`.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The page's id, also for `Layout.OpenSettings`. |
+| `title` | `string` | Its navigation label. |
+| `description` | `string \| undefined` | The line under the page's title. A section on a host page has none. |
+| `icon` | `IconName \| undefined` | Its navigation icon. |
+| `page` | `HostSettingsPage \| undefined` | Adds a section to this host page instead of a page of its own. |
+| `about` | `boolean \| undefined` | Lists the page in the About group, such as release notes. |
+| `entries` | `SettingEntry[] \| undefined` | Search entries. |
+| `render` | `(view: View, props: SettingsPageProps) => UiNode \| null \| undefined` | Draws the page or section. |
+| `renderActions` | `((view: View) => UiNode \| null \| undefined) \| undefined` | Draws controls at the end of the page's header, such as a link out. |
+
+### SettingEntry
+
+A settings search entry, indexed without drawing the page.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | The `ui.settingsRow` id search reveals. |
+| `title` | `string` | The title in search results. |
+| `description` | `string \| undefined` | Its second line. |
+| `keywords` | `string \| undefined` | More words search matches. |
+
+### SettingsPageProps
+
+What a settings page's render receives.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `target` | `string \| undefined` | The entry id settings search is revealing. |
+
+### HostSettingsPage
+
+A host settings page a settings page can add a section to.
+
+| Value | Meaning |
+| --- | --- |
+| `"general"` | Settings › General. |
+| `"servers"` | Settings › Servers. |
+
+### SettingSpec
+
+A row in Settings › Plugins, under this plugin.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Its search id. |
+| `title` | `string` | The row's title. |
+| `description` | `string \| undefined` | A line under the title. |
+| `keywords` | `string \| undefined` | More words settings search matches. |
+| `render` | `(view: View) => UiNode \| null \| undefined` | Draws the row's control. |
 
 ## Notes
 
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#contributions (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
-- [App components](./ui-components.md)
-- [Layout](./layout.md)
+- [Stored state](./stored-state.md)
+- [Contributions](./registries.md)

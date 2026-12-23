@@ -137,6 +137,7 @@ Server configuration for production Wasm:
 | Need | Configuration |
 | --- | --- |
 | Multi-threaded rendering | `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: credentialless` (Chromium and Firefox) or `require-corp` (all browsers, including Safari; Safari doesn't support `credentialless`) on the document response (enables `SharedArrayBuffer`) |
+| Fallback | Without cross-origin isolation, the Wasm build falls back to single-threaded rendering on supported browsers; if your host can't set these headers, see the embedding guide (`/platform-integration/web/embedding-flutter-web#coexist-with-third-party-scripts`) |
 | Wasm MIME type | `Content-Type: application/wasm` for all `.wasm` files (`main.dart.wasm` and self-hosted engine binaries) |
 | Static pre-compression | Brotli (`br`) and Gzip (`gzip`) for `.wasm`, `.mjs`, `.js`, fonts, and `assets/**` manifests |
 
@@ -153,7 +154,7 @@ Server configuration for production Wasm:
 - Other hosting options named in the source: GitHub Pages and Google Cloud Hosting.
 - `npm install -g firebase-tools` modifies the global npm environment; run it in a disposable or trusted environment.
 - This covers deploying Flutter web builds (static output in `build/web`); it is distinct from Vercel (vercel skill) and Next.js (nextjs-app skill) deployment.
-- Source: https://docs.flutter.dev/deployment/web (flutter/website `0a81940`, fetched 2026-12-10).
+- Source: https://docs.flutter.dev/deployment/web (flutter/website `b3fb139`, fetched 2026-12-23).
 - Corrected in the 2026-12 docs (previously `webframeworks` experiment + `Flutter Web` framework prompt + implicit `flutter build web --release` on deploy): the Firebase Hosting section now uses plain `firebase init hosting` with public directory `build/web`, a separate `flutter build web`, and `firebase deploy`.
 
 ## Related

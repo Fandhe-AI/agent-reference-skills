@@ -1,6 +1,6 @@
 # Extension registry
 
-レビュー済みの plugin / adapter / parser を列挙する Kubb extension registry のプロトコル。各エントリは npm の 1 バージョンまたは GitHub release を pin する。CLI、kubb.dev、Kubb Studio が参照する。CLI では `kubb init` / `kubb add` / `kubb update` / `kubb list` / `kubb remove` が使う。
+レビュー済みの plugin / adapter / parser を列挙する Kubb extension registry のプロトコル。各エントリは npm の 1 バージョンまたは GitHub release を pin する。CLI、kubb.dev、Kubb Studio が参照する。CLI では `kubb init` / `kubb add` / `kubb update` / `kubb remove` が使う。
 
 ## Signature / Usage
 
@@ -127,7 +127,7 @@ KUBB_REGISTRY=https://registry.example.com kubb add acme/plugin-graphql
 - Source: https://kubb.dev/docs/5.x/reference/registry (docs/5.x/reference/registry.md of kubb@5.20.0, retrieved 2026-11-14). This page was not re-fetched (there is no corresponding file in the 5.40.0 docs)
 - Removed upstream (5.20 → 5.40): `docs/5.x/reference/registry.md` does not exist in the kubb@5.40.0 docs. The changelog (through v5.34.0) has no record of a removal or move, and the new location is unconfirmed in the official docs. The protocol description above is left as of 5.20.0. The types `RegistryEntry` / `RegistryIndex` / `RegistryDetail` / `RegistryGuide` and `isRegistryEntry` are still exported from the `@kubb/core` 5.40.0 type definitions
 - Source inconsistency: the `KUBB_REGISTRY` description above (`http://` or `https://`) differs from the 5.40.0 `reference/commands/index.md` (https://kubb.dev/docs/5.x/reference/commands/ , retrieved 2026-12-10), which uses `https://`, allows `http://` only for `localhost` / `127.0.0.1` / `[::1]`, and states the default is `https://kubb.dev/registry`. A violation is `KUBB_INSECURE_URL`, and a registry fetch failure is `KUBB_REGISTRY_FAILED` ([diagnostics](./diagnostics.md)). The 5.40.0 rule is presumed to take precedence, but whether the registry page itself was updated is unconfirmed
-- Migration (5.20 → 5.40): `kubb search` (a command to search the registry) was added in 5.34.0 (#4912)
+- Migration (5.40 → 5.42): `kubb search`, added in 5.34.0 (#4912), and `kubb list` were removed in 5.41.7 (#5030).
 - Migration (5.11 → 5.20): the CLI now reads only `index.json` and no longer requires a detail document's `id` to match; `kubb add` reports `No extension named <id>` instead of `"<id>" is not in the registry at <registry>.` (docs diff 5.11 → 5.20)
 
 ## Related
@@ -136,5 +136,4 @@ KUBB_REGISTRY=https://registry.example.com kubb add acme/plugin-graphql
 - [extension-docs](../kit/extension-docs.md)
 - [add](../commands/add.md)
 - [update](../commands/update.md)
-- [list](../commands/list.md)
 - [diagnostics](./diagnostics.md)

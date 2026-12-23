@@ -1,5 +1,5 @@
 ---
-source: https://antigravity.google/docs/mcp#oauth
+source: https://antigravity.google/docs/build-mcp-servers#oauth-for-remote-mcp-servers
 ---
 
 # MCP OAuth: PKCE, CIMD, DCR, redirect URIs, and manual client credentials
@@ -86,7 +86,7 @@ https://antigravity.google.com/oauth/callback
 - Open DCR (RFC 7591) with any `https://` redirect URI: no allowlist or pre-registered client needed. DCR with a redirect URI allowlist: allowlist both callback URIs. No DCR: register both redirect URIs on your OAuth client; on local surfaces you can alternatively support CIMD or provide manual `oauth` credentials. Servers without DCR require a pre-registered OAuth client for Remote Agents.
 - CIMD server requirements: advertise `"client_id_metadata_document_supported": true`, `"code_challenge_methods_supported": ["S256"]` (PKCE is required), and a non-empty `issuer` in your authorization server metadata. Antigravity sends `client_id=https://antigravity.google/oauth/client-metadata.json`, `redirect_uri=https://antigravity.google/oauth-callback`, an `S256` PKCE challenge, and the RFC 8707 `resource` parameter. The authorization server can fetch and validate the JSON document dynamically, or pre-allowlist that URL as a public client ID.
 - If you provide client credentials manually, ensure the matching redirect URI is registered in your OAuth provider (register both if the server is also used with Remote Agents).
-- Source: https://antigravity.google/docs/mcp (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/build-mcp-servers (retrieved 2026-12-23); the `mcp_config.json` examples are from https://antigravity.google/docs/mcp (retrieved 2026-12-23).
 
 ## Related
 

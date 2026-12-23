@@ -52,9 +52,7 @@ Example: `packageDmg`. Cross-compilation is not supported, so each format can on
 ./gradlew packageUberJarForCurrentOS
 ```
 
-Requires `compose.desktop.currentOs` to be used as a `compile` / `implementation` / `runtime` dependency.
-
-The official task table writes `compose.desktop.currentOS`; the actual Gradle accessor used in all official code samples is `compose.desktop.currentOs`.
+Use `implementation` for each Compose module your code uses directly (such as `org.jetbrains.compose.ui:ui`) and `runtimeOnly` for dependencies needed only at runtime.
 
 ## Suggest missing JDK modules
 

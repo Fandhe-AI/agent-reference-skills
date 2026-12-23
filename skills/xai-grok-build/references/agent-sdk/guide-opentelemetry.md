@@ -117,6 +117,7 @@ Delete `serve({ otel })`, `bot/otel.ts`, `bot/instrumentation.ts`, and any `defi
 
 ## Notes
 
+- This page has not been re-verified since 0.8.0. Per the [changelog](./changelog.md), 0.8.0 (2026-12-15) made traces follow the OpenTelemetry GenAI semantic conventions v0.1.0 by default (`AGENT_SDK_OTEL_SEMCONV` defaults to `standard`; set `legacy` to keep the old format), so span and attribute names on this page may be outdated.
 - The default protocol is `http/protobuf`. `http/json` also works, and `grpc` logs a warning and falls back to `http/protobuf`.
 - Metrics use delta temporality. Grafana Cloud and Prometheus reject delta, so set `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=cumulative` when you export to either one.
 - If you don't set an endpoint, Agent SDK doesn't export anything. You can create a meter, tracer, or logger at the top of `bot/agent.ts`, and it will use Agent SDK's providers.

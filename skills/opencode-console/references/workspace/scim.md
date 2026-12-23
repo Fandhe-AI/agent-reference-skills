@@ -21,7 +21,7 @@ https://opencode.ai/console/scim/v2
 
 Only workspace owners can set up directory sync or create and revoke its tokens.
 
-1. Open **Settings › Security** and click **Set up** under **Directory sync**.
+1. Open **Settings › Identity** and click **Set up directory sync**.
 2. Copy the **SCIM base URL** and the token. The token is shown only once, so store it in a secrets manager.
 
 Your identity provider sends the token on every request.
@@ -56,13 +56,13 @@ Assign one test person first. **Directory sync** shows **Connected to your ident
 | --- | --- |
 | Assign a person | Added as **Member**. Existing members keep their role. |
 | Update a name | Profile updated. |
-| Unassign or deactivate | Access suspended and shown as **Deactivated**. API keys they created are revoked. |
+| Unassign or deactivate | Shown as **Deactivated**. Access is suspended, and personal API keys are revoked. |
 | Reassign | Access restored. Revoked keys stay revoked. |
 | Delete | Removed from the workspace. Their account and other workspaces are unaffected. |
 
-- Roles and email addresses are not changed by directory sync.
-- The last owner cannot be deactivated or deleted.
-- Workspaces with a [Go](../console/go-overview.md) subscription cannot add members through directory sync.
+- Directory sync can change a person's sign-in email only if the workspace has verified both the current and new domains. The change ends their existing sessions. Changing `userName` alone leaves the sign-in email unchanged.
+- The last active owner cannot be deactivated or deleted.
+- Go and Go Plus allow new members at no extra charge. On [Go Teams](../console/go-overview.md), adding or reactivating a member can incur a charge if their seat isn't already paid for.
 
 ### Groups
 
@@ -72,7 +72,7 @@ Push groups to tag their members, for example with Okta **Push Groups** or Entra
 Platform Admins  →  platform-admins
 ```
 
-Each group tags its members with a tag named after the group. Under **Settings › Security › Group tags** you can rename a tag, point several groups at one tag, or stop tagging a group. Leaving a group removes its tag.
+Owners and admins can open **Settings › Identity** and use **Directory groups** to choose which workspace group each directory group syncs to. Several directory groups can sync to the same workspace group. Open **Team › Groups** to manage the rules that apply to its members.
 
 ### Rotate the token
 
@@ -84,12 +84,13 @@ Revoking a token stops future updates but does not change existing members. Dele
 
 ### SSO and directory sync
 
-Once a workspace has issued a token, SSO no longer [adds members automatically](./sso.md). The directory decides who belongs, even if the token is later revoked.
+Creating a SCIM token pauses [automatic membership through SSO](./sso.md#automatic-membership). It resumes only when all tokens have been revoked and no SCIM users remain in the workspace. Deactivated users still count.
 
 ## Notes
 
+- Source: https://opencode.ai/docs/console/scim/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - The SCIM token is shown only once; store it in a secrets manager and never commit it.
-- Group tags are what budget policies can target with "Members tagged with" (see [Budgets](./budgets.md)).
+- Synced groups are what spend limits can target with the **Groups** scope (see [Budgets](./budgets.md)). The [Management API](../api/management.md#tags) calls them tags and marks the ones a directory grants as `directory`.
 - OpenCode Go is a Console subscription name, not the Go programming language (go-echo).
 
 ## Related

@@ -1,365 +1,156 @@
 ---
-source: https://opencode.ai/docs/build/plugins/gui/#app-components
+source: https://opencode.ai/docs/build/plugins/gui/#widgets
 ---
 
-# App components (ctx.ui)
+# Widgets and native views
 
-A plugin bundle cannot import `@opencode/ui`, so `ctx.ui` gives it the app's own components.
+Standard controls that follow the active desktop theme, and nodes that show heavy built-in surfaces.
 
 ## Signature / Usage
 
-### App components
-
-A plugin bundle cannot import `@opencode/ui`, so `ctx.ui` gives it the app's own components. They render in the
-user's theme, fonts, and language, so your plugin's UI looks and behaves like the app's.
-
-```tsx
-import { Show } from "solid-js"
-import { createLatest, Panel } from "@opencode/plugin/gui"
-
-const ui = ctx.ui
-const summary = createLatest(
-  () => ctx.sessions.current()?.directory,
-  (directory, signal) => fetchSummary(directory, signal),
-)
-
-ctx.add(Panel, {
-  id: "summary",
-  region: "side",
-  list: () => [summaryTab],
-  render: () => (
-    <div>
-      <ui.Tooltip value={ctx.t("copy")}>
-        <ui.IconButton icon="copy" label={ctx.t("copy")} onClick={() => void ctx.system.copy(summary.latest ?? "")} />
-      </ui.Tooltip>
-      <Show when={summary.latest} fallback={<ui.Loader size="large" />}>
-        {(text) => <ui.Markdown text={text()} />}
-      </Show>
-    </div>
-  ),
-})
-```
-
-- `Icon`, `Button`, and `IconButton` take any `IconName`, as every `icon` field of the SDK does: one of the app's
-  icons, or one of [your own](./icons.md) from `ctx.icons`. An `IconButton`'s `label` is its accessible name; wrap it
-  in `Tooltip` to show it on hover.
-- `busy` on a button replaces its icon with the loading indicator and disables it until it is `false` again.
-- Use `Loader` for every loading state that is not the AI working, such as a pane, a search, or a connection that
-  loads.
-- `Menu` opens a list of `items`: actions, `{ type: "separator" }`, and `{ type: "group", label, items }`.
-- `Switch` and `TextInput` keep no state: pass the value from `onChange` or `onInput` back to `checked` or `value`.
-- `Keybind` shows keys as chips, such as `ctx.keybinds.keybind(command)`.
-- `Markdown` renders as the timeline renders a message, and `Code` shows a highlighted, read-only code block. Both fill
-  in shortly after they mount.
-
-`Dialog` is the app's dialog frame: a title, content, and buttons. Render it from `ctx.dialogs.open`; elsewhere it
-renders nothing useful.
-
-```tsx
-const ui = ctx.ui
-
-ctx.dialogs.open((dialog) => (
-  <ui.Dialog
-    title={ctx.t("rename.title")}
-    footer={
-      <ui.Button variant="contrast" onClick={dialog.close}>
-        {ctx.t("done")}
-      </ui.Button>
-    }
-  >
-    <ui.TextInput label={ctx.t("rename.label")} value={name()} onInput={setName} onSubmit={dialog.close} autofocus />
-  </ui.Dialog>
-))
-```
-
-- `size` is `"fit"` by default: 480px wide and as tall as its content. `"normal"`, `"large"`, and `"x-large"` are fixed
-  sizes.
-- Escape and a click outside close the dialog. `closable: false` hides the header's close button.
-
-#### Menu rows
-
-`MenuItem`, `MenuSub`, `MenuGroup`, and `MenuSeparator` are rows for a menu the host renders, such as the
-`session.location.menu` slot. They navigate with the keyboard, show the host's muted icons and shortcut chips, and close
-the menu on a pick.
-
-```tsx
-import { For } from "solid-js"
-
-const ui = ctx.ui
-
-ctx.add(Slot, {
-  at: "session.location.menu",
-  render: (input) => (
-    <>
-      <ui.MenuItem
-        label={ctx.t("usage")}
-        icon="status"
-        keys={["Ctrl", "U"]}
-        onSelect={() => openUsage(input.session)}
-      />
-      <ui.MenuSub label={ctx.t("openIn")} icon="outline-share">
-        <For each={apps()}>{(app) => <ui.MenuItem label={app.name} onSelect={() => launch(app, input.session)} />}</For>
-      </ui.MenuSub>
-    </>
-  ),
-})
-```
-
-- `MenuItem` takes the same fields as an entry of `Menu`'s `items`.
-- `MenuSub` opens its children in a submenu beside the row. `onOpenChange` tells you when, so you can load its rows
-  only while it is open.
-- `MenuGroup` puts rows under a heading, and `MenuSeparator` draws a line between rows.
-- `MenuItem`, `MenuSub`, and `MenuGroup` throw outside a menu: the host records the error and renders nothing of that
-  contribution.
-
-#### Selects
-
-`Select` picks one of a list of choices, as the app's settings rows pick a language. Its value is a string; the type of
-`options` narrows it.
-
-```tsx
-const [period, setPeriod] = createSignal<"day" | "month">("day")
-
-<ui.Select
-  label={ctx.t("period")}
-  options={[
-    { value: "day", label: ctx.t("period.day") },
-    { value: "month", label: ctx.t("period.month") },
-  ]}
-  value={period()}
-  onChange={setPeriod}
-/>
-```
-
-- `label` is the select's accessible name; the selected option's `label` is what it shows.
-- A `value` that no option has shows `placeholder`. Picking the selected choice again does not call `onChange`.
-
-#### Settings components
-
-`SettingsLayout`, `SettingsSection`, and `SettingsRow` render a [settings page](./settings-page.md) the way the app renders
-its own: the page header, sections with headings over bordered lists, and rows with a title, a description, and a
-control at the end.
-
-```tsx
-<ui.SettingsLayout title={ctx.t("title")} description={ctx.t("description")} actions={<HelpButton />}>
-  <ui.SettingsSection title={ctx.t("section.display")} footer={<Show when={error()}>{ctx.t("error")}</Show>}>
-    <ui.SettingsRow id="acme-period" title={ctx.t("period")} description={ctx.t("period.description")}>
-      <ui.Select label={ctx.t("period")} options={periods()} value={period()} onChange={setPeriod} />
-    </ui.SettingsRow>
-  </ui.SettingsSection>
-</ui.SettingsLayout>
-```
-
-- Use `SettingsLayout` for a page of your own, `SettingsSection` for a section on a host page, and `SettingsRow` alone
-  for rows in a host section. Rows line up with the host's rows in every case.
-- `id` on a row is the `SettingEntry.id` that reveals it. Search that reveals the page's own id highlights the header.
-- `actions` sits at the end of the title row. A section's `footer` sits under its list, outside the border.
-- They take their look from the Settings screen's styles, so render them from a `SettingsPage`.
-
-#### Reference
+Standard controls follow the active desktop theme.
 
 ```ts
-interface Ui {
-  Icon(props: UiIconProps): JSX.Element
-  Button(props: UiButtonProps): JSX.Element
-  IconButton(props: UiIconButtonProps): JSX.Element
-  Tooltip(props: UiTooltipProps): JSX.Element
-  Menu(props: UiMenuProps): JSX.Element
-  MenuItem(props: UiMenuItem): JSX.Element
-  MenuSeparator(): JSX.Element
-  MenuGroup(props: UiMenuGroupProps): JSX.Element
-  MenuSub(props: UiMenuSubProps): JSX.Element
-  Loader(props: UiLoaderProps): JSX.Element
-  Dialog(props: UiDialogProps): JSX.Element
-  Switch(props: UiSwitchProps): JSX.Element
-  TextInput(props: UiTextInputProps): JSX.Element
-  Select<T extends string>(props: UiSelectProps<T>): JSX.Element
-  Keybind(props: UiKeybindProps): JSX.Element
-  Markdown(props: UiMarkdownProps): JSX.Element
-  Code(props: UiCodeProps): JSX.Element
-  SettingsLayout(props: UiSettingsLayoutProps): JSX.Element
-  SettingsSection(props: UiSettingsSectionProps): JSX.Element
-  SettingsRow(props: UiSettingsRowProps): JSX.Element
-}
-
-interface UiIconProps {
-  name: IconName
-  size?: "small" | "normal" | "large"
-  class?: string
-}
-
-interface UiButtonProps {
-  children: JSX.Element
-  onClick?: (event: MouseEvent) => void
-  variant?: "neutral" | "contrast" | "ghost" | "ghost-muted" | "danger"
-  size?: "small" | "normal" | "large"
-  icon?: IconName
-  disabled?: boolean
-  busy?: boolean
-  type?: "button" | "submit"
-  autofocus?: boolean
-  class?: string
-}
-
-interface UiIconButtonProps {
-  icon: IconName
-  label: string
-  onClick?: (event: MouseEvent) => void
-  variant?: "neutral" | "ghost" | "ghost-muted"
-  size?: "small" | "normal" | "large"
-  disabled?: boolean
-  pressed?: boolean
-  busy?: boolean
-  class?: string
-}
-
-interface UiTooltipProps {
-  value: JSX.Element
-  keys?: string[]
-  placement?: "top" | "bottom" | "left" | "right"
-  children: JSX.Element
-}
-
-interface UiMenuProps {
-  label: string
-  items: UiMenuEntry[]
-  trigger?: "icon" | "button"
-  icon?: IconName
-  placement?: "bottom-start" | "bottom-end" | "top-start" | "top-end"
-  disabled?: boolean
-}
-
-type UiMenuEntry = UiMenuItem | UiMenuSeparator | UiMenuGroup
-
-interface UiMenuItem {
-  type?: "item"
-  label: string
-  icon?: IconName
-  keys?: string[]
-  disabled?: boolean
-  onSelect(): void
-}
-
-interface UiMenuSeparator {
-  type: "separator"
-}
-
-interface UiMenuGroup {
-  type: "group"
-  label: string
-  items: UiMenuItem[]
-}
-
-interface UiMenuGroupProps {
-  label: string
-  children: JSX.Element
-}
-
-interface UiMenuSubProps {
-  label: string
-  icon?: IconName
-  disabled?: boolean
-  onOpenChange?: (open: boolean) => void
-  children: JSX.Element
-}
-
-interface UiLoaderProps {
-  size?: "small" | "normal" | "large"
-  class?: string
-}
-
-interface UiDialogProps {
-  title: string
-  description?: string
-  children?: JSX.Element
-  footer?: JSX.Element
-  size?: "fit" | "normal" | "large" | "x-large"
-  closable?: boolean
-}
-
-interface UiSwitchProps {
-  checked: boolean
-  onChange: (checked: boolean) => void
-  label: string
-  hideLabel?: boolean
-  description?: string
-  disabled?: boolean
-}
-
-interface UiTextInputProps {
-  value: string
-  onInput: (value: string) => void
-  label: string
-  placeholder?: string
-  onSubmit?: (value: string) => void
-  type?: "text" | "password" | "search" | "url"
-  size?: "normal" | "large"
-  disabled?: boolean
-  invalid?: boolean
-  autofocus?: boolean
-  class?: string
-}
-
-interface UiKeybindProps {
-  keys: string[]
-  class?: string
-}
-
-interface UiMarkdownProps {
-  text: string
-  class?: string
-}
-
-interface UiCodeProps {
-  content: string
-  language?: string
-  class?: string
-}
-
-interface UiSelectProps<T extends string> {
-  options: UiSelectOption<T>[]
-  value: T | undefined
-  onChange: (value: T) => void
-  label: string
-  placeholder?: string
-  disabled?: boolean
-  invalid?: boolean
-  placement?: "bottom-start" | "bottom-end" | "top-start" | "top-end"
-  class?: string
-}
-
-interface UiSelectOption<T extends string> {
-  value: T
-  label: string
-}
-
-interface UiSettingsLayoutProps {
-  title: string
-  description?: string
-  actions?: JSX.Element
-  children: JSX.Element
-}
-
-interface UiSettingsSectionProps {
-  title?: string
-  children: JSX.Element
-  footer?: JSX.Element
-}
-
-interface UiSettingsRowProps {
-  title: JSX.Element
-  description?: JSX.Element
-  id?: string
-  children?: JSX.Element
-}
+ui.col({ gap: 10 }, [
+  ui.tabs({
+    value: tab,
+    variant: "underline",
+    items: [
+      { id: "overview", label: "Overview" },
+      { id: "files", label: "Files" },
+    ],
+    onChange: view.Handler((ev) => {
+      tab = ev.value ?? "overview"
+      changed.Fire()
+    }),
+  }),
+  ui.progressBar({ value: 78, max: 100, tone: "success", height: 6 }),
+  ui.slider({
+    key: "strength",
+    label: "Strength",
+    value: strength,
+    min: 0,
+    max: 1,
+    step: 0.05,
+    showValue: true,
+    onChange: view.Handler((ev) => {
+      strength = ev.numberValue ?? strength
+      changed.Fire()
+    }),
+  }),
+])
 ```
+
+| Node | Notes |
+| --- | --- |
+| `ui.tabs`, `ui.collapsible`, `ui.progressBar` | Tabs, disclosure sections, and determinate or indeterminate progress bars |
+| `ui.slider` | Emits `{ numberValue, committed }` from `onChange` so `UiEvent.value` stays a `string` |
+| `ui.table` | Controlled data table with sticky header and row selection; sorting is owned by your code |
+| `ui.tree` | Expandable tree view with selection and toggle callbacks |
+| `ui.chart` | `line`, `bar` (plots `series[0]`), and `sparkline`; `onHover` fires on `line` and `bar` only |
+| `ui.segmented`, `ui.badge` | `showLabels` on segmented controls; variants and icons on badges |
+| `ui.icon` | `spin` and `essential` (rotates at 30 fps) |
+| `ui.surface` | `captureKeys` forwards keys to the plugin except OS quit shortcuts |
+| `ui.field` | Multiline auto-grow and `onPaste` (not wired on the native-window `filter` variant) |
+| `ui.markdown` | Mermaid diagrams, `onLink`, and `selectable` |
+
+### Native views
+
+Heavy built-in surfaces use dedicated nodes backed by handles from host services such as `Terminal.Create` or
+`Workspace.OpenDocument`.
+
+Adapted (not in the official docs): `Terminal.Create` gets the required `directory`, and `ui.terminalSurface` gets the terminal as `session`.
+
+```ts
+const Terminal = ctx.GetService("Terminal")
+const pty = Terminal.Create({ directory })
+
+ui.terminalSurface({ session: pty, w: "full", h: 240 })
+```
+
+Available native nodes are `ui.terminalSurface`, `ui.browserSurface`, `ui.codeView`, `ui.diffView`, `ui.fileTree`,
+`ui.genUi`, and `ui.embed` (desktop only).
+
+## Options / Props
+
+### Native nodes
+
+Heavy engines stay native in the host. JavaScript plugins compose them as opaque nodes and drive them through services.
+
+| Node | Engine | Stays native | Moves to JS |
+| --- | --- | --- | --- |
+| `ui.code` | Code view syntax highlighter | Tokenizing, theme color mapping, line numbers and optional wrapping | Code text, language, wrapping and display limits |
+| `ui.markdown` | Markdown renderer with Mermaid diagrams | Parsing and AST caching, paragraph shaping, code fences, Mermaid layout | What to show, streaming state, highlights |
+| `ui.virtualList` | Virtualized rows | Viewport windowing, height cache, scroll anchoring, incremental mounting | Row count, version and each row's content |
+| `ui.terminalSurface` | Terminal emulator over the server's PTY stream | VT parsing, scrollback, cell grid, IME and key encoding, the PTY stream | Tabs and their titles, commands, the + menu row, the narrow view |
+| `ui.terminalTabLabel` | The terminal's rename | Double-click and the label's menu rename it in a field over the title | The title it shows |
+| `ui.browserSurface` | Embedded browser engine | The out-of-process browser, GPU texture sharing, the DevTools transport, input forwarding | Address bar, history, element picker notes, commands, MCP tools |
+| `ui.codeView` | Code view with an asynchronous highlighter | Highlighting, the line buffer, the virtualized gutter, selection, find in file | Tab routing, breadcrumb header, line links, viewer choice, MCP tools |
+| `ui.diffView` | Diff engine and code view | Hunk layout, intraline diffing, highlighting, virtualized hunks, comment anchors | Source switcher, totals, split and unified toggle, contracts, MCP tools |
+| `ui.fileTree` | Tree model | Tree flattening, file icons, keyboard navigation | Folder loading, filter input, expanded state, open and context menus |
+| `ui.panelSidebar` | Pointer capture | The resize drag and the width it leaves | Whether it shows and what it holds |
+| `ui.openInButton` | The system's app registry | Finding installed apps and their marks, launching them, the remembered choice | Which path it opens |
+| `ui.officePages` | Office engines and a GPU vector renderer | Layout, the page column, scenes drawn at the display's scale, near-viewport loading, zoom | Opening the file, its binary placeholder, the words |
+| `ui.officeSheet` | Office engines and a GPU vector renderer | Frames of the sheet drawn as it scrolls, headers, the selection (click, Shift-click, drag, header and corner presses, Excel's keys), copying cells as tab-separated text and an HTML table, and the cell text screen readers read | Opening the file, the sheet tabs, the words |
+| `ui.genUi` | UI outline renderer | Outline parsing, widget primitives and their motion | Which blocks render, through `AddCodeBlock` |
+| `ui.embed` | Embedded browser engine | Out-of-process isolated private web surface, GPU texture sharing, URL policy enforcement and input forwarding | Panel, dialog, slot or floating window composition and embed lifecycle orchestration |
+| `ui.perfChart` | Rune vector shape renderer | Frame/alloc/tape bars, analytic vertical gradients, p99.5 polylines, stage donut annulus triangles and process memory area sparklines | Layout, axis text labels, stage legend rows, controls and memo revision keys |
+
+### Terminal service
+
+Terminal sessions on the server, for `ui.terminalSurface`. Halves: window, app. Requires capability: `"terminal"`.
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `.Create` | `(spec: TerminalSpec) => PtySession` | Starts a terminal session. |
+| `.Attach` | `(id: string) => PtySession \| null` | Reattaches to a running session by id. |
+| `.List` | `(sessionId: string, open?: string[]) => TerminalInfo[]` | Session `sessionId`'s terminals in strip order. Until the server lists them, the stored tabs `open` names, hidden; after a list that failed, those tabs shown. |
+| `.Available` | `() => boolean` | This window can start terminals: its server has them and the window isn't read-only. |
+| `.New` | `(sessionId?: string) => void` | Starts a terminal in the session (the routed one by default) and opens its tab beside its others, or where Settings place a first one; it takes the keyboard. |
+| `.Toggle` | `() => void` | `terminal.toggle`: a new terminal when the routed session has none; the active terminal's pane hides while its tab shows; otherwise its tab opens and takes the keyboard. |
+| `.Select` | `(sessionId: string, id: string, focus: boolean) => void` | Makes terminal `id` the session's active one, and with `focus` gives it the keyboard. |
+| `.OpenAsync` | `(sessionId: string, newTerminal?: boolean) => Promise<TerminalOpened>` | Shows session `sessionId`'s terminal tab, starting a terminal when `newTerminal` or it has none, and leaves the keyboard where it was. Async (`Promise`). |
+
+### TerminalSpec
+
+A terminal session to start on the server.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `directory` | `string` | The workspace folder. |
+| `cwd` | `string \| undefined` | The shell's working folder. Defaults to `directory`. |
+| `title` | `string \| undefined` | Its initial title. |
+| `command` | `string \| undefined` | A program to run instead of the user's shell. |
+| `args` | `string[] \| undefined` | Its arguments. |
+
+### PtySession
+
+A terminal session for `ui.terminalSurface`.
+
+| Member | Type | Description |
+| --- | --- | --- |
+| `.Id` | `string` | The server's id for it. |
+| `.Title` | `() => string` | Its title, as the shell sets it. |
+| `.Running` | `() => boolean` | Its process has not exited. |
+| `.Write` | `(text: string) => void` | Types text into it. |
+| `.Close` | `() => void` | Ends it. |
+| `.Exited` | `Signal<[number \| undefined]>` | Fires with the exit code as its process exits. |
+| `.TitleChanged` | `Signal<[string]>` | Fires with the new title. |
 
 ## Notes
 
-- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend). These are Solid components provided by the desktop app, not React components.
+- Adapted from the official docs: the native view example calls `Terminal.Create({ cwd: directory })` and passes `terminal: pty`. The type declarations at v2.6.7 require `directory` (`cwd` is optional and defaults to it) and name the property `session`, so the official example does not type-check.
+- `ui.table` is capped at 64 columns and 2,000 rows, and `ui.tree` at a depth of 32 and 2,000 visible nodes.
+- The plugin API reference lists the props of every node (`UiTabsProps`, `UiSliderProps`, `UiTableProps` and so on).
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#widgets (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/api.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/writing-a-plugin.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
-- [Dialogs](./dialogs.md)
-- [Settings pages](./settings-page.md)
-- [Slot](./slot.md)
+- [Build UI](./build-ui.md)
+- [Browser and embeds](./embeds.md)
+- [Review changes](./review-changes.md)
+- [Capabilities](./capabilities.md)

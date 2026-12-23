@@ -326,6 +326,39 @@ enabled_tools = ["search"]
 approval_mode = "approve"
 ```
 
+Plugin template (`mcp.json`): for customers who each use a different MCP URL:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "acme": {
+      "type": "streamable-http",
+      "url": "https://demo.acme.example/mcp",
+      "extensions": {
+        "com.openai": {
+          "urlTemplates": [
+            "https://{tenant}.acme.example/mcp",
+            "https://mcp.acme.example/{workspace}/mcp"
+          ],
+          "templateHelpUrls": {
+            "serverUrlGuide": "https://docs.acme.example/find-your-mcp-url",
+            "oauthSetupGuide": "https://docs.acme.example/register-oauth-client"
+          },
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": ["data.read"]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
 ## Options / Props
 
 Root `plugin.json` and compatibility manifest:
@@ -371,6 +404,14 @@ OAuth configuration reference (`type: "oauth"` or `"mixed"`):
 | `oidcUserinfoEndpoint` | String | OIDC user information endpoint override |
 | `oidcScopesSupported` | Array of strings | Supported OIDC scope override |
 
+Plugin template fields (in the server's `extensions["com.openai"]`):
+
+| Field | Description |
+|-------|-------------|
+| `urlTemplates` | Nonempty array of distinct HTTPS patterns for the same MCP server; each has at least one `{name}` placeholder (starts with a letter; letters, numbers, underscores), used once per pattern; fixed segments are literal (no regex or `*`) |
+| `templateHelpUrls.serverUrlGuide` | Optional absolute HTTPS link shown when customers enter the server URL |
+| `templateHelpUrls.oauthSetupGuide` | Optional absolute HTTPS link shown when customers enter custom OAuth client credentials |
+
 API-key `auth` (`type: "api_key"`):
 
 | Field | Description |
@@ -386,8 +427,11 @@ API-key `auth` (`type: "api_key"`):
 - Path rules: keep paths in `extensions.com.openai` or a compatibility manifest relative to the plugin root and start them with `./`; store `composerIcon` and `logo` under `./assets/` when possible; use the OpenAI extension's `apps` field only for registered MCP server mappings in `.app.json`.
 - Public examples: Figma (`github.com/openai/plugins/tree/main/plugins/figma`), Notion (`.../plugins/notion`), Build web apps (`.../plugins/build-web-apps`).
 - Onboarding skill: optional (write it per the skills guide; Codex compatibility format puts the same field in `.codex-plugin/plugin.json`); when users run setup after installation it is invoked in a new conversation, or in the existing one if the plugin was installed during it. Test both. Protocol: plugin onboarding specification in `openai/mcp-extensions` (`docs/spec.md#plugin-onboarding`).
-- MCP auth: the manifest declares connection settings, not secrets. `clientSecret` is not accepted; supply it through the connection setup flow. For `dcr` / `cimd`, do not include `clientId` or client credentials; CIMD preference does not disable the DCR fallback. The schema also accepts `private_key_jwt`, but declaring it does not configure signing keys. Mixed authentication does not combine OAuth with a fixed API key. Endpoint overrides must be absolute HTTP/HTTPS URLs without embedded credentials or fragments; field names are case-sensitive (`clientId` inside `client`, not `oauth.client_id`). API-key declarations are not supported by the submission portal's connection form (see Authentication limitations in `../deploy/submission.md`). `client.mode: "provided"` configures the plugin's OAuth client with your registered application's client ID: omit endpoint overrides when OAuth discovery supplies them and register the callback URL used by the connection flow with your OAuth provider. Token endpoint methods: `client_secret_basic` (HTTP Basic), `client_secret_post` (request body), `none` (public client). `dcr` uses `registrationUrl` (omit if discovery supplies it); `cimd` prefers Client Identifier Metadata Document. Scope strings need at least one non-whitespace character. Omitted optional OAuth values remain available for discovery. A fixed bearer token without an OAuth flow uses `api_key` with `headerScheme: "bearer"` (the object describes how to send a credential supplied at connection setup; it holds no token); an OAuth access token may also use the bearer scheme, and a fixed token does not replace OAuth client registration or user authorization.
+- MCP auth: the manifest declares connection settings, not secrets. `clientSecret` is not accepted; supply it through the connection setup flow. For `dcr` / `cimd`, do not include `clientId` or client credentials; CIMD preference does not disable the DCR fallback. The schema also accepts `private_key_jwt`, but declaring it does not configure signing keys. Mixed authentication does not combine OAuth with a fixed API key. Endpoint overrides must be absolute HTTP/HTTPS URLs without embedded credentials or fragments; field names are case-sensitive (`clientId` inside `client`, not `oauth.client_id`). API-key declarations are not supported by the submission portal's connection form (see Authentication limitations in `../deploy/submission.md`). `client.mode: "provided"` configures the plugin's OAuth client with your registered application's client ID: for an ordinary connection, omit endpoint overrides when OAuth discovery supplies them, and register the callback URL used by the connection flow with your OAuth provider. For directory submission, include `authorizationUrl` and `tokenUrl` even when discovery publishes them (see `../deploy/submission.md`; plugin templates may omit customer-specific endpoints). Token endpoint methods: `client_secret_basic` (HTTP Basic), `client_secret_post` (request body), `none` (public client). `dcr` uses `registrationUrl` (can be omitted outside a directory submission if discovery supplies it); `cimd` prefers Client Identifier Metadata Document. Scope strings need at least one non-whitespace character. Omitted optional OAuth values remain available for discovery. A fixed bearer token without an OAuth flow uses `api_key` with `headerScheme: "bearer"` (the object describes how to send a credential supplied at connection setup; it holds no token); an OAuth access token may also use the bearer scheme, and a fixed token does not replace OAuth client registration or user authorization.
 - Lifecycle hooks: supported for plugins installed manually in Codex desktop; plugins containing lifecycle hooks are not eligible for the public plugin directory. When the plugin is enabled the Codex runtime loads its hooks alongside user, project, and managed hooks (ChatGPT Work and Codex). Hook scripts must exist in the execution environment: installing a plugin on the web does not deploy them; enterprise admins can deploy required scripts through MDM. Plugin-bundled hooks are non-managed, so Codex skips them until the user reviews and trusts the current hook definition (installing or enabling does not trust them). `hooks/hooks.json` is discovered by default only when the selected OpenAI extension or compatibility manifest does not define `hooks`; an explicit `hooks` value (path, array of paths, inline hooks object, or array of inline hooks objects) replaces default discovery rather than adding to it. Hook paths start with `./`, resolve relative to the plugin root, and stay inside it. Hook commands receive `PLUGIN_ROOT` (installed plugin root) / `PLUGIN_DATA` (writable data directory), also mirrored as `CLAUDE_PLUGIN_ROOT` / `CLAUDE_PLUGIN_DATA`. Hooks use the same event schema as regular hooks (see Hooks on Learn: https://learn.chatgpt.com/docs/hooks). `@plugin-creator` with hooks requested creates only an empty `hooks/` directory, not a hook configuration or script.
+- Plugin templates are supported only for trusted developers with whom OpenAI has an established relationship. A template package declares exactly one remote MCP server (do not mix ordinary and templated declarations); the ZIP supplies the connection and shared skills and does not deploy the server. `url` and every template use HTTPS, and `url` is a concrete example matching one template (not connected to or verified during review).
+- Template authentication: set `auth.type` to `oauth`; endpoints that vary by customer can be omitted. Each editable OAuth setting is taken from the first of: explicit instance settings, template defaults, discovery from the actual endpoint. Explicit empty scope lists and `false` count as values. Never put client secrets, tokens, API keys, or customer credentials in the package.
+- Template instances inherit the icon, description, and shared skills, including later published updates; write skills for the connected instance, not a fixed example tenant.
 - For public submission, submit the remote HTTPS endpoint; local MCP servers follow the desktop-only submission path. Manifest submission fields live in `../deploy/submission.md`; they are not duplicated here.
 - Marketplace file: repo-scoped at `$REPO_ROOT/.agents/plugins/marketplace.json` (legacy-compatible path `$REPO_ROOT/.claude-plugin/marketplace.json` also read), personal at `~/.agents/plugins/marketplace.json`. It controls plugin ordering and install policies in the ChatGPT desktop app; top-level `name` identifies the marketplace and `interface.displayName` is the title shown in the desktop app / marketplace picker. One marketplace can hold one plugin while testing and grow into a curated list (one object per plugin under `plugins[]`); restart the ChatGPT desktop app after editing.
 - Marketplace entry rules: every `plugins[]` entry needs `source` (local `source.path`, or `source: "url"` for a repo-root plugin / `"git-subdir"` / `"npm"`), `policy.installation`, `policy.authentication`, and `category`. `source.path` is relative to the marketplace root (not to `.agents/plugins/`), starts with `./`, and stays inside that root. For local entries `source` can also be a plain string path such as `"./plugins/my-plugin"`. Common locations: `./plugins/` for repo installs, `./.codex/plugins/<plugin-name>` for personal installs; the directories are examples, not requirements.
@@ -401,7 +445,7 @@ API-key `auth` (`type: "api_key"`):
 - Installed plugins live at `~/.codex/plugins/cache/$MARKETPLACE_NAME/$PLUGIN_NAME/$VERSION/`; local plugins use `$VERSION = local`.
 - Workspace sharing (Share button on a plugin's detail page) is separate from marketplace/public publishing and stays within the workspace boundary; admins can disable via `features.plugin_sharing = false` in `requirements.toml`.
 - Adapted from the official docs: the `SessionStart` hook command quotes `${PLUGIN_ROOT}` (the official example leaves it unquoted).
-- Source: https://developers.openai.com/plugins/build/plugins (local .md twin copy, fetched 2026-11-14).
+- Source: https://developers.openai.com/plugins/build/plugins (local .md twin copy, fetched 2026-11-14; plugin template content fetched 2026-12-23).
 
 ## Related
 

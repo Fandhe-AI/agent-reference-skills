@@ -82,8 +82,6 @@ These hooks fire after a build without errors, only from `.generate()` with `fsS
 | `kubb:command:end` | `{ id, command, name, args, success, error }` | After one `postGenerate` command finishes. A failed command also carries `stdout` and `stderr`. |
 | `kubb:commands:end` | none | After every `postGenerate` command. Also fires when the run is aborted between them. |
 
-The `postGenerate` events also fire under their deprecated names, `kubb:hooks:start`, `kubb:hook:start`, `kubb:hook:line`, `kubb:hook:end`, and `kubb:hooks:end`, which Kubb v6 removes.
-
 ## Messaging
 
 These hooks carry log messages and diagnostics, and fire at any point.
@@ -134,8 +132,9 @@ A plugin's `hooks` map can also hold four visit hooks. Kubb calls them for that 
 
 ## Notes
 
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: the deprecated `kubb:hooks:*` and `kubb:hook:*` events are removed; listen to `kubb:commands:*` and `kubb:command:*`, which carry the same payloads (5.42.0, #5041).
 - Source: https://kubb.dev/docs/5.x/reference/kit/hooks (kubb@5.40.0 docs/5.x/reference/kit/hooks.md, retrieved 2026-12-10)
-- Migration (5.20 → 5.40): the plugin visit hooks `kubb:plugin:visit:start` / `:schema` / `:operation` / `:end` were added in v5.23.2 (#4697). The `postGenerate` hooks `kubb:hooks:start`, `kubb:hook:start`, `kubb:hook:line`, `kubb:hook:end`, `kubb:hooks:end` are renamed `kubb:commands:start`, `kubb:command:start`, `kubb:command:line`, `kubb:command:end`, `kubb:commands:end` (the old names still fire and are removed in v6; `runHook` becomes `runCommand`, v5.29.0, #4837). The `kubb:generate:*` hooks fire after the plugin's `Schema` / `Operation` / `Operations` templates. A plugin that throws now fails only itself with `KUBB_PLUGIN_FAILED` (v5.29.0, #4834).
+- Migration (5.20 → 5.40): the plugin visit hooks `kubb:plugin:visit:start` / `:schema` / `:operation` / `:end` were added in v5.23.2 (#4697). The `postGenerate` hooks `kubb:hooks:start`, `kubb:hook:start`, `kubb:hook:line`, `kubb:hook:end`, `kubb:hooks:end` are renamed `kubb:commands:start`, `kubb:command:start`, `kubb:command:line`, `kubb:command:end`, `kubb:commands:end` (the old names were removed in 5.42.0; `runHook` becomes `runCommand`, v5.29.0, #4837). The `kubb:generate:*` hooks fire after the plugin's `Schema` / `Operation` / `Operations` templates. A plugin that throws now fails only itself with `KUBB_PLUGIN_FAILED` (v5.29.0, #4834).
 - Earlier migration (5.11 → 5.20): the `kubb:file:processed` hook was added in v5.15.3 (#4517); `kubb:files:processing:update` records no longer carry `source`, and `kubb:files:processing:end` carries `unchanged`.
 
 ## Related

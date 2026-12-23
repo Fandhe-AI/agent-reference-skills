@@ -84,6 +84,7 @@ Source: https://lefthook.dev/configuration/run
 - `{cmd}` - `lefthook.yml` のコマンドの省略形
 - `{0}` - すべての git フック引数のスペース結合文字列
 - `{1}`, `{2}`, `{3}` - 個別の git フック引数（番号付き）
+  Git arguments are shell-escaped, so an argument with spaces stays a single argument. You don't need to quote these shorthands: surrounding quotes (`"{1}"`, `'{1}'`) are dropped, same as for files.
 - `{lefthook_job_name}` - 現在のジョブ/コマンド/スクリプト名
 
 > コマンドラインの長さにはシステムごとに制限がある。ファイルリストが長い場合、lefthook はファイルリストを分割して複数のコマンドを順次実行する。
@@ -146,7 +147,7 @@ pre-commit:
       run: yarn test "{staged_files}" # will run `yarn test file1.spec.js file2.spec.js '[strange name].spec.js'`
 ```
 
-- Source: https://lefthook.dev/configuration/run (lefthook v2.3.2 `docs/configuration/run.md`、取得 2026-12-10)。v2.2.2 までは `"{staged_files}"` が各ファイルを個別にダブルクォートする挙動として記載されていた (Migration (v2.2 → v2.3): 引用符付きショートハンドの扱いが変更)
+- Source: https://lefthook.dev/configuration/run (lefthook v2.3.3 `docs/configuration/run.md`、取得 2026-12-23)。git 引数 (`{0}` / `{1}`) のシェルエスケープは v2.3.3 からの挙動 ([CHANGELOG 2.3.3](https://github.com/evilmartians/lefthook/blob/v2.3.3/CHANGELOG.md)、[#1620](https://github.com/evilmartians/lefthook/pull/1620))。v2.2.2 までは `"{staged_files}"` が各ファイルを個別にダブルクォートする挙動として記載されていた (Migration (v2.2 → v2.3): 引用符付きショートハンドの扱いが変更)
 
 ### マルチラインスクリプト
 
@@ -528,13 +529,13 @@ pre-commit:
 $ git commit -m 'fix: Some bug'
 
 › lefthook v2.2.4 · pre-commit
-│ lint ❯ exit status 1
+│ lint › exit status 1
 ────────────────────────────────────
 ✗ 1 failed · 10ms
   ✗ lint · 10ms · Add node executable to $PATH
 ```
 
-- Source: https://lefthook.dev/configuration/fail_text (lefthook v2.3.2 `docs/configuration/fail_text.md`、取得 2026-12-10)。v2.2.2 の docs は旧形式の出力例 (`RUNNING HOOK` / `SUMMARY`) だった
+- Source: https://lefthook.dev/configuration/fail_text (lefthook v2.3.3 `docs/configuration/fail_text.md`、取得 2026-12-23)。v2.2.2 の docs は旧形式の出力例 (`RUNNING HOOK` / `SUMMARY`) だった
 
 ---
 
@@ -603,7 +604,7 @@ OS からの stdin をコマンド/スクリプトに渡す。`pre-push` フッ�
 
 > 複数のコマンド/スクリプトで `use_stdin: true` を設定した場合、それぞれが stdin の全データを受け取る。
 
-- Source: https://lefthook.dev/configuration/use_stdin (lefthook v2.3.2 `docs/configuration/use_stdin.md`、取得 2026-12-10)。Migration (v2.2 → v2.3): v2.2.2 の docs は「受け取るのは 1 つだけ」と記載していた
+- Source: https://lefthook.dev/configuration/use_stdin (lefthook v2.3.3 `docs/configuration/use_stdin.md`、取得 2026-12-23)。Migration (v2.2 → v2.3): v2.2.2 の docs は「受け取るのは 1 つだけ」と記載していた
 
 ```yaml
 pre-push:

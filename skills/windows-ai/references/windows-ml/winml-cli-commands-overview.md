@@ -64,7 +64,7 @@ Several flags share semantics across the commands that accept them: `-m` / `--mo
 
 `--no-color` is accepted by every command and disables colored output for that invocation. Color is also auto-disabled when `NO_COLOR=1` or `CI=true` is set in the environment.
 
-- The `cgc` command has no dedicated page in this skill (official reference: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/cgc). CGC is experimental in Windows ML 2.9; CGC setup: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/getting-started/cgc-setup.
+- `cgc` is documented in [winml cgc](./winml-cli-cmd-cgc.md). CGC is experimental in Windows ML 2.9; see [CGC setup](./winml-cli-cgc-setup.md).
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/command-line/commands/overview (retrieved 2026-12-10; page updated 2026-11-20)
 
 ## Related
@@ -73,6 +73,7 @@ Several flags share semantics across the commands that accept them: `-m` / `--mo
 - [winml sys](./winml-cli-cmd-sys.md)
 - [winml inspect](./winml-cli-cmd-inspect.md)
 - [winml catalog](./winml-cli-cmd-catalog.md)
+- [winml cgc](./winml-cli-cmd-cgc.md)
 - [winml config](./winml-cli-cmd-config.md)
 - [winml export](./winml-cli-cmd-export.md)
 - [winml analyze](./winml-cli-cmd-analyze.md)

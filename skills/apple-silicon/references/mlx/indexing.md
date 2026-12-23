@@ -42,6 +42,8 @@ a[mask] = 0                  # boolean-mask assignment is supported
 - Indexing out of bounds is undefined behavior rather than a raised exception, because bounds checks are expensive to enforce inside GPU kernels; validate indices yourself before using them if the source is untrusted or computed.
 - A slice creates a new array in MLX — mutating a sliced-out sub-array does not mutate the original, unlike a NumPy view.
 - Scalar-broadcast and non-scalar boolean-mask assignment both work, but writing to duplicate indices in the same assignment is nondeterministic about which write wins.
+- Since 0.33.0, assignment follows the same shape rule as reading when advanced indices (arrays, or integers mixed with arrays) are separated by a slice: the advanced-index dimensions go first. The assigned value must broadcast to the shape of `x[idx]`. For `x` of shape `(1, 2, 4, 8)` and `sb` an index array of length 3, `x[0, :, sb, :]` has shape `(3, 2, 8)`, so a value of shape `(2, 3, 8)` that targets the older layout now raises `ValueError`.
+- Source (assignment change): https://github.com/ml-explore/mlx/releases/tag/v0.33.0, https://github.com/ml-explore/mlx/pull/5134, https://github.com/ml-explore/mlx/blob/v0.33.0/docs/src/usage/indexing.rst (retrieved 2026-12-23; the page text does not describe the change)
 
 ## Related
 

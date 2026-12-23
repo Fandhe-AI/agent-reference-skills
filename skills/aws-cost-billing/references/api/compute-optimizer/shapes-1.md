@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json
 ---
 
 # AWS Compute Optimizer data types (compute-optimizer) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `compute-optimizer`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json#L2091-L2101 (shape `EBSFilterName`, lines 2091-2101 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json#L2091-L2101 (shape `EBSFilterName`, lines 2091-2101 of the model file, verbatim):
 
 ```json
     "com.amazonaws.computeoptimizer#EBSFilterName": {
@@ -250,6 +250,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `VolumeWriteBytesPerSecond` |  |
 | `VolumeIOPSExceeded` |  |
 | `VolumeThroughputExceeded` |  |
+| `VolumeConsumedBytes` |  |
 
 ### EBSSavingsEstimationMode
 
@@ -630,6 +631,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Finding` |  |
 | `FindingDescription` |  |
 | `Tags` |  |
+| `UtilizationMetricsVolumeConsumedBytesMaximum` |  |
 
 ### ExportableInstanceField
 
@@ -908,6 +910,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts` |  |
 | `RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts` |  |
 | `EffectiveRecommendationPreferencesLookBackPeriod` |  |
+| `UtilizationMetricsVolumeConsumedBytesMaximum` |  |
 
 ### ExternalMetricStatus
 
@@ -1108,6 +1111,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SetTypeCmds` |  |
 | `ElastiCacheProcessingUnits` |  |
 | `CurrConnections` |  |
+| `VolumeConsumedBytes` |  |
 
 ### IdleRecommendationError
 
@@ -1459,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/compute-optimizer/service/2019-11-01/compute-optimizer-2019-11-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -26,7 +26,7 @@ $ TAVILY_API_KEY=your-key opencode
 
 When [Claude Agent](https://opencode.ai/docs/claude-agent/) is connected, it also offers a search provider with the ID `claude-agent`. It runs Claude Code's WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.
 
-Claude Agent is never picked automatically. Select it in `opencode.jsonc`:
+To use it, select it in `opencode.jsonc`:
 
 ```jsonc title="opencode.jsonc"
 {
@@ -38,6 +38,18 @@ Claude Agent is never picked automatically. Select it in `opencode.jsonc`:
 ```
 
 WebSearch returns page contents encrypted, so a Claude model has to run each search. Haiku runs it, and its short summary of the results comes first, followed by the links. Searches use the Claude Agent provider's connection settings and the account your chats used last.
+
+### Perplexity
+
+When a Perplexity API key is connected, OpenCode also offers a search provider with the ID `perplexity`. The [Perplexity Search API](https://docs.perplexity.ai/docs/search/quickstart) needs an API key, so OpenCode lists this provider only while a key is connected.
+
+Connect Perplexity from the TUI with `/connect`, or set `PERPLEXITY_API_KEY` before starting OpenCode. A key saved only under Perplexity Agent is not used for search.
+
+```bash
+$ PERPLEXITY_API_KEY=your-key opencode
+```
+
+While a key is connected, random selection can pick Perplexity. Perplexity bills each successful search to the connected key.
 
 ### Selection
 
@@ -117,9 +129,11 @@ OpenCode includes five search providers:
 | Tavily | `tavily` | `TAVILY_API_KEY` |
 | TinyFish | `tinyfish` | `TINYFISH_API_KEY` (optional) |
 
+With a connected account, OpenCode also offers `claude-agent` (Claude Agent) and `perplexity` (`PERPLEXITY_API_KEY`).
+
 ## Notes
 
-- Source: https://opencode.ai/docs/websearch/ (tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/websearch/ (tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - This is the OpenCode `websearch` tool and `websearch` config key. It is separate from any web search feature of OpenCode Console (see the opencode-console skill).
 - OpenCode permissions are distinct from Claude Code (anthropic-claude-code-admin).
 

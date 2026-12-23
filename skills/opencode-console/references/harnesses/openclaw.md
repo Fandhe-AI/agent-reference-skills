@@ -83,7 +83,7 @@ openclaw mcp login opencode-console
 
 ## Notes
 
-- Source: https://opencode.ai/docs/console/harnesses/openclaw/ (anomalyco/opencode tag v2.5.1, commit d98c6c1, retrieved 2026-12-10)
+- Source: https://opencode.ai/docs/console/harnesses/openclaw/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
 
 ## Related

@@ -227,28 +227,33 @@ Lefthook のコンソール出力の詳細度を管理する。
 ### 指定可能な値
 
 - `meta` - lefthook バージョンを表示
-- `summary` - サマリーブロック（成功・失敗のステップ）を表示
+- `summary` - 成功・失敗・スキップしたジョブの合計と経過時間を表示
 - `empty_summary` - 実行ステップがない場合にサマリー見出しを表示
-- `success` - 成功したステップを表示
-- `failure` - 失敗したステップを表示
+- `success` - 成功したジョブと、それを含むグループを表示
+- `failure` - 失敗したジョブとグループを表示
 - `execution` - 実行ログを表示
 - `execution_out` - 実行出力を表示
-- `execution_info` - ジョブ実行ログ（`lint ❯ ...`）を表示
+- `execution_info` - ジョブ実行ログ（`lint › ...`）を表示
 - `skips` - 「skip」メッセージ（ファイル不一致など）を表示
+
+`summary` prints passed, failed, and skipped job totals and elapsed time. The totals count jobs at every nesting level and exclude groups and jobs that have no result, such as jobs inside a skipped group.
+
+`success` alone lists only passed jobs and the groups that contain them.
+`failure` lists failed jobs and groups. Failed command output is always printed. Add `execution_out` to also see successful command output.
 
 ```yaml
 # lefthook.yml
 
 output:
-  - meta
-  - summary
-  - empty_summary
-  - success
-  - failure
-  - execution
-  - execution_out
-  - execution_info
-  - skips
+  - meta           # Print lefthook version
+  - summary        # Print job totals and elapsed time
+  - empty_summary  # Print summary heading when there are no steps to run
+  - success        # Print passed jobs and their groups
+  - failure        # Print failed jobs and groups
+  - execution      # Print any execution logs
+  - execution_out  # Print execution output
+  - execution_info # Print job execution logging (`lint › ...`)
+  - skips          # Print "skip" (i.e. no files matched)
 ```
 
 ### 環境変数による上書き
@@ -260,6 +265,8 @@ LEFTHOOK_OUTPUT="meta,success,summary" lefthook run pre-commit
 You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
 
 エラー以外のすべての出力を無効にするには `output: false` を設定する。
+
+- Source: https://lefthook.dev/configuration/output (lefthook v2.3.3 `docs/configuration/output.md`、取得 2026-12-23)。v2.3.2 では `summary` が `success` と `failure` を含んでいた（[v2.3.2](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/logger/execution_settings.go) と [v2.3.3](https://github.com/evilmartians/lefthook/blob/v2.3.3/internal/logger/execution_settings.go) の `execution_settings.go`）。v2.3.3 以降でジョブごとの明細も表示するには `success` / `failure` を併記する
 
 ---
 
@@ -482,9 +489,21 @@ Source: https://lefthook.dev/configuration/ai
 
 LLM agent hooks の宣言（`claude` / `codex` / `cursor` / `copilot`）。詳細・設定例は [AI (Beta)](./ai.md) を参照。
 
+---
+
+## telemetry
+
+Source: https://lefthook.dev/configuration/telemetry
+
+- **型:** Object (`metrics`: Boolean、デフォルト `false`)
+- **ステータス:** experimental
+
+フックとジョブの実行を OpenTelemetry metrics として送る opt-in 設定。インストール方法による制約と設定例は [Telemetry (Experimental)](./telemetry.md) を参照。
+
 ## Related
 
 - [AI (Beta)](./ai.md)
+- [Telemetry (Experimental)](./telemetry.md)
 - [Hook Settings](./hook-settings.md)
 - [Command Settings](./command-settings.md)
 - [Script Settings](./script-settings.md)

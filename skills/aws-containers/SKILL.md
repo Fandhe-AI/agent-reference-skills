@@ -81,13 +81,13 @@ skills/aws-containers/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15・`ecr` 2015-09-21・`ecr-public` 2020-10-30・`ecs` 2014-11-13
-- `references/iam-actions/` と各モデルの `operations-N.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の `list_appmesh.html`・`list_appmesh-preview.html`・`list_apprunner.html`・`list_ecr.html`・`list_ecr-public.html`・`list_ecs.html`・`list_ecs-mcp.html`（Markdown twin）、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`app-mesh` 2019-01-25・`apprunner` 2020-05-15・`ecr` 2015-09-21・`ecr-public` 2020-10-30・`ecs` 2014-11-13
+- `references/iam-actions/` と各モデルの `operations-N.md` の `IAM actions` 行: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の `list_appmesh.html`・`list_appmesh-preview.html`・`list_apprunner.html`・`list_ecr.html`・`list_ecr-public.html`・`list_ecs.html`・`list_ecs-mcp.html`（Markdown twin）、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - `iam-actions/appmesh.md` のポリシー例: App Mesh User Guide `security_iam_id-based-policy-examples`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs.md` のポリシー例: IAM User Guide `reference_policies_condition_examples-single-valued-context-keys`、取得 2026-12-01（コードは MIT-0）
 - `iam-actions/ecs-mcp.md` のポリシー例: Amazon ECS Developer Guide `ecs-mcp-getting-started`、取得 2026-12-01（コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 の `appmesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` ページに載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7 または 2.44.7（ページごと）の `appmesh`・`apprunner`・`ecr`・`ecr-public`・`ecs` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
