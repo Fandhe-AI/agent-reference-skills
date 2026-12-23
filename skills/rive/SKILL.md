@@ -6,7 +6,9 @@ description: >
 user-invocable: false
 ---
 
-対象バージョン: Rive docs ([rive.app/docs](https://rive.app/docs/llms.txt)、版数なし) を 2026-12-10 に再取得（初回取得は 2026-10-16、前回 2026-11-14）。参考版は `@rive-app/webgl2` 2.59.0 / `@rive-app/react-webgl2` 4.43.0（npm `latest`、2026-12-09〜10 公開。型定義は 2.59.0 の `rive.d.ts` で照合）。`deferDecoding` は Web v2.51.0・React v4.40.0、`enableSettling` は Web v2.52.0・React v4.40.0、`enableInkbleed` / `inkbleed`（実験的、webgl2 のみ）は 2026-12-10 に追加。`stateMachine` パラメーターと非推奨化は Web v2.41.0、GPU Canvas (`enableGPUCanvas`) は v2.42.0、Web のテキスト入力 (hidden input) は v2.44.0・Gamepad 入力は `2.48.0+`、React のテキスト入力は v4.36.0、`useStateMachineInput` の非推奨化は React v4.33.0。
+対象バージョン: Rive docs ([rive.app/docs](https://rive.app/docs/llms.txt)、版数なし) を 2026-12-23 に差分再取得（初回取得は 2026-10-16、前回 2026-12-10。rive-docs `b6cc9ea` と照合）。参考版は `@rive-app/webgl2` 2.61.0 / `@rive-app/react-webgl2` 4.45.0（npm `latest`。型定義は 2.61.0 の `rive.d.ts` で照合）。script fetch は Web `2.60.0+`・React `4.44.0+`、WebXR（`xr` / `enterXR`、実験的）は Web 2.61.0（docs ページ無し、リリースノートと型定義が根拠）、Noto fallback の取得は Web v2.59.0・React v4.43.0。`deferDecoding` は Web v2.51.0・React v4.40.0、`enableSettling` は Web v2.52.0・React v4.40.0、`enableInkbleed` / `inkbleed`（実験的、webgl2 のみ）は 2026-12-10 に追加。`stateMachine` パラメーターと非推奨化は Web v2.41.0、GPU Canvas (`enableGPUCanvas`) は v2.42.0、Web のテキスト入力 (hidden input) は v2.44.0・Gamepad 入力は `2.48.0+`、React のテキスト入力は v4.36.0、`useStateMachineInput` の非推奨化は React v4.33.0。
+
+未追従: AnimaScript API reference（`scripting/animascript/`）、2026-12-10 より前の差分のうち `editor/data-binding`・`editor/state-machine`・`editor/layouts`（scrolling を除く）・`cli/`・scripting の configuration / creating-scripts / util-scripts / keyboard-shortcuts の本文、Rive Cloud（`RuntimeLoader.setCloud`）と `@rive-app/webgpu`。
 
 ## ディレクトリ構成
 
@@ -36,6 +38,7 @@ skills/rive/
       focus.md
       text-and-key-input.md
       gamepad.md
+      script-fetch.md
       faq.md
       low-level-api-usage.md
       migration-guides.md
@@ -59,6 +62,7 @@ skills/rive/
       playing-audio.md
       focus.md
       text-and-key-input.md
+      script-fetch.md
     concepts/
       README.md
       state-machine.md
@@ -214,6 +218,8 @@ skills/rive/
 | Open URL Events・コンポーネントサイズ指定を知りたい | concepts | [references/concepts/README.md](references/concepts/README.md) |
 | Scripting のテキストレイアウト・Mesh インスタンシング・ユニットテスト・独自ファイル形式を扱いたい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
 | キーボードフォーカス（Tab / 矢印キー）・テキスト / キー入力・ゲームパッド入力を Web / React で扱いたい | runtimes-web / runtimes-react | [references/runtimes-web/README.md](references/runtimes-web/README.md) / [references/runtimes-react/README.md](references/runtimes-react/README.md) |
-| スクリプトのサンドボックス・署名・script fetch・`.riv` の安全な配布を知りたい | scripting-api-reference | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) |
+| スクリプトのサンドボックス・署名・script fetch・`.riv` の安全な配布を知りたい | scripting-api-reference / runtimes-web / runtimes-react | [references/scripting-api-reference/README.md](references/scripting-api-reference/README.md) / [references/runtimes-web/README.md](references/runtimes-web/README.md) / [references/runtimes-react/README.md](references/runtimes-react/README.md) |
+| WebXR（headset 表示、`xr` / `enterXR`）を使いたい | runtimes-web | [references/runtimes-web/README.md](references/runtimes-web/README.md) |
+| Noto fallback font を自動取得したい | runtimes-web / runtimes-react | [references/runtimes-web/README.md](references/runtimes-web/README.md) / [references/runtimes-react/README.md](references/runtimes-react/README.md) |
 | 典型的な使い方を知りたい（Web Data Binding 含む） | samples | [samples/README.md](samples/README.md) |
 | インストール・パッケージ追加・Rive CLI（create / preview / push / pull）を知りたい | scripts | [scripts/README.md](scripts/README.md) |

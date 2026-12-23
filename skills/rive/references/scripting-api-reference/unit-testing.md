@@ -49,11 +49,20 @@ case('never examples', function(expect)
 end)
 ```
 
+Use `test.errors` to check that code fails when it should. The case passes only if its callback raises an error. Pass a `message` to also require that the error contains that text.
+
+```lua
+test.errors('rejects a negative size', function(expect)
+  MyUtil.makeGrid(-1)
+end, 'size must be positive')
+```
+
 ## Options / Props
 
 | Name | Type | Description |
 |------|------|-------------|
 | `test.case(name, fn)` | function | Define a single test case |
+| `test.errors(name, fn, message?)` | function | Define a test case that passes only when `fn` raises an error |
 | `test.group(name, fn)` | function | Group related tests; groups can be nested |
 | `expect(value)` | function | Create an expectation object to assert on a value; passed as the argument to a case callback |
 | `is` / `greaterThan` / `greaterThanOrEqual` / `lessThan` / `lessThanOrEqual` | matchers | Matcher methods on the expectation |
@@ -66,6 +75,8 @@ end)
 - Use descriptive names for groups and cases; they appear in the test results panel.
 - Tests also serve as precise instructions for the editor's AI Agent.
 - For the complete matcher list, see the Tester / Expectation page in the API reference.
+- A case that runs past its time budget always fails, even when it is a `test.errors` case.
+- Source: https://rive.app/docs/scripting/debugging/unit-testing.md (fetched 2026-12-23)
 
 ## Related
 
@@ -73,5 +84,3 @@ end)
 - [protocol-test-scripts.md](./protocol-test-scripts.md)
 - [protocol-util-scripts.md](./protocol-util-scripts.md)
 - [debugging.md](./debugging.md)
-
-Source: https://rive.app/docs/scripting/debugging/unit-testing (fetched 2026-10)

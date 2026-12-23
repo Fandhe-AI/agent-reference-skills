@@ -118,6 +118,17 @@ Set `enablePerfMarks: true` in the constructor to emit `performance.mark` / `per
 |--------|-----------|-------------|
 | `clearFocus` | `() => void` | Clears focus from the focus nodes of every playing state machine that has them; does not move browser focus off the `<canvas>` |
 
+### WebXR (2.61.0+, experimental)
+
+| Member | Signature | Description |
+|--------|-----------|-------------|
+| `enterXR` | `(mode?: XRMode) => Promise<void>` | Start a WebXR session showing the file in a headset. Needs `xr: true` at construction and a user gesture such as a click; rejects when the page, browser or device cannot start one. The session paces drawing until `exitXR`, whatever `stopRendering` said. `"vr"` shows only the file, `"room"` the real room behind it |
+| `exitXR` | `() => void` | End the session `enterXR` started, if one runs |
+| `xrMode` | `(mode?: XRMode) => Promise<XRMode \| null>` | The mode `enterXR(mode)` would ask the browser for now, or `null` without an immersive session or `xr: true` |
+| `inXR` | `boolean` (getter) | Whether a session started by `enterXR` is running |
+
+See [gpu-canvas.md](./gpu-canvas.md) for the opt-in example.
+
 ### Deprecated
 
 | Method | Signature | Description |
@@ -133,8 +144,9 @@ Set `enablePerfMarks: true` in the constructor to emit `performance.mark` / `per
 
 | Export | Members | Description |
 |--------|---------|-------------|
-| `RuntimeLoader` | `getInstance(cb)`, `awaitInstance()`, `setWasmUrl(url)` / `getWasmUrl()`, `setWasmFallbackUrl(url \| null)` / `getWasmFallbackUrl()`, `setWasmBinary(buf \| null)` / `getWasmBinary()`, `setScriptFetch(options \| boolean)` / `getScriptFetch()`, `enablePerfMarks` | Singleton managing loading/caching of the WASM binary. Call setters before any `Rive` / `RiveFile` is constructed. Script fetch (off by default) works only in `@rive-app/webgl2-threads` on a cross-origin isolated page; options `allowedHosts`, `proxyUrl`, `maxRequestsPerMinute` (default 60), `maxResponseBytes` (default 16 MiB); see the scripting `security.md` page. Default URL is UNPKG for the installed version, fallback is jsdelivr |
-| `RiveFont` | `setFallbackFontCallback(cb \| null)` | Static-only fallback fonts utility |
+| `RuntimeLoader` | `getInstance(cb)`, `awaitInstance()`, `setWasmUrl(url)` / `getWasmUrl()`, `setWasmFallbackUrl(url \| null)` / `getWasmFallbackUrl()`, `setWasmBinary(buf \| null)` / `getWasmBinary()`, `setScriptFetch(options \| boolean)` / `getScriptFetch()`, `enablePerfMarks` | Singleton managing loading/caching of the WASM binary. Call setters before any `Rive` / `RiveFile` is constructed. Script fetch (off by default, experimental) works in `@rive-app/webgl2` `2.60.0+`; options `allowedHosts`, `proxyUrl`, `maxResponseBytes` (default 16 MiB); see [script-fetch.md](./script-fetch.md). Default URL is UNPKG for the installed version, fallback is jsdelivr |
+| `RiveFont` | `setFallbackFontCallback(cb \| null)`, `setFallbackFontFetch(options \| boolean \| null)`, `setSystemLanguages(languages?)` | Static-only fallback fonts utility; see [fonts.md](./fonts.md) |
+| `XRUnavailableError` / `XRMode` | error class; type `"vr" \| "room"` | WebXR (2.61.0+, experimental): why `enterXR` could not start a session (`cause` holds the browser's error, if any); what the session shows around the file |
 | `decodeImage` / `decodeFont` / `decodeAudio` | `(bytes: Uint8Array) => Promise<ImageWrapper \| FontWrapper \| AudioWrapper>` | Decode raw bytes into asset wrappers for `assetLoader` |
 
 ## Notes
@@ -143,8 +155,8 @@ Set `enablePerfMarks: true` in the constructor to emit `performance.mark` / `per
 - `on()` is not deprecated, but subscribing with `EventType.RiveEvent`, `EventType.StateChange` or `EventType.Loop` is (one-time console warning). `off()` never warns. `removeAllRiveEventListeners(type?)` removes all listeners for a type, or all types.
 - `reset()` recreates instances from scratch; any bound ViewModelInstance must be rebound afterward.
 - Always call `cleanup()` when removing a Rive component to prevent WASM memory leaks.
-- `isSettled` and `inkbleed` getters verified against `@rive-app/webgl2` 2.59.0 `rive.d.ts`.
-- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-10)
+- `isSettled` and `inkbleed` getters, the fallback font statics and the WebXR members were verified against `@rive-app/webgl2` 2.61.0 type definitions. The WebXR members are not on a docs page; see https://github.com/rive-app/rive-wasm/releases/tag/2.61.0.
+- Source: https://rive.app/docs/runtimes/web/rive-parameters.md (fetched 2026-12-23)
 
 ## Related
 

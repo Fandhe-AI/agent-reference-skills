@@ -27,6 +27,8 @@ local anim = instance:animation('Idle')
 | `data` | Typed data (`Data.<ViewModel>`) associated with the artboard instance |
 | `width` / `height` | Artboard dimensions |
 | `draw(renderer, visitor?, context?)` | Renders the artboard. Signature: `draw(renderer: Renderer, visitor: ((context: any, drawable: Drawable, renderer: Renderer) -> ())?, context: any?) -> ()`. With a `visitor`, each drawable that has custom properties is handed to it instead of being drawn; the visitor decides whether to call `drawable:draw(renderer)` and under what renderer state (what it sets on the renderer ends with that visit). Other drawables draw as usual and clipping still applies; `context` is passed through untouched |
+| `drawingPasses() -> {number}` | The drawing passes the artboard's drawables draw in, nested artboards included, lowest first. A pass draws after every lower one, whichever artboard its drawables are in. `draw` draws them all in order |
+| `drawPass(renderer: Renderer, pass: number)` | Draws only what draws in this drawing pass (-16 to 15), under the transforms and clips the whole draw would apply, so a script can draw the passes one at a time and give one an effect of its own |
 | `drawModulated(renderer, key: PropertyKey)` | Draws with color modulation set per drawable from its custom property of this key: a number is a gray level clamped to 0..1, a color is used as is. Drawables without it draw under the renderer's current state. Levels multiply down through tagged drawables that hold others (nested artboard tagged 0.5, shape tagged 0.2 draws at 0.1). Nothing calls back into the script, so it is the cheapest way to draw a pass like emission |
 | `propertyKey(name: string) -> PropertyKey` | The key custom properties called `name` are read by; matches nothing (reads return nil) if no property carries that name. Custom properties are added to a drawable in the editor's inspector |
 | `advance(seconds) -> boolean` | Advances the artboard; returns whether it should keep receiving advance calls |
@@ -41,9 +43,25 @@ local anim = instance:animation('Idle')
 | `textEvent(event: TextInput) -> boolean` | Forwards typed text to the artboard's focused text input, the same way as `keyboardEvent` |
 | `addToPath(path, transform?)` | Adds the artboard's geometry into a `Path`, optionally transformed |
 
+### Drawing one pass at a time
+
+```lua
+for _, pass in artboard:drawingPasses() do
+  if pass == GLOW then
+    renderer:save()
+    renderer:setColorModulation(Color.rgba(255, 220, 120, 255))
+    artboard:drawPass(renderer, pass)
+    renderer:restore()
+  else
+    artboard:drawPass(renderer, pass)
+  end
+end
+```
+
 ## Notes
 
 - This is the Luau scripting-runtime `Artboard` type, distinct from the JS `RiveFile`/`Rive` artboard concepts in `references/runtimes-web/rive-file.md`.
+- Source: https://rive.app/docs/scripting/api-reference/artboards/artboard.md (fetched 2026-12-23)
 
 ## Related
 

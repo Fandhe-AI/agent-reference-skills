@@ -16,6 +16,7 @@
 | Playing Audio (React) | Playing Rive audio events in the React runtime. Audio is added to the Rive file via audio events in the editor. | [playing-audio.md](./playing-audio.md) |
 | Preloading WASM (React) | Preload or self-host `rive.wasm` so Rive instances initialize faster. By default the runtime fetches `https://unpkg.com/@rive-app/canvas@x.x.x/rive.wasm` when a Rive instance is rendered. | [preloading-wasm.md](./preloading-wasm.md) |
 | Rendering to a Bitmap | Rendering to a bitmap is not supported directly in the React runtime. | [rendering-to-a-bitmap.md](./rendering-to-a-bitmap.md) |
+| Fetch in Scripts (React) | Opt in to script `fetch()` with `RuntimeLoader.setScriptFetch()` (`@rive-app/react-webgl2` `4.44.0+`, experimental). | [script-fetch.md](./script-fetch.md) |
 | Semantics (React) | Expose Rive graphics to screen readers by opting into semantics through `useRive`. | [semantics.md](./semantics.md) |
 | useRive | Primary hook for accessing the Rive runtime with full control. Returns a `RiveComponent` for rendering and the underlying `rive` instance for imperative control. | [use-rive.md](./use-rive.md) |
 | useStateMachineInput | Hook to retrieve a named input from an active state machine, enabling boolean, number, and trigger interactions from React code. | [use-state-machine-input.md](./use-state-machine-input.md) |
