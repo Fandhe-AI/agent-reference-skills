@@ -86,10 +86,26 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --backend-service=BACKEND_SERVICE
-          Target backend service that receives the traffic.
+          Name or fully-qualified URI of the target backend service that
+          receives the routed traffic. The specified backend service must
+          already exist and be configured with a compatible load balancing
+          scheme. If a regional backend service is used, its region must
+          exactly match the region of the forwarding rule.
 
        --target-grpc-proxy=TARGET_GRPC_PROXY
-          Target gRPC proxy that receives the traffic.
+          Name or full URI of the target gRPC proxy resource that receives
+          traffic routed by this forwarding rule. This value must be a string
+          representing an already existing target gRPC proxy. It is used to
+          distribute gRPC traffic through proxy-based load balancers (such as
+          Cloud Service Mesh). When specifying this flag, the forwarding rule
+          must be configured with a compatible load balancing scheme (such as
+          INTERNAL_MANAGED or EXTERNAL_MANAGED) and must use the TCP IP
+          protocol.
+
+          Example: $ gcloud compute forwarding-rules create
+          my-grpc-forwarding-rule --global --target-grpc-proxy=my-target-proxy
+          --load-balancing-scheme=INTERNAL_MANAGED --network=default
+          --ports=8080
 
        --target-http-proxy=TARGET_HTTP_PROXY
           Target HTTP proxy that receives the traffic. For the acceptable
@@ -162,6 +178,9 @@ OPTIONAL FLAGS
             Global and regional external Application Load Balancers, and
             regional external proxy Network Load Balancers, used with
             --target-http-proxy, --target-https-proxy, --target-tcp-proxy.
+         EXTERNAL_PASSTHROUGH
+            Global External Passthrough Network Load Balancers, used with
+            --backend-service.
          INTERNAL
             Internal passthrough Network Load Balancers or protocol forwarding,
             used with --backend-service.
@@ -423,8 +442,8 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute forwarding-rules set-target` | `NAME` | POSITIONAL ARGUMENTS | Name of the forwarding rule to operate on. |
-| `gcloud compute forwarding-rules set-target` | `--backend-service=BACKEND_SERVICE` | REQUIRED FLAGS | Target backend service that receives the traffic. |
-| `gcloud compute forwarding-rules set-target` | `--target-grpc-proxy=TARGET_GRPC_PROXY` | REQUIRED FLAGS | Target gRPC proxy that receives the traffic. |
+| `gcloud compute forwarding-rules set-target` | `--backend-service=BACKEND_SERVICE` | REQUIRED FLAGS | Name or fully-qualified URI of the target backend service that receives the routed traffic. |
+| `gcloud compute forwarding-rules set-target` | `--target-grpc-proxy=TARGET_GRPC_PROXY` | REQUIRED FLAGS | Name or full URI of the target gRPC proxy resource that receives traffic routed by this forwarding rule. |
 | `gcloud compute forwarding-rules set-target` | `--target-http-proxy=TARGET_HTTP_PROXY` | REQUIRED FLAGS | Target HTTP proxy that receives the traffic. |
 | `gcloud compute forwarding-rules set-target` | `--target-https-proxy=TARGET_HTTPS_PROXY` | REQUIRED FLAGS | Target HTTPS proxy that receives the traffic. |
 | `gcloud compute forwarding-rules set-target` | `--target-instance=TARGET_INSTANCE` | REQUIRED FLAGS | Name of the target instance that receives the traffic. |
@@ -452,11 +471,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud compute forwarding-rules set-target` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute forwarding-rules set-target`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute forwarding-rules set-target --load-balancing-scheme`: "The --load-balancing-scheme option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --network`: "The --network option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet`: "The --subnet option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet-region`: "The --subnet-region option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows.".
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute forwarding-rules set-target --load-balancing-scheme`: "The --load-balancing-scheme option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --network`: "The --network option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet`: "The --subnet option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows."; `gcloud compute forwarding-rules set-target --subnet-region`: "The --subnet-region option is deprecated and will be removed in an upcoming release. If you're currently using this argument, you should remove it from your workflows.".
 - Corrected from the official docs (`## Options / Props` table only; the help text above is verbatim): the help text of `--network` and `--subnet` has a closing parenthesis after the `--load-balancing-scheme` conditions without an opening one (`Only for ... INTERNAL_MANAGED) Network ...`); the table descriptions add the opening parenthesis (`(DEPRECATED) (Only for ...) ...`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/set-target (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

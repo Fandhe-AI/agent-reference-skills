@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute health-sources create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example in the `--health-aggregation-policy` description names the project and the existing resources with placeholders (`PROJECT_ID`); the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -70,8 +70,22 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --health-aggregation-policy=HEALTH_AGGREGATION_POLICY
-        URL to the health aggregation policy resource. Must be set. Must be
-        regional and in the same region as the HealthSource. Can be mutated.
+        Name, partial resource path, or complete API URL of the health
+        aggregation policy to associate with the health source (for example,
+        my-policy or
+        projects/my-project/regions/us-central1/healthAggregationPolicies/my-policy).
+        If only a policy name is provided, it is resolved in the same project
+        and region as the health source. This parameter is required upon
+        creation and can be mutated later. The referenced policy must be a
+        regional resource and must be located in the exact same region as the
+        health source.
+
+        Example:
+
+            $ gcloud compute health-sources create backend-health-source \
+                --region=us-central1 --sources=my-backend-service \
+                --health-aggregation-policy=projects/PROJECT_ID/regions/\
+            us-central1/healthAggregationPolicies/standard-policy
 
      --sources=SOURCES,[SOURCES,...]
         URLs to the source resources. Must be size 1. Must be a BackendService
@@ -490,7 +504,7 @@ NOTES
 
 ### gcloud compute health-sources update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the example in the `--health-aggregation-policy` description names the project and the existing resources with placeholders (`PROJECT_ID`); the angle-bracket placeholders in the example (`<HEALTH_SOURCE_NAME>`, `<REGION>`) are written without the brackets (`HEALTH_SOURCE_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -553,8 +567,22 @@ REQUIRED FLAGS
           A textual description of the health source.
 
        --health-aggregation-policy=HEALTH_AGGREGATION_POLICY
-          URL to the health aggregation policy resource. Must be set. Must be
-          regional and in the same region as the HealthSource. Can be mutated.
+          Name, partial resource path, or fully-qualified API URL of the health
+          aggregation policy to associate with the health source. A health
+          source must always have an associated policy, which can be changed
+          after creation. The specified policy must be a regional resource and
+          must reside in the exact same region as the health source itself.
+          Accepts a bare policy name (resolved in the health source's project
+          and region), a relative resource path, or a complete API URL (for
+          example, primary-policy or
+          projects/my-project/regions/us-central1/healthAggregationPolicies/primary-policy).
+
+          Example:
+
+              $ gcloud compute health-sources update my-health-source \
+                  --region=us-central1 \
+                  --health-aggregation-policy=projects/PROJECT_ID/regions/\
+              us-central1/healthAggregationPolicies/primary-policy
 
        --sources=SOURCES,[SOURCES,...]
           URLs to the source resources. Must be size 1. Must be a
@@ -773,7 +801,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud compute health-sources create` | `HEALTH_SOURCE` | POSITIONAL ARGUMENTS | ID of the health source or fully qualified identifier for the health source. |
 | `gcloud compute health-sources create` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
-| `gcloud compute health-sources create` | `--health-aggregation-policy=HEALTH_AGGREGATION_POLICY` | REQUIRED FLAGS | URL to the health aggregation policy resource. |
+| `gcloud compute health-sources create` | `--health-aggregation-policy=HEALTH_AGGREGATION_POLICY` | REQUIRED FLAGS | Name, partial resource path, or complete API URL of the health aggregation policy to associate with the health source (for example, my-policy or projects/my-project/regions/us-central1/healthAggregationPolicies/my-policy). |
 | `gcloud compute health-sources create` | `--sources=SOURCES,[SOURCES,...]` | REQUIRED FLAGS | URLs to the source resources. |
 | `gcloud compute health-sources create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud compute health-sources create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | A textual description of the HealthSource. |
@@ -799,20 +827,21 @@ SYNOPSIS
 | `gcloud compute health-sources update` | `HEALTH_SOURCE` | POSITIONAL ARGUMENTS | ID of the health source or fully qualified identifier for the health source. |
 | `gcloud compute health-sources update` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
 | `gcloud compute health-sources update` | `--description=DESCRIPTION` | REQUIRED FLAGS | A textual description of the health source. |
-| `gcloud compute health-sources update` | `--health-aggregation-policy=HEALTH_AGGREGATION_POLICY` | REQUIRED FLAGS | URL to the health aggregation policy resource. |
+| `gcloud compute health-sources update` | `--health-aggregation-policy=HEALTH_AGGREGATION_POLICY` | REQUIRED FLAGS | Name, partial resource path, or fully-qualified API URL of the health aggregation policy to associate with the health source. |
 | `gcloud compute health-sources update` | `--sources=SOURCES,[SOURCES,...]` | REQUIRED FLAGS | URLs to the source resources. |
 | `gcloud compute health-sources update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud compute health-sources list` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (angle-bracket placeholders): the examples in `gcloud help` write placeholders in angle brackets (`<HEALTH_SOURCE_NAME>`, `<REGION>`). In a shell, `<` and `>` are redirections, so a pasted example fails with "No such file or directory" (tested with bash and zsh), and if a file of that name exists, the command runs without the value and writes its output to a file named by the word after `>` (such as the next flag, which the command then does not receive). The examples marked Adapted write them without the brackets (`HEALTH_SOURCE_NAME`, `REGION`). Replace them with your values.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute health-sources list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute health-sources list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: the value examples in the `--health-aggregation-policy` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute health-sources list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute health-sources list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/health-sources (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
