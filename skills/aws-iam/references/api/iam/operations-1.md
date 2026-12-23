@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
-# AWS Identity and Access Management operations (iam) (part 1/4)
+# AWS Identity and Access Management operations (iam) (part 1/5)
 
 ## Signature / Usage
 
@@ -30,7 +30,7 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 ### `AcquireRole`
 
-- Creates an IAM role from the specified role template. The new role takes its configuration—including its name, path, trust policy, inline and managed policies, permissions boundary, tags, and maximum session duration—from the role template version that you specify. For more information about roles, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the IAM User Guide.<br>If the template version defines parameters, use the `ReplacementValues` parameter to supply the values that the service substitutes into the role during creation.
+- Acquires an IAM role from the specified role template, creating the role if it does not already exist in the account. The role takes its configuration—including its name, path, trust policy, inline and managed policies, permissions boundary, tags, and maximum session duration—from the role template version that you specify. For more information about roles, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the IAM User Guide.<br>If the template version defines parameters, use the `ReplacementValues` parameter to supply the values that the service substitutes into the role during creation.
 - HTTP: `POST /` with `Action=AcquireRole`
 - CLI: `aws iam acquire-role`
 - boto3: `acquire_role` (client `iam`)
@@ -48,7 +48,7 @@ Response (`AcquireRoleResponse`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
-| `Role` | [Role](shapes-1.md#role) |  | A structure that contains details about the IAM role that was created. |
+| `Role` | [Role](shapes-1.md#role) |  | A structure that contains details about the IAM role that `AcquireRole` created or returned. |
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NameConflictException`](shapes-1.md#nameconflictexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`RoleModifiedException`](shapes-1.md#rolemodifiedexception), [`RoleTemplateDisabledException`](shapes-1.md#roletemplatedisabledexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
@@ -135,7 +135,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `AddUserToGroup`, lines 4360-4367 of the model file, verbatim): To add a user to an IAM group
+Example from the model (`smithy.api#examples` of `AddUserToGroup`, lines 4447-4454 of the model file, verbatim): To add a user to an IAM group
 
 ```json
           {
@@ -408,7 +408,7 @@ Response (`CreateGroupResponse`):
 
 Errors: [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateGroup`, lines 5284-5299 of the model file, verbatim): To create an IAM group
+Example from the model (`smithy.api#examples` of `CreateGroup`, lines 5371-5386 of the model file, verbatim): To create an IAM group
 
 ```json
           {
@@ -829,7 +829,7 @@ Response (`CreateUserResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`EntityAlreadyExistsException`](shapes-1.md#entityalreadyexistsexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `CreateUser`, lines 6257-6272 of the model file, verbatim): To create an IAM user
+Example from the model (`smithy.api#examples` of `CreateUser`, lines 6344-6359 of the model file, verbatim): To create an IAM user
 
 ```json
           {
@@ -912,7 +912,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAccessKey`, lines 6662-6669 of the model file, verbatim): To delete an access key for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteAccessKey`, lines 7142-7149 of the model file, verbatim): To delete an access key for an IAM user
 
 ```json
           {
@@ -943,7 +943,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteAccountAlias`, lines 6719-6725 of the model file, verbatim): To delete an account alias
+Example from the model (`smithy.api#examples` of `DeleteAccountAlias`, lines 7199-7205 of the model file, verbatim): To delete an account alias
 
 ```json
           {
@@ -1076,7 +1076,7 @@ Response: none
 
 Errors: [`EntityTemporarilyUnmodifiableException`](shapes-1.md#entitytemporarilyunmodifiableexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteLoginProfile`, lines 6961-6967 of the model file, verbatim): To delete a password for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteLoginProfile`, lines 7441-7447 of the model file, verbatim): To delete a password for an IAM user
 
 ```json
           {
@@ -1161,7 +1161,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`DeleteConflictException`](shapes-1.md#deleteconflictexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `DeleteRole`, lines 7152-7158 of the model file, verbatim): To delete an IAM role
+Example from the model (`smithy.api#examples` of `DeleteRole`, lines 7632-7638 of the model file, verbatim): To delete an IAM role
 
 ```json
           {
@@ -1210,7 +1210,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `DeleteRolePolicy`, lines 7225-7232 of the model file, verbatim): To remove a policy from an IAM role
+Example from the model (`smithy.api#examples` of `DeleteRolePolicy`, lines 7705-7712 of the model file, verbatim): To remove a policy from an IAM role
 
 ```json
           {
@@ -1338,7 +1338,7 @@ Response: none
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteSigningCertificate`, lines 7513-7520 of the model file, verbatim): To delete a signing certificate for an IAM user
+Example from the model (`smithy.api#examples` of `DeleteSigningCertificate`, lines 7993-8000 of the model file, verbatim): To delete a signing certificate for an IAM user
 
 ```json
           {
@@ -1418,7 +1418,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `DeleteUserPolicy`, lines 7640-7647 of the model file, verbatim): To remove a policy from an IAM user
+Example from the model (`smithy.api#examples` of `DeleteUserPolicy`, lines 8120-8127 of the model file, verbatim): To remove a policy from an IAM user
 
 ```json
           {
@@ -1469,6 +1469,7 @@ Example from the model (`smithy.api#examples` of `DeleteVirtualMFADevice`, lines
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `AcquireRole`, `AddUserToGroup`, `CreateGroup`, `CreateUser`, `DeleteAccessKey`, `DeleteAccountAlias`, `DeleteLoginProfile`, `DeleteRole`, `DeleteRolePolicy`, `DeleteSigningCertificate`, `DeleteUserPolicy` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 
