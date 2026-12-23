@@ -52,7 +52,7 @@ On a 1000×1000 source the first yields 100×200, the second 200×400: geometric
 
 | `Metadata` setting | EXIF / IPTC / XMP | C2PA manifest |
 |---|---|---|
-| None or `preserve=copyright` | Only `Author`, `Copyright`, `Caption` | Preserved and updated |
+| Default (no `Metadata` operation) or `preserve=copyright` | Only `Author`, `Copyright`, `Caption` | Preserved and updated |
 | `preserve=c2pa` | Stripped | Preserved and updated |
 | `preserve=max` | All, except EXIF orientation and ICC profiles baked into pixels | Preserved and updated |
 | `preserve=none` | Stripped | Stripped |
@@ -62,6 +62,7 @@ On a 1000×1000 source the first yields 100×200, the second 200×400: geometric
 - C2PA is best-effort (fail-open): if the manifest can't be updated or re-signed, the image is served without it. `Blur` and `Canvas` never preserve it. No manifest is added when the origin image has none.
 - Manifests are re-signed with a Google-managed certificate without a trusted timestamp. If you depend on validation, set cache TTLs (`defaultTtl`, `clientTtl`, `maxTtl`) or origin `max-age` below 30 days (< 2,592,000 s).
 - Each unique parameter combination is a separate cache entry; parameter order doesn't matter for the cache key. Invalidating the base image path (for example `/images/my-picture.jpg`) also purges its variants. Cache tags are recommended.
+- Source inconsistency: the use cases page says cache keys group identical transformation parameters regardless of their order, but it also shows that reordering `Resize` and `Crop` changes the output (see Signature / Usage). Don't assume reordered operations are interchangeable.
 - The `transformationList` field in Cloud Logging can list attributes and operations in a normalized order that differs from the request.
 - Source inconsistency: the configure page applies `Freeze` to animated GIF, WebP and AVIF/HEIF, while the use cases page mentions only animated GIF.
 - `Freeze` after `Blur`, `Tone` or `Sharpen` returns `500`. EXIF orientation and ICC profiles are applied to the pixels before transformations.

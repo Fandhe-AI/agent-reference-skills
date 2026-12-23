@@ -159,7 +159,7 @@ Exceeding a quota with gcloud prints `quota exceeded` and exits with code `1`; a
 | Item | Behavior |
 |------|----------|
 | HTTP requests per client keepalive connection | No fixed limit by default; keepalive timeouts and maximum active client connection age govern reuse |
-| Requests per backend connection | Regional external and internal Application LBs can set `circuitBreakers.maxRequestsPerConnection` |
+| Requests per backend connection | Regional external Application LBs and internal Application LBs can set `circuitBreakers.maxRequestsPerConnection` |
 
 ### Queries per second
 

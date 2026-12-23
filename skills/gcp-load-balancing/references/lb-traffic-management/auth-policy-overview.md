@@ -55,7 +55,7 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 
 | Field | Description |
 |---|---|
-| `from` | Client identity: mTLS client certificate or ambient identity (service account, secure tag) |
+| `from` | Client identity: mTLS client certificate or ambient identity (service account, secure tag). Conditions apply (see Notes) |
 | `to` | Allowed operations, such as URL paths or HTTP methods |
 | `when` | Additional constraints as CEL expressions |
 
@@ -84,8 +84,8 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 
 | Load balancer | Method |
 |---|---|
-| Regional external, regional internal | Authorization extension that points to IAP |
-| Global external, cross-region internal | `customProvider` field of the authorization policy (authorization extension not possible) |
+| Regional external, regional internal | `customProvider.authzExtension`, referencing an authorization extension that points to IAP (`service: iap.googleapis.com`) |
+| Global external, cross-region internal | `customProvider.cloudIap: {}` in the authorization policy (authorization extension not possible) |
 
 ## Notes
 
@@ -95,6 +95,8 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 - With only `DENY_BY_DEFAULT` attached, denials log `details: "denied_by_default"`; when `ALLOW` policies also exist, unmatched requests log `denied_as_no_allow_policies_matched_request`. Alerts should cover both.
 - `gcloud network-security authz-policies` flags are in the `gcp-networking` skill.
 - Authorization policies apply to Application Load Balancers with load balancing scheme `EXTERNAL_MANAGED` or `INTERNAL_MANAGED`.
+- Rules based on service accounts or secure tags are supported only for regional internal and cross-region internal Application Load Balancers, not for external Application Load Balancers.
+- Principal-based rules require frontend mTLS and a valid client certificate. Without frontend mTLS, or when the certificate is missing or invalid (including in the permissive `ALLOW_INVALID_OR_MISSING_CLIENT_CERT` mode), the rules find no certificate information and the attribute is empty, so don't rely on a principal-based `DENY` to block such clients.
 - A policy matches when at least one HTTP rule matches or when the policy has no HTTP rules. With no authorization policy, requests are allowed by default.
 - A custom provider denial or a `DENY` match rejects immediately. If `ALLOW` policies exist and none match, the request is denied.
 - Policy profiles are supported for regional external and regional internal Application Load Balancers, Agent Gateway and Secure Web Proxy. A policy has one profile; the default is `REQUEST_AUTHZ`.
