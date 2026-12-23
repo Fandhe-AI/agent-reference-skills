@@ -1,7 +1,7 @@
 ---
 name: firebase-engage
 description: >
-  Firebase の通知・設定・分析・監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、FID / 登録トークン。Remote Config の fetchAndActivate、ロールアウト、パーソナライズ、A/B Testing。Crashlytics の recordError、ソースマップ、MCP、BigQuery。Google Analytics の logEvent、DebugView。Performance Monitoring の trace。App Distribution、In-App Messaging、Test Lab、AdMob。
+  Firebase の通知・設定・分析・監視（Web / Node.js / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、onMessage、onBackgroundMessage、topic、TTL、優先度、クォータ、FID、登録トークン。Remote Config（fetchAndActivate、条件式、ロールアウト、パーソナライズ）。Crashlytics（recordError、ソースマップ、MCP、BigQuery、Cloud Logging）。Google Analytics（logEvent、DebugView）。Performance Monitoring（trace、Core Web Vitals）。App Distribution、A/B Testing、In-App Messaging、Test Lab、AdMob。
 user-invocable: false
 ---
 
