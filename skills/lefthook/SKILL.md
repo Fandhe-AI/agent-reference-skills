@@ -14,7 +14,7 @@ user-invocable: false
 Lefthook（lefthook.dev）の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Lefthook v2.3.2（2026-12 時点、GitHub タグ v2.3.2 の docs/ が原本）。
+対象 Lefthook v2.3.3（2026-12 時点、GitHub タグ v2.3.3 の docs/ が原本）。
 
 ## ディレクトリ構成
 
@@ -51,6 +51,7 @@ skills/lefthook/
       script-settings.md
       source-dir.md
       remotes.md
+      telemetry.md
     usage/
       README.md
       commands.md
@@ -105,8 +106,9 @@ skills/lefthook/
 | remotes による設定共有 | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | AI エージェント hooks（ai: claude / codex / cursor / copilot の hooks 設定ファイル生成） | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | エディタ補完・JSON schema（lefthook.dev/schema.json） | configuration | [references/configuration/README.md](references/configuration/README.md) |
+| OpenTelemetry metrics の送信（telemetry、experimental） | configuration | [references/configuration/README.md](references/configuration/README.md) |
 | lefthook install / run / add / validate / dump | usage | [references/usage/README.md](references/usage/README.md) |
-| 環境変数（LEFTHOOK, LEFTHOOK_VERBOSE 等）による制御 | usage | [references/usage/README.md](references/usage/README.md) |
+| 環境変数（LEFTHOOK, LEFTHOOK_VERBOSE, LEFTHOOK_OTEL_METRICS 等）による制御 | usage | [references/usage/README.md](references/usage/README.md) |
 | commitlint / Commitizen 統合 | examples | [references/examples/README.md](references/examples/README.md) |
 | ファイルフィルタリング（glob / staged_files / tags） | examples | [references/examples/README.md](references/examples/README.md) |
 | lefthook-local.yml でのローカルオーバーライド | examples | [references/examples/README.md](references/examples/README.md) |

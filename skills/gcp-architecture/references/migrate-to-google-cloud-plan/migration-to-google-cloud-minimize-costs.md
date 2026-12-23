@@ -21,7 +21,7 @@ Guidance for minimizing the cost of single- and multi-region Google Cloud enviro
 #### Assess the cost of future migrations across regions
 
 - Price of resources in the target region (Pricing Calculator); cost of multi-region resources (for example if a dual- or multi-region Cloud Storage bucket is in the same region as the target, you might not need to migrate its data because Cloud Storage handles replication); egress network traffic costs for transferring data between regions; time, training and other collateral costs.
-- The Google Cloud rapid assessment and migration program provides free migration cost assessments and guides you through the migration with professional services and partners.
+- The Google Cloud rapid assessment and migration program provides free migration cost assessments and guides you through the migration with Google Cloud Consulting and partners.
 
 #### Project the growth of your Google Cloud footprint
 
@@ -112,7 +112,7 @@ Also consider the single-region recommendations.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/migration-to-google-cloud-minimize-costs (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/migration-to-google-cloud-minimize-costs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - No prices are copied; see the Google Cloud pricing pages the source links (pricing, Cloud Storage pricing, VPC network pricing).
 - Billing, quotas and organization policies belong to gcp-foundation; Cloud Storage lifecycle to gcp-storage; Cloud Observability to gcp-observability; Terraform to gcp-iac.

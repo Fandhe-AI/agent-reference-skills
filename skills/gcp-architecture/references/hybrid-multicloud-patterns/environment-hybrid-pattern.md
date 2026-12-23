@@ -29,7 +29,7 @@ Doing more than one stage in one environment is rarely practical, so each stage 
 
 Rules for the set of environments, "to the extent possible":
 
-- All environments are functionally equivalent: architecture, APIs, and versions of operating systems and libraries are equivalent and systems behave the same, avoiding "works in one environment but fails in another" and irreproducible defects.
+- All environments are functionally equivalent: architecture, APIs, and versions of operating systems and libraries are equivalent and systems behave the same, avoiding situations where "applications work in one environment but fail in another", or where defects aren't reproducible.
 - Environments used for performance and reliability testing, staging and production are non-functionally equivalent: performance, scale, configuration, and the way they're operated and maintained are the same or differ only in insignificant ways; otherwise performance and staging tests are meaningless.
 - It's generally fine if development and functional testing environments differ non-functionally from the others.
 
@@ -89,7 +89,7 @@ Example: test and development environments built on Google Cloud; a managed data
 
 - Managed Service for Apache Spark (formerly Dataproc).
 - Source inconsistency: the source lists "JMS, Kafka" under "Compatible with Google Cloud product" as "Pub/Sub"; the Pub/Sub and Kafka comparison documentation (https://docs.cloud.google.com/pubsub/docs/choose-pubsub-kafka, retrieved 2026-11-30) states that moving Kafka workloads with minimal code changes calls for Managed Service for Apache Kafka, while moving to Pub/Sub means rewriting the applications. Do not treat Pub/Sub as a drop-in replacement for Kafka clients; use Managed Service for Apache Kafka when Kafka API compatibility is needed. Pub/Sub and Managed Service for Apache Kafka are covered by gcp-messaging-workflows.
-- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/environment-hybrid-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/environment-hybrid-pattern (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

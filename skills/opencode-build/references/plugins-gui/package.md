@@ -4,12 +4,11 @@ source: https://opencode.ai/docs/build/plugins/gui/#package
 
 # Package
 
-Ship the GUI as one `./gui-experimental` export of a plugin package; one file is evaluated by two processes.
+Ship the GUI as a folder that the `./gui-experimental` export of a plugin package points at.
 
 ## Signature / Usage
 
-A plugin package can ship server, TUI, and GUI code from one npm package. Add one `./gui-experimental` export beside
-`./tui`, and OpenCode Desktop loads it for each plugin on its own background server.
+Point `./gui-experimental` at the folder's `plugin.toml`, and publish the folder through `files`.
 
 ```json title="package.json"
 {
@@ -18,20 +17,16 @@ A plugin package can ship server, TUI, and GUI code from one npm package. Add on
   "exports": {
     ".": "./src/index.ts",
     "./tui": "./src/tui.tsx",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
+  "files": ["src", "gui"],
   "dependencies": {
     "@opencode/plugin": "latest"
-  },
-  "devDependencies": {
-    "solid-js": "^1.9.0",
-    "vite": "^7.0.0",
-    "vite-plugin-solid": "^2.11.0"
   }
 }
 ```
 
-Users install it like any other plugin; there is no separate GUI install step.
+Users install it like any other plugin, with no separate GUI step.
 
 ```jsonc title="opencode.jsonc"
 {
@@ -39,51 +34,21 @@ Users install it like any other plugin; there is no separate GUI install step.
 }
 ```
 
-The GUI declares no id: it takes the plugin's, the server part's `id` or, for a package without a server part, the
-package name (a local directory without a `name` uses the directory name). Read it as `ctx.id`.
-
-### One file, two processes
-
-Each process evaluates the whole `./gui-experimental` file and reads its default export. Windows run `setup`, and the
-desktop app's main process runs `main`.
-
-Adapted (not in the official docs): `main` passes the `Cleanup` returned by `ctx.windows.on` to `ctx.onCleanup`.
-
-```tsx title="src/gui.tsx"
-import { shell } from "electron"
-import { Plugin } from "@opencode/plugin/gui"
-
-export default Plugin.define({
-  setup(ctx) {
-    // Window code: Solid components, ctx.layout, ctx.add(Command, …).
-  },
-  main(ctx) {
-    // Main code: electron, Node built-ins, ctx.windows.
-    ctx.onCleanup(ctx.windows.on("open", () => shell.beep()))
-  },
-})
-```
-
-Because both processes evaluate the same file, each one stands in inert placeholders for the other process's modules:
-
-- **In a window,** `electron` and Node built-ins are inert placeholders.
-- **In the main process,** Solid and the window-only modules are inert placeholders.
-
-A placeholder accepts any property read, call, or construction at module scope, such as Solid's hoisted templates or a
-bundler's hoisted `require` calls. Keep each process's code inside its own setup: code that runs in the wrong process
-gets placeholders instead of working values.
-
-`Plugin.define` and the contract helpers come from one SDK in both processes. In the main process,
-`@opencode/plugin/gui` resolves to the main SDK, which exports the same `Plugin`, `Store`, `Ipc`, `Contract`, and
-`Registry`. One definition serves both processes. Its window-only exports, such as `Command`, `bindPlugin`, and
-`createKeyed`, are `undefined` in the main process, so use them only inside `setup`.
+- The export must resolve to a file named `plugin.toml`. Anything else is ignored.
+- A local plugin directory without `exports` loads the `plugin.toml` at its root.
+- OpenCode Desktop picks up GUI plugins from global and active local project `opencode.json(c)` files on its own server,
+  plus `~/.config/opencode/plugins`, `<data>/plugins`, and the shared `rune-opencode/plugins` folder. See
+  [Configure plugins](https://opencode.ai/docs/plugins/#desktop).
 
 ## Notes
 
-- Adapted from the official docs: the `main` example passes the `Cleanup` returned by `ctx.windows.on` to `ctx.onCleanup`, so the handler is removed when the plugin is disabled or reloaded.
+- `<data>` is `%APPDATA%\rune-opencode` on Windows and `~/Library/Application Support/rune-opencode` on macOS; Linux follows XDG.
+- Experimental: the GUI plugin API may change between releases.
+- Source: https://opencode.ai/docs/build/plugins/gui/#package (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
+- Source: https://github.com/anomalyco/opencode/blob/v2.6.7/packages/desktop/crates/opencode-plugin-spec/docs/writing-a-plugin.md (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 - OpenCode GUI plugins are distinct from Claude Code plugins (anthropic-claude-code-extend).
 
 ## Related
 
-- [Build the bundle](./build-bundle.md)
-- [Loading and reload](./loading-and-reload.md)
+- [Manifest and folder](./define-plugin.md)
+- [Run and reload](./loading-and-reload.md)

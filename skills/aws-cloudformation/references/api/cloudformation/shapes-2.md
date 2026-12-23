@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
 ---
 
 # AWS CloudFormation data types (cloudformation) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudformation`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json#L14408-L14421 (shape `StackInstanceComprehensiveStatus`, lines 14408-14421 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json#L14631-L14644 (shape `StackInstanceComprehensiveStatus`, lines 14631-14644 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudformation#StackInstanceComprehensiveStatus": {
@@ -805,6 +805,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `RootId` | string | no |  | For nested stacks, the stack ID of the top-level stack to which the nested stack ultimately belongs.<br>For more information, see [Nested stacks](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-nested-stacks.html) in the CloudFormation User Guide. |
 | `DriftInformation` | [StackDriftInformationSummary](shapes-2.md#stackdriftinformationsummary) | no |  | Summarizes information about whether a stack's actual configuration differs, or has drifted, from its expected configuration, as defined in the stack template and any values specified as template parameters. For more information, see [Detect unmanaged configuration changes to stacks and resources with drift detection](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html). |
 | `LastOperations` | list<[OperationEntry](shapes-1.md#operationentry)> | no |  | Information about the most recent operations performed on this stack. |
+| `AliasName` | string | no | length 1..128 | The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that accepts the `StackName` parameter. |
 
 ### StageStatus
 
@@ -1001,6 +1002,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `Message` | string | no | length 1..255 | A message with details about the error that occurred. |
 
+### TypePolicyNotFoundException
+
+- Kind: structure (error, client, HTTP 404)
+- The specified resource type doesn't have a type policy. To create one, use PutTypePolicy.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Message` | string | no | length 1..255 | A message with details about the error that occurred. |
+
 ### TypeSummary
 
 - Kind: structure
@@ -1049,6 +1059,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Description` | string | no | length 1..1024 | The description of the extension version. |
 | `PublicVersionNumber` | string | no | length 5..; pattern `^(0\|[1-9]\d*)\.(0\|[1-9]\d*)\.(.*)$` | For public extensions that have been activated for this account and Region, the version of the public extension to be used for CloudFormation operations in this account and Region. For any extensions other than activated third-party extensions, CloudFormation returns `null`.<br>How you specified `AutoUpdate` when enabling the extension affects whether CloudFormation automatically updates the extension in this account and Region when a new version is released. For more information, see [Automatically use new versions of extensions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public.html#registry-public-enable-auto) in the CloudFormation User Guide. |
 
+### ValidationException
+
+- Kind: structure (error, client, HTTP 400)
+- The request isn't valid. For example, the type policy document doesn't meet the requirements for PutTypePolicy.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Message` | string | no | length 1..255 |  |
+
 ### ValidationStatus
 
 - Kind: enum
@@ -1075,6 +1094,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|
 | `PUBLIC` |  |
 | `PRIVATE` |  |
+| `ORG` |  |
 
 ### WarningDetail
 
@@ -1120,7 +1140,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Source inconsistency: the model documentation of `StackInstanceResourceDriftsSummary.PropertyDifferences` says "resources whose StackInstanceResourceDriftStatus is"; the AWS CloudFormation API Reference (StackInstanceResourceDriftsSummary, `StackResourceDriftStatus`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_StackInstanceResourceDriftsSummary.html, retrieved 2026-12-02) states "The drift status of the resource in a stack instance."; the member of this structure that holds the drift status is `StackResourceDriftStatus`; the model has no member `StackInstanceResourceDriftStatus`. The table keeps the model text.
 - Corrected from the official docs: the model documentation of `TemplateSummary.Status` says "CreatePending - the creation of the template is pending."; the enum `GeneratedTemplateStatus` (the member's type) in the same model has the values `CREATE_PENDING`, `UPDATE_PENDING`, `DELETE_PENDING`, `CREATE_IN_PROGRESS`, `UPDATE_IN_PROGRESS`, `DELETE_IN_PROGRESS`, `FAILED` and `COMPLETE`; the names in the list (`CreatePending`, `CreateInProgress`, `Complete` and so on) are not the wire values. The AWS CloudFormation API Reference (GetGeneratedTemplate, response element `Status`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetGeneratedTemplate.html, retrieved 2026-12-03) states "Valid Values: `CREATE_PENDING | UPDATE_PENDING | DELETE_PENDING | CREATE_IN_PROGRESS | UPDATE_IN_PROGRESS | DELETE_IN_PROGRESS | FAILED | COMPLETE`". The table keeps the model text.
 - Source inconsistency: the model documentation of `Warnings.UnrecognizedResourceTypes` says "TreatUnrecognizedResourceTypesAsWarning configuration"; the AWS CloudFormation API Reference (TemplateSummaryConfig, `TreatUnrecognizedResourceTypesAsWarnings`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_TemplateSummaryConfig.html, retrieved 2026-12-02) states "If set to `True`, any unrecognized resource types generate warnings and not an error."; the member of `TemplateSummaryConfig` is `TreatUnrecognizedResourceTypesAsWarnings` (plural). The table keeps the model text.

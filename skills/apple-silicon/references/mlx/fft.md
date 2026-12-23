@@ -14,7 +14,27 @@ y = mx.fft.istft(spec, n_fft=512, hop_length=128, length=16000)
 
 ## Options / Props
 
-Functions listed in `fft.rst`: `fft`, `ifft`, `fft2`, `ifft2`, `fftn`, `ifftn`, `rfft`, `irfft`, `rfft2`, `irfft2`, `rfftn`, `irfftn`, `stft`, `istft`, `fftfreq`, `rfftfreq`, `fftshift`, `ifftshift`.
+Functions listed in `fft.rst`: `fft`, `ifft`, `fft2`, `ifft2`, `fftn`, `ifftn`, `rfft`, `irfft`, `rfft2`, `irfft2`, `rfftn`, `irfftn`, `stft`, `istft`, `hfft`, `ihfft`, `fftfreq`, `rfftfreq`, `fftshift`, `ifftshift`.
+
+`hfft(a, n=None, axis=-1, norm='backward', stream=None)`: one-dimensional discrete Hermitian Fourier Transform on a complex input; the output is real
+
+| Name | Type | Description |
+| --- | --- | --- |
+| a | array | The complex input array |
+| n | int | Output length of the transformed axis; the input spectrum is adjusted to `n // 2 + 1`. Default `2 * (a.shape[axis] - 1)` |
+| axis | int | Axis along which to perform the FFT. Default `-1` |
+| norm | str | One of `"backward"`, `"ortho"`, `"forward"`. Default `"backward"` |
+
+`ihfft(a, n=None, axis=-1, norm='backward', stream=None)`: the inverse of `hfft`; takes a real array and returns a complex array
+
+| Name | Type | Description |
+| --- | --- | --- |
+| a | array | The real input array |
+| n | int | Size of the transformed axis; the input axis is truncated or zero-padded to `n`. Default `a.shape[axis]` |
+| axis | int | Axis along which to perform the FFT. Default `-1` |
+| norm | str | One of `"backward"`, `"ortho"`, `"forward"`. Default `"backward"` |
+
+`fftfreq(n, d=1.0, dtype=None, stream=None)` / `rfftfreq(n, d=1.0, dtype=None, stream=None)`: sample frequencies; `dtype` (0.33.0) sets the output type, default `float32`
 
 `stft(x, n_fft=2048, hop_length=None, win_length=None, window=None, center=True, pad_mode='reflect', norm='backward', onesided=None, stream=None)`
 
@@ -48,8 +68,9 @@ Functions listed in `fft.rst`: `fft`, `ifft`, `fft2`, `ifft2`, `fftn`, `ifftn`, 
 
 - `stft` splits the last axis of `x` into overlapping frames of length `n_fft`, applies `window`, and takes the Fourier Transform of each frame. The output is always complex with shape `(..., n_freq, n_frames)`.
 - `istft` inverts `stft` by overlap-adding the windowed inverse transform of each frame, normalized by the squared-window envelope; it returns the reconstructed signal.
-- `stft` and `istft` are new in the 0.32.x line (source pinned at tag `v0.32.4`).
-- Source: https://ml-explore.github.io/mlx/build/html/python/fft.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.32.4/docs/src/python/fft.rst)
+- `stft` and `istft` are new in the 0.32.x line (source pinned at tag `v0.33.0`).
+- `hfft` and `ihfft` are new in 0.33.0. Their signatures and the `dtype` argument of `fftfreq` / `rfftfreq` come from the `fft.cpp` binding (no `nb::sig`): https://github.com/ml-explore/mlx/blob/v0.33.0/python/src/fft.cpp
+- Source: https://ml-explore.github.io/mlx/build/html/python/fft.html (pinned source: https://github.com/ml-explore/mlx/blob/v0.33.0/docs/src/python/fft.rst, retrieved 2026-12-23)
 
 ## Related
 

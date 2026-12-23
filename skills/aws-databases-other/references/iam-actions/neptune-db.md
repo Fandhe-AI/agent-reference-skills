@@ -14,6 +14,8 @@ Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables b
 
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
+| `neptune-db:CancelExportJob` | Grants permission to cancel an export job | Write | database\* | not listed |
+| `neptune-db:CancelIndexRebuild` | Grants permission to cancel an index rebuild | Write | database\* | not listed |
 | `neptune-db:CancelLoaderJob` | Grants permission to cancel a loader job | Write | database\* | not listed |
 | `neptune-db:CancelMLDataProcessingJob` | Grants permission to cancel an ML data processing job | Write | database\* | not listed |
 | `neptune-db:CancelMLModelTrainingJob` | Grants permission to cancel an ML model training job | Write | database\* | not listed |
@@ -24,7 +26,9 @@ Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables b
 | `neptune-db:DeleteMLEndpoint` | Grants permission to delete an ML endpoint | Write | database\* | not listed |
 | `neptune-db:DeleteStatistics` | Grants permission to delete all the statistics in the database | Write | database\* | not listed |
 | `neptune-db:GetEngineStatus` | Grants permission to check the status of the Neptune engine | Read | database\* | not listed |
+| `neptune-db:GetExportJobStatus` | Grants permission to check the status of an export job | Read | database\* | not listed |
 | `neptune-db:GetGraphSummary` | Grants permission to get the graph summary from the database | Read | database\* | not listed |
+| `neptune-db:GetIndexRebuildStatus` | Grants permission to check the status of an index rebuild | Read | database\* | not listed |
 | `neptune-db:GetLoaderJobStatus` | Grants permission to check the status of a loader job | Read | database\* | not listed |
 | `neptune-db:GetMLDataProcessingJobStatus` | Grants permission to check the status of an ML data processing job | Read | database\* | not listed |
 | `neptune-db:GetMLEndpointStatus` | Grants permission to check the status of an ML endpoint | Read | database\* | not listed |
@@ -32,7 +36,10 @@ Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables b
 | `neptune-db:GetMLModelTransformJobStatus` | Grants permission to check the status of an ML model transform job | Read | database\* | not listed |
 | `neptune-db:GetQueryStatus` | Grants permission to check the status of all active queries | Read | database\* | `neptune-db:QueryLanguage` |
 | `neptune-db:GetStatisticsStatus` | Grants permission to check the status of statistics of the database | Read | database\* | not listed |
+| `neptune-db:GetStorageInfo` | Grants permission to get a breakdown of storage usage | Read | database\* | not listed |
 | `neptune-db:GetStreamRecords` | Grants permission to fetch stream records from Neptune | Read | database\* | `neptune-db:QueryLanguage` |
+| `neptune-db:ListExportJobs` | Grants permission to list all the export jobs | List | database\* | not listed |
+| `neptune-db:ListIndexRebuilds` | Grants permission to list all the index rebuilds | List | database\* | not listed |
 | `neptune-db:ListLoaderJobs` | Grants permission to list all the loader jobs | List | database\* | not listed |
 | `neptune-db:ListMLDataProcessingJobs` | Grants permission to list all the ML data processing jobs | List | database\* | not listed |
 | `neptune-db:ListMLEndpoints` | Grants permission to list all the ML endpoints | List | database\* | not listed |
@@ -41,6 +48,8 @@ Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables b
 | `neptune-db:ManageStatistics` | Grants permission to manage statistics in the database | Write | database\* | not listed |
 | `neptune-db:ReadDataViaQuery` | Grants permission to run read data via query APIs on database | Read | database\* | `neptune-db:QueryLanguage` |
 | `neptune-db:ResetDatabase` | Grants permission to get the token needed for reset and resets the Neptune database | Write | database\* | not listed |
+| `neptune-db:StartExportJob` | Grants permission to start an export job | Write | database\* | not listed |
+| `neptune-db:StartIndexRebuild` | Grants permission to start an index rebuild | Write | database\* | not listed |
 | `neptune-db:StartLoaderJob` | Grants permission to start a loader job | Write | database\* | not listed |
 | `neptune-db:StartMLDataProcessingJob` | Grants permission to start an ML data processing job | Write | database\* | not listed |
 | `neptune-db:StartMLModelTrainingJob` | Grants permission to start an ML model training job | Write | database\* | not listed |
@@ -62,7 +71,7 @@ Use `neptune-db:<Action>` in the `Action` element of an IAM policy. The tables b
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_neptunedata.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `neptune-db:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

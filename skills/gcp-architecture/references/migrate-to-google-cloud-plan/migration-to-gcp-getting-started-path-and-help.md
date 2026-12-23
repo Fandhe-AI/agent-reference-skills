@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/architecture/migration-to-gcp-getting-star
 
 # Migrate to Google Cloud: the migration path and finding help
 
-The four phases of a migration (Assess, Plan, Deploy, Optimize) and the help available: self-service resources and tools, technology partners, system integrators and Google Cloud Professional Services offerings.
+The four phases of a migration (Assess, Plan, Deploy, Optimize) and the help available: self-service resources and tools, technology partners, system integrators and Google Cloud Consulting offerings.
 
 ## Signature / Usage
 
@@ -34,11 +34,11 @@ The four phases of a migration (Assess, Plan, Deploy, Optimize) and the help ava
 
 - Google Cloud has partnered with multiple companies to let you use their products (some offerings might be free; ask the company and your Google Cloud account manager). System integrators that specialize in cloud migrations can provide hands-on-keyboard assistance (see the partners list).
 
-#### Google Cloud Professional Services
+#### Google Cloud Consulting
 
 - **Cloud Plan and Foundations**: helps plan the migration and deploy workloads to production, from setting up Google Cloud foundations to deploying the workload. Objectives: set up the Google Cloud foundation; create design documentation; plan deployment and migration activities; deploy workloads into production; track issues and risks. Activities and deliverables: (1) technical kickoff workshops; (2) a technical design document; (3) a migration plan; (4) a program charter; (5) project management; (6) technical expertise.
-- **Cloud Sprint**: an intensive workshop that accelerates app migration; Professional Services leads one of your teams through interactive discussions, whiteboarding sessions and review of target apps, working alongside your team to give first-hand experience of cloud solutions and required deployment activities.
-- **Training**: Professional Services can provide training in fields based on the team's needs.
+- **Cloud Sprint**: an intensive workshop that accelerates app migration; Google Cloud Consulting leads one of your teams through interactive discussions, whiteboarding sessions and review of target apps, working alongside your team to give first-hand experience of cloud solutions and required deployment activities.
+- **Training**: Google Cloud Consulting can provide training in fields based on the team's needs.
 
 ## Options / Props
 
@@ -64,7 +64,7 @@ The four phases of a migration (Assess, Plan, Deploy, Optimize) and the help ava
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The phases and tools tables in Options / Props summarize the source's prose; the source has no such tables.
 - Migration tool product details (Migration Center, Migrate to Virtual Machines) belong to `gcp-hybrid-migration`, and Database Migration Service to `gcp-databases-relational`; Storage Transfer Service and Transfer Appliance to gcp-storage; BigQuery Migration Service to gcp-bigquery.
 

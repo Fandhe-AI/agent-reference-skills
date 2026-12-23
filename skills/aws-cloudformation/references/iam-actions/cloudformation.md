@@ -60,7 +60,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `cloudformation:CreateChangeSet` | Grants permission to create a list of changes for a stack | Write | stack\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:ChangeSetName`, `cloudformation:DisableValidation`, `cloudformation:ImportResourceTypes`, `cloudformation:ResourceTypes`, `cloudformation:RoleArn`, `cloudformation:StackPolicyUrl`, `cloudformation:TemplateUrl` |
 | `cloudformation:CreateGeneratedTemplate` | Grants permission to create a template from existing resources that are not already managed with CloudFormation | Write | not listed | not listed |
 | `cloudformation:CreateStack` | Grants permission to create a stack as specified in the template | Write | stack\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:DisableValidation`, `cloudformation:ResourceTypes`, `cloudformation:RoleArn`, `cloudformation:StackPolicyUrl`, `cloudformation:TemplateUrl` |
-| `cloudformation:CreateStackInstances` | Grants permission to create stack instances for the specified accounts, within the specified regions | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:TargetRegion` |
+| `cloudformation:CreateStackInstances` | Grants permission to create stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `cloudformation:TargetRegion` |
 | `cloudformation:CreateStackRefactor` | Grants permission to create a stack refactor | Write | stack\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:CreateStackSet` | Grants permission to create a stackset as specified in the template | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys`, `cloudformation:RoleArn`, `cloudformation:TemplateUrl` |
 | `cloudformation:DeactivateOrganizationsAccess` | Grants permission to deactivate trusted access between StackSets and Organizations. If trusted access is deactivated, the management account does not have permissions to create and manage service-managed StackSets for your organization | Write | not listed | not listed |
@@ -68,8 +68,9 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `cloudformation:DeleteChangeSet` | Grants permission to delete the specified change set. Deleting change sets ensures that no one executes the wrong change set | Write | stack\* | `aws:ResourceTag/${TagKey}`, `cloudformation:ChangeSetName` |
 | `cloudformation:DeleteGeneratedTemplate` | Grants permission to delete a generated template | Write | not listed | not listed |
 | `cloudformation:DeleteStack` | Grants permission to delete a specified stack | Write | stack\* | `aws:ResourceTag/${TagKey}`, `cloudformation:RoleArn` |
-| `cloudformation:DeleteStackInstances` | Grants permission to delete stack instances for the specified accounts, in the specified regions | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `cloudformation:TargetRegion` |
+| `cloudformation:DeleteStackInstances` | Grants permission to delete stack instances for the specified accounts, in the specified regions. The stackset-target resource type applies only to service-managed StackSets | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `cloudformation:TargetRegion` |
 | `cloudformation:DeleteStackSet` | Grants permission to delete a specified stackset | Write | stackset\* | `aws:ResourceTag/${TagKey}` |
+| `cloudformation:DeleteTypePolicy` | Grants permission to delete the policy that shares a private CloudFormation resource type with accounts in the caller's organization | Permissions management, Write | type\* | not listed |
 | `cloudformation:DeregisterType` | Grants permission to deregister an existing CloudFormation type or type version | Write | not listed | not listed |
 | `cloudformation:DescribeAccountLimits` | Grants permission to retrieve your account's AWS CloudFormation limits | Read | not listed | not listed |
 | `cloudformation:DescribeChangeSet` | Grants permission to return the description for the specified change set | Read | stack\* | `aws:ResourceTag/${TagKey}`, `cloudformation:ChangeSetName` |
@@ -102,6 +103,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `cloudformation:GetStackPolicy` | Grants permission to return the stack policy for a specified stack | Read | stack\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:GetTemplate` | Grants permission to return the template body for a specified stack | Read | stack\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:GetTemplateSummary` | Grants permission to return information about a new or existing template | Read | stack, stackset | `aws:ResourceTag/${TagKey}`, `cloudformation:TemplateUrl` |
+| `cloudformation:GetTypePolicy` | Grants permission to return the policy that shares a private CloudFormation resource type with accounts in the caller's organization | Read | type\* | not listed |
 | `cloudformation:ImportStacksToStackSet` | Grants permission to enable users to import existing stacks to a new or existing stackset | Write | stackset\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:ListAllHookResults` | Grants permission to return Hook invocations result information for a specified Hook, a combination of Hook and status, or all Hooks | List | not listed | `cloudformation:TypeArn` |
 | `cloudformation:ListChangeSets` | Grants permission to return the ID and status of each active change set for a stack. For example, AWS CloudFormation lists change sets that are in the CREATE\_IN\_PROGRESS or CREATE\_PENDING state | List | stack\* | `aws:ResourceTag/${TagKey}` |
@@ -126,6 +128,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `cloudformation:ListTypeVersions` | Grants permission to list versions of a particular CloudFormation type | List | not listed | not listed |
 | `cloudformation:ListTypes` | Grants permission to list available CloudFormation types | List | not listed | not listed |
 | `cloudformation:PublishType` | Grants permission to publish the specified extension to the CloudFormation registry as a public extension in this region | Write | not listed | not listed |
+| `cloudformation:PutTypePolicy` | Grants permission to create or update the policy that shares a private CloudFormation resource type with accounts in the caller's organization | Permissions management, Write | type\* | not listed |
 | `cloudformation:RecordHandlerProgress` | Grants permission to record the handler progress | Write | stack\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:RegisterPublisher` | Grants permission to register account as a publisher of public extensions in the CloudFormation registry | Write | not listed | not listed |
 | `cloudformation:RegisterType` | Grants permission to register a new CloudFormation type | Write | not listed | not listed |
@@ -143,8 +146,8 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `cloudformation:UntagResource` | Grants permission to untag cloudformation resources | Tagging, Write | changeset, stack, stackset | `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:CreateAction` |
 | `cloudformation:UpdateGeneratedTemplate` | Grants permission to update a generated template. This can be used to change the name, add and remove resources, refresh resources, and change the DeletionPolicy and UpdateReplacePolicy settings | Write | not listed | not listed |
 | `cloudformation:UpdateStack` | Grants permission to update a stack as specified in the template | Write | stack\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:DisableValidation`, `cloudformation:ResourceTypes`, `cloudformation:RoleArn`, `cloudformation:StackPolicyUrl`, `cloudformation:TemplateUrl` |
-| `cloudformation:UpdateStackInstances` | Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `cloudformation:TargetRegion` |
-| `cloudformation:UpdateStackSet` | Grants permission to update a stackset as specified in the template | Write | stackset\*, stackset-target, type | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:RoleArn`, `cloudformation:TargetRegion`, `cloudformation:TemplateUrl` |
+| `cloudformation:UpdateStackInstances` | Grants permission to update the parameter values for stack instances for the specified accounts, within the specified regions. The stackset-target resource type applies only to service-managed StackSets | Write | stackset\*, stackset-target, type | `aws:ResourceTag/${TagKey}`, `cloudformation:TargetRegion` |
+| `cloudformation:UpdateStackSet` | Grants permission to update a stackset as specified in the template. The stackset-target resource type applies only to service-managed StackSets | Write | stackset\*, stackset-target, type | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `cloudformation:RoleArn`, `cloudformation:TargetRegion`, `cloudformation:TemplateUrl` |
 | `cloudformation:UpdateTerminationProtection` | Grants permission to update termination protection for the specified stack | Write | stack\* | `aws:ResourceTag/${TagKey}` |
 | `cloudformation:ValidateTemplate` | Grants permission to validate a specified template | Read | not listed | `cloudformation:TemplateUrl` |
 | `cloudformation:CreateUploadBucket` | Grants permission to upload templates to Amazon S3 buckets. Used only by the AWS CloudFormation console and is not documented in the API reference | Write | not listed | not listed |
@@ -229,6 +232,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `DeleteStack` | not listed | `cloudformation:DeleteStack`, `iam:PassRole` |
 | `DeleteStackInstances` | not listed | `cloudformation:DeleteStackInstances` |
 | `DeleteStackSet` | not listed | `cloudformation:DeleteStackSet` |
+| `DeleteTypePolicy` | not listed | `cloudformation:DeleteTypePolicy` |
 | `DeregisterType` | not listed | `cloudformation:DeregisterType` |
 | `DescribeAccountLimits` | not listed | `cloudformation:DescribeAccountLimits` |
 | `DescribeChangeSet` | not listed | `cloudformation:DescribeChangeSet` |
@@ -261,6 +265,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `GetStackPolicy` | not listed | `cloudformation:GetStackPolicy` |
 | `GetTemplate` | not listed | `cloudformation:GetTemplate` |
 | `GetTemplateSummary` | not listed | `cloudformation:GetTemplateSummary` |
+| `GetTypePolicy` | not listed | `cloudformation:GetTypePolicy` |
 | `ImportStacksToStackSet` | not listed | `cloudformation:ImportStacksToStackSet` |
 | `ListChangeSets` | not listed | `cloudformation:ListChangeSets` |
 | `ListExports` | not listed | `cloudformation:ListExports` |
@@ -284,6 +289,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 | `ListTypeVersions` | not listed | `cloudformation:ListTypeVersions` |
 | `ListTypes` | not listed | `cloudformation:ListTypes` |
 | `PublishType` | not listed | `cloudformation:PublishType` |
+| `PutTypePolicy` | not listed | `cloudformation:PutTypePolicy` |
 | `RecordHandlerProgress` | not listed | `cloudformation:RecordHandlerProgress` |
 | `RegisterPublisher` | not listed | `cloudformation:RegisterPublisher` |
 | `RegisterType` | not listed | `cloudformation:RegisterType`, `iam:PassRole` |
@@ -306,7 +312,7 @@ Section of the Service Authorization Reference: https://docs.aws.amazon.com/serv
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
 - Adapted from the official docs: in lines 153-164 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{us-east-1}}`); only the braces were removed, leaving the values unchanged.
 - The documentation lists this prefix in 2 sections (separate pages of the Service Authorization Reference). This page does not merge them: each table has one sub-table per section, headed by the section title and followed by the URL of its page, so an action, resource type or condition key that appears in several sections has one row per section with that section's own description, access level, resource types and condition keys.

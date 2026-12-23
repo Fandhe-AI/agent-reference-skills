@@ -44,10 +44,11 @@ request.bulk(table, (err, result) => {
   - No part may hold a `$` followed by a backtick, a `'` or a `&`.
   - When the table manager has found the table, this library checks what it found, and a failure releases the connection: a table in `tempdb` is checked as the database name is (also when the connection's own database is `tempdb`); any other table is written as `[database].[schema].[table]` without doubling a `]`, so a table whose database, schema or table name holds a `]` is rejected; each column the driver writes to is written as `[name]` without doubling a `]`, so a column whose name holds one is rejected (identity, computed and other read-only columns are not written to, so their names may hold one).
 - Table paths (v12.8.1): `new sql.Table(name)` builds the table's `path` from the name, with each part in brackets. `table.declare()` writes that path into a `create table` statement, which a bulk load with `create` set sends with either driver. The `tedious` driver also writes the path into the `insert bulk` statement of every bulk load. If you set `table.path` yourself, it must be a qualified name: parts separated by `.`, each either bare (holding only the characters a parameter name may), or in brackets or double quotes. A part between two others may be empty, as in `db..table`, and space around the whole path is removed. Anything else raises `EINJECT`. When `table.declare()` names a primary key constraint after `table.name`, a `]` in that name must be written as `]]`.
-- Release notes: v12.7.6 fixed tedious bulk loads into created tables and `Xml` columns; v12.7.9 stopped msnodesqlv8 bulk loads swallowing what their callback throws.
+- Release notes: v12.7.6 fixed tedious bulk loads into created tables and `Xml` columns; v12.7.9 stopped msnodesqlv8 bulk loads swallowing what their callback throws; v12.8.5 gives `bulk()` the last error when the server sends several.
 - Migration (v5 → v6): bulk table inserts will attempt to coerce dates from non-`Date` objects if the column type is expecting a date.
 - `Request` here is node-mssql's query-execution object — unrelated to the HTTP `Request` in the `fastify` / `hono` / `go-echo` skills.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
+- Source: https://github.com/tediousjs/node-mssql/releases/tag/v12.8.5 (fetched 2026-12-23)
 
 ## Related
 

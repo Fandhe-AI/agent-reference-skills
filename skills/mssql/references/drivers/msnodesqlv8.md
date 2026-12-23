@@ -45,7 +45,7 @@ Driver={SQL Server Native Client 11.0};Server={#{server}\\#{instance}};Database=
 ## Notes
 
 - Please note that the connection string with this driver is not the same than tedious and use yes/no instead of true/false. You can see more on the [ODBC](https://docs.microsoft.com/fr-fr/dotnet/api/system.data.odbc.odbcconnection.connectionstring?view=dotnet-plat-ext-5.0) documentation.
-- Driver-specific behaviour documented in the v12.8.4 README:
+- Driver-specific behaviour documented in the v12.8.9 README:
   - A paused request reads rows 50 at a time and holds them until it is resumed (see the Streaming section; `cancel.md`).
   - A running request can be cancelled only from msnodesqlv8 5.6 (`cancel.md`, `to-readable-stream.md`).
   - There is no `abortTransactionOnError`, and server-side rollbacks are not detected (`transaction.md`).
@@ -55,10 +55,11 @@ Driver={SQL Server Native Client 11.0};Server={#{server}\\#{instance}};Database=
 - `options.encrypt` also takes `'strict'` (TDS 8.0 strict encryption). `'strict'` writes `Encrypt=Strict` to the connection string, which needs ODBC Driver 18 or later, so set `driver` to that driver, for example `driver: 'ODBC Driver 18 for SQL Server'`. The default is `false` for this driver.
 - When the driver fails to connect, `ELOGIN`, `ETIMEOUT`, `EINSTLOOKUP` and `ESOCKET` are not used: the `code` of the `ConnectionError` is the ODBC native error number (for example `18456` when the login fails) and its message is the message of the last ODBC error. A driver version older than 2.4.8 raises `EDRIVER`. A request timeout (`ETIMEOUT`) has the ODBC SQLSTATE `HYT00` as its `state`.
 - The driver does not send `transaction.name`, and a bulk load into a column whose name holds a `]` raises `EINJECT` (see `transactions/transaction.md`, `requests/bulk.md`).
-- Release notes v12.7.3-v12.7.9 list msnodesqlv8 fixes: procedure parameters bound in marker order, output parameter initial values, error propagation (including preceding errors and commit / rollback errors), `ECANCEL` reporting for cancelled requests and paused streams, stream completion under back pressure, and bulk load settling.
+- Release notes v12.7.3-v12.7.9 list msnodesqlv8 fixes: procedure parameters bound in marker order, output parameter initial values, error propagation (including preceding errors and commit / rollback errors), `ECANCEL` reporting for cancelled requests and paused streams, stream completion under back pressure, and bulk load settling. v12.8.7 reports msnodesqlv8 output parameters in array row mode and streams.
 - Migration (v6 → v7): upgraded supported `msnodesqlv8` version to v2.
 - Migration (v3 → v4): drivers are no longer loaded dynamically (Webpack-compatible) — this driver now requires the explicit `require('mssql/msnodesqlv8')` statement shown above.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
+- Source: https://github.com/tediousjs/node-mssql/releases/tag/v12.8.7 (fetched 2026-12-23)
 
 ## Related
 

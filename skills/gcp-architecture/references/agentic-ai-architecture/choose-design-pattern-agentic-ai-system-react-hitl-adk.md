@@ -21,7 +21,7 @@ The ReAct pattern, the human-in-the-loop pattern, and the workflow types that AD
 
 ### Human-in-the-loop pattern
 
-- Integrates points for human intervention directly into the agent's workflow. At a predefined checkpoint the agent pauses and calls an external system to wait for a person to review its work, letting a person approve a decision, correct an error or provide input before the agent continues.
+- Integrates points for human intervention directly into the agent's workflow. At a predefined checkpoint the agent system pauses and triggers a review request through an external messaging system, which forwards the proposed response to a human reviewer. The reviewer returns an evaluation through the messaging system: if approved, the agent system sends the response to the user; otherwise it follows a predefined process to generate a new response or incorporate the reviewer's corrections before continuing.
 - Use for tasks that require human oversight, subjective judgment or final approval for critical actions, such as approving a large financial transaction, validating the summary of a sensitive document, or giving subjective feedback on generated creative content. Example: an agent anonymizing a patient dataset for research identifies and redacts all protected health information, then pauses at a final checkpoint for a human compliance officer to validate the dataset and approve its release, "which helps to ensure that no sensitive data is exposed".
 - Improves safety and reliability by inserting human judgment at critical decision points. Trade-off: can add significant architectural complexity because you must build and maintain the external system for user interaction.
 
@@ -48,7 +48,7 @@ The ReAct pattern, the human-in-the-loop pattern, and the workflow types that AD
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - ADK usage and Cloud Run hosting of agents belong to the `gcp-agent-platform` and `gcp-run` skills.
 

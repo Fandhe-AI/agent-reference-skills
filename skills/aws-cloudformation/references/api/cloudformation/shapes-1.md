@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
 ---
 
 # AWS CloudFormation data types (cloudformation) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudformation`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json#L301-L311 (shape `AfterValueFrom`, lines 301-311 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json#L310-L320 (shape `AfterValueFrom`, lines 310-320 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudformation#AfterValueFrom": {
@@ -1462,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Corrected from the official docs: the model documentation of `ResourceScanSummary` says "This is returned by the ListResourceScan API action."; the operation is `ListResourceScans`; the model has no operation `ListResourceScan`. The AWS CloudFormation API Reference (ListResourceScans) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ListResourceScans.html, retrieved 2026-12-02) states "List the resource scans from newest to oldest. By default it will return up to 10 resource scans.". The table keeps the model text.
 - Source inconsistency: the model documentation of `ResourceDetail.ResourceStatus` lists `InProgress`, `Complete`, `Pending` and `Failed`; the actual values of [GeneratedTemplateResourceStatus](shapes-1.md#generatedtemplateresourcestatus) are `IN_PROGRESS`, `COMPLETE`, `PENDING` and `FAILED`. The table keeps the model text.
 

@@ -36,7 +36,7 @@ Fourth part of the DR series. Frames application DR scenarios as cold, warm and 
 
 #### Hot HA across on-premises and Google Cloud
 
-- Small RTO and RPO "can be achieved only by running HA across your production environment and Google Cloud concurrently". Both environments serve production traffic; the key difference from warm is that resources in both run in production mode.
+- If you have small RTO and RPO values, you "can achieve these only by running HA across your production environment and Google Cloud concurrently". Both environments serve production traffic; the key difference from warm is that resources in both run in production mode.
 - Building blocks: Cloud Interconnect, Cloud VPN, Compute Engine, managed instance groups, Cloud Monitoring, Cloud Load Balancing.
 - Setup: (1) create a VPC network; (2) configure connectivity; (3) create custom images matching each on-premises server; (4) configure database replication (many systems permit only a single writeable instance, so one replica may need to act as read-only); (5) create instance templates for application and web servers; (6) configure regional managed instance groups; (7) configure health checks using Cloud Monitoring; (8) configure load balancing using the regional MIGs; (9) schedule regular persistent disk snapshots; (10) configure a DNS service to distribute traffic between on premises and Google Cloud.
 - You need a DNS service that supports weighted routing to the two production environments. Design for partial failures: reroute traffic to the equivalent service in the other environment (for example disable DNS routing to the on-premises web servers; automatic if the DNS service supports health checks). If the database allows a single writable instance, it often automatically promotes the read-only replica when the heartbeat is lost; understand this in case you must intervene.
@@ -92,7 +92,7 @@ Fourth part of the DR series. Frames application DR scenarios as cold, warm and 
 ## Notes
 
 - Source inconsistency: the source says "Create reservations to assure capacity for your web server and application servers as needed"; the Compute Engine documentation (https://docs.cloud.google.com/compute/docs/instances/reservations-overview, retrieved 2026-11-30) states that a reservation is billed at the on-demand rate for as long as it exists, whether or not VMs use it. Budget for the standing cost of reservations in a warm standby and delete reservations that are no longer needed. Reservations are covered by gcp-compute.
-- Source: https://docs.cloud.google.com/architecture/dr-scenarios-for-applications (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/architecture/dr-scenarios-for-applications (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Deployment Manager: "Support for Google Cloud Deployment Manager was discontinued on April 1, 2026." and "After June 30, 2027, you won't be able to use the Deployment Manager service" (https://docs.cloud.google.com/deployment-manager/docs/deprecations, retrieved 2026-11-30); Infrastructure Manager and Terraform are covered by gcp-iac.
 - The source names Deployment Manager as the template tool in its cold and warm on-premises examples; the page is copied as written.
 - Managed Service for Apache Spark was formerly Dataproc.
