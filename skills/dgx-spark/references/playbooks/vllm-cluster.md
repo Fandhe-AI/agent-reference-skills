@@ -41,7 +41,7 @@ Laptop access: `ssh -N -L 8000:127.0.0.1:8000 <user>@<head-host>`, then use `htt
 | 2 x DGX Spark, 64GB each | Qwen3.8 Flash-Next | `qwen38-flash-next-2x64gb.yaml` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` |
 | 2 x DGX Spark, 128GB each | GLM 5.3 Flash | `glm53-flash-2x128gb.yaml` | `nvidia/GLM-5.3-Flash-FP4-Local` |
 
-Recipe files: `https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/30883150541743d580c9c347700c6ac99fc396d2/nvidia/playbook-vllm-cluster/assets/<recipe file>`. Both recipes use image `eugr/spark-vllm-b12x:nightly-20261015` (community image with the B12X backend) and native multi-token prediction (`--speculative-config` with `"method":"mtp"`; no separate draft checkpoint).
+Recipe files: `https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/c2de3cef48dad40df22556dec43e08798bcd731e/nvidia/playbook-vllm-cluster/assets/<recipe file>`. Both recipes use image `eugr/spark-vllm-b12x:nightly-20261015` (community image with the B12X backend) and native multi-token prediction (`--speculative-config` with `"method":"mtp"`; no separate draft checkpoint).
 
 Advanced multi-node flags:
 
@@ -59,7 +59,7 @@ Advanced launch outline: set `HEAD_IP`, `ETH_IF`, `IB_IF`, `MASTER_PORT=29501`, 
 
 ## Notes
 
-- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/3088315/nvidia/playbook-vllm-cluster/README.md (commit 3088315, 2026-10-23)
+- Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vllm-cluster/README.md (commit c2de3ce, 2026-12-18)
 - Supported: two Sparks for the CLI examples, 64 GB or 128 GB each (Last Updated 10/22/2026 added 64 GB). The README states the guided path covers two to four Sparks, but there is no worked command-line example for three or four; it has no Beginner path section.
 - Prerequisites: cluster per the Connect Multiple DGX Sparks playbook (ConnectX link; switch required for four Sparks), NVIDIA Sync on the laptop for Intermediate, Docker on each Spark, authenticated Hugging Face CLI on each Spark, `uv` on the head.
 - `spark-vllm-docker` (eugr/spark-vllm-docker) and the `eugr/spark-vllm-b12x` image are community, not NVIDIA, artifacts. Recipe `--setup` copies the image and model files to the worker; run `docker pull` first. Restart without `--setup`; use `uvx hf auth login` on the head if a download asks for access.
