@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/message-threads / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/message-threads / last verified: 2026-12-23 -->
 
 # Message threads (beta)
 
@@ -11,7 +11,7 @@ client = anthropic.Anthropic()
 
 # Turn 1: send the full conversation and create a thread
 first = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     system="You are a support agent for Acme. Keep replies short.",
@@ -23,7 +23,7 @@ first = client.beta.messages.create(
 # Turn 2: send only the new message and the id of the turn 1 response.
 # Leave out system and tools: the thread keeps them.
 second = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     cache_control={"type": "ephemeral"},
     messages=[
@@ -58,10 +58,12 @@ SDK helper (builds each request, adds the beta header, replays on 404, keeps the
 - Lifetime: plan for 5 minutes after the last stored response; the API may keep it longer but at most 1 hour, and deletes every thread no more than 1 hour after last use. A continue request that cannot proceed returns 404 `thread_not_found`: replay the full conversation (including the new messages) with `system` and `tools` in a new create request, then continue from the new id. Keep your own copy of every message; nothing tells you whether a turn was stored until the next continue.
 - The API does not store MCP server URLs, MCP authorization tokens, or the container `id`; send `mcp_servers` and `container` on every request that uses them.
 - To change a create-only or fixed field, start a new thread with the full conversation. On Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5, leave every `thinking` / `redacted_thinking` block out of the conversation in that new create request when `system` or `tools` changed (they would fail the prefix check).
-- Send only new messages on continue; do not resend earlier messages. If a response ends with `stop_reason: "pause_turn"`, resume with a continue request and `"messages": []`.
+- A response can stop with `schema_enforcement_failed` (a stream can end with an `error` event instead): do not run its tool calls and do not continue the thread; start a new thread with a create request that leaves that response out and ends with your last message (the SDK thread helper can keep it — remove it first).
+- Send only new messages on continue; the API does not check them against stored ones. If a response ends with `stop_reason: "pause_turn"`, resume with a continue request and `"messages": []`.
 - With server-side fallback, send `fallbacks` on every request of a thread or on none.
+- With Resumable Messages (beta), other steps apply after `max_tokens`, `server_timeout`, or `pause_turn`; see the official page.
 - Available on the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Claude in Microsoft Foundry (release notes 2026-11-02). Official page also covers prompt caching on a thread, streaming, data retention, and the SDK helper in more detail.
-- Source: https://platform.claude.com/docs/en/build-with-claude/message-threads (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/build-with-claude/message-threads (retrieved 2026-12-23)
 
 ## Related
 
