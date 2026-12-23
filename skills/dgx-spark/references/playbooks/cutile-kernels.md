@@ -4,11 +4,20 @@ Run cuTile kernel benchmarks, a Flash Multi-Head Attention (FMHA) build tutorial
 
 ## Signature / Usage
 
+Clone TileGym on the host:
+
+```bash
+mkdir -p ~/TileGym
+git clone https://github.com/NVIDIA/TileGym ~/TileGym
+cd ~/TileGym
+git checkout v1.3.0
+```
+
 ```bash
 docker pull nvcr.io/nvidia/cuda:13.2.0-devel-ubuntu22.04
 ```
 
-Launch an interactive session with GPU access; run the remaining commands inside this container, not on the host:
+Launch an interactive session with GPU access and the repository mounted; run the remaining commands inside this container, not on the host:
 
 ```bash
 docker run --gpus all -it --rm \
@@ -32,12 +41,10 @@ pip install --no-cache-dir --no-deps accelerate==1.13.0 && \
     pip install --no-cache-dir sentencepiece protobuf
 ```
 
-Clone and install TileGym:
+Install TileGym inside the container:
 
 ```bash
-git clone https://github.com/NVIDIA/TileGym
-cd TileGym
-git checkout v1.3.0
+cd /workspace/TileGym
 pip install .
 ```
 

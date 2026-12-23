@@ -18,10 +18,10 @@ pip install --no-deps unsloth unsloth_zoo bitsandbytes
 ```
 
 ```bash
-curl -O https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-unsloth/assets/test_unsloth.py
+curl -fsSLO https://raw.githubusercontent.com/NVIDIA/dgx-spark-playbooks/refs/heads/main/nvidia/playbook-unsloth/assets/test_unsloth.py
 ```
 
-Adapted (not in the official docs): an inspect step was added before running the script downloaded from the `main` branch.
+Adapted (not in the official docs): an inspect step was added before running the script downloaded from the `main` branch, and `curl -O` was changed to `curl -fsSLO` so that an HTTP error is not saved as the script.
 
 ```bash
 less test_unsloth.py
@@ -41,7 +41,7 @@ python test_unsloth.py
 
 - Requires Blackwell GPU and CUDA 13.0 or later (`nvcc --version`, for example 13.0 or 13.5); training runs inside the pinned PyTorch container
 - Supports 4-bit and 16-bit dynamic quantization, compatible with LLaMA/Mistral/Qwen/DeepSeek
-- Adapted from the official docs: a `less` inspect step was added between downloading `test_unsloth.py` from the mutable `main` branch and running it.
+- Adapted from the official docs: `curl -O` was changed to `curl -fsSLO`, and a `less` inspect step was added between downloading `test_unsloth.py` from the mutable `main` branch and running it.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-unsloth/README.md (commit c2de3ce, 2026-12-18)
 
 ## Related

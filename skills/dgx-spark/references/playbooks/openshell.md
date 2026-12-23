@@ -133,6 +133,7 @@ openshell sandbox create \
 
 - Requires DGX OS (Ubuntu 24.04 base) or compatible Linux, Docker with NVIDIA Container Toolkit, Python 3.12+, and network access for packages, images, and model weights. Estimated time 30 minutes plus model download; risk level Medium.
 - The playbook is validated against OpenShell v0.1.2 (Step 3 pins it with `OPENSHELL_VERSION`); behavior of `--upload` and `profile lint` is only confirmed against that release. If OpenShell is already installed, uninstall it first.
+- `PI_VERSION` defaults to `latest`; for a reproducible image, pass a fixed version with `docker build --build-arg PI_VERSION=<version>`
 - Step 11 (updating the `local-vllm` policy) is optional
 - Set up the inference backend with the vLLM playbook (single device) or the vLLM cluster playbook (cluster). Keep `--host 0.0.0.0` and port `8000` so sandboxes can reach the server (they use the `host.openshell.internal` alias, not `127.0.0.1`), and export `MODEL_HANDLE` as the exact model ID from `/v1/models`.
 - The sandbox default policy denies all outbound traffic not listed in an attached profile's `endpoints`; a prompt that fetches `https://example.com` is expected to fail. Diagnose with `openshell logs "$SANDBOX_NAME" --tail`.

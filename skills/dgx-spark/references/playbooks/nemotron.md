@@ -63,6 +63,7 @@ curl http://localhost:8000/v1/chat/completions \
 ## Notes
 
 - The server publishes port `8000` on every interface; use it only on a trusted network
+- `--allowed-local-media-path=/` lets API clients reference any file path inside the container, not on the host; the only host directory mounted here is `WEIGHTS`, read-only. Omit the option if you do not send local media files, or mount a dedicated media directory and set the option to it
 - Nemotron-3-Super uses LatentMoE, MTP, and Mamba-2 hybrid architecture; requires reasoning parser mount
 - Requires HF_TOKEN for gated models; adjust `--gpu-memory-utilization`/context length if OOM
 - Requires NVIDIA Container Toolkit and Docker with GPU access

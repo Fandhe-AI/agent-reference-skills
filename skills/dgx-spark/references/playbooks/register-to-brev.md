@@ -20,7 +20,7 @@ brev deregister --api-key "<your-api-key>"
 
 ## Notes
 
-- Do not share the API key or the generated registration command
+- Do not share the API key or the generated registration command. `--api-key` on the command line can be kept in shell history and is visible in the process list while the command runs; use a trusted single-user session
 - Requires an active NVIDIA Brev account and sudo access on the DGX Spark
 - Confirm that the device appears under **Compute** in the Brev UI with the name entered during registration
 - Verify SSH access from the client computer: install the Brev CLI, run `brev login`, select the same org with `brev org set <org>`, and connect with `brev shell <name>`

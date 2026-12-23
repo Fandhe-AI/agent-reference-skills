@@ -127,6 +127,7 @@ openshell policy get "$SANDBOX_NAME" --full
 
 - For an existing NemoClaw Classic (`v0`) sandbox with a running OpenShell gateway
 - The development agent keeps the network access granted by its policy, including package and model hosts allowed by the default Balanced tier; remove presets you can do without (`nemoclaw $SANDBOX_NAME policy remove <preset>`)
+- `tls: skip` does not turn off certificate verification: the OpenShell proxy relays the encrypted connection without terminating TLS, so the client in the sandbox still verifies the server. The cost is that OpenShell cannot inspect or filter the requests (https://docs.nvidia.com/openshell/latest/security/best-practices.md); keep the host and `binaries` lists minimal
 - Each custom preset endpoint needs an access mode and a `binaries` allow-list, otherwise the egress proxy answers `403`
 - `cron add` may report `scope upgrade pending approval`: find the request with `openclaw devices list`, approve it with `openclaw devices approve <request-id>`, and rerun. Cancel a job with `openclaw cron list --all` and `openclaw cron rm <job-id>` (run through `nemoclaw $SANDBOX_NAME exec --`)
 - Sandbox `chmod` only prevents accidental writes: the `sandbox` user owns the files and can change the mode. A kernel-enforced write boundary requires a custom OpenShell `filesystem_policy` at sandbox creation
