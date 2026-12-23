@@ -4,7 +4,7 @@ source: https://ai-sdk.dev/docs/ai-sdk-harnesses/ui
 
 # Harnesses with AI SDK UI
 
-Harness streams are compatible with AI SDK UI message streams: use `useChat()` on the client and stream a durable `HarnessAgent` from Next.js Route Handlers. The routes only store `sessionId`, `sandboxId`, and `runId`, so they survive serverless timeouts, page reloads, and background retries.
+Harness streams are compatible with AI SDK UI message streams: use `useChat()` on the client and stream a durable `HarnessAgent` from Next.js Route Handlers. The official routes only store `sessionId`, `sandboxId`, and `runId`, so they survive serverless timeouts, page reloads, and background retries.
 
 ## Signature / Usage
 
@@ -81,7 +81,36 @@ export async function storeSessionData(
 }
 ```
 
+`lib/chat-owner.ts` (used by every route below):
+
+Adapted (not in the official docs): records which user owns each chat ID; replace the map with persistent storage that claims an ID atomically and keeps the owner at least as long as its session data and sandbox.
+
+```ts
+const owners = new Map<string, string>();
+
+export async function claimChat(
+  chatId: string,
+  userId: string,
+): Promise<boolean> {
+  const owner = owners.get(chatId);
+  if (owner === undefined) {
+    owners.set(chatId, userId);
+    return true;
+  }
+  return owner === userId;
+}
+
+export async function isChatOwner(
+  chatId: string,
+  userId: string,
+): Promise<boolean> {
+  return owners.get(chatId) === userId;
+}
+```
+
 `app/api/chat/route.ts`:
+
+Adapted (not in the official docs): requires a signed-in user (`getSession` is your app's auth helper) and rejects a chat ID owned by another user.
 
 ```ts
 import { getHarnessErrorMessage } from '@ai-sdk/harness/agent';
@@ -92,11 +121,18 @@ import {
   type UIMessage,
 } from 'ai';
 import { agent } from '@/lib/agent';
+import { getSession } from '@/lib/auth';
+import { claimChat } from '@/lib/chat-owner';
 import { loadSessionData, storeSessionData } from '@/lib/session-store';
 
 export const maxDuration = 800;
 
 export async function POST(request: Request) {
+  const user = await getSession();
+  if (user == null) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   const body: {
     id?: string;
     messages: UIMessage[];
@@ -104,6 +140,10 @@ export async function POST(request: Request) {
 
   if (!body.id) {
     return new Response('Missing chat ID', { status: 400 });
+  }
+
+  if (!(await claimChat(body.id, user.userId))) {
+    return new Response('Forbidden', { status: 403 });
   }
 
   const existing = await loadSessionData(body.id);
@@ -206,14 +246,27 @@ With a durable `world`, two extra routes let users act while a turn is running: 
 
 `app/api/chat/prompt/route.ts`:
 
+Adapted (not in the official docs): requires a signed-in user and accepts only the owner of the chat ID.
+
 ```ts
 import { agent } from '@/lib/agent';
+import { getSession } from '@/lib/auth';
+import { isChatOwner } from '@/lib/chat-owner';
 import { loadSessionData } from '@/lib/session-store';
 
 export async function POST(request: Request) {
+  const user = await getSession();
+  if (user == null) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   const { id, prompt }: { id?: string; prompt?: string } = await request.json();
   if (!id || !prompt) {
     return new Response('Missing chat ID or prompt', { status: 400 });
+  }
+
+  if (!(await isChatOwner(id, user.userId))) {
+    return new Response('Forbidden', { status: 403 });
   }
 
   const stored = await loadSessionData(id);
@@ -229,14 +282,27 @@ export async function POST(request: Request) {
 
 `app/api/chat/steer/route.ts`:
 
+Adapted (not in the official docs): requires a signed-in user and accepts only the owner of the chat ID.
+
 ```ts
 import { agent } from '@/lib/agent';
+import { getSession } from '@/lib/auth';
+import { isChatOwner } from '@/lib/chat-owner';
 import { loadSessionData } from '@/lib/session-store';
 
 export async function POST(request: Request) {
+  const user = await getSession();
+  if (user == null) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   const { id, prompt }: { id?: string; prompt?: string } = await request.json();
   if (!id || !prompt) {
     return new Response('Missing chat ID or prompt', { status: 400 });
+  }
+
+  if (!(await isChatOwner(id, user.userId))) {
+    return new Response('Forbidden', { status: 403 });
   }
 
   const stored = await loadSessionData(id);
@@ -321,6 +387,8 @@ export async function storeSessionData(
 
 `app/api/chat/route.ts`:
 
+Adapted (not in the official docs): requires a signed-in user (`getSession` is your app's auth helper) and rejects a chat ID owned by another user.
+
 ```ts
 import { getHarnessErrorMessage } from '@ai-sdk/harness/agent';
 import {
@@ -330,12 +398,23 @@ import {
   type UIMessage,
 } from 'ai';
 import { agent } from '@/lib/agent';
+import { getSession } from '@/lib/auth';
+import { claimChat } from '@/lib/chat-owner';
 import { loadSessionData, storeSessionData } from '@/lib/session-store';
 
 export async function POST(request: Request) {
+  const user = await getSession();
+  if (user == null) {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   const body: { id?: string; messages: UIMessage[] } = await request.json();
   if (!body.id) {
     return new Response('Missing chat ID', { status: 400 });
+  }
+
+  if (!(await claimChat(body.id, user.userId))) {
+    return new Response('Forbidden', { status: 403 });
   }
 
   const chatId = body.id;
@@ -369,7 +448,7 @@ export async function POST(request: Request) {
 ## Notes
 
 - Stability: harness packages are experimental.
-- Security (not part of the official examples): the chat, prompt, and steer routes use the client-supplied `id` to select the session and sandbox without authentication or an ownership check. Add both before exposing them; the examples do not include them.
+- Security (adapted from the official examples): the official chat, prompt, and steer routes select the session and sandbox from the client-supplied `id` without authentication or an ownership check. The routes here add both; `getSession` from `@/lib/auth` is your app's auth helper and returns `{ userId }` or `null`. The official client uses the fixed id `'example-chat'`, which only its first user can claim, so use a unique, unguessable chat ID per conversation.
 - If the World implementation does not encrypt storage by default, configure encryption. When persisting checkpoints, set `WORKFLOW_ENCRYPTION_SECRET` to a 32-byte base64 secret (for example, `openssl rand -base64 32`) shared by all processes that export and resume them.
 - With `HarnessV1` adapters the V1 API still applies; see [Migrating from V1 to V2](./harness-migration-v1-to-v2.md).
 - Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/ui (ai@7.1.19, retrieved 2026-12-24)

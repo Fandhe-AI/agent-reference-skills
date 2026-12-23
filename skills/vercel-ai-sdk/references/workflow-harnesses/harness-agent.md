@@ -319,17 +319,15 @@ const result = await agent.generate({
 
 ### Stop conditions
 
-Adapted (not in the official docs): `stepCountIs` in the official example is replaced by `isStepCount`, its current name.
-
 ```ts
-import { isStepCount } from 'ai';
+import { stepCountIs } from 'ai';
 
 const agent = new HarnessAgent({
   id: 'budgeted-assistant',
   harness: claudeCode,
   world,
   getSandboxSession,
-  stopWhen: isStepCount(5),
+  stopWhen: stepCountIs(5),
 });
 
 let result = await agent.generate({
@@ -477,7 +475,7 @@ console.log(second.text);
 - Stability: harness packages are experimental.
 - Session logs and rotated credentials are stored in the `world`. If the World implementation does not encrypt storage by default, configure encryption on it.
 - With `HarnessV1` adapters the V1 API still applies; see [Migrating from V1 to V2](./harness-migration-v1-to-v2.md).
-- The stop-condition example is adapted: the official page imports `stepCountIs`, which `ai` keeps as a deprecated alias of `isStepCount`.
+- The stop-condition example is verbatim from the official page and imports `stepCountIs`, which `ai` keeps as a deprecated alias of `isStepCount`.
 - Source inconsistency: this page lists `auth` as `'auto'`, `'ai-gateway'`, `'direct'`, or a custom resolver, while the migration guide also lists `'login'` and an object form. The `@ai-sdk/harness` 2.0.13 types accept the modes `'auto'`, `'ai-gateway'`, `'direct'`, `'login'`, an object (`mode`, `provider`, `env`, `readHostUserCredentials`, `onCredentialsRefresh`), or a resolver function.
 - Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent (ai@7.1.19, retrieved 2026-12-24)
 - Distance: for Claude Code / Codex CLIs themselves see anthropic-claude-code* / anthropic-agent-sdk / openai-codex; for the in-memory loop agent see openai-agents or `ToolLoopAgent` in this skill.
