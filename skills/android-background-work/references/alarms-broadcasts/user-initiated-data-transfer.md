@@ -1,6 +1,6 @@
 # User-Initiated Data Transfer Jobs
 
-`JobScheduler` job type (Android 14 / API 34+) for user-initiated, long-running data transfers (e.g. large file downloads/uploads) that must start immediately and run under a mandatory foreground notification rather than waiting for standard `JobScheduler` constraints.
+`JobScheduler` job type (Android 14 / API 34+) for user-initiated, long-running data transfers (e.g. large file downloads/uploads) that require a notification. After all constraints are met, the OS can execute the job, subject to system health restrictions; unlike regular jobs, it is unaffected by App Standby Buckets quotas.
 
 ## Signature / Usage
 
@@ -81,7 +81,7 @@ class CustomTransferService : JobService() {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `JobInfo.Builder.setUserInitiated(boolean)` | builder method | `false` | Marks the job as user-initiated data transfer (UIDT); requires API 34+. The job runs immediately rather than waiting on standard `JobScheduler` scheduling constraints. |
+| `JobInfo.Builder.setUserInitiated(boolean)` | builder method | `false` | Marks the job as user-initiated data transfer (UIDT); requires API 34+. After all constraints are met, the OS can execute the job, subject to system health restrictions; it is unaffected by App Standby Buckets quotas. |
 | `JobService.setNotification(params, notificationId, notification, notificationPolicy)` | method | — | Must be called within about 10 seconds of `onStartJob()` starting, or the system treats the job like it never posted a required notification. |
 | `JobService.JOB_END_NOTIFICATION_POLICY_DETACH` | constant | — | Leaves the notification visible/detached from the job's lifecycle after the job ends. |
 | `JobParameters.getStopReason()` | method | — | Returns the `STOP_REASON_*` int explaining why the system stopped the job; call from `onStopJob()` to log/handle the interruption. |
