@@ -1,6 +1,6 @@
 # Cron Jobs
 
-Schedule tasks to run automatically with natural language or cron expressions. Hermes exposes cron management through a single `cronjob_manage` tool (agent-facing call shape `cronjob(action=...)`) instead of separate schedule/list/remove tools. The gateway daemon ticks the scheduler every 60 seconds and runs due jobs in fresh isolated agent sessions.
+Schedule tasks to run automatically with natural language or cron expressions. Hermes exposes cron management through a single `cronjob_manage` tool (agent-facing call shape `cronjob_manage(action=...)`; older sessions may use the alias `cronjob`) instead of separate schedule/list/remove tools. The gateway daemon ticks the scheduler every 60 seconds and runs due jobs in fresh isolated agent sessions.
 
 ## Signature / Usage
 
@@ -17,14 +17,14 @@ hermes cron create "every 1h" "Use both skills and combine the result" \
 ```
 
 ```python
-cronjob(action="create", ...)
-cronjob(action="list")
-cronjob(action="update", job_id="...")
-cronjob(action="pause", job_id="...")
-cronjob(action="resume", job_id="...")
-cronjob(action="run", job_id="...")
-cronjob(action="cancel", job_id="...")
-cronjob(action="remove", job_id="...")
+cronjob_manage(action="create", ...)
+cronjob_manage(action="list")
+cronjob_manage(action="update", job_id="...")
+cronjob_manage(action="pause", job_id="...")
+cronjob_manage(action="resume", job_id="...")
+cronjob_manage(action="run", job_id="...")
+cronjob_manage(action="cancel", job_id="...")
+cronjob_manage(action="remove", job_id="...")
 ```
 
 ## Schedule formats
@@ -44,7 +44,7 @@ Times accept `9am`, `9:30pm`, `14:00`, bare 24-hour hours (`at 7`), `noon`, `mid
 | One-shot (`in 30m`, timestamp) | 1 (runs once) |
 | Interval / cron expression | forever |
 
-Override with `repeat=5` on `cronjob(action="create", ...)`.
+Override with `repeat=5` on `cronjob_manage(action="create", ...)`.
 
 ## CLI / chat commands
 
@@ -99,6 +99,36 @@ Edit flags: `--schedule`, `--prompt`, `--skill` (repeated replaces list), `--add
 | `pinned` | bool | Lock the current main model onto the job (agent may set only when the user asks). |
 | `paused` / `paused_reason` | bool / string | Create paused (canary). |
 
+### Remember a cursor between runs
+
+Use a job's notepad for small pieces of state, such as the last processed issue ID. Use the **job ID** from `hermes cron list`, not its display name:
+
+```bash
+hermes cron notepad JOB_ID set cursor 42
+hermes cron notepad JOB_ID get cursor
+hermes cron notepad JOB_ID list
+hermes cron notepad JOB_ID delete cursor
+```
+
+A scheduled agent sees nonempty notes in its prompt. Don't store secrets here. Advance the cursor only after processing succeeds. Each value can hold 16 KiB of UTF-8 text, with 64 KiB total per job including keys. Removing the job clears its notes.
+
+The Markdown files under `cron/output/JOB_ID/` are separate from notes and execution history. Hermes keeps the newest 50 per job by default. Set `cron.output_retention` to a nonpositive number only if you manage cleanup yourself.
+
+To re-arm a one-shot job, use `hermes cron resume JOB_ID --at 2030-01-01T09:00:00Z` with your desired future timestamp, **or** `hermes cron resume JOB_ID --run-now`. This changes the scheduled run, unlike a manual test fire.
+
+### Jitter
+
+Jobs that share a cron schedule all start in the same second, which can trip a provider's rate limit. `--jitter-seconds N` (0–3600) starts each scheduled run of that job a fixed 0–N seconds after its slot:
+
+```bash
+hermes cron edit nightly-digest --jitter-seconds 300   # start somewhere in the first 5 minutes
+hermes cron edit nightly-digest --jitter-seconds 0     # back to starting on time
+```
+
+The delay is never early and never moves the schedule: the 09:00 run is still the 09:00 run, the next one is still at its usual time, and each job keeps the same delay for a given slot across gateway restarts (it comes from the job, the slot and a random value stored once per profile). It is capped below the job's catch-up window, so a delayed run is never counted as missed. Until its delay passes the job simply is not due yet, so `hermes cron cancel` has nothing to stop and `hermes cron pause` still applies.
+
+The agent sets the same thing with the `jitter_seconds` field of the `cronjob_manage` tool. Only cron-expression schedules are spread: one-shot reminders and `every` intervals run exactly, manual runs (`hermes cron run`, Run now) start immediately, and a job fired by an external scheduler provider is not delayed again.
+
 ## Delivery targets
 
 | Option | Description |
@@ -112,7 +142,7 @@ Edit flags: `--schedule`, `--prompt`, `--skill` (repeated replaces list), `--add
 | `all` | Every connected home channel, resolved at fire time |
 | `telegram,discord`, `origin,all` | Comma-separated fan-out (de-duplicated by platform, chat_id, thread_id) |
 
-The agent's final response is delivered automatically; the agent does not send messages itself. `[SILENT]` as the whole response suppresses delivery of a successful run (output still saved locally). `[CRON_FAILURE]` alone on the first line declares the run failed. Output is wrapped with a "Cronjob Response" header/footer unless `cron.wrap_response: false`.
+The agent's final response is delivered automatically; the agent does not send messages itself. For a successful run, a reply of just `[SILENT]` suppresses delivery; the bracketed marker also works at the start of the response or on its own last line, but a mention inside a sentence does not (output still saved locally). `[CRON_FAILURE]` alone on the first line declares the run failed. Output is wrapped with a "Cronjob Response" header/footer unless `cron.wrap_response: false`.
 
 ## Config keys (`~/.hermes/config.yaml`, `cron:`)
 
@@ -139,18 +169,18 @@ The agent's final response is delivered automatically; the agent does not send m
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/cron (pinned to v1.0.3, retrieved 2026-12-13)
-- Per-job timezone (v0.23): `--timezone <IANA zone>` pins the cron expression to that zone's wall clock (stays at 09:00 across that zone's DST changes); omit it (or `--timezone ""` on edit) to inherit the agent `timezone:` (one agent can serve several markets). The run-time line the job's prompt carries (`[CURRENT RUN TIME: ...]`) is stated in the pinned zone, and `hermes cron list`, `/cron list` and `cronjob(action="list")` show the pinned zone next to the schedule. An offset-less one-shot timestamp is read in the job's zone; one with its own offset is already an instant. Changing the zone recomputes `next_run_at` at once. No effect on `interval` jobs.
+- Source: https://hermesagent.com/docs/user-guide/features/cron (pinned to v1.0.3, retrieved 2026-12-13; tool name, `[SILENT]` rule, notepad and jitter updated to v1.0.8, 2026-12-23)
+- Per-job timezone (v0.23): `--timezone <IANA zone>` pins the cron expression to that zone's wall clock (stays at 09:00 across that zone's DST changes); omit it (or `--timezone ""` on edit) to inherit the agent `timezone:` (one agent can serve several markets). The run-time line the job's prompt carries (`[CURRENT RUN TIME: ...]`) is stated in the pinned zone, and `hermes cron list`, `/cron list` and `cronjob_manage(action="list")` show the pinned zone next to the schedule. An offset-less one-shot timestamp is read in the job's zone; one with its own offset is already an instant. Changing the zone recomputes `next_run_at` at once. No effect on `interval` jobs.
 - Catch-up (v0.23): a missed cron occurrence runs late only inside a window of half the job's period, clamped to 2 minutes-2 hours; `--grace-minutes` (0-1440; `0` never catches up; `""` restores the computed window) overrides it per job and only applies to cron expressions. `--catch-up on|off` (agent tool `catch_up: true|false`; Desktop editor "Missed runs") overrides `cron.catch_up_missed` per job, beats `--grace-minutes`, and makes a one-shot fire once late instead of being dropped after its 120-second grace. Every passed-over slot is booked as a `missed ×N` row in the execution ledger (visible in `hermes cron runs <job>` and run history).
 - `hermes cron cancel <job>` (v0.23) stops only the current run; the job stays enabled and its next fire is unchanged. Script jobs get the whole process tree terminated (`SIGTERM` to the process group, then `SIGKILL` after a grace period); agent jobs have the turn interrupted at its next checkpoint. It is a request recorded against the run's execution id; the run books a `cancelled` row with its reason, sends no failure notice and does not count toward the failure streak. Also `POST /api/cron/jobs/{id}/cancel`, the agent's `cronjob_manage` action `cancel`, and **Stop** in the Desktop job header. Removing a job cancels its live run ("job removed while running"). Cancelling an idle job is a no-op; a cancel cannot roll back side effects.
-- `hermes cron run` (v0.23) is an extra fire: the scheduled run still happens and the `repeat` count is not spent; it exits nonzero for a known synchronous execution failure (background dispatch is not a terminal verdict). `hermes cron tick` runs one scheduler pass and exits but never starts a gateway: with none running, agent jobs are skipped with a logged reason (in `hermes cron list`) without advancing or penalising their schedule, and fire on the next tick after `hermes gateway start`; `no_agent` script jobs still run from a bare tick.
+- `hermes cron run` requests a real run now, not a dry run (v1.0.8). It is an extra fire (v0.23): the scheduled run still happens and the `repeat` count is not spent; it exits nonzero for a known synchronous execution failure (background dispatch is not a terminal verdict). `hermes cron tick` runs one scheduler pass and exits but never starts a gateway: with none running, agent jobs are skipped with a logged reason (in `hermes cron list`) without advancing or penalising their schedule, and fire on the next tick after `hermes gateway start`; `no_agent` script jobs still run from a bare tick.
 - Admission recovery (v0.23): agent-backed runs keep their fire identity until output and a durable delivery handoff are recorded; the scheduler reconciles unfinished receipts each tick (also after an owner restart), hands a known terminal result to the delivery queue without re-running the agent, and leaves delivery interrupted after a send claim `unknown` (not retried). An interrupted execution or an unfindable prepared fire stays paused for operator review; paused jobs are never auto-resumed.
 - Bot Chat delivery: admitted to the target agent's running gateway; an agent with no Bot Chat gets one on first delivery. If that gateway is not running, or refuses the delivery for its own state (draining for a restart or update, compression busy, a full queue), nothing was handed over: the output is parked under its receipt ID in `cron/bot_chat_pending/` and a later tick hands it to the gateway once (oldest first), and the run shows `delivery_queued` meanwhile; a refusal about the delivery itself (for example a permission error) is recorded `delivery_failed` with the reason and is not retried. Cron never starts its own Bot Chat turn. For agent jobs the run settles to `ok` once the gateway hands the send to the bot (accepted, not answered; `last_delivery_queued` keeps the receipt) and a refused hand-off settles to `delivery_failed`; script-only (`no_agent`) deliveries stay `delivery_queued`. The `hermes chat -c "Bot Chat"` fallback of v0.22 is gone; the `cron/bot_chat_pending/` directory is now the park-and-retry lane described above (v1.0.0 docs).
 - Script jobs (v0.23): `script` is always a file, never a command line; `--script "echo hi"` is refused at creation (write it to `~/.hermes/scripts/hi.sh` and pass `hi.sh`).
 - Cron-run sessions cannot create more cron jobs unless `cron.allow_agent_scheduling: true`; then `deliver: origin` is resolved at create time to the creating job's concrete target.
 - Each run model: per-job pin, `cron.model`, main model at fire time. Per-job reasoning effort (`none` ... `ultra`) via `--reasoning-effort`; not exposed on the agent tool. A pinned job never falls back to `fallback_providers`; credential-pool rotation applies to all jobs.
 - No-agent example: `hermes cron create "every 5m" --no-agent --script memory-watchdog.sh --deliver telegram --name "memory-watchdog"`. Empty stdout = silent tick; non-zero exit or timeout = error alert; `{"wakeAgent": false}` on the last stdout line skips the agent (default `true`). `.sh`/`.bash` run under bash, others under the current Python interpreter; subprocess env is sanitized. Credentials go through `terminal.env_passthrough` (Hermes-managed provider credentials cannot be declared).
-- `cronjob(action="run")` is asynchronous (returns a handle; result re-enters the conversation); an optional `prompt` adds one-shot `## Run Context`. CLI `hermes cron run`, `hermes -z`, cron child sessions and Kanban workers run synchronously.
+- `cronjob_manage(action="run")` is asynchronous (returns a handle; result re-enters the conversation); an optional `prompt` adds one-shot `## Run Context`. CLI `hermes cron run`, `hermes -z`, cron child sessions and Kanban workers run synchronously.
 - Storage: `~/.hermes/cron/jobs.json`, outputs `~/.hermes/cron/output/{job_id}/{timestamp}.md`, execution ledger `~/.hermes/cron/executions.db` (states `claimed` / `running` / `completed` / `failed` / `unknown`; unknown attempts are never rerun). Not an exactly-once guarantee. Manage jobs via tool / CLI / `/cron`, not by editing `jobs.json`. Lock file `~/.hermes/cron/.tick.lock`.
 - `last_status: delivery_failed` is distinct from `ok` and does not count toward `failure_streak`; adapters without positive send evidence are recorded as `last_delivery_unverified`.
 - Quota hold: when a subscription provider reports a closed usage window with a retry-after hint, the job is parked (`quota_hold_until`) with one alert.
@@ -170,7 +200,7 @@ hermes cron edit <job_id> --wrap-response                               # force 
 hermes cron edit <job_id> --inherit-wrap-response                       # follow the global setting again
 ```
 
-  Through the `cronjob` tool set `wrap_response` to `on`, `off` or `inherit` (omitting it keeps the job's current setting; a new job inherits). The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
+  Through the `cronjob_manage` tool set `wrap_response` to `on`, `off` or `inherit` (omitting it keeps the job's current setting; a new job inherits). The dashboard API accepts `true`, `false` or `null` (inherit); any other value, including the string `"false"`, is rejected rather than stored.
 - A shipped agent distribution can carry both kinds of job in one `cron/jobs.json`: jobs that pin `timezone` fire on that zone's wall clock for every installer, jobs without it follow each user's own `timezone:`. Leave `timezone:` out of the shipped `config.yaml` if users should keep their own zone (`hermes profile update` preserves a user's `config.yaml` by default). Install and update reject a shipped job whose `timezone` is not an IANA zone and name the job; give every shipped job a stable `id`, because update matches on it:
 
 ```json
