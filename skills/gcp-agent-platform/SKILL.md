@@ -185,7 +185,7 @@ skills/gcp-agent-platform/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-27 / 2026-12-23（IAM roles-permissions の機械生成ページ。手書きページが引く出典の取得日は各ページの Notes）
+- 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM roles-permissions の機械生成ページ。手書きページが引く出典の取得日は各ページの Notes）
 - gcloud は 593.0.0 の help（版は各ページに記載。596.0.1 の分は取得 2026-12-23）、REST は `google-api-python-client` 同梱の Discovery document（v2.202.0 / v2.204.1、commit `ff24987` / `e891d4c`）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - SDK 名の照合に使った版（PyPI wheel）: google-genai 3.6.1、google-cloud-agentplatform 2.10.0、google-cloud-aiplatform 2.10.0、google-adk 2.15.0
