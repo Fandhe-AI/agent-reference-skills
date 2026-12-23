@@ -143,6 +143,7 @@ All hook handler types share the generics `<RawServer, RawRequest, RawReply, Req
 
 ## Notes
 
+- At v5.12.10, `types/hooks.d.ts` types the `onRouteHookHandler` options as `RouteOptions & { routePath, path, prefix, isGeneratedHeadRoute }`, which is more than `Reference/TypeScript.md` lists. Source: https://github.com/fastify/fastify/blob/v5.12.10/types/hooks.d.ts
 - `FastifyPlugin` (unparameterized) is deprecated; use `FastifyPluginCallback` or `FastifyPluginAsync` instead, since `FastifyPlugin` cannot correctly infer types for async functions.
 - `FastifyRequestContext` / `FastifyReplyContext` are documented upstream as potentially incomplete.
 - `onErrorHookHandler`'s `done` callback does not accept an error argument, unlike the other lifecycle hooks.

@@ -8,10 +8,10 @@ The first parameter of the handler function is `Request`. Request is a core Fast
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the upstream example logs `request.body`, `request.headers`, and `request.raw` wholesale; narrowed here (see Notes).
+
 ```js
 fastify.post('/:params', options, function (request, reply) {
-  // Destructure to reference the available properties; avoid logging
-  // request.body / request.headers / request.raw wholesale (see Notes).
   const { body, query, params, headers } = request
   console.log(request.server)
   console.log(request.id)
@@ -55,7 +55,7 @@ fastify.post('/:params', options, function (request, reply) {
 | `port` | The port parsed from `request.host`, which may refer to the port the server is listening on. It is `null` when the host does not include a port. |
 | `protocol` | The protocol of the incoming request (`https` or `http`). From `socket.encrypted` (or `X-Forwarded-Proto` when `trustProxy` is enabled). It is `undefined` when the underlying socket is not available. |
 | `method` | The method of the incoming request. |
-| `url` | The URL of the incoming request. |
+| `url` | The raw request target of the incoming request. It is not percent-decoded or normalized (see [`.url`](#url)). |
 | `originalUrl` | Similar to `url`, allows access to the original `url` in case of internal re-routing. |
 | `mediaType` | The media type extracted from `Content-Type` header. `undefined` if the header is missing. |
 | `is404` | `true` if request is being handled by 404 handler, `false` otherwise. |
@@ -81,7 +81,16 @@ request.headers = {
 }
 ```
 
-This adds new values accessible via `request.headers.foo` (and `request.headers.baz`). Standard request headers remain accessible via `request.raw.headers`. For performance reasons, `Symbol('fastify.RequestAcceptVersion')` may be added to headers on `not found` routes.
+This adds new values accessible via `request.headers.foo` (and `request.headers.baz`). Standard request headers remain accessible via `request.raw.headers`. For performance reasons, `Symbol('fastify.RequestAcceptVersion')` may be added to the raw request (`request.raw`) on `not found` routes.
+
+### .url
+
+The raw request target of the incoming request. It is not percent-decoded or
+normalized, so it can differ from the matched route (for example `/%61dmin` is
+routed to `/admin`, and an absolute-form target such as
+`http://example.com/admin` is kept whole). Use
+`request.routeOptions.url`, available from `onRequest`
+onward, for the matched route path.
 
 ### .validationError
 
@@ -138,6 +147,17 @@ console.log(validate({ hello: 'world' })) // false
 console.log(validate.errors) // validation errors
 ```
 
+The schema is compiled as given, and the returned function validates whatever
+data is passed to it. Unlike a route `headers` schema, header names are not
+[normalized to lowercase](../validation-serialization/schema-basics.md#header-name-case),
+even when `httpPart` is `'headers'`. Node.js exposes `request.headers` with
+lowercase names, so a schema used to validate them must write header names in
+lowercase (for example `required: ['x-api-key']`, not
+`required: ['X-Api-Key']`). Otherwise assertions such as `dependencies` or a
+`propertyNames` deny-list never match and are silently skipped. To reuse the
+normalized validator of the route `headers` schema, call
+`request.validateInput(data, 'headers')`.
+
 Compiled functions are cached by schema reference. If schema properties need to change, create a new schema object rather than mutating the existing one, otherwise the cached (stale) validator is reused.
 
 ### .validateInput(data, [schema | httpPart], [httpPart])
@@ -151,10 +171,13 @@ request.validateInput({ foo: 'bar' }, {
 request.validateInput({ hello: 'world' }, 'query') // false
 ```
 
+A schema compiled at request time by this function is not header-name normalized; see [.compileValidationSchema](#compilevalidationschemaschema-httppart).
+
 ## Notes
 
 - The upstream example logs `request.headers` / `request.body` wholesale; it is narrowed here because those carry `Authorization`, `Cookie`, and user data — use Pino `redact` for anything sensitive that must be logged.
 - The upstream doc's prose says the example's `set()` call adds a value "accessible via `request.headers.bar`", but the example assigns `foo` and `baz` keys (not `bar`); this appears to be an inconsistency in the upstream source, so the accessor names in the example above have been corrected to `foo` / `baz`.
+- Security: `request.url` is the raw request target and is neither percent-decoded nor normalized, so it can differ from the matched route (for example `/%61dmin` is routed to `/admin`). Do not use it for authorization decisions; use `request.routeOptions.url` instead.
 - Security: `request.params`, `request.query`, `request.headers`, and `request.body` are untrusted network input. Route parameter values are percent-decoded before the handler runs, so a segment like `..%2ffile` becomes `../file` in `request.params`. Do not use parameter values as filesystem paths, template names, or redirect targets without validating or containing them. Prefer `@fastify/static` (or `reply.sendFile`) for serving files from a root directory.
 - `request.ip`, `request.ips`, `request.host`, `request.hostname`, `request.port`, and `request.protocol` come from request metadata (socket and/or forwarding headers) and must also be treated as untrusted input if used in security-sensitive decisions.
 - The `request.headers` setter is additive, so it cannot be used to remove a header, and a `headers` schema validator's synchronous `{ value }` result is applied through this same setter. `request.headers` is therefore the incoming request's headers (plus any additive values), not a sanitized or authoritative view; to get an allow-listed header subset, build it explicitly from the validated data or from `request.raw.headers`.
@@ -171,7 +194,7 @@ request.validateInput({ hello: 'world' }, 'query') // false
   // v5: Object.hasOwn(req.params, 'name')
   ```
 
-- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.8/docs/Reference/Request.md (tag v5.12.8, fetched 2026-11-14)
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Request.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

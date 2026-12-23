@@ -32,7 +32,7 @@ const fastify = require('fastify')({
 | `forceCloseConnections` | `"idle"` if supported, else `false` | On `close()`, destroy persistent sockets: `"idle"` (idle only), `true` (all), `false` (none). |
 | `maxRequestsPerSocket` | `0` (no limit) | Max HTTP/1.1 requests per socket before closing keep-alive. Requires Node >= v16.10.0. |
 | `requestTimeout` | `0` (no limit) | Max ms to receive the entire request. Requires Node >= v14.11.0. Recommended non-zero without a reverse proxy. |
-| `handlerTimeout` | `0` (no timeout) | Max ms for the full route lifecycle (routing through serialization). Sends `503` and aborts `request.signal` on expiry. Overridable per-route; cooperative (`FST_ERR_HANDLER_TIMEOUT`). |
+| `handlerTimeout` | `0` (no timeout) | Max ms for the full route lifecycle (routing through serialization). Sends `503` and aborts `request.signal` on expiry. Overridable per-route; cooperative (`FST_ERR_HANDLER_TIMEOUT`). Must be at most `2147483647`, the longest delay a Node.js timer supports. |
 | `bodyLimit` | `1048576` (1MiB) | Max payload bytes accepted; exceeding triggers `FST_ERR_CTP_BODY_TOO_LARGE`. |
 | `onProtoPoisoning` | `'error'` | Action on `__proto__` in parsed JSON: `'error'`, `'remove'`, `'ignore'` (via secure-json-parse). |
 | `onConstructorPoisoning` | `'error'` | Action on `constructor` in parsed JSON: `'error'`, `'remove'`, `'ignore'`. |
@@ -43,8 +43,8 @@ const fastify = require('fastify')({
 | `serverFactory` | — | Custom `(handler, opts) => server` function providing a Node HTTP-API-compatible server. |
 | `requestIdHeader` | `false` | Header name used to read the request id. `true` uses `"request-id"`; empty string forces `false`. |
 | `requestIdLogLabel` | `'reqId'` | **Deprecated**, use `logController`. Label for request identifier in logs. |
-| `genReqId` | increasing integer or `request-id` header | `(rawReq) => id` function generating request ids. Not called if `requestIdHeader` value is present. |
-| `trustProxy` | `false` | Trust `X-Forwarded-*` headers: `true`/`false`, IP/CIDR string or array, or `(address, hop) => boolean`. Affects `request.ip`/`ips`/`host`/`protocol`. Only enable behind a trusted reverse proxy — otherwise these headers can be spoofed by any client to bypass IP-based auth/rate limiting; prefer an explicit IP/CIDR list over `true`. |
+| `genReqId` | `'req-'` + incrementing base-36 counter | `(rawReq) => id` function generating request ids. The request header is used instead only when `requestIdHeader` is set. |
+| `trustProxy` | `false` | Trust `X-Forwarded-*` headers: `true`/`false`, IP/CIDR string or array (the names `loopback`, `linklocal`, `uniquelocal` are also accepted; host names such as `'localhost'` throw `invalid IP address`), or `(address, hop) => boolean`. Affects `request.ip`/`ips`/`host`/`protocol`. Only enable behind a trusted reverse proxy — otherwise these headers can be spoofed by any client to bypass IP-based auth/rate limiting; prefer an explicit IP/CIDR list over `true`. |
 | `pluginTimeout` | `10000` | Max ms for a plugin to load (avvio `timeout`). `0` disables. |
 | `exposeHeadRoutes` | `true` | Auto-creates a sibling `HEAD` route for each `GET` route (define custom `HEAD` first to override). |
 | `return503OnClosing` | `true` | Requests arriving after `close()` get `503` + `Connection: close`; `false` processes them normally but still closes the connection. |
@@ -58,11 +58,15 @@ const fastify = require('fastify')({
 
 ## Notes
 
+- `handlerTimeout`: Once the timeout has fired, the response the handler was producing is discarded: a payload still going through its `preSerialization` or `onSend` hooks is dropped, and so is whatever the handler returns or throws afterwards. A stream that is dropped this way is destroyed. The one exception is an error whose `onError` hooks are still running when the timeout fires: `request.signal` is aborted, but that error is sent instead of the 503.
+- Before v5.12.9, `handlerTimeout` firing while `onError` / `onSend` / `preSerialization` hooks or the handler were still running could crash the process ([GHSA-fqjj-x8w6-f5vq](https://github.com/fastify/fastify/security/advisories/GHSA-fqjj-x8w6-f5vq)).
 - `querystringParser` is also exposed as a Factory-level option name but its examples use the `routerOptions: { querystringParser }` nesting; see `router-options.md`.
 - `handlerTimeout` and `logController` are Fastify v5 additions (not present in the v4 top-level options list); `disableRequestLogging` and `requestIdLogLabel` are deprecated in favor of `logController` and scheduled for removal in `fastify@6`.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 
 - [Router Options](./router-options.md)
+- [LogController](../errors-logging/log-controller.md)
 - [Instance Handlers](./instance-handlers.md)
 - [Instance Content Type](./instance-content-type.md)

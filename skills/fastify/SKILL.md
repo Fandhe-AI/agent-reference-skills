@@ -10,7 +10,7 @@ user-invocable: false
 
 # Fastify API リファレンス
 
-Fastify — Node.js ネイティブの高速 HTTP サーバーフレームワーク（対象バージョン v5.12.8）。
+Fastify — Node.js ネイティブの高速 HTTP サーバーフレームワーク（対象バージョン v5.12.10）。
 encapsulation されたプラグインツリー・decorators・ライフサイクルフック・JSON Schema ベースの
 validation/serialization を中核とする API 設計・実装時に参照する。
 
@@ -117,6 +117,7 @@ skills/fastify/
       error-handling.md
       fastify-error-codes.md
       logging.md
+      log-controller.md
     guides/
       README.md
       testing.md
@@ -175,7 +176,7 @@ skills/fastify/
 | `fastify.register`、encapsulation、`fastify-plugin`、decorators、Express 互換 middleware | plugins | [references/plugins/README.md](references/plugins/README.md) |
 | JSON Schema + Ajv、response シリアライズ、Type Providers (TypeBox/Zod)、fluent-schema | validation-serialization | [references/validation-serialization/README.md](references/validation-serialization/README.md) |
 | TypeScript 型付け、ルートジェネリクス、プラグインの型、型補完 | typescript | [references/typescript/README.md](references/typescript/README.md) |
-| エラーハンドリング、`FST_ERR_*` コード一覧、Pino ロガー接続 | errors-logging | [references/errors-logging/README.md](references/errors-logging/README.md) |
+| エラーハンドリング、`FST_ERR_*` コード一覧、Pino ロガー接続、`LogController` | errors-logging | [references/errors-logging/README.md](references/errors-logging/README.md) |
 | テスト、サーバーレスデプロイ、DB 連携、ベンチマーク、v3/v4/v5 移行ガイド | guides | [references/guides/README.md](references/guides/README.md) |
 | 典型的な使い方を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

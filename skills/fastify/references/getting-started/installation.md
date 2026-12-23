@@ -18,7 +18,10 @@ yarn add fastify
 
 ## Notes
 
-- Target version for this skill: v5.12.8
+- Target version for this skill: v5.12.10
+- Security releases: upgrade to 5.12.10 or later.
+  - [v5.12.9](https://github.com/fastify/fastify/releases/tag/v5.12.9): GHSA-xf8g-mcp2-r5vm (authentication bypass on early client disconnect during an `async` hook), GHSA-5jx6-q7gq-p2vm (memory amplification from tiny request body chunks), GHSA-fqjj-x8w6-f5vq (crash on `handlerTimeout` with pending hooks), GHSA-5qj4-j8jg-phhx (header validation bypass via a header schema with a registered `$id`).
+  - [v5.12.10](https://github.com/fastify/fastify/releases/tag/v5.12.10): GHSA-7qrp-hgc9-5878 (HTTP/2 stream payload leak).
 - If using ECMAScript Modules (ESM), add `"type": "module"` to `package.json`:
 
   ```json

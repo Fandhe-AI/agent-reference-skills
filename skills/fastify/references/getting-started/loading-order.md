@@ -42,7 +42,9 @@ If a plugin should apply only to a subset of routes, replicate the same structur
 
 ## Notes
 
+- You can load every plugin in a directory with [`@fastify/autoload`](https://github.com/fastify/fastify-autoload). Register that plugin after the plugins it depends on, so the loading order above still applies.
 - This ordering relies on Fastify's encapsulation model, which lets an application be built as a tree of independent services.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Guides/Getting-Started.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 

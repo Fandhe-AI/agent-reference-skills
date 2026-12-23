@@ -77,6 +77,22 @@ fastify.get('/streams', function (request, reply) {
 })
 ```
 
+The `Response` headers are copied onto the reply, except for the hop-by-hop
+headers `connection`, `keep-alive`, `proxy-connection`, `te`,
+`transfer-encoding` and `upgrade`, which only describe the connection the
+`Response` came from. When the `Response` has a body and a `content-encoding`
+other than `identity`, its `content-length` is not copied either, and Node.js
+frames the body itself.
+
+> ⚠ Warning:
+> `fetch()` decodes compressed upstream bodies but keeps the upstream
+> `content-encoding` header. Before forwarding a `fetch()` result, remove that
+> header (the headers of a `fetch()` result are immutable, so wrap its body in
+> a new `Response`), or request the upstream with `accept-encoding: identity`,
+> so the client does not try to decode a body that is already decoded.
+> Forwarding an upstream response is the application's responsibility; see the
+> [threat model](https://github.com/fastify/fastify/blob/v5.12.10/SECURITY.md#threat-model).
+
 ### Async-Await and Promises
 
 Fastify natively handles promises and supports async-await.
@@ -105,9 +121,12 @@ A `Reply` object can be awaited upon: `await reply` waits until the reply is sen
 
 ## Notes
 
+- Since v5.12.9, `reply.then()` resolves only when the response was actually sent ([GHSA-xf8g-mcp2-r5vm](https://github.com/fastify/fastify/security/advisories/GHSA-xf8g-mcp2-r5vm)).
+- With `http2: true`, versions before v5.12.10 leak stream payloads when the client resets the stream before they are sent ([GHSA-7qrp-hgc9-5878](https://github.com/fastify/fastify/security/advisories/GHSA-7qrp-hgc9-5878)).
 - When sending streams over HTTP/2, Fastify does not alter chunks emitted by the stream; split very large chunks in application code if needed.
 - The final payload type (after serialization and `onSend` hooks) must be one of: `string`, `Buffer`, `stream`, `undefined`, `null` — otherwise an error is thrown.
 - TypedArrays/Buffers/streams are considered pre-serialized and skip response validation.
+- Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Reply.md (tag v5.12.10, fetched 2026-12-23)
 
 ## Related
 
