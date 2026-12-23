@@ -58,9 +58,13 @@ uv cache prune --ci
 
 Removes pre-built wheels and unzipped source distributions while keeping wheels built from source. Running this at the end of a CI job is recommended.
 
-## Ignore the lock
+## Skip the lock and the cache tag check
 
-> **Warning**: Use only when you know no other uv process is reading or writing the cache. This ignores the in-use check and deletes anyway.
+> **Warning**: `--force` proceeds without waiting for the cache lock and without checking `CACHEDIR.TAG`, so it can delete unrelated files if the cache directory is set wrongly. Run `uv cache dir` first to check the target, and ensure the cache is not in use.
+
+```sh
+uv cache dir
+```
 
 ```sh
 uv cache clean --force
@@ -70,7 +74,7 @@ uv cache clean --force
 uv cache prune --force
 ```
 
-By default uv waits up to 5 minutes for other uv processes; change this with `UV_LOCK_TIMEOUT`.
+By default `uv cache clean` and `uv cache prune` require a valid `CACHEDIR.TAG` file before removing contents from a nonempty directory (uv 0.14.0 or later), and uv waits up to 5 minutes for other uv processes; change this with `UV_LOCK_TIMEOUT`.
 
 ## Get an accurate estimate of reclaimed space
 

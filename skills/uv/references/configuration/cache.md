@@ -40,6 +40,10 @@ Escape hatches:
 
 Local directory dependencies passed explicitly on the command line (e.g., `uv pip install .`) are always rebuilt and reinstalled.
 
+### Content-addressed wheels
+
+uv identifies extracted wheels by a hash of their contents. For example, if you download the same wheel from two different indexes, uv caches the HTTP responses separately but stores a single copy of the extracted wheel. On file systems that support hardlinks, uv can also share identical files across different wheels.
+
 ## Dynamic metadata
 
 By default, uv only rebuilds and reinstalls local directory dependencies (e.g., editables) if `pyproject.toml`, `setup.py`, or `setup.cfg` in the directory root has changed, or if a `src` directory is added or removed. Add entries under `tool.uv.cache-keys` to incorporate additional information into the cache key; this replaces the defaults, so include `pyproject.toml` explicitly.
@@ -92,7 +96,9 @@ By default, cache cleanup estimates the disk space reclaimed. Enable the `cache-
 $ uv cache clean --preview-features cache-physical-space
 ```
 
-uv blocks cache-modifying operations while other uv commands are running. By default, those `uv cache` commands have a 5 min timeout waiting for other uv processes to terminate to avoid deadlocks. This timeout can be changed with `UV_LOCK_TIMEOUT`. In cases where it is known that no other uv processes are reading or writing from the cache, `--force` can be used to ignore the lock (it skips in-use checks and proceeds without taking a lock).
+uv blocks cache-modifying operations while other uv commands are running. By default, those `uv cache` commands have a 5 min timeout waiting for other uv processes to terminate to avoid deadlocks. This timeout can be changed with `UV_LOCK_TIMEOUT`. `uv cache clean` and `uv cache prune` also require a valid `CACHEDIR.TAG` file before removing contents from a nonempty directory. `--force` proceeds without waiting for the cache lock or checking `CACHEDIR.TAG`; before using it, check the target directory with `uv cache dir` and make sure the cache is not in use.
+
+If you share a cache across breaking releases of uv, avoid cleaning or pruning the cache while another version is using it (see Cache versioning).
 
 ## Caching in continuous integration
 
@@ -110,12 +116,15 @@ uv determines the cache directory according to, in order:
 
 The cache is composed of buckets (wheels, source distributions, Git repositories, ...), each versioned. If a release has a breaking change to the cache format, uv does not read from or write to an incompatible bucket. For example, uv 0.4.13 changed the core metadata bucket from v12 to v13. Multiple versions of uv can safely share a cache directory, though releases with differing cache versions may not share the same underlying entries.
 
+Across breaking releases of uv, cache maintenance operations such as `uv cache clean` and `uv cache prune` are not guaranteed to be race-free. For example, if a breaking release changes how uv locks the cache, running `uv cache clean` with an older version of uv could remove files that a newer version is still using.
+
 ## Notes
 
 - uv always requires a cache directory. With `--no-cache`, uv still uses a temporary cache for sharing data within that single invocation. In most cases `--refresh` should be used instead of `--no-cache`: it updates the cache for subsequent operations but does not read from it.
 - Globs in `file` cache keys can be expensive, as uv may need to walk the filesystem. The `dir` key only tracks changes to the directory itself, not arbitrary changes within it.
 - It is never safe to modify the cache directly (e.g., by removing a file or directory).
 - The cache directory should be on the same file system as the Python environment; otherwise uv falls back to slow copy operations instead of linking.
+- The `CACHEDIR.TAG` check was added in 0.14.0 so that a mistyped `UV_CACHE_DIR` does not delete unrelated files. Content-addressed caching became the default in 0.14.0; existing entries are reused and only newly cached wheels are deduplicated. See [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md).
 - Distinct from application-level or build-system caches: this page covers uv's package cache only (see also upstash, turborepo, tanstack-query, drizzle for unrelated cache concepts).
 
 ## Related

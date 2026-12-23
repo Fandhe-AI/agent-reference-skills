@@ -24,7 +24,7 @@ uv help [OPTIONS] [COMMAND]...
 | --- | --- | --- |
 | `SHELL` | shell | The shell to generate the completion script for |
 
-Only a subset of global options is accepted: `--allow-insecure-host` (alias `--trusted-host`), `--directory`, `--managed-python`, `--no-managed-python`, `--project`, `--system-certs`.
+Only a subset of global options is accepted: `--allow-insecure-host` (alias `--trusted-host`), `--directory`, `--managed-python`, `--no-managed-python`, `--project`, `--system-certs`, `--tls-ca-store`.
 
 `uv help`:
 

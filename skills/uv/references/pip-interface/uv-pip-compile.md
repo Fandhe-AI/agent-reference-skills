@@ -83,7 +83,6 @@ $ uv pip compile pyproject.toml -o requirements.txt
 | `--torch-backend` | torch-backend | Backend for the PyTorch ecosystem (e.g., `cpu`, `cu126`, or `auto`); ignores configured index URLs for those packages. `auto` detects the index from installed CUDA drivers. This option is in preview and may change in any future release. Values: `auto`, `cpu`, `cu132`, `cu130`, `cu129`, `cu128`, `cu126`, `cu125`, `cu124`, `cu123`, `cu122`, `cu121`, `cu120`, `cu118`, `cu117`, `cu116`, `cu115`, `cu114`, `cu113`, `cu112`, `cu111`, `cu110`, `cu102`, `cu101`, `cu100`, `cu92`, `cu91`, `cu90`, `cu80`, `rocm7.2`, `rocm7.1`, `rocm7.0`, `rocm6.4`, `rocm6.3`, `rocm6.2.4`, `rocm6.2`, `rocm6.1`, `rocm6.0`, `rocm5.7`, `rocm5.6`, `rocm5.5`, `rocm5.4.2`, `rocm5.4`, `rocm5.3`, `rocm5.2`, `rocm5.1.1`, `rocm4.2`, `rocm4.1`, `rocm4.0.1`, `xpu`. Env: `UV_TORCH_BACKEND`. |
 | `--universal` | | Perform a universal resolution: a single `requirements.txt` compatible with all operating systems, architectures, and Python implementations. The current Python version (or `--python-version`) is treated as a lower bound. Implies `--no-strip-markers`. |
 | `--upgrade`, `-U` | | Allow package upgrades, ignoring pinned versions in any existing output file. Implies `--refresh`. |
-| `--upgrade-group` | upgrade-group | Allow upgrades for all packages in a dependency group. |
 | `--upgrade-package`, `-P` | upgrade-package | Allow upgrades for a specific package. Implies `--refresh-package`. |
 
 ## Notes
@@ -91,6 +90,8 @@ $ uv pip compile pyproject.toml -o requirements.txt
 - Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface; however, the pip guides use `--project <dir>` with `--group` to specify the project directory where dependency groups are sourced from (see `../pip-interface/locking-environments.md` / `../pip-interface/packages.md`).
 - `--torch-backend` is in preview per the CLI reference.
 - pip-tools differences (output file, `--strip-extras`, index URLs) are in `compatibility-options.md`.
+- Changed in 0.14.0: `uv pip install`, `uv pip sync`, and `uv pip compile` honor `UV_NO_BUILD`, `UV_NO_BINARY`, `UV_NO_BUILD_PACKAGE`, and `UV_NO_BINARY_PACKAGE`. Opt out with `--only-binary :none:` (allow source builds) or `--no-binary :none:` (allow prebuilt wheels). Per-package names from the command line, environment, and configuration files are combined; put `:none:` before the names to discard the others. uv can still build local editable requirements with `UV_NO_BUILD=1`.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

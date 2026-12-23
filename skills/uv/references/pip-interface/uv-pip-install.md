@@ -86,7 +86,6 @@ $ uv pip install flask
 | `--target`, `-t` | target | Install packages into the specified directory (top level), rather than into the virtual or system Python environment. |
 | `--torch-backend` | torch-backend | Backend for the PyTorch ecosystem (e.g., `cpu`, `cu126`, `auto`). Preview; may change in any future release. Same value list as `uv pip compile`. Env: `UV_TORCH_BACKEND`. |
 | `--upgrade`, `-U` | | Allow package upgrades, ignoring pinned versions in any existing output file. Implies `--refresh`. |
-| `--upgrade-group` | upgrade-group | Allow upgrades for all packages in a dependency group. |
 | `--upgrade-package`, `-P` | upgrade-package | Allow upgrades for a specific package. Implies `--refresh-package`. |
 | `--user` | | Listed in the CLI reference without a description; the `--user` install scheme is not supported by uv (see compatibility-options.md). |
 
@@ -95,6 +94,9 @@ $ uv pip install flask
 - Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface; however, the pip guides use `--project <dir>` with `--group` to specify the project directory where dependency groups are sourced from (see `../pip-interface/locking-environments.md` / `../pip-interface/packages.md`).
 - Changed in 0.13.0: `--require-hashes` in constraints files included with `-c` from a requirements file is now honored; installs that previously succeeded can fail if a requirement is missing a hash. Editable requirements in included constraints files are rejected with an error. Values passed to `--constraint`, `--override`, `--exclude`, and `--build-constraint` are treated as single paths. See `../getting-started/breaking-changes-0-13.md`.
 - `--torch-backend` is in preview per the CLI reference.
+- Changed in 0.14.0: `uv pip install`, `uv pip sync`, and `uv pip compile` honor `UV_NO_BUILD`, `UV_NO_BINARY`, `UV_NO_BUILD_PACKAGE`, and `UV_NO_BINARY_PACKAGE`. Opt out with `--only-binary :none:` (allow source builds) or `--no-binary :none:` (allow prebuilt wheels). Per-package names from the command line, environment, and configuration files are combined; put `:none:` before the names to discard the others. uv can still build local editable requirements with `UV_NO_BUILD=1`.
+- Changed in 0.14.0: uv writes the `REQUESTED` file in `.dist-info` only for direct requirements (each applicable requirement in a `requirements.txt` file counts as direct).
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

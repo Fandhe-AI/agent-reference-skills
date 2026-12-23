@@ -84,6 +84,8 @@ The input file is presumed to be the output of a `pip compile` or `uv export` op
 - Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface (the pip guides use it only as the source directory for `--group` in `uv pip compile` / `uv pip install`).
 - `uv pip sync` removes packages not in the input file; use `uv pip install` to keep them.
 - `--torch-backend` is in preview per the CLI reference.
+- Changed in 0.14.0: `uv pip install`, `uv pip sync`, and `uv pip compile` honor `UV_NO_BUILD`, `UV_NO_BINARY`, `UV_NO_BUILD_PACKAGE`, and `UV_NO_BINARY_PACKAGE`. Opt out with `--only-binary :none:` (allow source builds) or `--no-binary :none:` (allow prebuilt wheels). Per-package names from the command line, environment, and configuration files are combined; put `:none:` before the names to discard the others. uv can still build local editable requirements with `UV_NO_BUILD=1`.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
