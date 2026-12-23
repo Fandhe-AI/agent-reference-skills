@@ -57,7 +57,7 @@ Allow these URLs in the manifest's `content_security_policy`: `https://apis.goog
 
 The page script (`signInWithPopup.js`) authenticates and answers over `postMessage`:
 
-Adapted (not in the official docs): accept messages only from your own extension's origin and the parent frame.
+Adapted (not in the official docs): accept messages only from your own extension's origin and the parent frame, and tell the parent frame when the listener is registered.
 
 ```javascript
 import { signInWithPopup, GoogleAuthProvider, getAuth } from'firebase/auth';
@@ -98,6 +98,11 @@ globalThis.addEventListener('message', function({data, origin, source}) {
       .catch(sendResponse)
   }
 });
+
+// Tell the offscreen document that the listener above is registered.
+if (ALLOWED_EXTENSION_ORIGINS.includes(PARENT_FRAME)) {
+  globalThis.parent.postMessage({iframeReady: true}, PARENT_FRAME);
+}
 ```
 
 #### 2. Add the `offscreen` permission
@@ -124,13 +129,27 @@ Adapted (not in the official docs): add the missing colon after `"manifest_versi
 <script src="./offscreen.js"></script>
 ```
 
-Adapted (not in the official docs): accept only string messages sent by the iframe from the hosting site's origin.
+Adapted (not in the official docs): accept only messages sent by the iframe from the hosting site's origin, and start the authentication flow only after the iframed page reports that it is ready.
 
 ```javascript
 // This URL must point to the public site
 const _URL = 'https://example.com/signInWithPopupExample';
 const iframe = document.createElement('iframe');
 iframe.src = _URL;
+
+// Resolves when the iframed page reports that its message listener is registered.
+// Listen before appending the iframe so that the notification isn't missed.
+const iframeReady = new Promise((resolve) => {
+  function handleReadyMessage({data, origin, source}) {
+    if (origin !== new URL(_URL).origin || source !== iframe.contentWindow ||
+        data?.iframeReady !== true) {
+      return;
+    }
+    globalThis.removeEventListener('message', handleReadyMessage);
+    resolve();
+  }
+  globalThis.addEventListener('message', handleReadyMessage);
+});
 document.documentElement.appendChild(iframe);
 chrome.runtime.onMessage.addListener(handleChromeMessages);
 
@@ -161,19 +180,21 @@ function handleChromeMessages(message, sender, sendResponse) {
     }
   }
 
-  globalThis.addEventListener('message', handleIframeMessage, false);
+  iframeReady.then(() => {
+    globalThis.addEventListener('message', handleIframeMessage, false);
 
-  // Initialize the authentication flow in the iframed document. You must set the
-  // second argument (targetOrigin) of the message in order for it to be successfully
-  // delivered.
-  iframe.contentWindow.postMessage({"initAuth": true}, new URL(_URL).origin);
+    // Initialize the authentication flow in the iframed document. You must set the
+    // second argument (targetOrigin) of the message in order for it to be successfully
+    // delivered.
+    iframe.contentWindow.postMessage({"initAuth": true}, new URL(_URL).origin);
+  });
   return true;
 }
 ```
 
 #### 4. Set it up from the service worker
 
-Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, and log only the error code.
+Adapted (not in the official docs): remove the unused `getAuth` import, which collides with the `getAuth` function declared below, and declare the `creating` variable that the code uses. Also don't log the authentication result, log only the error code, and make `getAuth` an `async` function so that a `sendMessage` failure reaches the caller.
 
 ```javascript
 const OFFSCREEN_DOCUMENT_PATH = '/offscreen.html';
@@ -219,14 +240,15 @@ async function closeOffscreenDocument() {
   await chrome.offscreen.closeDocument();
 }
 
-function getAuth() {
-  return new Promise(async (resolve, reject) => {
-    const auth = await chrome.runtime.sendMessage({
-      type: 'firebase-auth',
-      target: 'offscreen'
-    });
-    auth?.name !== 'FirebaseError' ? resolve(auth) : reject(auth);
-  })
+async function getAuth() {
+  const auth = await chrome.runtime.sendMessage({
+    type: 'firebase-auth',
+    target: 'offscreen'
+  });
+  if (auth?.name === 'FirebaseError') {
+    throw auth;
+  }
+  return auth;
 }
 
 async function firebaseAuth() {
@@ -266,6 +288,8 @@ Calling `firebaseAuth()` in the service worker creates the offscreen document, l
 - The result posted to the extension contains user data and tokens. Don't post it to `*`. Don't log it either.
 - Adapted: the official service worker sample logs the whole authentication result and error object; the result log is removed and only `err.code` is logged.
 - Adapted: the official iframe script acts on any `message` event and replies to whatever origin embedded the page, and the offscreen script does not check the sender. Both now verify the origin and source.
+- Adapted: the official offscreen script posts `initAuth` without waiting for the iframe to load, so the first request can be lost. The iframe page now sends `{iframeReady: true}` after registering its listener, and the offscreen script waits for it.
+- Adapted: the official `getAuth` uses an `async` Promise executor, so a rejected `sendMessage` leaves the promise pending and the offscreen document is never closed. `getAuth` is now an `async` function that throws `FirebaseError`.
 - Adapted: the official manifest is not valid JSON without the colon, and the official service worker script has a duplicate `getAuth` declaration and assigns the undeclared `creating` variable.
 
 ## Related
