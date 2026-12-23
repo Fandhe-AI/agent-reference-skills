@@ -65,7 +65,7 @@ licensed under the Apache License, Version 2.0.
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 ```
 
-- License text (the `LICENSE` file of aws/api-models-aws at that commit, verbatim):
+- License text (the `LICENSE` file of aws/api-models-aws at the commit named on each page, verbatim):
 
 ```text
 
@@ -251,10 +251,10 @@ The "boto3" lines of the pages under `references/api/` give, for each operation 
 `botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.45.7` (tag object
 `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`), the method name that botocore's `xform_name` makes from the
 operation name. Pages whose source lines name botocore `1.44.15` use that tag instead (tag object
-`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
+`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at the commit of the tag named on each page is the
 license text in section 3; the two files differ only in whitespace and a final "END OF TERMS AND CONDITIONS" line).
 
-- NOTICE file of boto/botocore at that commit (verbatim):
+- NOTICE file of boto/botocore at the commit of the tag named on each page (verbatim):
 
 ```text
 Botocore
