@@ -28,7 +28,7 @@ Firebase の配信・分析・品質系のリファレンス。分割して追�
 
 ## 収録範囲外
 
-- iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス
+- iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（サーバーから指定する Android・iOS 向けの配信オプションは収録）
 - 登録トークンから FID への移行ガイド（[tokens-to-fids](https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids)）
 
 ## 他スキルとの使い分け

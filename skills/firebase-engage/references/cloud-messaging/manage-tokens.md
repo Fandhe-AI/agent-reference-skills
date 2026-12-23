@@ -83,6 +83,7 @@ exports.pruneRegistrations = onSchedule('every 24 hours', async (event) => {
 - A small, steady `UNREGISTERED` rate is normal; a sudden spike can indicate a bug, an unintended API call, or churn. Check backend jobs and IAM permissions.
 - Before targeting an instance, check activity signals (Analytics, BigQuery, past failures, FID update within a month, and on Android the FCM Data API `droppedDeviceInactive`).
 - Official example corrections (Admin SDK 14.7.0): the error property is `code`, not `errorCode`; a 404 for a `fid` target is surfaced as `messaging/installation-id-not-registered` and for a `token` target as `messaging/registration-token-not-registered` (use the latter if you send by token). The official page lists `INVALID_ARGUMENT` in a comment, but delete on it only when the payload is known to be valid.
+- `user.uid` in the first example is a placeholder, as in the official snippet: look up the owner of the failed FID in your own records before deleting.
 - The official pruning example uses the 1st gen `functions.pubsub.schedule` API, `admin.firestore()`, does not await the deletions, and compares a `Date.now()` number to a `serverTimestamp()` value. A broken duplicate fragment (`pruneTokens`) below it is not copied.
 - Omitted: the Kotlin client examples (Android only); save the FID and a server timestamp in `fcmRegistrations`.
 - Source: https://firebase.google.com/docs/cloud-messaging/manage-tokens (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

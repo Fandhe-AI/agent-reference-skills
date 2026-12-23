@@ -132,7 +132,8 @@ POST https://fcm.googleapis.com/v1/projects/projectId/messages:send
 
 ## Notes
 
-- ADC lookup order: `GOOGLE_APPLICATION_CREDENTIALS`, then the default service account of the runtime, otherwise an error.
+- ADC lookup order: (1) the file that `GOOGLE_APPLICATION_CREDENTIALS` points to, (2) the local ADC file created by `gcloud auth application-default login`, (3) the service account attached to the runtime, returned by the metadata server. If none is usable, the call fails.
+- Corrected: the official FCM page omits step 2. On a developer machine a leftover local ADC file is used before any attached service account, so check which identity is active before sending. Order from https://docs.cloud.google.com/docs/authentication/application-default-credentials (retrieved 2026-12-23).
 - Generate a key file in Settings, Service accounts, Generate New Private Key, and store it securely; referencing it from code risks exposing credentials.
 - Cross-project: enable the API in the sender project, create the service account there, grant Firebase Cloud Messaging API Admin in the target project, and use the sender's token against the target project's endpoint. Workload Identity can replace a downloaded key.
 - The success response is `{"name": "projects/<project>/messages/<id>"}`.
