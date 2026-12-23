@@ -93,7 +93,7 @@ Workspaces with a credit agreement can be invoiced monthly instead of buying cre
 
 You can send someone 1, 3, 6, or 12 months of Go as a one-off gift from the **Go subscription** page or **Billing › Gifts**. Gifts are paid once in Checkout, not from workspace balance, and appear in the invoice list as **Go gift**.
 
-Manage sent gifts under **Billing › Gifts** (resend the email, cancel an unclaimed gift, or withdraw within 14 days in some jurisdictions). See [Gift Go](https://opencode.ai/docs/console/go/#gift-go) for prices and how claiming works.
+Manage sent gifts under **Billing › Gifts** (resend the email, cancel an unclaimed gift, or withdraw within 14 days in some jurisdictions). See [Gift Go](../console/go-overview.md#gift-go) for prices and how claiming works.
 
 ## Notes
 

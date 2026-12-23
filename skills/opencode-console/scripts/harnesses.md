@@ -21,6 +21,12 @@ npx @opencode/console setup pi
 npx @opencode/console setup deepseek-harness
 ```
 
+Set up Claude Code on a Go workspace, so every alias stays in Go (source: https://opencode.ai/docs/console/harnesses/claude-code/#go):
+
+```bash
+npx @opencode/console setup claude-code --go
+```
+
 Keep the harness's own sign-in and models (Claude Code, Codex, Hermes, OpenClaw):
 
 ```bash
