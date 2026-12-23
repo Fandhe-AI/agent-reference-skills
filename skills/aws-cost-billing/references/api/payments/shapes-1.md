@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payments/service/2026-09-23/payments-2026-09-23.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payments/service/2026-09-23/payments-2026-09-23.json
 ---
 
 # AWS Payments data types (payments)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `payments`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payments/service/2026-09-23/payments-2026-09-23.json#L1324-L1334 (shape `FinancialRecordSortField`, lines 1324-1334 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payments/service/2026-09-23/payments-2026-09-23.json#L1324-L1334 (shape `FinancialRecordSortField`, lines 1324-1334 of the model file, verbatim):
 
 ```json
     "com.amazonaws.payments#FinancialRecordSortField": {
@@ -528,7 +528,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/payments/service/2026-09-23/payments-2026-09-23.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/payments/service/2026-09-23/payments-2026-09-23.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
