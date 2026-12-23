@@ -45,6 +45,7 @@ export function CustomNode({ data }: NodeProps) {
 - For horizontal flows, source handles typically use `Position.Right` and target handles `Position.Left`.
 - The `isValidConnection` callback on `<Handle />` works the same as on `<ReactFlow />`, but for performance it is recommended to use the `isValidConnection` prop on the main `<ReactFlow />` component instead.
 - TypeScript users can import `HandleProps` for prop type definitions.
+- 13.1.0 ([xyflow/xyflow#5750](https://github.com/xyflow/xyflow/pull/5750)): a handle with `isConnectableEnd={false}` stays clickable while it is the start of a click connection, and a connection drag ending on the same handle no longer starts a click connection. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 
