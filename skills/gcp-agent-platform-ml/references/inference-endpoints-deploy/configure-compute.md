@@ -95,23 +95,23 @@ model = aiplatform.Model(model_name=model_name)
 
 ### Valid numbers of optional GPUs per N1 machine type
 
-| Machine type | NVIDIA Tesla P100 | NVIDIA Tesla V100 | NVIDIA Tesla P4 | NVIDIA Tesla T4 |
-|---|---|---|---|---|
-| `n1-standard-2` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-standard-4` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-standard-8` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-standard-16` | 1, 2, 4 | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-standard-32` | 2, 4 | 4, 8 | 2, 4 | 2, 4 |
-| `n1-highmem-2` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highmem-4` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highmem-8` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highmem-16` | 1, 2, 4 | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highmem-32` | 2, 4 | 4, 8 | 2, 4 | 2, 4 |
-| `n1-highcpu-2` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highcpu-4` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highcpu-8` | 1, 2, 4 | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highcpu-16` | 1, 2, 4 | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
-| `n1-highcpu-32` | 2, 4 | 4, 8 | 2, 4 | 2, 4 |
+| Machine type | NVIDIA Tesla V100 | NVIDIA Tesla P4 | NVIDIA Tesla T4 |
+|---|---|---|---|
+| `n1-standard-2` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-standard-4` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-standard-8` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-standard-16` | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-standard-32` | 4, 8 | 2, 4 | 2, 4 |
+| `n1-highmem-2` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highmem-4` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highmem-8` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highmem-16` | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highmem-32` | 4, 8 | 2, 4 | 2, 4 |
+| `n1-highcpu-2` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highcpu-4` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highcpu-8` | 1, 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highcpu-16` | 2, 4, 8 | 1, 2, 4 | 1, 2, 4 |
+| `n1-highcpu-32` | 4, 8 | 2, 4 | 2, 4 |
 
 ### Coscheduling support by machine type (Preview)
 
@@ -156,7 +156,9 @@ model = aiplatform.Model(model_name=model_name)
 - Corrected from the official docs: after the `deployModel` request the source says "You should receive a successful status code (2xx) and an empty response." In the `aiplatform.v1beta1` Discovery document `aiplatform.projects.locations.endpoints.deployModel` returns `GoogleLongrunningOperation`, whose `done` is "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available."; the operation is read with `aiplatform.projects.locations.endpoints.operations.get` (`GET v1beta1/{+name}`).
 - Omitted: the PowerShell variant and the Console steps. The source's links to Compute Engine reservations, Spot VMs and autoscaling for managing cost and availability are separate pages.
 - Compute Engine VMs, GPUs and reservations in general are in `gcp-compute`.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- NVIDIA P100 GPUs reached end of support on September 15, 2026, and the source's N1 table no longer lists them.
+- Source: https://docs.cloud.google.com/compute/docs/eol/p100-eos (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
