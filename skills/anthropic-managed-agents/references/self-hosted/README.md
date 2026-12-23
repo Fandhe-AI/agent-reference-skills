@@ -15,7 +15,7 @@
 | Self-hosted Claude Managed Agents | Run the whole Managed Agents service and its sandboxes on your own infrastructure; who hosts each part and where to start. | [overview.md](./overview.md) |
 | Get started with self-hosted Claude Managed Agents | Start the server on one machine with Docker Compose and chat with an agent from your terminal. | [quickstart.md](./quickstart.md) |
 | Single sign-on | Authenticate callers with OpenID Connect tokens; the server maps token groups to roles. | [single-sign-on.md](./single-sign-on.md) |
-| Upgrade self-hosted Claude Managed Agents | Upgrade on Kubernetes or Docker Compose, back up and restore the database, and roll back. | [upgrade.md](./upgrade.md) |
+| Upgrade self-hosted Claude Managed Agents | Upgrade on Kubernetes or Docker Compose to 0.20.0 and back up the database. | [upgrade.md](./upgrade.md) |
 | Set up Keycloak for workload authorization grants | Use a Keycloak realm as the authorization server for grants signed by a self-hosted Claude Managed Agents deployment. | [accept-workload-authorization-grants-keycloak.md](./accept-workload-authorization-grants-keycloak.md) |
 | Accept workload authorization grants (self-hosted) | Set up your OAuth authorization server and MCP server for the workload authorization grants that a self-hosted Claude Managed Agents deployment trades for access tokens. | [accept-workload-authorization-grants.md](./accept-workload-authorization-grants.md) |
 | Email | Connect your self-hosted Claude Managed Agents server to an SMTP server so that it can send risk detection alerts and tell you when it pauses an agent. | [email.md](./email.md) |
@@ -29,3 +29,13 @@
 | Risk detection | Risk detection tells you when an agent on your self-hosted Claude Managed Agents server does something risky. | [risk-detection.md](./risk-detection.md) |
 | Stop a sandbox on your server | Stop a sandbox by hand on a self-hosted server when you suspect it is compromised and its code could freeze its worker. | [stop-a-sandbox.md](./stop-a-sandbox.md) |
 | Workload authorization grants (self-hosted) | Workload authorization grants (WAG) in self-hosted Managed Agents: your server signs a short-lived JWT identifying the agent, not a user. | [workload-authorization-grants.md](./workload-authorization-grants.md) |
+| Dynamic workflows on your server | Limit, end, or turn off the workflow runs that your server executes. | [dynamic-workflows.md](./dynamic-workflows.md) |
+| Files and sandbox files | Turn on the Files API, move files in and out of sandboxes, and the 1-hour sandbox limit. | [files.md](./files.md) |
+| Git repositories | Allow Git hosts and push branches so sessions can clone and push. | [git-repositories.md](./git-repositories.md) |
+| MCP servers | Allowlist MCP server hosts, private addresses, and OAuth credentials. | [mcp-servers.md](./mcp-servers.md) |
+| Web tools | Turn on web_search and web_fetch and limit domains. | [web-tools.md](./web-tools.md) |
+| Scheduled deployments on your server | Run agents on a cron schedule, with self-hosted limits. | [scheduled-deployments.md](./scheduled-deployments.md) |
+| Restore a backup | Load a backup into a second database, swap, and clean up after a rollback. | [restore-a-backup.md](./restore-a-backup.md) |
+| Roll back an upgrade | Redeploy the old release or restore the backup. | [roll-back.md](./roll-back.md) |
+| Troubleshooting | Logs and fixes for upgrades, sessions, tools, and model gateways. | [troubleshooting.md](./troubleshooting.md) |
+| Upgrade special cases | Extra upgrade steps for customized deployments and older releases. | [upgrade-special-cases.md](./upgrade-special-cases.md) |
