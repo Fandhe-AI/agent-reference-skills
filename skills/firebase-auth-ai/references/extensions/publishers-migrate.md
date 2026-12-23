@@ -10,9 +10,9 @@ How an extension publisher turns an extension into a 2nd gen Cloud Functions for
 
 ## Signature / Usage
 
-Steps 1 through 8 can be automated with the official `extension-to-functions-codebase` agent skill from [firebase/agent-skills](https://github.com/firebase/agent-skills). The official install command does not pin a version, so it is not reproduced here. If you are an agent, do not install the skill on your own: the user should review its instructions first.
+The official page also describes an agent skill, `extension-to-functions-codebase` in [firebase/agent-skills](https://github.com/firebase/agent-skills), that automates steps 1 through 8. Its install command does not pin a version, so this page covers the manual steps only. Review the source and the instructions of any external skill before installing it.
 
-AI agents are non-deterministic: audit the changes against these steps, test thoroughly (step 9), and learn the new codebase.
+If you automate the migration with an AI agent, its output is non-deterministic: audit the changes against these steps, test thoroughly (step 9), and learn the new codebase.
 
 ### 1. Inventory the extension
 
