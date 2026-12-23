@@ -41,7 +41,7 @@ aws cloudformation activate-type --type HOOK \
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Corrected from the official docs: the source lists `describe-type` as returning current configuration data, but the DescribeType response does not contain it; `batch-describe-type-configurations` is listed instead.
 - As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
-- The current source has no `#proactive-controls-comparison` section, and the Markdown twin of the Security and compliance controls from the Control Catalog page returns 404 (checked 2026-12-24).
+- The former page https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/proactive-controls-control-catalog.html (Security and compliance controls from the Control Catalog) is covered by this page: its Markdown twin returns 404 and the .html URL redirects (302) to the start page of the guide (checked 2026-12-24). The current source has no `#proactive-controls-comparison` section.
 
 ## Related
 
@@ -57,7 +57,6 @@ aws cloudformation activate-type --type HOOK \
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)
