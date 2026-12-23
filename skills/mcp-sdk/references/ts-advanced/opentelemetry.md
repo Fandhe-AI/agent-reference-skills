@@ -12,11 +12,19 @@ With `openTelemetry: true`, `Client`, `McpServer` and `Server` emit OpenTelemetr
 import { context, metrics, propagation, trace } from '@opentelemetry/api';
 import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks';
 import { W3CTraceContextPropagator } from '@opentelemetry/core';
+import { MeterProvider, MetricReader } from '@opentelemetry/sdk-metrics';
 import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace';
 
 // Swap the in-memory exporter for an OTLP exporter to send spans to a backend.
 const exporter = new InMemorySpanExporter();
 const tracerProvider = new TracerProvider({ spanProcessors: [new SimpleSpanProcessor({ exporter })] });
+
+// A reader that only collects on demand.
+class CollectingMetricReader extends MetricReader {
+    protected async onShutdown(): Promise<void> {}
+    protected async onForceFlush(): Promise<void> {}
+}
+const metricReader = new CollectingMetricReader();
 
 context.setGlobalContextManager(new AsyncLocalStorageContextManager().enable());
 propagation.setGlobalPropagator(new W3CTraceContextPropagator());
@@ -29,7 +37,7 @@ metrics.setGlobalMeterProvider(new MeterProvider({ readers: [metricReader] }));
 The SDK packages talk to the OpenTelemetry API, which does nothing until an application registers an SDK. Without one, nothing is recorded and nothing is added to `params._meta`. The same happens when the application registers its SDK through `@opentelemetry/api` older than 1.9.
 
 ```sh
-npm install @opentelemetry/api @opentelemetry/sdk-trace @opentelemetry/context-async-hooks @opentelemetry/core
+npm install @opentelemetry/api @opentelemetry/sdk-trace @opentelemetry/context-async-hooks @opentelemetry/core @opentelemetry/sdk-metrics
 ```
 
 Pass `openTelemetry: true` to the server, and to the client.
@@ -124,6 +132,7 @@ The `examples/opentelemetry` story runs a traced client and server in separate p
 - **Info**: Any SDK that follows [SEP-414](https://modelcontextprotocol.io/community/seps/414-request-meta) reads the same `traceparent`, `tracestate` and `baggage` keys, so a Python or C# peer joins the trace too.
 - **Tip**: Already tracing MCP yourself? Leave `openTelemetry` off for that `Client`, `McpServer` or `Server`. Sentry's `McpServer` integration also traces MCP; remove it with `integrations: defaults => defaults.filter(integration => integration.name !== 'McpServer')` to keep the SDK's spans instead. Don't filter the `@modelcontextprotocol/*` scopes in a span processor: handler spans and the peer's spans would point at parents that are never exported.
 - Corrected from the official docs: the source links the MCP semantic conventions at `docs/gen-ai/mcp.md` in `open-telemetry/semantic-conventions-genai`, which returns 404; they are at [docs/mcp/README.md](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md).
+- Adapted: the source's setup snippet uses `MeterProvider` and `metricReader` without showing them. The `@opentelemetry/sdk-metrics` import and `CollectingMetricReader` are taken from [opentelemetry.examples.ts](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/examples/guides/advanced/opentelemetry.examples.ts) (the file the snippet is synced from), and `@opentelemetry/sdk-metrics` is added to the install command.
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/advanced/opentelemetry.md (pinned to v2.6.0, retrieved 2026-12-23)
 
