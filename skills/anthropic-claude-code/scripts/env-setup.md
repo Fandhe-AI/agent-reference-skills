@@ -25,6 +25,10 @@ claude
 }
 ```
 
+## 設定ディレクトリの切り替え（`CLAUDE_CONFIG_DIR`）
+
+設定ファイルの `env` の値はシェルを通らず、`~` や `$HOME` は展開されない。パスは絶対パスで書く。`CLAUDE_CONFIG_DIR` を設定すると `~/.claude` の指示ファイルは読み込まれなくなる（v2.1.347+、breaking。移行は `references/getting-started/memory.md` 参照）。changelog 2.1.352 で、値が `~` で始まる場合は起動時に警告が出る。出典: https://code.claude.com/docs/en/env-vars.md / https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
+
 ## API キー認証
 
 ```bash

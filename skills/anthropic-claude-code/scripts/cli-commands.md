@@ -140,7 +140,7 @@ Requires Claude Code v2.1.213 or later. Accepts `--dry-run` and `--yes`. Not ava
 claude --desktop
 ```
 
-Opens the Claude Desktop app on the current directory and exits. Requires v2.1.285 or later; available on macOS and x64 Windows with a Claude subscription. Takes no prompt and no other flags except `--verbose` and the `--debug` flags.
+Opens the Claude Desktop app on the current directory and exits. Requires v2.1.285 or later; available on macOS and x64 Windows with a Claude subscription. With a Claude subscription, add `--continue`, or `--resume` with a session ID, to open that session in Desktop. Takes no prompt and no other flags except `--verbose` and the `--debug` flags.
 
 ## restricted モード
 
