@@ -174,7 +174,7 @@ skills/gcp-agent-platform-ml/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-23（IAM roles-permissions。`notebooks-1.md`・`notebooks-2.md` は 2026-12-23。`notebooks-3.md`・`notebooks-4.md` には、その間に公式ページから消えた `notebooks.runtimes.*` の権限が残る）
+- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-11-28 / 2026-12-23（IAM roles-permissions の機械生成ページ。`notebooks-1.md`・`notebooks-2.md` は 2026-12-23。`notebooks-3.md`・`notebooks-4.md` には、その間に公式ページから消えた `notebooks.runtimes.*` の権限が残る）
 - gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`。版は各ページに記載し、596.0.1 の分は取得 2026-12-23）、REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document（commit `ff24987` / `e891d4c`）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
