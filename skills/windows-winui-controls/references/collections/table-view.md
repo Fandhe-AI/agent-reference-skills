@@ -4,7 +4,7 @@ Experimental WinUI 3 control (`Microsoft.UI.Xaml.Controls.Tabular.TableView`) th
 
 ## Signature / Usage
 
-Merge `TabularControlsResources` after `XamlControlsResources` in *App.xaml* (without it, the app throws a XAML parse exception when it first lays out a TableView):
+Merge `TabularControlsResources` after `XamlControlsResources` in *App.xaml* (without it, the app throws a XAML parse exception when it first lays out a TableView; the message includes `Cannot find a Resource with the Name/Key` followed by the name of a TableView resource and doesn't mention `TabularControlsResources`):
 
 ```xaml
 <Application.Resources>
@@ -16,6 +16,10 @@ Merge `TabularControlsResources` after `XamlControlsResources` in *App.xaml* (wi
     </ResourceDictionary>
 </Application.Resources>
 ```
+
+If you override TableView resources in your own merged dictionaries, add those dictionaries after `TabularControlsResources`.
+
+Starting in Windows App SDK 2.6.6-experimental, if `TabularControlsResources` isn't merged when a TableView is created, TableView writes a message that starts with `TableView setup:` to the Visual Studio **Output** window showing the entry to add to *App.xaml*. To see it, debug with native or mixed-mode debugging (in a C# project, select **Enable native code debugging** in the debug launch profile).
 
 Declare the namespace for markup (C# files: `using Microsoft.UI.Xaml.Controls.Tabular;`):
 
@@ -121,17 +125,24 @@ A template column for custom cell content (set `SortMemberPath` to keep it sorta
 - If you publish with trimming or Native AOT, mark item classes and comparer classes `partial` (C#/WinRT interop requirement).
 - Distinct from the `ItemsView` / `ListView` / `GridView` controls in this skill and from WPF `DataGrid`; this is `Microsoft.UI.Xaml.Controls.Tabular` only.
 - The official guide also covers custom comparers, edit events and validation, appearance, tooltips, and keyboard support; read the source page for those.
-- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/table-view (fetched 2026-11-14; page ms.date not re-checked). Index: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/ (fetched 2026-11-14).
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/table-view (page ms.date 12/02/2026; fetched 2026-12-23). Index: https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/ (fetched 2026-11-14).
 
-### Later experimental releases (release notes only)
+### Changes in later experimental releases
 
-The official TableView guide (ms.date not changed since the 2026-11-14 fetch) still describes 2.5.4-experimental, so the 2.5.4 limitations and the item-property-change note above are the guide's wording. The Windows App SDK release notes record these later additions; member names below are verbatim from the notes and were not checked against the experimental WinMDs.
+The official TableView guide (ms.date 12/02/2026) covers the 2.7.1-experimental header styles and double-click auto-fit and the 2.6.6-experimental `TableView setup:` diagnostic. Its limitations list is still for 2.5.4-experimental, so the limitations and the item-property-change note above are the 2.5.4 wording.
+
+From the guide, starting in Windows App SDK 2.7.1-experimental:
+
+- `TableView.ColumnHeaderStyle` styles all column headers and `TableViewColumn.HeaderStyle` styles one column; the per-column style takes precedence. Both target `TableViewColumnHeader`.
+- Users can double-click a resizable header edge with a mouse to fit the column to its header and currently realized cells. The resulting width is a pixel value, even if the column previously used `Auto` or star sizing. The fit respects the minimum and maximum widths and the available resize space, so the column might not grow enough to fit all content. Touch and pen don't support double-click auto-fit.
+
+Recorded only in the release notes (member names are listed in the experimental API reference):
 
 - 2.6.6-experimental: `TableViewSource.ParentBy` builds a row hierarchy from item and parent keys and `ClearParentBy` removes it; `TableViewRow.Level`, `IsExpandable`, and `IsExpanded` expose depth and expansion state; `TableView.ExpandAllRows` / `CollapseAllRows` expand or collapse the hierarchy.
 - 2.6.6-experimental: `TableViewSource.IsLiveShaping` lets apps opt in to automatically updating sorting, filtering, grouping, and hierarchy when item properties change.
 - 2.6.6-experimental: `TableViewColumn.CellContextFlyout` and `TableViewColumn.HeaderContextFlyout` provide context menus for cells and column headers; `TableViewRowAutomationPeer` exposes row expansion and collapse to UI Automation.
-- 2.7.1-experimental: `TableView.ColumnHeaderStyle`, `TableViewColumn.HeaderStyle`, and the new `TableViewColumnHeader` control let apps style column headers; double-click column auto-fit was added.
-- Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-10).
+- Source (release notes): https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-23).
+- Source (API reference): https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.controls.tabular?view=windows-app-sdk-2.0-experimental (fetched 2026-12-23).
 
 ## Related
 
