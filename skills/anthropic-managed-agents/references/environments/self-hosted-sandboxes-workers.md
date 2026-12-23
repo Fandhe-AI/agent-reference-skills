@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers / last verified: 2026-10-17 (`limited` sandbox note updated 2026-12-23) -->
 
 # Deploy self-hosted workers
 

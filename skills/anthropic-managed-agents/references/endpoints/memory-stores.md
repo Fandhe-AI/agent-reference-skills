@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/memory_stores/create, /list, /retrieve, /update, /delete, /archive, /memories/create, /memories/list, /memories/retrieve, /memories/update, /memories/delete, /memory_versions/list, /memory_versions/retrieve, /memory_versions/redact / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/memory_stores/create, /list, /retrieve, /update, /delete, /archive, /memories/create, /memories/list, /memories/retrieve, /memories/update, /memories/delete, /memory_versions/list, /memory_versions/retrieve, /memory_versions/redact / last verified: 2026-08-07 (`anthropic-version` header updated 2026-12-23) -->
 
 # Memory Stores API
 

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/async-tools / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/async-tools / last verified: 2026-12-10 (supported models updated 2026-12-23) -->
 
 # Async tools in Claude Managed Agents
 

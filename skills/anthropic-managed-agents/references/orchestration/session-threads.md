@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/session-threads / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/session-threads / last verified: 2026-10-16 (`anthropic-version` header updated 2026-12-23) -->
 
 # Session threads
 

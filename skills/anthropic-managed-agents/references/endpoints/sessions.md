@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-12-10 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # Sessions API
 

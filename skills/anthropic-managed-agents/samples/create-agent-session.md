@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/quickstart / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/quickstart / last verified: 2026-08-07 (model ID and `limited` sandbox note updated 2026-12-23) -->
 
 # Create Agent and Start Session
 

@@ -4,11 +4,19 @@
 
 ## Signature / Usage
 
-Restore when a rollback's old release refuses the migrated database (you can also restore without changing releases). **A restore discards everything that clients have written since the backup started.** Stop clients and self-started workers, load the backup into a second database, then swap the names.
+Restore when a rollback's old release refuses the migrated database (you can also restore without changing releases). **A restore discards everything that clients have written since the backup started.** Follow the sections in order, down to "Check the result and clean up".
 
-Before you begin you need the backup and its backup key, `age` 1.4.0 or later, the old release's archive and settings (with idle cleanup off), disk space for two databases, and, on Kubernetes, a database administrator login.
+A restore also lifts later agent pauses, including those from risk detection. Unless you're sure that no agent was paused and no sandbox was force-stopped since the backup, follow [Keep a pause through a database restore](./keep-a-pause-through-a-database-restore.md), which sends you back here for the restore steps. If you use workload authorization grants, a restore can remove their credentials, so read [their rollback rules](./workload-authorization-grants.md) first. While the new release is still running, [download the Files API outputs](./files.md) that you need, because those written after the backup are lost.
 
-Kubernetes (create the second database as a database administrator, then load with a `pg_restore` of the server's major version):
+Before you begin you need the backup and its backup key, `age` 1.4.0 or later, the old release's archive and settings, disk space for two databases, and, on Kubernetes, a database administrator login. If you haven't already, prepare the old release's files and turn off idle cleanup (sections 2 and 3 of [Roll back](./roll-back.md)).
+
+### Load the backup into a second database
+
+Stop your clients and any workers that you started yourself. Then load the backup into a database of its own, so that a failed load can't harm your current one.
+
+**Any PostgreSQL role can connect to a new database and read its live session text.** If your current database restricts `CONNECT` or has default privileges, repeat those settings right after you create the second one.
+
+Kubernetes: find your connection string, which names `<database>` and `<role>`, in `migrate.database.url` (or `database.url` if that isn't set) in the server values file. Leave out any password, because the command prompts for it, and point any certificate path at a copy on this machine. Connect to the `postgres` database as a database administrator and create the second database, then load the backup with a `pg_restore` of the server's major version, with the database in the connection string changed to `<database>_restored`:
 
 ```sql
 CREATE DATABASE <database>_restored OWNER <role>;
@@ -40,7 +48,7 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres \
   | docker compose exec -T postgres sh -c 'pg_restore -U "$POSTGRES_USER" -d "${POSTGRES_DB}_restored" --no-owner --exit-on-error'
 ```
 
-On an error, fix the cause and load again (on Kubernetes, first run `DROP DATABASE <database>_restored;`).
+A successful load prints `DROP DATABASE` and `CREATE DATABASE` with no error after them. On an error, fix the cause and load again (on Kubernetes, first run `DROP DATABASE <database>_restored;` and create it again). On Docker Compose, you can return to the new release until you swap the databases: run `docker compose down` here and then `docker compose up --build -d` in the new Compose directory.
 
 ## Options / Props
 
@@ -95,7 +103,7 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB
 | Item | What to do |
 | --- | --- |
 | Credentials | The restored database holds the secrets as of the backup: revoke any you replaced or removed since, at the issuing service |
-| Worker token key | If you replaced it since the backup, delete the restored one so that the server creates a new key when it starts (commands below) |
+| Worker token key | If you've replaced the key that signs workers' tokens since the backup, delete the restored one so that the server creates a new key when it starts (commands below) |
 | Encryption key rotated since | Set `CMA_STORE__CREDENTIALS_ENCRYPTION_KEY` to the newest key and `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING` to the key the server had at backup time |
 | Scheduled deployments (backups from 0.20.0 or later) | Pause them all, or they run on the backup's schedules even if later archived, paused, or edited |
 | Workflow runs (0.20.0 or later) | The server resumes runs that were open at backup time, so end those that must not continue (`cma-server sched` with no server running) |
@@ -122,7 +130,7 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB
 
 ### Start the old server
 
-Start only the server, without its sandboxes. If the old release is earlier than 0.16.0, use its earlier service and command names from here on (see `earlierNames` and object names in [Upgrade](./upgrade.md)).
+Start only the server, without its sandboxes. If the old release is earlier than 0.16.0, use its earlier service and command names from here on (see "Command names in a rollback" in [Upgrade special cases](./upgrade-special-cases.md)).
 
 On Kubernetes with autoscaling, the usual `helm upgrade` doesn't start stopped servers: follow the two steps for autoscaled servers in [Upgrade special cases](./upgrade-special-cases.md). Kubernetes (from the old archive's top directory, deploy only the server chart; if the command fails although the servers are ready, see [Troubleshooting](./troubleshooting.md)):
 
@@ -144,7 +152,7 @@ On Kubernetes, first forward the server's port and leave the command running:
 kubectl -n cma-server port-forward --address 127.0.0.1 svc/$server 8400:8400
 ```
 
-Connect to your server from a second terminal (on Docker Compose, don't run `docker compose` there). Then repeat the changes that you made after the backup, such as archiving agents again. Environment keys return to their backup state: revoked keys work again and newer keys are gone, so list and revoke:
+Connect to your server from a second terminal that [points your client at your server](./call-the-api.md) (on Docker Compose, don't run `docker compose` there, because it would pass your client's variables to the server). Then repeat the changes that you made after the backup, such as archiving agents again. Environment keys return to their backup state: revoked keys work again and newer keys are gone, so list and revoke:
 
 ```bash
 echo "$ANTHROPIC_API_KEY" | ./cma-server-admin list-keys \
@@ -211,7 +219,7 @@ docker run --rm --pull never --user 0 --entrypoint tar \
   "$project-sandbox" -C /workspace -cf - . > "workspace-$session.tar"
 ```
 
-Files in the `.tar` were written by an agent, so treat them as untrusted: unpack in an empty directory and don't run `git` there.
+Check that `tar -tf` lists the files that you expect. An agent wrote them, so treat them as untrusted: unpack in an empty directory and don't run `git` there, even through an editor or shell prompt. If you're redeploying, return to "Redeploy the old release" in [Roll back](./roll-back.md).
 
 ### Start the sandboxes
 
@@ -229,7 +237,13 @@ docker compose up --build -d
 
 ### Check the result and clean up
 
-Start a session and run a command, and start your clients again only if it runs. The `_upgraded` database still holds what clients wrote between the backup and the restore. Deleting it is permanent, so wait until you're sure that you don't need those records.
+1. Start a session and ask the agent to run a command.
+2. If the command runs, start your clients again. Otherwise, keep them stopped and see [Troubleshooting](./troubleshooting.md).
+3. Check when it's safe to turn idle cleanup back on (section 7 of [Roll back](./roll-back.md)).
+4. If you paused scheduled deployments, ask their creators to unpause the ones that they still want.
+5. If the restored deployment uses the Files API, list the files whose contents are gone: run `cma-server files audit` as the documentation in the new archive shows.
+
+The `_upgraded` database still holds what clients wrote between the backup and the restore. Deleting it is permanent, so wait until you're sure that you don't need those records.
 
 Kubernetes (as a database administrator, connected to `postgres`):
 
@@ -245,14 +259,14 @@ docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d postgres -c "
 
 ## Notes
 
-- A restore also lifts later agent pauses (including from risk detection) and can remove workload authorization grant credentials. See [Keep a pause through a database restore](./keep-a-pause-through-a-database-restore.md).
-- Workspace files of sessions created since the backup and Files API outputs written after it are lost unless you copy or download them first; unfinished turns run again, so tool calls can repeat.
-- After the restore, also check when it's safe to turn idle cleanup back on (see [Roll back](./roll-back.md)), ask creators to unpause schedules, and with the Files API run `cma-server files audit`.
+- Sessions created since the backup lose their `/workspace` files unless you copy them before you start the sandboxes. Unfinished turns run again, so tool calls can repeat.
 - **Test a backup** by loading it into a second database and deleting that database afterward. Don't start a server on it: it would rerun unfinished turns, call your inference provider and MCP servers, and could delete stored files.
 - Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/restore-a-backup.md (fetched 2026-12-23).
 
 ## Related
 
 - [Roll back](./roll-back.md)
+- [Keep a pause through a database restore](./keep-a-pause-through-a-database-restore.md)
 - [Upgrade](./upgrade.md)
+- [Upgrade special cases](./upgrade-special-cases.md)
 - [Troubleshooting](./troubleshooting.md)

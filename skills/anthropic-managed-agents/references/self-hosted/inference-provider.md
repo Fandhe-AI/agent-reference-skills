@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider , https://platform.claude.com/docs/en/managed-agents/self-hosted/inference-provider/feature-support / last verified: 2026-11-14 (feature support by provider: 2026-12-23) -->
 
 # Inference provider
 
@@ -200,7 +200,7 @@ level=INFO msg="upstream credential resolved" provider=bedrock
 | --- | --- |
 | `web_search` | `anthropic`, `vertex`, `foundry`, `gateway` with `anthropic-messages` |
 | `web_fetch` | `anthropic`, `foundry`, `gateway` with `anthropic-messages` |
-| `inference_geo` | `anthropic` only (other providers refuse requests that set it; existing agents keep running and it is ignored) |
+| `inference_geo` | `anthropic` only (other providers refuse requests that set it; existing agents keep running and still show their region, but the server ignores it without warning, so before you switch from `anthropic` check that the new provider runs in the region that your agents pin) |
 | Server-side model fallback (on by default, except region-pinned agents) | `anthropic` only; set `inference.model_fallback: false` to allow only the models your agents name |
 | Fast mode | `anthropic` and `anthropic-messages` gateways accept it by default for Claude Fable 5.2, Opus 5.5, Opus 5; off by default with `bedrock` and other gateway formats (set `fast_supported` in the model entry); not on `vertex` |
 | Async tools | `anthropic`, `bedrock`, `vertex`, `foundry` (not `gateway` or AWS GovCloud) |

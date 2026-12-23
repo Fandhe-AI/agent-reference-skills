@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/quickstart / last verified: 2026-11-14 (model IDs updated 2026-12-23) -->
 
 # Get started with self-hosted Claude Managed Agents
 

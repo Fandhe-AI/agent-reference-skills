@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/budgets / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/budgets / last verified: 2026-10-17 (`anthropic-version` header updated 2026-12-23) -->
 
 # Session budgets
 

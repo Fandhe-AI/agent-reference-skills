@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-12-10 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # Agents API
 

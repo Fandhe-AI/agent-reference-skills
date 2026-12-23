@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/dreams/create.md, https://platform.claude.com/docs/en/api/beta/dreams/list.md, https://platform.claude.com/docs/en/api/beta/dreams/retrieve.md, https://platform.claude.com/docs/en/api/beta/dreams/cancel.md, https://platform.claude.com/docs/en/api/beta/dreams/archive.md / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/dreams/create.md, https://platform.claude.com/docs/en/api/beta/dreams/list.md, https://platform.claude.com/docs/en/api/beta/dreams/retrieve.md, https://platform.claude.com/docs/en/api/beta/dreams/cancel.md, https://platform.claude.com/docs/en/api/beta/dreams/archive.md / last verified: 2026-08-07 (`anthropic-version` header updated 2026-12-23) -->
 
 # Dreams API
 

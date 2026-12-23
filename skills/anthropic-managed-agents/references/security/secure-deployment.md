@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/secure-deployment / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/secure-deployment / last verified: 2026-10-17 (`anthropic-version` header and `limited` sandbox note updated 2026-12-23) -->
 
 # Secure your Managed Agents deployment
 

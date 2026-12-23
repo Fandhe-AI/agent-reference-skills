@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/vaults/create, /list, /retrieve, /update, /delete, /archive, /credentials/create, /credentials/list, /credentials/retrieve, /credentials/update, /credentials/delete, /credentials/archive, /credentials/mcp_oauth_validate / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/vaults/create, /list, /retrieve, /update, /delete, /archive, /credentials/create, /credentials/list, /credentials/retrieve, /credentials/update, /credentials/delete, /credentials/archive, /credentials/mcp_oauth_validate / last verified: 2026-08-07 (`anthropic-version` header updated 2026-12-23) -->
 
 # Vaults API
 

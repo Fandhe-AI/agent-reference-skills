@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/agent-setup / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/agent-setup / last verified: 2026-12-10 (model IDs updated 2026-12-23) -->
 
 # Define your agent
 

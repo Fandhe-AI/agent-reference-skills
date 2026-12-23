@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes , https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes , https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes/runc / last verified: 2026-11-14 (uninstall and runc sections: 2026-12-23) -->
 
 # Deploy on Kubernetes
 
@@ -157,11 +157,11 @@ echo "$ANTHROPIC_API_KEY" | ./cma-server-admin revoke-key \
   -key-id etok_01AbCdEfGhIjKlMnOpQrStUv -key-file -
 ```
 
-Uninstall (delete the sandboxes first):
+Uninstall. **These steps delete the `cma` and `cma-server` namespaces and everything in them, including Secrets, every session's `/workspace` volume, and any database there.** First save what you need: copy the sessions' files (see "Copy workspace files" in `./restore-a-backup.md`), and, to use an outside database again, copy its password, the encryption key, and any keys in `CMA_STORE__CREDENTIALS_ENCRYPTION_KEYS_RETIRING` from the `cma-server-db` and `cma-server-keys` Secrets. With Argo CD or a similar tool, turn off its automated sync permanently. Then delete the sandboxes before the charts, because `helm uninstall` doesn't stop them:
 
 ```bash
 kubectl -n cma scale deployment/cma-dispatcher --replicas=0
-kubectl -n cma delete sandboxwarmpool cma-sandbox
+kubectl -n cma delete sandboxwarmpools --all
 kubectl -n cma delete sandboxclaims --all
 ```
 
@@ -218,7 +218,7 @@ Freeing a session's volume (default 10 GiB per session for `/workspace`):
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes.md (fetched 2026-11-14).
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/kubernetes.md (fetched 2026-11-14; uninstall steps updated 2026-12-23).
 - Access to self-hosted Claude Managed Agents is requested through your Anthropic account team.
 - Distinction: this page deploys the whole self-hosted Claude Managed Agents service (server plus sandboxes) on your cluster. It is not `self_hosted` environments / self-hosted sandboxes (page family `../environments/self-hosted-sandboxes*.md`), where Anthropic hosts the service and you host only the tool-execution worker.
 - Prerequisites: Kubernetes 1.30 or later with the Agent Sandbox controller, nodes that run gVisor, and a network plugin that enforces NetworkPolicy; PostgreSQL 16 or later reachable from the cluster; a registry the cluster can pull from (you build the images); a Claude API key (for another provider see inference-provider); cluster-admin rights (the install creates namespaces, Roles, and a ClusterRoleBinding); `helm`, `kubectl`, `docker buildx`, `openssl`, and the `ant` CLI; and the release archive.

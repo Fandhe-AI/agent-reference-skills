@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/overview / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/overview / last verified: 2026-11-14 (supported models updated 2026-12-23) -->
 
 # Claude Managed Agents overview
 
@@ -55,7 +55,7 @@ Claude Managed Agents is in beta. All Managed Agents endpoints require the `mana
 - Also available on Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed), with some differences in feature availability and session behavior.
 - Supported models listed in the page metadata (2026-12-23): `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-opus-4-5-20251101`.
 - Self-hosted Claude Managed Agents (you host the whole service) is distinct from self-hosted sandboxes (Anthropic hosts the service; you host only the tool-execution worker). See the self-hosted category for the former.
-- Source: https://platform.claude.com/docs/en/managed-agents/overview.md (fetched 2026-11-14).
+- Source: https://platform.claude.com/docs/en/managed-agents/overview.md (fetched 2026-11-14; supported models updated 2026-12-23).
 - For direct Messages API calls, see anthropic-api-core. For the self-hosted Claude Agent SDK, see anthropic-agent-sdk.
 
 ## Related

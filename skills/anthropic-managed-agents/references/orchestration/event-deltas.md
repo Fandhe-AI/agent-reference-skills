@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/event-deltas / last verified: 2026-10-16 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/event-deltas / last verified: 2026-10-16 (`anthropic-version` header updated 2026-12-23) -->
 
 # Preview responses with event deltas
 

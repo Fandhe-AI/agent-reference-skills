@@ -6,14 +6,32 @@ The Files API (preview) lets clients upload an image or document once and use it
 
 ## Signature / Usage
 
-Docker Compose (`compose.config.yaml`):
+Docker Compose (check that the host has 1 GiB of memory to spare, then add this to `compose.config.yaml`):
 
 ```yaml
 files:
   store: {backend: directory, directory: {path: /srv/files}}
 ```
 
-Kubernetes (server values file, Azure Blob Storage example; adds 1 GiB of memory):
+Then apply it. Repeat these steps whenever you change `files.store`:
+
+1. Stop your clients. From a separate terminal, check that no session is `running`. Then wait 1 minute longer than `CMA_SANDBOX_MAX_IDLE` (2 minutes if you haven't set it) so that idle sandboxes save their memory store files.
+2. In a terminal where `ANTHROPIC_BASE_URL`, `ANTHROPIC_API_KEY`, and `ANTHROPIC_AUTH_TOKEN` are unset (with `COMPOSE_FILE` and `COMPOSE_PROJECT_NAME` exported if your stack uses them), restart the server and the sandbox service:
+
+   ```bash
+   docker compose stop sandbox
+   docker compose up -d --force-recreate cma-server sandbox
+   ```
+
+3. Print the result of the store test:
+
+   ```bash
+   docker compose logs cma-server | grep 'file store'
+   ```
+
+4. Check that `docker compose logs sandbox` shows `sessions get their files under /mnt/session`. After both checks pass, start your clients again.
+
+Kubernetes: create a private bucket that holds nothing else, without rules that delete, archive, or lock objects (on AWS, in the same account as your server's identity). Give your server's workload identity access to it: on Amazon S3, permission to get, put, delete, and list objects and to abort multipart uploads; on Google Cloud Storage, the Storage Object User role; on Azure Blob Storage, the Storage Blob Data Contributor role. Then name the store in the server values file and add 1 GiB of memory (Azure example; for the others, `{backend: s3, s3: {bucket: <bucket>, region: <region>}}` or `{backend: gcs, gcs: {bucket: <bucket>}}`):
 
 ```yaml
 server:
@@ -25,6 +43,12 @@ server:
       store:
         backend: azure
         azure: {account: acmecmafiles, container: files}
+```
+
+Apply the change (see [Configuration reference](./configuration-reference.md)), then print the result of the store test:
+
+```bash
+kubectl -n cma-server logs -l anthropic.com/role=server --tail=-1 | grep 'file store'
 ```
 
 The server tests the store at startup and logs `the file store works: the server wrote, read and deleted an object` or `the file store failed its check` (see the line's `error` field).
@@ -49,7 +73,7 @@ Before turning on copying, build **every** sandbox image with the scripts and `a
 
 Every request that uploads, lists, reads, downloads, or uses a file needs the `self-hosted-files-2026-12-09` beta (`400` without it). Send it only to your server, because the hosted service refuses it. File events such as `session.files_synced` (preview) require it too.
 
-A session can go idle before the server has stored its outputs, and deleting a session deletes them. After the turn ends, wait for `session.files_synced` (set a time limit: it doesn't arrive if the turn changed no outputs), then list and download:
+A session can go idle before the server has stored its outputs, and deleting a session deletes them. After the turn ends, wait for `session.files_synced` (set a time limit: it doesn't arrive if the turn changed no outputs), then list the session's events of type `session.error` (they report any outputs that the server couldn't store), and list and download the files. If the wait reached its time limit, check that you have every file before you delete the session:
 
 ```bash
 # List the session's files. If next_page isn't null, repeat with &page=<next_page>

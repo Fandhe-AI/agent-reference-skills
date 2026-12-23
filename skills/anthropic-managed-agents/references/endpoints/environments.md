@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/environments/create, /list, /retrieve, /update, /delete, /archive, /work/list, /work/poll, /work/retrieve, /work/ack, /work/heartbeat, /work/stats, /work/stop, /work/update / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/environments/create, /list, /retrieve, /update, /delete, /archive, /work/list, /work/poll, /work/retrieve, /work/ack, /work/heartbeat, /work/stats, /work/stop, /work/update / last verified: 2026-08-07 (`anthropic-version` header updated 2026-12-23) -->
 
 # Environments API
 

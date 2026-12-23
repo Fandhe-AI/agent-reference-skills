@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference / last verified: 2026-10-17 (network row updated 2026-12-23) -->
 
 # Cloud sandbox reference
 
