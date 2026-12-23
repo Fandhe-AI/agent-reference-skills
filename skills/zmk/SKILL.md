@@ -17,7 +17,7 @@ ZMK Firmware — Zephyr RTOS 上に構築されたオープンソース (MIT) �
 公式ドキュメント (zmk.dev/docs) の全 11 カテゴリを構造化。
 keymap 設計・behaviors 選択・config 設定・新規 board/shield 作成・ローカルビルド・トラブルシューティング時に参照する。
 
-出典は zmk.dev/docs (zmkfirmware/zmk main、commit `4dd95d7`、2026-10-09 時点、取得日 2026-10-16)。最新リリース v0.3.0 は Zephyr 4.1 移行前でドキュメント構成が異なる。
+出典は zmk.dev/docs (zmkfirmware/zmk main、commit `603bc3c`、2026-12-06 時点、取得日 2026-12-23)。前回の基準 `4dd95d7` からの公式文書の変更は `local-toolchain/tests` のみ。最新リリース v0.3.0 は Zephyr 4.1 移行前でドキュメント構成が異なる。
 board ID は Zephyr 4.1 の board variant 形式 `<board>//zmk`（例: `nice_nano//zmk`）を使用する。
 
 ## ディレクトリ構成
@@ -190,6 +190,7 @@ skills/zmk/
     dev-setup.md
     debug.md
     docs.md
+    test.md
 ```
 
 ## 探索手順
@@ -224,7 +225,7 @@ skills/zmk/
 | Adafruit nRF52 / RP2 / SAMD21-UF2 / STM32 / TinyUF2 bootloader のフラッシュ手順 | hardware-integration/bootloader | [references/hardware-integration/bootloader/README.md](references/hardware-integration/bootloader/README.md) |
 | Backlight / Underglow (RGB) / LED Indicators のハードウェア統合 | hardware-integration/lighting | [references/hardware-integration/lighting/README.md](references/hardware-integration/lighting/README.md) |
 | Container / Native セットアップ、`west build` / `west flash`、IDE 連携 | local-toolchain | [references/local-toolchain/README.md](references/local-toolchain/README.md) |
-| posix-board、pre-commit、テスト実行 | local-toolchain | [references/local-toolchain/README.md](references/local-toolchain/README.md) |
+| posix-board、pre-commit、テスト実行（通常テスト / BabbleSim の BLE テスト） | local-toolchain | [references/local-toolchain/README.md](references/local-toolchain/README.md) |
 | ビルドエラー、フラッシュ失敗、接続不良、ハードウェア不調のトラブルシューティング | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
 | keymap の典型的な書き方・動作サンプルを知りたい | samples | [samples/README.md](samples/README.md) |
-| インストール・CLI・ビルド・フラッシュ・デバッグコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| インストール・CLI・ビルド・フラッシュ・デバッグ・テストコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
