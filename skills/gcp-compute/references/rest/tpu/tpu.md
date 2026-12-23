@@ -60,7 +60,7 @@ Base URL: `https://tpu.googleapis.com`. Methods are listed by `id`; the `Version
 - Creates a node.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Node` (v2)](../../rest-schemas/tpu/tpu.md#node), [`Node` (v1)](../../rest-schemas/tpu/tpu.md#node-v1), [`Node` (v2alpha1)](../../rest-schemas/tpu/tpu.md#node-v2alpha1), [`Node` (v1alpha1)](../../rest-schemas/tpu/tpu.md#node-v1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `protectionTier` (v2 only); `autocheckpointEnabled` (v2alpha1 only); `ipAddress`, `network`, `port`, `tensorflowVersion`, `useServiceNetworking` (v1, v1alpha1 only); `acceleratorConfig`, `bootDiskConfig`, `dataDisks`, `id`, `metadata`, `multisliceNode`, `networkConfig`, `networkConfigs`, `queuedResource`, `runtimeVersion`, `shieldedInstanceConfig`, `tags` and 1 more (v2, v2alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `autocheckpointEnabled` (v2alpha1 only); `network`, `tensorflowVersion`, `useServiceNetworking` (v1, v1alpha1 only); `acceleratorConfig`, `bootDiskConfig`, `dataDisks`, `metadata`, `networkConfig`, `networkConfigs`, `runtimeVersion`, `shieldedInstanceConfig`, `tags` (v2, v2alpha1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `protectionTier` (v2 only; defined as `Output only` in the v2 schema, so do not send it in a request body); `ipAddress`, `port` (v1, v1alpha1 only; defined as `Output only` in the v1, v1alpha1 schema, so do not send them in a request body); `id`, `multisliceNode`, `queuedResource`, `upcomingMaintenance` (v2, v2alpha1 only; defined as `Output only` in the v2, v2alpha1 schema, so do not send them in a request body).
 
 ### `tpu.projects.locations.nodes.delete`
 
@@ -101,7 +101,7 @@ Base URL: `https://tpu.googleapis.com`. Methods are listed by `id`; the `Version
 - Updates the configurations of a node.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Node` (v2)](../../rest-schemas/tpu/tpu.md#node), [`Node` (v2alpha1)](../../rest-schemas/tpu/tpu.md#node-v2alpha1); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `protectionTier` (v2 only); `autocheckpointEnabled` (v2alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `autocheckpointEnabled` (v2alpha1 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `protectionTier` (v2 only; defined as `Output only` in the v2 schema, so do not send it in a request body).
 
 ### `tpu.projects.locations.nodes.performMaintenance`
 
