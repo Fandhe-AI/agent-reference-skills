@@ -25,7 +25,7 @@ Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id
 - Creates a new data policy in the parent `projects/{projectsId}/locations/{locationsId}` with the given `data_policy_id` (used as the display name), and data policy type. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`CreateDataPolicyRequest` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#createdatapolicyrequest), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1); Response: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1)
-- Request body fields that not every version has (Discovery documents): `dataMaskingPolicy`, `dataPolicyType`, `name`, `policyTag` (v1 only); `dataPolicy` (v2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `dataMaskingPolicy`, `dataPolicyType`, `policyTag` (v1 only); `dataPolicy` (v2 only). Send only the fields of the version you call. The v1 request schema (`DataPolicy`) also has an output-only field, so do not send it in a request body: `name`.
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.delete`
 
@@ -66,7 +66,7 @@ Base URL: `https://bigquerydatapolicy.googleapis.com`. Methods are listed by `id
 - Updates the metadata for an existing data policy. The target data policy can be specified by the resource name.
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1); Response: [`DataPolicy` (v2)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy), [`DataPolicy` (v1)](../../rest-schemas/bigquerydatapolicy/bigquerydatapolicy.md#datapolicy-v1)
-- Request body fields that not every version has (Discovery documents): `dataGovernanceTag`, `etag`, `grantees`, `matchingCondition`, `version` (v2 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `dataGovernanceTag`, `etag`, `grantees`, `matchingCondition` (v2 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `version` (v2 only; defined as `Output only` in the v2 schema, so do not send it in a request body).
 
 ### `bigquerydatapolicy.projects.locations.dataPolicies.removeGrantees`
 

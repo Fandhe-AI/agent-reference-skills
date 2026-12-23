@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 17/19)
@@ -149,17 +149,163 @@ Request (`ModifyVolumeRequest`):
 |---|---|---|---|---|
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 | `VolumeId` | string | yes |  | The ID of the volume. |
-| `Size` | integer | no |  | The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume.<br>The following are the supported volumes sizes for each volume type:<br>- `gp2`: 1 - 16,384 GiB<br>- `gp3`: 1 - 65,536 GiB<br>- `io1`: 4 - 16,384 GiB<br>- `io2`: 4 - 65,536 GiB<br>- `st1` and `sc1`: 125 - 16,384 GiB<br>- `standard`: 1 - 1024 GiB<br>Default: The existing size is retained. |
+| `Size` | integer | no |  | The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume.<br>The following are the supported volumes sizes for each volume type:<br>- `gp2`: 1 - 16,384 GiB<br>- `gp3`: 1 - 65,536 GiB<br>- `gp3a`: 1 - 65,536 GiB<br>- `io1`: 4 - 16,384 GiB<br>- `io2`: 4 - 65,536 GiB<br>- `io2a`: 4 - 65,536 GiB<br>- `st1` and `sc1`: 125 - 16,384 GiB<br>- `standard`: 1 - 1024 GiB<br>Default: The existing size is retained. |
 | `VolumeType` | [VolumeType](shapes-14.md#volumetype) | no |  | The target EBS volume type of the volume. For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) in the Amazon EBS User Guide.<br>Default: The existing type is retained. |
-| `Iops` | integer | no |  | The target IOPS rate of the volume. This parameter is valid only for `gp3`, `io1`, and `io2` volumes.<br>The following are the supported values for each volume type:<br>- `gp3`: 3,000 - 80,000 IOPS<br>- `io1`: 100 - 64,000 IOPS<br>- `io2`: 100 - 256,000 IOPS<br>Note:<br>[Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.<br>Default: The existing value is retained if you keep the same volume type. If you change the volume type to `io1`, `io2`, or `gp3`, the default is 3,000. |
-| `Throughput` | integer | no |  | The target throughput of the volume, in MiB/s. This parameter is valid only for `gp3` volumes. The maximum value is 2,000.<br>Default: The existing value is retained if the source and target volume type is `gp3`. Otherwise, the default value is 125.<br>Valid Range: Minimum value of 125. Maximum value of 2,000. |
-| `MultiAttachEnabled` | boolean | no |  | Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 [Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) in the same Availability Zone. This parameter is supported with `io1` and `io2` volumes only. For more information, see [Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html) in the Amazon EBS User Guide. |
+| `Iops` | integer | no |  | The target IOPS rate of the volume. This parameter is valid only for `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes.<br>The following are the supported values for each volume type:<br>- `gp3`: 3,000 - 80,000 IOPS<br>- `gp3a`: 1,000 - 80,000 IOPS<br>- `io1`: 100 - 64,000 IOPS<br>- `io2`: 100 - 256,000 IOPS<br>- `io2a`: 100 - 256,000 IOPS<br>Note:<br>[Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.<br>Default: The existing value is retained if you keep the same volume type. If you change the volume type to `io1`, `io2`, `io2a`, `gp3`, or `gp3a`, the default is 3,000. |
+| `Throughput` | integer | no |  | The target throughput of the volume, in MiB/s. This parameter is valid only for `gp3` and `gp3a` volumes. The maximum value is 2,000.<br>Default: The existing value is retained if the source and target volume type is `gp3` or `gp3a`. Otherwise, the default value is 125.<br>Valid Range: Minimum value of 125. Maximum value of 2,000. |
+| `MultiAttachEnabled` | boolean | no |  | Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 [Nitro-based instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) in the same Availability Zone. This parameter is supported with `io1`, `io2`, and `io2a` volumes only. For more information, see [Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html) in the Amazon EBS User Guide. |
+| `MultiAvailabilityZoneConfiguration` | [MultiAvailabilityZoneVolumeConfigurationModifyRequest](shapes-15.md#multiavailabilityzonevolumeconfigurationmodifyrequest) | no |  | The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in `StandbyAvailabilityZones`. |
+| `TrimOnAttach` | [TrimOnAttach](shapes-15.md#trimonattach) | no |  | Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume using `DescribeVolumes`. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the Amazon EBS User Guide.<br>If you use `ModifyVolume` to change this setting, you must detach and reattach the volume to the EC2 instance.<br>Valid values:<br>- `enabled`: The volume reports TRIM support to the operating system.<br>- `disabled`: The volume does not report TRIM support to the operating system. |
 
 Response (`ModifyVolumeResult`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `VolumeModification` | [VolumeModification](shapes-15.md#volumemodification) |  | Information about the volume modification. |
+
+Example from the model (`smithy.api#examples` of `ModifyVolume`, lines 118186-118213 of the model file, verbatim): To change the TRIM setting of a volume
+
+```json
+          {
+            "title": "To change the TRIM setting of a volume",
+            "documentation": "This example changes the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` to ``disabled``. The new setting applies the next time the volume is attached to an instance.",
+            "input": {
+              "VolumeId": "vol-1234567890abcdef0",
+              "TrimOnAttach": "disabled"
+            },
+            "output": {
+              "VolumeModification": {
+                "VolumeId": "vol-1234567890abcdef0",
+                "ModificationState": "modifying",
+                "OriginalSize": 100,
+                "TargetSize": 100,
+                "OriginalVolumeType": "gp3a",
+                "TargetVolumeType": "gp3a",
+                "OriginalIops": 3000,
+                "TargetIops": 3000,
+                "OriginalThroughput": 125,
+                "TargetThroughput": 125,
+                "OriginalMultiAttachEnabled": false,
+                "TargetMultiAttachEnabled": false,
+                "OriginalTrimOnAttach": "enabled",
+                "TargetTrimOnAttach": "disabled",
+                "Progress": 0,
+                "StartTime": "2026-11-23T20:15:10.000Z"
+              }
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `ModifyVolume`, lines 118214-118263 of the model file, verbatim): To move the standby replica of a Multi-AZ volume to a different Availability Zone
+
+```json
+          {
+            "title": "To move the standby replica of a Multi-AZ volume to a different Availability Zone",
+            "documentation": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.",
+            "input": {
+              "VolumeId": "vol-1234567890abcdef0",
+              "MultiAvailabilityZoneConfiguration": {
+                "StandbyAvailabilityZones": [
+                  {
+                    "AvailabilityZone": "us-east-1c"
+                  }
+                ]
+              }
+            },
+            "output": {
+              "VolumeModification": {
+                "VolumeId": "vol-1234567890abcdef0",
+                "ModificationState": "modifying",
+                "OriginalSize": 100,
+                "TargetSize": 100,
+                "OriginalVolumeType": "gp3",
+                "TargetVolumeType": "gp3",
+                "OriginalIops": 3000,
+                "TargetIops": 3000,
+                "OriginalThroughput": 125,
+                "TargetThroughput": 125,
+                "OriginalMultiAttachEnabled": false,
+                "TargetMultiAttachEnabled": false,
+                "OriginalMultiAvailabilityZoneConfiguration": {
+                  "ConfigurationType": "multi-az-1",
+                  "StandbyAvailabilityZones": [
+                    {
+                      "AvailabilityZone": "us-east-1b",
+                      "AvailabilityZoneId": "use1-az2"
+                    }
+                  ]
+                },
+                "TargetMultiAvailabilityZoneConfiguration": {
+                  "ConfigurationType": "multi-az-1",
+                  "StandbyAvailabilityZones": [
+                    {
+                      "AvailabilityZone": "us-east-1c",
+                      "AvailabilityZoneId": "use1-az4"
+                    }
+                  ]
+                },
+                "Progress": 0,
+                "StartTime": "2026-11-11T20:15:10.000Z"
+              }
+            }
+          },
+```
+
+Example from the model (`smithy.api#examples` of `ModifyVolume`, lines 118264-118314 of the model file, verbatim): To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone
+
+```json
+          {
+            "title": "To move the standby replica of a Multi-AZ volume that is attached in its standby Availability Zone",
+            "documentation": "This example moves the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` to the Availability Zone with the ID ``use1-az4``. Because the volume is attached to an instance in its current standby Availability Zone, the example force-detaches the volume from that instance as part of the move.",
+            "input": {
+              "VolumeId": "vol-1234567890abcdef0",
+              "MultiAvailabilityZoneConfiguration": {
+                "ForceDetachStandby": true,
+                "StandbyAvailabilityZones": [
+                  {
+                    "AvailabilityZoneId": "use1-az4"
+                  }
+                ]
+              }
+            },
+            "output": {
+              "VolumeModification": {
+                "VolumeId": "vol-1234567890abcdef0",
+                "ModificationState": "modifying",
+                "OriginalSize": 100,
+                "TargetSize": 100,
+                "OriginalVolumeType": "gp3",
+                "TargetVolumeType": "gp3",
+                "OriginalIops": 3000,
+                "TargetIops": 3000,
+                "OriginalThroughput": 125,
+                "TargetThroughput": 125,
+                "OriginalMultiAttachEnabled": false,
+                "TargetMultiAttachEnabled": false,
+                "OriginalMultiAvailabilityZoneConfiguration": {
+                  "ConfigurationType": "multi-az-1",
+                  "StandbyAvailabilityZones": [
+                    {
+                      "AvailabilityZone": "us-east-1b",
+                      "AvailabilityZoneId": "use1-az2"
+                    }
+                  ]
+                },
+                "TargetMultiAvailabilityZoneConfiguration": {
+                  "ConfigurationType": "multi-az-1",
+                  "StandbyAvailabilityZones": [
+                    {
+                      "AvailabilityZone": "us-east-1c",
+                      "AvailabilityZoneId": "use1-az4"
+                    }
+                  ]
+                },
+                "Progress": 0,
+                "StartTime": "2026-11-11T20:15:10.000Z"
+              }
+            }
+          }
+```
 
 ### `ModifyVolumeAttribute`
 
@@ -179,7 +325,7 @@ Request (`ModifyVolumeAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifyVolumeAttribute`, lines 117177-117188 of the model file, verbatim): To modify a volume attribute
+Example from the model (`smithy.api#examples` of `ModifyVolumeAttribute`, lines 118329-118340 of the model file, verbatim): To modify a volume attribute
 
 ```json
           {
@@ -215,7 +361,7 @@ Request (`ModifyVpcAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ModifyVpcAttribute`, lines 117301-117310 of the model file, verbatim): To modify the enableDnsSupport attribute
+Example from the model (`smithy.api#examples` of `ModifyVpcAttribute`, lines 118465-118474 of the model file, verbatim): To modify the enableDnsSupport attribute
 
 ```json
           {
@@ -230,7 +376,7 @@ Example from the model (`smithy.api#examples` of `ModifyVpcAttribute`, lines 117
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ModifyVpcAttribute`, lines 117311-117320 of the model file, verbatim): To modify the enableDnsHostnames attribute
+Example from the model (`smithy.api#examples` of `ModifyVpcAttribute`, lines 118475-118484 of the model file, verbatim): To modify the enableDnsHostnames attribute
 
 ```json
           {
@@ -667,7 +813,7 @@ Response (`MoveAddressToVpcResult`):
 | `AllocationId` | string |  | The allocation ID for the Elastic IP address. |
 | `Status` | [Status](shapes-10.md#status) |  | The status of the move of the IP address. |
 
-Example from the model (`smithy.api#examples` of `MoveAddressToVpc`, lines 118799-118808 of the model file, verbatim): To move an address to EC2-VPC
+Example from the model (`smithy.api#examples` of `MoveAddressToVpc`, lines 119963-119972 of the model file, verbatim): To move an address to EC2-VPC
 
 ```json
           {
@@ -733,7 +879,7 @@ Response (`MoveCapacityReservationInstancesResult`):
 
 ### `ProvisionByoipCidr`
 
-- Provisions an IPv4 or IPv6 address range for use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range is provisioned, it is ready to be advertised.<br>Amazon Web Services verifies that you own the address range and are authorized to advertise it. You must ensure that the address range is registered to you and that you created an RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987. For the Amazon Web Services European Sovereign Cloud, authorize ASNs 16509 and 214101. For more information, see [Bring your own IP addresses (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html) in the Amazon EC2 User Guide.<br>Provisioning an address range is an asynchronous operation, so the call returns immediately, but the address range is not ready to use until its status changes from `pending-provision` to `provisioned`. For more information, see [Onboard your address range](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/byoip-onboard.html).
+- Provisions an IPv4 or IPv6 address range for use with your Amazon Web Services resources through bring your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range is provisioned, it is ready to be advertised.<br>Amazon Web Services verifies that you own the address range and are authorized to advertise it. You must ensure that the address range is registered to you and that you created an RPKI ROA to authorize Amazon ASNs 16509 and 14618 to advertise the address range. For the Amazon Web Services GovCloud (US) Regions, authorize only ASN 8987. For the Amazon Web Services European Sovereign Cloud, authorize only ASN 214101. For more information, see [Bring your own IP addresses (BYOIP)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-byoip.html) in the Amazon EC2 User Guide.<br>Provisioning an address range is an asynchronous operation, so the call returns immediately, but the address range is not ready to use until its status changes from `pending-provision` to `provisioned`. For more information, see [Onboard your address range](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/byoip-onboard.html).
 - HTTP: `POST /` with `Action=ProvisionByoipCidr`
 - CLI: `aws ec2 provision-byoip-cidr`
 - boto3: `provision_byoip_cidr` (client `ec2`)
@@ -972,7 +1118,7 @@ Request (`RebootInstancesRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `RebootInstances`, lines 126323-126332 of the model file, verbatim): To reboot an EC2 instance
+Example from the model (`smithy.api#examples` of `RebootInstances`, lines 127635-127644 of the model file, verbatim): To reboot an EC2 instance
 
 ```json
           {
@@ -1282,7 +1428,7 @@ Request (`ReleaseAddressRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ReleaseAddress`, lines 127490-127496 of the model file, verbatim): To release an Elastic IP address
+Example from the model (`smithy.api#examples` of `ReleaseAddress`, lines 128802-128808 of the model file, verbatim): To release an Elastic IP address
 
 ```json
           {
@@ -1315,142 +1461,16 @@ Response (`ReleaseHostsResult`):
 | `Successful` | list<string> |  | The IDs of the Dedicated Hosts that were successfully released. |
 | `Unsuccessful` | list<[UnsuccessfulItem](shapes-13.md#unsuccessfulitem)> |  | The IDs of the Dedicated Hosts that could not be released, including an error message. |
 
-### `ReleaseIpamPoolAllocation`
-
-- Release an allocation within an IPAM pool. The Region you use should be the IPAM pool locale. The locale is the Amazon Web Services Region where this IPAM pool is available for allocations. You can only use this action to release manual allocations. To remove an allocation for a resource without deleting the resource, set its monitored state to false using [ModifyIpamResourceCidr](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyIpamResourceCidr.html). For more information, see [Release an allocation](https://docs.aws.amazon.com/vpc/latest/ipam/release-alloc-ipam.html) in the Amazon VPC IPAM User Guide.<br>Note:<br>All EC2 API actions follow an [eventual consistency](https://docs.aws.amazon.com/ec2/latest/devguide/eventual-consistency.html) model.
-- HTTP: `POST /` with `Action=ReleaseIpamPoolAllocation`
-- CLI: `aws ec2 release-ipam-pool-allocation`
-- boto3: `release_ipam_pool_allocation` (client `ec2`)
-- IAM actions: `ec2:ReleaseIpamPoolAllocation`
-
-Request (`ReleaseIpamPoolAllocationRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DryRun` | boolean | no |  | A check for whether you have the required permissions for the action without actually making the request and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-| `IpamPoolId` | string | yes |  | The ID of the IPAM pool which contains the allocation you want to release. |
-| `Cidr` | string | yes |  | The CIDR of the allocation you want to release. |
-| `IpamPoolAllocationId` | string | yes |  | The ID of the allocation. |
-
-Response (`ReleaseIpamPoolAllocationResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Success` | boolean |  | Indicates if the release was successful. |
-
-### `ReplaceIamInstanceProfileAssociation`
-
-- Replaces an IAM instance profile for the specified running instance. You can use this action to change the IAM instance profile that's associated with an instance without having to disassociate the existing IAM instance profile first.<br>Use DescribeIamInstanceProfileAssociations to get the association ID.
-- HTTP: `POST /` with `Action=ReplaceIamInstanceProfileAssociation`
-- CLI: `aws ec2 replace-iam-instance-profile-association`
-- boto3: `replace_iam_instance_profile_association` (client `ec2`)
-- IAM actions: `ec2:ReplaceIamInstanceProfileAssociation`, `iam:PassRole`
-
-Request (`ReplaceIamInstanceProfileAssociationRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `IamInstanceProfile` | [IamInstanceProfileSpecification](shapes-4.md#iaminstanceprofilespecification) | yes |  | The IAM instance profile. |
-| `AssociationId` | string | yes |  | The ID of the existing IAM instance profile association. |
-
-Response (`ReplaceIamInstanceProfileAssociationResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `IamInstanceProfileAssociation` | [IamInstanceProfileAssociation](shapes-4.md#iaminstanceprofileassociation) |  | Information about the IAM instance profile association. |
-
-### `ReplaceImageCriteriaInAllowedImagesSettings`
-
-- Sets or replaces the criteria for Allowed AMIs.<br>The `ImageCriteria` can include up to:<br>- 10 `ImageCriterion`<br>Note:<br>The Allowed AMIs feature does not restrict the AMIs owned by your account. Regardless of the criteria you set, the AMIs created by your account will always be discoverable and usable by users in your account.<br>For more information, see [Control the discovery and use of AMIs in Amazon EC2 with Allowed AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-allowed-amis.html) in Amazon EC2 User Guide.
-- HTTP: `POST /` with `Action=ReplaceImageCriteriaInAllowedImagesSettings`
-- CLI: `aws ec2 replace-image-criteria-in-allowed-images-settings`
-- boto3: `replace_image_criteria_in_allowed_images_settings` (client `ec2`)
-- IAM actions: `ec2:ReplaceImageCriteriaInAllowedImagesSettings`
-
-Request (`ReplaceImageCriteriaInAllowedImagesSettingsRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageCriteria` | list<[ImageCriterionRequest](shapes-10.md#imagecriterionrequest)> | no |  | The list of criteria that are evaluated to determine whether AMIs are discoverable and usable in the account in the specified Amazon Web Services Region. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`ReplaceImageCriteriaInAllowedImagesSettingsResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `ReturnValue` | boolean |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
-
-### `ReplaceImageInstanceTypeSpecification`
-
-- Replaces or removes the instance type specification for an AMI. The instance type specification defines which instance types are compatible with the AMI.<br>When you launch an instance using [RunInstances](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html), Amazon EC2 validates the requested instance type against the AMI's instance type specification. If the instance type is not compatible, the request fails with an `InvalidParameterCombination` error.<br>You can specify supported instance types, unsupported instance types, or both. The evaluation logic is as follows:<br>- No specification set – all instance types are allowed.<br>- Only `UnsupportedInstanceTypes` set – All instance types are allowed except those that match the unsupported list.<br>- `SupportedInstanceTypes` set – The instance type must match the supported list and must not match the unsupported list.<br>Instance type entries support wildcard patterns using `*` (for example, `t3.*` matches all t3 sizes).<br>To remove an existing instance type specification, omit the `InstanceTypeSpecification` parameter or set it to `null`.<br>To set the instance type specification, you must be the AMI owner. You cannot set an instance type specification on an AMI that is listed in Amazon Web Services Marketplace, and you cannot list an AMI in Amazon Web Services Marketplace if it has an instance type specification set.
-- HTTP: `POST /` with `Action=ReplaceImageInstanceTypeSpecification`
-- CLI: `aws ec2 replace-image-instance-type-specification`
-- boto3: `replace_image_instance_type_specification` (client `ec2`)
-- IAM actions: `ec2:ReplaceImageInstanceTypeSpecification`
-
-Request (`ReplaceImageInstanceTypeSpecificationRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `ImageId` | string | yes |  | The ID of the AMI. |
-| `InstanceTypeSpecification` | [InstanceTypeSpecificationRequest](shapes-6.md#instancetypespecificationrequest) | no |  | The instance type specification to set on the AMI. Omit this parameter to remove the existing instance type specification. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`ReplaceImageInstanceTypeSpecificationResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `ReturnValue` | boolean |  | Returns `true` if the request succeeds; otherwise, it returns an error. |
-
-### `ReplaceNetworkAclAssociation`
-
-- Changes which network ACL a subnet is associated with. By default when you create a subnet, it's automatically associated with the default network ACL. For more information, see [Network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html) in the Amazon VPC User Guide.<br>This is an idempotent operation.
-- HTTP: `POST /` with `Action=ReplaceNetworkAclAssociation`
-- CLI: `aws ec2 replace-network-acl-association`
-- boto3: `replace_network_acl_association` (client `ec2`)
-- IAM actions: `ec2:ReplaceNetworkAclAssociation`
-
-Request (`ReplaceNetworkAclAssociationRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-| `AssociationId` | string | yes |  | The ID of the current association between the original network ACL and the subnet. |
-| `NetworkAclId` | string | yes |  | The ID of the new network ACL to associate with the subnet. |
-
-Response (`ReplaceNetworkAclAssociationResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `NewAssociationId` | string |  | The ID of the new association. |
-
-Example from the model (`smithy.api#examples` of `ReplaceNetworkAclAssociation`, lines 127902-127912 of the model file, verbatim): To replace the network ACL associated with a subnet
-
-```json
-          {
-            "title": "To replace the network ACL associated with a subnet",
-            "documentation": "This example associates the specified network ACL with the subnet for the specified network ACL association.",
-            "input": {
-              "AssociationId": "aclassoc-e5b95c8c",
-              "NetworkAclId": "acl-5fb85d36"
-            },
-            "output": {
-              "NewAssociationId": "aclassoc-3999875b"
-            }
-          }
-```
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `MoveAddressToVpc` says "This action is deprecated.".
 - Deprecated: input members of the operation `ReleaseAddress`: the model description of `PublicIp` says "Deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `MoveAddressToVpc`: `ec2:MoveAddressToVpc` (linked to https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_MoveAddressToVpc.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the section `RejectTransitGatewaySseConnectAttachment` on this page is generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

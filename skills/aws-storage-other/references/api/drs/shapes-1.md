@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/drs/service/2020-02-26/drs-2020-02-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/drs/service/2020-02-26/drs-2020-02-26.json
 ---
 
 # Elastic Disaster Recovery Service data types (drs)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `drs`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/drs/service/2020-02-26/drs-2020-02-26.json#L30-L43 (shape `Account`, lines 30-43 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/drs/service/2020-02-26/drs-2020-02-26.json#L30-L43 (shape `Account`, lines 30-43 of the model file, verbatim):
 
 ```json
     "com.amazonaws.drs#Account": {
@@ -107,7 +107,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `dataReplicationState` | string | no |  | The state of the data replication. |
 | `dataReplicationInitiation` | [DataReplicationInitiation](shapes-1.md#datareplicationinitiation) | no |  | Information about whether the data replication has been initiated. |
 | `dataReplicationError` | [DataReplicationError](shapes-1.md#datareplicationerror) | no |  | Error in data replication. |
-| `stagingAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9][a-z]$` | AWS Availability zone into which data is being replicated. |
+| `stagingAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$` | AWS Availability zone into which data is being replicated. |
 | `stagingOutpostArn` | string | no | length 20..255; pattern `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$` | The ARN of the staging Outpost |
 
 ### DataReplicationInfoReplicatedDisk
@@ -538,7 +538,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `pointInTimeSnapshotDateTime` | string | no | length 19..32; pattern `^[1-9][0-9]*-(0[1-9]\|1[0-2])-(0[1-9]\|[12][0-9]\|3[01])T([0-1][0-9]\|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?Z$` | The date and time of the Point in Time (PIT) snapshot that this Recovery Instance was launched from. |
 | `isDrill` | boolean | no |  | Whether this Recovery Instance was created for a drill or for an actual Recovery event. |
 | `originEnvironment` | string | no |  | Environment (On Premises / AWS) of the instance that the recovery instance originated from. |
-| `originAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9][a-z]$` | AWS availability zone associated with the recovery instance. |
+| `originAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$` | AWS availability zone associated with the recovery instance. |
 | `agentVersion` | string | no | pattern `^[0-9]{1,5}.[0-9]{1,5}.[0-9]{1,5}(.[0-9]{4}.[0-9]{3}.[0-9]{4})?$` | The version of the DRS agent installed on the recovery instance |
 | `sourceOutpostArn` | string | no | length 20..255; pattern `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$` | The ARN of the source Outpost |
 
@@ -565,7 +565,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `dataReplicationState` | string | no |  | The state of the data replication. |
 | `dataReplicationInitiation` | [RecoveryInstanceDataReplicationInitiation](shapes-1.md#recoveryinstancedatareplicationinitiation) | no |  | Information about whether the data replication has been initiated. |
 | `dataReplicationError` | [RecoveryInstanceDataReplicationError](shapes-1.md#recoveryinstancedatareplicationerror) | no |  | Information about Data Replication |
-| `stagingAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9][a-z]$` | AWS Availability zone into which data is being replicated. |
+| `stagingAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$` | AWS Availability zone into which data is being replicated. |
 | `stagingOutpostArn` | string | no | length 20..255; pattern `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$` | The ARN of the staging Outpost |
 
 ### RecoveryInstanceDataReplicationInfoReplicatedDisk
@@ -610,7 +610,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `internalDeviceName` | string | no | length 0..256 | The internal device name of this disk. This is the name that is visible on the machine itself and not from the EC2 console. |
 | `bytes` | long | no | range 0..; model default `0` | The amount of storage on the disk in bytes. |
-| `ebsVolumeID` | string | no | length 10..19; pattern `^vol-([0-9a-fA-F]{8}\|[0-9a-fA-F]{17})$` | The EBS Volume ID of this disk. |
+| `ebsVolumeID` | string | no | length 12..21; pattern `^vol-([0-9a-fA-F]{8}\|[0-9a-fA-F]{17})$` | The EBS Volume ID of this disk. |
 
 ### RecoveryInstanceFailback
 
@@ -906,7 +906,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `originAccountID` | string | no | length 12..12; pattern `[0-9]{12,}` | AWS Account ID for an EC2-originated Source Server. |
 | `originRegion` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9]$` | AWS Region for an EC2-originated Source Server. |
-| `originAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9][a-z]$` | AWS Availability Zone for an EC2-originated Source Server. |
+| `originAvailabilityZone` | string | no | length 0..255; pattern `^(us(-gov)?\|ap\|ca\|cn\|eu\|eusc\|sa\|af\|me\|mx\|il)-([a-z]{2}-)?(central\|north\|(north(?:east\|west))\|south\|south(?:east\|west)\|east\|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]$` | AWS Availability Zone for an EC2-originated Source Server. |
 | `sourceOutpostArn` | string | no | length 20..255; pattern `^arn:aws([a-z-]+)?:outposts:[a-z\d-]+:\d{12}:outpost/op-[a-f0-9]{17}$` | The ARN of the source Outpost |
 
 ### SourceNetwork
@@ -978,6 +978,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `reversedDirectionSourceServerArn` | string | no | length 20..2048; pattern `^arn:(?:[0-9a-zA-Z_-]+:){3}([0-9]{12,}):source-server/(s-[0-9a-zA-Z]{17})$` | For EC2-originated Source Servers which have been failed over and then failed back, this value will mean the ARN of the Source Server on the opposite replication direction. |
 | `sourceNetworkID` | string | no | length 20..20; pattern `^sn-[0-9a-zA-Z]{17}$` | ID of the Source Network which is protecting this Source Server's network. |
 | `agentVersion` | string | no | pattern `^[0-9]{1,5}.[0-9]{1,5}.[0-9]{1,5}(.[0-9]{4}.[0-9]{3}.[0-9]{4})?$` | The version of the DRS agent installed on the source server |
+| `multiAzEnabledType` | string | no |  | Specifies whether Multi-AZ is enabled for the source server. |
 
 ### StagingArea
 
@@ -1077,7 +1078,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/drs/service/2020-02-26/drs-2020-02-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/drs/service/2020-02-26/drs-2020-02-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

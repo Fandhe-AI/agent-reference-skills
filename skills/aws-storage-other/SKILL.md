@@ -7,7 +7,7 @@ user-invocable: false
 
 # aws-storage-other
 
-AWS (Amazon Web Services) のその他のストレージ系スキル（Backup 系・DataSync・DRS・EFS・FSx・Glacier・Snow 系・Storage Gateway・Transfer）。機械生成の内容（API モデル 13 件と IAM アクション 13 ページ）はすべて収録済み。
+AWS (Amazon Web Services) のその他のストレージ系スキル（Backup 系・DataSync・DRS・EFS・FSx・Glacier・Snow 系・Storage Gateway・Transfer）。機械生成の内容（API モデル 13 件と IAM アクション 15 ページ）はすべて収録済み。
 
 - 収録済み（全 operation・データ型・エラー型。各 operation の入出力は `operations-N.md`、型は `shapes-N.md`）:
   - `backup`（`operations-1.md`〜`operations-3.md`・`shapes-1.md`・`shapes-2.md`）
@@ -15,9 +15,9 @@ AWS (Amazon Web Services) のその他のストレージ系スキル（Backup �
   - `datasync`・`drs`: `operations-1.md`・`operations-2.md`・`shapes-1.md`。`drs` の `LaunchConfiguration`・`ReplicationConfiguration` などの応答型は各 operation の Response に展開済み
   - `fsx`: `operations-1.md`・`operations-2.md`・`shapes-1.md`〜`shapes-3.md`。`storage-gateway`: `operations-1.md`〜`operations-3.md`・`shapes-1.md`
   - `transfer`: `operations-1.md`・`operations-2.md`・`shapes-1.md`・`shapes-2.md`
-- IAM アクション（`references/iam-actions/`、13 ページ）: `backup:`・`backup-gateway:`・`backup-search:`（`backupsearch`）・`backup-storage:`（API モデルを持たない IAM のみの prefix）・`datasync:`・`drs:`・`elasticfilesystem:`（`efs`）・`fsx:`・`glacier:`・`snow-device-management:`・`snowball:`・`storagegateway:`（`storage-gateway`）・`transfer:`
-- `IAM actions` 行は Service Authorization Reference 由来。`backup-external` は全行 "not listed"、`efs` の `CreateMountSession` も同様
-- ポリシー例（JSON）があるのは `glacier`・`snow-device-management`・`transfer` の IAM ページ
+- IAM アクション（`references/iam-actions/`、15 ページ）: `backup:`・`backup-gateway:`・`backup-external:`・`elasticfilesystem-endpoint:`・`backup-search:`（`backupsearch`）・`backup-storage:`（API モデルを持たない IAM のみの prefix）・`datasync:`・`drs:`・`elasticfilesystem:`（`efs`）・`fsx:`・`glacier:`・`snow-device-management:`・`snowball:`・`storagegateway:`（`storage-gateway`）・`transfer:`
+- `IAM actions` 行は Service Authorization Reference 由来
+- ポリシー例（JSON）がある IAM ページ: `glacier`・`snow-device-management`・`transfer`・`elasticfilesystem-endpoint`・`elasticfilesystem`・`storagegateway`・`backup`・`drs`・`backup-storage`・`datasync`・`fsx`・`snowball`
 - 未収録: 手書きガイド（範囲は後日決定）
 
 参照本文は英語（Smithy モデル等からの生成物）。`samples/` と `scripts/` は無い。
@@ -44,7 +44,7 @@ skills/aws-storage-other/
       snowball/              # README + operations-1 + shapes-1
       storage-gateway/       # README + operations-1〜3 + shapes-1
       transfer/              # README + operations-1〜2 + shapes-1〜2
-    iam-actions/             # 機械生成: Service Authorization Reference（README + 13）
+    iam-actions/             # 機械生成: Service Authorization Reference（README + 15）
 ```
 
 ## 探索手順
@@ -77,7 +77,7 @@ skills/aws-storage-other/
 | Amazon Import/Export Snowball の operation（CreateJob・CreateCluster・DescribeJob 等）の入出力・エラー、データ型 | api (snowball) | [snowball](references/api/snowball/README.md) |
 | AWS Storage Gateway の operation（ActivateGateway・CreateNFSFileShare・UpdateGatewayInformation 等）の入出力・エラー、データ型 | api (storage-gateway) | [storage-gateway](references/api/storage-gateway/README.md) |
 | AWS Transfer Family の operation（CreateServer・CreateUser・StartFileTransfer 等）の入出力・エラー、データ型 | api (transfer) | [transfer](references/api/transfer/README.md) |
-| IAM アクション（13 prefix。ポリシー例は glacier・snow-device-management・transfer）、リソース型、条件キー | iam-actions | [iam-actions](references/iam-actions/README.md) |
+| IAM アクション（15 prefix。ポリシー例のある prefix は冒頭の一覧を参照）、リソース型、条件キー | iam-actions | [iam-actions](references/iam-actions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -88,16 +88,16 @@ skills/aws-storage-other/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/` 配下の 13 モデル（各ページの `source:` に版を記載）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`docs.aws.amazon.com/service-authorization/latest/reference/list_<prefix>.html`、IAM の 13 ページ分）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）。`backup-external` には対応する節が無い
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/` 配下の 13 モデル（各ページの `source:` に版を記載）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`docs.aws.amazon.com/service-authorization/latest/reference/list_<prefix>.html`、IAM の 15 ページ分）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - glacier の `Availability` 行: `NoLongerSupportedException` の説明はモデル（Apache-2.0）。Developer Guide を引用した行だけ、Amazon Glacier Developer Guide の "API Reference for Amazon Glacier"（`amazon-glacier-api.html`）。snowball の `operations-1.md` の Notes は AWS Snowball Edge API Reference の "GetJobManifest"（`API_GetJobManifest.html`）・"GetJobUnlockCode"（`API_GetJobUnlockCode.html`）を引用、いずれも取得 2026-12-18（CC BY-SA 4.0）
-- IAM ページのポリシー例（コードは MIT-0、取得 2026-12-01）: Amazon S3 Glacier Developer Guide の `amazonglacier/latest/dev/security_iam_id-based-policy-examples.html`（`glacier.md`）、Snowball の `snowball/latest/developer-guide/aws-sdm.html`（`snow-device-management.md`）、Transfer Family の `transfer/latest/userguide/security_iam_tag-based-policy-examples.html`（`transfer.md`）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出。AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`snowball`・`storagegateway`・`transfer` ページに載るコマンドのみ
+- IAM ページのポリシー例（コードは MIT-0。取得日はページごと）: Amazon S3 Glacier Developer Guide の `amazonglacier/latest/dev/security_iam_id-based-policy-examples.html`（`glacier.md`）、Snowball の `snowball/latest/developer-guide/aws-sdm.html`（`snow-device-management.md`）、Transfer Family の `transfer/latest/userguide/security_iam_tag-based-policy-examples.html`（`transfer.md`）（`glacier.md`・`snow-device-management.md`・`transfer.md` は取得 2026-12-01）、Amazon EFS User Guide の `efs/latest/ug/efs-networking-policy-examples.html`（`elasticfilesystem-endpoint.md` は取得 2026-12-23、`elasticfilesystem.md` は取得 2026-12-24）、AWS Storage Gateway のドキュメントの `storagegateway/latest/vgw/DeletingASnapshot.html`（`storagegateway.md`、取得 2026-12-24）、AWS Backup Developer Guide の `aws-backup/latest/devguide/create-a-vault-access-policy.html`（`backup.md`）、Elastic Disaster Recovery User Guide の `drs/latest/userguide/supported-iam-actions-tagging.html`（`drs.md`）（`backup.md` と `drs.md` は取得 2026-12-24）、AWS Backup Developer Guide の `aws-backup/latest/devguide/create-a-vault.html`（`backup-storage.md`）、AWS DataSync User Guide の `datasync/latest/userguide/supported-iam-actions-tagging.html`（`datasync.md`）、Amazon FSx for NetApp ONTAP User Guide の `fsx/latest/ONTAPGuide/copy-backups.html`（`fsx.md`）、AWS Snowball Edge Developer Guide の `snowball/latest/developer-guide/access-control-managing-permissions.html`（`snowball.md`）（`backup-storage.md`・`datasync.md`・`fsx.md`・`snowball.md` は取得 2026-12-24）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の各モデルの `service-2.json` から `xform_name` で導出。AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `backup`・`backup-external`・`backup-gateway`・`backupsearch`・`datasync`・`drs`・`efs`・`fsx`・`glacier`・`snow-device-management`・`snowball`・`storagegateway`・`transfer` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/` のページ、`references/api/` ページの「IAM actions」行と、glacier の `shapes-1.md`・`operations-1.md` にある Developer Guide を引用した `Availability` 行、snowball の `operations-1.md` の Notes が引用する API Reference 2 ページ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（MIT-0）は、`references/iam-actions/` の `glacier.md`・`snow-device-management.md`・`transfer.md` のポリシー例（JSON）のみ
+- AWS ドキュメントのコード（MIT-0）は、`references/iam-actions/` のポリシー例（JSON）のみ。該当ページ: `glacier.md`・`snow-device-management.md`・`transfer.md`・`elasticfilesystem-endpoint.md`・`elasticfilesystem.md`・`storagegateway.md`・`backup.md`・`drs.md`・`backup-storage.md`・`datasync.md`・`fsx.md`・`snowball.md`
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

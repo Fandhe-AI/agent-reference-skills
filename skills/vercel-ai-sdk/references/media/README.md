@@ -2,6 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
+| experimental_connectRealtime | Opens a server-owned WebSocket connection to a realtime model, sending normalized client events and yielding normalized server events. | [connect-realtime.md](./connect-realtime.md) |
 | generateImage | Generates images based on a given prompt using an image model. It is ideal for use cases where you need to generate images programmatically, such as creating visual content or generating images for data augmentation. | [generate-image.md](./generate-image.md) |
 | generateSpeech | Generates speech audio from text. | [generate-speech.md](./generate-speech.md) |
 | experimental_generateVideo | Generates videos based on a given prompt using a video model. It is ideal for use cases where you need to generate videos programmatically, such as creating visual content, animations, or generating videos from images. | [generate-video.md](./generate-video.md) |
