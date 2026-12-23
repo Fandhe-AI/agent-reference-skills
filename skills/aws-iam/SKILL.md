@@ -97,12 +97,12 @@ skills/aws-iam/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）（版は各ページの `- Source:` 行）
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23）
-- 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center SCIM Implementation Developer Guide (`https://docs.aws.amazon.com/singlesignon/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: IAM Roles Anywhere User Guide (`https://docs.aws.amazon.com/rolesanywhere/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Sign-In User Guide (`https://docs.aws.amazon.com/signin/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Organizations User Guide (`https://docs.aws.amazon.com/organizations/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: IAM Roles Anywhere User Guide (`https://docs.aws.amazon.com/rolesanywhere/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Sign-In User Guide (`https://docs.aws.amazon.com/signin/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Organizations User Guide (`https://docs.aws.amazon.com/organizations/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのページに載るコマンドのみ
 

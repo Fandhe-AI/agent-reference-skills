@@ -59,6 +59,9 @@ AWS Organizations validates effective policies before applying them to the accou
 - `ELEMENTS_TOO_MANY` – Occurs when a particular attribute in an effective policy exceeds the allowed limit, such as when more than 10 rules are given for a backup plan.
 - `ELEMENTS_TOO_FEW` – Occurs when a particular attribute in an effective policy does not meet the minimum limit, such as when no region is defined for a backup plan.
 - `KEY_REQUIRED` – Occurs when a required configuration is missing in the effective policy, such as when a backup plan is missing a backup rule.
+- `RESOURCE_NOT_FOUND` – Occurs when a resource named in an effective policy doesn't exist or can't be used, such as when an Amazon Bedrock policy names a guardrail version that doesn't exist in a Region, or whose status is FAILED or DELETING.
+- `AUTOMATED_REASONING_NOT_SUPPORTED` – Occurs when an Amazon Bedrock policy names a guardrail that includes an automated reasoning policy.
+- `RESOURCE_NOT_SHARED` – Occurs when a resource named in an effective policy isn't shared with the organization, such as when a guardrail's resource-based policy doesn't grant `bedrock:ApplyGuardrail` to the organization.
 
 > [!WARNING]
 > If any account in the organization has an invalid effective policy, that account will not receive effective policy updates for the particular policy type. It continues with the last applied valid effective policy for the account, unless all the errors are fixed.
@@ -74,6 +77,17 @@ Suppose that you create a backup policy with nine backup rules and attach it to 
 Tag policy effective policies are subject to the following validations:
 - The effective tag policy size must not exceed 395,000 characters. Multi-byte characters (such as those in Chinese, Japanese, or Korean) consume more space and will reduce this limit accordingly. If the aggregation of all inherited and directly attached tag policies at an account level results in an effective policy larger than 395,000 characters, the effective policy is considered invalid.
 - The number of unique required tag keys per resource type must not exceed 50. Suppose that you attach a tag policy with 30 required tag keys for EC2 instances to the root, and later attach another tag policy with 25 different required tag keys for EC2 instances to an OU. In that situation, there's an invalid effective policy on accounts in that OU. It is invalid because the aggregation of the two policies defines 55 unique required tag keys for a single resource type. The limit is 50 unique required tag keys per resource type. This limit is validated both on individual tag policies and on the aggregated effective policy.
+
+**Amazon Bedrock policy**
+
+When you create, update, or attach an Amazon Bedrock policy, AWS Organizations checks each guardrail that the policy names, in each Region where Amazon Bedrock is available. AWS Organizations runs this check before it applies the effective policy to an account. The effective policy is invalid in a Region if any of the following is true:
+- The guardrail doesn't exist, or the specified guardrail version doesn't exist or can't be used because its status is FAILED or DELETING.
+- The guardrail includes an automated reasoning policy, which organization-level enforcement doesn't accept.
+- The guardrail isn't shared with your organization. The guardrail's resource-based policy must grant `bedrock:ApplyGuardrail` to your organization, and no statement in the policy can deny `bedrock:ApplyGuardrail` to your organization, because a deny overrides the grant. If the guardrail has cross-Region inference enabled, the resource-based policy of each guardrail profile must also grant `bedrock:ApplyGuardrail` to your organization. AWS Organizations reports one `RESOURCE_NOT_SHARED` error for each guardrail profile that isn't shared, and each error names the profile ARN. The path to each error is the guardrail identifier field in the policy, because the policy doesn't name the profiles. To fix these errors, share each named profile. You don't need to change the policy.
+
+**Fixing an invalid effective policy**  
+If the problem is in the policy, editing the policy to fix it is enough for AWS Organizations to automatically validate and then apply it.
+If the problem is in the guardrail, for example, the guardrail isn't shared with your organization or the guardrail version doesn't exist, fix the guardrail, then update or reattach the Amazon Bedrock policy. AWS Organizations doesn't detect changes to the guardrail, so it validates and applies the policy again only after you update or reattach it.
 
 Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_effective.html
 
@@ -93,8 +107,8 @@ Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/or
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
-- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_effective.html (retrieved 2026-12-02): borrowed because invalid effective policy alerts concern effective declarative policies, and this snippet shows how to describe an effective policy with the AWS CLI; the source page has no code.
+- Source: https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/invalid-policy-alerts.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-22)
+- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_effective.html (retrieved 2026-12-24): borrowed because invalid effective policy alerts concern effective declarative policies, and this snippet shows how to describe an effective policy with the AWS CLI; the source page has no code.
 
 ## Related
 

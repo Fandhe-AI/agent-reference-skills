@@ -43,12 +43,12 @@ Practices by area (TypeScript snippets below; the source also shows JS and TOML 
 
 | Area | Practice |
 | --- | --- |
-| Configuration | Keep `compatibility_date` current; enable `nodejs_compat`; enable `upload_source_maps`; generate types with `wrangler types` (re-run after adding/renaming bindings); store secrets with `wrangler secret put`, never in config/source; configure environments deliberately; choose Custom Domains vs Routes correctly |
+| Configuration | Keep `compatibility_date` current; enable `nodejs_compat`; enable `upload_source_maps`; generate types with `wrangler types` (re-run after adding/renaming bindings); store secrets with `wrangler secret put`, never in config/source (prefer federated credentials where the provider supports OIDC); configure environments deliberately; choose Custom Domains vs Routes correctly |
 | Requests/responses | Stream bodies; use `ctx.waitUntil()` for post-response work |
 | Architecture | Use bindings (not REST); Queues vs Workflows; service bindings for Worker-to-Worker; Hyperdrive for external DBs; Durable Objects for WebSockets; Workers Static Assets for new projects |
-| Observability | Enable Workers Logs and Traces; structured JSON logging |
+| Observability | Set up Workers Logs, Traces, and Issues for Workers with runtime code; structured JSON logging; never log the entire `env` or secrets |
 | Code patterns | No request-scoped global state; always `await`/`return`/`waitUntil` promises |
-| Security | Web Crypto for tokens; `timingSafeEqual`; no `passThroughOnException` as error handling |
+| Security | Federated credentials over static API keys; Web Crypto for tokens; `timingSafeEqual`; no `passThroughOnException` as error handling |
 | Testing | `@cloudflare/vitest-plugin` |
 
 ### Secrets and environments
@@ -93,6 +93,8 @@ echo "$API_KEY" | npx wrangler secret put API_KEY
 ```bash
 npx wrangler deploy --env staging
 ```
+
+For providers that support OpenID Connect (OIDC) workload identity federation (such as AWS, Google Cloud, Anthropic, and OpenAI), prefer [federated credentials](../federated-credentials/overview.md) so you do not store static API keys at all.
 
 ### Custom domain vs route
 
@@ -398,28 +400,28 @@ export class ChatRoom extends DurableObject {
 
 ### Observability
 
+For a new Worker with runtime code, turn on Workers Logs, Traces, and Issues (Issues groups related failures). Skip this configuration for static assets without Worker code. The example samples 5% of invocations for tracing; logs keep their default sampling rate of 100%. On paid plans, log and trace ingestion and storage can exceed your included usage (https://developers.cloudflare.com/observability/pricing/) and incur charges; sampling reduces volume but does not cap costs. If the project already specifies sampling rates or turns off a feature, keep those choices.
+
 ```jsonc
 {
 	"name": "my-worker",
 	"main": "src/index.ts",
 	"upload_source_maps": true,
 	// Set this to today's date
-	"compatibility_date": "2026-11-03",
+	"compatibility_date": "2026-12-23",
 	"compatibility_flags": ["nodejs_compat"],
-
 	"observability": {
 		"enabled": true,
-		"logs": {
-			// Capture 100% of logs — lower this for high-traffic Workers
-			"head_sampling_rate": 1,
-		},
-		"traces": {
-			"enabled": true,
-			"head_sampling_rate": 0.01, // Sample 1% of traces
-		},
-	},
+		"logs": { "enabled": true },
+		"traces": { "enabled": true, "head_sampling_rate": 0.05 },
+		"issues": { "enabled": true }
+	}
 }
 ```
+
+For JavaScript and TypeScript, check that the build generates source maps (`cf deploy` uploads maps from the build output; Wrangler uses `upload_source_maps`). After deployment, send a test request and check Workers Logs. A single request might not produce a sampled trace. Issues shows failures that occur after you turn it on.
+
+Write structured JSON logs; use `console.error` for errors and `console.warn` for warnings. Never log the entire `env` object or secrets.
 
 ```ts
 console.log(
@@ -449,15 +451,42 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-```bash
-# ESLint (typescript-eslint)
-npx eslint --rule '{"@typescript-eslint/no-floating-promises": "error"}' src/
-
-# oxlint
-npx oxlint --deny typescript/no-floating-promises src/
-```
+For new Workers projects, use [`@cloudflare/oxlint-config`](https://github.com/cloudflare/oxlint-config), which enables `typescript/no-floating-promises` (setup: https://developers.cloudflare.com/workers/vite-plugin/vite-plus/#lint-a-worker-with-oxlint). If the project already uses type-aware linting, enable `@typescript-eslint/no-floating-promises` in ESLint or `typescript/no-floating-promises` in Oxlint.
 
 ### Security
+
+#### Prefer federated credentials over static API keys
+
+When calling external cloud or AI providers that support OIDC federation, avoid storing long-lived API keys or IAM access keys in Worker secrets. With a federated credential binding, Cloudflare signs a short-lived OIDC JWT, exchanges it for temporary provider credentials, and authenticates outbound requests outside your Worker's memory.
+
+```jsonc
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "federated_credentials": [
+    {
+      "binding": "ORDERS_AWS",
+      "provider": "aws",
+      "role_arn": "arn:aws:iam::123456789012:role/orders-worker",
+      "region": "eu-west-1"
+    }
+  ]
+}
+```
+
+```ts
+export default {
+	async fetch(_request: Request, env: Env): Promise<Response> {
+		// ✅ Good: Cloudflare handles STS exchange and SigV4 signing outside Worker memory
+		return env.ORDERS_AWS.fetch(
+			"https://orders-bucket.s3.eu-west-1.amazonaws.com/latest.json",
+		);
+	},
+} satisfies ExportedHandler<Env>;
+```
+
+For custom APIs, Azure, HashiCorp Vault, or other OIDC verifiers without a built-in adapter, isolate an `oidc_tokens` binding inside a [dedicated gateway Worker](../federated-credentials/custom-provider-gateways.md) and expose narrow RPC methods or a host-allowlisted `fetch()` handler over a Service binding.
+
+#### Web Crypto and secrets
 
 ```ts
 export default {
@@ -558,14 +587,15 @@ describe("KV operations", () => {
 - Workers Static Assets is recommended over Pages for new projects.
 - The Vitest plugin injects `nodejs_compat` automatically; confirm your Wrangler config includes it if code relies on Node.js built-ins.
 - Hyperdrive requires `nodejs_compat` for driver support; create a new client per request.
-- Source snippet dates (`compatibility_date`) are generated on the fetch date (2026-11-03).
-- Source: https://developers.cloudflare.com/workers/best-practices/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source snippet dates (`compatibility_date`) are generated by the docs site: most snippets were fetched on 2026-11-03; the Observability config was fetched on 2026-12-24 and renders `2026-12-23`.
+- Source: https://developers.cloudflare.com/workers/best-practices/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 
 - [limits.md](./limits.md)
 - [how-workers-works.md](./how-workers-works.md)
 - [prompting.md](./prompting.md)
+- [../federated-credentials/overview.md](../federated-credentials/overview.md)
 - [../handlers-context/README.md](../handlers-context/README.md)
 - [../bindings-rpc/README.md](../bindings-rpc/README.md)
 - [../web-apis/README.md](../web-apis/README.md)

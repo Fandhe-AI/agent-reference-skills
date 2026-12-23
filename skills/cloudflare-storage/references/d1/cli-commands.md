@@ -157,6 +157,7 @@ Export the contents or schema of your database as a .sql file.
 | `--table` | string | Which tables to include in export |
 | `--no-schema` | boolean | Only output table contents, not the DB schema |
 | `--no-data` | boolean | Only output table schema, not the contents |
+| `--compatibility` | string | Dump format. `sqlite3_cli_only` matches the output of the sqlite3 .dump command, including virtual tables, but cannot be imported into D1 |
 
 ### `d1 time-travel info`
 
@@ -211,6 +212,7 @@ Apply any unapplied D1 migrations. Prompts for confirmation; after applying, a b
 | `--remote` | boolean | Execute against a remote DB for use with `wrangler dev --remote` |
 | `--preview` | boolean (default false) | Execute against a preview D1 DB |
 | `--persist-to` | string | Directory for local persistence (must use `--local`) |
+| `--force` (alias `--y`) | boolean (default false) | Automatically apply all pending migrations without prompt |
 
 ### `d1 insights` (Experimental)
 
@@ -230,7 +232,7 @@ Global flags accepted by every command: `--version` (alias `-v`), `--cwd`, `--co
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/d1/cli-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
+- Source: https://developers.cloudflare.com/d1/cli-commands/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - Per the release notes, since `wrangler@3.33.0` `d1 execute` and `d1 migrations apply` default to a local database; pass `--remote` for the deployed database.
 - Wrangler in general (installation, configuration, other commands) is covered by the cloudflare-wrangler skill.

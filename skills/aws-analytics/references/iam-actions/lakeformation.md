@@ -15,6 +15,7 @@ Use `lakeformation:<Action>` in the `Action` element of an IAM policy. The table
 | Action | Description | Access level | Resource types (*required) | Condition keys |
 |---|---|---|---|---|
 | `lakeformation:AddLFTagsToResource` | Grants permission to attach Lake Formation tags to catalog resources | Tagging, Write | not listed | not listed |
+| `lakeformation:AnalyzeAccess` | Grants permission to analyze a principal's effective Lake Formation permissions on a resource | Read | not listed | not listed |
 | `lakeformation:AttachRLSPolicy` | Grants permission to attach a Lake Formation row-level security policy to a resource for one or more principals | Permissions management, Write | not listed | not listed |
 | `lakeformation:BatchGrantPermissions` | Grants permission to data lake permissions to one or more principals in a batch | Permissions management, Write | not listed | not listed |
 | `lakeformation:BatchRevokePermissions` | Grants permission to revoke data lake permissions from one or more principals in a batch | Permissions management, Write | not listed | not listed |
@@ -51,6 +52,7 @@ Use `lakeformation:<Action>` in the `Action` element of an IAM policy. The table
 | `lakeformation:GetRLSPolicy` | Grants permission to retrieve a Lake Formation row-level security policy | Read | not listed | not listed |
 | `lakeformation:GetResourceLFTags` | Grants permission to retrieve lakeformation tags on a catalog resource | Read | not listed | not listed |
 | `lakeformation:GetTableObjects` | Grants permission to retrieve objects from a table | Read | not listed | not listed |
+| `lakeformation:GetTemporaryGlueFunctionCredentials` | Grants permission to get temporary credentials to download the artifacts of a Glue user-defined function through Lake Formation | Read | not listed | not listed |
 | `lakeformation:GetTemporaryGluePartitionCredentials` | Grants permission to get temporary credentials to access Glue partition data through Lake Formation | Read | not listed | not listed |
 | `lakeformation:GetTemporaryGlueTableCredentials` | Grants permission to get temporary credentials to access Glue table data through Lake Formation | Read | not listed | not listed |
 | `lakeformation:GetWorkUnitResults` | Grants permission to retrieve the results for the given work units | Read | not listed | not listed |
@@ -94,6 +96,7 @@ Use `lakeformation:<Action>` in the `Action` element of an IAM policy. The table
 
 | Operation | SDK client | IAM actions |
 |---|---|---|
+| `AnalyzeAccess` | not listed | `lakeformation:AnalyzeAccess` |
 | `AttachRLSPolicy` | not listed | `lakeformation:AttachRLSPolicy` |
 | `BatchGrantPermissions` | not listed | `lakeformation:BatchGrantPermissions` |
 | `BatchRevokePermissions` | not listed | `lakeformation:BatchRevokePermissions` |
@@ -119,7 +122,7 @@ Use `lakeformation:<Action>` in the `Action` element of an IAM policy. The table
 | `GetQueryStatistics` | not listed | `lakeformation:GetQueryStatistics` |
 | `GetRLSPolicy` | not listed | `lakeformation:GetRLSPolicy` |
 | `GetTemporaryDataLocationCredentials` | not listed | `lakeformation:GetDataAccess` |
-| `GetTemporaryGlueFunctionCredentials` | not listed | `lakeformation:GetDataAccess` |
+| `GetTemporaryGlueFunctionCredentials` | not listed | `lakeformation:GetDataAccess`, `lakeformation:GetTemporaryGlueFunctionCredentials` |
 | `GetWorkUnitResults` | not listed | `lakeformation:GetWorkUnitResults` |
 | `GetWorkUnits` | not listed | `lakeformation:GetWorkUnits` |
 | `ListDataCellsFilter` | not listed | `lakeformation:ListDataCellsFilter` |
@@ -137,10 +140,10 @@ Use `lakeformation:<Action>` in the `Action` element of an IAM policy. The table
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `lakeformation:`.
-- Not published: the Service Authorization Reference JSON lists 2 actions for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
-- API operations without an entry: the "API operations defined by" section of the reference has 40 entries for this prefix (the rows of "API operations and the actions they authorize"). For 29 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 41 entries for this prefix (the rows of "API operations and the actions they authorize"). For 29 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 
