@@ -24,7 +24,12 @@ session: SessionConfigParam = {
 Client delegation:
 
 ```python
-session: SessionConfigParam = {"model": "gpt-live-1", "delegation": {"type": "client"}}
+from openai.types.live.session_config_param import SessionConfigParam
+
+session: SessionConfigParam = {
+    "model": "gpt-live-1.2",
+    "delegation": {"type": "client"},
+}
 ```
 
 Include the caller's audio in delegated requests (add to `session`):
