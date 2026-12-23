@@ -1,6 +1,6 @@
 # Lint
 
-steiger（0.10.0）と @feature-sliced/steiger-plugin（0.8.2）を使ったアーキテクチャ準拠チェックのコマンド集。
+steiger（0.11.0）と @feature-sliced/steiger-plugin（0.9.0）を使ったアーキテクチャ準拠チェックのコマンド集。
 
 ## FSD 準拠チェックの実行
 
@@ -48,7 +48,7 @@ npx steiger ./src --config ./steiger.config.ts
 
 ## 言語サーバー
 
-0.7.0 で追加された言語サーバーは 0.8.0 で別パッケージ `@feature-sliced/language-server` に分離された。直接使わずエディター拡張（VS Code / VS Code 系 / JetBrains IDEs）を導入する想定。詳細は https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/packages/language-server/README.md を参照。
+0.7.0 で追加された言語サーバーは 0.8.0 で別パッケージ `@feature-sliced/language-server` に分離された。直接使わずエディター拡張（VS Code / VS Code 系 / JetBrains IDEs）を導入する想定。詳細は https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/language-server/README.md を参照。
 
 ## steiger 設定ファイルの作成（TypeScript）
 
@@ -104,6 +104,23 @@ export default defineConfig([
 
 `fsd/no-wildcard-exports`（plugin 0.8.0 で追加、既定で無効）は Public API の `export * from` / `export * as ns from` を禁止する。severity は `'off'` / `'warn'` / `'error'`。
 
+## 独自のセグメント名を認識させる
+
+```ts
+import { createFsdPlugin } from '@feature-sliced/steiger-plugin'
+import { defineConfig } from 'steiger'
+
+const fsd = createFsdPlugin({ additionalSegments: ['bridge'] })
+
+export default defineConfig([...fsd.configs.recommended])
+```
+
+`createFsdPlugin` の `additionalSegments`（plugin 0.9.0 で追加）に指定した名前は、スライスを持つ全レイヤーで標準セグメントに加えてセグメントとして認識される。
+
+- 既定 export の `fsd` ではなく `createFsdPlugin` が返す preset を使う（そうしないとオプションが効かない）
+- パスや拡張子を付けない名前を渡す。名前はフォルダとファイルの両方に一致する（`bridge.ts` もその親をスライスにする）
+- スライスグループの子スライスが追加名と同名だと、グループ自体がスライス扱いになる。有効化の前に衝突を確認する
+
 ## 特定ファイルをチェック対象から除外
 
 ```ts
@@ -116,7 +133,7 @@ export default defineConfig([
 
 ## Notes
 
-- 対象: steiger 0.10.0 / `@feature-sliced/steiger-plugin` 0.8.2。README 冒頭に「beta、一部 API が変更される可能性あり」とある
+- 対象: steiger 0.11.0 / `@feature-sliced/steiger-plugin` 0.9.0。README 冒頭に「beta、一部 API が変更される可能性あり」とある
 - 設定ファイルは 0.5.0 以降の `defineConfig([...])` 配列形式（0.4.0 からの移行はリポジトリの MIGRATION_GUIDE.md）
 - 0.6.0: 依存抽出が tree-sitter に移行し、astro / svelte ファイルに対応（plugin 0.6.0）
 - 0.7.0: `segments-by-purpose` が拡張され、本質ベースやフレームワーク固有のセグメント名をより多く禁止（plugin 0.7.0）
@@ -125,5 +142,8 @@ export default defineConfig([
 - 0.9.0: 設定ファイルの解決基準が作業ディレクトリから lint 対象パスに変更された。設定内の glob はすべて設定ファイルの位置からの相対パス
 - 0.10.0: `--config` / `-c` を追加、既定設定使用時の警告を追加、不正な設定のエラー表示に Zod 標準のフォーマッターを使用（0.8.1 で zod 4 へ更新、受理される設定は従来と同じ）
 - plugin 0.8.2: 依存抽出に re-export を含める。`_entities` / `1_entities` のような接頭辞付きフォルダの `@x` cross-import で `no-cross-imports` / `forbidden-imports` が誤検出する問題を修正
-- 最小 Node.js バージョン: steiger 0.10.0 の `package.json` の `engines` は `>=22.18.0`
-- 出典（取得日 2026-11-14）: steiger リポジトリのタグ steiger@0.10.0（コミット 4acfa4c011530d5ae9badb70577820398a8adf7b）の https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/packages/steiger/README.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/packages/steiger/CHANGELOG.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/packages/steiger-plugin-fsd/CHANGELOG.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/packages/steiger/package.json 、https://github.com/feature-sliced/steiger/blob/steiger%400.10.0/CONFIG_EXAMPLES.md 。`no-wildcard-exports` は https://github.com/feature-sliced/steiger/blob/steiger%400.7.0/packages/steiger-plugin-fsd/src/no-wildcard-exports/README.md （0.10.0 までファイル差分なし）
+- 0.11.0: `linter.run` が `linter.watch` と同様に `options.config` で scoped config を受け取り、1 つの Steiger インスタンスで複数の設定を実行可能
+- plugin 0.9.0: `createFsdPlugin` に `additionalSegments` を追加
+- plugin 0.9.0: グループ内のスライスがファイル形式の `@x` Public API（`role/@x/security-module/user.ts` など）経由で import した場合の cross-import 誤検出と、`_pages` / `6_shared` のような接頭辞付きレイヤーでの `typo-in-layer-name` 誤検出を修正
+- 最小 Node.js バージョン: steiger 0.11.0 の `package.json` の `engines` は `>=22.18.0`
+- 出典（取得日 2026-12-23）: steiger リポジトリのタグ steiger@0.11.0（コミット 171e12e2d6e65a959da849a317c698915c0ed04a）の https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger/README.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger/CHANGELOG.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger-plugin-fsd/CHANGELOG.md 、https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger/package.json 、https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/CONFIG_EXAMPLES.md 。`no-wildcard-exports` は https://github.com/feature-sliced/steiger/blob/steiger%400.11.0/packages/steiger-plugin-fsd/src/no-wildcard-exports/README.md （0.7.0 から 0.11.0 までファイル差分なし）

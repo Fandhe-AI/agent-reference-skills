@@ -49,7 +49,7 @@ const onSubmit: SubmitHandler<FormOutput> = (data) => {
 
 | Name | Type | Description |
 |------|------|-------------|
-| SubmitHandler | `(data: TFieldValues, e?: BaseSyntheticEvent) => TResult \| Promise<TResult>` | A successful callback. |
+| SubmitHandler | `(data: TTransformedValues, e?: BaseSyntheticEvent) => TResult \| Promise<TResult>` | A successful callback. `TTransformedValues` defaults to `TFieldValues`; when a resolver transforms the input, this is the resolver's output type. |
 | SubmitErrorHandler | `(errors: FieldErrors, e?: BaseSyntheticEvent) => unknown \| Promise<unknown>` | An error callback. |
 
 ## Notes
@@ -108,8 +108,9 @@ const onSubmit: SubmitHandler<FormOutput> = (data) => {
   />
   ```
 
+- To run a different action for each submit button, read `event.nativeEvent.submitter` from the second argument of `onValid`. See [Multiple submit buttons](../advanced/multiple-submit-buttons.md).
 - For submitting with React Server Actions or `useActionState`, see [Server Actions](../advanced/server-actions.md). To test your submit flow, see [Testing Form](../advanced/testing-form.md).
-- Source: https://react-hook-form.com/docs/useform/handlesubmit (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/handlesubmit (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 

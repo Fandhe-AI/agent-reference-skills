@@ -35,7 +35,10 @@ dependencies {
 - KSP has more precise Kotlin type information (e.g. nullability) than kapt, which may require source adjustments beyond build file changes.
 - Processor argument passing format may differ between kapt and KSP; consult the KSP docs and library docs.
 - kapt and KSP can run alongside each other during migration, allowing a module-by-module or library-by-library transition.
-- Source: `developer.android.com/build/migrate-to-ksp`.
+- Starting with KSP 2.3.0, KSP versions are no longer tied to a Kotlin version.
+- AGP 9.0 through 9.5 include a runtime dependency constraint on KSP `2.2.10-2.0.2`; KSP 2.3.0 and higher already satisfy it. AGP 9.6 (preview) removes the constraint.
+- After migrating, remove the kapt plugin; if the module applied `com.android.legacy-kapt` for built-in Kotlin, remove that instead.
+- Source: https://developer.android.com/build/migrate-to-ksp (fetched 2026-12-23; page last updated 2026-12-14 UTC).
 
 ## Related
 

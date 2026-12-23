@@ -47,13 +47,20 @@ with(sharedTransitionScope) {
 
 ## Notes
 
-- `@ExperimentalSharedTransitionApi`.
+- Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
+- In 1.9.0, the `placeholderSize: PlaceholderSize` parameter is named `placeHolderSize: PlaceHolderSize`, and `ContentSize` / `AnimatedSize` are `contentSize` / `animatedSize`. `SharedTransitionDefaults` does not exist in 1.9.0.
 - Only the target content is rendered inside the transforming bounds; expects the two matched composables to look the same.
 - Does **not** automatically animate `ContentScale` on `Image` (snaps to the end value) or shape changes from `Modifier.clip()`. Use `sharedBounds()` with `animateEnterExit()` for those cases.
 - No interoperability with Views: composables that wrap `AndroidView` (`Dialog`, `ModalBottomSheet`, etc.) are not supported.
-- Place size-affecting modifiers (`size`, `padding`, etc.) **before** `sharedElement()` in the modifier chain; put `clip()` and other visual modifiers **after** it.
+- Keep the modifier order consistent between the matched elements; a mismatch causes visual jumps.
+- Place size modifiers **after** `sharedElement()`; put `clip()` and other visual modifiers **after** it as well.
+- The exception is `requiredSize()`: after `sharedElement()`, children are not relaid out during the transform; before it, the parent of `requiredSize()` can never observe the animated size.
 - Keys passed to `rememberSharedContentState` must be unique; prefer a data class over a raw `String`.
 - Package: `androidx.compose.animation`.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- Source: https://developer.android.com/develop/ui/compose/animation/shared-elements (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.9.0/animation-android-1.9.0-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.9.0, retrieved 2026-12-23)
 
 ## Related
 

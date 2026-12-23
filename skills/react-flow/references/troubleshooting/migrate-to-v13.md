@@ -217,10 +217,10 @@ export default function Flow() {
 
 ## Notes
 
-- Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (13.0.0 – 13.0.3)
-- The `package.json` of `@xyflow/react` 13.0.3 (`@xyflow/system` 1.0.1) has `react >=18` as a peer dependency and `zustand ^5.0.15` as a dependency
-- That `applyNodeChanges` / `applyEdgeChanges` are not exported was checked in `packages/react/src/index.ts` of 13.0.3. The API reference site still has a page noting their removal (`utils/apply-node-changes`)
-- 13.0.0 changes not in the guide (CHANGELOG): removal of the `lib` ("react") entry of the internal store. 13.0.1 to 13.0.3 are patches (npm README, the coordinates announced on arrow-key moves now use the position after the move, `EdgeToolbar` `zIndex`, a corrected MiniMap `zoomStep` default in the docs)
+- Source: https://reactflow.dev/learn/troubleshooting/migrate-to-v13 (fetched 2026-12-10), https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (13.0.0 – 13.1.0, fetched 2026-12-23)
+- The `package.json` of `@xyflow/react` 13.1.0 (`@xyflow/system` 1.0.2) has `react >=18` as a peer dependency and `zustand ^5.0.15` as a dependency
+- That `applyNodeChanges` / `applyEdgeChanges` are not exported was checked in `packages/react/src/index.ts` of 13.1.0. The API reference site still has a page noting their removal (`utils/apply-node-changes`)
+- 13.0.0 changes not in the guide (CHANGELOG): removal of the `lib` ("react") entry of the internal store. 13.0.1 to 13.0.3 are patches (npm README, the coordinates announced on arrow-key moves now use the position after the move, `EdgeToolbar` `zIndex`, a corrected MiniMap `zoomStep` default in the docs). 13.1.0 is a minor release that adds `useEdgesData` and the `width` / `height` props of `<MiniMap />`; its patches include excluding the attribution text from text selections (#6188)
 - The pages for v12 and earlier (`useStore` / `useStoreApi` / `useHandleConnections` / `HandleConnection` / `Handle` / `applyNodeChanges` / `applyEdgeChanges`) are kept as v12 descriptions, and each page states its v13 status at the top and in Notes
 
 ## Related

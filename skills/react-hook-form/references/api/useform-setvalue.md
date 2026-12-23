@@ -1,6 +1,6 @@
 # useForm — setValue
 
-Dynamically sets the value of a registered field and provides options to validate and update the form state, while attempting to avoid unnecessary re-renders.
+Sets the value at a field path and provides options to validate and update the form state. Register the field before setting its value when possible; `setValue` can also set values for some unregistered paths, as shown below. It attempts to avoid unnecessary re-renders.
 
 ## Signature / Usage
 
@@ -95,7 +95,7 @@ setValue("firstName", "Bill", {
   })
   ```
 
-- Source: https://react-hook-form.com/docs/useform/setvalue (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/setvalue (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -133,6 +133,10 @@ From the v7.93.0 release notes:
 
 - "Fix `setValue` not preserving registered object fields when setting parent values (#14068)"
 - "Fix `setValue` not clearing multiple select options for nullish values (#14075)"
+
+From the v7.94.0 release notes:
+
+- "Fix `setValue` splitting `File` and `Blob` values in `dirtyFields` (#14121)"
 
 ## Related
 

@@ -43,7 +43,7 @@ import { TextField } from '@/shared/ui/text-field';
 - Large bundles / broken tree-shaking in Shared: `shared/ui` and `shared/lib` are collections of unrelated things, so a single index re-exporting everything can bloat bundles. Use a separate index file for each component or library.
 - No real protection against side-stepping the public API (IDE auto-imports may import directly). Use Steiger, the architectural linter with an FSD ruleset, to catch this automatically.
 - Worse bundler performance on large projects (see TkDodo, "Please Stop Using Barrel Files"): (1) separate index files per component/library in `shared/ui` and `shared/lib`; (2) avoid index files in segments on layers that have slices (if `features/comments/index.js` exists, no `features/comments/ui/index.js`); (3) split a very big project into several big chunks, e.g., a monorepo where each package is a separate FSD root with its own set of layers.
-- Source: https://fsd.how/docs/reference/public-api (documentation repository commit 3a5a3a3).
+- Source: https://fsd.how/docs/reference/public-api (documentation repository commit c944721).
 
 ## Related
 

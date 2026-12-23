@@ -27,9 +27,10 @@ The `ndk-build` equivalent (`Android.mk`) is `LOCAL_LDFLAGS += -Wl,-z,max-page-s
 
 - Detect misaligned prebuilt libraries via Android Studio **Build > Analyze APK...** (check the `lib` folder's Alignment column) or `llvm-objdump -p <lib>.so | grep LOAD` — look for `align 2**14` or higher; `2**13`/`2**12` indicate misalignment.
 - Verify a built APK with `zipalign -v -c -P 16 4 <apk>` (expect `Verification successful`); verify an `.aab` with `bundletool dump config --bundle=<aab> | grep alignment` (`PAGE_ALIGNMENT_16K` is correct, `PAGE_ALIGNMENT_4K` needs updating).
-- Remove hard-coded page-size assumptions from native code: use `getpagesize()` or `sysconf(_SC_PAGESIZE)` instead of a literal `4096`; the `PAGE_SIZE` macro is undefined once 16 KB mode is enabled on NDK r27+.
+- Remove hard-coded page-size assumptions from native code: use `getpagesize()` or `sysconf(_SC_PAGESIZE)` instead of a literal `4096`; `PAGE_SIZE` is undefined on 64-bit ABIs (`arm64-v8a`, `x86_64`) by default on NDK r28 and higher. On NDK r27 it is undefined on 64-bit ABIs only when `__BIONIC_NO_PAGE_SIZE_MACRO` is defined (directly, or by enabling `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES` in CMake or `APP_SUPPORT_FLEXIBLE_PAGE_SIZES` in `ndk-build`). Passing linker flags alone does not undefine it.
 - Test on a 16 KB environment: an emulator system image ("...16 KB Page Size ARM 64 v8a"), or the "Boot with 16KB page size" developer option on supported Pixel devices (Android 15 QPR1+).
-- Devices with a 16 KB kernel offer a compatibility mode for unaligned/4 KB-aligned apps (`adb shell setprop bionic.linker.16kb.app_compat.enabled true`), and apps can opt out via `android:pageSizeCompat="disabled"` in the manifest.
+- Devices with a 16 KB kernel offer a compatibility mode for unaligned/4 KB-aligned apps (to force it on for every app on the device, run both `adb shell setprop bionic.linker.16kb.app_compat.enabled true` and `adb shell setprop pm.16kb.app_compat.disabled false`), and apps can opt out via `android:pageSizeCompat="disabled"` in the manifest.
+- Source: https://developer.android.com/guide/practices/page-sizes (fetched 2026-12-23; page last updated 2026-12-09 UTC).
 
 ## Related
 

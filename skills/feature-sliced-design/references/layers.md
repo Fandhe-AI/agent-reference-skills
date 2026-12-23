@@ -66,7 +66,7 @@ export type { Song } from "../model/song.ts";
 - Not creating a widget does not mean simply moving the UI block elsewhere: screen-specific compositions stay in `pages`; user actions reused across pages (with the UI needed to perform them) go to `features`; UI without business context goes to `shared`; app-wide layouts go to `app`.
 - Processes: deprecated. The current spec recommends avoiding it and moving its contents to `features` and `app`. Most applications should keep router-level and server-level logic in App.
 - Segment names should describe the purpose of the content, not its essence; `components`, `hooks`, and `types` are bad segment names.
-- Source: https://fsd.how/docs/reference/layers (documentation repository commit 3a5a3a3).
+- Source: https://fsd.how/docs/reference/layers (documentation repository commit c944721).
 
 ## Related
 

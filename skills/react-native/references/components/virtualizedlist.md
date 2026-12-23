@@ -200,6 +200,7 @@ scrollToOffset(params: {
 - 0.88: TypeScript declarations are added for `FlatList`'s `strictMode` prop and `VirtualizedList`'s `ListItemComponent` (the [0.88 release blog](https://reactnative.dev/blog/2026/10/19/react-native-0.88) states only that declarations were added).
 - The official example derives `id` from `Math.random()` inside `getItem`, which changes keys on every access; the snippet here uses an index-derived id so `keyExtractor` returns stable keys.
 - This is a React Native core component (imported from `react-native`, rendered as native views). It is distinct from web virtual-scroll libraries (tanstack-virtual) and Compose Lazy layouts (android-compose-ui LazyColumn), and from same-named UI parts in apple-swiftui / apple-uikit, android-compose-components, windows-winui-controls, and ark-ui / chakra-ui / fandhe-frontend.
+- 0.89.1: `VirtualizedList` (and `FlatList` / `SectionList`) no longer calls `onLayout` with the layout of `ListEmptyComponent` ([0.89.1 release notes](https://github.com/react/react-native/releases/tag/v0.89.1)).
 
 ## Related
 
