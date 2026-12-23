@@ -30,7 +30,7 @@ server.listen(4000);
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `buildSchema(db)` | function | Returns `{ schema, entities }`; `schema` is a ready `GraphQLSchema`, `entities` exposes generated `queries` / `mutations` / `types` / `inputs` for custom composition |
+| `buildSchema(db)` | function | `drizzle-orm` v0 only. Returns `{ schema, entities }`; `schema` is a ready `GraphQLSchema`, `entities` exposes generated `queries` / `mutations` / `types` / `inputs` for custom composition |
 
 ## Notes
 
