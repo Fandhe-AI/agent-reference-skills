@@ -49,7 +49,7 @@ let de = Locale(identifier: "de-DE")
 - Conforms to `Codable`, `Hashable`, `Sendable`.
 - Bridges to `NSLocale`.
 - Use `Locale(identifier: "en_US_POSIX")` for fixed-format parsing (e.g., RFC 3339 dates) to avoid locale-sensitive behavior.
-- Source: https://developer.apple.com/documentation/foundation/locale , https://developer.apple.com/documentation/foundation/locale/languagecode-swift.property , https://developer.apple.com/documentation/foundation/locale/regioncode , https://developer.apple.com/documentation/foundation/locale/scriptcode , https://developer.apple.com/documentation/foundation/locale/currencycode (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
+- Source: https://developer.apple.com/documentation/foundation/locale , https://developer.apple.com/documentation/foundation/locale/languagecode-swift.property , https://developer.apple.com/documentation/foundation/locale/regioncode , https://developer.apple.com/documentation/foundation/locale/scriptcode , https://developer.apple.com/documentation/foundation/locale/currencycode , https://developer.apple.com/documentation/foundation/locale/currency-swift.property (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 
