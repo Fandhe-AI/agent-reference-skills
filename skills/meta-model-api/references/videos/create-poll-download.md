@@ -72,14 +72,15 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - A failed poll request other than that early 404 raises an error and stops the script, while the job may still be running. Poll again with the saved id.
 - The helper loads the whole MP4 into memory before writing it.
 - `video_abc123` is a placeholder; use the `id` from the create response. `body.json` is a request body you write.
-- Recipe clips come back at 1280x720 and 24 fps, with sound.
+- The clip of the 30-second recipe is 1280x720 at 24 fps, with sound.
 - Listing, cancelling, and deleting videos, and how long the content stays available, are not shown in the source.
 - `API`, `HEADERS`, and `_ok` are shown in [Upload a file](../files/upload.md). The `requests` and `time` imports are outside the excerpt.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/01_multi_shot_story/media_api.py (commit a734562; retrieved 2026-12-23)
+- Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/01_multi_shot_story/README.md (commit a734562; retrieved 2026-12-23)
 
 ## Related
 
 - [Video from reference images](./reference-images.md)
 - [Continue a previous video](./continue-previous-video.md)
-- [Storyboard to video](../../samples/storyboard-to-video.md)
+- [Storyboard to video with consistent characters](../../samples/storyboard-to-video.md)

@@ -68,7 +68,9 @@ meta-model-api/
 - Containers / code execution、組み込みの computer use、Responses の MCP ツール
 - batch、embeddings、moderation、fine-tuning、background
 - 料金表、全項目のスキーマ、レスポンスの取得・取消・削除、ファイルの一覧・取得・削除・保存期限
-- 動画の一覧・取消・削除、SAM の parser パッケージの API（SAM License。cookbook の MIT コードとは別ライセンス）
+- 動画の一覧・取消・削除
+
+SAM の parser パッケージ（`meta_sam_parser` / `@meta-sam/parser`）は SAM License で、出典の MIT とは別ライセンスのため、API を解説しない。
 
 文字起こし、リアルタイム音声は本スキルに未収録。
 

@@ -144,7 +144,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - The model uses references to guide the render and does not necessarily copy them into the output.
 - Reference images raise the input token count.
 - One recipe replays `prior_image` as the SDK object and the other as `prior_image.model_dump()`; both appear in the source.
-- `turn1` in the stateless example is the response of the first photo turn. To keep nothing on the server, that turn also needs `store=False`, as the fundamentals recipe does.
+- In the compose example, `turn1` is the fox turn of [Generate and refine images](./responses-generate-and-edit.md). In the later examples it is the first photo turn, a separate conversation. To keep nothing on the server in the stateless example, the first photo turn also needs `store=False`, as the fundamentals recipe does.
 - Prices and other text are drawn into the image. Check them before you publish.
 - For images of real items for sale, the source advises prompting the model to preserve the true condition, and verifying the output.
 - `client`, `save_image`, and the `base64` import are outside the excerpts.
@@ -153,6 +153,6 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Generate and refine images](./responses-generate-and-edit.md)
+- [Generate and refine images (Responses API)](./responses-generate-and-edit.md)
 - [Images edits endpoint](./edits.md)
 - [Vision input](../chat-completions/vision-input.md)

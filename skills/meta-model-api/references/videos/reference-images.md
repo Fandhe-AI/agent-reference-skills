@@ -84,4 +84,4 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 - [Create, poll, and download a video](./create-poll-download.md)
 - [Images edits endpoint](../images/edits.md)
-- [Storyboard to video](../../samples/storyboard-to-video.md)
+- [Storyboard to video with consistent characters](../../samples/storyboard-to-video.md)

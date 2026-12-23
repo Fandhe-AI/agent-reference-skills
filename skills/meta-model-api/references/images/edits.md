@@ -88,5 +88,5 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 ## Related
 
 - [Images generations endpoint](./generations.md)
-- [Reference images (Responses API)](./responses-reference-images.md)
+- [Reference images and photo edits (Responses API)](./responses-reference-images.md)
 - [Upload a file](../files/upload.md)

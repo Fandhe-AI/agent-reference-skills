@@ -76,5 +76,5 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Reference images](./responses-reference-images.md)
+- [Reference images and photo edits (Responses API)](./responses-reference-images.md)
 - [Web search](../responses/web-search.md)

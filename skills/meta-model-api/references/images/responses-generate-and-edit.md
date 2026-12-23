@@ -94,7 +94,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Reference images](./responses-reference-images.md)
-- [Size and image series](./responses-size-and-series.md)
+- [Reference images and photo edits (Responses API)](./responses-reference-images.md)
+- [Image size and consistent series (Responses API)](./responses-size-and-series.md)
 - [Images generations endpoint](./generations.md)
 - [Create and state](../responses/create-and-state.md)

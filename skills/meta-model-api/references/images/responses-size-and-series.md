@@ -111,5 +111,5 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Generate and refine images](./responses-generate-and-edit.md)
+- [Generate and refine images (Responses API)](./responses-generate-and-edit.md)
 - [Images generations endpoint](./generations.md)

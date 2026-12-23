@@ -62,6 +62,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 ## Notes
 
 - The source sends these bodies with `requests` because the OpenAI SDK does not model some fields of these recipes (`images`, `reference_images`, `duration`, `ratio`).
+- The cURL example saves to `image.webp`, which fits the default output. With `"output_format": "png"`, as in the body above, the bytes are PNG, so name the file `.png`.
 - The cURL pipeline does not check the HTTP status: an error body has no `data[0].b64_json`, so `image.webp` will not be a valid image. Check the response before decoding it.
 - `API`, `HEADERS`, and `_ok` are shown in [Upload a file](../files/upload.md). The `base64` and `requests` imports are outside the excerpts.
 - `muse-image-1.0` on the [Responses API](./responses-generate-and-edit.md) is a separate route that keeps conversation state; this endpoint keeps no history.

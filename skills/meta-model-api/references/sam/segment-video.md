@@ -102,8 +102,8 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 | `stream` | `True` |
 | `input_video.file_id` | Id from `POST /v1/files` with `purpose="user_data"`; starts with `file-` |
 | `input_text.text` | One short noun phrase, such as `ping pong ball` |
-| `snapshot.revision`, `snapshot.records` | Progress of the stream; each snapshot is cumulative |
-| `record.object_id`, `record.frame.frame_index` | Link a box or mask to an object and a frame |
+| `tracks` | `summary.json`: `object_id`, `first_frame`, `last_frame`, `visible_frames` |
+| `boxes[].frame`, `masks[].frame` | `summary.json`: frame index of the record |
 | `--file-id` | Script flag; reuses an upload instead of a video path |
 
 ## Notes
@@ -111,11 +111,12 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 - **License:** the parser packages `meta_sam_parser` and `@meta-sam/parser` are under the SAM License, not MIT. See [Segment an image](./segment-image.md).
 - `input_video` appears in the source only for SAM segmentation. Asking a text model about a video is not shown.
 - The final result contains the complete frame and object history.
+- Each snapshot printed by `report_snapshots` is cumulative.
 - Drain the snapshots before the parser context closes; the source notes that it rejects the result of a stream that was not fully read.
 - The recipe's upload reads the whole file into memory. Its code is in [Upload a file](../files/upload.md).
 - Size and length limits, accepted containers, and deletion of the uploaded file are not shown in the source. The TypeScript helper maps only `.mp4` and `.mov` for video.
 - `client()`, `response_input()`, and `stream_events()` are on the [image page](./segment-image.md). `parse_responses_stream`, `video_segmentation_format`, and `parseVideoStream` come from the parser package. Imports are omitted.
-- Check `outcome.status` and `diagnostics` before using a result, as on the image page.
+- Call `validate_result` before using a result, as on the image page.
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/README.md (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/python/sam_api.py (commit a734562; retrieved 2026-12-23)
 - Source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/07_sam/01_api_basics/python/02_upload_and_segment_video.py (commit a734562; retrieved 2026-12-23)
@@ -123,5 +124,5 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Segment an image](./segment-image.md)
+- [Segment an image (SAM)](./segment-image.md)
 - [Upload a file](../files/upload.md)

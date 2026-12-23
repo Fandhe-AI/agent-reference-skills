@@ -176,15 +176,17 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 | `stream` | `True` in every SAM request |
 | `input_text.text` | One short noun phrase, such as `duck` |
 | `input_image.image_url` | Base64 data URL of the image |
-| `outcome.status` | `"completed"` for a usable result; otherwise `reason` and `detail` |
-| `records` | Items whose `kind` is `box` (`left`, `top`, `right`, `bottom`) or `mask` |
-| `diagnostics` | `severity`, `code`, `line`, `message`; `error` means the parser rejected records |
+| `outcome` | `summary.json`: `"completed"`; the script stops on any other status |
+| `boxes` | `summary.json`: `object_id`, `frame`, `left`, `top`, `right`, `bottom` |
+| `masks` | `summary.json`: `object_id`, `frame`, `encoding`, `width`, `height`, `foreground_pixels` |
+| `tracks` | `summary.json`: `object_id`, `first_frame`, `last_frame`, `visible_frames` (video) |
+| `diagnostics` | `summary.json`: `severity`, `code`, `line`, `message` |
 | `--concept` | Script flag; repeat it to send one request per noun phrase |
 | `--output` | Script flag; directory for `summary.json` and `mask-*.svg` |
 
 ## Notes
 
-- **License:** `meta_sam_parser` (Python) and `@meta-sam/parser` (npm) are distributed under the SAM License, not the MIT license of this code. Read it before you install or ship them. Their own API is not documented here.
+- **License:** `meta_sam_parser` (Python) and `@meta-sam/parser` (npm) are distributed under the SAM License, not the MIT license of this code. Read it before you install or ship them. Their own API is not documented here; the `summary.json` fields above are what the cookbook's own code writes.
 - The Python recipe also imports `openai`. `requirements.txt` lists `openai>=1.0` and `meta_sam_parser` without a version; `package.json` lists `@meta-sam/parser` `^0.0.10` and `openai` `^4.104.0`.
 - A completed request with zero masks is a valid empty match, not an API error.
 - In the source's example the mask is 174x203, exactly the width and height of its box (751, 290 to 925, 493). This suggests that a mask covers its box, not the whole image, but the source does not state the coordinate system.
@@ -200,6 +202,6 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 ## Related
 
-- [Segment a video](./segment-video.md)
+- [Segment a video (SAM)](./segment-video.md)
 - [Responses streaming](../responses/streaming.md)
 - [Vision input](../chat-completions/vision-input.md)
