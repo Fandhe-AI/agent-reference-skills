@@ -14,7 +14,9 @@ Adapted (not in the official docs): `gcurl` is defined as a shell function inste
 gcurl() { curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "$@"; }
 ```
 
-Create a directional (asymmetric) type:
+Create a directional (asymmetric) type.
+
+Adapted (not in the official docs): the permission checks stay on. The source's example sets `disableAuthorizedRetrieval: true` on `source` and `disablePermissionCheck: true` on `target` (see Notes).
 
 ```bash
 gcurl -X POST "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/entryLinkTypes?entryLinkTypeId=ENTRY_LINK_TYPE_ID" \
@@ -28,7 +30,7 @@ gcurl -X POST "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/
             "projects/PROJECT_ID/locations/LOCATION_ID/entryTypes/SOURCE_ENTRY_TYPE_ID"
           ]
         },
-        "disableAuthorizedRetrieval": true
+        "disableAuthorizedRetrieval": false
       },
       "target": {
         "allowedTypes": {
@@ -36,7 +38,7 @@ gcurl -X POST "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/locations/
             "projects/PROJECT_ID/locations/LOCATION_ID/entryTypes/TARGET_ENTRY_TYPE_ID"
           ]
         },
-        "disablePermissionCheck": true,
+        "disablePermissionCheck": false,
         "disableAuthorizedRetrieval": false
       }
     },
@@ -158,7 +160,7 @@ Creating, updating or deleting an entry link type is a long-running operation. U
 
 ## Notes
 
-- `disablePermissionCheck` and `disableAuthorizedRetrieval: true` relax permission checks. The first create example sets `disableAuthorizedRetrieval: true` on the source and `disablePermissionCheck: true` on the target, so review them before reusing it.
+- `disablePermissionCheck` and `disableAuthorizedRetrieval: true` relax permission checks. The source suggests the former for upstream dependency links, where users link to datasets they don't own; the latter lets lookups return linked entries that the caller can't read at the source. Enable them only for that need.
 - Adapted from the official docs: the source defines `gcurl` as `alias gcurl='curl ...'`, which is not expanded in non-interactive scripts; here it is a shell function with the same two headers.
 - Delete is destructive (it removes the links of that type); try it on a test type first.
 - Entry link types and entry links are subject to Dataplex API request and resource quotas (at most 100 entry link types per project per location); pricing follows standard metadata storage pricing with no separate charge for CRUD API calls.

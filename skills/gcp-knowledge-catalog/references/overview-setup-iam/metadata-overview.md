@@ -35,7 +35,7 @@ gcloud dataplex entry-groups create test-entry-group \
 - Aspect type (`AspectType`): reusable schema template; every aspect is an instance of one. System-defined or custom; custom ones define a `metadata_template`.
 - Aspect (`Aspect`): fields conforming to an aspect type, attached to an entry, an entry path (column), or an entry link. Aspects are encapsulated within their parent entry or entry link, so reads and writes are atomic.
 - Entry type (`EntryType`): governance template; on entry creation Knowledge Catalog validates that all aspect types marked `required` are present and valid.
-- Entry link (`EntryLink`) / entry link type (`EntryLinkType`): relationship between two entries or columns. Symmetric (non-directional): `synonym`, `related`, `schema-join`. Asymmetric (directional): `definition` (glossary term to a column). Aspects can be attached to entry links except `schema-join` links.
+- Entry link (`EntryLink`) / entry link type (`EntryLinkType`): relationship between two entries or columns. Symmetric (non-directional): `synonym`, `related`, `schema-join`. Asymmetric (directional): `definition` (glossary term to a column). Aspects can be attached to entry links (the source excludes `schema-join` links, but that type requires its own `schema-join` aspect; see Notes).
 - Business glossary: glossaries, categories and business terms; `definition` or `synonym` entry links map terms to entries and column paths.
 
 ## Options / Props

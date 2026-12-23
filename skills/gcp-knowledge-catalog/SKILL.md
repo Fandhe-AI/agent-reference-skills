@@ -1,7 +1,7 @@
 ---
 name: gcp-knowledge-catalog
 description: >
-  Google Cloud (GCP) の Knowledge Catalog (旧 Dataplex Universal Catalog / Dataplex)。entries / aspects、検索、business glossary、data products、データ品質 / profiling、lineage、Data Lineage API。entry types、メタデータ import / export、セマンティック検索、data domains、context enrichment / insights、Data Catalog からの移行、gcloud dataplex / datalineage、dataplex.googleapis.com。policy tag・BigQuery 本体は gcp-bigquery。
+  Google Cloud (GCP) の Knowledge Catalog (旧 Dataplex Universal Catalog / Dataplex)。entries / aspects / entry links、検索、business glossary、data products / contracts、データ品質 / profiling / rollup、lineage (Data Lineage API / MCP)。変更履歴、メタデータ import / export、セマンティック検索、data domains、context enrichment / insights、Data Catalog からの移行、gcloud dataplex / datalineage、dataplex.googleapis.com。policy tag・BigQuery 本体は gcp-bigquery。
 user-invocable: false
 ---
 

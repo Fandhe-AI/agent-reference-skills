@@ -146,6 +146,8 @@ gcurl -X DELETE "https://dataplex.googleapis.com/v1/projects/PROJECT_ID/location
 
 ### Required roles (on the target entry group or project)
 
+"Target entry group" is the source's wording for the group you work in, not the group of the `TARGET` entry: the create, update and system-link permissions below apply to the link's parent entry group (for a directional link, the `SOURCE` entry's group).
+
 | Task | Role |
 |---|---|
 | Create, update and delete entry links | Dataplex Entry and EntryLink Owner (`roles/dataplex.entryOwner`) |

@@ -24,7 +24,7 @@ projects/655216118709/locations/global/aspectTypes/schema
 | Column level | Field or column within an entry schema | `<aspect_type_id>@Schema.<column_name>` | PII classification, column masking rules, field validation scores |
 | Entry link level | Semantic relationship between entries | `<aspect_type_id>` | Relationship confidence, join criteria, mapping lineage |
 
-Column-level aspects use the schema path notation `@Schema.<column_name>` (for example `@Schema.email_address` or `@Schema.billing_address.postal_code`). Entry link-level aspects can be attached to directional or non-directional entry links, except `schema-join` links.
+Column-level aspects use the schema path notation `@Schema.<column_name>` (for example `@Schema.email_address` or `@Schema.billing_address.postal_code`). Entry link-level aspects can be attached to directional or non-directional entry links (the source excludes `schema-join` links, but that type requires its own `schema-join` aspect; see Notes).
 
 ## Options / Props
 

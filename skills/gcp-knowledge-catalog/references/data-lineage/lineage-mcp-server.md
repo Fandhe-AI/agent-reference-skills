@@ -55,7 +55,7 @@ curl -X POST https://datalineage.googleapis.com/TOOLSET_ENDPOINT \
 
 To get full process details from `search_lineage`, configure the client to send this header:
 
-```bash
+```text
 X-Goog-FieldMask: links,links.processes.process,unreachable
 ```
 
