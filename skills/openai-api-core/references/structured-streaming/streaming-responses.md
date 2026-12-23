@@ -8,7 +8,7 @@ Streams model output over HTTP using server-sent events (SSE) so the response ca
 from openai import OpenAI
 client = OpenAI()
 stream = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=[{"role": "user", "content": "Say 'double bubble bath' ten times fast."}],
     stream=True,
 )
@@ -24,6 +24,7 @@ for event in stream:
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/streaming-responses (`.md` twin retrieved 2026-12-23).
 - Each SSE event carries a `type` field; SDKs expose typed event instances that can be discriminated on this property.
 - Core lifecycle events: `response.created` (emitted once at start), `response.output_text.delta` (emitted repeatedly with partial text), `response.completed` (emitted once at the end), `error` (emitted on failure).
 - Additional specialized delta/done events exist for function-call argument streaming, structured-output JSON streaming, file search, and code interpreter — see the full event schema at https://developers.openai.com/api/reference if exhaustive coverage is needed.

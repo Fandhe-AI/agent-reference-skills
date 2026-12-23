@@ -36,7 +36,7 @@ Adapted (not in the official docs): the grouping of the source's grammar is chan
     # Function "ANY" returns true if the field exactly matches any of the literals.
     | text_field, ":", "ANY", "(", literal, { ",", literal }, ")"
     # A simple expression applying to any indexable field.
-    # Preview: Function "EXISTS" returns true if the field is not NULL, empty, or containing the default value.
+    # Function "EXISTS" returns true if the field is not NULL, empty, or containing the default value.
     | text_field, ":", "EXISTS"
     | numerical_field, ":", "EXISTS"
     # Function "CONTAINS" returns true if the field contains the tokens in any of the literals.
@@ -111,15 +111,49 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 "filter": "category: ANY(\"persona_A\")"
 ```
 
+### Make fields available for prefix and partial matching
+
+To use `STARTS_WITH` or `CONTAINS` on a field of type `string`, set the field as prefix matchable or partially matchable in the data store's schema with the `projects.locations.dataStores.schemas.patch` method. The source says: "You can configure prefix and partial matching only through the API. This feature isn't available in the Google Cloud console." The change needs a schema update and reindexing; the source says "Updating the schema takes hours, and there isn't a reliable indicator to tell you when indexing is completed, so you need to overestimate the indexing time."
+
+Get your current schema first (the source's first step), then patch it with the matchable parameters set to `true`. The `schemas.patch` request is described in `references/data-stores-ingestion/provide-schema.md`. The source's schema fragment (not a complete JSON document):
+
+```text
+"zone": {
+   "type": "string",
+   "searchable": true,
+   "prefixMatchable": true
+ },
+ "region": {
+   "type": "string",
+   "searchable": true,
+   "partialMatchable": true
+ },
+ "model": {
+   "type": "string",
+   "searchable": true,
+   "prefixMatchable": true,
+   "partialMatchable": true
+ },
+```
+
 ## Options / Props
+
+### Prefix and partial matching rules
+
+| Operator | Schema field | Matching rules |
+|---|---|---|
+| `STARTS_WITH` | `prefixMatchable` | The field value and the filter string are lowercased and only the first 12 characters are compared, so `STARTS_WITH("asia-south1-a")` also matches `asia-south1-c`. |
+| `CONTAINS` | `partialMatchable` | The field value and the filter string are lowercased and split into tokens; every query token must match, in any order. `&` and `_` don't split tokens, and `@` is handled specially for email addresses. |
+
+Both settings apply to fields of type `String` or `String Array`, and no more than 10 fields can be set as prefix matchable or as partially matchable.
 
 ### Filter examples
 
 | Filter | Only returns results for documents where: |
 |---|---|
 | `category: ANY("persona_A")` | the text field `category` is `persona_A`; when `category` is an array, as in the metadata example, one element that exactly matches `persona_A` is enough (added; see Notes) |
-| `category: EXISTS` | the text field `category` has a non-NULL value; it contains text (`EXISTS` is Preview; see Notes) |
-| `score: EXISTS` | the numerical field `score` has a non-NULL value; it has a value that is not zero (`EXISTS` is Preview; see Notes) |
+| `category: EXISTS` | the text field `category` has a non-NULL value; it contains text |
+| `score: EXISTS` | the numerical field `score` has a non-NULL value; it has a value that is not zero |
 | `score: IN(*, 100.0e)` | the numerical field `score` is greater than negative infinity and less than 100.0 |
 | `non-smoking = "true"` | the boolean `non-smoking` is true |
 | `pet-friendly = "false"` | the boolean `pet-friendly` is false |
@@ -132,17 +166,18 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 | `category: ANY("persona_A") AND score: IN(*, 100.0e)` | `category` is `persona_A` (for an array, one element that exactly matches; added) and `score` is less than 100 |
 | `office.location:GEO_DISTANCE("Mountain View, CA", 500) OR office.location:GEO_DISTANCE("Palo Alto, CA", 500)` | `office.location` is within a 500 m distance of either Mountain View or Palo Alto. |
 | `(price<175 AND pet-friendly = "true") OR (price<125 AND pet-friendly = "false")` | `price` is less than 175 and I can bring my pet, or `price` is less than 125 and I can't bring my pet |
-| `zone: STARTS_WITH("asia-")` | the text field `zone` begins with `asia-`, such as `asia-south1-a` or `asia-east1-c`. **Note:** The `STARTS_WITH` operator is in Preview. |
-| `region: CONTAINS("Europe")` | the text field `region` contains the token `Europe`, such as `Central Europe` or `Eastern Europe`. **Note:** The `CONTAINS` operator is in Preview. |
-| `url: CONTAINS("WWW.altostrat.com")` | this expression is the equivalent of `CONTAINS("www") AND CONTAINS("altostrat") AND CONTAINS("com")`. It matches a field value `www.altostrat.com` as well as variations such as `www.altostrat.com/help`. **Note:** The `CONTAINS` operator is in Preview. |
-| `email: CONTAINS("info@CymbalGroup.com")` | this expression is the equivalent of `CONTAINS("info") AND CONTAINS("cymbalgroup") AND CONTAINS("com") AND CONTAINS("info@cymbalgroup.com")`. Because of the special behavior of the `@` separator, this expression matches a field value of `info+sales@cymbalgroup.com` as well as the (expected) value of `info@cymbalgroup.com`. **Note:** The `CONTAINS` operator is in Preview. |
+| `zone: STARTS_WITH("asia-")` | the text field `zone` begins with `asia-`, such as `asia-south1-a` or `asia-east1-c`. |
+| `region: CONTAINS("Europe")` | the text field `region` contains the token `Europe`, such as `Central Europe` or `Eastern Europe`. |
+| `url: CONTAINS("WWW.altostrat.com")` | this expression is the equivalent of `CONTAINS("www") AND CONTAINS("altostrat") AND CONTAINS("com")`. It matches a field value `www.altostrat.com` as well as variations such as `www.altostrat.com/help`. |
+| `email: CONTAINS("info@CymbalGroup.com")` | this expression is the equivalent of `CONTAINS("info") AND CONTAINS("cymbalgroup") AND CONTAINS("com") AND CONTAINS("info@cymbalgroup.com")`. Because of the special behavior of the `@` separator, this expression matches a field value of `info+sales@cymbalgroup.com` as well as the (expected) value of `info@cymbalgroup.com`. |
 
 ## Notes
 
 - Key properties that support filtering, facets and sorting:
   - Custom search: `CATEGORIES` (`category`), `CREATE_TIME` (`create_time`), `HASHTAGS` (`hashtag`), `LANGUAGE_CODE` (`language_code`), `UPDATE_TIME` (`update_time`), `URI` (`uri`)
   - Media search: `MEDIA_AVAILABLE_TIME` (`media_available_time`), `MEDIA_CONTENT_INDEX` (`media_content_index`), `MEDIA_CONTENT_RATING` (`media_content_rating`), `MEDIA_COUNTRY_OF_ORIGIN` (`media_country_of_origin`), `MEDIA_DURATION` (`media_duration`), `MEDIA_EXPIRE_TIME` (`media_expire_time`), `MEDIA_FILTER_TAGS` (`media_filter_tag`), `MEDIA_HASH_TAGS` (`media_hash_tag`), `MEDIA_IN_LANGUAGES` (`media_in_language`), `MEDIA_LIVE_EVENT_END_TIME` (`media_live_event_end_time`), `MEDIA_LIVE_EVENT_START_TIME` (`media_live_event_start_time`), `MEDIA_PRODUCTION_YEAR` (`media_production_year`), `MEDIA_TYPE` (`media_type`)
-- The `CONTAINS` and `STARTS_WITH` operators are in Preview and need the schema to be updated for prefix and partial matching (see the source's "Make fields available for prefix and partial matching (Preview)"). `EXISTS` is marked Preview in the grammar comments; the source's `^1^` markers on the two `EXISTS` rows have no footnote, so the table cites this note instead. `STARTS_WITH` matches up to 12 characters of prefix.
+- Launch stage: `EXISTS` is generally available (2026-12-21), and so are prefix and partial matching with `STARTS_WITH` and `CONTAINS` (2026-12-18); see the release notes feed in the Source lines. The `^1^` markers on the two `EXISTS` rows of the source's table have no footnote. `STARTS_WITH` matches up to 12 characters of prefix.
+- The source's long example `schemas.patch` command and its response on the "Configure field settings" page are omitted here.
 - Even if a key property field is set to indexable, it might not support filtering, facets and sorting; for example you can't filter on a field that maps to the key property `title`.
 - Make the field indexable first (Console: app, Data, Schema tab, Edit, Indexable checkbox). The Schema tab appears only for data stores with structured data or unstructured data with metadata. In the filter, use the field name that your data store's schema exposes; the source shows both forms (next item).
 - Source inconsistency (field path in filters): the source says "When filtering over structured data, as in metadata example, specify the full path to the field: `structData.category`.", while its own request sends `"filter": "category: ANY(\"persona_A\")"` and its filter examples write `category: ...` without `structData.`; in its metadata example `category` sits inside the `structData` object of each ingested line. The source does not say which form the filter needs for which data type.
@@ -155,7 +190,9 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Corrected from the official docs: the source's grammar reads `filter = expression, { " AND " | "OR", expression };` (only the `OR` side takes an `expression`) and `expression = [ "-" | "NOT " ],` followed by `| "(", expression, ")"` and the other alternatives without an opening parenthesis for the `);` that ends them; the grammar above regroups these so that it derives the source's `category: ANY("persona_A") AND score: IN(*, 100.0e)` example, and writes the parenthesized alternative `"(", expression, ")"` as `"(", filter, ")"` so that parenthesized compound conditions such as the source's `(price<175 AND pet-friendly = "true") OR (price<125 AND pet-friendly = "false")` can be written; that example still needs a boolean comparison (`pet-friendly = "true"`), for which the source's excerpt has no rule.
 - Adapted from the official docs: the two `ANY` rows of the filter examples table add that for an array field one element that exactly matches is enough, based on the grammar's "Function "ANY" returns true if the field exactly matches any of the literals." and on the metadata example, where `category` is an array and the source's `category: ANY("persona_A")` request returns the documents whose array contains `persona_A` (ids 1, 2 and 4).
-- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata (retrieved 2026-12-23 from the HTML page, last updated 2026-12-21, because the `.md.txt` twin retrieved the same day still marked these operators as Preview; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-field-settings (retrieved 2026-12-23 from the HTML page, last updated 2026-12-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/feeds/gen-app-builder-release-notes.xml (retrieved 2026-12-23; CC BY 4.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results (retrieved 2026-11-21; CC BY 4.0; the `FILTER` default quoted above)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.

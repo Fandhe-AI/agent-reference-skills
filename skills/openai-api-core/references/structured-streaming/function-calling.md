@@ -38,7 +38,7 @@ tools = [
 input_list = [{"role": "user", "content": "What is my horoscope? I am an Aquarius."}]
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     tools=tools,
     input=input_list,
 )
@@ -58,7 +58,7 @@ for tool_call in response.output:
         "output": json.dumps(result),
     })
 
-response = client.responses.create(model="gpt-6.2-astra", input=input_list, tools=tools)
+response = client.responses.create(model="gpt-6.3-astra", input=input_list, tools=tools)
 ```
 
 ## Options / Props
@@ -77,6 +77,7 @@ response = client.responses.create(model="gpt-6.2-astra", input=input_list, tool
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/function-calling (`.md` twin retrieved 2026-12-23).
 - The call/response cycle is a five-step flow: send a request with `tools`, receive a tool call from the model, execute the corresponding function, send the `function_call_output` back with the matching `call_id`, then receive the final (or next tool-calling) response.
 - Parallel function calling is available when built-in tools are not mixed into the same batch; built-in tools cannot be included in a parallel function-call batch.
 - Strict mode requires `additionalProperties: false` on every object in `parameters` and every field in `properties` to be listed in `required`.
