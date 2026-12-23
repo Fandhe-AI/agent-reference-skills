@@ -73,7 +73,7 @@ Delivery target requirements:
 
 ### v1.0.8 additions
 
-- `[SILENT]` alone suppresses a routine update. A standalone `hermes cron run <id>` forwards to the gateway and is a real run that may send messages: check `hermes cron runs <id>` before retrying. `cron.max_parallel_jobs` limits concurrent jobs.
+- `[SILENT]` alone suppresses a routine update. `hermes cron run <id>` is a real run that may send messages: check `hermes cron runs <id>` before retrying. `cron.max_parallel_jobs` limits concurrent jobs.
 
 ## Related
 

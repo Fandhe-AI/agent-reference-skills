@@ -133,10 +133,6 @@ const gw = new GatewayClient({
 })
 ```
 
-### v1.0.8 additions
-
-- The gateway now serves part of the JSON-RPC method set itself and the rest through older handlers (see the official method lists).
-
 ## Related
 
 - [Extending the CLI](./extending-the-cli.md)
