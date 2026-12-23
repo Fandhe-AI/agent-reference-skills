@@ -2,12 +2,14 @@
 
 ## Signature / Usage
 
-```python
-import cutlass.utils.sm100 as sm100
+Adapted (not in the official docs): illustrative calls written from the v4.9.0 signatures.
 
-tile_m, tile_n = sm100.compute_epilogue_tile_size(cta_tile_shape, dtype)
-mma = sm100.make_trivial_tiled_mma(dtype_a, dtype_b, cta_group=2, tile_shape=mma_tiler)
-bs_mma = sm100.make_blockscaled_trivial_tiled_mma(dtype_a, dtype_b, sf_dtype, ...)
+```python
+import cutlass.utils.blackwell_helpers as sm100_utils
+
+tile_m, tile_n = sm100_utils.compute_epilogue_tile_size(cta_tile_m, cta_tile_n, use_2cta, elem_width_d)
+mma = sm100_utils.make_trivial_tiled_mma(a_dtype, b_dtype, a_leading_mode, b_leading_mode, acc_dtype, cta_group, mma_tiler_mn)
+bs_mma = sm100_utils.make_blockscaled_trivial_tiled_mma(a_dtype, b_dtype, a_leading_mode, b_leading_mode, sf_dtype, sf_vec_size, cta_group, mma_tiler_mn)
 ```
 
 ## Options / Props
@@ -29,6 +31,12 @@ bs_mma = sm100.make_blockscaled_trivial_tiled_mma(dtype_a, dtype_b, sf_dtype, ..
 | `thrfrg_SFA()` / `thrfrg_SFB()` | Thread-fragment scale-factor A/B tensor partitioning for SM120 block-scaled MMA |
 | `partition_fragment_SFA()` / `partition_fragment_SFB()` | Register fragment for scale factor A/B via thread-MMA partitioning |
 | `get_layoutSFA_TV()` / `get_layoutSFB_TV()` | Thread-Value layout mapping for scale factor A/B |
+
+## Notes
+
+- `cutlass.utils.sm100` is an attribute alias of `cutlass.utils.blackwell_helpers`, not a submodule.
+- Passing a single `ab_dtype` to the two tiled-MMA helpers is deprecated; pass `a_dtype` and `b_dtype`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/utils/blackwell_helpers.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

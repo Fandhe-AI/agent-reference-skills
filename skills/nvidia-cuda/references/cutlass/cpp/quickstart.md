@@ -35,10 +35,11 @@ Optional dependencies: cuBLAS, cuDNN v7.6+.
 ## Notes
 
 - The profiler reports runtime, memory bandwidth, and math throughput (GFLOP/s) per kernel invocation.
-- CUTLASS Library (`libcutlass_lib.so`) exposes enumerated kernel types and host-side dispatch for runtime kernel selection.
+- CUTLASS Library (`libcutlass.so`; `cutlass_lib` is the CMake target name) exposes enumerated kernel types and host-side dispatch for runtime kernel selection.
 - Blackwell SM100 kernels (including FP8 and block-scaled MXFP8 variants) are instantiated through dedicated dispatch policies distinct from the Hopper (SM90) path — see [Blackwell](./blackwell.md) and [Blackwell SM100 GEMM](./blackwell-sm100-gemm.md).
 - v4.9.0 docs state CMake 3.19+ (v4.8.1 docs said 3.18+); `CMakeLists.txt` at both v4.8.1 and v4.9.0 has `cmake_minimum_required(VERSION 3.19 FATAL_ERROR)`.
 - Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/cpp/quickstart.md (tag v4.9.0, retrieved 2026-12-10)
+- The library file name follows `tools/library/CMakeLists.txt` at tag v4.9.0, which sets `OUTPUT_NAME` to `cutlass`. The official quickstart text spells it `libcutlas_lib.so`, which does not match the build file. Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/tools/library/CMakeLists.txt (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

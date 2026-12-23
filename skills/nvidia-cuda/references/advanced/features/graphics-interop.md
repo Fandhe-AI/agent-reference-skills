@@ -31,7 +31,7 @@ void createVBO(GLuint *vbo, struct cudaGraphicsResource **vbo_res,
 | `cudaImportExternalSemaphore` / `cudaExternalSemaphore_t` / `cudaExternalSemaphoreHandleDesc` | Import an external API's synchronization primitive as a CUDA-usable semaphore. |
 | `cudaSignalExternalSemaphoresAsync` / `cudaWaitExternalSemaphoresAsync` | Signal/wait on imported external semaphores from a CUDA stream, for cross-API synchronization. |
 | `cudaDeviceGetNvSciSyncAttributes` | Retrieves CUDA's NvSciSync attribute requirements, needed to create a compatible `NvSciSyncObj` for NVSCI interop. |
-| `cudaD3D11GetDevices` / `cudaD3D12GetDevices` | Determine which CUDA device(s) correspond to a given Direct3D device, required before interop. |
+| `cudaD3D11GetDevices` | Determine which CUDA device(s) correspond to a given Direct3D 11 device (for Direct3D 12, match the device by LUID; see Notes). |
 
 ## Notes
 

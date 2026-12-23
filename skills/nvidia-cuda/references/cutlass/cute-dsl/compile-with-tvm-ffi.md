@@ -11,7 +11,7 @@ export CUTE_DSL_ENABLE_TVM_FFI=1  # enable globally
 ```python
 compiled_add = cute.compile(add, a_torch, b_torch, options="--enable-tvm-ffi")
 
-fake_a = cute.runtime.make_fake_compact_tensor(shape, dtype)  # compile-time-only placeholder
+a_cute = cute.runtime.make_fake_compact_tensor(cute.Float32, (n,))
 ```
 
 ## Options / Props

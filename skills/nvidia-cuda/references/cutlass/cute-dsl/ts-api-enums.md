@@ -44,7 +44,9 @@ Guard helpers: `BlockGuard` (marker base for conditional block guards; subclasse
 - `OpaqueCondition.negated` is `True` for `when_false()` blocks.
 - The `PipelineType` list here has seven members; the `pipeline_group` page says "All six public `PipelineType` values".
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [enums](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/enums.html) (source: [ts_api/enums.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/enums.rst))
+- Official page: [enums](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/enums.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/enums.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 

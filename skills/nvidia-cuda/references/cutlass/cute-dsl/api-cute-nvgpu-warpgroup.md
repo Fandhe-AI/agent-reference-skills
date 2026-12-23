@@ -2,10 +2,12 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): illustrative calls written from the v4.9.0 signatures.
+
 ```python
 import cutlass.cute.nvgpu.warpgroup as warpgroup
 
-layout_atom = warpgroup.make_smem_layout_atom(kind=warpgroup.SmemLayoutAtomKind.K_SW128, dtype=...)
+layout_atom = warpgroup.make_smem_layout_atom(warpgroup.SmemLayoutAtomKind.K_SW128, cutlass.Float16)
 warpgroup.fence()
 warpgroup.commit_group()
 warpgroup.wait_group(k_pipe_mmas)
@@ -24,6 +26,11 @@ warpgroup.wait_group(k_pipe_mmas)
 | `fence()` | Synchronization primitive (PTX `wgmma.fence`) |
 | `commit_group()` | Commits a warpgroup MMA instruction group (PTX `wgmma.commit_group`) |
 | `wait_group()` | Waits for completion of a warpgroup instruction group (PTX `wgmma.wait_group`) |
+
+## Notes
+
+- `make_smem_layout_atom(kind, element_type)` takes the element type as `element_type`.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/cute/nvgpu/warpgroup/helpers.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

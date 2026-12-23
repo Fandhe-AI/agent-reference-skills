@@ -32,7 +32,7 @@ allocator.compute_layout()   # pure Python — sets .offset on each alloc
 | `SmemAllocation` | `SmemAllocation(name: str, size_bytes: int = 0, alignment: int = 128, dtype: Any \| None = None, count: int = 1)`. Declares a named SMEM region. `size_bytes` is auto-computed as `count * dtype.width // 8` when 0 and `dtype` is provided; `alignment` default 128 (for TMA); `offset` is the byte offset from SMEM base set by `compute_layout()`. A stored `dtype` lets `SmemAllocator.get()` return a typed array. |
 | `TmemAllocation` | `TmemAllocation(name: str, num_columns: int)`. Declares a named TMEM column region; `offset` is the column offset set by `TmemAllocator.compute_layout()`. |
 | `ResourceContext` | `ResourceContext(smem_base: Any \| None = None, tmem_ptr_i32: Any \| None = None)`. Read-only context embedded in `StageInfo`. `smem_base`: `cutlass.Array` base pointer for the unified SMEM allocation (`None` without an `SmemAllocator`). `tmem_ptr_i32`: shared-memory `cutlass.Array[Int32, 1]` written by `nvvm.tcgen05_alloc`, used via `tmem_ptr_i32.load()` + offset (`None` when TMEM is not in use). |
-| `SmemAllocator()` | SMEM layout allocator with alignment-aware bump allocation; methods `add_resource(resource)`, `add_pipeline_group(group)`, `add_tmem_ptr(alloc) -> SmemAllocation`, `get(alloc)`, `get_as_type(alloc, dtype, count=1)`, `allocate()`, `assign_barrier_ptrs()`; properties `tmem_ptr_alloc`, `barrier_smem_bytes`, `smem_base`, `total_smem_bytes`. |
+| `SmemAllocator(default_add_barriers=True)` | SMEM layout allocator with alignment-aware bump allocation; methods `add_resource(resource, add_barriers=None)`, `add_pipeline_group(group)`, `add_tmem_ptr(alloc) -> SmemAllocation`, `get(alloc)`, `get_as_type(alloc, dtype, count=1)`, `allocate()`, `assign_barrier_ptrs()`; properties `tmem_ptr_alloc`, `barrier_smem_bytes`, `smem_base`, `total_smem_bytes`. |
 | `TmemAllocator` | TMEM column layout allocator (no hardware allocation); property `total_tmem_columns`. |
 
 ## Notes
@@ -53,7 +53,9 @@ allocator.compute_layout()   # pure Python — sets .offset on each alloc
 
 - `_LayoutAllocator` is the base class with common declaration and layout logic.
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [memory](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/memory.html) (source: [ts_api/memory.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/memory.rst))
+- Official page: [memory](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/memory.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/memory.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 

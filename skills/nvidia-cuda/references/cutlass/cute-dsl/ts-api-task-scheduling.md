@@ -5,13 +5,13 @@ Public API of `cutlass.experimental.task_scheduling` (experimental): captured-sc
 ## Signature / Usage
 
 ```python
-cutlass.experimental.task_scheduling.consumer_work(method=None, *, work_attrs=<WorkAttr.NONE: 0>, returns=None)
+cutlass.experimental.task_scheduling.consumer_work(method=None, *, work_attrs=<WorkAttr.NONE: 0>, returns=None, verify_model=None)
 cutlass.experimental.task_scheduling.producer_work(method=None, *, work_attrs=<WorkAttr.NONE: 0>)
-cutlass.experimental.task_scheduling.schedule(fn: Callable[[...], None]) -> Callable[[...], Schedule]
+cutlass.experimental.task_scheduling.schedule(fn=None, *, manual_state: bool = False)
 cutlass.experimental.task_scheduling.domain_loop(*bounds, unroll: int | None = None) -> Iterator[DomainLoopProxy]
 cutlass.experimental.task_scheduling.work_tile_loop(wq, *, skip_if=None) -> Iterator[WorkTileLoopProxy]
-cutlass.experimental.task_scheduling.when_true(cond, *, key=None) -> Iterator[None]
-cutlass.experimental.task_scheduling.when_false(cond, *, key=None) -> Iterator[None]
+cutlass.experimental.task_scheduling.when_true(cond, *, key=None, verify_num_fires=None) -> Iterator[None]
+cutlass.experimental.task_scheduling.when_false(cond, *, key=None, verify_num_fires=None) -> Iterator[None]
 cutlass.experimental.task_scheduling.Every(period: int, start: int = 0)
 cutlass.experimental.task_scheduling.OpaqueCondition(key, negated=False, resource=None, method_label=None, result_name=None)
 ```
@@ -53,7 +53,12 @@ cutlass.experimental.task_scheduling.OpaqueCondition(key, negated=False, resourc
 - With a raw schedule list and multiple named work methods the label is the final tuple element, e.g. `(smem, ScheduleStage.ConsumerWork, "build_desc_a")`.
 - The prose guide (schedules page) states the `domain_loop` `unroll` default as `1`; this API page renders the signature default as `None`.
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [task_scheduling](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/ts.html) (source: [ts_api/ts.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/ts.rst))
+- Official page: [task_scheduling](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/ts.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/__init__.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/schedule_builder.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/resources.py (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/enums.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
 
 ## Related
 
