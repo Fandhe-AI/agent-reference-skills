@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/models/gpt-6-3-astra
 
 # GPT-6.3 Astra
 
-GPT-6.3 Astra is OpenAI's flagship model in the GPT-6 family. It replaces [GPT-6.2 Astra](./gpt-6-2-astra.md) as the default Astra model, with stronger results in coding, finance, law, and tax. It supports a 272k standard context window, up to 1M tokens in long context, image inputs (including images returned by tools), and configurable reasoning effort.
+GPT-6.3 Astra is OpenAI's flagship model in the GPT-6 family. It replaces GPT-6.2 Astra as the default Astra model, with stronger results in coding, finance, law, and tax. It supports a 272k standard context window, up to 1M tokens in long context, image inputs (including images returned by tools), and configurable reasoning effort.
 
 ## Signature / Usage
 
