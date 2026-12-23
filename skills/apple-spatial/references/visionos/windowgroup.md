@@ -47,6 +47,9 @@ Data types passed to windows must conform to `Hashable` and `Codable`. Each wind
 
 - visionOS 1.0+. Each window in 3D space is independently positioned.
 - Use lightweight data (e.g., IDs) as presentation values, not full model objects.
+- `init(content:)` and `init(id:content:)` are deprecated in visionOS 2.0, iOS 18.0, iPadOS 18.0, Mac Catalyst 18.0, macOS 15.0, tvOS 18.0, and watchOS 11.0. Official message: "Use the initializer which takes an escaping content builder instead."
+- Source: https://developer.apple.com/documentation/swiftui/windowgroup/init(content:) (deprecation only, fetched 2026-12-23 from the DocC JSON).
+- Source: https://developer.apple.com/documentation/swiftui/windowgroup/init(id:content:) (deprecation only, fetched 2026-12-23 from the DocC JSON).
 
 ## Related
 

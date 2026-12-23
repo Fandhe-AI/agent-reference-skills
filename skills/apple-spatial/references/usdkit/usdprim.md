@@ -38,7 +38,7 @@ func clearTransformOperations()
 | Topic | Members |
 |-------|---------|
 | Creating | `init()`, `init(_:)` |
-| Identity | `path`, `primPath`, `isValid`, `specifier`, `stage`, `parent`, `Specifier`, `isPrototype`, `prototype` |
+| Identity | `path`, `primPath`, `isValid`, `specifier`, `stage`, `parent`, `Specifier` |
 | Traversal | `children(where:)`, `descendants(where:)`, `nextSibling`, `nextSibling(where:)`, `prim(at:)`, `Predicate` ("a filter which returns true or false for prims based on their flags") |
 | Properties | `properties`, `propertyNames`, `property(named:)`, `hasProperty(named:)`, `property(at:)`, `object(at:)`, `Property` |
 | Attributes | `makeAttribute(named:as:custom:variability:)`, `Attribute` |
@@ -49,6 +49,7 @@ func clearTransformOperations()
 | Transform | `transform(at:)` |
 | Specs | `Spec`, `PseudoRootSpec` |
 | Subscripts | `subscript(_:as:)` (5 overloads) |
+| Instance properties | `isPrototype`, `prototype` |
 
 ## Notes
 
