@@ -29,7 +29,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 ## 重要な注意
 
 - **`aiplatform` の機械生成は `gcp-agent-platform` にある**。REST（`aiplatform` API。ML 運用側のメソッドを含む）、gcloud `ai` / `ai-platform`、IAM `aiplatform`（`roles/aiplatform.*`）は本スキルに置かない。本スキルの手書きガイドで CustomJob・endpoint・Feature Store 等の REST メソッドを調べるときは、`gcp-agent-platform` を引く
-- **`gcloud notebooks` は旧面**。managed notebooks / user-managed notebooks の時代のグループで、`runtimes` / `instances` / `environments` は gcloud 595.0.0 で削除され、596.0.1 に残るのは `locations list` だけ。移行先と現行の Workbench instances は `gcloud workbench instances`。Notebooks API の REST は、v1 の `Runtime` が managed notebooks、v1 の `instances.migrate` が user-managed notebooks から Workbench instances への移行で、v2 の `instances` が Workbench instances（各メソッドの Versions 行で確認する。他の v1 リソースの帰属は Discovery に記載なし）
+- **`gcloud notebooks` は旧面**。managed notebooks / user-managed notebooks の時代のグループで、`runtimes` / `instances` / `environments` は gcloud 595.0.0 で削除され、596.0.1 に残るのは `locations list` だけ。移行先と現行の Workbench instances は `gcloud workbench instances`。Notebooks API の REST は、v1 の `instances.migrate` が user-managed notebooks から Workbench instances への移行で、v2 の `instances` が Workbench instances（各メソッドの Versions 行で確認する。他の v1 リソースの帰属は Discovery に記載なし）
 - Colab Enterprise のランタイムの REST は `aiplatform`（`notebookRuntimes` 等）で、`colaboratory`（Colab API）とは別
 
 ## 非推奨・終了（原文のまま、範囲を限る）
