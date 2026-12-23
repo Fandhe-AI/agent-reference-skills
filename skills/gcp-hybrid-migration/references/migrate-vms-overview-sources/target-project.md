@@ -48,22 +48,30 @@ gcloud projects add-iam-policy-binding TARGET_PROJECT_ID \
 
 ### Permissions to configure target details
 
-Grant `compute.viewer` on the target project and `iam.serviceAccountUser` on the target project's service account that the migrated instance runs as (see [target-service-account-shared-vpc.md](./target-service-account-shared-vpc.md)). The source grants `iam.serviceAccountUser` on the whole target project, which gives access to every service account in the project, including ones created later. In a Shared VPC environment only, also grant `compute.viewer` on the Shared VPC host project.
+The user account or automation service account that configures target details needs `roles/compute.viewer` on the target project (in a Shared VPC environment, also on the Shared VPC host project). Only if you attach a service account to a migrated Compute Engine instance or an imported machine image, it also needs `roles/iam.serviceAccountUser` on the target service account (or on the project that owns it), and so does the Migrate to Virtual Machines service agent (see [target-service-account-shared-vpc.md](./target-service-account-shared-vpc.md)). Grant it on the specific service account rather than on the whole project.
+
+For `PRINCIPAL`, use `user:USER_EMAIL_ADDRESS` for a user account or `serviceAccount:CALLER_SA_EMAIL` for an automation service account.
 
 ```bash
-gcloud projects add-iam-policy-binding TARGET_PROJECT_ID --member=user:USER_EMAIL_ADDRESS --role=roles/compute.viewer
+gcloud projects add-iam-policy-binding TARGET_PROJECT_ID \
+   --member=PRINCIPAL \
+   --role=roles/compute.viewer
 ```
 
-Adapted (not in the official docs): `roles/iam.serviceAccountUser` is granted on the target service account `TARGET_SA_EMAIL` instead of on the target project.
+Optional (only when you attach a service account); replace `TARGET_SA_EMAIL` with the email address of the target service account:
 
 ```bash
-gcloud iam service-accounts add-iam-policy-binding TARGET_SA_EMAIL --project=TARGET_PROJECT_ID --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountUser
+gcloud iam service-accounts add-iam-policy-binding TARGET_SA_EMAIL \
+   --member=PRINCIPAL \
+   --role=roles/iam.serviceAccountUser
 ```
 
-Not confirmed: whether the Console target details list a service account that you can use only through this per-account binding; if the list is empty, the source's project-level grant (`gcloud projects add-iam-policy-binding TARGET_PROJECT_ID ... --role=roles/iam.serviceAccountUser`) is the form it documents.
+Shared VPC environment only:
 
 ```bash
-gcloud projects add-iam-policy-binding VPC_HOST_PROJECT_ID --member=user:USER_EMAIL_ADDRESS --role=roles/compute.viewer
+gcloud projects add-iam-policy-binding VPC_HOST_PROJECT_ID \
+   --member=PRINCIPAL \
+   --role=roles/compute.viewer
 ```
 
 ## Options / Props
@@ -85,7 +93,8 @@ gcloud projects add-iam-policy-binding VPC_HOST_PROJECT_ID --member=user:USER_EM
 | Add a target project | `vmmigration.admin` | Host |
 | Add a target project | `resourcemanager.projectIamAdmin` | Target |
 | Add a target project (workaround, for the default service account) | `vmmigration.serviceAgent` | Target |
-| Configure target details | `compute.viewer`; `iam.serviceAccountUser` (on the target service account) | Target |
+| Configure target details | `compute.viewer` | Target |
+| Attach a service account (calling principal and service agent) | `iam.serviceAccountUser` (on the target service account) | Target (project that owns the service account) |
 | Configure target details (Shared VPC only) | `compute.viewer` | Shared VPC host project |
 
 ## Notes
@@ -94,14 +103,12 @@ gcloud projects add-iam-policy-binding VPC_HOST_PROJECT_ID --member=user:USER_EM
 - `resourcemanager.projectIamAdmin` is a project IAM administration role and lets the holder change IAM policy on the target project. Without it (or when you are forbidden from adding it) you can still add the target project, but a warning icon appears next to the project name and you cannot deploy Compute Engine instances on the target project; the source gives the `vmmigration.serviceAgent` assignment above as a workaround.
 - Source: "Adding a target project adds permissions to the default Migrate to Virtual Machines service account to perform operations on the target project."
 - Depending on project security configuration you might be prompted to select an IAM condition; source: "Often selecting the option of **None** is correct, but confirm that with your security team."
-- You can configure a single user to perform both permission sets, or two separate users. In a Shared VPC environment the user only requires `compute.viewer` on the Shared VPC host project (source note).
-- Source inconsistency: this source says "the user account only requires the `compute.viewer` role on the **Shared VPC host project**"; the Shared VPC page (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/shared-vpc, see [target-service-account-shared-vpc.md](./target-service-account-shared-vpc.md)) names **Compute Network User** (`roles/compute.networkUser`) on the Shared VPC host project and **Compute Network Viewer** (`roles/compute.networkViewer`) on the Migrate to Virtual Machines target project. Both are kept as written.
+- You can configure a single user to perform both permission sets, or two separate users. In a Shared VPC environment the principal also requires `roles/compute.viewer` on the Shared VPC host project (source note).
 - Removing a target project (Console: Targets tab, select projects, Remove Projects, confirm): you can no longer test-clone or cut over using that project; Compute Engine instances already running migrated VMs are not affected. Migrate to Virtual Machines attempts to remove the permissions it added on the service account; if that fails the target project is still removed and you can update the service account manually.
 - The source also shows the Console steps for adding and removing target projects and for selecting the project (omitted here). Try IAM changes in a disposable project first.
 - Distance: `gcp-foundation` holds IAM in general and service accounts; `gcp-networking` holds Shared VPC.
-- Adapted from the official docs: the source grants `gcloud projects add-iam-policy-binding TARGET_PROJECT_ID --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountUser` ("The role `compute.viewer` and the role `iam.serviceAccountUser` on the **target** project"). Granted at project level, Service Account User gives "Access to all service accounts in the project, including ones created in the future."; granted on a specific service account (recommended) it gives access only to that account (https://docs.cloud.google.com/compute/docs/access/iam, `gcp-compute`). The example grants it on the target service account with `gcloud iam service-accounts add-iam-policy-binding` (gcloud 593.0.0 help, `gcp-foundation`).
 - Adapted from the official docs: the source runs `gcloud config set project PROJECT_ID` with the target project and then `gcloud services list` and `gcloud services enable ...` without `--project`. That leaves the target project as the default for later commands, while [enable-services.md](./enable-services.md) sets the default to the host project; the example passes `--project=TARGET_PROJECT_ID` (a gcloud-wide flag, gcloud 593.0.0 help) instead.
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/target-project (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/get-started/target-project (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

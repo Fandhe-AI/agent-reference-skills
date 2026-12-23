@@ -23,7 +23,7 @@ To migrate VMs from an on-premises vSphere data center you configure a migration
 
 ### Configure the user account
 
-The registration user account (any user account in the host project) requires `roles/iam.serviceAccountKeyAdmin`, `roles/iam.serviceAccountCreator` and `roles/vmmigration.admin`. Replace `PROJECT_ID` and `USER_EMAIL_ADDRESS`.
+The registration user account (any user account in the host project) requires `roles/iam.serviceAccountKeyAdmin`, `roles/iam.serviceAccountCreator`, `roles/iam.serviceAccountUser` and `roles/vmmigration.admin`. Replace `PROJECT_ID` and `USER_EMAIL_ADDRESS`.
 
 Adapted (not in the official docs): added the missing `\` line continuation so the command is one command.
 
@@ -46,9 +46,27 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
   --member=user:USER_EMAIL_ADDRESS --role=roles/vmmigration.admin
 ```
 
+`roles/iam.serviceAccountUser` gives the account `iam.serviceAccounts.actAs` on the connector service account. When you reuse an existing service account, grant it directly on that service account (least privilege); replace `SERVICE_ACCOUNT_EMAIL` with its email address:
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding \
+   SERVICE_ACCOUNT_EMAIL \
+   --project=PROJECT_ID \
+   --member=user:USER_EMAIL_ADDRESS \
+   --role=roles/iam.serviceAccountUser
+```
+
+Only if you let Migrate Connector create a new service account during registration, grant the role on the host project (it then applies to every service account in that project):
+
+```bash
+gcloud projects add-iam-policy-binding PROJECT_ID \
+   --member=user:USER_EMAIL_ADDRESS \
+   --role=roles/iam.serviceAccountUser
+```
+
 ### After the Migrate Connector is registered
 
-The source uses the user account only at registration time, but it does not say to remove the roles. `roles/iam.serviceAccountKeyAdmin` lets the account create keys for every service account in the project, and `roles/iam.serviceAccountCreator` lets it create service accounts. After `m2vm register` completes and the source appears on the **Sources** tab, remove them; grant them again before you run `m2vm register` again or register another connector. Remove `roles/vmmigration.admin` too if this account does not run migrations.
+The source uses the user account only at registration time, but it does not say to remove the roles. `roles/iam.serviceAccountKeyAdmin` lets the account create keys for every service account in the project, and `roles/iam.serviceAccountCreator` lets it create service accounts. After `m2vm register` completes and the source appears on the **Sources** tab, remove them together with the `roles/iam.serviceAccountUser` binding; grant them again before you run `m2vm register` again or register another connector. Remove `roles/vmmigration.admin` too if this account does not run migrations.
 
 Adapted (not in the official docs): this removal step is not in the source (see Notes).
 
@@ -57,6 +75,20 @@ gcloud projects remove-iam-policy-binding PROJECT_ID \
   --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountKeyAdmin
 gcloud projects remove-iam-policy-binding PROJECT_ID \
   --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountCreator
+```
+
+Adapted (not in the official docs): remove the `roles/iam.serviceAccountUser` binding where you added it. For a binding on the connector service account:
+
+```bash
+gcloud iam service-accounts remove-iam-policy-binding SERVICE_ACCOUNT_EMAIL \
+  --project=PROJECT_ID --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountUser
+```
+
+Adapted (not in the official docs): for a binding on the host project:
+
+```bash
+gcloud projects remove-iam-policy-binding PROJECT_ID \
+  --member=user:USER_EMAIL_ADDRESS --role=roles/iam.serviceAccountUser
 ```
 
 ### Select the Google Cloud region
@@ -108,8 +140,8 @@ When you install the Migrate Connector you select a region; source VMs migrated 
 - Each Migrate Connector connected to a Google Cloud project facilitates migration to a specific region; migrating to multiple regions needs one connector per region, so if one region goes down you can migrate using a source associated with another region.
 - Next step: migrating individual VMs (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrating-vms). Try registration in a disposable project first.
 - Distance: VPC, Cloud VPN, Private Google Access are covered by `gcp-networking`; VMware Engine itself by `gcp-vmware-engine`.
-- Adapted from the official docs: the source grants `roles/iam.serviceAccountKeyAdmin`, `roles/iam.serviceAccountCreator` and `roles/vmmigration.admin` on the host project and says the user account is used only at registration time, but it has no step to remove them. The example removes the two IAM roles with `gcloud projects remove-iam-policy-binding` (gcloud 593.0.0 help, `gcp-foundation`) after registration; registration applies the roles the connector's service account needs, and `m2vm register` is run again to change registration properties (see [migrate-connector.md](../migrate-vms-migrations/migrate-connector.md)).
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/create-a-vmware-source (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source grants `roles/iam.serviceAccountKeyAdmin`, `roles/iam.serviceAccountCreator`, `roles/iam.serviceAccountUser` and `roles/vmmigration.admin` and says the user account is used only at registration time, but it has no step to remove them. The example removes the three IAM roles with `gcloud projects remove-iam-policy-binding` (gcloud 593.0.0 help, `gcp-foundation`) after registration; registration applies the roles the connector's service account needs, and `m2vm register` is run again to change registration properties (see [migrate-connector.md](../migrate-vms-migrations/migrate-connector.md)).
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/create-a-vmware-source (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
