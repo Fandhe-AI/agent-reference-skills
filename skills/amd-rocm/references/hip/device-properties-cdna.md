@@ -4,6 +4,8 @@ How to read HIP device properties on chiplet-based CDNA GPUs such as MI300 (CDNA
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `%d` instead of `%zu` for `l2CacheSize` (see Notes)
+
 ```cpp
 hipDeviceProp_t props;
 hipGetDeviceProperties(&props, 0);
@@ -37,11 +39,11 @@ Runtime identifiers: `Virtual_XCC_ID` (identifies an XCC instance), `NUM_XCC_IN_
 
 ## Notes
 
-- The upstream snippet prints `l2CacheSize` with `%zu`, but the field is declared `int` in `hip_runtime_api.h`; `%d` is used here.
-- Available compute/memory partition modes vary by GPU and environment; the ROCm 10.1.0 partitioning support matrix (https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html, source `docs/data/partitioning-support.yaml` @ rocm-docs 7a49af89) lists e.g. MI300X bare-metal SPX/NPS1, DPX/NPS2, CPX/NPS4 and MI350X/MI355X bare-metal SPX, DPX, QPX, CPX, and does not list TPX; check the matrix for the target GPU.
+- Corrected from the official docs: the official snippet prints `l2CacheSize` with `%zu`, but the field is declared `int` in the header, so `%d` is used here. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
+- Available compute/memory partition modes vary by GPU and environment; the ROCm 10.2.0 partitioning support table (https://rocm.docs.amd.com/en/docs-10.2.0/compatibility/compatibility-matrix.html) lists for bare metal MI300X SPX/NPS1, DPX/NPS2, CPX/NPS4 and MI350X/MI355X SPX/NPS1, DPX/NPS2, QPX/NPS2, CPX/NPS2, and does not list TPX; check the matrix for the target GPU.
 - HIP exposes only aggregate device-level properties. XCC / XCD / NUMA detail is not directly exposed; use HSA APIs or profiling tools.
 - Each compute partition (XCP) appears as an independent HIP device.
-- Approximate partition count via HSA:
+- Approximate partition count via HSA (abridged from the official page):
 
 ```cpp
 #include <hsa/hsa.h>
@@ -58,12 +60,12 @@ hsa_iterate_agents(callback, &gpu_agent_count);
 ```
 
   In CPX mode one agent is about one XCC; in SPX mode one agent is about the full device.
-- L2: HIP provides only the total `props.l2CacheSize`; per-region size must be inferred. Cross-domain accesses may increase latency.
+- L2: the official page uses the total `props.l2CacheSize` and infers the per-region size. The header, however, lists a known bug that HIP-Clang always returns 0 for `l2CacheSize`, so do not rely on the value. Cross-domain accesses may increase latency.
 - Memory channels are not exposed; the page estimates them as `props.memoryBusWidth / 128` (128 bits per channel is an architectural assumption).
 - Atomic throughput must be measured empirically. Guidelines: avoid contention on one address, distribute atomics across locations, use hierarchical reductions.
 - Multi-XCC profiling: XCCs may execute at different times, and profiling tools often report only the master XCC timing.
 - Optimization strategy from the page: partition work across XCCs/XCDs, use NUMA-aware allocation, align data to cache lines, minimize cross-XCC communication, balance traffic across channels.
-- Source: https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hipDeviceProperties.html (rocm-systems `projects/hip/docs`, commit `d2fcac49fed8c335ba363c1a560fd29feb71039a`).
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/how-to/hipDeviceProperties.html
 
 ## Related
 

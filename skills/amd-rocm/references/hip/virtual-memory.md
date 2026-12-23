@@ -4,12 +4,27 @@ Low-level API to reserve virtual address ranges, create physical memory handles 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the official steps joined into one sequence, with the access flag spelled as in the header (see Notes); `ptr` is a `void*` and `ROUND_UP` rounds up to a multiple of the granularity
+
 ```cpp
-hipDeviceptr_t ptr;
-hipMemAddressReserve(&ptr, size, 0, 0, 0);
-hipMemGenericAllocationHandle_t handle;
-hipMemCreate(&handle, size, &props, 0);
-hipMemMap(ptr, size, 0, handle, 0);
+size_t granularity = 0;
+hipMemGenericAllocationHandle_t allocHandle;
+hipMemAllocationProp prop = {};
+prop.type = hipMemAllocationTypePinned;
+prop.location.type = hipMemLocationTypeDevice;
+prop.location.id = currentDev;
+hipMemGetAllocationGranularity(&granularity, &prop, hipMemAllocationGranularityMinimum);
+padded_size = ROUND_UP(size, granularity);
+hipMemCreate(&allocHandle, padded_size, &prop, 0);
+
+hipMemAddressReserve(&ptr, padded_size, 0, 0, 0);
+hipMemMap(ptr, padded_size, 0, allocHandle, 0);
+
+hipMemAccessDesc accessDesc = {};
+accessDesc.location.type = hipMemLocationTypeDevice;
+accessDesc.location.id = currentDev;
+accessDesc.flags = hipMemAccessFlagsProtReadWrite;
+hipMemSetAccess(ptr, padded_size, &accessDesc, 1);
 ```
 
 ## Options / Props
@@ -34,10 +49,14 @@ hipMemMap(ptr, size, 0, handle, 0);
 ## Notes
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
-- Implemented on Linux; Windows support is ongoing.
+- Implemented on Linux; under development on Windows.
+- Corrected from the official docs: the page writes `hipMemAccessFlagsProtReadwrite` in this step, but the enum in the header is `hipMemAccessFlagsProtReadWrite`. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
+- Mapped memory is not accessible until `hipMemSetAccess` is called. Sizes must be a multiple of the allocation granularity; otherwise `hipMemCreate` returns `hipErrorOutOfMemory` even when enough physical memory is free.
+- Check `hipDeviceAttributeVirtualMemoryManagementSupported` first.
 - HIP 7.17.0 (ROCm Core SDK 10.2.0): `hipMemGetAllocationPropertiesFromHandle` reports `hipMemLocationTypeHost` for host-backed allocations imported through `hipMemImportFromShareableHandle` (previously always device memory) and the owning device for device-backed ones; `hipMemGetHandleForAddressRange` accepts `hipMemRangeFlagDmaBufMappingTypePcie`, matching CUDA.
-- Source: https://rocm.docs.amd.com/en/latest/about/release-notes.html (HIP 7.17.0 changelog, retrieved 2026-12-10)
-- Host-NUMA allocations (HIP 7.16.0, ROCm Core SDK 10.1.0): `hipMemCreate` and the rest of the VMM lifecycle (create, reserve, map, set access, teardown) accept `hipMemLocationTypeHostNuma` (= 3; `id` is the host NUMA node id) and `hipMemLocationTypeHostNumaCurrent` (= 4; the host NUMA node closest to the current thread's CPU, `id` ignored) in `hipMemLocation`. They allocate pinned memory backed by real host memory on the chosen NUMA node instead of a GPU-pool substitute, on Linux systems with NUMA-capable, VMM-capable GPUs; the stated use case includes collective-communication libraries such as RCCL
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html
+- Host-NUMA allocations (listed in the HIP changelog for both 7.15.0 and 7.16.0; the header comment of `hipMemCreate` still mentions only device and host locations): `hipMemCreate` and the rest of the VMM lifecycle (create, reserve, map, set access, teardown) accept `hipMemLocationTypeHostNuma` (= 3; `id` is the host NUMA node id) and `hipMemLocationTypeHostNumaCurrent` (= 4; the host NUMA node closest to the current thread's CPU, `id` ignored) in `hipMemLocation`. They allocate pinned memory backed by real host memory on the chosen NUMA node instead of a GPU-pool substitute, on Linux systems with NUMA-capable, VMM-capable GPUs; the stated use case includes collective-communication libraries such as RCCL
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/how-to/hip_runtime_api/memory_management/virtual_memory.html
 
 ## Related
 
