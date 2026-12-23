@@ -36,7 +36,7 @@ Properties:
 
 | Name | Type | Description |
 |------|------|-------------|
-| `reflector` | `ReflectorBaseNode \| null` | Reference to the internal reflector node |
+| `reflector` | `ReflectorBaseNode` | Reference to the internal reflector node |
 | `target` | `Object3D` | Reference to the 3D object the reflector is linked to |
 
 ## Methods
