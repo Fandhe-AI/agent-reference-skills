@@ -16,6 +16,8 @@ agy -i "prompt"
 agy -p "prompt"
 ```
 
+## Options / Props
+
 ### Antigravity App navigation shortcuts
 
 | Action | macOS | Windows / Linux | Description |
@@ -72,9 +74,10 @@ agy -p "prompt"
 
 ## Notes
 
-- The ACP sign-in methods come from https://antigravity.google/docs/ide/extensions/acp (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23); the earlier `auth.type` table is no longer in the official docs.
+- The ACP sign-in methods come from https://antigravity.google/docs/ide/extensions/acp (retrieved 2026-12-23); the earlier `auth.type` table is no longer in the official docs.
 - The Quickstart's "Additional resources" cards link to: Learn with Antigravity, Features guide, Permissions, Choose a model (App); Best practices, CLI troubleshooting, CLI reference (CLI); IDE extensions overview, Visual Studio Code, IntelliJ-based IDEs, Enterprise governance (IDEs); SDK quickstart, Authentication, Models and configuration, API reference (SDK).
-- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-07)
+- The Mobile, Web, and SDK tables of the Quickstart aren't covered here; the per-editor table is in install-ide-extensions.md.
+- Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23)
 
 ## Related
 

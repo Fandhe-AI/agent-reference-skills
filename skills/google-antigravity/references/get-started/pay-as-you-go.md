@@ -134,9 +134,7 @@ Use a Google Cloud API key for the Gemini Platform API directly from the **Antig
         print(await response.text())
     ```
 
-Note
-
-Requests sent in Agent Platform Express Mode target projectless endpoints and don’t generate customer-accessible Data Access (`DATA_READ`) audit logs in Cloud Logging. For regional data residency, VPC Service Controls, or Cloud Audit Logs, use Standard Mode (`project` + `location` with ADC) instead.
+> **Note**: Requests sent in Agent Platform Express Mode target projectless endpoints and don’t generate customer-accessible Data Access (`DATA_READ`) audit logs in Cloud Logging. For regional data residency, VPC Service Controls, or Cloud Audit Logs, use Standard Mode (`project` + `location` with ADC) instead.
 
 Using a personal Google Account?
 

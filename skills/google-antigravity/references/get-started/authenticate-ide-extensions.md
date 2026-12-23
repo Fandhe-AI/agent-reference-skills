@@ -33,8 +33,6 @@ If you are an individual developer, you can sign in with any personal Google Acc
 2. Complete authentication in your default web browser.
 3. Your session automatically connects to your account to use your plan’s model credits and rate limits (including the free tier).
 
-Antigravity pricing and plansExplore available plans, credit limits, and developer pricing.
-
 #### Enterprise teams and organizations
 
 For enterprise developers, Antigravity integrates directly with **Gemini Enterprise**, **Google Workspace pay-as-you-go**, and Google Cloud governance:
@@ -47,8 +45,6 @@ For enterprise developers, Antigravity integrates directly with **Gemini Enterpr
     - **Data privacy**: Your code, prompts, and agent transcripts are **never** used to train Google foundation models.
     - **Compliance**: Agent interactions on **Gemini Enterprise** and Google Cloud projects operate under the Google Cloud Terms of Service (https://cloud.google.com/terms). Interactions on **Gemini Team plans** and **Google Workspace pay-as-you-go** operate under the Antigravity Terms of Service.
     - **Security**: For **Gemini Enterprise** and Google Cloud projects, Antigravity respects your organization’s IAM policies, VPC Service Controls (VPC-SC), and custom dual-region or sovereign cloud boundaries.
-
-Gemini Enterprise documentationLearn more about enterprise deployment, IAM role mapping, VPC Service Controls, and data residency.
 
 ## Notes
 

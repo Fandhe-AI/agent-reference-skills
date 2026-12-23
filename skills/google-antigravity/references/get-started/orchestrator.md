@@ -47,7 +47,7 @@ Models and thinking levels match your plan and admin catalog, defaulting to the 
 
 | Surface or plan | Orchestrator support |
 | --- | --- |
-| **Business and Enterprise** | Custom planner and executor selection in local App (`v2.40.0+`) and CLI (`v1.5.28+`) across Gemini Enterprise, GCP pay-as-you-go, ADC, Gemini Team plans, and Google Workspace pay-as-you-go (not hosted Remote Agents). |
+| **Business and Enterprise** | Custom planner and executor selection in local App (`v2.40.0+`) and CLI (`v1.5.28+`) across Gemini Enterprise, GCP pay-as-you-go, ADC, Gemini Team plans, and Google Workspace pay-as-you-go (not hosted Remote Agents). **Gemini Helium** is supported in the `global` and `us` regions on `v2.41.1+` App / `v1.5.32+` CLI. |
 | **Enterprise Gateway** | With Antigravity Enterprise Gateway and App `v2.42.0+`, select enabled non-image gateway models with a resolved provider (built-in IDs, `google/`/`anthropic/`/`openai/` prefixes, or custom aliases with `provider` set). |
 | **Antigravity Mobile** | Frontier models, thinking levels (`Low`, `Medium`, `High`, `Extra`, `Max`), and preset **Orchestrator** variants (**Orchestrator (Neon)**, **Orchestrator (Carbon)**) work on Remote Agents; paired Remote Control sessions also support custom planner and effort selection. |
 
@@ -61,7 +61,7 @@ Models and thinking levels match your plan and admin catalog, defaulting to the 
 
 - Business and enterprise plans: Orchestrator resolves planner and executor models dynamically from the administrator-enabled catalog, with custom selection on App v2.40.0+ and CLI v1.5.28+. Earlier builds on Gemini Enterprise, Google Cloud project pay-as-you-go, and ADC fall back to Gemini Carbon (High) paired with Gemini Hydrogen (High).
 - Orchestrator keeps a single agent in your conversation and hands off between planning and execution within each turn. To have multiple agents work in parallel or check each other's work, use subagents, Swarm, Boost, or Teamwork.
-- Source: https://antigravity.google/docs/models#orchestrator (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/models#orchestrator (retrieved 2026-12-23)
 
 ## Related
 

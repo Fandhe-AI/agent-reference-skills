@@ -8,7 +8,7 @@ Baseline quota, overages (AI credits), and bring-your-own-key options for person
 
 ## Signature / Usage
 
-Antigravity is available to individual accounts under terms derived from Google's Terms of Service, and to teams under Google Cloud terms in Gemini Enterprise. The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to **Gemini Team plans** (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise (see the Workspace accounts page). Rate limits and model availability differ based on your Google AI plan.
+Antigravity is available to individual accounts under terms derived from Google's Terms of Service, and to organizations through Gemini Team plans (up to 200 seats) and Workspace pay-as-you-go under the Antigravity Terms of Service, or through a Google Cloud project or Gemini Enterprise under the Google Cloud Terms of Service. The plans on this page apply to personal Google Accounts. Google Workspace subscriptions don’t include Antigravity usage or higher individual rate limits; Workspace organizations can subscribe to **Gemini Team plans** (Team Standard or Team Premium), enable pay-as-you-go with prepaid credits in the Gemini Admin Console, or deploy Gemini Enterprise (see the Workspace accounts page). Rate limits and model availability differ based on your Google AI plan.
 
 CLI bring-your-own-key form (separate inline settings from the source page):
 
@@ -18,7 +18,7 @@ modelProvider: "gemini"
 
 ### Baseline quota
 
-All plans receive: use of Gemini models, including Gemini Helium and Gemini Hydrogen, as the core agent model; unlimited Tab completions; access to all product features, such as scheduled tasks and the CLI.
+All plans receive: use of Gemini models, including Gemini Helium and Gemini Hydrogen, as the core agent model; unlimited Tab completions; access to core product surfaces, including the desktop App, CLI, IDE extensions, Antigravity Web, and Antigravity Mobile (**Remote Control** and **Remote Agents (Cloud)** work on every personal plan).
 
 **Google AI Ultra** subscribers receive: the highest, most generous quota, refreshed every five hours; the highest weekly rate limits; full access to frontier Gemini models and third-party partner models.
 
@@ -41,9 +41,12 @@ Once you exhaust the baseline quota for a particular model, credit usage is cont
 
 ### Check your usage and quota
 
-- **App (Desktop)**: **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_.
+- **App (Desktop)**: **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_, or **Model selector** > **View Usage** (also on Antigravity Web).
+- **VS Code, Visual Studio, and Eclipse extensions**: **Model selector** > **View Usage** in the chat panel, or **Antigravity Settings** > **Usage**.
 - **CLI**: `/usage` (alias `/quota`) in an interactive session, or `agy usage` (`--json`) from your shell.
 - **ACP editors (JetBrains IDEs, Android Studio, Zed, Xcode)**: `/usage` in the chat panel.
+- **Antigravity Mobile**: **Settings** > **Usage** (eligible personal accounts).
+- **Gemini Enterprise and Google Cloud accounts**: per-model quota bars are hidden by default; administrators monitor usage in the Gemini Admin Console or Google Cloud Billing. Quota meters and `agy usage` don't apply to conversations that use a personal Gemini API key.
 
 ### Bring your own Gemini API key
 
@@ -56,7 +59,7 @@ Personal Gemini API keys aren't supported for Google Workspace, Gemini Enterpris
 
 ### Other
 
-There is currently no support for the following options:
+Individual Google AI plans do not support the following options:
 
 - Bring-your-own-key (BYOK) for enterprise or Google Workspace accounts, third-party model providers, or cloud conversations
 - Bring-your-own-endpoint in the Antigravity App (custom Gemini-compatible endpoints are supported in Antigravity CLI only)
@@ -65,7 +68,7 @@ There is currently no support for the following options:
 ## Notes
 
 - "AI credits" here are Google One AI credits for Antigravity; they are unrelated to API credits of Claude Code, OpenAI Codex or OpenCode.
-- Source: https://antigravity.google/docs/plans (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/plans (retrieved 2026-12-23)
 
 ## Related
 

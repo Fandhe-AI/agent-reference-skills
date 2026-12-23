@@ -76,7 +76,7 @@ agy logout
 
 ## Options / Props
 
-Installation flags available on the CLI installation scripts:
+Installation flags available on the CLI installation scripts (on Windows, download the script first so that you can pass a flag to it):
 
 | Name | Type | Description |
 | --- | --- | --- |
@@ -87,7 +87,7 @@ Installation flags available on the CLI installation scripts:
 
 - For a Gemini API key, see [Authenticate the CLI with a Gemini API key](./authenticate-cli-gemini-api-key.md).
 - Antigravity CLI is separate from Gemini CLI (`gemini`, google-gemini-cli skill) and from Claude Code, OpenAI Codex and OpenCode.
-- Source: https://antigravity.google/docs/install (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/install (retrieved 2026-12-23)
 
 ## Related
 

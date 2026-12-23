@@ -48,7 +48,7 @@ Use unified Google sign-in for Google Workspace pay-as-you-go, Gemini Enterprise
     | **Use a Google Cloud project ID** _(CLI: **Other billing options**)_ → **Gemini Enterprise** | Enter your **Google Cloud Project ID** and location (**Global**/`global`, **United States**/`us`, or **Europe**/`eu`) to discover or self-assign a license. |
     | **Use a Google Cloud project ID** → **Gemini platform API** _(CLI: **Pay As You Go**)_ | Enter your **Google Cloud Project ID** and multi-region (**Global**, **United States**, or **Europe**) to pay per token without a Gemini Enterprise license. |
 
-Note
+**Note**:
 
 - **Switch plans later**: In the Antigravity App, open **Settings > Account** and click **Manage** next to **Your plan**.
 - **CLI project defaults**: The CLI saves your selected project and location under `gcp` in `~/.gemini/antigravity-cli/settings.json`. Run `/logout` and sign back in to change projects or regions in the CLI.
@@ -84,7 +84,7 @@ Don’t select **Continue with Google**—it’s only for Google Workspace, Goog
 
     On **Select plan**, choose your assigned license under **Your plans**—or select **Use a Google Cloud project ID** to connect a **Gemini Enterprise** or **Gemini platform API** project (**Global**, **United States**, or **Europe**)—and click **Next**.
 
-Note
+**Note**:
 
 - If your email address exists in multiple identity providers, sign in with the identity bound to your Gemini Enterprise license.
 - Android Studio doesn’t support third-party Workforce Identity Federation providers. Use VS Code, JetBrains IDEs, the Antigravity App, or the Antigravity CLI instead.
@@ -125,11 +125,6 @@ For remote servers, containers, and headless workflows, authenticate with Google
         }
         ```
 
-| Setting | Resolution order |
-| --- | --- |
-| **Project ID** | 1) `quota_project_id` in the ADC JSON file → 2) `GOOGLE_CLOUD_QUOTA_PROJECT` (CLI) → 3) GCE/Cloud Run metadata server (service accounts). |
-| **Location** | `GOOGLE_CLOUD_LOCATION` (CLI) or `"location"` in `application_default_credentials.json` (Antigravity App, for example `"location": "us"`), defaulting to `global`. |
-
 #### API Keys
 
 ##### Authenticate with an API key (Python SDK and CLI)
@@ -155,6 +150,15 @@ For CI/CD pipelines, scripts, and SDK applications without browser sign-in:
     ```
 
 See Pay As You Go and API keys and Authenticate for full details.
+
+## Options / Props
+
+How ADC sign-in resolves the project and location:
+
+| Setting | Resolution order |
+| --- | --- |
+| **Project ID** | 1) `quota_project_id` in the ADC JSON file → 2) `GOOGLE_CLOUD_QUOTA_PROJECT` (CLI) → 3) GCE/Cloud Run metadata server (service accounts). |
+| **Location** | `GOOGLE_CLOUD_LOCATION` (CLI) or `"location"` in `application_default_credentials.json` (Antigravity App, for example `"location": "us"`), defaulting to `global`. |
 
 ## Notes
 

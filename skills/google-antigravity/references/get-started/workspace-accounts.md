@@ -29,33 +29,6 @@ Prefer predictable per-seat usage instead of (or stacked with) Workspace pay-as-
 
 See **Gemini Team plans** for full setup steps, included models, and compliance scope.
 
-### Pay-as-you-go eligibility
-
-While **Gemini Team plans** are open to any business, Workspace pay-as-you-go with prepaid credits has specific subscription requirements:
-
-| Status | Google Workspace subscriptions & capabilities |
-| --- | --- |
-| **Eligible** | Paid, card-paying Google Workspace **Business** (Starter, Standard, Plus) and **Enterprise** (Starter, Standard, Plus) subscriptions (or the **Google AI Expanded Access** add-on) purchased directly online in supported regions, with **no seat cap**. |
-| **Not eligible** | Invoiced (offline terms), reseller-managed, non-card payment methods (such as PayPal or SEPA), free trials, and Education, Nonprofit, Frontline, or Essentials editions. |
-| **Compliance boundary** | Doesn’t support BYOID / Workforce Identity Federation, regional data residency (DRZ), VPC Service Controls, self-serve Cloud Audit Logs (or CMEK on Cloud Logging buckets), or Google Cloud compliance offerings (https://cloud.google.com/security/compliance) such as HIPAA. |
-
-- **Terms and privacy**: Governed by the Antigravity Terms of Service and Google Privacy Policy; by default, data processed by Antigravity using prepaid credits is not used to train AI models.
-
-If your organization falls outside these requirements, deploy Gemini Enterprise plans on Google Cloud or connect a Google Cloud project via the Gemini API instead.
-
-### Accounts and supported clients
-
-| Category | Details |
-| --- | --- |
-| **Verified work accounts** | Domain- or email-verified `@yourcompany.com` accounts. `@gmail.com` accounts (including personal and Google Workspace Individual) use individual plans. |
-| **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **IDE extensions** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, Xcode). |
-| **Remote features** | **Remote Control** and **Remote Agents** (`antigravity.google.com/remote` and Antigravity Mobile on Android, iOS, iPadOS) are available on pay-as-you-go or eligible Gemini Team plans once enabled by an admin (off by default; see remote feature requirements). |
-| **Not supported** | Standalone **Antigravity IDE** is personal Google Accounts only; **Antigravity Web** and **Antigravity Mobile** aren’t supported for **Gemini Enterprise** accounts. |
-
-How credits work alongside other plans
-
-Workspace prepaid credits don’t cover **Google AI Studio** (which requires a Google Cloud Billing account). Existing Gemini Enterprise licenses and Google Cloud project billing continue to work alongside Workspace plans.
-
 ### Onboarding workflow
 
 Select your role to sign in or set up Antigravity for your organization:
@@ -94,15 +67,7 @@ Select your role to sign in or set up Antigravity for your organization:
 
 ##### Start building
 
-Once you’re signed in, explore core Antigravity workflows—or try a guided walkthrough in Learn with Antigravity:
-
-Start your first projectOpen a folder or isolated Git worktree in the App, run the CLI in your repository, or chat from your IDE.
-
-Add context with @ mentionsAttach files, directories, symbols, and connected tools directly to your prompt.
-
-Run slash commandsDraft a plan before editing with /plan, test web apps with /browser, or coordinate multi-agent /swarm runs.
-
-Explore features, skills, and MCPBrowse all App and CLI features, connect MCP servers, and customize agent behavior with skills and rules.
+Once you’re signed in, explore core Antigravity workflows—or try a guided walkthrough in Learn with Antigravity.
 
 #### For administrators
 
@@ -178,6 +143,35 @@ Eligible **18+** Google Workspace for Education users can access Antigravity in 
 - **University labs and departments**: Connect a Google Cloud project or API key or deploy Gemini Enterprise in the Google Cloud console.
 
 Gemini Admin Console pay-as-you-go isn’t available for **Google Workspace for Education**, and K–12 or under-18 accounts aren’t eligible to use Antigravity.
+
+## Options / Props
+
+### Pay-as-you-go eligibility
+
+While **Gemini Team plans** are open to any business, Workspace pay-as-you-go with prepaid credits has specific subscription requirements:
+
+| Status | Google Workspace subscriptions & capabilities |
+| --- | --- |
+| **Eligible** | Paid, card-paying Google Workspace **Business** (Starter, Standard, Plus) and **Enterprise** (Starter, Standard, Plus) subscriptions (or the **Google AI Expanded Access** add-on) purchased directly online in supported regions, with **no seat cap**. |
+| **Not eligible** | Invoiced (offline terms), reseller-managed, non-card payment methods (such as PayPal or SEPA), free trials, and Education, Nonprofit, Frontline, or Essentials editions. |
+| **Compliance boundary** | Doesn’t support BYOID / Workforce Identity Federation, regional data residency (DRZ), VPC Service Controls, self-serve Cloud Audit Logs (or CMEK on Cloud Logging buckets), or Google Cloud compliance offerings (https://cloud.google.com/security/compliance) such as HIPAA. |
+
+- **Terms and privacy**: Governed by the Antigravity Terms of Service and Google Privacy Policy; by default, data processed by Antigravity using prepaid credits is not used to train AI models.
+
+If your organization falls outside these requirements, deploy Gemini Enterprise plans on Google Cloud or connect a Google Cloud project via the Gemini API instead.
+
+### Accounts and supported clients
+
+| Category | Details |
+| --- | --- |
+| **Verified work accounts** | Domain- or email-verified `@yourcompany.com` accounts. `@gmail.com` accounts (including personal and Google Workspace Individual) use individual plans. |
+| **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **IDE extensions** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, Xcode). |
+| **Remote features** | **Remote Control** and **Remote Agents** (`antigravity.google.com/remote` and Antigravity Mobile on Android, iOS, iPadOS) are available on pay-as-you-go or eligible Gemini Team plans once enabled by an admin (off by default; see remote feature requirements). |
+| **Not supported** | Standalone **Antigravity IDE** is personal Google Accounts only; **Antigravity Web** and **Antigravity Mobile** aren’t supported for **Gemini Enterprise** accounts. |
+
+How credits work alongside other plans
+
+Workspace prepaid credits don’t cover **Google AI Studio** (which requires a Google Cloud Billing account). Existing Gemini Enterprise licenses and Google Cloud project billing continue to work alongside Workspace plans.
 
 ## Notes
 
