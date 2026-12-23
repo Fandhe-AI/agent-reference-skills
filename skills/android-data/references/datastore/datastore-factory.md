@@ -59,7 +59,6 @@ public object MultiProcessDataStoreFactory {
 Android-only tracing variant of `DataStoreFactory` (body omitted):
 
 ```kotlin
-@JvmOverloads
 public fun <T> createWithTracing(
     storage: Storage<T>,
     tracer: Tracer,
