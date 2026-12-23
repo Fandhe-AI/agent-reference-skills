@@ -24,7 +24,6 @@ Adapted (not in the official docs): the validator destructures `value` from its 
     <>
       <Text>Age:</Text>
       <TextInput
-        keyboardType="numeric"
         value={
           Number.isNaN(field.state.value) ? '' : String(field.state.value)
         }
