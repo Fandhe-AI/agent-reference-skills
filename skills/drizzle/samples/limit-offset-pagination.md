@@ -24,12 +24,14 @@ const getUsers = async (page = 1, pageSize = 3) => {
 await getUsers(2);
 ```
 
-RQB equivalent:
+RQB equivalent.
+
+Corrected: `drizzle()` receives `relations` instead of `schema` (see Notes).
 
 ```ts
-import * as schema from './db/schema';
+import { relations } from './db/relations';
 
-const db = drizzle({ schema });
+const db = drizzle(process.env.DATABASE_URL!, { relations });
 
 const getUsers = async (page = 1, pageSize = 3) => {
   await db.query.users.findMany({
@@ -42,6 +44,7 @@ const getUsers = async (page = 1, pageSize = 3) => {
 
 ## Notes
 
+- Corrected from the official docs: the official example passes `schema` to `drizzle()`. `drizzle-orm@1.0.0-rc.6` has no `schema` option (`DrizzleConfig`); `db.query` is built from `relations`, the result of `defineRelations(schema, ...)`.
 - Order by a unique column (or append one, e.g. `orderBy(asc(users.firstName), asc(users.id))`) — otherwise results can be inconsistent across pages.
 - Large offsets degrade performance because the database must scan and skip all preceding rows; a `deferred join` (select just the ids first, then join) mitigates this on wide tables.
 - Rows inserted/deleted between page requests can cause duplicated or skipped rows — use `cursor-pagination.md` when that matters.
