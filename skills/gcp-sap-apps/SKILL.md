@@ -185,6 +185,7 @@ skills/gcp-sap-apps/
 
 - 取得日: 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）。2026-12-24 に英語版 HTML（`?hl=en`）で on-premises or any cloud edition のインストール・設定・トラブルシューティング・認証・開発・Cloud Storage content repository・診断情報・quickstart 索引と PQC の節を照合。各ページの取得日は Notes の Source 行
 - **各ページの版表記は、そのページを最後に照合した時点の版**: v1.16 は 2026-12-24 に照合したページのみ。未照合のページ（BigQuery Toolkit・BigQuery AI and ML SDK・Eventing Toolkit・quickstart 各手順・Agent Platform SDK for ABAP 系・reference architectures・ABAP SDK の概要）は v1.15 の表記と旧取得日のまま。v1.16 で ABAP コードを書くときは、上の「v1.16 へ上げる前に」も適用する
+- `S_RFC_ADM` の注意は、`references/abap-sdk-install-config/config-endpoints-and-service-map.md` を正とする。権限が無いと呼び出しが失敗し、各ページは単独で読まれるため、認証・Eventing・Agent Platform の各ページにも同じ 1 文を置いている。要件が変わったときは `S_RFC_ADM` を grep してまとめて直す
 - 版（各ページの記載による）: ABAP SDK は on-premises or any cloud edition v1.16・SAP BTP edition v1.1、BigQuery Connector for SAP は planning guide の版 2.15（latest）。ほかに版を記載したページは各ページの Notes を確認
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 本スキルの 20 カテゴリはすべて手書き。`gcp-sap` の認定マシンタイプの表は取得日の異なる別データ（本スキルには無い）
