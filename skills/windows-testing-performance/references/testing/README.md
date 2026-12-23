@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| AI-Assisted Testing | winapp ui commands and the winui-ui-testing skill let an AI agent inspect, test, and generate UI tests | [ai-assisted-testing.md](./ai-assisted-testing.md) |
+| AI-Assisted Testing | winapp ui commands and the winui-ui-testing skill for AI-driven UI tests, plus automated + manual accessibility and visual design checks | [ai-assisted-testing.md](./ai-assisted-testing.md) |
 | App Actions Testing Playground | Tool for validating App Actions registration and testing runtime behavior | [app-actions-testing.md](./app-actions-testing.md) |
 | Running Windows App Tests in CI | Run builds, analysis, and MSIX packaging in GitHub Actions or Azure Pipelines | [ci-testing.md](./ci-testing.md) |
 | Windows Device Portal (WDP) | Web server for remote deployment and testing on a separate target device | [device-portal.md](./device-portal.md) |
@@ -21,5 +21,7 @@
 | Windows App Certification Kit (WACK) | Validate apps for Windows Certification or Microsoft Store publication readiness | [wack-certification.md](./wack-certification.md) |
 | WACK Test Categories | Test categories, pass/fail criteria, and corrective actions for WACK failures | [wack-test-categories.md](./wack-test-categories.md) |
 | Testing Windows Widgets | Deploy widget provider apps and test by pinning widgets in the Widgets Board | [widgets-testing.md](./widgets-testing.md) |
-| winapp CLI: Package-Identity Debugging | Grant package identity to unpackaged builds for local debug/test iteration | [winapp-cli-debugging.md](./winapp-cli-debugging.md) |
-| winapp CLI: UI Automation | Terminal CLI for inspecting and automating Windows app UIs via UI Automation | [winapp-cli-ui-automation.md](./winapp-cli-ui-automation.md) |
+| winapp CLI: Package-Identity Debugging | Grant package identity to unpackaged builds (winapp run / create-debug-identity) for debugging and crash triage | [winapp-cli-debugging.md](./winapp-cli-debugging.md) |
+| winapp CLI: UI Automation | winapp ui command list, targeting, selectors, scoped queries, invoke actions, concurrency, CI | [winapp-cli-ui-automation.md](./winapp-cli-ui-automation.md) |
+| winapp CLI: UI input commands | click, hover, drag, touch, pen, send-keys, and wheel input | [winapp-cli-ui-input.md](./winapp-cli-ui-input.md) |
+| winapp CLI: screenshot and record | PNG screenshots and MP4 recordings, frames, audio | [winapp-cli-ui-capture.md](./winapp-cli-ui-capture.md) |
