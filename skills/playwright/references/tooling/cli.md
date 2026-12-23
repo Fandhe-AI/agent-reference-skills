@@ -389,4 +389,7 @@ npx playwright install --help
 ## Notes
 
 - `failures` is a built-in reporter name for `--reporter` since v1.65.
+- The v1.62 release notes announce that Playwright bundles the MCP server and `playwright-cli`, while `getting-started-cli.md` (v1.66.1) says 1.59 and newer bundles the CLI (`npx playwright cli`).
 - Source: https://playwright.dev/docs/test-cli (microsoft/playwright v1.65.1 `docs/src/test-cli-js.md`)
+- Source: https://playwright.dev/docs/getting-started-cli (microsoft/playwright v1.66.1 `docs/src/getting-started-cli.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

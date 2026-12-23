@@ -37,7 +37,9 @@ Steps for a cluster:
 - Displays live data and keeps a limited history while its window is open. The data is not saved to disk; closing the window erases the related data.
 - Time plots include a marquee: click and drag to narrow the viewing window, then reset the zoom after selecting a region. A backward-looking time interval can also be specified to skip the marquee.
 - A "Telemetry Unavailable" banner means the flow of data stopped. The resource monitor uses the direct SSH or Tailscale connection to the device, and momentary lags or lapses in that connection interrupt telemetry. Telemetry resumes as long as the connection persists; the corresponding gaps in the plots are times when telemetry was unavailable.
-- Source: https://docs.nvidia.com/sync/latest/resource-monitor.html (NVIDIA Sync 0.148.0-153, last updated Oct 30, 2026, retrieved 2026-11-14).
+- Release 0.162.0-9: you can monitor clusters of up to eight devices (release notes).
+- On Jetson, GPU monitoring needs `nvidia-smi` support, and some readings, including GPU memory, may be unavailable (see [Jetson](../connections/jetson.md)).
+- Source: https://docs.nvidia.com/sync/latest/resource-monitor.html (NVIDIA Sync 0.162.0-9, last updated Dec 10, 2026, retrieved 2026-12-23).
 
 ## Related
 

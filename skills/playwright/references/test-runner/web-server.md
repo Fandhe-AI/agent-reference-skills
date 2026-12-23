@@ -221,6 +221,40 @@ export default defineConfig({
 
 Both servers start before tests and shut down after all tests complete. Playwright waits for both URLs to be ready.
 
+### Project-specific web servers (v1.66)
+
+To start a server only when a particular project runs, configure `webServer` inside that project (`TestProject.webServer`). It accepts the same options as the top-level `webServer`.
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  projects: [
+    {
+      name: 'local',
+      webServer: {
+        command: 'npm run start',
+        url: 'http://localhost:3000',
+        reuseExistingServer: !process.env.CI,
+      },
+      use: { baseURL: 'http://localhost:3000' },
+    },
+    {
+      name: 'production',
+      use: { baseURL: 'https://production.example' },
+    },
+  ],
+});
+```
+
+Running `npx playwright test --project=production` does not start the local server.
+
+- Top-level servers start before `globalSetup` and stop after `globalTeardown`, regardless of project selection. Put servers shared by multiple projects at the top level.
+- Project servers are added to the top-level servers, not inherited from them or used to replace them. They start after `globalSetup` and stop before its returned teardown function and `globalTeardown`; they are not available during those hooks.
+- In the command line, project selection controls which servers start, including servers for dependencies and teardown projects. Test filters and sharding do not affect server startup. Listing tests does not start project servers.
+- In UI mode and VS Code, all project servers start with global setup and stay alive across test runs until global teardown or configuration reload.
+- For a single server with `port` and no `url`, the project's `baseURL` defaults to `http://localhost:<port>`. An explicitly configured `baseURL` takes precedence. For arrays or servers with `url`, configure `baseURL` explicitly.
+
 ## Complete Example
 
 ```typescript
@@ -259,3 +293,9 @@ export default defineConfig({
   ],
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/test-webserver (microsoft/playwright v1.66.1 `docs/src/test-webserver-js.md`)
+- Source: https://playwright.dev/docs/api/class-testproject (microsoft/playwright v1.66.1 `docs/src/test-api/class-testproject.md`)
+- Source: https://playwright.dev/docs/api/class-testconfig (microsoft/playwright v1.66.1 `docs/src/test-api/class-testconfig.md`)

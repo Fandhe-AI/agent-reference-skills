@@ -25,7 +25,7 @@ Reset both halves simultaneously (ground reset pins or use power switches), then
 ### Unable to Connect to Device
 
 **Wrong Bluetooth profile selected:**
-- Verify the correct profile is active; see [Bluetooth features](/docs/features/bluetooth)
+- Verify the correct profile is active; see [Bluetooth features](../features/bluetooth.md)
 - Use `&bt` behavior to switch profiles
 
 **Hardware problems:**
@@ -57,7 +57,7 @@ Also improves split keyboard half connectivity.
 
 ### Bluetooth Output Ignored When USB Is Connected
 
-**Solution:** Use the [output selection behavior](/docs/keymaps/behaviors/outputs) to prefer Bluetooth over USB.
+**Solution:** Use the [output selection behavior](../behaviors/outputs.md) to prefer Bluetooth over USB.
 
 ---
 

@@ -24,7 +24,8 @@ syncpack lint --dependencies moment
 
 ## Notes
 
-- `IsBanned` is reported as a fixable issue, but syncpack does not auto-remove entries — manual deletion is required
+- `IsBanned` is a fixable issue: `syncpack fix` deletes the banned dependency
+- A scoped override such as `qar@1>moment` is banned only when `dependencies` matches its key, such as `"**>moment"`, so `"moment"` alone leaves it in place (syncpack 15.6.0)
 - Local (workspace) packages cannot be banned; `RefuseToBanLocal` is reported instead
 - Glob patterns are supported in `dependencies` (e.g., `["@deprecated/**"]`)
 - Useful for enforcing policies against security violations, conflicting libraries, or migration targets

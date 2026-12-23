@@ -1996,6 +1996,10 @@ def refined_note(model_id, names):
             + ' | '.join(parts) + '.']
 
 
+# 新しい operation が not listed で、件数の行が矛盾に読まれたサービスだけ補足する
+CLARIFY_NOT_LISTED = {'interconnect'}
+
+
 def np_ops_note(model_id, row):
     """Notes の「載せていないもの」の行（data/not_published.tsv の件数だけ。名前は書かない）。サービス単位の件数で、
     分割した各ページに同じ文を置く（合計の照合は各サービス 1 回だけ数える）。"""
@@ -2020,7 +2024,8 @@ def np_ops_note(model_id, row):
                 'has none.')
     if not parts:
         return ('- Not published: none for this service. The Service Authorization Reference JSON is used only for a '
-                'local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.')
+                'local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.'
+                + (' Operations shown as "not listed" are mapped by neither source.' if model_id in CLARIFY_NOT_LISTED else ''))
     return ('- Not published (counts for the whole service): the Service Authorization Reference JSON ' + '; '.join(parts) +
             '. The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.')
 

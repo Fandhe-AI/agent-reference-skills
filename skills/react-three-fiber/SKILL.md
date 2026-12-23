@@ -14,7 +14,7 @@ user-invocable: false
 
 - tag 時点の `package.json` / CHANGELOG は 9.8.1 のまま。9.8.2 の変更は GitHub Release 本文にのみ記載 (https://github.com/pmndrs/react-three-fiber/releases/tag/v9.8.2)
 - 公式ドキュメントサイトのルートは tag と同一。サイトの `/next` は v10 alpha のため参照禁止（v10.0.0-alpha.5 / canary は未収録）
-- three.js 本体のクラス API（geometry / material / loader / renderer）は threejs スキル、`@theatre/r3f` は theatrejs スキルの担当。`@react-three/drei` は別パッケージで未収録
+- three.js 本体のクラス API（geometry / material / loader / renderer）は threejs スキル、`@theatre/r3f` は theatrejs スキルの担当。`@react-three/drei`（Drei）は別パッケージで react-three-drei スキルの担当
 
 ## ディレクトリ構成
 

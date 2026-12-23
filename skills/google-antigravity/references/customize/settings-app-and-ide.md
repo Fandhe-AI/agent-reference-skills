@@ -56,6 +56,7 @@ IDE terminal command auto execution:
 
 ## Related
 
+- [themes-app.md](./themes-app.md)
 - [settings-cli.md](./settings-cli.md)
 - [permissions.md](./permissions.md)
 - [sandbox.md](./sandbox.md)

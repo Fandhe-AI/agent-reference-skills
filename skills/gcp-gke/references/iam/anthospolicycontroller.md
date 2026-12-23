@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthospolicycon
 
 ## Signature / Usage
 
-Predefined roles of `anthospolicycontroller` (role ID, description, included permissions).
+Predefined roles of `anthospolicycontroller` (role ID, description, included permissions). The official page lists no permissions of the `anthospolicycontroller` namespace, so this page has no permissions table; the role below contains only permissions of other services.
 
 ### Roles
 
@@ -27,7 +27,7 @@ gcloud iam roles describe roles/anthospolicycontroller.serviceAgent
 ## Notes
 
 - Roles and permissions of the `anthospolicycontroller` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
-- The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
+- This service has no permissions table on the official page; service agent roles must not be granted to principals other than service agents.
 - Deprecated product: "Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027. In version 1.39 and later, Google Kubernetes Engine (GKE) clusters don't support Policy Controller." Migrate admission policies to Kubernetes ValidatingAdmissionPolicies or self-managed OPA Gatekeeper (see `config-sync-policy/policy-controller-deprecation.md`; https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller, retrieved 2026-11-16).
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/anthospolicycontroller (CC BY 4.0; https://developers.google.com/site-policies)
 

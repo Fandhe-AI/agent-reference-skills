@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json
 ---
 
 # MailManager data types (mailmanager) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `mailmanager`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json#L2303-L2309 (shape `DropAction`, lines 2303-2309 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json#L2551-L2557 (shape `DropAction`, lines 2551-2557 of the model file, verbatim):
 
 ```json
     "com.amazonaws.mailmanager#DropAction": {
@@ -222,6 +222,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `FROM` |  |
 | `CC` |  |
 | `SUBJECT` |  |
+| `MESSAGE_ID` |  |
+| `IN_REPLY_TO` |  |
+| `REFERENCES` |  |
+| `REPLY_TO` |  |
 | `ENVELOPE_TO` |  |
 | `ENVELOPE_FROM` |  |
 
@@ -546,6 +550,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Status` | [IngressPointStatus](shapes-1.md#ingresspointstatus) | yes |  | The status of the ingress endpoint resource. |
 | `Type` | [IngressPointType](shapes-1.md#ingresspointtype) | yes |  | The type of ingress endpoint resource. |
 | `ARecord` | string | no |  | The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange (MX) record with this value to route emails to Mail Manager. |
+| `RuleSetId` | string | no | length 1..100 | The identifier of the rule set resource associated with the ingress endpoint. |
+| `TrafficPolicyId` | string | no | length 1..100 | The identifier of the traffic policy resource associated with the ingress endpoint. |
 
 ### IngressPointAuthConfiguration
 
@@ -921,6 +927,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `HasAttachments` | boolean | no |  | A flag indicating if the email has attachments. |
 | `ReceivedHeaders` | list<string> | no |  | The received headers from the email delivery path. |
 | `InReplyTo` | string | no |  | The email message ID this is a reply to. |
+| `ReplyTo` | list<string> | no | length ..100 | The email addresses in the Reply-To header. The list has at most 100 entries. |
+| `References` | list<string> | no | length ..100 | The message IDs in the References header. The list has at most 100 entries. |
 | `XMailer` | string | no |  | The user agent that sent the email. |
 | `XOriginalMailer` | string | no |  | The original user agent that sent the email. |
 | `XPriority` | string | no |  | The priority level of the email. |
@@ -933,7 +941,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Rule
 
 - Kind: structure
-- A rule contains conditions, "unless conditions" and actions. For each envelope recipient of an email, if all conditions match and none of the "unless conditions" match, then all of the actions are executed sequentially. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only "unless conditions" are provided, the rule applies if the email does not match the evaluation of the "unless conditions".
+- A rule contains conditions, "unless conditions" and actions. For each envelope recipient of an email, if all conditions match and none of the "unless conditions" match, then all of the actions are executed sequentially. Conditions on `TO` or `CC` check the message headers, which are the same for every recipient; use `RECIPIENT` to evaluate each recipient separately. If no conditions are provided, the rule always applies and the actions are implicitly executed. If only "unless conditions" are provided, the rule applies if the email does not match the evaluation of the "unless conditions".
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -961,6 +969,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `PublishToSns` | [SnsAction](shapes-1.md#snsaction) | no |  | This action publishes the email content to an Amazon SNS topic. |
 | `Bounce` | [BounceAction](shapes-1.md#bounceaction) | no |  | This action sends a bounce response for the email. |
 | `InvokeLambda` | [InvokeLambdaAction](shapes-1.md#invokelambdaaction) | no |  | This action invokes an Amazon Web Services Lambda function to process the email. |
+| `Reply` | [ReplyAction](shapes-2.md#replyaction) | no |  | This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime. |
 
 ### RuleAddressListEmailAttribute
 
@@ -1118,7 +1127,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Attribute` | [RuleAddressListEmailAttribute](shapes-1.md#ruleaddresslistemailattribute) | yes |  | The email attribute that needs to be evaluated against the address list. |
+| `Attribute` | [RuleAddressListEmailAttribute](shapes-1.md#ruleaddresslistemailattribute) | yes |  | The email attribute that needs to be evaluated against the address list. `RECIPIENT` checks each envelope recipient separately. `TO` and `CC` check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list. |
 | `AddressLists` | list<string> | yes | length 1..1 | The address lists that will be used for evaluation. |
 
 ### RuleNumberEmailAttribute
@@ -1282,7 +1291,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `ActionFailurePolicy` | [ActionFailurePolicy](shapes-1.md#actionfailurepolicy) | no |  | A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the specified the bucket has been deleted. |
 | `RoleArn` | string | yes | length 20..2048; pattern `^[a-zA-Z0-9:_/+=,@.#-]+$` | The Amazon Resource Name (ARN) of the IAM Role to use while writing to S3. This role must have access to the s3:PutObject, kms:Encrypt, and kms:GenerateDataKey APIs for the given bucket. |
-| `S3Bucket` | string | yes | length 1..62; pattern `^[a-zA-Z0-9.-]+$` | The bucket name of the S3 bucket to write to. |
+| `S3Bucket` | string | yes | length 1..63; pattern `^[a-zA-Z0-9.-]+$` | The bucket name of the S3 bucket to write to. |
 | `S3Prefix` | string | no | length 1..62; pattern `^[a-zA-Z0-9!_.*'()/-]+$` | The S3 prefix to use for the write to the s3 bucket. |
 | `S3SseKmsKeyId` | string | no | length 20..2048; pattern `^[a-zA-Z0-9-:/]+$` | The KMS Key ID to use to encrypt the message in S3. |
 
@@ -1396,8 +1405,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Key` | string | yes | length 1..128; pattern `^[a-zA-Z0-9/_\+=\.:@\-]+$` | The key of the key-value tag. |
-| `Value` | string | yes | length 0..256; pattern `^[a-zA-Z0-9/_\+=\.:@\-]*$` | The value of the key-value tag. |
+| `Key` | string | yes | length 1..128 | The key of the key-value tag. |
+| `Value` | string | yes | length 0..256 | The value of the key-value tag. |
 
 ### ThrottlingException
 
@@ -1449,19 +1458,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CrlContent` | string | no | length 1..500000; pattern `^[\P{C}\s]*$`; sensitive | The PEM-encoded certificate revocation lists (CRLs) for the trust store. There can be one CRL per certificate authority (CA) in the trust store. |
 | `KmsKeyArn` | string | no | pattern `^arn:aws(\|-cn\|-us-gov\|-eusc):kms:[a-z0-9-]{1,20}:[0-9]{12}:(key\|alias)/.+$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the trust store contents. |
 
-### TrustStoreResponseOption
-
-- Kind: enum
-- Specifies whether to include trust store contents in the GetIngressPoint response.
-
-| Value | Description |
-|---|---|
-| `EXCLUDE` |  |
-| `INCLUDE` |  |
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/mailmanager/service/2023-10-17/mailmanager-2023-10-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

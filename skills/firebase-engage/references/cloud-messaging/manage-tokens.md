@@ -91,7 +91,7 @@ exports.pruneRegistrations = onSchedule('every 24 hours', async (event) => {
 
 ## Notes
 
-- FCM is moving from registration tokens to FIDs; both are supported during the transition. Migration: [tokens to FIDs](https://firebase.google.com/docs/cloud-messaging/migrate/tokens-to-fids).
+- FCM is moving from registration tokens to FIDs; both are supported during the transition. Migration: [tokens to FIDs](./migrate-tokens-to-fids.md).
 - Unsubscribe stale registrations from topics: resubscribe when the FID changes, and after your staleness window delete the FID-to-topic mapping with the Admin SDK.
 - Deleted registrations cannot be restored and sends fail with `UNREGISTERED`. The app must get a new FID or token and resubscribe to topics. Active Android and Apple apps with auto-initialization usually recover within about seven days; on web only a `register()` (or `getToken()`) call refreshes it.
 - A small, steady `UNREGISTERED` rate is normal; a sudden spike can indicate a bug, an unintended API call, or churn. Check backend jobs and IAM permissions.

@@ -204,6 +204,8 @@ test("keyboard shortcuts", async ({ page }) => {
 
 Supported key names: `F1`-`F12`, `Digit0`-`Digit9`, `KeyA`-`KeyZ`, `Backquote`, `Minus`, `Equal`, `Backslash`, `Backspace`, `Tab`, `Delete`, `Escape`, `ArrowDown`, `ArrowUp`, `ArrowLeft`, `ArrowRight`, `End`, `Home`, `Insert`, `PageDown`, `PageUp`, `Enter`, `Space`, `Shift`, `Control`, `Alt`, `Meta`.
 
+Caps Lock state emulation is not supported. Pressing `CapsLock` dispatches keyboard events, but does not make subsequent lowercase input uppercase. To type uppercase text, pass uppercase characters to `locator.pressSequentially()` or `keyboard.type()`.
+
 ## Upload Files
 
 ### setInputFiles
@@ -316,3 +318,7 @@ await page.locator("#dropzone").drop({
   files: { name: "note.txt", mimeType: "text/plain", buffer: Buffer.from("hello") },
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/api/class-keyboard (microsoft/playwright v1.66.1 `docs/src/api/class-keyboard.md`)

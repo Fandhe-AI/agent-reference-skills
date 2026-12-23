@@ -103,7 +103,7 @@ await page.getByTestId("canvas").dispatchEvent("click");
 | `allInnerTexts` | `() => Promise<string[]>` |
 | `boundingBox` | `(options?: { timeout?: number }) => Promise<{ x: number; y: number; width: number; height: number } \| null>` |
 | `ariaSnapshot` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<string>` (method v1.49; `mode` / `depth` v1.59, `boxes` v1.60; captures the aria snapshot of the given element) |
-| `ariaSnapshotJSON` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<Serializable>` (JS only, v1.63; same tree as `ariaSnapshot` as a free form JSON object; `boxes` adds a `box` property with `x`, `y`, `width`, `height`) |
+| `ariaSnapshotJSON` | `(options?: { mode?: "ai" \| "default"; depth?: number; boxes?: boolean; timeout?: number }) => Promise<Serializable>` (v1.63; same tree as `ariaSnapshot` as a free form JSON object, including `required` and, in AI-optimized snapshots, iframe `baseURI`; `boxes` adds a `box` property with `x`, `y`, `width`, `height`) |
 | `drop` | `(payload: { files?: string \| string[] \| { name: string; mimeType: string; buffer: Buffer } \| { name: string; mimeType: string; buffer: Buffer }[]; data?: Record<string, string> }, options?: { position?: { x: number; y: number }; timeout?: number }) => Promise<void>` (v1.60; simulates an external drag-and-drop of files or clipboard-like data (`text/plain`, `text/html`, `text/uri-list`) onto this locator) |
 
 ```ts
@@ -259,12 +259,15 @@ await frame2.getByText("Hello").click();
 | `evaluate` | `(pageFunction: Function \| string, arg?: Serializable, options?: { timeout?: number }) => Promise<Serializable>` |
 | `evaluateAll` | `(pageFunction: Function \| string, arg?: Serializable) => Promise<Serializable>` |
 | `evaluateHandle` | `(pageFunction: Function \| string, arg?: Serializable, options?: { timeout?: number }) => Promise<JSHandle>` |
-| `waitForFunction` | `(expression: Function \| string, arg?: Serializable, options?: { timeout?: number; signal?: AbortSignal }) => Promise` (v1.62; the expression receives the matching element and the call resolves once it returns truthy; return type not documented) |
+| `waitForFunction` | `(expression: Function \| string, arg?: Serializable, options?: { timeout?: number; signal?: AbortSignal }) => Promise` (v1.62; the expression receives the matching element and the call resolves once it returns truthy; since v1.66 a returned Promise is awaited before checking its value; return type not documented) |
 
 Notes:
 
 - Since v1.62, `evaluate` / `evaluateHandle` accept an `exposeFunctions` option (`boolean`, default `false`) so functions can be passed as arguments; without it passing a function throws an error. See `../advanced/evaluate.md`.
 - `Locator.ariaRef()` was removed in v1.60; use `page.getByRef(ref)` (v1.64) with refs from `ariaSnapshot({ mode: "ai" })`.
+- Breaking in v1.66: `waitForFunction` waits for a promise returned by the predicate before checking its value. An async predicate that resolves to `false` keeps waiting instead of succeeding immediately, and a rejected promise fails the call.
+- Since v1.66 `getByLabel` also matches labels associated with form-associated custom elements.
+- With `locateOnlyVisible` enabled (v1.66), `first()`, `last()` and `nth()` select among visible elements (see `../core-concepts/locators.md`).
 - Since v1.62, `check`, `click`, `dblclick`, `dragTo`, `hover`, `setChecked`, `tap`, and `uncheck` accept a `scroll` option (`"auto"` | `"none"`).
 - `highlight` returns a `Disposable` and takes a `style` option (v1.60, inline CSS string or object applied to the highlight overlay); `locator.hideHighlight()` (v1.60) hides the highlight previously added by `highlight()`, `page.hideHighlight()` hides all of them.
 - `drop` dispatches native `dragenter`, `dragover` and `drop` events at the center of the target with a synthetic `DataTransfer`; if the target's `dragover` listener does not call `preventDefault()`, the drop is considered rejected: `dragleave` is dispatched and the method throws.
@@ -314,3 +317,8 @@ console.log(btn.description()); // "The main submit button"
 console.log(page.getByRole("button", { name: "Submit" }).toString());
 // → locator('role=button[name="Submit"]')
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

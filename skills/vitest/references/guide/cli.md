@@ -23,7 +23,6 @@ Commands:
 | `vitest list` | Print the list of matching tests (v5: test files are parsed statically; `--no-static-parse` runs them instead) |
 | `vitest doctor` | v5. Measures how much faster the suite would run under alternative configurations (pool / isolate / `maxWorkers` / environment / `fsModuleCache`) by running it under each, then prints a recommendation |
 | `vitest init <name>` | Set up project configuration |
-| `vitest typecheck` | Run type tests (not in the v5 command list; see Notes — use `--typecheck`) |
 
 Main flags:
 
@@ -37,7 +36,7 @@ Main flags:
 | `--changed` | Run only tests related to changed files |
 | `--since-last-run` | v5.1.0, experimental. Run only tests whose loaded files changed since the test's last run (no Git needed) |
 | `--last-failed` | v5.1.0. Run only the tests that failed in the last run |
-| `--bail <n>` | Stop the run after n test failures |
+| `--bail [number]` | Stop the run after the given number of test failures |
 | `--passWithNoTests` | Exit successfully even with no tests |
 | `--globals` | Inject the API into the global scope |
 | `--environment <name>` | Specify the runtime environment (default: `node`) |
@@ -100,6 +99,11 @@ vitest run --tagsFilter "unit && !slow"
   - Interactive snapshot review: when snapshots fail in watch mode, press `i`; Vitest shows the failed snapshots one at a time, `a` accepts the new snapshot, `r` keeps the old one. After the last one Vitest writes the accepted snapshots and reruns the test files containing them. Covers inline snapshots, `.snap` files, file snapshots, and ARIA snapshots in Browser Mode (source: https://vitest.dev/blog/vitest-5-1, 2026-11-02).
   - Source: https://vitest.dev/guide/cli (Vitest v5.1.0)
 
+- Vitest 5.1.2 (docs at tag `v5.1.2`):
+  - `vitest related` cannot be used with `--changed` or `--since-last-run` (5.1.2). To run the tests affected by the files that git reports as changed, use `vitest run --changed`.
+  - `--bail` without a value means `1`; a non-numeric value is rejected (parsing fixed in 5.1.1; source: `packages/vitest/src/node/cli/cli-config.ts` at tag `v5.1.2`).
+  - Source: https://vitest.dev/guide/cli (Vitest v5.1.2)
+
 - `vitest list` (v5): "Since Vitest 5, `vitest list` parses test files statically instead of running them to collect tests. Pass `--no-static-parse` to run the files instead. Vitest parses test files with limited concurrency, defaulting to `os.availableParallelism()`. You can change it via the `--static-parse-concurrency` option." Also supports `--json[=<file>]` and `--filesOnly`.
 - `vitest doctor` (v5): runs the full suite several times under candidate configurations picked from the current config and prints a recommendation, e.g. `Recommendation: pool: 'vmThreads' (-67%)`.
 
@@ -108,7 +112,7 @@ vitest doctor
 ```
 
   The `isolate: false` candidate is validated by running the suite twice with a shuffled file order; failing candidates are reported with an error excerpt. It also probes lower `maxWorkers` values, measures `vmThreads` / `vmForks` for DOM or custom-environment suites, and `environment: 'happy-dom'` for `jsdom` projects when installed. If the suite fails under the current configuration, doctor aborts (it needs a passing baseline). It takes a multiple of a normal run's time.
-- `vitest typecheck` is not in the v5.1.0 command list of the CLI guide. Type tests are documented as run by adding the `--typecheck` flag (e.g. `"test": "vitest --typecheck"`); `--typecheck.only` runs only type tests (`*.test-d.ts` by default, see `typecheck.include`) (source: guide/testing-types.md, https://vitest.dev/guide/cli).
+- There is no `vitest typecheck` command (not defined in `packages/vitest/src/node/cli/cac.ts` at tag `v5.1.2`). Type tests are run by adding the `--typecheck` flag (e.g. `"test": "vitest --typecheck"`); `--typecheck.only` runs only type tests (`*.test-d.ts` by default, see `typecheck.include`) (source: guide/testing-types.md, https://vitest.dev/guide/cli).
 
 - Watch mode keyboard shortcuts:
 

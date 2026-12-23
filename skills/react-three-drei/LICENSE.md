@@ -1,6 +1,6 @@
 # License and attribution (react-three-drei)
 
-The pages under `references/` are adapted from the documentation and source code of Drei (`@react-three/drei`),
+The pages under `references/`, `samples/` and `scripts/` are adapted from the documentation, examples and source code of Drei (`@react-three/drei`),
 published in the `pmndrs/drei` repository and pinned to tag `v10.7.9`
 (commit `66b9bda91eee0ae98837e16c053888c34341421e`):
 <https://github.com/pmndrs/drei/tree/v10.7.9>
@@ -8,7 +8,8 @@ published in the `pmndrs/drei` repository and pinned to tag `v10.7.9`
 Changes made for this skill: site-only markup (demo grids, badges, logo) was removed, props type blocks were
 turned into tables, some code examples were corrected (each marked with an `Adapted` line and explained under
 `## Notes`), and notes, category indexes and `SKILL.md` were written for this skill. Each page names its source file
-in the `Source:` line under `## Notes`.
+in the `Source:` line under `## Notes`. The two install commands in `scripts/self-host-assets.md` come from the README
+files of `@pmndrs/assets` (CC0-1.0) and `suspend-react` (MIT).
 
 Drei is distributed under the MIT License. The full text below is copied verbatim from
 <https://github.com/pmndrs/drei/blob/v10.7.9/LICENSE>

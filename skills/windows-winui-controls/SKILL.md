@@ -161,12 +161,13 @@ skills/windows-winui-controls/
 | FontIcon / SymbolIcon / PathIcon / BitmapIcon / ImageIcon でコントロールにアイコンを割り当てたい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | Expander / AnimatedIcon / SwipeControl / RefreshContainer / TitleBar でその他の UI 挙動を実装したい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | TitleBar のドラッグ領域 (TitleBar.IsDragRegion / RecomputeDragRegions) を調整したい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
-| Chart (experimental) で折れ線・面・棒グラフを表示したい (XamlChartsResources のマージが必須) | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
+| Chart (experimental) で折れ線・面・棒グラフ、軸 (CategoryAxis / DateTimeAxis / LinearAxis)・データ (Samples)・テーマを扱いたい (XamlChartsResources のマージが必須) | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
+| TitleBar のキャプションボタンのテーマ (PreferredTheme) を合わせたい・NavigationView と連携したい | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 | InkCanvas / InkToolbar でペン入力を実装したい (experimental チャネル限定) | media-misc-controls | [references/media-misc-controls/README.md](references/media-misc-controls/README.md) |
 
 ## 対象バージョン
 
-- 公式 index (learn.microsoft.com en-us, 取得日 2026-11-14) に追従し、2026-12-10 に windows-dev-docs `main` の差分と Windows App SDK 2.0 系リリースノートで更新。Windows App SDK Stable は 2.7.2 (2026-12-08。2.7.2 は Windows ML のみの更新で、コントロール関連の修正は 2.7.0 に含まれる)。
-- Experimental 限定コントロールは `InkCanvas` / `InkToolbar`・`TableView`・`Chart` (いずれも 2.5.4-experimental 以降) のみ収録。`Chart` (`Microsoft.UI.Xaml.Controls.Charts`) のガイドページは 2026-11-16 に公式へ追加された (旧取得時は 404)。TableView の 2.6.6 / 2.7.1-experimental の追加 API はリリースノートからのみ `table-view.md` の Notes に記載 (公式ガイド本文は 2.5.4 時点のまま)。
+- 公式 index (learn.microsoft.com en-us, 取得日 2026-11-14) に追従し、2026-12-10 に windows-dev-docs `main` の差分と Windows App SDK 2.0 系リリースノートで更新。2026-12-23 に windows-dev-docs `main` (`9faccce`) の担当範囲の変更まで追従。Windows App SDK Stable は 2.7.2 のまま (2026-12-08。2.7.2 は Windows ML のみの更新で、コントロール関連の修正は 2.7.0 に含まれる)。
+- Experimental 限定コントロールは `InkCanvas` / `InkToolbar`・`TableView`・`Chart` (いずれも 2.5.4-experimental 以降) のみ収録。`Chart` (`Microsoft.UI.Xaml.Controls.Charts`) のガイドページは 2026-11-16 に公式へ追加され、2026-12-16 に全面拡充された。TableView の公式ガイドは 2.7.1-experimental のヘッダースタイル・自動幅調整と 2.6.6 の診断を扱う (制限一覧は 2.5.4 のまま)。階層行・`IsLiveShaping`・コンテキストフライアウトはリリースノートからのみ `table-view.md` の Notes に記載。
 
 このスキルは WinUI 3 / Windows App SDK 固有のコントロール API のみを扱う。同名の Button / TextBox / NavigationView 等は apple-swiftui, ark-ui, chakra-ui, fandhe-frontend, android-compose-components とは無関係の別 API であり、Windows レイアウト・ウィンドウ管理・データバインディングなど他の windows-* スキルが存在する場合はそちらが担当する。

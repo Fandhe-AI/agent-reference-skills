@@ -7,7 +7,7 @@ Capability and design comparison between the two text-generation primitives, to 
 ```javascript
 // Chat Completions
 const completion = await client.chat.completions.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   messages: [
     { role: "system", content: "You are a helpful assistant." },
     { role: "user", content: "Hello!" },
@@ -17,7 +17,7 @@ console.log(completion.choices[0].message.content);
 
 // Responses
 const response = await client.responses.create({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   instructions: "You are a helpful assistant.",
   input: "Hello!",
 });
@@ -45,6 +45,7 @@ The [Responses API](https://developers.openai.com/api/reference/resources/respon
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/migrate-to-responses (`.md` twin retrieved 2026-12-23).
 - **Messages vs. Items**: Chat Completions exchanges an array of `messages`; Responses exchanges typed `input`/`output` Items (`message`, `reasoning`, `function_call`, `function_call_output`, ...). A `message` is just one Item type among several.
 - Chat Completions can return multiple parallel generations via `choices` and the `n` param; Responses always returns a single generation (no `n` param).
 - Responses are stored by default; Chat Completions are stored by default for new accounts. Set `store: false` to disable storage on either API.

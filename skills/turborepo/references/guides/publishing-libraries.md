@@ -46,3 +46,4 @@ Versioning and publishing (Changesets):
 
 - Name the script `publish-packages` rather than `publish` to avoid colliding with the npm built-in command.
 - Alternative tools: `intuit/auto` (release generation from PR labels), `microsoft/beachball` (semantic version management).
+- Changesets docs, recommended reading order: https://changesets.dev/guide/why, then https://changesets.dev/guide/getting-started.

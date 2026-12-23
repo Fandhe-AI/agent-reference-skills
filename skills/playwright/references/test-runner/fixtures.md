@@ -29,6 +29,16 @@ test('basic test', async ({ page, context, browserName, request }) => {
 });
 ```
 
+### Storage state and the request fixture
+
+The `request` fixture respects configuration options such as `storageState`, `extraHTTPHeaders` and `baseURL`, like the `context` fixture. Cookies from the configured `storageState` are sent with matching requests, which can authenticate those requests. To start the `request` fixture without stored cookies, override `storageState`:
+
+```js
+test.use({ storageState: { cookies: [], origins: [] } });
+```
+
+Alternatively, create a separate `APIRequestContext` with `playwright.request.newContext({ storageState: undefined })` to ignore the configured storage state. These overrides do not clear authentication headers or HTTP credentials; override `extraHTTPHeaders` or `httpCredentials` separately if configured.
+
 ## Creating Custom Fixtures with test.extend()
 
 Define custom fixtures by extending the base test object. Code before `await use()` is setup; code after is teardown.
@@ -327,3 +337,7 @@ export const test = base.extend<{}, { forEachWorker: void }>({
   }, { scope: 'worker', auto: true }],
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/api/class-fixtures (microsoft/playwright v1.66.1 `docs/src/test-api/class-fixtures.md`)

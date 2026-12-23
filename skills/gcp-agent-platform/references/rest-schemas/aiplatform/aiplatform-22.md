@@ -154,6 +154,21 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - The response message for MatchService.ReadIndexDatapoints.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest`
+
+- Request for TaskService.ReadMcpAppResource. The bounds in the field comments are the server's. Clients should check the same bounds before they send a request.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponse`
+
+- Response for TaskService.ReadMcpAppResource.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponseHostPolicy`
+
+- What the host lets the app's view do.
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ReadTensorboardBlobDataResponse`
 
 - Response message for TensorboardService.ReadTensorboardBlobData.
@@ -381,6 +396,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Defines a recurring schedule logic for repeated task executions.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1RegionalEnableModelResponse`
+
+- Per-sub region responses (if the publisher model delegated enablement to various sub-regions).
+- Version: v1beta1
+
 ### `GoogleCloudAiplatformV1beta1ReinforcementTuningAutoraterScorer`
 
 - ReinforcementTuningAutoraterScorer is used to score parsed responses for classification based autorater use cases. For example, for math problems, users can use classification based autorater to calculate rewards based on the autorater parsed response against a reference answer.
@@ -450,6 +470,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1ReinforcementTuningUserDatasetExamples`
 
 - Sample reinforcement tuning user data in the training dataset. The contents are truncated for better UI showing.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest`
+
+- Request for TaskService.ReleaseEnvironmentControl.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1RemoveContextChildrenRequest`
@@ -651,6 +676,11 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1RetrieveMemoriesResponseRetrievedMemory`
 
 - A retrieved memory.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1RetrieveMemoryBankScopesResponse`
+
+- Response message for MemoryBankAdminService.RetrieveMemoryBankScopes.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1RetrieveProfilesRequest`
@@ -1059,6 +1089,27 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `datapoints` | `array<GoogleCloudAiplatformV1beta1IndexDatapoint>` | The result list of datapoints. |
 
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `callId` | string | Required. The id of the tool call that launched the MCP App, as the app's launch record `.mcp_apps/calls/{call_id}.json` in the task workspace names it: exactly 32 lowercase hexadecimal characters. Identifies the launch for rate limiting and audit logging. |
+| `mcpServer` | string | Required. The MCP server of the app: an Agent Registry `projects/{project}/locations/{location}/mcpServers/{mcp_server}` resource name, as the app's launch record names it. Treated as an untrusted selector: the server admits it only when it names an MCP server registered for the agent and in the task's tool scope. Raw URLs are rejected. 1 to 512 bytes long, with no whitespace or control characters and no `://`. |
+| `uri` | string | Required. The `ui://` URI to read, 6 to 2048 bytes long. Verified against the MCP server's live `tools/list` `_meta.ui.resourceUri` (`_meta["ui/resourceUri"]`) declarations. |
+
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hostPolicy` | GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponseHostPolicy | The policy the host applies to the view. When unset, the host treats it as `{tool_calls_allowed: false}`. |
+| `resultJson` | string | The MCP JSON-RPC `result` object of `resources/read` (`ReadResourceResult`, which has a `contents` array) as the text of a JSON object. Always set on success. |
+
+### `GoogleCloudAiplatformV1beta1ReadMcpAppResourceResponseHostPolicy` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `toolCallsAllowed` | boolean | Whether the view may call tools through `CallMcpTool`. When false, the host treats the view as read-only and does not forward its tool calls. |
+
 ### `GoogleCloudAiplatformV1beta1ReadTensorboardBlobDataResponse` fields
 
 | Field | Type | Description |
@@ -1185,22 +1236,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agentCard` | `map<string, any>` | Optional. The A2A Agent Card for the agent (if available). It follows the specification at https://a2a-protocol.org/latest/specification/#5-agent-discovery-the-agent-card. |
-| `agentFramework` | string | Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom". |
+| `agentFramework` | string | Optional. The OSS agent framework used to develop the agent. Currently supported values: "google-adk", "langchain", "langgraph", "ag2", "llama-index", "custom", "claude-sdk", "openai-sdk". |
 | `buildSpec` | GoogleCloudAiplatformV1beta1ReasoningEngineSpecBuildSpec | Optional. Configuration for building container image. |
 | `classMethods` | `array<map<string, any>>` | Optional. Declarations for object class methods in OpenAPI specification format. |
 | `containerSpec` | GoogleCloudAiplatformV1beta1ReasoningEngineSpecContainerSpec | Deploy from a container image with a defined entrypoint and commands. |
 | `deploymentSpec` | GoogleCloudAiplatformV1beta1ReasoningEngineSpecDeploymentSpec | Optional. The specification of a Reasoning Engine deployment. |
-| `effectiveIdentity` | string | Output only. The identity to use for the Reasoning Engine. It can contain one of the following values: \* service-{project}@gcp-sa-aiplatform-re.googleapis.com (for SERVICE_AGENT identity type) \* {name}@{project}.gserviceaccount.com (for SERVICE_ACCOUNT identity type) \* agents.global.{org}.system.id.goog/resources/aiplatform/projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine} (for AGENT_IDENTITY identity type) |
-| `identityType` | string enum | Optional. The identity type to use for the Reasoning Engine. If not specified, the `service_account` field will be used if set, otherwise the default Vertex AI Reasoning Engine Service Agent in the project will be used. Values: `IDENTITY_TYPE_UNSPECIFIED`, `SERVICE_ACCOUNT`, `AGENT_IDENTITY`. |
+| `effectiveIdentity` | string | Output only. The identity to use for the Reasoning Engine. It can contain one of the following values: \* service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com (for the default service agent when `identity_type` is `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT` and `service_account` is not set) \* {name}@{project}.iam.gserviceaccount.com (for a custom `service_account` when `identity_type` is `IDENTITY_TYPE_UNSPECIFIED` or `SERVICE_ACCOUNT`) \* agents.global.org-{org}.system.id.goog/resources/aiplatform/projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine} (or `agents.global.proj-{project_number}.system.id.goog/...` for org-less projects; for `AGENT_IDENTITY` identity type — prepend `principal://` when used in IAM policy bindings) |
+| `identityType` | string enum | Optional. The identity type to use for the Reasoning Engine. If not specified, the `service_account` field will be used if set, otherwise the default Vertex AI Reasoning Engine Service Agent in the project will be used. WARNING: The default Vertex AI Reasoning Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`) is shared across all Reasoning Engines in the project that do not specify an isolated identity or custom service account. Any permissions or secrets granted to it can be accessed by any principal permitted to deploy or update agents in the project (even without using `secret_env`, by calling APIs directly from agent code). Prefer `AGENT_IDENTITY` (and restrict `aiplatform.reasoningEngines.update` permissions on the engine) or a dedicated custom `service_account` when granting access to sensitive resources such as Secret Manager secrets. Values: `IDENTITY_TYPE_UNSPECIFIED`, `SERVICE_ACCOUNT`, `AGENT_IDENTITY`. |
 | `packageSpec` | GoogleCloudAiplatformV1beta1ReasoningEngineSpecPackageSpec | Optional. User provided package spec of the ReasoningEngine. Ignored when users directly specify a deployment image through `deployment_spec.first_party_image_override`, but keeping the field_behavior to avoid introducing breaking changes. The `deployment_source` field should not be set if `package_spec` is specified. |
-| `serviceAccount` | string | Optional. The service account that the Reasoning Engine artifact runs as. It should have "roles/storage.objectViewer" for reading the user project's Cloud Storage and "roles/aiplatform.user" for using Vertex extensions. If not specified, the Vertex AI Reasoning Engine Service Agent in the project will be used. |
+| `serviceAccount` | string | Optional. The service account that the Reasoning Engine artifact runs as. It should have "roles/storage.objectViewer" for reading the user project's Cloud Storage and "roles/aiplatform.user" for using Vertex extensions. If not specified and `identity_type` is not `AGENT_IDENTITY`, the default Vertex AI Reasoning Engine Service Agent in the project will be used. WARNING: The default Vertex AI Reasoning Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`) is shared across all Reasoning Engines in the project that do not specify an isolated identity or custom service account. Any permissions or secrets granted to it can be accessed by any principal permitted to deploy or update agents in the project (even without using `secret_env`, by calling APIs directly from agent code). For sensitive resources such as Secret Manager secrets, use `identity_type = AGENT_IDENTITY` (restricting `aiplatform.reasoningEngines.update` access to that engine) or a dedicated custom `service_account`. |
 | `sourceCodeSpec` | GoogleCloudAiplatformV1beta1ReasoningEngineSpecSourceCodeSpec | Deploy from source code files with a defined entrypoint. |
 
 ### `GoogleCloudAiplatformV1beta1ReasoningEngineSpecBuildSpec` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `serviceAccount` | string | Optional. The service account that Cloud Build uses to run the build. This field is only applicable when `worker_pool` is specified (i.e., for custom worker pools). If `worker_pool` is not specified, this field is ignored and the build runs using the Google-managed service agent. Format: `projects/{project}/serviceAccounts/{service_account}` or `{service_account}@{project}.iam.gserviceaccount.com` |
+| `serviceAccount` | string | Optional. The service account that Cloud Build uses to run the build. This field is only applicable when `worker_pool` is specified (i.e., for private pools). If `worker_pool` is not specified, this field is ignored and the build runs using the Google-managed service agent. Format: `projects/{project}/serviceAccounts/{service_account}` or `{service_account}@{project}.iam.gserviceaccount.com` |
 | `workerPool` | string | Optional. Identifier. The resource name of the Cloud Build WorkerPool to use for the build. Format: `projects/{project}/locations/{location}/workerPools/{worker_pool}` |
 
 ### `GoogleCloudAiplatformV1beta1ReasoningEngineSpecContainerSpec` fields
@@ -1218,12 +1269,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `agentServerMode` | string enum | The agent server mode. Values: `AGENT_SERVER_MODE_UNSPECIFIED`, `STABLE`, `EXPERIMENTAL`. |
 | `containerConcurrency` | integer (int32) | Optional. Concurrency for each container and agent server. Recommended value: 2 \* cpu + 1. Defaults to 9. |
 | `env` | `array<GoogleCloudAiplatformV1beta1EnvVar>` | Optional. Environment variables to be set with the Reasoning Engine deployment. The environment variables can be updated through the UpdateReasoningEngine API. |
-| `keepAliveProbe` | GoogleCloudAiplatformV1beta1KeepAliveProbe | Optional. Specifies the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. |
+| `keepAliveProbe` | GoogleCloudAiplatformV1beta1KeepAliveProbe | Optional. Specifies the configuration for keep-alive probe. Contains configuration on a specified endpoint that a deployment host should use to keep the container alive based on the probe settings. Pass an empty message (`{}`) to use the default keep-alive probe (`max_seconds = 3600`), which is supported for `AdkApp` (`agent_framework = "google-adk"`) deployments. Custom `http_get` and `max_seconds` settings are only supported when deploying via `ContainerSpec` or `SourceCodeSpec.ImageSpec`. |
 | `maxInstances` | integer (int32) | Optional. The maximum number of application instances that can be launched to handle increased traffic. Defaults to 100. Range: \[1, 1000\]. If VPC-SC or PSC-I is enabled, the acceptable range is \[1, 100\]. |
 | `minInstances` | integer (int32) | Optional. The minimum number of application instances that will be kept running at all times. Defaults to 1. Range: \[0, 75\]. |
 | `pscInterfaceConfig` | GoogleCloudAiplatformV1beta1PscInterfaceConfig | Optional. Configuration for PSC-I. |
 | `resourceLimits` | `map<string, string>` | Optional. Resource limits for each container. Only 'cpu' and 'memory' keys are supported. Defaults to {"cpu": "4", "memory": "4Gi"}. \* The only supported values for CPU are '1', '2', '4', '6' and '8'. For more information, go to https://cloud.google.com/run/docs/configuring/cpu. \* The only supported values for memory are '1Gi', '2Gi', ... '32 Gi'. \* For required cpu on different memory values, go to https://cloud.google.com/run/docs/configuring/memory-limits |
-| `secretEnv` | `array<GoogleCloudAiplatformV1beta1SecretEnvVar>` | Optional. Environment variables where the value is a secret in Cloud Secret Manager. To use this feature, add 'Secret Manager Secret Accessor' role (roles/secretmanager.secretAccessor) to AI Platform Reasoning Engine Service Agent. |
+| `secretEnv` | `array<GoogleCloudAiplatformV1beta1SecretEnvVar>` | Optional. Environment variables where the value is a secret in Secret Manager. Secrets must be global secrets in the same project as the Reasoning Engine. At startup (and during deployment validation for service-account-based deployments), the Reasoning Engine accesses the referenced secrets using its configured runtime identity. Grant the Secret Manager Secret Accessor role (`roles/secretmanager.secretAccessor`) on the specific secret to an isolated per-agent identity (`identity_type = AGENT_IDENTITY`) or a dedicated custom `service_account`. When using `AGENT_IDENTITY`, create the Reasoning Engine first without `secret_env`, grant access to its provisioned agent identity (prepend `principal://` to the `effective_identity` value returned by the SDK/CLI, e.g., `principal://agents.global...`), and then update the Reasoning Engine to add `secret_env`. WARNING: Avoid granting secret access to the default Vertex AI Reasoning Engine Service Agent (`service-{project_number}@gcp-sa-aiplatform-re.iam.gserviceaccount.com`). That service agent is shared across all Reasoning Engines in the project that do not specify an isolated identity or custom service account, so any principal with permission to deploy or update agents in the project can access secrets granted to it (including without `secret_env`, by calling Secret Manager directly from agent code). Note also that any principal with `aiplatform.reasoningEngines.update` permission on an `AGENT_IDENTITY` engine can run code as that agent's identity; restrict update permissions accordingly. |
 
 ### `GoogleCloudAiplatformV1beta1ReasoningEngineSpecDeploymentSpecAgentGatewayConfig` fields
 
@@ -1398,6 +1449,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `overlapPolicy` | string enum | Optional. What to do when a firing is due while a prior run is still active. Values: `OVERLAP_POLICY_UNSPECIFIED`, `SKIP`, `ALLOW_CONCURRENT`, `QUEUE`. |
 | `startTime` | string (google-datetime) | Optional. Do not fire before this time. |
 
+### `GoogleCloudAiplatformV1beta1RegionalEnableModelResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `enablementState` | string enum | Output only. The result of the model enablement. Values: `ENABLEMENT_STATE_UNSPECIFIED`, `ENABLEMENT_STATE_SUCCEEDED`, `ENABLEMENT_STATE_FAILED`. |
+| `publisherEndpoint` | string | Output only. The regional publisher endpoint that the project is enabled for. Format: `projects/{project}/locations/{location}/publishers/{publisher}/models/{publisher_model}` |
+| `region` | string | The sub-region for which this enablement tried to delegate to. |
+
 ### `GoogleCloudAiplatformV1beta1ReinforcementTuningAutoraterScorer` fields
 
 | Field | Type | Description |
@@ -1506,6 +1565,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `userDatasetExamples` | `array<GoogleCloudAiplatformV1beta1ReinforcementTuningExample>` | List of user datasset examples showing to user. |
+
+### `GoogleCloudAiplatformV1beta1ReleaseEnvironmentControlRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `connectionId` | string | Required. The connection that holds the browser, as passed to AcquireEnvironmentControl. |
 
 ### `GoogleCloudAiplatformV1beta1RemoveContextChildrenRequest` fields
 
@@ -1737,7 +1802,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. This token is not set if similarity search was used for retrieval. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | A token that can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. This token is not set if similarity search was used for retrieval. |
 | `retrievedMemories` | `array<GoogleCloudAiplatformV1beta1RetrieveMemoriesResponseRetrievedMemory>` | The retrieved memories. |
 
 ### `GoogleCloudAiplatformV1beta1RetrieveMemoriesResponseRetrievedMemory` fields
@@ -1746,6 +1811,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `distance` | number (double) | The distance between the query and the retrieved Memory. Smaller values indicate more similar memories. This is only set if similarity search was used for retrieval. |
 | `memory` | GoogleCloudAiplatformV1beta1Memory | The retrieved Memory. |
+
+### `GoogleCloudAiplatformV1beta1RetrieveMemoryBankScopesResponse` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `nextPageToken` | string | A token, which can be sent as `page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `scopes` | `array<GoogleCloudAiplatformV1beta1MemoryBankScope>` | The scopes stored in the Memory Bank. |
 
 ### `GoogleCloudAiplatformV1beta1RetrieveProfilesRequest` fields
 
@@ -2004,7 +2076,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` row of `GoogleCloudAiplatformV1beta1RetrieveMemoryBankScopesResponse` ends with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery description does not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `GoogleCloudAiplatformV1beta1RetrieveContextsRequestVertexRagStore.ragCorpora` row ends with a sentence that starts "REST JSON field name of the replacement" and names the REST JSON (camelCase) field of the replacement that the Discovery description names with its proto (snake_case) name; the Discovery description does not have this sentence.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Source inconsistency: the `ReinforcementTuningParseResponseConfig` description says that, for the sample response "<ans>Yes</ans>", the parse config `{ "parseType": "REGEX_EXTRACT", "regexExtractExpression": ".*(.*?)" }` gives `"Yes"`, but the expression has no tag parts: in Python, `re.search(r'.*(.*?)', '<ans>Yes</ans>').group(1)` is the empty string (measured), not `Yes`. The same expression `".*(.*?)"` is in the `autoraterResponseParseConfig` description of `ReinforcementTuningAutoraterScorer` (a score "stored in the `2.0` block") and in the `parseResponseConfig` description of `SingleReinforcementTuningRewardConfig` ("the text only between `` and ``"), where the tag names are dropped as well. The public googleapis protos have no reinforcement tuning messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1; the descriptions of `ReinforcementTuningParseResponseConfig` and `ReinforcementTuningCodeExecutionRewardScorer` in the java-genai SDK, commit f0114a755612c2f92a0cc351ad7fa15ca32d0e91, have the same text), so the full original form is not confirmed here; write an expression that matches the tags of your responses, and do not copy the example. The descriptions are verbatim.
 - Source inconsistency: the example python code snippet in the `pythonCodeSnippet` description of `ReinforcementTuningCodeExecutionRewardScorer` and in the `references` description of `ReinforcementTuningExample` reads `response_str = response.get("parts", [])0 references = example.get("references", {})`, with the line breaks and indentation of the code lost and an index or call after `response.get("parts", [])` missing (`[])0`); as given, the snippet is not valid Python (`compile()` raises SyntaxError, measured). The public googleapis protos have no reinforcement tuning messages (googleapis commit fc38bc195c0db21fbf363f2b6d824b191e7496d1; the descriptions of `ReinforcementTuningParseResponseConfig` and `ReinforcementTuningCodeExecutionRewardScorer` in the java-genai SDK, commit f0114a755612c2f92a0cc351ad7fa15ca32d0e91, have the same text), so the full original form is not confirmed here; do not copy the snippet as it is. The descriptions are verbatim.

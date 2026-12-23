@@ -78,8 +78,8 @@ Here `RefuseToPinLocal` stays `"warn"` even though `strict` is `true`.
 |-------|-------------------------|
 | Banned | `IsBanned` |
 | Pinned | `DiffersToPin`, `PinOverridesSemverRange`, `PinOverridesSemverRangeMismatch`, `RefuseToPinLocal` |
-| Highest Semver | `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `DiffersToHighestOrLowestSemver` |
-| Lowest Semver | `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `DiffersToHighestOrLowestSemver` |
+| Highest Semver | `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `MissingFromCatalog`, `DiffersToHighestOrLowestSemver` |
+| Lowest Semver | `SemverRangeMismatch`, `DiffersToLocal`, `DiffersToCatalog`, `MissingFromCatalog`, `DiffersToHighestOrLowestSemver` |
 | Same Range | `SemverRangeMismatch` |
 | Range Only | `SemverRangeMismatch` |
 | Same Minor | `DiffersToHighestOrLowestSemverMinor`, `SemverRangeMismatch`, `SameMinorOverridesSemverRange`, `SameMinorOverridesSemverRangeMismatch` |
@@ -90,7 +90,9 @@ Here `RefuseToPinLocal` stays `"warn"` even though `strict` is `true`.
 ## Notes
 
 - Added in v15.2.0
+- `MissingFromCatalog` is accepted on Highest Semver and Lowest Semver groups since 15.6.0
 - `strict: true` and explicit `severity` maps can coexist; explicit maps take precedence
+- Source: https://syncpack.dev/config/severity/ (tag `15.6.0`, retrieved 2026-12-23)
 
 ## Related
 

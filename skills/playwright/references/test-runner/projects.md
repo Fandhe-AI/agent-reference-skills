@@ -271,6 +271,32 @@ export default defineConfig({
 });
 ```
 
+### Per-project web server and conditional retries (v1.66)
+
+A project can define its own `webServer`, started only when the project (or one that depends on it) is selected; see [web-server.md](./web-server.md). `retries` of a project also accepts a list of rules; see [retries.md](./retries.md).
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  projects: [
+    {
+      name: 'local',
+      webServer: {
+        command: 'npm run start',
+        url: 'http://localhost:3000',
+        reuseExistingServer: !process.env.CI,
+      },
+      use: { baseURL: 'http://localhost:3000' },
+    },
+    {
+      name: 'production',
+      use: { baseURL: 'https://production.example' },
+    },
+  ],
+});
+```
+
 ## Complete Example with Setup, Tests, and Teardown
 
 ```typescript
@@ -325,3 +351,7 @@ export default defineConfig({
   ],
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/api/class-testproject (microsoft/playwright v1.66.1 `docs/src/test-api/class-testproject.md`)

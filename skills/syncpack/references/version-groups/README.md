@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |------|-------------|------|
 | Banned | Prevent dependencies you've decided should never be used. | [banned.md](./banned.md) |
-| catalog | Enforce dependencies to be defined in pnpm or Bun catalogs and consumed via the `catalog:` protocol. | [catalog.md](./catalog.md) |
+| catalog | Enforce dependencies to be defined in pnpm, Bun or Yarn catalogs and consumed via the `catalog:` protocol. | [catalog.md](./catalog.md) |
 | Highest Semver | Ensures all instances of a dependency across the monorepo align to the highest semantic version found. | [highest-semver.md](./highest-semver.md) |
 | Ignored | Completely excludes specified dependencies from all validation and synchronization checks. | [ignored.md](./ignored.md) |
 | Lowest Semver | Ensures all instances of a dependency across the monorepo align to the lowest semantic version found. | [lowest-semver.md](./lowest-semver.md) |

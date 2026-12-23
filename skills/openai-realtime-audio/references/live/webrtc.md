@@ -9,13 +9,13 @@ Server (Node.js, `openai` SDK with Live support):
 ```javascript
 const result = await client.live.create({
   session: {
-    model: "gpt-live-1.1",
+    model: "gpt-live-1.2",
     instructions:
       "Be concise. Delegate requests needing current information to the backend, which can search the web.",
     delegation: {
       type: "responses",
       responses: {
-        model: "gpt-5.6-terra",
+        model: "gpt-6-luna",
         instructions:
           "Use web search when current facts are needed. Return concise, grounded results for a spoken conversation.",
         tools: [{ type: "web_search" }],
@@ -114,6 +114,7 @@ Response (HTTP 201):
 
 ## Notes
 
+- Updated 2026-12-23: the example uses `gpt-live-1.2` with the `gpt-6-luna` backend, following the current official guides.
 - Connection sequence: request microphone from a user action and add tracks; create the data channel and register listeners before the SDP offer; set local description and wait for ICE gathering; server posts `session` + `transport` to OpenAI; apply the SDP answer and wait for `session.started` before sending commands.
 - Browser snippet is an abridged excerpt of the official browser example (voice-webrtc guide); the original also handles cleanup, the 10 s ICE-gathering timeout, status text, and a 15 s fallback when session.closed does not arrive.
 - Do not send `session.start` on the data channel; the HTTP request starts the session.
