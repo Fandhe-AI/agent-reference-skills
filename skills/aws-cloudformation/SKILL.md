@@ -36,10 +36,10 @@ skills/aws-cloudformation/
     windows-based-stacks/         # Windows スタック（README + 2 ページ）
     use-cloudformation-supplied-resource/  # custom resources・macros 等（README + 12 ページ）
     create-reusable-resource-configurations/  # modules（README + 5 ページ）
-    creating-and-managing-stacks/  # スタック作成・更新・削除（README + 49 ページ）
+    creating-and-managing-stacks/  # スタック作成・更新・削除（README + 50 ページ）
     managing-stacks-with-stacksets/  # StackSets（README + 21 ページ）
     syncing-stacks-with-git-source-code/  # Git sync（README + 5 ページ）
-    managing-extensions-with-the/  # registry の拡張（README + 11 ページ）
+    managing-extensions-with-the/  # registry の拡張（README + 13 ページ）
     continuous-delivery/          # CodePipeline（README + 4 ページ）
     security/                     # 保護・IAM・CloudTrail（README + 11 ページ）
     monitoring-with-eventbridge/  # EventBridge（README + 10 ページ）
@@ -76,7 +76,7 @@ skills/aws-cloudformation/
 | pseudo parameters・stack exports・パラメータ型を使いたい | get-aws-values | [references/get-aws-values/README.md](references/get-aws-values/README.md) |
 | cross-stack 参照・cfn-init・スタック更新・Auto Scaling・ECS blue/green の手順例を見たい | walkthroughs | [references/walkthroughs/README.md](references/walkthroughs/README.md) |
 | テンプレートのスニペット例（EC2・VPC・ECS・RDS・S3・IAM・Lambda・ELB・Route 53・SNS・SQS 等）を見たい | template-snippets | [references/template-snippets/README.md](references/template-snippets/README.md) |
-| スタックの作成・更新・削除、change set、デプロイ前検証、スタックイベント、drift、import、refactoring、rollback trigger | creating-and-managing-stacks | [references/creating-and-managing-stacks/README.md](references/creating-and-managing-stacks/README.md) |
+| スタックの作成・更新・削除、change set、デプロイ前検証、スタックイベント、drift、import、refactoring、stack alias（SetAlias / RemoveAlias）、rollback trigger | creating-and-managing-stacks | [references/creating-and-managing-stacks/README.md](references/creating-and-managing-stacks/README.md) |
 | StackSets（権限・trusted access・delegated administrator・custom execution role・stack instances・drift・import） | managing-stacks-with-stacksets | [references/managing-stacks-with-stacksets/README.md](references/managing-stacks-with-stacksets/README.md) |
 | operation の boto3 メソッド名・AWS CLI コマンド名を探したい | api | [references/api/README.md](references/api/README.md) |
 | Cloud Control API の operation（CreateResource・GetResource 等）とデータ型 | api (cloudcontrol) | [references/api/cloudcontrol/README.md](references/api/cloudcontrol/README.md) |
@@ -85,7 +85,7 @@ skills/aws-cloudformation/
 | custom resources（SNS / Lambda・cfn-response・request / response）・macros・nested stacks・wait conditions を使いたい | use-cloudformation-supplied-resource | [references/use-cloudformation-supplied-resource/README.md](references/use-cloudformation-supplied-resource/README.md) |
 | modules（private registry・module parameters・バージョン）で再利用可能なリソース設定を使いたい | create-reusable-resource-configurations | [references/create-reusable-resource-configurations/README.md](references/create-reusable-resource-configurations/README.md) |
 | Git sync（前提・作成・PR コメント・ステータス）でスタックを同期したい | syncing-stacks-with-git-source-code | [references/syncing-stacks-with-git-source-code/README.md](references/syncing-stacks-with-git-source-code/README.md) |
-| registry の public / private 拡張（有効化・登録・設定・deregister）を扱いたい | managing-extensions-with-the | [references/managing-extensions-with-the/README.md](references/managing-extensions-with-the/README.md) |
+| registry の public / private 拡張（有効化・登録・設定・deregister・組織内共有（type policy））を扱いたい | managing-extensions-with-the | [references/managing-extensions-with-the/README.md](references/managing-extensions-with-the/README.md) |
 | CodePipeline で継続的デリバリーしたい（walkthrough・設定プロパティ・artifacts・parameter override） | continuous-delivery | [references/continuous-delivery/README.md](references/continuous-delivery/README.md) |
 | termination protection・stack policy・IAM（identity-based policy・managed policy・service role・confused deputy・FAS）・CloudTrail・PrivateLink を扱いたい | security | [references/security/README.md](references/security/README.md) |
 | event pattern・event detail（stack / resource / drift / StackSet / Git sync）を扱いたい | monitoring-with-eventbridge | [references/monitoring-with-eventbridge/README.md](references/monitoring-with-eventbridge/README.md) |
