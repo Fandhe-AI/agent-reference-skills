@@ -49,7 +49,7 @@ struct FindContacts: Tool {
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - A tool includes a name and a description that the framework puts in the prompt to let the model decide when and how often to call it.
 - `call(arguments:)` takes arguments conforming to `ConvertibleFromGeneratedContent` and returns an output conforming to `PromptRepresentable`; typically `Output` is a `String` or a `Generable` type.
 - Tools must conform to `Sendable` so the framework can run them concurrently. If the model needs to pass the output of one tool as the input to another, it executes back-to-back tool calls.

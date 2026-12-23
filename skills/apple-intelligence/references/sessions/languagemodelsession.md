@@ -50,7 +50,7 @@ Nested types listed on the page: `LanguageModelSession.Response`, `.ResponseStre
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - A session is a single context that maintains state between requests. You can reuse the existing instance or create a new one each time you call the model.
 - The framework records each call to the model in a `Transcript` that includes all prompts and responses. If the session exceeds the available context size, it throws `LanguageModelError.contextSizeExceeded(_:)`.
 - Use Instruments to analyze token consumption and to look for optimizations such as `prewarm(promptPrefix:)`.

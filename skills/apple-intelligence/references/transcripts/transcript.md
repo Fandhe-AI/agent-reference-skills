@@ -73,7 +73,7 @@ func newContextualSession(with originalSession: LanguageModelSession) -> Languag
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - `Transcript.DataAttachment` and `Transcript.DataEntry` require iOS 27.2+.
 - A new `LanguageModelSession` does not contain the state of a previous session; initialize it with entries taken from a session transcript.
 - The history is a three-level hierarchy: entries, segments, and attachments. To present or analyze a transcript, iterate its entries and switch over the segment cases.

@@ -96,11 +96,11 @@ A type that represents a dynamic profile builder.
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicProfile` and `DynamicProfileBuilder`).
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicProfile` and `DynamicProfileBuilder`).
 - `DynamicInstructions` declares what content and tools the model sees; `LanguageModelSession.DynamicProfile.Profile` binds that content to how a single configuration runs (model, temperature, reasoning level, and so on).
 - A session is created from a dynamic profile with `init(profile:history:)`, or from dynamic instructions with `init(model:dynamicInstructions:history:)` (both listed under "Creating a session with a dynamic profile" in the official pages; see the sessions category for `LanguageModelSession`).
 - Official signature text keeps the typo "samping" in the `samplingMode(_:)` abstract.
-- `onDataEntry(perform:)` requires iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+, watchOS 27.3+. Data entries are only produced by models that accept the entry's content type through `supportsDataEntryType(_:)`; an error thrown in the closure propagates to the caller's `respond` or `response`.
+- `onDataEntry(perform:)` requires iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, visionOS 27.3+, watchOS 27.3+. Data entries are only produced by models that accept the entry's content type through `supportsDataEntryType(_:)`; an error thrown in the closure propagates to the caller's `respond` or `response`.
 - `onPrompt`, `onReasoning`, `onResponse`, `onToolCall`, and `onToolOutput` each have two overloads on separate DocC pages: a closure without parameters and one that receives the value(s).
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
 

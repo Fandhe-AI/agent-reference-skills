@@ -56,7 +56,7 @@ struct CompactingProfile: LanguageModelSession.DynamicProfile {
 
 ## Notes
 
-- Availability (all three): iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability (all three): iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - Updating the transcript history can cause cache invalidations for some models, so consider carefully how you modify an existing transcript.
 - `SessionPropertyEntry()` has no abstract on the official page; use it to create custom session properties.
 

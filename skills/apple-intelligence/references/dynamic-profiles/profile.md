@@ -45,7 +45,7 @@ Profile {
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - `DynamicInstructions` describes the content and tools; a `LanguageModelSession.DynamicProfile` orchestrates transitions between session configurations.
 - `LanguageModelSession.Profile` conforms to `LanguageModelSession.DynamicProfile` and includes all the same modifiers used to configure a unit of work.
 - When a profile and a subprofile both register a life cycle callback, the framework calls both.

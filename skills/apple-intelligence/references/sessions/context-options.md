@@ -38,7 +38,7 @@ Initializer: `init(includeSchemaInPrompt:reasoningLevel:)` creates options that 
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+.
 - Create a `ContextOptions` structure when you need to bias the model's behavior by adjusting how the model receives your prompt. Passed through the `contextOptions:` parameter of the `respond` / `streamResponse` overloads.
 - When a property is `nil`, the framework defers to the underlying `LanguageModel` to select an appropriate value. Each model, and each version of a given model, may pick a different default, and the framework doesn't guarantee a specific value or that the value remains stable across OS or model updates.
 

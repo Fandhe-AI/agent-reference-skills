@@ -100,7 +100,7 @@ struct MyInstructions: DynamicInstructions {
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (the first four types). `DynamicInstructionsGroup` requires iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (the first four types). `DynamicInstructionsGroup` requires iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
 - The official pages of the first four types carry no prose overview; they are listed under "Building dynamic instructions" alongside `DynamicInstructionsBuilder`.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
 

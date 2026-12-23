@@ -60,7 +60,7 @@ struct SearchSuggestions {
 
 ## Notes
 
-- Availability (all overloads): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability (all overloads): iOS 26.0+, iPadOS 26.0+, Mac Catalyst 26.0+, macOS 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - The `GenerationGuide` overload is listed under `otherDeclarations` of the same DocC page (`Guide(description:_:)`). The usage example's `.count(4)` is a `GenerationGuide` value, so it resolves to this overload.
 - The macro pages carry no abstract or prose in the source.
 - The `Generable` page advises using `Guide(description:)` only when it improves response quality, because every `Generable` type's schema counts against the context window.

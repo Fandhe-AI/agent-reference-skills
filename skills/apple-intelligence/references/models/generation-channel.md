@@ -67,7 +67,7 @@ func respond(
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+. `DataEntry` requires iOS 27.2+.
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+. `DataEntry` requires iOS 27.2+.
 - Use the channel to stream text as the model produces it, and to report metadata and usage.
 - Conforms to `AsyncSequence` (listed under Default Implementations).
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).

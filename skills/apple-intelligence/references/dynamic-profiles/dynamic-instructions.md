@@ -83,10 +83,10 @@ A result builder that combines tools and other content into dynamic instructions
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicInstructions` and `DynamicInstructionsBuilder`).
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (`DynamicInstructions` and `DynamicInstructionsBuilder`).
 - The framework evaluates dynamic instructions before every request to the model, so the body can contain conditional logic that is based on current app state.
 - The builder's supporting types (`EmptyDynamicInstructions`, `ConditionalDynamicInstructions`, `AnyDynamicInstructions`, `TupleDynamicInstructions`) are on the dynamic-instructions-types page.
-- `DynamicInstructions.Group`, `onActivate(perform:)`, and `onDeactivate(perform:)` require iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- `DynamicInstructions.Group`, `onActivate(perform:)`, and `onDeactivate(perform:)` require iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
 - Instructions become active when first included in the session's resolved configuration or re-included after being absent, and inactive when no longer included.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
 

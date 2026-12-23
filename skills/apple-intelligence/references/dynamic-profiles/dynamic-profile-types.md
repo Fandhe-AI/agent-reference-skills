@@ -35,7 +35,7 @@ struct ConditionalDynamicProfile<TrueContent, FalseContent> where TrueContent : 
 
 ## Notes
 
-- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, visionOS 27.0+, watchOS 27.0+ (both types).
+- Availability: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (both types).
 - The official `ConditionalDynamicProfile` page lists no members and no prose overview.
 
 ## Related

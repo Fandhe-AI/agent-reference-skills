@@ -25,7 +25,7 @@ A `LanguageModel` advertises which content types it accepts through `supportsDat
 
 ## Notes
 
-- Availability: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, visionOS 27.2+, watchOS 27.2+.
+- Availability: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
 - `supportsDataAttachmentType(_:)` is declared as `func supportsDataAttachmentType(UTType) async throws -> Bool` on `LanguageModel`.
 - `Transcript.DataAttachment` exposes `content: Data` and `contentType: UTType`.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL). The page carries no code listing, so the declaration above is the only snippet.

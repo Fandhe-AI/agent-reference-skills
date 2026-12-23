@@ -26,7 +26,7 @@ An entry in a transcript. An individual entry may represent instructions from yo
 
 ## Notes
 
-- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, visionOS 26.0+, watchOS 27.0+.
+- Availability: iOS 26.0+, iPadOS 26.0+, macOS 26.0+, Mac Catalyst 26.0+, tvOS 27.0+, visionOS 26.0+, watchOS 27.0+.
 - `data(_:)` requires iOS 27.2+.
 - The enum is `@nonexhaustive`; handle future cases with a default branch.
 - Source fetched 2026-12-23 (DocC JSON; no version in URL).
