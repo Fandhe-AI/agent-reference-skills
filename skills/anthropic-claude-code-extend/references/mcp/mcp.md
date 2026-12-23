@@ -100,6 +100,8 @@ Scope/duplicate precedence when the same server name/endpoint appears in multipl
 - `claude mcp get` shows secret header and environment values, such as `Authorization` tokens, as `[REDACTED]` (2.1.346, changelog).
 - 2.1.349 (changelog): a sign-in prompt appears when an MCP server or claude.ai connector asks for authentication during a tool call. 2.1.352 (changelog): the experimental `CLAUDE_CODE_ENABLE_XAA` sign-in (`claude mcp xaa`, `--xaa`, `oauth.xaa`, `xaaIdp`) was removed, so those servers use the normal OAuth sign-in in `/mcp`; `/mcp` lists a project's `.mcp.json` servers that are pending approval or were rejected.
 - 2.1.354 (changelog): MCP sign-ins that Claude starts finish from your browser, without the second question in Claude Code that 2.1.353 had added.
+- 2.1.347 (changelog): `/logout` and `claude auth logout` ask MCP servers to revoke recently used logins where possible (some servers also sign you out on your other computers) and warn, naming the logins that couldn't be revoked.
+- 2.1.354 (changelog, Windows): `.mcp.json` files, project agents and commands that link to a network share load once the folder is trusted.
 - 2.1.341 (changelog): if your OAuth provider accepts only one port, set it with `--callback-port`. 2.1.335 (changelog): `/mcp enable` and `/mcp disable` with no server name open the MCP screen; type `all` to change every server.
 - Source: https://code.claude.com/docs/en/mcp.md (retrieved 2026-12-10)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.317, 2.1.319, 2.1.323, 2.1.325, 2.1.335, 2.1.341, retrieved 2026-12-10)
