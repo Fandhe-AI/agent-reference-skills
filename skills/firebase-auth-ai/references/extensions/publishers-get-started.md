@@ -242,7 +242,9 @@ Restart the emulator and add the same `msgs` data: `upper` should end up as `REC
 
 ### 8. Add a lifecycle handler that backfills
 
-Add to `functions/index.js`. It processes a few records, then re-enqueues itself so large databases do not hit the function timeout:
+Add to `functions/index.js`. It processes a few records, then re-enqueues itself so large databases do not hit the function timeout.
+
+Adapted (not in the official docs): the handler pages through the records by key and stops at the last page (see Notes).
 
 ```javascript
 import { tasks } from "firebase-functions/v1";
@@ -251,29 +253,36 @@ import { getDatabase } from "firebase-admin/database";
 import { getExtensions } from "firebase-admin/extensions";
 import { getFunctions } from "firebase-admin/functions";
 
-export const backfilldata = tasks.taskQueue().onDispatch(async () => {
-  const batch = await getDatabase()
+const BATCH_SIZE = 20;
+
+export const backfilldata = tasks.taskQueue().onDispatch(async (data) => {
+  // The first invocation gets no cursor and starts at the first key.
+  const cursor = data?.cursor;
+  let query = getDatabase()
     .ref(process.env.MESSAGE_PATH)
-    .parent.parent.orderByChild("upper")
-    .limitToFirst(20)
-    .get();
+    .parent.parent.orderByKey();
+  if (cursor) {
+    query = query.startAfter(cursor);
+  }
+  const batch = await query.limitToFirst(BATCH_SIZE).get();
 
   const promises = [];
-  for (const key in batch.val()) {
-    const msg = batch.child(key);
+  let lastKey;
+  batch.forEach((msg) => {
+    lastKey = msg.key;
     if (msg.hasChild("original") && !msg.hasChild("upper")) {
       const upper = msg.child("original").val().toUpperCase();
       promises.push(msg.child("upper").ref.set(upper));
     }
-  }
+  });
   await Promise.all(promises);
 
-  if (promises.length > 0) {
+  if (batch.numChildren() === BATCH_SIZE) {
     const queue = getFunctions().taskQueue(
       "backfilldata",
       process.env.EXT_INSTANCE_ID
     );
-    return queue.enqueue({});
+    return queue.enqueue({ cursor: lastKey });
   } else {
     return getExtensions()
       .runtime()
@@ -342,7 +351,7 @@ The emulator skips installation, so test `onInstall` in a real project:
 2. [Upgrade it](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans#upgrade-spark-to-blaze) to the pay-as-you-go **Blaze** plan. Cloud Functions requires a billing account, so installing an extension does too.
 3. [Enable Realtime Database](https://console.firebase.google.com/project/_/database).
 4. Download the [seed data](https://raw.githubusercontent.com/firebase/extensions/next/samples/rtdb-uppercase-messages/rtdb-seed-data.json) and import it on the Realtime Database page with **(more) > Import JSON**.
-5. Index `messages` on `upper` for `orderByChild`. These rules replace the database's rules and deny all client reads and writes, so apply them only to this new test project.
+5. Set the rules below. The official tutorial indexes `messages` on `upper` for its `orderByChild` query; the adapted handler in step 8 orders by key and does not need the index. These rules replace the database's rules and deny all client reads and writes, so apply them only to this new test project.
 
 ```json
 {
@@ -402,6 +411,7 @@ The tutorial says not to publish this example. For a real extension:
 - `publish()` returns a promise, which the step 7 fragment does not wait for. Return or `await` it, so that the function does not end before the event is sent.
 - Make non-critical lifecycle handlers user-configurable, and report status with the [extension runtime API](./publishers-lifecycle-events.md).
 - Adapted: step 4 calls `initializeApp()` without an import and step 7 declares `app` a second time, which fails in one file. The step 6 fragment omits the `params:` key.
+- Adapted: the official backfill always reads the first 20 records ordered by `upper` and stops when a batch has nothing to update. Records without `upper` sort first, so 20 or more records that also have no `original` fill every batch, and the backfill reports completion while other records are still unprocessed.
 - Adapted: the parameters page defines option `value` as a string and says to quote it to prevent type conversions. Environment variables are strings, so `!process.env.DO_BACKFILL` does not exit for `"false"`; `firebase-functions` 7.4.1 reads Boolean parameters as `process.env[name] === "true"`.
 - Corrected: the official tutorial says to install Node.js 16 or newer, and its examples keep `runtime: "nodejs18"`. Both are old: `firebase-tools` 16.0.1 lists Node.js 16 as `decommissioned` (2025-01-30) and Node.js 18, used as `runtime: "nodejs18"`, as `deprecated` with a decommission date of 2025-10-30. It lists Node.js 22 and 24 as `GA`, so use `nodejs22` or `nodejs24`.
 
