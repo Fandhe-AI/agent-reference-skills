@@ -40,7 +40,9 @@ The page is a flat PR list, not an API description. These lines are copied verba
 - Section headings on the page, in order: Framework, Material, iOS, Android, Windows, Linux, Web, Tooling, Documentation, Other changes, then New contributors. The entries above are a selection from several of these sections (for example the `--web-content-hash` entries appear under Framework and Tooling, and the skills-lint entries under Other changes).
 - The page ends with "Full Changelog: https://github.com/flutter/flutter/compare/3.47.0...3.50.0".
 - The page is a long flat PR list (the announcement post cites over 1,200 commits in the release cycle). This skill reproduces only the user-visible entries above; for narrative see the What's new in Flutter 3.50 page and for breaking changes see the breaking changes index.
-- Bug-fix releases after 3.50.0 are not covered by this page.
+- Bug-fix releases after 3.50.0 are not covered by this page. From the flutter/flutter `CHANGELOG.md` at tag 3.50.4 (https://github.com/flutter/flutter/blob/3.50.4/CHANGELOG.md, fetched 2026-12-23):
+- 3.50.4 (Dart 3.14.4): fixes GPU memory growing every frame when Flutter UI is drawn over a platform view with HCPP on Android (Impeller Vulkan); interactive `flutter pub` commands that prompt on stdin hanging; and `dwds`, `dds`, `devtools_shared` and `sse` not enforcing `Host`, `Origin` and `Sec-Fetch-Site` header validation in local web or VM service debugging tools.
+- 3.50.3 (Dart 3.14.3): fixes, among others, a false Java/Gradle incompatibility report, semantics freezes with `OverlayPortal`-backed widgets on Windows, macOS and iOS, Impeller crashes or blank `toImage` results on Android, and `flutter test` crashes on Windows and with AppleDouble files.
 - Source: https://docs.flutter.dev/release/release-notes/release-notes-3.50.0 (flutter/website `acea420`, fetched 2026-11-14).
 
 ## Related

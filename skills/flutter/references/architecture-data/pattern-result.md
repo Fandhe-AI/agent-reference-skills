@@ -136,6 +136,9 @@ Future<Result<UserProfile>> getUserProfile() async {
 - Dart exceptions are unchecked: methods that throw don't declare it and callers aren't required to catch. In large projects exceptions can go unhandled and crash the app.
 - `Result` is a `sealed` class that is either `Ok` (read `value`) or `Error` (read `error`), so it can be unwrapped with a switch statement/expression.
 - Key takeaways: `Result` forces the calling method to check for errors; improves control flow compared to try-catch blocks; being `sealed`, only `Ok` or `Error` instances exist.
+- Returning `Result.error` doesn't rethrow the exception, and the example stores only the exception, not its stack trace. To keep the original stack trace for diagnostics, capture it with `catch (exception, stackTrace)` and store it alongside the exception (for example, add a `StackTrace` field to the `Error` class).
+- Handle expected failures in the calling code. To send a caught unexpected exception to `FlutterError.onError`, report it explicitly, for example by passing a `FlutterErrorDetails` with the exception and its captured stack trace to `FlutterError.reportError`.
+- Source: https://docs.flutter.dev/app-architecture/design-patterns/result (flutter/website `b3fb139`, fetched 2026-12-23).
 - Ready-to-use implementations exist on pub.dev: `result_dart`, `result_type`, `multiple_result`.
 - Flutter design pattern (Dart, MVVM) — distinct from the android-architecture skill's guidance.
 

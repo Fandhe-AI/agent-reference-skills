@@ -8,6 +8,14 @@ Overview of Flutter's navigation and routing: the imperative `Navigator` stack, 
 
 ## Signature / Usage
 
+Navigation terms:
+
+- A `Route` is an entry in the navigation stack; it can represent a screen or a dialog.
+- A `Page` describes the configuration of a route. The `Navigator` creates a route from each page in its list of pages.
+- A _deep link_ is a URL that takes the user to a specific screen or piece of content, such as an item in a shopping app.
+
+Small apps without complex deep linking can use the `Navigator` directly. Apps with more complex navigation or deep linking needs should use the `Router` to handle links on Android and iOS and keep the app in sync with the browser address bar on the web.
+
 The `Navigator` widget displays screens as a stack. Access it through the route's `BuildContext` and call imperative methods such as `push()` or `pop()`:
 
 ```dart
@@ -68,6 +76,7 @@ Apps using the `Router` class integrate with the browser History API. Whenever y
 - We don't recommend using named routes for most applications. Instead, use go_router (or another routing package) or use `Navigator` with `MaterialPageRoute`.
 - The navigation overview notes that `PopScope` / the deprecated `WillPopScope` can't prevent navigation driven by the `Router` (page-backed route changes such as deep links or browser history); for those, consult your routing package's API documentation. `PopScope(canPop: false)` with `onPopInvokedWithResult` still intercepts back/pop on the route it wraps (see the Android predictive back page, `/platform-integration/android/predictive-back`). For migration guidelines, see `/release/breaking-changes/android-predictive-back` on docs.flutter.dev.
 - Flutter `Navigator` / `Router` (Dart, `package:flutter/widgets.dart`); distinct from React Router and TanStack Router (JS route trees and loaders) and from Jetpack Navigation (`NavHost` / `NavController`) in the other skills.
+- Source: https://docs.flutter.dev/ui/navigation (flutter/website `b3fb139`, fetched 2026-12-23).
 
 ## Related
 

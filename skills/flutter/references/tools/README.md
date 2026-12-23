@@ -9,7 +9,7 @@
 | Use the CPU profiler view | Record and profile CPU samples from a Dart or Flutter app. Works with Dart CLI and mobile apps only. | [devtools-cpu-profiler.md](./devtools-cpu-profiler.md) |
 | Build custom tooling in Flutter and Dart DevTools | Build DevTools extensions with Flutter web, shipped as part of a pub package. | [devtools-custom-tool.md](./devtools-custom-tool.md) |
 | Use the debugger | Source-level debugger with breakpoints, stepping, and variable inspection. | [devtools-debugger.md](./devtools-debugger.md) |
-| Validate deep links | Validate deep links defined in the app for Android and iOS (as of release 3.27). | [devtools-deep-links.md](./devtools-deep-links.md) |
+| Validate deep links | DevTools Deep Links view that validates Android App Links and iOS universal links and fixes common errors. | [devtools-deep-links.md](./devtools-deep-links.md) |
 | DevTools extensions | Third-party tools distributed as pub packages and loaded into DevTools when debugging an app. | [devtools-extensions.md](./devtools-extensions.md) |
 | Use the Flutter inspector | Visualize and explore widget trees to understand layouts and diagnose layout issues. | [devtools-inspector.md](./devtools-inspector.md) |
 | Use the Logging view | Display events from the Dart runtime, application frameworks such as Flutter, and app-level logging. | [devtools-logging.md](./devtools-logging.md) |
