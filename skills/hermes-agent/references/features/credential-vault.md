@@ -44,7 +44,7 @@ vault:
 | Authenticator key saved with the login (setup key or `otpauth://`) | Hermes generates the TOTP code automatically (item shows a *2FA auto* badge) |
 | Code sent to phone or email | Prompt for the code; it never enters the conversation |
 | Passkeys, hardware keys, app approvals | Agent asks you to complete it on your device |
-| 1Password (`op`) / Bitwarden (`bw`) installed and signed in | Auto-detected; unlock with master password once per session (30 minutes idle) |
+| 1Password (`op`) / Bitwarden (`bw`) installed and signed in | Auto-detected; a chat unlock with the master password ends with that chat session (1Password itself expires interactive sessions after 30 minutes idle) |
 | Card fills | Every fill asks for approval; headless sessions are refused |
 | Address fills | No confirmation; card and address values are written straight into their fields like the password, only a login's identifier is typed as browser input |
 
