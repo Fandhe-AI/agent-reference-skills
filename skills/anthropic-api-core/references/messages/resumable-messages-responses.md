@@ -82,7 +82,7 @@ data: {"type": "content_block_delta", "index": 0, "replayed": false, "delta": {"
 | `resumption_token_required` | No token although `messages` ends in a server tool call/result or incomplete `thinking` block (or thread continue with empty `messages`); or a fallback credit token sent with no resumption token |
 
 - A resuming request that fails with 429, 5xx, a stream `error` event, or 529 `resumption_token_check_unavailable` can be sent again with the same token (retries that are served are billed).
-- With no usable token: retry an earlier resuming request, start again, or ask Claude to continue with a new `user` message after the complete blocks (remove unanswered `server_tool_use` / `mcp_tool_use` blocks and unfollowed `connector_text` blocks first).
+- With no usable token: retry an earlier resuming request, start again, or ask Claude to continue with a new `user` message after the complete blocks. Before that message: (1) put a `tool_result` for each `tool_use` block at the start of the `user` message, apart from skipped calls (after a refusal, send error results and don't run the calls); (2) remove each `server_tool_use` / `mcp_tool_use` block that has no result and isn't skipped; (3) remove each `connector_text` block that no tool call or `fallback` block follows; (4) to let Claude see the incomplete text, copy it into a `text` block at the end of the `assistant` message.
 - Source: https://platform.claude.com/docs/en/build-with-claude/resumption-responses (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/build-with-claude/resumption-refusals (retrieved 2026-12-23)

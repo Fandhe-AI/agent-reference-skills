@@ -172,3 +172,7 @@ for block in message.content:
     if block.type == "text":
         print(block.text)
 ```
+
+## Notes
+
+- Adapted (not in the official docs): the Linux / WSL `ant` install extracts the GitHub releases tar.gz by hand, as an earlier version of the quickstart did, with the version updated to 2.24.0.
