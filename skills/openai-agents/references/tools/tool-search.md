@@ -67,7 +67,7 @@ Client-executed tool search: configure `execution: "client"` with a schema for t
 
 ```typescript
 const firstResponse = await client.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Find the shipping ETA tool first, then use it for order_42.",
   tools: [
     {
@@ -131,6 +131,7 @@ Adding tools at a specific point in the input:
 
 ## Notes
 
+- Updated 2026-12-23: model IDs follow the current official guide https://developers.openai.com/api/docs/guides/tools-tool-search (`.md` twin retrieved 2026-12-23).
 - Source: https://developers.openai.com/api/docs/guides/tools-tool-search (fetched 2026-11-14).
 - Activation in the Responses API: add `tool_search` to `tools`; mark functions to defer with `defer_loading: true`, or set `defer_loading: true` on the MCP server tool definition. Namespaces can mix deferred and non-deferred tools (non-deferred are callable immediately).
 - The model still sees the name and description of what is searchable; for an individual deferred function this mostly defers the parameter schema.
