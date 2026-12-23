@@ -86,7 +86,7 @@ skills/aws-lambda/
 - operation の入力・出力・エラー → 各モデルの `README.md` から `operations-N.md` のアンカーへ。型は同じモデルの `shapes-N.md`
 - `DeleteResourcePolicy` / `GetResourcePolicy` / `PutResourcePolicy` は `lambda` と `lambda-web`、`ListTags` / `TagResource` / `UntagResource` は `lambda`・`lambda-web`・`lambda-microvms` にあるため、必ずモデルを指定して引く
 - IAM ポリシーに書くアクション名・リソース ARN・condition key → `references/iam-actions/lambda.md`（`lambda:InvokeFunctionUrl` 等 operation に現れないアクションも含む）
-- `lambda-web` / `lambda-microvms` の要求行は `Generated example (not in the official docs)`（値を含まない）。`lambda` / `lambda-core` は `Example from the model`。`lambda` の 1 件だけは `Generated example` の要求行（`operations-4.md`）
+- `lambda-web` / `lambda-microvms` の要求行は `Generated example (not in the official docs)`（値を含まない）。`lambda` / `lambda-core` の `Example from the model` は公式例がある operation のみ。`lambda` の 1 件だけは `Generated example` の要求行（`operations-4.md`）
 - `InvokeAsync`（Deprecated）と `InvokeWithResponseStream` は AWS CLI v2 command reference に載らない（`CLI: not listed`）。`IAM actions` 行には `iam:PassRole` 等 `lambda:` 以外のプレフィックスが並ぶ operation がある。`not listed` は Service Authorization Reference が対応アクションを確かめられる形で記載していないことを示す（理由は各ページの Notes）
 - ガイドのコードの無いページは同じスキルの関連ページから `Snippet taken from <URL>` で fence を借用している。クォータ値（`overview/gettingstarted-limits.md`）は取得日時点の原文
 
