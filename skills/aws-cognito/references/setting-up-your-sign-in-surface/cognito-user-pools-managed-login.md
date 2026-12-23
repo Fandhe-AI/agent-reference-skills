@@ -75,7 +75,7 @@ To configure terms documents for your app client, navigate to the **Managed logi
 
 1. Choose **Create terms document**.
 
-1. Select the app client that you want to assign the terms document to.
+1. Select the app clients that you want to display the terms document. You can select more than one, or create the document without app clients and assign it later.
 
 1. Enter a **Terms name**. This identifies your document in the console.
 
@@ -84,6 +84,9 @@ To configure terms documents for your app client, navigate to the **Managed logi
 1. To add URLs for additional languages, choose **Add another**.
 
 1. Choose **Create**.
+
+> [!NOTE]
+> You can assign a set of terms documents to a maximum of 100 app clients. For more information about the limit, see [Amazon Cognito user pools resource quotas](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#resource-quotas-cup).
 
 #### Amazon Cognito user pools API
 
@@ -106,6 +109,60 @@ The following is an example [CreateTerms](https://docs.aws.amazon.com/cognito-us
 
 > [!NOTE]
 > You must create both a terms of use and a privacy policy document for your app client before Amazon Cognito displays terms documents in your managed login pages.
+
+#### Share one set of terms documents between app clients
+
+When several app clients in a user pool point users to the same terms of use and privacy policy, assign them one set of terms documents instead of maintaining a copy of your URLs for each one. A change to the URLs then applies to every app client that displays them. You can assign a set of terms documents to a maximum of 100 app clients. For more information about the limit, see [Amazon Cognito user pools resource quotas](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#resource-quotas-cup).
+
+##### Amazon Cognito console
+
+**To assign terms documents to more app clients**
+
+1. In your user pool, choose the **Managed login** menu. Under **Terms documents**, choose the set of documents that you want to share.
+
+1. Under **App clients**, choose **Assign app clients**.
+
+1. Select the app clients that you want to display the documents, then choose **Assign**. The app clients that you assigned now link to the terms documents in their sign-up pages, and later updates to the URLs apply to all of them.
+
+To stop an app client from displaying the documents, select it under **App clients** and choose **Remove**.
+
+Work from the app client when you want to change what one app client displays and not the documents themselves.
+
+**To change the terms documents of an app client**
+
+1. In your user pool, choose the **App clients** menu and choose your app client.
+
+1. On the **Login pages** tab, locate **Terms documents** and choose **Edit**.
+
+1. Choose the set of terms documents that you want the app client to display. The sets available here are the sets in your user pool, so you can choose one that other app clients already display.
+
+1. Choose **Save changes**. The sign-up page of the app client now links to the terms documents that you chose. The set that the app client left remains in your user pool.
+
+##### Amazon Cognito user pools API
+
+Omit `ClientId` from your [CreateTerms](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateTerms.html) request to create terms documents that no app client displays yet. Record the `TermsId` from the response, then assign the documents to each app client with an [AssociateTerms](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AssociateTerms.html) request. The following is an example JSON request body:
+
+```json
+{
+   "ClientId": "1example23456789",
+   "TermsId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+   "UserPoolId": "us-east-1_EXAMPLE"
+}
+```
+
+Replace the example values with your own:
+- `ClientId`: the ID of the app client that you want to display the terms documents.
+- `TermsId`: the ID of the terms documents, from the `CreateTerms` response.
+- `UserPoolId`: the ID of your user pool.
+
+An app client displays one set of terms documents for each `TermsName`—one `terms-of-use` document and one `privacy-policy` document. To move an app client to a different set of documents with the same `TermsName`, send an `AssociateTerms` request with the other `TermsId`. To stop an app client from displaying a set of documents, send a [DisassociateTerms](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DisassociateTerms.html) request. To find the app clients that display a set of documents, pass its ID to [ListTermsAssociations](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListTermsAssociations.html).
+
+> [!NOTE]
+> You can delete terms documents that have no app clients or one app client. To delete documents that several app clients display, first remove the other assignments. This restriction prevents the deletion of terms documents from changing the managed login pages of app clients that you didn't intend to change.
+>
+> You can't rename terms documents that more than one app client displays. To give an app client terms documents with a different name, assign it another set of documents. To change where the current documents point, update their links.
+>
+> Deleting an app client doesn't delete the terms documents that it displayed. The documents remain in your user pool, and you can assign them to other app clients or delete them.
 
 ### Setting up managed login with the Amazon Cognito console
 
@@ -267,14 +324,15 @@ At a high level, moving an existing user pool from the classic hosted UI to mana
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-set-up-sign-in-surface.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-set-up-sign-in-surface.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10): merged as "Setting up your sign-in surface" (decision 2026-12-02).
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/migrate-classic-hosted-ui-to-managed-login.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/migrate-classic-hosted-ui-to-managed-login.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10): merged as "Migrating from the classic hosted UI to managed login" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-set-up-sign-in-surface.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-set-up-sign-in-surface.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14): merged as "Setting up your sign-in surface" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/migrate-classic-hosted-ui-to-managed-login.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/migrate-classic-hosted-ui-to-managed-login.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14): merged as "Migrating from the classic hosted UI to managed login" (decision 2026-12-02).
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); tabbed sections are written as sub-sections or italic labels named after the tabs; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
+- The generated pages under `references/api/` are built from `api-models-aws` commit `5f67801665323ce243c208079783ed895324e99a` (2026-11-30): they have no `AssociateTerms`, `DisassociateTerms` or `ListTermsAssociations` operation and mark `ClientId` of `CreateTerms` as required, while https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateTerms.html (retrieved 2026-12-24) shows `ClientId` as `Required: No`.
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses it.
-- Adapted (not in the official docs): in the implicit grant example, the path `/authorize` is changed to `/oauth2/authorize`; basis: the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html, retrieved 2026-12-11) states "When you navigate to the `/oauth2/authorize` endpoint with your custom parameters", and https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) states "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations."
+- Adapted (not in the official docs): in the implicit grant example, the path `/authorize` is changed to `/oauth2/authorize`; basis: the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html, retrieved 2026-12-24) states "When you navigate to the `/oauth2/authorize` endpoint with your custom parameters", and https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) states "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations."
 - Corrected from the official docs: the source says "redirects you to the `/oauth2/login` endpoint"; https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.html (retrieved 2026-12-11) shows the login endpoint as "The managed login sign-in endpoint: `/login`".
 - Omitted: the last sentence of the "TLS version" paragraph ("Because Amazon Cognito manages the configuration of your domain services, you can't modify the TLS requirements of your user pool domain."), because `SecurityPolicy` of https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CustomDomainConfigType.html (retrieved 2026-12-11) "Defines the minimum TLS version and cipher suites that Amazon CloudFront supports when communicating with clients" for a custom domain.
 
