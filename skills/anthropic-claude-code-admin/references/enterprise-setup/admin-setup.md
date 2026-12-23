@@ -69,7 +69,7 @@ Members who sign in through claude.ai or the Anthropic API on a Claude Enterpris
 - Verify with `/status` — on the Status tab the `Setting sources` line shows `Enterprise managed settings (<source>)`, where the source is `(remote)`, `(plist)`, `(HKLM)`, `(HKCU)`, or `(file)`.
 - Enterprise Admin Console (v2.1.330+): a provider or gateway set at claude.ai under Organization settings > Desktop 3P can be applied to the terminal after `claude auth login`; see https://claude.com/docs/third-party/claude-desktop/admin-console-claude-code for which settings take priority. v2.1.335: with "Allow local MCP servers" off in the console, local MCP servers stop unless an admin's allowlist names them.
 - v2.1.326: when an administrator adds `managed-mcp.json` during a session, MCP servers stop loading with an explanatory message and the file may apply only at the next check; restart open sessions for it to apply in full.
-- Source: https://code.claude.com/docs/en/admin-setup.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.335, fetched 2026-12-10)
+- Source: https://code.claude.com/docs/en/admin-setup.md (fetched 2026-12-10; HIPAA configuration note checked again 2026-12-23); https://code.claude.com/docs/en/changelog.md (2.1.326 / 2.1.330 / 2.1.335, fetched 2026-12-10)
 
 ## Related
 
