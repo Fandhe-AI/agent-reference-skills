@@ -1,4 +1,5 @@
 <!-- source: https://code.claude.com/docs/en/cli-reference.md / last verified: 2026-10-17 -->
+<!-- source: https://code.claude.com/docs/en/desktop.md / last verified: 2026-12-23 -->
 <!-- source: https://code.claude.com/docs/en/quickstart.md / last verified: 2026-08-07 -->
 
 # cli-commands
@@ -140,7 +141,7 @@ Requires Claude Code v2.1.213 or later. Accepts `--dry-run` and `--yes`. Not ava
 claude --desktop
 ```
 
-Opens the Claude Desktop app on the current directory and exits. Requires v2.1.285 or later; available on macOS and x64 Windows with a Claude subscription. Takes no prompt and no other flags except `--verbose` and the `--debug` flags.
+Opens the Claude Desktop app on the current directory and exits. Requires v2.1.285 or later; same requirements as `/desktop`: macOS, Windows (ARM64 needs v2.1.334+), or Linux outside WSL (v2.1.335+ and a graphical desktop; not in Docker, over SSH, or in a background session); sign in with a Claude subscription, or a Console account or API key (v2.1.347+, or v2.1.339+ with feature-flag fetching on; not through an LLM gateway); not on third-party providers or in a Claude apps gateway session. With a Claude subscription, add `--continue`, or `--resume` with a session ID, to open that session in Desktop. Takes no prompt and no other flags except `--verbose` and the `--debug` flags.
 
 ## restricted モード
 

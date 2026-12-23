@@ -6,7 +6,7 @@ Fixes for terminal-specific quirks: Shift+Enter for newlines, terminal bell/noti
 
 ## Enter multiline prompts
 
-Enter submits; Ctrl+J or `\` + Enter always inserts a newline. Shift+Enter works natively in Ghostty/Kitty/iTerm2/WezTerm/Warp/Apple Terminal/Windows Terminal, and in other terminals that support the kitty keyboard protocol, such as foot and Alacritty 0.16 or later (requires Claude Code v2.1.269 or later); run `/terminal-setup` once for VS Code/Cursor/Devin Desktop/Alacritty before 0.16/Zed; not available in gnome-terminal or JetBrains IDEs. `/terminal-setup` also sets `terminal.integrated.gpuAcceleration: "off"` and tunes `mouseWheelScrollSensitivity` in VS Code-family editors. Run it in the host terminal, not inside tmux/screen. Inside tmux, Shift+Enter also needs the tmux config below.
+Enter submits; Ctrl+J or `\` + Enter always inserts a newline. Shift+Enter works without setup in Ghostty/Kitty/iTerm2/WezTerm/Warp/Windows Terminal 1.25 or later, and in other terminals that support the kitty keyboard protocol, such as foot and Alacritty 0.16 or later (requires Claude Code v2.1.269 or later); run `/terminal-setup` once for VS Code/Cursor/Devin Desktop/Alacritty before 0.16/Zed; not available in gnome-terminal, Windows Terminal before 1.25, or JetBrains IDEs (use Ctrl+J or `\` then Enter). `/terminal-setup` also sets `terminal.integrated.gpuAcceleration: "off"` and tunes `mouseWheelScrollSensitivity` in VS Code-family editors. Run it in the host terminal, not inside tmux/screen. Inside tmux, Shift+Enter also needs the tmux config below.
 
 ## Enable Option key shortcuts on macOS
 
@@ -14,13 +14,13 @@ Most macOS terminals don't send Option as a modifier by default ("Use Option as 
 
 | Terminal | Fix |
 | --- | --- |
-| Apple Terminal | Settings → Profiles → Keyboard → "Use Option as Meta Key" (done automatically by first-run `/terminal-setup`) |
+| Apple Terminal | Settings → Profiles → Keyboard → "Use Option as Meta Key" (`/terminal-setup` and the first-run setup prompt enable it only on macOS 26 and earlier, and also turn off the profile's audible bell) |
 | iTerm2 | Settings → Profiles → Keys → General → Left/Right Option key → "Esc+"; `/terminal-setup` also enables clipboard access |
 | VS Code | Add `"terminal.integrated.macOptionIsMeta": true` |
 
 ## Get a terminal bell or notification
 
-Desktop notification is sent by default only in Ghostty/Kitty/iTerm2. Elsewhere, set `preferredNotifChannel: "terminal_bell"`:
+By default, a desktop notification is sent in Ghostty/Kitty/iTerm2 when detected; Apple Terminal gets no sound (a bell character only when "Audible bell" is off in the profile), and other terminals nothing. Elsewhere, set `preferredNotifChannel: "terminal_bell"`:
 
 ```json ~/.claude/settings.json
 { "preferredNotifChannel": "terminal_bell" }
@@ -102,6 +102,9 @@ Pastes over 800 characters or 2 lines collapse to a placeholder like `[Pasted te
 
 - `CLAUDE_CODE_FORCE_SYNC_OUTPUT`, `CLAUDE_CODE_NO_FLICKER`, and `FORCE_HYPERLINK` are environment variables documented in `env-vars.md`.
 - Since v2.1.326, keep `preferredNotifChannel` at `"auto"` to get the desktop notification in Ghostty, Kitty, or iTerm2 over SSH outside tmux; earlier versions need `"iterm2"`, `"kitty"`, or `"ghostty"` on the machine running Claude Code. Status reporting for an attached background session also requires v2.1.326 or later (`claude respawn <id>` restarts an older one). Source: https://code.claude.com/docs/en/terminal-config.md (retrieved 2026-12-10)
+- `showNotificationPreviews` (global config) chooses whether desktop notifications preview the conversation; see settings-reference.md.
+- Source: https://code.claude.com/docs/en/terminal-config.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
+- The official Shift+Enter support table (retrieved 2026-12-23) does not list Apple Terminal.
 
 ## Related
 
