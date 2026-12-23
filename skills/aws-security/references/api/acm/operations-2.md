@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm/service/2015-12-08/acm-2015-12-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm/service/2015-12-08/acm-2015-12-08.json
 ---
 
 # AWS Certificate Manager operations (acm) (part 2/2)
@@ -16,7 +16,7 @@ Operations of `acm` (sdkId `ACM`, protocol `awsJson1_1`), from the Smithy model.
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.ListInventoryUsages`
 - CLI: `aws acm list-inventory-usages`
 - boto3: `list_inventory_usages` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:ListInventoryUsages`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Usages`
 - Read-only
 
@@ -39,7 +39,7 @@ Response (`ListInventoryUsagesOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListInventoryUsages`, lines 10733-10763 of the model file, verbatim): List where a certificate is used
+Example from the model (`smithy.api#examples` of `ListInventoryUsages`, lines 10694-10724 of the model file, verbatim): List where a certificate is used
 
 ```json
           {
@@ -75,7 +75,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryUsages`, lines 10
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInventoryUsages`, lines 10764-10776 of the model file, verbatim): List the usages of a certificate the inventory has not observed
+Example from the model (`smithy.api#examples` of `ListInventoryUsages`, lines 10725-10737 of the model file, verbatim): List the usages of a certificate the inventory has not observed
 
 ```json
           {
@@ -163,7 +163,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.PutInventoryConfiguration`
 - CLI: `aws acm put-inventory-configuration`
 - boto3: `put_inventory_configuration` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:PutInventoryConfiguration`
 
 Request (`PutInventoryConfigurationInput`):
 
@@ -185,7 +185,7 @@ Response (`PutInventoryConfigurationOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 11920-11964 of the model file, verbatim): Collect from two Regions and every account
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 11891-11935 of the model file, verbatim): Collect from two Regions and every account
 
 ```json
           {
@@ -235,7 +235,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 11965-12004 of the model file, verbatim): Turn on collection and certificate actions
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 11936-11975 of the model file, verbatim): Turn on collection and certificate actions
 
 ```json
           {
@@ -280,7 +280,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12005-12053 of the model file, verbatim): Turn on expiry notifications
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 11976-12024 of the model file, verbatim): Turn on expiry notifications
 
 ```json
           {
@@ -334,7 +334,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12054-12072 of the model file, verbatim): Put the configuration from another Region
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12025-12043 of the model file, verbatim): Put the configuration from another Region
 
 ```json
           {
@@ -358,7 +358,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12073-12108 of the model file, verbatim): Turn off collection and end the ACM plan
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12044-12079 of the model file, verbatim): Turn off collection and end the ACM plan
 
 ```json
           {
@@ -399,7 +399,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12109-12152 of the model file, verbatim): Change the Regions from the delegated administrator
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12080-12123 of the model file, verbatim): Change the Regions from the delegated administrator
 
 ```json
           {
@@ -448,7 +448,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12153-12171 of the model file, verbatim): Turn on collection without an ACM plan
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12124-12142 of the model file, verbatim): Turn on collection without an ACM plan
 
 ```json
           {
@@ -472,7 +472,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12172-12191 of the model file, verbatim): Change the ACM plan from the delegated administrator
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12143-12162 of the model file, verbatim): Change the ACM plan from the delegated administrator
 
 ```json
           {
@@ -497,7 +497,7 @@ Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12192-12211 of the model file, verbatim): Turn collection back on before the ACM plan ends
+Example from the model (`smithy.api#examples` of `PutInventoryConfiguration`, lines 12163-12182 of the model file, verbatim): Turn collection back on before the ACM plan ends
 
 ```json
           {
@@ -565,7 +565,7 @@ Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`RequestInPro
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.RenewMemberCertificate`
 - CLI: `aws acm renew-member-certificate`
 - boto3: `renew_member_certificate` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:RenewMemberCertificate`
 
 Request (`RenewMemberCertificateInput`):
 
@@ -579,7 +579,7 @@ Response (`RenewMemberCertificateOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `RenewMemberCertificate`, lines 12546-12553 of the model file, verbatim): Renew a certificate in a member account
+Example from the model (`smithy.api#examples` of `RenewMemberCertificate`, lines 12517-12524 of the model file, verbatim): Renew a certificate in a member account
 
 ```json
           {
@@ -592,7 +592,7 @@ Example from the model (`smithy.api#examples` of `RenewMemberCertificate`, lines
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RenewMemberCertificate`, lines 12554-12566 of the model file, verbatim): Renew a certificate that does not exist
+Example from the model (`smithy.api#examples` of `RenewMemberCertificate`, lines 12525-12537 of the model file, verbatim): Renew a certificate that does not exist
 
 ```json
           {
@@ -669,7 +669,7 @@ Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidDomai
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.RestoreMemberCertificateAuthority`
 - CLI: `aws acm restore-member-certificate-authority`
 - boto3: `restore_member_certificate_authority` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:RestoreMemberCertificateAuthority`
 
 Request (`RestoreMemberCertificateAuthorityInput`):
 
@@ -683,7 +683,7 @@ Response (`RestoreMemberCertificateAuthorityOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `RestoreMemberCertificateAuthority`, lines 13005-13012 of the model file, verbatim): Restore a deleted certificate authority in a member account
+Example from the model (`smithy.api#examples` of `RestoreMemberCertificateAuthority`, lines 12976-12983 of the model file, verbatim): Restore a deleted certificate authority in a member account
 
 ```json
           {
@@ -696,7 +696,7 @@ Example from the model (`smithy.api#examples` of `RestoreMemberCertificateAuthor
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RestoreMemberCertificateAuthority`, lines 13013-13025 of the model file, verbatim): Restore a certificate authority that is not deleted
+Example from the model (`smithy.api#examples` of `RestoreMemberCertificateAuthority`, lines 12984-12996 of the model file, verbatim): Restore a certificate authority that is not deleted
 
 ```json
           {
@@ -782,7 +782,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.RevokeMemberCertificate`
 - CLI: `aws acm revoke-member-certificate`
 - boto3: `revoke_member_certificate` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:RevokeMemberCertificate`
 
 Request (`RevokeMemberCertificateInput`):
 
@@ -799,7 +799,7 @@ Response (`RevokeMemberCertificateOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, lines 13348-13358 of the model file, verbatim): Revoke a certificate in a member account
+Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, lines 13319-13329 of the model file, verbatim): Revoke a certificate in a member account
 
 ```json
           {
@@ -815,7 +815,7 @@ Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, lines 13359-13372 of the model file, verbatim): Revoke a certificate that is already revoked
+Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, lines 13330-13343 of the model file, verbatim): Revoke a certificate that is already revoked
 
 ```json
           {
@@ -840,7 +840,7 @@ Example from the model (`smithy.api#examples` of `RevokeMemberCertificate`, line
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.RevokeMemberIssuedCertificate`
 - CLI: `aws acm revoke-member-issued-certificate`
 - boto3: `revoke_member_issued_certificate` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:RevokeMemberIssuedCertificate`
 
 Request (`RevokeMemberIssuedCertificateInput`):
 
@@ -856,7 +856,7 @@ Response (`RevokeMemberIssuedCertificateOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `RevokeMemberIssuedCertificate`, lines 13448-13457 of the model file, verbatim): Revoke a certificate a member account's certificate authority issued
+Example from the model (`smithy.api#examples` of `RevokeMemberIssuedCertificate`, lines 13419-13428 of the model file, verbatim): Revoke a certificate a member account's certificate authority issued
 
 ```json
           {
@@ -871,7 +871,7 @@ Example from the model (`smithy.api#examples` of `RevokeMemberIssuedCertificate`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RevokeMemberIssuedCertificate`, lines 13458-13472 of the model file, verbatim): Revoke a certificate that is already revoked
+Example from the model (`smithy.api#examples` of `RevokeMemberIssuedCertificate`, lines 13429-13443 of the model file, verbatim): Revoke a certificate that is already revoked
 
 ```json
           {
@@ -925,7 +925,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Throttli
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.SearchInventory`
 - CLI: `aws acm search-inventory`
 - boto3: `search_inventory` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:SearchInventory`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Certificates`
 - Read-only
 
@@ -950,7 +950,7 @@ Response (`SearchInventoryOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `SearchInventory`, lines 13850-13924 of the model file, verbatim): Find certificates for a domain that expire soon
+Example from the model (`smithy.api#examples` of `SearchInventory`, lines 13821-13895 of the model file, verbatim): Find certificates for a domain that expire soon
 
 ```json
           {
@@ -1030,7 +1030,7 @@ Example from the model (`smithy.api#examples` of `SearchInventory`, lines 13850-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `SearchInventory`, lines 13925-13935 of the model file, verbatim): Search before inventory is set up
+Example from the model (`smithy.api#examples` of `SearchInventory`, lines 13896-13906 of the model file, verbatim): Search before inventory is set up
 
 ```json
           {
@@ -1151,7 +1151,7 @@ Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InvalidArnExcept
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.UpdateMemberCertificateAuthority`
 - CLI: `aws acm update-member-certificate-authority`
 - boto3: `update_member_certificate_authority` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:UpdateMemberCertificateAuthority`
 
 Request (`UpdateMemberCertificateAuthorityInput`):
 
@@ -1167,7 +1167,7 @@ Response (`UpdateMemberCertificateAuthorityOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthority`, lines 14739-14747 of the model file, verbatim): Disable a certificate authority in a member account
+Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthority`, lines 14710-14718 of the model file, verbatim): Disable a certificate authority in a member account
 
 ```json
           {
@@ -1181,7 +1181,7 @@ Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthori
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthority`, lines 14748-14765 of the model file, verbatim): Update a certificate authority that does not exist
+Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthority`, lines 14719-14736 of the model file, verbatim): Update a certificate authority that does not exist
 
 ```json
           {
@@ -1210,7 +1210,7 @@ Example from the model (`smithy.api#examples` of `UpdateMemberCertificateAuthori
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.UpdateMemberCertificateOptions`
 - CLI: `aws acm update-member-certificate-options`
 - boto3: `update_member_certificate_options` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:UpdateMemberCertificateOptions`
 
 Request (`UpdateMemberCertificateOptionsInput`):
 
@@ -1225,7 +1225,7 @@ Response (`UpdateMemberCertificateOptionsOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions`, lines 14839-14849 of the model file, verbatim): Move a certificate in a member account to DNS validation
+Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions`, lines 14810-14820 of the model file, verbatim): Move a certificate in a member account to DNS validation
 
 ```json
           {
@@ -1241,7 +1241,7 @@ Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions`, lines 14850-14865 of the model file, verbatim): Update the options of a certificate that does not exist
+Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions`, lines 14821-14836 of the model file, verbatim): Update the options of a certificate that does not exist
 
 ```json
           {
@@ -1264,12 +1264,12 @@ Example from the model (`smithy.api#examples` of `UpdateMemberCertificateOptions
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm/service/2015-12-08/acm-2015-12-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `RevokeAcmeAccount`: `acm:RevokeAcmeAccount` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeAcmeAccount.html) | `RevokeAcmeExternalAccountBinding`: `acm:RevokeAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeAcmeExternalAccountBinding.html) | `UpdateAcmeDomainValidation`: `acm:UpdateAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeDomainValidation.html) | `UpdateAcmeEndpoint`: `acm:UpdateAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeEndpoint.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/acm/2015-12-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm/service/2015-12-08/acm-2015-12-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `ListInventoryUsages`: `acm:ListInventoryUsages` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryUsages.html) | `PutInventoryConfiguration`: `acm:PutInventoryConfiguration` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_PutInventoryConfiguration.html) | `RenewMemberCertificate`: `acm:RenewMemberCertificate` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RenewMemberCertificate.html) | `RestoreMemberCertificateAuthority`: `acm:RestoreMemberCertificateAuthority` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RestoreMemberCertificateAuthority.html) | `RevokeAcmeAccount`: `acm:RevokeAcmeAccount` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeAcmeAccount.html) | `RevokeAcmeExternalAccountBinding`: `acm:RevokeAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeAcmeExternalAccountBinding.html) | `RevokeMemberCertificate`: `acm:RevokeMemberCertificate` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberCertificate.html) | `RevokeMemberIssuedCertificate`: `acm:RevokeMemberIssuedCertificate` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_RevokeMemberIssuedCertificate.html) | `SearchInventory`: `acm:SearchInventory` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_SearchInventory.html) | `UpdateAcmeDomainValidation`: `acm:UpdateAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeDomainValidation.html) | `UpdateAcmeEndpoint`: `acm:UpdateAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateAcmeEndpoint.html) | `UpdateMemberCertificateAuthority`: `acm:UpdateMemberCertificateAuthority` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateAuthority.html) | `UpdateMemberCertificateOptions`: `acm:UpdateMemberCertificateOptions` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_UpdateMemberCertificateOptions.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/acm/2015-12-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/acm/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/acm/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

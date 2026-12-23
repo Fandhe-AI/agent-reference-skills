@@ -281,7 +281,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `nextPageToken` | string | The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 | `processLinks` | `array<GoogleCloudDatacatalogLineageV1ProcessLinks>` | An array of processes associated with the specified links. |
 
 ### `GoogleCloudDatacatalogLineageV1DependencyInfo` fields
@@ -498,7 +498,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `links` | `array<GoogleCloudDatacatalogLineageV1Link>` | The list of links for a given asset. Can be empty if the asset has no relations of requested type (source or target). |
-| `nextPageToken` | string | The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
+| `nextPageToken` | string | The token to specify as `page_token` in the subsequent call to get the next page. Omitted if there are no more pages in the response. In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name). |
 
 ### `GoogleLongrunningListOperationsResponse` fields
 
@@ -535,7 +535,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `datalineage` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datalineage.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261030) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datalineage.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `datalineage` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/datalineage.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/datalineage.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleCloudDatacatalogLineageV1ListLineageEventsResponse`, `GoogleCloudDatacatalogLineageV1ListProcessesResponse` and `GoogleCloudDatacatalogLineageV1ListRunsResponse` end with "In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` query parameter that the list methods define in the same Discovery document.
+- Added to the Discovery description: the `nextPageToken` rows of `GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse` and `GoogleCloudDatacatalogLineageV1SearchLinksResponse` end with "In REST, pass the value as the `pageToken` field of the request body of the next request to the same method (`page_token` is the proto field name)."; the Discovery descriptions do not say this. It restates the `pageToken` field that the request body type of the method returning this type defines in the same Discovery document.
 - Corrected from the Discovery document: the link https://cloud.google.com//apis/design/resource_names#relative_resource_name has a double slash after the host name; this page shows it as https://cloud.google.com/apis/design/resource_names#relative_resource_name.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Source: https://datalineage.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

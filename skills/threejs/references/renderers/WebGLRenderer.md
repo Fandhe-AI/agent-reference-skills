@@ -66,7 +66,7 @@ renderer.setAnimationLoop(animate);
 | `localClippingEnabled` | boolean | Whether to respect object-level clipping planes. |
 | `coordinateSystem` | WebGLCoordinateSystem | Always `WebGLCoordinateSystem` for WebGLRenderer. |
 | `debug` | Object | `{ checkShaderErrors: boolean, onShaderError: function }` |
-| `extensions` | Object | `{ get(name): object|null, has(name): boolean }` for WebGL extension queries. |
+| `extensions` | Object | `{ get(name): object\|null, has(name): boolean }` for WebGL extension queries. |
 | `info` | WebGLRenderer~Info | GPU memory and rendering statistics. |
 | `isWebGLRenderer` | boolean (readonly) | Always `true`. |
 | `properties` | Object | Internal WebGL object property tracking. |

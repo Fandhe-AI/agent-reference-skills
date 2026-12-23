@@ -110,9 +110,10 @@ Agents are flexible and powerful, but non-deterministic. When you need reliable,
 
 - `model` in the snippets stands for any provider model (the official page uses a model/provider placeholder).
 - Distinct from other skills: this page describes the AI SDK `ToolLoopAgent` abstraction (`ai` package, provider-agnostic). The OpenAI Agents SDK is covered by openai-agents, the Claude Agent SDK by anthropic-agent-sdk, hosted Managed Agents by anthropic-managed-agents, Hermes by hermes-agent, and Claude Code subagents / skills by anthropic-claude-code-extend.
+- The agents index change was checked at ai@7.1.19 (retrieved 2026-12-24).
 - Source: https://ai-sdk.dev/docs/agents/overview (ai@7.0.173). The official Next Steps list now also links Chat Platforms and eve.
 - `HarnessAgent` and `@ai-sdk/tui` belong to separate packages; see the workflow-harnesses category.
-- The official agents index now also lists Durability and Azure Durable Task (between Subagents and WorkflowAgent); both pages are in the workflow-harnesses category (`durability.md`, `azure-durable-task.md`).
+- The official agents index lists Durability (between Subagents and WorkflowAgent). Azure Durable Task is no longer listed there: the page moved to `/providers/adapters/azure-durable-task`. Both pages are in the workflow-harnesses category (`durability.md`, `azure-durable-task.md`).
 
 ## Related
 

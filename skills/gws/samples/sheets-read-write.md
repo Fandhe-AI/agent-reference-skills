@@ -33,4 +33,4 @@ gws sheets spreadsheets create --json '{"properties": {"title": "Q1 Budget"}}'
 - `SPREADSHEET_ID` is the long alphanumeric ID from the Google Sheets URL (`/spreadsheets/d/<ID>/`).
 - `+read` and `+append` are helper shorthands; the raw Discovery methods (`spreadsheets values get` / `values append`) offer full parameter control.
 - `valueInputOption: "USER_ENTERED"` in the raw append call lets Sheets parse values (e.g., numbers, dates) the same way a user would type them; use `"RAW"` to store the literal string.
-- `--dry-run` prints the HTTP request without executing it — safe for verifying spreadsheet ID and range before writing.
+- `--dry-run` prints the HTTP request without executing it — safe for verifying the spreadsheet ID and values before writing.

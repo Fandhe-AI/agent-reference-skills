@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 operations (resiliencehubv2) (part 2/2)
@@ -8,13 +8,221 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `resiliencehubv2` (sdkId `resiliencehubv2`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `ListTests`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `CreateTestTemplate`, built from the `smithy.api#http` trait; no values or body.
 
 ```http
-GET /v2/list-tests HTTP/1.1
+POST /v2/create-test-template HTTP/1.1
 ```
 
 ## Options / Props
+
+### `CreateTestTemplate`
+
+- The `CreateTestTemplate` operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1.<br>You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a `ServiceQuotaExceededException`.
+- HTTP: `POST /v2/create-test-template`
+- CLI: `aws resiliencehubv2 create-test-template`
+- boto3: `create_test_template` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:CreateTestTemplate`, `resiliencehub:TagResource`
+
+Request (`CreateTestTemplateRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `name` | string | body | yes | length 2..60; pattern `^[A-Za-z0-9][A-Za-z0-9_\-]{1,59}$` | The name of the test template. The name must meet the following requirements:<br>- Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.<br>- Doesn't start with `aws`, in any combination of uppercase and lowercase letters.<br>- Is unique among the test templates in your account and Region.<br>You can't change the name after you create the template. |
+| `description` | string | body | yes | length ..500 | A description of the test template. You must provide a description, and it can't be blank. |
+| `testBoundary` | [TestTemplateTestBoundary](shapes-2.md#testtemplatetestboundary) | body | yes |  | The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template. |
+| `evaluationCriteria` | [TestTemplateEvaluationCriteria](shapes-2.md#testtemplateevaluationcriteria) | body | yes |  | How AWS Resilience Hub evaluates the runs of tests that you create from this template. |
+| `actions` | list<[TestTemplateActionInput](shapes-2.md#testtemplateactioninput)> | body | yes | length ..10 | The fault actions that the test template runs. A template can have up to 10 actions, including wait actions. |
+| `tags` | map<string, string> | body | no | length 1..50; sensitive | The tags to add to the test template. |
+| `sharingEnabled` | boolean | body | no |  | Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false. |
+| `clientToken` | string | body | no | length 1..64; pattern `^[A-Za-z0-9_.-]{1,64}$` | A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created. |
+
+Response (`CreateTestTemplateResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplate` | [TestTemplate](shapes-2.md#testtemplate) | body |  | The test template that was created. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ServiceQuotaExceededException`](shapes-1.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `CreateTestTemplateVersion`
+
+- Creates a new version of a custom test template. You must specify at least one of `evaluationCriteria`, `actions`, or `versionDescription`. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version.<br>Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.
+- HTTP: `POST /v2/create-test-template-version`
+- CLI: `aws resiliencehubv2 create-test-template-version`
+- boto3: `create_test_template_version` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:CreateTestTemplateVersion`
+
+Request (`CreateTestTemplateVersionRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `testTemplateArn` | string | body | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template to create a version of. |
+| `evaluationCriteria` | [TestTemplateEvaluationCriteria](shapes-2.md#testtemplateevaluationcriteria) | body | no |  | How AWS Resilience Hub evaluates the runs of tests that use this version. |
+| `actions` | list<[TestTemplateActionInput](shapes-2.md#testtemplateactioninput)> | body | no | length ..10 | The fault actions for the new version. When specified, this list replaces all of the actions of the previous version. |
+| `versionDescription` | string | body | no | length ..500 | A description of the changes in this version. |
+| `clientToken` | string | body | no | length 1..64; pattern `^[A-Za-z0-9_.-]{1,64}$` | A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error. |
+
+Response (`CreateTestTemplateVersionResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplate` | [TestTemplate](shapes-2.md#testtemplate) | body |  | The test template at the new version. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `DeleteTestTemplate`
+
+- Deletes a custom test template and all of its versions. You can't delete recommended test templates.
+- HTTP: `POST /v2/delete-test-template`
+- CLI: `aws resiliencehubv2 delete-test-template`
+- boto3: `delete_test_template` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:DeleteTestTemplate`
+- Idempotent
+
+Request (`DeleteTestTemplateRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `testTemplateArn` | string | body | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template to delete. |
+
+Response (`DeleteTestTemplateResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplateArn` | string | body | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the deleted test template. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `GetResilienceScore`
+
+- Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.
+- HTTP: `POST /v2/get-resilience-score`
+- CLI: `aws resiliencehubv2 get-resilience-score`
+- boto3: `get_resilience_score` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:GetResilienceScore`
+- Read-only
+
+Request (`GetResilienceScoreRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `serviceArn` | string | body | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service to retrieve the score for. |
+| `signals` | [ScoringSignals](shapes-2.md#scoringsignals) | body | no |  | The signal settings of a proposed scoring configuration to preview. |
+| `scoreThresholds` | [ScoreThresholds](shapes-2.md#scorethresholds) | body | no |  | The score thresholds of a proposed scoring configuration to preview. |
+
+Response (`GetResilienceScoreResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `serviceArn` | string | body | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service. |
+| `resilienceScore` | [ResilienceScore](shapes-2.md#resiliencescore) | body |  | The resilience score of the service. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `GetScoringConfiguration`
+
+- Retrieves the active resilience scoring configuration for your account.
+- HTTP: `GET /v2/get-scoring-configuration`
+- CLI: `aws resiliencehubv2 get-scoring-configuration`
+- boto3: `get_scoring_configuration` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:GetScoringConfiguration`
+- Read-only
+
+Request (`GetScoringConfigurationRequest`):
+
+(no members)
+
+Response (`GetScoringConfigurationResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `scoringConfiguration` | [ScoringConfiguration](shapes-2.md#scoringconfiguration) | body |  | The active scoring configuration for your account. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `ListServiceScoreEvents`
+
+- Lists score events for a service.
+- HTTP: `GET /v2/list-service-score-events`
+- CLI: `aws resiliencehubv2 list-service-score-events`
+- boto3: `list_service_score_events` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:ListServiceScoreEvents`
+- Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `events`
+- Read-only
+
+Request (`ListServiceScoreEventsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `serviceArn` | string | query `serviceArn` | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service to list score events for. |
+| `startTime` | timestamp | query `startTime` | no |  | The start time for filtering events. |
+| `endTime` | timestamp | query `endTime` | no |  | The end time for filtering events. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` | The maximum number of events to return, from 1 to 100. The default is 100. |
+| `nextToken` | string | query `nextToken` | no | length 1..2000; pattern `^\S{1,2000}$` | The token for the next page of results. |
+
+Response (`ListServiceScoreEventsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `events` | list<[ServiceScoreEvent](shapes-2.md#servicescoreevent)> | body |  | The list of score events. |
+| `nextToken` | string | body | length 1..2000; pattern `^\S{1,2000}$` | The token for the next page of results. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `ListTestTemplateVersions`
+
+- Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.
+- HTTP: `GET /v2/list-test-template-versions`
+- CLI: `aws resiliencehubv2 list-test-template-versions`
+- boto3: `list_test_template_versions` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:ListTestTemplateVersions`
+- Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `testTemplateVersions`
+- Read-only
+
+Request (`ListTestTemplateVersionsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `testTemplateArn` | string | query `testTemplateArn` | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template to list versions for. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` | The maximum number of results to return in a single call. The default is 100. |
+| `nextToken` | string | query `nextToken` | no | length 1..2000; pattern `^\S{1,2000}$` | The token for the next page of results. |
+
+Response (`ListTestTemplateVersionsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplateVersions` | list<[TestTemplateVersionSummary](shapes-2.md#testtemplateversionsummary)> | body |  | The versions of the test template. |
+| `nextToken` | string | body | length 1..2000; pattern `^\S{1,2000}$` | The token to use to retrieve the next page of results. This value is null when there are no more results to return. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `ListTestTemplates`
+
+- Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
+- HTTP: `GET /v2/list-test-templates`
+- CLI: `aws resiliencehubv2 list-test-templates`
+- boto3: `list_test_templates` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:ListTestTemplates`
+- Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `testTemplates`
+- Read-only
+
+Request (`ListTestTemplatesRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `source` | [TestTemplateSource](shapes-2.md#testtemplatesource) | query `source` | no |  | Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources. |
+| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` |  |
+| `nextToken` | string | query `nextToken` | no | length 1..2000; pattern `^\S{1,2000}$` |  |
+
+Response (`ListTestTemplatesResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplates` | list<[TestTemplateSummary](shapes-2.md#testtemplatesummary)> | body |  | The list of test template summaries. |
+| `nextToken` | string | body | length 1..2000; pattern `^\S{1,2000}$` |  |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
 ### `ListTests`
 
@@ -69,6 +277,32 @@ Response (`ListUserJourneysResponse`):
 | `nextToken` | string | body | length 1..2000; pattern `^\S{1,2000}$` |  |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `PutScoringConfiguration`
+
+- Sets the resilience scoring configuration for your account.
+- HTTP: `POST /v2/put-scoring-configuration`
+- CLI: `aws resiliencehubv2 put-scoring-configuration`
+- boto3: `put_scoring_configuration` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:PutScoringConfiguration`
+- Idempotent
+
+Request (`PutScoringConfigurationRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | body | yes |  | The enablement status of scoring for your account. |
+| `scope` | [ScoringConfigurationScope](shapes-2.md#scoringconfigurationscope) | body | yes |  | The scope of the scoring configuration. |
+| `signals` | [ScoringSignals](shapes-2.md#scoringsignals) | body | no |  | The settings of the signals that contribute to the resilience score. |
+| `scoreThresholds` | [ScoreThresholds](shapes-2.md#scorethresholds) | body | no |  | The score thresholds that define the score bands. |
+
+Response (`PutScoringConfigurationResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `scoringConfiguration` | [ScoringConfiguration](shapes-2.md#scoringconfiguration) | body |  | The saved scoring configuration. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ValidationException`](shapes-2.md#validationexception)
 
 ### `PutTestSources`
 
@@ -439,6 +673,7 @@ Request (`UpdateTestRequest`):
 | `stopConditions` | list<[StopCondition](shapes-2.md#stopcondition)> | body | no |  | The updated stop conditions for the test. |
 | `roleName` | string | body | no | length 1..576; pattern `^([A-Za-z0-9_+=,.@\-]+/)*[A-Za-z0-9_+=,.@\-]+$` | The updated IAM execution role name. |
 | `parameters` | map<string, list<string>> | body | no | length ..20 | The updated parameter values for the test. |
+| `testTemplateVersion` | string | body | no | pattern `^[1-9][0-9]{0,9}$` | The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template.<br>AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message `Version N can't be used for this test`, followed by the reason. |
 
 Response (`UpdateTestResponse`):
 
@@ -447,6 +682,30 @@ Response (`UpdateTestResponse`):
 | `test` | [Test](shapes-2.md#test) | body |  | The updated test. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
+
+### `UpdateTestTemplate`
+
+- Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use `CreateTestTemplateVersion`.
+- HTTP: `POST /v2/update-test-template`
+- CLI: `aws resiliencehubv2 update-test-template`
+- boto3: `update_test_template` (client `resiliencehubv2`)
+- IAM actions: `resiliencehub:UpdateTestTemplate`
+
+Request (`UpdateTestTemplateRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `testTemplateArn` | string | body | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The Amazon Resource Name (ARN) of the test template to update. |
+| `description` | string | body | no | length ..500 | The new description of the test template. |
+| `sharingEnabled` | boolean | body | no |  | Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. |
+
+Response (`UpdateTestTemplateResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplate` | [TestTemplate](shapes-2.md#testtemplate) | body |  | The updated test template. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
 ### `UpdateUserJourney`
 
@@ -476,11 +735,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/resiliencehubv2/2026-02-17/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/resiliencehubv2/2026-02-17/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/resiliencehubv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/resiliencehubv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
