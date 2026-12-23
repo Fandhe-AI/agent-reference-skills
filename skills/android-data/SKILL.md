@@ -15,7 +15,7 @@ Android アプリ開発 (Kotlin) のデータ層公式ドキュメントを蒸�
 
 ## 対象バージョン
 
-取得日 2026-11-14。Room 3 は stable 3.0.3 (3.1.0-alpha03 は Notes のみ)、DataStore は stable 1.3.0 (2026-10-21)。Cronet / Retrofit / OkHttp / files-storage は今回未再確認（据え置き）。
+取得日 2026-12-23。Room 3 は stable 3.0.3 (3.1.0-rc01 は Notes のみ)、DataStore は stable 1.3.0 (1.4.0-alpha01 は Notes のみ)、Retrofit 3.0.0、OkHttp 5.5.1、Cronet (play-services-cronet) 18.1.1。`androidx.photopicker` は安定版なし（`embedded-photo-picker.md` は 1.0.0-beta01）。出典の取得日が 2026-12-23 でないページ（出典日付の無いページを含む）は、今回本文全体を再照合していない（据え置き）。
 
 ## ディレクトリ構成
 
@@ -119,7 +119,7 @@ skills/android-data/
 | Room の Migration / AutoMigration でスキーマを変更したい | room | [references/room/README.md](references/room/README.md) |
 | Room 2.x (androidx.room) から Room 3.0 (androidx.room3) へ移行したい | room | [references/room/README.md](references/room/README.md) |
 | アセット / ファイルの既存 DB で Room を初期データ投入（prepopulate）したい | room | [references/room/README.md](references/room/README.md) |
-| @Relation / @Fts4 / @DatabaseView で関連データや全文検索を扱いたい | room | [references/room/README.md](references/room/README.md) |
+| @Relation / @Fts4 / @Fts5 / @DatabaseView で関連データや全文検索を扱いたい | room | [references/room/README.md](references/room/README.md) |
 | DataStore.Builder / datastore-tink (AeadSerializer 暗号化) / Web storage (1.3.0) を使いたい | datastore | [references/datastore/README.md](references/datastore/README.md) |
 | Preferences DataStore / Proto DataStore でキー値・型付きデータを永続化したい | datastore | [references/datastore/README.md](references/datastore/README.md) |
 | DataStore を Direct Boot（device protected storage）で使いたい | datastore | [references/datastore/README.md](references/datastore/README.md) |

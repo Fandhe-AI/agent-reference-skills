@@ -8,15 +8,16 @@ Defines a DAO method that deletes rows matching the given entities.
 @Dao
 interface UserDao {
     @Delete
-    fun deleteUsers(vararg users: User)
+    suspend fun deleteUsers(vararg users: User)
 }
 ```
 
 ## Notes
 
-- This is the Android Room persistence library (Kotlin, `androidx.room`) — distinct from the same-named concept in other skills.
+- This is the Android Room persistence library (Kotlin, `androidx.room3`, Room 3.0+) — distinct from the same-named concept in other skills.
 - Matches rows using the entity's primary key; if no matching primary key exists, no changes are made.
 - Return type can be `Int` (number of rows deleted) or `Unit`/`void`.
+- Source: https://developer.android.com/training/data-storage/room/accessing-data (retrieved 2026-12-23)
 
 ## Related
 
