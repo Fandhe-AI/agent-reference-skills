@@ -27,7 +27,8 @@ curl -fsS https://api.openai.com/v1/responses \
     "model": "gpt-6.3-astra",
     "input": "Fix `year % 4 == 0` to detect leap years. Check 1900, 2000, and 2024.",
     "background": true,
-    "reasoning": { "effort": "high" }
+    "reasoning": { "experimental": { "persistent": { "deadline": "24h" } } },
+    "tools": [{ "type": "clock" }]
   }'
 ```
 
