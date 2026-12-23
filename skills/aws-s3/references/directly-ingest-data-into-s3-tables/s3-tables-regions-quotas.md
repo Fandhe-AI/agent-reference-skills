@@ -40,7 +40,7 @@ Quotas, also referred to as limits, are the maximum number of service resources 
 | --- | --- | --- | --- | 
 | Table Buckets | 100 | To request a quota increase, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase). | The number of Amazon S3 table buckets that you can create per AWS Region in an account. | 
 | Namespaces | 10,000 | To request a quota increase, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase). | The number of Amazon S3 table namespaces that you can create per table bucket. | 
-| Tables | 10,000 | To request a quota increase, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase). | The number of Amazon S3 tables that you can create per table bucket. | 
+| Tables | 100,000 | To request a quota increase, contact [Support](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase). | The number of Amazon S3 tables that you can create per table bucket. | 
 
 ### S3 Tables table migration quotas
 
@@ -64,13 +64,13 @@ The following are the quotas for writing rows to tables with PutRows.
 | Request payload size | 50 MiB (52,428,800 bytes) | No | The size limit applies to the larger of: 1) compressed request payload size, 2) uncompressed request payload size, or 3) decoded value size | 
 | Rows per request | 100,000 | No | The maximum number of rows in a single PutRows request. | 
 | Partition values per request | 1,000 | No | The maximum number of distinct partition values that the rows in a single PutRows request can have. If your rows span more partitions, split them across multiple requests. | 
-| Requests per second | 1,000 | No | The number of PutRows requests per second per AWS account. If you exceed this rate, PutRows returns TooManyRequestsException. Retry with exponential backoff. | 
+| Requests per second | 1,000 | No | The number of PutRows requests per second per table. If you exceed this rate, PutRows returns TooManyRequestsException. Retry with exponential backoff. | 
 | Data throughput | 10 GB/s | No | The maximum rate of data that you can write with PutRows per table. | 
 | Table schema size | 1 MB | No | The maximum size of the schema of a table that PutRows writes to. | 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-regions-quotas.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-regions-quotas.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-regions-quotas.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-regions-quotas.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-putrows-writing.html (retrieved 2026-12-02): the source page has no code, so the `put-rows` command is borrowed from the page "Writing rows with PutRows" of this skill, because the PutRows quotas on this page apply to this call.
 - Adapted (not in the official docs): the source passes `--table-arn $TABLE_ARN` unquoted; the example quotes it as `"${TABLE_ARN}"`, as the repository rules require for expanded shell values.
 

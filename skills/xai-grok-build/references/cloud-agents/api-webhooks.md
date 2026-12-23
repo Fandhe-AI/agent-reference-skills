@@ -76,11 +76,13 @@ Request headers:
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks (retrieved 2026-12-07)
-- These webhooks belong to the legacy v0 Cloud Agents API ([api-v0.md](./api-v0.md)); the v1 API lists webhooks as coming soon ([api-endpoints-agents-runs.md](./api-endpoints-agents-runs.md)). They are unrelated to Claude Code hooks or Codex webhooks (skills `anthropic-claude-code-extend`, `openai-codex`).
+- A Project chat (see [api-endpoints-projects.md](./api-endpoints-projects.md#project-chats)) takes its `webhook` from the request that starts it; a later request reaching the chat by `conversationKey` doesn't change it. One `statusChange` is sent when each run of the chat finishes or errors (including runs your integration didn't start), none when a run starts. The payload has no `summary`; `id` is the chat's agent ID, and it adds `runId` and a `chat` object (`id`, `projectId`, `conversationKey`, the last omitted when none was given). It doesn't carry replies: on `FINISHED`, call Get A Run with `id` and `runId` and read `result`.
+- Delivery: Grok Build makes up to 3 attempts per webhook, a few seconds apart, and waits 3 seconds for each response. It retries after a timeout, a network error, or any status outside `2xx` and `3xx` except `400`, `401`, `403`, `404`, `405`, and `410`; it doesn't follow or retry redirects. A retry keeps the same `X-Webhook-ID`, so use it to drop duplicates.
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks (retrieved 2026-12-24)
+- These webhooks are supported by the legacy v0 Cloud Agents API ([api-v0.md](./api-v0.md)) and v1 Project chats; other v1 webhooks are listed as coming soon ([api-endpoints-agents-runs.md](./api-endpoints-agents-runs.md)). They are unrelated to Claude Code hooks or Codex webhooks (skills `anthropic-claude-code-extend`, `openai-codex`).
 - Adapted from the official docs: signature comparison uses a timing-safe function instead of `===` / `==`.
 - Always use the raw request body (before any parsing) when computing the signature. Some payload fields are optional and only included when available.
-- Best practices: verify signatures; handle retries (webhooks may be retried if your endpoint returns an error status code); return a 2xx status code as soon as possible; use HTTPS URLs in production; store raw payloads for debugging and future verification.
+- Best practices: verify signatures; handle retries; return a 2xx status code as soon as possible; use HTTPS URLs in production; store raw payloads for debugging and future verification.
 
 ## Related
 
