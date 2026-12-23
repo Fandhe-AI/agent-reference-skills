@@ -47,7 +47,7 @@ logEvent(analytics, 'notification_received');
 ## Notes
 
 - Platforms other than web (Apple, Android, Flutter, Unity, C++) have their own [get started guides](https://firebase.google.com/docs/analytics/get-started).
-- Data lives in the Google Analytics property, not in the Firebase project. Unlinking empties the console reports, relinking the same property restores them. A deleted property and its data cannot be recovered.
+- Data lives in the Google Analytics property, not in the Firebase project. Unlinking empties the console reports, relinking the same property restores them. A deleted property first goes to the trash of Google Analytics, where it can be restored for 35 days ([Analytics help](https://support.google.com/analytics/answer/9305176)). After that, the property and its data are gone for good; the Firebase FAQ describes only this final state.
 - Data cannot be moved between Firebase projects. Export both to BigQuery to combine them, or link the existing property to the new project.
 - To target users who have *not* done something, create an audience of those who have, and exclude it.
 - The reports in the console and in Google Analytics are identical. Raw events are available through the [BigQuery export](https://support.google.com/firebase/answer/6318765).

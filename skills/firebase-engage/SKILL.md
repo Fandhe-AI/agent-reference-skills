@@ -28,7 +28,7 @@ Firebase の配信・分析・品質系のリファレンス。分割して追�
 
 ## 収録範囲外
 
-- iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（サーバーから指定する Android・iOS 向けの配信オプションは収録）
+- iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（モバイル専用の機能でも、コンソール操作、REST、BigQuery、CLI、サーバー側の配信オプションは収録）
 - モバイル専用の広告収益計測（`ad_impression`）のネイティブコード（概要は `measure-ecommerce`、コードは公式の [measure-ad-revenue](https://firebase.google.com/docs/analytics/measure-ad-revenue)）、ネイティブ側の WebView ブリッジのコード
 - iOS・Android・Flutter・Unity 向け Crashlytics の導入手順（公式の [get started](https://firebase.google.com/docs/crashlytics/get-started)）
 

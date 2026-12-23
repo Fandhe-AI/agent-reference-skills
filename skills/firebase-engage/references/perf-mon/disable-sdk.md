@@ -13,9 +13,9 @@ Adapted (not in the official docs): the page names the two flags; the example se
 ```javascript
 import { getPerformance } from "firebase/performance";
 
-const performance = getPerformance(app);
-performance.instrumentationEnabled = false;
-performance.dataCollectionEnabled = false;
+const perf = getPerformance(app);
+perf.instrumentationEnabled = false;
+perf.dataCollectionEnabled = false;
 ```
 
 ## Options / Props

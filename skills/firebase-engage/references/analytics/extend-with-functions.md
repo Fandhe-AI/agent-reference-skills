@@ -22,7 +22,7 @@ exports.sendCouponOnPurchase = functions.analytics
       return null;
     }
     const purchaseValue = event.valueInUSD ?? 0; // Amount of the purchase in USD.
-    const userLanguage = user.deviceInfo.userDefaultLanguage; // The user language in language-country format.
+    const userLanguage = user.deviceInfo?.userDefaultLanguage; // The user language in language-country format.
 
     // For purchases above 500 USD, we send a coupon of higher value.
     functions.logger.info("Coupon", {highValue: purchaseValue > 500, userLanguage});

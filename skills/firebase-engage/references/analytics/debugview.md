@@ -56,7 +56,7 @@ Apple: pass `-FIRDebugEnabled` on launch in Xcode, later `-FIRDebugDisabled`.
 
 - Without debug mode, events are uploaded in batches about every hour.
 - The SDK logs an `error` event for ignored events and properties. For other problems the original event carries `firebase_error`; you must click the event to see it. `firebase_error_value` names the culprit.
-- Debug events are part of the daily BigQuery export by default. Exclude them with a developer traffic data filter.
+- The official page states that debug events are included in the daily BigQuery export by default. Only an active developer traffic [data filter](https://support.google.com/analytics/answer/10108813) keeps them out of reports and exports.
 - The error codes come from a page that is not specific to one platform; which of them the web SDK reports was not verified.
 - Source: https://firebase.google.com/docs/analytics/debugview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/analytics/errors (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

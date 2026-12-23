@@ -8,6 +8,8 @@ Measure the duration of your own code, with optional metrics and attributes.
 
 ## Signature / Usage
 
+`perf` is the instance from `getPerformance(app)`; see [Get started on web](./get-started-web.md).
+
 ```javascript
 import { trace } from "firebase/performance";
 

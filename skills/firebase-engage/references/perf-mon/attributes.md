@@ -8,6 +8,8 @@ Filter performance data by default attributes, or by custom attributes on custom
 
 ## Signature / Usage
 
+`perf` is the instance from `getPerformance(app)`; see [Get started on web](./get-started-web.md).
+
 ```javascript
 import { trace } from "firebase/performance";
 

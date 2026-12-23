@@ -8,7 +8,7 @@ Follow key metrics, find regressions, and filter traces in the Firebase console.
 
 ## Signature / Usage
 
-Custom attributes appear as filters in the console. Snippet taken from https://firebase.google.com/docs/perf-mon/attributes
+Custom attributes appear as filters in the console. `perf` is the instance from `getPerformance(app)`. Snippet taken from https://firebase.google.com/docs/perf-mon/attributes
 
 ```javascript
 import { trace } from "firebase/performance";
