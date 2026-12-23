@@ -112,6 +112,7 @@ Cooperative scheduling on the host's frame clock. Waiting costs no CPU.
 
 ## Notes
 
+- Pass only trusted URLs, paths and commands to services such as `System`, `Process` and `Workspace`. Validate strings taken from messages or other external input first.
 - `Office`, `Updater`, `Diagnostics`, `Power`, `Qr`, `Askpass`, `Images`, `Video`, `Audio`, `Console` and `Plugins` have their member tables only in the plugin API reference. `Updater`, `Plugins.UpdateAsync` and `Plugins.CheckUpdatesAsync` are for bundled plugins only.
 - Experimental: the GUI plugin API may change between releases.
 - Source: https://opencode.ai/docs/build/plugins/gui/#host-services-and-commands (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)

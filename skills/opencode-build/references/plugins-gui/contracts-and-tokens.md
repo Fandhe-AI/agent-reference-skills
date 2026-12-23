@@ -106,6 +106,7 @@ Host-provided narrow contract returned by `Contracts.Use("browser")`. Requires c
 
 ## Notes
 
+- URLs passed to the `browser` contract can originate from model output. Validate the scheme and host before opening them.
 - A plugin may provide only ids under its own id.
 - Keep working while the provider is not `active`.
 - Experimental: the GUI plugin API may change between releases.

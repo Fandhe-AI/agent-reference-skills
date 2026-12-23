@@ -124,6 +124,7 @@ One suggestion returned by `MentionProviderSpec.query`.
 
 ## Notes
 
+- Code blocks, links and file contents that reach `AddCodeBlock`, `AddCodeBlockAction`, `AddLinkHandler` and `AddFileViewer` can come from model output and are untrusted. Validate them, and ask the user to confirm before running a block or opening a link.
 - Callbacks run on the UI thread. Render callbacks (`render`, `label`, `show`, `match`) must be synchronous; event and command handlers may be `async`.
 - The host withdraws every contribution when the plugin half stops or reloads. Connect `ctx.Disposing` to release anything else.
 - Experimental: the GUI plugin API may change between releases.
