@@ -5,7 +5,7 @@ description: >
   利用・拡張リファレンス。Agent Skills (Antigravity), MCP サーバー連携,
   Python SDK (google-antigravity), rules (AGENTS.md), Antigravity hook 設定,
   plugin / marketplace, subagent, headless mode, ACP, sandbox / permissions,
-  企業向け SSO・VPC-SC, Gemini CLI / Claude Code / Codex からの移行。
+  企業向け SSO・VPC-SC, themes, Knowledge Work, Gemini CLI / Claude Code / Codex からの移行。
   Gemini CLI (gemini) 自体・Gemini API とは別。
 user-invocable: false
 ---
@@ -25,7 +25,6 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
   - Antigravity SDK: v0.1.24（2026-11-16）
   - Antigravity IDE: v2.10.0（2026-12-04）
   - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.1（2026-12-10）。Zed・Xcode は `changelog-ide-extensions.md` を参照
-- 未収録: App v2.42.0+ / CLI v1.6.1+ のカスタムテーマ（公式 `docs/themes`）、SDK のローカルモデルの NVIDIA TensorRT-RTX（preview）の導入手順（公式 `docs/sdk/local-models`）、公式 Learn に追加されたワークフロー選択・Knowledge Work・一部の Build guide の個別ページ（`references/learn/overview.md` に公式 URL を記載）
 - 後継関係: Gemini CLI からの移行は `references/migration/gemini-cli-migration.md`（`agy plugin import gemini`、skills パスは `.gemini/skills/` → `.agents/skills/`、MCP は `mcp_config.json` に分離）
 
 ## 他スキルとの使い分け
@@ -49,15 +48,15 @@ skills/google-antigravity/
       README.md
     app-agent/              # 33 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows ほか
       README.md
-    customize/              # 43 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, workspace-trust, sandbox*, settings-*
+    customize/              # 45 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, workspace-trust, sandbox*, settings-*, themes-*
       README.md
     cli/                    # 47 ページ: headless*, acp, agent-view, shared-local-server, reference-*, command-*, conversations, modes, statusline
       README.md
-    sdk/                    # 64 ページ: quickstart, builtin-tools, custom-tools, hook*, policy-*, workflow*, *subagent*, reference-*
+    sdk/                    # 65 ページ: quickstart, builtin-tools, custom-tools, hook*, policy-*, workflow*, *subagent*, local-models-*, reference-*
       README.md
     ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
       README.md
-    learn/                  # 6 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, build-3d-browser-world
+    learn/                  # 16 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, choosing-*, extending-antigravity, working-remotely, permissions-and-unattended-runs, knowledge-work, draft-a-launch-brief, build-*
       README.md
     migration/              # 9 ページ: import-from-claude-code / codex / cursor, gemini-cli-migration, workflows-to-skills
       README.md
@@ -121,16 +120,19 @@ skills/google-antigravity/
 | subagent・hook・MCP サーバー連携（設定・認証・OAuth・MCP Apps）を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | plugin の作成・検証・公開・marketplace を扱いたい | customize | [references/customize/README.md](references/customize/README.md) |
 | permissions・workspace trust・sandbox・settings・keybindings・slash commands・customization discovery を調べたい | customize | [references/customize/README.md](references/customize/README.md) |
+| App の theme plugin・CLI の color scheme（`/theme`、テーマの取り込み・JSON キー）を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | `agy` のフラグ・サブコマンド・スラッシュコマンド・keybindings・settings を引きたい | cli | [references/cli/README.md](references/cli/README.md) |
 | headless mode・ACP・Agent View・conversations・modes・statusline・vim mode・トラブルシュートを使いたい | cli | [references/cli/README.md](references/cli/README.md) |
 | `/goal` `/schedule` `/compact` `/btw` 等の CLI コマンドを知りたい | cli | [references/cli/README.md](references/cli/README.md) |
 | Python SDK のクイックスタート・Agent / Conversation・組み込みツール・custom tools を使いたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | SDK の policy・hook・trigger・workflow・subagent・MCP・skills を設定したい | sdk | [references/sdk/README.md](references/sdk/README.md) |
-| SDK のモデル設定・ローカルモデル (LiteRT / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
+| SDK のモデル設定・ローカルモデル (LiteRT / NVIDIA TensorRT-RTX / OpenAI 互換)・セッション永続化・観測 (OpenTelemetry)・評価を調べたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | SDK のモジュール・型・設定クラスの API を引きたい | sdk | [references/sdk/README.md](references/sdk/README.md) |
 | VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse / Android Studio の拡張を使いたい | ide | [references/ide/README.md](references/ide/README.md) |
 | IDE 側の agent side panel・Tab (Supercomplete / Tab-to-Jump)・browser・ACP・allowlist / denylist を設定したい | ide | [references/ide/README.md](references/ide/README.md) |
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
+| サーフェス・拡張方法・エージェントパターン・リモート手段・権限と無人実行の選び方を知りたい | learn | [references/learn/README.md](references/learn/README.md) |
+| Knowledge Work レイアウトの使い方（ブリーフ作成・四半期レビュー・Google Workspace 連携）や Build guide（3D ワールド・オッズゲーム・ポスタースタジオ）を試したい | learn | [references/learn/README.md](references/learn/README.md) |
 | Gemini CLI・Claude Code・Codex・Cursor の設定を Antigravity へ移行したい | migration | [references/migration/README.md](references/migration/README.md) |
 | 典型的な使い方（SDK エージェント・rules・Agent Skill・hook・MCP・plugin・headless）を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・認証・CLI 起動・headless・plugin・ACP・企業ネットワークのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

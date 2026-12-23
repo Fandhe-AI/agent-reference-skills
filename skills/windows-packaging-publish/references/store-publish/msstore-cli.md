@@ -62,8 +62,8 @@ msstore submission rollout finalize <productId>
 - `msstore publish` deletes the pending draft and creates a new one from the last published submission, discarding metadata changes staged in that draft. Run `publish` before editing metadata, not after.
 - The overview page still states that app update operations through the CLI are currently supported for free products only (paid support "in a future release"), while the commands page documents `--priceId` and paid-app pricing handling; check both pages when updating paid apps.
 - Do not use `--replacePackages` if you publish packages separately (for example separate `.msix` and `.appx` files) that must stay in the submission. Without it, for each new package the first existing package with the same file extension is replaced, so older packages may remain.
-- Source: https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/commands (ms.date 2026-10-05, windows-dev-docs `9faccce`; fetched 2026-12-23).
 - The MSI/EXE track has a parallel command set under a separate overview page (`overview-exe`/`commands-exe`) — command names largely mirror the MSIX track.
+- Source: https://learn.microsoft.com/en-us/windows/apps/publish/msstore-dev-cli/commands (ms.date 2026-10-05, windows-dev-docs `9faccce`; fetched 2026-12-23).
 
 ## Related
 

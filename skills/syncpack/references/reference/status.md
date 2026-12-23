@@ -2,9 +2,9 @@
 
 Source: https://syncpack.dev/status/
 
-Syncpack assigns one status code to every dependency instance during monorepo analysis. Codes are organized into six categories, grouped by the `status:` frontmatter field of each `status/*.mdx` page. Applies to syncpack 15.5.0.
+Syncpack assigns one status code to every dependency instance during monorepo analysis. Codes are organized into six categories, grouped by the `status:` frontmatter field of each `status/*.mdx` page. Applies to syncpack 15.6.0.
 
-## Valid (15 codes)
+## Valid (18 codes)
 
 Dependencies that comply with configuration rules. No action required.
 
@@ -19,6 +19,9 @@ Dependencies that comply with configuration rules. No action required.
 | `IsIgnored` | Dependency is excluded from version validation and synchronization checks |
 | `IsLocalAndValid` | Local package has a valid semver version number in its package.json |
 | `IsNonSemverButIdentical` | Non-semver dependency is valid because all instances use identical version specifiers |
+| `IsOverrideReference` | Override whose value `$name` refers to the version declared in the root `package.json`, which is left out of version mismatch checks |
+| `IsOverrideRemoval` | pnpm override whose value `"-"` removes the dependency, which is left out of version mismatch checks |
+| `IsScopedOverride` | npm override, pnpm override or Yarn resolution which applies only to some of its dependents, so is left out of version mismatch checks |
 | `MatchesSemverGroup` | Dependency's semver range matches its semver group; version number is not checked |
 | `SatisfiesHighestOrLowestSemver` | Dependency version is valid and satisfies the highest or lowest semver range in its group |
 | `SatisfiesLocal` | Dependency version is valid and satisfies the version range defined in its local workspace package |
@@ -51,14 +54,15 @@ Issues that can be automatically corrected by `syncpack fix`, except the 3 codes
 | `SameRangeMismatch` | Dependency version differs from others in its same-range version group |
 | `SemverRangeMismatch` | Dependency has correct semver number but incorrect range format for its semver group |
 
-## Unfixable (5 codes)
+## Unfixable (6 codes)
 
 Issues that require manual intervention and cannot be resolved automatically.
 
 | Status Code | Description |
 |-------------|-------------|
-| `CannotInferCatalogFile` | Syncpack cannot infer where to create a catalog because no pnpm or Bun lock file was detected |
+| `CannotInferCatalogFile` | Syncpack cannot infer where to create a catalog because the package manager has no catalog file to write to |
 | `DependsOnInvalidLocalPackage` | Dependency references a local package with an invalid or malformed version |
+| `DiffersToCatalogAndCatalogsDisagree` | Dependency should use the catalog protocol but the instances which use it reference different catalogs |
 | `MissingFromCatalogAndNonSemverMismatch` | Dependency should be added to a catalog but Syncpack cannot pick which specifier to enshrine |
 | `NotUsingCatalogAndCatalogUnknown` | Dependency should use the catalog protocol but Syncpack cannot determine which catalog it belongs to |
 | `SameMinorHasMajorMismatch` | Same-minor dependency has instances with different major versions |
@@ -113,21 +117,39 @@ Reported by `syncpack format --check` and corrected by `syncpack format` (not by
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Valid | 15 | Compliant — no action needed |
+| Valid | 18 | Compliant — no action needed |
 | Fixable | 18 | Auto-correctable via `syncpack fix` (except the 3 codes noted above) |
-| Unfixable | 5 | Requires manual resolution |
+| Unfixable | 6 | Requires manual resolution |
 | Suspect | 7 | Potentially problematic — review recommended |
 | Conflict | 6 | Contradictory configuration |
 | Format | 8 | Corrected by `syncpack format` |
-| **Total** | **59** | |
+| **Total** | **63** | |
 
 ## Notes
 
 - `NonSemverMismatch`, `SameMinorMismatch` and `SameRangeMismatch` are grouped under Fixable here because each status page has `status: fixable` in its frontmatter, but the page bodies embed `<SeverityUnfixable />`; upstream is inconsistent, and `syncpack fix` does not auto-correct these 3 codes.
 - The same-minor and same-range version group pages describe `SameMinorMismatch`, `SameMinorHasMajorMismatch`, `NonSemverMismatch` and `SameRangeMismatch` as not auto-fixable: "always reported as errors and cannot be tuned via `severity`".
-- Source: https://syncpack.dev/status/ (tag `15.5.0`, retrieved 2026-12-10)
+- Source: https://syncpack.dev/status/ (tag `15.6.0`, retrieved 2026-12-23)
 - `IsBanned` is fixed by deleting the dependency from package.json files and from `pnpm-workspace.yaml` catalogs and `overrides` (overrides since 15.3.4)
 - `SemverRangeMismatch` is also listed as fixable for Highest/Lowest Semver and Snapped To version groups
+
+### Where the catalog codes apply
+
+| Status Code | Version groups and conditions |
+|-------------|-------------------------------|
+| `IsCatalog` | Catalog group: the instance uses `catalog:` and wins out. Highest / Lowest Semver group: the instance uses `catalog:` and the referenced catalog defines the dependency |
+| `DiffersToCatalog` | Highest / Lowest Semver group: every `catalog:` instance references the same catalog, it defines the dependency, and this instance does not use `catalog:`. If every `catalog:` instance writes the reference the same way, such as `catalog:default`, the fix uses that form; otherwise `catalog:` or `catalog:{name}` |
+| `DiffersToCatalogAndCatalogsDisagree` | Highest / Lowest Semver group: the `catalog:` instances reference two or more different catalogs |
+| `MissingFromCatalog` | Catalog, Highest Semver or Lowest Semver group; configurable via `severity` on all three. In Highest / Lowest Semver groups the specifier added is the one every other instance shares, or else the highest semver (the lowest in a Lowest Semver group), and a named catalog which does not exist yet is created. The specifier is chosen per package |
+| `MissingFromCatalogAndNonSemverMismatch` | Same three groups, when the specifiers to define differ and at least one is non-semver. With a `dependencyGroups` alias, only the package whose specifiers cannot be merged gets this status; the others are `MissingFromCatalog` |
+| `DependsOnMissingCatalogDefinition` | Catalog, Highest Semver or Lowest Semver group: the referenced catalog does not exist or does not define the dependency. In Yarn, `catalog:default` refers to `catalogs.default`, not the top-level `catalog` |
+| `CannotInferCatalogFile` | Catalog group, or Highest / Lowest Semver group, when the package manager cannot create catalogs (npm or unknown, a Yarn project not known to use Yarn 4.10.0 or later, a Bun project with no root `package.json`) |
+
+### Override codes
+
+- `IsScopedOverride`: a [semver group](../semver-groups/with-range.md) which selects the override by its key and prefers a different range reports `SemverRangeMismatch` instead; Banned, Ignored and Pinned version groups which select it this way still apply
+- `IsOverrideRemoval` applies to pnpm overrides only; `IsOverrideReference` applies to pnpm and npm overrides. Banned, Ignored and Pinned version groups still apply to both, and semver groups do not change them
+- Which keys count as scoped differs per package manager, see [dependency types](./dependency-types.md#pnpm-override-keys)
 
 ## Related
 

@@ -9,7 +9,7 @@ curl https://api.openai.com/v1/responses \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -d '{
-    "model": "gpt-6-astra",
+    "model": "gpt-6.3-astra",
     "input": [
       {
         "role": "user",
@@ -31,7 +31,7 @@ Mixing `input_text` and `input_image` in the `content` array lets you pass text 
 
 ```bash
 openai responses create \
-  --model gpt-6-astra \
+  --model gpt-6.3-astra \
   --raw-output \
   --transform 'output.#(type=="message").content.0.text' <<'YAML'
 input:
@@ -45,3 +45,7 @@ YAML
 ```
 
 See openai-api-core's `scripts/cli.md` for installing and authenticating the `openai` CLI.
+
+## Notes
+
+- Updated 2026-12-23: the request examples use `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/images-vision (`.md` twin retrieved 2026-12-23). The sizing and multiplier tables on that page still list `gpt-6-astra` and do not list `gpt-6.3-astra`.

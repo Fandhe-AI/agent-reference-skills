@@ -10,7 +10,7 @@ Playwright およびブラウザバイナリのインストール・更新・管
 - WebKit は v1.59 で macOS 14 サポートを削除（release-notes-js.md）
 - Debian 12 / 13, Ubuntu 22.04 / 24.04 / 26.04 (x86-64 or arm64)
 
-出典: intro-js.md（v1.64.1）。
+出典: intro-js.md（v1.66.1）。
 
 ## 新規プロジェクトのセットアップ（npm）
 
@@ -44,6 +44,8 @@ npx playwright install
 npx playwright install chromium
 npx playwright install firefox webkit
 ```
+
+Linux arm64 でも `npx playwright install chrome` で Google Chrome をインストールできる（v1.66）。出典: release-notes-js.md（v1.66.1）。
 
 ## OS 依存パッケージを含むブラウザのインストール
 
@@ -125,3 +127,7 @@ npx playwright clear-cache
 ```sh
 npx playwright --version
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`) — Linux arm64 の Google Chrome インストール。

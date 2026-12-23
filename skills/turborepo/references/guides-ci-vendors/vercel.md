@@ -10,7 +10,7 @@
 
 - The Turborepo and Vercel integration is zero-config: Vercel automatically recognizes the monorepo structure and Remote Cache is configured automatically.
 - No manual setup of `TURBO_TOKEN` / `TURBO_TEAM` is required.
-- Source: https://turborepo.dev/docs/guides/ci-vendors/vercel (vercel/turborepo tag v2.11.11, fetched 2026-11-14).
+- Source: https://turborepo.dev/docs/guides/ci-vendors/vercel (vercel/turborepo tag v2.11.17, fetched 2026-12-23).
 
 ### Vercel CI
 

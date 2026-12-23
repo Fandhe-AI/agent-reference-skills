@@ -45,10 +45,16 @@ export default defineConfig({
 
 Notes:
 
-- `retryStrategy: 'immediate' | 'isolated'` (v1.62, default `'immediate'`) controls when failed tests are retried. `'immediate'`: a failed test is retried as soon as a worker is available, interleaved with the rest of the run. `'isolated'`: retries are run at the end, after all other tests have finished, one by one in a single worker; this minimizes the interference between retried tests and the rest of the suite, at the expense of the total run time. Example: `retries: 2, retryStrategy: 'isolated'`.
+- `retryStrategy: 'immediate' | 'deferred' | 'isolated'` (v1.62, `'deferred'` added in v1.66, default `'immediate'`) controls when failed tests are retried. `'immediate'`: a failed test is retried as soon as a worker is available, interleaved with the rest of the run. `'deferred'`: retries are queued after tests that have not yet run; they can run in parallel with other tests and retries, up to the configured number of `workers`. `'isolated'`: retries are run at the end, after all other tests have finished, one by one in a single worker. Example: `retries: 2, retryStrategy: 'deferred'`.
+- Since v1.66 `retries` also accepts a list of `{ count: number; condition?: RegExp }` rules that set the number of retries based on the error message (see `retries.md`).
+- Since v1.66 a project can define its own `webServer` (see `web-server.md`).
 - `reporter` built-in names: `'list' | 'dot' | 'line' | 'github' | 'json' | 'junit' | 'null' | 'html' | 'blob' | 'perfetto'` (`'perfetto'` added in v1.63, see `reporters.md`). When unspecified, `'dot'` is used if the `CI` environment variable is set, otherwise `'list'`.
 - `failOnFlakyTests` mirrors the `--fail-on-flaky-tests` flag. `workers` values of 0 or below are rejected (v1.60).
 - `FullConfig` additions: `argv` (v1.61, snapshot of `process.argv`), `failOnFlakyTests` (v1.61), `filteredProjects` (v1.64, projects selected after `--project` filtering; equals `projects` without a filter).
+- `FullProject.retries` is the largest `count` when retries are configured as a list (v1.66).
+- `FullProject.workers` (v1.66): the project-specific worker limit with percentages resolved to a number; `undefined` when no project-specific limit is configured. The global `FullConfig.workers` limit still applies.
+- `FullProject.webServer` (v1.66): the project's `webServer` settings normalized to an array, without top-level servers; an empty array in merged reports. `FullConfig.webServer` is `null` in merged reports.
+- `TestInfo.locks` (v1.66): locks declared for the test, including inherited ones. It does not indicate whether a lock is currently held.
 - `FullProject.ignoreSnapshots` (v1.59, boolean): see `TestProject.ignoreSnapshots`.
 - `TestInfoError.errorContext` (v1.60, optional string): "Additional context for the error, such as the aria snapshot of the receiver at the time of an `expect(...)` matcher failure."
 - `expect.toHaveScreenshot.type: 'webp'` (v1.64) stores unnamed screenshots as WebP.
@@ -272,6 +278,20 @@ export default defineConfig({
 });
 ```
 
+### Locate Only Visible Elements (v1.66)
+
+```js title="playwright.config.ts"
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  use: {
+    locateOnlyVisible: true,
+  },
+});
+```
+
+`locateOnlyVisible` (default `false`) makes locators find only visible elements. See `../core-concepts/locators.md`.
+
 ## Expect Configuration
 
 ```typescript
@@ -418,3 +438,11 @@ export default defineConfig({
   },
 });
 ```
+
+## Notes
+
+- Source: https://playwright.dev/docs/api/class-testconfig (microsoft/playwright v1.66.1 `docs/src/test-api/class-testconfig.md`)
+- Source: https://playwright.dev/docs/api/class-fullconfig (microsoft/playwright v1.66.1 `docs/src/test-api/class-fullconfig.md`)
+- Source: https://playwright.dev/docs/api/class-fullproject (microsoft/playwright v1.66.1 `docs/src/test-api/class-fullproject.md`)
+- Source: https://playwright.dev/docs/api/class-testinfo (microsoft/playwright v1.66.1 `docs/src/test-api/class-testinfo.md`)
+- Source: https://playwright.dev/docs/api/class-testoptions (microsoft/playwright v1.66.1 `docs/src/test-api/class-testoptions.md`)

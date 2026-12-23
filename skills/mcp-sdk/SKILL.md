@@ -10,7 +10,7 @@ user-invocable: false
 
 # MCP SDK
 
-Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行、サーバー実装（tools / resources / prompts とハンドラー内の機能）、クライアント（接続、OAuth、コールバック、購読、キャッシュ）。
+Model Context Protocol の公式 SDK の利用法リファレンス。現時点の収録範囲は TypeScript SDK の導入、サーバー実装と公開方法、クライアント、プロトコル版の違い、低レベル API と拡張、テストとトラブルシューティング、v1→v2 と 2026-07-28 への移行、および Python SDK の導入、テスト、版の違い、トラブルシューティング、v1→v2 移行、サーバー実装（tools / resources / prompts とハンドラー内の機能）、クライアント（接続、transport、OAuth、コールバック、購読、キャッシュ、middleware、複数サーバー）、公開と認可、低レベル API と拡張。
 
 ## 対象バージョン
 
@@ -138,21 +138,39 @@ mcp-sdk/
     │   ├── cancellation.md
     │   ├── logging.md
     │   └── subscriptions.md
-    └── py-client/
+    ├── py-run/
+    │   ├── README.md
+    │   ├── asgi.md
+    │   ├── deploy.md
+    │   ├── authorization.md
+    │   ├── legacy-clients.md
+    │   └── opentelemetry.md
+    ├── py-client/
+    │   ├── README.md
+    │   ├── overview.md
+    │   ├── transports.md
+    │   ├── oauth.md
+    │   ├── oauth-many-users.md
+    │   ├── oauth-customising.md
+    │   ├── oauth-migration.md
+    │   ├── oauth-clients.md
+    │   ├── identity-assertion.md
+    │   ├── callbacks.md
+    │   ├── subscriptions.md
+    │   ├── caching.md
+    │   ├── middleware.md
+    │   └── session-groups.md
+    └── py-advanced/
         ├── README.md
-        ├── overview.md
-        ├── transports.md
-        ├── oauth.md
-        ├── oauth-many-users.md
-        ├── oauth-customising.md
-        ├── oauth-migration.md
-        ├── oauth-clients.md
-        ├── identity-assertion.md
-        ├── callbacks.md
-        ├── subscriptions.md
-        ├── caching.md
+        ├── low-level-server.md
         ├── middleware.md
-        └── session-groups.md
+        ├── pagination.md
+        ├── header-parameters.md
+        ├── extensions.md
+        ├── writing-extensions.md
+        ├── extension-points.md
+        ├── apps.md
+        └── skills.md
 ```
 
 ## 探索手順
@@ -190,8 +208,12 @@ mcp-sdk/
 | Python のハンドラーで使う `Context`、依存の注入（`Resolve`）、lifespan | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
 | Python のユーザー入力の要求（elicitation / 複数往復 / sampling / roots） | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
 | Python の進捗、キャンセル、ログ、変更通知の購読 | py-handlers | [references/py-handlers/README.md](references/py-handlers/README.md) |
+| Python のサーバーを既存の ASGI アプリに組み込む、本番公開（Host の許可リスト、複数ワーカー）、旧クライアント対応、OpenTelemetry | py-run | [references/py-run/README.md](references/py-run/README.md) |
+| Python のサーバーの認可（`TokenVerifier`、`AuthSettings`、scope） | py-run | [references/py-run/README.md](references/py-run/README.md) |
 | Python のクライアントの接続と呼び出し、transport、コールバック、購読、キャッシュ、middleware、複数サーバー | py-client | [references/py-client/README.md](references/py-client/README.md) |
 | Python のクライアントの OAuth（`BrowserAuth`、`OAuthApp`、`OAuthClientProvider` からの移行、ID-JAG） | py-client | [references/py-client/README.md](references/py-client/README.md) |
+| Python の低レベル `Server`、middleware、ページング、ヘッダー引数 | py-advanced | [references/py-advanced/README.md](references/py-advanced/README.md) |
+| Python の拡張（利用、自作、MCP Apps、Agent Skills） | py-advanced | [references/py-advanced/README.md](references/py-advanced/README.md) |
 
 ## 出典・ライセンス・改変
 

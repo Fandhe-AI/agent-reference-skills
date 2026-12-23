@@ -6,7 +6,7 @@ Give models images as input so they can "see" and understand visual content — 
 
 ```javascript
 const response = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: [
     {
       role: "user",
@@ -64,6 +64,7 @@ For tasks that require fine visual detail or precise coordinates, such as OCR, s
 
 ## Notes
 
+- Updated 2026-12-23: the request examples use `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/images-vision (`.md` twin retrieved 2026-12-23). The sizing and multiplier tables on that page still list `gpt-6-astra` and do not list `gpt-6.3-astra`.
 - This page covers image *input* (understanding). For image *generation/editing*, see the `images` category (`image-generation.md`, `image-generation-tool.md`).
 - CAPTCHA submissions are blocked for safety reasons regardless of detail level.
 - Token cost and model-specific resizing behavior are covered separately in `image-tokens-and-limitations.md`.

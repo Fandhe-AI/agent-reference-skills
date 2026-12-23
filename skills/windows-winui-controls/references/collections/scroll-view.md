@@ -33,6 +33,7 @@ Provides scroll, pan, and zoom support for a single content element. The modern 
 - A `ScrollView` (or `ScrollViewer`) should wrap exactly one object — use a panel as that one object to host multiple children.
 - To handle pointer events on a `UIElement` inside a `ScrollView`, call `UIElement.CancelDirectManipulations` to disable manipulation-event capture, and `UIElement.TryStartDirectManipulation` to re-enable it.
 - To constrain zoomable content (e.g., an `Image`) to the viewport on initial load while still allowing scroll-when-zoomed, set `ContentOrientation="None"` with `ZoomMode="Enabled"` (no `Viewbox` workaround needed, unlike `ScrollViewer`).
+- Windows App SDK 2.6.6-experimental adds `ScrollView.CanContentRenderOutsideBounds` (experimental, default `false`), which lets content render outside the framework's viewport clipping. It isn't a stable-channel API. Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0?pivots=experimental#version-26-experimental-266-experimental (fetched 2026-12-23).
 
 ## Related
 

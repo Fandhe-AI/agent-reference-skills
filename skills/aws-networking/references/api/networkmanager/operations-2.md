@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json
 ---
 
 # AWS Network Manager operations (networkmanager) (part 2/3)
@@ -392,7 +392,7 @@ Response (`GetNetworkRoutesResponse`):
 | `CoreNetworkSegmentEdge` | [CoreNetworkSegmentEdgeIdentifier](shapes-1.md#corenetworksegmentedgeidentifier) | body |  | Describes a core network segment edge. |
 | `CoreNetworkNetworkFunctionGroup` | [CoreNetworkNetworkFunctionGroupIdentifier](shapes-1.md#corenetworknetworkfunctiongroupidentifier) | body |  | Describes the network function group route table that the routes are from. This field is present only when you specify `CoreNetworkNetworkFunctionGroup` in `RouteTableIdentifier`. |
 | `RouteTableType` | [RouteTableType](shapes-1.md#routetabletype) | body |  | The route table type. |
-| `RouteTableTimestamp` | timestamp | body |  | The route table creation time. |
+| `RouteTableTimestamp` | timestamp | body |  | The time when Network Manager last collected the routes in the route table. |
 | `NetworkRoutes` | list<[NetworkRoute](shapes-1.md#networkroute)> | body |  | The network routes. |
 | `NextToken` | string | body | length 0..2048; pattern `^[\s\S]*$` | The token for the next page of results. |
 
@@ -530,7 +530,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `GET /sse-connects/{SseConnectId}` (success 200)
 - CLI: `aws networkmanager get-sse-connect`
 - boto3: `get_sse_connect` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:GetSseConnect`, `networkmanager:ListTagsForResource`
 
 Request (`GetSseConnectRequest`):
 
@@ -546,7 +546,7 @@ Response (`GetSseConnectResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetSseConnect`, lines 9516-9547 of the model file, verbatim): To get an SSE connect
+Example from the model (`smithy.api#examples` of `GetSseConnect`, lines 10286-10317 of the model file, verbatim): To get an SSE connect
 
 ```json
           {
@@ -589,7 +589,7 @@ Example from the model (`smithy.api#examples` of `GetSseConnect`, lines 9516-954
 - HTTP: `GET /sse-connect-attachments/{AttachmentId}` (success 200)
 - CLI: `aws networkmanager get-sse-connect-attachment`
 - boto3: `get_sse_connect_attachment` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:GetSseConnectAttachment`
 
 Request (`GetSseConnectAttachmentRequest`):
 
@@ -605,7 +605,7 @@ Response (`GetSseConnectAttachmentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetSseConnectAttachment`, lines 9584-9601 of the model file, verbatim): To get an SSE connect core network attachment
+Example from the model (`smithy.api#examples` of `GetSseConnectAttachment`, lines 10354-10371 of the model file, verbatim): To get an SSE connect core network attachment
 
 ```json
           {
@@ -634,7 +634,7 @@ Example from the model (`smithy.api#examples` of `GetSseConnectAttachment`, line
 - HTTP: `POST /sse-connects/{SseConnectId}/routes` (success 200)
 - CLI: `aws networkmanager get-sse-connect-routes`
 - boto3: `get_sse_connect_routes` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:GetSseConnectRoutes`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, items `Routes`, pageSize `MaxResults`
 
 Request (`GetSseConnectRoutesRequest`):
@@ -657,7 +657,7 @@ Response (`GetSseConnectRoutesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetSseConnectRoutes`, lines 9698-9733 of the model file, verbatim): To get the routes of an SSE connect
+Example from the model (`smithy.api#examples` of `GetSseConnectRoutes`, lines 10468-10503 of the model file, verbatim): To get the routes of an SSE connect
 
 ```json
           {
@@ -704,7 +704,7 @@ Example from the model (`smithy.api#examples` of `GetSseConnectRoutes`, lines 96
 - HTTP: `GET /sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}` (success 200)
 - CLI: `aws networkmanager get-sse-connect-transit-gateway-attachment`
 - boto3: `get_sse_connect_transit_gateway_attachment` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:GetSseConnectTransitGatewayAttachment`, `networkmanager:ListTagsForResource`
 
 Request (`GetSseConnectTransitGatewayAttachmentRequest`):
 
@@ -720,7 +720,7 @@ Response (`GetSseConnectTransitGatewayAttachmentResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetSseConnectTransitGatewayAttachment`, lines 9844-9861 of the model file, verbatim): To get an SSE connect transit gateway attachment
+Example from the model (`smithy.api#examples` of `GetSseConnectTransitGatewayAttachment`, lines 10614-10631 of the model file, verbatim): To get an SSE connect transit gateway attachment
 
 ```json
           {
@@ -1254,7 +1254,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `GET /sse-regions` (success 200)
 - CLI: `aws networkmanager list-sse-regions`
 - boto3: `list_sse_regions` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:ListSSERegions`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, items `Regions`, pageSize `MaxResults`
 
 Request (`ListSSERegionsRequest`):
@@ -1274,7 +1274,7 @@ Response (`ListSSERegionsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListSSERegions`, lines 12028-12041 of the model file, verbatim): To list the Regions where an SSE provider is available
+Example from the model (`smithy.api#examples` of `ListSSERegions`, lines 13260-13273 of the model file, verbatim): To list the Regions where an SSE provider is available
 
 ```json
           {
@@ -1299,7 +1299,7 @@ Example from the model (`smithy.api#examples` of `ListSSERegions`, lines 12028-1
 - HTTP: `GET /sse-connect-tgw-attachments` (success 200)
 - CLI: `aws networkmanager list-sse-connect-transit-gateway-attachments`
 - boto3: `list_sse_connect_transit_gateway_attachments` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:ListSseConnectTransitGatewayAttachments`, `networkmanager:ListTagsForResource`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, items `SseConnectTransitGatewayAttachments`, pageSize `MaxResults`
 
 Request (`ListSseConnectTransitGatewayAttachmentsRequest`):
@@ -1319,7 +1319,7 @@ Response (`ListSseConnectTransitGatewayAttachmentsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListSseConnectTransitGatewayAttachments`, lines 12135-12154 of the model file, verbatim): To list the transit gateway attachments of an SSE connect
+Example from the model (`smithy.api#examples` of `ListSseConnectTransitGatewayAttachments`, lines 13367-13386 of the model file, verbatim): To list the transit gateway attachments of an SSE connect
 
 ```json
           {
@@ -1350,7 +1350,7 @@ Example from the model (`smithy.api#examples` of `ListSseConnectTransitGatewayAt
 - HTTP: `GET /sse-connects` (success 200)
 - CLI: `aws networkmanager list-sse-connects`
 - boto3: `list_sse_connects` (client `networkmanager`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `networkmanager:ListSseConnects`, `networkmanager:ListTagsForResource`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, items `SseConnects`, pageSize `MaxResults`
 
 Request (`ListSseConnectsRequest`):
@@ -1369,7 +1369,7 @@ Response (`ListSseConnectsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListSseConnects`, lines 12244-12259 of the model file, verbatim): To list SSE connects
+Example from the model (`smithy.api#examples` of `ListSseConnects`, lines 13476-13491 of the model file, verbatim): To list SSE connects
 
 ```json
           {
@@ -1467,11 +1467,11 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 13 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/networkmanager/service/2019-07-05/networkmanager-2019-07-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_networkmanager.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/networkmanager/2019-07-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/networkmanager/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

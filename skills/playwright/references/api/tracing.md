@@ -66,14 +66,14 @@ await context.tracing.stopHar();
 | `content` | `"omit" \| "embed" \| "attach"` | Content handling. Default `attach` for `.zip`, `embed` otherwise |
 | `mode` | `"full" \| "minimal"` | `minimal` records only what routing from HAR needs. Default `full` |
 | `urlFilter` | string \| RegExp | Glob/regex filter for stored requests |
-| `resourcesDir` | string | JS only. With `content: 'attach'`, directory for response bodies; incompatible with `.zip` |
+| `resourcesDir` | string | With `content: 'attach'`, directory for response bodies; incompatible with `.zip` |
 
 ## Notes
 
 - Prefer enabling tracing in the Playwright Test config (`trace` test option): `context.tracing` captures browser operations and network activity but not test assertions such as `expect` calls.
 - `group` is marked caution in the docs: use `test.step` instead when available.
 - `snapshots` shape differs by language: JS accepts an object (`dom` / `aria` / `screen`); other languages use `snapshots` plus `ariaSnapshots` / `screenSnapshots`.
-- Source: https://playwright.dev/docs/api/class-tracing (microsoft/playwright v1.64.1 `docs/src/api/class-tracing.md`)
+- Source: https://playwright.dev/docs/api/class-tracing (microsoft/playwright v1.66.1 `docs/src/api/class-tracing.md`)
 
 ## Related
 
