@@ -18,6 +18,8 @@ Snippet taken from https://antigravity.google/docs/cli/vim-editor-mode (remappab
 }
 ```
 
+## Options / Props
+
 The following tables list the keyboard shortcut commands mapping global, prompt, navigation, and approval operations. On macOS, Ctrl shortcuts stay Ctrl, and Alt shortcuts use the Option key out of the box without changing terminal Option-as-Meta settings (set `AGY_CLI_MAC_OPTION_AS_ALT=0` to disable).
 
 ### Global controls

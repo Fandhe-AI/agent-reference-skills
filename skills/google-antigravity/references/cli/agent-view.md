@@ -14,9 +14,7 @@ Agent View is a keyboard-driven split workspace in Antigravity CLI that places a
 
 Agent View pairs with a persistent shared local CLI server (`agy server`) so multiple terminals share live state and active work keeps running after you detach or lose an SSH connection.
 
-Note
-
-Agent View and the shared local CLI server require Antigravity CLI `v1.6.0` or later. Use `v1.6.1` or later so Agent View, its shortcuts, and **Agent View on Start** work immediately at launch, including when offline. Run `agy update` to upgrade.
+> **Note**: Agent View and the shared local CLI server require Antigravity CLI `v1.6.0` or later. Use `v1.6.1` or later so Agent View, its shortcuts, and **Agent View on Start** work immediately at launch, including when offline. Run `agy update` to upgrade.
 
 Agent View in Antigravity CLI: inspect parallel conversations, approve a pending command inline, run full-text search, switch layouts, and detach from the shared local server.
 
@@ -52,7 +50,38 @@ To try the core Agent View workflow in your terminal, do the following:
 
 Press ? while the list is focused to view all active shortcuts, or press Esc (with no active search) to close Agent View and return to a single conversation.
 
-#### Launch options
+### Preview and approve inline
+
+The **digest dock** at the bottom of the list column shows the selected conversation’s latest turn—your prompt, the latest result or active step, any pending approval, and the workspace and step count—without switching out of your active chat.
+
+Press Space while the list is focused to cycle the dock:
+
+- **First press (open):** Opens the dock at its default height.
+- **Second press (grow or close):** Expands the dock (up to half the list column) when the digest overflows and more lines can fit. If everything already fits, closes the dock instead.
+- **Third press (close):** Closes the expanded dock.
+
+Reading a digest inspects stored turn steps directly and **never calls a model or uses quota**. It also works for idle local history conversations that aren’t open in another standalone terminal, and stays hidden when the selected row is already your active conversation in the chat pane (even in list-only layout). Viewing an unread conversation’s digest for 1 second marks it read once you move away, close the dock, focus the chat pane, or close Agent View. While the dock shows a row in **Working**, it refreshes automatically every 2 seconds for local sessions (and every 10 seconds for cloud Remote Agents sessions).
+
+**Approve or deny a pending request:** To answer a pending command or tool permission request from the list without opening the conversation, do the following:
+
+1. Highlight a row in **Needs you** (or a waiting row in **Pinned**) and press Space to open the digest dock.
+
+2. If the request is truncated, press Space again (or drag the dock’s top border up) until the full request and the `[1] allow once` and `[2] deny…` actions appear. If the request still doesn’t fit, press Enter to review and answer it in the chat pane.
+
+3. Press 1 to allow the request once, or press 2 to deny it.
+
+4. If you pressed 2, type an optional reason at the `Deny · reason:` prompt in the footer and press Enter, or press Esc to cancel and leave the approval open. Leave the reason blank to deny without a message; when you provide a reason, the CLI sends it to the conversation as a follow-up message after the denial succeeds.
+
+Inline approvals include built-in safety guards:
+
+- **Full request required:** The CLI enables 1 and 2 only when the entire command or permission target fits on screen inside the dock.
+- **File edits and questions open in chat:** File edits and writes don’t show a diff in the dock, and interactive questions or choices require your full response. Press Enter to open those conversations in the chat pane instead.
+- **400 ms arming delay and no key repeat:** Whenever the dock opens, the cursor moves, or the pending request changes, 1 and 2 wait 400 ms before arming. Early presses and held-key repeats reset the timer, so holding a key never approves a request.
+- **Single-use and exact-match:** Each press answers only the exact step and request shown in the dock, and only once. If another attached terminal already responded, the footer shows `Already answered in another terminal`.
+
+## Options / Props
+
+### Launch options
 
 Pass flags or an initial query to open Agent View directly in a filtered view:
 
@@ -81,9 +110,7 @@ The `agy agentview` subcommand accepts these arguments and flags:
 
 To open Agent View without leaving an existing session, press Option + \[ on macOS or Alt + \[ on Windows and Linux. If that shortcut types a curly quote (`“`) on macOS, see Keyboard shortcuts to enable Option as Meta/Alt.
 
-Tip
-
-Global flags such as `--no-server`, `--server`, and `--add-dir` must come **before** the `agentview` subcommand (for example, `agy --no-server agentview`). Opening Agent View from an already-running standalone `agy` session keeps that session standalone; it doesn’t start or attach to the shared server mid-session.
+> **Tip**: Global flags such as `--no-server`, `--server`, and `--add-dir` must come **before** the `agentview` subcommand (for example, `agy --no-server agentview`). Opening Agent View from an already-running standalone `agy` session keeps that session standalone; it doesn’t start or attach to the shared server mid-session.
 
 ### Layouts and display
 
@@ -106,9 +133,7 @@ The bracket shortcuts always step between layouts. From **conversation only**, s
 
 The arrow shortcuts move the cursor by one word first inside text inputs (the prompt, search bar, and footer prompts), and step only when the input is empty or the cursor is already at that end of the text. Holding an arrow shortcut across a prompt won’t accidentally switch layouts; Agent View waits for a brief pause after a word move before stepping. In Vim editor mode, Normal mode ignores word-motion keys, so the arrow shortcuts step right away.
 
-Note
-
-On macOS terminals without Kitty keyboard protocol support (such as default Terminal.app), pressing Option + \[ may type a curly quote (`“`) instead of stepping layouts. Turn on **Use Option as Meta key** (or **Option as Alt**) in your terminal settings, or remap the shortcuts.
+> **Note**: On macOS terminals without Kitty keyboard protocol support (such as default Terminal.app), pressing Option + \[ may type a curly quote (`“`) instead of stepping layouts. Turn on **Use Option as Meta key** (or **Option as Alt**) in your terminal settings, or remap the shortcuts.
 
 On terminals that are at least **110 columns** wide, split view places the conversation list on the left (30% of the width by default, between 48 and 60 columns) and the active conversation pane on the right. On narrower terminals, the conversation pane stacks below the list. Switching between conversations preserves each conversation’s selected model and keeps unsent prompt drafts in memory (up to 64 conversations) while Agent View is open.
 
@@ -154,44 +179,13 @@ Each row shows a status glyph, the conversation title, any waiting prompt label 
 
 Archived conversations are hidden from the default list; search for `s:archived` to view or restore them. Headless mode sessions (`-p` and `--input-format stream-json`) remain visible in Agent View.
 
-Note
-
-Conversations open in a **separate standalone** terminal (for example, a bare `agy` tab not attached to the same shared server) are read-only so two processes never overwrite each other’s saved state. They appear only in **Pinned** (when pinned), **Recent**, or **Older**—not in **Needs you**, **Working**, or **Unread**. To share live control across terminals, launch them with `agy agentview` or `agy --server`, or set `sharedServer` to `"attach"` or `"auto-start"` (see Shared local CLI server).
+> **Note**: Conversations open in a **separate standalone** terminal (for example, a bare `agy` tab not attached to the same shared server) are read-only so two processes never overwrite each other’s saved state. They appear only in **Pinned** (when pinned), **Recent**, or **Older**—not in **Needs you**, **Working**, or **Unread**. To share live control across terminals, launch them with `agy agentview` or `agy --server`, or set `sharedServer` to `"attach"` or `"auto-start"` (see Shared local CLI server).
 
 **Alerts when collapsed:** Even when you return to a single conversation, the CLI keeps you aware of blocked sessions:
 
 - **Status line:** Displays a live count (such as `⚑ 2 need you`) and the shortcut hint to open Agent View whenever at least one conversation waits on you.
 - **Terminal window title:** Prepends the waiting count to your window title (including custom `title` scripts) and restores your original title on exit, unless you turned title updates off.
 - **Notifications:** When **Notifications** (`notifications`) is enabled in `/settings`, the CLI rings the terminal bell and sends a desktop notification once per new waiting request while your terminal is unfocused.
-
-### Preview and approve inline
-
-The **digest dock** at the bottom of the list column shows the selected conversation’s latest turn—your prompt, the latest result or active step, any pending approval, and the workspace and step count—without switching out of your active chat.
-
-Press Space while the list is focused to cycle the dock:
-
-- **First press (open):** Opens the dock at its default height.
-- **Second press (grow or close):** Expands the dock (up to half the list column) when the digest overflows and more lines can fit. If everything already fits, closes the dock instead.
-- **Third press (close):** Closes the expanded dock.
-
-Reading a digest inspects stored turn steps directly and **never calls a model or uses quota**. It also works for idle local history conversations that aren’t open in another standalone terminal, and stays hidden when the selected row is already your active conversation in the chat pane (even in list-only layout). Viewing an unread conversation’s digest for 1 second marks it read once you move away, close the dock, focus the chat pane, or close Agent View. While the dock shows a row in **Working**, it refreshes automatically every 2 seconds for local sessions (and every 10 seconds for cloud Remote Agents sessions).
-
-**Approve or deny a pending request:** To answer a pending command or tool permission request from the list without opening the conversation, do the following:
-
-1. Highlight a row in **Needs you** (or a waiting row in **Pinned**) and press Space to open the digest dock.
-
-2. If the request is truncated, press Space again (or drag the dock’s top border up) until the full request and the `[1] allow once` and `[2] deny…` actions appear. If the request still doesn’t fit, press Enter to review and answer it in the chat pane.
-
-3. Press 1 to allow the request once, or press 2 to deny it.
-
-4. If you pressed 2, type an optional reason at the `Deny · reason:` prompt in the footer and press Enter, or press Esc to cancel and leave the approval open. Leave the reason blank to deny without a message; when you provide a reason, the CLI sends it to the conversation as a follow-up message after the denial succeeds.
-
-Inline approvals include built-in safety guards:
-
-- **Full request required:** The CLI enables 1 and 2 only when the entire command or permission target fits on screen inside the dock.
-- **File edits and questions open in chat:** File edits and writes don’t show a diff in the dock, and interactive questions or choices require your full response. Press Enter to open those conversations in the chat pane instead.
-- **400 ms arming delay and no key repeat:** Whenever the dock opens, the cursor moves, or the pending request changes, 1 and 2 wait 400 ms before arming. Early presses and held-key repeats reset the timer, so holding a key never approves a request.
-- **Single-use and exact-match:** Each press answers only the exact step and request shown in the dock, and only once. If another attached terminal already responded, the footer shows `Already answered in another terminal`.
 
 ### Search and filter
 

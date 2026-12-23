@@ -23,7 +23,7 @@ This section lists every key you can set in `~/.gemini/antigravity-cli/settings.
 }
 ```
 
-To get autocomplete and validation in editors such as VS Code, add `"$schema": "https://antigravity.google/schemas/v1/settings.json"` at the top of the file. For details, refer to Editor autocomplete and validation.
+## Options / Props
 
 | Option Key Name | Value Type | System Default | Parameter Characteristics & Options |
 | --- | --- | --- | --- |
@@ -68,8 +68,6 @@ To get autocomplete and validation in editors such as VS Code, add `"$schema": "
 | **`gcp`** | object | — | Saved by the **Use a Google Cloud project** sign-in. Refer to `customModelsConfig` and `gcp`. |
 | **`orchestrator`** | object | — | Model overrides (`planner` and `executor`) for Orchestrator mode. Refer to `orchestrator`. |
 | **`voice`** | object | — | Persistent `/voice` preferences (`voiceMode`, `voice`, `fullDuplex`, `volume`, `playbackSpeed`). Also reads the legacy `live` key when `voice` is absent. Refer to `voice`. |
-
-**Enable Telemetry** in `/config` has no `settings.json` key: the CLI saves that choice with your account.
 
 ### Environment variables
 

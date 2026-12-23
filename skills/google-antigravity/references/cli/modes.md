@@ -55,10 +55,12 @@ Common mistakes:
 - In `default` mode (`request-review`) the CLI renders an inline diff and asks **Accept this file edit?**: 1 accepts, 2 rejects, Tab on **No, reject this change** lets you type instructions, f opens a full-screen diff. A pending edit stays open until accepted or rejected (Esc doesn't dismiss it). New files show **Allow creation of this file?** (Esc denies); outside-workspace files add `Reason: outside workspace` and **Yes, and always allow non-workspace access**.
 - Since `v1.5.7`, `agy` starts in `auto` where available for your account and platform, otherwise `default`. `auto` is not available for business or enterprise accounts (including Antigravity in Gemini Enterprise); if unavailable, `auto` is hidden from Shift + Tab and `/config`, and `"agentMode": "auto"` or `--mode=auto` runs `default` mode (in headless mode `--mode=auto` prints a warning and continues in `default`).
 - `auto` requirements: terminal sandbox (`sandbox-exec` on macOS, kernel namespaces on Linux, process security environments on Windows). On Windows it needs Windows 11 24H2 or later with the August 2026 update or later; from `v1.4.4` it isn't offered if the sandbox is unavailable (Windows 10, earlier Windows 11 builds, Linux hosts/containers blocking unprivileged user namespaces). Outside-workspace reads (`v1.5.14+`) are allowed; `ask`/`deny` rules, protected files such as `mcp_config.json`, and org policies still apply.
+- The permissions page (https://antigravity.google/docs/permissions) is more specific about business availability: `auto` works in `v1.5.6+` for Google Cloud project pay-as-you-go, but not yet on organization-managed Google Workspace or Gemini Enterprise accounts.
+- While a file edit confirmation is pending in `default` mode, Shift + Tab to `accept-edits` or `auto` approves pending workspace file modifications automatically, including queued subagent writes.
 - `accept-edits`: subagents spawned in the session inherit it. `plan` mode: the agent investigates with read-only tools and presents an outline for approval.
 - `agentMode` values: `""` (default), `"accept-edits"`, `"auto"`, `"plan"`; omit to start in `auto` where available. `--mode` overrides it for one run. Alternatively set **Agent Mode** in `/config`.
 - Available on: Antigravity CLI.
-- Source: https://antigravity.google/docs/cli/modes (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/cli/modes (retrieved 2026-12-23)
 
 ## Related
 

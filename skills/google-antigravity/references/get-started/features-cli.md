@@ -47,7 +47,7 @@ You can also pipe live agent metadata (JSON that contains the current working di
 ## Notes
 
 - Antigravity CLI (`agy`) is a separate product from Gemini CLI (`gemini`, google-gemini-cli skill), Claude Code, OpenAI Codex and OpenCode.
-- Source: https://antigravity.google/docs/features#antigravity-cli-features (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/features#antigravity-cli-features (retrieved 2026-12-23)
 
 ## Related
 

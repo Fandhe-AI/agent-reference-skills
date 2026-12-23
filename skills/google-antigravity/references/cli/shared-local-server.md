@@ -45,33 +45,6 @@ agy --server -c
 
 To stop work instead of detaching, press s on a running conversation in Agent View, or run `agy server stop` to shut down the server and end all active turns. If you run `/detach` in a standalone session, the CLI stays open and displays a **No shared server attached** warning; use `/exit` to quit a standalone session instead.
 
-#### Manage the server
-
-Use `agy server` to start, inspect, stop, or restart the shared local server. Pass any global flags (such as `--add-dir`) before `server`:
-
-| Subcommand | Flags | Description |
-| --- | --- | --- |
-| **`agy server start`** | — | Starts the shared server in the background. If one is already running, leaves it untouched and warns if a newer CLI version is installed. |
-| **`agy server status`** | — | Prints status (`running`, `inactive`, or `unreachable`), PID, loopback address, mode (`local` or `remote-control`), version, log path, auth status, update notice, and active turns. |
-| **`agy server stop`** | — | Stops the running local shared server immediately without prompting, interrupting any active turns. |
-| **`agy server restart`** | `--wait`, `--force` | Safely restarts the server (or starts one if inactive). Lists active conversations and prompts `[y/N]` interactively; in non-interactive shells, refuses to interrupt active work unless you pass `--wait` or `--force`. |
-| **`agy server run`** | — | Runs the shared server in the foreground (same as running `agy server` with no subcommand). |
-
-For `agy server restart`, `--wait` and `--force` can’t be combined. `--wait` polls until every active conversation finishes with no hard timeout; press Ctrl + C to cancel the restart while waiting. After a restart finishes, open attached terminals reconnect to the new server instance automatically.
-
-Keep these server details in mind:
-
-- **No idle auto-stop:** The server keeps running until you run `agy server stop`. On Windows, `stop` terminates the server process immediately rather than sending a graceful shutdown signal.
-- **Extra directories (`--add-dir`):** Auto-starting the server from `agy agentview` or `sharedServer: "auto-start"` doesn’t forward `--add-dir` into the background server. Pass `--add-dir` before `server` (for example, `agy --add-dir ../shared server start`) to register shared directories.
-- **Daemon files:** The server stores its discovery file (`cli-server.json`), lock file (`cli-server.lock`), and log file (`cli-server.log`) under `~/.gemini/antigravity-cli/daemon/` (owner-only permissions on macOS and Linux).
-
-##### Update a running server
-
-Updating Antigravity CLI (for example, with `agy update`) doesn’t automatically restart a running shared server, so work in flight stays safe:
-
-- **Compatible update:** New CLI sessions still attach and print a warning (also shown by `agy server status`). Once an outdated server has been running for 3 or more days, Agent View shows a single-line update notice above the footer (escalating to a warning after 7 days). Press x (or click `×`) to dismiss the notice for the session, and run `agy server restart --wait` when you’re ready to upgrade.
-- **Incompatible protocol version:** The CLI refuses to attach and prompts you to run `agy server restart` (or pass `--no-server` to run standalone).
-
 #### Remote Control integration
 
 If you already run the always-on Remote Control daemon (`agy remote-control start`), it doubles as your shared local CLI server (`Mode: remote-control` in `agy server status`). Launching `agy agentview`, `agy --server`, or `agy` with `sharedServer` set to `"attach"` or `"auto-start"` attaches to that daemon instead of starting a second server.
@@ -103,6 +76,35 @@ Keep these differences in mind for cloud sessions:
 - **Unread behavior:** To avoid flooding **Unread** with older remote history, cloud conversations you haven’t opened or seen running in this CLI start as read. They move to **Unread** when they finish new work after you’ve viewed or seen them running here, or when you mark them unread with u.
 - **Digest refresh rate:** While the digest dock is open on a running cloud conversation, it refreshes every 10 seconds (instead of every 2 seconds for local conversations).
 - **Synced pins and archives:** Pinning and archiving stay in sync with the Antigravity App and the web.
+
+## Options / Props
+
+### Manage the server
+
+Use `agy server` to start, inspect, stop, or restart the shared local server. Pass any global flags (such as `--add-dir`) before `server`:
+
+| Subcommand | Flags | Description |
+| --- | --- | --- |
+| **`agy server start`** | — | Starts the shared server in the background. If one is already running, leaves it untouched and warns if a newer CLI version is installed. |
+| **`agy server status`** | — | Prints status (`running`, `inactive`, or `unreachable`), PID, loopback address, mode (`local` or `remote-control`), version, log path, auth status, update notice, and active turns. |
+| **`agy server stop`** | — | Stops the running local shared server immediately without prompting, interrupting any active turns. |
+| **`agy server restart`** | `--wait`, `--force` | Safely restarts the server (or starts one if inactive). Lists active conversations and prompts `[y/N]` interactively; in non-interactive shells, refuses to interrupt active work unless you pass `--wait` or `--force`. |
+| **`agy server run`** | — | Runs the shared server in the foreground (same as running `agy server` with no subcommand). |
+
+For `agy server restart`, `--wait` and `--force` can’t be combined. `--wait` polls until every active conversation finishes with no hard timeout; press Ctrl + C to cancel the restart while waiting. After a restart finishes, open attached terminals reconnect to the new server instance automatically.
+
+Keep these server details in mind:
+
+- **No idle auto-stop:** The server keeps running until you run `agy server stop`. On Windows, `stop` terminates the server process immediately rather than sending a graceful shutdown signal.
+- **Extra directories (`--add-dir`):** Auto-starting the server from `agy agentview` or `sharedServer: "auto-start"` doesn’t forward `--add-dir` into the background server. Pass `--add-dir` before `server` (for example, `agy --add-dir ../shared server start`) to register shared directories.
+- **Daemon files:** The server stores its discovery file (`cli-server.json`), lock file (`cli-server.lock`), and log file (`cli-server.log`) under `~/.gemini/antigravity-cli/daemon/` (owner-only permissions on macOS and Linux).
+
+#### Update a running server
+
+Updating Antigravity CLI (for example, with `agy update`) doesn’t automatically restart a running shared server, so work in flight stays safe:
+
+- **Compatible update:** New CLI sessions still attach and print a warning (also shown by `agy server status`). Once an outdated server has been running for 3 or more days, Agent View shows a single-line update notice above the footer (escalating to a warning after 7 days). Press x (or click `×`) to dismiss the notice for the session, and run `agy server restart --wait` when you’re ready to upgrade.
+- **Incompatible protocol version:** The CLI refuses to attach and prompts you to run `agy server restart` (or pass `--no-server` to run standalone).
 
 ### Settings
 

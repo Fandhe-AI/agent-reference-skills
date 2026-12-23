@@ -16,6 +16,8 @@ Snippet taken from https://antigravity.google/docs/cli/conversations (typing a s
 
 Type `/` inside the prompt box to open the typeahead command selection menu.
 
+## Options / Props
+
 | Command | Category | Alias | Execution Purpose |
 | --- | --- | --- | --- |
 | **`/add-dir <path>`** | Utilities | — | Add a directory path to the active workspace. |

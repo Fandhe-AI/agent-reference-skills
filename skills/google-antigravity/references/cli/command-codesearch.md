@@ -8,9 +8,7 @@ source: https://antigravity.google/docs/cli/commands/codesearch
 
 ## Signature / Usage
 
-Available on: Antigravity CLI
-
-Removed from Antigravity CLI
+Available on: older Antigravity CLI versions only (removed from the current CLI)
 
 The `/codesearch` command (and its aliases `/cs` and `/search`) has been removed from Antigravity CLI. It is no longer listed in `/help` or `/` autocomplete, and running it prints `The code search feature has been removed.` Ask the agent directly to search your workspace instead. The sections below remain as reference for older CLI versions.
 
@@ -34,18 +32,6 @@ To search your workspace from the TUI, follow these steps:
 ```
 
 The **Code Search** panel opens and streams results progressively as matches are found, showing a live result count in the header and grouping matches by file. Each match is displayed with one line of context above and below, with the matched text highlighted:
-
-#### Navigation and controls
-
-The panel is keyboard-driven:
-
-| Key | Action |
-| --- | --- |
-| ↑ / ↓ (or K / J) | Move between individual matches |
-| ← / → | Jump to the previous / next file group |
-| Enter | Open the highlighted result in the file viewer at the matching line |
-| Ctrl + G | Open the highlighted result in your external editor at the matching line |
-| Esc | Close the panel and return to the prompt, canceling any search still in progress |
 
 ### Query syntax
 
@@ -104,6 +90,20 @@ When you leave the file viewer with Esc, any pending comments are collected and 
 - **Esc**: Cancel and keep editing.
 
 This makes Code Search a fast way to find relevant code and hand the agent targeted, line-anchored instructions in a single flow.
+
+## Options / Props
+
+### Navigation and controls
+
+The panel is keyboard-driven:
+
+| Key | Action |
+| --- | --- |
+| ↑ / ↓ (or K / J) | Move between individual matches |
+| ← / → | Jump to the previous / next file group |
+| Enter | Open the highlighted result in the file viewer at the matching line |
+| Ctrl + G | Open the highlighted result in your external editor at the matching line |
+| Esc | Close the panel and return to the prompt, canceling any search still in progress |
 
 ## Notes
 

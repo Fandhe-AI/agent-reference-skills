@@ -14,6 +14,8 @@ Snippet taken from https://antigravity.google/docs/cli/best-practices (a one-sho
 agy -p "Review this git diff and draft a conventional commit message"
 ```
 
+## Options / Props
+
 ### Command-line flags
 
 Pass startup flags when launching `agy` to configure the session or run non-interactively:

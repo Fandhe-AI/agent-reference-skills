@@ -12,9 +12,7 @@ Available on: Antigravity CLI
 
 View and review workspace changes, commit history, and agent turn diffs interactively within the TUI.
 
-Note
-
-The `/diff` command is for the Antigravity CLI. To review diffs, comment on lines, and commit changes in the Antigravity App, see Review changes.
+> **Note**: The `/diff` command is for the Antigravity CLI. To review diffs, comment on lines, and commit changes in the Antigravity App, see Review changes.
 
 ### Overview
 
@@ -83,6 +81,8 @@ Press → (or Tab) again to switch to the **Commit Tree** view. This renders the
 
 Highlight any commit and press Enter to list the files it changed in the **All Changes** view, and then press Enter on a file to review its diff:
 
+## Options / Props
+
 ### Keyboard shortcuts reference
 
 #### File list view (All Changes and Per Turn views)
@@ -129,15 +129,6 @@ Highlight any commit and press Enter to list the files it changed in the **All C
 | Y | Send comments to the agent and exit |
 | N | Exit without sending comments |
 | Esc | Return to File List View |
-
-### See also
-
-Explore the following guides to learn more about CLI customization and conversation management:
-
-- **Review changes**: Compare `/diff` with the Review pane in the Antigravity App.
-- **Settings, rendering, and keybindings**: Customize your TUI theme, alt-screen preferences, and keybindings.
-- **Conversations**: Learn how to manage, fork, and rewind conversation threads.
-- **CLI reference**: Quick reference for all slash commands and default shortcuts.
 
 ## Notes
 

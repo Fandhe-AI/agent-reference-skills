@@ -12,33 +12,11 @@ Available on: Antigravity CLI
 
 Define custom scripting configurations and format dynamic JSON state payloads to customize your TUI status line.
 
-Note
-
-To toggle the status line on or off or configure it from the TUI, refer to the **Status line command**.
+> **Note**: To toggle the status line on or off or configure it from the TUI, refer to the **Status line command**.
 
 ### Overview
 
 The status line is positioned at the bottom of the TUI prompt panel. It provides at-a-glance context regarding active agent cycles, workspace environments, context token window usages, and background execution tasks.
-
-### Built-in usage indicators
-
-Without writing a custom script, you can opt in to live usage indicators around the prompt using the **Usage Indicators** setting in `/config` (stored as `usageIndicators` in `~/.gemini/antigravity-cli/settings.json`, off by default).
-
-In `/config`, select **Usage Indicators**, toggle checkboxes with Space to preview them live around the prompt, and press Enter to save (press Esc to cancel and clear the preview, or uncheck all items / set `"usageIndicators": []` to turn them off):
-
-| Option | `settings.json` value | Location and example |
-| --- | --- | --- |
-| **Context window** | `context` | Right side of the bottom prompt divider as a rounded percentage aligned with the model’s auto-compaction ceiling (for example, `ctx 42%`). Remains visible even when a custom `statusLine` command is configured. |
-| **Model quota** | `quota` | Built-in status line after the active model (for example, `▇ 82%`). |
-| **Quota reset time** | `reset` | Built-in status line after the active model (for example, `▇ 82%(3h)` alongside quota, or `resets 3h` standalone). |
-
-```json
-{
-    "usageIndicators": ["context", "quota", "reset"]
-}
-```
-
-`quota` and `reset` render in the built-in status line and are omitted when a custom `statusLine` command replaces it, unless you set `"stack_with_default": true`.
 
 ### Custom status line scripting
 
@@ -69,43 +47,7 @@ The `statusLine` block accepts these properties:
 
 Set `statusLine` to an object, not to `true` or `false`. The CLI reads a boolean as an object without a `command`, so no script runs.
 
-Note
-
-The CLI runs your script at most once every 300 ms and stops any run that takes longer than 5 seconds. After 30 failed runs in a row, it stops running the script for the rest of the session and shows `⚠ Statusline disabled after 30 consecutive failures.` Run `/statusline enable` to try again, or `/statusline delete` to remove the command.
-
-#### Available JSON fields
-
-The JSON payload piped to your script contains the following top-level fields:
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `cwd` | string | Directory the CLI was started in. |
-| `session_id` | string | Same value as `conversation_id`, kept for compatibility. |
-| `conversation_id` | string | ID of the active conversation (empty before the first one starts). |
-| `conversation_title` | string | Title of the active conversation (omitted until it has one). |
-| `transcript_path` | string | Path where the conversation transcript is written (the file may not exist yet). |
-| `model` | object | Contains `id`, `display_name`, and `effort` (`low` through `max`, only for models with several effort levels). `null` until a model is selected. |
-| `workspace` | object | Contains `current_dir` and `project_dir` paths. |
-| `version` | string | CLI version string. |
-| `context_window` | object | Contains token usage details: `total_input_tokens`, `total_output_tokens`, `context_window_size` (`0` if unknown), `used_percentage`, `remaining_percentage`, and `current_usage` (`null` before the first model response). |
-| `exceeds_200k_tokens` | bool | True if the conversation context has exceeded 200,000 tokens (`null` before the first model response). |
-| `agent` | object | Contains the `name` of the active agent (omitted for the default agent). |
-| `product` | string | Application name (`antigravity`). |
-| `quota` | object | Maps quota bucket IDs to their status: `remaining_fraction` or `remaining_amount`, `reset_time`, `reset_in_seconds`, and `disabled` (optional). |
-| `agent_state` | string | Current state: `idle`, `working`, `tool_use`, `reviewing`, `authenticating`, `initializing`, or `error`. |
-| `vcs` | object | Version control `type`: `git`, `jj`, or `hg` (omitted outside a repository). |
-| `cycle_mode` | string | Mode selected with Shift + Tab: `accept-edits`, `auto`, or `plan` (omitted in the default mode). |
-| `sandbox` | object | Contains `enabled`, which is `true` while the terminal sandbox is on. |
-| `subagents` | array | Running and finished subagents, each with `name`, `role`, and `status` (`running` or `completed`). |
-| `artifact_count` | int | Number of artifacts produced in the conversation (omitted when 0). |
-| `plan_tier` | string | Subscription tier of the authenticated user (optional). |
-| `email` | string | Email address of the signed-in account. |
-| `pending_input_count` | int | Number of queued user messages (omitted when 0). |
-| `tool_confirmation_pending` | bool | True when a tool confirmation dialog is showing (omitted otherwise). |
-| `task_count` | int | Number of running background tasks (omitted when 0). |
-| `terminal_width` | int | Live width of the interactive terminal. |
-| `vim` | object | Vim editing state: `mode` is `NORMAL`, `INSERT`, `VISUAL`, or `VISUAL LINE`. Present only when Vim editor mode is enabled. |
-| `cost` | object | Estimated spend in US dollars: `total_usd` (including subagents), `subagent_usd`, and `estimated`. These are estimates based on list prices, not billed amounts (omitted until a cost is reported). |
+> **Note**: The CLI runs your script at most once every 300 ms and stops any run that takes longer than 5 seconds. After 30 failed runs in a row, it stops running the script for the rest of the session and shows `⚠ Statusline disabled after 30 consecutive failures.` Run `/statusline enable` to try again, or `/statusline delete` to remove the command.
 
 #### JSON payload example
 
@@ -183,6 +125,62 @@ chmod +x ~/.gemini/antigravity-cli/statusline.sh
 
 With the script configured, your status line replaces the built-in one below the prompt box:
 
+## Options / Props
+
+### Built-in usage indicators
+
+Without writing a custom script, you can opt in to live usage indicators around the prompt using the **Usage Indicators** setting in `/config` (stored as `usageIndicators` in `~/.gemini/antigravity-cli/settings.json`, off by default).
+
+In `/config`, select **Usage Indicators**, toggle checkboxes with Space to preview them live around the prompt, and press Enter to save (press Esc to cancel and clear the preview, or uncheck all items / set `"usageIndicators": []` to turn them off):
+
+| Option | `settings.json` value | Location and example |
+| --- | --- | --- |
+| **Context window** | `context` | Right side of the bottom prompt divider as a rounded percentage aligned with the model’s auto-compaction ceiling (for example, `ctx 42%`). Remains visible even when a custom `statusLine` command is configured. |
+| **Model quota** | `quota` | Built-in status line after the active model (for example, `▇ 82%`). |
+| **Quota reset time** | `reset` | Built-in status line after the active model (for example, `▇ 82%(3h)` alongside quota, or `resets 3h` standalone). |
+
+```json
+{
+    "usageIndicators": ["context", "quota", "reset"]
+}
+```
+
+`quota` and `reset` render in the built-in status line and are omitted when a custom `statusLine` command replaces it, unless you set `"stack_with_default": true`.
+
+### Available JSON fields
+
+The JSON payload piped to your script contains the following top-level fields:
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `cwd` | string | Directory the CLI was started in. |
+| `session_id` | string | Same value as `conversation_id`, kept for compatibility. |
+| `conversation_id` | string | ID of the active conversation (empty before the first one starts). |
+| `conversation_title` | string | Title of the active conversation (omitted until it has one). |
+| `transcript_path` | string | Path where the conversation transcript is written (the file may not exist yet). |
+| `model` | object | Contains `id`, `display_name`, and `effort` (`low` through `max`, only for models with several effort levels). `null` until a model is selected. |
+| `workspace` | object | Contains `current_dir` and `project_dir` paths. |
+| `version` | string | CLI version string. |
+| `context_window` | object | Contains token usage details: `total_input_tokens`, `total_output_tokens`, `context_window_size` (`0` if unknown), `used_percentage`, `remaining_percentage`, and `current_usage` (`null` before the first model response). |
+| `exceeds_200k_tokens` | bool | True if the conversation context has exceeded 200,000 tokens (`null` before the first model response). |
+| `agent` | object | Contains the `name` of the active agent (omitted for the default agent). |
+| `product` | string | Application name (`antigravity`). |
+| `quota` | object | Maps quota bucket IDs to their status: `remaining_fraction` or `remaining_amount`, `reset_time`, `reset_in_seconds`, and `disabled` (optional). |
+| `agent_state` | string | Current state: `idle`, `working`, `tool_use`, `reviewing`, `authenticating`, `initializing`, or `error`. |
+| `vcs` | object | Version control `type`: `git`, `jj`, or `hg` (omitted outside a repository). |
+| `cycle_mode` | string | Mode selected with Shift + Tab: `accept-edits`, `auto`, or `plan` (omitted in the default mode). |
+| `sandbox` | object | Contains `enabled`, which is `true` while the terminal sandbox is on. |
+| `subagents` | array | Running and finished subagents, each with `name`, `role`, and `status` (`running` or `completed`). |
+| `artifact_count` | int | Number of artifacts produced in the conversation (omitted when 0). |
+| `plan_tier` | string | Subscription tier of the authenticated user (optional). |
+| `email` | string | Email address of the signed-in account. |
+| `pending_input_count` | int | Number of queued user messages (omitted when 0). |
+| `tool_confirmation_pending` | bool | True when a tool confirmation dialog is showing (omitted otherwise). |
+| `task_count` | int | Number of running background tasks (omitted when 0). |
+| `terminal_width` | int | Live width of the interactive terminal. |
+| `vim` | object | Vim editing state: `mode` is `NORMAL`, `INSERT`, `VISUAL`, or `VISUAL LINE`. Present only when Vim editor mode is enabled. |
+| `cost` | object | Estimated spend in US dollars: `total_usd` (including subagents), `subagent_usd`, and `estimated`. These are estimates based on list prices, not billed amounts (omitted until a cost is reported). |
+
 ### Terminal progress bar (OSC 9;4)
 
 Antigravity CLI emits OSC 9;4 progress bar escape sequences in supported terminals so your terminal tab or OS taskbar shows when a session needs your attention:
@@ -214,19 +212,7 @@ export AGY_CLI_OSC94=on
 export AGY_CLI_OSC94=off
 ```
 
-Note
-
-By default, Ghostty and iTerm2 auto-hide an unchanged progress bar after about 15 seconds. Windows Terminal and ConEmu keep the bar visible until the CLI clears it.
-
-### See also
-
-Explore the following guides to customize other CLI elements:
-
-- **Status line command**: Toggle status line elements interactively.
-- **Terminal title customization**: Configure dynamic window titles.
-- **Settings, rendering, and keybindings**: Customize keyboard hotkeys and buffers, and see every `statusLine` property.
-- **CLI reference**: Quick reference for slash commands, keybindings, and configuration keys.
-- **Permissions and sandbox**: Manage secure directory permissions.
+> **Note**: By default, Ghostty and iTerm2 auto-hide an unchanged progress bar after about 15 seconds. Windows Terminal and ConEmu keep the bar visible until the CLI clears it.
 
 ## Notes
 

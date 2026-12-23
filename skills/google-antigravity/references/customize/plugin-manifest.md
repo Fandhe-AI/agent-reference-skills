@@ -144,6 +144,7 @@ Supported components (relative to `<plugin-root>`):
 | **Subagents** | `agents/<agent-name>.md` | Specialized custom agents and subagents with dedicated system prompts, model tiers, and tool allowlists. |
 | **Rules** | `rules/AGENTS.md` or `rules/<rule-name>.md` | Persistent behavioral constraints, domain guardrails, or glob-scoped coding standards. |
 | **Lifecycle hooks** | `hooks.json` | Synchronous shell commands or prompt evaluations that inspect, block, or augment agent lifecycle events and tool calls. |
+| **Sidecars** | `sidecars/<sidecar-name>/sidecar.json` | Background sidecar processes and scheduled automations (Antigravity App only; global plugins only). |
 
 Plugin path variables:
 
@@ -255,9 +256,7 @@ Portable hooks use a `snake_case` JSON protocol on `stdin` and `stdout` and appl
 | `PostToolUse` | `hook_event_name`, `session_id`, `cwd`, `tool_use_id`, `tool_name`, `tool_input`, `tool_result` | `{"additional_context": "..."}` | Appends context to the tool result shown to the agent (skipped if the tool failed or returned no text). |
 | `Stop` | `hook_event_name`, `session_id`, `cwd`, `continuation_active` | `{"decision": "continue", "reason": "..."}` | Keeps the agent running with every returned reason. Runs only on normal completion for top-level conversations. |
 
-Note
-
-Antigravity does not currently send the specification’s optional `tool_profile` field on `PreToolUse` or `PostToolUse` events. Handlers receive the native `tool_name`, `tool_input`, and (for `PostToolUse`) `tool_result` fields.
+> **Note**: Antigravity does not currently send the specification’s optional `tool_profile` field on `PreToolUse` or `PostToolUse` events. Handlers receive the native `tool_name`, `tool_input`, and (for `PostToolUse`) `tool_result` fields.
 
 #### Validating portable plugin packages
 
@@ -295,11 +294,12 @@ Plugins that declare credential providers in `<plugin-root>/auth.json` for sandb
 
 ## Notes
 
+- The manifest lives at `<plugin-root>/plugin.json`, or at `<plugin-root>/.antigravity-plugin/plugin.json` for multi-provider repositories (the latter takes precedence).
 - Include the `$schema` key for autocomplete and validation in editors such as VS Code or JetBrains IDEs.
 - Installed plugins are unpacked into a read-only plugin directory (`~/.gemini/config/plugins/<plugin-name>`) that is replaced when the plugin updates; use the variables instead of hardcoding absolute paths.
 - Inside `SKILL.md`, reference bundled helper scripts and docs with paths relative to the skill directory (such as `scripts/check.mjs` or `references/checklist.md`). Inside `hooks.json`, hook commands run with `<plugin-root>` as their working directory and should use relative paths (such as `node ./scripts/policy.mjs`) rather than `${PLUGIN_ROOT}`.
 - The Antigravity plugin manifest is separate from Claude Code's `.claude-plugin/plugin.json` (anthropic-claude-code-extend) and Cursor's `.cursor-plugin/plugin.json`; Codex, OpenCode, and Gemini CLI have their own formats (openai-codex, opencode-usage, google-gemini-cli).
-- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-07; only the statements changed by later releases were re-checked on 2026-12-23)
+- Source: https://antigravity.google/docs/build-plugins (retrieved 2026-12-23)
 
 ## Related
 
