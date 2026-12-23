@@ -102,13 +102,14 @@ curl "https://api.openai.com/v1/responses/resp_123?stream=true&starting_after=42
 | Name | Type | Description |
 |------|------|-------------|
 | `background` | boolean | Set `true` to execute the task asynchronously instead of waiting for completion. |
+| `background_options.completion_window` | string | `soonest` (default, no discount), `2h` (30% below Standard model token rates), or `8h` (40% below Standard). |
 | `stream` | boolean | Combine with `background: true` to stream events immediately while processing continues. |
 | `starting_after` | integer | Query param on `GET /v1/responses/{id}?stream=true` — cursor (`sequence_number` of the last received event) used to resume an interrupted stream. |
 | `status` | string (response field) | `queued` / `in_progress` while running, moving to a terminal state (e.g. completed/failed/cancelled) when done. |
 
 ## Notes
 
-- Completion windows: `background_options.completion_window` is `soonest` (default, no discount), `2h` (30% below Standard model token rates), or `8h` (40% below Standard); for `2h` / `8h` the API targets completion within the window after accepting the request. They are in public beta on some models (see the official page).
+- Completion windows: for `2h` / `8h` the API targets completion within the window after accepting the request. They are in public beta on some models (see the official page).
 - Updated 2026-12-23: the example uses `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/background.
 - Source: https://developers.openai.com/api/docs/guides/background (fetched 2026-11-14; completion windows re-checked 2026-12-23).
 - Limits: background requests can use `store=false`, but response data is temporarily stored to support asynchronous execution and polling. To cancel a synchronous (non-background) response, terminate the connection.

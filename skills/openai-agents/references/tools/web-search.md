@@ -90,7 +90,7 @@ const response = await openai.responses.create({
 - `external_web_access` defaults to `true`; `web_search_preview` ignores it.
 - When research also uses private records, run public web search and private MCP lookups in separate requests. For long runs use background mode.
 - For new integrations use `web_search`, not the legacy `web_search_preview` tool type (still accepted in Responses for legacy integrations).
-- Source: https://developers.openai.com/api/docs/guides/tools-web-search (fetched 2026-11-14).
+- Source: https://developers.openai.com/api/docs/guides/tools-web-search (fetched 2026-11-14; the `gpt-5` migration note re-checked 2026-12-23).
 
 - Image search results: include `web_search_call.results` in `include` and read `web_search_call.results[]`; image results are returned separately from the assistant message. Each `image_result` has `image_url`, `source_website_url`, `thumbnail_url` (when available), and `caption` (when available).
 - Migrating from legacy web search: `web_search_preview` in Responses -> migrate to `web_search` (newer controls such as `filters`, `external_web_access`, `return_token_budget`). `gpt-4o-search-preview` / `gpt-4o-mini-search-preview` are deprecated and shut down on 2026-07-23 -> migrate to Responses `web_search`, or use `gpt-5-search-api` if you must stay on Chat Completions. Chat Completions search models always search before responding; Responses search is a tool.
