@@ -36,13 +36,14 @@ Effect.runPromise(program.pipe(Effect.provide(PgClientLive)));
 | Name | Type | Description |
 | --- | --- | --- |
 | `PgDrizzle.makeWithDefaults()` | `Effect` | Quickly creates a Drizzle database instance with sensible defaults (no logging, no caching) |
-| `PgDrizzle.make({ schema, relations, casing })` | `Effect` | Creates a Drizzle database instance for composing with custom `EffectLogger`/`EffectCache` services |
+| `PgDrizzle.make({ relations })` | `Effect` | Creates a Drizzle database instance for composing with custom `EffectLogger`/`EffectCache` services |
 | `EffectLogger.Default` / `EffectLogger.layer` / `EffectLogger.fromDrizzle(logger)` / `EffectLogger.layerFromDrizzle(logger)` | `Layer` | No-op logger, Effect-log-based logger, or wrappers for an existing Drizzle `Logger` |
 | `EffectCache.Default` / `EffectCache.fromDrizzle(cache)` / `EffectCache.layerFromDrizzle(cache)` | `Layer` | No-op cache, or wrappers for an existing Drizzle `Cache` |
 
 ## Notes
 
 - Transcribed from `pg/connect-effect-postgres.mdx`.
+- Corrected from the official docs: comments in the official examples also list `schema` and `casing` as options of `PgDrizzle.make()`. The config type in `drizzle-orm@1.0.0-rc.6` (`EffectDrizzlePgConfig`) accepts only `relations`, `jit`, `paramsInErrors` and `codecs`.
 - For larger applications, wrap `PgDrizzle.make({ relations })` with `Effect.provide(PgDrizzle.DefaultServices)` and expose it as a `Context.Tag` service for dependency injection.
 - `makeWithDefaults()` uses a no-op logger and no-op cache by default; use `EffectLogger.layer` / a custom `EffectCache` to opt into logging or caching.
 - Migration (v0 → v1): new driver, no v0 equivalent — Effect PostgreSQL support was added as part of the v1 release (`@effect/sql-pg` integration).
