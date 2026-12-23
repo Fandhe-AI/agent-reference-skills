@@ -51,6 +51,7 @@ console.log(response);
 ## Notes
 
 - Updated 2026-12-23: the examples use `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-file-search (`.md` twin retrieved 2026-12-23).
+
 ### Setup process
 
 A knowledge base in a vector store must exist before use. This is a hosted tool: when the model decides to use it, OpenAI calls it, retrieves from your files, and returns output.
