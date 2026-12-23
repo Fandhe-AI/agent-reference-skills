@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/account/teams/admin-api
 
 # Team Admin API: spend limits, member removal, repo blocklists, member sessions, IP allowlist, pool access
 
-Admin API routes for setting per-user spend limits, removing members, managing repository blocklists, and listing or revoking member sessions. Basic Authentication with a Team API key; also reading and replacing the team ingress IP allowlist and private worker pool access.
+Admin API routes for setting per-user spend limits, removing members, managing repository blocklists, listing or revoking member sessions, reading and replacing the team ingress IP allowlist, and private worker pool access. Basic Authentication with a Team API key.
 
 ## Signature / Usage
 
