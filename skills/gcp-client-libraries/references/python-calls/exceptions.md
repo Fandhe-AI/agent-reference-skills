@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/exceptions.py
+source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/exceptions.py
 ---
 
 # exceptions (google.api_core.exceptions)
@@ -102,10 +102,10 @@ Parenthesized values are inherited from the parent class. `Cancelled` maps to 49
 
 ## Notes
 
-- Applies to google-api-core 2.44.0 (PyPI), Python `>=3.10`. From the module-level code of `exceptions.py` (not documented in a docstring): `grpc` / `grpcio-status` are optional imports; without `grpc` the `grpc_status_code` values are `None`; without `grpcio-status` a warning asks to install it "to obtain helpful grpc error messages".
+- Applies to google-api-core 2.46.2 (PyPI), Python `>=3.10`. From the module-level code of `exceptions.py` (not documented in a docstring): `grpc` / `grpcio-status` are optional imports; without `grpc` the `grpc_status_code` values are `None`; without `grpcio-status` a warning asks to install it "to obtain helpful grpc error messages".
 - The module comments state `format_http_response_error` is replacing `from_http_status` ("We're moving away from `from_http_status`") because the former works with both sync and async responses.
 - Retry predicate relevance: `if_transient_error` (see `retry.md`) uses `InternalServerError`, `TooManyRequests` and `ServiceUnavailable`. Retrying write-style calls on these can duplicate side effects; use request IDs where the API supports them. This note is not from the docstring.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/exceptions.py (retrieved 2026-11-16; pinned at tag google-api-core-v2.44.0)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/exceptions.py (retrieved 2026-12-23; pinned at tag google-api-core-v2.46.2)
 - Snippet taken from the source above (public signatures). Blocks are fragments.
 
 ## Related

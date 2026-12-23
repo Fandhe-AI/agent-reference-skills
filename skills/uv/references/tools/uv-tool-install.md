@@ -60,9 +60,9 @@ $ uv tool install ruff@latest
 | `--compile-bytecode`, `--compile` | | Compile Python files to bytecode after installation. May also be set with `UV_COMPILE_BYTECODE`. |
 | `--link-mode` | link-mode | `clone` (default on macOS/Linux), `copy`, `hardlink` (default on Windows), `symlink` (discouraged). May also be set with `UV_LINK_MODE`. |
 | `--no-binary` | | Don't install pre-built wheels. May also be set with `UV_NO_BINARY`. |
-| `--no-binary-package` | no-binary-package | Don't install pre-built wheels for a specific package [env: `UV_NO_BINARY_PACKAGE`] |
+| `--no-binary-package` | no-binary-package | Don't install pre-built wheels for a specific package [env: `UV_NO_BINARY_PACKAGE`]. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--no-build` | | Don't build source distributions. May also be set with `UV_NO_BUILD`. |
-| `--no-build-package` | no-build-package | Don't build source distributions for a specific package [env: `UV_NO_BUILD_PACKAGE`] |
+| `--no-build-package` | no-build-package | Don't build source distributions for a specific package [env: `UV_NO_BUILD_PACKAGE`]. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--no-build-isolation` | | Disable isolation when building source distributions. May also be set with `UV_NO_BUILD_ISOLATION`. |
 | `--no-build-isolation-package` | no-build-isolation-package | Disable build isolation for a specific package |
 | `--config-setting`, `--config-settings`, `-C` | config-setting | Settings to pass to the PEP 517 build backend, as `KEY=VALUE` pairs |

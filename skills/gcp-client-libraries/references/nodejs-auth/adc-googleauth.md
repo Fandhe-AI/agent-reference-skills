@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#application-default-credentials
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#application-default-credentials
 ---
 
 # Application Default Credentials and GoogleAuth
@@ -78,14 +78,16 @@ Main methods (from `googleauth.d.ts`):
 ## Notes
 
 - This is the Google auth library used by Google Cloud client libraries (`@google-cloud/*`). It is distinct from the `google-genai` Gemini SDK (see the `google-gemini-api` skill) and from `googleapis`, the Node.js Google API Client Library for REST discovery APIs.
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`. Install with `npm install google-auth-library`.
+- `GoogleAuth#getUniverseDomain()` falls back to `googleapis.com` only when no ADC credentials are found; other errors from resolving the client are re-thrown (`googleauth.ts`).
+- For an impersonated service account credential file, the IAM Credentials endpoint is taken from the origin of `service_account_impersonation_url` (`googleauth.ts`).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`. Install with `npm install google-auth-library`.
 - Before calling an API, the API must be enabled for the project (the README's DNS example needs the DNS API).
 - Set up ADC itself (gcloud login, attached service accounts) is covered by the `gcp-foundation` skill; this page covers the library side only.
-- Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`). `keyFilename`, `keyFile`, `credentials`, `fromJSON` and `fromStream` are marked `@deprecated` in 11.3.4 because they do not validate the credential configuration; validate any configuration that comes from an external source before use.
+- Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`). `keyFilename`, `keyFile`, `credentials`, `fromJSON` and `fromStream` are marked `@deprecated` in 11.4.1 because they do not validate the credential configuration; validate any configuration that comes from an external source before use.
 - Never print or log access tokens returned by `getAccessToken()` or `getRequestHeaders()`.
 - The README example prints `res.data` (API response body, not a credential).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 

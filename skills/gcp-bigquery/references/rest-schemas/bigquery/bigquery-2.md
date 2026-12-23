@@ -331,6 +331,21 @@ version: 3
 - Remote Model Info
 - Version: v2
 
+### `Replica`
+
+- The replica metadata of the dataset. If the dataset has two or more replicas, it's considered a cross region replicated (CRR) dataset.
+- Version: v2
+
+### `ReplicaOptions`
+
+- Options set by the user when creating the replica. These include region-specific dataset values, for example default KMS key name. When a resource is replicated, the destination region's replica contains values that should be overwritten in the destination region.
+- Version: v2
+
+### `ResourcePolicyMember`
+
+- Output-only policy member strings of a Google Cloud resource's built-in identity.
+- Version: v2
+
 ### `RestrictionConfig`
 
 - Version: v2
@@ -383,6 +398,11 @@ version: 3
 ### `ScriptStatistics`
 
 - Job statistics specific to the child job of a script.
+- Version: v2
+
+### `SearchIndexingStats`
+
+- Statistics for a search indexing job. Populated as part of JobStatistics2.
 - Version: v2
 
 ### `SearchStatistics`
@@ -603,6 +623,11 @@ version: 3
 - This is used for defining User Defined Function (UDF) resources only when using legacy SQL. Users of GoogleSQL should leverage either DDL (e.g. CREATE \[TEMPORARY\] FUNCTION ... ) or the Routines API to define UDF resources. For additional information on migrating, see: https://cloud.google.com/bigquery/docs/reference/standard-sql/migrating-from-legacy-sql#differences_in_user-defined_javascript_functions
 - Version: v2
 
+### `VectorSearchIndexingStats`
+
+- Statistics for a vector search indexing job. Populated as part of JobStatistics2.
+- Version: v2
+
 ### `VectorSearchStatistics`
 
 - Statistics for a vector search query. Populated as part of JobStatistics2.
@@ -651,6 +676,7 @@ Generated from the Discovery schema (not in the official docs); values show each
   "referencedTables": "array<TableReference>",
   "reservationUsage": "array<object>",
   "schema": "TableSchema",
+  "searchIndexingStats": "SearchIndexingStats",
   "searchStatistics": "SearchStatistics",
   "sparkStatistics": "SparkStatistics",
   "statementType": "string",
@@ -663,6 +689,7 @@ Generated from the Discovery schema (not in the official docs); values show each
   "totalSlotMs": "string (int64)",
   "transferredBytes": "string (int64)",
   "undeclaredQueryParameters": "array<QueryParameter>",
+  "vectorSearchIndexingStats": "VectorSearchIndexingStats",
   "vectorSearchStatistics": "VectorSearchStatistics"
 }
 ```
@@ -706,6 +733,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "referencedRoutines": [],
   "referencedTables": [],
   "schema": {},
+  "searchIndexingStats": {},
   "searchStatistics": {},
   "sparkStatistics": {},
   "statementType": "",
@@ -718,6 +746,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "totalSlotMs": "0",
   "transferredBytes": "0",
   "undeclaredQueryParameters": [],
+  "vectorSearchIndexingStats": {},
   "vectorSearchStatistics": {}
 }
 ```
@@ -767,6 +796,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `reservationUsage[].name` | string | Reservation name or "unreserved" for on-demand resource usage and multi-statement queries. |
 | `reservationUsage[].slotMs` | string (int64) | Total slot milliseconds used by the reservation for a particular job. |
 | `schema` | TableSchema | Output only. The schema of the results. Present only for successful dry run of non-legacy SQL queries. |
+| `searchIndexingStats` | SearchIndexingStats | Output only. Search indexing specific statistics. |
 | `searchStatistics` | SearchStatistics | Output only. Search query specific statistics. |
 | `sparkStatistics` | SparkStatistics | Output only. Statistics of a Spark procedure job. |
 | `statementType` | string | Output only. The type of query statement, if valid. Possible values: \* `SELECT`: `SELECT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#select_list) statement. \* `ASSERT`: `ASSERT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/debugging-statements#assert) statement. \* `INSERT`: `INSERT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#insert_statement) statement. \* `UPDATE`: `UPDATE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#update_statement) statement. \* `DELETE`: `DELETE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. \* `MERGE`: `MERGE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language) statement. \* `TRUNCATE_TABLE`: `TRUNCATE TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/dml-syntax#truncate_table_statement) statement. \* `CREATE_TABLE`: `CREATE TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement, without `AS SELECT`. \* `CREATE_TABLE_AS_SELECT`: `CREATE TABLE AS SELECT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_statement) statement. \* `CREATE_VIEW`: `CREATE VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_view_statement) statement. \* `CREATE_MODEL`: `CREATE MODEL` (https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-create#create_model_statement) statement. \* `CREATE_MATERIALIZED_VIEW`: `CREATE MATERIALIZED VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_materialized_view_statement) statement. \* `CREATE_FUNCTION`: `CREATE FUNCTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_function_statement) statement. \* `CREATE_TABLE_FUNCTION`: `CREATE TABLE FUNCTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_table_function_statement) statement. \* `CREATE_PROCEDURE`: `CREATE PROCEDURE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_procedure) statement. \* `CREATE_ROW_ACCESS_POLICY`: `CREATE ROW ACCESS POLICY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_row_access_policy_statement) statement. \* `CREATE_SCHEMA`: `CREATE SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_schema_statement) statement. \* `CREATE_EXTERNAL_SCHEMA`: `CREATE EXTERNAL SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_schema_statement) statement. \* `CREATE_EXTERNAL_TABLE`: `CREATE EXTERNAL TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_external_table_statement) statement. \* `CREATE_SNAPSHOT_TABLE`: `CREATE SNAPSHOT TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_snapshot_table_statement) statement. \* `CREATE_SEARCH_INDEX`: `CREATE SEARCH INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_search_index_statement) statement. \* `CREATE_VECTOR_INDEX`: `CREATE VECTOR INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_vector_index_statement) statement. \* `CREATE_CONNECTION`: `CREATE CONNECTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_connection_statement) statement. \* `CREATE_DATA_POLICY`: `CREATE DATA_POLICY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_data_policy_statement) statement. \* `CREATE_PROPERTY_GRAPH`: `CREATE PROPERTY GRAPH` (https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_create_graph) statement. \* `CREATE_CAPACITY`: `CREATE CAPACITY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_capacity_statement) statement. \* `CREATE_RESERVATION`: `CREATE RESERVATION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_reservation_statement) statement. \* `CREATE_ASSIGNMENT`: `CREATE ASSIGNMENT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#create_assignment_statement) statement. \* `DROP_TABLE`: `DROP TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_statement) statement. \* `DROP_EXTERNAL_TABLE`: `DROP EXTERNAL TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_external_table_statement) statement. \* `DROP_VIEW`: `DROP VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_view_statement) statement. \* `DROP_MODEL`: `DROP MODEL` (https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-drop-model) statement. \* `DROP_MATERIALIZED_VIEW`: `DROP MATERIALIZED VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_materialized_view_statement) statement. \* `DROP_FUNCTION`: `DROP FUNCTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_function_statement) statement. \* `DROP_TABLE_FUNCTION`: `DROP TABLE FUNCTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_table_function) statement. \* `DROP_PROCEDURE`: `DROP PROCEDURE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_procedure_statement) statement. \* `DROP_SEARCH_INDEX`: `DROP SEARCH INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_search_index) statement. \* `DROP_VECTOR_INDEX`: `DROP VECTOR INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_vector_index) statement. \* `DROP_SCHEMA`: `DROP SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_schema_statement) statement. \* `UNDROP_SCHEMA`: `UNDROP SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#undrop_schema_statement) statement. \* `DROP_SNAPSHOT_TABLE`: `DROP SNAPSHOT TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_snapshot_table_statement) statement. \* `DROP_ROW_ACCESS_POLICY`: \[`DROP [ALL] ROW ACCESS POLICY\|POLICIES`\](https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_row_access_policy_statement) statement. \* `DROP_CONNECTION`: `DROP CONNECTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_connection_statement) statement. \* `DROP_DATA_POLICY`: `DROP DATA_POLICY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_data_policy) statement. \* `DROP_PROPERTY_GRAPH`: `DROP PROPERTY GRAPH` (https://cloud.google.com/bigquery/docs/reference/standard-sql/graph-schema-statements#gql_drop_graph) statement. \* `DROP_CAPACITY`: `DROP CAPACITY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_capacity_statement) statement. \* `DROP_RESERVATION`: `DROP RESERVATION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_reservation_statement) statement. \* `DROP_ASSIGNMENT`: `DROP ASSIGNMENT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#drop_assignment_statement) statement. \* `ALTER_TABLE`: `ALTER TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_table_set_options_statement) statement. \* `ALTER_VIEW`: `ALTER VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_view_set_options_statement) statement. \* `ALTER_MATERIALIZED_VIEW`: `ALTER MATERIALIZED VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_materialized_view_set_options_statement) statement. \* `ALTER_SCHEMA`: `ALTER SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_schema_set_options_statement) statement. \* `ALTER_MODEL`: `ALTER MODEL` (https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-alter-model) statement. \* `ALTER_SEARCH_INDEX`: `ALTER SEARCH INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_search_index_statement) statement. \* `ALTER_VECTOR_INDEX`: `ALTER VECTOR INDEX` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_vector_index_rebuild_statement) statement. \* `ALTER_CONNECTION`: `ALTER CONNECTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_connection_set_options_statement) statement. \* `ALTER_DATA_POLICY`: `ALTER DATA_POLICY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_data_policy_statement) statement. \* `ALTER_PROJECT`: `ALTER PROJECT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_project_set_options_statement) statement. \* `ALTER_ORGANIZATION`: `ALTER ORGANIZATION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_organization_set_options_statement) statement. \* `ALTER_BI_CAPACITY`: `ALTER BI_CAPACITY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_bi_capacity_set_options_statement) statement. \* `ALTER_CAPACITY`: `ALTER CAPACITY` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_capacity_set_options_statement) statement. \* `ALTER_RESERVATION`: `ALTER RESERVATION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#alter_reservation_set_options_statement) statement. \* `SCRIPT`: `SCRIPT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language) statement. \* `CALL`: `CALL` (https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#call) statement. \* `BEGIN_TRANSACTION`: `BEGIN TRANSACTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#begin_transaction) statement. \* `COMMIT_TRANSACTION`: `COMMIT TRANSACTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#commit_transaction) statement. \* `ROLLBACK_TRANSACTION`: `ROLLBACK TRANSACTION` (https://cloud.google.com/bigquery/docs/reference/standard-sql/procedural-language#rollback_transaction) statement. \* `EXPORT_DATA`: `EXPORT DATA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/export-statements#export_data_statement) statement. \* `EXPORT_MODEL`: `EXPORT MODEL` (https://cloud.google.com/bigquery-ml/docs/reference/standard-sql/bigqueryml-syntax-export-model) statement. \* `EXPORT_METADATA`: `EXPORT TABLE METADATA` (https://cloud.google.com/bigquery/docs/biglake-iceberg-tables-in-bigquery) statement, for BigLake Iceberg tables. \* `LOAD_DATA`: `LOAD DATA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/load-statements#load_data_statement) statement. \* `GRANT_ON_SCHEMA`: `GRANT ... ON SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. \* `GRANT_ON_TABLE`: `GRANT ... ON TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. Also used for `GRANT ... ON EXTERNAL TABLE`. \* `GRANT_ON_VIEW`: `GRANT ... ON VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. \* `GRANT_ON_PROJECT`: `GRANT ... ON PROJECT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#grant_statement) statement. \* `REVOKE_ON_SCHEMA`: `REVOKE ... ON SCHEMA` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. \* `REVOKE_ON_TABLE`: `REVOKE ... ON TABLE` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. Also used for `REVOKE ... ON EXTERNAL TABLE`. \* `REVOKE_ON_VIEW`: `REVOKE ... ON VIEW` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. \* `REVOKE_ON_PROJECT`: `REVOKE ... ON PROJECT` (https://cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language#revoke_statement) statement. |
@@ -779,6 +809,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `totalSlotMs` | string (int64) | Output only. Slot-milliseconds for the job. |
 | `transferredBytes` | string (int64) | Output only. Total bytes transferred for BigQuery Omni queries from the remote cloud back to Google Cloud. This tracks data movement over Google-managed connections (like query results). It doesn't include input data read from the external data lake (for example, S3) because that data stays within the remote cloud. |
 | `undeclaredQueryParameters` | `array<QueryParameter>` | Output only. GoogleSQL only: list of undeclared query parameters detected during a dry run validation. |
+| `vectorSearchIndexingStats` | VectorSearchIndexingStats | Output only. Vector Search indexing specific statistics. |
 | `vectorSearchStatistics` | VectorSearchStatistics | Output only. Vector Search query specific statistics. |
 
 ### `JobStatistics3` fields
@@ -1102,7 +1133,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `buildConnection` | string | Optional. Fully qualified name of the connection whose service account will be used to authenticate to private package repositories during build-time. Format: "projects/{project_id}/locations/{location_id}/connections/{connection_id}" |
 | `entryPoint` | string | Required. The name of the function defined in Python code as the entry point when the Python UDF is invoked. |
+| `extraPackageRepositories` | `array<string>` | Optional. The list of additional package repositories to search when resolving Python packages. These repositories are searched in addition to the default public PyPI. Only repositories hosted in Artifact Registry (.pkg.dev) are supported. Only pre-compiled Wheel (.whl) packages are supported from these repositories. E.g. \['https://my-region-python.pkg.dev/my-project/my-repo/simple'\] |
 | `packages` | `array<string>` | Optional. A list of Python package names along with versions to be installed. Example: \["pandas>=2.1", "google-cloud-translate==3.11"\]. For more information, see Use third-party packages (https://cloud.google.com/bigquery/docs/user-defined-functions-python#third-party-packages). |
 
 ### `QueryInfo` fields
@@ -1165,7 +1198,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `preserveNulls` | boolean | This property is deprecated. |
 | `query` | string | Required. A query string to execute, using Google Standard SQL or legacy SQL syntax. Example: "SELECT COUNT(f1) FROM myProjectId.myDatasetId.myTableId". |
 | `queryParameters` | `array<QueryParameter>` | Query parameters for GoogleSQL queries. |
-| `queryResultsFormat` | string enum | Optional. The query results format. If the value is anything other than `STRUCT_ENCODING` or unspecified: \* The schema of the results will be provided in `QueryResponse.arrowSchema` field (the Discovery text names the proto `oneof` group `results_schema`; field name corrected, see Notes). \* The results of the first page will be provided in `QueryResponse.arrowRecordBatch` field (the Discovery text names the proto `oneof` group `results`; field name corrected, see Notes). \* The `QueryResponse.rows` will not be populated. \* The `QueryResponse.schema` for `QueryResponse.rows` will also not be populated since it is the schema of the `QueryResponse.rows`. This feature is not yet available. Values: `QUERY_RESULTS_FORMAT_UNSPECIFIED`, `STRUCT_ENCODING`, `ARROW`. |
+| `queryResultsFormat` | string enum | Optional. The query results format. If the value is anything other than `STRUCT_ENCODING` or unspecified: \* The schema of the results is provided in the `QueryResponse.arrowSchema` field (the Discovery text names the proto `oneof` group `results_schema`; field name corrected, see Notes). \* The results of the first page are provided in the `QueryResponse.arrowRecordBatch` field (the Discovery text names the proto `oneof` group `results`; field name corrected, see Notes). \* The `QueryResponse.rows` is not populated. \* The `QueryResponse.schema` for `QueryResponse.rows` is not populated since it is the schema of the `QueryResponse.rows`. Preview (https://cloud.google.com/products/#product-launch-stages) Values: `QUERY_RESULTS_FORMAT_UNSPECIFIED`, `STRUCT_ENCODING`, `ARROW`. |
 | `requestId` | string | Optional. A unique user provided identifier to ensure idempotent behavior for queries. Note that this is different from the job_id. It has the following properties: 1. It is case-sensitive, limited to up to 36 ASCII characters. A UUID is recommended. 2. Read only queries can ignore this token since they are nullipotent by definition. 3. For the purposes of idempotency ensured by the request_id, a request is considered duplicate of another only if they have the same request_id and are actually duplicates. When determining whether a request is a duplicate of another request, all parameters in the request that may affect the result are considered. For example, query, connection_properties, query_parameters, use_legacy_sql are parameters that affect the result and are considered when determining whether a request is a duplicate, but properties like timeout_ms don't affect the result and are thus not considered. Dry run query requests are never considered duplicate of another request. 4. When a duplicate mutating query request is detected, it returns: a. the results of the mutation if it completes successfully within the timeout. b. the running operation if it is still in progress at the end of the timeout. 5. Its lifetime is limited to 15 minutes. In other words, if two requests are sent with the same request_id, but more than 15 minutes apart, idempotency is not guaranteed. |
 | `reservation` | string | Optional. The reservation that jobs.query request would use. User can specify a reservation to execute the job.query. The expected format is `projects/{project}/locations/{location}/reservations/{reservation}`. Forces the query to use on-demand billing when set to `none`. This requires the project or organization to have `reservation_override_mode` set to `ALLOW_ANY_OVERRIDE`. |
 | `secureContext` | SecureContext | Optional. A set of key-value pairs representing the secure context. This can be used to pass sensitive or context-specific information. They can be retrieved via the SECURE_CONTEXT() function and used to modify the run-time behavior of a query. |
@@ -1191,7 +1224,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | The resource type. |
 | `location` | string | Output only. The geographic location of the query. For more information about BigQuery locations, see: https://cloud.google.com/bigquery/docs/locations |
 | `numDmlAffectedRows` | string (int64) | Output only. The number of rows affected by a DML statement. Present only for DML statements INSERT, UPDATE or DELETE. |
-| `pageRowCount` | string (int64) | Output only. The number of rows out of `total_rows` returned in this response. This feature is not yet available. |
+| `pageRowCount` | string (int64) | Output only. The number of rows out of `total_rows` returned in this response. Preview (https://cloud.google.com/products/#product-launch-stages) |
 | `pageToken` | string | A token used for paging results. A non-empty token indicates that additional results are available. To see additional results, query the `jobs.getQueryResults` (https://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults) method. For more information, see Paging through table data (https://cloud.google.com/bigquery/docs/paging-results). |
 | `queryId` | string | Auto-generated ID for the query. |
 | `rows` | `array<TableRow>` | An object with as many results as can be contained within the maximum permitted reply size. To get any additional rows, you can call GetQueryResults and specify the jobReference returned above. |
@@ -1272,6 +1305,33 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `remoteServiceType` | string enum | Output only. The remote service type for remote model. Mutually exclusive with `endpoint` (proto `oneof remote_service`; a response contains at most one; see Notes). Values: `REMOTE_SERVICE_TYPE_UNSPECIFIED`, `CLOUD_AI_TRANSLATE_V3`, `CLOUD_AI_VISION_V1`, `CLOUD_AI_NATURAL_LANGUAGE_V1`, `CLOUD_AI_SPEECH_TO_TEXT_V2`. |
 | `speechRecognizer` | string | Output only. The name of the speech recognizer to use for speech recognition. The expected format is `projects/{project}/locations/{location}/recognizers/{recognizer}`. Customers can specify this field at model creation. If not specified, a default recognizer `projects/{model project}/locations/global/recognizers/_` will be used. See more details at recognizers (https://cloud.google.com/speech-to-text/v2/docs/reference/rest/v2/projects.locations.recognizers) |
 
+### `Replica` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `backfillCompletionTime` | string (google-datetime) | Output only. The time when the backfill was completed and replica is ready to use. |
+| `creationTime` | string (google-datetime) | Output only. The timestamp when the replica was created. For any dataset's first replica, this should be set to the dataset's creation_time. |
+| `failoverReservationUri` | string | Output only. Failover reservation ID for the replica's region if this replica is used for DR. Fully-qualified format, e.g. "projects/some-project/locations/US/reservations/some-reservation" The location portion of the format is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". |
+| `id` | string | Required. The user-visible string identifier for this dataset replica. This is generally named after the region. |
+| `location` | string | Required. The logical bigquery region where this replica is located. This is upper case if "US" or "EU", otherwise a lower case cloud region like "asia-northeast1". |
+| `primaryAssignmentCompletionTime` | string (google-datetime) | Output only. After a new primary assignment is made, this is the time that the dataset's data has been fully replicated to the replica, and after which the system will use current reads in the new primary replica. |
+| `primaryAssignmentTime` | string (google-datetime) | Output only. The time at which the replica was assigned primary. Only one replica will have this field populated at any point. |
+| `replicaOptions` | ReplicaOptions | Optional. Contains modify options on the replica such as set a kms key on the replica. |
+| `replicaState` | string enum | Output only. Gives an explicit indicator of the replica primary state. Values: `REPLICA_STATE_UNSPECIFIED`, `PRIMARY`, `SECONDARY`, `ASSIGNED_PRIMARY`, `PREVIOUSLY_ASSIGNED_PRIMARY`, `BACKFILLING`. |
+
+### `ReplicaOptions` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `defaultKmsKeyName` | string | Optional. Default KMS encryption key name. |
+
+### `ResourcePolicyMember` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `iamPolicyNamePrincipal` | string | Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` |
+| `iamPolicyUidPrincipal` | string | Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` |
+
 ### `RestrictionConfig` fields
 
 | Field | Type | Description |
@@ -1313,6 +1373,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `buildStateUpdateTime` | string (google-datetime) | Output only. The time when the build state was updated last. |
 | `errorResult` | ErrorProto | Output only. A result object that will be present only if the build has failed. |
 | `imageSizeBytes` | string (int64) | Output only. The size of the image in bytes. Populated only after the build succeeds. |
+| `installedPackages` | `array<InstalledPackage>` | Output only. The list of installed packages in the routine's execution environment. Populated only after the build succeeds. |
 
 ### `RoutineReference` fields
 
@@ -1380,6 +1441,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `evaluationKind` | string enum | Whether this child job was a statement or expression. Values: `EVALUATION_KIND_UNSPECIFIED`, `STATEMENT`, `EXPRESSION`. |
 | `stackFrames` | `array<ScriptStackFrame>` | Stack trace showing the line/column/procedure name of each frame on the stack at the point where the current evaluation happened. The leaf frame is first, the primary script is last. Never empty. |
+
+### `SearchIndexingStats` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `baseTable` | TableReference | Output only. The base table for which the search index is being created or refreshed. |
+| `indexName` | string | Output only. The name of the search index. |
 
 ### `SearchStatistics` fields
 
@@ -1598,6 +1666,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `numTotalLogicalBytes` | string (int64) | Output only. Total number of logical bytes in the table or materialized view. |
 | `numTotalPhysicalBytes` | string (int64) | Output only. The physical size of this table in bytes. This also includes storage used for time travel. This data is not kept in real time, and might be delayed by a few seconds to a few minutes. |
 | `partitionDefinition` | PartitioningDefinition | Optional. The partition information for all table formats, including managed partitioned tables, hive partitioned tables, iceberg partitioned, and metastore partitioned tables. This field is only populated for metastore partitioned tables. For other table formats, this is an output only field. |
+| `policyMember` | ResourcePolicyMember | Output only. Contains the resource identity token of the view that users can use to include in their policy bindings for authorization. This should be set only for views. |
 | `rangePartitioning` | RangePartitioning | If specified, configures range partitioning for this table. |
 | `replicas` | `array<TableReference>` | Optional. Output only. Table references of all replicas currently active on the table. |
 | `requirePartitionFilter` | boolean | Optional. If set to true, queries over this table require a partition filter that can be used for partition elimination to be specified. |
@@ -1941,6 +2010,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `inlineCode` | string | \[Pick one\] An inline resource that contains code for a user-defined function (UDF). Providing a inline code resource is equivalent to providing a URI for a file containing the same code. |
 | `resourceUri` | string | \[Pick one\] A code resource to load from a Google Cloud Storage URI (gs://bucket/path). |
 
+### `VectorSearchIndexingStats` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `baseTable` | TableReference | Output only. The base table for which the vector index is being created or refreshed. |
+| `indexName` | string | Output only. The name of the vector index. |
+
 ### `VectorSearchStatistics` fields
 
 | Field | Type | Description |
@@ -1951,7 +2027,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigquery.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261009) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigquery.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2 of `bigquery` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/bigquery.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261107) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/bigquery.v2.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Shortened from the Discovery document: the `useLegacySql` description of `QueryRequest` (`jobs.query`) ends with "When useLegacySql is set to false, the value of flattenResults is ignored; query will be run as if flattenResults is false.", the text of `JobConfigurationQuery.useLegacySql`. `QueryRequest` has no `flattenResults` field in the Discovery document or the proto; `flattenResults` is a field of `JobConfigurationQuery`, the query configuration of `jobs.insert` ("If true and query uses legacy SQL dialect, flattens all nested and repeated fields in the query results. ... For GoogleSQL queries, this flag is ignored and results are never flattened."). With `jobs.query`, `useLegacySql` selects the SQL dialect only: legacy SQL when true (the default), GoogleSQL when false.
@@ -1962,6 +2038,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the `endpoint` example of `RemoteFunctionOptions` is `https://us-east1-my_gcf_project.cloudfunctions.net/remote_add`; a Google Cloud project ID contains only lowercase letters, digits and hyphens, so the example uses `my-gcf-project` (the remote-function examples of the GoogleSQL reference in this skill use `your-project` and `myproject`).
 - Corrected from the Discovery document: the `mainClass` description of `SparkOptions` says "Exactly one of main_class and main_jar_uri field should be set for Java/Scala language type."; there is no `main_jar_uri` field in the Discovery document or the proto, and the `mainFileUri` description of the same message says "Exactly one of main_class and main_file_uri field should be set for Java/Scala language type." (`google/cloud/bigquery/v2/routine.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/routine.proto, commit `5ce0245`, retrieved 2026-11-21). Both rows use the REST JSON field names `mainClass` and `mainFileUri`; `definition_body` in the `mainFileUri` description is `Routine.definitionBody`.
 - Corrected from the Discovery document: the `queryResultsFormat` description of `QueryRequest` says the schema "will be provided in `QueryResponse.results_schema` field" and the first page "in `QueryResponse.results` field"; the same text is in the proto. In the proto, `results_schema` and `results` are the names of two `oneof` groups of `QueryResponse`, not fields: `oneof results_schema` has the single member `arrow_schema` ("Output only. Arrow schema") and `oneof results` has the single member `arrow_record_batch` ("Output only. Serialized row data in Arrow RecordBatch format."), which are `arrowSchema` and `arrowRecordBatch` in the `QueryResponse` table; both groups are marked "This feature is not yet available." (`google/cloud/bigquery/v2/job.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/job.proto, commit `5ce0245`, retrieved 2026-11-21).
+- The Discovery document (revision 20261107) marks `queryResultsFormat` and `pageRowCount` as Preview; the proto text quoted above is from the older commit.
 - Corrected from the Discovery document: the `creationTime` and `lastModifiedTime` descriptions of `RowAccessPolicy` read "The time when this row access policy was created, in milliseconds since the epoch." (likewise "was last modified"); the same text is in the REST reference (https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/rowAccessPolicies, retrieved 2026-11-21) and the proto. The fields are `google.protobuf.Timestamp` in the proto (`google/cloud/bigquery/v2/row_access_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/cloud/bigquery/v2/row_access_policy.proto, commit `5ce0245`), `format: google-datetime` in the Discovery document, and the REST reference types them as a string in the `google.protobuf.Timestamp` format, so the JSON value is an RFC 3339 timestamp string (for example `2026-01-01T00:00:00Z`), not a number of milliseconds.
 - Corrected from the Discovery document: the `TestIamPermissionsResponse.permissions` description reads "A subset of `TestPermissionsRequest.permissions` that the caller is allowed."; the same text is in the `google.iam.v1` proto, where the request message of `TestIamPermissions` is `TestIamPermissionsRequest` (`google/iam/v1/iam_policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/iam_policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

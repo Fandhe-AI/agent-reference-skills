@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#working-with-id-tokens
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#working-with-id-tokens
 ---
 
 # ID tokens (fetch and verify)
@@ -43,7 +43,7 @@ console.log(res.data);
 
 For apps secured with IAP signed headers. `OAuth2Client` throws an `Error` if verification fails. `idToken` is the value of the IAP signed header.
 
-Adapted (not in the official docs): replaced the non-existent `getIapCerts()` with `getIapPublicKeys()` (`oauth2client.d.ts` in 11.3.4), made the expected audience a required value checked before verification, and printed only the verified user ID instead of the whole ticket.
+Adapted (not in the official docs): replaced the non-existent `getIapCerts()` with `getIapPublicKeys()` (`oauth2client.d.ts` in 11.4.1), made the expected audience a required value checked before verification, and printed only the verified user ID instead of the whole ticket.
 
 ```js
 const {OAuth2Client} = require('google-auth-library');
@@ -76,19 +76,23 @@ console.log(ticket.getUserId());
 | `Impersonated#fetchIdToken(targetAudience, options?)` | `(string, FetchIdTokenOptions?) => Promise<string>` | ID token for the impersonated service account. `FetchIdTokenOptions.includeEmail` (`boolean`, required in that interface) adds the `email` and `email_verified` claims. |
 | `OAuth2Client#getIapPublicKeys()` | `() => Promise<IapPublicKeysResponse>` | Resolves to `IapPublicKeysResponse` (`pubkeys: PublicKeys`); the IAP example passes `pubkeys` as `certs` to `verifySignedJwtWithCertsAsync`. `getIapPublicKeysAsync()` and a callback overload are also declared. |
 | `OAuth2Client#verifySignedJwtWithCertsAsync(jwt, certs, requiredAudience?, issuers?, maxExpiry?)` | method, `Promise<LoginTicket>` | Verifies a signed JWT against `certs` (`Certificates \| PublicKeys`), for IAP the public keys from `getIapPublicKeys()`. `requiredAudience` (`string \| string[]`, "the audience to test the jwt against"), `issuers` ("the allowed issuers") and `maxExpiry` are optional in the signature; always pass the expected audience and the IAP issuer. |
+| `OAuth2Client#verifyIdToken({idToken, audience?, maxExpiry?})` | method, `Promise<LoginTicket>` | Verifies an ID token. `audience` defaults to the `clientId` configured on the instance when omitted; always provide either `audience` or `clientId` so the `aud` claim is verified. |
 | `LoginTicket#getUserId()` | `() => string \| null` | User ID from the verified token. `getPayload()` returns the decoded `TokenPayload` claims. |
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`. `IdTokenClient` and `IdTokenProvider` are exported from the package index.
+- The `audience` default above belongs to `verifyIdToken` only. `verifySignedJwtWithCertsAsync` does not check the audience when `requiredAudience` is omitted, so always pass it (`oauth2client.ts`).
+- A service account (`JWT`) credential cannot get an ID token in a universe other than `googleapis.com`; `fetchIdToken` throws a `RangeError` (`jwtclient.ts`).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`. `IdTokenClient` and `IdTokenProvider` are exported from the package index.
 - ID tokens are credentials: do not print or log the token returned by `fetchIdToken` or put it in logs. The README examples print the response body (`res.data`) or the verification result; a `LoginTicket` holds only the JWT envelope and the decoded claims (`loginticket.d.ts`), but the claims include PII such as `email`, so print only what you need.
-- Corrected from the official docs: original lines `const response = await oAuth2Client.getIapCerts();` (no such method in 11.3.4; `oauth2client.d.ts` declares `getIapPublicKeys()`) and `console.log(ticket)`. The `if (!expectedAudience)` check is also not in the README.
+- Corrected from the official docs: original lines `const response = await oAuth2Client.getIapCerts();` (no such method in 11.4.1; `oauth2client.d.ts` declares `getIapPublicKeys()`) and `console.log(ticket)`. The `if (!expectedAudience)` check is also not in the README.
 - Fragments: all three blocks use top-level `await`; the verification block uses an undefined `idToken`.
 - The upstream sample links in the README (`idtokens-serverless.js`, `idtokens-iap.js`, `verifyIdToken-iap.js`) point to unpinned `main` and are not reproduced.
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/impersonated.ts (pinned at tag google-auth-library-v11.3.4)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/oauth2client.ts (pinned at tag google-auth-library-v11.3.4)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/loginticket.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/impersonated.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/oauth2client.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/loginticket.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/jwtclient.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 

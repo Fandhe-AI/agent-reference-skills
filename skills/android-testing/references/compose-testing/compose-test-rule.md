@@ -19,8 +19,11 @@ interface ComposeTestRule : SemanticsNodeInteractionsProvider, TestRule {
     val mainClock: MainTestClock
     fun <T> runOnIdle(action: () -> T): T
     fun <T> runOnUiThread(action: () -> T): T
+    fun <T> runWithoutImplicitWait(block: () -> T): T
     fun waitForIdle()
-    fun waitUntil(timeoutMillis: Long = 1_000L, condition: () -> Boolean)
+    fun waitUntil(timeoutMillis: Long = 1_000, condition: () -> Boolean)
+    fun waitUntil(conditionDescription: String, timeoutMillis: Long = 1_000, condition: () -> Boolean)
+    fun hasPendingWork(): Boolean
     fun registerIdlingResource(idlingResource: IdlingResource)
     fun unregisterIdlingResource(idlingResource: IdlingResource)
 }
@@ -61,6 +64,8 @@ class MyComposeTest {
 - Artifact: `androidx.compose.ui:ui-test-junit4` (and `androidx.compose.ui:ui-test-manifest` as `debugImplementation` when using `createComposeRule()`).
 - Test methods are automatically synchronized with Compose; see `synchronization.md` for `waitForIdle` / `mainClock` details.
 - The factories documented on this page (`androidx.compose.ui.test.junit4.createComposeRule`/`createAndroidComposeRule`/`createEmptyComposeRule`) are now `@Deprecated`. Google's official migration guide states migration to the v2 factory family (`androidx.compose.ui.test.junit4.v2.createComposeRule`/`createAndroidComposeRule`/`createEmptyComposeRule`, plus rule-free `runComposeUiTest`, which default to `StandardTestDispatcher` instead of this page's `UnconfinedTestDispatcher` behavior) is "strongly recommended" for new and existing tests. See compose-testing-v2.md.
+- `runWithoutImplicitWait` and `hasPendingWork` are described in [synchronization](./synchronization.md).
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-junit4-android/1.13.1/ui-test-junit4-android-1.13.1-sources.jar (fetched 2026-12-23)
 
 ## Related
 

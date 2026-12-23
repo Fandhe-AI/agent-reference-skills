@@ -8,11 +8,43 @@ Endpoints that describe the caller and the choices available when creating an ag
 
 ## Signature / Usage
 
+A first request from this page (all operations are under Options / Props):
+
 ```bash
 curl --request GET \
   --url https://api.cursor.com/v1/me \
   -u YOUR_API_KEY:
 ```
+
+## Options / Props
+
+### API key info
+
+**GET /v1/me**
+
+Retrieve information about the API key being used for authentication.
+
+#### Response fields
+
+`apiKeyName` string — Display name of the API key.
+
+`createdAt` string — When the API key was created (ISO 8601).
+
+`userId` integer (user-scoped keys) — Numeric Grok Build user ID of the API key's owner. Omitted for service-account / team API keys, which aren't tied to a specific user.
+
+`userEmail` string (user-scoped keys) — Email address of the API key's owner.
+
+`userFirstName`, `userLastName` string (user-scoped keys)
+
+First and last name of the API key's owner, when populated.
+
+```bash
+curl --request GET \
+  --url https://api.cursor.com/v1/me \
+  -u YOUR_API_KEY:
+```
+
+**Response (user-scoped key):**
 
 ```json
 {
@@ -25,11 +57,48 @@ curl --request GET \
 }
 ```
 
+**Response (service-account key):**
+
+```json
+{
+  "apiKeyName": "Production Service Account",
+  "createdAt": "2026-04-13T18:30:00.000Z"
+}
+```
+
+### List models
+
+**GET /v1/models**
+
+Returns the recommended models you can pass to the `model.id` field on [Create An Agent](./api-endpoints-agents-runs.md#create-an-agent), along with the parameters and variants each model accepts. Model parameters use the same `model.params` shape as the [TypeScript SDK ModelSelection](https://docs.grok.com/build/agents-window/sdk/typescript#modelselection).
+
+> [!NOTE]
+>
+> To use the configured default model, omit `model` from the request body entirely. Grok Build resolves your user default model, then your team default model, then a system default.
+
+#### Response fields
+
+Each item in `items` describes one model:
+
+`id` string — Pass this value as model.id when creating an agent.
+
+`displayName` string — Human-readable name shown in the Grok Build UI.
+
+`description` string (optional) — Short description of the model.
+
+`aliases` array (optional) — Alternate IDs that resolve to the same model (for example, composer-latest).
+
+`parameters` array (optional) — Per-model parameter definitions. Each entry has an id, optional displayName, and a values array of permitted \{ value, displayName? } entries. Use these to populate model.params on the create request.
+
+`variants` array (optional) — Concrete id+params combinations the model accepts. Each entry has a params array (which may be empty), a displayName, an optional description, and an optional isDefault flag.
+
 ```bash
 curl --request GET \
   --url https://api.cursor.com/v1/models \
   -u YOUR_API_KEY:
 ```
+
+**Response:**
 
 ```json
 {
@@ -75,11 +144,35 @@ curl --request GET \
 }
 ```
 
+### List GitHub repositories
+
+**GET /v1/repositories**
+
+List GitHub repositories accessible to the authenticated user through Grok Build's GitHub App installation.
+
+> [!NOTE]
+>
+> This endpoint returns GitHub repositories only. Repositories on GitLab, Bitbucket Cloud, and Azure DevOps are not listed here, even though you can create agents against them with [Create An Agent](./api-endpoints-agents-runs.md#create-an-agent).
+>
+> GitHub Enterprise Server repositories aren't listed either. Service account API keys always get an empty list, because the endpoint reads the caller's personal GitHub connection. In both cases, create the agent with the repository URL.
+
+> [!WARNING]
+>
+> **This endpoint has strict rate limits.**
+>
+> Limit requests to **5 per minute** and **30 per hour** for each caller. Requests with a service account API key count against the service account, and requests with a user API key count against the user.
+>
+> This request can take tens of seconds to respond for users with access to many repositories.
+>
+> Make sure to handle this information not being available gracefully.
+
 ```bash
 curl --request GET \
   --url https://api.cursor.com/v1/repositories \
   -u YOUR_API_KEY:
 ```
+
+**Response:**
 
 ```json
 {
@@ -91,22 +184,10 @@ curl --request GET \
 }
 ```
 
-## Options / Props
-
-| Method and path | Purpose |
-| :-- | :-- |
-| `GET /v1/me` | API key info: `apiKeyName`, `createdAt`, and for user-scoped keys `userId`, `userEmail`, `userFirstName`, `userLastName` |
-| `GET /v1/models` | Recommended models for `model.id`: `id`, `displayName`, `description`, `aliases`, `parameters` (`id`, `displayName`, `values`), `variants` (`params`, `displayName`, `description`, `isDefault`) |
-| `GET /v1/repositories` | GitHub repositories reachable through Grok Build's GitHub App installation |
-
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-07)
 - Model IDs and display names are copied verbatim from the source; call `GET /v1/models` for the models your key can use. These are Grok Build's model parameters, distinct from the Claude API or Codex model configuration (skills `anthropic-api-core`, `openai-codex`).
-- `userId`, `userEmail`, and names are omitted for service-account / team API keys, which aren't tied to a specific user.
-- To use the configured default model omit `model` from the create request; Grok Build resolves your user default model, then your team default model, then a system default.
-- Repositories: GitHub only. GitLab, Bitbucket Cloud, Azure DevOps, and GitHub Enterprise Server repositories aren't listed even though agents can be created against them with the repository URL. Service account API keys always get an empty list because the endpoint reads the caller's personal GitHub connection.
-- Strict rate limits: 5 per minute and 30 per hour for each caller (service account requests count against the service account, user API key requests against the user). The request can take tens of seconds for users with access to many repositories; handle the information being unavailable gracefully.
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)
 
 ## Related
 

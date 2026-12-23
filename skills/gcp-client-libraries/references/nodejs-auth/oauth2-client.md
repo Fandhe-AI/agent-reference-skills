@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#oauth2
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#oauth2
 ---
 
 # OAuth2 client (OAuth2Client)
@@ -119,13 +119,16 @@ See [oauth2-tokens-api-keys.md](./oauth2-tokens-api-keys.md) for the `tokens` ev
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`.
+- In a universe other than `googleapis.com`, the default OAuth2 endpoints throw a `RangeError`; pass an explicit `endpoints.<key>` option (`oauth2AuthBaseUrl`, `oauth2TokenUrl`, `oauth2RevokeUrl`, `tokenInfoUrl`) to override (`oauth2client.ts`).
+- `verifyIdToken` uses the instance's `clientId` as the audience when `audience` is omitted; always provide one of the two (`oauth2client.ts`).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`.
 - This is the Google Cloud auth library (`google-auth-library`, used by `@google-cloud/*`). It is distinct from the `google-genai` Gemini SDK (the `google-gemini-api` skill) and from `googleapis`, the Node.js Google API Client Library for REST discovery APIs.
 - Adapted from the official docs: original lines ``console.log(`Code is ${code}`);``, `console.log(tokenInfo);`, `const open = require('open');` and `open(authorizeUrl, {wait: false}).then(cp => cp.unref());`; the original `generateAuthUrl({access_type: 'offline', scope: ...})` call sets no `state`, the callback exchanges any received `code`, and the server uses `.listen(3000, () => {` (all interfaces). `state` is a documented `GenerateAuthUrlOpts` field (`oauth2client.d.ts`). Treat authorization codes, refresh tokens and access tokens as secrets; never log them.
 - The downloaded `oauth2.keys.json` contains the OAuth client secret. Keep it out of source control.
 - `open` and `server-destroy` are third-party npm packages used by the sample, not part of this library. Not stated in the source: `open` 11.0.4 is an ES module package (`"type": "module"`), and on Node.js 24 `require('open')` returns the module namespace object rather than the function (checked locally), which is why the example uses `import()`.
 - The README's separate "Retrieve access token" snippet (`oauth2Client.getToken(code)` then `setCredentials(tokens)`) is not reproduced: it passes the whole response where the complete example passes `r.tokens`.
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/oauth2client.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 

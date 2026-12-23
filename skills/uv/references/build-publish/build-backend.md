@@ -10,14 +10,14 @@ The uv build backend (`uv_build`) is a native PEP 517 build backend that transfo
 
 ```toml
 [build-system]
-requires = ["uv_build>=0.13.13,<0.14"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 ```
 
 To create a new project that uses the uv build backend, use `uv init`:
 
 ```console
-$ uv init --build-backend uv
+$ uv init
 ```
 
 ## Choosing a build backend
@@ -33,10 +33,12 @@ The build backend is published as a separate package (`uv_build`) that is optimi
 
 ## Notes
 
-- The upstream concept page shows plain `uv init`. Unless the packaged-init preview feature is enabled, `uv init` creates an application without a `[build-system]`; `--build-backend` implicitly sets `--package` (per the CLI reference), so pass `--build-backend uv` (or `--package` / `--lib`).
-
+- Applications are packaged by default since v0.12; with `--no-package` the project has no build system (see [uv init](../project-commands/uv-init.md)).
 - The uv build backend follows the same versioning policy as uv. Including an upper bound on the `uv_build` version ensures that your package continues to build correctly as new versions are released.
 - Changed in 0.13.0: no breaking changes to the configuration of the uv build backend. If your `[build-system]` table includes an upper bound on `uv_build`, update it to allow 0.13, e.g., `uv_build>=0.13.0,<0.14`.
+- Changed in 0.14.0: `uv_build` checks console and GUI script names when building wheels. Names can contain only letters, numbers, `.`, `-`, and `_`, and names consisting entirely of periods are invalid. There is no opt-out.
+- Changed in 0.14.0: for a project that requires `uv_build<0.14`, uv may not use the bundled backend and may need to download an older one, which can cause offline builds to fail. To use the bundled backend, allow `uv_build` 0.14 in `[build-system]`.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/docs/concepts/build-backend.md, https://github.com/astral-sh/uv/blob/0.14.0/docs/concepts/projects/init.md, https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
@@ -45,3 +47,4 @@ The build backend is published as a separate package (`uv_build`) that is optimi
 - [Build backend settings](./build-backend-settings.md)
 - [uv build](./uv-build.md)
 - [Breaking changes in 0.13.0](../getting-started/breaking-changes-0-13.md)
+- [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md)

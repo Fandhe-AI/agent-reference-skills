@@ -101,14 +101,14 @@ skills/aws-rds-aurora/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`dsql` 2018-05-10・`pi` 2018-02-27・`rds-data` 2018-08-01・`rds` 2014-10-31）
-- IAM アクション・リソース型・condition key（`references/iam-actions/`、`list_dsql.html`・`list_pi.html`・`list_rds.html`・`list_rds-data.html`・`list_rds-db.html`）と operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`dsql` 2018-05-10・`pi` 2018-02-27・`rds-data` 2018-08-01・`rds` 2014-10-31）
+- IAM アクション・リソース型・condition key（`references/iam-actions/`、`list_dsql.html`・`list_pi.html`・`list_rds.html`・`list_rds-data.html`・`list_rds-db.html`）と operation ページの「IAM actions」行（`dsql`・`pi`・`rds-data`・`rds`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - `iam-actions/dsql.md` のポリシー例: Amazon Aurora DSQL User Guide `security_iam_id-based-policy-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
 - `iam-actions/rds-1.md`・`rds-2.md` のポリシー例: Amazon RDS User Guide `security_iam_id-based-policy-examples-create-and-modify-examples` の Markdown twin、取得 2026-12-01（CC BY-SA 4.0、コードは MIT-0）
 - `iam-actions/rds-db.md` のポリシー例: Amazon RDS User Guide `UsingWithRDS.IAMDBAuth.IAMPolicy` の Markdown twin、取得 2026-12-14（CC BY-SA 4.0、コードは MIT-0）
 - `iam-actions/rds-data.md` のポリシー例: Amazon Aurora User Guide `data-api.access` の Markdown twin、取得 2026-12-14（CC BY-SA 4.0、コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）に載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

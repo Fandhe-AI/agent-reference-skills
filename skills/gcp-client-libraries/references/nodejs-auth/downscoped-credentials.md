@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#downscoped-client
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#downscoped-client
 ---
 
 # Downscoped credentials (DownscopedClient)
@@ -112,12 +112,13 @@ console.log(downloadFile.toString('utf8'));
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`. `DownscopedClient` and `CredentialAccessBoundary` are exported from the package index. `availabilityCondition` also accepts optional `title` and `description`, and a Credential Access Boundary holds at most 10 access boundary rules (`MAX_ACCESS_BOUNDARY_RULES_COUNT`) (`downscopedclient.d.ts`).
+- The downscoped client takes the source credential's universe domain unless `universe_domain` / `universeDomain` is passed. A value that differs from the source credential's universe throws a `RangeError`, and the STS endpoint is `https://sts.<universe domain>/v1/token` (`downscopedclient.ts`).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`. `DownscopedClient` and `CredentialAccessBoundary` are exported from the package index. `availabilityCondition` also accepts optional `title` and `description`, and a Credential Access Boundary holds at most 10 access boundary rules (`MAX_ACCESS_BOUNDARY_RULES_COUNT`) (`downscopedclient.d.ts`).
 - Do not print or log `refreshedAccessToken.token`; send it to the consumer only through a secure authenticated channel. The consumer example prints downloaded object contents.
 - Adapted from the official docs: original fragments `customer-a)\``, `credentialAccessBoundary: cab`, `access_token = refreshedAccessToken.token;`, `expiry_date = refreshedAccessToken.expirationTime;` and `main().catch(console.error);`, and `const downloadFile = await storage` (`File#download()` resolves to `DownloadResponse = [Buffer]` in `@google-cloud/storage` 9.0.0 `build/cjs/src/file.d.ts`, so `downloadFile.toString('utf8')` called `Array#toString`).
 - Fragments: both blocks use top-level `await`; the consumer block uses `cabClient` from the broker block.
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/downscopedclient.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/downscopedclient.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 - Source: https://www.npmjs.com/package/@google-cloud/storage/v/9.0.0 (`build/cjs/src/file.d.ts`, `DownloadResponse`; used only to check the `download()` return type)
 
 ## Related

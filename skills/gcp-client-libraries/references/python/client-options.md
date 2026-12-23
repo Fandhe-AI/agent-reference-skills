@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/client_options.py
+source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/client_options.py
 ---
 
 # ClientOptions
@@ -29,6 +29,10 @@ class ClientOptions(object):
     ): ...
 
 def from_dict(options: Mapping[str, object]) -> ClientOptions: ...
+
+def normalize_client_options(
+    client_options: ClientOptions | Mapping[str, Any] | None,
+) -> ClientOptions | None: ...
 ```
 
 ### Pass an object
@@ -77,13 +81,14 @@ client = ImageAnnotatorClient(
 ## Notes
 
 - Raises `ValueError` if both `client_cert_source` and `client_encrypted_cert_source` are provided, or both `credentials_file` and `api_key`. From the function bodies of `from_dict` and `ClientOptions.__init__` in `client_options.py` (not documented in the docstrings): `from_dict` raises `ValueError` ("ClientOptions does not accept an option '<key>'") for an unknown key, and `__init__` emits a `DeprecationWarning` when `credentials_file` is passed.
+- `normalize_client_options` returns a shallow copy of a `ClientOptions`, builds one from a `Mapping` (through `from_dict`), or returns `None`. It raises `TypeError` for any other type and `ValueError` for an unrecognized option name in a mapping.
 - Docstring security warning: if you accept a credential configuration (JSON/file/stream) from an external source, validate it before passing it to any Google API or client library; an unvalidated configuration can compromise your systems. See https://cloud.google.com/docs/authentication/external/externally-sourced-credentials.
 - Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`).
 - Fragments: `client_cert_bytes` / `client_private_key_bytes` are undefined in the docstring example and `get_client_cert` is reused undefined in the mapping example; the signature block is the verbatim `def` with `: ...` bodies.
-- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/client_options.py (signature and docstring examples). Examples use the `google-cloud-vision` client name as in the docstring.
+- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/client_options.py (signature and docstring examples). Examples use the `google-cloud-vision` client name as in the docstring.
 - Behavior of a handwritten `google-cloud-core` client with these options is in `cloud-core-client.md`. Universe handling in `universe-domain.md`; tracing in `opentelemetry-tracing.md`.
-- Applies to google-api-core 2.44.0.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.44.0/packages/google-api-core/google/api_core/client_options.py (retrieved 2026-11-16; pinned at tag google-api-core-v2.44.0, Apache 2.0)
+- Applies to google-api-core 2.46.2.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-api-core-v2.46.2/packages/google-api-core/google/api_core/client_options.py (retrieved 2026-12-23; pinned at tag google-api-core-v2.46.2, Apache 2.0)
 
 ## Related
 

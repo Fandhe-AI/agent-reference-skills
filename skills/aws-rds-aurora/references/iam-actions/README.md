@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `dsql` | IAM actions of Amazon Aurora DSQL (31 actions, 2 resource types, 6 condition keys) | [dsql.md](dsql.md) |
+| `dsql` | IAM actions of Amazon Aurora DSQL (33 actions, 2 resource types, 6 condition keys) | [dsql.md](dsql.md) |
 | `pi` | IAM actions of AWS Performance Insights (14 actions, 2 resource types, 4 condition keys) | [pi.md](pi.md) |
 | `rds` (part 1/2) | IAM actions of Amazon RDS (178 actions, 25 resource types, 31 condition keys) | [rds-1.md](rds-1.md) |
 | `rds` (part 2/2) | IAM actions of Amazon RDS (178 actions, 25 resource types, 31 condition keys) | [rds-2.md](rds-2.md) |

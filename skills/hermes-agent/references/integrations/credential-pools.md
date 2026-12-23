@@ -108,8 +108,8 @@ Pool state lives in `~/.hermes/auth.json` under `credential_pool`; strategies in
 - Delegated subagents share the parent's pool for the same provider; different provider loads that provider's own pool.
 - Env-borrowed secrets are reference-only at the `auth.json` boundary (metadata and a non-reversible fingerprint persisted, not the raw key); manual and Hermes-owned OAuth entries keep durable tokens. Auto-seeded entries are pruned when the env var is removed; manual entries are never auto-pruned.
 - OAuth refreshes across processes are serialized through a file lock on `auth.json`.
-- Implementation modules: `agent/credential_pool.py`, `agent/credential_pool_admin.py`, `agent/credential_pool_model_cooldowns.py`, `hermes_cli/auth_commands.py`, `hermes_cli/runtime_provider.py`, `agent/turn_api_error.py`.
-- Source: https://hermesagent.com/docs/user-guide/features/credential-pools (pinned to v1.0.3, retrieved 2026-12-13)
+- Implementation modules: `agent/credential_pool/`, `agent/credential_pool_admin.py`, `agent/credential_pool_model_cooldowns.py`, `hermes_cli/auth_commands.py`, `hermes_cli/runtime_provider.py`, `agent/turn_api_error.py`.
+- Source: https://hermesagent.com/docs/user-guide/features/credential-pools (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ## Related
 

@@ -94,15 +94,18 @@ After either override, call the client as in the default case (`analyze_sentimen
 - All code blocks other than the `use` blocks are fragments of an async function returning `anyhow::Result<()>`.
 - API keys: only some Cloud APIs support them; the rest require full credentials. An API key associates the request with a project for billing and quota. Keep keys secure in storage and transmission. Read the API key best practices before using them.
 - From the source of `api_key_credentials.rs` (not stated in a doc comment): the public `Builder` is `#[derive(Debug)]` and holds the key as `api_key: String`, so the `Debug` output (`{:?}`) of the API key builder can contain the key. Do not log or print the builder.
-- Impersonation: you start with an authenticated principal (user or service account) and request short-lived credentials for the target service account. It is more secure than downloading a key for the target account, since no key is held on disk or in memory. The `Builder` also has `with_delegates`, `with_scopes`, `with_quota_project_id` and `with_lifetime` (google-cloud-auth 1.19.0 source).
+- Impersonation: you start with an authenticated principal (user or service account) and request short-lived credentials for the target service account. It is more secure than downloading a key for the target account, since no key is held on disk or in memory. The `Builder` also has `with_delegates`, `with_scopes`, `with_quota_project_id` and `with_lifetime` (google-cloud-auth 1.20.0 source).
+- google-cloud-auth 1.20.0 adds `Credentials::try_universe_domain()`, which returns an error when the universe domain cannot be determined (`Ok(None)` for credentials with no universe, for example anonymous), and deprecates `universe_domain()` (`credentials.rs`).
+- The impersonated `Builder` also has `with_universe_domain`; a value set there overrides the `universe_domain` from the input JSON or the source credentials (`impersonated.rs`).
 - Other credential types in `google_cloud_auth::credentials`: `anonymous::Builder` (no authentication needed), `external_account::Builder` (Workload Identity Federation), `service_account` (initialize from a service account key).
 - Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`).
 - Source inconsistency: in the twin's "More Information" list, the "Service Accounts" link points to the impersonated `Builder` docs page, not a service-account page.
-- Applies to google-cloud-auth 1.19.0 (crates.io), whose `Cargo.toml` requires Rust 1.91.0.
+- Applies to google-cloud-auth 1.20.0 (crates.io), whose `Cargo.toml` requires Rust 1.93.0.
 - Source: https://docs.cloud.google.com/rust/docs/override-default-authentication (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-auth/1.19.0/source/src/credentials/impersonated.rs (retrieved 2026-11-16; google-cloud-auth 1.19.0)
-- Source: https://docs.rs/crate/google-cloud-auth/1.19.0/source/src/credentials/api_key_credentials.rs (retrieved 2026-11-16; google-cloud-auth 1.19.0)
-- Source: https://docs.rs/crate/google-cloud-auth/1.19.0/source/Cargo.toml (retrieved 2026-11-16; google-cloud-auth 1.19.0)
+- Source: https://docs.rs/crate/google-cloud-auth/1.20.0/source/src/credentials/impersonated.rs (retrieved 2026-12-23; google-cloud-auth 1.20.0)
+- Source: https://docs.rs/crate/google-cloud-auth/1.20.0/source/src/credentials/api_key_credentials.rs (retrieved 2026-12-23; google-cloud-auth 1.20.0)
+- Source: https://docs.rs/crate/google-cloud-auth/1.20.0/source/Cargo.toml (retrieved 2026-12-23; google-cloud-auth 1.20.0)
+- Source: https://docs.rs/crate/google-cloud-auth/1.20.0/source/src/credentials.rs (retrieved 2026-12-23; google-cloud-auth 1.20.0)
 
 ## Related
 
