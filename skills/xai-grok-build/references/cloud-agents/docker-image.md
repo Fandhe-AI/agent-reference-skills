@@ -64,6 +64,7 @@ This flow is in private beta for Enterprise teams. To request access, contact yo
 
 ## Notes
 
+- `"start": "sudo service docker start"` runs inside the Cloud Agent environment each time an agent starts, not on your own machine.
 - Source: https://docs.grok.com/build/agents-window/cloud-agent/docker-image (retrieved 2026-12-23)
 
 ## Related
