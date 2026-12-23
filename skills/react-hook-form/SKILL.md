@@ -17,7 +17,7 @@ React Hook Form v7 の全 API ドキュメントを網羅したスキル。
 ## 対象バージョン
 
 - ライブラリ: react-hook-form v7.94.0（GitHub Releases の latest stable、2026-12-18 公開。v8.0.0-beta.6 は prerelease のため対象外）
-- ドキュメント原本: GitHub `react-hook-form/documentation` の master commit `7126dbe`（2026-12-22、現行リリースタグは v1〜v3 のみのため commit pin）、2026-12-23 取得。変更のあったページのみ再取得し、他ページの `source` 注記は旧 pin（`c0511c9` / `522f555`）のまま（該当ページに docs の差分なし）。docs 再設計後の構成（`/advanced-usage/<slug>`、`/integrations/<slug>`）に追従
+- ドキュメント原本: GitHub `react-hook-form/documentation` の master commit `7126dbe`（2026-12-22、現行リリースタグは v1〜v3 のみのため commit pin）、2026-12-23 取得。変更のあったページのみ再取得し、他ページの `source` 注記は旧 pin（`c0511c9` / `522f555`）のまま（掲載内容に影響する docs の差分なし。例外の `references/api/useformcontext.md` は、`useLens` の案内を `useForm.select` へ差し替える docs の変更が未リリースのため未追従）。docs 再設計後の構成（`/advanced-usage/<slug>`、`/integrations/<slug>`）に追従
 - `useForm.select` は 7.95.0 予定の未リリース API のため未収録
 - 参照先: https://react-hook-form.com（`/docs/...`、`/get-started`、`/ts`、`/advanced-usage`、`/dev-tools`）
 - `ErrorMessage` は v7.88 から本体内蔵。`FormState`（旧 `FormStateSubscribe`）のファイル名は `formstatesubscribe.md` を維持

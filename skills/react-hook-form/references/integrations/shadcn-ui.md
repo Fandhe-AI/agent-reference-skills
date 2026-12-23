@@ -133,7 +133,7 @@ Earlier versions of the shadcn/ui guide used `Form`, `FormField`, `FormItem`, `F
 
 That `Form` only provides form context. It is not React Hook Form's own [`Form` component](../api/useform-form.md), which can send values to an endpoint or Server Action.
 
-See the dedicated[Zod guide](./zod.md), [`Controller`](../api/controller.md), and [`FormProvider`](../api/formprovider.md).
+See the dedicated [Zod guide](./zod.md), [`Controller`](../api/controller.md), and [`FormProvider`](../api/formprovider.md).
 
 ## Notes
 
