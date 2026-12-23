@@ -21,7 +21,7 @@ TypeScript 向け LLM アプリ開発ツールキット `ai`（AI SDK Core / UI 
 - サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10、7.1.19 追従分は 2026-12-24）。各ページの `source:` は版なしの `ai-sdk.dev` パス
 - 7.1.19 で本文が変わらなかったページの Notes の `Source: ... (ai@7.0.173)` / `(ai@7.1.4, ...)` は未更新のまま（内容は 7.1.19 と同一）
 - **harness 系ページは未追従**: `references/workflow-harnesses/` の `harness-*.md`・`harnesses-overview.md`・`claude-code-harness.md`・`codex-harness.md`・`workflow-utilities.md` と `scripts/install.md` の Harness 節は 7.1.4（`@ai-sdk/harness` 1.0.206）時点の内容で、harness v2 には未対応
-- 未収録・未追従のプロバイダー: xai / azure / google-vertex / groq / deepgram / elevenlabs / klingai など個別ページを持たないものの 7.1 系の変更、7.1.19 で増えた Inworld / Meta / deAPI / Membase と OpenAI 互換 5 件の詳細（索引ページに名前と URL のみ）
+- 未収録・未追従のプロバイダー: xai / azure / google-vertex / groq / deepgram / elevenlabs / klingai など個別ページを持たないものの 7.1 系の変更、7.1.19 で増えた Inworld / Meta / deAPI と OpenAI 互換 5 件の詳細（索引ページに名前と URL のみ）
 
 ## ディレクトリ構成
 

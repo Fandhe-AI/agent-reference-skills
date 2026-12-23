@@ -58,6 +58,7 @@ Returns a middleware object that merges the default settings with the parameters
 ## Notes
 
 - To apply default system instructions, use `defaultInstructionsMiddleware`.
+- Adapted (not in the official docs): the `gateway` import is added to the second example.
 - Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/default-settings-middleware (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
