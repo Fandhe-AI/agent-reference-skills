@@ -60,10 +60,10 @@ skills/gcp-databases-relational/
     cloud-sql-operations/         # メンテナンス・import / export・ロギング・モニタリング・System insights・Cloud SQL Studio・トラブルシューティング
       README.md
       <page>.md                   # 例: maintenance.md / import-export-sql.md / logging.md / troubleshooting.md
-    cloud-sql-mysql/              # Cloud SQL for MySQL 固有: 機能・ユーザー・IAM 認証・レプリケーション・マイナーバージョンアップグレード
+    cloud-sql-mysql/              # Cloud SQL for MySQL 固有: 機能・ユーザー・IAM 認証・レプリケーション・マイナー更新・blue-green・XtraBackup 移行
       README.md
       <page>.md                   # 例: features.md / users.md / replication.md / upgrade-minor-db-version.md
-    cloud-sql-sqlserver/          # Cloud SQL for SQL Server 固有: エディション・Managed AD・TDE・HA・CDC・tempdb
+    cloud-sql-sqlserver/          # Cloud SQL for SQL Server 固有: エディション・Managed AD・CMAD・MSDTC・TDE・HA・CDC・tempdb
       README.md
       <page>.md                   # 例: editions-intro.md / ad.md / about-tde.md / enable-cdc.md
     alloydb-overview/             # AlloyDB の概要・マシンタイプ・バージョン・クォータ・クラスター / インスタンス作成・設定
@@ -154,8 +154,8 @@ skills/gcp-databases-relational/
 | Cloud SQL のバックアップ（標準 / 拡張）・PITR・復元（別インスタンス / 別プロジェクト / 削除済み） | cloud-sql-backup-recovery | [references/cloud-sql-backup-recovery/README.md](references/cloud-sql-backup-recovery/README.md) |
 | Cloud SQL の PITR を有効化（`--enable-point-in-time-recovery`・`--retained-transaction-log-days`、作成時のフラグ） | cloud-sql-instances、cloud-sql-backup-recovery | [references/cloud-sql-instances/create-instance.md](references/cloud-sql-instances/create-instance.md)、[references/cloud-sql-backup-recovery/pitr.md](references/cloud-sql-backup-recovery/pitr.md) |
 | メンテナンスウィンドウ・SQL ダンプの import / export・ログ・モニタリング・System insights・Cloud SQL Studio・トラブルシューティング | cloud-sql-operations | [references/cloud-sql-operations/README.md](references/cloud-sql-operations/README.md) |
-| Cloud SQL for MySQL 固有の機能・ユーザー・IAM 認証・レプリケーション（binary log）・マイナーバージョン更新 | cloud-sql-mysql | [references/cloud-sql-mysql/README.md](references/cloud-sql-mysql/README.md) |
-| Cloud SQL for SQL Server 固有のエディション・Managed AD（Windows 認証）・TDE・HA・CDC・tempdb | cloud-sql-sqlserver | [references/cloud-sql-sqlserver/README.md](references/cloud-sql-sqlserver/README.md) |
+| Cloud SQL for MySQL 固有の機能・ユーザー・IAM 認証・レプリケーション（binary log）・マイナーバージョン更新・blue-green deployments・XtraBackup 物理ファイル移行 | cloud-sql-mysql | [references/cloud-sql-mysql/README.md](references/cloud-sql-mysql/README.md) |
+| Cloud SQL for SQL Server 固有のエディション・Managed AD / CMAD（Windows 認証）・MSDTC・TDE・HA・CDC・tempdb | cloud-sql-sqlserver | [references/cloud-sql-sqlserver/README.md](references/cloud-sql-sqlserver/README.md) |
 | AlloyDB の概要・アーキテクチャ・マシンタイプ・バージョン・クォータ・クラスター / primary / read pool の作成と設定 | alloydb-overview | [references/alloydb-overview/README.md](references/alloydb-overview/README.md) |
 | AlloyDB への接続（private services access / PSC）・Auth Proxy・Language Connectors・IAM 認証 | alloydb-connect-security | [references/alloydb-connect-security/README.md](references/alloydb-connect-security/README.md) |
 | AlloyDB の IAM database authentication の設定（`alloydb.iam_authentication` フラグ・`roles/alloydb.databaseUser`・`gcloud alloydb users create --type=IAM_BASED` / `IAM_GROUP`・`GRANT`） | alloydb-connect-security | [references/alloydb-connect-security/manage-iam-auth.md](references/alloydb-connect-security/manage-iam-auth.md) |
@@ -200,11 +200,12 @@ skills/gcp-databases-relational/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 取得日: 2026-11-16 / 2026-12-24（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。原文全体を照合したページだけ日付を 2026-12-24 に更新したため混在する。部分的な追記は別の Source 行に取得日を記す）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery、取得 2026-11-14 / 2026-12-01 / 2026-12-23）。他の 22 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - Cloud SQL の 3 エンジンで共通のページは PostgreSQL 版から 1 度だけ収録している。MySQL / SQL Server に固有の差分は `cloud-sql-mysql` / `cloud-sql-sqlserver`。共通ページ内の PostgreSQL 固有の記述（`psql`・`pg_*`・PostgreSQL のロールなど）をそのまま他エンジンへ当てはめない
 - Database Migration Service は PostgreSQL → Cloud SQL の移行を中心に収録（他ソース・Oracle 変換などの詳細は gcloud / REST の機械生成分を参照）
-- 料金ページ・リリースノートは未収録。公式ページを確認する
+- 料金ページ・リリースノート（一覧ページ）は未収録。公式ページを確認する
 - gcloud は頻繁に更新される。新しいバージョンのフラグは `gcloud help` と公式 reference で確認する
