@@ -90,7 +90,8 @@ Single-name entries (module: names):
 - `hermes_state` is no longer a whole-module entry: it is deprecated (removed in v0.27.0) and only the names listed in the table above remain allowed; use the `persistence` storage interface modules (whole-module entries above) instead. `hermes_state_registry` (`acquire`, `release`, `release_or_close`) and `hermes_time` (`deadline_clock`) are single-name entries.
 - Standard library, third-party packages, the plugin's own modules and imports under `if TYPE_CHECKING:` are never flagged.
 - Adapted from the official docs: the Signature / Usage import is borrowed from the Delegation Provider Plugins page (the public API page has no code block).
-- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.8 adds `hermes_secret_port` (whole module) and `agent.estop.check_paused` (hold new work while Hermes is paused) to the public surface.
+- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

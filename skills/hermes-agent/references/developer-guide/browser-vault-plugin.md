@@ -83,7 +83,8 @@ Isolation rules (Hermes wraps every plugin backend in a core-owned adapter):
 - Raise exceptions with fixed diagnostics; never put credential values or response bodies in them. Never expose a model-facing tool that returns a password.
 - Page backends: when `has_page(task_id)` is true, the vault reads the origin, inspects the form and writes the password through `evaluate` instead of CDP. A `secret=True` script arrives wrapped; send it only over loopback or HTTPS, never follow a redirect with it, never log it. The same provenance rule applies and registration is refused under `plugins.isolation: host`.
 - These rules are an API contract, not a sandbox: an in-process plugin is ordinary Python.
-- Source: https://hermesagent.com/docs/developer-guide/browser-vault-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- `evaluate` must return plain JSON data (`None`, bool, finite number, string, list, or dict with string keys); the vault refuses any other value.
+- Source: https://hermesagent.com/docs/developer-guide/browser-vault-plugin (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

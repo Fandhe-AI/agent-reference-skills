@@ -72,7 +72,8 @@ Config keys:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle (pinned to v1.0.3, retrieved 2026-12-13)
+- A person's stop drops delivery for the session's still-running background units before interrupting them (`auto_resume.supersede_for_session`): the late outcome is saved but queues nothing and is not replayed at boot. `delegate_task(action='stop')` stops one child without that drop.
+- Source: https://hermesagent.com/docs/developer-guide/gateway-session-lifecycle (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - `get_or_create_session()` priority: `suspended=True` -> new `session_id`; `resume_pending=True` -> keep existing; otherwise return existing and bump `updated_at`.
 - `session_id` format: `YYYYMMDD_HHMMSS_<8hex>`. `sessions.json` maps `session_key` -> entry metadata; SQLite (the storage interface's `sessions` and `messages` repositories) is the canonical transcript store.
 - Key rules: DMs always include `chat_id` when present; group sessions append `participant_id` (`user_id_alt` or `user_id`) when `group_sessions_per_user`; threads are shared by default. WhatsApp identifiers are canonicalized (`canonical_whatsapp_identifier()`).
