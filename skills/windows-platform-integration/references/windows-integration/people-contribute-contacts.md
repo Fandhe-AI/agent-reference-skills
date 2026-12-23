@@ -4,7 +4,22 @@ Store an app's contacts in Windows so they can appear as suggestions in the Peop
 
 ## Signature / Usage
 
-Create a `UserDataAccount` for the People contract:
+Before running any of the code below, get the user's explicit consent in your app's own UI, and keep the sync setting off until the user agrees. A non-null `ContactStore` shows only that the store is available, not that the user consented. Then honor the setting, and clear contacts when it is off:
+
+```csharp
+// Provide a setting to disable sync
+if (this.ShouldSyncContactsWithWindows)
+{
+    await SyncContactsAsync();
+}
+else
+{
+    // Clear contacts if the user disables sync
+    await ClearWindowsContactsAsync();
+}
+```
+
+When the setting is on, sync with the steps below. First create a `UserDataAccount` for the People contract:
 
 ```csharp
 UserDataAccountStore udas =
@@ -43,21 +58,6 @@ foreach (var appContact in AppContacts)
   };
 
   await this.contactList.SaveContactAsync(cont);
-}
-```
-
-Before storing contacts, get the user's explicit consent in your app's own UI, and keep the sync setting off until the user agrees. A non-null `ContactStore` shows only that the store is available, not that the user consented. Then honor the setting, and clear contacts when it is off:
-
-```csharp
-// Provide a setting to disable sync
-if (this.ShouldSyncContactsWithWindows)
-{
-    await SyncContactsAsync();
-}
-else
-{
-    // Clear contacts if the user disables sync
-    await ClearWindowsContactsAsync();
 }
 ```
 

@@ -4,6 +4,8 @@ Make an app's contacts appear in the suggestions row at the top of the Windows S
 
 ## Signature / Usage
 
+Before running any of the code below, get the user's explicit consent to store contacts; see [Contribute contacts to Windows](./people-contribute-contacts.md).
+
 The how-to page has no code. Snippet taken from https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/people-contribute-contacts (steps 1 and 2: account and contacts).
 
 ```csharp
@@ -50,12 +52,14 @@ ContactAnnotationStore annotationStore = await
 this.contactAnnotationList = await annotationStore.CreateAnnotationListAsync(uda.Id);
 ```
 
-Adapted (not in the official docs): the loop body referred to `topAppContact`; renamed to the loop variable `appContact`.
+Adapted (not in the official docs): the loop body referred to `topAppContact`; renamed to the loop variable `appContact`. A null check skips contacts that aren't found in the list.
 
 ```csharp
 foreach (var appContact in topAppContacts)
 {
   Contact contact = await list.GetContactFromRemoteIdAsync(appContact.RemoteID);
+  if (contact is null) continue; // not stored, or already removed
+
   var annotation = new ContactAnnotation
   {
     ContactId = contact.Id,
@@ -78,8 +82,7 @@ foreach (var appContact in topAppContacts)
 ## Notes
 
 - Steps: create a `UserDataAccount` for the People contract, grant Windows read access, store contacts in the `ContactStore`, then add a `ContactAnnotation` with `Share` and `Rank` for each top contact.
-- Get the user's explicit consent before storing contacts; see [Contribute contacts to Windows](./people-contribute-contacts.md).
-- Adapted: in the annotation loop, `topAppContact` was renamed to `appContact`; `list` and `rank` are assumed to be defined by the surrounding code.
+- Adapted: in the annotation loop, `topAppContact` was renamed to `appContact` and a null check was added after the lookup; `appContact.RemoteID` is a property of your app's own model; `list` and `rank` are assumed to be defined by the surrounding code.
 - Storing contacts only makes them eligible as suggested share targets; it does not send or receive share content (see [share-sheet-send](./share-sheet-send.md) / [share-sheet-receive](./share-sheet-receive.md)). Distinct from Apple's share sheet and Android's Sharesheet APIs.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/windows-integration/integrate-sharesheet-contacts (ms.date 2026-10-19; fetched 2026-12-23).
 

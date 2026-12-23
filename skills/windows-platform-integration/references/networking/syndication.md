@@ -99,8 +99,8 @@ public static class FeedReader
 | `SyndicationClient()` / `SyndicationClient(PasswordCredential)` | constructor | Creates a client, optionally with credentials for an authenticated feed endpoint. |
 | `BypassCacheOnRetrieve` | `bool` | Skips the HTTP cache when retrieving the feed. |
 | `Timeout` | `uint` | Milliseconds to wait before an asynchronous operation fails as timed out. |
-| `MaxResponseBufferSize` | property | Limits the buffered response; larger responses fail instead of being buffered without a practical bound. |
-| `ServerCredential` / `ProxyCredential` | property | Credentials for the feed server / proxy; configure before retrieving. |
+| `MaxResponseBufferSize` | `uint` | Limits the buffered response; larger responses fail instead of being buffered without a practical bound. |
+| `ServerCredential` / `ProxyCredential` | `PasswordCredential` | Credentials for the feed server / proxy; configure before retrieving. |
 | `SetRequestHeader(string, string)` | method | Sets a request header, such as `User-Agent` or a service-required header (appends, comma-separated, if called again for the same name). |
 | `RetrieveFeedAsync(Uri)` | method | Downloads and parses the feed into a `SyndicationFeed`. |
 | `SyndicationItem.ElementExtensions` | property | Elements that don't map to a built-in syndication property. |

@@ -14,12 +14,14 @@ this.contactAnnotationList = await annotationStore.CreateAnnotationListAsync(uda
 
 Store a rank per contact, with `SupportedOperations` set to `Share`:
 
-Adapted (not in the official docs): the loop body referred to `topAppContact`; renamed to the loop variable `appContact`.
+Adapted (not in the official docs): the loop body referred to `topAppContact`; renamed to the loop variable `appContact`. A null check skips contacts that aren't found in the list.
 
 ```csharp
 foreach (var appContact in topAppContacts)
 {
   Contact contact = await list.GetContactFromRemoteIdAsync(appContact.RemoteID);
+  if (contact is null) continue; // not stored, or already removed
+
   var annotation = new ContactAnnotation
   {
     ContactId = contact.Id,
@@ -90,7 +92,7 @@ private async void UpdateRanksOnAppActivated()
 ## Notes
 
 - `list` (the contact list) and `rank` are assumed to be defined by the surrounding code in the annotation loop.
-- Adapted: in the annotation loop, `topAppContact` was renamed to `appContact` so that the loop body refers to the loop variable.
+- Adapted: in the annotation loop, `topAppContact` was renamed to `appContact` so that the loop body refers to the loop variable, and a null check was added after the lookup. `appContact.RemoteID` is a property of your app's own model, not `Contact.RemoteId`.
 - Contacts the user hasn't interacted with in 30+ days should be removed from the ranked list; don't save a rank of 0 for them.
 - Update cadence is up to the app, for example daily for messaging, weekly for email, or monthly for calendar apps.
 - The suggestions row path currently supports People contacts.
