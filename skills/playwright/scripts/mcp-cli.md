@@ -74,7 +74,7 @@ PLAYWRIGHT_CLI_SESSION=todo-app claude .
 
 > **警告**: `playwright-cli -s=<name> delete-data` は名前付きセッションのユーザーデータを削除する。`kill-all` はブラウザプロセスを強制終了する。
 
-セッションの状態確認用ダッシュボードは `playwright-cli show`。既存ブラウザのタブへ接続するには `playwright-cli attach --extension=chrome`（または `msedge`。Playwright Extension が必要）。切断は `detach`。
+セッションの状態確認用ダッシュボードは `playwright-cli show`。既存ブラウザのタブへ接続するには `playwright-cli attach --extension=chrome`（または `msedge`。Playwright Extension が必要）。セッション指定（`-s` / `--session` / `PLAYWRIGHT_CLI_SESSION`）が無ければ、接続したセッション名はチャネル名になる。切断は `playwright-cli -s=chrome detach`（msedge の場合は `-s=msedge`）。後続の操作にも同じ `-s` を付ける。
 
 ## Playwright MCP サーバーの追加（Claude Code）
 
@@ -137,3 +137,4 @@ Playwright MCP は v1.64 から WebMCP を既定でサポートし、ページ�
 - Source: https://playwright.dev/docs/getting-started-cli (microsoft/playwright v1.66.1 `docs/src/getting-started-cli.md`)
 - Source: https://playwright.dev/docs/getting-started-mcp (microsoft/playwright v1.66.1 `docs/src/getting-started-mcp.md`)
 - Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
+- 拡張接続のセッション名の決まり方と `detach` の対象（指定が無ければ `default`）の Source: https://github.com/microsoft/playwright/tree/v1.66.1/packages/playwright-core/src/tools/cli-client (`program.ts`, `registry.ts`)

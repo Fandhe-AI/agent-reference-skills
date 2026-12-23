@@ -421,3 +421,4 @@ test("Vue locators", async ({ page }) => {
 - Source: https://playwright.dev/docs/locators (microsoft/playwright v1.66.1 `docs/src/locators.md`)
 - Source: https://playwright.dev/docs/api/class-testoptions (microsoft/playwright v1.66.1 `docs/src/test-api/class-testoptions.md`)
 - Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)

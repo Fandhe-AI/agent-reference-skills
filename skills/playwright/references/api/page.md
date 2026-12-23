@@ -460,3 +460,4 @@ page.on("pageerror", (error) => {
 - Source: https://playwright.dev/docs/api/class-page (microsoft/playwright v1.66.1 `docs/src/api/class-page.md`)
 - Source: https://playwright.dev/docs/api/class-keyboard (microsoft/playwright v1.66.1 `docs/src/api/class-keyboard.md`)
 - Source: https://playwright.dev/docs/api/class-locator (microsoft/playwright v1.66.1 `docs/src/api/class-locator.md`)
+- Source: https://playwright.dev/docs/release-notes (microsoft/playwright v1.66.1 `docs/src/release-notes-js.md`)
