@@ -41,14 +41,14 @@ Data Catalog can also build on the results of a Sensitive Data Protection scan t
 | Spanner | Instances, databases, tables and views |
 | Vertex AI | Models, datasets and Vertex AI Feature Store resources |
 
-### Ways to access
+### Ways to access (as listed by the source)
 
-| Method |
-|---|
-| Knowledge Catalog in the Google Cloud console |
-| `gcloud` command-line tool (`gcloud data-catalog`) |
-| Data Catalog APIs |
-| Cloud Client Libraries |
+| Method | Status |
+|---|---|
+| Knowledge Catalog in the Google Cloud console | Current |
+| `gcloud` command-line tool (`gcloud data-catalog`) | Search, entry and tag commands removed in gcloud 596.0.0; see Notes |
+| Data Catalog APIs | Search and cataloging features past the June 1, 2026 shutdown date; Policy Tag Manager remains served |
+| Cloud Client Libraries | Same as the Data Catalog APIs |
 
 ## Notes
 
@@ -57,7 +57,8 @@ Data Catalog can also build on the results of a Sensitive Data Protection scan t
 - Deprecated: the gcloud 593.0.0 help for `data-catalog search` said "(DEPRECATED) This command is deprecated. Please use gcloud dataplex entries search instead."
 - Search is predicate-based over technical and business metadata; you need permission to read an entry's metadata. Data Catalog doesn't index the data inside an entry, only the metadata that describes it. Metadata sourced from the underlying storage system is read-only in Data Catalog; edit it in the underlying system. Data Catalog also catalogs data in BigQuery projects that contain public datasets.
 - If a project name contains `:`, Knowledge Catalog doesn't catalog `FeatureView` and `Feature` resources created in that project.
-- Non-Google Cloud assets: use community-contributed connectors or build on the Data Catalog APIs for custom entries.
+- Non-Google Cloud assets: the source's options (community-contributed Data Catalog connectors, or custom entries through the Data Catalog APIs) are historical. In Knowledge Catalog, use [connectors.md](../entries-aspects-metadata-import/connectors.md) or [managed-connectivity-overview.md](../entries-aspects-metadata-import/managed-connectivity-overview.md).
+- On 2026-12-24 the HTML page of the source URL redirected to the Knowledge Catalog introduction; only its `.md.txt` twin still returned the Data Catalog text.
 - Column-level security for BigQuery tables (Policy Tag Manager) is in `gcp-bigquery`; the BigQuery tables themselves are in `gcp-bigquery` and Knowledge Catalog catalogs them.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entries/search (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/docs/release-notes (596.0.0, 2026-12-15 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
