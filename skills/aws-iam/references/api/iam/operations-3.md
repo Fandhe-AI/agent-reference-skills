@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json
 ---
 
 # AWS Identity and Access Management operations (iam) (part 3/5)
@@ -37,7 +37,7 @@ Response (`ListAccessKeysResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListAccessKeys`, lines 11641-11663 of the model file, verbatim): To list the access key IDs for an IAM user
+Example from the model (`smithy.api#examples` of `ListAccessKeys`, lines 13065-13087 of the model file, verbatim): To list the access key IDs for an IAM user
 
 ```json
           {
@@ -91,7 +91,7 @@ Response (`ListAccountAliasesResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListAccountAliases`, lines 11744-11752 of the model file, verbatim): To list account aliases
+Example from the model (`smithy.api#examples` of `ListAccountAliases`, lines 13168-13176 of the model file, verbatim): To list account aliases
 
 ```json
           {
@@ -274,7 +274,7 @@ Response (`ListGroupPoliciesResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListGroupPolicies`, lines 12289-12301 of the model file, verbatim): To list the in-line policies for an IAM group
+Example from the model (`smithy.api#examples` of `ListGroupPolicies`, lines 13713-13725 of the model file, verbatim): To list the in-line policies for an IAM group
 
 ```json
           {
@@ -380,7 +380,7 @@ Response (`ListGroupsForUserResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListGroupsForUser`, lines 12440-12464 of the model file, verbatim): To list the groups that an IAM user belongs to
+Example from the model (`smithy.api#examples` of `ListGroupsForUser`, lines 13864-13888 of the model file, verbatim): To list the groups that an IAM user belongs to
 
 ```json
           {
@@ -705,7 +705,7 @@ Response (`ListPoliciesGrantingServiceAccessResponse`):
 
 Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception)
 
-Example from the model (`smithy.api#examples` of `ListPoliciesGrantingServiceAccess`, lines 13239-13280 of the model file, verbatim): To list policies that allow access to a service
+Example from the model (`smithy.api#examples` of `ListPoliciesGrantingServiceAccess`, lines 14663-14704 of the model file, verbatim): To list policies that allow access to a service
 
 ```json
           {
@@ -860,7 +860,7 @@ Response (`ListRoleTagsResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListRoleTags`, lines 13702-13721 of the model file, verbatim): To list the tags attached to an IAM role
+Example from the model (`smithy.api#examples` of `ListRoleTags`, lines 15126-15145 of the model file, verbatim): To list the tags attached to an IAM role
 
 ```json
           {
@@ -959,7 +959,7 @@ Response (`ListSAMLProvidersResponse`):
 
 Errors: [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListSAMLProviders`, lines 13964-13983 of the model file, verbatim): To list the SAML providers in an account
+Example from the model (`smithy.api#examples` of `ListSAMLProviders`, lines 15388-15407 of the model file, verbatim): To list the SAML providers in an account
 
 ```json
           {
@@ -1197,7 +1197,7 @@ Response (`ListUserTagsResponse`):
 
 Errors: [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `ListUserTags`, lines 14532-14551 of the model file, verbatim): To list the tags attached to an IAM user
+Example from the model (`smithy.api#examples` of `ListUserTags`, lines 15956-15975 of the model file, verbatim): To list the tags attached to an IAM user
 
 ```json
           {
@@ -1303,7 +1303,7 @@ Response (`ListVirtualMFADevicesResponse`):
 | `IsTruncated` | boolean | model default `false` | A flag that indicates whether there are more items to return. If your results were truncated, you can make a subsequent pagination request using the `Marker` request parameter to retrieve more items. Note that IAM might return fewer than the `MaxItems` number of results even when there are more results available. We recommend that you check `IsTruncated` after every call to ensure that you receive all your results. |
 | `Marker` | string |  | When `IsTruncated` is `true`, this element is present and contains the value to use for the `Marker` parameter in a subsequent pagination request. |
 
-Example from the model (`smithy.api#examples` of `ListVirtualMFADevices`, lines 14744-14757 of the model file, verbatim): To list virtual MFA devices
+Example from the model (`smithy.api#examples` of `ListVirtualMFADevices`, lines 16168-16181 of the model file, verbatim): To list virtual MFA devices
 
 ```json
           {
@@ -1362,7 +1362,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception)
 
-Example from the model (`smithy.api#examples` of `PutGroupPolicy`, lines 15927-15935 of the model file, verbatim): To add a policy to a group
+Example from the model (`smithy.api#examples` of `PutGroupPolicy`, lines 17799-17807 of the model file, verbatim): To add a policy to a group
 
 ```json
           {
@@ -1415,7 +1415,7 @@ Response: none
 
 Errors: [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedPolicyDocumentException`](shapes-1.md#malformedpolicydocumentexception), [`NoSuchEntityException`](shapes-1.md#nosuchentityexception), [`ServiceFailureException`](shapes-1.md#servicefailureexception), [`UnmodifiableEntityException`](shapes-1.md#unmodifiableentityexception)
 
-Example from the model (`smithy.api#examples` of `PutRolePolicy`, lines 16047-16055 of the model file, verbatim): To attach a permissions policy to an IAM role
+Example from the model (`smithy.api#examples` of `PutRolePolicy`, lines 17919-17927 of the model file, verbatim): To attach a permissions policy to an IAM role
 
 ```json
           {
@@ -1450,13 +1450,12 @@ Errors: [`InvalidInputException`](shapes-1.md#invalidinputexception), [`NoSuchEn
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/iam/service/2010-05-08/iam-2010-05-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `ListOrganizationsFeatures`: `iam:ListOrganizationsFeatures` (linked to https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListOrganizationsFeatures.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/iam/2010-05-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/iam/2010-05-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the sections `ListGroups`, `ListOpenIDConnectProviders`, `ListOrganizationsFeatures`, `ListSigningCertificates`, `ListUsers` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/iam/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
