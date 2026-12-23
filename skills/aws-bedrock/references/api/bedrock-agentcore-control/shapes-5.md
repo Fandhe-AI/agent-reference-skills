@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control data types (bedrock-agentcore-control) (part 5/5)
@@ -8,21 +8,14 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore-control`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L4534-L4547 (shape `ComputeConfiguration`, lines 4534-4547 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json#L33986-L33992 (shape `PolicyInformationProviderIamCredentials`, lines 33986-33992 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.bedrockagentcorecontrol#ComputeConfiguration": {
-      "type": "union",
-      "members": {
-        "ec2Configuration": {
-          "target": "com.amazonaws.bedrockagentcorecontrol#Ec2Configuration",
-          "traits": {
-            "smithy.api#documentation": "<p>The Amazon EC2 compute configuration for the capacity provider.</p>"
-          }
-        }
-      },
+    "com.amazonaws.bedrockagentcorecontrol#PolicyInformationProviderIamCredentials": {
+      "type": "structure",
+      "members": {},
       "traits": {
-        "smithy.api#documentation": "<p>The compute configuration for a capacity provider. This structure defines the type and settings of the compute resources used to launch instances.</p>"
+        "smithy.api#documentation": "<p>Represents the IAM credential type, which only the built-in <code>BedrockGuardrails</code> provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.</p>"
       }
     },
 ```
@@ -38,6 +31,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `configurationBundle` | [ConfigurationBundleAction](shapes-5.md#configurationbundleaction) | no |  | An action that applies a configuration bundle override to the request. |
 | `routeToTarget` | [RouteToTargetAction](shapes-5.md#routetotargetaction) | no |  | An action that routes the request to a specific target. |
+
+### AgentRuntimeQuarantineStatus
+
+- Kind: enum
+- The quarantine status of an AgentCore Runtime or endpoint.
+
+| Value | Description |
+|---|---|
+| `QUARANTINING` | Quarantine is being applied. |
+| `QUARANTINED` | The resource is quarantined and can't be invoked. |
+| `UNQUARANTINING` | The quarantine is being lifted. |
 
 ### BrowserNetworkConfiguration
 
@@ -98,7 +102,27 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `customConsolidationConfiguration` | [CustomConsolidationConfiguration](shapes-4.md#customconsolidationconfiguration) | no |  | The custom consolidation configuration. |
+| `customConsolidationConfiguration` | [CustomConsolidationConfiguration](shapes-5.md#customconsolidationconfiguration) | no |  | The custom consolidation configuration. |
+
+### CreatePolicyInformationProviderConfiguration
+
+- Kind: structure
+- Specifies a third-party guardrail provider to register when you create a policy engine. It includes the API key credential provider that stores your provider API key and, optionally, the URL of your provider endpoint.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `credentialProvider` | [PolicyInformationProviderCredentialProvider](shapes-5.md#policyinformationprovidercredentialprovider) | yes |  | The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key. |
+| `url` | string | no | length 1..2048; pattern `^https://(?:[A-Za-z0-9.-]+\|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$` | The URL of your provider endpoint. If you omit it, `CheckPoint`, `PromptSecurity`, and `Zscaler` use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:<br>CheckPoint<br>`https://api.lakera.ai`, which is also the default.<br>Netskope<br>The API URL of your Netskope tenant, `https://tenant.goskope.com/api/v2`. Required.<br>PromptSecurity<br>The regional host name of your Prompt Security tenant, `https://region.prompt.security`. The default is `https://useast.prompt.security`.<br>Rubrik<br>The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as `webhooks.air-prod.predibase.com`. Required.<br>Zscaler<br>`https://api.zseclipse.net`, which is the default, or a regional host name such as `https://api.us1.zseclipse.net`. |
+
+### CredentialProviderConfiguration
+
+- Kind: structure
+- The configuration for a credential provider. This structure defines how the gateway authenticates with the target endpoint.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `credentialProviderType` | [CredentialProviderType](shapes-1.md#credentialprovidertype) | yes |  | The type of credential provider. This field specifies which authentication method the gateway uses. |
+| `credentialProvider` | [CredentialProvider](shapes-2.md#credentialprovider) | no |  | The credential provider. This field contains the specific configuration for the credential provider type. |
 
 ### CustomConfigurationInput
 
@@ -112,6 +136,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `userPreferenceOverride` | [UserPreferenceOverrideConfigurationInput](shapes-5.md#userpreferenceoverrideconfigurationinput) | no |  | The user preference override configuration for a custom memory strategy. |
 | `episodicOverride` | [EpisodicOverrideConfigurationInput](shapes-5.md#episodicoverrideconfigurationinput) | no |  | The episodic memory strategy override configuration for a custom memory strategy. |
 | `selfManagedConfiguration` | [SelfManagedConfigurationInput](shapes-4.md#selfmanagedconfigurationinput) | no |  | The self managed configuration for a custom memory strategy. |
+
+### CustomConsolidationConfiguration
+
+- Kind: union
+- Contains custom consolidation configuration information.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `semanticConsolidationOverride` | [SemanticConsolidationOverride](shapes-4.md#semanticconsolidationoverride) | no |  | The semantic consolidation override configuration. |
+| `summaryConsolidationOverride` | [SummaryConsolidationOverride](shapes-4.md#summaryconsolidationoverride) | no |  | The summary consolidation override configuration. |
+| `userPreferenceConsolidationOverride` | [UserPreferenceConsolidationOverride](shapes-4.md#userpreferenceconsolidationoverride) | no |  | The user preference consolidation override configuration. |
+| `episodicConsolidationOverride` | [EpisodicConsolidationOverride](shapes-1.md#episodicconsolidationoverride) | no |  | The configurations to override the default consolidation step for the episodic memory strategy. |
 
 ### CustomConsolidationConfigurationInput
 
@@ -378,6 +414,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `agentCoreRuntimeEnvironment` | [HarnessAgentCoreRuntimeEnvironmentRequest](shapes-5.md#harnessagentcoreruntimeenvironmentrequest) | no |  | The AgentCore Runtime environment configuration. |
 
+### ListingFailureMode
+
+- Kind: enum
+- Specifies how the gateway handles an MCP server target that fails during a Model Context Protocol (MCP) list operation. Valid values include:<br>- `FAIL_FAST` - The gateway stops listing at the failed target and returns an error without a pagination cursor. Targets after the failed target aren't listed.<br>- `SKIP_FAILED` - The gateway skips the failed target and continues listing the remaining targets. The response that skips a target returns no items for that target, includes a pagination cursor, and identifies the skipped target in `_meta.skippedTargets`.
+
+| Value | Description |
+|---|---|
+| `FAIL_FAST` | The gateway stops listing at the failed target and returns an error without a pagination cursor. Targets after the failed target aren't listed. |
+| `SKIP_FAILED` | The gateway skips the failed target and continues listing the remaining targets. The response that skips a target returns no items for that target, includes a pagination cursor, and identifies the skipped target in `_meta.skippedTargets`. |
+
 ### LlmExtractionConfig
 
 - Kind: structure
@@ -543,6 +589,92 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `networkMode` | [NetworkMode](shapes-2.md#networkmode) | yes |  | The network mode for the AgentCore Runtime. |
 | `networkModeConfig` | [VpcConfig](shapes-5.md#vpcconfig) | no |  | The network mode configuration for the AgentCore Runtime. |
 
+### PolicyInformationProviderApiKeyCredentialProvider
+
+- Kind: structure
+- Identifies the API key credential provider in AgentCore Identity that stores the API key for a third-party guardrail provider.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `arn` | string | yes | pattern `^arn:([^:]*):([^:]*):([^:]*):([0-9]{12})?:(.+)$` | The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key. |
+
+### PolicyInformationProviderCapability
+
+- Kind: structure
+- Describes a check that a guardrail provider offers: the arguments that it takes, the type of its result, and the methods that you can call on the result.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `argumentTypes` | list<[PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype)> | yes | length 0..20 | The types of the arguments that the check takes, in order. For example, `CheckPoint::Custom` takes a profile name as a string, followed by the content to assess as a set. |
+| `outputType` | [PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype) | yes |  | The type of the result that the check returns. |
+| `availableMethods` | map<string, [PolicyInformationProviderMethod](shapes-5.md#policyinformationprovidermethod)> | no | length 0..20 | The methods that you can call on the result of the check, keyed by method name. For example, `CheckPoint::Custom` offers `allowed`, and checks with categories offer aggregations such as `maxConfidenceScore` and `count`. |
+
+### PolicyInformationProviderConfiguration
+
+- Kind: structure
+- Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `credentialProvider` | [PolicyInformationProviderCredentialProvider](shapes-5.md#policyinformationprovidercredentialprovider) | yes |  | The credential provider that the policy engine uses to call the provider. It is one of the following:<br>- For a third-party provider, the API key credential provider that stores your provider API key.<br>- For the built-in `BedrockGuardrails` provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider. |
+| `url` | string | yes | length 1..2048; pattern `^https://(?:[A-Za-z0-9.-]+\|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$` | The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL. |
+| `settings` | map<string, document> | yes | length 0..10 | The provider settings, keyed by setting name, including `windowSize`. You can't change these settings. |
+| `providerCapabilities` | map<string, [PolicyInformationProviderCapability](shapes-5.md#policyinformationprovidercapability)> | yes | length 0..20 | The checks that the provider offers, keyed by check name, such as `CheckPoint::PromptAttack`. Policies call these checks in a guardrails condition block. |
+
+### PolicyInformationProviderCredentialProvider
+
+- Kind: union
+- Specifies the credential provider that a policy engine uses to call a guardrail provider.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `apiKey` | [PolicyInformationProviderApiKeyCredentialProvider](shapes-5.md#policyinformationproviderapikeycredentialprovider) | no |  | An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider. |
+| `iam` | [PolicyInformationProviderIamCredentials](shapes-5.md#policyinformationprovideriamcredentials) | no |  | The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in `BedrockGuardrails` provider reports this value, and you can't specify it in a request. |
+
+### PolicyInformationProviderIamCredentials
+
+- Kind: structure
+- Represents the IAM credential type, which only the built-in `BedrockGuardrails` provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.
+
+(no members)
+
+### PolicyInformationProviderMethod
+
+- Kind: structure
+- Describes a method that you can call on the result of a guardrail check. Methods include `allowed`, which reports whether a profile check allows the content, and the aggregations `maxConfidenceScore`, `minConfidenceScore`, `count`, and `categories`. For more information, see [Aggregations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `inputType` | [PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype) | yes |  | The type of the value that the method is called on. |
+| `argumentTypes` | list<[PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype)> | yes | length 0..20 | The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments. |
+| `outputType` | [PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype) | yes |  | The type of the value that the method returns. |
+
+### PolicyInformationProviderParameterType
+
+- Kind: structure
+- Describes the type of an argument or result of a guardrail check or method.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `parameterType` | [PolicyInformationProviderParameterTypeName](shapes-5.md#policyinformationproviderparametertypename) | yes |  | The kind of value. Valid values:<br>string<br>A string.<br>integer<br>An integer.<br>long<br>A long integer.<br>bool<br>A Boolean value.<br>decimal<br>A decimal number.<br>set<br>A set of values of the type in `items`.<br>record<br>A record with the fields in `fields`. |
+| `items` | [PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype) | no |  | The type of the elements, when `parameterType` is `set`. |
+| `fields` | map<string, [PolicyInformationProviderParameterType](shapes-5.md#policyinformationproviderparametertype)> | no | length 0..35 | The fields and their types, keyed by field name, when `parameterType` is `record`. |
+| `required` | list<string> | no | length 0..35 | The names of the fields that are always present, when `parameterType` is `record`. |
+
+### PolicyInformationProviderParameterTypeName
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `string` |  |
+| `integer` |  |
+| `long` |  |
+| `bool` |  |
+| `decimal` |  |
+| `set` |  |
+| `record` |  |
+
 ### ReflectionConfiguration
 
 - Kind: union
@@ -603,6 +735,62 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `namespaceTemplates` | list<string> | no | length 1..1 | The namespaceTemplates associated with the summary memory strategy. |
 | `memoryRecordSchema` | [MemoryRecordSchema](shapes-5.md#memoryrecordschema) | no |  | Schema for metadata fields on records generated by this strategy. |
 | `recordExpirySpecification` | [RecordExpirySpecification](shapes-3.md#recordexpiryspecification) | no |  | The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set `recordExpiryDurationDays` to the number of days after which records expire. If not specified, records generated by this strategy do not expire. |
+
+### SvidCredentialProvider
+
+- Kind: structure
+- A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `audiences` | list<string> | no | length 1..1 | The intended recipient of the web identity token. This value populates the `aud` claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience. |
+| `signingAlgorithm` | [SvidSigningAlgorithm](shapes-5.md#svidsigningalgorithm) | no |  | The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:<br>- `RS256` - RSA with SHA-256<br>- `ES384` - ECDSA using the P-384 curve with SHA-384 |
+
+### SvidSigningAlgorithm
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `RS256` |  |
+| `ES384` |  |
+
+### TokenRefreshConfigType
+
+- Kind: structure
+- Configuration for access token refresh.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `refreshBeforeExpirySeconds` | integer | yes | range 0..3600 | The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600. |
+
+### UpdatePolicyInformationProviderConfiguration
+
+- Kind: structure
+- Specifies the configuration fields to change for a third-party guardrail provider. Fields that you omit keep their current values. To register a provider that isn't on the policy engine yet, specify `credentialProvider` in this object.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `credentialProvider` | [PolicyInformationProviderCredentialProvider](shapes-5.md#policyinformationprovidercredentialprovider) | no |  | The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key. |
+| `url` | [UpdatedPolicyInformationProviderUrl](shapes-5.md#updatedpolicyinformationproviderurl) | no |  | The provider URL to set. For a provider with a default URL (`CheckPoint`, `PromptSecurity`, or `Zscaler`), send an empty object to return to the default URL. |
+
+### UpdatedPolicyInformationProviderConfiguration
+
+- Kind: structure
+- An update to one third-party guardrail provider on a policy engine. To register the provider or change its configuration, set the `providerConfiguration` field of this object. To remove the provider from the policy engine, send an empty object.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `providerConfiguration` | [UpdatePolicyInformationProviderConfiguration](shapes-5.md#updatepolicyinformationproviderconfiguration) | no |  | The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine. |
+
+### UpdatedPolicyInformationProviderUrl
+
+- Kind: structure
+- A new URL for a third-party guardrail provider. For a provider with a default URL (`CheckPoint`, `PromptSecurity`, or `Zscaler`), send an empty object to return to the default URL.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `optionalValue` | string | no | length 1..2048; pattern `^https://(?:[A-Za-z0-9.-]+\|\[[0-9A-Fa-f:.]+\])(?::[0-9]+)?(?:[/?#]\S*)?$` | The URL of your provider endpoint. For a provider with a default URL (`CheckPoint`, `PromptSecurity`, or `Zscaler`), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:<br>CheckPoint<br>`api.lakera.ai`<br>Netskope<br>A subdomain of `goskope.com`<br>PromptSecurity<br>A subdomain of `prompt.security`<br>Rubrik<br>A Rubrik Agent Cloud webhook host name, such as `webhooks.air-prod.predibase.com`<br>Zscaler<br>`api.zseclipse.net` or a regional host name such as `api.us1.zseclipse.net` |
 
 ### UserPreferenceExtractionOverride
 
@@ -822,7 +1010,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `CustomMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
 - Deprecated: members of the data type `EpisodicMemoryStrategyInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").
 - Deprecated: members of the data type `EpisodicOverrideReflectionConfigurationInput`: `namespaces` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Use namespaceTemplates instead", since "2026-03-02").

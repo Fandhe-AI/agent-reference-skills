@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control operations (bedrock-agentcore-control) (part 3/4)
@@ -18,9 +18,10 @@ GET /registries/{registryId}/records/{recordId} HTTP/1.1
 
 ### `GetRegistryRecord`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Retrieves information about a specific registry record.
 - HTTP: `GET /registries/{registryId}/records/{recordId}` (success 200)
-- CLI: `aws bedrock-agentcore-control get-registry-record`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `get_registry_record` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:GetRegistryRecord`
 - Read-only
@@ -1123,9 +1124,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `ListRegistries`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Lists all registries in the account. You can optionally filter results by status using the `status` parameter, or by authorizer type using the `authorizerType` parameter.
 - HTTP: `GET /registries` (success 200)
-- CLI: `aws bedrock-agentcore-control list-registries`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_registries` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:ListRegistries`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `registries`
@@ -1151,9 +1153,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `ListRegistryRecords`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Lists registry records within a registry. You can optionally filter results using the `name`, `status`, and `descriptorType` parameters. When multiple filters are specified, they are combined using AND logic.
 - HTTP: `GET /registries/{registryId}/records` (success 200)
-- CLI: `aws bedrock-agentcore-control list-registry-records`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `list_registry_records` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:ListRegistryRecords`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `registryRecords`
@@ -1282,7 +1285,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /payments/managers/{paymentManagerId}/connectors/{paymentConnectorId}/rotate-credentials` (success 202)
 - CLI: `aws bedrock-agentcore-control rotate-payment-connector-credentials`
 - boto3: `rotate_payment_connector_credentials` (client `bedrock-agentcore-control`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `bedrock-agentcore:RotatePaymentConnectorCredentials`
 - Idempotent
 
 Request (`RotatePaymentConnectorCredentialsRequest`):
@@ -1355,7 +1358,7 @@ Response (`StartPolicyGenerationResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine associated with the started policy generation. |
 | `policyGenerationId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier assigned to the policy generation request for tracking progress. |
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned name for the policy generation request. |
-| `policyGenerationArn` | string | body | length 103..210; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the created policy generation request. |
+| `policyGenerationArn` | string | body | length 106..213; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the created policy generation request. |
 | `resource` | [Resource](shapes-3.md#resource) | body |  | The resource information associated with the policy generation request. |
 | `createdAt` | timestamp | body |  | The timestamp when the policy generation request was created. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy generation was last updated. |
@@ -1367,9 +1370,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `SubmitRegistryRecordForApproval`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Submits a registry record for approval. This transitions the record from `DRAFT` status to `PENDING_APPROVAL` status. If the registry has auto-approval enabled, the record is automatically approved.
 - HTTP: `POST /registries/{registryId}/records/{recordId}/submit-for-approval` (success 202)
-- CLI: `aws bedrock-agentcore-control submit-registry-record-for-approval`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `submit_registry_record_for_approval` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:SubmitRegistryRecordForApproval`
 
@@ -1461,13 +1465,17 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: the operation `GetRegistryRecord` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `ListRegistries` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `ListRegistryRecords` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `SubmitRegistryRecordForApproval` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
 - Mentions deprecation: output members of the operation `GetRegistryRecord`: the model description of `status` says "The current status of the registry record. Possible values include CREATING, DRAFT, APPROVED, PENDING_APPROVAL, REJECTED, DEPRECATED, UPDATING, CREATE_FAILED, and UPDATE_FAILED. A record transitions from CREATING to DRAFT, then to PENDING_APPROVAL (via SubmitRegistryRecordForApproval), and finally to APPROVED upon approval." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: input members of the operation `ListRegistryRecords`: the model description of `status` says "Filter registry records by their current status. Possible values include CREATING, DRAFT, APPROVED, PENDING_APPROVAL, REJECTED, DEPRECATED, UPDATING, CREATE_FAILED, and UPDATE_FAILED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
