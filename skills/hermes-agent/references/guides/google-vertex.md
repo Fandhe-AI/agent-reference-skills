@@ -43,7 +43,7 @@ https://aiplatform.googleapis.com/v1beta1/projects/{project}/locations/{region}/
 | `vertex.project_id` | config | GCP project |
 | `vertex.region` | config | Region; default `global` |
 
-Models (require the `google/` prefix): `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-3.8-flash`, `google/gemini-3.7-flash`, `google/gemini-3.5-flash-lite`, `google/gemini-3.1-pro-preview`, `google/gemini-3-pro-preview`, `google/gemini-3-flash-preview`, `google/gemini-3.1-flash-lite-preview`.
+Models (require the `google/` prefix): `google/gemini-helium`, `google/gemini-4-neon`, `google/gemini-4-hydrogen`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-3.8-flash`, `google/gemini-3.7-flash`, `google/gemini-3.5-flash-lite`, `google/gemini-3.1-pro-preview`, `google/gemini-3-pro-preview`, `google/gemini-3-flash-preview`, `google/gemini-3.1-flash-lite-preview`.
 
 ## Notes
 

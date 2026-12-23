@@ -115,7 +115,6 @@ Per-server keys: `disabled`, `command`, `env`, `initialization_options`. Custom 
 - Off by default (v1.0.8): upgrading to config version 60 turns language servers off once, even if previously enabled, and sets downloads to manual (installed binaries and server settings are kept). Opt in with `hermes config set lsp.enabled true` and restart.
 - Even when enabled, Hermes skips the home directory and its ancestors, the Hermes home, its cache and the shared scratch directory (repositories inside scratch still work).
 - For `.ts`, `.go` and `.rs` files with no runnable language server, the per-file shell linter (`npx --no-install tsc`, `go vet`, `rustfmt --check`) runs instead; a `.ts` file under a `tsconfig.json` is not shell-linted.
-- A write waits at most about 80 ms for the verdict; a slower one arrives with a later tool result.
 - Source: https://hermesagent.com/docs/user-guide/features/lsp (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)

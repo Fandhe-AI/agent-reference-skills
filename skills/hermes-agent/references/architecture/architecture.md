@@ -34,8 +34,8 @@ persistence/ (persistence/sqlite/), gateway/session.py
 | `tools/` | Tool implementations: `registry.py`, `terminal_tool.py`, `builtin/files/` (read_file, write_file, patch, search_files), approval gate in `approval/`, terminal backends and `process_registry.py` in `terminal_backends/`, `web_tools.py`, `browser_use_cli.py` (`browser_exec`, Python over CDP via browser-harness), `code_execution_tool.py`, `delegate_task_tool.py` (the `delegate_task` tool; runtime in `agent/subagents/`), `mcp/` (MCP client package), `credential_files.py`, `env_passthrough.py`, `ansi_strip.py`, `environments/` (terminal backends: local, docker, ssh, modal, daytona, vercel_sandbox) |
 | `browser/` | Browser sessions, Chromium launch and the CDP supervisor: `session.py` (per-task browser sessions, + `session_*.py` siblings), `launcher.py` (local Chromium launch, reuse and orphan reaping), `supervisor.py` (persistent CDP supervisor for dialogs and frames) |
 | `gateway/` | `run.py` (`GatewayRunner` facade, + `run_*.py` siblings), `session.py`, `delivery.py`, `pairing.py`, `hooks.py`, `mirror.py`, `status.py`, `platforms/` (core ingress adapters: api_server, webhook, msgraph_webhook) |
-| `plugins/platforms/` | Bundled platform plugins: telegram, discord, slack, whatsapp, matrix, mattermost, email, sms, feishu, irc, line, teams, google_chat, buzz, ntfy, photon, raft, simplex, whatsapp_cloud, signal, weixin, bluebubbles (Home Assistant is the `homeassistant` catalog plugin; QQ Bot is the official `qqbot` plugin, installed by default; Yuanbao, DingTalk and WeCom are Hermes Labs plugins) |
-| `acp_adapter/`, `cron/`, `plugins/memory/`, `plugins/context_engine/` | ACP server (VS Code / Zed / JetBrains), scheduler (`jobs.py`, `scheduler.py`), memory provider plugins, context engine plugins |
+| `plugins/platforms/` | Bundled platform plugins: telegram, discord, slack, whatsapp, matrix, mattermost, email, sms, irc, line, teams, google_chat, a2a, buzz, ntfy, photon, raft, simplex, whatsapp_cloud, signal, bluebubbles (catalog plugins installed separately: official feishu, weixin, homeassistant and qqbot (installed by default); Hermes Labs yuanbao, dingtalk, wecom) |
+| `acp_adapter/`, `cron/`, `plugins/memory/`, `plugins/context_engine/` | ACP server (VS Code / Zed / JetBrains), scheduler (`jobs.py`, `scheduler.py`), memory provider discovery (honcho, mem0, openviking and other providers are catalog plugins), context engine plugin discovery |
 | `skills/`, `optional-skills/`, `apps/docs/`, `tests/` | Bundled skills, official optional skills, Fumadocs documentation app, Pytest suite (~70,000 tests across ~9,400 files) |
 
 ## Major Subsystems
@@ -126,7 +126,6 @@ Tool registration happens at import time, before any agent instance exists. `dis
 
 ## Notes
 
-- v1.0.8: `feishu`, `weixin`, `homeassistant` and `qqbot` are official catalog plugins and `yuanbao`, `dingtalk`, `wecom` are Hermes Labs plugins; memory providers such as honcho, mem0 and openviking are catalog plugins too.
 - Source: https://hermesagent.com/docs/developer-guide/architecture (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 - Release notes: https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.0
 - v0.22.0 simplified the codebase with no behavior change (source about 1.06M to 698K lines; `gateway/run.py` 34,847 to 5,512 lines, per the v0.22.0 release notes linked above), which is why `run_agent.py`, `cli.py`, `gateway/run.py`, `hermes_state.py`, and tool modules are now facades with sibling modules.
