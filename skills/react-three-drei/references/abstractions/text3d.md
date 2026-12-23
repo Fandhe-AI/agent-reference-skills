@@ -19,7 +19,7 @@ Text3D will suspend while loading the font data. Text3D requires fonts in JSON f
 
 You can use any material. `textOptions` are options you'd pass to the `TextGeometry` constructor. Find more information about available options [here](https://threejs.org/docs/index.html?q=textg#examples/en/geometries/TextGeometry).
 
-You can align the text using the `<Center>` component.
+You can align the text using the [`<Center>`](../staging/center.md) component.
 
 Adapted (not in the official docs): pass the required `font` prop.
 
@@ -62,7 +62,6 @@ Other `mesh` props are passed through.
 - The defaults above differ from the prose: in v10.7.9 `letterSpacing` defaults to `0` and `lineHeight` to `1`, the reverse of what the text states.
 - The units in the prose are also reversed. `createPaths` in three-stdlib 2.36.1 moves down by `line_height * options.lineHeight` at each line break (a factor) and adds `options.letterSpacing` to the advance of each character (three.js units).
 - Adapted: the official `<Center>` and `smooth` examples omit `font`. It is a required prop in `Text3D.tsx`, and the component cannot build the text geometry without font data.
-- `<Center>` is not covered by this skill yet.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Text3D.tsx>
 - Implementation checked against: <https://registry.npmjs.org/three-stdlib/-/three-stdlib-2.36.1.tgz> (`loaders/FontLoader.js`, `geometries/TextGeometry.js`, retrieved 2026-12-23)
@@ -71,3 +70,4 @@ Other `mesh` props are passed through.
 ## Related
 
 - [Text](./text.md)
+- [Center](../staging/center.md)
