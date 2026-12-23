@@ -36,6 +36,8 @@ export default function Page() {
 - `useOptimistic` updates the UI immediately before the action resolves.
 - Nested elements (`<button formAction>`, `<input type="submit">`, `<input type="image">`) can invoke different Server Actions within the same form.
 - Programmatic submission via `formEl.requestSubmit()`, e.g. for a `Cmd+Enter` shortcut.
+- React resets uncontrolled fields after the action completes, even when it returns an error. To keep the submitted values, return them in `state` and pass them to each field's `defaultValue`.
+- Source: https://nextjs.org/docs/app/guides/forms (v16.5.3)
 
 ## Related
 

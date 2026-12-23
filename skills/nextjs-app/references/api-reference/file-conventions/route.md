@@ -38,8 +38,10 @@ Use the globally available `RouteContext<'/route'>` helper (generated during `ne
 - Built-in support exists for non-UI responses like `sitemap.xml`, `robots.txt`, app icons, and Open Graph images — prefer those metadata file conventions over hand-written route handlers when applicable.
 - For CORS on a single handler, set headers manually on the `Response`; to cover multiple handlers, use `proxy.js` or `next.config.js` `headers`.
 - `headers()` from `next/headers` is read-only inside a route handler — to set headers you must return a new `Response` with new headers.
-- Source: https://nextjs.org/docs/app/api-reference/file-conventions/route (v16.5.1)
+- Source: https://nextjs.org/docs/app/api-reference/file-conventions/route (v16.5.3)
 - Version history: `v15.0.0-RC` made `context.params` a promise (codemod available) and changed default `GET` caching from static to dynamic; `v13.2.0` introduced Route Handlers.
+- Security (GHSA-88fg-wmqf-r2vf): on `next` 16.0.0 through 16.5.1, unauthenticated `HEAD` requests to a self-hosted streaming handler (e.g. SSE) that exports `GET` but not `HEAD` could exhaust memory; fixed in 16.5.2 (15.5.31). Workaround before upgrading: export a `HEAD` handler that returns a response without a body.
+- For a plain-text response streamed from a model through Vercel AI Gateway, see [Calling AI Models](../../guides/ai-models.md).
 
 ## Related
 

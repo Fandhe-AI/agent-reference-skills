@@ -39,6 +39,7 @@ export default function StyledComponentsRegistry({ children }: { children: React
 - `styled-jsx` in Client Components requires v5.1.0+ and its own `StyleRegistry`/`createStyleRegistry()` pattern.
 - The style registry is intentionally a Client Component at the top of the tree — this avoids regenerating styles on every server render and keeps them out of the Server Component payload.
 - During streaming, styles from each chunk are collected and appended; after hydration, the library takes over normally for further dynamic styles.
+- With the style registry in place the CSS rules are part of the server-rendered HTML, which prevents a flash of unstyled content (FOUC) on page load.
 
 ## Related
 

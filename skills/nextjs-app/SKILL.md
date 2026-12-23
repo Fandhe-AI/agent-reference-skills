@@ -6,13 +6,35 @@ description: >
   dynamic / parallel / intercepting routes, Metadata API (generateMetadata),
   Cache Components, use cache, revalidatePath / revalidateTag / updateTag,
   next/image・next/font・next/link, cookies / headers, next.config.js,
-  proxy（旧 middleware）。インフラ・ISR は vercel スキル。
+  proxy（旧 middleware）, Turbopack。インフラ・ISR は vercel スキル。
 user-invocable: false
 ---
 
 ## 対象バージョン
 
-対象 Next.js v16.5.1（2026-12-07 リリース、npm `latest`）。出典: https://nextjs.org/docs/app 、原本 vercel/next.js tag v16.5.1 `docs/01-app/`。v16.4.6 からの差分（docs 変更 126 ファイル・新規 7 ファイル）を反映済み。`scripts/cli.md` / `scripts/bundle-analyzer.md` / `scripts/codemod.md` と、`## Notes` の Source 行が `(v16.4.6)` のままのページは v16.5.1 で未再確認（未追従）。
+対象 Next.js v16.5.3（2026-12-17 リリース、npm `latest`）。出典: https://nextjs.org/docs/app 、原本 vercel/next.js tag v16.5.3 `docs/01-app/`。v16.5.1 からの docs 差分（`docs/` と `errors/`）を反映済み。`## Notes` の Source 行が `(v16.5.1)` のページは差分反映時に版表記を据え置いたもの。`scripts/cli.md` / `scripts/bundle-analyzer.md` / `scripts/codemod.md` と Source 行が `(v16.4.6)` のページは v16.5.1 以降で未再確認（未追従）。
+
+### 16.5.2 のセキュリティ修正
+
+`next` 16.0.0〜16.5.1 が対象、16.5.2 で修正（15 系の修正版は 15.5.31）。16 系は 16.5.2 以上へ更新する。各 ID は advisory へのリンク。
+
+| GHSA | 深刻度 | 影響 |
+| --- | --- | --- |
+| [GHSA-4f2j-f7g9-g3gf](https://github.com/vercel/next.js/security/advisories/GHSA-4f2j-f7g9-g3gf) | High | Vercel 上で、Server Action の redirect 連鎖によるプラットフォーム認証ヘッダーの漏えい |
+| [GHSA-rq6j-fh97-5944](https://github.com/vercel/next.js/security/advisories/GHSA-rq6j-fh97-5944) | High | 静的配信ディレクトリと重なる `distDir` でビルド成果物と Server Action 暗号鍵が公開（self-host） |
+| [GHSA-88fg-wmqf-r2vf](https://github.com/vercel/next.js/security/advisories/GHSA-88fg-wmqf-r2vf) | High | streaming する Route Handler への `HEAD` で DoS（self-host） |
+| [GHSA-8887-pcm3-cj28](https://github.com/vercel/next.js/security/advisories/GHSA-8887-pcm3-cj28) | High | 細工した TIFF による画像最適化の DoS（self-host） |
+| [GHSA-7v27-pfr2-q832](https://github.com/vercel/next.js/security/advisories/GHSA-7v27-pfr2-q832) | High | `images.remotePatterns` で許可した攻撃者管理ホストの PNG による DoS（self-host） |
+| [GHSA-v7pf-f7p7-pj9g](https://github.com/vercel/next.js/security/advisories/GHSA-v7pf-f7p7-pj9g) | Moderate | 攻撃者が影響できる `<Link href>` の prefetch による XSS |
+| [GHSA-v3w4-h9c5-whmh](https://github.com/vercel/next.js/security/advisories/GHSA-v3w4-h9c5-whmh) | Moderate | query 条件付き matcher の proxy 認可が query パラメーターの重複で回避 |
+| [GHSA-ccxq-p9j9-rxm5](https://github.com/vercel/next.js/security/advisories/GHSA-ccxq-p9j9-rxm5) | Moderate | Turbopack の `next/font/google` が侵害された CA を信頼し続ける |
+
+16 系より前の対象範囲（いずれも 15.5.29 以下、修正版 15.5.31）の下限は advisory ごとに異なる。
+
+- 13.0.0 以降（13〜15 系）: GHSA-4f2j-f7g9-g3gf
+- 15.0.0 以降: GHSA-rq6j-fh97-5944、GHSA-ccxq-p9j9-rxm5
+- 15.2.1 以降: GHSA-v7pf-f7p7-pj9g（15 系は `experimental.clientSegmentCache` 有効時のみ）
+- 15.5.0 以降: その他の 4 件
 
 ## 対象範囲
 
@@ -54,6 +76,7 @@ skills/nextjs-app/
       adopting-partial-prefetching.md
       agent-upgrade.md
       ai-agents.md
+      ai-models.md
       analytics.md
       background-jobs.md
       app-router-migration.md
@@ -114,6 +137,7 @@ skills/nextjs-app/
       progressive-web-apps.md
       public-static-pages.md
       redirecting.md
+      react-introspection.md
       request-insights.md
       rendering-philosophy.md
       runtime-prefetching.md
@@ -128,6 +152,7 @@ skills/nextjs-app/
       tailwind-v3-css.md
       testing.md
       third-party-libraries.md
+      turbopack-migration.md
       version-14.md
       version-15.md
       version-16.md
@@ -325,7 +350,9 @@ skills/nextjs-app/
 | ISR・Draft Mode・ストリーミング・PPR を使いたい | guides | [references/guides/README.md](references/guides/README.md) |
 | Cache Components への移行、Partial Prefetching・instant navigation を導入したい（migrating-to-cache-components, adopting-partial-prefetching, instant-navigation, optimizing-prefetching, keeping-pages-static） | guides | [references/guides/README.md](references/guides/README.md) |
 | クライアント側データ取得（SWR / TanStack Query 連携）を実装したい | guides | [references/guides/README.md](references/guides/README.md) |
-| AI コーディングエージェント連携（ai-agents, mcp, agent-upgrade, config の agent-features）を設定したい | guides | [references/guides/README.md](references/guides/README.md) |
+| AI コーディングエージェント連携（ai-agents, react-introspection, mcp, agent-upgrade, config の agent-features）を設定したい | guides | [references/guides/README.md](references/guides/README.md) |
+| Route Handler から AI モデルを呼びたい（ai-models、AI SDK / AI Gateway） | guides | [references/guides/README.md](references/guides/README.md) |
+| webpack 設定を Turbopack へ移行したい（turbopack-migration） | guides | [references/guides/README.md](references/guides/README.md) |
 | Jest/Vitest/Playwright/Cypress でテストしたい | guides | [references/guides/README.md](references/guides/README.md) |
 | Pages Router / CRA / Vite からの移行、バージョンアップ手順を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | マルチテナント・マルチゾーン構成、本番前チェックリストを確認したい | guides | [references/guides/README.md](references/guides/README.md) |

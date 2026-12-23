@@ -48,7 +48,9 @@ export default function Loading() {
 - Choosing a fallback (v16.5): adding a `<Suspense>` boundary means accepting that React may show its fallback, so choose one you are willing to show. For visible content give an explicit `fallback` (loading message or skeleton matching the final layout); omitting `fallback` or using `fallback={null}` leaves the region empty while loading and can cause layout shifts. Use `fallback={null}` only when showing nothing is intentional (nonvisual work such as analytics, hidden inputs, metadata markers, or an optional decorative indicator whose space is reserved). For a boundary around the document body, an empty fallback means a blank initial loading state; use it only when the whole document must wait for request-time data (e.g. a dynamic viewport) and that delay is acceptable. For independently loading content keep the shell visible and give each region its own fallback.
 - Web Vitals: keep LCP elements outside/above Suspense boundaries; size skeleton fallbacks to match final content dimensions to avoid CLS; Suspense-driven selective hydration improves INP.
 - Not supported with Static Export.
-- Source: https://nextjs.org/docs/app/guides/streaming (v16.5.1)
+- Source: https://nextjs.org/docs/app/guides/streaming (v16.5.3)
+- Static content inside `<Suspense>` is normally painted directly, but on a page with a lot of HTML React may render the fallback first and place the content later in the same document (prerendered pages too). React reveals content at most once every 300ms, so a shown fallback stays at least that long. Only direct visits behave this way, not client-side navigations. Check by throttling the network and reloading.
+- Debug layout shifts with the Layout shifts track in Chrome Performance, and find the fallback with [React introspection](./react-introspection.md). For streaming model output see [Calling AI Models](./ai-models.md).
 
 ## Related
 

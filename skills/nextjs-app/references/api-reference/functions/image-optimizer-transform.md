@@ -79,15 +79,16 @@ Other exports: `getMaxAge(cacheControl: string | null | undefined): number` (ret
 
 ## Notes
 
-- Source: https://nextjs.org/docs/app/api-reference/functions/image-optimizer-transform (v16.5.1)
+- Source: https://nextjs.org/docs/app/api-reference/functions/image-optimizer-transform (v16.5.3)
 - Experimental. The module's file location and exports are described as a stable public contract; it intentionally imports very little so it loads quickly in a separate process (worker or child process).
-- Steps: `maxAge` is the greater of `minimumCacheTTL` and the upstream `s-maxage`/`max-age`; the content type is detected from magic bytes; throws `ImageError` with `statusCode` 400 for an unrecognized image, or SVG when `dangerouslyAllowSVG` is `false`; animated WebP/PNG/GIF are returned unoptimized (and `logger.warnOnce` is called); SVG, ICO, ICNS, BMP, JXL, and HEIC are returned unmodified; output type is `mimeType` when non-empty, `image/jpeg` for WebP/AVIF sources with no requested type, otherwise the detected source type; output is auto-rotated per EXIF orientation.
+- Steps: `maxAge` is the greater of `minimumCacheTTL` and the upstream `s-maxage`/`max-age`; the content type is detected from magic bytes; throws `ImageError` with `statusCode` 400 for an unrecognized image, or SVG when `dangerouslyAllowSVG` is `false`; animated WebP/PNG/GIF are returned unoptimized (and `logger.warnOnce` is called); SVG, ICO, ICNS, BMP, JXL, HEIC, and TIFF are returned unmodified; output type is `mimeType` when non-empty, `image/jpeg` for WebP/AVIF sources with no requested type, otherwise the detected source type; output is auto-rotated per EXIF orientation.
 - Optimization failures do not throw: the upstream buffer and content type are returned with `maxAge` set to `minimumCacheTTL` and the caught value on `result.error`.
-- `sharp` is required and loaded lazily on first use; it is not used when `safeImageOptimization` is enabled. `getSharp` restricts libvips loaders to HEIF (AVIF), JPEG, GIF, PNG, SVG, TIFF, and WebP, and throws a message suggesting `npm install --cpu=wasm32 sharp` if `sharp` is missing. Default `getSharp` concurrency is the current concurrency divided by 4 in development or 2 in production, minimum 1.
+- `sharp` is required and loaded lazily on first use; it is not used when `safeImageOptimization` is enabled. `getSharp` restricts libvips loaders to HEIF (AVIF), JPEG, GIF, PNG, SVG, and WebP, and throws a message suggesting `npm install --cpu=wasm32 sharp` if `sharp` is missing. Default `getSharp` concurrency is the current concurrency divided by 4 in development or 2 in production, minimum 1.
 - With `safeImageOptimization: true`, only WebP, PNG, JPEG, and GIF output are supported (another type returns the upstream image with `error` set); `operationCache` and `sequentialRead` are ignored.
 - Options correspond to the `images` and `experimental.imgOpt*` options in `next.config.js` but defaults differ (e.g. `images.minimumCacheTTL` defaults to `14400`); `safeImageOptimization` corresponds to `experimental.imgOptSafeMode.nextImage`.
 - `ImageError.statusCode` is preserved when 400 or greater; lower values become 500.
 - The signatures above match the `next@16.5.1` type definitions (`dist/server/image-optimizer/transform.d.ts`).
+- TIFF handling changed in 16.5.2, a security fix (GHSA-8887-pcm3-cj28: a crafted TIFF could kill a self-hosted server).
 
 ## Related
 

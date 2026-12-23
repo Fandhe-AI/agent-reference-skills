@@ -50,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 - Self-hosted Google Fonts mean no requests are sent to Google by the browser at runtime
 - Variable fonts are recommended for best performance/flexibility; non-variable fonts require specifying `weight`
 - Local font paths resolve relative to the file calling `localFont`; fonts can live in `public/` or be colocated in `app/`
+- For how `next/font` reduces the flash of unstyled text (FOUT), see [Preventing flash before hydration](../guides/preventing-flash-before-hydration.md)
 
 ## Related
 

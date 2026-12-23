@@ -13,12 +13,26 @@ revalidatePath('/blog/post-1')
 revalidatePath(path: string, type?: 'page' | 'layout'): void
 ```
 
+```ts
+// Correct: include the route group when passing `type`
+revalidatePath('/(shop)/product/[slug]', 'layout')
+revalidatePath('/(shop)/product/[slug]', 'page')
+
+// Incorrect: without the route group, these don't invalidate the layout or page above
+revalidatePath('/product/[slug]', 'layout')
+revalidatePath('/product/[slug]', 'page')
+
+// Correct: a literal path without `type` is matched against the URL,
+// so it does not include the route group
+revalidatePath('/product/shoes')
+```
+
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `path` | `string` (≤ 1024 chars, case-sensitive) | Literal path (e.g. `/product/123`) or route pattern with dynamic segments (e.g. `/product/[slug]`). No trailing `/page`/`/layout` suffix; no trailing slash needed. |
-| `type` | `'page' \| 'layout'` (optional) | Required when `path` contains a dynamic segment; distinguishes revalidating a page vs. its layout (and nested pages beneath it). |
+| `path` | `string` (≤ 1024 chars, case-sensitive) | Without `type`: a literal URL path (`/product/123`), leaving out route groups. With `type`: the route file path inside `app` (`/(shop)/product/[slug]`), including dynamic segments and route groups, without `/page` or `/layout`. Trailing slash is optional. |
+| `type` | `'page' \| 'layout'` (optional) | `page`: the page at `path` only. `layout`: that layout plus all nested layouts and pages. Required when `path` has a dynamic segment; without it the call has no effect. |
 
 ## Notes
 
@@ -29,6 +43,8 @@ revalidatePath(path: string, type?: 'page' | 'layout'): void
 - With rewrites, pass the **destination** path (actual route file location), not the source path shown in the browser.
 - `revalidatePath('/', 'layout')` purges the client cache and invalidates all cached data.
 - Distinct from `revalidateTag`/`updateTag`, which invalidate by cache tag across all pages using that tag rather than by route path — often used together for full consistency.
+- When passing `type`, include route groups in `path`; if a group is left out, that page or layout is not invalidated.
+- Source: https://nextjs.org/docs/app/api-reference/functions/revalidatePath (v16.5.3)
 
 ## Related
 

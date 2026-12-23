@@ -198,6 +198,7 @@ const nextConfig = {
 - Loading boundaries are reusable for the `static` period.
 - Doesn't affect partial rendering (shared layouts aren't refetched every navigation) nor back/forward cache behavior.
 - Introduced `v14.2.0`.
+- Stable alternative with per-scope client stale times: Cache Components with `use cache` and `cacheLife`.
 
 ## staticGeneration (staticGenerationRetryCount / MaxConcurrency / MinPagesPerWorker)
 

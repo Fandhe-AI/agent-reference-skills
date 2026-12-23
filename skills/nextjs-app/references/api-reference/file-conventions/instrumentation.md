@@ -44,6 +44,7 @@ export const onRequestError: Instrumentation.onRequestError = async (
 - `renderType` (`'dynamic' | 'dynamic-resume'`) was removed from the `context` in the v16.5.1 docs and from `dist/server/instrumentation/types.d.ts` of `next@16.5.1` (verified); the v16.4.6 docs listed it.
 - Source: https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation (v16.5.1)
 - Version history: `v15.0.0` `onRequestError` introduced, `instrumentation` stable; `v14.0.4` Turbopack support; `v13.2.0` introduced as experimental.
+- Deployment adapters and `next.config.js` plugins can inject their own server instrumentation modules with [`instrumentationInject`](../config/bundling.md#instrumentationinject); their `register` exports run before this file's, in array order.
 
 ## Related
 

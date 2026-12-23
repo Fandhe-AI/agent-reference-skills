@@ -85,7 +85,8 @@ export default {
 }
 ```
 
-- Source: https://nextjs.org/docs/app/getting-started/css (v16.5.1)
+- Source: https://nextjs.org/docs/app/getting-started/css (v16.5.3)
+- Imported stylesheets are linked in the `<head>` of the server-rendered HTML, so the browser applies them before the first paint (see [Preventing flash before hydration](../guides/preventing-flash-before-hydration.md))
 
 ## Related
 

@@ -63,6 +63,8 @@ const myFont = localFont({
 - Use a font definitions file (e.g. `styles/fonts.ts`) to share a single font instance across multiple usages instead of calling the loader repeatedly.
 - Integrates with Tailwind CSS via CSS variables and `@theme inline` (v4) or `tailwind.config.js` `fontFamily` (v3).
 - `@next/font` was renamed to `next/font` in `v13.2.0`; no separate installation required. Introduced in `v13.0.0`.
+- See [Preventing flash before hydration](../../guides/preventing-flash-before-hydration.md) for how `next/font` reduces a flash of unstyled text (FOUT).
+- Security (GHSA-ccxq-p9j9-rxm5): with Turbopack, `next/font/google` on `next` 16.0.0 through 16.5.1 may keep trusting compromised certificate authorities during builds; fixed in 16.5.2 (15.5.31). If you cannot upgrade, use `next/font/local` with trusted files.
 
 ## Related
 

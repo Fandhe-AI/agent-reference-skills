@@ -35,6 +35,7 @@ module.exports = {
 - Next.js takes ownership of `distDir` and may delete its contents; point it at a directory used only by Next.js.
 - Resolved relative to the directory holding `next.config.js`, and may point to a dedicated directory inside the workspace that contains it (in a monorepo, an app at `apps/web` can build into `../.next`).
 - Next.js fails with an `Invalid distDir` error when `distDir` resolves outside the application and workspace, or is the application directory itself or one of its ancestors (this replaces the older "must stay inside the project directory" rule).
+- `distDir` also may not resolve to (or inside) a directory served over HTTP: `public`, `static`, or e.g. `public/build` fail with `Cannot output to /public` / `/static`. Security (GHSA-rq6j-fh97-5944): on `next` 16.0.0 through 16.5.1 a `distDir` overlapping a served root exposed build artifacts and the Server Actions encryption key; fixed in 16.5.2 (15.5.31). The default `.next` is not affected.
 
 ## generateBuildId
 
