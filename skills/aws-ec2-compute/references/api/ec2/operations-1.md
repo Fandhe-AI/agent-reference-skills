@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 1/19)
@@ -436,7 +436,7 @@ Response (`AssignPrivateIpAddressesResult`):
 | `AssignedPrivateIpAddresses` | list<[AssignedPrivateIpAddress](shapes-1.md#assignedprivateipaddress)> |  | The private IP addresses assigned to the network interface. |
 | `AssignedIpv4Prefixes` | list<[Ipv4PrefixSpecification](shapes-6.md#ipv4prefixspecification)> |  | The IPv4 prefixes that are assigned to the network interface. |
 
-Example from the model (`smithy.api#examples` of `AssignPrivateIpAddresses`, lines 8279-8288 of the model file, verbatim): To assign a specific secondary private IP address to an interface
+Example from the model (`smithy.api#examples` of `AssignPrivateIpAddresses`, lines 8303-8312 of the model file, verbatim): To assign a specific secondary private IP address to an interface
 
 ```json
           {
@@ -451,7 +451,7 @@ Example from the model (`smithy.api#examples` of `AssignPrivateIpAddresses`, lin
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AssignPrivateIpAddresses`, lines 8289-8296 of the model file, verbatim): To assign secondary private IP addresses that Amazon EC2 selects to an interface
+Example from the model (`smithy.api#examples` of `AssignPrivateIpAddresses`, lines 8313-8320 of the model file, verbatim): To assign secondary private IP addresses that Amazon EC2 selects to an interface
 
 ```json
           {
@@ -514,7 +514,7 @@ Response (`AssociateAddressResult`):
 |---|---|---|---|
 | `AssociationId` | string |  | The ID that represents the association of the Elastic IP address with an instance. |
 
-Example from the model (`smithy.api#examples` of `AssociateAddress`, lines 8495-8505 of the model file, verbatim): To associate an Elastic IP address
+Example from the model (`smithy.api#examples` of `AssociateAddress`, lines 8519-8529 of the model file, verbatim): To associate an Elastic IP address
 
 ```json
           {
@@ -530,7 +530,7 @@ Example from the model (`smithy.api#examples` of `AssociateAddress`, lines 8495-
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AssociateAddress`, lines 8506-8516 of the model file, verbatim): To associate an Elastic IP address with a network interface
+Example from the model (`smithy.api#examples` of `AssociateAddress`, lines 8530-8540 of the model file, verbatim): To associate an Elastic IP address with a network interface
 
 ```json
           {
@@ -571,7 +571,7 @@ Response (`AssociateApplicationStatusCheckResult`):
 | `SuccessfulResults` | list<[SuccessfulAssociationResponseObject](shapes-10.md#successfulassociationresponseobject)> |  | The associations that were successfully created. |
 | `UnsuccessfulResults` | list<[UnsuccessfulAssociationResponseObject](shapes-13.md#unsuccessfulassociationresponseobject)> |  | The associations that failed to be created. |
 
-Example from the model (`smithy.api#examples` of `AssociateApplicationStatusCheck`, lines 8605-8627 of the model file, verbatim): To associate an application status check with tags
+Example from the model (`smithy.api#examples` of `AssociateApplicationStatusCheck`, lines 8629-8651 of the model file, verbatim): To associate an application status check with tags
 
 ```json
           {
@@ -665,7 +665,7 @@ Request (`AssociateDhcpOptionsRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `AssociateDhcpOptions`, lines 8850-8857 of the model file, verbatim): To associate a DHCP options set with a VPC
+Example from the model (`smithy.api#examples` of `AssociateDhcpOptions`, lines 8874-8881 of the model file, verbatim): To associate a DHCP options set with a VPC
 
 ```json
           {
@@ -678,7 +678,7 @@ Example from the model (`smithy.api#examples` of `AssociateDhcpOptions`, lines 8
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AssociateDhcpOptions`, lines 8858-8865 of the model file, verbatim): To associate the default DHCP options set with a VPC
+Example from the model (`smithy.api#examples` of `AssociateDhcpOptions`, lines 8882-8889 of the model file, verbatim): To associate the default DHCP options set with a VPC
 
 ```json
           {
@@ -737,7 +737,7 @@ Response (`AssociateIamInstanceProfileResult`):
 |---|---|---|---|
 | `IamInstanceProfileAssociation` | [IamInstanceProfileAssociation](shapes-4.md#iaminstanceprofileassociation) |  | Information about the IAM instance profile association. |
 
-Example from the model (`smithy.api#examples` of `AssociateIamInstanceProfile`, lines 8986-9006 of the model file, verbatim): To associate an IAM instance profile with an instance
+Example from the model (`smithy.api#examples` of `AssociateIamInstanceProfile`, lines 9010-9030 of the model file, verbatim): To associate an IAM instance profile with an instance
 
 ```json
           {
@@ -951,7 +951,7 @@ Response (`AssociateRouteTableResult`):
 | `AssociationId` | string |  | The route table association ID. This ID is required for disassociating the route table. |
 | `AssociationState` | [RouteTableAssociationState](shapes-9.md#routetableassociationstate) |  | The state of the association. |
 
-Example from the model (`smithy.api#examples` of `AssociateRouteTable`, lines 9526-9536 of the model file, verbatim): To associate a route table with a subnet
+Example from the model (`smithy.api#examples` of `AssociateRouteTable`, lines 9550-9560 of the model file, verbatim): To associate a route table with a subnet
 
 ```json
           {
@@ -1200,7 +1200,7 @@ Request (`AttachInternetGatewayRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `AttachInternetGateway`, lines 10532-10539 of the model file, verbatim): To attach an Internet gateway to a VPC
+Example from the model (`smithy.api#examples` of `AttachInternetGateway`, lines 10556-10563 of the model file, verbatim): To attach an Internet gateway to a VPC
 
 ```json
           {
@@ -1240,7 +1240,7 @@ Response (`AttachNetworkInterfaceResult`):
 | `AttachmentId` | string |  | The ID of the network interface attachment. |
 | `NetworkCardIndex` | integer |  | The index of the network card. |
 
-Example from the model (`smithy.api#examples` of `AttachNetworkInterface`, lines 10590-10601 of the model file, verbatim): To attach a network interface to an instance
+Example from the model (`smithy.api#examples` of `AttachNetworkInterface`, lines 10614-10625 of the model file, verbatim): To attach a network interface to an instance
 
 ```json
           {
@@ -1307,13 +1307,16 @@ Response (`VolumeAttachment`):
 | `AssociatedResource` | string |  | The ARN of the Amazon Web Services-managed resource to which the volume is attached. |
 | `InstanceOwningService` | string |  | The service principal of the Amazon Web Services service that owns the underlying resource to which the volume is attached.<br>This parameter is returned only for volumes that are attached to Amazon Web Services-managed resources. |
 | `EbsCardIndex` | integer |  | The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0. |
+| `AvailabilityZone` | string |  | The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZone` (the active Availability Zone) and the standby Availability Zone in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone. |
+| `AvailabilityZoneId` | string |  | The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZoneId` (the active Availability Zone) and the standby Availability Zone ID in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone. |
+| `TrimState` | [TrimState](shapes-15.md#trimstate) |  | A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.<br>Valid values:<br>- `enabled`: The volume reports TRIM support to the operating system.<br>- `disabled`: The volume does not report TRIM support to the operating system. |
 | `VolumeId` | string |  | The ID of the volume. |
 | `InstanceId` | string |  | The ID of the instance.<br>If the volume is attached to an Amazon Web Services-managed resource, this parameter returns `null`. |
 | `Device` | string |  | The device name.<br>If the volume is attached to an Amazon Web Services-managed resource, this parameter returns `null`. |
 | `State` | [VolumeAttachmentState](shapes-14.md#volumeattachmentstate) |  | The attachment state of the volume. |
 | `AttachTime` | timestamp |  | The time stamp when the attachment initiated. |
 
-Example from the model (`smithy.api#examples` of `AttachVolume`, lines 10779-10794 of the model file, verbatim): To attach a volume to an instance
+Example from the model (`smithy.api#examples` of `AttachVolume`, lines 10803-10818 of the model file, verbatim): To attach a volume to an instance
 
 ```json
           {
@@ -1412,7 +1415,7 @@ Response (`AuthorizeSecurityGroupEgressResult`):
 | `Return` | boolean |  | Returns `true` if the request succeeds; otherwise, returns an error. |
 | `SecurityGroupRules` | list<[SecurityGroupRule](shapes-11.md#securitygrouprule)> |  | Information about the outbound (egress) security group rules that were added. |
 
-Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`, lines 11240-11259 of the model file, verbatim): To add a rule that allows outbound traffic to a specific address range
+Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`, lines 11264-11283 of the model file, verbatim): To add a rule that allows outbound traffic to a specific address range
 
 ```json
           {
@@ -1437,7 +1440,7 @@ Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`,
           },
 ```
 
-Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`, lines 11260-11279 of the model file, verbatim): To add a rule that allows outbound traffic to a specific security group
+Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`, lines 11284-11303 of the model file, verbatim): To add a rule that allows outbound traffic to a specific security group
 
 ```json
           {
@@ -1464,14 +1467,13 @@ Example from the model (`smithy.api#examples` of `AuthorizeSecurityGroupEgress`,
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `AssociateAddress`: the model description of `PublicIp` says "Deprecated.".
 - Deprecated: the model description of the operation `AttachClassicLinkVpc` says "This action is deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
-- Interim update: the section `AcceptTransitGatewaySseConnectAttachment` on this page is generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

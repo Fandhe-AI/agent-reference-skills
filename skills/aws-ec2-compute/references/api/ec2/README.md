@@ -180,8 +180,8 @@
 | `CreateVirtualEdgeNetworkGatewayRouteTableAssociation` | Associates a virtual edge network gateway route table with a secondary subnet. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayroutetableassociation) |
 | `CreateVirtualEdgeNetworkGatewayRoutes` | Creates one or more static routes in a virtual edge network gateway route table. | [operations-4.md](operations-4.md#createvirtualedgenetworkgatewayroutes) |
 | `CreateVirtualEdgeNetworkRouteServerPeer` | Creates a virtual edge network route server peer in a secondary subnet. | [operations-4.md](operations-4.md#createvirtualedgenetworkrouteserverpeer) |
-| `CreateVolume` | Creates an EBS volume that can be attached to an instance in the same Availability Zone. | [operations-4.md](operations-4.md#createvolume) |
-| `CreateVpc` | Creates a VPC with the specified CIDR blocks. | [operations-4.md](operations-4.md#createvpc) |
+| `CreateVolume` | Creates an EBS volume that can be attached to an instance in the same Availability Zone. | [operations-19.md](operations-19.md#createvolume) |
+| `CreateVpc` | Creates a VPC with the specified CIDR blocks. | [operations-19.md](operations-19.md#createvpc) |
 | `CreateVpcBlockPublicAccessExclusion` | Create a VPC Block Public Access (BPA) exclusion. | [operations-5.md](operations-5.md#createvpcblockpublicaccessexclusion) |
 | `CreateVpcEncryptionControl` | Creates a VPC Encryption Control configuration for a specified VPC. | [operations-5.md](operations-5.md#createvpcencryptioncontrol) |
 | `CreateVpcEndpoint` | Creates a VPC endpoint. | [operations-5.md](operations-5.md#createvpcendpoint) |
@@ -527,17 +527,19 @@
 | `DetachVpnGateway` | Detaches a virtual private gateway from a VPC. | [operations-12.md](operations-12.md#detachvpngateway) |
 | `DisableAddressTransfer` | Disables Elastic IP address transfer. | [operations-12.md](operations-12.md#disableaddresstransfer) |
 | `DisableAllowedImagesSettings` | Disables Allowed AMIs for your account in the specified Amazon Web Services Region. | [operations-12.md](operations-12.md#disableallowedimagessettings) |
-| `DisableApplicationStatusCheckSuppression` | Disables suppression of application status checks for the specified instances. | [operations-12.md](operations-12.md#disableapplicationstatuschecksuppression) |
-| `DisableAwsNetworkPerformanceMetricSubscription` | Disables Infrastructure Performance metric subscriptions. | [operations-12.md](operations-12.md#disableawsnetworkperformancemetricsubscription) |
-| `DisableCapacityManager` | Disables EC2 Capacity Manager for your account. | [operations-12.md](operations-12.md#disablecapacitymanager) |
-| `DisableEbsEncryptionByDefault` | Disables EBS encryption by default for your account in the current Region. | [operations-12.md](operations-12.md#disableebsencryptionbydefault) |
-| `DisableFastLaunch` | Discontinue Windows fast launch for a Windows AMI, and clean up existing pre-provisioned snapshots. | [operations-12.md](operations-12.md#disablefastlaunch) |
-| `DisableFastSnapshotRestores` | Disables fast snapshot restores for the specified snapshots in the specified Availability Zones. | [operations-12.md](operations-12.md#disablefastsnapshotrestores) |
-| `DisableImage` | Sets the AMI state to `disabled` and removes all launch permissions from the AMI. | [operations-12.md](operations-12.md#disableimage) |
-| `DisableImageBlockPublicAccess` | Disables block public access for AMIs at the account level in the specified Amazon Web Services Region. | [operations-12.md](operations-12.md#disableimageblockpublicaccess) |
-| `DisableImageDeprecation` | Cancels the deprecation of the specified AMI. | [operations-12.md](operations-12.md#disableimagedeprecation) |
-| `DisableImageDeregistrationProtection` | Disables deregistration protection for an AMI. | [operations-12.md](operations-12.md#disableimagederegistrationprotection) |
-| `DisableInstanceSqlHaStandbyDetections` | Disable Amazon EC2 instances running in an SQL Server High Availability cluster from SQL Server High Availability ... | [operations-12.md](operations-12.md#disableinstancesqlhastandbydetections) |
+| `DisableApplicationStatusCheckSuppression` | Disables suppression of application status checks for the specified instances. | [operations-19.md](operations-19.md#disableapplicationstatuschecksuppression) |
+| `DisableAwsNetworkPerformanceMetricSubscription` | Disables Infrastructure Performance metric subscriptions. | [operations-19.md](operations-19.md#disableawsnetworkperformancemetricsubscription) |
+| `DisableAwsOrganizationsFeature` | Disables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your ... | [operations-19.md](operations-19.md#disableawsorganizationsfeature) |
+| `DisableAwsOrganizationsManagement` | Disables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified ... | [operations-19.md](operations-19.md#disableawsorganizationsmanagement) |
+| `DisableCapacityManager` | Disables EC2 Capacity Manager for your account. | [operations-19.md](operations-19.md#disablecapacitymanager) |
+| `DisableEbsEncryptionByDefault` | Disables EBS encryption by default for your account in the current Region. | [operations-19.md](operations-19.md#disableebsencryptionbydefault) |
+| `DisableFastLaunch` | Discontinue Windows fast launch for a Windows AMI, and clean up existing pre-provisioned snapshots. | [operations-19.md](operations-19.md#disablefastlaunch) |
+| `DisableFastSnapshotRestores` | Disables fast snapshot restores for the specified snapshots in the specified Availability Zones. | [operations-19.md](operations-19.md#disablefastsnapshotrestores) |
+| `DisableImage` | Sets the AMI state to `disabled` and removes all launch permissions from the AMI. | [operations-19.md](operations-19.md#disableimage) |
+| `DisableImageBlockPublicAccess` | Disables block public access for AMIs at the account level in the specified Amazon Web Services Region. | [operations-19.md](operations-19.md#disableimageblockpublicaccess) |
+| `DisableImageDeprecation` | Cancels the deprecation of the specified AMI. | [operations-19.md](operations-19.md#disableimagedeprecation) |
+| `DisableImageDeregistrationProtection` | Disables deregistration protection for an AMI. | [operations-19.md](operations-19.md#disableimagederegistrationprotection) |
+| `DisableInstanceSqlHaStandbyDetections` | Disable Amazon EC2 instances running in an SQL Server High Availability cluster from SQL Server High Availability ... | [operations-19.md](operations-19.md#disableinstancesqlhastandbydetections) |
 | `DisableIpamOrganizationAdminAccount` | Disable the IPAM account. | [operations-13.md](operations-13.md#disableipamorganizationadminaccount) |
 | `DisableIpamPolicy` | Disables an IPAM policy. | [operations-13.md](operations-13.md#disableipampolicy) |
 | `DisableRouteServerPropagation` | Disables route propagation from a route server to a specified route table. | [operations-13.md](operations-13.md#disablerouteserverpropagation) |
@@ -572,6 +574,8 @@
 | `EnableAllowedImagesSettings` | Enables Allowed AMIs for your account in the specified Amazon Web Services Region. | [operations-13.md](operations-13.md#enableallowedimagessettings) |
 | `EnableApplicationStatusCheckSuppression` | Suppresses application status checks for the specified instances. | [operations-13.md](operations-13.md#enableapplicationstatuschecksuppression) |
 | `EnableAwsNetworkPerformanceMetricSubscription` | Enables Infrastructure Performance subscriptions. | [operations-13.md](operations-13.md#enableawsnetworkperformancemetricsubscription) |
+| `EnableAwsOrganizationsFeature` | Enables the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your ... | [operations-19.md](operations-19.md#enableawsorganizationsfeature) |
+| `EnableAwsOrganizationsManagement` | Enables the Amazon EC2 integration with Amazon Web Services Organizations for your organization in the specified Amazon ... | [operations-19.md](operations-19.md#enableawsorganizationsmanagement) |
 | `EnableCapacityManager` | Enables EC2 Capacity Manager for your account. | [operations-13.md](operations-13.md#enablecapacitymanager) |
 | `EnableEbsEncryptionByDefault` | Enables EBS encryption by default for your account in the current Region. | [operations-13.md](operations-13.md#enableebsencryptionbydefault) |
 | `EnableFastLaunch` | When you enable Windows fast launch for a Windows AMI, images are pre-provisioned, using snapshots to launch instances ... | [operations-13.md](operations-13.md#enablefastlaunch) |
@@ -598,11 +602,13 @@
 | `ExportImage` | Exports an Amazon Machine Image (AMI) to a VM file. | [operations-13.md](operations-13.md#exportimage) |
 | `ExportTransitGatewayRoutes` | Exports routes from the specified transit gateway route table to the specified S3 bucket. | [operations-13.md](operations-13.md#exporttransitgatewayroutes) |
 | `ExportVerifiedAccessInstanceClientConfiguration` | Exports the client configuration for a Verified Access instance. | [operations-13.md](operations-13.md#exportverifiedaccessinstanceclientconfiguration) |
+| `FailoverVolumes` | Initiates a failover for a single Multi-Availability Zone (Multi-AZ) EBS volume, or fails over all Multi-AZ volumes ... | [operations-19.md](operations-19.md#failovervolumes) |
 | `GetActiveVpnTunnelStatus` | Returns the currently negotiated security parameters for an active VPN tunnel, including IKE version, DH groups, ... | [operations-14.md](operations-14.md#getactivevpntunnelstatus) |
 | `GetAllowedImagesSettings` | Gets the current state of the Allowed AMIs setting and the list of Allowed AMIs criteria at the account level in the ... | [operations-14.md](operations-14.md#getallowedimagessettings) |
 | `GetAssociatedEnclaveCertificateIamRoles` | Returns the IAM roles that are associated with the specified ACM (ACM) certificate. | [operations-14.md](operations-14.md#getassociatedenclavecertificateiamroles) |
 | `GetAssociatedIpv6PoolCidrs` | Gets information about the IPv6 CIDR block associations for a specified IPv6 address pool. | [operations-14.md](operations-14.md#getassociatedipv6poolcidrs) |
 | `GetAwsNetworkPerformanceData` | Gets network performance data. | [operations-14.md](operations-14.md#getawsnetworkperformancedata) |
+| `GetAwsOrganizationsFeatureState` | Gets the state of the specified feature of the Amazon EC2 integration with Amazon Web Services Organizations for your ... | [operations-19.md](operations-19.md#getawsorganizationsfeaturestate) |
 | `GetCapacityManagerAttributes` | Retrieves the current configuration and status of EC2 Capacity Manager for your account, including enablement status, ... | [operations-14.md](operations-14.md#getcapacitymanagerattributes) |
 | `GetCapacityManagerMetricData` | Retrieves capacity usage metrics for your EC2 resources. | [operations-14.md](operations-14.md#getcapacitymanagermetricdata) |
 | `GetCapacityManagerMetricDimensions` | Retrieves the available dimension values for capacity metrics within a specified time range. | [operations-14.md](operations-14.md#getcapacitymanagermetricdimensions) |
@@ -739,6 +745,7 @@
 | `ModifyPublicIpDnsNameOptions` | Modify public hostname options for a network interface. | [operations-16.md](operations-16.md#modifypublicipdnsnameoptions) |
 | `ModifyReservedInstances` | Modifies the configuration of your Reserved Instances, such as the Availability Zone, instance count, or instance type. | [operations-16.md](operations-16.md#modifyreservedinstances) |
 | `ModifyRouteServer` | Modifies the configuration of an existing route server. | [operations-16.md](operations-16.md#modifyrouteserver) |
+| `ModifySecurityGroupAttribute` | Modifies an attribute of the specified security group. | [operations-19.md](operations-19.md#modifysecuritygroupattribute) |
 | `ModifySecurityGroupRules` | Modifies the rules of a security group. | [operations-16.md](operations-16.md#modifysecuritygrouprules) |
 | `ModifySnapshotAttribute` | Adds or removes permission settings for the specified snapshot. | [operations-16.md](operations-16.md#modifysnapshotattribute) |
 | `ModifySnapshotTier` | Archives an Amazon EBS snapshot. | [operations-16.md](operations-16.md#modifysnapshottier) |
@@ -808,11 +815,11 @@
 | `RejectVpcPeeringConnection` | Rejects a VPC peering connection request. | [operations-17.md](operations-17.md#rejectvpcpeeringconnection) |
 | `ReleaseAddress` | Releases the specified Elastic IP address. | [operations-17.md](operations-17.md#releaseaddress) |
 | `ReleaseHosts` | When you no longer want to use an On-Demand Dedicated Host it can be released. | [operations-17.md](operations-17.md#releasehosts) |
-| `ReleaseIpamPoolAllocation` | Release an allocation within an IPAM pool. | [operations-17.md](operations-17.md#releaseipampoolallocation) |
-| `ReplaceIamInstanceProfileAssociation` | Replaces an IAM instance profile for the specified running instance. | [operations-17.md](operations-17.md#replaceiaminstanceprofileassociation) |
-| `ReplaceImageCriteriaInAllowedImagesSettings` | Sets or replaces the criteria for Allowed AMIs. | [operations-17.md](operations-17.md#replaceimagecriteriainallowedimagessettings) |
-| `ReplaceImageInstanceTypeSpecification` | Replaces or removes the instance type specification for an AMI. | [operations-17.md](operations-17.md#replaceimageinstancetypespecification) |
-| `ReplaceNetworkAclAssociation` | Changes which network ACL a subnet is associated with. | [operations-17.md](operations-17.md#replacenetworkaclassociation) |
+| `ReleaseIpamPoolAllocation` | Release an allocation within an IPAM pool. | [operations-19.md](operations-19.md#releaseipampoolallocation) |
+| `ReplaceIamInstanceProfileAssociation` | Replaces an IAM instance profile for the specified running instance. | [operations-19.md](operations-19.md#replaceiaminstanceprofileassociation) |
+| `ReplaceImageCriteriaInAllowedImagesSettings` | Sets or replaces the criteria for Allowed AMIs. | [operations-19.md](operations-19.md#replaceimagecriteriainallowedimagessettings) |
+| `ReplaceImageInstanceTypeSpecification` | Replaces or removes the instance type specification for an AMI. | [operations-19.md](operations-19.md#replaceimageinstancetypespecification) |
+| `ReplaceNetworkAclAssociation` | Changes which network ACL a subnet is associated with. | [operations-19.md](operations-19.md#replacenetworkaclassociation) |
 | `ReplaceNetworkAclEntry` | Replaces an entry (rule) in a network ACL. | [operations-18.md](operations-18.md#replacenetworkaclentry) |
 | `ReplaceRoute` | Replaces an existing route within a route table in a VPC. | [operations-18.md](operations-18.md#replaceroute) |
 | `ReplaceRouteTableAssociation` | Changes the route table associated with a given subnet, internet gateway, or virtual private gateway in a VPC. | [operations-18.md](operations-18.md#replaceroutetableassociation) |
@@ -827,6 +834,7 @@
 | `ResetImageAttribute` | Resets an attribute of an AMI to its default value. | [operations-18.md](operations-18.md#resetimageattribute) |
 | `ResetInstanceAttribute` | Resets an attribute of an instance to its default value. | [operations-18.md](operations-18.md#resetinstanceattribute) |
 | `ResetNetworkInterfaceAttribute` | Resets a network interface attribute. | [operations-18.md](operations-18.md#resetnetworkinterfaceattribute) |
+| `ResetSecurityGroupAttribute` | Resets an attribute of the specified security group to its default value. | [operations-19.md](operations-19.md#resetsecuritygroupattribute) |
 | `ResetSnapshotAttribute` | Resets permission settings for the specified snapshot. | [operations-18.md](operations-18.md#resetsnapshotattribute) |
 | `RestoreAddressToClassic` | Restores an Elastic IP address that was previously moved to the EC2-VPC platform back to the EC2-Classic platform. | [operations-18.md](operations-18.md#restoreaddresstoclassic) |
 | `RestoreImageFromRecycleBin` | Restores an AMI from the Recycle Bin. | [operations-18.md](operations-18.md#restoreimagefromrecyclebin) |
@@ -881,4 +889,4 @@
 
 ## Notes
 
-- Interim update: this service is being updated in three steps, so its pages follow two revisions; the Source lines of each page name the revision. The "Not published" line of every page is as of 2026-12-23. [operations-1.md](operations-1.md), [operations-4.md](operations-4.md), [operations-17.md](operations-17.md) mix two revisions: the sections named in the "Interim update" line of each page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7, and the rest of each page follows its Source lines. The operations and data types that the new revision adds are not listed yet.
+- Interim update: this service is being updated in three steps, so its pages follow two revisions; the Source lines of each page name the revision. The "Not published" line of every page is as of 2026-12-23.
