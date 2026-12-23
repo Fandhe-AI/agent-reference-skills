@@ -39,11 +39,13 @@ class FunctionNode extends CodeNode {
 | `getInputs(builder)` | `Array<NodeFunctionInput>` | Function inputs |
 | `getMemberType(builder, name)` | `string` | Type of a member |
 | `getNodeFunction(builder)` | `NodeFunction` | The underlying node function |
+| `isPure(builder)` | `boolean` | Whether the function only computes its return value, so calls whose value is not read are dead code. The code of a native function is not analyzed, so it can have side effects |
 
 ## Notes
 
 - `wgslFn()` and `glslFn()` are the TSL helper functions used to create `FunctionNode` instances instead of calling the constructor directly.
 - `includes` allows one native function to call another.
+- Source: https://threejs.org/docs/pages/FunctionNode.html (three.js r188, `src/nodes/code/FunctionNode.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

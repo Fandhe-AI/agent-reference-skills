@@ -97,7 +97,7 @@ getAuth()
 - Source: https://firebase.google.com/docs/auth/admin/email-action-links (retrieved 2026-12-23)
 - `sendCustomPasswordResetEmail`, `sendCustomVerificationEmail`, `sendSignInEmail`, and `displayName` are your own code.
 - The `url` domain must be allowlisted in the Firebase console; `linkDomain` must be configured in Firebase Hosting.
-- If you replace the default landing page, see [custom email handlers](./custom-email-handler.md). For mobile links, see <https://firebase.google.com/docs/auth/web/passing-state-in-email-actions>.
+- If you replace the default landing page, see [custom email handlers](./custom-email-handler.md). For mobile links, see [passing state in email actions](./web-passing-state-in-email-actions.md).
 
 ## Related
 

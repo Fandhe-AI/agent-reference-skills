@@ -24,7 +24,7 @@ new NumberKeyframeTrack(name, times, values, interpolation)
 | name | string | Track name / property path |
 | times | Array\<number\> | Keyframe times in seconds |
 | values | Array\<number\> | Keyframe numeric values (1 number per keyframe) |
-| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth | Interpolation type |
+| interpolation | InterpolateLinear \| InterpolateDiscrete \| InterpolateSmooth \| InterpolateBezier | Interpolation type |
 
 ## Properties
 
@@ -36,6 +36,7 @@ new NumberKeyframeTrack(name, times, values, interpolation)
 
 - Values array has 1 element per keyframe.
 - Inherits all methods from `KeyframeTrack`.
+- Source: https://threejs.org/docs/pages/NumberKeyframeTrack.html (three.js r188, `src/animation/tracks/NumberKeyframeTrack.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

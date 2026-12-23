@@ -31,7 +31,7 @@ class MRTNode extends OutputStructNode {
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `get(name)` | `Node` | Output node for the given name |
-| `has(name)` | `boolean` | Whether the MRT node has an output with the given name (documented return type is `NodeBuilder`) |
+| `has(name)` | `boolean` | Whether the MRT node has an output with the given name |
 | `getBlendMode(name)` | `BlendMode` | Blend mode for the output name |
 | `setBlendMode(name, blend)` | `MRTNode` | Sets the blend mode for the output name |
 | `getClearColor(name)` | `Color4` | Clear color; `null` means the renderer's default clear policy applies |
@@ -40,7 +40,7 @@ class MRTNode extends OutputStructNode {
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/MRTNode.html (three.js r186, `src/nodes/core/MRTNode.js`)
+- Source: https://threejs.org/docs/pages/MRTNode.html (three.js r188, `src/nodes/core/MRTNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Inheritance: EventDispatcher > Node > OutputStructNode > MRTNode.
 
 ## Related

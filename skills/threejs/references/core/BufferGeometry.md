@@ -58,10 +58,11 @@ new BufferGeometry()
 
 - `boundingBox` and `boundingSphere` are `null` until explicitly computed.
 - Each vertex in non-indexed geometry must be duplicated if shared by multiple triangles.
-- Every vertex/index must belong to exactly one group when using multi-material rendering.
+- Groups are only used when the 3D object has an array of materials. Groups should not overlap, since overlapping ranges are rendered (and raycast) more than once. Vertices or indices that are not part of any group are not rendered.
 - Morph attribute data cannot change after first render; `dispose()` and recreate the geometry.
 - `indirect` / `indirectOffset` are WebGPURenderer-only.
 - Call `dispose()` when geometry is no longer needed to free GPU memory.
+- Source: https://threejs.org/docs/pages/BufferGeometry.html (three.js r188, `src/core/BufferGeometry.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

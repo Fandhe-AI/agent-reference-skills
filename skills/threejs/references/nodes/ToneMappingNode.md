@@ -15,7 +15,7 @@ class ToneMappingNode extends Node {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `toneMapping` | `number` | — | The tone mapping type |
-| `exposureNode` | `Node` | `null` | The tone mapping exposure |
+| `exposureNode` | `Node` | `toneMappingExposure` | The tone mapping exposure |
 | `colorNode` | `Node` | `null` | The color to process |
 
 ## Methods
@@ -28,7 +28,7 @@ class ToneMappingNode extends Node {
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/ToneMappingNode.html (three.js r187, `src/nodes/display/ToneMappingNode.js`; JSDoc from tag r187 / commit 7e89746)
+- Source: https://threejs.org/docs/pages/ToneMappingNode.html (three.js r188, `src/nodes/display/ToneMappingNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Migration (r186 → r187): extends `Node` instead of `TempNode`; `TempNode` is deprecated in r187 ("Extend Node instead").
 
 ## Related

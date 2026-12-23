@@ -39,7 +39,7 @@
 | ReflectorNode | Implements mirror-like flat reflective surfaces. | [ReflectorNode.md](./ReflectorNode.md) |
 | RenderOutputNode | Applies tone mapping and color space conversion at any point in a post-processing chain. | [RenderOutputNode.md](./RenderOutputNode.md) |
 | RTTNode | Renders a node into a texture using a QuadMesh (render to texture). | [RTTNode.md](./RTTNode.md) |
-| ScreenNode | Screen metrics such as resolution, viewport, and coordinates. | [ScreenNode.md](./ScreenNode.md) |
+| ScreenNode | Removed in r188. Use TSL screenUV / screenSize / viewport instead. | [ScreenNode.md](./ScreenNode.md) |
 | ShadowNode | Default shadow implementation for lighting nodes. | [ShadowNode.md](./ShadowNode.md) |
 | StorageBufferNode | Storage buffers for compute shaders, convertible to attributes. Extends BufferNode. | [StorageBufferNode.md](./StorageBufferNode.md) |
 | StorageTexture3DNode | Writes data into a 3D storage texture from a compute shader. | [StorageTexture3DNode.md](./StorageTexture3DNode.md) |
