@@ -1,7 +1,5 @@
 # projects
 
-Set up and manage Firebase projects: billing, IAM roles, environments, API keys, locations, and data export.
-
 | Name | Description | Path |
 | --- | --- | --- |
 | Firebase pricing plans | Spark, Blaze, what happens on a plan change | [billing-firebase-pricing-plans.md](./billing-firebase-pricing-plans.md) |
