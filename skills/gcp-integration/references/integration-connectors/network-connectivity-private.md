@@ -150,9 +150,9 @@ curl -X GET -H "Authorization: Bearer $TOKEN" \
 - Creating the attachment and managed zone start long-running operations; wait for the operation to complete before use.
 - VPC, Private Service Connect and Cloud DNS are in `gcp-networking`.
 - Omitted: Console click-paths, images and the hostname/managed-zone Console form.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-private (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/cmek (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/connectors (retrieved 2026-11-14; CC BY 4.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-private (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/cmek (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/connectors (retrieved 2026-12-24; CC BY 4.0)
 
 ## Related
 
