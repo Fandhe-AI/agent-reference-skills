@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations / last verified: 2026-12-23 -->
 
 # Reduce hallucinations
 

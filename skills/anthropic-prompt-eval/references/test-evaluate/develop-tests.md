@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests / last verified: 2026-12-23 -->
 
 # Define success criteria and build evaluations
 
@@ -67,7 +67,7 @@ def build_grader_prompt(answer, rubric):
 
 def grade_completion(output, golden_answer):
     grader_message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[
             {"role": "user", "content": build_grader_prompt(output, golden_answer)}

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks / last verified: 2026-12-23 -->
 
 # Mitigate jailbreaks and prompt injections
 
@@ -13,8 +13,8 @@ Jailbreaking and prompt injection attempt to make Claude ignore its guidelines o
 
 - **Harmlessness screens** — pre-screen user input with a lightweight model (Claude Haiku 5.5) constrained via [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) to a simple `{"is_harmful": boolean}` classification. Claude Haiku 5.5 runs safety classifiers that can decline the screening request itself, so treat a response with `stop_reason: "refusal"` as a harmful verdict.
 - **Input validation** — filter for known injection patterns before input reaches Claude; an LLM can build a generalized validation screen from example jailbreak language.
-- **Prompt engineering** — craft system prompts emphasizing ethical/legal boundaries and explicit refusal wording, framed predominantly as a [role prompt](../prompt-engineering/claude-prompting-best-practices.md).
-- **Respond to repeat offenders** — throttle or ban users who repeatedly trigger the same refusal category.
+- **Prompt engineering** — craft system prompts emphasizing ethical/legal boundaries and explicit refusal wording.
+- **Respond to repeat offenders** — adjust responses and consider throttling or banning users who repeatedly attempt to circumvent guardrails; for example, if one user triggers the same kind of refusal multiple times (such as "output blocked by content filtering policy"), tell them their actions violate the usage policies and act accordingly.
 
 ## Indirect prompt injection
 
@@ -55,7 +55,7 @@ Combine multiple layers for robust protection — for example a financial-adviso
 
 ## Notes
 
-- The [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) runs additional classifiers that detect prompt injection in screenshots and prompt for user confirmation — see that page (anthropic-api-core) for opt-out details.
+- With the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) or the browser use tool, Anthropic runs additional classifiers on what the tools return (screenshots, page text). They scan for potential prompt injections and steer Claude to check whether the instruction really came from the user before acting; see those tool pages for details and opt-out information.
 - Structured Outputs schema mechanics are documented in anthropic-api-core; this page covers the guardrail-design pattern only.
 
 ## Related
