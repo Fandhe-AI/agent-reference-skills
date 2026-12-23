@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 13/19)
@@ -156,7 +156,7 @@ Request (`DisableVgwRoutePropagationRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DisableVgwRoutePropagation`, lines 64313-64320 of the model file, verbatim): To disable route propagation
+Example from the model (`smithy.api#examples` of `DisableVgwRoutePropagation`, lines 64825-64832 of the model file, verbatim): To disable route propagation
 
 ```json
           {
@@ -228,7 +228,7 @@ Request (`DisassociateAddressRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DisassociateAddress`, lines 64463-64469 of the model file, verbatim): To disassociate an Elastic IP address
+Example from the model (`smithy.api#examples` of `DisassociateAddress`, lines 64975-64981 of the model file, verbatim): To disassociate an Elastic IP address
 
 ```json
           {
@@ -265,7 +265,7 @@ Response (`DisassociateApplicationStatusCheckResult`):
 | `SuccessfulResults` | list<[SuccessfulAssociationResponseObject](shapes-10.md#successfulassociationresponseobject)> |  | The associations that were successfully removed. |
 | `UnsuccessfulResults` | list<[UnsuccessfulAssociationResponseObject](shapes-13.md#unsuccessfulassociationresponseobject)> |  | The associations that failed to be removed. |
 
-Example from the model (`smithy.api#examples` of `DisassociateApplicationStatusCheck`, lines 64512-64534 of the model file, verbatim): To disassociate an application status check from tags
+Example from the model (`smithy.api#examples` of `DisassociateApplicationStatusCheck`, lines 65024-65046 of the model file, verbatim): To disassociate an application status check from tags
 
 ```json
           {
@@ -380,7 +380,7 @@ Response (`DisassociateIamInstanceProfileResult`):
 |---|---|---|---|
 | `IamInstanceProfileAssociation` | [IamInstanceProfileAssociation](shapes-4.md#iaminstanceprofileassociation) |  | Information about the IAM instance profile association. |
 
-Example from the model (`smithy.api#examples` of `DisassociateIamInstanceProfile`, lines 64798-64815 of the model file, verbatim): To disassociate an IAM instance profile
+Example from the model (`smithy.api#examples` of `DisassociateIamInstanceProfile`, lines 65310-65327 of the model file, verbatim): To disassociate an IAM instance profile
 
 ```json
           {
@@ -575,7 +575,7 @@ Request (`DisassociateRouteTableRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `DisassociateRouteTable`, lines 65273-65279 of the model file, verbatim): To disassociate a route table
+Example from the model (`smithy.api#examples` of `DisassociateRouteTable`, lines 65785-65791 of the model file, verbatim): To disassociate a route table
 
 ```json
           {
@@ -809,7 +809,7 @@ Response (`EnableApplicationStatusCheckSuppressionResult`):
 | `SuccessfulResults` | list<[SuccessfulSuppressionResponseObject](shapes-10.md#successfulsuppressionresponseobject)> |  | The instances for which suppression was successfully enabled. |
 | `UnsuccessfulResults` | list<[UnsuccessfulSuppressionResponseObject](shapes-13.md#unsuccessfulsuppressionresponseobject)> |  | The instances for which suppression failed to be enabled. |
 
-Example from the model (`smithy.api#examples` of `EnableApplicationStatusCheckSuppression`, lines 67686-67704 of the model file, verbatim): To enable application status check suppression
+Example from the model (`smithy.api#examples` of `EnableApplicationStatusCheckSuppression`, lines 68236-68254 of the model file, verbatim): To enable application status check suppression
 
 ```json
           {
@@ -1259,7 +1259,7 @@ Request (`EnableVgwRoutePropagationRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `EnableVgwRoutePropagation`, lines 69098-69105 of the model file, verbatim): To enable route propagation
+Example from the model (`smithy.api#examples` of `EnableVgwRoutePropagation`, lines 69773-69780 of the model file, verbatim): To enable route propagation
 
 ```json
           {
@@ -1289,7 +1289,7 @@ Request (`EnableVolumeIORequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `EnableVolumeIO`, lines 69151-69157 of the model file, verbatim): To enable I/O for a volume
+Example from the model (`smithy.api#examples` of `EnableVolumeIO`, lines 69826-69832 of the model file, verbatim): To enable I/O for a volume
 
 ```json
           {
@@ -1472,16 +1472,16 @@ Response (`ExportVerifiedAccessInstanceClientConfigurationResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `DisableVpcClassicLink` says "This action is deprecated.".
 - Deprecated: the model description of the operation `DisableVpcClassicLinkDnsSupport` says "This action is deprecated.".
 - Deprecated: input members of the operation `DisassociateAddress`: the model description of `PublicIp` says "Deprecated.".
 - Deprecated: the model description of the operation `EnableVpcClassicLink` says "This action is deprecated.".
 - Deprecated: the model description of the operation `EnableVpcClassicLinkDnsSupport` says "This action is deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

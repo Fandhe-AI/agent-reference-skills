@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 6/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L99199-L99209 (shape `InterruptionType`, lines 99199-99209 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L100081-L100091 (shape `InterruptionType`, lines 100081-100091 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#InterruptionType": {
@@ -564,7 +564,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `IpamPolicyId` | string | no |  | The ID of the IPAM policy. |
 | `Locale` | string | no |  | The locale of the IPAM policy document. |
-| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | no |  | The resource type of the IPAM policy document.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
+| `ResourceType` | [IpamPolicyResourceType](shapes-6.md#ipampolicyresourcetype) | no |  | The resource type of the IPAM policy document.<br>The Amazon Web Services service or resource type that can use IP addresses through IPAM policies. Supported services and resource types include:<br>- Elastic IP addresses<br>- Application Load Balancers<br>- Network Load Balancers<br>- Amazon RDS<br>- NAT gateways in regional availability mode<br>- Lambda Network Connector<br>- Automated Internet Firewall |
 | `AllocationRules` | list<[IpamPolicyAllocationRule](shapes-6.md#ipampolicyallocationrule)> | no |  | The allocation rules in the IPAM policy document.<br>Allocation rules are optional configurations within an IPAM policy that map Amazon Web Services resource types to specific IPAM pools. If no rules are defined, the resource types default to using Amazon-provided IP addresses. |
 
 ### IpamPolicyManagedBy
@@ -597,6 +597,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `rnat` |  |
 | `lambda-network-connector` |  |
 | `igw-firewall` |  |
+| `nlb` |  |
 
 ### IpamPolicyState
 
@@ -1466,7 +1467,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Source inconsistency: the model documentation of `IpamPrefixListResolverRule.RuleType` says "Valid values include `include` for selecting CIDRs that match the conditions, and `exclude` for excluding CIDRs that match the conditions."; the Amazon EC2 API Reference (IpamPrefixListResolverRule, `ruleType`) (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IpamPrefixListResolverRule.html, retrieved 2026-12-13) states "Valid Values: `static-cidr | ipam-resource-cidr | ipam-pool-cidr`"; the member targets the enum `IpamPrefixListResolverRuleType` of the same model, whose only values are `static-cidr`, `ipam-resource-cidr` and `ipam-pool-cidr` (no `include` or `exclude`); the API Reference page repeats the model text above its Valid Values line. The table keeps the model text.
 - Source inconsistency: the model documentation of `IpamPrefixListResolverRuleCondition.Operation` says "Valid values include `equals`, `not-equals`, `contains`, and `not-contains`."; the Amazon EC2 API Reference (IpamPrefixListResolverRuleCondition, `operation`) (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IpamPrefixListResolverRuleCondition.html, retrieved 2026-12-13) states "Valid Values: `equals | not-equals | subnet-of`"; the member targets the enum `IpamPrefixListResolverRuleConditionOperation` of the same model, whose only values are `equals`, `not-equals` and `subnet-of` (no `contains` or `not-contains`, and `subnet-of` is not named in the description); the API Reference page repeats the model text above its Valid Values line. The table keeps the model text.
 

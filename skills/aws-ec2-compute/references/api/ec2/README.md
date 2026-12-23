@@ -886,7 +886,3 @@
 | Data types (shapes-13) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-13.md](shapes-13.md) |
 | Data types (shapes-14) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-14.md](shapes-14.md) |
 | Data types (shapes-15) | Structures, unions, enums and errors referenced by the operations of `ec2`. | [shapes-15.md](shapes-15.md) |
-
-## Notes
-
-- Interim update: this service is being updated in three steps, so its pages follow two revisions; the Source lines of each page name the revision. The "Not published" line of every page is as of 2026-12-23.

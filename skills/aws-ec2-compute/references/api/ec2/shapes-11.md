@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 11/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L7798-L7813 (shape `ApplicationStatusesResponseType`, lines 7798-7813 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L7822-L7837 (shape `ApplicationStatusesResponseType`, lines 7822-7837 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#ApplicationStatusesResponseType": {
@@ -1343,6 +1343,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `GroupId` | string | no |  | The security group ID. |
 | `Tags` | list<[Tag](shapes-10.md#tag)> | no |  | The security group tags. |
 | `PrimaryVpcId` | string | no |  | The VPC ID in which the security group was created. |
+| `MaxRules` | integer | no |  | The maximum number of inbound or outbound rules for the security group. |
 
 ### SecurityGroupRule
 
@@ -1470,7 +1471,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the model description of the data type `ClassicLinkInstance` says "Deprecated.".
 
 ## Related

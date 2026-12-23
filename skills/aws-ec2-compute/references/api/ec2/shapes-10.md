@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 10/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L137945-L137955 (shape `SecondaryNetworkVlanMode`, lines 137945-137955 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L139352-L139362 (shape `SecondaryNetworkVlanMode`, lines 139352-139362 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#SecondaryNetworkVlanMode": {
@@ -191,7 +191,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ImageProviders` | list<string> | no |  | The image providers whose images are allowed.<br>Possible values:<br>- `amazon`: Allow AMIs created by Amazon or verified providers.<br>- `aws-marketplace`: Allow AMIs created by verified providers in the Amazon Web Services Marketplace.<br>- `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.<br>- 12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.<br>- `none`: Allow AMIs created by your own account only.<br>Maximum: 200 values |
+| `ImageProviders` | list<string> | no |  | The image providers whose images are allowed.<br>Possible values:<br>- `amazon`: Allow AMIs created by Amazon or verified providers.<br>- `aws-marketplace`: Allow AMIs created by verified providers in the Amazon Web Services Marketplace.<br>- `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.<br>- 12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.<br>- Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only if it has an organization path. For more information, see [Allow AMIs by organization path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis) in the Amazon EC2 User Guide.<br>- `none`: Allow AMIs created by your own account only.<br>Maximum: 200 values |
 | `MarketplaceProductCodes` | list<string> | no |  | The Amazon Web Services Marketplace product codes for allowed images.<br>Length: 1-25 characters<br>Valid characters: Letters (`A–Z, a–z`) and numbers (`0–9`)<br>Maximum: 50 values |
 | `ImageNames` | list<string> | no |  | The names of allowed images. Names can include wildcards (`?` and `*`).<br>Length: 1–128 characters. With `?`, the minimum is 3 characters.<br>Valid characters:<br>- Letters: `A–Z, a–z`<br>- Numbers: `0–9`<br>- Special characters: `( ) [ ] . / - ' @ _ * ?`<br>- Spaces<br>Maximum: 50 values |
 | `DeprecationTimeCondition` | [DeprecationTimeCondition](shapes-2.md#deprecationtimecondition) | no |  | The maximum period since deprecation for allowed images. |
@@ -206,7 +206,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `ImageProviders` | list<string> | no |  | The image providers whose images are allowed.<br>Possible values:<br>- `amazon`: Allow AMIs created by Amazon or verified providers.<br>- `aws-marketplace`: Allow AMIs created by verified providers in the Amazon Web Services Marketplace.<br>- `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.<br>- 12-digit account ID: Allow AMIs created by the specified accounts. One or more account IDs can be specified.<br>- `none`: Allow AMIs created by your own account only. When `none` is specified, no other values can be specified.<br>Maximum: 200 values |
+| `ImageProviders` | list<string> | no |  | The image providers whose images are allowed.<br>Possible values:<br>- `amazon`: Allow AMIs created by Amazon or verified providers.<br>- `aws-marketplace`: Allow AMIs created by verified providers in the Amazon Web Services Marketplace.<br>- `aws-backup-vault`: Allow AMIs created by Amazon Web Services Backup.<br>- 12-digit account ID: Allow AMIs created by the specified accounts. One or more account IDs can be specified.<br>- Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the `aws:PrincipalOrgPaths` condition key, for example `o-123/*` for an organization or `o-123/r-xxx/ou-def/` for an OU. An AMI matches only if it has an organization path. For more information, see [Allow AMIs by organization path](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis) in the Amazon EC2 User Guide.<br>- `none`: Allow AMIs created by your own account only. When `none` is specified, no other values can be specified.<br>Maximum: 200 values |
 | `MarketplaceProductCodes` | list<string> | no |  | The Amazon Web Services Marketplace product codes for allowed images.<br>Length: 1-25 characters<br>Valid characters: Letters (`A–Z, a–z`) and numbers (`0–9`)<br>Maximum: 50 values |
 | `ImageNames` | list<string> | no |  | The names of allowed images. Names can include wildcards (`?` and `*`).<br>Length: 1–128 characters. With `?`, the minimum is 3 characters.<br>Valid characters:<br>- Letters: `A–Z, a–z`<br>- Numbers: `0–9`<br>- Special characters: `( ) [ ] . / - ' @ _ * ?`<br>- Spaces<br>Maximum: 50 values |
 | `DeprecationTimeCondition` | [DeprecationTimeConditionRequest](shapes-2.md#deprecationtimeconditionrequest) | no |  | The maximum period since deprecation for allowed images. |
@@ -1440,7 +1440,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `LaunchTemplateSpotMarketOptionsRequest`: the model description of `BlockDurationMinutes` says "Deprecated.".
 - Deprecated: members of the data type `SpotMarketOptions`: the model description of `BlockDurationMinutes` says "Deprecated.".
 
