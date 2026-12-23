@@ -18,19 +18,22 @@ public fun <T> currentState(): T
 public suspend fun updateAppWidgetState(
     context: Context,
     glanceId: GlanceId,
-    updateAction: suspend (prefs: MutablePreferences) -> Unit,
+    updateState: suspend (MutablePreferences) -> Unit,
 )
 ```
+
+Adapted (not in the official docs): a self-written example that reads and toggles widget state with the 1.2.0 APIs.
 
 ```kotlin
 class MyAppWidget : GlanceAppWidget() {
     override val stateDefinition = PreferencesGlanceStateDefinition
 
-    @Composable
-    override fun Content() {
-        val prefs = currentState<Preferences>()
-        val isChecked = prefs[booleanPreferencesKey("checked")] ?: false
-        CheckBox(checked = isChecked, onCheckedChange = actionRunCallback<ToggleAction>())
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
+        provideContent {
+            val prefs = currentState<Preferences>()
+            val isChecked = prefs[booleanPreferencesKey("checked")] ?: false
+            CheckBox(checked = isChecked, onCheckedChange = actionRunCallback<ToggleAction>())
+        }
     }
 }
 
@@ -52,7 +55,7 @@ class ToggleAction : ActionCallback {
 | `getDataStore(context, fileKey)` | `suspend fun` | — | Creates the underlying `DataStore<T>`. |
 | `PreferencesGlanceStateDefinition` | `GlanceStateDefinition<Preferences>` | — | Built-in definition backed by Jetpack DataStore `Preferences`; the default `stateDefinition` on `GlanceAppWidget`. |
 | `currentState<T>()` | `@Composable fun` | — | Reads the current state value inside a Glance composition. |
-| `updateAppWidgetState(context, glanceId, updateAction)` | `suspend fun` | — | Mutates the persisted `Preferences` for one widget instance. |
+| `updateAppWidgetState(context, glanceId, updateState)` | `suspend fun` | — | Mutates the persisted `Preferences` for one widget instance. |
 
 ## Notes
 
@@ -60,6 +63,10 @@ class ToggleAction : ActionCallback {
 - Distinguish **Application State** (your app's own data source, e.g. a repository/database, read directly in `provideGlance`/composition) from **Glance State** (widget-local state such as a checkbox toggle, stored via `GlanceStateDefinition`).
 - Use a distinct `GlanceStateDefinition` per widget UI variant; the definition itself should not change once set, only the stored data.
 - Package: `androidx.glance.state` (base module) with app-widget update helpers in `androidx.glance.appwidget.state`, artifacts `androidx.glance:glance` / `androidx.glance:glance-appwidget`.
+
+- `updateAppWidgetState` alone does not redraw the widget; follow it with `update(context, glanceId)` or `updateAll(context)`.
+- Source: https://developer.android.com/develop/ui/compose/glance/glance-app-widget (fetched 2026-12-23).
+- Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).
 
 ## Related
 

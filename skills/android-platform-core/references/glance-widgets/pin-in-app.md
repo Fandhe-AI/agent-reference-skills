@@ -4,21 +4,32 @@ Lets the app itself trigger the "Add to Home screen" system dialog for one of it
 
 ## Signature / Usage
 
+Both functions are members of `GlanceAppWidgetManager`; the second adds `previewSize`.
+
 ```kotlin
-suspend fun <T : GlanceAppWidgetReceiver> GlanceAppWidgetManager.requestPinGlanceAppWidget(
+public suspend fun <T : GlanceAppWidgetReceiver> requestPinGlanceAppWidget(
     receiver: Class<T>,
     preview: GlanceAppWidget? = null,
     previewState: Any? = null,
     successCallback: PendingIntent? = null,
 ): Boolean
+
+public suspend fun <T : GlanceAppWidgetReceiver> requestPinGlanceAppWidget(
+    receiver: Class<T>,
+    preview: GlanceAppWidget? = null,
+    previewSize: DpSize? = null,
+    previewState: Any? = null,
+    successCallback: PendingIntent? = null,
+): Boolean
 ```
+
+Adapted (not in the official docs): the guide example also passes `previewState = DpSize(245.dp, 115.dp)`; it is removed because `previewState` is the widget state, not a size.
 
 ```kotlin
 @Composable
-fun AddWidgetButton() {
+fun AnInAppComposable() {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
-
     Button(
         onClick = {
             coroutineScope.launch {
@@ -27,7 +38,7 @@ fun AddWidgetButton() {
                     preview = MyWidget(),
                 )
             }
-        },
+        }
     ) {}
 }
 ```
@@ -48,6 +59,9 @@ fun AddWidgetButton() {
 - If the user declines, or the device's launcher doesn't support pinning, the call resolves without error and nothing is added.
 - Since `androidx.glance:glance-appwidget` 1.2.0-alpha01 (stable since 1.2.0, 2026-08-26; https://developer.android.com/jetpack/androidx/releases/glance), a `@KotlinOnly` overload adds a separate `previewSize: DpSize?` parameter (inserted before `previewState`) for controlling the preview's rendered size — confirming `previewState` itself is never a size.
 - Artifact: `androidx.glance:glance-appwidget`.
+
+- Source: https://developer.android.com/develop/ui/compose/glance/pin-in-app (fetched 2026-12-23).
+- Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).
 
 ## Related
 

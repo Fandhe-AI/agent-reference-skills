@@ -7,34 +7,31 @@
 ```kotlin
 public abstract class GlanceAppWidgetReceiver : AppWidgetProvider() {
     abstract val glanceAppWidget: GlanceAppWidget
-    open val coroutineContext: CoroutineContext = Dispatchers.Default
+    @ExperimentalGlanceApi public open val coroutineContext: CoroutineContext = Dispatchers.Default
 
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray)
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle)
     override fun onDeleted(context: Context, appWidgetIds: IntArray)
-    override fun onEnabled(context: Context)
-    override fun onDisabled(context: Context)
     override fun onReceive(context: Context, intent: Intent)
 }
 ```
 
 ```kotlin
 class MyAppWidgetReceiver : GlanceAppWidgetReceiver() {
+
+    // Let MyAppWidgetReceiver know which GlanceAppWidget to use
     override val glanceAppWidget: GlanceAppWidget = MyAppWidget()
 }
 ```
 
 ```xml
-<!-- AndroidManifest.xml -->
-<receiver
-    android:name=".glance.MyAppWidgetReceiver"
-    android:exported="true">
+<receiver android:name="MyReceiver"
+          android:exported="false">
     <intent-filter>
         <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
     </intent-filter>
-    <meta-data
-        android:name="android.appwidget.provider"
-        android:resource="@xml/my_app_widget_info" />
+    <meta-data android:name="android.appwidget.provider"
+               android:resource="@xml/my_app_widget_info" />
 </receiver>
 ```
 
@@ -62,7 +59,7 @@ class MyAppWidgetReceiver : GlanceAppWidgetReceiver() {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `glanceAppWidget` | `GlanceAppWidget` | — | Abstract; the widget instance used to generate content and send it to `AppWidgetManager`. |
-| `coroutineContext` | `CoroutineContext` | `Dispatchers.Default` | Context used for background update work; overridable. |
+| `coroutineContext` | `CoroutineContext` | `Dispatchers.Default` | Context used for background update work; overridable. Annotated `@ExperimentalGlanceApi`. |
 
 ### `appwidget-provider` XML attributes referenced from `<meta-data android:resource>`
 
@@ -85,6 +82,10 @@ class MyAppWidgetReceiver : GlanceAppWidgetReceiver() {
 - Callback methods run under a strict 10-second background execution limit; never call `goAsync()` yourself (Glance manages this).
 - Package/artifact: `androidx.glance.appwidget` / `androidx.glance:glance-appwidget`.
 - `<receiver>` and `appwidget-provider` XML declaration are the widget-specific manifest surface; general `<receiver>` semantics are covered by the `app-components` category.
+
+- `onEnabled(context)` and `onDisabled(context)` are inherited from `AppWidgetProvider` (first instance created / last instance removed); `GlanceAppWidgetReceiver` does not override them.
+- Source: https://developer.android.com/develop/ui/compose/glance/create-app-widget (receiver class, manifest, callbacks; fetched 2026-12-23).
+- Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).
 
 ## Related
 

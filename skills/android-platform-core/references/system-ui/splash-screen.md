@@ -6,30 +6,50 @@ Shows an Android 12+ style animated launch screen on all supported API levels vi
 
 ```kotlin
 override fun onCreate(savedInstanceState: Bundle?) {
-    super.onCreate(savedInstanceState)
+    // Install the splash screen before calling super.onCreate().
     val splashScreen = installSplashScreen()
-    setContentView(R.layout.main_activity)
+    super.onCreate(savedInstanceState)
 
-    val content: View = findViewById(android.R.id.content)
-    content.viewTreeObserver.addOnPreDrawListener(
-        object : ViewTreeObserver.OnPreDrawListener {
-            override fun onPreDraw(): Boolean {
-                return if (viewModel.isReady) {
-                    content.viewTreeObserver.removeOnPreDrawListener(this)
-                    true
-                } else {
-                    false // keep suspending drawing
-                }
-            }
-        }
-    )
+    // Keep the splash screen on-screen until the initial data is ready.
+    // The condition is checked each time the app is about to draw a frame.
+    splashScreen.setKeepOnScreenCondition { !viewModel.isReady.value }
+
+    setContent {
+        MyApp()
+    }
 }
 ```
 
-```gradle
+```kotlin
 dependencies {
-    implementation("androidx.core:core-splashscreen:1.0.0")
+    implementation("androidx.core:core-splashscreen:1.2.0")
 }
+```
+
+```xml
+<style name="Theme.App.Starting" parent="Theme.SplashScreen">
+   <!-- Set the splash screen background, animated icon, and animation
+   duration. -->
+   <item name="windowSplashScreenBackground">@color/...</item>
+
+   <!-- Use windowSplashScreenAnimatedIcon to add a drawable or an animated
+        drawable. One of these is required. -->
+   <item name="windowSplashScreenAnimatedIcon">@drawable/...</item>
+   <!-- Required for animated icons. -->
+   <item name="windowSplashScreenAnimationDuration">200</item>
+
+   <!-- Set the theme of the Activity that directly follows your splash
+   screen. This is required. -->
+   <item name="postSplashScreenTheme">@style/Theme.App</item>
+</style>
+```
+
+```xml
+<manifest>
+   <application android:theme="@style/Theme.App.Starting">
+    <!-- or -->
+        <activity android:theme="@style/Theme.App.Starting">
+...
 ```
 
 ## Options / Props
@@ -47,9 +67,13 @@ dependencies {
 
 ## Notes
 
-- Platform API: Android 12 (API 31)+. Compat behavior for API 23+ requires `androidx.core:core-splashscreen:1.0.0`.
+- Platform API: Android 12 (API 31)+. Compat behavior for API 23+ requires `androidx.core:core-splashscreen:1.2.0`.
 - Animated icon dimensions: 432 dp container (4x adaptive icon size), 288 dp visible inner area.
 - Max delayed start for the icon animation is 166 ms.
+
+- Set the starting theme (parent `Theme.SplashScreen`, with `postSplashScreenTheme`) in the manifest, and call `installSplashScreen()` before `super.onCreate()`.
+- Source: https://developer.android.com/develop/ui/views/launch/splash-screen (fetched 2026-12-23).
+- Source: https://developer.android.com/develop/ui/views/launch/splash-screen/migrate (theme and manifest snippets; fetched 2026-12-23).
 
 ## Related
 
