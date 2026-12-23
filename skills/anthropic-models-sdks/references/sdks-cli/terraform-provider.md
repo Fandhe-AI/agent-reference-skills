@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform / last verified: 2026-12-23 -->
 
 # Terraform provider
 
@@ -57,7 +57,7 @@ resource "anthropic_beta_agent" "assistant" {
   description = "General-purpose assistant with the built-in toolset."
 
   model = {
-    id = "claude-opus-5-5"
+    id = "claude-opus-5-6"
   }
 
   system = "You are a concise, careful assistant."
@@ -99,8 +99,12 @@ terraform apply
 
 ## Notes
 
-- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform (retrieved 2026-12-10). The Terraform Registry lists provider version 0.1.0 (published 2026-12-03) at https://registry.terraform.io/providers/anthropics/anthropic/latest/docs; repository: https://github.com/anthropics/terraform-provider-anthropic.
+- Source: https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform (retrieved 2026-12-23). The Terraform Registry lists provider version 0.5.1 at https://registry.terraform.io/providers/anthropics/anthropic/latest/docs; repository: https://github.com/anthropics/terraform-provider-anthropic.
 - This is the Terraform provider for the Claude API platform; it is distinct from `ant apply` (see `cli-apply.md`), which syncs file-based resource definitions through the `ant` CLI. The Managed Agents resource types themselves are covered by `anthropic-managed-agents`.
+- Upgrading from 0.1.0 (breaking in 0.2.0): settings that were strings are now objects, for example `effort = { high = {} }` and `permission_policy = { always_ask = {} }`. A comparison such as `model.effort == "high"` gives no error and is always `false` (it becomes `model.effort.high != null`), so read the first plan before applying. State upgrades by itself; don't use `-refresh=false` on the first `apply`, and there is no way back to 0.1.0 after that apply (keep a copy of state). Also in 0.2.0, an omitted toolset `permission_policy` now means the default (`always_allow` for `agent_toolset_20260401`, which can loosen a policy).
+- 0.3.0 moves beta telemetry destination errors under `delivery_health.traces` and adds the non-beta `anthropic_telemetry_destination`; switching from the beta type needs a `moved` block (Terraform 1.8 or later), without which the plan destroys and recreates the destination.
+- 0.4.0 to 0.5.1: skills, RBAC groups and group members leave beta (switch type, remove `betas` from a skill, add `moved`), workspaces and telemetry destinations work with `platform = "google_cloud"`, and list data sources now return every item instead of stopping at 1,000 (review the next plan if a `for_each` or `count` uses one).
+- Changelog: https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md (retrieved 2026-12-23).
 - `ant auth login` saves a profile that the provider uses. Remove `ANTHROPIC_API_KEY` / `ANTHROPIC_AUTH_TOKEN` from the shell with `unset` first, because either variable overrides a login.
 - After the first apply, `terraform plan` should report `No changes`; otherwise report it as a bug in the provider repository. Commit the lock file to choose when to adopt beta changes.
 - Deletion protection is on by default, so `terraform destroy` stops with an error until `deletion_protection = false` is applied on both resource blocks; destroy then deletes the environment and archives the agent.
@@ -110,4 +114,4 @@ terraform apply
 
 - [CLI authentication options](./cli-authentication.md)
 - [Manage resources as code with ant apply](./cli-apply.md)
-- [CLI, SDKs, and libraries](./overview.md)
+- [SDKs, CLI, and libraries](./overview.md)

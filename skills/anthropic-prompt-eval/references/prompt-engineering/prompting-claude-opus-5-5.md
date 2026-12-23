@@ -1,15 +1,15 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 / last verified: 2026-12-23 -->
 
 # Prompting Claude Opus 5.5
 
-Behavioral differences from Claude Opus 5 and the prompting and harness patterns that address them: effort calibration, thinking behavior in API integrations and chat, progress updates, unattended and multiagent tasks, safeguard refusals, frontend design, complex visual inputs, multi-app workflows, and pasted text in user messages.
+Behavioral differences from Claude Opus 5 and the prompting and harness patterns that address them: effort calibration, thinking behavior in API integrations and chat, progress updates, unattended and multiagent tasks, safeguard refusals, frontend design, complex visual inputs, multiapp workflows, and pasted text in user messages.
 
 Opus 5.5 generates output tokens more than 30 percent faster than Opus 5 and tends to finish the same task with fewer tokens. Existing Opus 5 prompts should perform well without changes.
 
 ## Signature / Usage
 
 ```text
-The user hasn't heard from you in a while — say in a few words what you're doing, then continue.
+The user hasn't heard from you in a while: say in a few words what you're doing, then continue.
 ```
 
 (Harness reminder sent as a turn-scoped system message after several silent tool-calling steps; see "User-facing progress updates".)
@@ -58,11 +58,11 @@ It goes on to name four unwanted stops: (1) a long summary announcing the next s
 
 ## Safeguard refusals
 
-Claude Opus 5.5 runs safety classifiers, including for biology, cybersecurity, and reasoning extraction.
+Claude Opus 5.5 runs safety classifiers, including for biology, cybersecurity, cryptography, and reasoning extraction.
 
-- Biology: same safeguards as Claude Fable 5.1; new if coming from Opus 5. Everyday health/educational questions unaffected; life sciences work: Life Sciences Verification Program.
+- Biology: the safeguards can decline requests that Claude Opus 5 answers. Everyday health/educational questions unaffected; life sciences work: Life Sciences Verification Program.
 - Cybersecurity: finding vulnerabilities in source code is allowed; high-risk dual-use isn't; legitimate blocked work: Cyber Verification Program.
-- Cryptography: a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes; some benign math research can get one too. It isn't meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn't lift it.
+- Cryptography: a narrow safeguard can return a `cryptanalysis` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes; some benign math research can get one too. It isn't meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn't lift it.
 - Reasoning extraction: prompts pushing the model to reproduce its internal reasoning may be declined with `reasoning_extraction`; remove them, set `display: "summarized"`. Short explanations or action summaries are still fine.
 
 A decline is a normal response with `stop_reason: "refusal"` and a `stop_details` object naming the category. Server-side fallback (beta on the Claude API and Claude Models on Google Cloud, Anthropic managed) can retry on another model; with `fallbacks: "default"` it doesn't retry `reasoning_extraction` declines, which are returned to you.
@@ -76,12 +76,12 @@ Between tool calls the model writes short updates, returned as progress-update `
 3. Ask in the system prompt for updates at predictable points (intent line before the first tool call, short recap at the end).
 4. Have the harness count consecutive silent tool-calling steps (e.g. five) and append the reminder above as a turn-scoped system message (`clear_at: "next_user_message"`; beta, `mid-conversation-system-clear-at-2026-08-21` header). Stop after two or three reminders. Roughly halved the share of agentic coding tasks with a long silent stretch, with no measurable cost change.
 
-## Explore context in multi-app workflows
+## Explore context in multiapp workflows
 
 On loosely specified tasks across connected apps (email, documents, spreadsheets, CRM), one system prompt sentence makes it look around before acting:
 
 ```text
-Before taking any action, explore broadly with tool calls: list and open the emails, documents, spreadsheet tabs and records across the available apps that could be relevant to this task, including ones the task does not explicitly mention, and use what you find.
+Before taking any action, explore broadly with tool calls: list and open the emails, documents, spreadsheet tabs, and records across the available apps that could be relevant to this task, including ones the task does not explicitly mention, and use what you find.
 ```
 
 More tasks completed correctly at `medium` and `max`, at slightly more tool calls and tokens. Keep untrusted content out of the records it searches.
@@ -142,11 +142,11 @@ Output a vanilla HTML/CSS personal website with placeholder data. Do not use a c
 
 - Four breaking API changes when migrating from Opus 5 are in the model migration guide (not on this page); API parameter details (`effort`, `thinking.display`, beta headers) are an anthropic-api-core topic.
 - Server-side fallback (`fallbacks: "default"`, beta) in `## Safeguard refusals` is stated as on the source page; the API request parameters and beta details belong to anthropic-api-core, which is authoritative (see the source's Refusals and fallback page).
-- The Cryptography refusal bullet is on the source page's list although the source's intro says classifiers cover biology, cybersecurity, and reasoning extraction ("including for" is not exhaustive).
 - Beta header names above are stated as on the source page.
-- Source: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 (Safeguard refusals section re-read 2026-12-10 via the `.md` twin; `cryptanalysis` added).
+- Source: <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5> (retrieved 2026-12-23).
 
 ## Related
 
 - [prompting-claude-opus-5](./prompting-claude-opus-5.md)
+- [prompting-claude-opus-5-6](./prompting-claude-opus-5-6.md)
 - [claude-prompting-best-practices](./claude-prompting-best-practices.md)

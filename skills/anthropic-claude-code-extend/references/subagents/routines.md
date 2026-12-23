@@ -75,7 +75,9 @@ curl -X POST https://api.anthropic.com/v1/claude_code/routines/$ROUTINE_ID/fire 
 - 2.1.325: Claude Code on the web, cloud scheduled tasks and Cowork cloud sessions start despite `sandbox.failIfUnavailable` (the hosted container has no command sandbox).
 - 2.1.323: in cloud scheduled tasks a `PostToolUse` hook from your own settings can no longer replace the plan in `ExitPlanMode`'s result.
 - 2.1.317: `/schedule` warns when a new cloud scheduled task gets connectors you did not ask for, with how to remove them.
+- 2.1.352 (changelog, Claude Code on the web): a scheduled task whose model your organization turned off now usually runs on the newest allowed model of the same family (for example Sonnet) instead of switching to Opus.
 - Source: https://code.claude.com/docs/en/routines.md (retrieved 2026-11-14)
+- Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.352, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.317, 2.1.323, 2.1.325, retrieved 2026-11-14)
 
 ## Related
