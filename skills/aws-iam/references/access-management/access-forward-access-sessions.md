@@ -22,7 +22,7 @@ When FAS requests are made, [aws:CalledVia](https://docs.aws.amazon.com/IAM/late
 To allow a FAS request to be made when it would otherwise be denied by a Deny policy statement with a condition key testing Source IP addresses or Source VPCs, you must use condition keys to provide an exception for FAS requests in your Deny policy. This can be done for all FAS requests by using the `aws:ViaAWSService` condition key. To allow only specific AWS services to make FAS requests, use `aws:CalledVia`.
 
 > [!IMPORTANT]
-> When a FAS request is made after an initial request is made through a VPC endpoint, the condition key values for `aws:SourceVpce`, `aws:SourceVpc`, and `aws:VpcSourceIp` from the initial request are not used in FAS requests. When writing policies using `aws:VpcSourceIp` or `aws:SourceVpce` to conditionally grant access, you must also use `aws:ViaAWSService` or `aws:CalledVia` to allow FAS requests. When a FAS request is made after an initial request is received by a public AWS service endpoint, subsequent FAS requests will be made with the same `aws:SourceIP` condition key value.
+> When a FAS request is made after an initial request is made through a VPC endpoint, the condition key values for `aws:SourceVpce`, `aws:SourceVpc`, and `aws:VpcSourceIp` from the initial request are not used in FAS requests. When writing policies using `aws:VpcSourceIp` or `aws:SourceVpce` to conditionally grant access, you must also use `aws:ViaAWSService` or `aws:CalledVia` to allow FAS requests. To allow FAS requests from any AWS MCP server, use [aws:ViaAWSMCPService](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-viaawsmcpservice). To allow FAS requests from a specific AWS MCP server, use [aws:CalledViaAWSMCP](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-calledviaawsmcp). A FAS request can occur after an initial request reaches a public AWS service endpoint. In this case, subsequent FAS requests use the same `aws:SourceIP` condition key value.
 
 ### Example: Allow Amazon S3 access from a VPC or with FAS
 
@@ -75,7 +75,7 @@ For additional examples of using condition keys to allow FAS access, see the [da
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
 - Caution: the example policy uses `"Resource": "*"` in its `Allow` statements; it is an intentionally broad official example, so narrow `Resource` before using it outside a sandbox account.
 - Corrected from the official docs: the source says "does not have any `aws:CalledVia` or `aws:ViaAWSService` condition keys set"; the IAM global condition context keys reference (https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-viaawsservice, retrieved 2026-12-04) states that `aws:ViaAWSService` "is always included in the request context" and returns `false` when the principal makes the call directly, while `aws:CalledVia` "is also not present when the principal makes the call directly".
 

@@ -84,6 +84,10 @@ public fun ScalingLazyColumn(
 - `TransformingLazyColumnDefaults.snapFlingBehavior(state)` combined with `RotaryScrollableDefaults.snapBehavior(state)` settles the list with an item centered after a scroll gesture.
 - `EdgeButton` is placed via a `ScreenScaffold` slot, not as a list item.
 - Package: `androidx.wear.compose.foundation.lazy` (artifact `androidx.wear.compose:compose-foundation`). Distinct from mobile `androidx.compose.foundation.lazy.LazyColumn`.
+- Set `Modifier.minimumVerticalContentPadding` on list items to apply the correct padding at the top and bottom of the list (e.g. `ListHeaderDefaults.minimumTopListContentPadding`, `ButtonDefaults.minimumVerticalListContentPadding`).
+- Next version (1.8.0-beta01, API locked, not available in the stable release): `TransformingLazyColumn` scroll offsets (`anchorItemScrollOffset`, `initialAnchorItemScrollOffset`, `scrollOffset`) become relative to each item's untransformed (measured) center, and rotary / fling snapping steps through tall items in several snaps, customizable with `Modifier.snapSegmentThreshold`.
+- Source: https://developer.android.com/training/wearables/compose/lists (retrieved 2026-12-23)
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 

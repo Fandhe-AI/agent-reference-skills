@@ -10,11 +10,11 @@ Dependencies (`build.gradle.kts`):
 dependencies {
     // Provides @WearPreview* multipreview annotations
     // (such as @WearPreviewDevices and @WearPreviewFontScales)
-    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-alpha01")
+    implementation("androidx.wear.compose:compose-ui-tooling:1.8.0-beta01")
 
     // Provides WearDevices constants
     // (such as WearDevices.SMALL_ROUND and WearDevices.LARGE_ROUND)
-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
+    implementation("androidx.wear:wear-tooling-preview:1.1.0-alpha01")
 
     // Standard Compose preview support and interactive/animation inspection
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -66,7 +66,13 @@ Custom hardware spec and custom multipreview:
     backgroundColor = 0xFF000000
 )
 @Composable
-fun WorkoutScreenXlPreview() { /* ... */ }
+fun WorkoutScreenXlPreview() {
+    MaterialTheme {
+        AppScaffold {
+            WorkoutScreen(heartRate = 142, elapsedTime = "12:45")
+        }
+    }
+}
 
 @Preview(
     name = "1. Standard Large Round",
@@ -94,7 +100,38 @@ Previewing a scrolled `TransformingLazyColumn` (hoist state, then set `initialAn
 fun InboxScreen(
     messages: List<Message>,
     columnState: TransformingLazyColumnState = rememberTransformingLazyColumnState(),
-) { /* ScreenScaffold(scrollState = columnState, ...) { TransformingLazyColumn(state = columnState, ...) } */ }
+) {
+    val transformationSpec = rememberTransformationSpec()
+
+    ScreenScaffold(
+        scrollState = columnState,
+        edgeButton = {
+            EdgeButton(onClick = { /* Compose new */ }) {
+                Text("New message")
+            }
+        }
+    ) { contentPadding ->
+        TransformingLazyColumn(
+            state = columnState,
+            contentPadding = contentPadding,
+        ) {
+            items(messages.size) { index ->
+                Card(
+                    onClick = {},
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .transformedHeight(this, transformationSpec)
+                        .minimumVerticalContentPadding(
+                            CardDefaults.minimumVerticalListContentPadding
+                        ),
+                    transformation = SurfaceTransformation(transformationSpec),
+                ) {
+                    Text(messages[index].subject)
+                }
+            }
+        }
+    }
+}
 
 @WearPreviewLargeRound
 @Composable
@@ -159,8 +196,8 @@ Built-in multipreview annotations (package `androidx.wear.compose.ui.tooling.pre
 - For extra-large round displays (44mm-45mm watches, Ultra models at 240x240dp) pass a custom `spec:` string to `device`.
 - `EdgeButton` only appears when the list is scrolled to the bottom; in a `TransformingLazyColumn`, items morph height and rounded corners (`SurfaceTransformation`) near the curved edges, so preview scrolled states with `initialAnchorItemIndex` (e.g. `sampleMessages.lastIndex` for the bottom).
 - `ScreenScaffold` does not automatically hide its `scrollIndicator` during scroll capture (long screenshots / multi-frame screenshot tests, where `LocalScrollCaptureInProgress.current` is `true`); guard it with `!LocalScrollCaptureInProgress.current` or the scrollbar repeats on every stitched tile.
-- The guide shows `compose-ui-tooling:1.8.0-alpha01` (alpha); the current stable Wear Compose release is 1.7.1 (see migrate-to-material3.md). Keep compose-ui-tooling aligned with the other androidx.wear.compose artifacts.
-- Source: https://developer.android.com/training/wearables/compose/previews
+- The dependency block above follows the guide's versions (`compose-ui-tooling:1.8.0-beta01`, `wear-tooling-preview:1.1.0-alpha01`). The stable releases are Wear Compose 1.7.2 and `wear-tooling-preview` 1.0.0; align production code on the stable versions.
+- Source: https://developer.android.com/training/wearables/compose/previews (retrieved 2026-12-23)
 
 ## Related
 

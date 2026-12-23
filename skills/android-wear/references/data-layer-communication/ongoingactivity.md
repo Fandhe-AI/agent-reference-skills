@@ -4,11 +4,12 @@ Pairs a long-running foreground notification (workout, timer, navigation) with a
 
 ## Signature / Usage
 
+`build.gradle`:
+
 ```kotlin
-// build.gradle
 dependencies {
-    implementation "androidx.wear:wear-ongoing:1.1.0"
-    implementation "androidx.core:core:1.19.0"
+    implementation "androidx.wear:wear-ongoing:1.1.1"
+    implementation "androidx.core:core:1.20.0"
 }
 ```
 
@@ -87,3 +88,7 @@ NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
 
 - A static icon and a touch intent are both required; the notification itself must call `setOngoing(true)` and typically be posted via `startForeground`.
 - Package: `androidx.wear.ongoing` (artifact `androidx.wear:wear-ongoing`) — separate from `androidx.wear.compose.*`.
+- `wear-ongoing` 1.1.1 fixes a crash when a non-String `CharSequence` (e.g. the result of `HtmlCompat.fromHtml()`) was passed to `Status.Builder.addTemplate()`; templates are sent as plain text and styling is dropped.
+- As of Wear OS 7, the long-running activity can be surfaced with an ongoing notification paired with an `OngoingActivity`, or with a Live Update notification.
+- Source: https://developer.android.com/training/wearables/notifications/ongoing-activity (retrieved 2026-12-23)
+- Source: https://developer.android.com/jetpack/androidx/releases/wear (retrieved 2026-12-23)
