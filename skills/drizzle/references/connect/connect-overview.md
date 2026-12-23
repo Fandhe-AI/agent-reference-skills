@@ -8,10 +8,16 @@ Index of PostgreSQL drivers and providers supported by Drizzle ORM. Other SQL di
 
 ## Signature / Usage
 
-```ts
-import { drizzle } from 'drizzle-orm/<driver>';
+Drizzle Postgres (`drizzle-orm/postgres`) ships inside `drizzle-orm` and works with PostgreSQL, Neon, Supabase, PlanetScale Postgres, Prisma Postgres, PGlite, AWS Data API and other providers. Each provider page shows it first, then the other drivers.
 
-const db = drizzle(process.env.DATABASE_URL);
+Snippet taken from https://orm.drizzle.team/docs/get-started-postgresql
+
+```ts
+import { drizzle } from 'drizzle-orm/postgres';
+
+const db = drizzle(process.env.DATABASE_URL!);
+
+const result = await db.execute('select 1');
 ```
 
 ## Notes
@@ -19,6 +25,7 @@ const db = drizzle(process.env.DATABASE_URL);
 - Transcribed from `pg/connect-overview.mdx`.
 - PostgreSQL connection docs: PostgreSQL (`get-started-postgresql`), PlanetScale Postgres, Neon, Vercel Postgres, Prisma Postgres, Supabase, Xata, PGLite, Nile, Bun SQL, Effect Postgres, Netlify Database, Appwrite Postgres, AWS Data API Postgres, Drizzle HTTP proxy.
 - Every driver page follows the same pattern: install packages, then `drizzle(url)` or `drizzle({ client })` with an existing driver instance.
+- Some providers import a sub-entry instead (for example `drizzle-orm/postgres/neon-http`, `/postgres/pglite`, `/postgres/aurora`); see each page.
 
 ### rc.5 changes
 
@@ -31,6 +38,7 @@ const db = drizzle({
 })
 ```
 - Source: https://orm.drizzle.team/docs/latest-releases/drizzle-orm-v1rc5 (docs repo commit 55f7f9e, retrieved 2026-11-14)
+- Source: https://orm.drizzle.team/docs/connect-overview (docs repo commit db7f140, retrieved 2026-12-24; transcribed from pg/connect-overview.mdx)
 
 ## Related
 
