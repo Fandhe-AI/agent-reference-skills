@@ -4,7 +4,7 @@ How to read HIP device properties on chiplet-based CDNA GPUs such as MI300 (CDNA
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `%d` instead of `%zu` for `l2CacheSize`. Do not rely on the printed L2 value: the header lists a known bug that it is always 0 with HIP-Clang (see Notes)
+Adapted (not in the official docs): `%d` instead of `%zu` for `l2CacheSize`.
 
 ```cpp
 hipDeviceProp_t props;
@@ -60,7 +60,7 @@ hsa_iterate_agents(callback, &gpu_agent_count);
 ```
 
   In CPX mode one agent is about one XCC; in SPX mode one agent is about the full device.
-- L2: the official page uses the total `props.l2CacheSize` and infers the per-region size. The header, however, lists a known bug that HIP-Clang always returns 0 for `l2CacheSize`, so do not rely on the value. Cross-domain accesses may increase latency.
+- L2: the official page uses the total `props.l2CacheSize` and infers the per-region size. The header lists a bug that HIP-Clang always returns 0 for `l2CacheSize`, but the therock-10.2 implementation fills the field from the device information. Cross-domain accesses may increase latency. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device.cpp
 - Memory channels are not exposed; the page estimates them as `props.memoryBusWidth / 128` (128 bits per channel is an architectural assumption).
 - Atomic throughput must be measured empirically. Guidelines: avoid contention on one address, distribute atomics across locations, use hierarchical reductions.
 - Multi-XCC profiling: XCCs may execute at different times, and profiling tools often report only the master XCC timing.

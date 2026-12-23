@@ -4,9 +4,10 @@ Hardware performance-counter blocks exposed by AMD Instinct MI350/MI355 series a
 
 ## Signature / Usage
 
+Adapted (not in the official docs): counter collection with one counter from this list.
+
 ```bash
-# Query hardware counters on an MI350/MI355 GPU via rocprofv3
-rocprofv3 --pmc SQ_INSTS_VALU -- ./my_hip_app
+rocprofv3 --pmc SQ_INSTS_VALU_FLOPS_FP32 -- ./my_hip_app
 ```
 
 ## Options / Props
@@ -23,6 +24,9 @@ rocprofv3 --pmc SQ_INSTS_VALU -- ./my_hip_app
 
 ## Notes
 
+- The command is adapted because the source page has no code; `rocprofv3 --pmc <counters> -- <application>` is the documented form
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/reference/gpu-arch/mi350-performance-counters.html
+- Counter names from the MI300/MI200 list are not all valid here; take names from the MI350 list, or run `rocprofv3 --list-avail` on the target machine
 - Counters are queried via ROCprofiler-SDK (`rocprofv3`) or ROCm Compute Profiler during workload profiling.
 - Block names overlap with the MI300/MI200 set (see [mi300-mi200-performance-counters.md](./mi300-mi200-performance-counters.md)) but the per-block measured events differ for CDNA4 (e.g. CPC gains SYNC FIFO/ADC tracking, SQ gains explicit FLOPS counting).
 - These are AMD hardware performance-counter block names and are distinct from NVIDIA Nsight Compute's metric/counter naming.
