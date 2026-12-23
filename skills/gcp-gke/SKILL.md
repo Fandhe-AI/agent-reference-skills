@@ -114,7 +114,7 @@ skills/gcp-gke/
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
-1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/container/README.md`（`gcloud container`）または `references/gcloud/anthos/README.md`（`gcloud anthos`）からグループページ・コマンドページを引く。GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。fleet 系は `container fleet`（旧 `container hub`）で引く
+1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/container/README.md`（`gcloud container`）または `references/gcloud/anthos/README.md`（`gcloud anthos`）からグループページ・コマンドページを引く。GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（EXAMPLES を足したページもある）。fleet 系は `container fleet`（旧 `container hub`）で引く
 2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。GKE クラスター・node pool は `container`、Backup for GKE は `gkebackup`、fleet・membership・Feature は `gkehub`、Google Distributed Cloud（VMware / bare metal）クラスターは `gkeonprem`。GKE Multi-Cloud の REST は無い
 3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。ロール ID・権限名のサービス接頭辞で選ぶ（例: `roles/container.admin` → `container-1.md`、`roles/gkebackup.admin` → `gkebackup.md`、`roles/gkehub.admin` → `gkehub.md`）。GKE の権限一覧は `container-3.md`〜`container-5.md`
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
@@ -202,7 +202,7 @@ skills/gcp-gke/
 - 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM reference / Discovery）。他の 20 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。gcloud 593.0.0 でのパース検査のため、help の例の一部は訂正・補完してある（各ページの Notes を参照）
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（EXAMPLES を足したページもある）。gcloud 593.0.0 でのパース検査のため、help の例の一部は訂正・補完してある（各ページの Notes を参照）
 - 非推奨・サポート終了（日付は references の記載どおり）:
   - Policy Controller — 2026-11-12 に非推奨、サポート終了は 2027-12-31。GKE 1.39 以降は非対応（`config-sync-policy/policy-controller-deprecation.md`）
   - GKE on AWS / GKE on Azure — サポート終了は 2027-03-17（`gke-multicloud/aws-deprecation-announcement.md` / `azure-deprecation-announcement.md`）。GKE attached clusters は非推奨ではない

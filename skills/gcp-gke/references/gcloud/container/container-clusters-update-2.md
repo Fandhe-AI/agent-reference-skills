@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/up
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest). One command below also carries an EXAMPLES entry (marked Adapted).
 
 ### gcloud beta container clusters update
 
@@ -273,7 +273,7 @@ SYNOPSIS
 
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [container-clusters-update-1.md](./container-clusters-update-1.md).
 - Text taken verbatim (except the example marked Adapted) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta.
-- The example is from `gcloud help` with `--project=PROJECT_ID` added. Replace `sample-cluster` with your values, and check the target first. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- The example is from `gcloud help` with `--project=PROJECT_ID` added. Replace `PROJECT_ID`, `sample-cluster` with your values, and before running it check the target with the `describe` command of the same group, using the same project, location and ID. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
