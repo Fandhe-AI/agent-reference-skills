@@ -7,7 +7,7 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/cell-sel
 Enable spreadsheet-style cell and range selection with `cellSelectionFeature` and wire cell mouse handlers.
 
 ```tsx
-import React from 'react'
+import { useCreateAtom } from '@tanstack/react-store'
 import {
   cellSelectionFeature,
   columnOrderingFeature,
@@ -22,10 +22,10 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
-import { useCreateAtom } from '@tanstack/react-store'
+import React from 'react'
 import { makeData } from './makeData'
-import type { Person } from './makeData'
 import type { CellSelectionState } from '@tanstack/react-table'
+import type { Person } from './makeData'
 
 const features = tableFeatures({
   cellSelectionFeature,

@@ -13,6 +13,7 @@ aiops	aiops	sdk
 amp	aps	sdk
 amplify	amplify	sdk
 amplifybackend	amplifybackend	sdk
+amplifygen3	amplifygen3	sdk
 amplifyuibuilder	amplifyuibuilder	sdk
 api-gateway	apigateway	sdk
 apigatewaymanagementapi	execute-api	sdk
@@ -30,13 +31,14 @@ application-discovery-service	discovery	sdk
 application-insights	applicationinsights	sdk
 application-signals	application-signals	sdk
 applicationcostprofiler	-	none
-appmonetization	-	none
+appmonetization	appmonetization	sdk
 apprunner	apprunner	sdk
 appstream	appstream	sdk
 appsync	appsync	sdk
 arc-region-switch	arc-region-switch	sdk
 arc-zonal-shift	arc-zonal-shift	sdk
 artifact	artifact	sdk
+assurance	assurance	sdk
 athena	athena	sdk
 auditmanager	auditmanager	sdk
 auto-scaling-plans	autoscaling-plans	sdk
@@ -75,7 +77,7 @@ cleanroomsml	cleanrooms-ml	sdk
 cloud9	cloud9	sdk
 cloudcontrol	cloudformation	sdk
 clouddirectory	clouddirectory	sdk
-cloudextensions	-	none
+cloudextensions	cloudextensions	sdk
 cloudformation	cloudformation	sdk
 cloudfront-keyvaluestore	cloudfront-keyvaluestore	sdk
 cloudfront	cloudfront	sdk
@@ -89,6 +91,8 @@ cloudwatch-events	events	sigv4
 cloudwatch-logs	logs	sdk
 cloudwatch	cloudwatch	sdk
 cloudwatchomni	cloudwatch	sdk
+coda-access	coda-access	sdk
+coda	coda	sdk
 codeartifact	codeartifact	sdk
 codebuild	codebuild	sdk
 codecatalyst	codecatalyst	sdk
@@ -117,6 +121,7 @@ connectcases	cases	sdk
 connecthealth	health-agent	sdk
 connectparticipant	connect	sdk
 connectscheduling	connect	sdk
+context	context	sdk
 continuum	continuum	sdk
 controlcatalog	controlcatalog	sdk
 controltower	controltower	sdk
@@ -308,6 +313,7 @@ organizations	organizations	sdk
 osis	osis	sdk
 outposts	outposts	sdk
 partnercentral-account	partnercentral	sdk
+partnercentral-analytics	partnercentral	sdk
 partnercentral-benefits	partnercentral	sdk
 partnercentral-channel	partnercentral	sdk
 partnercentral-marketing	partnercentral	sdk
@@ -414,6 +420,7 @@ ssm	ssm	sdk
 sso-admin	sso	sdk
 sso-oidc	sso-oauth	sdk
 sso	sso	sdk
+startups	startups	sdk
 storage-gateway	storagegateway	sdk
 sts	sts	sdk
 supplychain	scn	sdk
@@ -453,10 +460,10 @@ workspaces	workspaces	sdk
 xray	xray	sdk
 #unmatched	a2c	App2Container
 #unmatched	a4b	Alexa for Business
+#unmatched	account-resolution-center	Account Resolution Center
 #unmatched	action-recommendations	Action Recommendations
 #unmatched	activate	Activate
 #unmatched	agentaccess-mcp	WorkSpaces AgentAccess MCP
-#unmatched	amplifygen3	AmplifyGen3
 #unmatched	apex	Edge Analytics Platform
 #unmatched	application-signals-mcp	Application Signals MCP
 #unmatched	application-transformation	Application Transformation Service
@@ -464,7 +471,6 @@ xray	xray	sdk
 #unmatched	appstudio	App Studio
 #unmatched	apptest	Mainframe Modernization Application Testing
 #unmatched	arsenal	Application Discovery Arsenal
-#unmatched	assurance	Assurance
 #unmatched	aws-catalog	Glue Data Catalog
 #unmatched	aws-external-anthropic	Claude Platform on AWS
 #unmatched	aws-marketplace-management	Marketplace Portal
@@ -493,10 +499,11 @@ xray	xray	sdk
 #unmatched	elemental-support-cases	Elemental Support Cases
 #unmatched	elemental-support-content	Elemental Support Content
 #unmatched	eventsbilltoaws	eventsbilltoaws
-#unmatched	finops-agent	FinOps Agent
+#unmatched	finops-agent	Ops Agent for FinOps
 #unmatched	finspace	FinSpace
 #unmatched	finspace-api	FinSpace API
 #unmatched	freertos	FreeRTOS
+#unmatched	greenlight	Greenlight
 #unmatched	groundtruthlabeling	GroundTruth Labeling
 #unmatched	honeycode	Honeycode
 #unmatched	identity-sync	Identity Sync
@@ -545,7 +552,6 @@ xray	xray	sdk
 #unmatched	sqlworkbench	SQL Workbench
 #unmatched	ssmmessages	SSM Messages
 #unmatched	sso-directory	IAM Identity Center directory
-#unmatched	startups	Startups
 #unmatched	support-console	Support Console
 #unmatched	supportplans	Support Plans
 #unmatched	tiros	Tiros

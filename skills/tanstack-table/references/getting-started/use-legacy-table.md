@@ -9,7 +9,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/guide/use-legacy-
 ## Signature / Usage
 
 ```tsx
-import { useState } from 'react'
 import { flexRender } from '@tanstack/react-table'
 import {
   getCoreRowModel,
@@ -19,6 +18,7 @@ import {
   legacyCreateColumnHelper,
   useLegacyTable,
 } from '@tanstack/react-table/legacy'
+import { useState } from 'react'
 import type {
   ColumnFiltersState,
   PaginationState,
