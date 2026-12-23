@@ -8,7 +8,12 @@ Avoid paying the prompt-cache write cost twice when you retry a refused request 
 
 Send the beta on the first request and on the retry:
 
+Adapted (not in the official docs): the imports are added.
+
 ```python
+import anthropic
+from anthropic.types.beta import BetaMessage, BetaMessageParam
+
 client = anthropic.Anthropic()
 messages: list[BetaMessageParam] = [
     {"role": "user", "content": "How do I prevent buffer overflows in C?"}
@@ -54,6 +59,7 @@ print(response.model)
 - After server tools have run, the token works only when the retry continues the response; a retry without it runs and bills the tools again.
 - A request that enables `resumption` can't send a token, and its refusals return `null` token fields. Message Batches neither return nor redeem tokens.
 - Beta header `fallback-credit-2026-07-01`; on Amazon Bedrock `bedrock-runtime` the listed models are Fable 5.2, Opus 5.6, and Sonnet 5.6. Check the official Availability tables.
+- Adapted (not in the official docs): the Python examples import the types they use in annotations; without the imports the function definitions raise `NameError` on Python 3.13 and earlier.
 - Source: https://platform.claude.com/docs/en/build-with-claude/fallback-credit, https://platform.claude.com/docs/en/build-with-claude/fallback-credit/redemption, https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models (retrieved 2026-12-23)
 
 ## Related

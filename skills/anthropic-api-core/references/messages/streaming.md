@@ -18,6 +18,8 @@ with client.messages.stream(
         print(text, end="", flush=True)
 ```
 
+Adapted (not in the official docs): `.finalMessage()` is chained after `.on()` so that `await` waits for the stream to finish.
+
 ```typescript
 const client = new Anthropic();
 
@@ -29,7 +31,8 @@ await client.messages
   })
   .on("text", (text) => {
     console.log(text);
-  });
+  })
+  .finalMessage();
 ```
 
 Set `"stream": true` on a Messages API request to receive SSE. SDKs (Python, TypeScript, C#, Go, Java, PHP, Ruby) provide helper streaming clients; use the SDK's accumulation helper (`get_final_message()` / `.finalMessage()` / `message.Accumulate(event)` / `MessageAccumulator` / `.accumulated_message`) to obtain the complete `Message` identical to a non-streaming `.create()` response. Required for very large `max_tokens` to avoid HTTP timeouts.
@@ -61,6 +64,7 @@ Set `"stream": true` on a Messages API request to receive SSE. SDKs (Python, Typ
 
 - A stream with structured outputs or strict tools that is interrupted cannot be continued from the partial output: discard it and send the request again. With Resumable Messages (beta), resume with the token instead; see [Resumable Messages](./resumable-messages.md).
 - On models later than Claude 5.5, a strict tool call's input might arrive all at once, and the `tool_use` block can stay open with no `content_block_stop`; see [structured outputs on later models](./structured-outputs-later-models.md).
+- Adapted (not in the official docs): the TypeScript example chains `.finalMessage()`. `.on()` returns the stream itself, not a Promise (https://github.com/anthropics/anthropic-sdk-typescript/blob/main/src/lib/MessageStream.ts, retrieved 2026-12-23), so the official example does not wait for completion or surface stream errors at the `await`.
 - Source: https://platform.claude.com/docs/en/build-with-claude/streaming (retrieved 2026-12-23)
 - Fine-grained tool streaming (`eager_input_streaming` per tool) removes server-side buffering for tool parameter values — see Tool use・Agent Skills・MCP の詳細は anthropic-api-tools-mcp スキルを参照。
 - Web search / server tool streaming emits `server_tool_use` and `web_search_tool_result` content blocks interleaved with text blocks.

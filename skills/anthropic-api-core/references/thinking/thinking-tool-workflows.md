@@ -8,7 +8,12 @@ A worked two-turn tool-use round trip that preserves thinking blocks correctly, 
 
 Ask a question with a tool available:
 
+Adapted (not in the official docs): the imports are added.
+
 ```python
+import anthropic
+from anthropic.types import Message, MessageParam, ToolParam
+
 client = anthropic.Anthropic()
 
 get_record: ToolParam = {
@@ -60,7 +65,12 @@ ask("Will product MUG-7 sell out before a reorder lands?")
 
 Return tool results with the thinking:
 
+Adapted (not in the official docs): the imports are added.
+
 ```python
+import anthropic
+from anthropic.types import Message, MessageParam, ToolParam, ToolResultBlockParam
+
 client = anthropic.Anthropic()
 
 RECORDS = {
@@ -138,6 +148,7 @@ ask("Will product MUG-7 sell out before a reorder lands?")
 - `max_tokens` applies to each request, not the whole turn; thinking from earlier requests of the turn stays in context and is billed as input.
 - With adaptive thinking Claude can think again after a tool result when the result calls for it; a request that only processes tool results can skip thinking at any effort level.
 - `build-with-claude/thinking-tool-workflows` now redirects to `thinking/examples/think-with-tools-across-turns`; the rules are in `thinking/reference/tool-use`.
+- Adapted (not in the official docs): the Python examples import the types they use in annotations; without the imports the function definitions raise `NameError` on Python 3.13 and earlier.
 - Source: https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns, https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use (retrieved 2026-12-23)
 
 ## Related

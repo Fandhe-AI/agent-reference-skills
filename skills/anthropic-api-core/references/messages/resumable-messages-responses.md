@@ -1,6 +1,6 @@
 <!-- source: https://platform.claude.com/docs/en/build-with-claude/resumption-responses / last verified: 2026-12-23 -->
 
-# Resumable Messages responses and errors (beta)
+# Resumable Messages responses and streams (beta)
 
 Response fields, stream events, tools / threads / batches rules, refusals, and errors for requests that enable Resumable Messages.
 

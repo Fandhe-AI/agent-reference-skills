@@ -16,6 +16,8 @@ with client.messages.stream(
         print(text, end="", flush=True)
 ```
 
+Adapted (not in the official docs): `.finalMessage()` is chained after `.on()` so that `await` waits for the stream to finish.
+
 ```typescript
 const client = new Anthropic();
 
@@ -27,7 +29,8 @@ await client.messages
   })
   .on("text", (text) => {
     console.log(text);
-  });
+  })
+  .finalMessage();
 ```
 
 Raw SSE event flow for the same request:
@@ -65,4 +68,5 @@ data: {"type": "message_stop"}
 - `usage` on `message_delta` is cumulative, not incremental.
 - Use `.get_final_message()` (Python) / `.finalMessage()` (TypeScript) after the stream loop to obtain the same complete `Message` object `.create()` would return, without hand-accumulating events — required for large `max_tokens` values to avoid HTTP timeouts.
 - Streaming with thinking or tool use adds `thinking_delta` / `signature_delta` or `input_json_delta` deltas respectively; see the extended-thinking and structured-outputs samples in this skill. Tool-call streaming loops belong to the tool-use/MCP surface, covered by the `anthropic-api-tools-mcp` skill, not here.
+- Adapted (not in the official docs): the TypeScript example chains `.finalMessage()`. `.on()` returns the stream itself, not a Promise (https://github.com/anthropics/anthropic-sdk-typescript/blob/main/src/lib/MessageStream.ts, retrieved 2026-12-23), so the official example does not wait for completion or surface stream errors at the `await`.
 - Example from the Claude API (platform.claude.com) `build-with-claude/streaming` page.

@@ -126,6 +126,6 @@ if resumption and resumption.type == "available":
 
 ## Related
 
-- [Resumable Messages responses and errors](./resumable-messages-responses.md)
+- [Resumable Messages responses and streams](./resumable-messages-responses.md)
 - [Handling stop reasons](./handling-stop-reasons.md)
 - [Streaming](./streaming.md)

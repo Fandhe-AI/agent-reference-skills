@@ -29,10 +29,12 @@ message = client.messages.create(
 print(message)
 ```
 
+Adapted (not in the official docs): the URL is quoted.
+
 ```bash
 MODEL_ID=claude-opus-5-6
 PROJECT_ID=MY_PROJECT_ID
-curl https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/publishers/anthropic/models/${MODEL_ID}:rawPredict \
+curl "https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/publishers/anthropic/models/${MODEL_ID}:rawPredict" \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -d '{"anthropic_version": "vertex-2023-10-16", "messages": [{"role": "user", "content": "Hey Claude!"}], "max_tokens": 100}'
 ```
@@ -54,6 +56,7 @@ Install: `pip install -U "anthropic[vertex]"` / `npm install @anthropic-ai/verte
 - Claude Code からの Bedrock/Vertex/Foundry 利用は anthropic-claude-code-deploy スキルを参照。
 
 - For models earlier than Claude 4.6, the Agent Platform ID replaces the hyphen before the snapshot date with `@` (e.g. `claude-haiku-4-5@20251001`); Claude 4.6 and later use Claude API IDs.
+- Adapted (not in the official docs): the `curl` example quotes the URL so that the shell does not split or glob the variables.
 - Source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed (retrieved 2026-12-23)
 
 ## Related
