@@ -8,23 +8,23 @@ An on-device speech-to-text model that transcribes spoken audio into text, eithe
 using Microsoft.Windows.AI;
 using Microsoft.Windows.AI.Speech;
 
-if (SpeechRecognitionModel.GetReadyState() != AIFeatureReadyState.Ready)
+var factory = SpeechRecognitionModelFactory.Default;
+
+if (factory.GetReadyState() != AIFeatureReadyState.Ready)
 {
-    await SpeechRecognitionModel.EnsureReadyAsync();
+    var readyResult = await factory.EnsureReadyAsync();
+    if (readyResult.Status != AIFeatureReadyResultState.Success)
+    {
+        throw new InvalidOperationException(
+            $"Speech recognition model is not ready: {readyResult.ExtendedError}");
+    }
 }
 
-var speechModelResult = await SpeechRecognitionModel.TryCreateAsync();
-if (speechModelResult.SpeechModel == null)
-{
-    throw new InvalidOperationException(
-        $"Failed to create SpeechRecognitionModel: {speechModelResult.ExtendedError}");
-}
+var speechModel = await factory.CreateAsync();
 
-var speechModel = speechModelResult.SpeechModel;
-
-// Batch: transcribe a complete audio file in one pass
 var batchRecognition = new BatchRecognition(speechModel);
 string transcription = await batchRecognition.RecognizeFromFile("path/to/audio.wav");
+
 Console.WriteLine($"Transcription: {transcription}");
 ```
 
@@ -32,19 +32,20 @@ Console.WriteLine($"Transcription: {transcription}");
 
 | Member | Description |
 |------|-------------|
-| `GetReadyState()` / `EnsureReadyAsync()` | Static readiness check and model install, same pattern as other Windows AI APIs. On CPU-only devices the model is not preinstalled and downloads on first `EnsureReadyAsync` call; on Copilot+ PCs it is preinstalled. |
-| `TryCreateAsync()` | Asynchronously creates the model. Unlike most other `ai-apis` classes, returns a result object (not the model directly) — read `.SpeechModel` and, on failure, `.ExtendedError`. |
+| `SpeechRecognitionModelFactory.Default` | The factory instance used to check readiness, install the model, and create it. |
+| `factory.GetReadyState()` / `factory.EnsureReadyAsync()` | Readiness check and model install. Check that the `EnsureReadyAsync` result `Status` is `AIFeatureReadyResultState.Success` (`ExtendedError` describes a failure). On CPU-only devices the model is not preinstalled and downloads on first `EnsureReadyAsync` call; on Copilot+ PCs it is preinstalled. |
+| `factory.CreateAsync()` | Asynchronously creates the `SpeechRecognitionModel`. |
 | `BatchRecognition(SpeechRecognitionModel)` | Constructor. Transcribes a complete pre-recorded audio file in one pass. |
 | `BatchRecognition.RecognizeFromFile(string path)` | Transcribes the audio file at `path` and returns the full transcription as a `string`. |
 | `AudioConfiguration.FromAudioDevice(string deviceName)` | Static factory. Creates an `AudioConfiguration` bound to a microphone/audio input device, for use with `StreamingRecognition`. |
 | `StreamingRecognition(AudioConfiguration, SpeechRecognitionModel)` | Constructor. Continuous real-time transcription from a microphone or audio stream. |
 | `StreamingRecognition.Recognized` | Event raised with `args.Text` each time a complete phrase is recognized. |
 | `StreamingRecognition.StartContinuousRecognitionAsync()` | Begins real-time transcription. |
-| `StreamingRecognition.StopContinuousRecognition()` | Stops real-time transcription (no `Async` suffix — synchronous call). |
+| `StreamingRecognition.StopContinuousRecognitionAsync()` | Stops real-time transcription. |
 
 ## Notes
 
-- Consent: when `GetReadyState` returns `NotReady`, show a consent dialog and call `EnsureReadyAsync` only if the user agrees. The snippet above omits the dialog; add it before calling `EnsureReadyAsync`. If the user later removes the model (**Settings > System > AI Components**), `GetReadyState` returns `NotReady` again and the consent and download flow should be repeated.
+- Consent: when `factory.GetReadyState` returns `NotReady`, show a consent dialog and call `EnsureReadyAsync` only if the user agrees. The snippet above omits the dialog; add it before calling `EnsureReadyAsync`. If the user later removes the model (**Settings > System > AI Components**), `GetReadyState` returns `NotReady` again and the consent and download flow should be repeated.
 - Namespace: `Microsoft.Windows.AI.Speech`. Distinct from the legacy platform Speech Recognition APIs (`Windows.Media.SpeechRecognition`) — this on-device model is a separate, newer API surface; no page for the legacy platform API currently exists in this skill family.
 - Supported hardware: NPU (Copilot+ PC, preinstalled model) and CPU (downloaded on demand); **not supported on GPU**. Hardware selection is automatic — there is no developer/user opt-in.
 - For a good CPU experience, target 4+ physical cores, 3 GHz+ base clock, 32 MB+ L3 cache; see Video Super Resolution's CPU-spec check sample, which applies the same recommended-spec pattern.

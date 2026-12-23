@@ -18,7 +18,7 @@ foundry cache remove qwen2.5-0.5b
 | `foundry cache location` | `manager.get_cache_location()` | Shows/returns the local cache directory path. |
 | `foundry cache list` | `manager.list_cached_models()` | Lists all models currently stored in the local cache. |
 | `foundry cache cd <path>` | `Configuration(model_cache_dir=...)` / `config.Web.Urls` (current SDK) | Changes/sets the cache directory. |
-| `foundry cache remove [<model>]` | — (no direct SDK method; use CLI) | Removes a cached model. **If you omit `<model>`, all cached models are removed after confirmation**; `--force` skips the confirmation. |
+| `foundry cache remove [<model>]` | — (no direct SDK method; use CLI) | Removes a cached model. **If you omit `<model>`, all cached models are removed after confirmation**. `foundry cache remove <model> --force` removes a cached model without confirmation. |
 | — | `manager.download_model(alias, force=False)` / `DownloadModelAsync` | Downloads a model to cache (skips if already cached; `force=True` re-downloads). |
 
 ## Notes

@@ -154,7 +154,7 @@ model.unload()
 
 ## Notes
 
-- Documented as of the page dated 2026-09-21 (learn.microsoft.com, en-us). The quick-start installs the current stable package without pinning a version; the WinUI tutorial pins versions for reproducibility.
+- Documented as of the page dated 2026-12-04 (learn.microsoft.com, en-us). The quick-start installs the current stable package without pinning a version; the WinUI tutorial pins versions for reproducibility.
 - A dedicated GPU, NPU, or Copilot+ PC is not required when the selected model has a compatible CPU variant. Acceleration and performance depend on the device, model, and execution provider.
 - The quick-start uses Phi-4 Mini via alias `phi-4-mini`; catalog aliases and recommended models can change. It is separate from Phi Silica (a Windows AI API model; see [LanguageModel](../ai-apis/language-model.md) for its access requirements).
 - Troubleshooting: `OGA Error: N instances of struct Generators::Model were leaked` and `Error in cpuinfo: Unknown chip model name 'Snapdragon...'` are benign warnings. `Model '...' not found in catalog` means check the network (the catalog is fetched from the internet) or run `foundry model list`. Empty content: retry, or choose a smaller model or CPU variant and check available memory.

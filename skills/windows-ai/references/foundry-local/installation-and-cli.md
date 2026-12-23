@@ -75,12 +75,12 @@ Filtering options of `foundry model list` are in [Model Catalog and Hardware Var
 | `foundry cache location` | Shows the current cache directory. |
 | `foundry cache list` | Lists all models stored in the local cache. |
 | `foundry cache cd <path>` | Changes the cache directory. |
-| `foundry cache remove [<model>]` | Removes a cached model. **If you omit `<model>`, all cached models are removed after confirmation.** `--force` removes without confirmation. |
+| `foundry cache remove [<model>]` | Removes a cached model. **If you omit `<model>`, all cached models are removed after confirmation.** `foundry cache remove <model> --force` removes a cached model without confirmation. |
 
 ## Notes
 
 - You can pass a model **alias** (selects the best model for your hardware, for example a CUDA build on an NVIDIA GPU or an NPU build on a supported NPU) or a **model ID** (for example `qwen2.5-0.5b-instruct-generic-cpu`) to force a variant.
-- Install on macOS (Apple Silicon) with `brew tap microsoft/foundrylocal` then `brew install foundrylocal`. Upgrade with `winget upgrade --id Microsoft.FoundryLocal` (Windows); uninstall with `winget uninstall Microsoft.FoundryLocal`.
+- Install on macOS (Apple Silicon) with `brew tap microsoft/foundrylocal` then `brew install foundrylocal`. Upgrade with `winget upgrade --id Microsoft.FoundryLocal` (Windows), or `brew update` then `brew upgrade microsoft/foundrylocal/foundrylocal` (macOS, current preview CLI); uninstall with `winget uninstall Microsoft.FoundryLocal`.
 - If a command fails with `Request to local service failed`, run `foundry server restart`. `foundry server status` prints the local endpoint; the port is dynamic unless you pass `--port`.
 - Older service-based CLI: the preview CLI release notes map `foundry service start` / `stop` / `restart` to `foundry server start` / `stop` / `restart`, `foundry service ps` to `foundry server status`, `foundry service diag` to `foundry report` and `foundry server logs`, and `foundry model run <alias>` to `foundry run <alias>`. No replacement for `foundry service set` was found in the official sources.
 - The official reference still shows the old `service` command group once, in its macOS step for upgrading from Foundry Local 0.8.x (stop the old service before upgrading); it applies to that old CLI only.
