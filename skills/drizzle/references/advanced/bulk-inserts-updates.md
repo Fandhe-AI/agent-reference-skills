@@ -70,7 +70,7 @@ const updated = await pending;
 - With `atomic: false`, earlier committed chunks stay in the database if a later chunk fails. Cancellation rejects the call; by default PostgreSQL rolls back the whole bulk write.
 - Use `rowCount` for the total affected rows; use `.returning()` on the regular insert or update builder to get rows back.
 - Migration (rc.5 → rc.6): `db.bulkInsert()` and `db.bulkUpdate()` are new in rc.6.
-- Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (`postgres/session.d.ts`): `bulkInsert(table, rows, options?)` and `bulkUpdate(table, rows, options)`; options are `chunk`, `atomic`, `onProgress`, `timeout`, `signal`. `onProgress` and `timeout` are not described on the official page.
+- Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (signatures in `postgres/driver-core.d.ts`, option names in `postgres/session.d.ts`): `bulkInsert(table, rows, options?)` and `bulkUpdate(table, rows, options)`; options are `chunk`, `atomic`, `onProgress`, `timeout`, `signal`. `onProgress` and `timeout` are not described on the official page.
 - Source: https://orm.drizzle.team/docs/bulk-inserts-updates (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/bulk-inserts-updates.mdx`)
 
 ## Related

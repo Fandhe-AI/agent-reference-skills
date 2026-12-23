@@ -46,7 +46,7 @@ if (usb.status === 'fulfilled') console.log(usb.value);
 - Each query returns a settled result in input order. When the list and count need the same snapshot, use [`db.batch()`](./batch.md) with `repeatable read`.
 - HTTP connections: `drizzle-orm/postgres/http` (a separate HTTP request per query) and `drizzle-orm/postgres/neon-http` support `parallel`. Use `drizzle-orm/postgres` for prepared queries.
 - Migration (rc.5 → rc.6): `db.parallel()` is new in rc.6.
-- Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (`postgres/session.d.ts`): `parallel(batch)`.
+- Verified against the published `drizzle-orm@1.0.0-rc.6` type declarations (`postgres/driver-core.d.ts`): `parallel(batch)`.
 - Source: https://orm.drizzle.team/docs/parallel (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/parallel.mdx`)
 
 ## Related
