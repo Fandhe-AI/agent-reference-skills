@@ -85,7 +85,6 @@ To connect data sources that are in private preview, contact your Google account
 - Connect Confluence Data Center On-premises with data ingestion
 - Connect Jira Data Center On-premises with data ingestion
 - Connect Jira Service Management
-- Connect Jira Service Management
 
 ## Options / Props
 
@@ -343,7 +342,6 @@ The source says the following connectors are in Preview only in the new version 
 
 - Microsoft 365 connector (`msft`, generally available; summary of https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365): one data store covers SharePoint sites, OneDrive files, Excel, Outlook mail, calendars, contacts and tasks, Microsoft Teams, and Microsoft Entra users and groups through the Microsoft Graph API, so you don't need a separate data store for each. Authentication is OAuth 2.0 with a Google-managed Microsoft Entra application (default) or your own application. Only "Get my profile" is enabled by default; select the other actions, read-only ones included, yourself. Actions are grouped as Users and groups, SharePoint and OneDrive (Excel included), Outlook (To Do tasks included) and Teams; many of them write or delete data, so enable only what users need. The full action tables are on the source page and are not reproduced here.
 - Microsoft 365 limitations: supported only in the `global`, `us` and `eu` locations; one data store maps to one Microsoft 365 tenant; enforcing a VPC Service Controls perimeter on existing Microsoft 365 data stores is not supported (delete and recreate them); Google-managed OAuth supports only tenants in the commercial Microsoft cloud (including GCC) and doesn't support static IP egress; mailboxes must be fully migrated to Exchange Online.
-
 - Federated search: when using federated search or federated connectors, your query string is sent to all enabled third-party search backends. The query string might contain parts of the data in your search request and conversation history, and the third-party system can link the query with your identity. Once data is in the third-party system it is subject to that system's Terms of Service and privacy policies, not Google Cloud's.
 - Incremental syncs must be scheduled more frequently than full syncs; for full syncs every 12 hours, incremental syncs can only be every 3 hours or every 6 hours. If incremental and full sync use the same frequency, the incremental sync is automatically paused and requires manual intervention to resume.
 - Identity sync with full sync (source example): an identity sync maps `user_1` to `group_1` and `user_2` to `group_2`; a full sync of `page_1` (linked to `group_1`) and `page_2` (linked to `group_2`) gives `user_1` access to `page_1` and `user_2` access to `page_2`.
