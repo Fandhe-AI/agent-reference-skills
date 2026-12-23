@@ -2,66 +2,86 @@
 
 Allocate device memory with `hipMalloc`, copy explicitly with `hipMemcpy`, and use pinned host memory (`hipHostMalloc`) to speed up transfers.
 
+Copying between pageable host memory and device memory:
+
 ```cpp
-#include <hip/hip_runtime.h>
-#include <cstdlib>
-#include <cstring>
-#include <iostream>
+  std::size_t elements = 1 << 20;
+  std::size_t size_bytes = elements * sizeof(int);
 
-#define HIP_CHECK(expr)                                                    \
-    {                                                                      \
-        const hipError_t status = (expr);                                 \
-        if (status != hipSuccess) {                                       \
-            std::cerr << "HIP error " << status << ": "                   \
-                      << hipGetErrorString(status) << " at " << __FILE__  \
-                      << ":" << __LINE__ << std::endl;                    \
-            std::exit(EXIT_FAILURE);                                     \
-        }                                                                 \
-    }
+  // allocate host and device memory
+  int *host_pointer = new int[elements];
+  int *device_input, *device_result;
+  HIP_CHECK(hipMalloc(&device_input, size_bytes));
+  HIP_CHECK(hipMalloc(&device_result, size_bytes));
 
-int main()
-{
-    constexpr std::size_t elements   = 1 << 20;
-    constexpr std::size_t size_bytes = elements * sizeof(int);
+  // copy from host to the device
+  HIP_CHECK(
+      hipMemcpy(device_input, host_pointer, size_bytes, hipMemcpyHostToDevice));
 
-    // Pageable host memory (regular new[]/malloc) requires an implicit
-    // staging copy through a pinned buffer during hipMemcpy.
-    int* pageable_host = new int[elements];
+  // Use memory on the device, i.e. execute kernels
 
-    // Pinned (page-locked) host memory lets the DMA engine transfer directly,
-    // which is faster for repeated or large transfers but limited in quantity.
-    int* pinned_host_input;
-    int* pinned_host_output;
-    HIP_CHECK(hipHostMalloc(&pinned_host_input, size_bytes));
-    HIP_CHECK(hipHostMalloc(&pinned_host_output, size_bytes));
-    std::memset(pinned_host_output, 0, size_bytes);
+  // copy from device to host, to e.g. get results from the kernel
+  HIP_CHECK(hipMemcpy(host_pointer, device_result, size_bytes,
+                      hipMemcpyDeviceToHost));
 
-    int *device_input, *device_result;
-    HIP_CHECK(hipMalloc(&device_input, size_bytes));
-    HIP_CHECK(hipMalloc(&device_result, size_bytes));
+  // free memory when not needed any more
+  HIP_CHECK(hipFree(device_result));
+  HIP_CHECK(hipFree(device_input));
+  delete[] host_pointer;
+```
 
-    // Copy from pinned host memory to the device.
-    HIP_CHECK(hipMemcpy(device_input, pinned_host_input, size_bytes, hipMemcpyHostToDevice));
+Allocating, filling, and copying pinned host memory:
 
-    // Use memory on the device, i.e. execute kernels.
+```cpp
+  const int element_number = 100;
 
-    // Copy the result back, e.g. after a kernel writes into device_result.
-    HIP_CHECK(hipMemcpy(pinned_host_output, device_result, size_bytes, hipMemcpyDeviceToHost));
+  int *host_input, *host_output;
+  // Host allocation
+  HIP_CHECK(hipHostMalloc(&host_input, element_number * sizeof(int)));
+  HIP_CHECK(hipHostMalloc(&host_output, element_number * sizeof(int)));
 
-    HIP_CHECK(hipFree(device_result));
-    HIP_CHECK(hipFree(device_input));
-    HIP_CHECK(hipFreeHost(pinned_host_input));
-    HIP_CHECK(hipFreeHost(pinned_host_output));
-    delete[] pageable_host;
-    return 0;
-}
+  // Host data preparation
+  for (int i = 0; i < element_number; i++) {
+    host_input[i] = i;
+  }
+  std::memset(host_output, 0, element_number * sizeof(int));
+
+  int *device_input, *device_output;
+
+  // Device allocation
+  HIP_CHECK(hipMalloc(&device_input, element_number * sizeof(int)));
+  HIP_CHECK(hipMalloc(&device_output, element_number * sizeof(int)));
+
+  // Device data preparation
+  HIP_CHECK(hipMemcpy(device_input, host_input, element_number * sizeof(int),
+                      hipMemcpyHostToDevice));
+  HIP_CHECK(hipMemset(device_output, 0, element_number * sizeof(int)));
+
+  // Run the kernel
+  // ...
+
+  HIP_CHECK(hipMemcpy(device_input, host_input, element_number * sizeof(int),
+                      hipMemcpyHostToDevice));
+
+  // Free host memory
+  HIP_CHECK(hipFreeHost(host_input));
+  HIP_CHECK(hipFreeHost(host_output));
+
+  // Free device memory
+  HIP_CHECK(hipFree(device_input));
+  HIP_CHECK(hipFree(device_output));
 ```
 
 ## Notes
 
-- `hipMemcpy` is synchronous with respect to the host; it blocks until the transfer completes, unlike `hipMemcpyAsync` used with streams.
-- Pageable host memory (`new`/`malloc`) is always staged through an internal pinned buffer by the driver, adding a copy; `hipHostMalloc`-allocated (pinned) memory skips that staging step.
-- Pinned memory is a limited system resource — over-allocating it can starve the OS and other processes, so pin only the buffers actually used for repeated transfers.
-- Always pair `hipHostMalloc` with `hipFreeHost` (not the regular `hipFree` or `delete[]`).
-- This is the HIP API (`hipMalloc`, `hipMemcpy`, `hipHostMalloc`) for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent is covered by the separate nvidia-cuda skill.
-- Derived from the official ROCm/rocm-examples samples "HIP-Doc/.../Device-Memory/explicit_copy" and "HIP-Doc/.../Host-Memory/pinned_host_memory" (MIT License), tag `therock-7.14`.
+- Both excerpts are verbatim, from the body of each sample's `main()`. `HIP_CHECK` is a macro that each sample defines or includes.
+- The first sample leaves `host_pointer` and `device_result` uninitialized and marks the place where kernels would run; fill them before relying on the copied values.
+- In the second sample the copy after `// Run the kernel` is again `host_input` to `device_input`; the sample never copies `device_output` to `host_output`.
+- The HIP documentation says that using pinned instead of pageable host memory for `hipMemcpy` or `hipMemcpyAsync` can lead to a three times improvement in bandwidth, because the transfer needs no staging buffer.
+- Pinned memory reduces the RAM available to other processes, which can hurt the overall performance of the host.
+- Free pinned memory with `hipFreeHost` or `hipHostFree`, not with `hipFree`.
+- This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent is covered by the separate nvidia-cuda skill's `explicit-memory-transfer.md`.
+- Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/Memory-Management/Device-Memory/explicit_copy/main.cpp> (MIT License)
+- Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Doc/Programming-Guide/Using-HIP-Runtime-API/Memory-Management/Host-Memory/pinned_host_memory/main.cpp> (MIT License)
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/hip_runtime_api/memory_management/host_memory.rst>
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/performance_guidelines.rst>

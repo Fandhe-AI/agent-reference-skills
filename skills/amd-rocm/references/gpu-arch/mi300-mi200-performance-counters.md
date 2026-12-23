@@ -4,8 +4,9 @@ Hardware performance-counter blocks exposed by AMD Instinct MI300 (CDNA3, gfx942
 
 ## Signature / Usage
 
+Adapted (not in the official docs): counter collection with one counter from this list.
+
 ```bash
-# Query hardware counters on an MI300/MI200 GPU via rocprofv3
 rocprofv3 --pmc SQ_WAVES -- ./my_hip_app
 ```
 
@@ -27,9 +28,10 @@ rocprofv3 --pmc SQ_WAVES -- ./my_hip_app
 
 ## Notes
 
+- The command is adapted because the source page has no code; `rocprofv3 --pmc <counters> -- <application>` is the documented form
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/reference/gpu-arch/mi300-mi200-performance-counters.html
 - Counters are accessed through ROCprofiler-SDK (`rocprofv3`); see the ROCm profiling guide ("using-rocprofv3") for full CLI usage.
-- Block naming (SQ/SPI/TA/TD/TCP/TCC/...) matches AMD's long-standing GCN-derived performance-counter taxonomy, reused across CDNA generations.
-- MI350/MI355 (CDNA4) use a distinct, updated set of these same block names — see [mi350-performance-counters.md](./mi350-performance-counters.md).
+- MI350/MI355 (CDNA4) have their own counter list under mostly the same block names — see [mi350-performance-counters.md](./mi350-performance-counters.md).
 - These are AMD hardware performance-counter block names and are distinct from NVIDIA Nsight Compute's metric/counter naming (e.g. `sm__`, `l1tex__`, `lts__` prefixes).
 
 ## Related
