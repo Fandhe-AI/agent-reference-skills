@@ -74,11 +74,14 @@ Permission groups (API):
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/r2/api/tokens/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Dashboard: R2 page, **Account Details** > **API Tokens** > **Manage**, then **Create Account API token** (tied to the account; valid until revoked or expiry) or **Create User API token** (tied to your user; inactive if the user is removed). Object permissions can be scoped to a set of buckets.
 - The Secret Access Key is shown only once. Client Secret / Client ID are other names for Secret Access Key / Access Key ID.
 - Jurisdictional buckets are accessible only via the matching jurisdictional endpoint; most S3 clients need one client per jurisdiction.
 - **Object Read & Write** and **Object Read only** are supported only by the S3-compatible API, not the Cloudflare REST API. Basin Catalog requires an Admin permission (read-only catalog operations work with Admin Read only; writes need Admin Read & Write).
-- S3 credentials from the Create Token API: Access Key ID is the token `id`; Secret Access Key is the SHA-256 hash of the token `value`.
+- S3 credentials from the Create Token API: Access Key ID is the token `id`; Secret Access Key is the SHA-256 hex digest of the token `value`, not the raw `value`. With the raw value, the Access Key ID is recognized but the signature check fails with `The request signature we calculated does not match the signature you provided`, which looks like a permissions problem.
+- Rolling a token uses the same derivation: `PUT /user/tokens/{token_id}/value` (user token) or `PUT /accounts/{account_id}/tokens/{token_id}/value` (account token). The response's `result` is the new token value and the new Secret Access Key is its SHA-256 hash; the Access Key ID does not change.
+- Rolling immediately invalidates the previous Secret Access Key: S3 clients still signing with the old secret fail with `SignatureDoesNotMatch`, and temporary credentials derived from it also stop working. To rotate without downtime, create a second token, move your clients to it, then revoke the original token.
 - This differs from generating API tokens for other Cloudflare services. For short-lived scoped credentials see temporary credentials.
 
 ## Related
