@@ -74,7 +74,7 @@ Layout(content = { /* ... */ }) { _, constraints ->
 - Custom alignment lines are declared as top-level `HorizontalAlignmentLine`/`VerticalAlignmentLine` properties; use `HorizontalAlignmentLine` for a line consumed for vertical positioning, `VerticalAlignmentLine` for horizontal positioning.
 - `alignBy`/`alignByBaseline` override the row/column's `verticalAlignment`/`horizontalAlignment` for that single child, similarly to `RowScope.align`/`ColumnScope.align` but positioning relative to a line instead of the box edge.
 - Package: `androidx.compose.ui.layout` (`AlignmentLine`, `FirstBaseline`, `LastBaseline`), `androidx.compose.foundation.layout` (`alignBy`, `alignByBaseline`).
-- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-layout-android/1.13.1/foundation-layout-android-1.13.1-sources.jar (retrieved 2026-12-24)
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-layout-android/1.13.1/foundation-layout-android-1.13.1-sources.jar ; https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

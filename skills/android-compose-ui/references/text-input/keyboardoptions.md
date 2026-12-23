@@ -96,7 +96,7 @@ TextField(
   - `DecimalPassword`: is capable of inputting a decimal password.
   - `NumberPasswordSigned`: is capable of inputting a signed number password.
   - `DecimalPasswordSigned`: is capable of inputting a signed decimal password.
-- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-text-android/1.13.1/ui-text-android-1.13.1-sources.jar (retrieved 2026-12-24)
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-text-android/1.13.1/ui-text-android-1.13.1-sources.jar ; https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

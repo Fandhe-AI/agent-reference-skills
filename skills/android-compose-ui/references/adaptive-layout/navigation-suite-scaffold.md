@@ -105,10 +105,10 @@ NavigationSuiteScaffold(
 | `containerColor` | `Color` | `NavigationSuiteScaffoldDefaults.containerColor` | Background color of the scaffold. |
 | `contentColor` | `Color` | `NavigationSuiteScaffoldDefaults.contentColor` | Preferred content color for `content`. |
 | `state` | `NavigationSuiteScaffoldState` | `rememberNavigationSuiteScaffoldState()` | Controls show/hide animation of the navigation component. |
-| `navigationItemVerticalArrangement` | `Arrangement.Vertical` | `NavigationSuiteDefaults.verticalArrangement` | Vertical arrangement of items in rail/drawer layouts. |
-| `primaryActionContent` | `@Composable (() -> Unit)` | `{}` | Optional primary action (e.g. FAB) shown alongside navigation items. |
-| `primaryActionContentHorizontalAlignment` | `Alignment.Horizontal` | `NavigationSuiteScaffoldDefaults.primaryActionContentAlignment` | Alignment of `primaryActionContent`. |
-| `content` | `@Composable () -> Unit` | — | Main app content. |
+| `navigationItemVerticalArrangement` | `Arrangement.Vertical` | `NavigationSuiteDefaults.verticalArrangement` | Vertical arrangement of items in rail/drawer layouts (`navigationItems` overload). |
+| `primaryActionContent` | `@Composable (() -> Unit)` | `{}` | Optional primary action (e.g. FAB) shown alongside navigation items (`navigationItems` overload). |
+| `primaryActionContentHorizontalAlignment` | `Alignment.Horizontal` | `NavigationSuiteScaffoldDefaults.primaryActionContentAlignment` | Alignment of `primaryActionContent` (`navigationItems` overload). |
+| `content` | `@Composable () -> Unit` | — (`{}` in the `navigationSuiteItems` overload) | Main app content. |
 
 ## Notes
 
