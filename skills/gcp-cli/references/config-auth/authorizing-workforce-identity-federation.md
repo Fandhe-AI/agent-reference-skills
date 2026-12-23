@@ -123,6 +123,7 @@ Pass the file you generated (`config.json` or `federation_config.json` above). T
 ## Notes
 
 - Corrected from the official docs: the OIDC step on the IAM page uses `PATH_TO_OIDC_ID_TOKEN` in the command, `PATH_TO_OIDC_TOKEN` in the replacement list, and `PATH_TO_OIDC_CREDENTIALS_FILE` in the generated file; this page uses `PATH_TO_OIDC_ID_TOKEN` throughout.
+- The IAM page describes `WORKFORCE_POOL_USER_PROJECT` as the project number or ID, but the `gcloud iam workforce-pools create-cred-config` help defines `--workforce-pool-user-project` as the client project number; passing a project ID is unverified.
 - The IAM page also describes URL-sourced and executable-sourced credentials; the gcloud CLI does not support executable-sourced credential types.
 - Workforce Identity Federation design (pools, providers, IdP setup) belongs to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

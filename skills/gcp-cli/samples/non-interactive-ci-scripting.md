@@ -106,6 +106,7 @@ gcloud compute instances list --filter=name:instance-1 \
 - Do depend on the exit status; do not depend on stderr text or on the default (non-`--format`) stdout, which can change between releases.
 - Run gcloud commands sequentially; parallel execution of multiple gcloud CLI commands is not supported.
 - The official loop expands command output unquoted; the quoted version above is an Adapted rewrite.
+- The `export CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE=CONFIGURATION_PATH` line is Adapted: the official page names the variable only in prose.
 - The official scripting page also shows `gcloud auth activate-service-account --key-file [KEY_FILE]`. A service account key is a security risk; prefer keyless options. Design of keys, Workload Identity Federation, and impersonation is in the `gcp-foundation` skill, and client-library authentication is in the `gcp-client-libraries` skill.
 - Run the project and service account loops only against projects you own; they list keys for every project the credentials can see.
 - Source: https://docs.cloud.google.com/sdk/docs/scripting-gcloud (retrieved 2026-11-14)
