@@ -225,7 +225,7 @@ runs-on: [self-hosted, linux, x64]
 runs-on: ${{ matrix.os }}
 ```
 
-主なラベル: `ubuntu-latest`, `ubuntu-24.04`, `ubuntu-22.04`, `windows-latest`, `windows-2022`, `macos-latest`, `macos-15`, `macos-14`, `macos-13`
+主なラベル: `ubuntu-latest`, `ubuntu-24.04`, `ubuntu-22.04`, `windows-latest`, `windows-2025`, `windows-2022`, `macos-latest`, `macos-26`, `macos-15`
 
 ### `jobs.<job_id>.environment`
 
