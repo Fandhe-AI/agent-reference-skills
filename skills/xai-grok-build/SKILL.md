@@ -20,7 +20,7 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
 - Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.5.4（Dec 3, 2026）の記載がある
 - Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（0.8.7 まで。2026-12-23 追補）
-- **追従の状況**（2026-12-23）: Agent SDK の 0.8.x で変わった主なページ（OpenTelemetry・memory・sessions・channels・hooks・HTTP API・evals・deployment・cloud agents・webhooks・per-user connections・connections など）は公式の 2026-12-23 時点へ更新し、hosted results・egress IPs・Origin・Linear の 4 ページを追加した。残りの Agent SDK ページ（Slack・GitHub・Teams・Bitbucket など）と他カテゴリのページは各ページの `Source:` の取得日時点。Origin API のページは `api-endpoints.md`・`api-scopes.md` の注記以外は未追従で、`references/origin/api-changelog.md` を確認する
+- **追従の状況**（2026-12-23）: Agent SDK の 0.8.x で変わった主なページ（OpenTelemetry・memory・sessions・channels・hooks・HTTP API・evals・deployment・cloud agents・webhooks・per-user connections・connections など）は公式の 2026-12-23 時点へ更新し、hosted results・egress IPs・Origin・Linear の 4 ページを追加した。別の更新で、未収録だった 24 ページ（Origin CI・gt CLI・Claude Opus 5.6 / Sonnet 5.6・GPT-6.3 Astra・Muse Ember 1.1 など）を追加した。残りの Agent SDK ページ（Slack・GitHub・Teams・Bitbucket など）と他の既存ページは、各ページの `Source:` の取得日時点。Origin API のページは `api-endpoints.md`・`api-scopes.md` の注記以外は未追従で、`references/origin/api-changelog.md` を確認する
 
 ## 収録範囲と対象外
 
@@ -46,17 +46,17 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 skills/xai-grok-build/
   SKILL.md
   references/
-    account/              # 25 ページ: Admin API・Organization API・Analytics API・members・SSO・SCIM・billing groups・pricing
+    account/              # 26 ページ: Admin API・Organization API・Analytics API・members・SSO・SCIM・billing groups・pricing
       README.md
     agent-sdk/            # 53 ページ: Agent SDK (@grok/agent-sdk) の quickstart・deployment・evals・channels・各種 reference と連携ガイド
       README.md
-    agents-window/        # 37 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
+    agents-window/        # 41 ページ: Agents Window のモード・projects・worktrees・hooks・MCP・skills・plugins・モデル
       README.md
-    cloud-agents/         # 46 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
+    cloud-agents/         # 51 ページ: Cloud Agents の setup・API endpoints・webhooks・automations・self-hosted worker・network
       README.md
     code-review/          # 20 ページ: Bugbot・security review・vulnerability remediation・rollouts・evals
       README.md
-    enterprise/           # 20 ページ: 管理・IAM・compliance・network・OpenTelemetry・MDM 配布
+    enterprise/           # 22 ページ: 管理・IAM・compliance・network・OpenTelemetry・MDM 配布
       README.md
     guides/               # 19 ページ: 言語別・職種別・タスク別のユースケースガイド
       README.md
@@ -64,9 +64,9 @@ skills/xai-grok-build/
       README.md
     learn/                # 14 ページ: AI モデルの仕組み・context・tool calling・エージェントとの協働
       README.md
-    origin/               # 33 ページ: Origin (Git ホスティング)・origin CLI・Origin API・MCP・apps
+    origin/               # 44 ページ: Origin (Git ホスティング)・origin CLI・Origin API・MCP・apps・Origin CI (`origin.ci.ts`)・gt CLI
       README.md
-    sdk-api/              # 32 ページ: Grok Build SDK (@cursor/sdk / cursor-sdk) の TypeScript / Python API、API 概要・レート制限、Extension API (vscode.cursor)、permissions.json / sandbox.json / plugins / third-party hooks / deeplinks / .cursorignore / keyboard shortcuts の reference
+    sdk-api/              # 33 ページ: Grok Build SDK (@cursor/sdk / cursor-sdk) の TypeScript / Python API、API 概要・レート制限、Extension API (vscode.cursor)、permissions.json / sandbox.json / plugins / third-party hooks / deeplinks / .cursorignore / keyboard shortcuts の reference
       README.md
     security/             # 9 ページ: API keys・OAuth applications・workload identity・trusted issuers・network controls
       README.md
@@ -142,7 +142,7 @@ skills/xai-grok-build/
 | Organization 管理・Admin API・Analytics API・SSO / SCIM・billing groups・pricing を知りたい | account | [references/account/README.md](references/account/README.md) |
 | 企業向けの IAM・network 設定・MDM 配布・OpenTelemetry export・audit log・privacy を設定したい | enterprise | [references/enterprise/README.md](references/enterprise/README.md) |
 | API keys・OAuth applications・workload identity・trusted issuers・sessions のセキュリティを知りたい | security | [references/security/README.md](references/security/README.md) |
-| Origin (Git ホスティング)・`origin` CLI・Origin API・Origin MCP・access policies を使いたい | origin | [references/origin/README.md](references/origin/README.md) |
+| Origin (Git ホスティング)・`origin` CLI・Origin API・Origin MCP・access policies・Origin CI (`origin.ci.ts`)・`gt` CLI を使いたい | origin | [references/origin/README.md](references/origin/README.md) |
 | GitHub・GitLab・Bitbucket・Slack・Linear・Jira・JetBrains・Xcode との連携を設定したい | integrations | [references/integrations/README.md](references/integrations/README.md) |
 | 言語別・職種別・タスク別の使い方 (test generation・debugging・code review 等) を知りたい | guides | [references/guides/README.md](references/guides/README.md) |
 | AI モデル・context・tool calling・エージェントとの協働の基礎を学びたい | learn | [references/learn/README.md](references/learn/README.md) |
