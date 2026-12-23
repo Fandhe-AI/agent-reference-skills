@@ -119,6 +119,7 @@ The **Firestore > Requests** tab shows each request's Rules evaluation.
 - Compound indexes are not tracked, and not all production limits are enforced. Test indexes and limits against a real instance ([quotas](https://firebase.google.com/docs/firestore/quotas)).
 - Firestore triggers work automatically when both emulators run.
 - The corrected coverage report URLs follow [Test your Cloud Firestore Security Rules](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
+- Adapted: the clear-data command is shown without the `$` prompt and the comment so that it can be pasted.
 - Source: https://firebase.google.com/docs/emulator-suite/connect_firestore (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

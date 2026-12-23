@@ -89,6 +89,7 @@ The deploy goes to `SITE_ID.web.app`, `SITE_ID.firebaseapp.com`, and connected c
 - To delete files from a deployed site, delete them locally and redeploy.
 - On the Spark plan, Firebase blocks some executable file types (EXE, DLL, BAT, APK, IPA); see the [FAQ](./faq-and-troubleshooting.md).
 - Corrected: the official text says to use your project ID as the site ID of the default site. The default site ID is not guaranteed to equal the project ID; see [Default Hosting site](./default-site.md).
+- Adapted: the official `firebase serve --host 0.0.0.0` line ends with a `//` comment, which a shell passes as arguments; it is removed.
 - Source: https://firebase.google.com/docs/hosting/test-preview-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

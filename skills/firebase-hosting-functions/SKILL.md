@@ -48,7 +48,7 @@ Cloud Functions for Firebase（主に 2nd gen）のリファレンス。Firebase
 skills/firebase-hosting-functions/
   SKILL.md
   references/
-    functions/   # README.md（索引）+ 41 ページ
+    functions/      # README.md（索引）+ 41 ページ
     hosting/        # README.md（索引）+ 20 ページ
     app-hosting/    # README.md（索引）+ 23 ページ
     emulator-suite/ # README.md（索引）+ 7 ページ

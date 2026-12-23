@@ -58,6 +58,7 @@ Co-locate the backend with the Hosting servers in `us-west1`, `us-central1`, `us
 - Corrected: the official table says Cloud Functions handles "1 request per function instance (no concurrency per instance)". That is the 1st gen behavior; 2nd gen supports concurrency, see [Manage functions](../functions/manage-functions.md).
 - Corrected: the official table names Container Registry storage for Cloud Run. Container Registry is shut down as of March 18, 2025 (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr); images are stored in Artifact Registry.
 - Corrected: the official page recommends "the preview of" App Hosting. The [App Hosting documentation](../app-hosting/overview.md) does not describe it as a preview. Use App Hosting for full-stack Next.js or Angular apps with server-side rendering.
+- Corrected: the `rewrites` sample lacks the comma after `"region": "us-central1"` on the official page.
 - Source: https://firebase.google.com/docs/hosting/serverless-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

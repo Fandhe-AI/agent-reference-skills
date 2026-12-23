@@ -100,6 +100,7 @@ git push
 - Grant the service accounts access to the new secrets, as for any [secret](./configure.md).
 - Several environments as several backends in one project are possible but not recommended.
 - Tag the production project with the "production" [environment type](https://firebase.google.com/docs/projects/dev-workflows/overview-environments#prod-environment).
+- Adapted: the file name with the `<ENVIRONMENT_NAME>` placeholder is quoted, because an unquoted `<` or `>` is a shell redirection; the `$` prompts are removed so that the commands can be pasted.
 - Source: https://firebase.google.com/docs/app-hosting/multiple-environments (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

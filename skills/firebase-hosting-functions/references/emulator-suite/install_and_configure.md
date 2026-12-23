@@ -143,6 +143,7 @@ The response is `{"enabled": false}` or `{"enabled": true}`.
 - `firebase login:ci` tokens, `--token`, and `FIREBASE_TOKEN` are deprecated in `firebase-tools` 16.0.1. Use a service account key with `GOOGLE_APPLICATION_CREDENTIALS`, kept in the CI secret store. The official instructions to put a token in the build script are omitted.
 - No update checks run for an installed emulator until you update the CLI.
 - Project ID mismatches between the CLI (`firebase use`, `--project`), tests (`initializeTestEnvironment`), and app config trigger warnings.
+- Corrected: the `firebase.json` sample and the Emulator Hub response are not valid as published (missing commas, a stray `// ...` line, and string ports where the CLI schema requires numbers); they are fixed here.
 - Source: https://firebase.google.com/docs/emulator-suite/install_and_configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

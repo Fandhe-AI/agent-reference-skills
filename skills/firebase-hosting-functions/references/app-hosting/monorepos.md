@@ -21,6 +21,7 @@ At the prompt "Specify your app's root directory relative to your repository", e
 
 - Nx without a root directory fails with a message that no project to target was found. Turborepo also needs a target app directory, because it has no default project.
 - Nx with Angular must use the [Angular application builder](https://angular.dev/tools/cli/build-system-migration), specified in `project.json`.
+- Adapted: the `[project-name]` placeholder is quoted, because zsh and bash treat unquoted `[...]` as a glob pattern; the prompt output of the official sample is described in the text instead.
 - Source: https://firebase.google.com/docs/app-hosting/monorepos (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

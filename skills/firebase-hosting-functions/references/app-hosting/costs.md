@@ -19,29 +19,6 @@ runConfig:
   concurrency: 100
   cpu: 2
   memoryMiB: 1024
-
-# Environment variables and secrets
-env:
-  - variable: STORAGE_BUCKET
-    value: mybucket.firebasestorage.app
-    availability:
-      - BUILD
-      - RUNTIME
-
-  - variable: API_KEY
-    secret: myApiKeySecret
-
-    # Same as API_KEY above but with a pinned version.
-  - variable: PINNED_API_KEY
-    secret: myApiKeySecret@5
-
-    # Same as API_KEY above but with the long form secret reference as defined by Cloud Secret Manager.
-  - variable: VERBOSE_API_KEY
-    secret: projects/test-project/secrets/secretID
-
-    # Same as API_KEY above but with the long form secret reference with pinned version.
-  - variable: PINNED_VERBOSE_API_KEY
-    secret: projects/test-project/secrets/secretID/versions/5
 ```
 
 **Set up [budget alerts](https://firebase.google.com/docs/projects/billing/budget-alerts) and a [spend cap on Cloud Run](https://firebase.google.com/docs/projects/billing/spend-caps).** App Hosting relies on Cloud Run, so a cap on Cloud Run effectively caps App Hosting.

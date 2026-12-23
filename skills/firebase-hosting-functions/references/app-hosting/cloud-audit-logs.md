@@ -58,6 +58,7 @@ In the Logs Explorer, choose the resource type and the log name `activity`, `dat
 - Admin Activity and System Event logs are free; Data Access and Policy Denied logs are charged.
 - You can [route](https://docs.cloud.google.com/logging/docs/routing/overview) logs to Cloud Storage, BigQuery, or Pub/Sub, or exclude Data Access logs to stay within allotments.
 - The official heading writes the Private Logs Viewer role with a misplaced backtick; it is `roles/logging.privateLogViewer`.
+- Adapted: the official list also has the folder and organization log names; only the project-level names are shown, and the others differ in the prefix.
 - Source: https://firebase.google.com/docs/app-hosting/cloud-audit-logs (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

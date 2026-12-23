@@ -10,7 +10,7 @@ The App Hosting emulator (part of the Local Emulator Suite) runs your web app lo
 
 [Install the suite](../emulator-suite/install_and_configure.md), then select `App Hosting Emulator`:
 
-```bash
+```console
 firebase init emulators
 === Emulators Setup
 ? Which Firebase emulators do you want to set up? Press Space to select emulators, then Enter to confirm your choices. (Press

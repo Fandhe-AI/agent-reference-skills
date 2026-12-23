@@ -109,10 +109,10 @@ env:
 
 1. Firebase console
 2. `apphosting.<env>.yaml` ([multiple environments](./multiple-environments.md))
-3. `apphosting.yaml` and `dotenv` files
+3. `apphosting.yaml`
 4. Firebase system variables: `FIREBASE_CONFIG`, `FIREBASE_WEBAPP_CONFIG`, and the host and port variables that the adapters set for SSR apps
 
-Next.js `dotenv` files work. You can also paste a whole `dotenv` file into the first **Key** field of the console form.
+Values set in the console override both `apphosting.yaml` and `dotenv` files. Next.js `dotenv` files work. You can also paste a whole `dotenv` file into the first **Key** field of the console form.
 
 `FIREBASE_CONFIG` (build and runtime, set when `appId` is set on the backend) configures a no-argument Admin SDK `initializeApp()`:
 
@@ -247,6 +247,9 @@ Then remove the images in `firebaseapphosting-images` in Artifact Registry and t
 - Adapted: the official `scripts` example runs `next build --no-lint`. Next.js 16 removed the option and `next build` exits with an error when it is passed ([upgrade guide](https://nextjs.org/docs/app/guides/upgrading/version-16), checked against the `next` 16.5.3 CLI), so the example omits it. On Next.js 15 and earlier, add `--no-lint` to skip linting during the build.
 - The CLI commands `apphosting:backends:create` and `delete` need `firebase-tools` 13.15.4 or later.
 - Corrected: the official page repeats the "Variable hierarchy" section and writes `firebase_config json` and `firebase_webapp_config` there; the two sections are merged and use `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG`.
+- Adapted: the `fetchData` example checks `response.ok`, because `fetch` does not reject on HTTP error statuses.
+- Corrected: the `FIREBASE_CONFIG` and `FIREBASE_WEBAPP_CONFIG` samples have leftover markup on the official page (backticks around the bucket name, and a `</span>` in the second one), which makes the JSON invalid.
+- Corrected: the official `apphosting:secrets:grantaccess` command names no backend or user. `firebase-tools` 16.0.1 requires `--backend` or `--emails`.
 - Source: https://firebase.google.com/docs/app-hosting/configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

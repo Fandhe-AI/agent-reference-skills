@@ -53,6 +53,7 @@ Under **Settings > Deployment**, change the live branch, enable or disable autom
 - `--git-branch` and `--git-commit` cannot be used together (`firebase-tools` 16.0.1).
 - A push that matches no required path (or only ignored paths) marks the build and rollout `SKIPPED`.
 - `EXPIRED` builds cannot be restored instantly; see [the build process](./build.md).
+- Corrected: the two `apphosting:rollouts:create` commands are split over two lines without `\` on the official page, so a shell would run the flag as a separate command; they are joined here.
 - Source: https://firebase.google.com/docs/app-hosting/rollouts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

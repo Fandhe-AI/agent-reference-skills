@@ -75,6 +75,7 @@ firebase emulators:exec "./testdir/test.sh"
 - Install the CLI and SDKs first. Writes to production databases do not trigger local functions.
 - The Firestore emulator clears data on shutdown, but the SDK offline cache is not cleared; persistence is off by default in the Web SDK.
 - The npm installation command follows the [CLI documentation](https://firebase.google.com/docs/cli).
+- Adapted: `makeUppercase` returns early when `original` is not a string, because `toUpperCase()` throws on a missing or non-string field.
 - Source: https://firebase.google.com/docs/emulator-suite/connect_and_prototype (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

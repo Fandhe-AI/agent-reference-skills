@@ -83,6 +83,7 @@ A response is cached only if **all** of these hold: it is a `GET`; the status is
 - Next.js appends the headers that components read to `Vary`, and routes affected by middleware are not cached.
 - Next.js also caches on the server; see [server caching](./configure-server-caching.md).
 - Measure cached and uncached bytes in **App Hosting > Usage** (Cloud CDN outgoing bandwidth), and hit rate per route with [route monitoring](./monitor-routes.md).
+- Adapted: the official Next.js sample only declares `nextConfig`; `module.exports` is added because Next.js reads the exported object.
 - Source: https://firebase.google.com/docs/app-hosting/optimize-cache (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

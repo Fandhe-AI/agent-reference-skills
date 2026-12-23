@@ -49,7 +49,7 @@ env:
     value: 10.127.16.3
 ```
 
-Run `npm install redis@latest`, then share one client:
+Run `npm install redis@latest`, then share one client (`src/lib/redis.js`):
 
 Adapted (not in the official docs): the connection promise is cached so that concurrent requests do not open several connections, and it is discarded when the connection fails.
 ```javascript
@@ -114,6 +114,8 @@ env:
 
 - The `POST` handler in the example has no authentication: anyone who can reach the URL can increment the counter. Verify the caller before changing data.
 - Specify at least one of `network` or `subnetwork`. The default `egress` is `PRIVATE_RANGES_ONLY`.
+- Adapted: `REDISPORT` is quoted because environment variable values are strings; unquoted, YAML reads `6379` as a number.
+- Adapted: the official client module is changed to cache the connection promise, so that concurrent first requests share one connection and a failed connection is retried on the next call.
 - Source: https://firebase.google.com/docs/app-hosting/vpc-network (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
