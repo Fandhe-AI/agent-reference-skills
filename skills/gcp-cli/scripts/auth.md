@@ -152,7 +152,7 @@ gcloud auth configure-docker gcr.io
 - `gcloud auth revoke` and `gcloud auth application-default revoke` remove stored credentials; `gcloud auth configure-docker` overwrites any existing `credHelper` entry in Docker's configuration file.
 - `gcloud auth configure-docker` needs `docker` and `gcloud` on the same PATH, and does not work with Docker installed via Snap.
 - The help text wraps the impersonation examples in the middle of the service account address; the blocks above join those lines.
-- `gcloud auth login` and `gcloud auth application-default login` accept a positional `ACCOUNT`; reuse of a stored credential applies to user credentials only.
+- `gcloud auth login` and `gcloud auth application-default login` accept a positional `ACCOUNT_NAME` (formerly `ACCOUNT`), which since release 594.0.0 takes precedence over `--account` (https://docs.cloud.google.com/sdk/docs/release-notes); reuse of a stored credential applies to user credentials only.
 - ADC design, service account key policy, impersonation roles, and Workload Identity Federation setup belong to the `gcp-foundation` skill. Client library authentication code belongs to the `gcp-client-libraries` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/list (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/login (gcloud 593.0.0 help)
@@ -162,7 +162,8 @@ gcloud auth configure-docker gcr.io
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-access-token (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/print-identity-token (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/configure-docker (gcloud 593.0.0 help)
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24)
 
 ## Related
 
