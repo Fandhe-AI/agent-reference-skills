@@ -64,10 +64,10 @@ Customizes native tab options in the `_layout` file (requires `name`) or from th
 | Name | Platforms | Type | Description |
 | --- | --- | --- | --- |
 | `name` | all | `string` | Route name. Required in a Layout; no effect in a route. |
-| `accessibilityLabel` | Android, iOS | `string` | Announced by screen readers; defaults to the visible label. On Android maps to `contentDescription` (API 26+). |
+| `accessibilityLabel` | Android, iOS | `string` | Announced by screen readers; defaults to the visible label, or to the text of the hidden label when the label is hidden. On Android maps to `contentDescription` (API 26+). |
 | `activityEnabled` | all | `boolean` | Overrides React Activity behavior inherited from `NativeTabs`. |
 | `children` | all | `ReactNode` | Use `Icon`, `Label`, and `Badge` to customize the tab. |
-| `contentStyle` | all | `Pick<ViewStyle, 'backgroundColor' \| 'experimental_backgroundImage' \| 'alignContent' \| 'alignItems' \| 'flexDirection' \| 'gap' \| 'justifyContent' \| 'padding*' ...>` | Style applied to the tab content; only certain style properties are supported. |
+| `contentStyle` | all | `Pick<ViewStyle, 'backgroundColor' \| 'backgroundImage' \| 'experimental_backgroundImage' \| 'alignContent' \| 'alignItems' \| 'flexDirection' \| 'gap' \| 'justifyContent' \| 'padding*' ...>` | Style applied to the tab content; only certain style properties are supported. |
 | `disableAutomaticContentInsets` | Android, iOS | `boolean` | Android wraps content in a `SafeAreaView` (bottom inset applied); iOS enables automatic content inset adjustment on the first nested scroll view. `true` disables this and insets must be managed manually (for example `SafeAreaView` from `react-native-screens/experimental`). |
 | `disabled` | Android, iOS | `boolean` (default `false`) | Tab is shown but cannot be selected by tapping. JavaScript navigation such as `router.push()` or `<Link />` still navigates to the tab. |
 | `disableIndicator` | Android | `boolean` (default `false`) | Disables the active indicator for this tab; takes precedence over `NativeTabs`. |
@@ -76,7 +76,7 @@ Customizes native tab options in the `_layout` file (requires `name`) or from th
 | `disableTransparentOnScrollEdge` | iOS | `boolean` | Takes precedence over `NativeTabs`. |
 | `hidden` | all | `boolean` | Hides the tab from the tab bar. A hidden tab cannot be navigated to in any way. Dynamically hiding tabs remounts the navigator and resets state. |
 | `indicatorColor` | Android | `ColorValue` | Active indicator color for this tab. |
-| `labelVisibilityMode` | Android | `'auto' \| 'selected' \| 'labeled' \| 'unlabeled'` | For this tab; takes precedence over `NativeTabs`. |
+| `labelVisibilityMode` | Android | `'auto' \| 'selected' \| 'labeled' \| 'unlabeled'` | Applies while this tab is selected. Android has one mode for the whole tab bar, so it replaces the `NativeTabs` value for all tabs; set it on `NativeTabs` to use one mode for all tabs. |
 | `listeners` | all | `Partial<{ blur, focus, removed, removePrevented, state, tabPress }> \| (prop) => ScreenListeners<TState, TEventMap>` | Listeners for this tab (`tabPress`, `focus`, `blur`). |
 | `rippleColor` | Android | `ColorValue` | Ripple color for this tab. |
 | `role` | iOS | `'search' \| 'history' \| 'bookmarks' \| 'contacts' \| 'more' \| 'downloads' \| 'favorites' \| 'featured' \| 'mostRecent' \| 'mostViewed' \| 'recents' \| 'topRated'` | System-provided tab bar item with predefined icon and title. Custom `icon` or `selectedIcon` override the system icon; the title cannot be customized. |
@@ -89,8 +89,8 @@ Customizes native tab options in the `_layout` file (requires `name`) or from th
 | --- | --- |
 | `NativeTabs.BottomAccessory` | `children` (`ReactNode`); static `usePlacement: () => 'regular' \| 'inline'` |
 | `NativeTabs.Trigger.Badge` | `children` (`string`; not displayed if omitted), `hidden` (`boolean`, default `false`), `selectedBackgroundColor` (`ColorValue`) |
-| `NativeTabs.Trigger.Icon` | `selectedColor` (`ColorValue`) plus icon source props below |
-| `NativeTabs.Trigger.Label` | `children` (`string`), `hidden` (`boolean`, default `false`), `selectedStyle` (`StyleProp<NativeTabsLabelStyle>`) |
+| `NativeTabs.Trigger.Icon` | `selectedColor` (`ColorValue`), `renderingMode` (`IconRenderingMode \| { default, selected }`, Android and iOS) plus icon source props below |
+| `NativeTabs.Trigger.Label` | `children` (`string`), `hidden` (`boolean`, default `false`; on Android and iOS the hidden text is used as the tab's accessibility label unless the trigger sets `accessibilityLabel`), `selectedStyle` (`StyleProp<NativeTabsLabelStyle>`) |
 | `NativeTabs.Trigger.VectorIcon` | Same as `VectorIcon` (`family`, `name`). Prefer the `md` and `sf` props on `Icon`. |
 
 Icon source props (interfaces):
@@ -101,10 +101,10 @@ Icon source props (interfaces):
 | `MaterialIcon` | `md` | Material icon name or `{ default, selected }` | Android only. See the Material icons catalog. |
 | `SFSymbolIcon` | `sf` | `SFSymbols7_0 \| { default, selected }` | iOS SF Symbol name. |
 | `SrcIcon` | `src` | `ImageSourcePropType \| ReactElement \| { default, selected }` | Android, iOS image source. `sf` overrides it on iOS; `drawable` or `material` overrides it on Android. |
-| `SrcIcon` | `renderingMode` | `IconRenderingMode` | iOS: `'template'` (tint applied) or `'original'`. Defaults to `'template'` if the tab bar icon color is configured, else `'original'`. |
+| `SrcIcon` | `renderingMode` | `IconRenderingMode \| { default, selected }` (on `Icon`) | Controls how the `src`, `sf`, `drawable`, or `md` icon is drawn (`xcasset` ignores it). Not set: Android tints the icon; iOS uses `'template'` for a `src` icon in a state with an icon color, and `'original'` in a state without one. |
 | `XcassetIcon` | `xcasset` | `string \| { default, selected }` | iOS asset catalog image name. Rendering mode comes from the asset's Render As setting. |
 
-Types: `IconRenderingMode` (`'template' | 'original'`), `NativeTabsLabelStyle` (`Pick<TextStyle, 'fontFamily' | 'fontSize' | 'fontStyle' | 'fontWeight' | 'color'>`), `SymbolOrImageSource` (object with `drawable` / `sf` / `xcasset`, or `renderingMode` / `src`).
+Types: `IconRenderingMode` (`'template' | 'original'`: `template` draws the icon in the tab's icon color, `original` keeps its own colors; for SF Symbols these are the monochrome and multicolor renderings), `NativeTabsLabelStyle` (`Pick<TextStyle, 'fontFamily' | 'fontSize' | 'fontStyle' | 'fontWeight' | 'color'>`), `SymbolOrImageSource` (object with `drawable` / `sf` / `xcasset`, or `src`, plus `renderingMode`).
 
 Method: `createNativeTabsProps(args)` (imported from `expo-router/unstable-native-tabs`) creates the props required to integrate Expo Router's native tabs navigator; returns `NativeTabsNavigatorCreateProps`.
 
@@ -131,7 +131,7 @@ Per-tab customization from a screen:
 - Platforms: android, ios, tvos, web, expo-go. Requires `expo-router` and the `expo-router` config plugin (`"plugins": ["expo-router"]`).
 - Several tab bar background props (`backgroundColor`, `blurEffect`, `shadowColor`, `disableTransparentOnScrollEdge`) have no effect on iOS 26 and later.
 - Expo Router native tabs are a different API from react-router and tanstack-router; this page is part of the Expo Router reference.
-- Source: https://docs.expo.dev/versions/v58.0.0/sdk/router/native-tabs/ (modificationDate September 16, 2026).
+- Source: https://docs.expo.dev/versions/v58.0.0/sdk/router/native-tabs/ (docs/public/static/data/v58.0.0/expo-router/native-tabs.json at main commit 6c77f16, retrieved 2026-12-23).
 
 ## Related
 
