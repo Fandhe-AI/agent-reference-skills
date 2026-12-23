@@ -22,7 +22,7 @@ CUTLASS/CuTe による高性能 GEMM 実装をカバーする。
 
 - CUDA Programming Guide / Blackwell Tuning Guide: v13.5（取得日 2026-11-14、CPG 最終更新 2026-10-31、2026-12-10 に最終更新日を再確認）
 - PTX ISA: 9.5
-- CUTLASS / CuTe: v4.9.0（docs は tag v4.9.0 の `media/docs` から更新したページのみ v4.9.0、他ページは v4.8.0 docs 基準で未変更（4.8.1 / 4.9.0 の docs 差分に無いため）。API リファレンス（`api-*.md`）は Python ソースの 4.8.1→4.9.0 差分を網羅的に再照合しておらず未追従の可能性あり）
+- CUTLASS / CuTe: v4.9.0（docs は tag v4.9.0 の `media/docs` から更新したページのみ v4.9.0、他ページは v4.8.0 docs 基準で未変更（4.8.1 / 4.9.0 の docs 差分に無いため）。2026-12-24 に CuTe DSL の API ページ（`api-*.md`・`ts-api-*.md`）の識別子・呼び出し引数と Task Scheduling API の主要シグネチャを v4.9.0 ソースと照合。説明文は行単位で再照合しておらず、`ts-api-*.md` の v4.8.0 由来の記述は未追従の可能性あり）
 - CUDA Toolkit 13.5 Update 1（リリースノート 2026-12-09、CPG は 2026-10-31 のまま）。PTX ISA 9.5 / Blackwell Tuning は 2026-12-03 更新。Blackwell Tuning は全文、PTX はリリースノート章（9.5 / 9.4）のみ突き合わせて差異なし（PTX 本文全体は旧取得物が無く未比較）
 - scripts/install.md: cuda-installation-guide-linux 13.5、samples: NVIDIA/cuda-samples タグ v13.5（採用ファイルは v13.4 と同一）
 

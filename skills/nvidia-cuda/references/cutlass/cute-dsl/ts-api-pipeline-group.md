@@ -10,8 +10,6 @@ class cutlass.experimental.task_scheduling.pipeline_group.PipelineGroup(
     name = '',
     is_barrier = False,
     pipeline_config = None,
-    consumer_vars = <factory>,
-    producer_vars = <factory>,
     pipeline = None,
     consumer_wait_signaling_threads = None,
     members: List[MemoryResource] = <factory>,
@@ -68,7 +66,10 @@ Allowed pipeline types per official table:
 - Valid heterogeneous merge pairs (consumer side homogeneous): consumer `async`: AsyncAsync + TmaAsync, AsyncAsync + UmmaAsync, TmaAsync + UmmaAsync; consumer `umma`: TmaUmma + AsyncUmma, TmaUmma + UmmaUmma, AsyncUmma + UmmaUmma. Valid heterogeneous fork pairs (producer side homogeneous): producer `tma`: TmaAsync + TmaUmma; `async`: AsyncAsync + AsyncUmma; `umma`: UmmaAsync + UmmaUmma.
 - Topology auto-derivation from the kind decomposition: producer kinds differ -> Merge; consumer kinds differ -> Fork; both homogeneous -> explicit `mode` parameter; both differ -> Error.
 - Module path is `cutlass.experimental.task_scheduling` (experimental).
-- Document version: CUTLASS v4.8.0 — [pipeline_group](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/pipeline_group.html) (source: [ts_api/pipeline_group.rst](https://github.com/NVIDIA/cutlass/blob/v4.8.0/media/docs/pythonDSL/ts_api/pipeline_group.rst))
+- Official page: [pipeline_group](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/ts_api/pipeline_group.html) (autodoc; the `.rst` only names the module, so it does not change when the source does).
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/experimental/task_scheduling/pipeline_group.py (tag v4.9.0, retrieved 2026-12-24)
+- Signatures and member names follow the source at tag v4.9.0; descriptive prose carried over from the v4.8.0 page was not re-verified line by line.
+- `is_barrier` is set to `True` in `__post_init__` regardless of the constructor argument.
 
 ## Related
 
