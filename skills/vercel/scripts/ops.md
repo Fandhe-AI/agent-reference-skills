@@ -180,7 +180,7 @@ Git プロバイダーの切断。
 vercel git disconnect
 ```
 
-確認なしで切断（プロジェクト名を指定して承認。vercel@69.0.0。`--yes` は非推奨で、エージェントは使用不可で、人の承認後に `--confirm-name` を渡す）。
+確認なしで切断（プロジェクト名を指定して承認。vercel@69.0.0。`--yes` は非推奨で、エージェントは使用不可。人の承認を得てから `--confirm-name` を渡す）。
 
 ```sh
 vercel git disconnect --project my-app --confirm-name my-app
