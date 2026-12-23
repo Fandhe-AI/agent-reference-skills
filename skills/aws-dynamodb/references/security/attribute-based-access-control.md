@@ -56,7 +56,7 @@ The following example allows the [UpdateItem](https://docs.aws.amazon.com/amazon
 You can use the following condition keys in your AWS policies to control the level of access to your DynamoDB tables and indexes:
 - [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag): Controls access based on whether or not the tag key-value pair on a DynamoDB table or index matches the tag key and value in a policy. This condition key is relevant to all APIs that operate on an existing table or index.
 
-  The `dynamodb:ResourceTag` conditions are evaluated as if you didn't attach any tags to a resource.
+  DynamoDB doesn't support the `dynamodb:ResourceTag` condition key. To match table or index tags in a policy, use `aws:ResourceTag`. For more information, see [Service-specific condition keys in policies result in an error](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-troubleshooting.html#abac-troubleshooting-service-specific-keys).
 - [aws:RequestTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag): Allows comparing the tag key-value pair that was passed in the request with the tag pair that you specify in the policy. This condition key is relevant to APIs that contain tags as part of the request payload. These APIs include [CreateTable](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_CreateTable.html) and [TagResource](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TagResource.html).
 - [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys): Compares the tag keys in a request with the keys that you specify in the policy. This condition key is relevant to APIs that contain tags as part of the request payload. These APIs include `CreateTable`, `TagResource`, and `UntagResource`.
 
@@ -69,7 +69,7 @@ When you use ABAC with DynamoDB tables or indexes, the following considerations 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/attribute-based-access-control.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 
 ## Related
 
