@@ -87,8 +87,19 @@ Notes:
 
 ### Video understanding
 
+Adapted (not in the official docs): waits until the uploaded video is `ACTIVE`.
+
 ```python
+import time
+
 myfile = client.files.upload(file="path/to/sample.mp4")
+
+while myfile.state.name == "PROCESSING":
+    time.sleep(2)
+    myfile = client.files.get(name=myfile.name)
+
+if myfile.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {myfile.state.name}")
 
 response = client.models.generate_content(
     model="gemini-helium", contents=[myfile, "Summarize this video. Then create a quiz with an answer key based on the information in this video."]
@@ -118,6 +129,8 @@ response = client.models.generate_content(
 
 Automatic video processing mode (Python):
 
+Adapted (not in the official docs): raises when the file does not become `ACTIVE`.
+
 ```python
 import time
 from google import genai
@@ -130,6 +143,9 @@ video_file = client.files.upload(file="path/to/lecture.mp4")
 while video_file.state.name == "PROCESSING":
     time.sleep(2)
     video_file = client.files.get(name=video_file.name)
+
+if video_file.state.name != "ACTIVE":
+    raise RuntimeError(f"File processing failed: {video_file.state.name}")
 
 response = client.models.generate_content(
     model="gemini-helium",
@@ -318,6 +334,7 @@ Video input methods:
 
 ## Notes
 
+- Adapted: the video upload examples wait for the file to become `ACTIVE` and raise otherwise; the official examples do not check for a failed file.
 - Sources: <https://ai.google.dev/gemini-api/docs/generate-content/image-understanding> (Image understanding), <https://ai.google.dev/gemini-api/docs/generate-content/audio> (Audio understanding), <https://ai.google.dev/gemini-api/docs/generate-content/video-understanding> (Video understanding), <https://ai.google.dev/gemini-api/docs/generate-content/document-processing> (Document processing), <https://ai.google.dev/gemini-api/docs/generate-content/transcribe> (Transcription), <https://ai.google.dev/gemini-api/docs/generate-content/media-resolution> (Media resolution).
 - API surface: generateContent tree. The Interactions API tree (multimodal-input category) has its own versions of these guides.
 - Supported file input mechanisms are described in the files page of this category.
