@@ -40,11 +40,13 @@ SharedTransitionLayout {
 
 ## Notes
 
-- `@ExperimentalSharedTransitionApi`. Still the officially recommended API for shared element transitions despite the experimental annotation.
+- Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
 - Must be placed at the top-level point of the UI hierarchy that contains all elements participating in the transition; typically wraps an `AnimatedContent`, `AnimatedVisibility`, or `NavHost`.
 - To use shared elements with Navigation, wrap the `NavHost` itself in `SharedTransitionLayout`.
 - For deeply nested composables, pass `SharedTransitionScope` and `AnimatedVisibilityScope` down as parameters, or expose them via `CompositionLocal`.
 - Package: `androidx.compose.animation`.
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 
 ## Related
 

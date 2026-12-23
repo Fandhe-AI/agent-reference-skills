@@ -31,9 +31,14 @@ JetsnackBottomBar(
 
 ## Notes
 
-- `@ExperimentalSharedTransitionApi`. Must be called on a `SharedTransitionScope` receiver (i.e. within `SharedTransitionLayout` content or `with(sharedTransitionScope) { ... }`).
+- Stable since Compose Animation 1.10.0; no opt-in is required. Versions before 1.10.0 require `@OptIn(ExperimentalSharedTransitionApi::class)`.
+- In 1.9.0, the parameters are `(renderInOverlay, zIndexInOverlay, clipInOverlayDuringTransition)`, so the order differs from the signature above.
+- Must be called on a `SharedTransitionScope` receiver (i.e. within `SharedTransitionLayout` content or `with(sharedTransitionScope) { ... }`).
 - Combine with `Modifier.animateEnterExit()` to animate the element's own enter/exit while it stays above transforming shared elements.
 - Package: `androidx.compose.animation` (member of `SharedTransitionScope`).
+- Source: https://developer.android.com/jetpack/androidx/releases/compose-animation#1.10.0 (retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.9.0/animation-android-1.9.0-sources.jar (`SharedTransitionScope.kt`, Compose Animation 1.9.0, retrieved 2026-12-23)
 
 ## Related
 
