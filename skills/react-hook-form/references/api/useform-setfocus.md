@@ -1,6 +1,6 @@
 # useForm — setFocus
 
-Programmatically focus on an input. Make sure the input's ref is registered into the hook form.
+Focuses a field by calling `focus()` on its registered ref. For a custom input, pass the registered ref to a focusable ref prop, such as a forwarded `ref` or a component's `inputRef` prop.
 
 ## Signature / Usage
 
@@ -40,9 +40,9 @@ export default function App() {
 
 ## Notes
 
-- This API invokes the focus method from the ref, so it is important to provide `ref` during `register`.
+- Register a ref that exposes `focus()` so React Hook Form can focus the field.
 - Avoid calling `setFocus` right after `reset`, as all input references will be removed by the `reset` API.
-- Source: https://react-hook-form.com/docs/useform/setfocus (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/setfocus (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -61,7 +61,7 @@ export default function App() {
 
 #### `setFocus` does nothing
 
-- Why: React Hook Form can only focus a mounted field whose DOM ref was received through `register` or `field.ref`. A custom input that drops the ref, or a field that is not currently rendered, has no focusable element.
+- Why: React Hook Form can only focus a mounted field whose ref, received through `register` or `field.ref`, exposes a `focus()` method and is neither disabled nor hidden. A custom input that drops the ref, or a field that is not currently rendered, has nothing to focus.
 - Fix: Forward the ref to the actual input. With `Controller`, pass `field.ref` to the component's ref prop (for example, `inputRef`), and call `setFocus` only after the field is mounted.
 
 #### Focusing immediately after `reset` does not work
@@ -74,6 +74,10 @@ export default function App() {
 From the v7.92.0 release notes:
 
 - "Fix focusing disabled radio and checkbox inputs (#13960, #13968, #13977)"
+
+From the v7.94.0 release notes:
+
+- "Fix focusing hidden and disabled inputs (#14096)"
 
 ## Related
 

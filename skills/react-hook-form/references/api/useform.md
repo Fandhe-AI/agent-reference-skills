@@ -97,18 +97,18 @@ Return values: `register`, `unregister`, `formState`, `watch`, `subscribe`, `han
 
 | Name | Type | Description |
 |------|------|-------------|
-| `mode` | `onChange \| onBlur \| onSubmit \| onTouched \| all = 'onSubmit'` | Validation strategy before submission. `onSubmit`: on submit, inputs then attach `onChange` listeners to re-validate. `onBlur`: on blur. `onChange`: on every change (multiple re-renders, significant performance impact). `onTouched`: first on blur, then on every change (with `Controller`, wire up `onBlur` in `render`). `all`: on both blur and change. |
+| `mode` | `onChange \| onBlur \| onSubmit \| onTouched \| all = 'onSubmit'` | Validation strategy before submission. `onSubmit`: on form submission; after submission, `reValidateMode` controls when fields with errors are checked again. `onBlur`: on blur. `onChange`: on every change (multiple re-renders, significant performance impact). `onTouched`: first on blur, then on every change (with `Controller`, wire up `onBlur` in `render`). `all`: on both blur and change. |
 | `reValidateMode` | `onChange \| onBlur \| onSubmit = 'onChange'` | Validation strategy after submission. Since 7.56.0, both `mode` and `reValidateMode` are reactive. |
 | `defaultValues` | `FieldValues \| () => Promise<FieldValues>` | Default values for the entire form (sync or async). Cached; use `reset` to change. |
 | `values` | `FieldValues` | Since 7.41.0. Reactive values that update the form; overwrites `defaultValues` unless `resetOptions: { keepDefaultValues: true }`. |
 | `errors` | `FieldErrors` | Since 7.49.0. Server-returned errors to update the form. Keep the errors object reference-stable to avoid infinite re-renders. |
-| `resetOptions` | `KeepStateOptions` | Since 7.41.0. Behavior when `values`/`defaultValues` update (same options as `reset`). |
+| `resetOptions` | `KeepStateOptions` | Since 7.41.0. Controls which state is retained when a change to `values` or the resolution of async `defaultValues` resets the form (same settings as `reset`). Synchronous `defaultValues` are cached after mount; call `reset` to replace them later. |
 | `context` | `object` | Mutable context object injected into the `resolver`'s second argument (or Yup's context). |
 | `criteriaMode` | `firstError \| all` | `firstError` (default) gathers the first error per field; `all` gathers all errors. |
-| `shouldFocusError` | `boolean = true` | Focus the first field with an error after failed submit. Requires `ref` attached to a DOM element; focus order follows `register` order. |
+| `shouldFocusError` | `boolean = true` | Focus the first field with an error after failed submit. Works when the registered ref exposes a `focus()` method (custom inputs can work by connecting the ref to a focusable input or component, e.g. through `Controller`); disabled and hidden refs are skipped. Focus order follows `register` order. |
 | `delayError` | `number` | Since 7.12.0. Delay (ms) before displaying error states; correcting the input removes the error instantly. |
-| `validate` | `Function` | Since 7.72.0. Form-level validation. Receives `{ formValues, formState, eventType, name }`; returns `true`, a `string` (surfaced at `formState.errors.form`), or `{ [fieldName]: { type, message } }`. Does not run when a `resolver` is configured. |
-| `shouldUnregister` | `boolean = false` | Unregister inputs on unmount. Global setting overriding child-level configuration. |
+| `validate` | `Function` | Since 7.72.0. Form-level validation. Receives `{ formValues, formState, eventType, name }`; returns `true`, a `string` (surfaced at `formState.errors.form`), or `{ [fieldName]: { type, message } }`. Mutually exclusive with `resolver`: if both are set, `validate` does not run. |
+| `shouldUnregister` | `boolean = false` | Unregister inputs on unmount instead of retaining their values. `true` makes unmount removal the default for the whole form; a field-level `shouldUnregister: false` cannot opt out. For per-field behavior, keep `false` and set `true` on individual components or hooks. |
 | `shouldUseNativeValidation` | `boolean = false` | Since 7.9.0. Enables browser native validation and `:valid`/`:invalid` CSS selectors. |
 | `progressive` | `boolean = false` | Since 7.44.0. Forwards validation rules (`required`, `min`, `max`, `minLength`, `maxLength`, `pattern`) from `register` as native HTML attributes; enables progressive enhancement for `Form`. |
 | `disabled` | `boolean = false` | Since 7.48.0. Disables the entire form and all associated inputs. |
@@ -127,7 +127,7 @@ Resolver arguments:
 
 - Avoid `undefined` as a default value; it conflicts with the default state of a controlled component. `defaultValues` are included in the submission result by default. Avoid custom objects with prototype methods (e.g. `Moment`, `Luxon`) as `defaultValues`.
 - Async `defaultValues` or `values` updates call `reset` internally; use `resetOptions` (e.g. `{ keepDirtyValues: true, keepErrors: true }`) to configure behavior.
-- `shouldUnregister: false` means unmounted fields are not validated by built-in validation; `true` means `defaultValues` are not merged into the submission result, values live in inputs, and unmounted inputs must be notified at `useForm` or `useWatch`'s `useEffect`.
+- `shouldUnregister: false` means unmounted fields are not validated by built-in validation; `true` means `defaultValues` are not merged into the submission result, values live in inputs. When a conditional input is controlled by state outside React Hook Form, React Hook Form needs a render to observe the unmount; if only a nested component re-renders, call `unregister` explicitly or subscribe to the condition with `useWatch`.
 - `shouldUseNativeValidation` only works with `onSubmit` and `onChange` modes, requires string validation messages, and only works with `register` and `useController`/`Controller` connected to actual DOM references. It works independently of `progressive`.
 - A resolver cannot be used with the built-in validators (required, min, etc.). Schema validation focuses on field-level error reporting; re-validation occurs one field at a time. A custom resolver must return `{ values, errors }` (default `{}`), and `errors` keys must be hierarchical (`{ participants: [null, { name: someErr }] }`, not `"participants.1.name"`).
 - Custom resolver example returns `{ values: error ? {} : values, errors: error ? ... : {} }` from `resolver: async (data) => ...`.
@@ -149,7 +149,7 @@ Resolver arguments:
 
 - `values` is deep-compared with the previous `values` prop. When it changes, the form is reset with the new values, which **replaces anything the user has typed**. If your data source refetches in the background (for example, React Query on window focus) and returns updated data, set `resetOptions: { keepDirtyValues: true }` to keep the user's edits.
 - Passing a new object with the same content to `values` does nothing, so you don't need to memoize `values`.
-- Source: https://react-hook-form.com/docs/useform (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Loading form data from a server: which option to use?
 
@@ -199,6 +199,25 @@ const {
 <button disabled={!isValid}>Submit</button>
 ```
 
+#### A form-level `validate` error does not show in `fieldState.error`
+
+- Why: Errors returned by the form-level `validate` option are stored under `errors.form`, not under the field's own name. `fieldState.error` and `errors.email` only hold errors from the field's rules or a resolver.
+- Fix: Read the error from `errors.form`. If the error should belong to the field, use the `validate` rule of [`register`](./useform-register.md) or a `resolver`.
+
+```javascript
+const {
+  formState: { errors },
+} = useForm({
+  validate: ({ formValues }) =>
+    formValues.email
+      ? true
+      : { email: { type: "required", message: "Enter your email." } },
+})
+
+errors.form?.email?.message // ✅
+errors.email?.message // ❌ undefined
+```
+
 ### Changes since v7.90
 
 From the v7.91.0 release notes:
@@ -217,6 +236,12 @@ From the v7.93.0 release notes:
 - "Fix `isValid` not stopping at the first invalid nested field (#14043)"
 - "Fix stale validation results after nested value changes (#14053)"
 - "Fix resolver-based `isValid` checks triggering native validation messages (#14064)"
+
+From the v7.94.0 release notes:
+
+- "Fix `isValid` checks discarding form-level validation results (#14105)"
+- "Fix `useForm` not initialising `formState` from an external `formControl` (#14140)"
+- "Avoid unnecessary form value copying during `useForm` state notifications (#14119)"
 
 ## Related
 
