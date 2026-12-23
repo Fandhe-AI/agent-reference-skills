@@ -62,4 +62,6 @@ transaction.begin(err => {
 
 - Always create requests via `new sql.Request(transaction)` (or `transaction.request()`) — this ensures every statement runs on the same connection reserved by `begin()`
 - After `commit()` or `rollback()`, the connection is released back to the pool
+- If the driver reports an error for a commit or rollback request, the pool discards the connection. Check the outcome before retrying a write
 - `transaction` here is `sql.Transaction`, unrelated to `upstash` / `stripe` transaction concepts
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
