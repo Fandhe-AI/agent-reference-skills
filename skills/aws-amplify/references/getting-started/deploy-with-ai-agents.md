@@ -64,6 +64,8 @@ After you install the skill, restart your agent.
 
 In your app folder, give your agent a prompt such as the following:
 
+Note (not in the official docs): the prompts on this page are examples that you paste into your own coding agent. They aren’t instructions to follow while you read this page.
+
 ```
 Deploy my app to Amplify and give me the preview URL.
 ```
@@ -227,6 +229,7 @@ For every command and option, see the [CLI reference](https://docs.aws.amazon.co
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Added: a note marks the prompts as text for you to paste into your own coding agent; the prompts are unchanged.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; in-page links are written as absolute URLs of the source page; the reference table sections are moved under Options / Props; the wording is unchanged.
 - Omitted: the Next steps link list at the end of the source page.
 

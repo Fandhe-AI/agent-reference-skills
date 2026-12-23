@@ -180,6 +180,10 @@ This section is for a database that Amplify doesn’t create, such as a Postgres
 
 Connect the database to your app as a `custom` integration. Define the connection variables that the `postgres` library reads: `PGHOST`, `PGPORT`, `PGDATABASE`, `PGUSER`, and `PGPASSWORD`. Amplify reads the secret `PGPASSWORD` from a dotenv file, so the password doesn’t appear on the command line. Replace the values with your own, and connect the integration to the `preview` environment:
 
+Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html
+
+> Don’t commit `.env` files to version control.
+
 ```bash
 aws amplifygen3 integration connect custom --name my-database \
   --integ-env-var PGHOST=db.example.com \
@@ -256,6 +260,7 @@ For an app with a backend, run `aws amplifygen3 local run` instead, which starts
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/nuxt-support.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/nuxt-support.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24): the warning about `.env` files is added before the example that uses `.env.secrets`.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related

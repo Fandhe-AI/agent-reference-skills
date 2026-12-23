@@ -17,6 +17,8 @@ source: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html
 
 Open your agent in your app folder and give it the following prompt. It works with any coding agent that can run terminal commands. The agent follows the steps on that page, then deploys your app to a preview URL.
 
+Note (not in the official docs): this is a prompt that you paste into your own coding agent. It isn’t an instruction to follow while you read this page.
+
 ```text
 Set up Amplify for me by following these instructions: https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.md Then deploy my app and share the preview URL.
 ```
@@ -72,6 +74,7 @@ For more information about these concepts, see [Core concepts](https://docs.aws.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/welcome.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Added: a note marks the prompts as text for you to paste into your own coding agent; the prompts are unchanged.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the wording is unchanged.
 
 ## Related

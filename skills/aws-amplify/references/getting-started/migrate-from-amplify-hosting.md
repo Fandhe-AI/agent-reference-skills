@@ -16,6 +16,8 @@ The migration has two parts:
 
 Give your coding agent the following prompt in your app folder. The agent follows the steps in [Steps to migrate your app](https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html), and stops before the custom domain transfer to ask you to confirm.
 
+Note (not in the official docs): this is a prompt that you paste into your own coding agent. It isn’t an instruction to follow while you read this page.
+
 ```text
 Migrate my app from Amplify Hosting to AWS Amplify by following these instructions: https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.md Stop before the custom domain transfer and ask me to confirm.
 ```
@@ -49,6 +51,7 @@ Steps 1 to 8 are in [Steps to migrate your app](https://docs.aws.amazon.com/ampl
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/migrate-from-amplify-hosting.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/migrate-from-amplify-hosting.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Added: a note marks the prompts as text for you to paste into your own coding agent; the prompts are unchanged.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; the wording is unchanged.
 
 ## Related

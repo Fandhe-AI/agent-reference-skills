@@ -215,7 +215,13 @@ aws amplify update-app --app-id $AMPLIFY_HOSTING_APP_ID --no-enable-auto-branch-
 
 Repeat `update-branch` for each connected branch. In the console, choose **App settings**, **Branch settings**, select the branch, and choose **Actions**, **Disable auto build**.
 
-When you no longer need the app, delete it:
+Don’t delete the app if it has an Amplify Gen 2 backend that you still use:
+
+Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html
+
+> The backend stays linked to your Amplify Hosting app ID and branch, so keep the Amplify Hosting app when you decommission, instead of deleting it.
+
+Otherwise, when you no longer need the app, delete it:
 
 ```bash
 aws amplify delete-app --app-id $AMPLIFY_HOSTING_APP_ID
@@ -252,6 +258,7 @@ A DNS record is missing or wrong, or CAA records block the certificate. Run `aws
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/migrate-custom-domain.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/migrate-custom-domain.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Corrected from the official docs: the source says "When you no longer need the app, delete it" with no exception; https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html (retrieved 2026-12-24) says to keep the Amplify Hosting app of an Amplify Gen 2 backend. The exception is quoted before the delete command.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
