@@ -171,7 +171,7 @@ Auxiliary Workers (`miniflare.workers`), unlike the `main` Worker:
 ## Notes
 
 - Custom Vitest `environment`s or `runner`s are not supported when using the Workers Vitest integration.
-- `buildPagesASSETSBinding` and `readD1Migrations` are now described as "Exported from `@cloudflare/vitest-plugin`" (the earlier `/config` subpath wording is gone). The published `@cloudflare/vitest-plugin` 1.11.1 `package.json` `exports` map has only `.` and `./types`, so import both helpers from the package root.
+- `buildPagesASSETSBinding` and `readD1Migrations` are now described as "Exported from `@cloudflare/vitest-plugin`" (the earlier `/config` subpath wording is gone). The published `@cloudflare/vitest-plugin` 1.13.2 `package.json` `exports` map has only `.` and `./types`, so import both helpers from the package root.
 - `createPagesEventContext()` is mentioned but not defined on this page. The `additionalExports` option appears in [known-issues.md](./known-issues.md) but is not listed in the `CloudflareTestOptions` section of this page.
 - Vitest itself (test API, config, mocking): see the vitest skill. This package only provides the Workers runtime pool/plugin.
 - Miniflare `WorkerOptions` interface: https://github.com/cloudflare/workers-sdk/tree/main/packages/miniflare#interface-workeroptions. D1 recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/d1. Hyperdrive recipe: https://github.com/cloudflare/workers-sdk/tree/main/fixtures/vitest-plugin-examples/hyperdrive.
