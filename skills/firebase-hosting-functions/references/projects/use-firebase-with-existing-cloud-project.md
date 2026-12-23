@@ -13,16 +13,18 @@ source: https://firebase.google.com/docs/projects/use-firebase-with-existing-clo
 
 Log in with an account that has access to the project, and check that the ID in the list is the right one:
 
+Adapted (not in the official docs): the project ID argument of `firebase-tools` 16.0.1 and the check with `gcloud`. Without the argument, the command asks you to select a project.
+
 ```bash
 firebase login
 gcloud projects describe PROJECT_ID
 ```
 
+Then add Firebase:
+
 ```bash
 firebase projects:addfirebase PROJECT_ID
 ```
-
-Adapted (not in the official docs): the project ID argument of `firebase-tools` 16.0.1 and the check with `gcloud`. Without the argument, the command asks you to select a project.
 
 In the Firebase console, click the button to create a project, then **Add Firebase to Google Cloud project** at the bottom of the page. For code, see the [Management REST API](./api-workflow_set-up-and-manage-project.md); for Terraform, enable `firebase.googleapis.com` and use the [`google_firebase_project`](https://firebase.google.com/docs/projects/terraform/get-started) resource.
 
