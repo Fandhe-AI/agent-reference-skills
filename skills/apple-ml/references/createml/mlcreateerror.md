@@ -6,7 +6,7 @@ An enum representing errors thrown by the Create ML framework during training, p
 
 ```swift
 do {
-    let classifier = try MLImageClassifier(trainingData: source, parameters: .init())
+    let classifier = try MLImageClassifier(trainingData: source)
     try classifier.write(to: modelURL, metadata: nil)
 } catch MLCreateError.cancelled {
     print("Training was cancelled.")
@@ -33,6 +33,7 @@ do {
 - macOS 10.14+, iOS 15.0+, iPadOS 15.0+, Mac Catalyst 15.0+, tvOS 16.0+, visionOS 1.0+
 - Conforms to `LocalizedError` — `errorDescription` and `failureReason` provide human-readable messages
 - Conforms to `CustomNSError` — `errorCode` provides a numeric code for bridging to Objective-C
+- Source: https://developer.apple.com/documentation/createml/mlcreateerror (retrieved 2026-12-24)
 
 ## Related
 

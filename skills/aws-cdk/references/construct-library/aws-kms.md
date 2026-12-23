@@ -180,24 +180,17 @@ if (kms.Key.isLookupDummy(dummy)) {
 
 ### Key Policies
 
-Controlling access and usage of KMS Keys requires the use of key policies (resource-based policies attached to the key);
-this is in contrast to most other AWS resources where access can be entirely controlled with IAM policies,
-and optionally complemented with resource policies. For more in-depth understanding of KMS key access and policies, see
+Controlling access and usage of KMS Keys always requires the use of a *Resource*
+Policy on the key, in contrast to most other AWS resources where in-account
+access can be entirely controlled with IAM *Identity* policies.
 
-- https://docs.aws.amazon.com/kms/latest/developerguide/control-access-overview.html
-- https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+> For more in-depth understanding of KMS key access and policies, see
+>
+> - https://docs.aws.amazon.com/kms/latest/developerguide/control-access-overview.html
+> - https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
 
-KMS keys can be created to trust IAM policies. This is the default behavior for both the KMS APIs and in
-the console. This behavior is enabled by the '@aws-cdk/aws-kms:defaultKeyPolicies' feature flag,
-which is set for all new projects; for existing projects, this same behavior can be enabled by
-passing the `trustAccountIdentities` property as `true` when creating the key:
-
-```ts
-new kms.Key(this, 'MyKey', { trustAccountIdentities: true });
-```
-
-With either the `@aws-cdk/aws-kms:defaultKeyPolicies` feature flag set,
-or the `trustAccountIdentities` prop set, the Key will be given the following default key policy:
+By default, `kms.Key` will set a resource policy that fully defers access
+management to Identity Policies, by adding a policy statement like this:
 
 ```json
 {
@@ -208,9 +201,9 @@ or the `trustAccountIdentities` prop set, the Key will be given the following de
 }
 ```
 
-This policy grants full access to the key to the root account user.
-This enables the root account user -- via IAM policies -- to grant access to other IAM principals.
-With the above default policy, future permissions can be added to either the key policy or IAM principal policy.
+This is the same policy as configured on keys created by
+KMS APIs and via the Console.  With the above default policy, future permissions
+can be added to *either* the key policy or IAM principal policy.
 
 ```ts
 const key = new kms.Key(this, 'MyKey');
@@ -218,38 +211,18 @@ const user = new iam.User(this, 'MyUser');
 key.grants.encrypt(user); // Adds encrypt permissions to user policy; key policy is unmodified.
 ```
 
-Adopting the default KMS key policy (and so trusting account identities)
-solves many issues around cyclic dependencies between stacks.
-Without this default key policy, future permissions must be added to both the key policy and IAM principal policy,
-which can cause cyclic dependencies if the permissions cross stack boundaries.
-(For example, an encrypted bucket in one stack, and Lambda function that accesses it in another.)
-
 #### Appending to or replacing the default key policy
 
 The default key policy can be amended or replaced entirely, depending on your use case and requirements.
-A common addition to the key policy would be to add other key admins that are allowed to administer the key
-(e.g., change permissions, revoke, delete). Additional key admins can be specified at key creation or after
-via the `key.grants.admin` method.
+
+If the `policy` property is supplied, the given policy fully replaces the default key property, so be
+sure to include statements that keep the key manageable by at least one identity in your account.
+
+Additional key admins can be specified at key creation or after via the
+`key.grants.admin` method.
 
 ```ts
-const myTrustedAdminRole = iam.Role.fromRoleArn(this, 'TrustedRole', 'arn:aws:iam:....');
-const key = new kms.Key(this, 'MyKey', {
-  admins: [myTrustedAdminRole],
-});
-
-const secondKey = new kms.Key(this, 'MyKey2');
-secondKey.grants.admin(myTrustedAdminRole);
-```
-
-Alternatively, a custom key policy can be specified, which will replace the default key policy.
-
-> **Note**: In applications without the '@aws-cdk/aws-kms:defaultKeyPolicies' feature flag set
-and with `trustedAccountIdentities` set to false (the default), specifying a policy at key creation _appends_ the
-provided policy to the default key policy, rather than _replacing_ the default policy.
-
-```ts
-const myTrustedAdminRole = iam.Role.fromRoleArn(this, 'TrustedRole', 'arn:aws:iam:....');
-// Creates a limited admin policy and assigns to the account root.
+// Default key policy: arbitrary identities in the account can USE the key but not MANAGE it
 const myCustomPolicy = new iam.PolicyDocument({
   statements: [new iam.PolicyStatement({
     actions: [
@@ -263,9 +236,21 @@ const myCustomPolicy = new iam.PolicyDocument({
     resources: ['*'],
   })],
 });
+
+// Explicit single admin role that can manage the key (delete, rotate, etc)
+const myTrustedAdminRole = iam.Role.fromRoleArn(this, 'TrustedRole', 'arn:aws:iam:....');
+
 const key = new kms.Key(this, 'MyKey', {
+  // This fully replaces the default key policy
   policy: myCustomPolicy,
+
+  // Then add a single trusted admin to the key
+  admins: [myTrustedAdminRole],
 });
+
+// Or use the 'grants' API
+const secondKey = new kms.Key(this, 'MyKey2');
+secondKey.grants.admin(myTrustedAdminRole);
 ```
 
 > **Warning:** Replacing the default key policy with one that only grants access to a specific user or role
@@ -379,12 +364,12 @@ as L2s do.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kms-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kms-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnAlias ↔ AWS::KMS::Alias, CfnKey ↔ AWS::KMS::Key, CfnReplicaKey ↔ AWS::KMS::ReplicaKey
 - Caution: the examples that set `removalPolicy: cdk.RemovalPolicy.DESTROY` delete the key with the stack, and data encrypted under it can no longer be decrypted once the key is deleted; use it only for disposable keys. The default key policy example grants `kms:*` on `"Resource": "*"` to the account root user; as the source says, this lets IAM policies grant access to other principals, so review the IAM policies in the account. The account IDs (for example `111122223333`) in the examples are placeholders.
 - Corrected from the official docs: the source's signing, verification and HMAC examples create a default symmetric key and only grant `kms:Sign` / `kms:Verify` / `kms:GenerateMac` / `kms:VerifyMac`; granting permissions does not change the key's usage, so those KMS operations would fail. The examples now set an asymmetric `keySpec` with `SIGN_VERIFY`, or an HMAC `keySpec` with `GENERATE_VERIFY_MAC`.
-- Source inconsistency: the module README text above keeps v1-era wording about the `@aws-cdk/aws-kms:defaultKeyPolicies` feature flag ("set for all new projects", "in applications without the ... flag set"). The AWS CDK v2 migration guide (https://docs.aws.amazon.com/cdk/v2/guide/migrating-v2.html, retrieved 2026-12-02) lists `@aws-cdk/aws-kms:defaultKeyPolicies` among the v1 flags that are "all active by default in AWS CDK v2". In v2 the flag is therefore always on: the key trusts the account's IAM policies (default key policy above), and a custom `policy` passed at key creation replaces the default key policy rather than being appended to it. The "appends" note applies only to v1 applications without the flag. See overview/migrating-v2.md in this skill.
+- Source inconsistency: the comment in the `myCustomPolicy` example says arbitrary identities in the account can USE the key but not MANAGE it, while the statement allows management actions (`kms:Create*`, `kms:Put*` and others) and no encryption or decryption actions.
 - Distance: Google Cloud key management is the gcp-security skill (Cloud KMS). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related

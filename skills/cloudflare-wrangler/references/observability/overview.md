@@ -33,12 +33,13 @@ head_sampling_rate = 0.05
 - Logs: Workers Logs (automatic collect/store/filter/analyze in dashboard), Real-time logs (near real-time, development and deployments), Tail Workers (custom filtering, sampling, transformation; Beta), Workers Logpush (send Workers Trace Event Logs to R2, S3 or logging providers).
 - Traces: end-to-end request visibility with automatic instrumentation for fetch calls, binding operations (KV, R2, Durable Objects) and handler invocations; no code changes required.
 - Issues: detects and groups recurring Worker failures; routes issues to coding agents, webhooks, chat services, or incident-management tools.
-- Metrics and analytics: request counts, error rates, CPU time, wall time and execution duration, per Worker or aggregated on a zone.
+- Metrics and analytics: invocations, error rates, CPU time, wall time, startup time and garbage collection, per Worker or aggregated on a zone.
 - Query Builder: structured queries over telemetry data.
 - Exporting data: OpenTelemetry export for Workers logs and traces to any supported OpenTelemetry destination (https://developers.cloudflare.com/observability/export/opentelemetry/).
 - Debugging: errors and exceptions, source maps and stack traces, DevTools (breakpoints, CPU profiling, memory debugging), profiling in production, and local observability (https://developers.cloudflare.com/workers/local-development/local-explorer/).
 - Additional resources: Cloudflare API MCP server to query Workers observability data, and third-party integrations (https://developers.cloudflare.com/workers/observability/third-party-integrations/; not covered by this skill).
 - The `observability` key in the Wrangler configuration file is specified in [../configuration/observability.md](../configuration/observability.md); `wrangler tail` flags are in [../commands/workers.md](../commands/workers.md). The `tail()` handler API itself belongs to the cloudflare-workers skill.
+- Source: https://developers.cloudflare.com/workers/observability/ and https://developers.cloudflare.com/workers/observability/logs/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

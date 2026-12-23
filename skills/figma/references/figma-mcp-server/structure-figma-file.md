@@ -7,7 +7,7 @@ Best practices for organizing Figma files to maximize code generation quality wh
 | Practice | Detail |
 |----------|--------|
 | Use components | Buttons, cards, inputs, nav items — anything repeated should be a component |
-| Connect via Code Connect | The #1 way to get consistent component reuse in generated code |
+| Connect via Code Connect | The most effective way to get your agent to reuse your real components |
 | Apply Figma Variables | Use variables consistently for spacing, color, radius, and typography |
 | Semantic layer naming | Replace `Frame1268` with descriptive names like `CardContainer` or `CTA_Button` |
 | Auto Layout | Makes designs more responsive and communicates layout intent clearly |
@@ -16,9 +16,10 @@ Best practices for organizing Figma files to maximize code generation quality wh
 
 ## Notes
 
-- Semantic layer names help the model comprehend functionality and purpose; generic names produce lower-quality code
-- Auto Layout typically results in cleaner code without absolute positioning
-- Code Connect eliminates guesswork for the AI model about which component to use
+- Clear layer names help your agent understand what each layer is and how it should work
+- Auto layout avoids absolute positioning, which usually leads to cleaner, more predictable code; resize the frame before generating code to check that it behaves the way you expect
+- Without Code Connect, your agent has to guess which code component matches
+- Source: https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/ (fetched 2026-12-24)
 
 ## Related
 

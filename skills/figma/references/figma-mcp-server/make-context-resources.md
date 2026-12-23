@@ -12,8 +12,8 @@ Example prompt workflow:
 
 Example prompt:
 
-```
-"Here is my Make project link: [URL]. Extract the button component's behavior and styling for implementation."
+```text
+"Get the popup component's behavior and styles from this Make file and implement it using my popup component."
 ```
 
 ## Options / Props
@@ -34,6 +34,7 @@ Example prompt:
 - Name the component in your codebase you want the agent to use, so it extends what you already have
 - This page is about bringing Make content into your own coding tools. To connect other services to Figma Make, see Figma's "Manage MCP connectors" article
 - Reverse direction: `send_code_to_figma` imports a local project into Figma as a Make file or code layer (see [Tools and Prompts](./tools-and-prompts.md))
+- Source: https://developers.figma.com/docs/figma-mcp-server/bringing-make-context-to-your-agent/ (fetched 2026-12-24)
 
 ## Related
 

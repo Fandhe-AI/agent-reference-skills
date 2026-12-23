@@ -71,6 +71,7 @@ Not available on Figma for Government: the remote MCP server; writing to the can
 - The Figma desktop app must remain open and connected for the server to be available
 - The official URL is now `/docs/figma-mcp-server/local-server-installation/`; the old `/docs/figma-mcp-server/desktop-server-installation/` returned 404 (checked 2026-10-17). The page title still says "desktop server", and this file name is kept
 - Caution: MCP services for Figma for Government are not included in Figma's FedRAMP audit (Figma is working to bring them into scope for a future audit)
+- Source: https://developers.figma.com/docs/figma-mcp-server/local-server-installation/ (fetched 2026-12-24)
 
 ## Related
 

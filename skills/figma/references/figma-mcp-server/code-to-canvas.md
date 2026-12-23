@@ -4,13 +4,12 @@ Captures live UI from the browser and converts it into editable Figma frames usi
 
 ## Signature / Usage
 
-```bash
-# Step 1: Install and configure the remote Figma MCP server for your client
+Set up the remote Figma MCP server for your client, then prompt the agent to capture the UI (new file, existing file, or clipboard):
 
-# Step 2: Prompt to initiate capture
-"Start a local server for my app and capture the UI in a new Figma file"
-"Start a local server for my app and capture the UI in [existing file URL]"
-"Capture the UI to my clipboard"
+```text
+"Start a local server for my app and capture the UI in a new Figma file."
+"Start a local server for my app and capture the UI in <Figma file URL>."
+"Start a local server for my app and use the Figma MCP server to capture the UI to my clipboard."
 ```
 
 After prompting, use the browser toolbar to select **Entire screen** or **Select element** for targeted capture.
@@ -22,15 +21,19 @@ After prompting, use the browser toolbar to select **Entire screen** or **Select
 | Plan | Starter, Professional, Education, Organization, and Enterprise |
 | File type | Figma Design |
 | Server | Remote Figma MCP server with a supported MCP client |
-| Figma seat | Full seat required for files outside your drafts |
+| Figma seat | Your seat type determines what you can create or edit |
 | File permission | Edit permission required to modify existing files |
 
 ## Notes
 
+- The first capture happens automatically when the browser window opens
+- If the destination file has a library with variables, matching color, number, and string variables are bound automatically to the captured layers; add your library to the file before capturing to use your variables
 - Captured frames become standard Figma design layers — fully editable, organizable, and annotatable
 - Clients typically infer that subsequent captures should go to the same file
 - For live web apps, use tools like Playwright to inject the required capture scripts
 - Supports capturing a single screen or an entire multi-step flow in one session
+- Source: https://developers.figma.com/docs/figma-mcp-server/code-to-canvas/ (fetched 2026-12-24)
+- Source: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/ (`generate_figma_design` section, for the seat requirement; fetched 2026-12-24)
 
 ### Supported Clients
 

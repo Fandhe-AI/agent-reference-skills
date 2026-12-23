@@ -26,6 +26,9 @@ npx wrangler -v
 - Updating uses the same install command (`wrangler@latest`).
 - If Wrangler is not installed, `npx wrangler` uses the latest version.
 - The docs suggest Vite+ (`vp env`) to manage Node.js versions.
+- wrangler 4.173.0 and later require Node.js 22.19.0 or later. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0
+- From 4.173.0 the Wrangler banner recommends `cf`, the Cloudflare CLI, in place of the major-upgrade warning; 4.173.1 shows it on each invocation in coding-agent sessions. Set `WRANGLER_HIDE_BANNER=true` to hide the banner. Sources: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0 , https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.1
+
 ### Certificate errors
 
 If your network uses TLS inspection (for example, a corporate proxy or VPN), Wrangler does not trust the certificate the network presents and commands fail with `Wrangler detected that a corporate proxy or VPN might be enabled on your machine, resulting in API calls failing due to a certificate mismatch`, `fetch failed`, or (when a login has expired) `Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached`. Other Node.js tools report `SELF_SIGNED_CERT_IN_CHAIN` or `UNABLE_TO_VERIFY_LEAF_SIGNATURE`.
