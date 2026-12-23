@@ -72,10 +72,12 @@ It lists each agent and the name it gets, and asks before copying. In a terminal
 `hermes cloud transfer --replace` is the older transfer: it replaces the whole cloud agent with this Hermes ([`hermes import --keep-host`](https://hermesagent.com/docs/reference/cli-commands)), keeping the cloud agent's Nous sign-in, model and provider, Hermes Cloud tools and scheduler settings. The cloud agent backs itself up first and the command prints `hermes cloud undo --agent <agent> --archive <undo point>`. Desktop no longer offers it.
 
 To do it by hand instead:
+Adapted (not in the official docs): `--messaging-off --routines-paused` added to the restore, matching the flags `hermes cloud transfer --replace` uses, so copied bot tokens and scheduled jobs do not run twice while this computer is still running.
+
 ```bash
 hermes backup -o my-agent.zip                 # on this computer
 # copy my-agent.zip to the cloud agent, then on it:
-hermes import my-agent.zip --keep-host        # prints the undo point
+hermes import my-agent.zip --keep-host --messaging-off --routines-paused   # prints the undo point
 hermes import <undo point> --force --keep-host   # undo
 ```
 
