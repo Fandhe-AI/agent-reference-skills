@@ -22,7 +22,7 @@ Utilities for applying drop-shadow filters to an element.
 
 ## Options / Props
 
-The color rows are expanded from the `--color-*` variables of the default theme (`theme.css` at `tailwindlabs/tailwindcss@v4.3.3`), in the order the docs table lists them (`black`, `white`, then theme order).
+The color rows are expanded from the `--color-*` variables of the default theme (`theme.css` at `tailwindlabs/tailwindcss@v4.3.5`), in the order the docs table lists them (`black`, `white`, then theme order).
 
 | Class | Styles |
 | --- | --- |

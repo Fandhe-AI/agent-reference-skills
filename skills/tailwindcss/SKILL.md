@@ -2,7 +2,7 @@
 name: tailwindcss
 description: >
   Tailwind CSS (ユーティリティファースト CSS フレームワーク, v4) のリファレンス。
-  @theme, @source, @utility, @custom-variant, @apply, @import "tailwindcss", Preflight,
+  @theme, @source, @utility, @custom-variant, @apply, @import "tailwindcss", @tailwindcss/turbopack, Preflight,
   CSS-first 設定, @tailwindcss/vite, @tailwindcss/postcss, @tailwindcss/cli, upgrade ツール,
   variants, arbitrary values, container queries。
   Chakra UI のトークン・style props は chakra-ui スキルの担当。
@@ -11,9 +11,10 @@ user-invocable: false
 
 # Tailwind CSS
 
-対象バージョン: Tailwind CSS v4.3.3 (npm latest, GitHub tag `tailwindlabs/tailwindcss@v4.3.3`, 2026-07-16 リリース)。
+対象バージョン: Tailwind CSS v4.3.5 (npm latest, GitHub tag `tailwindlabs/tailwindcss@v4.3.5`, 2026-11-06 リリース)。
 
-- docs リポジトリ `tailwindlabs/tailwindcss.com` にはタグが無いため、`main` の HEAD commit `7f92c2213315c195dae583d68752da4042da3ade` (2026-09-09) に pin。取得日は 2026-10-16
+- docs リポジトリ `tailwindlabs/tailwindcss.com` にはタグが無いため、`main` の HEAD commit `7f92c2213315c195dae583d68752da4042da3ade` (2026-09-09) に pin。取得日は 2026-10-16 (2026-12-24 に `main` の HEAD が同じ commit であることを再確認)
+- `references/getting-started/using-turbopack.md` のみ、docs サイトではなく `tailwindlabs/tailwindcss@v4.3.5` の `@tailwindcss/turbopack` README が出典
 - v3 (npm `v3-lts` 3.4.19, `v3.tailwindcss.com` で配信) は対象外。v3 → v4 の移行は `references/getting-started/upgrade-guide.md` と `scripts/upgrade.md`
 
 ## ディレクトリ構成
@@ -22,7 +23,7 @@ user-invocable: false
 skills/tailwindcss/
   SKILL.md
   references/
-    getting-started/         # 8 ページ: compatibility, editor-setup, framework-guides, play-cdn, tailwind-cli, upgrade-guide, using-postcss, using-vite
+    getting-started/         # 9 ページ: compatibility, editor-setup, framework-guides, play-cdn, tailwind-cli, upgrade-guide, using-postcss, using-turbopack, using-vite
       README.md
     core-concepts/           # 10 ページ: theme, colors, dark-mode, responsive-design, preflight, functions-and-directives 等
       README.md
@@ -71,7 +72,7 @@ skills/tailwindcss/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| Vite / PostCSS / CLI / Play CDN での導入、v3 からの移行、ブラウザ互換 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| Vite / PostCSS / Turbopack / CLI / Play CDN での導入、v3 からの移行、ブラウザ互換 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | `@theme` / テーマ変数、色、ダークモード、レスポンシブ、状態バリアント、Preflight | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
 | `@source` によるクラス検出、`@utility` / `@apply` / `@variant` 等のディレクティブ、カスタム CSS の追加 | core-concepts | [references/core-concepts/README.md](references/core-concepts/README.md) |
 | display / position / overflow / aspect-ratio / columns / z-index / object-fit | layout | [references/layout/README.md](references/layout/README.md) |
