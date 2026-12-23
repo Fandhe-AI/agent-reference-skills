@@ -49,9 +49,9 @@ let coffee: AnyAppEntity = try result.value.as(CoffeeEntity)
 
 - iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+
 - `get(as:)`: iOS 27.2+, iPadOS 27.2+, Mac Catalyst 27.2+, macOS 27.2+, tvOS 27.2+, visionOS 27.2+, watchOS 27.2+.
-- Source: https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath and https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath/get(as:) (fetched 2026-12-23)
 - `DynamicPropertyPath` conforms to `Sendable`, `SendableMetatype`.
 - `DynamicPropertyPathCollection` is documented only by its abstract ("Indexed result items from an intent value query.") and its declaration in the App Intents Testing topic list; it is the type of `ResolvedValueQueryResult.items`. Its member page is not in this reference set.
+- Source: https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath and https://developer.apple.com/documentation/appintentstesting/dynamicpropertypath/get(as:) (fetched 2026-12-23)
 
 ## Related
 
