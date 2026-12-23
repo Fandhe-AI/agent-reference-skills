@@ -47,7 +47,7 @@ server.registerTool(
 
 `result.action` records what the end user did — `accept`, `decline`, or `cancel` — and `result.content` carries the submitted fields on accept only. The SDK validates accepted content against `requestedSchema` before `elicitInput` resolves, so the fields you read match the schema you sent.
 
-The answer comes from the connected client's `elicitation/create` handler. Every call on this page uses an in-memory client whose handler stands in for a real host's UI — [Handle requests from the server](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/clients/server-requests.md) covers the client side in full.
+The answer comes from the connected client's `elicitation/create` handler. Every call on this page uses an in-memory client whose handler stands in for a real host's UI — [Handle requests from the server](../ts-clients/server-requests.md) covers the client side in full.
 
 ```ts
 const client = new Client({ name: 'feedback-host', version: '1.0.0' }, { capabilities: { elicitation: { form: {}, url: {} } } });
@@ -280,7 +280,7 @@ URL flow finished: c9a7bcfc-acc9-494c-8ce5-44c921232ea6
 [ { type: 'text', text: 'Connected google.' } ]
 ```
 
-This notification exists on 2025-11-25 connections only — the 2026-07-28 [input-required](./input-required.md) flow has no `elicitationId` and no completion signal; see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+This notification exists on 2025-11-25 connections only — the 2026-07-28 [input-required](./input-required.md) flow has no `elicitationId` and no completion signal; see [Protocol versions](../ts-advanced/protocol-versions.md).
 
 ### Keep secrets out of forms
 
@@ -301,7 +301,7 @@ Elicitation only works against a client that declared the `elicitation` capabili
 
 ## Notes
 
-- **Info**: On a 2026-07-28 connection `elicitInput` throws — a handler returns the request instead; see [Input required](./input-required.md) and [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+- **Info**: On a 2026-07-28 connection `elicitInput` throws — a handler returns the request instead; see [Input required](./input-required.md) and [Protocol versions](../ts-advanced/protocol-versions.md).
 - **Warning**: Never collect sensitive information — passwords, API keys, payment details — through form elicitation. Use URL mode or an out-of-band flow instead.
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/servers/elicitation.md (pinned to v2.6.0, retrieved 2026-12-23)
