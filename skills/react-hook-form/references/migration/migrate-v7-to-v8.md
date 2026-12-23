@@ -61,6 +61,28 @@ fields.map((field, index) => (
 
 Object rows are unchanged: `fields` spreads each row and adds `key`.
 
+### DevTools
+
+The DevTool is part of the `react-hook-form` package in V8, as it is in V7 from v7.93.0. Import it from `react-hook-form/devtools`. If you installed `@hookform/devtools`, you can remove it.
+
+```tsx
+import { useForm } from "react-hook-form"
+import { DevTool } from "react-hook-form/devtools"
+
+export default function App() {
+  const { register, control } = useForm()
+
+  return (
+    <>
+      <input {...register("firstName")} />
+      <DevTool control={control} />
+    </>
+  )
+}
+```
+
+See [DevTools](../dev-tools/devtools.md) for the props.
+
 ### Breaking Changes
 
 The following changes require updates to your existing code when upgrading from V7.
@@ -182,6 +204,36 @@ register("birthday", { valueAsDate: true })
 
 If you checked for an empty date with `isNaN(value.getTime())`, check for `null` instead.
 
+#### undefined Values
+
+V8 treats an explicit `undefined` as a value. Three behaviors change:
+
+- `setValue` on a path that isn't in the form values adds the key with the value `undefined`. V7 ignored the call.
+
+  ```tsx
+  const { setValue, getValues } = useForm({ defaultValues: { a: "x" } })
+
+  setValue("b", undefined)
+  getValues()
+  // Before (V7): { a: "x" }
+  // After (V8):  { a: "x", b: undefined }
+  ```
+
+  If you check for a field with `"b" in values` or `Object.keys(values)`, check whether its value is `undefined` instead.
+
+- Dirty state treats a missing key and an `undefined` value as equal. A key that is `undefined` in the form values but missing from `defaultValues`, or the reverse, doesn't make the form dirty.
+
+  ```tsx
+  const { reset, formState } = useForm({ defaultValues: { a: "x" } })
+
+  reset({ a: "x", b: undefined }, { keepDefaultValues: true })
+  formState.isDirty
+  // Before (V7): true
+  // After (V8):  false
+  ```
+
+- After `setValue(name, undefined)`, [`Controller`](../api/controller.md) and [`useController`](../api/usecontroller.md) render `undefined` as `field.value`. In V7, `field.value` kept the previous value even though `getValues(name)` returned `undefined`.
+
 #### setValue
 
 As of the current beta, `setValue` still directly updates `useFieldArray` fields, unchanged from V7 — this section describes a planned change that has not yet shipped. If you need to overwrite an entire field array, the `replace` method from `useFieldArray` remains the recommended approach in both V7 and V8:
@@ -195,10 +247,10 @@ replace(newItems)
 
 ## Notes
 
-- v8 is a beta: the latest v8 release is `v8.0.0-beta.5` (2026-10-23, GitHub prerelease). This skill documents the stable v7 line (v7.93.0); the other pages describe v7 APIs and behavior. Install v7 with `npm install react-hook-form` (the default `latest` tag), and v8 only with `npm install react-hook-form@beta`.
+- v8 is a beta: the latest v8 release is `v8.0.0-beta.6` (2026-12-18, GitHub prerelease). This skill documents the stable v7 line (v7.94.0); the other pages describe v7 APIs and behavior. Install v7 with `npm install react-hook-form` (the default `latest` tag), and v8 only with `npm install react-hook-form@beta`.
 - The official page title is "Migrate V7 to V8 (BETA)". The `setValue` section states that, as of the beta, the planned `setValue` / `useFieldArray` change has not shipped yet.
 - Existing v7 pages in this skill (for example `useFieldArray` with `id` / `keyName`, `watch(callback)`, `<Watch names>`) stay valid for v7; the sections above list what v8 changes.
-- Source: https://react-hook-form.com/migrate-v7-to-v8 (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/migrate-v7-to-v8 (documentation master 7126dbe, fetched 2026-12-23)
 
 ## Related
 

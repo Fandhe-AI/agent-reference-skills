@@ -129,6 +129,9 @@ export const Basic = () => (
 - Keyboard: Arrow keys navigate dates, Home/End jump to month boundaries, PageUp/PageDown move month, Enter selects, Escape closes.
 - `translations` is `Partial` (5.38.2): override a single message and the rest fall back to the defaults.
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
+- 5.40.1 (behavior change): the `viewTrigger` translation is now the view trigger's `aria-description` instead of its `aria-label`, so the visible month or year text is no longer hidden from its accessible name.
+- Fixes: the week number showed `53` instead of `1` for weeks starting in late December (5.40.1), and non-Gregorian month labels shifted to the previous month when the focused date was the first of the month (5.40.2).
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

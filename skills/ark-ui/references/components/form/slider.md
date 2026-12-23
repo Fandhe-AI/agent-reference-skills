@@ -54,6 +54,9 @@ import { Slider } from '@ark-ui/react/slider'
 - Control thumb collision with `thumbCollisionBehavior` (`push`, `swap`, `none`)
 - Vertical orientation requires explicit height styling
 - When used via Chakra UI v3, import from `@chakra-ui/react` instead; Chakra adds `size` / `variant` / `colorPalette` props.
+- 5.40.2: markers on the filled part of the track get `data-in-range`. Unlike `data-state`, it follows `origin`.
+- 5.40.2: fixed the value staying outside the range when `min` or `max` changes.
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

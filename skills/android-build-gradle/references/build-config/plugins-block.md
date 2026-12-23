@@ -16,9 +16,9 @@ Root-level declaration with version, not applied to the root project itself:
 
 ```kotlin
 plugins {
-    id("com.android.application") version "9.4.0" apply false
-    id("com.android.library") version "9.4.0" apply false
-    id("org.jetbrains.kotlin.android") version "2.4.10" apply false
+    id("com.android.application") version "9.5.0" apply false
+    id("com.android.library") version "9.5.0" apply false
+    id("org.jetbrains.kotlin.android") version "2.5.0" apply false
 }
 ```
 
@@ -35,6 +35,7 @@ plugins {
 
 - Only one of `com.android.application` / `com.android.library` may be applied per module.
 - Version numbers are typically resolved from the root `build.gradle.kts` (via `apply false`) or a version catalog (`gradle/libs.versions.toml`), not hardcoded per module.
+- Source: https://developer.android.com/build (root-level version example; fetched 2026-12-23, page last updated 2026-12-22 UTC).
 
 ## Related
 

@@ -78,6 +78,7 @@ fastify.setSchemaErrorFormatter(function (errors, dataVar) {
 - `ajv-errors` enables custom per-property error messages via an `errorMessage` keyword in the schema. Fastify v5 uses AJV v8 and requires an `ajv-errors` version compatible with AJV v8 (v3 required `ajv-errors@1.0.1` for AJV v6) — see the [AJV compiler versions table](https://github.com/fastify/ajv-compiler/#versions).
 - Security: enabling `allErrors: true` (needed by `ajv-errors`) can be a DoS vector; see [CVE-2020-8192](https://www.cvedetails.com/cve/CVE-2020-8192/).
 - `ajv-i18n` can localize error messages by running `localize.<locale>(error.validation)` inside a custom `errorHandler`.
+- Migration (v5 → v6): validation errors built by the default `schemaErrorFormatter` from a validator error list have no stack trace. Errors returned by the validator itself or by a custom formatter are used as they are. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Validation-and-Serialization.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

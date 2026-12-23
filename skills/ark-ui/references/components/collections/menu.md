@@ -46,6 +46,8 @@ const App = () => (
 | `loopFocus` | `boolean` | Wrap keyboard navigation |
 | `typeahead` | `boolean` | Enable character-based navigation |
 | `positioning` | `object` | Dynamic positioning options |
+| `initialFocusEl` | `() => MaybeElement \| false` | Element to focus when the menu opens. Return `false` to skip moving focus, or `null` to use the default (5.40.1) |
+| `finalFocusEl` | `() => MaybeElement` | Element to focus when the menu closes. Return `null` to use the default: the trigger, or the element focused before a context menu opened (5.40.1) |
 | `lazyMount` / `unmountOnExit` | `boolean` | Performance optimizations |
 | `hideMode` | `HideMode` (default: `'display-none'`) | How to hide content when mounted but not present. `'display-none'`: HTML `hidden` attribute, effects stay alive. `'activity'`: React 19 `<Activity mode="hidden">`, effects pause, requires React 19+ (5.38.0) |
 
@@ -65,9 +67,17 @@ const App = () => (
     }}
   />
   ```
+- 5.40.1: `Menu.ContextTrigger` forwards `value` the same way `Menu.Trigger` does. Pass a `value` to each one to share one menu across several targets: right-clicking another trigger while the menu is open moves it there, and `onTriggerValueChange` reports which trigger is active.
+- Focus Management: by default the menu focuses its content when it opens and returns focus to the trigger when it closes (5.40.1 adds the two props to pick other elements):
 
-- Source: https://ark-ui.com/react/docs/components/menu (Ark UI @ark-ui/react 5.40.0, fetched 2026-11-14)
-- Source: https://github.com/chakra-ui/ark/blob/9a3f857e79d5e891afb928781c2c8a0559f49181/packages/react/CHANGELOG.md (@ark-ui/react 5.40.0, fetched 2026-11-14)
+  ```tsx
+  <Menu.Root initialFocusEl={() => searchInputRef.current} finalFocusEl={() => saveButtonRef.current}>
+    {/* ... */}
+  </Menu.Root>
+  ```
+
+- Source: https://ark-ui.com/docs/components/menu (Ark UI @ark-ui/react 5.40.3, fetched 2026-12-23)
+- Source: https://github.com/chakra-ui/ark/blob/8ba3f39d38cc5dfcd9b0b7c0f0135911d0e8e215/packages/react/CHANGELOG.md (@ark-ui/react 5.40.3, fetched 2026-12-23)
 
 ## Related
 

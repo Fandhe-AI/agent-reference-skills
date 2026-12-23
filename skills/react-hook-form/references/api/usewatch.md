@@ -1,6 +1,6 @@
 # useWatch
 
-Behaves similarly to the `watch` API, but isolates re-rendering at the custom hook level, which can improve performance.
+Behaves similarly to the `watch` API. The component that calls `useWatch` re-renders when the watched value changes, or when the computed result changes if you use `compute`. Placing it in a child component keeps those updates from re-rendering the component that owns the form.
 
 ## Signature / Usage
 
@@ -46,7 +46,7 @@ function App() {
 | `name` | `string \| string[] \| undefined` | Name of the field. Reactive: changing it updates the subscription. |
 | `control` | `Object` | `control` object from `useForm`. Optional with `FormProvider`. |
 | `compute` | `function` | Since 7.61.0. Subscribe to selective and computed form values, e.g. `useWatch({ name: 'test', compute: (data: string) => data.length ? data : '' })`, or `useWatch({ compute: (data: FormValue) => data.test?.length ? data.test : '' })` for the entire form. |
-| `defaultValue` | `unknown` | Fallback value returned before the form has mounted and no current value exists yet. Once mounted, the actual current form value takes precedence. |
+| `defaultValue` | `unknown` | For a single named field, the fallback when the field value is `undefined`, even after the form has mounted. |
 | `disabled` | `boolean = false` | Since 7.13.0. Option to disable the subscription. |
 | `exact` | `boolean = false` | Since 7.20.0. Exact name matching. When `false`, fires when the subscribed name is a prefix of the changed field name or vice versa. Since 7.81.0, when `true`, fires when the subscribed field or an ancestor path is updated, but not when a nested child path changes. |
 
@@ -60,9 +60,10 @@ Return:
 
 ## Notes
 
-- On initial render, `useWatch` returns the current form value if available. `defaultValue` (or `defaultValues` from `useForm`) is only a fallback before the form has mounted.
+- For a single named field, the first render reads the form's current value, or the corresponding value from `useForm`'s `defaultValues` before the form mounts. If the value is `undefined`, `useWatch` uses its `defaultValue` even after mount. Values like `0`, `false`, `""`, and `null` are returned as-is.
+- When `name` is an array, the values are returned in that order. Set `defaultValue` using the shape of the form values, not an array of positional fallbacks. For example, use `defaultValue: { settings: { zone: 'UTC' } }` to provide a fallback for `settings.zone`.
 - The only difference between `useWatch` and `watch` is at the root (`useForm`) level or the custom hook level.
-- Execution order matters: updating a form value before the subscription is in place means the update is ignored (`setValue("test", "data")` before `useWatch({ name: "test" })` is not received). Workaround custom hook:
+- Subscription timing matters: `useWatch` does not replay notifications for changes made before it subscribes. This is separate from its initial value: if you call `setValue` in a mounted form and then mount a component that uses `useWatch` for that field, the hook can still read the updated value on its first render. To subscribe to future changes and read the latest values during render, combine `useWatch` with `getValues`:
 
   ```javascript
   const useFormValues = () => {
@@ -102,7 +103,7 @@ Return:
   ```
 
 - Pass `name` to watch only what you need. `useWatch()` with no `name` watches the whole form.
-- Source: https://react-hook-form.com/docs/usewatch (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/usewatch (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Troubleshooting
 
@@ -122,6 +123,8 @@ Return:
 - v7.92.0: "Fix `useWatch` missing `reset()` updates on mount in React Native (#13974)"
 - v7.92.0: "Fix `useWatch` compute cache not synchronizing when `compute` is removed (#13987)"
 - v7.93.0: "Fix `useWatch` unnecessarily recomputing values during cleanup (#14045)"
+- v7.94.0: "Fix `useWatch` invoking function-valued fields (#14137)"
+- v7.94.0: "Fix `useWatch` not restoring field values after re-registration with `shouldUnregister` (#14144)"
 
 ## Related
 

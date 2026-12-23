@@ -81,7 +81,7 @@ pages/
 - It may not be needed when names alone are enough for navigation, there is no natural grouping criterion, or too few slices would end up in the group.
 - Features layer: groups can be applied, but a feature often spans multiple entities, so a natural grouping criterion is harder to find. A group like `features/cart/` without a clear criterion tends to accumulate cart-related DTOs and mappers in addition to `add-to-cart` / `remove-from-cart`, becoming a home for the whole domain and weakening the principle that features are split by use case.
 - Before grouping in features, check that there are enough slices to warrant a group (two or three are likely fine flat) and that the group contains only feature slices, not code that belongs in entities.
-- Source: https://fsd.how/docs/reference/slice-groups (documentation repository commit 3a5a3a3). The official References section cites Russian Telegram FSD community discussions and a KakaoPay article on slice grouping in the pages layer.
+- Source: https://fsd.how/docs/reference/slice-groups (documentation repository commit c944721). The official References section cites Russian Telegram FSD community discussions and a KakaoPay article on slice grouping in the pages layer.
 
 ## Related
 

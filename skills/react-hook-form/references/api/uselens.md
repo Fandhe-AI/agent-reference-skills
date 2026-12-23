@@ -1,6 +1,6 @@
 # useLens
 
-Custom hook from `@hookform/lenses` that creates a lens instance connected to your React Hook Form control, enabling type-safe focusing, transformation, and manipulation of deeply nested form data through functional lenses.
+`useLens` comes from the separate `@hookform/lenses` package. It creates a lens connected to a React Hook Form `control`, with operations to focus, reshape, and compose form paths.
 
 ## Signature / Usage
 
@@ -93,8 +93,8 @@ Lens methods (`Lens<T>`):
 | `map` | Iterate over array fields with `useFieldArray` integration; requires `fields` from `useFieldArray`. Callback receives `(value, lens, index, array, originLens)`. | `R[]` |
 | `interop` | Connect to React Hook Form's control system: `lens.interop()` returns `{ control, name }`; `lens.interop((control, name) => <Controller control={control} name={name} render={({ field }) => <input {...field} />} />)` uses a callback. Spreading `lens.interop()` onto `Controller` (`<Controller {...lens.focus("name").interop()} render={({ field }) => <input {...field} />} />`) also works. The return value can be passed to `useController`. | `{ control, name }` |
 | `narrow` | Type-safe narrowing of union types: `narrow<string>()` or discriminant `narrow("type", "dog")`. Type-level only. | `Lens<SubType>` |
-| `assert` | Type assertion convincing TypeScript the current lens is already the subtype: `assert<string>()` or `assert("type", "success")`. No runtime validation. | `void` |
-| `defined` | Exclude `null` and `undefined` from the lens type (equivalent to `narrow<NonNullable<T>>()`). | `Lens<NonNullable>` |
+| `assert` | Compile-time assertion for type narrowing: `assert<string>()` or `assert("type", "success")`. Refines the variable's type in the current control-flow branch; it does not return a new lens or validate the value at runtime. | `void` |
+| `defined` | Exclude `null` and `undefined` from the lens type (equivalent to `narrow<NonNullable<T>>()`). Changes only the TypeScript type and does not check or remove a nullish runtime value, so use it only after a runtime check or another guarantee. | `Lens<NonNullable>` |
 | `cast` | Force a type change. Unsafe: bypasses TypeScript's type system. | `Lens<NewType>` |
 
 ## Notes
@@ -128,10 +128,11 @@ Lens methods (`Lens<T>`):
   const fieldArray = useFieldArray(itemsLens.interop())
   ```
 
-- `cast` changes only the TypeScript type. It does not parse, validate, or transform the underlying form value; validate or convert the data before treating it as the new type, and prefer `narrow`, `assert`, or a schema resolver when the runtime shape is not already guaranteed.
+- `cast` changes only the TypeScript type. It does not parse, validate, or transform the underlying form value; validate or convert the data at runtime when its shape is uncertain. Use `narrow` or `assert` only when an external check already guarantees the type; use a schema resolver to validate form data.
 - To read a lens value outside of `control.getValues`, pass the lens name to `getValues` from `useForm`: `validateEmail(getValues(validEmailLens.interop().name))`.
 - A custom method added to the lens can call a hook: for example a `useValue()` method that returns `useWatch({ control: this.control, name: this.path })` subscribes to the current value at the lens path (only call it during render).
-- Source: https://react-hook-form.com/docs/uselens (documentation master c0511c9, fetched 2026-11-14)
+- Documentation `7126dbe` marks `useLens` as deprecated; its suggested replacement is an API labelled "Since 7.95.0", which is not released as of 7.94.0 and is omitted here.
+- Source: https://react-hook-form.com/docs/uselens (documentation master 7126dbe, fetched 2026-12-23)
 
 ## Related
 

@@ -7,15 +7,16 @@ A Bill of Materials that lets you manage the versions of every Jetpack Compose l
 ```kotlin
 dependencies {
     // Specify the Compose BOM with a version definition
-    val composeBom = platform("androidx.compose:compose-bom:2026.06.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
     implementation(composeBom)
     testImplementation(composeBom)
     androidTestImplementation(composeBom)
 
     // Specify Compose library dependencies without a version definition
     implementation("androidx.compose.foundation:foundation")
-    implementation("androidx.compose.material3:material3")
+    // ..
     testImplementation("androidx.compose.ui:ui-test-junit4")
+    // ..
     androidTestImplementation("androidx.compose.ui:ui-test")
 }
 ```
@@ -32,6 +33,7 @@ dependencies {
 - The Compose Compiler library (`androidx.compose.compiler`) is **not** included in the BOM — as of Kotlin 2.0 it tracks the Kotlin compiler version instead.
 - To find which individual library versions a given BOM version resolves to, see the BOM-to-library mapping table at `developer.android.com/develop/ui/compose/bom/bom-mapping`.
 - Firebase also publishes a BOM (`com.google.firebase:firebase-bom`) using the same `platform()` mechanism; not covered here.
+- Source: https://developer.android.com/develop/ui/compose/bom (fetched 2026-12-23; page last updated 2026-12-22 UTC).
 
 ## Related
 

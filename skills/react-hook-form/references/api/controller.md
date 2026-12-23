@@ -60,7 +60,7 @@ React Native:
 | `control` | `Control` | No | `control` object from `useForm`. Optional when using `FormProvider`. |
 | `render` | `Function` | Yes | A render prop returning a React element. Provides `field` (`onChange`, `onBlur`, `name`, `ref`, `value`), `fieldState`, and `formState` objects. |
 | `rules` | `Object` | No | Validation rules in the same format as `register` options: required, min, max, minLength, maxLength, pattern, validate. |
-| `shouldUnregister` | `boolean = false` | No | Input is unregistered after unmount and defaultValues are removed. Avoid with `useFieldArray`. |
+| `shouldUnregister` | `boolean = false` | No | When `true`, the input is unregistered on unmount and its `defaultValues` entry is removed. If `useForm({ shouldUnregister: true })` is set, a field-level `false` cannot opt out. Avoid with `useFieldArray`. |
 | `disabled` | `boolean = false` | No | Since 7.46.0. `disabled` is returned from `field`. Controlled input is disabled and its value is omitted from the submission data. |
 | `defaultValue` | `unknown` | No | Cannot be `undefined`. Set at field level or `useForm`'s `defaultValues`. Provide `useForm` `defaultValues` if the form invokes `reset` with default values. Calling `onChange` with `undefined` is not valid; use `null` or an empty string. If `field.value` is `undefined` on first render the input starts uncontrolled and React warns later. |
 | `exact` | `boolean = true` | No | Since 7.68.0. Exact match for input name subscriptions. Since 7.81.0, with `true` the field is also updated when an ancestor path is set, but not when a nested child path changes. |
@@ -110,7 +110,7 @@ Render props return the same `field` / `fieldState` / `formState` objects docume
   />
   ```
 
-- Source: https://react-hook-form.com/docs/usecontroller/controller (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/usecontroller/controller (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Troubleshooting
 
@@ -127,6 +127,33 @@ useForm({ defaultValues: { firstName: "" } })
 
 - Why: The `defaultValue` prop of `Controller` is only read when the field first registers. Changing it later does not update the field.
 - Fix: Use `reset` or `setValue` to change the value after the first render, or pass data that loads later to [`values`](./useform.md) on `useForm`.
+
+#### A native `<select multiple>` only saves the first selected option
+
+- Why: When you pass the change event directly to `field.onChange`, it reads `event.target.value`. For a native multiple select, that property contains only the first selected value.
+- Fix: For an uncontrolled native select, [`register`](./useform-register.md) collects all selected values automatically. With `Controller` or `useController`, pass the values from `selectedOptions` to `field.onChange`. Clearing the selection sends an empty array.
+
+```jsx
+<Controller
+  name="frameworks"
+  control={control}
+  defaultValue={[]}
+  render={({ field }) => (
+    <select
+      {...field}
+      multiple
+      onChange={(event) =>
+        field.onChange(
+          Array.from(event.target.selectedOptions, (option) => option.value)
+        )
+      }
+    >
+      <option value="react">React</option>
+      <option value="vue">Vue</option>
+    </select>
+  )}
+/>
+```
 
 ### Changes since v7.90
 

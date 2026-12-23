@@ -31,6 +31,8 @@ export default function Flow() {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `position` | `PanelPosition` | `'bottom-right'` | Position of the minimap on the canvas |
+| `width` | `number` | `200` | Width of the minimap in pixels. Takes precedence over `style.width`. |
+| `height` | `number` | `150` | Height of the minimap in pixels. Takes precedence over `style.height`. |
 | `nodeColor` | `string \| GetMiniMapNodeAttribute<Node>` | `'#e2e2e2'` | Fill color of nodes in the minimap; accepts a function `(node) => string` for dynamic coloring |
 | `nodeStrokeColor` | `string \| GetMiniMapNodeAttribute<Node>` | `'transparent'` | Stroke color of nodes in the minimap |
 | `nodeClassName` | `string \| GetMiniMapNodeAttribute<Node>` | `''` | CSS class applied to nodes in the minimap |
@@ -57,6 +59,8 @@ export default function Flow() {
 - TypeScript users can import `MiniMapProps` for prop type definitions.
 - `PanelPosition` values: `'top-left'`, `'top-center'`, `'top-right'`, `'bottom-left'`, `'bottom-center'`, `'bottom-right'`.
 - 13.0.3: the documented default of `zoomStep` is corrected to `1` (it was documented as `10`; the source default is `1`). Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.0.3/packages/react/CHANGELOG.md (fetched 2026-12-10)
+- 13.1.0 ([xyflow/xyflow#6161](https://github.com/xyflow/xyflow/pull/6161)): `width` and `height` props set the size of the minimap in pixels. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
+- 13.1.0 ([xyflow/xyflow#6161](https://github.com/xyflow/xyflow/pull/6161)): string values like `'240px'` are supported for `width` and `height` in the `style` of `<MiniMap />`. Values such as `'50%'` or `'10rem'` fall back to the default size. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md, https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/system/src/utils/general.ts (fetched 2026-12-23)
 
 ## 関連
 

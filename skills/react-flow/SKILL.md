@@ -3,7 +3,7 @@ name: react-flow
 description: >
   React Flow (@xyflow/react v13、ノードベース UI / フロー図ライブラリ for React) リファレンス。
   ReactFlow コンポーネント、Node, Edge, Handle, Viewport、NodeChangeset、
-  useNodesStore 等ストアフック、forceColorMode、v12→v13 移行、
+  useEdgesData、useNodesStore 等ストアフック、forceColorMode、v12→v13 移行、
   カスタムノード / エッジ、Controls / MiniMap / Background、
   レイアウトアルゴリズム (dagre, elkjs)、ドラッグ&ドロップ、エッジ接続。
 user-invocable: false
@@ -13,11 +13,11 @@ user-invocable: false
 
 ## 対象バージョン
 
-- `@xyflow/react` 13.0.3（`@xyflow/system` 1.0.1、タグ `@xyflow/react@13.0.3`、commit `9635a06`）。API reference・guide は reactflow.dev（取得日 2026-12-10）。v13.0.0 の破壊的変更（`onNodesChange` の changeset 化、`useStore` のストア分割、`colorMode` 削除、`useHandleConnections` 削除 等）は `references/troubleshooting/migrate-to-v13.md` に集約した
+- `@xyflow/react` 13.1.0（`@xyflow/system` 1.0.2、タグ `@xyflow/react@13.1.0`、commit `fc211d9`）。API reference・guide は reactflow.dev（取得日 2026-12-10。13.1.0 で変わったページは 2026-12-23）。v13.0.0 の破壊的変更（`onNodesChange` の changeset 化、`useStore` のストア分割、`colorMode` 削除、`useHandleConnections` 削除 等）は `references/troubleshooting/migrate-to-v13.md` に集約した
 - 削除・改名された v12 の API ページ（`useStore` / `useStoreApi` / `useHandleConnections` / `HandleConnection` / `Handle` / `applyNodeChanges` / `applyEdgeChanges`）は v12 までの記述として残し、冒頭と Notes に v13 での扱い（removed / renamed）を明記している
-- 13.0.x の挙動修正は CHANGELOG（タグ `@xyflow/react@13.0.3`）を根拠に各ページ Notes へ記載。12.12.1 以前の Notes（`Since @xyflow/react 12.x`）は履歴として残している
+- 13.0.x〜13.1.0 の挙動修正は CHANGELOG を根拠に各ページ Notes へ記載（13.1.0 はタグ `@xyflow/react@13.1.0`。13.0.x の出典 URL は記載時のタグのまま）。12.12.1 以前の Notes（`Since @xyflow/react 12.x`）は履歴として残している
 - 未追従: `references/types/` `references/components/` の一部ページ（API reference の個別ページのうち v13 で変更の無いもの）は 12.12.1 時点の取得内容のまま。v13 で追加された型のうち `DimensionChange` 等の個別ページ・`ReactFlowState` は独立ページを持たない（`NodeChange.md` 等に集約）
-- 追跡トリガー: `@xyflow/react` 13.1.0 または 14.0.0 の公開時に `/update-skill react-flow check`
+- 追跡トリガー: `@xyflow/react` 13.2.0 または 14.0.0 の公開時に `/update-skill react-flow check`
 
 React Flow ライブラリの全 API ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
@@ -93,6 +93,7 @@ skills/react-flow/
       useNodesState.md
       useEdgesState.md
       useNodesData.md
+      useEdgesData.md
       useNodesInitialized.md
       useNodeId.md
       useNodeConnections.md
@@ -257,7 +258,7 @@ skills/react-flow/
 | アトリビューション（帰属表示）を削除したい | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
 | ReactFlow, Background, Controls, MiniMap 等コンポーネントの Props を調べたい | components | [references/components/README.md](references/components/README.md) |
 | Handle, NodeResizer, EdgeToolbar, Panel 等 UI コンポーネントを使いたい | components | [references/components/README.md](references/components/README.md) |
-| useReactFlow, useNodes, useEdges, useNodesStore 等フックを使いたい | hooks | [references/hooks/README.md](references/hooks/README.md) |
+| useReactFlow, useNodes, useEdges, useNodesStore, useEdgesData 等フックを使いたい | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | ビューポート操作・選択変化・接続状態を購読したい | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | Node, Edge, Connection, Viewport 等の型定義を調べたい | types | [references/types/README.md](references/types/README.md) |
 | イベントハンドラ型・カスタムノード / エッジ Props 型を調べたい | types | [references/types/README.md](references/types/README.md) |

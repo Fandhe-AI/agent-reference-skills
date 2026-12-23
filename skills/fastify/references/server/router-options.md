@@ -54,6 +54,7 @@ const fastify = require('fastify')({
 ```
 
 - Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
+- Migration (v5 → v6): the `FSTDEP022` warning for router options passed at the top level is removed, and they are gone from the TypeScript options type. 6.0.0-alpha.7 still reads them at runtime; keep them under `routerOptions`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/lib/route.js (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

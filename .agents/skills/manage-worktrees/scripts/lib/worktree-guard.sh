@@ -1,8 +1,8 @@
-# shellcheck shell=bash disable=SC2034
+# shellcheck shell=bash
 # worktree-guard.sh: worktree.sh と audit.sh が、対象 worktree の中で git を呼ぶ前に行う照合（source 専用）。
 # - 信頼境界: 対象 worktree・その管理エントリ（<共通>/worktrees/<id>/）・submodule は信頼しない。共通の config は信頼する
 # - 契約: exit しない。ファイルの読み取りだけで判定し、確かめられなければ return 1
-#   （git と find を呼ぶのは wg_unseen_loss だけ。wg_target_check を通った対象にだけ使う）
+#   （例外: wg_unseen_loss は git と find を呼ぶ。wg_target_check を通った対象にだけ使う。wg_worktree_list は git を呼ぶ）
 # - 前提: 呼び出し元が LC_ALL=C にしている。bash 3.2 互換。set・trap は置かない
 # 詳細: references/scripts.md
 
@@ -61,6 +61,7 @@ wg_target_check() {
   if wg_read_line "${WG_ADMIN}/gitdir" && [[ "${WG_LINE}" == ?*/.git ]]; then b="${WG_LINE%/.git}"; fi
   [[ -z "${b}" || "${b}" == /* ]] || b="${WG_ADMIN}/${b}"
   if [[ -n "${b}" && "${b}" -ef "$1" && ! -e "${WG_ADMIN}/config.worktree" && ! -L "${WG_ADMIN}/config.worktree" ]]; then
+    # shellcheck disable=SC2034  # source 元が読む結果変数
     [[ "$1/.GIT" -ef "$1/.git" ]] || WG_CASE="core.ignorecase=false"
     return 0
   fi
@@ -87,19 +88,20 @@ wg_cwd_check() {
       wg_entry_check "${WG_GITDIR}" "${c}" || return 1
     fi
   fi
+  # shellcheck disable=SC2034  # source 元が読む結果変数
   WG_TOP="${d:-/}"
 }
 
-# wg_no_admin_links COMMON: COMMON/worktrees 自体と全エントリに symlink が無いと確かめられたときだけ return 0。
-# git worktree prune は、エントリが symlink だとリンク先の中身を消す。
-wg_no_admin_links() {
-  local d="$1/worktrees" e
-  [[ -n "$1" && -d "$1" && ! -L "${d}" ]] || return 1
-  [[ -e "${d}" ]] || return 0
-  [[ -d "${d}" && -r "${d}" && -x "${d}" ]] || return 1
-  for e in "${d}"/* "${d}"/.[!.]* "${d}"/..?*; do
-    [[ ! -L "${e}" ]] || return 1
-  done
+# wg_worktree_list DIR: `git worktree list --porcelain -z` の項目を配列 WG_LIST へ。git が失敗すれば return 1。
+# process substitution は終了コードを伝えないので、成功したときだけ付く終端の印（git は出さない項目）で確かめる。
+wg_worktree_list() {
+  local rec
+  WG_LIST=()
+  while IFS= read -r -d '' rec; do
+    if [[ "${rec}" == "wg-end" ]]; then return 0; fi
+    WG_LIST+=("${rec}")
+  done < <(git -C "$1" worktree list --porcelain -z 2>/dev/null && printf 'wg-end\0')
+  return 1
 }
 
 # wg_empty_dir DIR: symlink でない実ディレクトリで、空だと確かめられたときだけ return 0。
@@ -136,8 +138,8 @@ wg_scan_index() {
 # wg_scan_gitlinks RAW: `diff-index --cached --raw --no-renames` の出力から、gitlink の追加・削除・付け替えを WG_SUB_CHANGED に足す。
 # status --ignore-submodules=all に出ないものだけを数える（型の変更 T と unmerged U は status が数える）。
 wg_scan_gitlinks() {
-  local om nm os ns st
-  while read -r om nm os ns st; do
+  local om nm st _
+  while read -r om nm _ _ st; do
     case "${om#:} ${nm}" in *160000*) ;; *) continue ;; esac
     case "${st}" in [ADM]*) WG_SUB_CHANGED=$((WG_SUB_CHANGED + 1)) ;; esac
   done <<<"$1"
