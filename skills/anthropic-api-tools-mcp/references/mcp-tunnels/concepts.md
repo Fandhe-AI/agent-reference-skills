@@ -39,6 +39,7 @@ sequenceDiagram
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/concepts (fetched 2026-11-14)
 - One tunnel stack serves one tunnel and can be replicated across hosts for availability. cloudflared is unrelated to a Managed Agent.
 - The setup component also provides `renew-cert`. The proxy also appears as `mcp-gateway` (`/etc/mcp-gateway/config.yaml`, Helm `gateway.config.*` values prefix).

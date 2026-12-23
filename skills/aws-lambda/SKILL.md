@@ -22,7 +22,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 12 部: `snapstart`（概要・有効化と管理・一意性 / CSPRNG・runtime hooks（Python・コンテナイメージ）・監視・セキュリティ（KMS）・ベストプラクティス・トラブルシューティング）
   - ガイド第 13 部: `tenant-isolation`（概要・有効化・tenant ID 付き呼び出し（CLI・API・API Gateway・SDK）・コード内での tenant ID・監視・トラブルシューティング）
   - ガイド第 14 部: `managed-instances`（概要・capacity provider・タグ伝播・スケーリング・セキュリティ・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・Trusted Advisor・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ（ログレベル・イベント・使い方）・CloudWatch Logs / Firehose / S3 へのログ配信・クォータ・ベストプラクティス・トラブルシューティング・GPU（入門・スケーリング・メトリクス・ベースイメージ・起動時間・推論・メディア・ベストプラクティス・トラブルシューティング））
-  - ガイド第 15 部: `extensions`（Layers（パッケージング・作成と削除・追加・CloudFormation / SAM）・Lambda Extensions（設定・パートナー・Extensions API）・Telemetry API（Subscribe API・スキーマ・OTel span への変換）・Logs API）
+  - ガイド第 15 部: `extensions`（Layers（layer の管理・パッケージング・version の発行と削除・追加・権限・CloudFormation / SAM）・Lambda Extensions（設定・パートナー・Extensions API）・Telemetry API（Subscribe API・スキーマ・OTel span への変換）・Logs API）
   - ガイド第 16 部: `troubleshooting`（設定・デプロイ・呼び出し・実行・event source mapping・ネットワークのトラブルシューティング・ベストプラクティス・サンプルアプリケーション）
   - ガイド第 17 部: `development-tools`（開発ツールの概要・VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions・Powertools・ワークフローとイベント・テスト）
   - ガイド第 18 部: `permissions`（実行ロール・マネージドポリシー・source function ARN・identity-based / resource-based ポリシー・サービス / Organizations / クロスアカウントへのアクセス許可・ABAC・リソースと条件キー）
@@ -63,7 +63,7 @@ skills/aws-lambda/
     snapstart/                    # 手書きガイド: SnapStart の有効化・一意性・runtime hooks・監視・ベストプラクティス（README + 8）
     tenant-isolation/             # 手書きガイド: tenant isolation の有効化・呼び出し・コード内の tenant ID・監視（README + 6）
     managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 36）
-    extensions/                   # 手書きガイド: Layers・Lambda Extensions・Extensions API・Telemetry API・Logs API（README + 15）
+    extensions/                   # 手書きガイド: Layers・Lambda Extensions・Extensions API・Telemetry API・Logs API（README + 17）
     troubleshooting/              # 手書きガイド: 設定・デプロイ・呼び出し・実行・ESM・ネットワークのトラブルシューティング・ベストプラクティス・サンプル（README + 8）
     development-tools/            # 手書きガイド: ローカル開発・IaC・CDK・GitHub Actions・Powertools・ワークフロー・テスト（README + 8）
     permissions/                  # 手書きガイド: 実行ロール・identity-based / resource-based ポリシー・クロスアカウント・ABAC・リソースと条件キー（README + 14）
@@ -108,7 +108,7 @@ skills/aws-lambda/
 | SnapStart: 有効化（コンソール / CLI / API）・関数の状態・snapshot の削除・一意性と CSPRNG・runtime hooks（Python・コンテナイメージ）・監視（Restore Duration・X-Ray・Telemetry API）・KMS 暗号化・ベストプラクティス・トラブルシューティング | snapstart | [references/snapstart/README.md](references/snapstart/README.md) |
 | tenant isolation: 有効化（作成時のみ）・`--tenant-id` 付き呼び出し（CLI・API・API Gateway・SDK）・コード内の tenant ID（context）・ログ / 監視・トラブルシューティング | tenant-isolation | [references/tenant-isolation/README.md](references/tenant-isolation/README.md) |
 | Lambda Managed Instances: capacity provider・タグ伝播・スケーリング・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ・ログ配信（CloudWatch Logs / Firehose / S3）・クォータ・ベストプラクティス・トラブルシューティング・GPU 関数 | managed-instances | [references/managed-instances/README.md](references/managed-instances/README.md) |
-| Layers: パッケージング（/opt のパス）・作成と削除・Event Function への追加・CloudFormation / SAM・Lambda Extensions: 設定・パートナー・Extensions API・Telemetry API（Subscribe・イベントスキーマ・OTel span）・Logs API | extensions | [references/extensions/README.md](references/extensions/README.md) |
+| Layers: layer の作成・タグ・削除・パッケージング（/opt のパス）・version の発行と削除・Event Function への追加・権限と共有・CloudFormation / SAM・Lambda Extensions: 設定・パートナー・Extensions API・Telemetry API（Subscribe・イベントスキーマ・OTel span）・Logs API | extensions | [references/extensions/README.md](references/extensions/README.md) |
 | トラブルシューティング: 設定・デプロイ・呼び出し・実行・event source mapping・ネットワークの問題と対処、ベストプラクティス、サンプルアプリケーション | troubleshooting | [references/troubleshooting/README.md](references/troubleshooting/README.md) |
 | 開発ツール: VS Code でのローカル開発・IaC（SAM / Infrastructure Composer）・CDK のチュートリアル・GitHub Actions によるデプロイ・Powertools・ワークフローとイベント（durable functions / Step Functions / EventBridge）・サーバーレスのテスト | development-tools | [references/development-tools/README.md](references/development-tools/README.md) |
 | 権限: 実行ロール（作成・更新・マネージドポリシー）・source function ARN・identity-based ポリシー（関数・layer）・resource-based ポリシー・サービス / Organizations / 他アカウントへのアクセス許可・ABAC（タグ）・API 権限のリソースと条件 | permissions | [references/permissions/README.md](references/permissions/README.md) |
@@ -134,7 +134,7 @@ skills/aws-lambda/
 
 - API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`lambda-web` は `models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json`、`lambda-core` は `models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json`、`lambda-microvms` は `models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json`、`lambda` は `models/lambda/service/2015-03-31/lambda-2015-03-31.json`（同 commit、Apache-2.0）
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（`lambda-edge`）: Amazon CloudFront Developer Guide (`https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/`) の Lambda@Edge 章の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` ページに載るコマンドのみ

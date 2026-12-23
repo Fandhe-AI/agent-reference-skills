@@ -30,6 +30,7 @@ MCP tunnels page (platform.claude.com/settings/workspaces/default/mcp-tunnels) >
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console (fetched 2026-11-14)
 - Deployment identifiers: tunnel ID (`tnl_...`) and domain from the detail page. Programmatic flow also needs the federation rule ID (`fdrl_...`, org-level, on the Rules tab of the Workload identity page) and the organization ID (UUID). Manual flow needs the token and a registered CA.
 - Programmatic access toggle appears only if your role can manage federation rules (needs a registered OIDC issuer, a rule with `workspace:manage_tunnels`, and the rule's service account added to the tunnel's workspace; for non-default workspaces pass the workspace ID at deploy time: `api.wif.workspaceId` for Helm, `ANTHROPIC_WORKSPACE_ID` for Compose). Roles without Manage tunnels permission get read-only access.

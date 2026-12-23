@@ -6,13 +6,13 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/python-layers.html
 
 ## Signature / Usage
 
-Use [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) to package code and dependencies that you want to reuse across multiple functions. Layers usually contain library dependencies, a [custom runtime](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html), or configuration files. Creating a layer involves three general steps:
+Use [Lambda layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html) to package code and dependencies that you want to reuse across multiple Event Functions. Layers usually contain library dependencies, a runtime for [bring your own language (BYOL)](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html), or configuration files. Using a layer involves three general steps:
 
-1. Package your layer content. This means creating a .zip file archive that contains the dependencies you want to use in your functions.
+1. Package your layer content. This means creating a .zip file archive that contains the dependencies you want to use in your Event Functions.
 
-1. Create the layer in Lambda.
+1. Create the layer in Lambda and publish a layer version of the layer. Create the layer before you publish the first layer version. For more information, see [Create a layer](https://docs.aws.amazon.com/lambda/latest/dg/layers-resource.html#layers-resource-create).
 
-1. Add the layer to your functions.
+1. Add the layer version to your Event Functions.
 
 ### Package your layer content
 
@@ -191,11 +191,11 @@ You can create layers that contain either third-party Python libraries installed
 
 ### Create the layer in Lambda
 
-You can publish your layer using either the AWS CLI or the Lambda console.
+Create the layer first, so that you can add a layer description and tags and use tag-based policies. For instructions, see [Create a layer](https://docs.aws.amazon.com/lambda/latest/dg/layers-resource.html#layers-resource-create). Then publish a layer version of the layer using either the AWS CLI or the Lambda console.
 
 *AWS CLI*
 
-Run the [publish-layer-version](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/publish-layer-version.html) AWS CLI command to create the Lambda layer:
+Run the [publish-layer-version](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/publish-layer-version.html) AWS CLI command with the name of the layer that you created to publish a layer version of the layer:
 
 ```
 aws lambda publish-layer-version --layer-name {{my-layer}} --zip-file fileb://layer.zip --compatible-runtimes {{python3.14}}
@@ -205,11 +205,13 @@ The [compatible runtimes](https://docs.aws.amazon.com/lambda/latest/api/API_Publ
 
 *Console*
 
-**To create a layer (console)**
+**To publish a layer version (console)**
 
 1. Open the [Layers page](https://console.aws.amazon.com/lambda/home#/layers) of the Lambda console.
 
 1. Choose **Create layer**.
+
+1. For **Name**, enter the name of the layer that you created.
 
 1. Choose **Upload a .zip file**, and then upload the .zip archive that you created earlier.
 
@@ -252,7 +254,7 @@ For more examples of how to use Lambda layers, see the [layer-python](https://gi
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/python-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/python-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/python-layers.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - Dropped languages: PowerShell (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Omitted: the source's example `requirements.txt` (`requests==2.31.0`, `boto3==1.37.34`, `numpy==1.26.4`), because PyPI (https://pypi.org/project/numpy/1.26.4/#files, retrieved 2026-12-05) lists CPython wheels of `numpy==1.26.4` for 3.9 to 3.12 only, so the `--only-binary=:all:` command cannot install it for the Python 3.14 runtime that this page uses as its example.

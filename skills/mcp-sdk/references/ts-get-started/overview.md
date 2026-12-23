@@ -39,7 +39,7 @@ Any MCP host that launches this program lists and calls `get-forecast`; the SDK 
 
 - Expose your API or data to AI applications → **[Build a server](./first-server.md)**
 - Build an application that talks to MCP servers → **[Build a client](./first-client.md)**
-- Drop MCP into the app you already run → **[Express](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/express.md)** · **[Hono](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/hono.md)** · **[Fastify](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/fastify.md)** · **[Workers](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/web-standard.md)**
+- Drop MCP into the app you already run → **[Express](../ts-serving/express.md)** · **[Hono](../ts-serving/hono.md)** · **[Fastify](../ts-serving/fastify.md)** · **[Workers](../ts-serving/web-standard.md)**
 
 For exact signatures, go to the [API reference](https://ts.sdk.modelcontextprotocol.io/v2/api/).
 

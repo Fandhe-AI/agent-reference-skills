@@ -25,6 +25,7 @@ helm uninstall mcp-tunnel -n mcp-tunnel   # or: docker compose down --timeout 0
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/security (fetched 2026-11-14)
 - Additional best practices: configure OAuth per the MCP authorization spec; monitor logs (alert on warnings, errors, unusual traffic); keep proxy images updated; limit proxy/cloudflared reach to the listed network requirements (NetworkPolicy or host firewall); limit each MCP server's tool/data scope; protect keys and tokens at rest with your secrets management.
 - Archiving invalidates the tunnel token and detaches the domain; it can also be done over the API (Archive a tunnel, `endpoints/tunnels-archive.md`). Breach response uses `docker compose down --timeout 0` for Compose; routine teardown uses plain `docker compose down`.

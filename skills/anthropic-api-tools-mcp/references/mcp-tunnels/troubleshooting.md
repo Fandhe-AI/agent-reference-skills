@@ -30,6 +30,7 @@ upstream:
 
 ## Notes
 
+- This page covers MCP tunnels on Claude Platform (research preview). A tunnel for claude.ai in Claude Enterprise has its own setup, credentials and procedures: see [claude-enterprise-overview.md](./claude-enterprise-overview.md) (checked 2026-12-23).
 - Source: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/troubleshooting (fetched 2026-11-14)
 - Setting `upstream.allowed_ips` replaces the RFC1918 default (it does not extend it): keep the private ranges your other upstreams use. Only IPv4 is supported for the proxy-to-upstream hop. On managed Kubernetes the Service CIDR may be outside RFC1918 (check `kubectl get svc kubernetes -n default -o jsonpath='{.spec.clusterIP}'`).
 - Tunnel won't connect: check cloudflared logs for a missing/expired/miscopied `TUNNEL_TOKEN` or a firewall blocking outbound TCP/UDP 7844; UDP receive-buffer warnings are a QUIC tuning hint, not an error. Inner TLS rejection shows `tls handshake failed` (check expiry, SAN `*.<tunnel-domain>`, CA registered for this tunnel).
