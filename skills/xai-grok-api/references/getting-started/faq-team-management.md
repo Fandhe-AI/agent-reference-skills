@@ -62,6 +62,18 @@ Admins can enable automatic team joining for users with a shared email domain:
 
 Users signing up with a verified domain email will automatically join the team.
 
+### Related response
+
+Snippet taken from https://docs.grok.com/developers/rest-api-reference/inference/other (`GET /v1/api-key`, response fields that identify the team; other fields omitted).
+
+```json
+{
+  "name": "My API Key",
+  "team_id": "5ea6f6bd-7815-4b8a-9135-28b2d7ba6722",
+  "team_blocked": false
+}
+```
+
 ## Notes
 
 - Figures on the source page are not reproduced; tracking parameters were removed from links.

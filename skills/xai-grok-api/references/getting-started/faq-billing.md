@@ -34,10 +34,21 @@ We are unable to retroactively generate an invoice. Please ensure your billing i
 
 Unfortunately, we are not able to offer refunds on any prepaid credit purchase unless in regions required by law. For details, please visit <https://spacexsi.com/legal/terms-of-service-enterprise>.
 
-#### My prompt token consumption from the API is different from the token count I get from Grok Console tokenizer or tokenize text endpoint
+### My prompt token consumption from the API is different from the token count I get from Grok Console tokenizer or tokenize text endpoint
 
 The inference endpoints add pre-defined tokens to help us process the request. Therefore, these tokens would be added to the total prompt token consumption. For more information, see:
 [Tokenize text](https://docs.grok.com/developers/rest-api-reference/inference/other#tokenize-text).
+
+### Related request
+
+Snippet taken from https://docs.grok.com/developers/rest-api-reference/inference/other (`POST /v1/tokenize-text`, request body), for the token count question above.
+
+```json
+{
+  "text": "Hello world!",
+  "model": "latest"
+}
+```
 
 ## Notes
 

@@ -68,6 +68,14 @@ You can cancel the deletion within 30 days by logging in again to any SpaceXSI w
 
 For privacy requests, please go to: <https://privacy.x.ai>.
 
+### Related command
+
+Snippet taken from https://docs.grok.com/developers/quickstart, for using an API key after creating the account.
+
+```bash
+export XAI_API_KEY="your_api_key"
+```
+
 ## Notes
 
 - Figures on the source page are not reproduced; tracking parameters were removed from links.
