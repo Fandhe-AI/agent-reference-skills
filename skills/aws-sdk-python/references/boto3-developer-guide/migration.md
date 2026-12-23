@@ -62,7 +62,7 @@ The rest of this document will describe specific common usage scenarios of Boto 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/migration.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/migration.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/migration.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/migration.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted from the official docs: the Boto 2 `Bucket` constructor takes the connection first (`Bucket(s3_conn, name)`).
 
 ## Related
