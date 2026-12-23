@@ -77,7 +77,7 @@ pip install editorconfig-checker
 - The README gives Docker images with a version tag (`ghcr.io/editorconfig-checker/editorconfig-checker:4.1.0` or `mstruebing/editorconfig-checker:4.1.0`).
 - npm / Yarn / PHP Composer / pip are the README's language-specific wrappers (npm package / PyPI package / Composer package); see each package's documentation.
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/README.md (fetched 2026-12-23)
-- Source: https://github.com/editorconfig-checker/editorconfig-checker.php/blob/master/README.md (Composer package name, fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker.php/blob/837e39092f02880b8586b1dff9ba16f48a68729d/README.md (Composer package name, fetched 2026-12-23)
 - Source: https://github.com/editorconfig/editorconfig-core-js/blob/v4.0.3/README.md (fetched 2026-12-10)
 
 ## Related

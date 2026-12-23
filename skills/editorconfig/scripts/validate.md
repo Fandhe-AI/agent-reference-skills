@@ -148,7 +148,7 @@ editorconfig-checker -format github-actions
 - `-exclude` takes a single regular expression; combine patterns with `|` (`-exclude "vendor|testdata"`). Repeating `--exclude` is not shown in the README.
 - `-f` and `-format` both select the output format (`default`, `codeclimate`, `gcc`, `github-actions`).
 - The README gives the Docker image with the version tag `4.1.0`.
-- `-fix` (written `--fix` in the README) fixes `trim_trailing_whitespace = true`, `end_of_line` and `insert_final_newline`. Since v4.1.0 it also adds or removes the BOM of UTF-8 files to match `charset` (`utf-8-bom` / `utf-8`), unless `-disable-charset` is given. The v4.1.0 README still says `charset` violations are check-only, which the release notes and `internal/fix/fix.go` contradict. Indentation, `indent_size` and `max_line_length` violations are check-only.
+- `-fix` (written `--fix` in the README) fixes `trim_trailing_whitespace = true`, `end_of_line` and `insert_final_newline`. Since v4.1.0 it also adds or removes the BOM of UTF-8 files to match `charset` (`utf-8-bom` / `utf-8`), unless `-disable-charset` is given. The "Fixing files" section of the v4.1.0 README still says `charset` violations are check-only; the release notes ("honor charset when applying --fix", #647) and `internal/fix/fix.go` contradict it. Indentation, `indent_size` and `max_line_length` violations are check-only.
 - `-fix` rewrites files in place; run it on a committed working tree so changes can be reviewed.
 - `ec` is an alias provided by the npm wrapper (stated in its README); the v4.1.0 README of editorconfig-checker itself does not mention it.
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/README.md (fetched 2026-12-23)
@@ -156,7 +156,7 @@ editorconfig-checker -format github-actions
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/files/files.go (fetched 2026-12-23)
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/fix/fix.go (fetched 2026-12-23)
 - Source: https://github.com/editorconfig-checker/editorconfig-checker/blob/v4.1.0/internal/validation/validation.go (fetched 2026-12-23)
-- Source: https://github.com/editorconfig-checker/editorconfig-checker.javascript/blob/master/README.md (fetched 2026-12-23)
+- Source: https://github.com/editorconfig-checker/editorconfig-checker.javascript/blob/683d5e588f1e77217a544fccac39593db320d02a/README.md (fetched 2026-12-23)
 - Source: https://github.com/editorconfig/editorconfig/wiki/EditorConfig-Properties (fetched 2026-12-23)
 
 ### Changes in v4.1.0
