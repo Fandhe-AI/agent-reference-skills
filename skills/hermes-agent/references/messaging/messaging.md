@@ -92,7 +92,7 @@ ss -tnp | grep "pid=$(systemctl --user show hermes-gateway -p MainPID --value)" 
 
 ## One Profile Per Workspace
 
-A messaging bot token cannot be shared across profiles. Give each agent its own bot tokens and run one host gateway: the default agent's gateway brings up each agent's enabled platforms under that agent's own credentials. A named agent's `gateway install` / `gateway start` does not create a second process; it is refused with exit 78, also when the host already serves that agent. `hermes -p <name> gateway stop` parks a served agent (its bots and cron stop, the other agents keep running) and `gateway start` brings it back. Separate gateways need `--force` or `gateway.standalone: true`. A single agent can also connect to several workspaces (see [Slack](./slack.md)).
+A messaging bot token cannot be shared across profiles. Give each agent its own bot tokens and run one host gateway: the default agent's gateway brings up each agent's enabled platforms under that agent's own credentials. A named agent does not get a second process: `hermes -p <name> gateway install` is refused with exit 78, whether or not the host already serves that agent. `hermes -p <name> gateway stop` parks a served agent (its bots and cron stop, the other agents keep running). `hermes -p <name> gateway start` brings a parked agent back on the host gateway; for an agent that is not parked it is refused with exit 78 like `install`. Separate gateways need `--force` or `gateway.standalone: true`. A single agent can also connect to several workspaces (see [Slack](./slack.md)).
 
 ```bash
 # Create profiles (once)
@@ -113,7 +113,7 @@ hermes gateway start
 On a headless host, the user unit needs lingering to start at boot and survive logout. `hermes gateway install` tries `loginctl enable-linger <user>` without sudo first; run this only if the install reports that linger was denied or unavailable:
 
 ```bash
-sudo loginctl enable-linger $USER
+sudo loginctl enable-linger "$USER"
 ```
 
 ## Platform Feature Comparison
@@ -267,7 +267,7 @@ journalctl --user -u hermes-gateway -f  # View logs
 # Lingering (keeps the user service running after logout):
 # `hermes gateway install` tries `loginctl enable-linger <user>` without sudo first.
 # Run this manually only if non-root lingering was denied or unavailable:
-sudo loginctl enable-linger $USER
+sudo loginctl enable-linger "$USER"
 
 # Or install a boot-time system service that still runs as your user
 sudo hermes gateway install --system
