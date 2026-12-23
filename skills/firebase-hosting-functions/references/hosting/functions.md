@@ -1,0 +1,176 @@
+---
+source: https://firebase.google.com/docs/hosting/functions
+---
+
+# Serve dynamic content with Cloud Functions
+
+Pair Cloud Functions for Firebase with Firebase Hosting to generate dynamic content or build REST APIs as microservices.
+
+## Signature / Usage
+
+See the [serverless overview](https://firebase.google.com/docs/hosting/serverless-overview) for use cases and samples.
+
+### Set up Cloud Functions
+
+Use the latest Firebase CLI with [Hosting initialized](./quickstart.md). If Cloud Functions is not set up, run this from the project root and select JavaScript; the code lives in the `functions` directory:
+
+```
+firebase init functions
+```
+
+### Create and test an HTTPS function
+
+Replace the contents of `/functions/index.js` with a function that replies with a `BONG` for each hour of the day:
+
+Adapted (not in the official docs): the function is written with the 2nd gen `onRequest` API instead of `firebase-functions/v1`, and the HTML and comment syntax are fixed.
+```javascript
+const {onRequest} = require('firebase-functions/https');
+
+exports.bigben = onRequest((req, res) => {
+  const hours = (new Date().getHours() % 12) + 1;  // London is UTC + 1hr
+  res.status(200).send(`<!doctype html>
+    <head>
+      <title>Time</title>
+    </head>
+    <body>
+      ${'BONG '.repeat(hours)}
+    </body>
+  </html>`);
+});
+```
+
+Test with the [Local Emulator Suite](https://firebase.google.com/docs/emulator-suite), then open the URL that the CLI prints, for example `http://localhost:5001/PROJECT_ID/us-central1/bigben`:
+
+```
+firebase emulators:start
+```
+
+### Direct HTTPS requests to your function
+
+Add a [rewrite rule](./full-config.md) under the `hosting` section of `firebase.json`:
+
+Adapted (not in the official docs): the missing comma after `region` is added.
+```text
+"hosting": {
+  // ...
+
+  // Add the "rewrites" attribute within "hosting"
+  "rewrites": [ {
+    "source": "/bigben",
+    "function": {
+      "functionId": "bigben",
+      "region": "us-central1",  // optional (see note below)
+      "pinTag": true            // optional (see note below)
+    }
+  } ]
+}
+```
+
+Run `firebase emulators:start` again and visit the locally hosted site URL with `bigben` appended, usually `http://localhost:5000/bigben`.
+
+**`region`**: if omitted, the CLI attempts to detect the region from the function's source code (defaulting to `us-central1`) or from the deployed function. A function in multiple regions requires `region`.
+
+**`pinTag`** (2nd gen only): keeps the function in sync with the static resources and Hosting config, and allows previewing rewrites on preview channels. The "pinned" function is deployed together with Hosting, even with `firebase deploy --only hosting`, and is rolled back when you roll back the site. After adding `pinTag` to an *existing* rewrite, deploy it to the "live" channel first. It relies on [Cloud Run tags](https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration#tags), limited to 1000 tags per service and 2000 per region, so after hundreds of deploys the oldest versions of a site may stop working.
+
+For the best performance, colocate functions with Hosting in `us-west1`, `us-central1`, `us-east1`, `europe-west1`, or `asia-east1`.
+
+> [!NOTE]
+> **Note:** Firebase Hosting has a 60-second request timeout. Even if the function has a longer timeout, you receive `504` if it needs more than 60 seconds. For longer compute time, consider an [App Engine flexible environment](https://cloud.google.com/appengine/docs/flexible/).
+
+When Hosting forwards traffic, the function receives the full original path and query string (a request to `/bigben/hello/world?foo=bar` arrives intact), so handle the entire URL. Supported methods are `GET`, `POST`, `HEAD`, `PUT`, `DELETE`, `PATCH`, and `OPTIONS`; others like `REPORT` or `PROPFIND` are not supported.
+
+### Deploy
+
+Deploying to production requires the [Blaze pricing plan](https://firebase.google.com/pricing). Set [scaling options](../functions/manage-functions.md) for production.
+
+```
+firebase deploy --only functions,hosting
+```
+
+The function is then reachable at `PROJECT_ID.web.app/bigben`, `PROJECT_ID.firebaseapp.com/bigben`, and `CUSTOM_DOMAIN/bigben`.
+
+### Use a web framework
+
+Run in the `functions` directory:
+
+```
+npm install express --save
+```
+
+Adapted (not in the official docs): the examples use the 2nd gen `onRequest` import. The `/` route serves the page, and `/api` returns the `BONG` count as JSON.
+```javascript
+const {onRequest} = require('firebase-functions/https');
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => {
+  const date = new Date();
+  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  res.send(`
+    <!doctype html>
+    <head>
+      <title>Time</title>
+      <link rel="stylesheet" href="/style.css">
+      <script src="/script.js"></script>
+    </head>
+    <body>
+      <p>In London, the clock strikes:
+        <span id="bongs">${'BONG '.repeat(hours)}</span></p>
+      <button onClick="refresh(this)">Refresh</button>
+    </body>
+  </html>`);
+});
+
+app.get('/api', (req, res) => {
+  const date = new Date();
+  const hours = (date.getHours() % 12) + 1;  // London is UTC + 1hr;
+  res.json({bongs: 'BONG '.repeat(hours)});
+});
+
+exports.app = onRequest(app);
+```
+
+The static files `script.js` and `style.css` come from the [sample repository](https://github.com/firebase/functions-samples/tree/Node-8/quickstarts/big-ben/public). Direct all requests to the `app` function in `firebase.json`:
+
+```
+{
+ "hosting": {
+   // ...
+
+   // Add the "rewrites" attribute within "hosting"
+   "rewrites": [ {
+     "source": "**",
+     "function": "app"
+   } ]
+ }
+}
+```
+
+Static files in the `public` directory take precedence over rewrites.
+
+### Add middleware
+
+```
+npm install --save cors
+```
+
+Adapted (not in the official docs): CORS allows only your own origin instead of every origin (`origin: true`).
+```javascript
+const cors = require('cors')({origin: ['https://example.com']});
+app.use(cors);
+```
+
+## Notes
+
+- `onRequest` functions behind Hosting are public. Authenticate and authorize requests in the function; CORS is not access control.
+- Adapted: the official walk-through imports `firebase-functions/v1`. `pinTag` is rejected for 1st gen functions by `firebase-tools` 16.0.1, and it also rejects `pinTag` for a function that sets `minInstances`.
+- Corrected: the official JSON lacks a comma after `"region"`, and writes `PROFIND` for `PROPFIND`. The official function puts `;` inside a `//` comment, so the statement has no terminator.
+- Omitted: the official note that Node.js 10 and higher require the Blaze plan, and the warning about Firebase CLI versions older than 7.7.0 creating private functions.
+- Source: https://firebase.google.com/docs/hosting/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [HTTP triggers](../functions/http-events.md)
+- [Configure hosting behavior](./full-config.md)
+- [Manage cache behavior](./manage-cache.md)
+- [Serve dynamic content with Cloud Run](./cloud-run.md)
