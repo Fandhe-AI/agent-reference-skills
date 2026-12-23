@@ -38,7 +38,7 @@ Take reasonable steps to ensure content served to minors via the API is safe and
 
 ## Notes
 
-- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance (`.md` twin retrieved 2026-12-23).
+- Updated 2026-12-23: the model ID in the `curl` example follows the current official page https://developers.openai.com/api/docs/guides/safety-checks (`.md` twin retrieved 2026-12-23).
 - Source: https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance (fetched 2026-10-17).
 - OpenAI reserves the right to audit organizations for compliance. Customers who fail to demonstrate compliance may receive warnings and, for repeated or serious noncompliance, suspension or termination of API access.
 

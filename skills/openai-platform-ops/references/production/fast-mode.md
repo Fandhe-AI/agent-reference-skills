@@ -4,7 +4,7 @@ Opt-in service tier delivering up to 2.5x faster, more consistent latency for hi
 
 Priority processing was renamed Fast mode on July 30, 2026. `gpt-5.6-sol` was also sped up to be up to 2.5x faster than Standard processing. Either `service_tier: "priority"` or `service_tier: "fast"` accesses this behavior.
 
-For faster speeds with GPT-6 Astra or GPT-6.1 Sol, see [Ultrafast mode](./ultrafast-mode.md).
+For faster speeds with GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, or GPT-6.1 Sol, see [Ultrafast mode](./ultrafast-mode.md).
 
 ## Signature / Usage
 
