@@ -1,6 +1,6 @@
 # Code Interpreter
 
-Hosted `code_interpreter` tool: lets the model write and run Python in a sandboxed container to solve data analysis, coding, and math problems, to process and generate files, and to inspect images with `gpt-6-astra` (crop, zoom, rotate, or read individual pixels using Python). Internally the model refers to this as the "python tool".
+Hosted `code_interpreter` tool: lets the model write and run Python in a sandboxed container to solve data analysis, coding, and math problems, to process and generate files, and to inspect images with `gpt-6.3-astra` (crop, zoom, rotate, or read individual pixels using Python). Internally the model refers to this as the "python tool".
 
 ## Signature / Usage
 
@@ -50,6 +50,7 @@ curl https://api.openai.com/v1/containers \
 
 ## Notes
 
+- Updated 2026-12-23: model IDs follow the current official guide https://developers.openai.com/api/docs/guides/tools-code-interpreter (`.md` twin retrieved 2026-12-23).
 - A container is a fully sandboxed VM. It expires after 20 minutes of inactivity; expired containers cannot be reactivated — create a new one and re-upload files. Treat containers as ephemeral; download needed files while active.
 - Model-generated files (plots, CSVs) appear as `container_file_citation` annotations (`container_id`, `file_id`, `filename`) on the next message; download via the container files content endpoint.
 - Files included in model input are auto-uploaded to the container.
