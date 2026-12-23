@@ -4,8 +4,10 @@ Tools and environment variables for diagnosing HIP application faults and tracin
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the `PATH` value is quoted.
+
 ```bash
-export PATH=$PATH:/opt/rocm/bin
+export PATH="$PATH:/opt/rocm/bin"
 rocgdb ./hipTexObjPitch
 ```
 

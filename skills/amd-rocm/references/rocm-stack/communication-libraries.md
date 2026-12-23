@@ -6,19 +6,19 @@ Libraries that enable inter-GPU and inter-node data exchange for multi-GPU ROCm 
 
 Compile and link a rocSHMEM application (rocSHMEM is a static library and needs the MPI link arguments).
 
-Snippet taken from https://rocm.docs.amd.com/projects/rocSHMEM/en/docs-10.2.0/compile_and_run.html
+Adapted (not in the official docs): the variable expansions are quoted. Source: https://rocm.docs.amd.com/projects/rocSHMEM/en/docs-10.2.0/compile_and_run.html
 
 ```bash
 # Compile
 hipcc -c -fgpu-rdc -x hip rocshmem_allreduce_test.cc \
   -I/opt/rocm/include                                \
-  -I$ROCSHMEM_INSTALL_DIR/include                    \
-  -I$OPENMPI_UCX_INSTALL_DIR/include/
+  -I"$ROCSHMEM_INSTALL_DIR/include"                  \
+  -I"$OPENMPI_UCX_INSTALL_DIR/include/"
 
 # Link
 hipcc -fgpu-rdc --hip-link rocshmem_allreduce_test.o -o rocshmem_allreduce_test \
-  $ROCSHMEM_INSTALL_DIR/lib/librocshmem.a                                       \
-  $OPENMPI_UCX_INSTALL_DIR/lib/libmpi.so                                        \
+  "$ROCSHMEM_INSTALL_DIR/lib/librocshmem.a"                                     \
+  "$OPENMPI_UCX_INSTALL_DIR/lib/libmpi.so"                                      \
   -L/opt/rocm/lib -lamdhip64 -lhsa-runtime64
 ```
 

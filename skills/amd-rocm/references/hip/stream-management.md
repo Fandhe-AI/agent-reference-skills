@@ -40,6 +40,7 @@ HIP_CHECK(hipStreamDestroy(warmup));
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - `hipStreamDefault` streams synchronize implicitly with the default stream (stream `0`/`nullptr`); create the stream with `hipStreamNonBlocking` to avoid this.
+- Do not call HIP APIs from a host function that a stream runs. The header states this for `hipLaunchHostFunc`: the host function must not make any HIP API calls, and it must not synchronize with work that is not enqueued earlier in the stream. The comment of `hipStreamAddCallback` does not repeat the rule, but its callback also blocks later work in the stream, so apply the same rule to it. Source: https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h
 - HIP 7.17.0 (ROCm Core SDK 10.2.0): stream priority is disabled to avoid known queue-priority issues; priority streams are currently not supported.
 - Source: https://rocm.docs.amd.com/en/docs-10.2.0/about/release-notes.html
 - Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/reference/hip_runtime_api/modules/stream_management.html
