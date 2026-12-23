@@ -1,6 +1,6 @@
 # Widget templates (Adaptive Cards)
 
-Windows widget UI and interaction are implemented using Adaptive Cards JSON. Each widget provides a visual template and, optionally, a data template, authored and previewed with the Adaptive Cards Designer (select **Widgets Board** as the host app).
+For an Adaptive Card widget, the UI and interactions are defined with an Adaptive Cards JSON template and, optionally, a separate JSON data payload, authored and previewed with the [Adaptive Cards Designer](https://adaptivecards.microsoft.com/designer).
 
 ## Signature / Usage
 
@@ -10,23 +10,33 @@ Windows widget UI and interaction are implemented using Adaptive Cards JSON. Eac
     "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
     "version": "1.6",
     "body": [
-        {
-            "type": "TextBlock",
-            "text": "You have clicked the button ${count} times"
-        },
-        {
-            "type": "TextBlock",
-            "text": "Rendering only if medium",
-            "$when": "${$host.widgetSize==\"medium\"}"
-        }
+    {
+      "type": "TextBlock",
+      "text": "You have clicked the button ${count} times"
+    },
+    {
+      "type": "TextBlock",
+       "text": "Rendering Only if Small",
+      "$when": "${$host.widgetSize==\"small\"}"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Rendering Only if Medium",
+      "$when": "${$host.widgetSize==\"medium\"}"
+    },
+    {
+      "type": "TextBlock",
+      "text": "Rendering Only if Large",
+      "$when": "${$host.widgetSize==\"large\"}"
+    }
     ],
-    "actions": [
-        {
-            "type": "Action.Execute",
-            "title": "Increment",
-            "verb": "inc"
-        }
-    ]
+   "actions": [
+    {
+      "type": "Action.Execute",
+      "title": "Increment",
+      "verb": "inc"
+    }
+  ]
 }
 ```
 
@@ -44,9 +54,12 @@ Windows widget UI and interaction are implemented using Adaptive Cards JSON. Eac
 
 ## Notes
 
-- Widgets support only the `Action.Execute` action type; the `verb` string is app-defined and sent to the provider's `OnActionInvoked` to indicate user intent.
+- `$host` properties are supplied by the Widgets Board at runtime and are separate from the provider's data payload; adding a `widgetSize` field to the sample data doesn't set `$host.widgetSize`.
 - Data binding uses the Adaptive Cards Template Language (`${...}`, `$when` for conditional layout) against the data payload set via `WidgetUpdateRequestOptions.Data`.
-- The Adaptive Cards Designer's **Preview mode** simulates host behavior (e.g. `$when` conditionals); without it, all conditional elements render simultaneously.
+- `Action.Execute` is forwarded to the provider's `OnActionInvoked`; the `verb` string is app-defined. `Action.OpenUrl` navigates to a URL and doesn't invoke that callback.
+- When `$host.isUserContextAuthenticated` is false, only `Action.OpenUrl` is supported; don't offer `Action.Execute` interactions.
+- The Designer uses its own renderer and host options and doesn't supply Windows-specific `$host` values. Check `$host.widgetSize` conditions in the Widgets Board, for each supported size and theme.
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/widgets/widgets-create-a-template (docs commit 9faccce, page ms.date 10/27/2026; fetched 2026-12-23)
 
 ## Related
 

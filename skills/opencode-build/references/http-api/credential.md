@@ -16,7 +16,7 @@ Stored integration credentials: list, create, relabel, remove, and activate.
 | DELETE | `/api/credential/{credentialID}` | `credential.remove` | Remove credential |
 | POST | `/api/credential/{credentialID}/activate` | `credential.activate` | Activate credential |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -141,6 +141,7 @@ Activate a stored integration credential.
 ## Notes
 
 - `credential.list` returns every stored credential including its secret value; do not log or persist the response.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

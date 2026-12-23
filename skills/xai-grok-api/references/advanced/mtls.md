@@ -104,6 +104,7 @@ curl --write-out '%{http_code}\n' https://mtls.api.x.ai/v1/api-key \
 
 ## Notes
 
+- As of 2026-12-23 the examples on the official page use `mtls.api.grok.com`. This skill keeps `api.x.ai`: no official announcement of a host change, switch date or status of the old host was found in the release notes. Source: https://docs.grok.com/developers/advanced-api-usage/mtls.md
 - mTLS is an enterprise feature; contact support@x.ai to enable it.
 - You still need a valid API key on every request. mTLS is an additional layer, not a replacement.
 - Every request passes two checks: certificate verification (invalid or missing certificate: `403 Forbidden`) and API key verification (invalid or missing key: `401 Unauthorized`). Rate limits, billing and model access are identical to the standard endpoint.

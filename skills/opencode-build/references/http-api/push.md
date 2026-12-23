@@ -20,7 +20,7 @@ HTTP API operations for phone push notifications: registered phones, their level
 | DELETE | `/api/experimental/push/session/{sessionID}` | `experimental.push.session.remove` | Clear a session bell |
 | PUT | `/api/experimental/push/settings` | `experimental.push.settings.set` | Pause all notifications |
 
-Excerpt from openapi.json (v2.5.1), operation `experimental.push.get`:
+Excerpt from openapi.json (v2.6.7), operation `experimental.push.get`:
 
 ```json
   {
@@ -247,7 +247,7 @@ Request body (`application/json`, required): Push.Settings
 - Unstable API: every operation here is under `/api/experimental/` and the spec marks them as changing without compatibility guarantees.
 - Responses never include callback URLs or keys of the registered phones.
 - `$ref` schema names are defined under `components.schemas` of the OpenAPI document and are not expanded here.
-- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.5.1, tag `v2.5.1`, retrieved 2026-12-10); added after v2.3.0.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23); added after v2.3.0.
 
 ## Related
 

@@ -34,7 +34,6 @@ All props of `Line` are supported.
 
 ## Notes
 
-- `<Line>` is not covered by this skill yet.
 - The underlying three.js class API belongs to the `threejs` skill; `Canvas`, `useFrame` and `useThree` belong to the `react-three-fiber` skill.
 - Implementation checked against: <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Edges.tsx>, <https://github.com/pmndrs/drei/blob/v10.7.9/src/core/Line.tsx>
 - Source: https://github.com/pmndrs/drei/blob/v10.7.9/docs/abstractions/edges.mdx (v10.7.9, commit 66b9bda, retrieved 2026-12-23)
@@ -42,3 +41,4 @@ All props of `Line` are supported.
 ## Related
 
 - [Outlines](./outlines.md)
+- [Line](../shapes/line.md)

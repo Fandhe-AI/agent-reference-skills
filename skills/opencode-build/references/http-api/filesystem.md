@@ -17,7 +17,7 @@ Read, list, find, write, and watch files relative to a location.
 | POST | `/api/experimental/fs/watch` | `experimental.fs.watch` | Watch file |
 | DELETE | `/api/experimental/fs/watch` | `experimental.fs.unwatch` | Unwatch file |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -201,6 +201,7 @@ Request body (required, application/json): object `{ path: string }` (descriptio
 ## Notes
 
 - `experimental.fs.write` is not confined to the location and can write anywhere the server process can; use it only against a disposable or trusted directory.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
