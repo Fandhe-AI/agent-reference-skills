@@ -128,10 +128,12 @@ The `redact` option is intended as an initialization-time configuration option. 
 ## Notes
 
 - As of v10.4.0, redaction also works in the browser logger (feat(browser): add redaction support, PR #2396); the upstream note "Redaction is not supported in the browser #670" was removed.
-- Default censor value is `[Redacted]` when using the array form.
+- Default censor value is `[Redacted]` when using the array form, or when `censor` is unset or `undefined` in the object form. Setting `censor: undefined` does not remove the key; use `remove: true`.
 - Use the object form (`paths`, `censor`, `remove`) for custom censor strings or key removal.
 - Wildcard paths (`*`) are powerful but carry higher overhead than explicit paths.
 - Path strings must never come from user input for security reasons.
+- Source: https://github.com/pinojs/pino/blob/v10.4.0/lib/redaction.js (v10.4.0, retrieved 2026-12-23)
+- Source: https://github.com/pinojs/pino/blob/1cb7c3aeab6883cfa5b7ecdfc1cff6ecd590da40/docs/api.md (commit 1cb7c3a, retrieved 2026-12-23)
 
 ## Related
 

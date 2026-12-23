@@ -14,6 +14,7 @@ Pino 公式ドキュメントの全 API を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 対象: pino v10.4.0（GitHub タグ v10.4.0 / 2026-10-02、docs は同タグの docs/*.md と pino.d.ts）。
+例外は main の docs から補った 2 点: `redact` の `censor` の説明（commit 1cb7c3a）と、bundling の Next.js / `pino-pretty` 警告の節（commit 01b320a）。
 
 ## ディレクトリ構成
 
@@ -102,7 +103,7 @@ skills/pino/
 | redaction で機密情報をマスクしたい | features | [references/features/README.md](references/features/README.md) |
 | transport で出力先を切り替えたい、pino-pretty を使いたい | features | [references/features/README.md](references/features/README.md) |
 | 非同期ロギング・ブラウザ対応・diagnostics を調べたい | features | [references/features/README.md](references/features/README.md) |
-| webpack 等でバンドルしたい | features | [references/features/README.md](references/features/README.md) |
+| webpack 等でバンドルしたい、Next.js (`serverExternalPackages`) で transport が失敗する、`pino-pretty` が解決できない警告 | features | [references/features/README.md](references/features/README.md) |
 | ブラウザで使えない API（destination / transport / multistream）・isomorphic コード | features | [references/features/README.md](references/features/README.md) |
 | transport のレベルフィルタリング・複数 targets での formatters.level 制約 | features | [references/features/README.md](references/features/README.md) |
 | untrusted なオブジェクトをログに含めたい（トップレベルキー衝突） | api | [references/api/README.md](references/api/README.md) |

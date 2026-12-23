@@ -279,7 +279,7 @@ As an array, specifies paths that should have their values redacted from any log
 If an object is supplied, three options can be specified:
 
 - **`paths`** (Array): Required. An array of paths.
-- **`censor`** (String | Function | undefined): Optional. When a String, overwrites redacted keys. When `undefined`, the key is removed entirely. Can also be a mapping function with signature `(value, path) => redactedValue`. Default: `'[Redacted]'`
+- **`censor`** (String | Function): Optional. When a String, overwrites redacted keys. Leaving it unset or setting it to `undefined` applies the default censor. To remove the key entirely, use the `remove` option. Can also be a mapping function with signature `(value, path) => redactedValue`. Default: `'[Redacted]'`
 - **`remove`** (Boolean): Optional. Instead of censoring, remove both the key and the value. Default: `false`
 
 **WARNING**: Never allow user input to define redacted paths.
@@ -497,6 +497,12 @@ const parent = require('pino')({ onChild: (instance) => {
 // `onChild` will now be executed with the new child.
 parent.child(bindings)
 ```
+
+## Notes
+
+- The v10.4.0 `docs/api.md` says that `censor: undefined` removes the key. The v10.4.0 implementation applies the default censor instead; the text on this page follows the implementation and the later upstream fix.
+- Source: https://github.com/pinojs/pino/blob/v10.4.0/lib/redaction.js (v10.4.0, retrieved 2026-12-23)
+- Source: https://github.com/pinojs/pino/blob/1cb7c3aeab6883cfa5b7ecdfc1cff6ecd590da40/docs/api.md (commit 1cb7c3a, retrieved 2026-12-23)
 
 ## Related
 
