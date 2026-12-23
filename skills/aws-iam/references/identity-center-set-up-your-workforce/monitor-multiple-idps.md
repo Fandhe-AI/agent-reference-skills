@@ -16,7 +16,7 @@ On the **Identity source** tab, the **Identity providers** table shows a status 
 
 ### Logging with CloudTrail
 
-AWS CloudTrail records which IdP authenticated each sign-in and which IdP made each provisioning request. To view these events, open **Event history** in the AWS CloudTrail console in the Region of your IAM Identity Center instance, and filter by **Event source** `signin.amazonaws.com`.
+AWS CloudTrail records which IdP authenticated each sign-in and which IdP made each provisioning request. To view these events, open **Event history** in the AWS CloudTrail console in the Region of your IAM Identity Center instance, and filter by **Event source** `signin.amazonaws.com` for sign-in events, or by **Event source** `identitystore-scim.amazonaws.com` for SCIM provisioning events.
 - Find the IdP that authenticated a sign-in – In the `CredentialVerification` event, `IdentityProviderId` identifies the IdP. To match the ID to an IdP, open each IdP's details page in the IAM Identity Center console and compare it with the ID shown there.
 - See the full sign-in sequence – Find the `UserAuthentication` event that has the same `AuthWorkflowID`.
 - Find the IdP that made a provisioning request – SCIM events show which IdP's provisioning configuration made each request.
@@ -69,6 +69,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/monitor-multiple-idps.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/monitor-multiple-idps.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sign-in-events-examples.html (retrieved 2026-12-24): the source page has no code, so a snippet from a related page of this skill is borrowed; it is an example of the `CredentialVerification` event with the `IdentityProviderId` and `AuthWorkflowID` fields that the page describes.
+- Corrected from the official docs: the source says to filter by **Event source** `signin.amazonaws.com` for both sign-in and provisioning events; https://docs.aws.amazon.com/singlesignon/latest/userguide/scim-logging-using-cloudtrail.html and https://docs.aws.amazon.com/singlesignon/latest/userguide/logging-using-cloudtrail.html (retrieved 2026-12-24) show that SCIM events have the event source `identitystore-scim.amazonaws.com`, so that filter excludes them.
 
 ## Related
 
@@ -76,3 +77,4 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sig
 - [Connect multiple external identity providers](./connect-multiple-idps.md)
 - [Understanding IAM Identity Center sign-in events](../identity-center-security/understanding-sign-in-events.md)
 - [Logging IAM Identity Center API calls with AWS CloudTrail](../identity-center-security/logging-using-cloudtrail.md)
+- [Logging IAM Identity Center SCIM API calls with AWS CloudTrail](../identity-center-security/scim-logging-using-cloudtrail.md)
