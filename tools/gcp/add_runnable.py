@@ -35,6 +35,10 @@ except (OSError, ValueError) as e:
 _ORG_SCOPED_GROUP = re.compile(r'gcloud network-security (?:org-address-groups|security-profile-groups|security-profiles|operations)\b')
 
 
+_PROJECT_SCOPED_GROUP = re.compile(r'gcloud (?:network-security (?:address-groups|intercept-deployments|intercept-endpoint-groups|mirroring-deployments|'
+                                   r'mirroring-endpoint-groups)|network-connectivity transports|network-management vpc-flow-logs-configs)\b')
+
+
 def _block_mode(full):
     env = _os_bm.environ.get('GCP_BLOCK_MODE_ALL')
     if env:
@@ -47,6 +51,10 @@ def _block_mode(full):
         if (key == b or key.startswith(b + ' ') or (k.endswith('*') and key.startswith(b))) and len(b) > len(best.rstrip('*')):
             best = k
     mode = BLOCK_MODES[best] if best else 'default'
+    if mode == 'noproj' and _PROJECT_SCOPED_GROUP.match(key):
+        rest = key[len(best[:-1]):].split()
+        if rest and _mutating(rest[0]):
+            return 'default'  # 作用先がプロジェクトのグループは、変更系の例の --project を外さない
     if mode == 'norewrite' and best.endswith('*'):
         # norewrite のグループでも、変更系の例は対象の保護（プロジェクトと ID の明示）を外さない。help の原文のままだと、コピーして実行したときに
         # core/project の同名リソースを変更・削除し得る。作用先が組織のグループは --project を足さない（noproj）
