@@ -55,7 +55,7 @@ GPT-Live session request body (`POST /v1/live/sessions`, channel created with `i
 ```json
 {
   "session": {
-    "model": "gpt-live-1"
+    "model": "gpt-live-1.1"
   },
   "transport": {
     "type": "webrtc",
