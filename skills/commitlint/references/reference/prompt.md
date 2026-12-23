@@ -183,3 +183,4 @@ issue 関連のステップは [`references-empty`](./rules.md) ルールに従�
 
 - Source: https://commitlint.js.org/reference/prompt (docs of v21.3.0, retrieved 2026-12-24). The `references-empty` / `body-empty` behaviour of the steps was added in v21.3.0 (`feat(cz-commitlint): follow references-empty in the footer prompt`, #5128).
 - The `messages` values in the configuration example are sample overrides, not the defaults. The defaults in the tables come from `@commitlint/cz-commitlint/src/store/defaultPromptConfigs.ts` at tag v21.3.0.
+- The `...` placeholder inside `rules` in the official configuration example is written as `// ...` here, because `...` alone is not valid JavaScript.

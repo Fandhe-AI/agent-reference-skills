@@ -135,3 +135,4 @@ console.log(config);
 - Source inconsistency: the docs declare `LoadOptions.cwd` as required, but it is optional in the implementation (`@commitlint/types/src/load.ts`).
 - Source inconsistency: the returned config also contains `formatter`, `ignores`, `defaultIgnores`, `plugins` and `prompt` (`@commitlint/load/src/load.ts`).
 - Source inconsistency: the parser options field of `ParserPreset` is `parserOpts`, not `opts` (`@commitlint/types/src/load.ts`).
+- The type block above omits the comments of `docs/api/load.md` and adds the `=` missing from its `type AsyncFunctionRule` declaration.
