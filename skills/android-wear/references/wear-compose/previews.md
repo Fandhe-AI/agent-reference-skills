@@ -6,8 +6,6 @@ Android Studio Compose Previews let you inspect Wear OS composables across watch
 
 Dependencies (`build.gradle.kts`):
 
-Adapted (not in the official docs): `wear-tooling-preview` is pinned to the stable 1.0.0 instead of the guide's 1.1.0-alpha01.
-
 ```kotlin
 dependencies {
     // Provides @WearPreview* multipreview annotations
@@ -16,7 +14,7 @@ dependencies {
 
     // Provides WearDevices constants
     // (such as WearDevices.SMALL_ROUND and WearDevices.LARGE_ROUND)
-    implementation("androidx.wear:wear-tooling-preview:1.0.0")
+    implementation("androidx.wear:wear-tooling-preview:1.1.0-alpha01")
 
     // Standard Compose preview support and interactive/animation inspection
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -198,7 +196,7 @@ Built-in multipreview annotations (package `androidx.wear.compose.ui.tooling.pre
 - For extra-large round displays (44mm-45mm watches, Ultra models at 240x240dp) pass a custom `spec:` string to `device`.
 - `EdgeButton` only appears when the list is scrolled to the bottom; in a `TransformingLazyColumn`, items morph height and rounded corners (`SurfaceTransformation`) near the curved edges, so preview scrolled states with `initialAnchorItemIndex` (e.g. `sampleMessages.lastIndex` for the bottom).
 - `ScreenScaffold` does not automatically hide its `scrollIndicator` during scroll capture (long screenshots / multi-frame screenshot tests, where `LocalScrollCaptureInProgress.current` is `true`); guard it with `!LocalScrollCaptureInProgress.current` or the scrollbar repeats on every stitched tile.
-- The guide's dependency block uses `compose-ui-tooling:1.8.0-beta01` and `wear-tooling-preview:1.1.0-alpha01`; the block above keeps the stable 1.0.0 for `wear-tooling-preview`. The stable Wear Compose release is 1.7.2; align production code on the stable versions.
+- The dependency block above follows the guide's versions (`compose-ui-tooling:1.8.0-beta01`, `wear-tooling-preview:1.1.0-alpha01`). The stable releases are Wear Compose 1.7.2 and `wear-tooling-preview` 1.0.0; align production code on the stable versions.
 - Source: https://developer.android.com/training/wearables/compose/previews (retrieved 2026-12-23)
 
 ## Related

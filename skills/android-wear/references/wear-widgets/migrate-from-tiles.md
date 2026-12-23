@@ -80,6 +80,7 @@ API mapping, ProtoLayout tiles → Remote Compose widgets:
 - Official migration sample: [Wear OS Samples — WearWidget](https://github.com/android/wear-os-samples/tree/main/WearWidget).
 - Reason to migrate: Wear Widgets share the Glance/Remote Compose stack used for mobile home-screen widgets going forward, giving more expressive, Compose-consistent UI than ProtoLayout; ProtoLayout tiles remain supported but are the legacy surface.
 - Source: https://developer.android.com/training/wearables/widgets/migration (retrieved 2026-12-23)
+- Source: https://developer.android.com/training/wearables/widgets/get_started (retrieved 2026-12-23; basis for the abbreviated single-service `<service>` XML above)
 
 ## Related
 
