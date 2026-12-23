@@ -91,6 +91,8 @@ browserify main.ts -p [ tsify --noImplicitAny ] > bundle.js
 
 Gulp (`gulp-typescript`):
 
+> Note: this example does not work with TypeScript 6.0 and later as written: it uses `out` (the older name of `outFile`), and `outFile` has been removed. Drop the `out` line to emit separate files, or use a bundler to produce a single file.
+
 ```js
 var gulp = require("gulp");
 var ts = require("gulp-typescript");
