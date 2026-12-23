@@ -2066,6 +2066,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudDataplexV1Partition.etag` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResult.linkedResource` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResult.snippets` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudDataplexV1SearchEntriesResultSnippets` (the schema; `deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudDataplexV1SearchEntriesResultSnippets.dataplexEntry` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://dataplex.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
