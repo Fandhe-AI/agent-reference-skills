@@ -43,15 +43,15 @@ origin pr thread --help
 | `status` | Show the pull requests relevant to you in a repository | `origin pr status` |
 | `view [target]` | Display a pull request, and optionally its diff, checks, comments, or agents | `origin pr view 13` |
 | `diff [target]` | View the diff for a pull request | `origin pr diff` |
-| `checks [target]` | Show CI status for a pull request | `origin pr checks` |
+| `checks [target]` | Show check status for a pull request | `origin pr checks` |
 | `requirements [target]` | Show what a pull request still needs before it can merge | `origin pr requirements` |
-| `watch [target]` | Wait until CI settles, the pull request merges, its head moves, or a comment matches | `origin pr watch` |
+| `watch [target]` | Wait until its checks settle, the pull request merges, its head moves, or a comment matches | `origin pr watch` |
 | `checkout [target]` | Fetch and check out the pull request branch | `origin pr checkout 13` |
 | `edit [target]` | Edit the title, body, base branch, labels, or reviewers | `origin pr edit -t "New title"` |
 | `ready [target]` | Mark a draft as ready for review | `origin pr ready` |
-| `reviewer` | List, request, and remove requested reviewers | `origin pr reviewer list` |
+| `reviewer` | List, request, and remove requested reviewers, and look up who can review | `origin pr reviewer list` |
 | `review [target]` | Add a review | `origin pr review --approve` |
-| `comment [target]` | Add, edit, or delete a discussion comment | `origin pr comment -b "LGTM"` |
+| `comment [target]` | Add a discussion or inline comment, or edit or delete one | `origin pr comment -b "LGTM"` |
 | `thread` | List, view, resolve, reopen, and reply to review threads | `origin pr thread list` |
 | `merge [target]` | Merge a pull request, or a stack up to and including it | `origin pr merge` |
 | `close [target]` | Close a pull request | `origin pr close` |
@@ -72,7 +72,7 @@ origin pr thread --help
 | `-B, --base <branch>` | Branch you want your code merged into (default: the `--stack-on` parent's head branch, else the repo default branch) |
 | `--stack-on <target>` | Stack the new pull request on an existing one, by number or branch |
 | `-l, --label <name>` | Add a label by name. Repeatable or comma-separated |
-| `-r, --reviewer <reviewer>` | Request a review by email, `org/team` slug, or ID as `origin pr reviewer list` prints it. Repeatable or comma-separated |
+| `-r, --reviewer <reviewer>` | Request a review by email, `org/team` slug, full name of a person, team, or bot, or ID (`user_…`, `grp_…`, `sa_…`). Repeatable or comma-separated |
 | `--push` | Push the head branch without prompting when it isn't on the remote yet |
 | `--remote <remote>` | Remote to push to when the head branch isn't on the remote (default: `origin`) |
 | `--status <status>` | Initial status: `draft` or `open` (default: `open`) |
@@ -116,7 +116,8 @@ origin pr thread --help
 | Command | Option | Description |
 | --- | --- | --- |
 | `view` | `--diff` | Show the collected patch diff for the selected version |
-| `view` | `--checks` | Include the mergeability and CI summary and, for an open or draft pull request, what it still needs from reviewers |
+| `view` | `--checks` | Include the mergeability and check summary and, for an open or draft pull request, what it still needs from reviewers |
+| `view` | `--timeline` | Show the timeline: who closed, reopened, renamed, labeled, or requested review, and when |
 | `view` | `-c, --comments` | Show comments and reviews, with per-thread resolution state |
 | `view` | `--agents` | Show the cloud agents attached to the pull request |
 | `view` | `--name-only` | With `--diff`, print only the changed file paths |
@@ -141,7 +142,7 @@ origin pr thread --help
 | --- | --- |
 | `--until <condition>` | `checks` (default), `merged`, `head:<sha>`, or `comment:<regex>`. `comment:` also matches comments posted before the watch started |
 | `--timeout <seconds>` | Give up after this many seconds |
-| `-f, --follow` | Keep streaming until you press Ctrl-C instead of exiting when CI settles or the pull request merges or closes |
+| `-f, --follow` | Keep streaming until you press Ctrl-C instead of exiting when checks settle or the pull request merges or closes |
 | `--json <fields>` | Print one object describing how the watch ended: `outcome`, `exitCode`, `status`, `headSha`, `checks`, `comment` |
 
 ### Checkout, edit, and lifecycle
@@ -163,7 +164,7 @@ origin pr thread --help
 | `edit` | `--clear-stack` | Remove this pull request's stack parent. Don't use it after a parent merges, because it splits the stack |
 | `edit` | `--add-label <name>` | Add a label by name. Repeatable |
 | `edit` | `--remove-label <name>` | Remove a label by name. Repeatable |
-| `edit` | `--add-reviewer <reviewer>` | Request a review from a user by email or a team by `org/team` slug. Repeatable or comma-separated |
+| `edit` | `--add-reviewer <reviewer>` | Request a review by email, `org/team` slug, full name, or ID. Repeatable or comma-separated |
 | `ready` | `--undo` | Convert the pull request back to a draft |
 | `close` | `-c, --comment <body>` | Leave a closing comment |
 | `reopen` | `-c, --comment <body>` | Add a reopening comment |
@@ -194,6 +195,8 @@ origin pr thread --help
 | `reviewer list [target]` | List the reviewers requested on a pull request | `origin pr reviewer list` |
 | `reviewer request [target]` | Request reviews from users, teams, or service accounts. Re-requests existing reviewers | `origin pr reviewer request -r dana@acme.com` |
 | `reviewer remove [target]` | Remove requested reviewers | `origin pr reviewer remove -r acme/platform` |
+| `reviewer search <query>` | Find people, teams, and bots who can review, by part of a name or email | `origin pr reviewer search ada` |
+| `review dismiss <review-id> [target]` | Dismiss a submitted approval or request for changes | `origin pr review dismiss <review-id> -m "Fixed in the latest version"` |
 | `comment edit <comment-id>` | Replace the body of a comment you wrote | `origin pr comment edit <comment-id> -b "Fixed"` |
 | `comment delete <comment-id>` | Delete a comment | `origin pr comment delete <comment-id>` |
 
@@ -205,7 +208,13 @@ origin pr thread --help
 | `review` | `-b, --body <body>` | Review body text |
 | `review` | `-F, --body-file <path>` | Read the review body from a file. Use `-` for stdin |
 | `review` | `--change-version <number>` | Version being reviewed (default: latest) |
+| `review dismiss` | `-m, --message <reason>` | Why the review no longer applies. Required |
 | `comment` | `-b, --body <body>` | Comment body text |
+| `comment` | `--path <path>` | Inline comment on a file in the diff (alone, on the whole file) |
+| `comment` | `--line <number>` | With `--path`, the line (or last line of a range). Alias `--end-line` |
+| `comment` | `--start-line <number>` | With `--line`, first line of a range |
+| `comment` | `--side <side>` | With `--path`, `left` (base) or `right` (head, default) |
+| `comment` | `--change-version <number>` | Version to comment on (default: latest) |
 | `comment` | `-F, --body-file <path>` | Read the comment body from a file. Use `-` for stdin |
 | `comment` | `--attach <path>` | Attach a local image or video to the comment. Repeatable, up to 50 |
 | `comment` | `--edit-last` | Edit your newest discussion comment |
@@ -215,7 +224,7 @@ origin pr thread --help
 | `comment edit` | `-b, --body`, `-F, --body-file` | New comment body |
 | `comment delete` | `-y, --yes` | Skip the confirmation prompt |
 
-`reviewer request` and `reviewer remove` take `-r, --reviewer` (required): an email, an `org/team` slug, or an ID as `origin pr reviewer list` prints it (`user_…`, `grp_…`, `sa_…`).
+`reviewer request` and `reviewer remove` take `-r, --reviewer` (required): an email, an `org/team` slug, the full name of a person, team, or bot, or an ID (`user_…`, `grp_…`, `sa_…`); a name shared by several reviewers is refused. Review IDs for `review dismiss` start with `rev_` (from `origin pr view --comments` or `--json reviews`); a bot can dismiss only a review it wrote.
 
 ### Review threads
 
@@ -240,6 +249,8 @@ Thread IDs start with `cth_`.
 
 ## Notes
 
+- `origin pr requirements --json` takes `headSha`, `mergeability`, `gates`, `agenticOwners`, `codeReviewGates`, `approvals`, `ownerRules`, `reviewsOnRecord`; `origin pr view --checks` prints the same under `Review requirements:`. `origin pr watch` can show `Mergeable` and `Merge conflicts` as `not checked`.
+- `origin pr merge` also takes `--json <fields>` (`number`, `merged`, `mergedPrNumbers`, `mergeCommitSha`, `bypassedRules`; not with `--auto` / `--disable-auto`). A missing `Auto-merge:` line or `null` `autoMerge` means Origin withheld the state, not that auto-merge is off.
 - Pull request commands infer the repository from `ORIGIN_REPO`, then the `origin` git remote. Override with `-R, --repo`.
 - Pushing to the head branch snapshots a new version on its own; run `origin pr refresh` only when `origin pr view` or `origin pr checks` still report the previous head commit.
 - `origin pr checks` exits `0` when every check passed, `1` when a check failed or there are no checks, and `8` while checks are pending. `--watch` polls every 10 seconds.
@@ -247,7 +258,7 @@ Thread IDs start with `cth_`.
 - Free-text words and phrases aren't searchable yet in `origin pr search`; use qualifiers (e.g. `is:stacked`, `opened-by:agent`). Search reads one namespace at a time (`org:` or `repo:`); results are eventually consistent (about 30 seconds).
 - Merging `#N` in a stack lands every open pull request from the stack root through `#N` together, in one commit.
 - Scripts that gate on "all threads resolved" can use `origin pr thread list --unresolved --json id | jq length`.
-- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/origin/cli/reference/pull-requests (retrieved 2026-12-24)
 
 ## Related
 

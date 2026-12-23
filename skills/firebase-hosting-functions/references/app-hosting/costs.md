@@ -44,7 +44,7 @@ Formulas:
 | Cloud Logging storage | 50 GiB/project/month | $0.50/GiB |
 | Cloud Logging retention | 30 days | $0.01/GiB/month |
 | Secret Manager active versions | 6/month | $0.06/version/location |
-| Secret Manager access | 10,000 operations | $0.03/10,000 |
+| Secret Manager access | 10,000 operations/month | $0.03/10,000 |
 | Secret Manager rotation notifications | 3 | $0.05/rotation |
 | Cloud Storage standard storage | 5 GB-months | $0.020/GB/month |
 | Cloud Storage Class A operations | 5,000 | $0.005/1,000 |

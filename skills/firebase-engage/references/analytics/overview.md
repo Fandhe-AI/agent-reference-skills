@@ -35,7 +35,7 @@ logEvent(analytics, 'notification_received');
 | Cloud Messaging, In-App Messaging | No targeting, campaign metrics, audiences, or analytics labels |
 | Remote Config | No targeted configurations or personalization |
 | A/B Testing | Not usable |
-| Crashlytics (mobile) | No breadcrumb logs; see the note below |
+| Crashlytics (mobile) | No breadcrumb logs or velocity alerts, and no crash-free users on older SDK versions; see the note below |
 | BigQuery, Google Ads, AdMob | Analytics export and integrations stop |
 
 | Limit | Value |

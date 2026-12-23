@@ -16,7 +16,7 @@
 | Security review in your agent | Running Security Review from your agent with `/review-security` or `/review` before pushing | [security-review-run-in-agent.md](./security-review-run-in-agent.md) |
 | Vulnerability remediation (Vulnerability Scanner) | Scanning merged code on a schedule for existing vulnerabilities and fixing them | [vulnerability-remediation.md](./vulnerability-remediation.md) |
 | Remediation agents | Verifying scanner findings and opening fix PRs, including findings from other sources | [vulnerability-remediation-agents.md](./vulnerability-remediation-agents.md) |
-| Vulnerability Remediation API | Listing findings, requesting verifications and fixes, and tracking progress over REST | [vulnerability-remediation-api.md](./vulnerability-remediation-api.md) |
+| Vulnerability Remediation API | Listing and submitting findings, requesting verifications and fixes, and tracking progress over REST | [vulnerability-remediation-api.md](./vulnerability-remediation-api.md) |
 | PR routing and approval | Routing pull requests to reviewers and approving low-risk changes | [approval-agents.md](./approval-agents.md) |
 | Run Grok Build in your evals | Running Grok Build's agent loop inside your own eval harness with the SDK | [evals-sdk.md](./evals-sdk.md) |
 | Rollouts overview | Monitoring each pull request from review to production and reporting its health | [rollouts-overview.md](./rollouts-overview.md) |
