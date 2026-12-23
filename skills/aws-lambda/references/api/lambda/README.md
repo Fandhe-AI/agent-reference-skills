@@ -4,6 +4,7 @@
 |---|---|---|
 | `AddLayerVersionPermission` | Adds permissions to the resource-based policy of a version of an Lambda layer. | [operations-1.md](operations-1.md#addlayerversionpermission) |
 | `AddPermission` | Grants a principal permission to use a function. | [operations-1.md](operations-1.md#addpermission) |
+| `CancelDurableExecutionJob` | Cancels a job. | [operations-3.md](operations-3.md#canceldurableexecutionjob) |
 | `CheckpointDurableExecution` | Saves the progress of a durable function execution during runtime. | [operations-1.md](operations-1.md#checkpointdurableexecution) |
 | `CreateAlias` | Creates an alias for a Lambda Event Function version. | [operations-1.md](operations-1.md#createalias) |
 | `CreateCapacityProvider` | Creates a capacity provider that manages compute resources for Lambda Event Functions | [operations-1.md](operations-1.md#createcapacityprovider) |
@@ -11,6 +12,7 @@
 | `CreateEventSourceMapping` | Creates a mapping between an event source and an Lambda Event Function. | [operations-1.md](operations-1.md#createeventsourcemapping) |
 | `CreateFunction` | Creates a Lambda Event Function. | [operations-1.md](operations-1.md#createfunction) |
 | `CreateFunctionUrlConfig` | Creates a Lambda function URL with the specified configuration parameters. | [operations-1.md](operations-1.md#createfunctionurlconfig) |
+| `CreateLayer` | Creates an Lambda layer resource. | [operations-3.md](operations-3.md#createlayer) |
 | `DeleteAlias` | Deletes a Lambda Event Function alias. | [operations-1.md](operations-1.md#deletealias) |
 | `DeleteCapacityProvider` | Deletes a capacity provider. | [operations-1.md](operations-1.md#deletecapacityprovider) |
 | `DeleteCodeSigningConfig` | Deletes the code signing configuration. | [operations-1.md](operations-1.md#deletecodesigningconfig) |
@@ -21,6 +23,7 @@
 | `DeleteFunctionConcurrency` | Removes a concurrent execution limit from a Lambda Event Function. | [operations-1.md](operations-1.md#deletefunctionconcurrency) |
 | `DeleteFunctionEventInvokeConfig` | Deletes the configuration for asynchronous invocation for a function, version, or alias. | [operations-1.md](operations-1.md#deletefunctioneventinvokeconfig) |
 | `DeleteFunctionUrlConfig` | Deletes a Lambda function URL. | [operations-1.md](operations-1.md#deletefunctionurlconfig) |
+| `DeleteLayer` | Deletes an Lambda layer resource and all of its versions. | [operations-3.md](operations-3.md#deletelayer) |
 | `DeleteLayerVersion` | Deletes a version of an Lambda layer. | [operations-1.md](operations-1.md#deletelayerversion) |
 | `DeleteProvisionedConcurrencyConfig` | Deletes the provisioned concurrency configuration for a function. | [operations-1.md](operations-1.md#deleteprovisionedconcurrencyconfig) |
 | `DeleteResourcePolicy` | Deletes a resource-based policy from a Lambda resource. | [operations-1.md](operations-1.md#deleteresourcepolicy) |
@@ -30,6 +33,7 @@
 | `GetCodeSigningConfig` | Returns information about the specified code signing configuration. | [operations-1.md](operations-1.md#getcodesigningconfig) |
 | `GetDurableExecution` | Retrieves detailed information about a specific durable execution, including its current status, input payload, result ... | [operations-1.md](operations-1.md#getdurableexecution) |
 | `GetDurableExecutionHistory` | Retrieves the execution history for a durable execution, showing all the steps, callbacks, and events that occurred ... | [operations-1.md](operations-1.md#getdurableexecutionhistory) |
+| `GetDurableExecutionJob` | Returns details about a job, including its status. | [operations-3.md](operations-3.md#getdurableexecutionjob) |
 | `GetDurableExecutionState` | Retrieves the current execution state required for the replay process during durable function execution. | [operations-1.md](operations-1.md#getdurableexecutionstate) |
 | `GetEventSourceMapping` | Returns details about an event source mapping. | [operations-1.md](operations-1.md#geteventsourcemapping) |
 | `GetFunction` | Returns information about a Lambda Event Function or function version, with a link to download the deployment package ... | [operations-1.md](operations-1.md#getfunction) |
@@ -40,6 +44,7 @@
 | `GetFunctionRecursionConfig` | Returns your function's recursive loop detection configuration. | [operations-2.md](operations-2.md#getfunctionrecursionconfig) |
 | `GetFunctionScalingConfig` | Retrieves the scaling configuration for a Lambda Managed Instances function. | [operations-2.md](operations-2.md#getfunctionscalingconfig) |
 | `GetFunctionUrlConfig` | Returns details about a Lambda function URL. | [operations-2.md](operations-2.md#getfunctionurlconfig) |
+| `GetLayer` | Gets information about an Lambda layer resource, including its state and description. | [operations-3.md](operations-3.md#getlayer) |
 | `GetLayerVersion` | Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 ... | [operations-2.md](operations-2.md#getlayerversion) |
 | `GetLayerVersionByArn` | Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 ... | [operations-2.md](operations-2.md#getlayerversionbyarn) |
 | `GetLayerVersionPolicy` | Returns the permission policy for a version of an Lambda layer. | [operations-2.md](operations-2.md#getlayerversionpolicy) |
@@ -53,6 +58,7 @@
 | `ListAliases` | Returns a list of aliases for a Lambda Event Function. | [operations-2.md](operations-2.md#listaliases) |
 | `ListCapacityProviders` | Returns a list of capacity providers in your account. | [operations-2.md](operations-2.md#listcapacityproviders) |
 | `ListCodeSigningConfigs` | Returns a list of code signing configurations. | [operations-2.md](operations-2.md#listcodesigningconfigs) |
+| `ListDurableExecutionJobs` | Returns the jobs for a Lambda durable function, newest first. | [operations-3.md](operations-3.md#listdurableexecutionjobs) |
 | `ListDurableExecutionsByFunction` | Returns a list of durable executions for a specified Lambda function. | [operations-2.md](operations-2.md#listdurableexecutionsbyfunction) |
 | `ListEventSourceMappings` | Lists event source mappings. | [operations-2.md](operations-2.md#listeventsourcemappings) |
 | `ListFunctionEventInvokeConfigs` | Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. | [operations-2.md](operations-2.md#listfunctioneventinvokeconfigs) |
@@ -63,7 +69,7 @@
 | `ListLayerVersions` | Lists the versions of an Lambda layer. | [operations-2.md](operations-2.md#listlayerversions) |
 | `ListLayers` | Lists Lambda layers and shows information about the latest version of each. | [operations-2.md](operations-2.md#listlayers) |
 | `ListProvisionedConcurrencyConfigs` | Retrieves a list of provisioned concurrency configurations for a function. | [operations-2.md](operations-2.md#listprovisionedconcurrencyconfigs) |
-| `ListTags` | Returns a function, event source mapping, or code signing configuration's tags. | [operations-2.md](operations-2.md#listtags) |
+| `ListTags` | Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, ... | [operations-2.md](operations-2.md#listtags) |
 | `ListVersionsByFunction` | Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. | [operations-2.md](operations-2.md#listversionsbyfunction) |
 | `PauseDurableExecution` | Pauses a running durable execution. | [operations-3.md](operations-3.md#pausedurableexecution) |
 | `PublishLayerVersion` | Creates an Lambda layer from a ZIP archive. | [operations-3.md](operations-3.md#publishlayerversion) |
@@ -83,8 +89,9 @@
 | `SendDurableExecutionCallbackHeartbeat` | Sends a heartbeat signal for a long-running callback operation to prevent timeout. | [operations-3.md](operations-3.md#senddurableexecutioncallbackheartbeat) |
 | `SendDurableExecutionCallbackSuccess` | Sends a successful completion response for a callback operation in a durable execution. | [operations-3.md](operations-3.md#senddurableexecutioncallbacksuccess) |
 | `StopDurableExecution` | Stops a running or paused durable execution. | [operations-3.md](operations-3.md#stopdurableexecution) |
-| `TagResource` | Adds tags to a function, event source mapping, or code signing configuration. | [operations-3.md](operations-3.md#tagresource) |
-| `UntagResource` | Removes tags from a function, event source mapping, or code signing configuration. | [operations-3.md](operations-3.md#untagresource) |
+| `StopDurableExecutionsByFunction` | Starts a durable execution job that stops the durable executions of a Lambda durable function that match the filters. | [operations-4.md](operations-4.md#stopdurableexecutionsbyfunction) |
+| `TagResource` | Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, ... | [operations-3.md](operations-3.md#tagresource) |
+| `UntagResource` | Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, ... | [operations-3.md](operations-3.md#untagresource) |
 | `UpdateAlias` | Updates the configuration of a Lambda Event Function alias. | [operations-3.md](operations-3.md#updatealias) |
 | `UpdateCapacityProvider` | Updates the configuration of an existing capacity provider. | [operations-3.md](operations-3.md#updatecapacityprovider) |
 | `UpdateCodeSigningConfig` | Update the code signing configuration. | [operations-3.md](operations-3.md#updatecodesigningconfig) |
@@ -93,5 +100,6 @@
 | `UpdateFunctionConfiguration` | Modifies the version-specific settings of a Lambda Event Function. | [operations-3.md](operations-3.md#updatefunctionconfiguration) |
 | `UpdateFunctionEventInvokeConfig` | Updates the configuration for asynchronous invocation for a function, version, or alias. | [operations-3.md](operations-3.md#updatefunctioneventinvokeconfig) |
 | `UpdateFunctionUrlConfig` | Updates the configuration for a function URL of a Lambda Event Function. | [operations-3.md](operations-3.md#updatefunctionurlconfig) |
+| `UpdateLayer` | Updates the description of an Lambda layer resource. | [operations-4.md](operations-4.md#updatelayer) |
 | Data types (shapes-1) | Structures, unions, enums and errors referenced by the operations of `lambda`. | [shapes-1.md](shapes-1.md) |
 | Data types (shapes-2) | Structures, unions, enums and errors referenced by the operations of `lambda`. | [shapes-2.md](shapes-2.md) |
