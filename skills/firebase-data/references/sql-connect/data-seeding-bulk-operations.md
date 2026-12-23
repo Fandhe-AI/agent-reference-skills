@@ -147,7 +147,7 @@ const resp = await dc.insertMany("movie" /*table name*/, data);
 - These mutations have no name and no `@auth`. Run them as an administrator, and do not put them in a connector.
 - The users in the nested examples must exist first.
 - Leave out the foreign key of the parent (`movieId`) in nested rows; it is filled in.
-- `upsertMany` restores changed rows but does not remove added ones. For a clean state, use `movie_deleteMany(all: true)` before the insert. **This deletes every row**, so run it only against the emulator.
+- `upsertMany` restores changed rows but does not remove added ones. To remove added test rows, name them: `movie_deleteMany(where: { id: { in: ["..."] } })`. The official page also names a variant that deletes every row. To start from an empty database, reset the emulator data instead. See [Local emulator](./data-connect-emulator-suite.md).
 - If the schema has required fields such as `imageUrl`, add them to the data.
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/mutation (`_insertMany` and `_deleteMany`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/input_object (fields of a join table, retrieved 2026-12-23)

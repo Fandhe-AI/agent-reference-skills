@@ -8,10 +8,13 @@ Generate schemas and operations from a description: with Gemini in the console a
 
 ## Signature / Usage
 
-Skills for a coding agent:
+Skills for a coding agent. List them, read the ones you need in the repository, then install them by name:
+
+Adapted (not in the official docs): the official command installs every skill without a confirmation (`--skill "*" -y`). Here you choose one skill and confirm it.
 
 ```bash
-npx skills add firebase/agent-skills --skill "*" -y
+npx skills add firebase/agent-skills --list
+npx skills add firebase/agent-skills --skill SKILL_NAME
 ```
 
 A generated query, for "Return the top five movies of 2022, in descending order by rating":

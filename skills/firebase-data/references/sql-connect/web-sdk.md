@@ -61,13 +61,21 @@ const { data } = await executeMutation(createMovieRef({
 
 ### Emulator
 
-Adapted (not in the official docs): `getDataConnect` is imported.
+Adapted (not in the official docs): `getDataConnect` is imported, and the app is initialized and passed to it.
 
 ```js
+import { initializeApp } from 'firebase/app';
 import { connectDataConnectEmulator, getDataConnect } from 'firebase/data-connect';
 import { connectorConfig } from '@dataconnect/generated';
 
-const dataConnect = getDataConnect(connectorConfig);
+// TODO: Replace the following with your app's Firebase project configuration
+const firebaseConfig = {
+  //...
+};
+
+const app = initializeApp(firebaseConfig);
+
+const dataConnect = getDataConnect(app, connectorConfig);
 connectDataConnectEmulator(dataConnect, 'localhost', 9399);
 
 // Make calls from your app
@@ -226,7 +234,7 @@ export class MovieListComponent {
 
 ## Notes
 
-- Call `initializeApp` first. `getDataConnect` is only needed for the emulator or for settings.
+- Call `initializeApp` first. `getDataConnect` is only needed for the emulator or for settings. `getDataConnect(connectorConfig)` is valid too and uses the default app.
 - `queryRef` is a reference such as `listMoviesRef()`. `QueryFetchPolicy` is exported by `firebase/data-connect`.
 - `getOldestMovie` stands for a query that selects `movies(orderBy: [{releaseYear: ASC}], limit: 1) { originalAspectRatio }`.
 - Changing the cache settings needs a new SDK generation.

@@ -74,7 +74,7 @@ references/
 | インデックス・料金 | firestore | [README](references/firestore/README.md)（query-data-index-overview / pricing） |
 | Security Rules の見直し・テスト | firestore | [README](references/firestore/README.md)（security-*） |
 | Cloud Functions トリガー | firestore | [README](references/firestore/README.md)（extend-with-functions*） |
-| 集計・カウンター・プレゼンス・生成 AI | firestore | [README](references/firestore/README.md)（solutions-*） |
+| 集計・カウンター・プレゼンス・生成 AI | firestore | [README](references/firestore/README.md)（solutions / solutions-*） |
 | クイックスタート・コンソール・DB 選択 | firestore | [README](references/firestore/README.md)（quickstart / using-console / standard-edition / rtdb-vs-firestore） |
 | 規模拡大・シャーディング・コレクション削除 | firestore | [README](references/firestore/README.md)（real-time_queries_at_scale / solutions-shard-timestamp / solutions-delete-collections） |
 | 位置検索・ベクトル検索・Firestore Lite・ロール認可 | firestore | [README](references/firestore/README.md)（solutions-geoqueries / vector-search / solutions-firestore-lite / solutions-role-based-access） |
@@ -101,6 +101,7 @@ references/
 | SQL Connect の Cloud SQL・IAM・料金・監査ログ | sql-connect | [README](references/sql-connect/README.md)（manage-services-and-databases / iam-configuration / pricing / cloud-audit-logs） |
 | SQL Connect の認可と式 | sql-connect | [README](references/sql-connect/README.md)（authorization-and-security / cel-reference） |
 | SQL Connect をサーバーから操作 | sql-connect | [README](references/sql-connect/README.md)（admin-sdk / data-seeding-bulk-operations） |
+| SQL Connect の AI 支援（Gemini・MCP サーバー・エージェントスキル） | sql-connect | [README](references/sql-connect/README.md)（ai-assistance） |
 | Rules の言語と挙動・基本形 | rules | [README](references/rules/README.md)（overview / rules-language / rules-behavior / basics） |
 | 認証連携・データ検証・危険な設定 | rules | [README](references/rules/README.md)（rules-and-auth / data-validation / insecure-rules） |
 | Rules の管理とデプロイ | rules | [README](references/rules/README.md)（get-started / manage-deploy） |

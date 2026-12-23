@@ -10,8 +10,10 @@ From an empty directory to a React app that reads data from Cloud SQL.
 
 ### 1. Set up the project
 
+Adapted (not in the official docs): the CLI version is pinned.
+
 ```bash
-npm install -g firebase-tools
+npm install -g firebase-tools@16.0.1
 firebase init dataconnect
 ```
 
@@ -85,25 +87,29 @@ firebase deploy --only dataconnect
 
 Add sample data:
 
+Adapted (not in the official docs): the CLI version is pinned instead of `@latest`.
+
 ```bash
-npx -y firebase-tools@latest \
+npx -y firebase-tools@16.0.1 \
   dataconnect:execute dataconnect/seed_data.gql
 ```
 
 Generate the SDK:
 
+Adapted (not in the official docs): the CLI version is pinned instead of `@latest`.
+
 ```bash
-npx -y firebase-tools@latest dataconnect:sdk:generate
+npx -y firebase-tools@16.0.1 dataconnect:sdk:generate
 ```
 
 ### 5. React app
 
-Adapted (not in the official docs): `firebase` is limited to version 12. See Notes.
+Adapted (not in the official docs): `firebase` is limited to version 12, and the CLI version is pinned instead of `@latest`. See Notes.
 
 ```bash
-npx -y firebase-tools@latest \
+npx -y firebase-tools@16.0.1 \
   apps:create web react-example
-npx -y firebase-tools@latest \
+npx -y firebase-tools@16.0.1 \
   apps:sdkconfig web \
   -o web-app/src/firebase-config.json
 cd web-app
