@@ -12,6 +12,7 @@
 | Fluent configuration presets (.lightweight() and .eval()) | `.lightweight()` and `.eval()` presets that return modified copies of a config | [config-presets.md](./config-presets.md) |
 | LocalAgentConfig fields reference | All keyword-only, Pydantic-validated fields of `LocalAgentConfig` | [local-agent-config-fields.md](./local-agent-config-fields.md) |
 | On-device models with LiteRTAgentConfig | Run `.litertlm` checkpoints on-device via LiteRT-LM, with no cloud API key | [local-models-litert.md](./local-models-litert.md) |
+| NVIDIA TensorRT-RTX backend for LiteRTAgentConfig (preview) | Run `LiteRTAgentConfig` on NVIDIA RTX GPUs with `backend="npu"`, nightly packages, and MTP speculative decoding | [local-models-tensorrt-rtx.md](./local-models-tensorrt-rtx.md) |
 | External OpenAI-compatible servers with LocalOpenAIAgentConfig | Connect to Ollama, LM Studio, or vLLM through an OpenAI-compatible Chat Completions API | [local-models-openai-compatible.md](./local-models-openai-compatible.md) |
 | System instructions and personas | Customize `system_instructions` with a string, `TemplatedSystemInstructions`, or `CustomSystemInstructions` | [system-instructions.md](./system-instructions.md) |
 | AgentBehavior and slash commands | Tune planning, autonomy, and prompt size with `AgentBehavior`, and trigger `/plan` via `types.SlashCommand` | [agent-behavior.md](./agent-behavior.md) |

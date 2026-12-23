@@ -117,7 +117,7 @@ Configure Agent View and shared-server defaults in `/settings` (alias `/config`)
 | **Rendering Mode** (`altScreenMode`) | string | `"default"` | `"default"` renders single chats inline and uses full-screen mode while Agent View is open; `"always"` uses full-screen mode everywhere. |
 | **Copy on Select** (`copyOnSelect`) | boolean | `true` | Copies text to the clipboard when you release a mouse drag in full-screen mode. |
 | **Notifications** (`notifications`) | boolean | `false` | Rings the terminal bell and shows a desktop notification when a session needs input or finishes while unfocused. |
-| **Color Scheme** (`colorScheme`) | string | `"terminal"` | Sets the color palette used by both Agent View and the single-conversation view. See Custom themes. |
+| **Color Scheme** (`colorScheme`) | string | `"terminal"` | Sets the color palette used by both Agent View and the single-conversation view. See [Custom themes](../customize/themes-cli.md). |
 
 Example `~/.gemini/antigravity-cli/settings.json` that starts bare `agy` sessions in Agent View, attaches single-conversation launches (such as `agy -c` or `agy -i`) to a running shared server, and enables notifications:
 
