@@ -30,7 +30,7 @@ npm create cloudflare@latest -- --platform=pages
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). The page now opens by recommending Workers Builds for new Git-connected web applications.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages). The page now opens by recommending Workers Builds for new Git-connected web applications.
 - For environment-variable overrides of default language and tool versions (such as Node.js), the page now points to the build image page, "Override default versions" (it no longer points to the Hexo guide).
 - A Git-integrated project cannot be switched to Direct Upload later, but automatic deployments can be disabled and Wrangler used.
 - The GitHub repository list only includes repositories that your GitHub user can access (see the GitHub integration page, repository access).

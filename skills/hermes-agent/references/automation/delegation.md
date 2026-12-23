@@ -73,10 +73,10 @@ delegation:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13)
-- Subagents know nothing: pass everything needed in `goal` / `context`. `context` and `goal` arrive as the subagent's first user message, context first, kept verbatim through context compression; its system prompt carries nothing task-specific, so subagents of one parent share an identical prompt prefix and can read each other's prompt cache. If the parent has a workspace, the child's system prompt embeds project context files (`.hermes.md` > AGENTS.md chain > CLAUDE.md > `.cursorrules`; SOUL.md excluded), each capped at `context_file_max_chars` or 20,000 characters when unset.
+- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- Subagents know nothing: pass everything needed in `goal` / `context`. `context` and `goal` arrive as the subagent's first user message, context first, kept verbatim through context compression; its system prompt carries nothing task-specific, so subagents of one parent (and, with v1.0.8 named routes that set `instructions`, subagents on one route) share an identical prompt prefix and can read each other's prompt cache. If the parent has a workspace, the child's system prompt embeds project context files (`.hermes.md` > AGENTS.md chain > CLAUDE.md > `.cursorrules`; SOUL.md excluded), each capped at `context_file_max_chars` or 20,000 characters when unset.
 - `output_schema`: child gets one bounded correction turn on validation failure; result gains `schema_valid` and, on failure, `schema_errors` / `schema_note` while keeping `status: completed` with the raw text in `summary`.
-- Blocked for leaf subagents: `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage` (named `cronjob` in v0.23.1). A child above the leaf depth keeps `delegate_task` when `max_spawn_depth` is 2 or more. Both roles keep `execute_code`.
+- Blocked for leaf subagents: `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage` (named `cronjob` in v0.23.1), `desktop_project` (v1.0.8). A child above the leaf depth keeps `delegate_task` when `max_spawn_depth` is 2 or more. Both roles keep `execute_code`.
 - Resolution order for children: `delegation.base_url` (unless `delegation.provider` is a native-SDK provider: `bedrock`, `vertex`, `google`, `google-genai`), then `delegation.provider`, else parent provider and credential pool; `delegation.model` applies in all cases (a `delegation.provider` with its own default model supplies it when `delegation.model` is empty). A pinned child never falls back to the global fallback chain.
 - Background process lifetime: a child's background processes die when it finishes (unless started with `persist_on_release=true`); use `process_manage(action="wait" | "kill" | "handoff", ...)` (handoff up to 3 per child) before returning. Unread results are attached as `unread_completions`; still-running ones named in `orphaned_processes`.
 - Timeouts: no wall-clock cap by default; a stale-progress monitor (450s idle, 1200s inside a tool) interrupts frozen children and returns `status: "timeout"` with metadata (`timeout_seconds`, `timed_out_after_seconds`, `last_event_age`, `timeout_phase`). Background delegations also get a 120s grace and a terminal `stalled` event (`stalled_after_quiet_seconds`, `stall_threshold_seconds`, `stall_phase`, `stall_grace_seconds`). A `[delegation budget warning]` is steered at ~80% of an idle window. Zero-call timeouts write `~/.hermes/logs/subagent-timeout-<subagent_id>-<timestamp>.log` (config snapshot, toolsets, prompt and schema sizes, activity summary, stack traces).
@@ -110,6 +110,12 @@ delegation:
 ### Migration (v0.22 -> v0.23): cancellation wording
 
 - v0.22.2 listed Ctrl+C / Esc / the Stop button / an ACP cancel together with `/stop` as ending background children; v0.23.1 says those only end the turn and only `/stop` or session close/reset ends the children.
+
+### v1.0.8 additions
+
+- Named routes can set `instructions` (added to each child's system prompt) and `toolsets` (can only remove tools); if the route's provider has no sign-in, only its configured backups are tried.
+- `delegation.inherit_mcp_toolsets` (default `true`), `delegation.subagent_auto_approve` (default `false`; leave off for untrusted tasks), `delegation.max_summary_chars` (default 24,000; `0` removes the static cap).
+- A failed child wakes an unattended parent at most three times in a row.
 
 ## Related
 

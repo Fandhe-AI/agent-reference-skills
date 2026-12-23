@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service operations (rds) (part 2/8)
+# Amazon Relational Database Service operations (rds) (part 2/9)
 
 ## Signature / Usage
 
@@ -767,6 +767,7 @@ Request (`CreateIntegrationMessage`):
 | `Tags` | list<[Tag](shapes-3.md#tag)> | no |  |  |
 | `DataFilter` | string | no | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filtering options for the integration. For more information, see [Data filtering for Aurora zero-ETL integrations with Amazon Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.filtering.html) or [Data filtering for Amazon RDS zero-ETL integrations with Amazon Redshift](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/zero-etl.filtering.html). |
 | `Description` | string | no | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | no | length 1..2097152 | Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration. |
 
 Response (`Integration`):
 
@@ -780,14 +781,18 @@ Response (`Integration`):
 | `AdditionalEncryptionContext` | map<string, string> |  | The encryption context for the integration. For more information, see [Encryption context](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context) in the Amazon Web Services Key Management Service Developer Guide. |
 | `Status` | [IntegrationStatus](shapes-2.md#integrationstatus) |  | The current status of the integration. |
 | `Tags` | list<[Tag](shapes-3.md#tag)> |  |  |
+| `ErrorMessage` | string |  | A message describing any error that occurred for the integration. |
+| `IntegrationCreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `DataFilter` | string | length 1..25600; pattern `^[a-zA-Z0-9_ "\\\-$,*.:?+\/]*$` | Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. |
 | `Description` | string | length 0..1000; pattern `.*` | A description of the integration. |
+| `DataRules` | string | length 1..2097152 | Data rules for the integration, provided as a JSON string. |
 | `CreateTime` | timestamp |  | The time when the integration was created, in Universal Coordinated Time (UTC). |
 | `Errors` | list<[IntegrationError](shapes-2.md#integrationerror)> |  | Any errors associated with the integration. |
+| `Statistics` | [IntegrationStatistics](shapes-3.md#integrationstatistics) |  | Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration. |
 
 Errors: [`DBClusterNotFoundFault`](shapes-1.md#dbclusternotfoundfault), [`DBInstanceNotFoundFault`](shapes-1.md#dbinstancenotfoundfault), [`IntegrationAlreadyExistsFault`](shapes-2.md#integrationalreadyexistsfault), [`IntegrationConflictOperationFault`](shapes-2.md#integrationconflictoperationfault), [`IntegrationQuotaExceededFault`](shapes-2.md#integrationquotaexceededfault), [`KMSKeyNotAccessibleFault`](shapes-2.md#kmskeynotaccessiblefault)
 
-Example from the model (`smithy.api#examples` of `CreateIntegration`, lines 8038-8056 of the model file, verbatim): To create a zero-ETL integration
+Example from the model (`smithy.api#examples` of `CreateIntegration`, lines 9055-9073 of the model file, verbatim): To create a zero-ETL integration
 
 ```json
           {
@@ -1472,6 +1477,7 @@ Example from the model (`smithy.api#examples` of `DeleteDBInstance`, lines 14608
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/rds/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Interim update: the sections `CreateIntegration` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

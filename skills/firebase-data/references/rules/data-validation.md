@@ -186,6 +186,7 @@ service firebase.storage {
 - `allow write` also covers deletes, and the docs do not say what `request.resource` holds for a delete. If clients must delete files, add a separate `allow delete` condition and test it in the emulator.
 - Adapted: several official examples omit the `;` or a closing quote.
 - The Realtime Database rules examples keep the `//` comments and the strings that span lines as the official page writes them. They are rules files, not strict JSON, so a JSON parser rejects them.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (`create` / `update`) and https://firebase.google.com/docs/reference/security/storage (`resource == null`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/rules-behavior (`resource`, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/rules/data-validation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

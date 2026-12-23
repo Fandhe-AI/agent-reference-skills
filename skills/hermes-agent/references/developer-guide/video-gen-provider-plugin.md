@@ -90,13 +90,19 @@ Response keys: success (`success`, `video` URL or absolute path, `model`, `promp
 
 - Discovery: bundled `plugins/video_gen/<name>/`, user `~/.hermes/plugins/video_gen/<name>/` (opt-in via `plugins.enabled`), pip entry point `hermes_agent.plugins`. Active provider: `video_gen.provider`; `hermes tools` > Video Generation. No in-tree legacy backend.
 - One tool, two modalities; edit and extend are intentionally out of scope.
-- There is deliberately no `model` tool parameter: backend and model are user configuration. `generate()` still receives `model=` (the configured model). Model precedence: `<PROVIDER>_VIDEO_MODEL` env var, `video_gen.<provider>.model`, `video_gen.model` (when one of your IDs), `default_model()`.
+- There is deliberately no `model` tool parameter: backend and model are user configuration. `generate()` still receives `model=` (the configured model). Model precedence (v1.0.8): a nonblank `video_gen.model` from `config.yaml`, else the provider's `default_model()`; a `model` in the agent's tool call is ignored. For FAL, `default_model()` keeps the first nonblank of `FAL_VIDEO_MODEL`, `video_gen.fal.model` and the built-in default family, and an unknown nonblank selection returns `invalid_model` without submitting a job.
 - Always accept and ignore unknown `**kwargs` for forward compatibility. Use `success_response()` / `error_response()`; do not hand-roll the dict.
 - Model families (FAL pattern): one catalog entry per family; pick `text_endpoint` vs `image_endpoint` inside `generate()` depending on `image_url`.
 - The agent sees the active backend's `capabilities()` in the tool description, rebuilt when the user changes backend.
 - Add a smoke test under `tests/plugins/video_gen/test_<name>_plugin.py` (xAI and FAL tests show the pattern).
 - Local image paths never reach your `generate()`: the tool layer reads them through Hermes' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size.
-- Source: https://hermesagent.com/docs/developer-guide/video-gen-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/video-gen-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+
+### v1.0.8 additions
+
+- New optional parameters, shown only when the model's `capabilities()` declares them: `end_image_url`, `camera_motion`, `reference_image_urls`, `reference_video_urls`, `reference_audio_urls` (`supports_end_image`, `camera_motions`, `max_reference_*`, `max_inline_image_chars`).
+- Source video and driving audio: `video_url`, `source_request_id`, `audio_url`, declared with `video_input` / `audio_input` specs; `agent.video_gen_provider.check_media_request(caps, args)` validates a call.
+- Reference lists on FAL route to the reference-to-video endpoint and cannot be combined with `image_url`, `end_image_url` or `camera_motion`; limits differ between direct `FAL_KEY` and the Nous managed route, and unsupported input is refused, not dropped.
 
 ## Related
 

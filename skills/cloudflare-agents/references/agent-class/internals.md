@@ -113,12 +113,13 @@ Built-in tables / frames:
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `cf_agents_state` | SQL table | — | Stores state; state frames use `type: "cf_agent_state"` |
-| `cf_agents_queues` | SQL table | — | Queue tasks |
-| `cf_agents_schedules` | SQL table | — | Schedules; one DO alarm multiplexes them |
+| `cf_agents_jobs` | SQL table | — | Shared Lifecycle job queue: queue tasks and schedules; one DO alarm multiplexes schedules |
 | `cf_agents_runs` | SQL table | — | Fiber rows (see durable execution) |
 
 ## Notes
 
+- Queue tasks and schedules are stored in the shared [Lifecycle job queue](../runtime/job-queue.md) (`cf_agents_jobs`). Legacy `cf_agents_queues` and `cf_agents_schedules` rows are migrated and the old tables are dropped automatically. Use the SDK queue and schedule methods rather than querying internal tables directly.
+- Cron and interval schedules automatically reschedule themselves after execution, while one-time schedules are deleted.
 - The Durable Object constructor signature `(ctx: DurableObjectState, env: Env)` is fixed; instances are created through the namespace binding, never manually.
 - `Server.onStart` runs every time the DO starts (first creation, eviction, hibernation) before any `fetch` or RPC call.
 - `this.name` is available through partyserver but is not a perfect solution (workerd issue 2240).
@@ -129,7 +130,7 @@ Built-in tables / frames:
 - Sub-agents and `onFetchError`: the object that accepts the request or socket answers it. A failed HTTP request reaches the child's `onFetchError`; a failed WebSocket upgrade reaches the parent's, because the parent accepts the socket and passes the connection to the child, even when the child's `onConnect` threw. If `onBeforeSubAgent` throws, no `onFetchError` runs and the error reaches the caller of `fetch`. When the parent answers a child's failed upgrade, `error` is a copy that crossed from the child to the parent: same `name` and `message`, but `error instanceof MyError` is `false`; check `error.name` instead.
 - Because Agents are Durable Objects, DO storage, alarm and namespace API details live in the cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/). The snippets on the source page are illustrative, not best practice.
 - Class-field state does not survive eviction; keep durable data in `this.state`, `connection.state` or SQLite.
-- Source: https://developers.cloudflare.com/agents/agent-class/internals/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/agent-class/internals/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 
 ## Related
 

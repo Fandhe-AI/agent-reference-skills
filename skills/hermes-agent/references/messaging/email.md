@@ -48,7 +48,8 @@ hermes gateway
 - Proton Mail Bridge / local relays: use `imap_security: starttls`, `imap_tls_verify: false`, `EMAIL_IMAP_PORT=1143`, `EMAIL_SMTP_PORT=1025`.
 - Outgoing files: put `MEDIA:/path/to/file` in the reply. Replies are plain UTF-8 text.
 - Distinct from the bundled Himalaya email skill (terminal CLI mailbox management).
-- Source: https://hermesagent.com/docs/user-guide/messaging/email (pinned to v1.0.3, retrieved 2026-12-13)
+- The connection security keys also exist as `EMAIL_IMAP_SECURITY`, `EMAIL_SMTP_SECURITY`, `EMAIL_IMAP_TLS_VERIFY` and `EMAIL_SMTP_TLS_VERIFY` (disable verification only for loopback bridges).
+- Source: https://hermesagent.com/docs/user-guide/messaging/email (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

@@ -15,7 +15,7 @@ hermes doctor                             # "MiniMax OAuth (logged in, region=gl
 ```bash
 hermes config set model.default MiniMax-M2.7
 hermes config set model.provider minimax-oauth
-hermes --provider minimax-oauth
+hermes chat --provider minimax-oauth
 ```
 
 ```yaml
@@ -52,7 +52,7 @@ model:
 - Terminal refresh failure (HTTP 4xx, `invalid_grant`, `refresh_token_reused`, revoked) quarantines the refresh token locally; run `hermes auth add minimax-oauth` again.
 - Authorization timeout: re-run the login. State mismatch (possible CSRF): re-run, check for proxies modifying the response.
 - "Provider 'minimax-oauth' is set in config.yaml but no credentials were found": log in, or switch to `minimax` with an API key.
-- Source: https://hermesagent.com/docs/guides/minimax-oauth (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/minimax-oauth (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ## Related
 

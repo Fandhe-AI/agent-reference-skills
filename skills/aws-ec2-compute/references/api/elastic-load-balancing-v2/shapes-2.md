@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json
 ---
 
 # Elastic Load Balancing data types (elastic-load-balancing-v2) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `elastic-load-balancing-v2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json#L10917-L10930 (shape `UrlRewriteConfig`, lines 10917-10930 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json#L11001-L11014 (shape `UrlRewriteConfig`, lines 11001-11014 of the model file, verbatim):
 
 ```json
     "com.amazonaws.elasticloadbalancingv2#UrlRewriteConfig": {
@@ -28,6 +28,35 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
+
+### QuicCidEncryption
+
+- Kind: structure
+- Describes the QUIC connection ID encryption settings for a target group, including the secret that holds the encryption keys and the status of that secret.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `SecretArn` | string | no | length 1..2048 | The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing manages for you in Secrets Manager. Your targets read their encryption keys from this secret. |
+| `SecretStatus` | [QuicCidEncryptionSecretStatusEnum](shapes-2.md#quiccidencryptionsecretstatusenum) | no |  | The status of the secret. The possible values are:<br>- `active` – The secret is available for normal use and rotation.<br>- `impaired` – The load balancer can't rotate the secret. For the cause, see `Reason`. |
+| `Reason` | [QuicCidEncryptionSecretReasonEnum](shapes-2.md#quiccidencryptionsecretreasonenum) | no |  | The reason that the secret status is `impaired`. The possible values are:<br>- `Secret.AccessDenied` – Your keys are still readable and your connections are unaffected, but the load balancer can't rotate the secret. Restore access to the secret for Elastic Load Balancing.<br>- `Secret.Deleted` – The secret no longer exists, so your targets can't read keys. If the secret is still in its recovery window, restore it and then set a rotation schedule in Secrets Manager. Otherwise, create a new target group.<br>After you correct the condition, the status stays `impaired` until the next rotation. |
+
+### QuicCidEncryptionSecretReasonEnum
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `Secret.AccessDenied` |  |
+| `Secret.Deleted` |  |
+
+### QuicCidEncryptionSecretStatusEnum
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `active` |  |
+| `impaired` |  |
 
 ### Rule
 
@@ -107,7 +136,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/elastic-load-balancing-v2/service/2015-12-01/elastic-load-balancing-v2-2015-12-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -27,7 +27,7 @@ $ uv self version
 ```console
 $ uv self version
 $ uv --version      # Same output as `uv self version`
-$ uv -V             # Will not include the build commit and date
+$ uv -V             # Same output as `uv self version`
 ```
 
 ## Notes

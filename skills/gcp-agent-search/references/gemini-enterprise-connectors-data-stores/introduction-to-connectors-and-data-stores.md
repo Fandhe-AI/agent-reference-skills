@@ -84,6 +84,7 @@ To connect data sources that are in private preview, contact your Google account
 
 - Connect Confluence Data Center On-premises with data ingestion
 - Connect Jira Data Center On-premises with data ingestion
+- Connect Jira Service Management
 
 ## Options / Props
 
@@ -113,168 +114,240 @@ To connect data sources that are in private preview, contact your Google account
 
 | Data source | Value for `allowedDataSources` |
 |---|---|
+| Adobe | `adobe` |
+| Adobe Workfront | `adobe_workfront` |
 | AirOps | `airops` |
 | Airtable | `airtable` |
 | Aiwyn Tax | `aiwyn_tax` |
+| Alizé | `aliz` |
+| AllTrails | `alltrails` |
+| AODocs | `aodocs` |
+| Apollo | `apollo` |
 | Apollo GraphOS | `apollo_graphos` |
 | Asana | `asana` |
 | Atlan | `atlan_mcp` |
 | Attio | `attio` |
 | Autodesk Product Help | `autodesk_product_help` |
+| AWS Marketplace | `aws-marketplace` |
+| Bitly | `bitly` |
 | Blockscout | `blockscout` |
 | Box | `box` |
+| Calendly | `calendly` |
 | Campfire | `campfire` |
+| Canvas | `instructure_canvas` |
 | Cisco Workspaces | `cisco_workspaces` |
+| Clay | `clay` |
+| ClickUp | `clickup` |
+| ClinicalTrials.gov Explorer (by BLEN) | `clinicaltrials_gov_explorer_by_blen` |
+| Cloudflare Observability | `cloudflare_observability` |
+| Cohesity | `cohesity` |
 | CoinDesk | `coindesk` |
 | Confluence Cloud | `confluence` |
 | Confluence Data Center | `confluence_server` |
+| CourtListener | `courtlistener` |
+| Courtroom5 | `courtroom5` |
+| Crossbeam | `crossbeam` |
 | Crypto | `crypto` |
+| D\&B Commercial Graph | `dun_and_bradstreet` |
+| D\&B Finance Analytics | `d_b_finance_analytics` |
+| D\&B Risk Analytics | `d_b_risk_analytics` |
+| Daloopa | `daloopa` |
+| Datadog | `datadog` |
+| Descript | `descript` |
+| Dice | `dice` |
+| DirectBooker | `directbooker` |
+| DirectCase Legal Search | `directcase_legal_search` |
+| Docusign | `docusign` |
 | Dropbox | `dropbox` |
+| Dynamics 365 | `dynamics365` |
 | Egnyte | `egnyte` |
+| Everlaw | `everlaw` |
 | Excalidraw | `excalidraw` |
 | FactSet AI-Ready Data | `factset_ai_ready_data` |
+| Federal Register | `federal_register` |
+| Fibery | `fibery` |
 | Finnhub | `finnhub` |
+| Fiscal.ai | `fiscal_ai` |
+| Fiverr | `fiverr` |
 | Freshservice | `freshservice` |
 | Fullstory | `fullstory` |
+| Gamma | `gamma` |
 | GitHub | `github` |
 | GitLab | `gitlab` |
 | Globalping | `globalping` |
+| GoDaddy | `godaddy` |
+| GoodRx | `goodrx` |
 | Google Calendar | `google_calendar` |
+| Compute Engine | `google_compute_engine` |
 | Google Drive | `google_drive` |
 | Google Mail | `google_mail` |
+| Google Stitch | `googlestitch` |
 | Grafana | `grafana` |
 | Granted | `granted` |
 | Guru | `guru` |
+| Gusto | `gusto` |
+| Harvey | `harvey` |
 | Hex | `hex` |
 | HubSpot | `hubspot` |
 | Hugging Face | `huggingface` |
 | iManage platform | `imanage_platform` |
 | Intercom | `intercom` |
+| Invideo | `invideo` |
 | Jira Cloud | `jira` |
 | Jira Data Center | `jira_server` |
-| Linear | `linear` |
+| Kiwi | `kiwi` |
+| Kiwi.com | `kiwi_com` |
+| LegalZoom | `legalzoom` |
+| Linear | `linear_mcp` |
+| Linear (Legacy) | `linear` |
+| Lovable | `lovable` |
 | LumApps | `lumapps` |
+| Mailchimp | `mailchimp` |
+| MailerLite | `mailerlite` |
 | Mercury | `mercury_mcp` |
+| Mermaid Chart | `mermaid_chart` |
+| Microsoft 365 | `msft` |
 | Microsoft Entra ID | `azure_active_directory` |
 | Microsoft Learn | `microsoft_learn` |
 | Microsoft Outlook | `outlook` |
 | Microsoft Teams | `teams` |
 | Midpage | `midpage` |
+| Miro | `miro` |
 | Monday | `monday` |
+| MongoDB Atlas | `mongodb_atlas` |
+| Moody's | `moody_s` |
+| MSCI | `msci` |
+| MyGeotab | `mygeotab` |
 | NetDocuments | `netdocuments_us_vault` |
+| Nexla | `nexla_mcp_studio` |
+| Notch | `notch` |
+| Notion | `notion` |
 | Omni Analytics | `omni_analytics` |
 | OneDrive | `onedrive` |
 | Open Targets | `open_targets` |
+| Oracle NetSuite | `oracle_netsuite` |
 | PagerDuty | `pagerduty` |
+| PandaDoc | `pandadoc` |
+| Pendo | `pendo_mcp` |
 | pg-aiguide | `pg_aiguide` |
+| Pigment | `pigment` |
+| PitchBook Premium | `pitchbook_premium` |
+| Pylon | `pylon` |
 | Ramp | `ramp_mcp` |
 | Relativity | `relativity` |
+| S\&P Global - Adaptive Retrieval | `s_p_global_adaptive_retrieval` |
 | S\&P Global - Deterministic Retrieval | `s_p_global` |
 | Sanity | `sanity` |
+| Semrush | `semrush` |
+| ServiceM8 | `servicem8` |
 | ServiceNow | `servicenow` |
 | SharePoint | `sharepoint` |
 | Slack | `slack` |
 | Solve Intelligence | `solve_intelligence` |
 | Sourcegraph | `sourcegraph` |
 | Squarespace | `squarespace` |
+| Starburst | `starburst` |
 | Streak | `streak` |
 | Stripe | `stripe` |
-| Tavily | `tavily` |
-
-### Connectors by launch stage: public preview
-
-| Data source | Value for `allowedDataSources` |
-|---|---|
-| Adobe | `adobe` |
-| Adobe Workfront | `adobe_workfront` |
-| AllTrails | `alltrails` |
-| AWS Marketplace | `aws-marketplace` |
-| Bitly | `bitly` |
-| Calendly | `calendly` |
-| Clay | `clay` |
-| CMS Coverage | `healthcare_cms_coverage` |
-| Cohesity | `cohesity` |
-| CourtListener | `courtlistener` |
-| Courtroom5 | `courtroom5` |
-| Crossbeam | `crossbeam` |
-| Custom MCP Server | `custom_mcp` |
-| Descript | `descript` |
-| Dice | `dice` |
-| DirectBooker | `directbooker` |
-| Docusign | `docusign` |
-| D\&B Commercial Graph | `dun_and_bradstreet` |
-| D\&B Finance Analytics | `d_b_finance_analytics` |
-| D\&B Risk Analytics | `d_b_risk_analytics` |
-| Daloopa | `daloopa` |
-| Dynamics 365 | `dynamics365` |
-| Epic EHR | `epic` |
-| Fibery | `fibery` |
-| Fiscal.ai | `fiscal_ai` |
-| Gamma | `gamma` |
-| GoDaddy | `godaddy` |
-| Gong | `gong` |
-| Google Chat | `google_chat` |
-| Compute Engine | `google_compute_engine` |
-| Google Stitch | `googlestitch` |
-| ICD-10 Codes | `healthcare_icd10_cm` |
-| Invideo | `invideo` |
-| Kiwi | `kiwi` |
-| Kiwi.com | `kiwi_com` |
-| Lastminute | `lastminute` |
-| LegalZoom | `legalzoom` |
-| Lovable | `lovable` |
-| MailerLite | `mailerlite` |
-| Mermaid Chart | `mermaid_chart` |
-| Microsoft Outlook (OpenAPI) | `outlookopenapi` |
-| Miro | `miro` |
-| MongoDB Atlas | `mongodb_atlas` |
-| Moody's | `moody_s` |
-| MSCI | `msci` |
-| Nexla | `nexla_mcp_studio` |
-| Notion | `notion` |
-| NPPES NPI Registry | `healthcare_nppes_npi` |
-| Oracle NetSuite | `oracle_netsuite` |
-| PandaDoc | `pandadoc` |
-| Pendo | `pendo_mcp` |
-| Pendo EU | `pendo_mcp_eu` |
-| Pendo Japan | `pendo_mcp_jpn` |
-| Pylon | `pylon` |
-| RxNorm Drug Vocabulary | `healthcare_rxnorm` |
-| S\&P Global - Adaptive Retrieval | `s_p_global_adaptive_retrieval` |
-| Salesforce | `salesforce` |
-| ServiceM8 | `servicem8` |
-| Shopify | `shopify` |
-| Smartsheet | `smartsheet` |
-| Starburst | `starburst` |
+| Supabase | `supabase` |
 | Superhuman Mail | `superhuman_mail` |
 | Supermetrics | `supermetrics` |
-| Supabase | `supabase` |
 | SurveyMonkey | `surveymonkey` |
+| Syntheia | `syntheia` |
 | Taskrabbit | `taskrabbit` |
+| Tavily | `tavily` |
+| Trellis Law | `trellis_law` |
 | Trivago | `trivago` |
 | Twilio Docs | `twilio_docs` |
-| Vanta | `vanta` |
 | Viator | `viator` |
 | Webex Meetings | `webex_meetings` |
 | Windsor.ai | `windsor` |
 | Wix | `wix` |
+| Workday | `workday` |
 | Wrike | `wrike` |
 | Zapier | `zapier` |
-| Zendesk | `zendesk` |
 | Zoho Books | `zohobooks` |
 | Zoho CRM | `zohocrm` |
 | Zoho Desk | `zohodesk` |
 | Zoho Projects | `zohoprojects` |
 | ZoomInfo | `zoominfo` |
 
+### Connectors by launch stage: public preview
+
+| Data source | Value for `allowedDataSources` |
+|---|---|
+| AlloyDB | `alloydb` |
+| Alteryx | `alteryx` |
+| Apify | `apify` |
+| Ashby | `ashby` |
+| Audioscrape | `audioscrape` |
+| Base44 | `base44` |
+| Bigdata.com | `bigdata_com` |
+| BigQuery | `bigquery_mcp` |
+| Brisk Teaching | `brisk_teaching` |
+| Circleback | `circleback` |
+| Clarity AI | `clarity_ai` |
+| Clarivate IPOne CompuMark Trademarks | `clarivate_ipone_compumark_trademarks` |
+| Cloud SQL | `cloudsql` |
+| CMS Coverage | `healthcare_cms_coverage` |
+| Common Room | `common_room` |
+| Consensus | `consensus` |
+| Custom MCP Server | `custom_mcp` |
+| Customer.io | `customer_io` |
+| ElevenLabs | `elevenlabs` |
+| Epic EHR | `epic` |
+| Expensify | `expensify` |
+| Firecrawl | `firecrawl` |
+| Gong | `gong` |
+| Google Chat | `google_chat` |
+| Google Cloud CLI | `google_cloud_cli` |
+| Harmonic | `harmonic` |
+| Highspot | `highspot` |
+| ICD-10 Codes | `healthcare_icd10_cm` |
+| Lastminute | `lastminute` |
+| LDA Legal Data Hub | `lda_legal_data_hub` |
+| Legora | `legora` |
+| LILT Enterprise | `lilt_enterprise` |
+| Lumin | `lumin` |
+| LunarCrush | `lunarcrush` |
+| Microsoft Outlook (OpenAPI) | `outlookopenapi` |
+| Morningstar | `morningstar` |
+| n8n | `n8n` |
+| NPPES NPI Registry | `healthcare_nppes_npi` |
+| Optiq Bridge US | `optiq_bridge_us` |
+| Patlytics Patent Search | `patlytics_patent_search` |
+| Pendo EU | `pendo_mcp_eu` |
+| Pendo Japan | `pendo_mcp_jpn` |
+| Plaud | `plaud` |
+| Quantum Metric | `quantum_metric` |
+| RxNorm Drug Vocabulary | `healthcare_rxnorm` |
+| Salesforce | `salesforce` |
+| Shopify | `shopify` |
+| Smartsheet | `smartsheet` |
+| Spanner | `spanner` |
+| Synthpop | `synthpop` |
+| Vanta | `vanta` |
+| Webflow | `webflow` |
+| Zendesk | `zendesk` |
+
+### Connectors available only in the new version of Gemini
+
+The source says the following connectors are in Preview only in the new version of Gemini (Enterprise, Enterprise Plus, and Pay-as-you-go plans) and aren't available in this version of Gemini Enterprise. Include these values in the `discoveryengine.managed.allowedDataSources` organization policy if your organization restricts allowed data sources.
+
+| Data source | Value for `allowedDataSources` |
+|---|---|
+| Oracle AI Database@Google Cloud (Preview) | `oracledatabase` |
+
 ## Notes
 
+- Microsoft 365 connector (`msft`, generally available; summary of https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365): one data store covers SharePoint sites, OneDrive files, Excel, Outlook mail, calendars, contacts and tasks, Microsoft Teams, and Microsoft Entra users and groups through the Microsoft Graph API, so you don't need a separate data store for each. Authentication is OAuth 2.0 with a Google-managed Microsoft Entra application (default) or your own application. Only "Get my profile" is enabled by default; select the other actions, read-only ones included, yourself. Actions are grouped as Users and groups, SharePoint and OneDrive (Excel included), Outlook (To Do tasks included) and Teams; many of them write or delete data, so enable only what users need. The full action tables are on the source page and are not reproduced here.
+- Microsoft 365 limitations: supported only in the `global`, `us` and `eu` locations; one data store maps to one Microsoft 365 tenant; enforcing a VPC Service Controls perimeter on existing Microsoft 365 data stores is not supported (delete and recreate them); Google-managed OAuth supports only tenants in the commercial Microsoft cloud (including GCC) and doesn't support static IP egress; mailboxes must be fully migrated to Exchange Online.
 - Federated search: when using federated search or federated connectors, your query string is sent to all enabled third-party search backends. The query string might contain parts of the data in your search request and conversation history, and the third-party system can link the query with your identity. Once data is in the third-party system it is subject to that system's Terms of Service and privacy policies, not Google Cloud's.
 - Incremental syncs must be scheduled more frequently than full syncs; for full syncs every 12 hours, incremental syncs can only be every 3 hours or every 6 hours. If incremental and full sync use the same frequency, the incremental sync is automatically paused and requires manual intervention to resume.
 - Identity sync with full sync (source example): an identity sync maps `user_1` to `group_1` and `user_2` to `group_2`; a full sync of `page_1` (linked to `group_1`) and `page_2` (linked to `group_2`) gives `user_1` access to `page_1` and `user_2` access to `page_2`.
 - Frequency recommendations: choose a sync frequency that aligns with the volume of records fetched and the recommended QPS; the actual number of records may vary by data source and configuration.
 - Pausing a sync type cancels ongoing syncs of that type and stops scheduling new ones. Resuming schedules a new sync based on the last scheduled sync time and does not continue the interrupted sync.
-- Third-party supported actions: not all third-party data stores support actions, such as data stores supporting limited functionality (federated search only or search only). The connect-third-party-data-source source lists actions per data store with launch dates (for example Adobe, Asana, Box, Confluence Cloud, GitHub, Jira Cloud, Microsoft OneDrive / Outlook / SharePoint / Teams, MongoDB Atlas, Notion, Salesforce, ServiceNow, Slack, Supabase, Zendesk); that per-action list is not reproduced here. Box supports the tools exposed by Box as actions (see the Box MCP tools documentation).
+- Third-party supported actions: not all third-party data stores support actions, such as data stores supporting limited functionality (federated search only or search only). The connect-third-party-data-source source lists actions per data store with launch dates (for example Adobe, Asana, Box, Confluence Cloud, GitHub, Jira Cloud, Jira Service Management, Microsoft 365, Microsoft OneDrive / Outlook / SharePoint / Teams, MongoDB Atlas, Notion, Salesforce, ServiceNow, Slack, Supabase, Zendesk); that per-action list is not reproduced here. Box supports the tools exposed by Box as actions (see the Box MCP tools documentation).
 - Some third-party actions in the source can mutate or delete external data (for example MongoDB Atlas `Drop database`, `Delete many`, Supabase `Execute SQL`, GitHub `Merge pull request`); try connectors against a disposable account first.
 - Visit the source-specific page of each connector (linked from the official list) for how to connect it.
 - Different product from Integration Connectors (`gcp-integration` skill): these are Gemini Enterprise data connectors.
@@ -287,18 +360,19 @@ To connect data sources that are in private preview, contact your Google account
 - Not in the official docs: the step after the `dataStores.create` example (poll the returned operation until `"done": true` without `error`) is added here, as on connect-cloud-storage.md.
 - Not in the official docs: the access warning before the create example (no `aclEnabled`, so no per-document access; `aclEnabled` is immutable) is added here because the example is copied from connect-cloud-storage.md without its caution; the caution is quoted from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage and the `aclEnabled` description from the `discoveryengine.v1` Discovery document.
 - Entity data stores: the Apps and data stores page states the unit: "When you set up a new connector, you select a synchronization frequency. You also select which entities to sync. Entities vary depending on the source, such as issues for Jira and content and spaces for Confluence. A unique data store is created for each entity. Entity data stores are grouped by connector instance." The Data stores row reads "for each entity" in that sense (one data store per selected entity, such as issues).
-- Connector tables (Options / Props): These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive and Google Mail as generally available; Google Chat, Compute Engine and Google Stitch in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
-- Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine and Google Stitch in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the Connector tables line above states this scope.
+- Connector tables (Options / Props): These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive, Google Mail, Compute Engine and Google Stitch as generally available; Google Chat, and AlloyDB, BigQuery, Cloud SQL and Spanner in federated query mode, in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
+- Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine, Google Stitch, AlloyDB, BigQuery, Cloud SQL and Spanner in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the Connector tables line above states this scope.
 - Not in the official docs: the third-party checklist item on the ingestion credential is kept as the source writes it ("make sure that resources aren't restricted for the user credential that you use to ingest data into the data source"); the added sentence limits it to read access for the selected entities and their ACL information, as Gemini Enterprise reads from the data source.
-- Source inconsistency (Data Center connectors): the official Connect a third-party data source page lists "Confluence Data Center" (`confluence_server`) and "Jira Data Center" (`jira_server`) under "Generally available", and also lists "Connect Confluence Data Center On-premises with data ingestion" and "Connect Jira Data Center On-premises with data ingestion" under "Private preview" ("To connect data sources that are in private preview, contact your Google account team and request to be added to the allowlist."); both entries link to the same connector pages (`confluence-dc`, `jira-dc`), and the page does not say which connection method or feature each launch stage covers. Both are kept as written; confirm with Google whether your Data Center connection needs the allowlist.
+- Source inconsistency (Data Center connectors): the official Connect a third-party data source page lists "Confluence Data Center" (`confluence_server`) and "Jira Data Center" (`jira_server`) under "Generally available", and also lists "Connect Confluence Data Center On-premises with data ingestion" and "Connect Jira Data Center On-premises with data ingestion" under "Private preview" ("To connect data sources that are in private preview, contact your Google account team and request to be added to the allowlist."); both entries link to the same connector pages (`confluence-dc`, `jira-dc`; the "Private preview" list also has Jira Service Management), and the page does not say which connection method or feature each launch stage covers. Both are kept as written; confirm with Google whether your Data Center connection needs the allowlist.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Not in the official docs: the sentence before each REST example says that it is written for the `global` location and that for `us` or `eu` the host and `locations/...` change together; the source examples use `global` only.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/ms-365 (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/apps-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/docs/quotas/set-quota-project (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)

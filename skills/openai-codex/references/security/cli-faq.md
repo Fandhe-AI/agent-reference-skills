@@ -42,18 +42,18 @@ npx @openai/codex-security validate /path/to/original/findings.json \
 - False-positive feedback: inspect the saved scan for the occurrence ID, then record the reason; future scans of the repository receive it as context but still independently check current source, controls, and reachability; a dismissal doesn't suppress a rule, path, or vulnerability class.
 - Repeat scans can differ: AI-assisted scans vary even with the same configuration. Rerun the baseline (`scans rerun` keeps the original configuration and requires the same plugin version; it stops if the plugin changed), compare with `scans compare BASELINE REPEAT`, provide shared architecture and security guidance when missing context may cause variation, and directly recheck any important finding that disappears. Matching doesn't make scans deterministic.
 - Confirm a fix: recheck the original finding against the changed checkout with `validate`, review evidence that the vulnerable path is closed and legitimate behavior still works, run the original reproducer or regression test when available, and note remaining uncertainty if the check can't run. A scan comparison can show how findings changed, but a missing finding alone doesn't verify a fix.
-- What does incomplete coverage mean: review `coverage.json` for excluded paths, deferred surfaces, and open questions; new results don't include a coverage-completeness field; check `scan.status` in `scan-manifest.json`. Coverage gaps don't change a completed scan's exit code (exit `0` doesn't mean every file was reviewed), and a later scan can't establish that an earlier finding is gone when it doesn't cover that finding's original path.
+- What does incomplete coverage mean: a scan can exit `0` without reviewing every file; check `scan.scope.limitations` in `scan-manifest.json`, and make sure a new scan covers the original path of an earlier finding.
 
 ## Automation and cost
 
 ```bash
-npx @openai/codex-security scan . --mode deep --max-time-hours 1.5
+npx @openai/codex-security scan . --mode deep --max-time 90
 npx @openai/codex-security scan . --max-cost 5
 npx @openai/codex-security install-hook
 npx @openai/codex-security scan . --diff origin/main --fail-on-severity high
 ```
 
-- Deep-scan time limits: `--max-time-hours` defaults to `96` (any positive value up to `96`, including fractions). At the deadline unfinished workers stop, completed standard-scan results are kept and aggregated into the final report (check it for reviewed areas and deferred work); the deadline alone doesn't determine the exit code. For persistent settings or bulk campaigns set `max_time_hours` under `[deep_scan]` in the deep-scan configuration.
+- Deep-scan time limits: `--max-time` is in minutes (default and maximum 5,760, fractions allowed). At the deadline discovery stops and the report combines results from completed reviews; check it for reviewed areas and deferred work. To reuse a limit set `scan.max_time_minutes` in the project configuration (bulk campaigns apply it to each attempt).
 - Scan cost limits: `--max-cost` is an estimate, not a hard cap; in-progress requests can finish above it. If a deep scan reaches the limit after aggregating completed worker results the CLI can save a completed report with a budget warning (exit `0`, or `1` if findings meet the severity threshold); otherwise it returns `2` and preserves available output. For pull-request checks see cli-ci.md; for a check before each commit use `install-hook`.
 
 ## Notes
@@ -61,6 +61,7 @@ npx @openai/codex-security scan . --diff origin/main --fail-on-severity high
 - AI-assisted scans can vary even with the same configuration; rerun the baseline and use `scans match` / `scans compare` to track variation.
 - Another application can run scans directly via the [TypeScript SDK](./sdk.md).
 - Earlier revisions of this page referenced `--knowledge-base`, `--diff`, `--fail-on-severity` as FAQ answers and said partial or unknown coverage returns exit `2`; the current FAQ covers the questions above instead (flags remain documented in cli-reference.md).
+- Updated 2026-12-23. Source: https://learn.chatgpt.com/docs/security/cli/faq (`.md` twin retrieved 2026-12-23).
 
 ## Related
 

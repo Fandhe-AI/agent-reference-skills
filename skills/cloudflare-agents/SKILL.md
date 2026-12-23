@@ -15,9 +15,10 @@ Cloudflare Agents SDK（npm `agents`）を扱う。Durable Objects 上で動く�
 
 ## 対象バージョン
 
-- agents 0.35.1、@cloudflare/ai-chat 0.12.5、@cloudflare/think 0.25.1
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`、取得日 2026-12-09 で pin（旧 pin は `34d908a` / 2026-11-14、初回 `d0995b9` / 2026-11-03）
-- 未追従: `references/harnesses/{build-your-own,codex,exo,nanocode,self-modifying}.md` と `references/concepts/harness.md` は旧 pin `34d908a`（2026-11-14）のまま。`references/harnesses/overview.md` の `@cf/zai-org/glm-5.3-flash` は公式の現行ページに該当コードが無く未確認（`nanocode.md` の `glm-5.3` は現行の公式と一致）。`references/runtime/sessions.md`、`references/harnesses/pi.md` 等は 0.35.1 時点の再照合を行っていない（旧版 0.31.0 / 0.32.0 への言及は履歴として原文どおり）
+- agents 0.38.1、@cloudflare/ai-chat 0.13.0、@cloudflare/think 0.26.1
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `548ef49a0`、取得日 2026-12-23 で pin（旧 pin は `9849621` / 2026-12-09、`34d908a` / 2026-11-14、初回 `d0995b9` / 2026-11-03）
+- 反映範囲: `9849621` からの差分があるページだけを更新した。他のページは再取得しておらず、`Source:` の pin は `9849621` 以前のまま。`references/harnesses/{build-your-own,codex,exo,nanocode,self-modifying}.md` と `references/concepts/harness.md` は `34d908a` から `548ef49a0` まで原文に変更なし（旧版 0.31.0 / 0.32.0 への言及は履歴として原文どおり）
+- MCP パッケージのインストール版は、agents 0.38.1 で解決できるように公式の固定版から引き上げている（各ページの `Adapted` 行と Notes）
 
 ## 他スキルとの使い分け
 

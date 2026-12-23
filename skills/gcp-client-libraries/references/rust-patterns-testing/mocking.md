@@ -11,8 +11,9 @@ Stub a real client implementation and inject a mock for unit tests that make no 
 ### Dependencies
 
 ```bash
+cargo add google-cloud-speech-v2 google-cloud-gax
 cargo add --dev mockall
-cargo add google-cloud-speech-v2 google-cloud-lro
+cargo add --dev tokio --features macros,rt-multi-thread
 ```
 
 ### Imports and the function under test
@@ -90,11 +91,10 @@ mock.expect_get_recognizer().return_once(|_, _| {
 - A client built with `from_stub()` does not have an internal retry loop; it returns all errors from the stub directly to the application.
 - Several mocking frameworks exist for Rust; this guide uses `mockall` as a development dependency.
 - The blocks above are fragments of one test; the full source file is `guide/samples/tests/mocking.rs` in `google-cloud-rust` on GitHub (not fetched here).
-- The `use google_cloud_gax as gax` line needs `google-cloud-gax` as a direct dependency (derived from the imports; not in the source's `cargo add`).
-- Applies to `google-cloud-gax` 1.15.0 (`rust_version` 1.91.0); the `google-cloud-speech-v2` version is not pinned in the page.
+- Applies to `google-cloud-gax` 1.16.0 (`rust_version` 1.93.0); the `google-cloud-speech-v2` version is not pinned in the page.
 - The twin shows these snippets as indented blocks; consecutive snippets are joined into single fences here, with their lines unchanged.
 - This is the Google Cloud client library for Rust (`google-cloud-*` crates), distinct from the `google-genai` Gemini SDK (the `google-gemini-api` skill). The Storage-specific mocking guide belongs to `gcp-storage`.
-- Source: https://docs.cloud.google.com/rust/docs/mocking (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/rust/docs/mocking (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

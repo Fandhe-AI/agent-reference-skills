@@ -31,10 +31,10 @@ Export the Durable Object class from the Worker's main module, then run `npx wra
 ### Pi harness packages
 
 ```sh
-npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord @cloudflare/computer
+npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord @cloudflare/computer
 ```
 
-The Pi packages are optional peer dependencies of `agents` (`~1.5.0`). Pi Durable is experimental, and each `agents` release supports one Pi minor version. Install the versions your package manager resolves for `agents`.
+The Pi packages are optional peer dependencies of `agents` (`~1.11.0`). Install all of them at the same version. Pi Durable is experimental, and each `agents` release supports at most two Pi minor versions. Install the versions your package manager resolves for `agents`.
 
 ### OpenCode harness packages
 
@@ -76,20 +76,26 @@ npm install @cloudflare/codemode
 
 ### MCP server packages (MCP SDK v2)
 
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
 ```sh
-npm i agents @modelcontextprotocol/server@2.3.1 zod
+npm i agents @modelcontextprotocol/server@2.4.0 zod
 ```
 
 ### MCP server packages (MCP SDK 1.x)
 
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
 ```sh
-npm i agents @modelcontextprotocol/sdk@1.32.1 zod
+npm i agents @modelcontextprotocol/sdk@1.32.2 zod
 ```
 
 ### MCP client packages (MCP SDK v2)
 
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
 ```sh
-npm i agents @modelcontextprotocol/client@2.3.1
+npm i agents @modelcontextprotocol/client@2.4.0
 ```
 
 ### MCP OAuth provider library
@@ -108,6 +114,7 @@ npx skills add https://github.com/cloudflare/skills
 
 ## Notes
 
+- Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
 - `npx skills add https://github.com/cloudflare/skills` installs third-party instructions into your agent tooling; review them before enabling.
 - Pin the `@modelcontextprotocol/*` versions as shown; use the exact version your installed `agents` release requires.
 

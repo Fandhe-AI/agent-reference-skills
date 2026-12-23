@@ -43,7 +43,7 @@ Responses API によるテキスト生成・reasoning・streaming・structured o
 skills/xai-grok-api/
   SKILL.md
   references/
-    getting-started/              # 17 ページ: overview, quickstart, models, grok-4-7, pricing, rate-limits, cost-tracking, debugging, docs-mcp, Vertex AI / Foundry, FAQ, release-notes, 退役移行
+    getting-started/              # 20 ページ: overview, quickstart, models, grok-4-7, pricing, rate-limits, cost-tracking, debugging, docs-mcp, Vertex AI / Foundry, FAQ, release-notes, 退役移行
       README.md
     text/                         # 16 ページ: generate-text, conversation-state, reasoning, streaming, structured-outputs, multi-agent, comparison, chat-completions-legacy, chat-with-files ほか
       README.md
@@ -107,7 +107,7 @@ skills/xai-grok-api/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | 最初のリクエスト・モデル一覧と ID・料金・レート制限・コスト追跡を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| エラーコードの原因・リリースノート・モデル退役の移行・Vertex AI / Microsoft Foundry 経由の利用・セキュリティ FAQ を確認したい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| エラーコードの原因・リリースノート・モデル退役の移行・Vertex AI / Microsoft Foundry 経由の利用・セキュリティ・請求・チーム管理・アカウントの FAQ を確認したい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | Responses API でテキストを生成したい・会話状態・reasoning_effort・streaming を使いたい | text | [references/text/README.md](references/text/README.md) |
 | structured outputs (JSON Schema)・multi agent・Chat Completions からの移行・ファイル付きチャットを使いたい | text | [references/text/README.md](references/text/README.md) |
 | function calling のスキーマ・tool_choice・並列呼び出しを書きたい | tools | [references/tools/README.md](references/tools/README.md) |

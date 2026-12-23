@@ -8,7 +8,7 @@ Some MCP servers are protected. Send them a request without a token and they ans
 
 **`OAuthClientProvider`** is one way to get the token. It is not an MCP object at all. It is an `httpx2.Auth`, the standard httpx2 hook for "do something to every request". You attach it to an `httpx2.AsyncClient`, hand that client to the Streamable HTTP transport, and stop thinking about it.
 
-This page is the client side. Making your own server demand a token is **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**.
+This page is the client side. Making your own server demand a token is **[Authorization](../py-run/authorization.md)**.
 
 ## Signature / Usage
 
@@ -357,7 +357,7 @@ Not everything is a flow error. The network can still fail; those are ordinary `
 - `generate_state` puts your own data in `state`, for when many sign-ins share one redirect URI.
 - Every OAuth failure is an `OAuthFlowError`; `OAuthRegistrationError` and `OAuthTokenError` are its subclasses.
 
-The other half of this handshake, making your *server* demand the token, is **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**.
+The other half of this handshake, making your *server* demand the token, is **[Authorization](../py-run/authorization.md)**.
 
 ## Notes
 
@@ -386,7 +386,7 @@ The other half of this handshake, making your *server* demand the token, is **[A
 
 ## Related
 
-- [Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)
+- [Authorization](../py-run/authorization.md)
 - [Client transports](./transports.md)
 - [Deprecated features](../py-get-started/deprecated.md)
 - [Identity assertion](./identity-assertion.md)

@@ -6,7 +6,7 @@ Ensures model responses adhere to a supplied JSON Schema. Guarantees reliable ty
 
 ```javascript
 const response = await openai.responses.parse({
-  model: "gpt-6.2-astra",
+  model: "gpt-6.3-astra",
   input: [
     { role: "system", content: "Extract event information." },
     { role: "user", content: "Alice and Bob attend a science fair Friday." }
@@ -21,7 +21,7 @@ Raw form (without an SDK helper), as a complete Responses API request body:
 
 ```json
 {
-  "model": "gpt-6.2-astra",
+  "model": "gpt-6.3-astra",
   "input": [
     { "role": "system", "content": "You are a helpful math tutor. Guide the user through the solution step by step." },
     { "role": "user", "content": "how can I solve 8x + 7 = -23" }
@@ -67,6 +67,7 @@ Raw form (without an SDK helper), as a complete Responses API request body:
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/structured-outputs (`.md` twin retrieved 2026-12-23).
 - Requirements when `strict: true`: every field in `properties` must be listed in `required`, and `additionalProperties` must be `false` for every object in the schema; the root schema must be an object type (not `anyOf`).
 - Supported schema features: strings (`pattern`, `format`), numbers (`multipleOf`, `maximum`, `exclusiveMaximum`, `minimum`, `exclusiveMinimum`), arrays (`minItems`, `maxItems`), `enum`, `anyOf`, nested objects, recursion.
 - Supported string `format` values: `date-time`, `time`, `date`, `duration`, `email`, `hostname`, `ipv4`, `ipv6`, `uuid`.

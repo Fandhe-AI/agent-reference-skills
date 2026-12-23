@@ -8,7 +8,7 @@ source: https://developers.cloudflare.com/agents/models/pi-ai/
 
 ## Signature / Usage
 
-Needs `@earendil-works/pi-ai@~1.8.0` (optional peer dependency of `agents`): `npm i agents @earendil-works/pi-ai`. Add the `AI` binding to Wrangler, or pass `accountId` and `apiToken`.
+Needs `@earendil-works/pi-ai@~1.11.0` (optional peer dependency of `agents`): `npm i agents @earendil-works/pi-ai`. Add the `AI` binding to Wrangler, or pass `accountId` and `apiToken`.
 
 ```ts
 import { createAI } from "agents/models/pi-ai";
@@ -57,6 +57,15 @@ ai("google/gemini-4-neon"); // From Agents SDK v0.35.1.
 // 4. Any Pi AI model object, from any Pi AI registry.
 ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
 ```
+
+Claude Opus 5.6 and Claude Sonnet 5.6 are in Pi AI 1.11's Anthropic registry but not in its AI Gateway catalog, so `ai("anthropic/claude-opus-5.6")` throws. Pass the model object, with Anthropic's spelling of the id:
+
+```ts
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
+ai(getBuiltinModel("anthropic", "claude-sonnet-5-6"));
+```
+
+A Pi session on the `cloudflare` provider cannot use a model object, whether for Claude 5.6 or for an unlisted id.
 
 Streaming and the Pi harness:
 
@@ -143,6 +152,8 @@ Same options as the AI SDK provider: `id`, `skipCache`, `cacheTtl`, `cacheKey`, 
 ## Notes
 
 - Any string other than the four forms throws `TypeError`. Catalog ids use the catalog spelling (`anthropic/claude-opus-5.5`); model objects from a vendor registry keep vendor spelling. A dynamic route runs under the gateway you created it on (set `id`).
+- The `<provider>/<id>` list comes from the installed Pi AI version, so a Pi AI upgrade can drop ids. `ai()` throws a `TypeError` for a dropped id, including one in a `fallback` list. Pi AI 1.11, which Agents SDK v0.38.0 uses, no longer lists `anthropic/claude-sonnet-4.5`, `openai/gpt-4.1-nano`, `openai/gpt-5`, `openai/gpt-5-mini`, `openai/gpt-5-nano`, `openai/o3`, `openai/o3-mini`, and `openai/o4-mini`. Choose a listed id, such as `openai/gpt-5.4` or `anthropic/claude-opus-5.5`. The error message suggests `getBuiltinModel()`, but Pi AI's vendor registries dropped these models too; to keep an unlisted id, pass your own Pi AI model object.
+- Continue a turn on Gemini: Gemini 3 and later models refuse a turn with a `400` error when the first function call of an earlier step has no thought signature, for example after a fallback to Gemini or a change of model in the middle of a turn. From Agents SDK v0.36.0 the provider sends Google's documented placeholder signature for those calls; nothing to configure. From v0.38.0 the provider recognizes Gemini 3 and later from Pi AI's `compat.requiresToolCallId` flag, so ids without a version number, such as `gemini-helium`, work too; if you build a model object for such an id yourself, set that flag to `true`.
 - Routing by model `api`: `cloudflare-ai` (`@cf/` and dynamic) via `env.AI.run()`; `anthropic-messages` and `openai-responses` for catalog models via `env.AI.run()` in native format; `google-generative-ai` for `google/` models (from Agents SDK v0.35.1) via `env.AI.run()` to AI Gateway in Google's Generate Content format (over the REST API's `/ai/run`, as `{ model, input }`, with no stream requested, so one whole response is read as a stream of one event); other model objects via the binding's `fetch` to the provider-native endpoint (from v0.35.1 a Google model object goes to the `google-ai-studio` provider as `v1beta/models/<id>:streamGenerateContent?alt=sse`). Only `cloudflare-ai`, `anthropic-messages`, `openai-responses`, `openai-completions`, and (from v0.35.1) `google-generative-ai` route; `mistral-conversations`, `google-vertex`, `amazon-bedrock`, `azure-openai-responses`, `openai-codex` end with an `error` event naming the `api`.
 - `google/` ids (from Agents SDK v0.35.1): Pi AI's gateway catalog lists no Google models, so the provider takes them from Pi AI's own Google registry (`@earendil-works/pi-ai/providers/google`) under the ids the AI Gateway catalog serves them by, without Google's `-preview` suffix (`google/gemini-3.1-pro` is Google's `gemini-3.1-pro-preview`); other Google ids such as the Gemini TTS models throw `TypeError`. The `google-generative-ai` wire builds Pi AI's Gemini thinking config: Gemini 3 and later get a `thinkingLevel` mapped through `thinkingLevelMap` (sent lowercase on `/run`), Gemini 2.5 gets a `thinkingBudget`; with no `reasoning` level on `completeSimple()` / `streamSimple()`, Gemini 2.5 gets `thinkingBudget: 0` (Gemini 2.5 Pro gets no budget, since it cannot turn thinking off) and Gemini 3 and later get the lowest declared level; `ai.complete()` / `ai.stream()` send no thinking config.
 - On the `openai-completions` wire reasoning is sent only as `reasoning_effort`; other `compat.thinkingFormat` values (`deepseek`, `qwen`, `openrouter`) are dropped and recorded in a `cloudflare-compat` diagnostic. `reasoningEffort` and `chatTemplateKwargs` are dropped on third-party models.
@@ -152,7 +163,7 @@ Same options as the AI SDK provider: `id`, `skipCache`, `cacheTtl`, `cacheKey`, 
 - Fallback: tried in order only before any output; the answer has a `cloudflare-fallback` diagnostic and `message.model` names the answering model. Failed requests produce a `cloudflare-error` diagnostic (`status`, `code`, `logId`); gateway failures become `CloudflareAIError`.
 - Account-id mode needs a token with **Workers AI Read** and **AI Gateway Run**; it is sent only to the AI Gateway REST API and `gateway.ai.cloudflare.com`. Keep it a secret. Third-party models use Unified Billing or a key stored on the gateway; the Worker holds no provider key. `flux-1-schnell` drops `width`, `height`, `seed`, `guidance`, `negativePrompt` (listed in `cloudflare-compat`). The FLUX.2 models (`@cf/black-forest-labs/flux-2-klein-9b`, `flux-2-klein-4b`, `flux-2-dev`) take `width`, `height`, `seed`, `guidance` (`steps` on `flux-2-dev` only) and up to four reference image input parts, as multipart form data sent straight to Workers AI (gateway options do not apply). Image sizes are in pixels; Pi AI's `aspectRatio` and `size` options have no Workers AI equivalent and are dropped (listed in `cloudflare-compat`).
 - Pi AI is the third-party `earendil-works/pi` library; Pi harness: [pi.md](../harnesses/pi.md). Workers AI / AI Gateway products are in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
-- Source: https://developers.cloudflare.com/agents/models/pi-ai/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/models/pi-ai/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 
 ## Related
 

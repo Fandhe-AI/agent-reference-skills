@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-
 
 # Connect to BigQuery
 
-Creates a Gemini Enterprise (formerly Agentspace) data store that connects to BigQuery data, so that the agents of an app can analyze the data. Two connector modes: federated query (recommended, Preview) and data ingestion. The source describes Console steps only.
+Creates a Gemini Enterprise (formerly Agentspace) data store that connects to BigQuery data, so that the agents of an app can analyze the data. Two connector modes: federated query (recommended, Preview) and data ingestion. The source creates the data store with Console steps only and adds a cost-monitoring SQL query for federated query mode.
 
 ## Signature / Usage
 
@@ -29,6 +29,34 @@ WHERE product_id IN (
 AND ORDER_DATE_COLUMN >= DATE_TRUNC(CURRENT_DATE(), MONTH)
 AND ORDER_DATE_COLUMN < DATE_ADD(DATE_TRUNC(CURRENT_DATE(), MONTH), INTERVAL 1 MONTH);
 ```
+
+### Monitor and control costs (federated query mode)
+
+Gemini Enterprise automatically labels every BigQuery query it runs through the `execute_sql` and `execute_sql_readonly` MCP tools, with no setup: `goog-mcp-client=gemini-enterprise` (added only by Gemini Enterprise; filter on it) and `goog-mcp-server=true` (added by the BigQuery MCP server for any MCP client, so on its own it doesn't identify Gemini Enterprise queries). To return the queries of the past 7 days that Gemini Enterprise generated, query `INFORMATION_SCHEMA.JOBS_BY_PROJECT` in the billing project (replace `REGION` with the BigQuery location, such as `us` or `eu`; the result includes `user_email`):
+
+```sql
+SELECT
+  job_id,
+  user_email,
+  creation_time,
+  statement_type,
+  reservation_id,
+  total_bytes_processed,
+  total_bytes_billed,
+  total_slot_ms
+FROM
+  `region-REGION`.INFORMATION_SCHEMA.JOBS_BY_PROJECT
+WHERE
+  creation_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+  AND EXISTS (
+    SELECT 1 FROM UNNEST(labels) AS l
+    WHERE l.key = 'goog-mcp-client' AND l.value = 'gemini-enterprise'
+  )
+ORDER BY
+  creation_time DESC;
+```
+
+A reservation assignment that matches the `goog-mcp-client=gemini-enterprise` job label sends only these queries to a dedicated BigQuery reservation.
 
 ### Before you begin
 
@@ -75,7 +103,7 @@ In federated query mode, attaching the data store also turns on Knowledge Catalo
 - Caution: when ingesting from BigQuery, BigQuery permissions aren't imported with the data. After import, any user with sufficient Gemini Enterprise permissions can view the data, even without permission to view it in BigQuery.
 - Ingestion status: on the data store's **Data** page, the **Activity** tab status changes from **In progress** to **Import completed**; ingestion can take several minutes to several hours.
 - Pricing: in federated query mode, queries incur BigQuery compute costs when users run queries through the attached app; in data ingestion mode, importing data incurs BigQuery and Gemini Enterprise indexing costs even before the data store is attached to an app. See Gemini Enterprise pricing.
-- The source shows only Console steps (no REST, gcloud or client code); the SQL block above comes from the Knowledge Catalog page, which describes the same federated connector.
+- The source shows only Console steps to create the data store (no REST, gcloud or client code); its only code is the cost-monitoring SQL. The federated query SQL block above comes from the Knowledge Catalog page, which describes the same federated connector.
 - Snippet taken from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
 - Not in the official docs: in "Before you begin", the federated query item quotes the lowest-level resources that the IAM roles and permissions page for BigQuery (Source line below) gives for both BigQuery Data Viewer and BigQuery Data Editor (a dataset, or tables, views and routines in it), and the cross-project ingestion item quotes it for BigQuery Data Editor together with the project-only scope of BigQuery Job User; the official connector page grants all roles at project level and does not discuss dataset-level grants.
@@ -86,7 +114,7 @@ In federated query mode, attaching the data store also turns on Knowledge Catalo
 - Not in the official docs: the warning before the connector mode choice moves the IAM consequence of data ingestion ahead of the steps and points to federated query mode for keeping BigQuery IAM and row-level security; the Caution line in Notes keeps the source's wording.
 - Not in the official docs: the cross-project ingestion item keeps the source's role requirement as a quote and adds that a project-level BigQuery Data Editor reaches every dataset in the project, so the grant belongs on a project that holds only the data to import; it no longer suggests keeping the project-level grant when a narrower one fails.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

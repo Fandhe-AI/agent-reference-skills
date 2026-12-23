@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md
+source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md
 ---
 
 # Long-running operations (LRO)
@@ -70,10 +70,12 @@ const operation = await client.checkSampleLongRunningMethodProgress(operationNam
 - Corrected from the official docs: the HOWTO wrote `await checkSampleLongRunningMethodProgress(operationName);` with no `client.`.
 - Corrected from the official docs: the HOWTO wrote `operation.cancel();` without awaiting the returned promise.
 - `@google-cloud/library` placeholders: all blocks are fragments.
-- Applies to `google-gax` 6.17.0 (npm).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/longRunningCalls/longrunning.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/clientInterface.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
+- A standalone `OperationsClient` built in a non-default universe without `servicePath` or `apiEndpoint` throws "Cannot determine service API path for service Operations." (`operationsClient.ts`).
+- Applies to `google-gax` 6.18.1 (npm).
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/longRunningCalls/longrunning.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/operationsClient.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/clientInterface.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
 
 ## Related
 

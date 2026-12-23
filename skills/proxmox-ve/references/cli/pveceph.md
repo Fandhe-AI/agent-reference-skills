@@ -16,8 +16,8 @@ pveceph help [<COMMAND>]
 | `init` | Initial Ceph cluster configuration |
 | `install` | Deploy Ceph packages on the node (`--version <squid\|tentacle\|umbrella>`, default `tentacle`; defaults to the newest version running on other cluster nodes, if any) |
 | `status` | Display Ceph cluster health and status |
-| `start [<service>]` | Start Ceph services |
-| `stop [<service>]` | Stop Ceph services |
+| `start` | Start Ceph services (`--service <name>`, default `ceph.target`) |
+| `stop` | Stop Ceph services (`--service <name>`, default `ceph.target`) |
 | `mon create` | Create a Ceph Monitor (and optional Manager) |
 | `mon destroy <monid>` | Remove a Monitor |
 | `mgr create` | Deploy a Ceph Manager daemon |
@@ -43,7 +43,6 @@ Key options for `pveceph init`:
 | `--cluster-network` | CIDR | Separate OSD replication/heartbeat network |
 | `--size` | integer | Target replicas per object (default: 3) |
 | `--min_size` | integer | Minimum replicas for I/O (default: 2) |
-| `--pg_num` | integer | Placement groups per pool (default: 128) |
 
 Key options for `pveceph osd create`:
 
@@ -71,7 +70,7 @@ Key options for `pveceph pool create`:
 - OSD encryption (`--encrypted`) is configured at creation time and cannot be changed later.
 - `pveceph pool destroy` can optionally remove associated Proxmox storage entries.
 - Cephx key migration (`aes256k`): `pveceph auth status` shows current and pending key ciphers; Ceph users not managed by Proxmox VE are listed separately and need manual migration (new user with `ceph auth get-or-create ... --key-type=aes256k`, or in place with `ceph auth rotate --key-type=aes256k <USER>`). See [ceph.md](../core/ceph.md).
-- Source: https://pve.proxmox.com/pve-docs/pveceph.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pveceph.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

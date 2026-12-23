@@ -37,7 +37,7 @@ qm help [<COMMAND>]
 | `disk move <vmid> <disk>` | Move disk to different storage |
 | `disk resize <vmid> <disk> <size>` | Resize a disk |
 | `disk rescan` | Rescan storages and update disk sizes |
-| `disk unlink <vmid>` | Remove disk image reference |
+| `disk unlink <vmid> --idlist <string>` | Unlink/delete disk images |
 | `template <vmid>` | Convert VM to a template |
 | `cloudinit dump <vmid> <type>` | Show generated cloud-init config |
 | `cloudinit update <vmid>` | Regenerate cloud-init drive |
@@ -46,12 +46,12 @@ qm help [<COMMAND>]
 | `guest passwd <vmid> <username>` | Change guest user password |
 | `enroll-efi-keys <vmid>` | Enroll important updated certificates (currently the UEFI 2023 certificates from Microsoft) to the EFI disk with pre-enrolled-keys; must be called while the VM is shut down |
 | `remote-migrate <vmid> [<target-vmid>] <target-endpoint> --target-bridge <string> --target-storage <string>` | Migrate virtual machine to a remote cluster. Creates a new migration task. EXPERIMENTAL feature! |
-| `import <vmid> <source>` | Import foreign VM (ESXi/OVF) |
-| `importovf <vmid> <manifest>` | Create VM from OVF manifest |
+| `import <vmid> <source> --storage <string>` | Import foreign VM (ESXi/OVF) |
+| `importovf <vmid> <manifest> <storage>` | Create VM from OVF manifest |
 | `monitor <vmid>` | Access QEMU Monitor interface |
 | `showcmd <vmid>` | Show QEMU command line (debug) |
 | `sendkey <vmid> <key>` | Send keyboard event to VM |
-| `waitlock <vmid>` | Wait for VM config lock release |
+| `wait <vmid>` | Wait until the VM is stopped (accepts `--timeout`) |
 | `vncproxy <vmid>` | Start VNC proxy |
 
 ## Options / Props
@@ -80,11 +80,10 @@ Key options for `qm create` / `qm set`:
 | `--balloon` | integer | Dynamic memory target in MiB (0 = off) |
 | `--ciuser` | string | Cloud-init default user |
 | `--cipassword` | string | Cloud-init password |
-| `--sshkeys` | string | Cloud-init SSH public keys |
-| `--storage` | string | Default storage for disk allocation |
-| `--force` | boolean | Overwrite existing VM |
-| `--skiplock` | boolean | Skip lock check (use with caution) |
-| `--timeout` | integer | Timeout in seconds for operations |
+| `--sshkeys` | filepath | Cloud-init public SSH keys file (one key per line, OpenSSH format) |
+| `--storage` | string | `create` only: default storage |
+| `--force` | boolean | `create`: allow overwriting an existing VM (requires `--archive`); `set`: force physical removal (requires `--delete`) |
+| `--skiplock` | boolean | `set` only: skip lock check (use with caution) |
 
 ## Notes
 
@@ -95,7 +94,7 @@ Key options for `qm create` / `qm set`:
 - Snapshots require storage that supports them (e.g. qcow2, ZFS, Ceph).
 - `qm resume`, `qm start` (hibernated VM) and `qm rollback` accept `--sync-time-on-resume <boolean>` to override the guest agent `sync-time-on-resume` setting for that operation; `qm remote-migrate` accepts `--allow-new-uid` and `--skip-config-check`; `qmrestore` / `qm create --archive` accept `--allow-identity-mismatch`. The guest agent `<command>` list gained `get-cpustats`, `get-disks`, `get-diskstats` and `get-load`.
 - Warning: the `host` CPU type can enable new CPU features for the guest when it restarts after a host upgrade.
-- Source: https://pve.proxmox.com/pve-docs/qm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/qm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

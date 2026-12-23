@@ -12,7 +12,7 @@ wss://api.openai.com/v1/responses
 {
   "type": "response.create",
   "response": {
-    "model": "gpt-6.2-astra",
+    "model": "gpt-6.3-astra",
     "stream_id": "main",
     "input": [{ "role": "user", "content": "Search docs and summarize." }],
     "previous_response_id": "resp_abc123"
@@ -30,6 +30,7 @@ wss://api.openai.com/v1/responses
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/websocket-mode (`.md` twin retrieved 2026-12-23).
 - Open a WebSocket connection to `wss://api.openai.com/v1/responses` and send a `response.create` event to start each turn; the payload mirrors a normal Responses API create body.
 - For rollouts with 20+ tool calls, up to roughly 40% faster end-to-end execution compared to per-turn HTTP requests.
 - The server keeps a connection-scoped, in-memory cache of the most recent response state; a follow-up `response.create` with `previous_response_id` reuses that cache instead of resending the whole conversation.

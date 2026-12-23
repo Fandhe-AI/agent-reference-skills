@@ -13,6 +13,7 @@ fun Modifier.nonInteractiveScrollbar(
     trackColor: Color = Color.Transparent,
     thickness: Dp = NonInteractiveScrollbarDefaults.Thickness,
     thumbMinLength: Dp = NonInteractiveScrollbarDefaults.ThumbMinLength,
+    @FloatRange(from = 0.0, to = 1.0)
     thumbMaxLengthFraction: Float = NonInteractiveScrollbarDefaults.ThumbMaxLengthFraction,
     isFadeEnabled: Boolean = true,
     fadeDurationMillis: Int = NonInteractiveScrollbarDefaults.ThumbFadeDurationMillis,
@@ -57,5 +58,6 @@ LazyColumn(state = state, modifier = Modifier.fillMaxSize().then(scrollbarModifi
 ## Notes
 
 - Visual only: dragging the thumb does not scroll the content. Combine with the underlying scrollable's own gesture handling (`LazyColumn`/`Modifier.verticalScroll` etc.) for actual scrolling.
-- Present only in the `androidx-main` development branch source at the time of writing (absent from the released 1.4.0 API surface); signature and defaults may still change before stable release.
+- Included in material3 1.5.0 (`Scrollbar.kt`).
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (Scrollbar.kt, retrieved 2026-12-24)

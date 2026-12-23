@@ -65,18 +65,28 @@ npm i @cloudflare/think @cloudflare/computer agents ai zod @ai-sdk/provider reac
 }
 ```
 
-Tracing: Think uses `wrapAISDK()` internally; to send `invoke_agent`, `chat`, `execute_tool`, and `tool_approval` spans to Workers Observability, enable Workers traces:
+Tracing: Think instruments its own model calls and tool calls; you do not need to wrap the AI SDK. It requires `@cloudflare/think` 0.26.0 or later, `agents` 0.37.0 or later, and the Cloudflare CLI (`cf`) (or Wrangler 4.172.0 or later). To send each turn's `invoke_agent`, `chat`, and `execute_tool` spans to the Agents view in the Cloudflare dashboard, turn on agent tracing in your account's Observability settings, then add an `otlp` binding:
 
 ```jsonc
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "observability": {
-    "traces": {
-      "enabled": true
-    }
+  "otlp": {
+    "binding": "OTLP"
   }
 }
 ```
+
+Pass the binding to the `tracing` property of your agent class:
+
+```ts
+import { Think } from "@cloudflare/think";
+
+export class MyAgent extends Think<Env> {
+	tracing = { exporter: this.env.OTLP };
+}
+```
+
+With `tracing` set, Think records messages, system instructions, tool definitions, tool arguments and results, and error text. To record metadata only, add `content: false` next to `exporter`. Without `tracing`, Think writes Workers custom spans that do not appear in the Agents view. For identity defaults, content options, sampling, and exporting traces, see [tracing.md](../runtime/tracing.md).
 
 ## Options / Props
 
@@ -130,10 +140,10 @@ Tracing: Think uses `wrapAISDK()` internally; to send `invoke_agent`, `chat`, `e
 - `addMessages()` appends/upserts into the Session tree without inference and without entering the turn queue (safe inside a tool's `execute`). Entries append linearly; the first attaches to the latest committed leaf unless `parentId` (or `null` for root) is passed. Appends are idempotent by message id; `{ mode: "upsert" }` updates in place. Supported pattern: add context, then `runTurn()`.
 - `chat()` is for low-level parent-to-child streaming where your code owns forwarding, cancellation, and replay; "agents as tools" gives retained child runs, event replay, abort bridging, and UI drill-in. `startFiber()` suits app-owned jobs around a turn; Think submissions own conversation admission and turn serialization.
 - Choose AIChatAgent when you need full control over the LLM call (RAG, multi-model, custom streaming), a `Response` return type, or a simple stateless chatbot. Choose Think for fast setup, persistent memory, long conversations with compaction, conversation search, sub-agent systems, proactive agents, or durable async submission.
-- Think's design is inspired by Pi. Example: https://github.com/cloudflare/agents/tree/main/examples/assistant.
+- Think's design is inspired by Pi. Example (Agent Skills as plain files in the Workspace, with scripts run through `exec`): https://github.com/cloudflare/agents/tree/main/examples/computer-skills.
 - The `routeAgentRequest(request, env)` example is unauthenticated; add `onBeforeConnect` / `onBeforeRequest` checks before exposing a Think agent (routing-authentication reference).
 - Distinction: `Agent`, `AIChatAgent`, Sessions, `subAgent()`, fibers (`startFiber`/`runFiber`) are documented in the sibling agent-class and runtime categories of this skill. Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); AI SDK provider packages and their native APIs belong to the provider skills (e.g. `vercel-ai-sdk`, `openai-api-core`, `anthropic-api-core`).
-- Source: https://developers.cloudflare.com/agents/harnesses/think/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/harnesses/think/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 
 ### runTurn examples
 

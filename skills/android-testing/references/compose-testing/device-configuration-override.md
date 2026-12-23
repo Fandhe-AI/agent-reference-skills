@@ -41,6 +41,8 @@ fun rendersCorrectly_onTablet() {
 - Sibling overrides in the same `DeviceConfigurationOverride.Companion`: `FontScale(fontScale: Float)`, `LayoutDirection(layoutDirection: LayoutDirection)`, and `WindowSize(size: DpSize)` — `WindowSize` additionally overrides `LocalWindowInfo`/`LocalConfiguration` (window-size-class breakpoints), whereas `ForcedSize` only overrides the measured size.
 - Combine multiple overrides with the `then` infix function: `DeviceConfigurationOverride.ForcedSize(size) then DeviceConfigurationOverride.FontScale(2f)`.
 - Package: `androidx.compose.ui.test` (artifact `androidx.compose.ui:ui-test`), distinct from the JUnit4 rule factories in `androidx.compose.ui.test.junit4`.
+- The 1.13.1 Android artifact also has `Keyboard`, `Navigation`, `Touchscreen`, `UiMode` and `WindowInsets` overrides on the same companion object.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-android/1.13.1/ui-test-android-1.13.1-sources.jar (fetched 2026-12-23)
 
 ## Related
 

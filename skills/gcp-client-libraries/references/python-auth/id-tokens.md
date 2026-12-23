@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # ID Tokens: fetch_id_token and IDTokenCredentials
@@ -127,15 +127,16 @@ print("ID token verified:", bool(claims))
 
 - Never print, log or return an ID token; it is a bearer credential. Print only a non-secret indicator such as verification success.
 - Adapted from the official docs: the original end-to-end block ran `print(token)` and `print(id_token.verify_token(token,request))`; the verify example began `from google.auth2 import id_token` and `except ValueError:` followed only by the comment `# Verification failed.`; both blocks called `verify_token` without an audience (`decoded_token = id_token.verify_token(token_to_verify,request)` and `id_token.verify_token(token,request)`).
+- `impersonated_credentials.IDTokenCredentials.refresh` honors the target credentials' `iam_endpoint_override` (`impersonated_credentials.py`).
 - Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`). The key-file `from_service_account_file('/path/to/svc.json', ...)` forms above are as documented; on Cloud Run or Compute Engine prefer `fetch_id_token` or `compute_engine.IDTokenCredentials`.
 - `verify_token` checks the audience only when `audience=` is passed; its docstring says "If None then the audience is not verified." For tokens from Google's OAuth 2.0 authorization server, the module docstring points to `verify_oauth2_token`, which also raises `exceptions.GoogleAuthError` "If the issuer is invalid".
 - Fragments: `target_credentials`, `token_to_verify` and `expected_audience` are placeholders.
 - The Cloud Run `url` and `target_audience` are placeholders for your own service URL.
 - The docstring writes the type as `google.auth.Credentials`; the class is `google.auth.credentials.Credentials`.
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/impersonated_credentials.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/oauth2/id_token.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/impersonated_credentials.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/oauth2/id_token.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 

@@ -49,7 +49,7 @@ From those type hints the SDK generates a JSON Schema and sends it to the client
 
 Both arguments are in `required` because neither has a default. You'll fix that in a moment. There are no `title` keys: the SDK removes the titles Pydantic generates, because they only repeat the class and field names. A title you set yourself with `Field(title=...)` is kept.
 
-There is no `$schema` key either: MCP treats a schema without one as **JSON Schema 2020-12**, which is what Pydantic generates, so there is nothing to choose until you write schemas by hand on the **[low-level Server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/low-level-server.md#the-dialect-is-json-schema-2020-12)**.
+There is no `$schema` key either: MCP treats a schema without one as **JSON Schema 2020-12**, which is what Pydantic generates, so there is nothing to choose until you write schemas by hand on the **[low-level Server](../py-advanced/low-level-server.md#the-dialect-is-json-schema-2020-12)**.
 
 #### What the model gets back
 

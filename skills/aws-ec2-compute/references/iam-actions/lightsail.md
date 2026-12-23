@@ -195,7 +195,6 @@ Use `lightsail:<Action>` in the `Action` element of an IAM policy. The tables be
 | `InstanceSnapshot` | `arn:${Partition}:lightsail:${Region}:${Account}:InstanceSnapshot/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `KeyPair` | `arn:${Partition}:lightsail:${Region}:${Account}:KeyPair/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `LoadBalancer` | `arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancer/${Id}` | `aws:ResourceTag/${TagKey}` |
-| `LoadBalancerTlsCertificate` | `arn:${Partition}:lightsail:${Region}:${Account}:LoadBalancerTlsCertificate/${Id}` | not listed |
 | `RelationalDatabase` | `arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabase/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `RelationalDatabaseSnapshot` | `arn:${Partition}:lightsail:${Region}:${Account}:RelationalDatabaseSnapshot/${Id}` | `aws:ResourceTag/${TagKey}` |
 | `StaticIp` | `arn:${Partition}:lightsail:${Region}:${Account}:StaticIp/${Id}` | `aws:ResourceTag/${TagKey}` |
@@ -378,7 +377,7 @@ Use `lightsail:<Action>` in the `Action` element of an IAM policy. The tables be
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lightsail.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: the Service Authorization Reference links no IAM page of the service's own guide, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `lightsail:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

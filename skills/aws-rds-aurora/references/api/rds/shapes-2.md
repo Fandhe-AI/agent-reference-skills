@@ -2,7 +2,7 @@
 source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
-# Amazon Relational Database Service data types (rds) (part 2/3)
+# Amazon Relational Database Service data types (rds) (part 2/4)
 
 ## Signature / Usage
 
@@ -1456,20 +1456,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `blue-green-deployment` |  |
 | `db-shard-group` |  |
 | `zero-etl` |  |
-
-### StorageEncryptionType
-
-- Kind: enum
-
-| Value | Description |
-|---|---|
-| `none` |  |
-| `sse-kms` |  |
-| `sse-rds` |  |
+| `db-cluster-group` |  |
+| `integration-s3tables` |  |
+| `db-cluster-group-snapshot` |  |
+| `data-group` |  |
 
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Interim update: the sections `SourceType` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

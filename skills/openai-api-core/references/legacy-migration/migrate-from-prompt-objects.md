@@ -22,12 +22,14 @@ def build_support_prompt(customer_name, issue):
     ]
 
 response = client.responses.create(
-    model="gpt-6.2-astra",
+    model="gpt-6.3-astra",
     input=build_support_prompt(customer_name="Acme", issue="billing question"),
 )
 ```
 
 ## Notes
+
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object (`.md` twin retrieved 2026-12-23).
 
 ### Migration steps
 

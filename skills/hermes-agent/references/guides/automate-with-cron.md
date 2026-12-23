@@ -29,7 +29,7 @@ Multi-skill workflow:
 ```
 
 ```python
-cronjob(
+cronjob_manage(
     action="create",
     skills=["arxiv", "obsidian"],
     prompt="Search arXiv for papers on 'language model reasoning' from the past day. Save the top 3 as Obsidian notes.",
@@ -69,15 +69,15 @@ Job management:
 ## Notes
 
 - Cron jobs run in fresh sessions with no memory of the current chat; prompts must be fully self-contained (persistent memory does load, but do not rely on it for job-critical details).
-- Respond with only `[SILENT]` when nothing changed; cron treats it as the delivery-suppression marker. It applies to successful runs only.
+- Respond with only `[SILENT]` when nothing changed (the marker also works at the start of the reply or on its own last line, not inside a sentence); cron treats it as the delivery-suppression marker. It applies to successful runs only.
 - Hard failures post a `⚠️ Cron 'X' failed…` notice to the delivery target; `--failure-deliver local` suppresses it, `--failure-deliver slack:C_OPS` redirects it. Omit to follow `--deliver`.
 - Zero-token alternatives: script-only cron jobs (no LLM) and `hermes send` for one-shot piping.
 - Bot Chat delivery is machine-local (the agent must exist, `hermes profile list`), costs a full bot turn per delivery, is combinable (`--deliver bot-chat,telegram`), and `all` never expands to bot-chat targets.
 - Schedule formats: relative delays (`in 30m`), intervals (`30m`, `every 2h`), natural day/time (`daily at 7am`, `weekdays at 9am`), cron expressions (`0 9 * * *`), ISO timestamps (`2025-06-15T09:00:00`).
 - The upstream guide (v0.22.2) lists bare `30m`/`1d` as one-shot (and says natural language is unsupported); the user-guide Cron page states bare durations are recurring and one-shots need the `in` prefix — this page follows the user guide.
 - Skills load in the order given before the prompt runs.
-- Test with `/cron run <job_id>` before waiting for the schedule.
-- Source: https://hermesagent.com/docs/guides/automate-with-cron (v1.0.3, retrieved 2026-12-13)
+- Test with `/cron run <job_id>` before waiting for the schedule only if the job is safe to repeat: it is a real run now (v1.0.8), so messages, scripts and deliveries happen.
+- Source: https://hermesagent.com/docs/guides/automate-with-cron (v1.0.3, retrieved 2026-12-13; tool name and `[SILENT]` rule updated to v1.0.8, 2026-12-23)
 
 ## Related
 

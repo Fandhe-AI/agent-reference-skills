@@ -69,7 +69,12 @@ version: 3
 
 ### `ProducerExtension`
 
-- `ProducerExtension` is a resource representing producer defined configuration for their service extension.
+- `ProducerExtension` is a resource that represents a producer-defined configuration for its service extension.
+- Version: v1 (same fields in v1beta1)
+
+### `ProducerExtensionExtensionBehavior`
+
+- Specifies how the `ProducerExtension` acts on events. This information is required to parallelize the execution of `ProducerExtension` resources.
 - Version: v1 (same fields in v1beta1)
 
 ### `ProducerExtensionExtensionSettings`
@@ -209,12 +214,7 @@ version: 3
 ### `WasmPlugin`
 
 - `WasmPlugin` is a resource representing a service executing a customer-provided Wasm module.
-- Version: v1
-
-### `WasmPlugin` (v1beta1)
-
-- `WasmPlugin` is a resource representing a service executing a customer-provided Wasm module.
-- Version: v1beta1
+- Version: v1 (same fields in v1beta1)
 
 ### `WasmPluginLogConfig`
 
@@ -253,20 +253,28 @@ version: 3
 |---|---|---|
 | `createTime` | string (google-datetime) | Output only. The timestamp when the resource was created. |
 | `description` | string | Optional. A human-readable description of the resource. |
-| `etag` | string | Optional. Etag of the resource. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. |
+| `etag` | string | Optional. ETag of the resource. If this is provided, it must match the server's ETag. If the provided ETag doesn't match the server's ETag, then the request fails with a `409 ABORTED` error. |
 | `extensionSettings` | ProducerExtensionExtensionSettings | Required. The configuration for the service that this `ProducerExtension` offers. |
 | `labels` | `map<string, string>` | Optional. Set of labels associated with the `ProducerExtension` resource. The format must comply with the following requirements (https://cloud.google.com/compute/docs/labeling-resources#requirements). |
 | `name` | string | Identifier. Name of the `ProducerExtension` resource in the following format: `projects/{project}/locations/{location}/producerExtensions/{producer_extension}`. |
-| `phase` | string enum | Required. The phase in which this `ProducerExtension` should execute. Values: `PHASE_UNSPECIFIED`, `TRAFFIC`, `AUTHZ`. |
+| `phase` | string enum | Required. The phase in which this `ProducerExtension` runs. Values: `PHASE_UNSPECIFIED`, `TRAFFIC`, `AUTHZ`. |
 | `updateTime` | string (google-datetime) | Output only. The timestamp when the resource was updated. |
+
+### `ProducerExtensionExtensionBehavior` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `requestBodyAction` | string enum | Optional. Specifies how the `ProducerExtension` acts on the request body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the request direction. Values: `ACTION_UNSPECIFIED`, `OBSERVER`, `READONLY`, `MUTATOR`. |
+| `responseBodyAction` | string enum | Optional. Specifies how the `ProducerExtension` acts on the response body event. This can be used to determine whether the `ProducerExtension` can run in parallel with other extensions in the response direction. Values: `ACTION_UNSPECIFIED`, `OBSERVER`, `READONLY`, `MUTATOR`. |
 
 ### `ProducerExtensionExtensionSettings` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `authority` | string | Optional. The `:authority` header in the request sent to the extension service. |
+| `extensionBehavior` | ProducerExtensionExtensionBehavior | Optional. Specifies how the extension is expected to act on events. |
 | `observabilityMode` | boolean | Optional. This field is not supported. |
-| `service` | string | Required. URI of the PSC attachment. |
+| `service` | string | Required. The URI of the Private Service Connect (PSC) attachment. |
 | `supportedEvents` | `array<string enum>` | Required. The event types supported by the extension. Values: `EVENT_TYPE_UNSPECIFIED`, `REQUEST_HEADERS`, `REQUEST_BODY`, `RESPONSE_HEADERS`, `RESPONSE_BODY`, `REQUEST_TRAILERS`, `RESPONSE_TRAILERS`. |
 
 ### `RetryFilterPerRouteConfig` fields
@@ -388,6 +396,7 @@ version: 3
 | `displayName` | string | Optional. Provides a human-readable name for the policy. |
 | `etag` | string | Provides a mechanism for optimistic concurrency control. If this is provided, it must match the server's etag. If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error. |
 | `labels` | `map<string, string>` | Optional. Set of label tags associated with the TelemetryPolicy resource. |
+| `loggingConfiguration` | LoggingConfiguration | Optional. Specifies the top-level configuration block within the telemetry policy that contains all the settings for how logging will be applied to the target resources. |
 | `metricsConfiguration` | MetricsConfiguration | Optional. Specifies the top-level configuration block within the telemetry policy that contains all the settings for how metrics will be applied to the target resources. |
 | `name` | string | Identifier. Represents the resource name of the policy. Format: `projects/{project}/locations/{location}/telemetryPolicies/{telemetry_policy}` |
 | `reconciling` | boolean | Output only. If true, the service is currently reconciling the resource to the desired state. |
@@ -492,20 +501,6 @@ version: 3
 |---|---|---|
 | `createTime` | string (google-datetime) | Output only. The timestamp when the resource was created. |
 | `description` | string | Optional. A human-readable description of the resource. |
-| `labels` | `map<string, string>` | Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with the following requirements. |
-| `logConfig` | WasmPluginLogConfig | Optional. Specifies the logging options for the activity performed by this plugin. If logging is enabled, plugin logs are exported to Cloud Logging. Note that the settings relate to the logs generated by using logging statements in your Wasm code. |
-| `mainVersionId` | string | Optional. The ID of the `WasmPluginVersion` resource that is the currently serving one. The version referred to must be a child of this `WasmPlugin` resource. |
-| `name` | string | Identifier. Name of the `WasmPlugin` resource in the following format: `projects/{project}/locations/{location}/wasmPlugins/{wasm_plugin}`. |
-| `updateTime` | string (google-datetime) | Output only. The timestamp when the resource was updated. |
-| `usedBy` | `array<WasmPluginUsedBy>` | Output only. List of all extensions (https://cloud.google.com/service-extensions/docs/overview) that use this `WasmPlugin` resource. |
-| `versions` | `map<string, WasmPluginVersionDetails>` | Optional. All versions of this `WasmPlugin` resource in the key-value format. The key is the resource ID, and the value is the `VersionDetails` object. Lets you create or update a `WasmPlugin` resource and its versions in a single request. When the `main_version_id` field is not empty, it must point to one of the `VersionDetails` objects in the map. If provided in a `PATCH` request, the new versions replace the previous set. Any version omitted from the `versions` field is removed. Because the `WasmPluginVersion` resource is immutable, if a `WasmPluginVersion` resource with the same name already exists and differs, the request fails. Note: In a `GET` request, this field is populated only if the field `GetWasmPluginRequest.view` is set to `WASM_PLUGIN_VIEW_FULL`. |
-
-### `WasmPlugin` (v1beta1) fields
-
-| Field | Type | Description |
-|---|---|---|
-| `createTime` | string (google-datetime) | Output only. The timestamp when the resource was created. |
-| `description` | string | Optional. A human-readable description of the resource. |
 | `kmsKeyName` | string | Optional. The name of the customer-managed CryptoKey (https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys) to be used to encrypt the `WasmPlugin` image (provided by image_uri) and configuration (provided by plugin_config_data or plugin_config_uri) that are stored by the `Service Extensions` product at rest. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}` By default, Google Cloud automatically encrypts all data at rest using Google-owned and Google-managed encryption keys. If you need ownership and control of the keys that protect your data at rest, you can specify a customer-managed encryption key (CMEK) to encrypt your `WasmPlugin` data. For more information, see Using customer-managed encryption keys (https://cloud.google.com/service-extensions/docs/cmek). |
 | `kmsKeyVersion` | string | Output only. The name of the specific CryptoKeyVersion (https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys.cryptoKeyVersions) used to encrypt the `WasmPlugin` data, if the kms_key_name field is set. Format: `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}` This is a read-only field. `WasmPlugin` data is automatically encrypted using the most recent `CryptoKeyVersion` of the `CryptoKey` provided in the `kms_key_name` field. See Cloud KMS resources (https://cloud.google.com/kms/docs/resource-hierarchy) for more information. |
 | `labels` | `map<string, string>` | Optional. Set of labels associated with the `WasmPlugin` resource. The format must comply with the following requirements. |
@@ -561,7 +556,7 @@ version: 3
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261027) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261101) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta1 of `networkservices` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/networkservices.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1.json, v1beta1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/networkservices.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - Corrected from the official docs (the Discovery text above is verbatim): the `TcpRouteRouteMatch.address` example says `"10.0.0.0/8"` matches "any IP address within the 10.0.0.0 subnet and 255.255.255.0 mask"; the mask of a `/8` prefix is `255.0.0.0` (`10.0.0.0`–`10.255.255.255`), and `255.255.255.0` is the mask of a `/24` prefix.

@@ -24,6 +24,8 @@ class SampleStartupBenchmark {
 }
 ```
 
+Adapted (not in the official docs): assembled for a `com.android.test` module with benchmark 1.5.0, UI Automator 2.4.1 and `ext:junit` 1.3.0.
+
 ```kotlin
 // macrobenchmark/build.gradle.kts (separate androidx.test module, no application id overlap with :app)
 plugins {
@@ -37,9 +39,9 @@ android {
 }
 
 dependencies {
-    implementation("androidx.test.ext:junit:1.2.1")
-    implementation("androidx.test.uiautomator:uiautomator:2.3.0")
-    implementation("androidx.benchmark:benchmark-macro-junit4:1.3.3")
+    implementation("androidx.test.ext:junit:1.3.0")
+    implementation("androidx.test.uiautomator:uiautomator:2.4.1")
+    implementation("androidx.benchmark:benchmark-macro-junit4:1.5.0")
 }
 ```
 
@@ -50,7 +52,7 @@ dependencies {
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `packageName` | `String` | — | Target app package to launch and measure; must not be the macrobenchmark module's own package. |
-| `metrics` | `List<Metric>` | — | One or more of `StartupTimingMetric`, `FrameTimingMetric`, `TraceSectionMetric`, `PowerMetric`. |
+| `metrics` | `List<Metric>` | — | One or more of `StartupTimingMetric`, `FrameTimingMetric`, `TraceSectionMetric`, `ArtMetric`, `PowerMetric`. |
 | `iterations` | `Int` | — | Number of measured runs; each produces its own trace file. |
 | `startupMode` | `StartupMode?` | `null` | `COLD` kills the process before `measureBlock`; `WARM` restarts the Activity without killing the process; `HOT` keeps the app in the foreground. `null` when the measurement isn't startup-related (e.g. pure scroll benchmarks). |
 | `compilationMode` | `CompilationMode` | `CompilationMode.DEFAULT` | Controls AOT/Baseline Profile compilation state before measuring; see `compilation-mode.md`. |
@@ -62,6 +64,10 @@ dependencies {
 - Macrobenchmark tests live in a dedicated `com.android.test` module (not `androidTest` inside `:app`), since the library launches the target app as a separate process and instruments it externally via UI Automator.
 - `StartupMode.COLD` is required to get a representative `timeToInitialDisplayMs`; reusing a warm process under `COLD` mode is a common source of misleading results.
 - Emulators are discouraged because results aren't representative of real end-user performance (and Macrobenchmark errors out on a low-battery device); the target app should be non-debuggable and preferably minified (release-like, signed as the "benchmark" build type) for realistic numbers.
+- The release page shows `androidTestImplementation` for the dependency. A `com.android.test` module like the one above uses `implementation`, as the official MacrobenchmarkSample `macrobenchmark` module does.
+- Since Macrobenchmark 1.5, `MacrobenchmarkScope` extends `UiAutomatorTestScope`, so UI Automator 2.4 APIs such as `onElement { ... }.click()` are available inside the measure and setup blocks.
+- Source: https://developer.android.com/jetpack/androidx/releases/benchmark (fetched 2026-12-23)
+- Source: https://github.com/android/performance-samples/blob/main/MacrobenchmarkSample/macrobenchmark/build.gradle.kts (fetched 2026-12-23)
 
 ## Related
 

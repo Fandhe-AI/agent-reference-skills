@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # External Account Credentials (Workload Identity Federation)
@@ -121,9 +121,9 @@ gcloud iam workload-identity-pools create-cred-config \
 - Corrected from the official docs: `$ export GOOGLE_APPLICATION_CREDENTIALS=/path/to/config.json`.
 - Adapted from the official docs: both X.509 commands passed the unquoted `projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/$POOL_ID/providers/$PROVIDER_ID \` and `--service-account $SERVICE_ACCOUNT_EMAIL \`.
 - Setting up the pool, provider and IAM bindings belongs to `gcp-foundation`.
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/environment_vars.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/environment_vars.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 

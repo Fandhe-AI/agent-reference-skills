@@ -6,7 +6,7 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 
 ```json
 {
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.2-sol",
   "prompt_cache_key": "tenant:acme:knowledge-base-v1",
   "input": [
     {
@@ -34,6 +34,7 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 
 ## Notes
 
+- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompt-caching (`.md` twin retrieved 2026-12-23).
 - Caching is automatic for prompts ≥ 1024 tokens; no code changes required. Enabled by default for supported OpenAI models. Monitor hit rates in the Prompt Caching Dashboard (platform.openai.com/usage, prompt-caching section) and diagnose misses with the Prompt Cache Diagnostics tool (see [Prompt cache diagnostics](./prompt-caching-diagnostics.md)).
 - Agents API model calls use the same prompt-caching behavior as the Responses API; keeping a session does not guarantee a cache hit (Agents API itself is covered by the openai-agents skill).
 - Cache hits require an exact prefix match — put static content (instructions, examples) first, variable/user content last.
@@ -52,11 +53,11 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 - `usage.input_tokens_details.cache_write_tokens_details` splits writes into `ttl_30m_tokens` and `ttl_12h_tokens` (non-overlapping; they sum to `cache_write_tokens`). `cached_tokens` counts billed reads only.
 - These settings do not change `prompt_cache_retention` for earlier models.
 
-Mixed lifetimes (official example, retrieved 2026-11-14):
+Mixed lifetimes (official example, retrieved 2026-12-23):
 
 ```json
 {
-  "model": "gpt-6.1-sol",
+  "model": "gpt-6.2-sol",
   "prompt_cache_options": { "mode": "explicit", "ttl": "30m" },
   "input": [
     {
