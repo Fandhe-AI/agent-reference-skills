@@ -31,7 +31,11 @@ export default defineConfig({
 | `preview.open` | `boolean \| string` | `server.open` | Automatically open the app in the browser on start; a string is used as the URL's pathname. `process.env.BROWSER` / `BROWSER_ARGS` (also settable in `.env`) select the browser and arguments |
 | `preview.proxy` | `Record<string, string \| ProxyOptions>` | `server.proxy` | Custom proxy rules for the preview server. A key starting with `^` is a `RegExp`. `configure` accesses the proxy instance. Uses `http-proxy-3` |
 | `preview.cors` | `boolean \| CorsOptions` | `server.cors` | CORS for the preview server |
-| `preview.headers` | `OutgoingHttpHeaders` | — | Server response headers |
+| `preview.headers` | `OutgoingHttpHeaders` | `server.headers` | Server response headers |
+
+## Notes
+
+- Source: https://vite.dev/config/preview-options#preview-headers (docs at tag `v8.4.5`, fetched 2026-12-23)
 
 ## Related
 
