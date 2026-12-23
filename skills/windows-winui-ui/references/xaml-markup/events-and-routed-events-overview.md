@@ -65,8 +65,9 @@ private void pageRoot_Loaded_1(object sender, RoutedEventArgs e)
 - Events raised from a `Popup` or `ToolTip` do not route through the main visual tree — attach handlers to elements inside the `Popup`/`ToolTip` content, not to the `Popup`/`ToolTip` itself.
 - Controls can internally mark input events handled (e.g. `Button` handles `PointerPressed` to raise `Click`); override the relevant `On*` method (e.g. `Control.OnKeyDown`) to change that behavior in a derived control.
 - WinUI 3 / UWP: `Microsoft.UI.Xaml.RoutedEventArgs` / `Windows.UI.Xaml.RoutedEventArgs`. This is a different, much smaller routed-event model than WPF's `System.Windows.RoutedEvent` (which supports `RoutingStrategy.Bubble`/`Tunnel`/`Direct`, custom routed events via `EventManager.RegisterRoutedEvent`, and `EventSetter`/`EventTrigger`) — see `wpf-routed-events.md` in windows-interop-modernize for the WPF model. WinForms events (e.g. `Control.Click`) are plain CLR events with no routing.
-- Visual Studio doesn't provide a XAML Designer for WinUI 3. Define the UI in XAML using Visual Studio or another text editor, attach event handlers by adding event attributes to UI elements, and use XAML Hot Reload and Live Visual Tree to inspect and adjust the running app (see the "XAML runtime design tools" page on MS Learn).
+- Visual Studio doesn't provide a XAML Designer for WinUI 3. Define the UI in XAML using Visual Studio or another text editor, attach event handlers by adding event attributes to UI elements, and use XAML Hot Reload and Live Visual Tree to inspect and adjust the running app (see [XAML runtime design tools](https://learn.microsoft.com/en-us/windows/apps/develop/ui/xaml-runtime-design-tools)).
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/platform/xaml/events-and-routed-events-overview (page updated 2026-11-13; fetched 2026-12-24)
+- Source: https://learn.microsoft.com/en-us/windows/apps/develop/ui/xaml-runtime-design-tools (fetched 2026-12-24)
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.uielement.addhandler?view=windows-app-sdk-2.0 (fetched 2026-12-24)
 
 ## Related
