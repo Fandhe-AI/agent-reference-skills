@@ -14,7 +14,9 @@ user-invocable: false
 Vitest — Vite ネイティブのテストフレームワーク。
 テスト作成・レビュー・リファクタリング時に参照する。
 
-Target: Vitest v5.1.0 (vitest-dev/vitest tag v5.1.0, commit 7a38449; Node ^22.12.0 / ^24 / >=26, Vite ^6.4 / ^7 / ^8 as a peer dependency)
+Target: Vitest v5.1.2 (vitest-dev/vitest tag v5.1.2, commit a718e12; Node ^22.12.0 / ^24 / >=26, Vite ^6.4 / ^7 / ^8 as a peer dependency)
+
+各ページの `v5.1.0` 表記は最後に照合した版の記録。v5.1.0 と v5.1.2 の公式 docs の差分は該当ページへ v5.1.2 として反映（収録範囲外は「未追従」節）。
 
 ## ディレクトリ構成
 
@@ -162,7 +164,9 @@ skills/vitest/
 | 典型的な使い方・実例を参照したい | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド・セットアップ手順を知りたい | scripts | [scripts/README.md](scripts/README.md) |
 
-## 未追従（v5.1.0）
+## 未追従（v5.1.2）
 
 - `references/advanced/` は 5 ページのみ。v5.1.0 の Advanced API 追加分（`TestCase.attempts()` / `TaskResultAttempt`、`TestSpecification.testNames`、`VCSProvider` の `resolver` 以外の Runner / Task API 拡張）は未収録（config.md の Notes で `vcsProvider` のみ記載）。
+- `TestSpecification.testModule` の説明変更（queue またはパースされるまで `undefined`、実行後もモジュールを保持）は、Advanced API の Task 系ページが無いため未収録。
+- `TestModule.state()` / `TestSuite.state()` の `queued` の説明、`collect` / `collectTests` の `--shard` の扱い、`experimental_parseSpecification` が収集する呼び出しの条件（型テスト側の同じ条件は testing-types.md に収録）も同じ理由で未収録。
 - `browser.importMapMocks` の詳細（`config/browser/importmapmocks`）は browser-config.md の表と patterns/mocking.md の Notes に要点のみ。

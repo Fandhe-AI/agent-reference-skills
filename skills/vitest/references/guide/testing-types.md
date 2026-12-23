@@ -5,8 +5,6 @@ Vitest supports type-level testing via `expectTypeOf` and `assertType`. Files ma
 ## Signature / Usage
 
 ```bash
-vitest typecheck
-# or
 vitest --typecheck
 ```
 
@@ -64,10 +62,18 @@ expectTypeOf<string>().not.toBeNumber()
 ```
 
 - How it works: Vitest internally invokes `tsc` or `vue-tsc` and parses the results. Files are statically analyzed only, never executed.
+- Test names are not evaluated: a dynamic name, `test.each`, or `test.for` is displayed as is. A call is collected as a test only if its first argument is a string, a template string, a number, a variable, a property like `MyClass.name`, or a condition (`a ? b : c`, `a ?? b`, `a || b`) of those, so `test(getName(), () => {})` is not collected. A name that is not a literal is displayed as its source code, so a test name pattern cannot match it.
+- Enabling type checking prints a warning that the feature is experimental. Set the `VITEST_DISABLE_EXPERIMENTAL_LOG` environment variable to hide it (5.1.1):
+
+```bash
+VITEST_DISABLE_EXPERIMENTAL_LOG=true vitest --typecheck
+```
+
 - Best practices:
   - Using type arguments gives clearer error messages than relying on inference: `expectTypeOf(value).toEqualTypeOf<Expected>()`
   - Combine with `@ts-expect-error` to also catch typos in a runtime test
   - `--allowOnly` and `-t` flags also work with type tests
+- Source: https://vitest.dev/guide/testing-types and https://vitest.dev/config/typecheck (Vitest v5.1.2)
 
 ## Related
 
