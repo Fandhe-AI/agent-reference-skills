@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3files/service/2025-05-05/s3files-2025-05-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3files/service/2025-05-05/s3files-2025-05-05.json
 ---
 
 # Amazon S3 Files data types (s3files)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `s3files`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3files/service/2025-05-05/s3files-2025-05-05.json#L1558-L1574 (shape `ImportTrigger`, lines 1558-1574 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3files/service/2025-05-05/s3files-2025-05-05.json#L1558-L1574 (shape `ImportTrigger`, lines 1558-1574 of the model file, verbatim):
 
 ```json
     "com.amazonaws.s3files#ImportTrigger": {
@@ -267,7 +267,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3files/service/2025-05-05/s3files-2025-05-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/s3files/service/2025-05-05/s3files-2025-05-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
