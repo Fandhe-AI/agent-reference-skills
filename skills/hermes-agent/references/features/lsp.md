@@ -45,7 +45,7 @@ lsp:
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `lsp.enabled` | boolean | `false` | `false` disables the subsystem |
+| `lsp.enabled` | boolean | `false` | `true` turns the subsystem on; off by default |
 | `lsp.wait_mode` | string | `document` | `document` or `full` |
 | `lsp.wait_timeout` | number | `5.0` | Per wait (pre-edit baseline, post-edit re-check) |
 | `lsp.warmup_timeout` | number | `0` | Extra budget for the first request to a cold server |
