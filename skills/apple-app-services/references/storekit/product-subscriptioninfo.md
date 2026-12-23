@@ -45,6 +45,9 @@ Access via `product.subscription` — returns `nil` for non-subscription product
 - Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.property> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.struct/pricingmodel-swift.property> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.struct/billingprice> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.struct/billingdisplayprice> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.struct/billingperiod> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/pricingterms-swift.struct/commitmentinfo> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/bundledsubscriptions> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/storekit/product/subscriptioninfo/multiseatdatasharingconsenteligibility(originaltransactionid:)> (fetched 2026-12-23)
 

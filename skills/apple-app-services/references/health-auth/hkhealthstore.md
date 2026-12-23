@@ -26,7 +26,7 @@ healthStore.save(sample) { success, error in ... }
 
 | Method | Description |
 |--------|-------------|
-| `isHealthDataAvailable()` | Class method; returns `Bool` — false on iPad/Mac without HealthKit entitlement |
+| `isHealthDataAvailable()` | Class method; returns `Bool` — `false` on iPadOS 16 and earlier and on macOS |
 | `requestAuthorization(toShare:read:)` | Async throws; presents permission sheet |
 | `requestAuthorization(toShare:read:completion:)` | Completion-based variant |
 | `authorizationStatus(for:)` | Returns `HKAuthorizationStatus` for a write type |
@@ -47,9 +47,10 @@ healthStore.save(sample) { success, error in ... }
 
 ## Notes
 
-iOS 8.0+, iPadOS 8.0+, macOS 13.0+, watchOS 2.0+, visionOS 1.0+. HealthKit is unavailable on iPad unless the app includes the HealthKit entitlement and the device runs iPadOS 17+. Read authorization status is never exposed — HealthKit returns empty results rather than denying access.
+iOS 8.0+, iPadOS 8.0+, macOS 13.0+, watchOS 2.0+, visionOS 1.0+. By default, HealthKit data is available on iOS, watchOS, visionOS, and iPadOS 17+. On iPadOS 16 and earlier and on macOS 13+, the framework is available, but your app can't read or write HealthKit data and `isHealthDataAvailable()` returns `false`; the macOS availability of the members above doesn't change this. Read authorization status is never exposed — HealthKit returns empty results rather than denying access.
 
 - Source: <https://developer.apple.com/documentation/healthkit/hkhealthstore> (fetched 2026-12-23)
+- Source: <https://developer.apple.com/documentation/healthkit/hkhealthstore/ishealthdataavailable()> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/healthkit/hkhealthstore/referencesex> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/healthkit/hkhealthstore/getearliestauthorizedsampledate(for:completion:)> (fetched 2026-12-23)
 - Source: <https://developer.apple.com/documentation/healthkit/hkhealthstore/preferredworkoutzoneconfiguration(for:)> (fetched 2026-12-23)
