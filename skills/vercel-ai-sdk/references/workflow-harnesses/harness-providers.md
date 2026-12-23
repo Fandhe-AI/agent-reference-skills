@@ -9,43 +9,57 @@ AI SDK harness adapters connect `HarnessAgent` to established agent runtimes. Th
 ## Signature / Usage
 
 ```ts
-import { HarnessAgent } from '@ai-sdk/harness/agent';
+import {
+  createHarnessSandboxTemplate,
+  HarnessAgent,
+} from '@ai-sdk/harness/agent';
 import { codex } from '@ai-sdk/harness-codex';
-import { createVercelNetworkSandboxSession } from '@ai-sdk/sandbox-vercel';
+import {
+  createVercelNetworkSandboxSession,
+  resumeVercelNetworkSandboxSession,
+} from '@ai-sdk/sandbox-vercel';
+import { createWorld } from '@workflow/world-local'; // For local development.
 
 const agent = new HarnessAgent({
+  id: 'coding-assistant',
   harness: codex,
-  model: 'gpt-5.6-luna',
+  model: 'gpt-6-luna',
+  world: createWorld(),
+  getSandboxSession: async ({ sandboxId }) => {
+    try {
+      return await resumeVercelNetworkSandboxSession({ sandboxId });
+    } catch {
+      return createVercelNetworkSandboxSession({
+        sandboxId,
+        runtime: 'node24',
+        template: await createHarnessSandboxTemplate({ harnesses: [codex] }),
+      });
+    }
+  },
 });
 
-const sandboxSession = await createVercelNetworkSandboxSession({
-  runtime: 'node24',
-  ports: [4000],
-  template: await agent.getSandboxTemplate(),
+const session = await agent.createSession({ sandboxId: 'my-sandbox' });
+const result = await agent.generate({
+  session,
+  prompt: 'Inspect this project.',
 });
-const session = await agent.createSession({ sandboxSession });
-try {
-  console.log(
-    (await agent.generate({ session, prompt: 'Inspect this project.' })).text,
-  );
-} finally {
-  await session.destroy();
-  await sandboxSession.destroy();
-}
+console.log(result.text);
 ```
 
-Adapter pages listed on the official index: Claude Code, Cline, Codex, Cursor, fx, GitHub Copilot, Grok Build, OpenCode, Pi, and Agent Client Protocol (use any ACP compatible harness).
+Adapter pages listed on the official index: AI SDK (build your own durable harness from a `ToolLoopAgent`), Claude Code, Cline, Codex, Cursor, Deep Agents, fx, GitHub Copilot, Grok Build, OpenCode, Pi, and Agent Client Protocol.
 
 ## Notes
 
 - All harness adapters are used with `HarnessAgent`.
 - Stability: harness packages are experimental.
-- Only the Claude Code and Codex adapter pages are captured in this skill; see `harness-adapters.md` for the capability table across adapters.
+- Only the AI SDK, Claude Code, and Codex adapter pages are captured in this skill; see [Harness adapters](./harness-adapters.md) for the V1 / V2 split and capabilities.
+- Source: https://ai-sdk.dev/providers/ai-sdk-harnesses (ai@7.1.19, retrieved 2026-12-24)
 - Distance: see anthropic-claude-code*, anthropic-agent-sdk and openai-codex for the products themselves.
 
 ## Related
 
 - [Harness adapters](./harness-adapters.md)
+- [AI SDK harness](./ai-sdk-harness.md)
 - [Claude Code harness](./claude-code-harness.md)
 - [Codex harness](./codex-harness.md)
 - [HarnessAgent](./harness-agent.md)
