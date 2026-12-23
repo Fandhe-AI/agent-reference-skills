@@ -35,12 +35,12 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 
 ### Supported load balancers
 
-| Application Load Balancer | Load balancing scheme | `DENY_BY_DEFAULT` |
-|---|---|---|
-| Global external | `EXTERNAL_MANAGED` | Not supported |
-| Regional external | `EXTERNAL_MANAGED` | Supported |
-| Regional internal | `INTERNAL_MANAGED` | Supported |
-| Cross-region internal | `INTERNAL_MANAGED` | Supported |
+| Application Load Balancer | `DENY_BY_DEFAULT` |
+|---|---|
+| Global external | Not supported |
+| Regional external | Supported |
+| Regional internal | Supported |
+| Cross-region internal | Supported |
 
 ### Actions
 
@@ -94,6 +94,7 @@ gcloud network-security authz-policies import my-authz-policy-deny-by-default \
 - Quotas: up to 5 authorization policies per forwarding rule, of which `DENY_BY_DEFAULT` can be 1 (see [quotas.md](../lb-overview/quotas.md)).
 - With only `DENY_BY_DEFAULT` attached, denials log `details: "denied_by_default"`; when `ALLOW` policies also exist, unmatched requests log `denied_as_no_allow_policies_matched_request`. Alerts should cover both.
 - `gcloud network-security authz-policies` flags are in the `gcp-networking` skill.
+- Authorization policies apply to Application Load Balancers with load balancing scheme `EXTERNAL_MANAGED` or `INTERNAL_MANAGED`.
 - A policy matches when at least one HTTP rule matches or when the policy has no HTTP rules. With no authorization policy, requests are allowed by default.
 - A custom provider denial or a `DENY` match rejects immediately. If `ALLOW` policies exist and none match, the request is denied.
 - Policy profiles are supported for regional external and regional internal Application Load Balancers, Agent Gateway and Secure Web Proxy. A policy has one profile; the default is `REQUEST_AUTHZ`.
