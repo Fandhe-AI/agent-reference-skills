@@ -182,7 +182,7 @@ Path parameters are elided in the retrieved Markdown twin of the official page (
 
 ## Notes
 
-- The per-operation request and response field tables are not reproduced; read them on the official page or in the OpenAPI specification. The table lists operation names, paths, scopes and credential kinds as each operation's section states them; `-` means the section states none.
+- The per-operation request and response field tables are not reproduced; read them on the official page or in the OpenAPI specification. The table lists operation names, paths, scopes and credential kinds as each operation's section states them.
 - Every operation carries a unique `operationId`; where one operation answers two URL shapes, the second shape's id takes a `_2` suffix, as in `OriginService_GetRepoTarball_2`.
 - Recent breaking changes (per the [changelog](./api-changelog.md)): since December 9, 2026, List Commit Files, List Comparison Files and List Pull Request Files can return an empty `patch`; for mirrors of github.com created, attached or restored on or after December 14, `mirror.sourceId` is the `R_` form of the GitHub node ID; since December 17, Create Ruleset and Update Ruleset reject some new or changed `ref_name_pattern` patterns, including ones longer than 256 characters. The seven inbound IP allowlist endpoints were removed on December 5.
 - Source: https://docs.grok.com/build/agents-window/api/origin (retrieved 2026-12-23)
