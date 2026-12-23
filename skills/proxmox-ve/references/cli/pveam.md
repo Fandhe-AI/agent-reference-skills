@@ -39,8 +39,8 @@ Key options for `pveam download`:
 - The template list is updated daily by the `pve-daily-update` timer; run `pveam update` to refresh it manually.
 - The storage must be configured with content type `vztmpl` to accept templates.
 - Downloaded templates are passed to `pct create <vmid> <ostemplate>` as the positional `<ostemplate>` argument.
-- Template filenames follow the pattern `<distro>-<version>-<variant>_<ver>_<arch>.tar.<gz|xz|zst>` (e.g. `-standard`, `-default`).
-- Source: https://pve.proxmox.com/pve-docs/pveam.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
+- Use the template name as shown by `pveam available`, e.g. `alpine-3.12-default_20200823_amd64.tar.xz`, `archlinux-base_20210420-1_amd64.tar.gz` or `debian-10.0-standard_10.0-1_amd64.tar.gz`.
+- Source: https://pve.proxmox.com/pve-docs/pveam.1.html, https://pve.proxmox.com/pve-docs/pct.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

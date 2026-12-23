@@ -78,7 +78,7 @@ General output option:
 - `pvenode migrateall --maxworkers` is the deprecated spelling of `--max-workers`.
 - Task UPIDs can be obtained from `pvenode task list` or API responses.
 - `pvenode acme cert order --force` now forces renewal even if the certificate is not yet due for renewal (previously described as "expiry more than 30 days away"). The `--api` DNS plugin list grew (for example `arubabusiness`, `baidu`, `bh`, `bhosted`, `calrissia`, `cdmon`); see `pvenode acme plugin add --help`.
-- Source: https://pve.proxmox.com/pve-docs/pvenode.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pvenode.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

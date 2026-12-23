@@ -70,7 +70,7 @@ Key options for `pveceph pool create`:
 - OSD encryption (`--encrypted`) is configured at creation time and cannot be changed later.
 - `pveceph pool destroy` can optionally remove associated Proxmox storage entries.
 - Cephx key migration (`aes256k`): `pveceph auth status` shows current and pending key ciphers; Ceph users not managed by Proxmox VE are listed separately and need manual migration (new user with `ceph auth get-or-create ... --key-type=aes256k`, or in place with `ceph auth rotate --key-type=aes256k <USER>`). See [ceph.md](../core/ceph.md).
-- Source: https://pve.proxmox.com/pve-docs/pveceph.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pveceph.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

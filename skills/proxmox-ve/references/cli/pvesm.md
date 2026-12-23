@@ -54,7 +54,7 @@ For `pvesm scan`:
 - Use `pvesm prune-backups` with `--dry-run` to preview what would be deleted.
 - `pvesm add` / `set` gained type `nvmeof` (`--subsysnqn`, `--portals`, `--fast-io-fail-tmo`), `--managed-multipath` for `iscsi`, and `--on-volume-remove discard=1` for `lvm`. See [storage-nvmeof.md](../core/storage-nvmeof.md), [storage-multipath.md](../core/storage-multipath.md) and [storage.md](../core/storage.md).
 - Property descriptions in the 9.3 reference are grouped as conditional options per storage type (`[type=...]`); the properties themselves are unchanged apart from the additions above.
-- Source: https://pve.proxmox.com/pve-docs/pvesm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pvesm.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

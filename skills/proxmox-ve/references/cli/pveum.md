@@ -94,7 +94,7 @@ Key options for `pveum user token add`:
 - Roles are sets of privileges; built-in roles include `Administrator`, `PVEVMAdmin`, `PVEDatastoreAdmin`, etc.
 - `pveum user token modify <userid> <tokenid> --expire <timestamp> --regenerate 1` rotates a token in place when the datacenter `token-policy` sets `allow-extension-on-regenerate`; the new secret is shown once.
 - Pools can also contain SDN VNets: `pveum pool modify <poolid> --network vnet/<zone>/<vnet>[/<tag>|/*]` (`--type <lxc|network|qemu|storage>` is a filter of `pveum pool list` and requires `--poolid`); all nodes must run pve-manager 9.2.34 or newer.
-- Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/pveum.1.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 
