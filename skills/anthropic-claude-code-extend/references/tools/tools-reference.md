@@ -50,7 +50,7 @@ Built-in tools (name — description — permission required by default inside t
 | `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `ReportFindings` | Structured code-review findings list | No |
 | `ScheduleWakeup` | Reschedules the next self-paced `/loop` iteration | No |
-| `SendFeedback` | Removed on December 7, 2026. Previously drafted feedback reports for you to review and send | - |
+| `SendFeedback` | Removed on December 7, 2026. Previously drafted feedback reports for you to review and send | Not applicable (removed) |
 | `SendMessage` | Message an agent-team teammate, resume a subagent by agent ID or name, or message one of your other Claude Code sessions (cross-session; v2.1.224+) | No |
 | `SendUserFile` | Sends a generated file to the user's device | No |
 | `ShareOnboardingGuide` | Uploads `ONBOARDING.md`, returns a share link | Yes |

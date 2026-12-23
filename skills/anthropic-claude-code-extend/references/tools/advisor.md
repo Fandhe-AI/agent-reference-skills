@@ -2,7 +2,7 @@
 
 # Advisor tool
 
-**Deprecated.** The advisor in Claude Code turns off on January 5, 2027 UTC for Claude subscriptions and Anthropic Console accounts (January 20, 2027 UTC for Enterprise organizations billed through AWS Marketplace), and on January 20, 2027 UTC for Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.353+ (turn it off yourself to stop using it on an earlier version). Anthropic recommends choosing a single strong model with `/model` instead. To keep using it after it turns off, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` and restart (v2.1.353+).
+**Deprecated.** The advisor in Claude Code turns off in January 2027; the dates and how to keep it are in Notes.
 
 Server-side tool that pairs the main model with a stronger advisor model Claude consults at key moments — before committing to an approach, when stuck on a recurring error, or before declaring a task complete. The advisor receives the full conversation, including every tool call and result, and returns guidance Claude applies before continuing. Requires the Anthropic API, Claude Platform on AWS or Claude Models on Google Cloud (Anthropic managed) (v2.1.300+ on the last two); not available on Amazon Bedrock, Google Cloud's Agent Platform, or Microsoft Foundry.
 
@@ -45,6 +45,7 @@ Fable 5.2 requires Claude Code v2.1.321+, and Fable 5.1 requires v2.1.257+. Sonn
 
 ## Notes
 
+- Deprecation: the advisor in Claude Code turns off on January 5, 2027 UTC for Claude subscriptions and Anthropic Console accounts (January 20, 2027 UTC for Enterprise organizations billed through AWS Marketplace), and on January 20, 2027 UTC for Claude Platform on AWS and Claude Models on Google Cloud (Anthropic managed) with Claude Code v2.1.353+ (turn it off yourself to stop using it on an earlier version). Anthropic recommends choosing a single strong model with `/model` instead. To keep using it after it turns off, set `CLAUDE_CODE_ENABLE_DEPRECATED_ADVISOR=1` and restart (v2.1.353+).
 - Fable advisor and usage credits: on some plans, Fable as the advisor needs the one-time consent to bill Fable usage to usage credits. Before consent, `/advisor fable` (or picking Fable in the picker) is not saved and points to `/model fable`; `claude --advisor fable` exits at launch with a message pointing to `/model fable` (a background session starts without the advisor instead). With Fable already saved as `advisorModel`, requests are sent without the advisor.
 - `/advisor` also works in `-p`, the Agent SDK, the desktop app and Remote Control (v2.1.260+); with no argument it prints the current advisor and accepted aliases. A saved advisor excluded by the organization's `availableModels` allowlist is not invoked.
 - `--advisor` exits with an error at launch if: the main model doesn't support the advisor; the requested model (e.g. Haiku 4.5) can't act as an advisor; `availableModels` excludes the model; or Fable was requested while the usage-credits consent is still required. A background session started with `--advisor` starts without the advisor instead of exiting.
