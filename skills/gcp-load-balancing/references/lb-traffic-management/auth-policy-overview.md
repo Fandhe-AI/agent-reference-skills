@@ -10,7 +10,7 @@ An authorization policy (`AuthzPolicy` resource) attached to a load balancer's f
 
 Regional deny-by-default policy. Snippet taken from https://docs.cloud.google.com/load-balancing/docs/auth-policy/set-up-auth-policy-app-lb:
 
-```yaml
+```bash
 cat >authz-policy-deny-by-default.yaml <<EOF
 name: my-authz-policy-deny-by-default
 target:

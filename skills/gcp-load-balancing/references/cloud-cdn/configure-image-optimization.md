@@ -99,7 +99,10 @@ https://www.example.com/image.jpg?imop=Resize,width=800;Quality,level=85;Convert
 
 ## Notes
 
-- Unsigned URLs let anyone change or remove `imop`: metadata or C2PA settings can be altered, redaction by crop or blur bypassed. Protect routes with Cloud CDN signed URLs using full-URL signing, with `imop` before the signature parameters so `Signature` stays last. URLPrefix signed URLs and signed cookies don't protect `imop` unless paired with Service Extensions enforcement.
+- Signed URLs alone don't protect images. Unsigned URLs let anyone change or remove `imop`: metadata or C2PA settings can be altered, redaction by crop or blur bypassed. Protect routes with Cloud CDN signed URLs using full-URL signing, with `imop` before the signature parameters so `Signature` stays last. URLPrefix signed URLs and signed cookies don't protect `imop` unless paired with Service Extensions enforcement.
+- Required: reject unsigned requests. Cloud CDN rejects invalid signatures but doesn't block requests without a `Signature` query parameter or `Cloud-CDN-Cookie` cookie. The origin must validate signed requests (the original signed URL is in the `x-client-request-url` header) and accept or reject unsigned ones; for protected images, reject them.
+- Required: restrict direct access to the origin, which clients might reach without Cloud CDN. For Cloud Storage, remove `allUsers` (and `allAuthenticatedUsers`) read access so requests without a valid signature can be rejected.
+- Not in the official docs: don't rely on `imop` crop or blur for redaction. Remove sensitive regions irreversibly from the source image before it is delivered, because requests without `imop` return the image unmodified.
 - Service Extensions can restrict `imop` to an allowlist of values (for example widths `200`, `400`, `800`) and reject others with `403`.
 - Transformation charges apply only on transformation cache misses; standard Cloud CDN charges still apply. For high volume, coordinate capacity with your account team.
 - Terraform (`google_compute_url_map`) and GKE Gateway (`GCPHTTPFilter`) configuration are on the source page. Monitoring and troubleshooting (not copied): https://docs.cloud.google.com/cdn/docs/image-opt-monitor-troubleshoot.
@@ -109,6 +112,8 @@ https://www.example.com/image.jpg?imop=Resize,width=800;Quality,level=85;Convert
 - Source: https://docs.cloud.google.com/cdn/docs/imageoptimization (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cdn/docs/image-opt-limitations (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cdn/docs/image-opt-security (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/cdn/docs/using-signed-urls (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/cdn/docs/authenticate-content (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/cdn/docs/release-notes (2026-12-02, retrieved 2026-12-24)
 
 ## Related
