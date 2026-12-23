@@ -6,6 +6,7 @@
 | useConnectionStore | Subscribes to the connection store (connection state) (v13). | [useConnectionStore.md](./useConnectionStore.md) |
 | useEdge | Returns the edge with the given ID; re-renders only when that edge changes (v13). | [useEdge.md](./useEdge.md) |
 | useEdges | Returns an array of all current edges in the flow; re-renders… | [useEdges.md](./useEdges.md) |
+| useEdgesData | Subscribes to the `data` of one or more edges (v13.1). | [useEdgesData.md](./useEdgesData.md) |
 | useEdgesState | Controlled フローのプロトタイプ作成を容易にするフック。エッジの状態を… | [useEdgesState.md](./useEdgesState.md) |
 | useEdgesStore | Subscribes to the edges store (edges, edgeLookup, connectionLookup) (v13). | [useEdgesStore.md](./useEdgesStore.md) |
 | useEqualSelector | Wraps a selector with a custom equality check for the store hooks (v13). | [useEqualSelector.md](./useEqualSelector.md) |

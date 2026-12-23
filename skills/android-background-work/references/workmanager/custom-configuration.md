@@ -39,9 +39,10 @@ WorkManager.getInstance(context)
 ## Notes
 
 - For WorkManager 2.6+, the default initializer is `androidx.startup.InitializationProvider` (App Startup); for versions before 2.6 it is `androidx.work.impl.WorkManagerInitializer`. Both are removed via `tools:node="remove"` on the manifest `<provider>` entry.
-- Never call the deprecated no-argument `WorkManager.getInstance()` — it throws if WorkManager has not been initialized yet.
+- Never call the no-argument `WorkManager.getInstance()` (deprecated in WorkManager 2.1.0); use `WorkManager.getInstance(Context)`, even without custom configuration. The no-argument method throws if WorkManager has not been initialized yet.
 - This page documents the initialization *how-to*; the full set of `Configuration.Builder` options (executors, worker factory, scheduler limits, etc.) is documented on the [Configuration / Configuration.Provider](./configuration.md) page.
 - Package: `androidx.work`.
+- Source: https://developer.android.com/develop/background-work/background-tasks/persistent/configuration/custom-configuration (fetched 2026-12-23)
 
 ## Related
 

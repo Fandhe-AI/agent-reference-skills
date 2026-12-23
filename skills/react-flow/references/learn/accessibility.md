@@ -92,6 +92,7 @@ const ariaLabels = {
 - For full keyboard accessibility, ensure both `nodesFocusable` and `edgesFocusable` are `true`
 - Do not set `ariaRole: 'button'` on custom nodes that contain interactive elements; apply ARIA roles directly to the interactive elements inside instead
 - Screen readers announce messages in the language provided via `ariaLabelConfig`
+- 13.1.0 ([xyflow/xyflow#6200](https://github.com/xyflow/xyflow/pull/6200)): `node.a11yDescription.default` is used when keyboard support is on, and `node.a11yDescription.keyboardDisabled` only when `disableKeyboardA11y` is set. Source: https://github.com/xyflow/xyflow/blob/%40xyflow/react%4013.1.0/packages/react/CHANGELOG.md (fetched 2026-12-23)
 
 ## 関連
 

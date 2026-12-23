@@ -28,7 +28,7 @@ alarmMgr.setInexactRepeating(
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `set(type, triggerAtMillis, operation)` | method | — | Inexact one-shot alarm; fires after (never before) the trigger time. |
-| `setWindow(type, windowStartMillis, windowLengthMillis, operation)` | method | — | Fires within the given window from the trigger time. Android 12+ minimum window is 10 minutes and delivery may be delayed at least 10 minutes. |
+| `setWindow(type, windowStartMillis, windowLengthMillis, operation)` | method | — | Fires within the given window from the trigger time. For apps targeting Android 12+, delivery can be delayed by at least 10 minutes, so `windowLengthMillis` values under `600000` are typically clipped to `600000`; the system might accommodate smaller windows, especially if the alarm is scheduled to trigger in the near future. |
 | `setRepeating(type, triggerAtMillis, intervalMillis, operation)` | method | — | Repeating alarm; since Android 4.4 all repeating alarms are inexact. |
 | `setInexactRepeating(type, triggerAtMillis, intervalMillis, operation)` | method | — | First alarm fires within a time window, subsequent ones after the interval elapses. Must use `AlarmManager.INTERVAL_*` constants (e.g. `INTERVAL_HALF_HOUR`, `INTERVAL_DAY`) so alarms from multiple apps can be batched. |
 | `setAndAllowWhileIdle(type, triggerAtMillis, operation)` | method | — | Inexact alarm that still fires during Doze; rate-limited to about once per 9 minutes per app. |
@@ -43,6 +43,7 @@ alarmMgr.setInexactRepeating(
 - Exact alarms (`setExact`, `setExactAndAllowWhileIdle`, `setAlarmClock`) should only be used when core functionality requires precise timing (alarm clocks, timers, calendar events).
 - For flexible, deferrable periodic work, prefer WorkManager over `setRepeating`/`setInexactRepeating` — see the [workmanager README](../workmanager/README.md).
 - All standard (non-`AllowWhileIdle`) alarms are deferred until the next Doze maintenance window; see [Doze and App Standby](./doze-app-standby.md).
+- Source: https://developer.android.com/develop/background-work/services/alarms (fetched 2026-12-23)
 
 ## Related
 

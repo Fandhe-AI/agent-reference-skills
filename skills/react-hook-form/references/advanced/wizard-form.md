@@ -215,10 +215,13 @@ export default function SignupWizard() {
   }
 
   const next = async () => {
-    // Validate only the current step's fields before moving on.
-    if (await trigger(steps[step].fields, { shouldFocus: true })) {
-      setStep(step + 1)
-    }
+    // Validate only the current step's fields before moving on. shouldTouch
+    // makes errors clear as the user fixes them, even in skipped fields.
+    const isStepValid = await trigger(steps[step].fields, {
+      shouldFocus: true,
+      shouldTouch: true,
+    })
+    if (isStepValid) setStep(step + 1)
   }
 
   const onSubmit = async (values: SignupValues) => {
@@ -355,6 +358,7 @@ function PlanStep() {
 How it fits together:
 
 - **Step validation.** [`trigger`](../api/useform-trigger.md) runs the resolver against the whole form, but it reports errors only for the fields you name. Later steps stay quiet until the user reaches them.
+- **Errors clear while typing.** `trigger` validates only once. `shouldTouch: true` marks the step's fields as touched, so `mode: "onTouched"` validates them again on every change. It requires version 7.87.0.
 - **Hidden steps keep their values.** Fields from earlier steps unmount when the step changes, but their values stay in the form because `shouldUnregister` defaults to `false`. Don't set it to `true` here.
 - **Final submission.** `handleSubmit` validates every field. If a field on an earlier step is invalid, for example a password that was not restored from the draft, the second argument sends the user back to that step.
 - **Server errors.** [`setError`](../api/useform-seterror.md) marks each field the server rejected, then the form shows the first step that contains one. `isSignupField` keeps unknown keys in the response out of the form state.
@@ -642,7 +646,7 @@ Whichever version you use, the server is the final check. It must validate and a
 
 ## Notes
 
-- Source: https://react-hook-form.com/advanced-usage/multi-step-forms (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/advanced-usage/multi-step-forms (documentation master 7126dbe, fetched 2026-12-23)
 - The multi-step example is illustrative and has gaps in the official docs (text above is verbatim): the page-split example has no `password` field although the shared endpoint's `signupSchema` requires one; `useServerErrors` passes all server errors to every step, so an error for a field a step does not register is not cleared by that step's revalidation; `PlanStep` does not render server errors for `plan`; and its Back action does not call `getValues()` before navigating. Adapt these when reusing the code.
 
 ## Related

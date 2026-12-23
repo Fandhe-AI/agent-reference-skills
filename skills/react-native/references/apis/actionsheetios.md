@@ -40,20 +40,21 @@ static showShareActionSheetWithOptions: (
 
 ## Options / Props
 
-`showActionSheetWithOptions` `options` object:
+`showActionSheetWithOptions` `options` object (`ActionSheetIOSOptions`):
 
 | Name | Type | Description |
 | --- | --- | --- |
 | options | array of strings | A list of button titles (required). |
-| cancelButtonIndex | int | Index of cancel button in `options`. |
-| cancelButtonTintColor | string | Color for the text of the cancel button. |
-| destructiveButtonIndex | int or array of ints | Indices of destructive buttons in `options`. |
-| title | string | A title above the action sheet. |
-| message | string | A message below the title. |
+| title | string | A title to show above the action sheet. |
+| message | string | A message to show below the title. |
+| destructiveButtonIndex | number or array of numbers | Indices of destructive buttons in `options`. |
+| cancelButtonIndex | number | Index of cancel button in `options`. |
 | anchor | number | The node to which the action sheet should be anchored (used for iPad). |
-| tintColor | string | Color for non-destructive button titles. |
-| disabledButtonIndices | array of numbers | Button indices which should be disabled. |
-| userInterfaceStyle | string | `light` or `dark`; otherwise the default system style. |
+| tintColor | color | The color used for non-destructive button titles. |
+| cancelButtonTintColor | color | The color used for the text of the cancel button. |
+| disabledButtonTintColor | color | The color used for the text of disabled buttons. |
+| userInterfaceStyle | string | The interface style used for the action sheet, can be set to `light` or `dark`. |
+| disabledButtonIndices | array of numbers | A list of button indices which should be disabled. |
 
 `showShareActionSheetWithOptions` `options` (one or both of `message` and `url`): `url` (string), `message` (string), `subject` (string), `excludedActivityTypes` (array, activities to exclude from the ActionSheet).
 

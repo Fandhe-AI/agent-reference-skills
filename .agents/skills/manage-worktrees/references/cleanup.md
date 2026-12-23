@@ -26,7 +26,7 @@ audit の結果から remove までを、データを失わない順で進める
 
 - 不明（`?`・null）は safe の根拠にしない。
 - `hidden` が true の行は、assume-unchanged・skip-worktree のファイルの変更が status に出ないので review に留まる。sparse-checkout の worktree は除外したファイルに skip-worktree が付くため、変更が無くても常にこの扱いになる。消すかどうかは利用者が中身を確かめて決める（ビットを外す操作はエージェントが提案も実行もしない）。
-- lock は外さない。prunable に対して全体の `git worktree prune` を勧めない（コミットの唯一の参照を失い得る）。
+- lock は外さない。prunable に対して全体の `git worktree prune` を勧めない（コミットや staged の変更の唯一の参照を失い得る。実体を戻せば元どおり使える）。
 - エージェントは `--force`・`rm`・`git clean`・unlock・ブランチの強制削除を提案も実行もしない。
 
 ## wip の件数の見方
@@ -68,7 +68,7 @@ implement-issue-tree は実装 worktree の絶対パスを状態ファイル `_/
 
 ## 報告の形
 
-- 消したもの: `removed=`・`unpushed`・`meta-removed`・`prune`。
+- 消したもの: `removed=`・`unpushed`・`meta-removed`。
 - 保持したもの: パス・class・保持の理由・利用者の確認事項。
 - 不明だったもの: どの確認が成立しなかったか（「なし」と報告しない）。
 - 秘密情報やファイル名の一覧は出さない。wip でも「wip の件数の見方」の件数と有無にとどめる。

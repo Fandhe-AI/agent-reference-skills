@@ -60,6 +60,9 @@ bindService(Intent(this, RemoteService::class.java), mConnection, Context.BIND_A
 - Parcelable objects can be declared directly in `.aidl` files (API 29+) or implemented manually via `Parcel`/`Parcelable.Creator`.
 - After first release, an AIDL interface must remain backward compatible — clients copy the `.aidl` file, and breaking changes break other apps.
 - Trap `DeadObjectException` (connection broken) and `SecurityException` (mismatched interface definitions) on remote calls.
+- Save the `.aidl` file under `src/main/aidl/` in a subdirectory matching its package name (e.g. `src/main/aidl/com/example/android/`). In Android Gradle plugin 8.0 and higher, set `aidl = true` in the module's `buildFeatures` block; the interface file is generated under `build/generated/`.
+- For a `Bundle` argument containing parcelables, set its class loader (`Bundle.setClassLoader()`) before reading, then read with `BundleCompat.getParcelable(bundle, key, Class)`; otherwise a `ClassNotFoundException` occurs.
+- Source: https://developer.android.com/develop/background-work/services/aidl (fetched 2026-12-23)
 
 ## Related
 

@@ -69,7 +69,7 @@ useEffect(() => {
 | `options.keepDefaultValues` | `boolean` | Keep the same defaultValues initialised via `useForm`. `isDirty` and `dirtyFields` are recomputed by comparing new values against the original `defaultValues`. |
 | `options.keepIsSubmitted` | `boolean` | `isSubmitted` state is unchanged. |
 | `options.keepIsSubmitSuccessful` | `boolean` | Since 7.47.0. `isSubmitSuccessful` state is unchanged. |
-| `options.keepTouched` | `boolean` | `isTouched` state is unchanged. |
+| `options.keepTouched` | `boolean` | `touchedFields` state is unchanged. |
 | `options.keepIsValidating` | `boolean` | Since 7.51.0. `isValidating`/`validatingFields` state is unchanged rather than cleared. |
 | `options.keepIsValid` | `boolean` | `isValid` temporarily persists until additional user actions. |
 | `options.keepSubmitCount` | `boolean` | `submitCount` state is unchanged. |
@@ -83,7 +83,7 @@ useEffect(() => {
 - With `Controller`, pass values to `reset({ firstName: "bill", lastName: "luo" })`.
 - With `useFieldArray`, call `reset({ names: [...] })` in `useEffect` to replace the array.
 - Avoid calling `reset` inside `onSubmit`. `handleSubmit` updates `isSubmitted`, `isSubmitSuccessful` and `submitCount` after your handler finishes, so a `reset` there clears the values but not the submission state. Reset in a `useEffect` when `formState.isSubmitSuccessful` becomes `true` instead (the official "Submit with Reset" example).
-- Source: https://react-hook-form.com/docs/useform/reset (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/reset (documentation master 7126dbe, fetched 2026-12-23)
 
 ### Tips
 
@@ -120,6 +120,14 @@ From the v7.93.0 release notes:
 - "Fix `reset` and `resetField` retaining native validation messages (#14067)"
 - "Fix `reset` not preserving mounted form state with `keepValues` (#14087)"
 - "Fix `reset` not applying values with `keepDefaultValues` and `shouldUnregister` (#14086)"
+
+From the v7.94.0 release notes:
+
+- "Fix `reset` with `keepDirtyValues` submitting an empty object when `shouldUnregister` is enabled (#14113)"
+- "Fix `unregister` not removing fields after `reset` with `keepValues` (#14118)"
+- "Fix `reset` dropping field array names when registrations are retained (#14136)"
+- "Fix `reset` with `keepDirtyValues` dropping dirty `undefined` values (#14145)"
+- "Fix `reset` with `keepDirtyValues` not updating untouched field array rows when validation rules are provided (#14147)"
 
 ## Related
 

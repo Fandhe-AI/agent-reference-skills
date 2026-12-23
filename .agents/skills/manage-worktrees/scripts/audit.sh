@@ -3,6 +3,7 @@
 # 使い方: audit.sh [--json] [--fetch] [--no-gh]（--fetch は origin を 1 回 fetch する。既定は何も更新しない）
 # - マージ判定（origin/HEAD への祖先判定と PR の状態）と分類（wip / open-pr / safe / review）も出す。
 #   PR の照会は gh pr list の読み取りだけ。--no-gh で止めるとブランチのある行の PR 列は不明になり safe は出ない（detached は PR 照会の対象外で pr=- のまま）
+# - 通信（fetch・gh）は WT_AUDIT_TIMEOUT 秒（既定 60）で打ち切る
 # - 不明な値は TSV で ?・JSON で null。「なし」と区別する。bash 3.2 と 5 の両方で動く
 # - 終了コード: 0 成功（項目単位の不明も 0） / 1 前提の欠落・git の失敗 / 2 使い方の誤り
 # 詳細: references/audit.md
@@ -28,6 +29,9 @@ done
 NOW="${WT_AUDIT_NOW:-}"
 if [[ -n "${WT_AUDIT_NOW+x}" && ! "${NOW}" =~ ^[0-9]+$ ]]; then echo "エラー: WT_AUDIT_NOW は数字（epoch 秒）だけ" >&2; exit 2; fi
 
+LIMIT="${WT_AUDIT_TIMEOUT-60}"
+if [[ ! "${LIMIT}" =~ ^[1-9][0-9]{0,3}$ ]]; then echo "エラー: WT_AUDIT_TIMEOUT は 1 から 9999 の整数（秒）だけ" >&2; exit 2; fi
+
 for c in git jq du find stat date mktemp; do command -v "${c}" >/dev/null 2>&1 || die "${c} が無い"; done
 
 SELF_DIR="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -38,18 +42,15 @@ SELF_DIR="$(cd -P -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 
 # main worktree のルートを実体のパスで返す（worktree.sh の main_root と同じ契約）。
 main_root() {
-  local rec first="" n=0 bare=0
+  local rec first="" bare=0
   wg_cwd_check || die "カレントの worktree の .git と管理領域（commondir）が一致しない。git を呼ばずに止める"
-  while IFS= read -r -d '' rec; do
-    if [[ "${n}" -eq 0 ]]; then first="${rec}"; fi
-    n=$((n + 1))
+  wg_worktree_list "${WG_TOP:-.}" || die "main worktree を解決できない（git worktree list に失敗した。git 2.36 以上が必要）"
+  for rec in ${WG_LIST[@]+"${WG_LIST[@]}"}; do
     [[ -n "${rec}" ]] || break
+    [[ -n "${first}" ]] || first="${rec}"
     [[ "${rec}" != bare ]] || bare=1
-  done < <(git -C "${WG_TOP:-.}" worktree list --porcelain -z 2>/dev/null)
-  case "${first}" in
-    "worktree "*) ;;
-    *) die "main worktree を解決できない（git 2.36 以上が必要）" ;;
-  esac
+  done
+  [[ "${first}" == "worktree "* ]] || die "main worktree を解決できない"
   [[ "${bare}" -eq 0 ]] || die "bare リポジトリは対象外"
   (cd -P -- "${first#worktree }" && pwd -P) || die "main worktree のパスへ移れない"
 }
@@ -87,21 +88,62 @@ epoch_iso() {
   esac
 }
 
+# プロセスグループを TERM で止め、1 秒ほどで残っていれば KILL する。
+stop_group() {
+  local i=0
+  kill -TERM -- "-$1" 2>/dev/null || return 0
+  kill -CONT -- "-$1" 2>/dev/null || :
+  while [[ "${i}" -lt 10 ]] && kill -0 -- "-$1" 2>/dev/null; do sleep 0.1; i=$((i + 1)); done
+  kill -KILL -- "-$1" 2>/dev/null || :
+}
+
+# run_limited OUT CMD...: CMD を期限つきで動かし、stdout を OUT へ書いて CMD の終了コードを返す。期限を超えたら子孫ごと止めて LATE=1・return 1。
+# - timeout コマンドに頼らず、set -m で CMD と見張りを別々のプロセスグループにする。stderr を外すのは、set -m に端末を触らせないため
+# - INT・TERM・HUP の後始末は EXIT の trap に任せる。ここで trap すると、fork 直後の見張りが止める合図を取りこぼし、期限まで待つことがある
+JOB=""; WATCH=""; LATE=0
+run_limited() {
+  local out="$1" rc=0; shift
+  LATE=0
+  {
+    set -m
+    "$@" >"${out}" </dev/null &
+    JOB=$!
+    # 期限が来た後は TERM を無視して後始末を終える。見張りが 0 で終わることが期限超過の印になる。
+    (sleep "${LIMIT}"; trap '' TERM; stop_group "${JOB}") >/dev/null </dev/null &
+    WATCH=$!
+    set +m
+    wait "${JOB}" || rc=$?
+    kill -TERM -- "-${WATCH}" || :
+    if wait "${WATCH}"; then LATE=1; rc=1; fi
+  } 2>/dev/null
+  JOB=""; WATCH=""
+  return "${rc}"
+}
+
+cleanup() {
+  trap '' INT TERM HUP
+  [[ -z "${JOB}" ]] || stop_group "${JOB}"
+  [[ -z "${WATCH}" ]] || kill -TERM -- "-${WATCH}" 2>/dev/null || :
+  rm -f -- "${STATUS_TMP}"
+}
+
 root="$(main_root)"
-git -C "${root}" worktree list --porcelain -z >/dev/null 2>&1 || die "git worktree list に失敗した"
+
+STATUS_TMP="$(mktemp)" || die "一時ファイルを作れない"
+trap cleanup EXIT
 
 if [[ "${fetch}" -eq 1 ]]; then
   if git -C "${root}" remote get-url origin >/dev/null 2>&1; then
-    GIT_TERMINAL_PROMPT=0 git -C "${root}" fetch --quiet --no-tags --no-write-fetch-head origin >/dev/null 2>&1 \
-      || echo "警告: origin の fetch に失敗した。既存の ref で続行する" >&2
+    if ! run_limited /dev/null env GIT_TERMINAL_PROMPT=0 git -C "${root}" fetch --quiet --no-tags --no-write-fetch-head origin; then
+      if [[ "${LATE}" -eq 1 ]]; then echo "警告: origin の fetch が ${LIMIT} 秒以内に終わらないため打ち切った。既存の ref で続行する" >&2
+      else echo "警告: origin の fetch に失敗した。既存の ref で続行する" >&2; fi
+    fi
   else
     echo "警告: origin が無いため fetch しない" >&2
   fi
 fi
 
 [[ -n "${NOW}" ]] || NOW="$(date +%s)"
-STATUS_TMP="$(mktemp)" || die "一時ファイルを作れない"
-trap 'rm -f -- "${STATUS_TMP}"' EXIT
 
 d_wt="${root}/_/worktrees"; d_meta="${root}/_/worktrees/.meta"; d_cl="${root}/.claude/worktrees"
 GIT_RO=("${WG_GIT[@]}")
@@ -120,14 +162,21 @@ if [[ "${nogh}" -eq 0 ]]; then
   else echo "警告: origin が github.com の URL ではないため PR を照会しない" >&2; fi
 fi
 
-# ブランチの PR を読み取りで照会し、cross-repo を除いた「number state oid base」の行を PR_ROWS へ。失敗は return 1。
+# ブランチの PR を読み取りで照会し、cross-repo を除いた「number state oid base」の行を PR_ROWS へ。失敗・空の出力は return 1。
+# 期限を超えたら GH_REPO_ARG を空にし、残りの行では照会しない（行数の分だけ待たない）。
 query_prs() {
-  local out
-  out="$(GH_PROMPT_DISABLED=1 GH_NO_UPDATE_NOTIFIER=1 gh pr list -R "${GH_REPO_ARG}" --state all --head="$1" --limit 100 \
-    --json number,state,headRefOid,baseRefName,isCrossRepository 2>/dev/null)" || return 1
-  PR_ROWS="$(printf '%s' "${out}" | jq -r 'if type != "array" then error("not array") else .[] |
+  if ! run_limited "${STATUS_TMP}" env GH_PROMPT_DISABLED=1 GH_NO_UPDATE_NOTIFIER=1 gh pr list -R "${GH_REPO_ARG}" --state all --head="$1" --limit 100 \
+    --json number,state,headRefOid,baseRefName,isCrossRepository; then
+    if [[ "${LATE}" -eq 1 ]]; then
+      GH_REPO_ARG=""
+      echo "警告: PR の照会が ${LIMIT} 秒以内に終わらないため打ち切った。残りの行も照会せず不明にする" >&2
+    fi
+    return 1
+  fi
+  [[ -s "${STATUS_TMP}" ]] || return 1
+  PR_ROWS="$(jq -r 'if type != "array" then error("not array") else .[] |
     if type != "object" then "bad" elif .isCrossRepository == true then empty elif .isCrossRepository == false
-    then "\(.number) \(.state) \(.headRefOid) \(.baseRefName)" else "bad" end end' 2>/dev/null)" || return 1
+    then "\(.number) \(.state) \(.headRefOid) \(.baseRefName)" else "bad" end end' "${STATUS_TMP}" 2>/dev/null)" || return 1
 }
 
 # worktree の status を 3 列（追跡の変更件数・未追跡・無視）に分けて S_* へ入れる。submodule は見ない（probe_index で調べる）。
@@ -168,7 +217,8 @@ audit_one() {
   if [[ "${p}" == "${d_wt}/"* && "${p#"${d_wt}/"}" != */* ]]; then
     loc="_/worktrees"; slug="${p#"${d_wt}/"}"
     local mp="${d_meta}/${slug}.json" mpath
-    if [[ -e "${mp}" || -L "${mp}" ]]; then
+    if [[ -d "${d_meta}" && ! -x "${d_meta}" ]]; then meta="?"; warn "${p}" "メタ情報"
+    elif [[ -e "${mp}" || -L "${mp}" ]]; then
       if mpath="$(jq -r 'select(type=="object") | (.path // "" | tostring)' "${mp}" 2>/dev/null)" && [[ "${mpath}" == "${p}" ]]; then meta=yes; else meta=invalid; fi
     fi
   elif [[ "${p}" == "${d_cl}/"* && "${p#"${d_cl}/"}" != */* ]]; then
@@ -264,8 +314,8 @@ audit_one() {
   ROWS="${ROWS}$(sanitize "${p}")"$'\t'"${loc}"$'\t'"$(sanitize "${brs}")"$'\t'"${head}"$'\t'"${size}"$'\t'"${last}"$'\t'"${age}"$'\t'"${hc}"$'\t'"${dirty}"$'\t'"${untr}"$'\t'"${ign}"$'\t'"${yn_l}"$'\t'"${yn_p}"$'\t'"${meta}"$'\t'"$(sanitize "${slug}")"$'\t'"$(sanitize "${remote}")"$'\t'"$(sanitize "${WA_MERGED}")"$'\t'"$(sanitize "${pr}")"$'\t'"${WA_CLASS}"$'\t'"${hidden}"$'\n'
 }
 
-recs=()
-while IFS= read -r -d '' rec; do recs+=("${rec}"); done < <(git -C "${root}" worktree list --porcelain -z)
+wg_worktree_list "${root}" || die "git worktree list に失敗した"
+recs=(${WG_LIST[@]+"${WG_LIST[@]}"})
 
 idx=0
 p=""; head=""; br=""; det=0; lck=0; prn=0; have=0
@@ -298,7 +348,7 @@ if [[ "${json}" -eq 1 ]]; then
     split("\n") | map(select(length > 0) | split("\t")) | map({
       path: .[0], location: .[1], branch: .[2], head: (.[3] | s), sizeKB: (.[4] | n), lastActivity: (.[5] | s),
       ageDays: (.[6] | n), headCommitted: (.[7] | s), dirty: (.[8] | n), untracked: (.[9] | b), ignored: (.[10] | b),
-      locked: (.[11] | b), prunable: (.[12] | b), meta: .[13], slug: .[14], remote: (.[15] | s), merged: (.[16] | s), pr: (.[17] | s), class: .[18], hidden: (.[19] | b) })'
+      locked: (.[11] | b), prunable: (.[12] | b), meta: (.[13] | s), slug: .[14], remote: (.[15] | s), merged: (.[16] | s), pr: (.[17] | s), class: .[18], hidden: (.[19] | b) })'
 else
   printf '%s\n%s' "${HEADER}" "${ROWS}"
 fi
