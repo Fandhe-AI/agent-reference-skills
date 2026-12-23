@@ -64,6 +64,4 @@ openai audio:transcriptions create --model gpt-transcribe --file ./speech.mp3
 
 `--format` は `json` / `yaml` / `jsonl` / `raw` を指定できる。`--transform` は GJSON パス構文でレスポンスの一部を抽出する。
 
-## Notes
-
-- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/libraries/openai-cli (`.md` twin retrieved 2026-12-23).
+2026-12-23: コマンド例のモデル ID を現行の公式ページ https://developers.openai.com/api/docs/libraries/openai-cli （`.md` twin、同日取得）に合わせた。

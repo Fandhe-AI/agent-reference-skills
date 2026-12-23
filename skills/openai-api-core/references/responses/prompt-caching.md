@@ -53,7 +53,7 @@ Automatic caching of repeated prompt prefixes to reduce latency and cost; suppor
 - `usage.input_tokens_details.cache_write_tokens_details` splits writes into `ttl_30m_tokens` and `ttl_12h_tokens` (non-overlapping; they sum to `cache_write_tokens`). `cached_tokens` counts billed reads only.
 - These settings do not change `prompt_cache_retention` for earlier models.
 
-Mixed lifetimes (official example, retrieved 2026-11-14):
+Mixed lifetimes (official example, retrieved 2026-12-23):
 
 ```json
 {

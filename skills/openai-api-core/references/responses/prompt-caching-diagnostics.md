@@ -4,8 +4,6 @@ Explains why a Responses API request reused fewer cached tokens than expected by
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the official example sends `policy` as top-level `instructions` with `gpt-6-astra`; for `gpt-6.2-astra` the reusable policy is moved into a `developer` message at the start of `input`, because top-level `instructions` are not cacheable on GPT-6.2 and later.
-
 ```python
 from pathlib import Path
 
@@ -14,21 +12,20 @@ from openai import OpenAI
 client = OpenAI()
 policy = Path("support-policy.txt").read_text()  # At least 1,024 tokens.
 
+messages = [
+    {"role": "developer", "content": policy},
+    {"role": "user", "content": "Reply with exactly OK."},
+]
+
 first = client.responses.create(
     model="gpt-6-astra",
-    input=[
-        {"role": "developer", "content": policy},
-        {"role": "user", "content": "Reply with exactly OK."},
-    ],
+    input=messages,
     tools=[{"type": "function", "name": "get_time"}],
 )
 
 second = client.responses.create(
     model="gpt-6-astra",
-    input=[
-        {"role": "developer", "content": policy},
-        {"role": "user", "content": "Reply with exactly OK."},
-    ],
+    input=messages,
     tools=[{"type": "function", "name": "get_date"}],
     prompt_cache_options={"comparison_response_id": first.id},
 )
@@ -87,7 +84,7 @@ Request parameter:
 ## Notes
 
 - Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics (`.md` twin retrieved 2026-12-23).
-- Adapted from the official docs: the official example uses `gpt-6-astra` with top-level `instructions=policy`. On GPT-6.2 and later, top-level `instructions` are appended after `input`, outside cache breakpoints (see [prompt-caching](./prompt-caching.md)), so the example here places `policy` in a leading `developer` message to keep the long prefix cacheable.
+- On GPT-6.2 and later, top-level `instructions` are appended after `input`, outside cache breakpoints (see [prompt-caching](./prompt-caching.md)); the example keeps `policy` in a leading `developer` message, as the current official Python example does (`.md` twin retrieved 2026-12-23).
 - Setting `comparison_response_id` only requests diagnostics. It does not load the earlier conversation or change caching behavior; the request can still reuse matching cache entries from other requests.
 - Reuse requires an exact prefix match and compatible request settings, including model, service tier, and tools. The reusable prefix must meet the model's minimum cacheable length (1,024 tokens for GPT-5.6 and later).
 - Multi-turn: save each completed response's `id` and pass it as `comparison_response_id` on the next request; omit it on the first turn. When testing a fix, keep the comparison ID set to the baseline response.

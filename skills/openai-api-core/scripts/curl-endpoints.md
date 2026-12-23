@@ -123,6 +123,4 @@ curl https://api.openai.com/v1/images/generations \
 
 `gpt-image-1.5` は 2026-12-01 停止予定のため `gpt-image-2.5-sunburst` に置き換えている。
 
-## Notes
-
-- Updated 2026-12-23: the example model IDs follow the current official page https://developers.openai.com/api/docs/guides/text (`.md` twin retrieved 2026-12-23).
+2026-12-23: コマンド例のモデル ID を現行の公式ページ https://developers.openai.com/api/docs/guides/text （`.md` twin、同日取得）に合わせた。
