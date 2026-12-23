@@ -2,6 +2,8 @@
 
 Fine-tune a reasoning model using a programmable grader that scores each candidate response, instead of fixed correct answers; the model is optimized toward high-scoring outputs.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ```jsonl
 {"messages":[{"role":"user","content":"Do you have a dedicated security team?"}],"compliant":"yes","explanation":"A dedicated security team follows strict protocols for handling incidents."}
 {"messages":[{"role":"user","content":"Have you undergone third-party security audits or penetration testing in the last 12 months?"}],"compliant":"needs review","explanation":"The policy does not explicitly mention undergoing third-party security audits or penetration testing."}
@@ -71,7 +73,6 @@ curl https://api.openai.com/v1/responses \
     "input": "What is 4+4?"
   }'
 ```
-
 ## Notes
 
 - This is an OpenAI LLM-evaluation/fine-tuning example; unrelated to a JS/TS test runner's `evals`.

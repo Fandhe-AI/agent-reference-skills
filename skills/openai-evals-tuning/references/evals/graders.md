@@ -83,6 +83,7 @@ Templating namespaces: `item` (fields from the eval data source / fine-tuning da
 
 ## Notes
 
+- Since December 15, 2026, `/v1/fine_tuning/alpha/graders/run` and `/v1/fine_tuning/alpha/graders/validate` return HTTP 410; standalone fine-tuning graders can no longer be run or validated (deprecations page, retrieved 2026-12-23).
 - To grade tool calls, use `sample.output_tools[...]` (same shape as Chat Completions `tool_calls`); a common pattern is two `string_check` graders (tool name + arguments) combined via `multi`.
 - For subtly-incorrect arguments (e.g. `1` vs `1.0`), prefer `text_similarity` or `score_model` over exact `string_check`.
 - Design tips: produce a smooth 0-1 score rather than pass/fail, guard against "grader hacking" (reward hacking), avoid skewed datasets, and use LLM-as-judge with few-shot examples when code-based grading falls short.

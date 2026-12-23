@@ -6,6 +6,8 @@ Best use cases: classification, nuanced translation, format-specific content gen
 
 Supported models: `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, `gpt-4.1-nano-2025-04-14`.
 
+> **Shut down (December 15, 2026):** the self-serve fine-tuning API and the Fine-tuning dashboard tab are no longer available. `/v1/fine_tuning/jobs` (and subpaths) returns HTTP 410, so jobs can't be created or looked up and job history is gone. Existing fine-tuned models (list them with `GET /v1/models`) keep serving inference until their base model shuts down. The procedure below is kept as historical reference. Source: https://developers.openai.com/api/docs/deprecations (retrieved 2026-12-23).
+
 ## Signature / Usage
 
 Upload a JSONL training file (chat-completions message format, minimum 10 lines, 50+ recommended), then create the job:
@@ -58,7 +60,7 @@ curl https://api.openai.com/v1/responses \
 
 ## Notes
 
-- OpenAI is winding down the self-serve fine-tuning platform (no new orgs since May 7, 2026; further restrictions July 2, 2026; no org can create new jobs from Dec 15, 2026, moved up from Jan 6, 2027). Already-tuned models keep serving until their base model is deprecated.
+- The self-serve fine-tuning platform shut down on December 15, 2026. Already-tuned models keep serving until their base model is deprecated.
 - Source: https://developers.openai.com/api/docs/deprecations (fetched 2026-12-10; section "Update to OpenAI's self-serve fine-tuning")
 - Minimum 10 training examples; 50 well-crafted demonstrations is a reasonable starting point. Set up evals before investing in fine-tuning.
 - Current models support 65,536 tokens of context per example; longer examples are truncated from the end.
