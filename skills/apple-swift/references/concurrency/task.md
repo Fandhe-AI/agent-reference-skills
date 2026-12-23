@@ -53,7 +53,7 @@ Task {
 | `static var currentPriority: TaskPriority` | The current task's priority |
 | `static var basePriority: TaskPriority?` | The current task's base priority |
 | `escalatePriority(to:)` | `func escalatePriority(to: TaskPriority)`; iOS 26.0+ |
-| `withTaskPriorityEscalationHandler(operation:onPriorityEscalated:)` | `func withTaskPriorityEscalationHandler<T, E>(operation: nonisolated(nonsending) () async throws(E) -> T, onPriorityEscalated: (TaskPriority, TaskPriority) -> Void) async throws(E) -> T`; iOS 26.0+ |
+| `withTaskPriorityEscalationHandler(operation:onPriorityEscalated:)` | `nonisolated(nonsending) func withTaskPriorityEscalationHandler<T, E>(operation: nonisolated(nonsending) () async throws(E) -> T, onPriorityEscalated handler: @Sendable (TaskPriority, TaskPriority) -> Void) async throws(E) -> T where E : Error`; iOS 26.0+ |
 
 ### Name
 
@@ -102,6 +102,7 @@ Task {
 - Cancellation is cooperative: the task body must check `Task.isCancelled` or call `Task.checkCancellation()`.
 - Deprecated members (`Task.Handle`, `runDetached`, `suspend()`, `sleep(_:)`, etc.) are listed in Apple's Deprecated section of the Task page.
 - Availability of the iOS 18.0+ / 26.0+ / 27.0+ members above is taken from each member's own documentation page.
+- Source: https://developer.apple.com/documentation/swift/withtaskpriorityescalationhandler(operation:onpriorityescalated:) (fetched 2026-12-23)
 
 ## Related
 

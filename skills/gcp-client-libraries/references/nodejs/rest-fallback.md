@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md
+source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md
 ---
 
 # HTTP/1.1 REST fallback mode
@@ -8,7 +8,7 @@ By default gax-based clients use gRPC (`@grpc/grpc-js`, based on the Node.js `ht
 
 ## Signature / Usage
 
-Constructor option in `fallback.d.ts` (`GrpcClient` constructor, google-gax 6.17.0):
+Constructor option in `fallback.d.ts` (`GrpcClient` constructor, google-gax 6.18.1):
 
 ```ts
         /**
@@ -31,11 +31,12 @@ Constructor option in `fallback.d.ts` (`GrpcClient` constructor, google-gax 6.17
 - Source inconsistency: the HOWTO says `true` or `false` (or any non-empty string); `clientInterface.d.ts` types the client option as `boolean | 'rest' | 'proto'`, while `fallback.d.ts` types the fallback `GrpcClient` option as `boolean | string`. The meaning of `'proto'` is not documented in the sources.
 - `GoogleError.httpStatusCode` ("The HTTP response status received by the REST fallback transport", `googleError.d.ts`) is undefined for gRPC calls.
 - The fallback `createApiCall` docstring in `fallback.d.ts` reads "Throws exception on unsupported streaming calls".
-- Applies to `google-gax` 6.17.0 (npm). The snippet is a fragment (no import context).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/client-libraries.md (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/fallback.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/clientInterface.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.17.0/core/packages/gax/src/googleError.ts (retrieved 2026-11-16; pinned at tag google-gax-v6.17.0, Apache 2.0)
+- Universe domain: the fallback `GrpcClient` compares the configured universe with `GoogleAuth#getUniverseDomain()` (or the auth client's `universeDomain` when a client is passed directly) and throws on a mismatch; `Compute` and `PassThroughClient` credentials are not checked. The `default_host` from the service definition is used only in the default universe (`fallback.ts`).
+- Applies to `google-gax` 6.18.1 (npm). The snippet is a fragment (no import context).
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/client-libraries.md (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/fallback.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/clientInterface.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-gax-v6.18.1/core/packages/gax/src/googleError.ts (retrieved 2026-12-23; pinned at tag google-gax-v6.18.1, Apache 2.0)
 
 ## Related
 

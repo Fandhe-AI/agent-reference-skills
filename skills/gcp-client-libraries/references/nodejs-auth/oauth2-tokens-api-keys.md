@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#handling-token-events
+source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#handling-token-events
 ---
 
 # OAuth2 token events, token info and API keys
@@ -76,13 +76,15 @@ const auth = new GoogleAuth({
 
 ## Notes
 
-- Applies to google-auth-library 11.3.4 (npm), `node>=22`.
+- `getTokenInfo` uses the `tokenInfoUrl` endpoint. In a universe other than `googleapis.com`, the default OAuth2 endpoints throw a `RangeError`; pass `endpoints.tokenInfoUrl` (`oauth2client.ts`).
+- API keys carry no universe domain, so they cannot be cross-checked against the client's universe domain. Set `universeDomain` explicitly with `apiKey`; if omitted it defaults to `googleapis.com` (`GoogleAuthOptions.apiKey` JSDoc).
+- Applies to google-auth-library 11.4.1 (npm), `node>=22`.
 - `googleauth.d.ts` declares the message `GoogleAuthExceptionMessages.API_KEY_WITH_CREDENTIALS`: "API Keys and Credentials are mutually exclusive authentication methods and cannot be used together."
 - Corrected from the official docs: original lines `console.log(tokens.refresh_token);` and `console.log(tokens.access_token);`. Treat refresh tokens and access tokens as secrets; never log them. `tokenInfo.scopes` is not a credential.
 - Fragments: the `tokens` event block, the `getTokenInfo` block and the two API key blocks use top-level `await` and undefined variables (`oAuth2Client`, `GoogleAuth`, `OAuth2Client` imports).
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/README.md#handling-token-events (retrieved 2026-11-16; pinned at tag google-auth-library-v11.3.4, Apache 2.0)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/oauth2client.ts (pinned at tag google-auth-library-v11.3.4)
-- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.3.4/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (pinned at tag google-auth-library-v11.3.4)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/README.md#handling-token-events (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1, Apache 2.0)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/oauth2client.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
+- Source: https://github.com/googleapis/google-cloud-node/blob/google-auth-library-v11.4.1/core/packages/google-auth-library-nodejs/src/auth/googleauth.ts (retrieved 2026-12-23; pinned at tag google-auth-library-v11.4.1)
 
 ## Related
 

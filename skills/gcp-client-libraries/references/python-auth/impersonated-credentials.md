@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # Impersonated Credentials
@@ -49,6 +49,7 @@ Constructor signature:
         quota_project_id=None,
         iam_endpoint_override=None,
         trust_boundary=None,
+        universe_domain=None,
     ):
 ```
 
@@ -63,8 +64,9 @@ Constructor signature:
 | subject | `str` | `None` | JWT `sub`; set only to impersonate a user (domain-wide delegation) |
 | lifetime | `int` | `3600` | Seconds the credential is valid, up to 3600 |
 | quota_project_id | `str` | `None` | Project for quota and billing; may differ from the project used to create the credentials |
-| iam_endpoint_override | `str` | `None` | Full IAM endpoint with the target principal embedded; for regional endpoints |
+| iam_endpoint_override | `str` | `None` | IAM endpoint override URL: a full `:generateAccessToken` URL with the target principal embedded, or a base origin / path prefix. Used for token refresh, `sign_bytes` and `IDTokenCredentials.refresh` |
 | trust_boundary | `Mapping[str,str]` | `None` | A credential trust boundary |
+| universe_domain | `str` | `None` | If given, must match `source_credentials.universe_domain` (`InvalidValue` otherwise); if omitted, taken from the source credentials |
 
 ## Notes
 
@@ -74,10 +76,10 @@ Constructor signature:
 - The docstring writes the type as `google.auth.Credentials`; the class is `google.auth.credentials.Credentials`.
 - Security: the class does not validate credential configuration. A configuration with malicious URLs from an untrusted source is a risk; validate it first.
 - ID tokens for the target: see [id-tokens.md](./id-tokens.md).
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/impersonated_credentials.py (constructor signature).
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/google/auth/impersonated_credentials.py (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Snippet taken from https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/impersonated_credentials.py (constructor signature).
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/impersonated_credentials.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 
