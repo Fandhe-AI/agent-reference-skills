@@ -30,7 +30,7 @@ print(message)
 ```
 
 ```bash
-MODEL_ID=claude-opus-5-5
+MODEL_ID=claude-opus-5-6
 PROJECT_ID=MY_PROJECT_ID
 curl https://aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/global/publishers/anthropic/models/${MODEL_ID}:rawPredict \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \

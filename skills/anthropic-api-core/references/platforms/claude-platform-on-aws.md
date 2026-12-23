@@ -24,7 +24,7 @@ curl "https://aws-external-anthropic.us-west-2.api.aws/v1/messages" \
   --aws-sigv4 "aws:amz:us-west-2:aws-external-anthropic" \
   --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
   -H "anthropic-workspace-id: $ANTHROPIC_AWS_WORKSPACE_ID" \
-  -d '{"model": "claude-sonnet-5", "max_tokens": 1024, "messages": [{"role":"user","content":"Hello!"}]}'
+  -d '{"model": "claude-opus-5-6", "max_tokens": 1024, "messages": [{"role":"user","content":"Hello!"}]}'
 ```
 
 ## Options / Props

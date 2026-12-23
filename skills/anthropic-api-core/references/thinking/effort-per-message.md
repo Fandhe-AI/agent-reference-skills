@@ -10,7 +10,7 @@ Set a new effort level for later turns of a conversation without changing the re
 client = anthropic.Anthropic()
 
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     output_config={"effort": "high"},
     messages=[

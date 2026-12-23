@@ -10,7 +10,7 @@ On-demand compaction (beta header `compact-2026-09-04`, top-level `compaction` p
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "compaction": {"type": "summarize"}
 }
 ```
@@ -19,7 +19,7 @@ Token-threshold compaction (beta header `compact-2026-01-12`, unchanged):
 
 ```json
 {
-  "model": "claude-opus-5-5",
+  "model": "claude-opus-5-6",
   "context_management": {"edits": [{"type": "compact_20260112"}]}
 }
 ```

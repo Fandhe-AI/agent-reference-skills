@@ -8,7 +8,7 @@ Control how many tokens Claude spends when responding (text, tool calls, and thi
 
 ```python
 response = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=4096,
     messages=[{"role": "user", "content": "Analyze microservices vs monolith trade-offs"}],
     output_config={"effort": "medium"},
