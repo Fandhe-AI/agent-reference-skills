@@ -143,7 +143,7 @@ claude doctor  # read-only diagnostics from the shell
 | `Claude Code can't start: your organization's managed settings block the default model` | Configuration warnings |
 | `Managed settings document could not be parsed as a JSON object; none of its settings are in effect. Fix or remove it.` | Configuration warnings |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | Configuration warnings |
-| `Model "<model>" isn't recognized · context assumed to be 200k tokens` | Configuration warnings (see model-config.md) |
+| `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | Configuration warnings (see model-config.md) |
 | `... is not matched by file permission checks` | Configuration warnings |
 | Responses seem lower quality than usual | Response quality (not a specific error message) |
 

@@ -322,7 +322,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `modelOverrides` | object mapping model ID to provider model ID | unset |
 | `modelPicker` | object with `options` array and optional `replaceBuiltInOptions` Boolean | unset (built-in lineup) |
 | `modelPricing` | object with optional `multiplier` and optional `overrides` map | unset (list price) |
-| `modelSettings` | object mapping a model name to an object with `effortLevel` (`"low"`/`"medium"`/`"high"`/`"xhigh"`), `maxEffortLevel`, `autoCompactWindow` (100000 to 1000000, or `"auto"`; v2.1.288+) | unset |
+| `modelSettings` | object mapping a model name to an object with `effortLevel` (`"low"`/`"medium"`/`"high"`/`"xhigh"`), `maxEffortLevel`, `autoCompactWindow` (`100000` or more, or `"auto"`; v2.1.288+) | unset |
 | `outputStyle` | string, name of a built-in or custom output style | unset (default style) |
 | `permissions.ask` | array of permission rule strings | unset |
 | `permissions.deny` | array of permission rule strings | unset |
@@ -389,7 +389,7 @@ Type and Default per key, copied from each key's entry on the official page. `un
 | `sandbox.network.httpProxyPort` / `.socksProxyPort` | number, a local TCP port | unset (own proxy) |
 | `sandbox.network.tlsTerminate` | object with optional `caCertPath` and `caKeyPath` strings | unset |
 | `autoCompactEnabled` | Boolean | `true` |
-| `autoCompactWindow` | number of tokens, 100000 to 1000000 (capped at the model's context window) | unset |
+| `autoCompactWindow` | number of tokens, at least 100000 (capped at the model's context window) | unset |
 | `autoMemoryDirectory` | string, absolute or `~/`-prefixed directory path | unset (`~/.claude/projects/<project>/memory/`) |
 | `autoMemoryEnabled` | Boolean | `true` |
 | `bashOutputMaxChars` | positive integer, clamped to 4000 to 128000 | unset (up to 30,000 characters inline) |

@@ -49,9 +49,9 @@ See @README for project overview and @package.json for available npm commands.
 - Project-root CLAUDE.md and auto memory survive `/compact` (re-read from disk); path-scoped rules and a subdirectory's CLAUDE.md and `.claude/rules/` files load again on demand.
 - After Claude writes to `MEMORY.md`, a file near the 200-line / 25KB limit gets a reminder to shorten it, and a write over the limit returns an error asking for a rewrite (the write still succeeds, but the excess is dropped on the next load).
 - Changelog-only: 2.1.354 adds a start-up warning and a `/status` line when `MEMORY.md` is over its load limit; 2.1.348 stops presenting `MEMORY.md` as instructions Claude must follow exactly (put strict rules in `CLAUDE.md`); 2.1.345 lets Claude again act on a go-ahead you asked it to remember.
+- To hard-enforce a rule regardless of Claude's judgment, use a `PreToolUse` hook instead of a CLAUDE.md instruction, since CLAUDE.md is advisory context, not enforced configuration. Hook syntax and configuration are covered by the Claude Code extension documentation.
 - Source: https://code.claude.com/docs/en/memory.md (retrieved 2026-12-23; the sections cited above were re-checked, not the whole page, so `last verified` is unchanged)
 - Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
-- To hard-enforce a rule regardless of Claude's judgment, use a `PreToolUse` hook instead of a CLAUDE.md instruction, since CLAUDE.md is advisory context, not enforced configuration. Hook syntax and configuration are covered by the Claude Code extension documentation.
 
 ## Related
 

@@ -69,6 +69,7 @@ claude -p "<prompt>"
 
 - Deprecated/renamed terms: "Headless mode" is now Non-interactive mode; "Custom commands" is now Skills (`.claude/commands/` files still work); "Slash commands" is now Commands.
 - For model-level concepts (tokens, temperature, RAG) see the separate platform glossary; this page covers Claude Code product terminology only.
+- Source: https://code.claude.com/docs/en/glossary.md (retrieved 2026-12-23; the "Effort level" entry was re-checked, not the whole page, so `last verified` is unchanged)
 
 ## Related
 
