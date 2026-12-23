@@ -1,8 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/create, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/list, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/retrieve, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/update, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_channels/delete, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/list, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/retrieve, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/slack_workspaces/update, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/list, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/retrieve, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/list, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/create, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/retrieve, https://platform.claude.com/docs/en/api/beta/organization/claude_tag/bundles/targets/delete / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/organization/claude_tag / last verified: 2026-12-23 -->
 
 # Claude Tag Admin API (beta)
 
-Endpoints of the organization API for Claude Tag (Claude in Slack) for Claude Enterprise organizations: Slack channels, Slack workspaces, Access bundles (read-only), and Bundle targets (attach / detach).
+Endpoints of the organization API for Claude Tag (Claude in Slack) for Claude Enterprise organizations: Slack channels, Slack workspaces, Claude Tag Bundles (create, update), Bundle targets (attach / detach), and each Bundle's repositories, plugins, credentials, and domains (30 endpoints).
 
 ## Signature / Usage
 
@@ -17,11 +17,19 @@ Endpoints of the organization API for Claude Tag (Claude in Slack) for Claude En
 | GET | `/v1/organizations/claude_tag/slack_workspaces/{id}` | Get a workspace |
 | POST | `/v1/organizations/claude_tag/slack_workspaces/{id}` | Update a workspace's settings |
 | GET | `/v1/organizations/claude_tag/bundles` | List Bundles |
+| POST | `/v1/organizations/claude_tag/bundles` | Create a Bundle (grants nothing, attached to nothing) |
 | GET | `/v1/organizations/claude_tag/bundles/{bundle_id}` | Get a Bundle |
+| POST | `/v1/organizations/claude_tag/bundles/{bundle_id}` | Update a Bundle (including `instructions`) |
 | GET | `/v1/organizations/claude_tag/bundles/{bundle_id}/targets` | List a Bundle's targets |
 | POST | `/v1/organizations/claude_tag/bundles/{bundle_id}/targets` | Attach a Bundle to a channel or workspace |
 | GET | `/v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` | Get a Bundle target |
 | DELETE | `/v1/organizations/claude_tag/bundles/{bundle_id}/targets/{target_id}` | Detach a Bundle |
+| GET / POST | `/v1/organizations/claude_tag/bundles/{bundle_id}/repositories` | Read / replace repository lists |
+| GET / POST | `/v1/organizations/claude_tag/bundles/{bundle_id}/plugins` | Read / replace plugin list |
+| GET / POST | `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials` | List / add credentials |
+| GET / POST / DELETE | `/v1/organizations/claude_tag/bundles/{bundle_id}/credentials/{credential_id}` | Get / update / delete a credential |
+| GET / POST | `/v1/organizations/claude_tag/bundles/{bundle_id}/domains` | List / add domain entries |
+| GET / POST / DELETE | `/v1/organizations/claude_tag/bundles/{bundle_id}/domains/{domain_id}` | Get / update / delete a domain entry |
 
 Update a channel (turn Claude off, other settings unchanged):
 
@@ -127,15 +135,17 @@ Detach responds with `{"type": "bundle_target_deleted", "id": "btgt_..."}`; chan
 - Create channel: Slack must confirm the channel is in the workspace, not archived, and visible to Claude's Slack app, else `404`. If the channel is set up but `settings` is then refused, the error carries an `error_code` starting `slack_channel_set_up_` and `error.details.slack_channel_id`.
 - Listing a workspace's channels: a page can hold fewer than `limit` items (or none) while `next_page` is set; page until `next_page` is `null`.
 - Delete channel: allowed only while `enabled` resolves to `false` (`400` `slack_channel_enabled`), except for organizations with a restricted compliance configuration. The `id` returns `404` immediately after the request; the rest is deleted in the background.
-- Bundles are read-only here and never return what a Bundle grants. Attaching requires the channel or workspace to be set up already; attaching an existing pair returns `200` with the existing target. Conditions on channel attachments are set in claude.ai; attaching here uses defaults. The Bundle claude.ai attaches for an on-call setup cannot be attached or detached here (`400`).
+- Bundle objects never return what a Bundle grants; read repositories, plugins, credentials, and domains from their own endpoints (see `claude-tag-bundles.md`). A Bundle can be deleted only in claude.ai, and creating one returns `400` when the organization already has 400 or more. Attaching requires the channel or workspace to be set up already; attaching an existing pair returns `200` with the existing target. Conditions on channel attachments are set in claude.ai; attaching here uses defaults. The Bundle claude.ai attaches for an on-call setup cannot be attached or detached here (`400`).
 - A repeated `DELETE` returns `404`; after a `503`, a `404` on a resent `DELETE` means it is already gone.
 - Rate limits: reads burst 120 refilling 2 per second; changes burst 60 refilling 1 per second; over budget returns `429` with `retry-after`.
 - `reply_mode` (channels only): `automatic` (Claude reads along and joins in, pausing on its own), `mention_only` (replies only when @-mentioned), `always_awake` (like `automatic` but never pauses; where enabled for the channel), `thread` (each new top-level message gets its own threaded reply; where enabled, and only once Claude has been used in the channel). A workspace update that sends a value is refused. A stored `reply_mode` can be changed but never cleared (null on a channel that stores one is refused); send `automatic` for the default behavior. In `sources`, `reply_mode` reads `default` with `include_inherited=true` and no stored mode.
 - `sources` entries are `slack_channel`, `slack_workspace`, a parent-channel source, a default source (Slack-side default), `default` (built-in default), or a Grid channel source (the channel as set up under another workspace of its Enterprise Grid).
 - Error codes (`error.details.error_code`): `slack_channel_set_up_settings_refused` (400; the channel stays set up with every setting unset), `api_key_scope_missing` (403), `claude_tag_writes_not_enabled` (403), `compliance_configuration_restricted` (403), `organization_level_scoped_api_key_required` (403; the credential must be a scoped API key bound at the organization level), `environment_not_found` (404), `slack_channel_set_up_environment_not_found` (404), `slack_channel_set_up_settings_conflict` (409; something else changed or removed the channel after set-up, nothing of `settings` stored).
-- Source: https://platform.claude.com/docs/en/manage-claude/claude-tag-api and the per-endpoint pages listed in the first line (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/claude-tag-api (retrieved 2026-12-23)
+- Source: https://platform.claude.com/docs/en/api/beta/organization/claude_tag (and per-endpoint pages; retrieved 2026-12-23)
 
 ## Related
 
 - [claude-tag-api.md](../admin-api/claude-tag-api.md)
+- [claude-tag-bundles.md](../admin-api/claude-tag-bundles.md)
 - [compliance-settings.md](./compliance-settings.md)

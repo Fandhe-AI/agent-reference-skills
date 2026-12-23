@@ -66,6 +66,7 @@ skills/anthropic-admin-platform/
       inference-hooks-configuration.md
       inference-hooks-endpoint.md
       claude-tag-api.md
+      claude-tag-bundles.md
       organization-webhooks.md
       ip-allowlist.md
       user-profiles.md

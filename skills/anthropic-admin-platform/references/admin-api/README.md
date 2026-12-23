@@ -8,6 +8,7 @@
 | Analytics APIs | Claude Code / Claude Enterprise 分析 API の選択・プロビジョニング | [analytics-api.md](./analytics-api.md) |
 | Claude Code Analytics API | Claude Code 使用分析・生産性メトリクス（セッション・コミット・ツール受理率ほか） | [claude-code-analytics-api.md](./claude-code-analytics-api.md) |
 | Claude Tag API (Claude Enterprise, beta) | Claude Tag（Slack 上の Claude）組織設定 API（Claude Enterprise・beta） | [claude-tag-api.md](./claude-tag-api.md) |
+| Claude Tag Bundles (beta) | Claude Tag Bundle の instructions・repositories・plugins・credentials・domains の管理 | [claude-tag-bundles.md](./claude-tag-bundles.md) |
 | Configure Inference hooks | Inference hooks エンドポイント・設定・ロールアウト・失敗時処理 | [inference-hooks-configuration.md](./inference-hooks-configuration.md) |
 | Develop an Inference hooks integration | Inference hooks 検証・verdict 返却の AI security server 実装 | [inference-hooks-endpoint.md](./inference-hooks-endpoint.md) |
 | Inference hooks file checks (beta) | claude.ai アップロードファイルの file frame 検査（beta）: 対象範囲・設定・ラベル | [inference-hooks-file-checks.md](./inference-hooks-file-checks.md) |
