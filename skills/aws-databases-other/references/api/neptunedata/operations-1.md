@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json
 ---
 
 # Amazon NeptuneData operations (neptunedata)
@@ -47,6 +47,7 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`ClientTimeou
 - CLI: `aws neptunedata cancel-index-rebuild`
 - boto3: `cancel_index_rebuild` (client `neptunedata`)
 - IAM actions: not listed in the Service Authorization Reference
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `neptune-db:CancelIndexRebuild`
 - Idempotent
 
 Request (`CancelIndexRebuildInput`):
@@ -514,6 +515,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - CLI: `aws neptunedata get-index-rebuild-status`
 - boto3: `get_index_rebuild_status` (client `neptunedata`)
 - IAM actions: not listed in the Service Authorization Reference
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `neptune-db:GetIndexRebuildStatus`
 - Read-only
 
 Request (`GetIndexRebuildStatusInput`):
@@ -868,6 +870,7 @@ Errors: [`ClientTimeoutException`](shapes-1.md#clienttimeoutexception), [`Constr
 - CLI: `aws neptunedata get-storage-info`
 - boto3: `get_storage_info` (client `neptunedata`)
 - IAM actions: not listed in the Service Authorization Reference
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `neptune-db:GetStorageInfo`
 - Read-only
 
 Request: none
@@ -920,6 +923,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - CLI: `aws neptunedata list-index-rebuilds`
 - boto3: `list_index_rebuilds` (client `neptunedata`)
 - IAM actions: not listed in the Service Authorization Reference
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `neptune-db:ListIndexRebuilds`
 - Read-only
 
 Request: none
@@ -1140,6 +1144,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BadReque
 - CLI: `aws neptunedata start-index-rebuild`
 - boto3: `start_index_rebuild` (client `neptunedata`)
 - IAM actions: not listed in the Service Authorization Reference
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `neptune-db:StartIndexRebuild`
 - Idempotent
 
 Request (`StartIndexRebuildInput`):
@@ -1320,13 +1325,13 @@ Errors: [`BadRequestException`](shapes-1.md#badrequestexception), [`ClientTimeou
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html (no section maps operations of this service) (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/neptunedata/2023-08-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/neptunedata/service/2023-08-01/neptunedata-2023-08-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html (no section maps operations of this service) (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/neptunedata/2023-08-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `GetMLDataProcessingJob` says "neptune-db:neptune-db:GetMLDataProcessingJobStatus"; the IAM action is `neptune-db:GetMLDataProcessingJobStatus` with a single `neptune-db:` prefix: the user guide page lists it under that name, says that Neptune data-access actions have the prefix `neptune-db:`, and the Service Authorization Reference (Amazon Neptune, service prefix `neptune-db`) lists `GetMLDataProcessingJobStatus` as an action of that service; the model text repeats the prefix. The Amazon Neptune User Guide (IAM actions for data access in Amazon Neptune) (https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html, retrieved 2026-12-19) states "`GetMLDataProcessingJobStatus` allows a user to check the status of a Neptune ML data processing job.". The page shows the corrected text "Retrieves information about a specified data processing job. See [The `dataprocessing` command](https://docs.aws.amazon.com/neptune/latest/userguide/machine-learning-api-dataprocessing.html).<br>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the [neptune-db:GetMLDataProcessingJobStatus](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#getmldataprocessingjobstatus) IAM action in that cluster." instead of the model text.
 - Corrected from the official docs: the model documentation of `ListMLModelTrainingJobs` says "neptune-db:neptune-db:ListMLModelTrainingJobs"; the IAM action is `neptune-db:ListMLModelTrainingJobs` with a single `neptune-db:` prefix: the user guide page lists it under that name, says that Neptune data-access actions have the prefix `neptune-db:`, and the Service Authorization Reference (Amazon Neptune, service prefix `neptune-db`) lists `ListMLModelTrainingJobs` as an action of that service; the model text repeats the prefix; the link anchor is also `#listmlmodeltrainingjobs` (the page's own anchor for that action), not `#neptune-db:listmlmodeltrainingjobs`. The Amazon Neptune User Guide (IAM actions for data access in Amazon Neptune) (https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html, retrieved 2026-12-19) states "`ListMLModelTrainingJobs` allows a user to list all the Neptune ML model training jobs.". The page shows the corrected text "Lists Neptune ML model-training jobs. See [Model training using the `modeltraining` command](https://docs.aws.amazon.com/neptune/latest/userguide/machine-learning-api-modeltraining.html).<br>When invoking this operation in a Neptune cluster that has IAM authentication enabled, the IAM user or role making the request must have a policy attached that allows the [neptune-db:ListMLModelTrainingJobs](https://docs.aws.amazon.com/neptune/latest/userguide/iam-dp-actions.html#listmlmodeltrainingjobs) IAM action in that cluster." instead of the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/neptunedata/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/neptunedata/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
