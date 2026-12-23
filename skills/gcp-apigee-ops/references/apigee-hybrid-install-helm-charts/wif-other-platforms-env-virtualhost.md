@@ -10,7 +10,7 @@ This page applies to **Apigee hybrid v1.17** installations that use Workload Ide
 
 Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-env/` are relative to it.
 
-### 8. Install the environment
+### 9. Install the environment
 
 You must install one environment at a time. Specify the environment with `--set env=ENV_NAME`. The following commands pass `$ENV_NAME`, so set it to the environment name first (with an empty value they pass `--set env=""`):
 
@@ -175,7 +175,7 @@ After you grant the bindings, check the environment state again. The chart was i
 kubectl -n APIGEE_NAMESPACE get apigeeenv
 ```
 
-### 9. Install the environment groups (`virtualhosts`)
+### 10. Install the environment groups (`virtualhosts`)
 
 You must install one environment group (virtualhost) at a time. Specify the environment group with `--set envgroup=ENV_GROUP`. The following commands pass `$ENV_GROUP`, so set it to the environment group name first (Step 6, Create TLS certificates, sets it too). Repeat the following commands for each env group mentioned in your `overrides.yaml` file, setting `ENV_GROUP` each time:
 
@@ -256,7 +256,7 @@ my-project-myenvgroup-000-321dcba                            running   2m30s
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source says "If you have set the `$ENV_NAME` environment variable in your shell, you can use that in the following commands." (and the same for `$ENV_GROUP`), but the commands expand these variables, so an unset variable gives `--set env=""` / `--set envgroup=""`. The page sets them first: `export ENV_NAME=MY_ENV_NAME` as on https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30), and `export ENV_GROUP=MY_ENV_GROUP` with a placeholder (no v1.17 page exports `ENV_GROUP`).
 - Source inconsistency: in the Non-prod listing the source also shows a second command, `gcloud iam service-accounts list --project PROJECT_ID | grep "apigee-mart\|apigee-udca\|apigee-watcher"`, which lists the org-scoped accounts rather than the environment-scoped ones; it is left out here.
 - Corrected from the official docs: the KSA labels use the pattern `apigee-runtime-PROJECT_ID-ENV_NAME-ENV_HASH_ID-sa` (with a trailing `-sa`), while the source's own `kubectl get serviceaccount` output and the example `MAPPED_SUBJECT` values have no `-sa` suffix (for example `apigee-runtime-my-project-my-env-cdef123`; the listing also shows `apigee-runtime-my-project--my-env-cdef123` with a double hyphen). The Workload Identity Federation page names them `apigee-runtime-ORG_NAME-ENV_NAME-ENV_HASH_ID` and `apigee-synchronizer-ORG_NAME-ENV_NAME-ENV_HASH_ID` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-federation, retrieved 2026-11-30), and the labels and table use those patterns. No page states the pattern for the environment-scoped UDCA account, so its label is kept as the source writes it; the sample output shows `apigee-udca-my-project-my-env-cdef123`. Use the names your cluster lists.

@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-char
 
 # Install the Apigee hybrid organization chart with WIF for GKE (then environment and environment groups)
 
-This page applies to **Apigee hybrid v1.17** installations that use Workload Identity Federation (WIF) for GKE. It covers the organization chart (step 7), which follows datastore, telemetry, Redis and ingress manager. For the organization chart the order is: dry run, set up the bindings printed in the **NOTES** section of the dry-run output, install, verify. The environment (step 8) and environment-group (step 9) charts continue on [wif-gke-env-virtualhost.md](./wif-gke-env-virtualhost.md).
+This page applies to **Apigee hybrid v1.17** installations that use Workload Identity Federation (WIF) for GKE. It covers the organization chart (step 8), which follows datastore, telemetry, Redis, Valkey (1.17.4 and later) and ingress manager. For the organization chart the order is: dry run, set up the bindings printed in the **NOTES** section of the dry-run output, install, verify. The environment (step 9) and environment-group (step 10) charts continue on [wif-gke-env-virtualhost.md](./wif-gke-env-virtualhost.md).
 
 ## Signature / Usage
 
 Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-org/` are relative to it.
 
-### 7. Install Apigee organization
+### 8. Install Apigee organization
 
 The following commands expand the `$ORG_NAME` environment variable, so set it to your organization name first (they do not work with an empty value):
 
@@ -227,7 +227,7 @@ my-project-123abcd        running   4m18s
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source says "If you have set the `$ORG_NAME` environment variable in your shell, you can use that in the following commands.", but the commands expand this variable, so an unset variable gives an empty Helm release name. The page sets it first: `export ORG_NAME=MY_ORG_NAME` as on https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30).
 - Source inconsistency: the source says "There should be four commands" for the organization bindings but lists five KSAs (MART, Connect Agent, Mint Task Scheduler, UDCA, Watcher; Mint Task Scheduler only with Monetization for Apigee hybrid).
 - Adapted from the official docs: the command templates wrote the namespace literally as `apigee` in `[apigee/...]` while the Helm commands use `APIGEE_NAMESPACE`; the templates use `[APIGEE_NAMESPACE/...]` as the Workload Identity Federation for GKE page does (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke, retrieved 2026-11-30). The `NOTES:` sample outputs keep `apigee`, as printed for the default namespace.

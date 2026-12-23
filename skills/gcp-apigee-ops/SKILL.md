@@ -23,7 +23,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 ## 重要な注意
 
-- **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.5、`supported-platforms.md` は 1.14〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
+- **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.8、`supported-platforms.md` は 1.15〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
 - **hybrid のインストールは Helm**: `apigeectl` は hybrid 1.12 以降で非推奨。`apigeectl` の記述はほぼ hybrid v1.11 の docs にしか無い
 - **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md` と `apigee-hybrid-identity-secrets/mart-service-account.md`、IAM は `references/iam/apigeeconnect.md`
 - IAM ページの `roles/apigeeconnect.viewer` の権限に `resourcemanager.projects.*` が含まれる点などは `references/iam/apigeeconnect.md` の説明を参照する。権限表に無い権限は「付与されていない」証拠にならない
@@ -34,7 +34,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 - **Apigee Classic UI**: 非推奨一覧の行は「May 29, 2025 | August 29, 2025」。Apigee release notes の 2025-11-02 の項に「The Apigee Classic UI shutdown is complete.」とあり、非推奨一覧は終了日が取得日より前でも行を残している（`apigee-debug-trace-antipatterns/deprecations.md`）
 - **`apigeectl`**: 非推奨一覧は 2024-04-17 に非推奨・2025-04-17 に終了。hybrid v1.17 の CLI reference は「deprecated in Apigee hybrid version 1.12 and later. Use Helm」、`helm-reference` は「has not been supported since Apigee hybrid v1.11」と書き、原文の食い違いは両方残している（`apigee-hybrid-install-config/cli-reference.md`）
-- **hybrid の旧版**: 公式の EOL 日は 1.13 以前で到達済み。月次パッチは出ず、明示的な例外契約の顧客以外はアップグレードが必要（`apigee-hybrid-overview-install/supported-platforms.md`）
+- **hybrid の旧版**: 公式の EOL 日は 1.14 以前で到達済み。月次パッチは出ず、明示的な例外契約の顧客以外はアップグレードが必要（`apigee-hybrid-overview-install/supported-platforms.md`）
 - 非推奨一覧にはほかに ProxyV2 / TargetV2 metrics・Configurable API proxies (Preview)・Gemini Code Assist の `@Apigee` ツール・GenAI Incident Summary (Preview) がある（`data/lifecycle.json` の `scope`）
 - **`apigeeconnect`**: 告知なし。release notes は Apigee Connect agent が修正を受け続けていることを示すのみ（`data/lifecycle.json`、弱い根拠）
 
@@ -136,7 +136,7 @@ skills/gcp-apigee-ops/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
+- 取得日: 2026-12-23（hybrid 1.17.8 追従などで変更したページ。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/iam/` は機械生成。他の 16 カテゴリは公式ガイド由来の手書き

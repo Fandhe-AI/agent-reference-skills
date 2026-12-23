@@ -63,14 +63,14 @@ validateServiceAccounts: false
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - If validation fails, the runtime deployment stops and `helm upgrade` or `helm install` exits.
 - Service account JSON key format validation is always performed; you cannot disable it.
 - To update the IAM policy for a specific environment, the source points to the hybrid UI: **Admin > Environments > Access**.
 - Warning from the source: reusing the name of a deleted service account may result in unexpected behavior; recreate it with a different name than the original.
 - Source inconsistency: the disable instructions name the property `validationServiceAccounts`, while every example (and the enable instructions) use `validateServiceAccounts`. The source's example comment "Enables strict validation of service account permissions." also appears above the `false` value. Both kept as the source writes them.
 - Distance line: enabling APIs with `gcloud services` is covered by `gcp-foundation` (Service Usage).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-validation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-validation (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
