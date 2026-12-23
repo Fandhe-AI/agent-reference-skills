@@ -93,6 +93,7 @@ class CustomTransferService : JobService() {
 - No Jetpack/WorkManager support as of this writing; apps must gate on `Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE` and fall back to a WorkManager long-running (foreground-service) worker on older versions. See [ForegroundInfo and Long-Running Workers](../workmanager/foreground-work.md) for that fallback.
 - Allowed `JobInfo.Builder` constraints are narrower than plain `JobScheduler` jobs: `setBackoffCriteria`, `setClipData`, `setEstimatedNetworkBytes`/`updateEstimatedNetworkBytes`, `setMinimumNetworkChunkBytes`, `setPersisted`, `setNamespace`, `setRequiredNetwork`/`setRequiredNetworkType`, `setRequiresBatteryNotLow`, `setRequiresCharging`, `setRequiresStorageNotLow`.
 - Test with `adb shell cmd jobscheduler run -f <package> <jobId>` to force-run, or `adb shell cmd jobscheduler timeout <package> <jobId>` to simulate a system-initiated stop.
+- In the first snippet, `networkRequestBuilder` holds the result of `NetworkRequest.Builder()...build()`, so despite its name it is a `NetworkRequest` and `setRequiredNetwork()` receives it without another `build()` call (naming as in the official sample).
 - Source: https://developer.android.com/develop/background-work/background-tasks/uidt (fetched 2026-12-23)
 
 ## Related
