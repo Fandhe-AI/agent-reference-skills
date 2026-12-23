@@ -74,11 +74,12 @@ Syntax errors or explicit exit commands in your configured files can cause Cloud
    Adapted (not in the official docs): the official `mv -n`, `cp`, and `chown` commands are wrapped in checks, so the current `.bashrc` is not overwritten unless it was backed up first.
 
    ```sh
-   if [ -e "/home/$SUDO_USER/.bashrc.bak" ]; then
+   cs_home="/home/${SUDO_USER:?}"
+   if [ -e "$cs_home/.bashrc.bak" ]; then
      echo ".bashrc.bak already exists; rename it and run this again"
-   elif [ ! -e "/home/$SUDO_USER/.bashrc" ] || mv -n "/home/$SUDO_USER/.bashrc" "/home/$SUDO_USER/.bashrc.bak"; then
-     cp /etc/skel/.bashrc "/home/$SUDO_USER/.bashrc" &&
-       chown "$SUDO_USER:$SUDO_USER" "/home/$SUDO_USER/.bashrc"
+   elif [ ! -e "$cs_home/.bashrc" ] || mv -n "$cs_home/.bashrc" "$cs_home/.bashrc.bak"; then
+     cp /etc/skel/.bashrc "$cs_home/.bashrc" &&
+       chown "$SUDO_USER:$SUDO_USER" "$cs_home/.bashrc"
    fi
    ```
 
@@ -89,12 +90,13 @@ Syntax errors or explicit exit commands in your configured files can cause Cloud
    Adapted (not in the official docs): the three official `mv` commands are written as a loop that skips missing files and does not overwrite an existing backup.
 
    ```sh
+   cs_home="/home/${SUDO_USER:?}"
    for f in .bash_profile .tmux.conf .customize_environment; do
-     [ -e "/home/$SUDO_USER/$f" ] || continue
-     if [ -e "/home/$SUDO_USER/$f.bak" ]; then
+     [ -e "$cs_home/$f" ] || continue
+     if [ -e "$cs_home/$f.bak" ]; then
        echo "$f was not moved: $f.bak already exists"
      else
-       mv "/home/$SUDO_USER/$f" "/home/$SUDO_USER/$f.bak"
+       mv "$cs_home/$f" "$cs_home/$f.bak"
      fi
    done
    ```
@@ -117,7 +119,7 @@ gcloud config set disable_usage_reporting true
 - The `authuser` example URL in the fetched source is truncated (it shows only a stray backtick and `shell.cloud.google.com`), so no example URL is reproduced here.
 - If you want a specific package included with Cloud Shell by default, the page asks you to submit your suggestion as feedback.
 - Distance line: gcloud properties and named configurations in general are in the `config-auth` category of this skill.
-- Adapted from the official docs: the startup-failure commands do not touch a dotfile whose `.bak` backup already exists (they print a message instead), and restore the default `.bashrc` even if the file is missing. The official commands use `mv -n` for `.bashrc` and plain `mv` for the other dotfiles.
+- Adapted from the official docs: the startup-failure commands do not touch a dotfile whose `.bak` backup already exists (they print a message instead), and restore the default `.bashrc` even if the file is missing. They also stop with an error if `SUDO_USER` is not set (it names your account while you are signed in as root in Safe mode). The official commands use `mv -n` for `.bashrc` and plain `mv` for the other dotfiles.
 - Source: https://docs.cloud.google.com/shell/docs/configuring-cloud-shell (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

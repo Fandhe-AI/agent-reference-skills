@@ -69,7 +69,7 @@ gcloud iam workforce-pools create-cred-config \
     --output-file=config.json
 ```
 
-`WORKFORCE_POOL_USER_PROJECT` is the project number or ID associated with the workforce pools user project; the principal must have `serviceusage.services.use` on it. The generated file is similar to:
+`WORKFORCE_POOL_USER_PROJECT` is the project number associated with the workforce pools user project (see Notes about project IDs); the principal must have `serviceusage.services.use` on it. The generated file is similar to:
 
 Adapted (not in the official docs): `credential_source.file` uses `PATH_TO_OIDC_ID_TOKEN`, the same placeholder as the command, instead of the official `PATH_TO_OIDC_CREDENTIALS_FILE`.
 

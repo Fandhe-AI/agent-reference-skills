@@ -103,6 +103,14 @@ set CLOUDSDK_USE_GOCLOUD=
 
 To remove it permanently, delete the lines that set `CLOUDSDK_USE_GOCLOUD` from shell startup files or the PowerShell profile, from Windows user or system environment variables, and from automation or CI/CD scripts that invoke `gcloud`.
 
+## Options / Props
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `CLOUDSDK_USE_GOCLOUD` | environment variable | Set to `1` to use the Go-based engine; unset it to go back to the standard Python engine |
+| `gcloud-go` | gcloud component | Go-based engine for archive, interactive installer, Homebrew, and Windows installations |
+| `google-cloud-cli-go` | apt package | Go-based engine for Debian and Ubuntu |
+
 ## Notes
 
 - Report a bug with `gcloud feedback`, or file feedback in the public issue tracker.

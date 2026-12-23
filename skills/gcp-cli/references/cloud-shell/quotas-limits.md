@@ -49,18 +49,22 @@ If the storage reaches 100% capacity or runs out of file system inodes, Cloud Sh
 
 5. Clean up Python bytecode files. Preview the directories first:
 
+   Adapted (not in the official docs): the user name is guarded as in step 4, and `-prune` lists only the topmost match.
+
    ```sh
+   cs_user="${SUDO_USER:-$USER}"
    # Preview directories that will be removed
-   find "/home/${SUDO_USER:-$USER}" -type d -name "__pycache__"
+   find "/home/${cs_user:?}" -type d -name "__pycache__" -prune
    ```
 
    Then remove them:
 
-   Adapted (not in the official docs): the official single fence is split so that the preview and the removal are run separately.
+   Adapted (not in the official docs): the official single fence is split so that the preview and the removal are run separately; the user name is guarded as in step 4, and `-prune` stops `find` from entering a directory it is about to remove.
 
    ```sh
+   cs_user="${SUDO_USER:-$USER}"
    # Remove them
-   find "/home/${SUDO_USER:-$USER}" -type d -name "__pycache__" -exec rm -rf {} +
+   find "/home/${cs_user:?}" -type d -name "__pycache__" -prune -exec rm -rf {} +
    ```
 
 6. Re-check block and inode usage to confirm space was freed:
@@ -121,7 +125,7 @@ gcloud config set accessibility/screen_reader false
 
 ## Notes
 
-- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths and a `du -sh` size check comes first. The `find` preview and removal are split into two fences.
+- Adapted from the official docs: the official cache removal is a single `rm -rf` of `/home/${SUDO_USER:-$USER}/...` paths; here the user name goes through `${cs_user:?}` with quoted paths and a `du -sh` size check comes first. The `find` preview and removal are split into two fences, with the same `${cs_user:?}` guard and `-prune` added.
 - Cloud Shell is intended for interactive use only. Coin mining and network scanning using Cloud Shell are strictly prohibited; violating the Terms of Service results in Cloud Shell being disabled for your account.
 - If your session is terminated and can't be re-established because you violated a service limit or the terms of service, Cloud Shell displays an error with additional information; to appeal, open a ticket with details on your workload at Google Cloud console Support (https://console.cloud.google.com/support).
 - The majority of these limits are not present in Cloud Workstations.
