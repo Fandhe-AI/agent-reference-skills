@@ -42,7 +42,7 @@ lint = [
 
 ### Nesting groups
 
-A dependency group can include other groups. An included group's dependencies cannot conflict with the other dependencies declared in a group.
+A dependency group can include other groups. An included group's dependencies cannot conflict with the other dependencies declared in a group. Since 0.14.0, `include-group` nesting is limited to 32 levels (a group can still include more than 32 other groups directly); see [Breaking changes in 0.14.0](../getting-started/breaking-changes-0-14.md).
 
 ```toml
 [dependency-groups]

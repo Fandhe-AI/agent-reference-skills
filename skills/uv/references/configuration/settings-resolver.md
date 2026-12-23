@@ -82,6 +82,7 @@ upgrade-package = ["ruff"]
 - `add-bounds` and `torch-backend` are in preview and may change in any future release.
 - `torch-backend` selects a PyTorch wheel index only; it does not configure GPU programming (see nvidia-cuda, amd-rocm).
 - A matching `[tool.uv.pip]` variant exists for `uv pip` (see the pip settings pages).
+- uv warns about dates and datetimes without a UTC offset in `exclude-newer` / `exclude-newer-package` (0.14.0 deprecation); enabling the `local-date-exclude-newer` preview feature turns the warning into an error. Source: https://docs.astral.sh/uv/reference/settings/ (uv 0.14.0; fetched 2026-12-23).
 
 ## Related
 

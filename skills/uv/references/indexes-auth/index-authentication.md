@@ -36,6 +36,7 @@ Per-index settings shown in the source:
 | `authenticate` | `"always"` / `"never"` | `always`: eagerly search for credentials and error if none found. `never`: never search for credentials for the index and error if credentials are provided directly. |
 | `ignore-error-codes` | list of HTTP status codes | Error codes ignored for the index, e.g. `[403]`. |
 | `cache-control` | `{ api, files }` | Override cache control headers. `api`: Simple API requests (package metadata). `files`: artifact downloads (wheels and source distributions). Values follow HTTP `Cache-Control` syntax. |
+| `ignore-file-sizes` | bool | Do not enforce the file sizes reported by the index as a download limit; without it the index can send data indefinitely. Hashes are still verified. See [Package indexes](./indexes.md). |
 | `hash-algorithm` | string | Require a specific hash algorithm (e.g. `"sha256"`). Requires `preview-features = ["index-hash-algorithm"]`. |
 | `exclude-newer` | string / `false` | Per-index `exclude-newer` cutoff (e.g. `"7 days"`); `false` disables the cutoff for that index. |
 

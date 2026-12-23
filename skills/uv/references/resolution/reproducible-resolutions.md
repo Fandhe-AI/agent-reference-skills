@@ -25,7 +25,9 @@ The `--exclude-newer` option is only applied to packages that are read from a re
 
 To disable a global cutoff from a lower-priority configuration source, pass `--exclude-newer false`, set `UV_EXCLUDE_NEWER=false`, or set `exclude-newer = false` in a higher-priority configuration file.
 
-When specified in persistent configuration, local date times are not allowed.
+In configuration files, uv warns when a date or datetime in `exclude-newer` or `exclude-newer-package` has no UTC offset. The cutoff depends on the system time zone, so uv suggests an equivalent UTC timestamp you can use to keep it consistent across machines. Enabling the `local-date-exclude-newer` preview feature turns this warning into an error.
+
+On the command line and in `UV_EXCLUDE_NEWER`, uv accepts local dates without warning and uses the system time zone, even with the preview feature enabled.
 
 Values may also be specified for specific packages, e.g., `--exclude-newer-package setuptools=2006-12-02`, or:
 
@@ -96,6 +98,8 @@ exclude-newer-package = { setuptools = "30 days" }
 ## Notes
 
 - Durations do not respect semantics of the local time zone and are always resolved to a fixed number of seconds assuming that a day is 24 hours (e.g., DST transitions are ignored). Calendar units such as months and years are not allowed since they are inherently inconsistent lengths.
+- Since 0.14.0, an invalid `exclude-newer` or `exclude-newer-package` value in `pyproject.toml` is an error.
+- Source: https://docs.astral.sh/uv/concepts/resolution/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

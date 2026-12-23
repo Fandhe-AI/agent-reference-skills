@@ -28,11 +28,13 @@ uv versions that support schema v2 _may_ be able to read lockfiles with schema v
 
 The schema version is considered part of the public API, and so is only bumped in minor releases, as a breaking change (see Versioning policy, `getting-started/versioning-policy.md`). As such, all uv patch versions within a given minor uv release are guaranteed to have full lockfile compatibility. In other words, lockfiles may only be rejected across minor releases.
 
-The `revision` field of the lockfile is used to track backwards compatible changes to the lockfile. For example, adding a new field to distributions. Changes to the revision will not cause older versions of uv to error.
+The `revision` field of the lockfile is used to track backwards compatible changes to the lockfile. For example, adding a new field to distributions. Older versions of uv can read and install lockfiles with a newer revision. However, an older uv will reject changing a lockfile with a revision it does not recognize, as it may lose fields from the newer version.
 
 ## Notes
 
 - The lockfile schema version is only bumped in minor releases; lockfiles may only be rejected across minor releases.
+- Since 0.14.0, uv refuses to update a project or script lockfile if doing so would lower its revision; `--refresh` (e.g. `uv lock --refresh`) opts out. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
+- Source: https://docs.astral.sh/uv/concepts/resolution/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 
