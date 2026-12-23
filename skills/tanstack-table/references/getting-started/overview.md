@@ -4,7 +4,7 @@ source: https://tanstack.com/table/latest/docs/overview
 
 # Overview
 
-TanStack Table is a headless UI library for building your own table and datagrid components with 100% control over design and markup — it is not a pre-built table component like AG Grid.
+TanStack Table is a headless UI library for building your own table and datagrid components with 100% control over design and markup — it is not a pre-built table component.
 
 ## Signature / Usage
 

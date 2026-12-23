@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide (now redirects) ; current: https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide / last verified: 2026-10-17 -->
 
 # Claude Sonnet 5.5 migration guide
 
@@ -44,6 +44,7 @@ for block in response.content:
 - **From Sonnet 4 / 3.7:** use `text_editor_20250728` and `code_execution_20260521`; handle `refusal` and `model_context_window_exceeded`; remove `token-efficient-tools-2025-02-19` and `output-128k-2025-02-19`. Sonnet 4 is retired on the Claude API (still on Bedrock and Google Cloud); 3.7 Sonnet is retired.
 - **From Haiku 4.5:** replace `claude-haiku-4-5-20251001` (or alias); higher per-token price; cache minimum drops from 4,096 tokens; Sonnet 5.5 reads Haiku 4.5 thinking blocks, but moving back down drops Sonnet 5.5 blocks.
 - Claude Code: `/claude-api migrate this project to claude-sonnet-5-5`.
+- The official URL of this page now redirects to https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (checked 2026-12-23); this page keeps the earlier content. For the successor see `migration-sonnet-5-6.md`.
 
 ## Related
 

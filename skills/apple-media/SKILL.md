@@ -75,7 +75,7 @@ skills/apple-media/
 
 ## 対象バージョン
 
-出典は developer.apple.com の DocC JSON（URL に版が無いため取得日 2026-11-14 で pin）と iOS & iPadOS 27 / 27.2 / 27.3 リリースノート。iOS 27.1+ の Duo カメラ API は `avf-capture`、June 2024 の Updates 追補（AVMetrics / dynamicRangePolicy / export(to:as:isolation:) / head tracking 等）は各ページの `## Notes` に記載。
+出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin。27.3 関連と 2026-12-23 に更新したページは 2026-12-23、それ以外は 2026-11-14）と iOS & iPadOS 27 / 27.2 / 27.3 リリースノート。27.3 正式版の追加分（方向コーディネーターの tvOS / visionOS 対応、`PhotosPicker` の `selectionRange`、`requestThumbnailImageURL`、`PHAssetChangeRequest.timeZone`、`AVURLAsset.setUpConnection`）を含む（2026-12-23 に再取得した該当 API の JSON に beta フラグ 0 件）。iOS 27.1+ の Duo カメラ API は `avf-capture`、June 2024 の Updates 追補（AVMetrics / dynamicRangePolicy / export(to:as:isolation:) / head tracking 等）は各ページの `## Notes` に記載。
 
 ## 探索手順
 

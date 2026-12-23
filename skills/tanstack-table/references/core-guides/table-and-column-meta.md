@@ -84,7 +84,7 @@ declare module '@tanstack/react-table' {
 - `tableMeta`/`columnMeta`/`filterMeta` slots are phantom (type-only) entries — at runtime they resolve to `{}` and are stripped from the registered features; the actual values still flow through the ordinary `meta` table option and column-def `meta` property.
 - Per-table slots (v9) are scoped to tables built from that specific `features` object; declaration merging (v8 style) is global — every table in the project shares the same meta types. If a `features` object declares a slot, it replaces (not merges with) the global declaration for tables using those features.
 - `metaHelper<T>()` is preferred over `{} as T` because it avoids `@typescript-eslint/no-unnecessary-type-assertion` false positives when a meta type has only optional properties.
-- If you need real options/state/instance methods (not just a typed data bag), write a [custom feature](../framework/react/guide/custom-features) instead of meta.
+- If you need real options/state/instance methods (not just a typed data bag), write a [custom feature](./custom-features.md) instead of meta.
 
 ## Related
 

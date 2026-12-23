@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/basic-ex
 Own individual state slices as external atoms and pass them to the table via the `atoms` option.
 
 ```tsx
-import React from 'react'
 import { useCreateAtom } from '@tanstack/react-store'
 import {
   createColumnHelper,
@@ -20,6 +19,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import { makeData } from './makeData'
 import type { PaginationState, SortingState } from '@tanstack/react-table'
 

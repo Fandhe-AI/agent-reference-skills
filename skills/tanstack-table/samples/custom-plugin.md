@@ -7,7 +7,6 @@ source: https://tanstack.com/table/latest/docs/framework/react/examples/custom-p
 Define a custom table feature (state, options, APIs) with full type-safety and register it in `tableFeatures` like any stock feature.
 
 ```tsx
-import React from 'react'
 import {
   assignTableAPIs,
   functionalUpdate,
@@ -15,6 +14,7 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
+import React from 'react'
 import type {
   OnChangeFn,
   RowData,
