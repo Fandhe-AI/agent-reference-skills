@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/permissions.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/permissions.md / last verified: 2026-12-23 -->
 
 # Configure permissions
 
@@ -37,6 +37,16 @@ Fine-grained permission rules, modes, and managed policies that control what Cla
 - A bare tool name deny (e.g. `Bash`) removes the tool from Claude's context entirely (except `EndConversation`, which can never be fully removed while other tools remain). A scoped deny (`Bash(rm *)`) leaves the tool available and blocks matching calls.
 - Permission rules are enforced by Claude Code, not the model; CLAUDE.md/prompt instructions shape behavior but don't enforce boundaries.
 
+### MCP tool parameters
+
+```json
+{
+  "permissions": {
+    "deny": ["mcp__github__create_pull_request(repo:acme-private*)"]
+  }
+}
+```
+
 ## Options / Props
 
 | Rule syntax | Effect |
@@ -45,6 +55,7 @@ Fine-grained permission rules, modes, and managed policies that control what Cla
 | `Tool(specifier)` | Matches a specific use, e.g. `Bash(npm run build)`, `Read(./.env)`, `WebFetch(domain:example.com)` |
 | `Tool(param:value)` | Deny/ask rules only; matches a top-level scalar input parameter, e.g. `Agent(model:opus)` |
 | `Bash(prefix *)` | Wildcard glob; `:*` suffix is equivalent to trailing ` *` |
+| `mcp__<server>__<tool>(param:value)` | Deny/ask rules in a settings file only (v2.1.352+); matches one parameter of one MCP tool |
 | `mcp__server`, `mcp__server__tool` | Matches an MCP server or specific tool; `mcp__server__*` matches all tools of that server. Allow rules accept tool-name globs only after a literal `mcp__<server>__` prefix; `mcp__*` and `*` globs are deny/ask only |
 | `Agent(AgentName)` | Controls which subagents Claude can use |
 | `Cd(<path-pattern>)` | Controls `/cd` targets; not model-invocable |
@@ -61,7 +72,7 @@ Read/Edit path patterns use gitignore syntax with four anchor types: `//path` (f
 - A deny or ask pattern starting with `!` is a gitignore negation that carves paths out of earlier `path`/`./path` rules, but only within rules from the same settings source; `Read(!.env)` in project settings doesn't cancel a managed `Read(./.env)` deny.
 - Rules with text after the closing parenthesis (e.g. `Bash(ls) x`) are reported as invalid settings instead of being silently ignored (v2.1.260, changelog).
 - The Ctrl+E command explanation on Bash/PowerShell prompts and the `permissionExplainerEnabled` setting were removed in v2.1.257 (changelog).
-- MCP rules: `mcp__<server>` rules with parentheses are skipped (listed in the invalid-settings dialog and `claude doctor`); use `--disallowedTools` to match a parameter on an MCP tool. Since v2.1.299 (changelog), `mcp__a` no longer matches a server named `a__b` or `a_`; write `mcp__<server>__*` with the server's whole normalized name.
+- MCP parameter rules (v2.1.352+): name one tool and one parameter; letter case is ignored, a list matches when any element matches, and an object value matches without checking the written value. Claude Code skips `mcp__github(repo:x)` (whole server), `mcp__github__*(repo:x)` (tool pattern) and MCP allow rules with parentheses, listing them in the invalid-settings dialog and `claude doctor`. Since v2.1.299 (changelog), `mcp__a` no longer matches a server named `a__b` or `a_`; write `mcp__<server>__*` with the server's whole normalized name.
 - A claude.ai connector tool your organization set to `ask` keeps prompting on every call even in `auto` and `bypassPermissions` modes (denied in `dontAsk`); allow rules don't take effect. Tools from connectors appear as `mcp__claude_ai_<server>__<tool>`.
 - In a Cowork session, shell commands and web fetches run through `mcp__workspace__bash` / `mcp__workspace__web_fetch`. Whole-tool `Bash` / `WebFetch` deny rules also apply to them; `Bash` allow rules are never applied to `mcp__workspace__bash`.
 - Reads from network paths (UNC `\\server\share`, `/net` automounts) keep their prompt even with allow rules, PreToolUse hooks returning `"allow"`, or auto mode (v2.1.292+); `dontAsk` denies them.
@@ -76,13 +87,19 @@ Read/Edit path patterns use gitignore syntax with four anchor types: `//path` (f
 - v2.1.325: scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks; add `Skill(name)` to `permissions.allow` to run it unattended.
 - v2.1.326 / v2.1.327: file tools refuse writes to Claude Code's sign-in files such as `.credentials.json`; the Bash permission check asks about (or, where a deny rule may apply or no one can answer, refuses) commands with very long values it can't finish checking. `permissions.blockReadsOutsideWorkingDirectories` asks about more Bash commands in bypass and auto modes, denies some in auto mode, and refuses more Bash commands that name a path under a Read or Edit deny rule (v2.1.327).
 - v2.1.331: in VS Code, permission cards show only Yes and No when `allowManagedPermissionRulesOnly` is set and the card would offer an allow rule. v2.1.334: `Cd(...)` deny rules no longer raise a false "matches no known tool" warning. v2.1.341: Claude Code no longer undoes another program's edit to `settings.json` or deletes mistyped permission rules before warning.
+- `xargs`: an allow rule such as `Bash(grep *)` matches `xargs grep pattern`, but not `xargs -n1 grep pattern` (live page). The v2.1.347 changelog separately lists a breaking change: allow rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands when `xargs` runs them; they ask, or are refused in `claude -p`.
+- Auto mode (v2.1.345+): an `"allow"` from a `PreToolUse` or `PermissionRequest` hook in a skill, command or subagent is ignored (it can still deny), and `sandbox.autoAllowBashIfSandboxed` does not approve commands, so a bare `Bash` ask rule applies to every Bash command.
+- v2.1.349+: skills, commands and subagents load from a `permissions.additionalDirectories` directory listed in `.claude/settings.local.json`.
+- v2.1.349 (changelog only; not on the live page as of 2026-12-23): when you trust only a folder inside a repository, Claude's `git status`, `diff` and `log` ask first (auto mode is excepted). Trust the repository's top folder, or use `--add-dir ~` if it's your home.
 - v2.1.339: on Windows, temp paths use long names where `%TEMP%` has a short (8.3) name; hooks and permission rules that name the short path should name the long one.
-- Source: https://code.claude.com/docs/en/permissions.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.341, fetched 2026-12-10)
+- v2.1.345 (changelog only; not on the live page as of 2026-12-23): added `permissions.webFetchAllowRulesSkipAsk` to managed settings, so Claude fetches allowed sites without asking even if a rule makes it ask about all others.
+- Source: https://code.claude.com/docs/en/permissions.md (fetched 2026-12-23); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.356, fetched 2026-12-23)
 
 ## Related
 
 - [permission-modes](./permission-modes.md)
 - [managed-settings](../enterprise-setup/managed-settings.md)
 - [sandboxing](./sandboxing.md)
+- [sandbox-admin-config](./sandbox-admin-config.md)
 - [sandbox-environments](./sandbox-environments.md)
 - [security](./security.md)

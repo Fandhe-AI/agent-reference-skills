@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| gcloud ml | 143 commands across release tracks | [ml/README.md](./ml/README.md) |
+| gcloud ml | 150 commands across release tracks | [ml/README.md](./ml/README.md) |

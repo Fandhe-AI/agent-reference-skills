@@ -17,8 +17,11 @@ Usage
 Commands
   start, export
   run:ios, run:android, prebuild
-  install, customize, config
+  install, customize, config, serve
   login, logout, whoami, register
+
+Agent Commands
+  command, command:ps, command:events
 
 Options
   --version, -v   Version number
@@ -39,6 +42,8 @@ Commands:
 | `npx expo config` | Evaluate app config; `--full`, `--json`, `-t, --type` (`public`, `prebuild`, `introspect`). |
 | `npx expo install <pkg>` | Install packages at versions compatible with the project's `react-native`. `--check` (non-zero exit in CI), `--fix`, `--bun/--npm/--pnpm/--yarn`, pass-through args after `--`. |
 | `npx expo customize` | Generate default config files: **babel.config.js**, **webpack.config.js**, **metro.config.js**, **tsconfig.json**. |
+| `npx expo serve <dir>` | Host the production server locally (help text of `@expo/cli` 58.1.27); `--port <number>` sets the port. |
+| `npx expo command:ps` / `command:events` | SDK 58 and later. List command sessions and read their events (see below). |
 | `register` / `login` / `whoami` / `logout` | Authentication, shared with EAS CLI; used to code-sign manifests. |
 
 `start` options:
@@ -94,11 +99,40 @@ Environment variables (selected; page lists more):
 | `EXPO_NO_DOTENV` | boolean | Prevent all `.env` file loading across Expo CLI. |
 | `EXPO_ATLAS` | boolean | SDK 53+. Gather Metro bundle information in dev or export (`EXPO_UNSTABLE_ATLAS` deprecated). |
 | `EXPO_NO_DEPENDENCY_VALIDATION` | boolean | SDK 52+. Disable dependency validation in `install` and `start`. |
+| `LOG_DEBUG` | string | SDK 58+. Log debug events to stderr; the value is a filter, for example `LOG_DEBUG=metro:*` prints Metro events. |
+| `DEBUG=expo:*` | string | Enable CLI debug output; also sets `LOG_DEBUG=*` unless you already set `LOG_DEBUG`. |
+| `EXPO_DEBUG` | boolean | Set to `1` for the same CLI debug output as `DEBUG=expo:*`. |
 | `EXPO_NO_TELEMETRY` | boolean | Disable anonymous usage collection. |
 | `CI` | boolean | Disable interactive functionality; `CI=1 npx expo install --check` fails if packages are outdated. |
 | `EXPO_UNSTABLE_LOG_BOX` | boolean | Experimental, SDK 55+. Experimental LogBox overlay for native apps. |
 | `EXPO_NO_REACT_NATIVE_WEB` | boolean | Deprecated, SDK 56+. |
 | ~`EXPO_NO_INSPECTOR_PROXY`~, ~`EXPO_METRO_UNSTABLE_ERRORS`~, ~`EXPO_USE_METRO_WORKSPACE_ROOT`~, ~`EXPO_USE_UNSTABLE_DEBUGGER`~ | boolean | Deprecated. |
+
+### Inspect command sessions (SDK 58 and later)
+
+Each Expo CLI command, such as `npx expo start`, records its events in a command session. To list running sessions (PID, command, project directory, and the URL and port of a ready development server), run this in another terminal:
+
+```sh
+npx expo command:ps --active
+```
+
+Follow Metro events of a development server (`--tail` replays retained events, then prints new ones until the process exits):
+
+```sh
+npx expo command:events <pid> --filter metro --tail
+```
+
+The CLI keeps a limited history in the system temporary directory. To investigate a command after it exits, list recent sessions and replay one by its `id` (omit `--since 5m` to replay all retained events):
+
+```sh
+npx expo command:ps --json
+```
+
+```sh
+npx expo command:events <session-id> --since 5m
+```
+
+`command:events` prints one JSON object per line with the event name (`_e`), timestamp (`_t`), and event data. It excludes debug events; to see debug output, set `LOG_DEBUG` when you run the original command.
 
 ## Notes
 
@@ -112,14 +146,14 @@ Environment variables (selected; page lists more):
 - `expo.install.exclude` in **package.json** excludes packages from version checking.
 - Telemetry is anonymous and opt-out with `EXPO_NO_TELEMETRY=1`.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
-- Source pinned by fetch date 2026-10-17; `@expo/cli` 58.1.10.
+- Source fetched 2026-12-23; `@expo/cli` 58.1.27.
 
 ```sh
 npx expo install expo-camera
 npx expo install --check
 npx expo run:ios --configuration Release --device generic --output ./build
 ```
-- Source: https://docs.expo.dev/more/expo-cli/ (docs/pages/more/expo-cli.mdx at tag expo@58.0.25). In Expo Build (formerly "EAS Build"), use a matching Gradle command such as `:app:assembleDebugOptimized` in **eas.json** for the `debugOptimized` variant; production builds code-signed for the stores are recommended through Expo Build. `--no-ssg` is documented as `--no-ssg, --api-only`.
+- Source: https://docs.expo.dev/more/expo-cli/ (docs/pages/more/expo-cli.mdx at main commit 6c77f16). In Expo Build (formerly "EAS Build"), use a matching Gradle command such as `:app:assembleDebugOptimized` in **eas.json** for the `debugOptimized` variant; production builds code-signed for the stores are recommended through Expo Build. `--no-ssg` is documented as `--no-ssg, --api-only`.
 
 ## Related
 

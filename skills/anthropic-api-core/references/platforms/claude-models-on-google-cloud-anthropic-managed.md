@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed / last verified: 2026-12-23 -->
 
 # Claude Models on Google Cloud (Anthropic managed)
 
@@ -23,7 +23,7 @@ from anthropic import AnthropicGoogleCloud
 client = AnthropicGoogleCloud()
 
 message = client.messages.create(
-    model="claude-opus-5-5",
+    model="claude-opus-5-6",
     max_tokens=1024,
     messages=[{"role": "user", "content": "Hello, Claude"}],
 )
@@ -50,13 +50,15 @@ SDK client (beta): `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`;
 
 ## Notes
 
+- Models include Claude Opus 5.6 (`claude-opus-5-6`) and Claude Sonnet 5.6 (`claude-sonnet-5-6`). Covered Models, including Opus 5.6, require 30-day data retention unless the organization qualifies to use them under ZDR; a ZDR arrangement on another organization does not carry over.
+- Spend limits: set organization and workspace limits in the Claude Console; recent usage can take a few hours to count, so requests can keep succeeding (and be billed) after a limit.
 - Everything except base URL, auth, and workspace is the same as the Claude API: `anthropic-version` / `anthropic-beta` headers, request body, streaming, response, model IDs (Claude 4.6 and later use Claude API IDs). Messages and Token Counting requests have a lower size limit than the first-party API (see the API overview "Request size limits").
 - Enabling `claude.googleapis.com` creates a service agent for the project; do not remove its role grants.
 - IAM roles apply per project to every workspace in it; give teams separate projects when they need separate access. Each project has its own Anthropic organization.
 - Feature support on this offering includes Messages API, Models API, batches, Files API, prompt caching, citations, effort (incl. per-message beta), fast mode, message threads (beta), on-demand compaction (beta), context editing (beta), Agent Skills, MCP connector (beta), Managed Agents; the official page lists unsupported features and per-model availability under "Feature support" and "Features not supported".
 - Billing through Google Cloud Marketplace; rate limits and data retention are managed by Anthropic.
 - Differs from Google managed: model in the request body (not URL), `anthropic-version` header (not body field), `"stream": true` (no separate `:streamRawPredict`), billing, rate limits, and an Anthropic organization exist only here. To tell which one you use, check the host (`claude.googleapis.com` vs `aiplatform.googleapis.com`) or the SDK client (`AnthropicGoogleCloud` vs `AnthropicVertex`).
-- Source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed and https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed and https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview (retrieved 2026-12-23)
 
 ## Related
 

@@ -23,10 +23,13 @@ plugins / mods の組織ポリシー系ページは `anthropic-claude-code-exten
 
 ## 対象バージョン
 
-Claude Code 2.1.341（2026-12-09）の changelog まで反映（取得日 2026-12-10）。
-2.1.326〜2.1.341 の権限・sandbox（保存済みログイン情報の既定非表示 `sandbox.credentials.preset`）・auto mode・managed settings・
-Enterprise Admin Console 組織・OTel の変更は各ページの `## Notes` に版付きで記載。
-changelog で追加分を反映していないページ（2026-10-16 / 2026-11-14 取得のまま）は、公式ページ本文との全文突き合わせを行っていない（未追従の可能性あり）。
+Claude Code 2.1.356（2026-12-22）の changelog まで（取得日 2026-12-23）。反映の深さはページごとに異なる。
+
+- 公式ページと突き合わせて更新: `permissions-security/` の sandbox 系 6 ページ・`permissions.md`・`permission-modes.md`・`auto-mode-classifier-billing.md`（以上 3 ページは変更点を中心に確認）・`hipaa-setup.md`・`security.md`・`data-usage.md`・`legal-and-compliance.md`・`zero-data-retention.md`、`adoption/` の 2 ページ（移転先が出典）
+- 変更点の追記のみ（ページ全体は未追従）: `managed-settings.md`・`server-managed-settings.md`・`authentication.md`・`network-config.md`・`monitoring-usage.md`・`large-codebases.md`・`admin-setup.md`
+- 未追従: `claude-security.md`・`security-guidance.md`・`managed-mcp.md`・`corporate-launcher.md`・`third-party-integrations.md`・`platforms.md`・`analytics.md`・`costs.md`
+
+各ページの取得日は先頭の `last verified` と `## Notes` の Source 行を参照。版ごとの変更は `## Notes` に版付きで記載。
 
 ## ディレクトリ構成
 
@@ -43,6 +46,10 @@ skills/anthropic-claude-code-admin/
       claude-security.md
       sandbox-environments.md
       sandboxing.md
+      sandbox-setup.md
+      sandbox-reference.md
+      sandbox-admin-config.md
+      sandbox-troubleshooting.md
       zero-data-retention.md
       data-usage.md
       legal-and-compliance.md
@@ -83,7 +90,7 @@ skills/anthropic-claude-code-admin/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
-| 権限ルール（allow / ask / deny）・permission modes・auto mode・auto mode classifier 課金通知（CLAUDE_CODE_AUTO_MODE_SERVER）・サンドボックス環境選択・sandboxed Bash・zero data retention・データ使用ポリシー・HIPAA 対応設定（local mode）・脆弱性スキャン（Claude Security）・法的コンプライアンスを知りたい | permissions-security | [references/permissions-security/README.md](references/permissions-security/README.md) |
+| 権限ルール（allow / ask / deny）・permission modes・auto mode・auto mode classifier 課金通知（CLAUDE_CODE_AUTO_MODE_SERVER）・サンドボックス環境選択・sandboxed Bash（セットアップ・組織への強制・トラブルシューティング）・zero data retention・データ使用ポリシー・HIPAA 対応設定・脆弱性スキャン（Claude Security）・法的コンプライアンスを知りたい | permissions-security | [references/permissions-security/README.md](references/permissions-security/README.md) |
 | 組織向け導入設定・authentication（SSO / OAuth / API キー）・企業ネットワーク設定（プロキシ / CA / mTLS）・managed settings の配布（MDM / plist / registry / managed-settings.json、managed sources の組み合わせ、policyHelper、managed-only keys）・allowedProviders・server-managed settings・corporate launcher 経由での運用・組織単位の MCP サーバーアクセス制御（managed MCP）・プラットフォーム別統合を知りたい | enterprise-setup | [references/enterprise-setup/README.md](references/enterprise-setup/README.md) |
 | チーム利用状況の analytics・OpenTelemetry monitoring・コスト管理・モノレポ/大規模コードベースでの運用設定を知りたい | usage-analytics | [references/usage-analytics/README.md](references/usage-analytics/README.md) |
-| 社内ロールアウト告知・drip campaign メッセージ・FAQ 返信・champion 向けプレイブック・30 日プランを知りたい | adoption | [references/adoption/README.md](references/adoption/README.md) |
+| 社内ロールアウト告知・drip campaign メッセージ・FAQ 返信・champion 向けプレイブックとデモを知りたい | adoption | [references/adoption/README.md](references/adoption/README.md) |

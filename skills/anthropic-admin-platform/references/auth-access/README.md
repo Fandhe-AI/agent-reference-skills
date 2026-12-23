@@ -15,3 +15,4 @@ Claude API (platform.claude.com) の WIF / 認証。OpenAI 側の同名 WIF 概�
 | WIF reference | WIF 設定: 環境変数・検証ルール・プロファイル・OAuth スコープ・エラーリファレンス | [wif-reference.md](./wif-reference.md) |
 | Use WIF with SPIFFE | SPIRE / SPIFFE 準拠イシューア → JWT-SVID 経由の Claude API 認証 | [wif-spiffe.md](./wif-spiffe.md) |
 | Workload Identity Federation | 短期 OIDC トークン利用による長期 API キー不要な WIF 認証方式 | [workload-identity-federation.md](./workload-identity-federation.md) |
+| Sign in with Claude (beta) | 自社アプリのログイン手段に Claude を追加（OAuth 2.0 + PKCE、ID token 検証、アプリ登録） | [sign-in-with-claude.md](./sign-in-with-claude.md) |

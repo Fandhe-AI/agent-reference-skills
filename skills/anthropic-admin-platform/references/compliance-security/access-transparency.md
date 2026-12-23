@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/access-transparency, https://platform.claude.com/docs/en/manage-claude/access-transparency-log / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/access-transparency, https://platform.claude.com/docs/en/manage-claude/access-transparency-log / last verified: 2026-12-23 -->
 
 # Access Transparency
 
@@ -37,11 +37,11 @@ curl --fail-with-body -sS -G \
 - Tamper-evident: each event recorded after your organization's transparency log (beta) is created is also committed to that append-only, signed log, which you can verify independently of Anthropic's serving systems (inclusion and consistency proofs). See `access-transparency-log.md`. `workspace_uuid` is not one of the log's leaf fields, so an inclusion proof does not cover it.
 - Automated processing (model serving, safety classifiers) never generates `anthropic_access` events; an empty feed does not mean no automated processing occurred.
 - Delivery is not real-time: events arrive within two business days of the access/preservation.
-- Enabled at the organization level (covers all workspaces). With Enterprise Frontier Safeguards (EFS, beta) or Enterprise Data Controls it turns on automatically on Claude Platform / Claude Models on Google Cloud (Anthropic managed) the first time you start connecting customer-owned storage, attach a customer-managed key, or turn off Anthropic Human Review; on Claude Platform on AWS it turns on one workspace at a time (when you turn on EFS or attach a key) and cannot be turned off. Organizations with Access Transparency cannot call the Claude API directly from a browser.
+- On request, it is enabled for your whole organization. With Enterprise Frontier Safeguards (EFS, beta) or Enterprise Data Controls you do not need to request it: on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) it turns on automatically for a workspace when you take certain steps there (see efs-human-review-access-transparency). Attaching a customer-managed key turns it on only for that workspace on those platforms, and for the whole organization on Claude Enterprise (claude.ai content is not covered). Access Transparency approval alone does not turn it on. Anthropic can refuse to attach a key without the Compliance API on and that approval.
 - Events are recorded even while the Compliance API is off but can be read only while it is on (create the Admin API key after turning the Compliance API on). Not every CMEK organization has it (workspace-only CMEK approval, or approval before 2026-11-02).
 - Not guaranteed retroactive to content written before enablement (up to a 2-hour gap after enabling).
 - Does not change what Anthropic can access — governed independently by your agreement and Usage Policies.
-- Source: https://platform.claude.com/docs/en/manage-claude/access-transparency (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/manage-claude/access-transparency (retrieved 2026-12-23)
 
 ## Related
 
