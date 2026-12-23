@@ -1,0 +1,186 @@
+---
+source: https://firebase.google.com/docs/cloud-messaging/customize-messages/cross-platform
+---
+
+# Cross-platform customization
+
+Combine common fields with `android`, `apns`, and `webpush` blocks in one send request.
+
+## Signature / Usage
+
+Common notification with platform delivery options.
+
+Adapted (not in the official docs): adds the missing colon after `notification` and removes a trailing comma.
+
+```json
+{
+  "message":{
+     "token":"bk3RNwTe3H0:CI2k_HHwgIpoDKCIZvvDMExUdFQ3P1...",
+     "notification":{
+       "title":"Match update",
+       "body":"Arsenal goal in added time, score is now 3-0"
+     },
+     "android":{
+       "ttl":"86400s",
+       "notification": {
+         "click_action":"OPEN_ACTIVITY_1"
+       }
+     },
+     "apns": {
+       "headers": {
+         "apns-priority": "5"
+       },
+       "payload": {
+         "aps": {
+           "category": "NEW_MESSAGE_CATEGORY"
+         }
+       }
+     },
+     "webpush":{
+       "headers":{
+         "TTL":"86400"
+       }
+     }
+   }
+ }
+```
+
+Android icon and color:
+
+```javascript
+const topicName = 'industry-tech';
+
+const message = {
+  notification: {
+    title: '`$FooCorp` up 1.43% on the day',
+    body: 'FooCorp gained 11.80 points to close at 835.67, up 1.43% on the day.'
+  },
+  android: {
+    notification: {
+      icon: 'stock_ticker_update',
+      color: '#7e55c3'
+    }
+  },
+  topic: topicName,
+};
+
+getMessaging().send(message)
+  .then((response) => {
+    // Response is a message ID string.
+    console.log('Successfully sent message:', response);
+  })
+  .catch((error) => {
+    console.log('Error sending message:', error);
+  });
+```
+
+Image in the notification.
+
+Adapted (not in the official docs): the APNs image option uses the Admin SDK type's `fcmOptions.imageUrl`.
+
+```javascript
+const topicName = 'industry-tech';
+
+const message = {
+  notification: {
+    title: 'Sparky says hello!'
+  },
+  android: {
+    notification: {
+      imageUrl: 'https://foo.bar.pizza-monster.png'
+    }
+  },
+  apns: {
+    payload: {
+      aps: {
+        'mutable-content': 1
+      }
+    },
+    fcmOptions: {
+      imageUrl: 'https://foo.bar.pizza-monster.png'
+    }
+  },
+  webpush: {
+    headers: {
+      image: 'https://foo.bar.pizza-monster.png'
+    }
+  },
+  topic: topicName,
+};
+
+getMessaging().send(message)
+  .then((response) => {
+    // Response is a message ID string.
+    console.log('Successfully sent message:', response);
+  })
+  .catch((error) => {
+    console.log('Error sending message:', error);
+  });
+```
+
+Click action.
+
+Adapted (not in the official docs): the web `link` is an absolute HTTPS URL because click actions accept only HTTPS URLs.
+
+```javascript
+const topicName = 'industry-tech';
+
+const message = {
+  notification: {
+    title: 'Breaking News....'
+  },
+  android: {
+    notification: {
+      clickAction: 'news_intent'
+    }
+  },
+  apns: {
+    payload: {
+      aps: {
+        'category': 'INVITE_CATEGORY'
+      }
+    }
+  },
+  webpush: {
+    fcmOptions: {
+      link: 'https://example.com/breakingnews.html'
+    }
+  },
+  topic: topicName,
+};
+
+getMessaging().send(message)
+  .then((response) => {
+    // Response is a message ID string.
+    console.log('Successfully sent message:', response);
+  })
+  .catch((error) => {
+    console.log('Error sending message:', error);
+  });
+```
+
+## Options / Props
+
+| Field group | Use |
+| --- | --- |
+| `notification.title`, `notification.body`, `data` | Common; interpreted by all app instances and usable for topic sends |
+| `android`, `apns`, `webpush` | Platform-specific values, or different values per platform (for example TTL is seconds on Android and a date on Apple) |
+
+| Image | Setting |
+| --- | --- |
+| Android | `android.notification.image` (REST), `imageUrl` (Admin SDK) |
+| Apple | `apns.fcm_options.image` (REST); needs a Notification Service Extension, `mutable-content` 1, and a URL with a file extension |
+
+## Notes
+
+- Image limit is 1MB (300KB for uploads from the Notifications composer). Cloud Storage images follow its quota limits.
+- Android `color` is `#rrggbb` and `icon` must be a drawable resource of the app.
+- The Admin examples need `getMessaging` from `firebase-admin/messaging`.
+- Omitted: the REST forms of the same examples (color, image, click action).
+- Source: https://firebase.google.com/docs/cloud-messaging/customize-messages/cross-platform (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [Message types](./customize-messages-set-message-type.md)
+- [Localization](./customize-messages-localize-messages.md)
+- [Send with the Admin SDK](./send-admin-sdk.md)
