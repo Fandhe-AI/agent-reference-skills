@@ -19,7 +19,7 @@ Drizzle ORM / Drizzle Kit — TypeScript の headless ORM（対象バージョ�
 `55f7f9e`、rc.4 → rc.5 / rc.5 → rc.6 の差分は各ページの `Migration (rc.4 → rc.5)` / `Migration (rc.5 → rc.6)` Notes に記載）。docs 原本は
 `drizzle-team/drizzle-orm-docs` の commit `db7f140`（2026-12-20、取得日 2026-12-23）に pin。
 再取得していないページは各ページ `## Notes` の commit / 取得日のまま。
-`references/connect/`、`advanced/cache.md`、`advanced/read-replicas.md` は `5b71f3f` のまま未追従（#3484 で対応））。
+`references/connect/`、`advanced/cache.md`、`advanced/read-replicas.md` は `5b71f3f` のまま未追従）。
 `pgTable` / `mysqlTable` / `sqliteTable` によるスキーマ宣言、SQL-like クエリビルダーと
 RQB (Relational Queries, `db.query`) の2系統のクエリ API、`drizzle-kit` CLI によるマイグレーション
 （generate / migrate / push / pull）を中核とする API 設計・実装時に参照する。
