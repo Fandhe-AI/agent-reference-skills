@@ -23,7 +23,7 @@ Inherits View Props (see `components/view.md`).
 | --- | --- | --- | --- |
 | animating | bool | No | Whether to show the ProgressBar (true, the default) or hide it (false). |
 | color | color | No | Color of the progress bar. |
-| indeterminate | indeterminateType | No | If the progress bar will show indeterminate progress. Can only be false if styleAttr is Horizontal, and requires a `progress` value. |
+| indeterminate | boolean | No | If the progress bar will show indeterminate progress. Can only be false if styleAttr is Horizontal, and requires a `progress` value. |
 | progress | number | No | The progress value (between 0 and 1). |
 | styleAttr | enum('Horizontal', 'Normal', 'Small', 'Large', 'Inverse', 'SmallInverse', 'LargeInverse') | No | Style of the ProgressBar. Default is Normal. |
 | testID | string | No | Used to locate this view in end-to-end tests. |

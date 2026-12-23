@@ -84,12 +84,91 @@ Properties:
 | `createAnimatedComponent` | Make any React component Animatable. Used to create `Animated.View`, etc. |
 | `attachNativeEvent` | Imperative API to attach an animated value to an event on a view. Prefer `Animated.event` with `useNativeDriver: true`. |
 
+### Hooks
+
+These hooks create an animated value once and return the same instance on every render, so you don't need `useRef` or `useMemo`.
+
+| Hook | Description |
+| --- | --- |
+| `useAnimatedColor()` | Returns an `Animated.Color`, a value that can be animated to another `Animated.Color` with `timing()` or `spring()` and used in color style props. `initialValue` is an `InputValue`. |
+| `useAnimatedValue()` | Returns an `Animated.Value` initialized with `initialValue`. |
+| `useAnimatedValueXY()` | Returns an `Animated.ValueXY` initialized with `initialValue`. |
+
+`useAnimatedColor()`:
+
+```tsx
+useAnimatedColor(
+  initialValue?: ColorValue | RgbaAnimatedValue | RgbaValue | null,
+  config?: {useNativeDriver: boolean},
+): Animated.Color;
+```
+
+```tsx
+const backgroundColor = useAnimatedColor('#ffffff');
+
+Animated.timing(backgroundColor, {
+  toValue: new Animated.Color('#000000'),
+  duration: 300,
+  useNativeDriver: false,
+}).start();
+```
+
+`useAnimatedValue()`:
+
+```tsx
+useAnimatedValue(initialValue: number, config?: AnimatedConfig): Animated.Value;
+```
+
+```tsx
+const opacity = useAnimatedValue(0);
+```
+
+`useAnimatedValueXY()`:
+
+```tsx
+useAnimatedValueXY(
+  initialValue: {x: number, y: number},
+  config?: AnimatedConfig,
+): Animated.ValueXY;
+```
+
+```tsx
+const position = useAnimatedValueXY({x: 0, y: 0});
+```
+
+### Type Definitions
+
+`InputValue` is the type of the `initialValue` taken by `useAnimatedColor()` and the `Animated.Color` constructor. It is one of a color, an object of `r`, `g`, `b` and `a` numbers, an object of animated `r`, `g`, `b` and `a` values, or `null`/`undefined`.
+
+```tsx
+// A color
+useAnimatedColor('rgba(255, 0, 0, 0.5)');
+
+// An RgbaValue
+useAnimatedColor({r: 255, g: 0, b: 0, a: 1});
+
+// An RgbaAnimatedValue
+useAnimatedColor({
+  r: new Animated.Value(255),
+  g: new Animated.Value(0),
+  b: new Animated.Value(0),
+  a: new Animated.Value(1),
+});
+```
+
+| Value | Description |
+| --- | --- |
+| `ColorValue` | Any color reference, such as a color string (`'#ff0000'`, `'rgba(0, 0, 0, 0.5)'`), a `PlatformColor` or a `DynamicColorIOS` value. |
+| `RgbaValue` | An object with the red, green, blue and alpha channels of a color: `r`, `g`, `b`, `a` (number). All keys are required. |
+| `RgbaAnimatedValue` | The same channels, each one an `Animated.Value`. All keys are required. |
+| `null` and `undefined` | When no value is given, the color defaults to opaque black (`{r: 0, g: 0, b: 0, a: 1}`). |
+
 ## Notes
 
 - Don't modify the animated value directly. Use the `useRef` Hook to return a mutable ref object whose `current` property persists throughout the component lifecycle.
 - `Animated` exports the animatable components `Animated.Image`, `Animated.ScrollView`, `Animated.Text`, `Animated.View`, `Animated.FlatList`, `Animated.SectionList`. They bind animated values to properties and do targeted native updates, avoiding React render and reconciliation per frame, and clean up on unmount.
-- The 0.88 docs page shows `loop(animation: CompositeAnimation[])` and `static start/stop/reset`; Animated.d.ts takes a single CompositeAnimation and defines start/stop/reset as CompositeAnimation instance methods. `loop` config also accepts `resetBeforeIteration` (default true).
-- `isInteraction` / interaction handles are documented as on the 0.88 page; `InteractionManager` itself was removed in 0.87 (use `requestIdleCallback`), and the docs do not state the current effect of interaction handles.
+- The 0.89 docs page shows `loop(animation: CompositeAnimation[])` and `static start/stop/reset`; Animated.d.ts takes a single CompositeAnimation and defines start/stop/reset as CompositeAnimation instance methods. `loop` config also accepts `resetBeforeIteration` (default true).
+- `isInteraction` / interaction handles are documented as on the 0.89 page; `InteractionManager` itself was removed in 0.87 (use `requestIdleCallback`), and the docs do not state the current effect of interaction handles.
 - Using the native driver: specify `useNativeDriver: true`; see the Animations guide.
 - Since 0.85: a new Shared Animation Backend powers how animations are applied for both Animated and Reanimated; per the 0.85 release blog, layout props can be animated with the native driver in Animated (experimental channel, available from 0.85.1).
 - 0.89: the Shared Animation Backend (introduced in 0.85) is on by default, along with the C++ implementation of Native Animated it runs on. For Animated with the native driver, layout props (dimensions, position, flex, margin, padding, border width and gap) can animate with `useNativeDriver: true` (before, these needed `useNativeDriver: false` and updated from the JS thread), the text of `Text` nodes can also be animated, and the update path is faster. Check native-driver animations after upgrading; libraries that still reference `RCTNativeAnimatedModule` on iOS must migrate (the legacy `RCTNativeAnimatedModule` is removed in 0.89) ([0.89 release blog](https://reactnative.dev/blog/2026/12/09/react-native-0.89)).
