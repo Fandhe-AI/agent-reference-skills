@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 10/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L95277-L95287 (shape `TrainingPlanFilterName`, lines 95277-95287 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L96289-L96299 (shape `TrainingPlanFilterName`, lines 96289-96299 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#TrainingPlanFilterName": {
@@ -523,6 +523,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `HiddenInstanceTypes` | list<[AppInstanceType](shapes-1.md#appinstancetype)> | no |  | The instance types you are hiding from the Studio user interface. |
 | `HiddenSageMakerImageVersionAliases` | list<[HiddenSageMakerImage](shapes-9.md#hiddensagemakerimage)> | no | length 0..5 | The version aliases you are hiding from the Studio user interface. |
 | `ExecutionRoleSessionNameMode` | [ExecutionRoleSessionNameMode](shapes-4.md#executionrolesessionnamemode) | no |  | The execution role session name mode. If this value is set to `USER_IDENTITY`, the session name of the execution role corresponds to the user's identity. For IAM domains, the session name is the IAM session name used to generate the presigned URL. For IAM Identity Center domains, the session name is the username of the associated IAM Identity Center user. If this value is set to `STATIC` or is not set, the session name defaults to `SageMaker`. |
+| `HiddenSpaceFeatures` | list<[SpaceFeature](shapes-12.md#spacefeature)> | no | length 0..3 | The space features that are hidden from the Studio user interface. Valid values:<br>- `RemoteAccess` - Hides the remote access option for a space.<br>- `QuickStartTemplates` - Hides the space templates.<br>- `SharedSpaceCreation` - Hides the option to create shared spaces.<br>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations. |
 
 ### SubscribedWorkteam
 
@@ -861,7 +862,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### TracingConfig
 
 - Kind: structure
-- The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces include the request and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group `/aws/sagemaker/Endpoints/<endpoint-name>/traces`.<br>You can't enable tracing together with data capture (`EnableCapture` set to `True` in `DataCaptureConfig`), with serverless variants, or with multi-model endpoints.
+- The tracing configuration of a SageMaker endpoint. Traces include the request and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group `/aws/sagemaker/Endpoints/<endpoint-name>/traces`.<br>You can't enable tracing together with data capture (`EnableCapture` set to `True` in `DataCaptureConfig`), with serverless variants, or with multi-model endpoints.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1353,7 +1354,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `TrainingPlanOfferingId` | string | yes | length 1..256; pattern `^[a-z0-9\-]+$` | The unique identifier for this training plan offering. |
-| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | yes | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.<br>Training plans are specific to their target resource.<br>- A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.<br>- A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.<br>- A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.<br>- A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity. |
+| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | yes | length 1.. | The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.<br>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html).<br>- SageMaker training jobs use the capacity to schedule and run training jobs.<br>- HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.<br>- SageMaker endpoints use the capacity to provide compute resources for model deployment.<br>- Studio apps use the capacity to launch JupyterLab and Code Editor apps. |
+| `EligibleResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | no | length 1.. | The target resources that a training plan bought from this offering can be associated with by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html), in addition to the offering's target resource. |
 | `RequestedStartTimeAfter` | timestamp | no |  | The requested start time that the user specified when searching for the training plan offering. |
 | `RequestedEndTimeBefore` | timestamp | no |  | The requested end time that the user specified when searching for the training plan offering. |
 | `DurationHours` | long | no | range 0..87600 | The number of whole hours in the total duration for this training plan offering. |
@@ -1414,7 +1416,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `AvailableInstanceCount` | integer | no | range 0.. | The number of instances currently available for use in this training plan. |
 | `InUseInstanceCount` | integer | no | range 0.. | The number of instances currently in use from this training plan. |
 | `TotalUltraServerCount` | integer | no | range 1.. | The total number of UltraServers allocated to this training plan. |
-| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | no | length 1.. | The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan.<br>Training plans are specific to their target resource.<br>- A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.<br>- A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.<br>- A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.<br>- A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity. |
+| `TargetResources` | list<[SageMakerResourceName](shapes-9.md#sagemakerresourcename)> | no | length 1.. | The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan.<br>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using [UpdateTrainingPlan](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html).<br>- SageMaker training jobs use the capacity to schedule and run training jobs.<br>- HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.<br>- SageMaker endpoints use the capacity to provide compute resources for model deployment.<br>- Studio apps use the capacity to launch JupyterLab and Code Editor apps.<br>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity. |
 | `ReservedCapacitySummaries` | list<[ReservedCapacitySummary](shapes-8.md#reservedcapacitysummary)> | no | length 0..5 | A list of reserved capacities associated with this training plan, including details such as instance types, counts, and availability zones. |
 
 ### TrainingProgressInfo
@@ -1459,7 +1461,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
