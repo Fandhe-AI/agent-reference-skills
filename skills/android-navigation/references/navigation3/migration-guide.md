@@ -4,26 +4,38 @@ A single, atomic migration path from `NavController`/`NavHost` (Navigation Compo
 
 ## Signature / Usage
 
+Routes implement `NavKey` instead of being plain `@Serializable` classes, and the `NavGraphBuilder` DSL (`composable<T>` / `navigation<T>` / `dialog<T>`) becomes `entryProvider` / `entry`; a `dialog<RouteD>` destination becomes `entry<RouteD>` with `DialogSceneStrategy` metadata:
+
 ```kotlin
-// 1. Routes implement NavKey instead of being plain @Serializable classes.
+// ...
+import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.scene.DialogSceneStrategy
+// ...
+
 @Serializable data class RouteA(val id: String) : NavKey
 @Serializable data object RouteB : NavKey
 @Serializable data object RouteD : NavKey
 
-// 2. Replace NavGraphBuilder DSL (composable<T>/navigation<T>/dialog<T>) with entryProvider/entry.
-val entryProvider = entryProvider<NavKey> {
-    entry<RouteA> { key -> ScreenA(title = "Screen has ID: ${key.id}") }
-    entry<RouteB> { ScreenB() }
-    // A dialog<RouteD> destination becomes entry<RouteD> with DialogSceneStrategy metadata:
-    entry<RouteD>(metadata = DialogSceneStrategy.dialog()) { ScreenD() }
+val entryProvider = entryProvider {
+    entry<RouteA>{ key -> ScreenA(title = "Screen has ID: ${key.id}") }
+    featureBSection()
+    entry<RouteD>(metadata = DialogSceneStrategy.dialog()){ ScreenD() }
 }
 
-// 3. Replace NavHost with NavDisplay, driven by app-owned NavigationState/Navigator
-//    instead of NavController.
+fun EntryProviderScope<NavKey>.featureBSection() {
+    entry<RouteB> { ScreenB() }
+}
+```
+
+Replace `NavHost` with `NavDisplay`, driven by the app-owned `NavigationState` / `Navigator` instead of `NavController`:
+
+```kotlin
 NavDisplay(
     entries = navigationState.toEntries(entryProvider),
     onBack = { navigator.goBack() },
-    sceneStrategies = remember { listOf(DialogSceneStrategy()) },
+    sceneStrategies = remember { listOf(DialogSceneStrategy()) }
 )
 ```
 
@@ -87,7 +99,8 @@ class MainActivity : ComponentActivity() {
 | `previousBackStackEntry.savedStateHandle.set()` | `ResultEventBus.sendResult()` |
 | `currentBackStackEntry.savedStateHandle.getLiveData()` / `getStateFlow()` | `ResultEffect` (event-based) / `ResultEventBus.conflateAsState()` (state-based) |
 | `currentBackStack` | `navigationState.backStacks[topLevelRoute]` |
-| `currentBackStackEntryAsState()` | Compare against `navigationState.topLevelRoute` directly |
+| `currentBackStackEntry` / `currentBackStackEntryAsState()` / `currentBackStackEntryFlow` / `currentDestination` | `navigationState.backStacks[topLevelRoute].last()` |
+| `currentBackStackEntryAsState()` + `hierarchy` check for the selected navigation bar item | `key == navigationState.topLevelRoute` |
 | `composable<T> { }` | `entry<T> { key -> }` inside `entryProvider { }` |
 | `navigation<BaseRoute>(startDestination) { }` | Deleted — no nested graphs; register the child routes directly |
 | `dialog<T> { }` | `entry<T>(metadata = DialogSceneStrategy.dialog()) { }` |
