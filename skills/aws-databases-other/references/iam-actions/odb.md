@@ -306,6 +306,7 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 | `odb:ListAutonomousDatabaseCharacterSets` | Grants permission to list information about the character sets that are available for Autonomous Databases | List | not listed | not listed |
 | `odb:ListAutonomousDatabaseClones` | Grants permission to list all clones of the specified Autonomous Database | List | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:ListAutonomousDatabasePeers` | Grants permission to list all peer databases of the specified Autonomous Database | List | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
+| `odb:ListAutonomousDatabaseRefreshableClones` | Grants permission to list the refreshable clones of the specified Autonomous Database | List | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:ListAutonomousDatabaseVersions` | Grants permission to list information about the Oracle Database software versions that are available for Autonomous Databases | List | not listed | not listed |
 | `odb:ListAutonomousDatabases` | Grants permission to list information about the Autonomous Databases owned by your Amazon Web Services account | List | not listed | not listed |
 | `odb:ListAutonomousVirtualMachines` | Grants permission to list all Autonomous VMs in an Autonomous VM cluster | List | cloud-autonomous-vm-cluster | `aws:ResourceTag/${TagKey}` |
@@ -329,6 +330,7 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 | `odb:RestoreAutonomousDatabase` | Grants permission to restore the specified Autonomous Database to a point in time | Write | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:ShrinkAutonomousDatabase` | Grants permission to shrink the storage of the specified Autonomous Database to reclaim unused space | Write | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:StartAutonomousDatabase` | Grants permission to start the specified Autonomous Database | Write | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
+| `odb:StartAutonomousDatabaseRefresh` | Grants permission to start a refresh of the specified refreshable clone Autonomous Database with data from its source database | Write | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:StartDbNode` | Grants permission to start the specified DB node in a VM cluster | Write | cloud-vm-cluster\*, db-node\* | `aws:ResourceTag/${TagKey}` |
 | `odb:StopAutonomousDatabase` | Grants permission to stop the specified Autonomous Database | Write | autonomous-database\* | `aws:ResourceTag/${TagKey}` |
 | `odb:StopDbNode` | Grants permission to stop the specified DB node in a VM cluster | Write | cloud-vm-cluster\*, db-node\* | `aws:ResourceTag/${TagKey}` |
@@ -386,6 +388,7 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 |---|---|---|
 | `AcceptMarketplaceRegistration` | not listed | `odb:AcceptMarketplaceRegistration` |
 | `AssociateIamRoleToResource` | not listed | `odb:AssociateIamRoleToResource`, `iam:PassRole` |
+| `AssociateVirtualMachinesToCloudVmCluster` | not listed | `odb:AssociateVirtualMachinesToCloudVmCluster`, `odb:CreateDbNode` |
 | `CreateAutonomousDatabase` | not listed | `odb:CreateAutonomousDatabase`, `odb:TagResource` |
 | `CreateAutonomousDatabaseBackup` | not listed | `odb:CreateAutonomousDatabaseBackup`, `odb:TagResource` |
 | `CreateAutonomousDatabaseWallet` | not listed | `odb:CreateAutonomousDatabaseWallet`, `iam:PassRole` |
@@ -426,6 +429,7 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 | `ListAutonomousDatabaseCharacterSets` | not listed | `odb:ListAutonomousDatabaseCharacterSets` |
 | `ListAutonomousDatabaseClones` | not listed | `odb:ListAutonomousDatabaseClones` |
 | `ListAutonomousDatabasePeers` | not listed | `odb:ListAutonomousDatabasePeers` |
+| `ListAutonomousDatabaseRefreshableClones` | not listed | `odb:ListAutonomousDatabaseRefreshableClones` |
 | `ListAutonomousDatabaseVersions` | not listed | `odb:ListAutonomousDatabaseVersions` |
 | `ListAutonomousDatabases` | not listed | `odb:ListAutonomousDatabases` |
 | `ListAutonomousVirtualMachines` | not listed | `odb:ListAutonomousVirtualMachines` |
@@ -449,6 +453,7 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 | `RestoreAutonomousDatabase` | not listed | `odb:RestoreAutonomousDatabase` |
 | `ShrinkAutonomousDatabase` | not listed | `odb:ShrinkAutonomousDatabase` |
 | `StartAutonomousDatabase` | not listed | `odb:StartAutonomousDatabase` |
+| `StartAutonomousDatabaseRefresh` | not listed | `odb:StartAutonomousDatabaseRefresh` |
 | `StartDbNode` | not listed | `odb:StartDbNode` |
 | `StopAutonomousDatabase` | not listed | `odb:StopAutonomousDatabase` |
 | `StopDbNode` | not listed | `odb:StopDbNode` |
@@ -469,10 +474,10 @@ Snippet taken from https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_odb.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_odb.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/odb/latest/UserGuide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
-- API operations without an entry: the "API operations defined by" section of the reference has 82 entries for this prefix (the rows of "API operations and the actions they authorize"). For 4 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
+- API operations without an entry: the "API operations defined by" section of the reference has 85 entries for this prefix (the rows of "API operations and the actions they authorize"). For 3 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

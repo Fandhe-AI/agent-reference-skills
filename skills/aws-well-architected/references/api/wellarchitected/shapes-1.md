@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json
 ---
 
 # AWS Well-Architected Tool data types (wellarchitected) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `wellarchitected`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json#L1367-L1377 (shape `CheckProvider`, lines 1367-1377 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json#L1367-L1377 (shape `CheckProvider`, lines 1367-1377 of the model file, verbatim):
 
 ```json
     "com.amazonaws.wellarchitected#CheckProvider": {
@@ -1456,7 +1456,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/wellarchitected/service/2020-03-31/wellarchitected-2020-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
