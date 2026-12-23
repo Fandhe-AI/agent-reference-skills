@@ -63,6 +63,8 @@ Build a multi-layered testing pyramid focused on how the system fails; happy pat
 - Pair each span with full-context request-response logs: the exact prompt, retrieved RAG chunks, the agent's reasoning, and raw tool outputs. The symptom rarely appears at the source, and without these logs effective postmortems become nearly impossible.
 - The pairing reduces mean time to identify (MTTI) and MTTR.
 
+Added (not in the official docs): these logs copy prompts, retrieved documents, and tool outputs, which can contain credentials or personal data. Before you enable them, redact or mask sensitive values, restrict who can read the logs, and set a retention limit.
+
 ### Define semantic SLIs and SLOs and alert on error-budget burn
 
 - Show semantic metrics (hallucination rate, trajectory completion rate, tool-call validation failure rate, loop-bound breach rate) alongside CPU, latency, and HTTP errors in the primary SRE dashboards.
