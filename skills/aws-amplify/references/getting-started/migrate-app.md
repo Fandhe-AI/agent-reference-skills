@@ -68,15 +68,15 @@ Collect your Amplify Hosting settings first. You recreate them in the steps that
 
 Replace `<your-amplify-hosting-app-id>` with your Amplify Hosting app ID, then run the following commands:
 
-Adapted (not in the official docs): the files are written to a folder outside your repository that only you can read, because they can contain secret values.
+Adapted (not in the official docs): the files are written to a folder outside your repository that only you can read, because they can contain secret values. The shell variables are enclosed in double quotes.
 
 ```bash
 export AMPLIFY_HOSTING_APP_ID=<your-amplify-hosting-app-id>
 mkdir -p -m 700 "$HOME/amplify-hosting-export"
 
-aws amplify get-app --app-id $AMPLIFY_HOSTING_APP_ID > "$HOME/amplify-hosting-export/amplify-hosting-app.json"
-aws amplify list-branches --app-id $AMPLIFY_HOSTING_APP_ID > "$HOME/amplify-hosting-export/amplify-hosting-branches.json"
-aws amplify list-domain-associations --app-id $AMPLIFY_HOSTING_APP_ID > "$HOME/amplify-hosting-export/amplify-hosting-domains.json"
+aws amplify get-app --app-id "${AMPLIFY_HOSTING_APP_ID}" > "$HOME/amplify-hosting-export/amplify-hosting-app.json"
+aws amplify list-branches --app-id "${AMPLIFY_HOSTING_APP_ID}" > "$HOME/amplify-hosting-export/amplify-hosting-branches.json"
+aws amplify list-domain-associations --app-id "${AMPLIFY_HOSTING_APP_ID}" > "$HOME/amplify-hosting-export/amplify-hosting-domains.json"
 ```
 - `amplify-hosting-app.json` holds the build specification (`buildSpec`), app-level environment variables (`environmentVariables`), redirects and rewrites (`customRules`), custom headers (`customHeaders`), and app-wide password protection (`enableBasicAuth`).
 - `amplify-hosting-branches.json` holds each branch’s variable overrides and password protection (`branches[].enableBasicAuth`).
@@ -246,19 +246,19 @@ Copy your Amplify Hosting variables and secrets to each Amplify environment. In 
 
 Export the variables to `.env` files with `jq`:
 
-Adapted (not in the official docs): the files are written to a folder outside your repository that only you can read, because they can contain secret values.
+Adapted (not in the official docs): the files are written to a folder outside your repository that only you can read, because they can contain secret values. The shell variables are enclosed in double quotes.
 
 ```bash
 mkdir -p -m 700 "$HOME/amplify-hosting-export"
 
 # App-level variables
-aws amplify get-app --app-id $AMPLIFY_HOSTING_APP_ID \
+aws amplify get-app --app-id "${AMPLIFY_HOSTING_APP_ID}" \
   --query 'app.environmentVariables' --output json \
   | jq -r '(. // {}) | to_entries[] | select(.key | test("^(_|AMPLIFY_)") | not) | select(.value != "") | "\(.key)=\(.value | @json)"' \
   > "$HOME/amplify-hosting-export/.env.amplify-hosting"
 
 # Overrides for one branch, for example main
-aws amplify get-branch --app-id $AMPLIFY_HOSTING_APP_ID --branch-name main \
+aws amplify get-branch --app-id "${AMPLIFY_HOSTING_APP_ID}" --branch-name main \
   --query 'branch.environmentVariables' --output json \
   | jq -r '(. // {}) | to_entries[] | select(.key | test("^(_|AMPLIFY_)") | not) | select(.value != "") | "\(.key)=\(.value | @json)"' \
   > "$HOME/amplify-hosting-export/.env.amplify-hosting.main"
@@ -550,6 +550,7 @@ Request a quota increase, or build in CI and deploy the output with `aws amplify
 - Corrected from the official docs: the source says "--git-branch "feature/" --git-branch "hotfix/""; https://docs.aws.amazon.com/amplify/latest/userguide/migrate-app.html (retrieved 2026-12-24) shows `feature/*` in the command example and the branch table of the same page, and its HTML version turns the two asterisks of this sentence into bold markup. The text above shows `--git-branch "feature/*" --git-branch "hotfix/*"`.
 - Adapted: the source writes the exported settings and `.env` files to the current folder, which is the repository root. https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24) says "Don’t commit `.env` files to version control", and this page says that the exported files "contain your secret values" and that `deploy` "uploads the files in your current folder". The examples use `$HOME/amplify-hosting-export` instead.
 - Corrected from the official docs: the source says "Secrets aren’t in these files"; `aws amplify get-app help` and the Amplify API model list `environmentVariables` and `basicAuthCredentials` (marked as sensitive) in the app and branch output. Only the values under **Hosting**, **Secrets** are missing from the files.
+- Adapted: the source leaves `$AMPLIFY_HOSTING_APP_ID` unquoted in the shell examples; they are enclosed in double quotes, so that the shell doesn’t split or expand the values.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; the wording is unchanged.
 
 ## Related
