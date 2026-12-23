@@ -16,10 +16,15 @@ claude plugin install figma@claude-plugins-official
 
 Then restart Claude Code if it is running, type `/plugin`, go to the Installed tab, select the `figma` server, press Enter twice to start signing in, and click Allow access.
 
-Manual setup (does not install Figma's skills). `--scope user` makes the server available in all projects:
+Manual setup (does not install Figma's skills). Run one of the following. By default, Claude Code adds the server to the current project only:
 
 ```bash
 claude mcp add --transport http figma https://mcp.figma.com/mcp
+```
+
+To make it available in all your projects, add `--scope user` instead:
+
+```bash
 claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp
 ```
 
