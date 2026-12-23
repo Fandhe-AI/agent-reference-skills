@@ -224,7 +224,6 @@ Migration (v0.22 -> v0.23): `/save` is no longer CLI-only. It now takes `<json|m
 
 ### v1.0.8 additions
 
-- Folded subcommands keep their own `user_allowed_commands` keys: `goal-add`, `model-runtime`, `status-egress`, `help-pages` (allowing the parent does not allow them).
 - `/goal resume [N]` / `/goal continue [N]` start a fresh round of N turns; `/queue` gains `list`, `edit N`, `rm N`, `move A B`, `clear`; `/backup export [profile] [-o out.tar.gz]` (CLI only; credentials stripped); `/usage reset [--force]`; `/deny [all] [reason]`.
 
 ## Related

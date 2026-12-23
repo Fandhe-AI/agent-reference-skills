@@ -34,10 +34,6 @@ Supported sources: Bitwarden Secrets Manager (`bws`), 1Password (`op://` via `op
 - Custom backends: subclass `agent.secret_sources.base.SecretSource` (`fetch(cfg, home_path) -> FetchResult`) and register with `ctx.register_secret_source(MySource())` in the plugin's `register(ctx)`. Bundled set is closed (Bitwarden, 1Password); others belong in plugin repos.
 - Source: https://hermesagent.com/docs/user-guide/secrets (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
-### v1.0.8 additions
-
-- Terminal commands, `execute_code` sandboxes and `no_agent` cron scripts run with a sanitized environment. The local terminal filters variables by name, not by source; a declared variable is forwarded with the owning agent's value.
-
 ## Related
 
 - [Bitwarden Secrets Manager](./secrets-bitwarden.md)

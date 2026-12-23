@@ -169,7 +169,6 @@ hermes migrate relay --all-profiles
 
 - Relay 1.0 (`nemo-relay>=1.0,<2`): besides observability, model and tool calls run through Relay middleware, which configured plugins can use to inspect or modify requests and results.
 - Upgrading from 0.11: review `gen_ai` `attribute_mappings` (now exported), replace plugin bundles with 1.0 builds, add `artifact_sha256` to ID-specific trust exceptions, remove built-in `nemo_guardrails` components, move `adaptive.response_cache` to the Response Cache plugin, use `cache_write_rates` in custom pricing. A 1.0 deployment cannot be downgraded to 0.11.
-- `pii_redaction` changes exported observability copies only, not the live model or tool payloads.
 
 ## Related
 

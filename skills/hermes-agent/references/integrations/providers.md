@@ -219,7 +219,7 @@ Hermes requires at least 64,000 tokens of context for agent use; smaller windows
 
 ### v1.0.8 additions
 
-- Google Gemini (`gemini`, `google-ai-ultra`) is provided by the official `google` plugin, installed by default on new installs.
+- Google Gemini (`gemini`, aliases `google`, `google-gemini`, `google-ai-studio`; and `google-ai-ultra`) is provided by the official `google` plugin, installed by default on new installs.
 
 ## Related
 
