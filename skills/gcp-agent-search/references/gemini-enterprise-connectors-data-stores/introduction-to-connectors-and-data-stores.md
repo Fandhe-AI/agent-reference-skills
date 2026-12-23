@@ -329,7 +329,7 @@ To connect data sources that are in private preview, contact your Google account
 | Synthpop | `synthpop` |
 | Vanta | `vanta` |
 | Webflow | `webflow` |
-| ZoomInfo | `zoominfo` |
+| Zendesk | `zendesk` |
 
 ### Connectors available only in the new version of Gemini
 
