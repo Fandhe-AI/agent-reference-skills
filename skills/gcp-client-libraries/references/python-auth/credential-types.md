@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # Credential Types and Account Types (google-auth)
@@ -75,11 +75,11 @@ Capabilities listed by the library index:
 - Never print, log or return access tokens or ID tokens obtained from these credentials.
 - Corrected from the official docs: `$ pip install --upgrade google-auth` (index page) and `$ pip install google-auth[pyopenssl]` (README).
 - `oauth2client` was deprecated in favor of this library (per the index page).
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`. License: Apache-2.0.
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`. License: Apache-2.0.
 - This is the Google Cloud client-library auth layer (`google-auth`, used by `google-cloud-*` packages) and is distinct from the `google-genai` Gemini SDK (the `google-gemini-api` skill).
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/README.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2; supported Python versions: `>= 3.10`, consistent with the pin)
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/index.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/README.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7; the README points to the package metadata for supported Python versions; PyPI declares `>=3.10` for 2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/index.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
 
 ## Related
 

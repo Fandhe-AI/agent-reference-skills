@@ -115,13 +115,15 @@ Bring `RequestOptionsBuilder` into scope (`use google_cloud_gax::options::Reques
 - With `Aip194Strict` plus `with_attempt_limit(100)` and `with_time_limit(Duration::from_secs(300))`, polling stops after 100 attempts or 300 s, whichever comes first.
 - Prerequisites in the source: a Cloud Storage bucket with hierarchical namespace enabled, a source folder to rename, and an IAM role with permission to manage folders, such as Storage Admin (`roles/storage.admin`). Product-specific usage belongs to `gcp-storage`.
 - Fragments: the blocks use `Result` and `StorageControl` without declaring them (the source omits them). `StorageControl` is `google_cloud_storage::client::StorageControl` (see the declarations in `long-running-operations.md`). `Result` must accept the `ExponentialBackoffBuilder::build()` error, for example `anyhow::Result`; the source's `cargo add` includes `anyhow`, but the alias itself is not shown.
-- Applies to google-cloud-gax 1.15.0 and google-cloud-lro 1.12.0 (`rust_version` 1.91.0).
+- In 1.16.0 `polling_error_policy::Aip194Strict` shares the idempotent-request logic of the retry policy: besides I/O errors and `UNAVAILABLE`, an HTTP 502 or 503 with no RPC status or with status `Unknown` is transient (`retry_policy.rs`, `polling_error_policy.rs`).
+- Applies to google-cloud-gax 1.16.0 (`rust_version` 1.93.0) and google-cloud-lro 1.12.0 (`rust_version` 1.91.0).
 - Source: https://docs.cloud.google.com/rust/docs/configure-polling-policies (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/polling_error_policy.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/exponential_backoff.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/options.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/client_builder.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/polling_backoff_policy.rs (retrieved 2026-11-16; pinned at google-cloud-gax 1.15.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/polling_error_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/exponential_backoff.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/options.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/client_builder.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/polling_backoff_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/retry_policy.rs (retrieved 2026-12-23; pinned at google-cloud-gax 1.16.0)
 - The twin's `rpc_backoff` and `rpc_errors` samples are described in prose rather than repeated.
 
 ## Related

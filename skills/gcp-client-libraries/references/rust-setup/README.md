@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Rust documentation index | Landing page: quickstarts, reference, samples | [rust-docs-index.md](./rust-docs-index.md) |
 | Rust SDK overview | What the Rust SDK offers and related products | [overview.md](./overview.md) |
-| Introduction (user guide) | Scope and audience of the Rust client libraries guide | [introduction.md](./introduction.md) |
+| Introduction (user guide) | Scope and audience of the former GitHub guide (historical; the guide moved) | [introduction.md](./introduction.md) |
 | Quickstart | Local setup, add Secret Manager crate, list secrets | [quickstart.md](./quickstart.md) |
 | Quickstart on Cloud Shell | Same sample run in Cloud Shell | [quickstart-cloudshell.md](./quickstart-cloudshell.md) |
 | Supported Rust versions | MSRV policy and how to find the current value | [supported-rust-versions.md](./supported-rust-versions.md) |
@@ -16,4 +16,4 @@
 | Post-quantum cryptography | Hybrid ML-KEM-768 + X25519 key exchange | [post-quantum-cryptography.md](./post-quantum-cryptography.md) |
 | Enable logging | `tracing` subscriber and `with_tracing()` | [enable-logging.md](./enable-logging.md) |
 | Observability | Traces, metrics, logs, OpenTelemetry export | [observability.md](./observability.md) |
-| Troubleshooting | gRPC tracing, proxy, reporting problems | [troubleshooting.md](./troubleshooting.md) |
+| Troubleshooting | Debug logging, gRPC tracing, proxy, reporting problems | [troubleshooting.md](./troubleshooting.md) |

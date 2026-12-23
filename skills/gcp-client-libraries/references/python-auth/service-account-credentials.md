@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # Service Account Credentials (Private Key Files)
@@ -51,14 +51,17 @@ scoped_credentials = credentials.with_scopes(
 
 ## Notes
 
+- In a universe other than `googleapis.com`, the credentials use self-signed JWTs. A domain-wide delegation `subject` raises `RefreshError` there (`service_account.py`).
+- When self-signed JWT access is enabled and there are no scopes, default scopes, subject or `default_host` audience, the audience `https://{hostname}/` is derived from the request URL (`service_account.py`).
 - Service account keys are a security risk; prefer ADC with attached service accounts, impersonation or Workload Identity Federation (see `gcp-foundation`).
 - Keep key files out of source control and images, restrict file permissions, and never print or log key contents or the tokens derived from them.
 - Load key material for method 3 from a secret store (for example Secret Manager) rather than a literal; `function_to_get_json_creds()` is a placeholder in the official example and is not defined by the library (fragment).
 - Validate any credential configuration that comes from an external source before use (see [credential-types.md](./credential-types.md)).
 - A service account key can also be the source for impersonation and for ID tokens; see [impersonated-credentials.md](./impersonated-credentials.md) and [id-tokens.md](./id-tokens.md).
 - Corrected from the official docs: `$ export GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json`.
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`.
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`.
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/oauth2/service_account.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7, Apache 2.0)
 
 ## Related
 

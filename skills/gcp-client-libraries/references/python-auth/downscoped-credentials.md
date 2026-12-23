@@ -1,5 +1,5 @@
 ---
-source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst
+source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst
 ---
 
 # Downscoped Credentials (Credential Access Boundaries)
@@ -113,14 +113,16 @@ print(blob.download_as_string())
 
 ## Notes
 
+- `downscoped.Credentials(..., universe_domain=None)` inherits the source credentials' universe domain. A value that differs from it raises `google.auth.exceptions.InvalidValue`. `with_universe_domain(universe_domain)` returns a copy for another universe, switching the source credentials too when they support it (`downscoped.py`).
 - Only Cloud Storage supports Credential Access Boundaries. Other Google Cloud services do not.
 - The broker returns `downscoped_credentials.token` to the consumer; it is a credential. Send it only over a secure authenticated channel, and never print or log it.
 - `get_token_from_broker` is a placeholder callable that you implement (fragment); the last two blocks reuse names from the broker block.
 - Corrected from the official docs: the token consumer began with `import google.oauth2`.
 - The official examples print the downloaded object content (not a credential); for objects that may contain sensitive data, process the bytes instead of printing them.
 - `download_as_string()` is kept verbatim from the guide; in google-cloud-storage it is a deprecated alias of `download_as_bytes()` (per the `Blob.download_as_string` docstring in google-cloud-storage 3.17.1; product usage: `gcp-storage`).
-- Applies to google-auth 2.62.2 (PyPI); Python `>=3.10`. Reference: https://cloud.google.com/iam/docs/downscoping-short-lived-credentials
-- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.62.2/packages/google-auth/docs/user-guide.rst (retrieved 2026-11-16; pinned at tag google-auth-v2.62.2)
+- Applies to google-auth 2.63.7 (PyPI); Python `>=3.10`. Reference: https://cloud.google.com/iam/docs/downscoping-short-lived-credentials
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/docs/user-guide.rst (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7)
+- Source: https://github.com/googleapis/google-cloud-python/blob/google-auth-v2.63.7/packages/google-auth/google/auth/downscoped.py (retrieved 2026-12-23; pinned at tag google-auth-v2.63.7, Apache 2.0)
 
 ## Related
 
