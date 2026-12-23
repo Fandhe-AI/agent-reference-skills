@@ -19,7 +19,7 @@ skills/gcp-bigquery/
       bq/                         # bq グループ（alpha 中心）
         README.md
         bq-<sub>.md               # 6 ファイル（datasets / jobs / migration / migration-workflows / query / tables）
-      data-catalog/               # Data Catalog（Policy Tag Manager のため本スキル）
+      data-catalog/               # Data Catalog（Policy Tag Manager のため本スキル。`search`・`entries`・`entry-groups`・`tag-templates`・`tags` は gcloud 596.0.0 で削除され、移行先は `gcloud dataplex`（`tag-templates` は `aspect-types`。gcloud の release notes））
         README.md
         data-catalog-<sub>.md     # 16 ファイル（crawler-runs・crawlers・tag-templates・tags・taxonomies）
     rest/                         # 機械生成: Discovery 由来のメソッド表（9 API）
