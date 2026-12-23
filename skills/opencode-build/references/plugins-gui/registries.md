@@ -135,3 +135,7 @@ One suggestion returned by `MentionProviderSpec.query`.
 ## Related
 
 - [Command](./command.md)
+- [Panel](./panel.md)
+- [Slot](./slot.md)
+- [Menu items](./menu-item.md)
+- [Dialogs, popovers and menus](./dialogs.md)

@@ -51,3 +51,4 @@ Also takes every field of `UiLayoutProps`.
 ## Related
 
 - [Manifest and folder](./define-plugin.md)
+- [Widgets and native views](./ui-components.md)
