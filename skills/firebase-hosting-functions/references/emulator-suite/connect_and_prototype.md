@@ -74,6 +74,7 @@ firebase emulators:exec "./testdir/test.sh"
 - The sample uses the 1st gen API (`firebase-functions/v1`). For 2nd gen triggers see [Firestore events](../functions/firestore-events.md).
 - Install the CLI and SDKs first. Writes to production databases do not trigger local functions.
 - The Firestore emulator clears data on shutdown, but the SDK offline cache is not cleared; persistence is off by default in the Web SDK.
+- The npm installation command follows the [CLI documentation](https://firebase.google.com/docs/cli).
 - Source: https://firebase.google.com/docs/emulator-suite/connect_and_prototype (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

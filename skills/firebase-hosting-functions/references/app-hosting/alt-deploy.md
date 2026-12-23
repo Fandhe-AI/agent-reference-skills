@@ -33,7 +33,7 @@ Needs the Blaze plan and `firebase-tools` 14.4.0 or later. Run `firebase init ap
 }
 ```
 
-Files listed in `.gitignore` are also excluded. In CI, use `--runtime` (for example, `--runtime nodejs22`). With several backends in `firebase.json`, `firebase deploy` deploys all of them; use `firebase deploy --only apphosting:backendId` for one.
+Files listed in `.gitignore` are also excluded. `--runtime` (for example, `--runtime nodejs22`) is an option of `firebase apphosting:backends:create`, not of `firebase init apphosting` or `firebase deploy`. With several backends in `firebase.json`, `firebase deploy` deploys all of them; use `firebase deploy --only apphosting:backendId` for one.
 
 ### From the console (archive upload)
 
@@ -59,6 +59,7 @@ A GitHub repository can be connected later under the backend's **Deployment** ta
 
 - The first deploy to a location needs Project Owner or IAM Admin permissions. Later deploys can be done by Developers, Editors, or App Hosting Admins.
 - The source archive contains the whole directory of `firebase.json`. Keep keys and `.env` files out of it, or list them in `ignore`.
+- Corrected: the official page says to pass `--runtime` when bypassing prompts in these deployment steps (for example, in CI). In `firebase-tools` 16.0.1, [`apphosting:backends:create`](https://github.com/firebase/firebase-tools/blob/v16.0.1/src/commands/apphosting-backends-create.ts) defines `--runtime` (while the `abiu` experiment, on by default, is enabled); `firebase init` and `firebase deploy` have no such option.
 - Corrected: the official text says the source bucket is deleted after 30 days. The lifecycle rule deletes **objects** older than 30 days (`age: 30`, action `Delete` in `firebase-tools` 16.0.1); you can change it under **Cloud Storage > Buckets > Lifecycle**.
 - The official page's section on deploying with AI tools (Firebase Studio is being sunset on March 22, 2027) is not included.
 - Source: https://firebase.google.com/docs/app-hosting/alt-deploy (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

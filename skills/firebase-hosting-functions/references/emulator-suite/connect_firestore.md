@@ -118,6 +118,7 @@ The **Firestore > Requests** tab shows each request's Rules evaluation.
 - Transactions are not fully emulated: concurrent writes can be slow, and locks may take up to 30 seconds. Raise test timeouts if needed.
 - Compound indexes are not tracked, and not all production limits are enforced. Test indexes and limits against a real instance ([quotas](https://firebase.google.com/docs/firestore/quotas)).
 - Firestore triggers work automatically when both emulators run.
+- The corrected coverage report URLs follow [Test rules with the emulator](https://firebase.google.com/docs/firestore/security/test-rules-emulator).
 - Source: https://firebase.google.com/docs/emulator-suite/connect_firestore (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
