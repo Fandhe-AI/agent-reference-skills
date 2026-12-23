@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-workers / last verified: 2026-10-17 (`limited` sandbox note updated 2026-12-23) -->
 
 # Deploy self-hosted workers
 
@@ -54,6 +54,7 @@ task = asyncio.create_task(worker.run())
 
 ## Notes
 
+- A self-hosted worker that runs inside a `limited` cloud sandbox sends tool results as session events, which the Claude API rejects from there; run the worker on your own infrastructure (see [Claude API restrictions](./limited-sandbox-api-calls.md)).
 - Webhook-triggered: subscribe to `session.status_run_started` in the Console, export `ANTHROPIC_WEBHOOK_SIGNING_KEY="whsec_..."` on the handler host, verify with `client.beta.webhooks.unwrap(...)`, then drain the queue with `work.poller(block_ms=None, reclaim_older_than_ms=2000, drain=True, auto_stop=False)` and call `handle_item()` per item. Python needs `pip install "anthropic[webhooks]"`.
 - Sandbox per session: the base image must provide `/bin/bash` (`curl` is only used at build time); `spawn.sh` needs `jq` on the poller host and forwards `ANTHROPIC_SESSION_ID`, `ANTHROPIC_ENVIRONMENT_KEY`, `ANTHROPIC_WORK_ID`, `ANTHROPIC_ENVIRONMENT_ID`, `ANTHROPIC_BASE_URL`, `ANTHROPIC_WORK_SECRET` into `docker run`. The poller sets all of these except the secret.
 - Forward the per-session secret only into the sandbox that serves that session, never log it, and forward the environment key (never your API key). `ant beta:worker poll` without `--on-work`, or `EnvironmentWorker.run()`, passes the secret itself.
