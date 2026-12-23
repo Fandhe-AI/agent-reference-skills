@@ -63,7 +63,7 @@ Optionally verify the result with the `tree` command. If your operating system h
 | `apigee-operator` | Contains `etc/crds`, `etc/examples/helmfiles` and `etc/tools` (`apigee-pull-push.sh`, `common.sh`, `create-service-account`, `dump_kubernetes.sh`). |
 | `apigee-datastore` | Cassandra datastore, backup and restore templates. |
 | `apigee-redis` | Redis templates. |
-| `apigee-valkey` | Valkey templates (hybrid 1.17.4 and later). |
+| `apigee-valkey` | Valkey templates. |
 | `apigee-telemetry` | Logger and metrics service account templates. |
 | `apigee-ingress-manager` | Ingress manager and istiod templates. |
 | `apigee-org` | Organization-level templates (MART, UDCA, watcher, Apigee Connect agent). |

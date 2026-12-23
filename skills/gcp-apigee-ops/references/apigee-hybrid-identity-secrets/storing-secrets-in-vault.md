@@ -158,7 +158,7 @@ helm upgrade valkey apigee-valkey/ \
   -f overrides.yaml
 ```
 
-Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator` then `apigee-redis`; env keys: `apigee-env` once per environment (`helm upgrade ENV_RELEASE_NAME apigee-env/ --namespace APIGEE_NAMESPACE --set env=ENV_NAME -f overrides.yaml`).
+Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator` then `apigee-redis` (then `apigee-valkey` in 1.17.4 and later); env keys: `apigee-env` once per environment (`helm upgrade ENV_RELEASE_NAME apigee-env/ --namespace APIGEE_NAMESPACE --set env=ENV_NAME -f overrides.yaml`).
 
 ### Rollback (AX hash salt)
 

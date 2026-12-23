@@ -115,7 +115,7 @@ If you are on an unsupported version of Apigee hybrid, then you must upgrade to 
 - Omitted for size: the source's "Unsupported versions" platform matrix (hybrid 1.6 to 1.14 columns) and the per-patch release history table (patch numbers, dates and release-notes links for 1.17 down to 1.0). They are on the official page.
 - Source inconsistency: this table lists cert-manager 1.17.x as the lowest version for hybrid 1.17, while the cert-manager install step for v1.17 says "Apigee recommends using cert-manager versions 1.16.3+ or 1.17.2+" (see [install-cert-manager.md](./install-cert-manager.md)). The table's footnote (8) list for v1.17 starts at 1.17.2+.
 - Distance line: Google Distributed Cloud (software only) and GKE cluster creation are in `gcp-gke`; this page only gives the Apigee compatibility matrix.
-- Source inconsistency: the N+2 rule above gives the listed EOL dates for 1.14 and 1.15, but not for 1.13 (released 2024-08-23, EOL 2025-12-19; the second following minor version, 1.15, was released on 2025-06-04). The source does not explain the difference; both are kept as written.
+- Source inconsistency: the N+2 rule above gives the listed EOL dates for 1.14 and 1.15, but not for 1.13 and older (for 1.13: released 2024-08-23, EOL 2025-12-19; the second following minor version, 1.15, was released on 2025-06-04). The source does not explain the difference; both are kept as written.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-cert-manager (retrieved 2026-12-23)
 
