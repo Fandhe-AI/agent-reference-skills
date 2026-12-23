@@ -13,7 +13,7 @@ List and retrieve currently registered agents for a location.
 | GET | `/api/agent` | `agent.list` | List agents |
 | GET | `/api/agent/{agentID}` | `agent.get` | Get agent |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -150,6 +150,7 @@ Retrieve a single currently registered agent.
 ## Notes
 
 - OpenCode agents are distinct from Claude Code subagents (anthropic-claude-code / anthropic-claude-code-extend / anthropic-claude-code-admin).
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 

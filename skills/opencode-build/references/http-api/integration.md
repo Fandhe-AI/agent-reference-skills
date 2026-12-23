@@ -23,7 +23,7 @@ Integrations and their authentication methods: listing, key / external / OAuth /
 | GET | `/api/integration/{integrationID}/connect/command/{attemptID}` | `integration.command.status` | Get command attempt status |
 | DELETE | `/api/integration/{integrationID}/connect/command/{attemptID}` | `integration.command.cancel` | Cancel command connection |
 
-Excerpt from openapi.json (v2.5.1)
+Excerpt from openapi.json (v2.6.7)
 
 ```json
 {
@@ -260,7 +260,9 @@ Cancel a command authentication attempt and terminate its process.
 
 ## Notes
 
+- After v2.5.1, `Integration.AttemptEncoded` gained an optional `notice` (string) and `Integration.Info` an optional `experimental.status` (`Connection.Status`).
 - Command authentication attempts run a process on the server; use only with trusted integration definitions.
+- Source: https://opencode.ai/docs/build/api/ (OpenCode v2.6.7, tag `v2.6.7`, commit e78283a, retrieved 2026-12-23)
 
 ## Related
 
