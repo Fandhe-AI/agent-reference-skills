@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
-# AWS SecurityHub operations (securityhub) (part 3/4)
+# AWS SecurityHub operations (securityhub) (part 3/5)
 
 ## Signature / Usage
 
@@ -43,7 +43,7 @@ Response (`GetExportJobV2Response`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetExportJobV2`, lines 31550-31603 of the model file, verbatim): Example – Getting the details of a failed export job
+Example from the model (`smithy.api#examples` of `GetExportJobV2`, lines 32697-32750 of the model file, verbatim): Example – Getting the details of a failed export job
 
 ```json
           {
@@ -102,7 +102,7 @@ Example from the model (`smithy.api#examples` of `GetExportJobV2`, lines 31550-3
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetExportJobV2`, lines 31604-31661 of the model file, verbatim): Example – Getting the details of a completed export job
+Example from the model (`smithy.api#examples` of `GetExportJobV2`, lines 32751-32808 of the model file, verbatim): Example – Getting the details of a completed export job
 
 ```json
           {
@@ -190,7 +190,7 @@ Response (`GetFindingAggregatorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetFindingAggregator`, lines 31802-31817 of the model file, verbatim): To get cross-Region aggregation details
+Example from the model (`smithy.api#examples` of `GetFindingAggregator`, lines 32949-32964 of the model file, verbatim): To get cross-Region aggregation details
 
 ```json
           {
@@ -291,7 +291,7 @@ Response (`GetFindingsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `GetFindings`, lines 32083-32187 of the model file, verbatim): To get a list of findings
+Example from the model (`smithy.api#examples` of `GetFindings`, lines 33230-33334 of the model file, verbatim): To get a list of findings
 
 ```json
           {
@@ -480,7 +480,7 @@ Response (`GetInsightResultsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetInsightResults`, lines 32497-32519 of the model file, verbatim): To get the results of a Security Hub insight
+Example from the model (`smithy.api#examples` of `GetInsightResults`, lines 33644-33666 of the model file, verbatim): To get the results of a Security Hub insight
 
 ```json
           {
@@ -534,7 +534,7 @@ Response (`GetInsightsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetInsights`, lines 32588-32619 of the model file, verbatim): To get details of a Security Hub insight
+Example from the model (`smithy.api#examples` of `GetInsights`, lines 33735-33766 of the model file, verbatim): To get details of a Security Hub insight
 
 ```json
           {
@@ -591,7 +591,7 @@ Response (`GetInvitationsCountResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `GetInvitationsCount`, lines 32707-32713 of the model file, verbatim): To get a count of membership invitations
+Example from the model (`smithy.api#examples` of `GetInvitationsCount`, lines 33854-33860 of the model file, verbatim): To get a count of membership invitations
 
 ```json
           {
@@ -608,7 +608,7 @@ Example from the model (`smithy.api#examples` of `GetInvitationsCount`, lines 32
 - Deprecated: This API has been deprecated, use GetAdministratorAccount API instead.
 - This method is deprecated. Instead, use `GetAdministratorAccount`.<br>The Security Hub CSPM console continues to use `GetMasterAccount`. It will eventually change to use `GetAdministratorAccount`. Any IAM policies that specifically control access to this function must continue to use `GetMasterAccount`. You should also add `GetAdministratorAccount` to your policies to ensure that the correct permissions are in place after the console begins to use `GetAdministratorAccount`.<br>Provides the details for the Security Hub CSPM administrator account for the current member account.<br>Can be used by both member accounts that are managed using Organizations and accounts that were invited manually.
 - HTTP: `GET /master` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `get_master_account` (client `securityhub`)
 - IAM actions: `securityhub:GetMasterAccount`
 
@@ -649,7 +649,7 @@ Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessExc
 
 ### `GetRecommendedPolicyV2`
 
-- Retrieves the recommended policy to remediate a Security Hub finding. `GetRecommendedPolicyV2` only supports findings for unused permissions.
+- Retrieves the recommended policy to remediate a Security Hub finding. `GetRecommendedPolicyV2` only supports findings for unused permissions.<br>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an `AccessDeniedException`.
 - HTTP: `GET /recommendedPolicyV2/{MetadataUid}` (success 200)
 - CLI: `aws securityhub get-recommended-policy-v2`
 - boto3: `get_recommended_policy_v2` (client `securityhub`)
@@ -679,7 +679,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `GetRemediationsV2`
 
-- Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use `TargetUid` or `MetadataUid` to scope the request to a single target or finding.
+- Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use `TargetUid` or `MetadataUid` to scope the request to a single target or finding.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`. It also returns an `AccessDeniedException` if you specify a `TargetUid` that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.
 - HTTP: `POST /GetRemediationsV2` (success 200)
 - CLI: `aws securityhub get-remediations-v2`
 - boto3: `get_remediations_v2` (client `securityhub`)
@@ -709,7 +709,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `GetResourcesStatisticsV2`
 
-- Retrieves statistical information about Amazon Web Services resources and their associated security findings.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>If you set `GroupByField` to `ResourceSubCategory`, `ResourceInfo.AIDetails.HostResourceType`, or `ResourceInfo.AIDetails.CanonicalId`, you must include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the corresponding `ResourceGroupByRule`.
+- Retrieves statistical information about Amazon Web Services resources and their associated security findings.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>If you set `GroupByField` to `ResourceSubCategory`, `ResourceInfo.AIDetails.HostResourceType`, or `ResourceInfo.AIDetails.CanonicalId`, you must include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the corresponding `ResourceGroupByRule`.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /resourcesv2/statistics` (success 200)
 - CLI: `aws securityhub get-resources-statistics-v2`
 - boto3: `get_resources_statistics_v2` (client `securityhub`)
@@ -734,7 +734,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `GetResourcesTrendsV2`
 
-- Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
+- Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /resourcesTrendsv2` (success 200)
 - CLI: `aws securityhub get-resources-trends-v2`
 - boto3: `get_resources_trends_v2` (client `securityhub`)
@@ -763,7 +763,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `GetResourcesV2`
 
-- Returns a list of resources.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to refine results based on resource attributes. You can use `Scopes` and `Filters` independently or together. When both are provided, `Scopes` narrows the data set first, and then `Filters` refines results within that scoped data set.<br>For AI/ML resources, the response includes the `ResourceSubCategory` field. For self-hosted AI resources and their host resources, the response also includes `ResourceInfo` with AI-specific details. Self-hosted AI resources use a `ResourceType` with the `SelfHosted::AI::` prefix, such as `SelfHosted::AI::Model`, `SelfHosted::AI::Agent`, `SelfHosted::AI::InferenceEndpoint`, and `SelfHosted::AI::ExternalEndpoint`.<br>If you filter by `ResourceSubCategory`, you must also include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the same request.
+- Returns a list of resources.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to refine results based on resource attributes. You can use `Scopes` and `Filters` independently or together. When both are provided, `Scopes` narrows the data set first, and then `Filters` refines results within that scoped data set.<br>For AI/ML resources, the response includes the `ResourceSubCategory` field. For self-hosted AI resources and their host resources, the response also includes `ResourceInfo` with AI-specific details. Self-hosted AI resources use a `ResourceType` with the `SelfHosted::AI::` prefix, such as `SelfHosted::AI::Model`, `SelfHosted::AI::Agent`, `SelfHosted::AI::InferenceEndpoint`, and `SelfHosted::AI::ExternalEndpoint`.<br>If you filter by `ResourceSubCategory`, you must also include a `ResourceCategory` string filter with comparison set to `EQUALS` and value `AI/ML` in the same request.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /resourcesv2` (success 200)
 - CLI: `aws securityhub get-resources-v2`
 - boto3: `get_resources_v2` (client `securityhub`)
@@ -811,7 +811,7 @@ Response (`GetSecurityControlDefinitionResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetSecurityControlDefinition`, lines 33439-33468 of the model file, verbatim): To get the definition of a security control.
+Example from the model (`smithy.api#examples` of `GetSecurityControlDefinition`, lines 34996-35025 of the model file, verbatim): To get the definition of a security control.
 
 ```json
           {
@@ -848,7 +848,7 @@ Example from the model (`smithy.api#examples` of `GetSecurityControlDefinition`,
 
 ### `GetSoftwareResourcesV2`
 
-- Returns a list of resources that contain a specific software package. You identify the package with `PackageName` and `PackageType`. To narrow the results to one version of the package, include `PackageVersion`.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to further refine results based on resource attributes, such as `ResourceType` or `Region`.<br>This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.
+- Returns a list of resources that contain a specific software package. You identify the package with `PackageName` and `PackageType`. To narrow the results to one version of the package, include `PackageVersion`.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to further refine results based on resource attributes, such as `ResourceType` or `Region`.<br>This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /softwarev2/resources` (success 200)
 - CLI: `aws securityhub get-software-resources-v2`
 - boto3: `get_software_resources_v2` (client `securityhub`)
@@ -879,7 +879,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `GetSoftwareStatisticsV2`
 
-- Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages.<br>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>This operation doesn't paginate. Use `MaxStatisticResults` to control how many grouping values are returned.
+- Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages.<br>Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>This operation doesn't paginate. Use `MaxStatisticResults` to control how many grouping values are returned.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /softwarev2/statistics` (success 200)
 - CLI: `aws securityhub get-software-statistics-v2`
 - boto3: `get_software_statistics_v2` (client `securityhub`)
@@ -904,7 +904,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `GetSoftwareV2`
 
-- Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to refine results based on package and resource attributes. You can use `Scopes` and `Filters` independently or together. When both are provided, `Scopes` narrows the data set first, and then `Filters` refines results within that scoped data set.<br>To list the resources that contain a specific package, use `GetSoftwareResourcesV2`. To get counts of software grouped by a field, use `GetSoftwareStatisticsV2`.<br>This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.
+- Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package.<br>You can use the `Scopes` parameter to define the data boundary for the query. Currently, `Scopes` supports `AwsOrganizations`. With `AwsOrganizations`, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use `Scopes`.<br>You can use the `Filters` parameter to refine results based on package and resource attributes. You can use `Scopes` and `Filters` independently or together. When both are provided, `Scopes` narrows the data set first, and then `Filters` refines results within that scoped data set.<br>To list the resources that contain a specific package, use `GetSoftwareResourcesV2`. To get counts of software grouped by a field, use `GetSoftwareStatisticsV2`.<br>This operation returns paginated results. To retrieve additional results, use the `NextToken` value from the previous response.<br>If the Security Hub Essentials plan isn't enabled for your account, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /softwarev2` (success 200)
 - CLI: `aws securityhub get-software-v2`
 - boto3: `get_software_v2` (client `securityhub`)
@@ -952,7 +952,7 @@ Response (`InviteMembersResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `InviteMembers`, lines 34800-34812 of the model file, verbatim): To invite accounts to become members
+Example from the model (`smithy.api#examples` of `InviteMembers`, lines 36367-36379 of the model file, verbatim): To invite accounts to become members
 
 ```json
           {
@@ -1121,7 +1121,7 @@ Response (`ListConnectorsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListConnectors`, lines 35599-35619 of the model file, verbatim): To list CSPM connectors
+Example from the model (`smithy.api#examples` of `ListConnectors`, lines 37207-37227 of the model file, verbatim): To list CSPM connectors
 
 ```json
           {
@@ -1199,7 +1199,7 @@ Response (`ListEnabledProductsForImportResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `ListEnabledProductsForImport`, lines 35817-35826 of the model file, verbatim): To list ARNs for enabled integrations
+Example from the model (`smithy.api#examples` of `ListEnabledProductsForImport`, lines 37425-37434 of the model file, verbatim): To list ARNs for enabled integrations
 
 ```json
           {
@@ -1244,7 +1244,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `ListExposuresByRemediationV2`
 
-- Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.
+- Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated.<br>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /ListExposuresByRemediationV2` (success 200)
 - CLI: `aws securityhub list-exposures-by-remediation-v2`
 - boto3: `list_exposures_by_remediation_v2` (client `securityhub`)
@@ -1297,7 +1297,7 @@ Response (`ListFindingAggregatorsResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `ListFindingAggregators`, lines 36165-36175 of the model file, verbatim): To update the enablement status of a standard control
+Example from the model (`smithy.api#examples` of `ListFindingAggregators`, lines 37773-37783 of the model file, verbatim): To update the enablement status of a standard control
 
 ```json
           {
@@ -1418,7 +1418,7 @@ Response (`ListOrganizationAdminAccountsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `ListOrganizationAdminAccounts`, lines 36516-36529 of the model file, verbatim): To list administrator acccounts for an organization
+Example from the model (`smithy.api#examples` of `ListOrganizationAdminAccounts`, lines 38124-38137 of the model file, verbatim): To list administrator acccounts for an organization
 
 ```json
           {
@@ -1466,14 +1466,14 @@ Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessExc
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `GetMasterAccount` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API has been deprecated, use GetAdministratorAccount API instead.").
 - Mentions deprecation: input members of the operation `GetFindings`: the model description of `Filters` says "Note that in the available filter fields, WorkflowState is deprecated. To search for a finding based on its workflow status, use WorkflowStatus." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 7 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -24,7 +24,7 @@
 | `secretsmanager` | IAM actions of AWS Secrets Manager (27 actions, 1 resource types, 29 condition keys) | [secretsmanager.md](secretsmanager.md) |
 | `security-ir` | IAM actions of AWS Security Incident Response (25 actions, 2 resource types, 3 condition keys) | [security-ir.md](security-ir.md) |
 | `securityagent` | IAM actions of AWS Security Agent (123 actions, 6 resource types, 3 condition keys) | [securityagent.md](securityagent.md) |
-| `securityhub` | IAM actions of AWS Security Hub (141 actions, 10 resource types, 6 condition keys) | [securityhub.md](securityhub.md) |
+| `securityhub` | IAM actions of AWS Security Hub (153 actions, 12 resource types, 6 condition keys) | [securityhub.md](securityhub.md) |
 | `securitylake` | IAM actions of Amazon Security Lake (31 actions, 2 resource types, 3 condition keys) | [securitylake.md](securitylake.md) |
 | `shield` | IAM actions of AWS Shield (40 actions, 3 resource types, 3 condition keys) | [shield.md](shield.md) |
 | `signer` | IAM actions of AWS Signer (19 actions, 2 resource types, 4 condition keys) | [signer.md](signer.md) |
