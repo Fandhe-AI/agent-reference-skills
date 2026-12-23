@@ -13,10 +13,10 @@ hipcc main.hip -o hip_hipify
 ## ターゲット GPU を指定した code object の生成
 
 ```sh
-hipcc --genco --offload-arch=[TARGET GPU] [INPUT FILE] -o [OUTPUT FILE]
+hipcc --genco --offload-arch=gfx942 kernel.hip -o kernel.co
 ```
 
-`[TARGET GPU]` に gfx アーキ名（例: `gfx942`、`gfx1100`）を指定する。`[...]` は置き換える箇所。`--offload-arch` は `--genco` なしの通常のコンパイルでも使える。実機の gfx 名は `rocminfo` で確認する。
+`--offload-arch` に対象 GPU の gfx アーキ名（例: `gfx942`、`gfx1100`）を指定する。`kernel.hip` と `kernel.co` は入力と出力のファイル名の例。`--offload-arch` は `--genco` なしの通常のコンパイルでも使える。実機の gfx 名は `rocminfo` で確認する。
 
 ```sh
 rocminfo

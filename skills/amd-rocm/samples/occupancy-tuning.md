@@ -18,24 +18,22 @@ __global__ void pairwise_product_kernel(float *C, const float *A,
 }
 ```
 
-Adapted (not in the official docs): the limit is queried with `hipDeviceGetAttribute` instead of read from `hipDeviceProp_t::maxThreadsPerMultiProcessor`.
-
 ```cpp
 /// \brief Host function to calculate and print occupancy based on a given
 /// block size and kernel function
 void print_occupancy(const int block_size) {
-  int max_threads_per_mp = 0;
-  HIP_CHECK(hipDeviceGetAttribute(
-      &max_threads_per_mp, hipDeviceAttributeMaxThreadsPerMultiProcessor, 0));
+  hipDeviceProp_t dev_prop;
+  HIP_CHECK(hipGetDeviceProperties(&dev_prop, 0));
 
-  if (max_threads_per_mp) {
+  if (dev_prop.maxThreadsPerMultiProcessor) {
     // Calculate Occupancy
     int num_blocks = 0;
     HIP_CHECK(hipOccupancyMaxActiveBlocksPerMultiprocessor(
         &num_blocks, pairwise_product_kernel, block_size, 0));
     std::cout << "Theoretical Occupancy is "
               << double_precision(static_cast<double>(num_blocks) * block_size /
-                                      max_threads_per_mp * 100,
+                                      dev_prop.maxThreadsPerMultiProcessor *
+                                      100,
                                   3)
               << "%" << std::endl;
   }
@@ -67,11 +65,13 @@ Asking for a block size and launching with it, from `deploy_kernel_automatic_par
 
 ## Notes
 
-- The excerpts are verbatim except for the adapted `print_occupancy`. They leave out the includes, input setup, and result validation of the full file, and `HIP_CHECK` and `double_precision` come from the repository's `Common/` directory, so they do not compile on their own.
+- The excerpts are verbatim. They leave out the includes, input setup, and result validation of the full file, and `HIP_CHECK` and `double_precision` come from the repository's `Common/` directory, so they do not compile on their own.
 - `hipOccupancyMaxPotentialBlockSize` returns the block size for the maximum potential occupancy and the minimum grid size for it. The last two arguments are the dynamic shared memory per block and an upper limit for the block size (0 means no limit).
 - The full sample times the kernel with a manual block size of 32 and with the suggested size.
-- Adapted: the official `print_occupancy` calls `hipGetDeviceProperties` and reads `dev_prop.maxThreadsPerMultiProcessor`. The header lists as a bug that HIP-Clang always returns 0 for this field, in which case the official function prints nothing. The adapted version reads the same limit through `hipDeviceGetAttribute`, and keeps the check for 0 because the value is a divisor. The header itself uses this attribute as the thread limit in its `hipOccupancyMaxPotentialBlockSizeVariableSMemWithFlags` template.
+- `hipDeviceGetAttribute` with `hipDeviceAttributeMaxThreadsPerMultiProcessor` returns the same limit: in therock-10.2 both calls take it from the same device information (`maxThreadsPerCU_`). The header still carries a `@bug` entry saying that HIP-Clang always returns 0 for `maxThreadsPerMultiProcessor`; the implementation has no such fixed 0, and the log output in the HIP documentation shows 2560. Keep the `if (dev_prop.maxThreadsPerMultiProcessor)` check, because the value is a divisor.
 - This is the HIP API for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent (`cudaOccupancyMaxPotentialBlockSize`) has no dedicated samples page in the nvidia-cuda skill.
 - Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/occupancy/main.hip> (MIT License)
 - Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/include/hip/hip_runtime_api.h>
 - Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/hip/docs/how-to/logging.rst>
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device.cpp>
+- Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device_runtime.cpp>

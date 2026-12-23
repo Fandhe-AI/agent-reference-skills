@@ -73,7 +73,7 @@ Visiting every device from `main()`:
 - The excerpts are verbatim, from `print_device_properties(int device_id)` and `main()`. `col_w`, `double_precision`, and the unit conversion functions are defined in the same file or in `Common/example_utils.hpp`, so the excerpts do not compile on their own.
 - `hipMemGetInfo` reports on the current device, which is why `main()` calls `hipSetDevice(i)` before `print_device_properties(i)`.
 - `warpSize` is 64 on CDNA GPUs and 32 on RDNA GPUs, so read it from the queried properties instead of assuming a value.
-- The header lists `regsPerBlock`, `maxThreadsPerMultiProcessor`, and `l2CacheSize` as fields for which HIP-Clang always returns 0 (`@bug` entries of `hipGetDeviceProperties`).
+- The header lists `regsPerBlock`, `maxThreadsPerMultiProcessor`, and `l2CacheSize` as fields for which HIP-Clang always returns 0 (`@bug` entries of `hipGetDeviceProperties`), but the therock-10.2 implementation fills all three from the device information. Source: <https://github.com/ROCm/rocm-systems/blob/therock-10.2/projects/clr/hipamd/src/hip_device.cpp>
 - The sample prints `gcnArchName` on the AMD platform and `major.minor` on the NVIDIA platform.
 - This is the HIP API (`hipDeviceProp_t`, `gcnArchName`) for AMD GPUs, not the CUDA API of the same shape; the CUDA equivalent (`cudaDeviceProp`) has no dedicated samples page in the nvidia-cuda skill.
 - Source: <https://github.com/ROCm/rocm-examples/blob/therock-10.2/HIP-Basic/device_query/main.cpp> (MIT License)
