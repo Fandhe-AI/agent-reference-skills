@@ -35,7 +35,9 @@ WorkManager.getInstance(context).enqueueUniqueWork(
 
 - Use with `WorkManager.enqueueUniqueWork()` / `beginUniqueWork()` (`ExistingWorkPolicy`) and `enqueueUniquePeriodicWork()` (`ExistingPeriodicWorkPolicy`).
 - Package: `androidx.work`.
-- Source: https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/update-work (fetched 2026-12-23)
+- Source: https://github.com/androidx/androidx/blob/androidx-main/work/work-runtime/src/main/java/androidx/work/ExistingWorkPolicy.kt (fetched 2026-12-23)
+- Source: https://github.com/androidx/androidx/blob/androidx-main/work/work-runtime/src/main/java/androidx/work/ExistingPeriodicWorkPolicy.kt (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/update-work (`REPLACE` deprecation in 2.8.0; fetched 2026-12-23)
 
 ## Related
 

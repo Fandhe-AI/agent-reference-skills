@@ -60,7 +60,10 @@ stopForeground(Service.STOP_FOREGROUND_REMOVE)
 - API 31+ (Android 12): background-start restrictions apply; see [Foreground service launch restrictions](./foreground-service-restrictions.md).
 - API 35+ (Android 15): `dataSync`/`mediaProcessing` types are subject to running-time limits while the app is in the background (`shortService` has separate, more restrictive limits); see [Foreground service time limits (Android 15+)](./foreground-service-timeout.md).
 - Stopping the service completely (`stopSelf()`/`stopService()`) automatically removes its notification.
-- Source: https://developer.android.com/develop/background-work/services/fgs/timeout (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/launch (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/stop-fgs (fetched 2026-12-23)
+- Source: https://developer.android.com/develop/background-work/services/fgs/timeout (API 35+ running-time limits; fetched 2026-12-23)
 
 ## Related
 
