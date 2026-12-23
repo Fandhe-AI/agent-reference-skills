@@ -840,26 +840,24 @@ curl "https://api.anthropic.com/v1/organizations/claude_tag/bundles/${BUNDLE_ID}
 
 Enterprise Admin API key（`write:claude_tag`）と beta ヘッダーが必要。秘密値は環境変数から渡し、コマンド履歴やログに残さない。Bundle が付いた場所で Claude と作業できる人は credential を使わせられる。
 
-Adapted (not in the official docs): 認証の環境変数名を `ANTHROPIC_ADMIN_KEY` にし、対象 ID を変数にした。
+Adapted (not in the official docs): 認証の環境変数名を `ANTHROPIC_ADMIN_KEY` にし、対象 ID を変数にした。本文は、export 済みの `BILLING_API_KEY` から `jq` で組み立てて JSON エスケープする。
 
 ```bash
-curl -X POST "https://api.anthropic.com/v1/organizations/claude_tag/bundles/${BUNDLE_ID}/credentials" \
+jq -n '{
+  display_name: "Billing API",
+  allowed_hosts: ["billing.example.com"],
+  auth: {
+    type: "bearer",
+    headers: [
+      {name: "Authorization", value: ("Bearer " + env.BILLING_API_KEY)}
+    ]
+  }
+}' | curl -X POST "https://api.anthropic.com/v1/organizations/claude_tag/bundles/${BUNDLE_ID}/credentials" \
   -H "content-type: application/json" \
   -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
-  -d @- <<EOF
-{
-  "display_name": "Billing API",
-  "allowed_hosts": ["billing.example.com"],
-  "auth": {
-    "type": "bearer",
-    "headers": [
-      {"name": "Authorization", "value": "Bearer $BILLING_API_KEY"}
-    ]
-  }
-}
-EOF
+  -d @-
 ```
 
 ## Claude Tag: bundle への domain の追加

@@ -17,24 +17,24 @@ curl "https://api.anthropic.com/v1/organizations/claude_tag/bundles" \
 
 Add a `bearer` credential, taking the secret from an environment variable:
 
+Adapted (not in the official docs): the body is built with `jq` from the exported `BILLING_API_KEY`, so the secret is JSON-escaped.
+
 ```bash
-curl -X POST "https://api.anthropic.com/v1/organizations/claude_tag/bundles/capp_011CZkZjLP1cWxj5EtMmdgbq/credentials" \
+jq -n '{
+  display_name: "Billing API",
+  allowed_hosts: ["billing.example.com"],
+  auth: {
+    type: "bearer",
+    headers: [
+      {name: "Authorization", value: ("Bearer " + env.BILLING_API_KEY)}
+    ]
+  }
+}' | curl -X POST "https://api.anthropic.com/v1/organizations/claude_tag/bundles/capp_011CZkZjLP1cWxj5EtMmdgbq/credentials" \
   -H "content-type: application/json" \
   -H "x-api-key: $ANTHROPIC_API_KEY" \
   -H "anthropic-version: 2026-10-21" \
   -H "anthropic-beta: experimental-claude-tag-2026-10-21" \
-  -d @- <<EOF
-{
-  "display_name": "Billing API",
-  "allowed_hosts": ["billing.example.com"],
-  "auth": {
-    "type": "bearer",
-    "headers": [
-      {"name": "Authorization", "value": "Bearer $BILLING_API_KEY"}
-    ]
-  }
-}
-EOF
+  -d @-
 ```
 
 Allow a host:
@@ -116,6 +116,7 @@ Domain match fields: `hosts` (required; `*` only alone in an allow entry), `port
 - Added plugins must be owned by your organization or published by Anthropic, not withheld by content scanning, not restricted to groups, and not `not_available`; otherwise `plugin_not_available`. Plugins that Anthropic publishes are not listed by the Plugins API.
 - Organizations that store data outside the US, and some CMEK organizations, have restricted changes (they may not be able to add repositories, plugins, or credentials).
 - Error codes include `repository_not_available`, `repository_renamed` (`error.details.current_names`), `plugin_not_available`, `plugin_limit_exceeded`, `credential_already_exists`, `credential_host_in_use`, `credential_read_only`, `credential_limit_exceeded`, `create_outcome_unknown`, `domain_already_exists`, `domain_read_only`, `domain_limit_exceeded`, `cmek_operation_unsupported`, `cmek_not_ruled_out`.
+- Adapted (not in the official docs): the official credential example expands the secret inside a heredoc, which breaks the JSON when the value holds a quote or a backslash. The example here builds the body with `jq` and passes it to `curl` on standard input.
 - Source: https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundles, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/bundle-rules-and-limits (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-repositories, https://platform.claude.com/docs/en/manage-claude/claude-tag-bundle-plugins (retrieved 2026-12-23)
 - Source: https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credential-rules (retrieved 2026-12-23)

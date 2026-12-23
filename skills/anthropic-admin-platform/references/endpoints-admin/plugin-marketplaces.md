@@ -14,8 +14,10 @@ List and read the plugin marketplaces Plugins live in (the organization's own an
 | POST | `/v1/organizations/plugin_marketplaces/validate_repository` | Validate Plugin Marketplace Repository |
 | POST | `/v1/organizations/plugin_marketplaces/validate_archive` | Validate Plugin Marketplace Archive |
 
+Adapted (not in the official docs): the URL is quoted and the variable is written as `${MARKETPLACE_ID}`.
+
 ```bash
-curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/$MARKETPLACE_ID \
+curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/${MARKETPLACE_ID}" \
     -H 'Content-Type: application/json' \
     -H 'anthropic-version: 2026-10-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
@@ -103,6 +105,7 @@ curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/$MARKETPLACE
 - Validation endpoints return a report with `valid: false` for a missing, private, or unreadable source rather than refusing. Plugin sources outside the marketplace are fetched anonymously from GitHub (a private one is reported as not found); sources on any other host are not fetched, and the report notes they will be checked at actual synchronization. Nothing is recorded on the Compliance API activity feed.
 - A `default_installation_preference` value this API does not yet name is returned as stored.
 - Errors (`error.details.error_code`): `unsupported_charset` (400; the `Content-Type` charset must be UTF-8, ISO-8859-1 or US-ASCII, or absent), `sandbox_egress_restricted` (403).
+- Adapted (not in the official docs): the example quotes the URL so that the shell does not split or glob the ID.
 - Source: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces (and sibling pages) (retrieved 2026-12-23)
 
 ## Related
