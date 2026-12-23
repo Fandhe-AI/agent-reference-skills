@@ -8,10 +8,29 @@ Install, authentication, and publish commands for the `mcp-publisher` CLI, which
 
 ## Install mcp-publisher (macOS / Linux)
 
-> **Warning**: This downloads a release binary and extracts it into the current directory. Review the download URL before running. Homebrew (below) is the simpler option.
+> **Warning**: This downloads a release binary into the current directory. It requires `cosign`. Homebrew (below) is the simpler option.
+
+Adapted (not in the official docs): the quickstart pipes `releases/latest` straight into `tar`; this uses the pinned download-and-verify steps of the official GitHub Actions workflow, run in a subshell.
 
 ```bash
-curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
+(
+  set -euo pipefail
+  MCP_PUBLISHER_VERSION=v1.8.1
+  os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+  arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+  archive="mcp-publisher_${os}_${arch}.tar.gz"
+  base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+
+  curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+  curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+  cosign verify-blob \
+    --bundle "$archive.sigstore.json" \
+    --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+    --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+    "$archive"
+  tar xzf "$archive" mcp-publisher
+  rm -f "$archive" "$archive.sigstore.json"
+)
 ```
 
 Adapted (not in the official docs): the official one-liner ends with `&& sudo mv mcp-publisher /usr/local/bin/`. Split into extract and move, and move into a user-owned directory instead of using sudo. Assumes `${HOME}/.local/bin` is in PATH.
@@ -22,10 +41,19 @@ mkdir -p "${HOME}/.local/bin" && mv mcp-publisher "${HOME}/.local/bin/"
 
 ## Install mcp-publisher (Windows)
 
-> **Warning**: This downloads a release binary, extracts it, and deletes the archive. Review the download URL before running.
+> **Warning**: This downloads a release binary and extracts it only if `cosign` verification succeeds.
+
+Adapted (not in the official docs): the quickstart one-liner downloads `releases/latest` and extracts it without verification; this pins the version and verifies the Sigstore bundle first.
 
 ```powershell
-$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }; Invoke-WebRequest -Uri "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_windows_$arch.tar.gz" -OutFile "mcp-publisher.tar.gz"; tar xf mcp-publisher.tar.gz mcp-publisher.exe; rm mcp-publisher.tar.gz
+$version = "v1.8.1"
+$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }
+$archive = "mcp-publisher_windows_$arch.tar.gz"
+$base = "https://github.com/modelcontextprotocol/registry/releases/download/$version"
+Invoke-WebRequest -Uri "$base/$archive" -OutFile $archive -ErrorAction Stop
+Invoke-WebRequest -Uri "$base/$archive.sigstore.json" -OutFile "$archive.sigstore.json" -ErrorAction Stop
+cosign verify-blob --bundle "$archive.sigstore.json" --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/$version" --certificate-oidc-issuer "https://token.actions.githubusercontent.com" $archive
+if ($LASTEXITCODE -eq 0) { tar xf $archive mcp-publisher.exe; rm $archive, "$archive.sigstore.json" }
 # Move mcp-publisher.exe to a directory in your PATH
 ```
 
@@ -165,8 +193,8 @@ curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.my-
 ## Notes
 
 - Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/registry/quickstart.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/registry/`). Also `registry/authentication.mdx` and `registry/faq.mdx` at the same commit.
-- The source one-liner is `curl -L ... | tar xz mcp-publisher && sudo mv mcp-publisher /usr/local/bin/`. To avoid routine `sudo`, this skill splits it into extract and move, and moves into the user-owned `${HOME}/.local/bin/` instead.
+- The quickstart one-liner is `curl -L ... releases/latest ... | tar xz mcp-publisher && sudo mv mcp-publisher /usr/local/bin/`. This skill pins and verifies the download instead, and moves into the user-owned `${HOME}/.local/bin/` to avoid routine `sudo`.
 - The MCP Registry is in preview; breaking changes or data resets may occur before GA (per the source).
-- The official GitHub Actions workflow downloads a pinned release and verifies its Sigstore bundle with `cosign` (see the publish sample); the `releases/latest` one-liner above is from the quickstart.
+- The official GitHub Actions workflow downloads a pinned release and verifies its Sigstore bundle with `cosign` (see the publish sample); the install steps above follow it with the same pinned version (`v1.8.1`).
 - DNS / HTTP authentication via Google KMS / Azure Key Vault (using `gcloud` / `az`) is long and not included. See `registry/authentication.mdx` in the source.
 - Publishing the package to npm (`npm adduser` / `npm publish --access public`) follows npm's procedure and is listed in the source as a prerequisite for `mcp-publisher`.

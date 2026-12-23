@@ -93,7 +93,6 @@ curl -sS -o - -w '\n%{http_code}\n' \
 - The `--algorithm` flag (default `ed25519`) must match the `k=` field of the published proof record.
 - Each login prints an `Expected proof record:` line; compare its `k=` and `p=` with the published record (`dig TXT example.com +short` for DNS). On signature mismatch the Registry error lists fingerprints of the published keys it tried.
 - HTTP verification fails on WAF / bot challenges, geo-blocks or allowlists that exclude Google Cloud, an unreachable `AAAA` record, redirects, or an HTML page served with `200 OK`. Addresses resolving to loopback, private, link-local or carrier-grade NAT ranges are refused.
-
 - With GitHub authentication, the server name in `server.json` **MUST** be `io.github.username/*` (or `io.github.orgname/*`). With domain-based authentication, it **MUST** be `com.example.*/*` where `com.example` is the reverse-DNS form of the domain.
 - DNS TXT records may take several minutes to propagate before `mcp-publisher login dns` succeeds.
 - Google KMS and Azure Key Vault variants use `mcp-publisher login dns|http google-kms|azure-key-vault` with `--domain` and `--resource` (Google) or `--vault` / `--key` (Azure); an initial login attempt prints the "Expected proof record". The full command sequences (gcloud / az) are in the official page.

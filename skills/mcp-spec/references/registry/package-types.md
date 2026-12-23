@@ -88,7 +88,6 @@ openssl dgst -sha256 image-processor.mcpb
 - For `pypi`, `nuget` and `cargo`, the `mcp-name:` token must be followed by a boundary (newline, whitespace, HTML tag or `-->`); do not glue it to trailing characters such as a period.
 - Cargo: `cargo install <crate>` puts the binary in `~/.cargo/bin` and MCP clients invoke it by name; there is no per-invocation runner like `npx` / `uvx` / `dnx`, so the example omits `runtimeHint`. Source distribution needs the Rust toolchain; use `mcpb` for prebuilt binaries.
 - crates.io strips HTML comments, so the hidden-comment form that works for PyPI / NuGet does not work for cargo.
-
 - The MCPB package URL (`identifier`) **MUST** contain the string "mcp", either as part of the `.mcpb` file extension or in the repository name.
 - The registry does not validate `fileSha256`; MCP clients **do** validate the hash before installation. Downstream registries may add their own validation.
 - Distance: the `mcpb` package type here is registry metadata only; Windows MCPB host integration (MCP host / ODR) is covered in windows-ai.
