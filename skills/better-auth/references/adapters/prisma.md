@@ -66,5 +66,5 @@ export const auth = betterAuth({
 
 - マイグレーションは Prisma 自身のツールで行う（Better Auth CLI のマイグレーションは Kysely のみ対応）。
 - 公式 Prisma + Better Auth 統合ガイド: https://www.prisma.io/docs/guides/betterauth-nextjs
-- **文字列フィルタ**: `contains` / `starts_with` / `ends_with` はフィールドの部分一致・前方一致・後方一致。PostgreSQL / MySQL / CockroachDB / MongoDB では値を書いたとおりに照合する。SQLite と SQL Server では値の中の `_` と `%` が Prisma の SQL パターンマッチのまま働き（`a_b` の検索が `axb` にも一致しうる）、SQL Server では `[` も文字集合に一致しうる。これらのデータベースで厳密な部分一致が要る場合は別のフィルタを使う。
+- **文字列フィルタ**: `contains` / `starts_with` / `ends_with` はフィールドの部分一致・前方一致・後方一致。PostgreSQL / MySQL / CockroachDB / MongoDB では値を書いたとおりに照合する（PostgreSQL / MySQL / CockroachDB は v1.7.31 で修正、#12935）。SQLite と SQL Server では値の中の `_` と `%` が Prisma の SQL パターンマッチのまま働き（`a_b` の検索が `axb` にも一致しうる）、SQL Server では `[` も文字集合に一致しうる。これらのデータベースで厳密な部分一致が要る場合は別のフィルタを使う。
 - Source: https://www.better-auth.com/docs/adapters/prisma (better-auth v1.7.31 docs)
