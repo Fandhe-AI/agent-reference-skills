@@ -222,7 +222,7 @@ fun DeferredAnimatedVisibilitySample() {
 - `mutableTransformSpec` / `mutableTransform` take effect only on a transition created with `rememberDeferredTransition`.
 - Changes from 1.12: the experimental opt-in annotation `ExperimentalDeferredTransitionApi` was removed, and the `rememberTransition` overload that accepted a `DeferredTransitionState` was renamed to `rememberDeferredTransition`.
 - For shared elements inside the deferred container, see `permitTransformDuringDeferredTransition` in [rememberSharedContentState](../shared-elements/remembersharedcontentstate.md).
-- Packages: `androidx.compose.animation.core` (`DeferredTransitionState`, `rememberDeferredTransition`) and `androidx.compose.animation` (the rest).
+- Packages: `androidx.compose.animation.core` (`DeferredTransitionState`, `DeferredTransition`, `rememberDeferredTransition`) and `androidx.compose.animation` (the rest).
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/animation-core-android-1.13.1-sources.jar (`Transition.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-android/1.13.1/animation-android-1.13.1-sources.jar (`AnimatedContent.kt`, `AnimatedVisibility.kt`, `DeferredEnterExitTransition.kt`, Compose Animation 1.13.1, retrieved 2026-12-23)
 - Source: https://dl.google.com/android/maven2/androidx/compose/animation/animation-core-android/1.13.1/animation-core-android-1.13.1-samples-sources.jar (`TransitionSamples.kt`, retrieved 2026-12-23)
