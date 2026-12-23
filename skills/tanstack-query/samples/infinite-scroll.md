@@ -45,6 +45,6 @@ function Posts() {
 ## Notes
 
 - `getNextPageParam` must return `undefined`/`null` when there is no next page — that value determines `hasNextPage`.
-- `data.pages` is the array of fetched page responses; `data.pageParams` is the array of page parameters used to fetch them.
+- `data.pages` is the array of fetched page responses; `data.pageParams` is the array of page parameters used to fetch them, typed from `initialPageParam`.
 - Call `fetchNextPage()` only from user-triggered actions (button click, scroll-sentinel intersection) guarded by `hasNextPage && !isFetchingNextPage` — imperative calls can otherwise race with background refetches.
 - Set `maxPages` to cap memory usage for very long lists; both `getNextPageParam` and `getPreviousPageParam` are then required.

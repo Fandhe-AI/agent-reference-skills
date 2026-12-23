@@ -49,12 +49,12 @@ struct CreateEntryIntent {
 
 ## Notes
 
-- iOS 27.3+ (beta), iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+
+- iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+
 - Only schemas available exclusively in Shortcuts are supported by `@AppIntent(_:schema:)`. Schemas in primary domains, such as `.messages.sendMessage`, are already handled by Siri, and using one here is an error.
 - `AppIntentTraits` is read by the macro as written, so list traits directly rather than computing them. A set holds each trait at most once, and traits that take a value are compared by trait alone.
 - Not the same as the older `AppIntent(schema:)` macro without a traits argument; see app-schemas/appintent-schema-macro.
 - Apple states that during the Siri AI Developer Preview the App Intents API and Siri functionality may change.
-- Source: https://developer.apple.com/documentation/appintents/appintent(_:) , https://developer.apple.com/documentation/appintents/appintent(_:schema:) , https://developer.apple.com/documentation/appintents/appintenttraits and https://developer.apple.com/documentation/appintents/appintenttraits/tool (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appintents/appintent(_:) , https://developer.apple.com/documentation/appintents/appintent(_:schema:) , https://developer.apple.com/documentation/appintents/appintenttraits and https://developer.apple.com/documentation/appintents/appintenttraits/tool (fetched 2026-12-23)
 
 ## Related
 

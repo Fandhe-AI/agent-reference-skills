@@ -10,7 +10,7 @@ Type: `(config: StorybookConfig) => StorybookConfig`
 
 The main Storybook config is specified with `defineMain`. It is type-safe and infers types for the project.
 
-```ts filename=".storybook/main.js|ts" renderer="common" language="ts"
+```ts filename=".storybook/main.js|mjs|ts" renderer="common" language="ts"
 // Replace your-framework with the framework you are using (e.g., nextjs-vite, sveltekit, etc.)
 import { defineMain } from '@storybook/your-framework/node';
 
@@ -329,8 +329,8 @@ const meta = preview.meta({
 ```
 `beforeAll` (preview):
 
-```ts filename=".storybook/preview.tsx" renderer="react" language="ts" tabTitle="CSF 4"
-// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+```ts filename=".storybook/preview.ts|tsx" renderer="common" language="ts" tabTitle="CSF 4"
+// Replace your-framework with the framework you are using (e.g., react-vite, vue3-vite, angular, sveltekit, etc.)
 import { definePreview } from '@storybook/your-framework';
 
 import { init } from '../project-bootstrap';
@@ -413,8 +413,8 @@ export const OnDark = meta.story({
 ```
 `globalTypes` and `initialGlobals` (preview):
 
-```ts filename=".storybook/preview.tsx" renderer="react" language="ts" tabTitle="CSF 4"
-// Replace your-framework with the framework you are using (e.g., react-vite, nextjs, nextjs-vite)
+```ts filename=".storybook/preview.ts|tsx" renderer="common" language="ts" tabTitle="CSF 4"
+// Replace your-framework with the framework you are using (e.g., react-vite, vue3-vite, angular, sveltekit, etc.)
 import { definePreview } from '@storybook/your-framework';
 
 export default definePreview({
@@ -603,8 +603,8 @@ export const Basic = meta.story({
 ```
 ## Notes
 
-- Source: https://storybook.js.org/docs/writing-stories/csf/api (storybookjs/storybook tag v11.0.3, `docs/writing-stories/csf/api.mdx`, retrieved 2026-12-10). Replaces the v10 `api/csf-next` page (CSF Next, preview), now stable as CSF 4. This API reference documents CSF 4 only; earlier versions are in the Storybook 10 docs (tag v10.6.7, `docs/api/csf/index.mdx`).
-- Examples above are the React CSF 4 variants of the official snippets (`docs/_snippets/`); the official page shows the same code for Angular, Vue, Web Components, Svelte, and SolidJS where applicable.
+- Source: https://storybook.js.org/docs/writing-stories/csf/api (storybookjs/storybook tag v11.1.0, `docs/writing-stories/csf/api.mdx`, retrieved 2026-12-23). Replaces the v10 `api/csf-next` page (CSF Next, preview), now stable as CSF 4. This API reference documents CSF 4 only; earlier versions are in the Storybook 10 docs (tag v10.6.7, `docs/api/csf/index.mdx`).
+- Examples above are the React CSF 4 variants of the official snippets (`docs/_snippets/`); the official page shows the same code for Angular, Vue, Web Components, Svelte, and SolidJS where applicable. The `beforeAll` and `globalTypes` preview examples are the renderer-common CSF 4 variants.
 - Corrected from the official docs: the official page types `initialGlobals` as `{ [globalName: string]: { [key: string]: string } }`, which does not accept the page's own `initialGlobals: { theme: 'light' }` example. The type above uses `Value` as for `globals` (depends on the `globalTypes` definition).
 - Adapted from the official docs: the `<Story>.test` snippet imports `expect` from `storybook/test` instead of `@storybook/test`, which was merged into `storybook/test` in Storybook 9 (see `csf-upgrade.md`).
 - `<Story>.test` is experimental and requires the `experimentalTestSyntax` feature flag (see [main config features](../api/main-config/features.md)).

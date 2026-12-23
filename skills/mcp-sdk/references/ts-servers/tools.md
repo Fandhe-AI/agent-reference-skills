@@ -126,7 +126,7 @@ Calling `product-details` with `{ name: 'Travel mug' }` returns both renderings:
 }
 ```
 
-The wire encoding of structured results differs by protocol era — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+The wire encoding of structured results differs by protocol era — see [Protocol versions](../ts-advanced/protocol-versions.md).
 
 ### Return other content types
 

@@ -9,9 +9,11 @@ description: >
 user-invocable: false
 ---
 
-対象は macOS 27 SDK のドキュメント（developer.apple.com の JSON を 2026-10-16 に取得）。プラットフォーム版数は各ページに記載。
+対象は macOS 27.3 SDK のドキュメント（developer.apple.com の JSON を 2026-10-16 に初回取得、2026-12-23 に最終照合）。プラットフォーム版数は各ページに記載。
 
-2026-11-14 に DocC JSON の全子要素と macOS 27 / 27.2 / 27.3 リリースノートを再照合し、27.3 beta の `NSWindow.disablesDirectTouchSystemGestures` とメニュー項目画像の挙動を追記。
+2026-11-14 に DocC JSON の全子要素と macOS 27 / 27.2 / 27.3 リリースノートを再照合し、当時 beta の 27.3 で追加された `NSWindow.disablesDirectTouchSystemGestures` とメニュー項目画像の挙動を追記。
+
+2026-12-23 に 27.3 GA の公式ドキュメントと照合し、beta 注記の解除とメンバーの版条件の訂正を反映。27.4 beta は未反映。
 
 ## ディレクトリ構成
 

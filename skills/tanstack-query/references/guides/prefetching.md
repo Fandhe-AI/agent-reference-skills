@@ -61,9 +61,10 @@ queryClient.setQueryData(['todos'], todos)
 
 - `queryClient.query` replaces the deprecated `prefetchQuery`/`ensureQueryData` (removed in the next major version).
 - For non-critical prefetches, discard the promise with `void` and `.catch(noop)` so `useQuery` gracefully retries later.
-- Infinite queries can be prefetched with `queryClient.infiniteQuery` + the `pages` option (requires `getNextPageParam`).
+- Infinite queries can be prefetched with `queryClient.infiniteQuery`; pass `getNextPageParam`. On an empty cache the client fetches the first page by default; use `pages` to request more. If the cache already contains stale pages and you omit `pages`, the client refetches up to the number of cached pages.
 - Under Suspense, use `usePrefetchQuery`/`usePrefetchInfiniteQuery` rather than `useQuery`/`useSuspenseQueries` to prefetch without blocking render.
 - Router-level prefetching (e.g. TanStack Router `beforeLoad`/`loader`) can `await` critical data while letting secondary data prefetch in background.
+- Source: https://raw.githubusercontent.com/TanStack/query/release-2026-12-18-1846/docs/framework/react/guides/prefetching.md (tag `release-2026-12-18-1846`, fetched 2026-12-23)
 
 ## Related
 

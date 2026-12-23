@@ -34,7 +34,7 @@ aws cloudformation activate-type \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.html (Markdown twin https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry.md; retrieved 2026-12-23; guide Document history latest entry 2026-11-29)
 - Omitted: the Topics link list (page navigation and thumbnails).
 - Snippet taken from https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/registry-public-activate-extension.html (retrieved 2026-12-02): the source page has no code, so the activate-type command from the related registry page is borrowed because the page introduces activating public extensions.
 - Corrected from the official docs: `--auto-update` is a boolean flag in the AWS CLI and takes no value; the official example's `--auto-update true` was changed to `--auto-update`, and `--no-auto-update` disables it.
@@ -42,3 +42,5 @@ aws cloudformation activate-type \
 ## Related
 
 - [overview](./README.md)
+- [Share a private resource type with your organization](../managing-extensions-with-the/registry-org-shared.md)
+- [Security considerations for resource types shared with your organization](../managing-extensions-with-the/registry-org-shared-security.md)

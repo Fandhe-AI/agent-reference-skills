@@ -58,7 +58,7 @@ class MyViewController: NSViewController, NSTableViewDelegate {
 | `tableView(_:shouldReorderColumn:toColumn:)` | Allow or deny column reorder |
 | `tableViewColumnDidResize(_:)` | Respond to column resize |
 | `tableViewColumnDidMove(_:)` | Respond to column move |
-| `tableView(_:userCanChangeVisibilityOf:)` | Allow user to hide/show columns |
+| `tableView(_:userCanChangeVisibilityOf:)` | Allow user to hide/show columns (macOS 14.0+) |
 
 **Editing & interaction:**
 

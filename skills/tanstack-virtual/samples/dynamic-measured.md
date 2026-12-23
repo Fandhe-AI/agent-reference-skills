@@ -61,3 +61,6 @@ function RowVirtualizerDynamic({ sentences }: { sentences: Array<string> }) {
 - Unlike fixed/variable-size rows, the rendered item omits an explicit `height`; its natural DOM height is measured via `ResizeObserver` and fed back into layout.
 - `estimateSize` still supplies the *initial* guess before first measurement — pick a value close to the expected average to reduce scroll-position jumps.
 - `contain: 'strict'` on the scroll container is a CSS containment hint that improves scroll performance with frequently re-measured items.
+- Call `measureElement` each time an item's element mounts (a ref callback does this), not later such as on first user interaction.
+- Give columns that size to their content (`auto`, `min-content`, `max-content`) a fixed or minimum width, or the layout may never settle.
+- Source: https://github.com/TanStack/virtual/blob/@tanstack/react-virtual@3.15.4/docs/api/virtualizer.md (fetched 2026-12-23)

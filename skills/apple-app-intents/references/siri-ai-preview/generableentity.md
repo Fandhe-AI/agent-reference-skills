@@ -55,12 +55,12 @@ struct SearchFlights: AppIntent {
 
 ## Notes
 
-- iOS 27.3+ (beta), iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+. Inherits from `TransientAppEntity`, `AppEntity` and related display / identity protocols.
+- iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, visionOS 27.3+. Inherits from `TransientAppEntity`, `AppEntity` and related display / identity protocols.
 - Precede the type with `@AppEntity` and the generable trait, and adopt `TransientAppEntity` so the system can create instances. The compiler reports an error if a property contains a non-generable type.
 - If a tool parameter contains a non-generable, app-owned entity type, the system runs entity queries to set the value instead of creating the entity directly.
 - Unrelated to the Foundation Models framework and its generation APIs, which belong to the apple-intelligence skill; this protocol only lets Siri's model create an App Intents entity.
 - Apple states that during the Siri AI Developer Preview the App Intents API and Siri functionality may change.
-- Source: https://developer.apple.com/documentation/appintents/generableentity (fetched 2026-11-14)
+- Source: https://developer.apple.com/documentation/appintents/generableentity (fetched 2026-12-23)
 
 ## Related
 

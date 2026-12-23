@@ -12,9 +12,10 @@ user-invocable: false
 
 ## 対象バージョン
 
-- 出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin）。最終照合日 2026-11-14、SDK は iOS / macOS 27（27.2 リリース済み、27.3 beta）
+- 出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin）。最終照合日 2026-12-23、SDK は iOS / macOS 27（27.3 リリース済み。照合範囲は収録シンボルの可用性と 27.3 リリースノート）
 - SceneKit は 26.0 で全面 deprecated（RealityKit への移行が前提）。SpriteKit / Core Animation / Core Graphics / Core Image / Metal は非 deprecated
-- 27.3 beta SDK で `CADisplayLink.preferredFramesPerSecond`、`CGBitmapInfo` の旧メンバー、`CGContext` の旧 bitmap 初期化子が deprecated 表示。該当ページの `## Notes` に記載
+- `CADisplayLink.preferredFramesPerSecond`、`CGBitmapInfo` の旧メンバー、`CGContext` の旧 bitmap 初期化子は DocC で 27.3 deprecated 表示だが、SDK では版未確定の予告（`API_TO_BE_DEPRECATED` など）。該当ページの `## Notes` に記載
+- `CIRAWFilter` は 27.3 から OS 非同梱のリソースに依存し、別途ダウンロードが必要（`references/core-image/cirawfilter.md`）
 
 ## ディレクトリ構成
 

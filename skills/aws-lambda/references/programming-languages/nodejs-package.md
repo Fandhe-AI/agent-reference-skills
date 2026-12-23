@@ -97,7 +97,7 @@ custom-layer.zip
     | bin_2
 ```
 
-After you package your layer, see [Creating and deleting layers in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/creating-deleting-layers.html) and [Adding layers to Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/adding-layers.html) to complete your layer setup.
+After you package your layer, see [Publishing and deleting layer versions in Lambda](https://docs.aws.amazon.com/lambda/latest/dg/creating-deleting-layers.html) and [Adding layers to Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/adding-layers.html) to complete your layer setup.
 
 ### Dependency search path and runtime-included libraries
 
@@ -296,7 +296,7 @@ In your CloudFormation template, the `AWS::Lambda::Function` resource specifies 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - Corrected from the official docs: a space before the closing emphasis marker was moved after it (`. **` to `.**`, `. *` to `.*`), because the source markup does not render as emphasis and violates the repository's markdownlint rule MD037.
 - Corrected from the official docs: the source says "--s3-object-version myObject Version"; the AWS CLI reference of `update-function-code` (https://docs.aws.amazon.com/cli/latest/reference/lambda/update-function-code.html, retrieved 2026-12-03) defines `--s3-object-version` as one string value (`[--s3-object-version <value>]`), and the space splits `myObject Version` into two shell arguments, so the example uses `myObjectVersion`.

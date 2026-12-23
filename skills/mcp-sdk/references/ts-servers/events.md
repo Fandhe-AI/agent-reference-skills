@@ -125,7 +125,7 @@ Throw an `EventsError` from `onSubscribe` to refuse a subscription, or `EventsEr
 ## Notes
 
 - **Warning (Experimental)**: Events is an MCP extension at the Beta stage, defined by SEP-3415; see [its specification](https://github.com/modelcontextprotocol/ext-events/blob/main/specification/beta/events/events.mdx). Its SDK API is new and may change in a minor release.
-- **Info**: Events is served on protocol 2026-07-28 only; a 2025-11-25 connection sees no Events capability and gets `-32601` for well-formed `events/*` requests — see [Protocol versions](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/protocol-versions.md).
+- **Info**: Events is served on protocol 2026-07-28 only; a 2025-11-25 connection sees no Events capability and gets `-32601` for well-formed `events/*` requests — see [Protocol versions](../ts-advanced/protocol-versions.md).
 - **Warning**: An `EventsError` thrown from `onUnsubscribe`, `match` or `transform` only reaches `onerror`, since nothing waits for an answer there; a throwing `match` or `transform` also skips the event for that subscription. By default `onerror` writes to stderr with `console.warn`.
 - Editorial note: webhook delivery is on a separate page, [Events over webhooks](./events-webhooks.md).
 - Omitted: the Recap section.

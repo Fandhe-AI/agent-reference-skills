@@ -29,14 +29,14 @@ func toolbar(_ toolbar: NSToolbar,
 | `paletteLabel` | `String` | Label in the customization palette |
 | `title` | `String` | Title (used when item displays only text) |
 | `toolTip` | `String?` | Tooltip on hover |
-| `possibleLabels` | `Set<String>` | All labels the item might show; used for sizing |
+| `possibleLabels` | `Set<String>` | All labels the item might show; used for sizing (macOS 13.0+) |
 | `image` | `NSImage?` | Icon image |
 | `view` | `NSView?` | Custom view replacing the default button rendering |
 | `backgroundTintColor` | `NSColor?` | Tint color for the item background (macOS 26.0+) |
 | `target` | `AnyObject?` | Object receiving the action; `nil` uses the responder chain |
 | `action` | `Selector?` | Method sent when the item is clicked |
 | `isEnabled` | `Bool` | Whether the item is enabled |
-| `isVisible` | `Bool` | Whether the item is in the toolbar bar (vs. overflow menu) |
+| `isVisible` | `Bool` | Whether the item is in the toolbar bar (vs. overflow menu) (macOS 12.0+) |
 | `isHidden` | `Bool` | Whether the item is hidden entirely (macOS 15.0+) |
 | `isBordered` | `Bool` | Whether to draw a border around the item |
 | `isNavigational` | `Bool` | Whether the item behaves as a navigation control |

@@ -115,6 +115,8 @@ eas metadata:push [-e <value>] [--non-interactive]
 
 ## Related
 
+- [eas observe commands](../eas-observe/eas-cli.md)
+- [eas simulator commands](../eas-simulators/cli.md)
 - [Configure Expo Submit with eas.json](./submit-eas-json.md)
 - [Environment variables in Expo Services](./eas-environment-variables.md)
 - [Webhooks](./webhooks.md)

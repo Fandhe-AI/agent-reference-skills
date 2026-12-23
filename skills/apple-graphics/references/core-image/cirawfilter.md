@@ -50,6 +50,7 @@ let outputImage = filter.outputImage
 | Method | Description |
 |--------|-------------|
 | `supportedCameraModels(with:)` | Returns `[String]` of supported camera models for a given decoder version: `class func supportedCameraModels(with version: CIRAWDecoderVersion) -> [String]` (27.0+) |
+| `downloadAllResources(timeout:completionHandler:) -> Progress` | `class func downloadAllResources(timeout: TimeInterval, completionHandler: @escaping ((any Error)?) -> Void) -> Progress` (27.2+) |
 
 ### Instance Methods
 
@@ -61,8 +62,15 @@ let outputImage = filter.outputImage
 
 - iOS 15.0+, iPadOS 15.0+, macOS 12.0+, Mac Catalyst 15.0+, tvOS 15.0+, visionOS 1.0+
 - Query `is*Supported` properties (e.g. `isLensCorrectionSupported`, `isDetailSupported`) before enabling the corresponding adjustment, since RAW support varies by camera/decoder.
-- `downloadAllResources(timeout:completionHandler:)` (class method, `-> Progress`) is available from iOS / iPadOS / Mac Catalyst / macOS / tvOS / visionOS 27.2 (`introducedAt` 27.2; `downloadResources(timeout:completionHandler:)` is 27.0).
-- Source: https://developer.apple.com/documentation/coreimage/cirawfilter/downloadallresources(timeout:completionhandler:) (retrieved 2026-11-14)
+- Per the 27.3 release notes (iOS / iPadOS, macOS, tvOS, visionOS), `CIRAWFilter` now relies on resources that aren't included with the operating system; download them with `downloadResources(timeout:completionHandler:)` or `downloadAllResources(timeout:completionHandler:)`.
+- `downloadResources` (27.0+) downloads the resources required to decode that filter's image with its current `decoderVersion`. `downloadAllResources` (27.2+) is not scoped to any single `CIRAWFilter` instance. Source: the header comments in `CoreImage.framework/Headers/CIRAWFilter.h` in the macOS SDK of Xcode 27.3 (build 27C47), checked 2026-12-23 (the DocC pages have no description).
+- The completion handler receives `nil` on success (whether or not a download was needed) and an error if the download failed or timed out. Core Image chooses the queue that calls it, so dispatch to the main queue for UI work. Source: the comments in `CoreImage.framework/Headers/CIRAWFilter.h` in the macOS SDK of Xcode 27.3 (build 27C47), checked 2026-12-23.
+- Source: https://developer.apple.com/documentation/coreimage/cirawfilter/downloadresources(timeout:completionhandler:) (retrieved 2026-12-23)
+- Source: https://developer.apple.com/documentation/coreimage/cirawfilter/downloadallresources(timeout:completionhandler:) (retrieved 2026-12-23)
+- Source: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes (retrieved 2026-12-23)
+- Source: https://developer.apple.com/documentation/macos-release-notes/macos-27_3-release-notes (retrieved 2026-12-23)
+- Source: https://developer.apple.com/documentation/tvos-release-notes/tvos-27_3-release-notes (retrieved 2026-12-23)
+- Source: https://developer.apple.com/documentation/visionos-release-notes/visionos-27_3-release-notes (retrieved 2026-12-23)
 - Inherits from `CIFilter`; use in conjunction with `CIContext` for rendering.
 
 ## Related

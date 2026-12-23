@@ -134,7 +134,8 @@ Built-in mocked modules: `$app/forms`, `$app/navigation`, `$app/state`. Every fu
 - Migration (Storybook 10 to 11): `parameters.sveltekit_experimental` (`forms`, `hrefs`, `navigation`, `stores`, `state`) is removed; run `npx storybook automigrate sveltekit-mocking-before-each` to rewrite it into `beforeEach`. `$app/stores` mocks are gone (use `$app/state`). `@storybook/addon-svelte-csf` is removed in favor of built-in Svelte CSF (`defineMeta` from `@storybook/sveltekit`); remove it from `addons`.
 - Svelte CSF is built in (see `svelte-vite`); the former `legacyTemplate` addon option is no longer documented.
 - Manual install: install `@storybook/sveltekit`, update `framework`, and remove now-obsolete `@storybook/svelte-vite`, `storybook-builder-vite`, `@storybook/builder-vite`, and `@storybook/addon-svelte-csf`.
-- Source: https://storybook.js.org/docs/get-started/frameworks/sveltekit (Storybook v11.0.3 docs)
+- Source inconsistency: the official SvelteKit page says projects on TypeScript 7 get no docgen, while the TypeScript configuration page and `MIGRATION.md` (Storybook 11.1.0, https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md) say Svelte projects can use TypeScript 7.1 with `@sveltejs/ts-content-mapper` (see [TypeScript](../../configure/typescript.md)).
+- Source: https://storybook.js.org/docs/get-started/frameworks/sveltekit (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related
 

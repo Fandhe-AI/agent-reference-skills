@@ -16,7 +16,7 @@ splitViewItem.addBottomAlignedAccessoryViewController(accessory)
 
 | Name | Type | Description |
 |------|------|-------------|
-| `preferredScrollEdgeEffectStyle` | `NSScrollEdgeEffectStyle` | The accessory's preferred effect for content scrolling behind it |
+| `preferredScrollEdgeEffectStyle` | `NSScrollEdgeEffectStyle` | The accessory's preferred effect for content scrolling behind it (macOS 26.1+) |
 | `automaticallyAppliesContentInsets` | `Bool` | Whether standard content insets are applied to the view. Defaults to YES |
 | `isHidden` | `Bool` | Collapses the accessory view to 0 height (animatable) without removing it from the window. Set through the animator object to animate |
 | `viewWillAppear()` / `viewDidAppear()` | methods | Appearance callbacks |

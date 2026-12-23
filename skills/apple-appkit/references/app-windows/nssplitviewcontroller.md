@@ -30,7 +30,7 @@ func toggleInspector(_ sender: Any?)
 | `removeSplitViewItem(_:)` | method | Removes a specified split view item from the split view controller |
 | `splitViewItem(for:)` | method | Returns the corresponding split view item for the specified child view controller |
 | `toggleSidebar(_:)` | method | Collapses or expands the first sidebar using an animation |
-| `toggleInspector(_:)` | method | Collapses or expands the first inspector using an animation |
+| `toggleInspector(_:)` | method | Collapses or expands the first inspector using an animation (macOS 14.0+) |
 | `viewDidLoad()` | method | Configures the split view controller after its view loads into memory |
 
 ## Notes
