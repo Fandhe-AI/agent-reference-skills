@@ -1,6 +1,6 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces / last verified: 2026-12-23 -->
 
-# Plugin Marketplaces Admin API (Beta)
+# Plugin Marketplaces Admin API
 
 List and read the plugin marketplaces Plugins live in (the organization's own and members' personal ones), set an organization marketplace's default installation setting, and validate marketplace content without storing it.
 
@@ -15,11 +15,10 @@ List and read the plugin marketplaces Plugins live in (the organization's own an
 | POST | `/v1/organizations/plugin_marketplaces/validate_archive` | Validate Plugin Marketplace Archive |
 
 ```bash
-curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/${MARKETPLACE_ID}" \
+curl https://api.anthropic.com/v1/organizations/plugin_marketplaces/$MARKETPLACE_ID \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
-    -H 'anthropic-beta: ce-plugins-2026-09-01' \
-    -H "X-Api-Key: $ANTHROPIC_API_KEY" \
+    -H 'anthropic-version: 2026-10-21' \
+    -H "Authorization: Bearer $ANTHROPIC_API_KEY" \
     -d '{
           "default_installation_preference": "available"
         }'
@@ -27,11 +26,12 @@ curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/${MARKETPLA
 
 ## Options / Props
 
-### Header (required for all endpoints)
+### Headers
 
 | Name | Type | Description |
 |------|------|-------------|
-| anthropic-beta | array containing `"ce-plugins-2026-09-01"` | Required. A request without it returns 404, as if the endpoint did not exist |
+| anthropic-version | string | Required on a request without the beta header |
+| anthropic-beta | optional | `ce-plugins-2026-09-01` is accepted but not required |
 
 ### Accepted credentials
 
@@ -97,13 +97,13 @@ curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/${MARKETPLA
 
 ## Notes
 
-- Beta, available to Claude Enterprise organizations only. Not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
+- Available to Claude Enterprise organizations only. Not available to Claude Platform (Claude Console) organizations or to organizations with HIPAA readiness enabled.
 - Marketplaces are created, connected to a repository and deleted in claude.ai, not through this API. The organization's library marketplace (the organization-owned `manual` marketplace that uploads go to when none is named) is created the first time something is put in it and is listed from then on.
 - A member's personal marketplace cannot be updated here (403).
 - Validation endpoints return a report with `valid: false` for a missing, private, or unreadable source rather than refusing. Plugin sources outside the marketplace are fetched anonymously from GitHub (a private one is reported as not found); sources on any other host are not fetched, and the report notes they will be checked at actual synchronization. Nothing is recorded on the Compliance API activity feed.
 - A `default_installation_preference` value this API does not yet name is returned as stored.
 - Errors (`error.details.error_code`): `unsupported_charset` (400; the `Content-Type` charset must be UTF-8, ISO-8859-1 or US-ASCII, or absent), `sandbox_egress_restricted` (403).
-- Source: https://platform.claude.com/docs/en/api/beta/organization/plugin_marketplaces (and sibling pages) (retrieved 2026-12-10)
+- Source: https://platform.claude.com/docs/en/api/organization/plugin_marketplaces (and sibling pages) (retrieved 2026-12-23)
 
 ## Related
 
