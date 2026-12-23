@@ -131,6 +131,10 @@ claude doctor  # read-only diagnostics from the shell
 | `CLAUDE_CODE_PROCESS_WRAPPER: launcher ...` | Background session errors |
 | `EUNKNOWN: unknown error, uv_spawn` | Background session errors |
 | `Claude Code process exited with code N` | Wrapper and IDE errors |
+| `Instruction file not loaded` | Configuration warnings — a read restriction covers a memory file that exists |
+| `Auto-memory’s MEMORY.md is over` / `Auto-memory’s MEMORY.md won’t load in full` | Auto memory — the index is over its load limit (see memory.md) |
+| `<model> runs at standard speed · /fast switches to <model>` / `Staying on <model> for fast mode` | Fast mode — model-dependent availability (see fast-mode.md) |
+| `Couldn't delete 1 item` / `Couldn't delete <N> items`, from `claude purge` | A `claude purge` that could not finish (see claude-directory.md) |
 | `Restored the code, but skipped N files` | Rewind warnings and errors |
 | `No files were restored: N files failed (backup missing, or the file could not be updated)` | Rewind warnings and errors |
 | `Transcript writes are failing (...)` | Session saving warnings |
@@ -139,7 +143,7 @@ claude doctor  # read-only diagnostics from the shell
 | `Claude Code can't start: your organization's managed settings block the default model` | Configuration warnings |
 | `Managed settings document could not be parsed as a JSON object; none of its settings are in effect. Fix or remove it.` | Configuration warnings |
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | Configuration warnings |
-| `Model "<model>" isn't recognized · context assumed to be 200k tokens` | Configuration warnings (see model-config.md) |
+| `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | Configuration warnings (see model-config.md) |
 | `... is not matched by file permission checks` | Configuration warnings |
 | Responses seem lower quality than usual | Response quality (not a specific error message) |
 
@@ -233,6 +237,8 @@ Persistent line below the input box when Claude Code isn't saving your session t
 
 Written to stderr at startup, not shown as conversation errors. `Ignoring N permissions.allow entries...this workspace has not been trusted`: run `claude` interactively in the directory and accept the trust dialog, or set `hasTrustDialogAccepted` in `~/.claude.json` for non-interactive (`-p`) use. `...is not matched by file permission checks` (a `Write`/`NotebookEdit`/`MultiEdit`/`Glob` path rule, which only `Edit`/`Read` rules actually enforce): replace with the equivalent `Edit(path)` or `Read(path)` rule at the source the warning names.
 
+`Instruction file not loaded (...)` is shown in the conversation view (not on stderr) when an existing memory file was withheld by a read restriction; the parenthetical names the reason (a `Read` deny rule covers it, it's outside the working directories while `permissions.blockReadsOutsideWorkingDirectories` is on, or where it leads couldn't be worked out). Do nothing if the restriction is intended; otherwise narrow the rule, move the file or its link target inside the working directories, or fix the link, then start a new session.
+
 ## Responses seem lower quality than usual
 
 Not an error message — check `/model` (stale model pin), `/effort` (reasoning level), `/context` (window pressure — `/compact`/`/clear`), and `/doctor` (oversized CLAUDE.md/unused extensions) before assuming a regression. Prefer `/rewind` over in-thread corrections, since correcting keeps the wrong attempt anchoring later answers. Run `/feedback` (includes the transcript) if quality still seems off, or if a suspected-prompt-injection warning repeats after `claude update`.
@@ -248,6 +254,7 @@ For components this page doesn't cover: MCP connection/auth issues → MCP docs;
 - The former "Installation errors" section was removed from the official page: install messages (`Installation was killed before it could finish (exit code 137)`, `The connection dropped while downloading the update`, `Download timed out: exceeded the total deadline`) now link to Troubleshoot installation and login (troubleshoot-install.md).
 - "Rewind warnings" was renamed "Rewind warnings and errors" and a new "Session saving warnings" section was added.
 - `--sandbox` / `--no-sandbox` are rejected by `claude remote-control` (see remote-control.md; removed in v2.1.300).
+- Source: https://code.claude.com/docs/en/errors.md (retrieved 2026-12-23; only the rows and the `Instruction file not loaded` paragraph above were added, so `last verified` is unchanged)
 
 ## Related
 

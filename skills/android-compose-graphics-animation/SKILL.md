@@ -2,9 +2,10 @@
 name: android-compose-graphics-animation
 description: >
   Android Jetpack Compose (Kotlin) のアニメーション・描画リファレンス。
+  DeferredTransition, CapturedAnimatedVisibility, progressive blur, PolygonShape,
+  AnimatedVisibility, Canvas, AnimatedContent, animate*AsState, Animatable,
+  SharedTransitionLayout, AnimationSpec, DrawScope, Brush, Path, Color, Image, border。
   androidx.compose.animation / graphics API。
-  AnimatedVisibility, AnimatedContent, animate*AsState, Animatable,
-  AnimationSpec, Canvas, DrawScope, Brush, Path, Color, Image。
 user-invocable: false
 ---
 
@@ -12,6 +13,8 @@ user-invocable: false
 
 Jetpack Compose (Kotlin) のアニメーションと描画に関する公式ドキュメント主要 API を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
+
+対象バージョン: Compose 1.13.1（animation / animation-core / ui / ui-graphics / foundation のソース jar、取得 2026-12-23）。照合した範囲は、各ページの `Source:` 行に挙げたファイル・リリースノートに対応する記述。それ以外の既存ページは 1.13.1 と未照合。コンパイル未検証。1.14 系は対象外。
 
 ## ディレクトリ構成
 
@@ -24,6 +27,9 @@ skills/android-compose-graphics-animation/
       animatedvisibility.md
       animatedcontent.md
       crossfade.md
+      capturedanimatedvisibility.md
+      deferredtransition.md
+      deferredtargetanimation.md
       animatecontentsize.md
       animateasstate.md
       animatable.md
@@ -71,11 +77,13 @@ skills/android-compose-graphics-animation/
       modifier-draw-with-cache.md
       modifier-graphics-layer.md
       modifier-clip.md
+      modifier-border.md
       modifier-shadow.md
       modifier-drop-shadow.md
       modifier-alpha.md
       modifier-blur.md
       shape.md
+      polygon-shape.md
       brush.md
       path.md
       color.md
@@ -114,6 +122,8 @@ skills/android-compose-graphics-animation/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | AnimatedVisibility / AnimatedContent / Crossfade で表示・切り替えをアニメーションしたい | animation-apis | [references/animation-apis/README.md](references/animation-apis/README.md) |
+| DeferredTransitionState で predictive back などの遷移前フェーズを手動制御したい | animation-apis | [references/animation-apis/README.md](references/animation-apis/README.md) |
+| CapturedAnimatedVisibility で非表示と同時に子を破棄しつつ退場させたい | animation-apis | [references/animation-apis/README.md](references/animation-apis/README.md) |
 | animate*AsState / Animatable で単一値をアニメーションしたい | animation-apis | [references/animation-apis/README.md](references/animation-apis/README.md) |
 | Transition / InfiniteTransition / LookaheadScope で複数アニメーションを協調させたい | animation-apis | [references/animation-apis/README.md](references/animation-apis/README.md) |
 | tween / spring / keyframes でアニメーションの速度・軌道を指定したい | animation-spec | [references/animation-spec/README.md](references/animation-spec/README.md) |
@@ -122,6 +132,9 @@ skills/android-compose-graphics-animation/
 | Canvas / DrawScope でカスタム描画をしたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
 | Shape / Brush / Path / Color / BlendMode / RenderEffect で図形・塗り・合成を扱いたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
 | drawBehind / drawWithContent / graphicsLayer / shadow / blur などの描画系 Modifier を使いたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
+| BlurRadiusSpec で progressive blur（勾配・shader のぼかし）をかけたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
+| PolygonShape / MorphPolygonShape で多角形・星形・形状モーフィングを扱いたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
+| Modifier.border で枠線を描きたい | graphics-draw | [references/graphics-draw/README.md](references/graphics-draw/README.md) |
 | Image / painterResource / Painter / ContentScale / ColorFilter で画像を表示したい | images | [references/images/README.md](references/images/README.md) |
 | ImageVector / Icons / AsyncImage でベクター画像・アイコン・非同期画像を扱いたい | images | [references/images/README.md](references/images/README.md) |
 

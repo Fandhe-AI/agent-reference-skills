@@ -10,6 +10,7 @@
 | Publish websites | Learn how to deploy Expo websites for production. | [publishing-websites.md](./publishing-websites.md) |
 | Using React Server Components in Expo Router apps | Learn about rendering React components on the server in Expo. | [server-components.md](./server-components.md) |
 | Server headers | Learn how to set global and path-specific HTTP headers in Expo Router. | [server-headers.md](./server-headers.md) |
+| Server runtime | Runtime API of expo-server and hosting an Expo Router server on third-party services. | [server-runtime.md](./server-runtime.md) |
 | Server rendering | Learn how to render Expo Router routes dynamically at request time using server-side rendering (SSR). | [server-rendering.md](./server-rendering.md) |
 | Server (expo-server) | Server-side API and runtime for Expo Router projects. | [server.md](./server.md) |
 | Static rendering | Learn how to render routes to static HTML and CSS files with Expo Router. | [static-rendering.md](./static-rendering.md) |

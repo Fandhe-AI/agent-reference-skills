@@ -12,7 +12,7 @@ Commands to create a new project, install packages, and validate package version
 npx create-expo-app@latest
 ```
 
-Source: `https://docs.expo.dev/more/create-expo/`. `create-expo-app@latest` creates a project from the latest SDK template (SDK 58; npm `expo-template-default` `latest` = 58.0.38 on 2026-12-10). Forms for other package managers: yarn `yarn create expo-app`, pnpm `pnpm create expo-app`, bun `bun create expo`.
+Source: `https://docs.expo.dev/more/create-expo/`. `create-expo-app@latest` creates a project from the latest SDK template (SDK 58; npm `expo-template-default` `latest` = 58.0.41 on 2026-12-23). Forms for other package managers: yarn `yarn create expo-app`, pnpm `pnpm create expo-app`, bun `bun create expo`.
 
 ## Create with default options
 
@@ -28,7 +28,7 @@ npx create-expo-app@latest --yes
 npx create-expo-app@latest --no-install
 ```
 
-Skips installing npm dependencies and CocoaPods.
+Skips installing npm packages, CocoaPods, and Swift packages.
 
 ## Create without generating AGENTS.md
 

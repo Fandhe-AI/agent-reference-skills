@@ -72,5 +72,6 @@ export default middleware;
 ## Related
 
 - [API Routes](./api-routes.md)
+- [Server runtime](./server-runtime.md)
 - [Server (expo-server)](./server.md)
 - [Server headers](./server-headers.md)

@@ -96,6 +96,26 @@ Prefetching:
 <Link href="/about" prefetch />
 ```
 
+Go back to an earlier page. `router.navigate` and `Link` do not go back to a page that is lower in the stack; use `router.dismissTo` or the `dismissTo` prop on `Link`, which also removes the pages above it (if the target is missing from the stack, it replaces the current page with the target):
+
+```tsx
+import { Button, View } from 'react-native';
+import { Link, useRouter } from 'expo-router';
+
+export default function Profile() {
+  const router = useRouter();
+
+  return (
+    <View>
+      <Button title="Back to Home" onPress={() => router.dismissTo('/')} />
+      <Link dismissTo href="/">
+        Back to Home
+      </Link>
+    </View>
+  );
+}
+```
+
 Anchor routes (deep links keep back navigation working):
 
 ```tsx
@@ -117,8 +137,9 @@ Deep links: define a `scheme` in app config; with scheme `myapp`, `about.tsx` is
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `router.navigate` | function | Pushes a new page or unwinds to an existing route on the stack (usual choice) |
-| `router.push` | function | Explicitly pushes a new page |
+| `router.navigate` | function | Usual choice. In a stack it pushes a new page; if the target is the current page it updates that page. It does not go back to a page lower in the stack |
+| `router.push` | function | Pushes a new page even when the target is the current page |
+| `router.dismissTo` | function | Goes back to an earlier page and removes the pages above it |
 | `router.back` | function | Goes back to the previous page |
 | `router.replace` | function | Replaces the current page on the stack |
 | `router.setParams` | function | Updates query parameters without navigating |
@@ -132,12 +153,12 @@ Deep links: define a `scheme` in app config; with scheme `myapp`, `about.tsx` is
 - Expo Router apps default to stack navigation.
 - `Link` renders its children inside `<Text>` by default; non-text children such as `View` may lay out unexpectedly.
 - Calls to `useRouter().prefetch()` from a preloaded screen are ignored until the screen opens; add `router` to the effect dependencies to run the call again after the screen opens.
-- A preloaded (prefetched) screen in a stack navigator has more limitations: it cannot use the imperative `router` API, cannot update options with `useNavigation().setOptions()`, and cannot listen to navigator events (focus, tabPress, ...). The navigation object updates once navigated to; check `navigation.isFocused()` before dispatching or setting options.
+- A preloaded (prefetched) screen in a stack navigator has more limitations: it cannot use the imperative `router` API and cannot listen to navigator events (focus, tabPress, ...). It can call `useNavigation().setOptions()`, and options set during preload (such as the header title) still apply when the screen opens. The navigation object updates once navigated to.
 - `anchor` is only considered for deep links, not in-app navigation, unless `withAnchor` is set. A missing back button when testing deep links is often fixed by setting an `anchor`.
 - Some parameters are reserved for internal use by Expo Router and React Navigation (see URL parameters guide). In SDK 58, `screen`, `params`, and `initial` are ordinary user parameters (SDK 57 to 58 migration guide).
 - Parameters not matching a dynamic segment name are equivalent to query parameters.
 - Expo Router is file-based and built on React Navigation; its `Link` and `useRouter` differ from the same-named APIs in react-router and tanstack-router.
-- Source: https://docs.expo.dev/router/basics/navigation/ (docs/pages/router/basics/navigation.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
+- Source: https://docs.expo.dev/router/basics/navigation/ (docs/pages/router/basics/navigation.mdx at main commit 6c77f16 (retrieved 2026-12-23)).
 
 ## Related
 

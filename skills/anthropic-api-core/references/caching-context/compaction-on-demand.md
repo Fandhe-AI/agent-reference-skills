@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand / last verified: 2026-12-23 -->
 
 # Compaction on demand
 
@@ -7,18 +7,34 @@ Your application decides when a conversation is summarized: send one request wit
 ## Signature / Usage
 
 ```python
+from anthropic.types.beta import BetaMessageParam
+
+client = anthropic.Anthropic()
+
+history: list[BetaMessageParam] = [
+    {
+        "role": "user",
+        "content": "I am building a recipe app. Help me name the main entities in the data model.",
+    },
+    {
+        "role": "assistant",
+        "content": "Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe.",
+    },
+    {"role": "user", "content": "Good. Now suggest field names for Recipe."},
+]
+
 response = client.beta.messages.create(
-    model="claude-opus-5-5",
-    # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-    max_tokens=4096,
+    model="claude-opus-5-6",
+    # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+    max_tokens=16000,
     betas=["compact-2026-09-04"],
     messages=history,
     compaction={"type": "summarize"},
 )
-if response.stop_reason == "compaction":
-    history = [{"role": "assistant", "content": response.content}]
-# otherwise keep history (see Failure stop_reason values)
+print(f"Stop reason: {response.stop_reason}")
 ```
+
+Check `stop_reason`: only `"compaction"` returns a block; otherwise keep your history (see the table below).
 
 ## Options / Props
 
@@ -51,6 +67,9 @@ Response block: `{"type": "compaction", "content": "<summary>", "signature": "..
 
 ## Notes
 
+- `max_tokens` caps the whole call including thinking. Claude Opus 5.6 writes long summaries: allow at least 16,000, and at least 64,000 with streaming at `xhigh` / `max` effort.
+- On Claude Opus 5.6 and Sonnet 5.6, the default summarization prompt leaves out values that the system prompt or system messages say not to reveal (and keeps the rule protecting them); give the same instruction in custom `instructions`. A summary can still contain confidential values, so do not show it to end users.
+- Source: https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand (retrieved 2026-12-23)
 - Send the beta header on the compaction request and on every later request that carries the block. You can't combine `compaction` with `context_management` on one request.
 - Send the same `system` and `tools` as the rest of the conversation. The summarizer reads them but never runs a tool; the response carries no thinking.
 - Rejected on a compaction request: unanswered trailing tool call, `stop_sequences`, structured-output `output_config.format`, and `tool_choice` of type `any` or `tool`. The conversation must still fit the context window.
@@ -62,7 +81,7 @@ Response block: `{"type": "compaction", "content": "<summary>", "signature": "..
 - Python: use `client.beta.messages`; when serializing blocks yourself use `to_dict()` or `model_dump(exclude_none=True)` (plain `model_dump()` adds `citations: null` / `text: null` and is rejected).
 - The SDK tool runner can send the compaction request: call `compact_before_next_turn()` (TypeScript / Java / PHP: `compactBeforeNextTurn()`; C# / Go: `CompactBeforeNextTurn()`). Create the runner with the `compact-2026-09-04` beta. The runner refuses to compact while its `context_management` has a compaction edit. SDKs before Python 1.8.0, TypeScript 0.128.0, C# 12.50.0, Go 1.75.0, Java 2.65.0 send disallowed parameters on the compaction request (400).
 - Interactions: threshold compaction (`compact_20260112`) can't run on a request that carries a signed block; `cache_control` on the block places a breakpoint after the summary; `role: "system"` messages inside the summarized range are summarized too (restate instructions / per-message effort in a new `system` message after the next `user` turn); do not send `output_config.task_budget.remaining` with `compaction` or with the block (400); images, documents, `container_upload` blocks and fetched URLs in summarized messages are lost.
-- Supported models (per the page's feature metadata): `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-sonnet-4-6`, `claude-haiku-5-5`. Check per model via the Models API `capabilities.compaction` (with the beta header). Platforms (beta): Claude API, Claude Platform on AWS, Google Cloud, Microsoft Foundry.
+- Supported models: Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.6, Opus 5.5, Opus 5, Opus 4.8, Opus 4.7, Opus 4.6, Sonnet 5.6, Sonnet 5.5, Sonnet 5, Sonnet 4.6, Haiku 5.5 (Bedrock and other platform lists differ; Mythos Preview per the Models API). Check per model via the Models API `capabilities.compaction` (with the beta header). Platforms (beta): Claude API, Claude Platform on AWS, Amazon Bedrock (`bedrock-runtime` via InvokeModel, beta sent in the request body), Google Cloud, Microsoft Foundry.
 - Distinct from threshold compaction (`compact-2026-01-12`, `context_management.edits`): there the API summarizes automatically and the block follows the messages it summarizes (the API drops earlier content for you); here the block goes first and you remove the summarized messages.
 
 ## Related

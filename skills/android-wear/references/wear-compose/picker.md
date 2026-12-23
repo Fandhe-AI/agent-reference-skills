@@ -82,6 +82,8 @@ DatePicker(initialDate = LocalDate.now(), onDatePicked = { date -> /* use date *
 - `DatePicker` / `TimePicker` are full-screen, opinionated compositions of `PickerGroup`; for custom prebuilt pickers beyond these, Google recommends the Horologist library (`google/horologist`).
 - Responsive breakpoint at 225 dp screen width changes column font size and gap between columns.
 - Package: `androidx.wear.compose.material3` (artifact `androidx.wear.compose:compose-material3`).
+- Next version (1.8.0-beta01, API locked, not available in the stable release): adds `DurationPicker` for selecting a duration, and deprecates `TimePickerType.MinutesSeconds` in favor of `DurationPicker` with `DurationPickerType.MinutesSeconds`.
+- Source: https://developer.android.com/jetpack/androidx/releases/wear-compose (retrieved 2026-12-23)
 
 ## Related
 

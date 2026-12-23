@@ -87,7 +87,9 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 
 詳細なディレクトリ構成（`.claude/` の Agent・Rule・ワークフロースキル、`skills/` のスキル構造）は [CLAUDE.md](CLAUDE.md) の「Repository Structure」を参照。
 
-## スキル一覧（全 152 スキル）
+## スキル一覧（全 235 スキル）
+
+`aws-*` と `gcp-*` は下の表に載せていない。全スキルの名前は [docs/skills-list.md](docs/skills-list.md) を参照。
 
 ### Apple プラットフォーム
 
@@ -196,6 +198,9 @@ opencode-usage は OpenCode 本体の利用（設定・権限・セッション�
 | [google-gemini-api](skills/google-gemini-api/) | Google Gemini API (ai.google.dev) — Interactions API, generateContent, Google GenAI SDK, Live API, Managed Agents, function calling / grounding, Veo / Nano Banana, Batch API |
 | [google-gemini-cli](skills/google-gemini-cli/) | Google Gemini CLI v0.72.1 — gemini コマンド, settings.json, GEMINI.md, extensions, Agent Skills, MCP, hooks, headless, ACP, sandbox, policy engine |
 | [google-antigravity](skills/google-antigravity/) | Google Antigravity (Gemini CLI の後継) — agy CLI, Antigravity App, Python SDK (google-antigravity), IDE 拡張, rules / skills / subagents / hooks / MCP / plugins, Gemini CLI からの移行 |
+| [firebase-auth-ai](skills/firebase-auth-ai/) | Firebase Authentication — Web JS SDK / Admin Node.js SDK, signInWithPopup, onAuthStateChanged, verifyIdToken, custom claims, session cookie, blocking functions, TOTP MFA |
+| [firebase-data](skills/firebase-data/) | Firebase データ系 — Cloud Firestore（Web modular / Admin Node.js / Firebase CLI）, onSnapshot, runTransaction, Security Rules テスト, Cloud Functions トリガー |
+| [firebase-hosting-functions](skills/firebase-hosting-functions/) | Cloud Functions for Firebase (2nd gen, Node.js) — onCall, onDocumentCreated, onObjectFinalized, defineSecret, httpsCallable, firebase deploy, エミュレーター, 1st gen からの移行 |
 
 ### xAI / Meta プラットフォーム
 
@@ -209,12 +214,13 @@ xai-grok-api はモデル推論 API（api.x.ai）、xai-grok-build は grok コ�
 
 ### Cloudflare プラットフォーム
 
-cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI・設定ファイル・テスト、製品別スキル（storage / stateful / pages / ai / sandbox-containers / agents）は各製品の API と概念を担当。Upstash・Supabase・Vercel・Docker 本体は各スキルが担当。
+cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI・設定ファイル・テスト、cloudflare-cli は cf コマンド、製品別スキル（storage / stateful / pages / ai / sandbox-containers / agents）は各製品の API と概念を担当。Upstash・Supabase・Vercel・Docker 本体は各スキルが担当。
 
 | スキル | 説明 |
 | -------- | ------ |
 | [cloudflare-workers](skills/cloudflare-workers/) | Cloudflare Workers ランタイム — fetch / scheduled / tail handler, waitUntil, WorkerEntrypoint RPC, service bindings, compatibility flags, static assets, framework guides |
 | [cloudflare-wrangler](skills/cloudflare-wrangler/) | Wrangler CLI v4 — dev / deploy / versions / tail / secret / types, wrangler.jsonc, @cloudflare/vite-plugin, @cloudflare/vitest-plugin, Miniflare, gradual deployments, Workers Builds |
+| [cloudflare-cli](skills/cloudflare-cli/) | Cloudflare CLI (cf 1.x) — cf init / dev / build / deploy, cf auth login, cf migrate（Wrangler からの移行）, cloudflare.config.ts, zones / dns records |
 | [cloudflare-storage](skills/cloudflare-storage/) | Workers KV / D1 / R2 / Hyperdrive — KVNamespace, D1Database, read replication, R2Bucket multipart, S3 互換 API, 接続プール |
 | [cloudflare-stateful](skills/cloudflare-stateful/) | Durable Objects / Queues / Workflows — ctx.storage SQL, alarms, WebSocket hibernation, DLQ, WorkflowEntrypoint, step.do |
 | [cloudflare-pages](skills/cloudflare-pages/) | Cloudflare Pages — Pages Functions, `_routes.json`, `_headers` / `_redirects`, preview deployments, Direct Upload（新規は Workers 推奨） |
@@ -224,12 +230,13 @@ cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI
 
 ### AI / LLM 横断
 
-mcp-spec はプロトコル仕様そのもの、ホスト側の MCP 設定・SDK は `anthropic-*` / `openai-*` の各スキルが担当。vercel-ai-sdk はプロバイダー API のアダプター層で、生 API は各プロバイダーのスキルが担当。cursor-pstack は Cursor の pstack プラグインの原文を commit 固定で収録し、Claude Code / Codex / OpenCode 本体の仕様は各スキルが担当。
+mcp-spec はプロトコル仕様そのもの、mcp-sdk は MCP 公式 SDK、ホスト側の MCP 設定・各社 SDK は `anthropic-*` / `openai-*` の各スキルが担当。vercel-ai-sdk はプロバイダー API のアダプター層で、生 API は各プロバイダーのスキルが担当。cursor-pstack は Cursor の pstack プラグインの原文を commit 固定で収録し、Claude Code / Codex / OpenCode 本体の仕様は各スキルが担当。
 
 | スキル | 説明 |
 | -------- | ------ |
 | [cursor-pstack](skills/cursor-pstack/) | Cursor の pstack プラグイン原典 (commit 6e5454d・v0.15.51) — poteto-mode, playbook 22 本, principle 24 件, swarm / arena / interrogate 等 34 スキル, pstack guide, poteto-agent / comment-sicko, README, Claude Code adapter |
 | [mcp-spec](skills/mcp-spec/) | Model Context Protocol 仕様 (2026-07-28) — JSON-RPC, tools / resources / prompts, Streamable HTTP, authorization, MCP Apps (ui://), MCP Registry |
+| [mcp-sdk](skills/mcp-sdk/) | MCP 公式 TypeScript SDK v2 — @modelcontextprotocol/server / client, McpServer, registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler |
 | [vercel-ai-sdk](skills/vercel-ai-sdk/) | Vercel AI SDK v7 — generateText / streamText, ToolLoopAgent, createMCPClient, useChat, embed, AI Gateway, `@ai-sdk/*` プロバイダー |
 
 ### フレームワーク / ライブラリ
@@ -244,6 +251,7 @@ mcp-spec はプロトコル仕様そのもの、ホスト側の MCP 設定・SDK
 | [tanstack-query](skills/tanstack-query/) | TanStack Query (React Query) v5 — useQuery, useMutation, useInfiniteQuery, QueryClient, invalidateQueries, SSR / hydration |
 | [tanstack-table](skills/tanstack-table/) | TanStack Table (React Table) v9 — ヘッドレステーブル, useTable, tableFeatures, sorting / filtering / pagination, v8 移行 |
 | [tanstack-virtual](skills/tanstack-virtual/) | TanStack Virtual — React 仮想スクロール, useVirtualizer, useWindowVirtualizer, 動的計測, infinite scroll |
+| [tanstack-form](skills/tanstack-form/) | TanStack Form v1 — ヘッドレス型安全フォーム, useForm, form.Field, validators, useAppForm / createFormHook, Standard Schema, SSR |
 | [react-hook-form](skills/react-hook-form/) | React Hook Form v7 — useForm, register, Controller, バリデーション |
 | [react-flow](skills/react-flow/) | React Flow — ノード, エッジ, カスタムノード, レイアウト |
 | [chakra-ui](skills/chakra-ui/) | Chakra UI v3 — コンポーネント, テーマ, レシピ, スタイルプロップ |
@@ -309,6 +317,7 @@ react-native / expo / flutter / kotlin-multiplatform のネイティブ側 API �
 | -------- | ------ |
 | [threejs](skills/threejs/) | Three.js — WebGL / WebGPU 3D グラフィックス, Scene, Mesh, Material, Loader |
 | [react-three-fiber](skills/react-three-fiber/) | React Three Fiber (R3F) v9 — three.js 用 React レンダラー, Canvas, useFrame / useThree / useLoader, extend, pointer イベント |
+| [react-three-drei](skills/react-three-drei/) | Drei (@react-three/drei v10) — React Three Fiber 用ヘルパー集, CameraControls, ScrollControls, PivotControls, Text / Text3D, useAnimations |
 | [blender](skills/blender/) | Blender — Python API (bpy / bmesh), モデリング, レンダリング, add-on, MCP Server |
 | [cadquery](skills/cadquery/) | CadQuery — Python 製 3D CAD スクリプティング, Workplane, Sketch, Assemblies |
 | [motion](skills/motion/) | Motion (旧 Framer Motion) — animate, scroll, gestures, layout, hooks |

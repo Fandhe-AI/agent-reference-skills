@@ -43,6 +43,7 @@ jobs:
       message: string # optional
       refresh_ad_hoc_provisioning_profile: boolean # optional
     hooks:
+      after_checkout: step[]
       before_install_node_modules: step[]
       after_install_node_modules: step[]
 
@@ -90,7 +91,161 @@ jobs:
 | message | string | Message attached to the build (`--message` of `eas build`) |
 | refresh_ad_hoc_provisioning_profile | boolean | Refresh the managed ad hoc provisioning profile before an iOS internal build (`--refresh-ad-hoc-provisioning-profile`) |
 
-Outputs: `build_id`, `app_build_version`, `app_identifier`, `app_version`, `channel`, `distribution` (`internal` or `store`), `fingerprint_hash`, `git_commit_hash`, `platform`, `profile`, `runtime_version`, `sdk_version`, `simulator`. Hooks: `before_install_node_modules`, `after_install_node_modules`. Environment variables come from the `env` of the eas.json profile, pulled from Expo Services environment variables. Prerequisite: eas.json contains the profile and signing credentials are configured (`eas credentials:configure-build -p <platform> -e <profile>`).
+Outputs: `build_id`, `app_build_version`, `app_identifier`, `app_version`, `channel`, `distribution` (`internal` or `store`), `fingerprint_hash`, `git_commit_hash`, `platform`, `profile`, `runtime_version`, `sdk_version`, `simulator`. Hooks: `after_checkout`, `before_install_node_modules`, `after_install_node_modules`. Environment variables come from the `env` of the eas.json profile, pulled from Expo Services environment variables. Prerequisite: eas.json contains the profile and signing credentials are configured (`eas credentials:configure-build -p <platform> -e <profile>`).
+
+### Build a Gradle project (`builder: gradle`)
+
+Set `builder: gradle` to build an Android app, such as an app written in Kotlin, from its Gradle project with the wrapper in your repository (commit **gradlew** and **gradle/wrapper**). The job takes its settings from `params` instead of a build profile and does not need **eas.json**, **package.json**, or an app config. It needs a workflow file in **.eas/workflows** at the base directory and a project on expo.dev (`eas workflow:run` without a linked repository also needs a **package.json** and an app config that contains the project ID).
+
+```yaml
+jobs:
+  build_android:
+    type: build
+    runs_on: linux-medium | linux-large # optional
+    image: string # optional - see https://docs.expo.dev/build-reference/infrastructure/ for a list of available images.
+    params:
+      platform: android # required
+      builder: gradle # required
+      distribution: store | internal # optional - default: store
+      credentials: remote | none # optional - default: remote
+      app_identifier: string # required for builds with credentials: remote
+      keystore_name: string # optional - for builds with credentials: remote
+      project_directory: string # optional
+      gradle_command: string # optional
+      application_archive_path: string # optional
+      auto_increment: boolean # optional
+      message: string # optional
+    hooks:
+      after_checkout: step[] # optional - steps to run after the job checks out your project.
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| platform | string | Required. `android` |
+| builder | string | Required. `gradle` |
+| distribution | string | `store` (default, Android App Bundle for Google Play) or `internal` (APK installed on devices directly) |
+| credentials | string | `remote` (default): sign with the keystore stored for `app_identifier`; `none`: your project signs |
+| app_identifier | string | Application ID. Required with `credentials: remote`; the job checks that the built app has this ID |
+| keystore_name | string | `credentials: remote` only. Name of the build credentials whose keystore signs the build; default build credentials of `app_identifier` |
+| project_directory | string | Directory that holds the Gradle wrapper, relative to the base directory (start with `/` for the repository root) |
+| gradle_command | string | Tasks and flags passed to the Gradle wrapper, such as `:app:bundleRelease` |
+| application_archive_path | string | Path or glob of the **.apk** / **.aab** files, relative to `project_directory` |
+| auto_increment | boolean | Whether the job sets the version code. Default `true` for `store`, `false` for `internal` |
+| message | string | Message attached to the build |
+
+- Default Gradle command: `bundleRelease` for `store`; `assembleRelease` for `internal` with `credentials: remote`; `assembleDebug` for `internal` with `credentials: none`.
+- A build job builds one application: every artifact must have the same application ID. The default tasks build every application module and product flavor; if they have their own IDs, set `gradle_command` to one module and variant (such as `:app:bundlePaidRelease`).
+- Artifacts: every **.apk** and **.aab** in any **build/outputs** directory under `project_directory`, unless `application_archive_path` is set. Several artifacts are uploaded as one **.tar.gz**, and a later job takes only one file from it.
+- Signing with `credentials: remote`: add the application identifier and the Android upload keystore (**.jks** / **.p12**) on the project's Credentials page. The stored keystore signs in place of your project's signing configuration.
+- Version code: the job adds one to the larger of the project's version code and the last number stored by Expo Services (a first build with version code 1 keeps 1). It does not read Google Play, and your repository stays unchanged.
+- Environment variables: `production` for `store` builds, `preview` for `internal`; override with the job's `environment`.
+- Outputs: `build_id`, `app_build_version`, `app_identifier`, `app_version`, `distribution`, `git_commit_hash`, `platform`.
+- Hook: `after_checkout` only; its steps run before the first Gradle command (for example to create a signing file such as **keystore.properties**; with `credentials: remote` it can hold placeholder values).
+- With `credentials: none`, Gradle signs a debug APK with a debug key. For a signed release build, upload the keystore as a file environment variable `ANDROID_KEYSTORE`, create `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, and `ANDROID_KEY_PASSWORD` in the same environment, and read them with `System.getenv` (the release build then fails wherever the four variables are missing):
+
+```kotlin
+android {
+  signingConfigs {
+    create("release") {
+      storeFile = System.getenv("ANDROID_KEYSTORE")?.let { file(it) }
+      storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+      keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+      keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+    }
+  }
+  buildTypes {
+    release {
+      signingConfig = signingConfigs.getByName("release")
+    }
+  }
+}
+```
+
+Debug APK on pull requests (no stored keystore needed):
+
+```yaml
+name: Build Android debug app
+
+on:
+  pull_request:
+    branches: ['main']
+
+jobs:
+  build_android_debug:
+    name: Build Android debug app
+    type: build
+    params:
+      platform: android
+      builder: gradle
+      distribution: internal
+      credentials: none
+```
+
+### Build an Xcode project (`builder: xcode`)
+
+Set `builder: xcode` to build an iOS app, such as an app written in Swift, from its Xcode project. Like the Gradle form, it needs no **eas.json**, **package.json**, or app config, but it needs a **shared** scheme (commit the **.xcscheme** file) and, for `store` and `internal` builds, a distribution certificate and provisioning profile stored for the project. A simulator build needs no credentials.
+
+```yaml
+jobs:
+  build_ios:
+    type: build
+    runs_on: macos-medium | macos-large # optional
+    image: string # optional - see https://docs.expo.dev/build-reference/infrastructure/ for a list of available images.
+    params:
+      platform: ios # required
+      builder: xcode # required
+      distribution: store | internal | simulator # optional - default: store
+      app_identifier: string # required for store and internal builds
+      project_directory: string # optional
+      xcode_project_file: string # optional
+      xcode_scheme: string # optional
+      xcode_configuration: string # optional
+      enterprise_provisioning: adhoc | universal # optional - for internal builds
+      auto_increment: boolean # optional
+      message: string # optional
+    hooks:
+      after_checkout: step[] # optional - steps to run after the job checks out your project.
+```
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| platform | string | Required. `ios` |
+| builder | string | Required. `xcode` |
+| distribution | string | `store` (default), `internal` (ad hoc or enterprise), or `simulator` |
+| app_identifier | string | Bundle identifier. Required for `store` and `internal` builds, which are signed with the credentials stored for it |
+| project_directory | string | Directory that holds the Xcode project, relative to the base directory (start with `/` for the repository root) |
+| xcode_project_file | string | **.xcworkspace** or **.xcodeproj** to build, relative to `project_directory` |
+| xcode_scheme | string | Shared scheme to build |
+| xcode_configuration | string | Build configuration |
+| enterprise_provisioning | string | `internal` only: `adhoc` or `universal`, when both kinds of credentials are stored for one identifier |
+| auto_increment | boolean | Whether the job sets the build number. Default `true` for `store`, `false` otherwise |
+| message | string | Message attached to the build |
+
+- Detection: the job runs `pod install` if there is a **Podfile**; builds the **.xcworkspace**, or the **.xcodeproj** without a workspace (set `xcode_project_file` when there are several); takes the first matching shared scheme by name and the configuration of its **Archive** action (the **Run** action for simulator builds).
+- Signing: add the distribution type, the **.p12** certificate and password, and the **.mobileprovision** profile on the Credentials page; add credentials with the same distribution type for every other target that needs a profile (such as a widget extension).
+- Build number: the job adds one to the larger of the project's number and the last stored one (the last component of `1.2.3`; a first build with 1 keeps 1).
+- Environment variables: `production` for `store` builds, `preview` for other builds.
+- Outputs: same names as the Gradle form; a simulator build reports `distribution` `internal` and sets `simulator` to `true`.
+- Hook: `after_checkout` only; runs before `pod install` and project detection (prepare or generate the Xcode project).
+
+iOS Simulator build on pull requests:
+
+```yaml
+name: Build iOS Simulator app
+
+on:
+  pull_request:
+    branches: ['main']
+
+jobs:
+  build_ios_simulator:
+    name: Build iOS Simulator app
+    type: build
+    params:
+      platform: ios
+      builder: xcode
+      distribution: simulator
+```
 
 ### Deploy (`type: deploy`, Expo Hosting)
 
@@ -422,8 +577,9 @@ Hooks: `after_checkout`, `before_install_node_modules`, `after_install_node_modu
 - Maestro tests are alpha per the official page.
 - General hook syntax (`jobs.<job_id>.hooks`) is in the syntax page. Custom builds are described in the official Custom builds docs.
 - The Email example is a verbatim fragment from the official page: `needs.build_ios_simulator` refers to a `build_ios_simulator` job defined elsewhere in the same workflow, so `send_email` must list it under `needs` (and use `after` with a failure condition if the email is only a failure notification) when assembled into a full workflow.
+- For Gradle and Xcode builds, only one example each is reproduced; the official page also has Google Play Store, internal distribution, product flavor, and Apple App Store examples.
 - Only the syntax, parameters, outputs, and hooks sections are reproduced; the official page also has example workflows for each job (build with environment variables, deploy on merges, get-build lookups, Slack Block Kit, GitHub comment modes, approval flows, fingerprint with repack).
-- Source: https://docs.expo.dev/eas/workflows/pre-packaged-jobs/ (docs/pages/eas/workflows/pre-packaged-jobs.mdx at main commit baaa7e6 (retrieved 2026-12-10)). The Email job, Maestro `maestro_version` defaults, update `branch` default, and the require-approval 30-day window come from this page.
+- Source: https://docs.expo.dev/eas/workflows/pre-packaged-jobs/ (docs/pages/eas/workflows/pre-packaged-jobs.mdx at main commit 6c77f16 (retrieved 2026-12-23)). The Email job, Maestro `maestro_version` defaults, update `branch` default, and the require-approval 30-day window come from this page.
 
 ## Related
 

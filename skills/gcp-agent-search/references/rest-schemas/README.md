@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Discovery Engine API (discoveryengine) | 1688 schemas | [discoveryengine/README.md](./discoveryengine/README.md) |
+| Discovery Engine API (discoveryengine) | 1692 schemas | [discoveryengine/README.md](./discoveryengine/README.md) |

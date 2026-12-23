@@ -1,12 +1,10 @@
-<!-- source: https://platform.claude.com/docs/en/build-with-claude/batch-processing / last verified: 2026-08-07 -->
+<!-- source: https://platform.claude.com/docs/en/build-with-claude/batch-processing / last verified: 2026-12-23 -->
 
 # Batch Processing
 
 Create a Message Batch with multiple requests, poll until it ends, then stream and match results by `custom_id`.
 
 ```python
-import time
-
 from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
 from anthropic.types.messages.batch_create_params import Request
 
@@ -17,38 +15,70 @@ message_batch = client.messages.batches.create(
         Request(
             custom_id="my-first-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
-                messages=[{"role": "user", "content": "Hello, world"}],
+                messages=[
+                    {
+                        "role": "user",
+                        "content": "Hello, world",
+                    }
+                ],
             ),
         ),
         Request(
             custom_id="my-second-request",
             params=MessageCreateParamsNonStreaming(
-                model="claude-opus-5-5",
+                model="claude-opus-5-6",
                 max_tokens=1024,
-                messages=[{"role": "user", "content": "Hi again, friend"}],
+                messages=[
+                    {
+                        "role": "user",
+                        "content": "Hi again, friend",
+                    }
+                ],
             ),
         ),
     ]
 )
 
-# Poll until processing has ended
+print(message_batch)
+```
+
+```python
+import time
+
+client = anthropic.Anthropic()
+
+MESSAGE_BATCH_ID = "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d"
+
+message_batch = None
 while True:
-    message_batch = client.messages.batches.retrieve(message_batch.id)
+    message_batch = client.messages.batches.retrieve(MESSAGE_BATCH_ID)
     if message_batch.processing_status == "ended":
         break
-    time.sleep(60)
 
-# Stream results in memory-efficient chunks, matching by custom_id
-for result in client.messages.batches.results(message_batch.id):
-    match result.result.type:
+    print(f"Batch {MESSAGE_BATCH_ID} is still processing...")
+    time.sleep(60)
+print(message_batch)
+```
+
+```python
+client = anthropic.Anthropic()
+
+# Stream results file in memory-efficient chunks, processing one at a time
+for result in client.messages.batches.results(
+    "msgbatch_01HkcTjaV5uDC8jWR4ZsDV8d",
+):
+    outcome = result.result
+    match outcome.type:
         case "succeeded":
             print(f"Success! {result.custom_id}")
         case "errored":
-            if result.result.error.error.type == "invalid_request_error":
+            if outcome.error.error.type == "invalid_request_error":
+                # Request body must be fixed before re-sending request
                 print(f"Validation error {result.custom_id}")
             else:
+                # Request can be retried directly
                 print(f"Server error {result.custom_id}")
         case "expired":
             print(f"Request expired {result.custom_id}")
@@ -56,7 +86,7 @@ for result in client.messages.batches.results(message_batch.id):
 
 ## Notes
 
-- Each `custom_id` must match `^[a-zA-Z0-9_-]{1,64}$` and is the only reliable way to correlate a result with its request — results can come back in any order.
+- Each `custom_id` must match `^[a-zA-Z0-9_-]{1,64}$` and is the only reliable way to correlate a result with its request — results can come back in any order. The batch ID in the polling and results examples is a placeholder: use the `id` of the batch you created.
 - A batch's `processing_status` starts as `in_progress` and moves to `ended`; most batches finish within an hour, but results are only guaranteed after 24 hours (the batch's hard expiration).
 - Batch pricing is 50% of standard Messages API pricing; `stream: true`, `speed` (fast mode), and `max_tokens: 0` (cache pre-warming) are rejected inside a batch request.
 - Batch requests support the same `cache_control` blocks as synchronous requests — put identical cache blocks in every request in the batch to raise the odds of cache hits (typically 30-98%, best-effort due to concurrent processing).

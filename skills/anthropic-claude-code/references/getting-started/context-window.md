@@ -30,8 +30,10 @@ An interactive simulation of how Claude Code's context window fills during a ses
 - Path-scoped rules load automatically alongside matching files as Claude works; a `PostToolUse` hook can fire after edits and feed output back via `additionalContext`.
 - A subagent handling a follow-up keeps its large file reads in its own context window; only the summary and a small metadata trailer return to the main conversation.
 - `/compact` replaces conversation history with a structured summary; most startup content reloads automatically (see the compaction table above).
-- Auto-compact window: 100K-1M tokens, settable via `/autocompact`, the `--autocompact` flag, or `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (highest precedence). Fable 5.1, Fable 5, Sonnet 5 and later, Haiku 5.5, Opus 4.6+, and Sonnet 4.6 support a 1M token context window (see model-config.md).
+- Auto-compact window: 100K tokens or more (capped at the model's context window), settable via `/autocompact`, the `--autocompact` flag, or `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (highest precedence). Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6+, and Sonnet 4.6 support a 1M token context window. On current native-1M models the default `auto` window is 400K, not 1M (`/autocompact 1M` to use the full window; see model-config.md).
 - As of v2.1.198, the compaction summarization request inherits your session's extended thinking configuration: it reasons with thinking enabled when your session has it enabled and stays off otherwise. Thinking affects only how the summary is produced; your session settings are unchanged afterward.
+- After compaction, on v2.1.345 or later Claude gets the paths of up to five of the most recently modified files that it read or edited, so it can read them again.
+- Source: https://code.claude.com/docs/en/context-window.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
 
 ## Related
 

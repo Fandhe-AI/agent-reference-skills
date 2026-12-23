@@ -5,7 +5,7 @@ source:
   - https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha
 ---
 
-# Discovery Engine API REST API (discoveryengine) (part 4/4)
+# Discovery Engine API REST API (discoveryengine) (part 4/5)
 
 ## Signature / Usage
 
@@ -130,30 +130,6 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Updates the User Store.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: [`GoogleCloudDiscoveryengineV1UserStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1userstore), [`GoogleCloudDiscoveryengineV1betaUserStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betauserstore), [`GoogleCloudDiscoveryengineV1alphaUserStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphauserstore); Response: [`GoogleCloudDiscoveryengineV1UserStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1userstore), [`GoogleCloudDiscoveryengineV1betaUserStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betauserstore), [`GoogleCloudDiscoveryengineV1alphaUserStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphauserstore)
-
-### `discoveryengine.projects.locations.userStores.userAvailabilities.batchUpdate`
-
-- Versions: v1alpha
-- `POST https://discoveryengine.googleapis.com/v1alpha/{+parent}/userAvailabilities:batchUpdate`
-- Updates multiple UserAvailabilitys.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesRequest`; Response: `GoogleCloudDiscoveryengineV1alphaBatchUpdateUserAvailabilitiesResponse`
-
-### `discoveryengine.projects.locations.userStores.userAvailabilities.list`
-
-- Versions: v1alpha
-- `GET https://discoveryengine.googleapis.com/v1alpha/{+parent}/userAvailabilities`
-- Lists the UserAvailabilitys.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: `GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse`
-
-### `discoveryengine.projects.locations.userStores.userAvailability.update`
-
-- Versions: v1alpha
-- `POST https://discoveryengine.googleapis.com/v1alpha/{+parent}/userAvailability:update`
-- Updates a UserAvailability.
-- Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: `GoogleCloudDiscoveryengineV1alphaUpdateUserAvailabilityRequest`; Response: `GoogleCloudDiscoveryengineV1alphaUserAvailability`
 
 ### `discoveryengine.projects.locations.userStores.userLicenses.export`
 
@@ -334,27 +310,6 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Immutable. The full resource name of the User Store, in the format of `projects/{project}/locations/{location}/userStores/{user_store}`. This field must be a UTF-8 encoded string with a length limit of 1024 characters. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/userStores/{userStoresId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to update. |
 
-### `discoveryengine.projects.locations.userStores.userAvailabilities.batchUpdate` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent UserStore resource name, format: `projects/{project}/locations/{location}/userStores/{user_store_id}`. |
-
-### `discoveryengine.projects.locations.userStores.userAvailabilities.list` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent UserStore resource name, format: `projects/{project}/locations/{location}/userStores/{user_store_id}`. |
-| `filter` | query | string | no | Optional. Filter for the list request. Supported fields (only `user_principal` is supported for now): \* `user_principal` (will be normalized for matching) Examples: \* `user_principal = "user1@example.com"` to list user availability for `user1@example.com`. |
-| `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. If this field is negative, an INVALID_ARGUMENT error is returned. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListUserAvailabilities` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListUserAvailabilities` must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDiscoveryengineV1alphaListUserAvailabilitiesResponse`); pass its value as `pageToken`. |
-
-### `discoveryengine.projects.locations.userStores.userAvailability.update` parameters
-
-| Parameter | In | Type | Required | Description |
-|---|---|---|---|---|
-| `parent` | path | string | yes | Required in the URL (corrected from the Discovery document, which begins with "Optional."; see Notes). The parent UserStore resource name, format: `projects/{project}/locations/{location}/userStores/{user_store_id}`. |
-
 ### `discoveryengine.projects.locations.userStores.userLicenses.export` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -417,7 +372,6 @@ Authorization: Bearer ACCESS_TOKEN
 - Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1.json, v1beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1beta.json, v1alpha (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discoveryengine.v1alpha.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/discoveryengine/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `parent` in `discoveryengine.projects.locations.userStores.userAvailability.update`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `discoveryengine.projects.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
 - Corrected from the Discovery document: the description of `parent` in `discoveryengine.projects.locations.userEvents.import` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery documents (`discoveryengine` v1 revision 20261106, v1beta revision 20261106, v1alpha revision 20261106) each list 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
