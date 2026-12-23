@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 ---
 
 # Amazon QuickSight data types (quicksight) (part 7/13)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `quicksight`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L7976-L7986 (shape `BodySectionRepeatPageBreakConfiguration`, lines 7976-7986 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L7976-L7986 (shape `BodySectionRepeatPageBreakConfiguration`, lines 7976-7986 of the model file, verbatim):
 
 ```json
     "com.amazonaws.quicksight#BodySectionRepeatPageBreakConfiguration": {
@@ -264,7 +264,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `CustomValuesConfiguration` | [CustomValuesConfiguration](shapes-2.md#customvaluesconfiguration) | no |  | The configuration of custom values for destination parameter in `DestinationParameterValueConfiguration`. |
+| `CustomValuesConfiguration` | [CustomValuesConfiguration](shapes-13.md#customvaluesconfiguration) | no |  | The configuration of custom values for destination parameter in `DestinationParameterValueConfiguration`. |
 | `SelectAllValueOptions` | [SelectAllValueOptions](shapes-7.md#selectallvalueoptions) | no |  | The configuration that selects all options. |
 | `SourceParameterName` | string | no |  | The source parameter name of the destination parameter. |
 | `SourceField` | string | no | length 1..512 | The source field ID of the destination parameter. |
@@ -1085,7 +1085,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AvailabilityStatus` | [DashboardBehavior](shapes-2.md#dashboardbehavior) | no |  | The status of the sheet layout maximization options of a dashbaord. |
+| `AvailabilityStatus` | [DashboardBehavior](shapes-13.md#dashboardbehavior) | no |  | The status of the sheet layout maximization options of a dashbaord. |
 
 ### SheetLayoutGroup
 
@@ -1467,7 +1467,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

@@ -25,6 +25,7 @@ Install-Package MongoDB.Driver                            # MongoDB
 ## Notes
 
 - For enterprise line-of-business apps that access shared data, prefer an authenticated service layer that owns database access. A service boundary centralizes authorization, validation, auditing, versioning, and credential protection.
+- The commands above install the latest stable versions. EF Core 11.0 requires .NET 11; for a .NET 10 project, pass a 10.0.x version with `--version` (see `scripts/install.md`). Source: https://learn.microsoft.com/en-us/ef/core/what-is-new/ (retrieved 2026-12-24)
 - Don't embed shared database credentials or privileged connection strings in a desktop client.
 - Source: https://learn.microsoft.com/en-us/windows/apps/develop/data-access/
 

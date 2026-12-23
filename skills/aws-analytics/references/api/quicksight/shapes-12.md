@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json
 ---
 
 # Amazon QuickSight data types (quicksight) (part 12/13)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `quicksight`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L21459-L21472 (shape `DashboardCustomizationVisualOptions`, lines 21459-21472 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json#L21945-L21958 (shape `DashboardCustomizationVisualOptions`, lines 21945-21958 of the model file, verbatim):
 
 ```json
     "com.amazonaws.quicksight#DashboardCustomizationVisualOptions": {
@@ -207,7 +207,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AdHocFilteringOption` | [AdHocFilteringOption](shapes-2.md#adhocfilteringoption) | no |  | Ad hoc (one-time) filtering option. |
+| `AdHocFilteringOption` | [AdHocFilteringOption](shapes-13.md#adhocfilteringoption) | no |  | Ad hoc (one-time) filtering option. |
 | `ExportToCSVOption` | [ExportToCSVOption](shapes-3.md#exporttocsvoption) | no |  | Export to .csv option. |
 | `SheetControlsOption` | [SheetControlsOption](shapes-7.md#sheetcontrolsoption) | no |  | Sheet controls option. |
 | `VisualPublishOptions` | [DashboardVisualPublishOptions](shapes-3.md#dashboardvisualpublishoptions) | no | deprecated: VisualPublishOptions property will reach its end of standard support in a future release. To perform this action, use ExportWithHiddenFields. | The visual publish options of a visual in a dashboard. |
@@ -1134,7 +1134,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AvailabilityStatus` | [DashboardBehavior](shapes-2.md#dashboardbehavior) | no |  | The availaiblity status of a visual's axis sort options. |
+| `AvailabilityStatus` | [DashboardBehavior](shapes-13.md#dashboardbehavior) | no |  | The availaiblity status of a visual's axis sort options. |
 
 ### VisualCustomActionDefaults
 
@@ -1173,7 +1173,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Status` | [DashboardCustomizationStatus](shapes-2.md#dashboardcustomizationstatus) | no |  | Specifies whether dashboard readers can customize fields for this visual. This option is `ENABLED` by default. |
+| `Status` | [DashboardCustomizationStatus](shapes-13.md#dashboardcustomizationstatus) | no |  | Specifies whether dashboard readers can customize fields for this visual. This option is `ENABLED` by default. |
 | `AdditionalFields` | list<[ColumnIdentifier](shapes-2.md#columnidentifier)> | no | length 0..2500 | The additional dataset fields available for dashboard readers to customize the visual with, beyond the fields already configured on the visual. |
 
 ### VisualHighlightOperation
@@ -1203,7 +1203,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `VisualMenuOption` | [VisualMenuOption](shapes-12.md#visualmenuoption) | no |  | The on-visual menu options for a visual. |
-| `ContextMenuOption` | [ContextMenuOption](shapes-2.md#contextmenuoption) | no |  | The context menu options for a visual. |
+| `ContextMenuOption` | [ContextMenuOption](shapes-13.md#contextmenuoption) | no |  | The context menu options for a visual. |
 
 ### VisualMenuOption
 
@@ -1212,7 +1212,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `AvailabilityStatus` | [DashboardBehavior](shapes-2.md#dashboardbehavior) | no |  | The availaiblity status of a visual's menu options. |
+| `AvailabilityStatus` | [DashboardBehavior](shapes-13.md#dashboardbehavior) | no |  | The availaiblity status of a visual's menu options. |
 
 ### VisualMessageConfiguration
 
@@ -1469,7 +1469,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/quicksight/service/2018-04-01/quicksight-2018-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `DashboardPublishOptions`: `VisualPublishOptions` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "VisualPublishOptions property will reach its end of standard support in a future release. To perform this action, use ExportWithHiddenFields.").
 
 ## Related

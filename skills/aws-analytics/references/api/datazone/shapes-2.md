@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json
 ---
 
 # Amazon DataZone data types (datazone) (part 2/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `datazone`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json#L24175-L24185 (shape `GlossaryUsageRestriction`, lines 24175-24185 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json#L24259-L24269 (shape `GlossaryUsageRestriction`, lines 24259-24269 of the model file, verbatim):
 
 ```json
     "com.amazonaws.datazone#GlossaryUsageRestriction": {
@@ -1466,7 +1466,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `MetadataGenerationRunItem`: `type` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types", since "2025-11-21").
 - Deprecated: members of the data type `MetadataGenerationRunStatus`: `SUBMITTED` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This metadata generation run status is going to be deprecated", since "2025-11-21").
 

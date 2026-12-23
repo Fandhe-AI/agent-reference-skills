@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json
 ---
 
 # Amazon DataZone data types (datazone) (part 4/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `datazone`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json#L42090-L42096 (shape `Unit`, lines 42090-42096 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json#L42253-L42259 (shape `Unit`, lines 42253-42259 of the model file, verbatim):
 
 ```json
     "com.amazonaws.datazone#Unit": {
@@ -654,6 +654,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `managedEndpointArn` | string | no | length ..2048 | The managed endpoint ARN of the EMR on EKS cluster. |
 | `managedEndpointCredentials` | [ManagedEndpointCredentials](shapes-2.md#managedendpointcredentials) | no | sensitive | The managed endpoint credentials of the EMR on EKS cluster. |
 
+### SubscribedLocation
+
+- Kind: structure
+- The Amazon Web Services account and Region in which a subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `accountId` | string | yes | pattern `^\d{12}$` | The ID of the Amazon Web Services account in which the subscription grant is fulfilled. |
+| `region` | string | yes | pattern `^[a-z]{2}-[a-z]{4,10}-\d$` | The Amazon Web Services Region in which the subscription grant is fulfilled. |
+
 ### SubscribedPrincipal
 
 - Kind: union
@@ -694,6 +704,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `grantedEntity` | [GrantedEntity](shapes-2.md#grantedentity) | yes |  | The entity to which the subscription is granted. |
 | `status` | [SubscriptionGrantOverallStatus](shapes-3.md#subscriptiongrantoverallstatus) | yes |  | The status of the subscription grant. |
 | `assets` | list<[SubscribedAsset](shapes-3.md#subscribedasset)> | no |  | The assets included in the subscription grant. |
+| `subscribedPrincipal` | [SubscribedPrincipal](shapes-4.md#subscribedprincipal) | no |  | The principal that has the subscription grant. |
+| `subscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | no |  | The location in which the subscription grant is fulfilled. |
 | `subscriptionId` | string | no | pattern `^[a-zA-Z0-9_-]{1,36}$`; deprecated: Multiple subscriptions can exist for a single grant | The ID of the subscription. |
 
 ### SubscriptionRequestStatus
@@ -727,6 +739,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `decisionComment` | string | no | length 1..4096; sensitive | The decision comment of the subscription request. |
 | `existingSubscriptionId` | string | no | pattern `^[a-zA-Z0-9_-]{1,36}$` | The ID of the existing subscription. |
 | `metadataFormsSummary` | list<[MetadataFormSummary](shapes-2.md#metadataformsummary)> | no |  | The summary of the metadata forms. |
+| `defaultSubscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | no |  | The default location in which subscription grants for this subscription request are fulfilled. |
 
 ### SubscriptionStatus
 
@@ -756,6 +769,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `subscribedListing` | [SubscribedListing](shapes-3.md#subscribedlisting) | yes |  | The listing included in the subscription. |
 | `subscriptionRequestId` | string | no | pattern `^[a-zA-Z0-9_-]{1,36}$` | The identifier of the subscription request for the subscription. |
 | `retainPermissions` | boolean | no |  | The retain permissions included in the subscription. |
+| `defaultSubscribedLocation` | [SubscribedLocation](shapes-4.md#subscribedlocation) | no |  | The default location in which grants for this subscription are fulfilled. |
 
 ### SubscriptionTargetForm
 
@@ -1232,7 +1246,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/datazone/service/2018-05-10/datazone-2018-05-10.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `SubscriptionGrantSummary`: `subscriptionId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Multiple subscriptions can exist for a single grant").
 
 ## Related
