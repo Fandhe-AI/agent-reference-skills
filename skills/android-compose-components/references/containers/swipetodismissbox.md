@@ -25,7 +25,7 @@ SwipeToDismissBox(
     state = state,
     backgroundContent = { Box(Modifier.fillMaxSize().background(Color.Red)) }
 ) {
-    ListItem(headlineContent = { Text("Swipe me") })
+    ListItem { Text("Swipe me") }
 }
 ```
 
@@ -44,9 +44,10 @@ SwipeToDismissBox(
 
 ## Notes
 
-- `rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = Settled, positionalThreshold: (totalDistance: Float) -> Float = SwipeToDismissBoxDefaults.positionalThreshold): SwipeToDismissBoxState` creates and remembers the state; pass a `confirmValueChange` via `state` construction to intercept/veto value changes.
+- `rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = Settled, positionalThreshold: (totalDistance: Float) -> Float = SwipeToDismissBoxDefaults.positionalThreshold): SwipeToDismissBoxState` creates and remembers the state. The overload that takes `confirmValueChange` is `@Deprecated` in 1.5.0.
 - Typically combined with `AnimatedVisibility` on the caller side to animate the item's removal after `onDismiss` fires.
 - Package: `androidx.compose.material3`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/material3-android/1.5.0/material3-android-1.5.0-sources.jar (ListItem.kt, SwipeToDismissBox.kt, retrieved 2026-12-24)
 
 ## Related
 

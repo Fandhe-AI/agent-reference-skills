@@ -72,7 +72,8 @@ terminal:
 - Troubleshooting: read `<HERMES_HOME>/bot-desktop/launcher.log` when the screen starts then stops. The screen runs a US keymap, so layout-dependent keys on non-US keyboards land as US counterparts during takeover.
 - WSL2 is a supported host, but WSLg mounts `/tmp/.X11-unix` read-only; replace the mount with a writable directory before the first start (`sudo umount /tmp/.X11-unix`, then `sudo mkdir -p /tmp/.X11-unix && sudo chmod 1777 /tmp/.X11-unix`).
 - The v1.0.0 docs rename "Bot Screen" to "Agent Screen" ("bot" -> "agent", "gateway host" -> "machine"); the config key `bot_desktop`, the `bot-desktop/` directory and `HERMES_BOT_DESKTOP` keep their names. Desktop entries are now **Agents -> an agent -> Scheduled Jobs**, **Agents -> right-click an agent -> Open Screen** (the checkbox is now **Auto-open Screen**), and the control chip reads **Agent is in control**. The page anchor `#bot-screen` is kept.
-- Source: https://hermesagent.com/docs/user-guide/features/bot-screen (pinned to v1.0.3, retrieved 2026-12-13)
+- The same idle window also closes an unused `computer_use` cua-driver, so a sandbox that pauses when idle is not kept awake (`0` keeps both).
+- Source: https://hermesagent.com/docs/user-guide/features/bot-screen (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

@@ -148,8 +148,9 @@ skills/android-compose-components/
 
 ## 対象バージョン
 
-- `androidx.compose.material3` 1.5.0 (stable、2026-11-19 公開、BOM 2026.12.00 は未確認) を基準に、実験的 API の注記・シグネチャを 1.5.0 の sources.jar で再照合したページ: `buttons/togglebutton`、`pickers/{timepicker,timeinput,timepickerdialog,remembertimepickerstate}`、`inputs/{exposeddropdownmenubox,exposeddropdownmenu,securetextfield,searchbar,expandedfullscreensearchbar,expandeddockedsearchbar}` (取得 2026-12-10)
-- 上記以外のページは未再照合 (1.4.0 / 1.5.0-alpha 時点の記述を含む)。版 pin は無く、本文の版言及は各ページ `## Notes` を参照
+- `androidx.compose.material3` 1.5.0 (stable、2026-11-18 公開、BOM 2026.12.00 が指す版) が基準。版 pin は無く、本文の版言及は各ページ `## Notes` を参照
+- 全ページのコード内の宣言・呼び出しと API 識別子を 1.5.0 の sources.jar で再照合 (取得 2026-12-24)
+- 再照合の対象外: ガイド由来の散文 (テーマ設計、M2 からの移行など) と、日付ピッカーの入力モード 2 ページ以外のガイド由来サンプル。内容を直していないページの取得日は当時のまま
 
 ## 探索手順
 
@@ -164,7 +165,7 @@ skills/android-compose-components/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | Button / IconButton / FloatingActionButton などの操作ボタンを実装したい | buttons | [references/buttons/README.md](references/buttons/README.md) |
-| SegmentedButton / SplitButton / ButtonGroup でボタン群を作りたい | buttons | [references/buttons/README.md](references/buttons/README.md) |
+| SegmentedButton / SplitButton (`SplitButtonLayout`) / ButtonGroup でボタン群を作りたい | buttons | [references/buttons/README.md](references/buttons/README.md) |
 | Checkbox / RadioButton / Switch / Slider で選択・切り替え UI を作りたい | inputs | [references/inputs/README.md](references/inputs/README.md) |
 | TextField / OutlinedTextField / SecureTextField でテキスト入力を実装したい | inputs | [references/inputs/README.md](references/inputs/README.md) |
 | SearchBar / DropdownMenu / Chip 系コンポーネントを使いたい | inputs | [references/inputs/README.md](references/inputs/README.md) |

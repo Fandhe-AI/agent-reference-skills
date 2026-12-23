@@ -10,7 +10,7 @@ Send alerts to any channel: custom alerts with Cloud Monitoring (recommended), o
 
 Post new fatal issues to Discord with Cloud Functions.
 
-Adapted (not in the official docs): the excerpts are combined into one function, and the imports, the secret, and the request to the webhook are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
+Adapted (not in the official docs): the excerpts are combined into one function, and the imports, the secret, and the request to the webhook, with mentions turned off, are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
 
 ```javascript
 const {onNewFatalIssuePublished} = require("firebase-functions/alerts/crashlytics");
@@ -38,7 +38,7 @@ id: \`${id}\`
     const response = await fetch(discordWebhookUrl.value(), {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({username: "Crashlytics Bot", content: message}),
+      body: JSON.stringify({username: "Crashlytics Bot", content: message, allowed_mentions: {parse: []}}),
     });
     if (response.ok) {
       logger.info(
@@ -70,6 +70,7 @@ id: \`${id}\`
 
 ## Notes
 
+- `allowed_mentions` with an empty `parse` list keeps text from outside, such as `@everyone` in a name or title, from notifying people ([Discord reference](https://docs.discord.com/developers/resources/message#allowed-mentions-object)).
 - Both options need the Blaze plan.
 - Each function takes a handler, an app ID and a handler, or an options object and a handler.
 - For web apps, use [Cloud Monitoring](./cloud-logging-custom-alerts.md). The official page does not say which of these events are published for web apps.

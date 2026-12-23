@@ -52,11 +52,11 @@
 | `DeleteRealtimeLogConfig` | Deletes a real-time log configuration. | [operations-1.md](operations-1.md#deleterealtimelogconfig) |
 | `DeleteResourcePolicy` | Deletes the resource policy attached to the CloudFront resource. | [operations-1.md](operations-1.md#deleteresourcepolicy) |
 | `DeleteResponseHeadersPolicy` | Deletes a response headers policy. | [operations-1.md](operations-1.md#deleteresponseheaderspolicy) |
-| `DeleteStreamingDistribution` | Delete a streaming distribution. | [operations-1.md](operations-1.md#deletestreamingdistribution) |
-| `DeleteTrustStore` | Deletes a trust store. | [operations-1.md](operations-1.md#deletetruststore) |
-| `DeleteVpcOrigin` | Delete an Amazon CloudFront VPC origin. | [operations-1.md](operations-1.md#deletevpcorigin) |
-| `DescribeConnectionFunction` | Describes a connection function. | [operations-1.md](operations-1.md#describeconnectionfunction) |
-| `DescribeFunction` | Gets configuration information and metadata about a CloudFront function, but not the function's code. | [operations-1.md](operations-1.md#describefunction) |
+| `DeleteStreamingDistribution` | Delete a streaming distribution. | [operations-4.md](operations-4.md#deletestreamingdistribution) |
+| `DeleteTrustStore` | Deletes a trust store. | [operations-4.md](operations-4.md#deletetruststore) |
+| `DeleteVpcOrigin` | Delete an Amazon CloudFront VPC origin. | [operations-4.md](operations-4.md#deletevpcorigin) |
+| `DescribeConnectionFunction` | Describes a connection function. | [operations-4.md](operations-4.md#describeconnectionfunction) |
+| `DescribeFunction` | Gets configuration information and metadata about a CloudFront function, but not the function's code. | [operations-4.md](operations-4.md#describefunction) |
 | `DescribeKeyValueStore` | Specifies the key value store and its configuration. | [operations-2.md](operations-2.md#describekeyvaluestore) |
 | `DisassociateDistributionTenantWebACL` | Disassociates a distribution tenant from the WAF web ACL. | [operations-2.md](operations-2.md#disassociatedistributiontenantwebacl) |
 | `DisassociateDistributionWebACL` | Disassociates a distribution from the WAF web ACL. | [operations-2.md](operations-2.md#disassociatedistributionwebacl) |

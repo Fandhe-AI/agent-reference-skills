@@ -98,6 +98,12 @@ Response keys: success (`success`, `video` URL or absolute path, `model`, `promp
 - Local image paths never reach your `generate()`: the tool layer reads them through Hermes' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size.
 - Source: https://hermesagent.com/docs/developer-guide/video-gen-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
+### v1.0.8 additions
+
+- New optional parameters, shown only when the model's `capabilities()` declares them: `end_image_url`, `camera_motion`, `reference_image_urls`, `reference_video_urls`, `reference_audio_urls` (`supports_end_image`, `camera_motions`, `max_reference_*`, `max_inline_image_chars`).
+- Source video and driving audio: `video_url`, `source_request_id`, `audio_url`, declared with `video_input` / `audio_input` specs; `agent.video_gen_provider.check_media_request(caps, args)` validates a call.
+- Reference lists on FAL route to the reference-to-video endpoint and cannot be combined with `image_url`, `end_image_url` or `camera_motion`; limits differ between direct `FAL_KEY` and the Nous managed route, and unsupported input is refused, not dropped.
+
 ## Related
 
 - [Image Generation Provider Plugins](./image-gen-provider-plugin.md)

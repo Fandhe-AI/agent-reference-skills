@@ -20,7 +20,7 @@ A module row allows the module and every name in it that does not start with an 
 | Agent runtime | `agent.account_usage`, `agent.acp_client`, `agent.credential_pool`, `agent.secret_scope`, `agent.secret_sources.base`, `agent.subagent_lifecycle`, `agent.transports`, `agent.transports.chat_completions`, `agent.context_references`, `agent.plugin_llm` |
 | Gateway | `gateway.config`, `gateway.platform_registry`, `gateway.platforms._shared`, `gateway.platforms.base`, `gateway.platforms.event`, `gateway.platforms.helpers`, `gateway.status` |
 | CLI / config | `cli`, `hermes_cli.model_setup`, `hermes_cli.auth_oauth_pkce_plugin`, `hermes_cli.config`, `hermes_cli.plugin_events`, `hermes_cli.plugin_provider_requests`, `hermes_cli.dashboard_auth`, `hermes_cli.platform_actions`, `hermes_cli.cli_output` |
-| Misc | `hermes_constants`, `hermes_platform`, `plugins.plugin_storage`, `persistence`, `persistence.conversation.messages`, `persistence.conversation.search`, `persistence.conversation.sessions`, `persistence.housekeeping.maintenance`, `persistence.housekeeping.state_meta`, `persistence_assembly`, `plugins.memory.config_schema`, `cron.plugin_api`, `agent.gemini_model_family`, `agent.gemini_urls`, `agent.output_budget_timeout`, `plugins.plugin_utils`, `pm`, `tools.browser_supervisor`, `tools.browser_supervisor_capture`, `tools.computer_use.backend`, `tools.registry`, `cron.execution_identity` |
+| Misc | `hermes_constants`, `hermes_platform`, `hermes_secret_port`, `plugins.plugin_storage`, `persistence`, `persistence.conversation.messages`, `persistence.conversation.search`, `persistence.conversation.sessions`, `persistence.housekeeping.maintenance`, `persistence.housekeeping.state_meta`, `persistence_assembly`, `plugins.memory.config_schema`, `cron.plugin_api`, `agent.gemini_model_family`, `agent.gemini_urls`, `agent.output_budget_timeout`, `plugins.plugin_utils`, `pm`, `tools.browser_supervisor`, `tools.browser_supervisor_capture`, `tools.computer_use.backend`, `tools.registry`, `cron.execution_identity` |
 
 Single-name entries (module: names):
 
@@ -83,6 +83,7 @@ Single-name entries (module: names):
 | `hermes_cli.config_providers` | `get_custom_provider_tls_settings` |
 | `tools.schema_sanitizer` | `normalize_type_array` |
 | `hermes_cli.config_effective` | `load_root_config`, `RootConfigUnavailable` |
+| `agent.estop` | `check_paused` |
 
 ## Notes
 
@@ -90,7 +91,8 @@ Single-name entries (module: names):
 - `hermes_state` is no longer a whole-module entry: it is deprecated (removed in v0.27.0) and only the names listed in the table above remain allowed; use the `persistence` storage interface modules (whole-module entries above) instead. `hermes_state_registry` (`acquire`, `release`, `release_or_close`) and `hermes_time` (`deadline_clock`) are single-name entries.
 - Standard library, third-party packages, the plugin's own modules and imports under `if TYPE_CHECKING:` are never flagged.
 - Adapted from the official docs: the Signature / Usage import is borrowed from the Delegation Provider Plugins page (the public API page has no code block).
-- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.0.8 adds `hermes_secret_port` (whole module) and `agent.estop.check_paused` (hold new work while Hermes is paused) to the public surface.
+- Source: https://hermesagent.com/docs/developer-guide/plugins/public-api (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 
