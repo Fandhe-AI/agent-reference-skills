@@ -266,7 +266,7 @@ jobs:
 
 - 言語は位置引数（`gen types typescript`）か `--lang` で指定する（CLI 3.8.0 の `gen types -h`、取得日 2026-12-24）。`typegen` の C# 出力は 3.7.0 で追加: https://github.com/supabase/cli/releases/tag/v3.7.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.3.0（Swift 型生成の変更）、v3.2.0（`--schema` の警告、`RETURNS TABLE` / Postgres 14 の型の改善）、取得日 2026-12-10
-- Adapted workflow (Generate Types): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs (`supabase/setup-cli` at v3.2.0 where the official Edge Functions GitHub Actions guide uses `@v1`), and the `SUPABASE_PROJECT_REF` secret is passed through a quoted `PROJECT_ID` variable.
+- Adapted workflow (Generate Types): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs (`supabase/setup-cli` at v3.2.0), and the `SUPABASE_PROJECT_REF` secret is passed through a quoted `PROJECT_ID` variable.
 
 ## Related
 

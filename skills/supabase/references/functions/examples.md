@@ -686,6 +686,7 @@ Deno.serve(async (req: Request) => {
 - レート制限は外部ストレージ（Redis 等）を使うことで、Edge Functions のステートレス性に対応する
 - MCP サーバーは実験的な機能であり、仕様が変更される可能性がある
 - Adapted workflow (github-actions): written for this page, not copied from the official docs; third-party actions are pinned to commit SHAs, and `supabase/setup-cli` uses v3.2.0 where the official Edge Functions GitHub Actions guide uses `@v1`.
+- Source: https://supabase.com/docs/guides/functions/examples/github-actions.md （取得日 2026-12-24）
 
 ## 関連
 
