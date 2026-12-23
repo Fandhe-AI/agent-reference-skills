@@ -61,6 +61,7 @@ const ai = getAI(firebaseApp, {
 - Consider controlling limited-use tokens with a Remote Config parameter rather than hard-coding the setting. Read the value before the first `getAI()` call: in `@firebase/ai` 3.2.0 the option is fixed when the instance for an app and backend is created, and a later `getAI()` call with a different value throws.
 - `firebaseApp` and `app` are your Firebase app; import `getAI` and `GoogleAIBackend` from `firebase/ai`. With the Agent Platform Gemini API, the official page uses `AgentPlatformBackend` instead of `GoogleAIBackend`.
 - App Check does not authenticate users.
+- The official pages name the same replay protection option differently: **Monitoring only** here and **Unenforced (monitoring only)** in [Enable App Check enforcement](../app-check/enable-enforcement.md).
 - For the `403 PERMISSION_DENIED` errors that App Check causes, see [Error codes](./error-codes.md).
 
 ### Enforcement deadline

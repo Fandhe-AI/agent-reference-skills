@@ -114,6 +114,7 @@ Compress the context window or resume the session to handle these limits ([sessi
 ## Notes
 
 - Source: https://firebase.google.com/docs/ai-logic/live-api/limits-and-specs (retrieved 2026-12-23)
+- The official Live API page lists `video/mpegs`, while the official [input file requirements](./input-file-requirements.md) list `video/mpegps`. Both are kept as written; prefer another listed type such as `video/mp4`.
 - Corrected: the official limits page says that the default voice is `Puck` for all models; the [configuration guide](https://firebase.google.com/docs/ai-logic/live-api/configuration) gives the default per model, which is used here. `Fola` is not in the table of core prebuilt voices. The guide also lists Extended Voice Library and custom voices for `gemini-4-live` only.
 - In the snippet, `VOICE_NAME` and `GEMINI_LIVE_API_MODEL_NAME` are placeholders, and `firebaseApp` plus the `firebase/ai` imports come from your setup.
 

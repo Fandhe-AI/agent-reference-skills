@@ -59,7 +59,8 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 - Source: https://firebase.google.com/docs/ai-logic/input-file-requirements (retrieved 2026-12-23)
 - The URL table combines the two provider views of the official page (the Agent Platform view is selected with `?api=vertex`).
 - To send large files, the official page suggests the Agent Platform Gemini API, which accepts Cloud Storage URLs.
-- The official page refers to "Timestamp format" but has no section with that name, so this page has none either.
+- The official page refers to a "Timestamp format" section that it does not contain, so no format is given here.
+- The official [Live API limits](./live-api-limits-and-specs.md) list `video/mpegs` instead of `video/mpegps`. Both are kept as written.
 - The `audio_timestamp` / `generation_config` wording is from the official page. `ai-public.d.ts` in `@firebase/ai` 3.2.0 has no `audio_timestamp` or `audioTimestamp` field.
 
 ### Token counting
@@ -72,7 +73,7 @@ Gemini 4.x models only also accept these Office and OpenDocument types:
 
 - Put a single image, video, or PDF before the text prompt. For text detection in an image, use one image per prompt.
 - Use higher-resolution, correctly rotated, sharp images, and include a few examples in the prompt. For long documents, split them into several PDFs; prefer PDFs with real text over scans.
-- Ask for timestamps in the format described in "Timestamp format" for video with audio. For audio-only files, the official page requires `audio_timestamp` in `generation_config`, which the web SDK types do not have (see above), so do not rely on exact timestamps there.
+- For video with audio, tell the model in the prompt which timestamp format to use; the official page does not define one (see Notes). For audio-only files, the official page requires `audio_timestamp` in `generation_config`, which the web SDK types do not have (see above), so do not rely on exact timestamps there.
 - Models refuse content that violates safety policies, are not precise at locating or counting objects, and may hallucinate on handwriting or low-quality images. They are not suitable for medical images or advice, or for identifying non-celebrities. Non-speech sounds may be misrecognized.
 
 ## Related
