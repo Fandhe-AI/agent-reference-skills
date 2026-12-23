@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-api, https://platform.claude.com/docs/en/manage-claude/compliance-api-access, https://platform.claude.com/docs/en/api/compliance/activities/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/delete, https://platform.claude.com/docs/en/api/compliance/apps/projects/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/delete, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete, https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/groups/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list, https://platform.claude.com/docs/en/api/compliance/apps/artifacts/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/download / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/compliance-content-data, https://platform.claude.com/docs/en/manage-claude/compliance-api, https://platform.claude.com/docs/en/manage-claude/compliance-api-access, https://platform.claude.com/docs/en/api/compliance/activities/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/delete, https://platform.claude.com/docs/en/api/compliance/apps/projects/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/delete, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/list, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/delete, https://platform.claude.com/docs/en/api/compliance/organizations/list, https://platform.claude.com/docs/en/api/compliance/groups/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/local/list, https://platform.claude.com/docs/en/api/compliance/apps/sessions/remote/list, https://platform.claude.com/docs/en/api/compliance/organizations/settings/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/users/list, https://platform.claude.com/docs/en/api/compliance/organizations/roles/list, https://platform.claude.com/docs/en/api/compliance/organizations/security_posture/retrieve, https://platform.claude.com/docs/en/api/compliance/organizations/user_preferences/list, https://platform.claude.com/docs/en/api/compliance/apps/chats/files/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/projects/attachments/list, https://platform.claude.com/docs/en/api/compliance/apps/projects/collaborators/list, https://platform.claude.com/docs/en/api/compliance/apps/artifacts/retrieve, https://platform.claude.com/docs/en/api/compliance/apps/code/artifacts/download / last verified: 2026-12-23 -->
 
 # compliance-curl
 
@@ -137,15 +137,14 @@ curl --fail-with-body -sS \
 
 組織全体の照会（`user_ids[]` なし）で `order_by=updated_at` と `updated_at.gte` を指定する。remote sessions の同じ指定は下の Remote sessions 節を参照。
 
-Adapted (not in the official docs): 公式ガイドの例の環境変数名と日時を置き換えた。
-
 ```bash
 curl --fail-with-body -sS -G \
   "https://api.anthropic.com/v1/compliance/apps/chats" \
+  -H "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY" \
+  -H "anthropic-version: 2026-10-21" \
   --data-urlencode "order_by=updated_at" \
-  --data-urlencode "updated_at.gte=2026-12-01T00:00:00Z" \
-  --header "anthropic-version: 2026-10-21" \
-  --header "x-api-key: $ANTHROPIC_COMPLIANCE_ACCESS_KEY"
+  --data-urlencode "updated_at.gte=2025-06-01T00:00:00Z" \
+  --data-urlencode "limit=100"
 ```
 
 ## Local sessions 一覧の取得

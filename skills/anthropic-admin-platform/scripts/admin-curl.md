@@ -1,10 +1,8 @@
-<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api, https://platform.claude.com/docs/en/api/organization/users, https://platform.claude.com/docs/en/api/organization/invites, https://platform.claude.com/docs/en/api/organization/workspaces, https://platform.claude.com/docs/en/api/organization/api_keys, https://platform.claude.com/docs/en/api/beta/organization/usage_report, https://platform.claude.com/docs/en/api/beta/organization/cost_report, https://platform.claude.com/docs/en/manage-claude/usage-cost-api, https://platform.claude.com/docs/en/manage-claude/spend-limits-api, https://platform.claude.com/docs/en/api/organization/spend_limits/list, https://platform.claude.com/docs/en/manage-claude/plugins-api, https://platform.claude.com/docs/en/manage-claude/opentelemetry/api, https://platform.claude.com/docs/en/api/organization/telemetry_destinations, https://platform.claude.com/docs/en/manage-claude/organization-webhooks, https://platform.claude.com/docs/en/api/beta/organization/webhooks, https://platform.claude.com/docs/en/manage-claude/claude-tag-api, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains, https://platform.claude.com/docs/en/manage-claude/project-tags, https://platform.claude.com/docs/en/manage-claude/academy-enrollments, https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api, https://platform.claude.com/docs/en/manage-claude/user-profiles, https://platform.claude.com/docs/en/api/beta/user_profiles, https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list / last verified: 2026-12-23 -->
+<!-- source: https://platform.claude.com/docs/en/manage-claude/admin-api, https://platform.claude.com/docs/en/api/organization/users, https://platform.claude.com/docs/en/api/organization/invites, https://platform.claude.com/docs/en/api/organization/workspaces, https://platform.claude.com/docs/en/api/organization/api_keys, https://platform.claude.com/docs/en/api/beta/organization/usage_report, https://platform.claude.com/docs/en/api/beta/organization/cost_report, https://platform.claude.com/docs/en/manage-claude/usage-cost-api, https://platform.claude.com/docs/en/manage-claude/spend-limits-api, https://platform.claude.com/docs/en/api/beta/organization/spend_limits/list, https://platform.claude.com/docs/en/manage-claude/plugins-api, https://platform.claude.com/docs/en/manage-claude/opentelemetry/api, https://platform.claude.com/docs/en/api/organization/telemetry_destinations, https://platform.claude.com/docs/en/manage-claude/organization-webhooks, https://platform.claude.com/docs/en/api/beta/organization/webhooks, https://platform.claude.com/docs/en/manage-claude/claude-tag-api, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/credentials, https://platform.claude.com/docs/en/manage-claude/claude-tag-api/domains, https://platform.claude.com/docs/en/manage-claude/project-tags, https://platform.claude.com/docs/en/manage-claude/academy-enrollments, https://platform.claude.com/docs/en/manage-claude/ip-allowlist-api, https://platform.claude.com/docs/en/manage-claude/user-profiles, https://platform.claude.com/docs/en/api/beta/user_profiles, https://platform.claude.com/docs/en/api/beta/organization/analytics/connectors/list / last verified: 2026-12-23 -->
 
 # admin-curl
 
-Copy-pasteable `curl` calls for the Admin API (`/v1/organizations/*`). All examples authenticate with an **Admin API key** (`sk-ant-admin...`) in the `x-api-key` header, exported as `ANTHROPIC_ADMIN_KEY`. Every request sends `anthropic-version: 2026-10-21`, as the current official examples do.
-
-Adapted (not in the official docs): 本ファイルの例は公式例の環境変数名・ID・日付・`anthropic-version` を置き換え、一部は仕様から組んだもの。公式の逐語例は `../references/` の各ページと出典を参照。
+Copy-pasteable `curl` calls for the Admin API (`/v1/organizations/*`). All examples authenticate with an **Admin API key** (`sk-ant-admin...`) in the `x-api-key` header, exported as `ANTHROPIC_ADMIN_KEY`. Every request sends `anthropic-version: 2026-10-21`, following the official guide examples (some API reference examples still show `2023-06-01`).
 
 ```bash
 export ANTHROPIC_ADMIN_KEY="sk-ant-admin01-..."
@@ -16,6 +14,8 @@ Spend Limits API は主に Claude Enterprise 向け。List Spend Limits（beta �
 
 ## 組織情報の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/me" \
     --header "anthropic-version: 2026-10-21" \
@@ -23,6 +23,8 @@ curl "https://api.anthropic.com/v1/organizations/me" \
 ```
 
 ## Users 一覧の取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/users" \
@@ -33,6 +35,8 @@ curl "https://api.anthropic.com/v1/organizations/users" \
 `email` / `limit` / `after_id` / `before_id` クエリパラメータでフィルタ・ページネーションできる。
 
 ## User の role 更新
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/users/$USER_ID" \
@@ -48,6 +52,8 @@ curl "https://api.anthropic.com/v1/organizations/users/$USER_ID" \
 
 > **警告**: 削除は組織からのメンバー除外であり取り消せない。admin role を持つメンバーは API 経由で削除できない。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/users/$USER_ID" \
     -X DELETE \
@@ -56,6 +62,8 @@ curl "https://api.anthropic.com/v1/organizations/users/$USER_ID" \
 ```
 
 ## Invite の作成
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/invites" \
@@ -82,6 +90,8 @@ curl "https://api.anthropic.com/v1/organizations/invites" \
 
 > **警告**: 削除は取り消せない。`pending` 状態の Invite に対して行う想定操作。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/invites/$INVITE_ID" \
     -X DELETE \
@@ -90,6 +100,8 @@ curl "https://api.anthropic.com/v1/organizations/invites/$INVITE_ID" \
 ```
 
 ## Workspace 一覧の取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/workspaces" \
@@ -101,6 +113,8 @@ curl "https://api.anthropic.com/v1/organizations/workspaces" \
 
 ## Workspace の作成
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/workspaces" \
     -H "Content-Type: application/json" \
@@ -110,6 +124,8 @@ curl "https://api.anthropic.com/v1/organizations/workspaces" \
 ```
 
 ## Workspace の更新
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID" \
@@ -123,6 +139,8 @@ curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID" \
 
 > **警告**: アーカイブ後は多くのサブリソース操作が 400 を返す。不可逆性・復元手段は公式ドキュメントに明記がないため、復元できない前提で実施すること。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archive" \
     -X POST \
@@ -131,6 +149,8 @@ curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/archiv
 ```
 
 ## Workspace Member の追加
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/members" \
@@ -144,6 +164,8 @@ curl "https://api.anthropic.com/v1/organizations/workspaces/$WORKSPACE_ID/member
 
 ## API Keys 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/api_keys" \
     -H "anthropic-version: 2026-10-21" \
@@ -155,6 +177,8 @@ curl "https://api.anthropic.com/v1/organizations/api_keys" \
 ## API Key のステータス更新
 
 > **警告**: `status` の変更は API キーの利用可否に影響する破壊的操作。挙動の詳細は公式ドキュメントに明記がないため、対象キーを確認してから実施すること。
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/api_keys/$API_KEY_ID" \
@@ -179,6 +203,8 @@ bucket_width=1d" \
 
 ## Usage Report の取得（Claude Code）
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/usage_report/claude_code?starting_at=2025-08-01" \
     -H "anthropic-version: 2026-10-21" \
@@ -189,6 +215,8 @@ curl "https://api.anthropic.com/v1/organizations/usage_report/claude_code?starti
 
 ## Cost Report の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/cost_report?starting_at=2025-08-01T00:00:00Z" \
     -H "anthropic-version: 2026-10-21" \
@@ -198,6 +226,8 @@ curl "https://api.anthropic.com/v1/organizations/cost_report?starting_at=2025-08
 `group_by[]` に `description` / `workspace_id` を指定できる。granularity は `1d` のみ。Priority Tier のコストはこのエンドポイントに含まれない（usage エンドポイントの `service_tier: priority` で追跡する）。
 
 ## Spend Limits: spend limit 一覧の取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl https://api.anthropic.com/v1/organizations/spend_limits \
@@ -210,6 +240,8 @@ List Spend Limits は beta ヘッダー `anthropic-beta: spend-limit-reads-2026-
 
 ## Spend Limits: 各メンバーの effective spend limit 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/spend_limits/effective?limit=20" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -220,6 +252,8 @@ curl "https://api.anthropic.com/v1/organizations/spend_limits/effective?limit=20
 
 ## Spend Limits: 単一 spend limit の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/spend_limits/spl_01AbCdEfGhIjKlMnOpQrSt" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -229,6 +263,8 @@ curl "https://api.anthropic.com/v1/organizations/spend_limits/spl_01AbCdEfGhIjKl
 ## Spend Limits: per-user override の設定
 
 > **警告**: `(scope, period)` をキーとする upsert。同じユーザー・期間の既存 spend limit は上書きされる。`write:spend_limits` スコープが必要。
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/spend_limits" \
@@ -244,6 +280,8 @@ Claude Enterprise 組織が指定できる `scope.type` は `user` のみ（seat
 
 > **警告**: メンバーは継承された seat tier / group / organization のデフォルトに戻る（なければ unlimited）。`write:spend_limits` スコープが必要。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl -X DELETE "https://api.anthropic.com/v1/organizations/spend_limits/spl_01RsTuVwXyZaBcDeFgHiJk" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -251,6 +289,8 @@ curl -X DELETE "https://api.anthropic.com/v1/organizations/spend_limits/spl_01Rs
 ```
 
 ## Spend Limits: increase request 一覧の取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -g "https://api.anthropic.com/v1/organizations/spend_limit_increase_requests?status[]=pending&limit=50" \
@@ -262,6 +302,8 @@ curl -g "https://api.anthropic.com/v1/organizations/spend_limit_increase_request
 
 ## Spend Limits: increase request の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/slir_01AbCdEfGhIjKlMnOpQrSt" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -271,6 +313,8 @@ curl "https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/s
 ## Spend Limits: increase request の承認
 
 > **警告**: 承認すると申請者の per-user spend limit が `amount` で書き込まれ、request は `approved`（終端状態）になる。`suppress_notification: true` を付けないとメンバーへ通知メールが送られる。
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/slir_01AbCdEfGhIjKlMnOpQrSt/approve" \
@@ -284,6 +328,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/spend_limit_increase_re
 
 > **警告**: request は `denied`（終端状態）になる。承認済みの request の却下は拒否される。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/spend_limit_increase_requests/slir_01AbCdEfGhIjKlMnOpQrSt/deny" \
     -H "content-type: application/json" \
@@ -294,6 +340,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/spend_limit_increase_re
 
 ## Plugins: プラグイン一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization&limit=20" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -303,6 +351,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins?owner_type=organization
 Plugins API は Claude Enterprise 専用。beta ヘッダーは不要（`ce-plugins-2026-09-01` は省略できる。送る場合と送らない場合で一部の値の形式が異なる。詳細は `../references/admin-api/plugins-api.md`）。
 
 ## Plugins: プラグインのアップロード
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
@@ -316,6 +366,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/plugins" \
 
 ## Plugins: プラグインの取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -325,6 +377,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7
 ## Plugins: served version の変更
 
 > **警告**: プラグインが pin される。pin 済みプラグインは現時点で unpin できず（API・claude.ai とも）、以降のアップロードは自動配信されなくなる。変更は返却前にメンバーへ反映される。
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
@@ -338,6 +392,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8
 
 > **警告**: プラグインと全 version を完全に削除し、取り消せない（version 単位の削除はない）。`write:plugins` スコープが必要。organization-owned プラグインを可逆的に止めるには、次の 2 点を行う。(1) 組織全体の installation setting を `not_available` にする。(2) `GET /v1/organizations/plugins/{plugin_id}/installation_settings` が返すグループ設定をすべて削除するか `not_available` にする（グループ設定はそのメンバーに対して組織全体の値を上書きするため）。これらの書き込みは並列にせず 1 件ずつ送る。member-owned プラグインは、この API では manual marketplace での削除以外に止める方法がない。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -346,6 +402,8 @@ curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3v
 
 ## Plugins: version 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions?limit=50" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -353,6 +411,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7
 ```
 
 ## Plugins: version の作成
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions" \
@@ -366,6 +426,8 @@ manual marketplace の organization-owned プラグインのみ対象。アッ�
 
 ## Plugins: version の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/latest" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -373,6 +435,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7
 ```
 
 ## Plugins: version のファイルのダウンロード
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/versions/pluginver_01Km7tL4pR9xF5sU2zV3jP6q/content" \
@@ -385,6 +449,8 @@ URL の `versions/` 直後には version ID を指定する（`latest` は不可
 
 ## Plugins: installation settings 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -392,6 +458,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7
 ```
 
 ## Plugins: installation setting の設定
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings/rbac_group_01F3xQqQzXyWvUtSrQpOnMlK" \
@@ -407,6 +475,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8
 
 > **警告**: `organization` target を削除するとプラグインは marketplace のデフォルトを再び継承する。group target を削除するとその group のメンバーは組織全体の値などへフォールバックする。
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3vX8kZcN2mB7pR4tY9wL/installation_settings/rbac_group_01F3xQqQzXyWvUtSrQpOnMlK" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -414,6 +484,8 @@ curl -X DELETE "https://api.anthropic.com/v1/organizations/plugins/plugin_01Hq3v
 ```
 
 ## Plugins: shares 一覧の取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Mr2wP7sU3aJ8vX5cY6nS9t/shares" \
@@ -423,6 +495,8 @@ curl "https://api.anthropic.com/v1/organizations/plugins/plugin_01Mr2wP7sU3aJ8vX
 
 ## Plugin Marketplaces: 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces?owner_type=organization" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -431,6 +505,8 @@ curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces?owner_type=
 
 ## Plugin Marketplaces: 取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r" \
     -H "x-api-key: $ANTHROPIC_ADMIN_KEY" \
@@ -438,6 +514,8 @@ curl "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace
 ```
 
 ## Plugin Marketplaces: デフォルト installation setting の設定
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/marketplace_01Lp8uM5qS1yG6tV3aW4kQ7r" \
@@ -450,6 +528,8 @@ curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/mar
 marketplace の作成・リポジトリ接続・削除は claude.ai 側で行い、この API にはない。
 
 ## Plugin Marketplaces: リポジトリ内容の検証
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl -X POST "https://api.anthropic.com/v1/organizations/plugin_marketplaces/validate_repository" \
@@ -484,6 +564,8 @@ beta ヘッダーは不要。2026-12-09 以降、Console の API キー（Admin 
 
 ## Telemetry Destinations: 一覧の取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
     -H 'anthropic-version: 2026-10-21' \
@@ -492,6 +574,8 @@ curl "https://api.anthropic.com/v1/organizations/telemetry_destinations" \
 
 ## Telemetry Destinations: 取得
 
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
+
 ```bash
 curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTINATION_ID}" \
     -H 'anthropic-version: 2026-10-21' \
@@ -499,6 +583,8 @@ curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTIN
 ```
 
 ## Telemetry Destinations: テストスパンの送信
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTINATION_ID}/test" \
@@ -510,6 +596,8 @@ curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTIN
 `anthropic.test` スパンが送信先の observability platform に届くことを確認する。
 
 ## Telemetry Destinations: 対象 workspace の一覧取得
+
+Adapted (not in the official docs): 公式ガイドの例または API リファレンスの記載をもとに、環境変数名・ID・値・ヘッダーを本ファイルの形式にした例。
 
 ```bash
 curl "https://api.anthropic.com/v1/organizations/telemetry_destinations/${DESTINATION_ID}/workspaces" \
