@@ -45,8 +45,11 @@ const contentType = event.data.contentType; // File content type.
 ```
 ### Download, transform, and upload a file
 For some cases, it may not be necessary to download files from Cloud Storage. However, to perform intensive tasks such as generating a thumbnail image from a file stored in Cloud Storage, you need to download files to the functions instance---that is, the virtual machine that runs your code.
-Adapted (not in the official docs): `contentType` is read with optional chaining.
+Adapted (not in the official docs): `contentType` is read with optional chaining, and files over a size limit are skipped before the download.
 ```javascript
+// Example limit. Choose a value that fits the memory of your function.
+const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
+
 /**
  * When an image is uploaded in the Storage bucket,
  * generate a thumbnail automatically using sharp.
@@ -65,6 +68,11 @@ exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
   const fileName = path.basename(filePath);
   if (fileName.startsWith("thumb_")) {
     return logger.log("Already a Thumbnail.");
+  }
+
+  // Exit if the image is too large to load into memory.
+  if (!(Number(event.data.size) <= MAX_IMAGE_BYTES)) {
+    return logger.log("The image is too large.");
   }
 
   // Download file into memory from bucket.
@@ -117,7 +125,7 @@ A mismatch between locations can result in deployment failure. Also, distance be
 - The archive description mentions `onArchive`; the 2nd gen handler is `onObjectArchived`.
 - Avoid writing back to the same bucket without an exit condition (the thumbnail sample checks the `thumb_` prefix).
 - Adapted: `contentType` is optional in the `firebase-functions` 7.4.1 types, and objects can be stored without it, so the thumbnail sample uses `contentType?.startsWith()` and skips such objects.
-- The thumbnail sample loads the whole object into memory. Check `event.data.size` against the memory of your function if users can upload large files.
+- Adapted: the official thumbnail sample loads the whole object into memory without checking its size. The sample here compares `event.data.size` with the example `MAX_IMAGE_BYTES` limit first. A small compressed image can still expand to many pixels, so keep the `limitInputPixels` check of `sharp` enabled.
 - Source: https://firebase.google.com/docs/functions/gcp-storage-events (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
