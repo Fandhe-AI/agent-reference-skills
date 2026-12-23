@@ -95,6 +95,7 @@ Do not set `GOOGLE_APPLICATION_CREDENTIALS` if you want to use the credentials g
 
 ## Notes
 
+- Adapted from the official docs: the page prints each override variable with `echo`; the loop reports only whether each one is set, so an access token is not printed.
 - The ADC section is not part of the current Authenticate page; it follows the `gcloud auth application-default login` help (see [auth-application-default.md](../commands/auth/auth-application-default.md)). ADC concepts belong to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default (gcloud help, via this skill's `references/commands/`)

@@ -69,7 +69,7 @@ Syntax errors or explicit exit commands in your configured files can cause Cloud
 
 1. Move your `.bashrc` to a temporary backup, replace it with the default one, and restore its ownership.
 
-   Adapted (not in the official docs): the three commands are chained and run only if no `.bashrc.bak` exists yet, so an existing backup is never followed by overwriting the current `.bashrc`.
+   Adapted (not in the official docs): the three commands are chained and run only if no `.bashrc.bak` exists yet, so an existing backup is never followed by overwriting the current `.bashrc`. If `.bashrc.bak` already exists, the command prints nothing and changes nothing: rename that backup to an unused name, then run the command again.
 
    ```sh
    [ ! -e "/home/$SUDO_USER/.bashrc.bak" ] &&

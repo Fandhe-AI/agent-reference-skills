@@ -97,7 +97,8 @@ If there's a problem in your `.bashrc` or `.tmux.conf` files, Cloud Shell immedi
 ```
 https://console.cloud.google.com/?cloudshell=true&cloudshellsafemode=true
 ```
- To permanently delete all files in your home directory and restore it to a clean state, reset your Cloud Shell VM (see [resetting-cloud-shell.md](./resetting-cloud-shell.md)).
+
+To permanently delete all files in your home directory and restore it to a clean state, reset your Cloud Shell VM (see [resetting-cloud-shell.md](./resetting-cloud-shell.md)).
 
 ## Notes
 

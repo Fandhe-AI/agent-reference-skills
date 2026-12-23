@@ -108,6 +108,7 @@ To remove it permanently, delete the lines that set `CLOUDSDK_USE_GOCLOUD` from 
 - Report a bug with `gcloud feedback`, or file feedback in the public issue tracker.
 - The release notes list the Preview for Linux and Windows in 595.0.0; the Preview page says macOS needs 596.0.0 or later.
 - Source: https://docs.cloud.google.com/sdk/docs/gcloud-go-based-instructions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/docs/release-notes (595.0.0 entry, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
