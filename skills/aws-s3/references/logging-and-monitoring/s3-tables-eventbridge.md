@@ -31,12 +31,15 @@ EventBridge delivers S3 Tables events typically within a few minutes of the API 
 
 When a writer commits new data to an Iceberg table, S3 Tables records an `UpdateTableMetadataLocation` event. Iceberg REST catalog commits record the table name in `table`; AWS SDK and AWS CLI commits record it in `name`. The following pattern matches commits to the `orders` table in the `sales` namespace of one table bucket, from either client.
 
+Adapted (not in the official docs): `"errorCode": [{ "exists": false }]` is added to `detail` so that failed or denied requests do not match.
+
 ```json
 {
   "source": ["aws.s3tables"],
   "detail-type": ["AWS API Call via CloudTrail"],
   "detail": {
     "eventName": ["UpdateTableMetadataLocation"],
+    "errorCode": [{ "exists": false }],
     "resources": { "ARN": ["arn:aws:s3tables:{{us-east-1}}:{{111122223333}}:bucket/{{amzn-s3-demo-table-bucket}}"] },
     "$or": [
       { "requestParameters": { "namespace": ["{{sales}}"], "name": ["{{orders}}"] } },
@@ -91,6 +94,7 @@ S3 Tables events are available in all AWS Regions where S3 Tables are available.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
+- Adapted (not in the official docs): the commit event pattern adds `"errorCode": [{ "exists": false }]`. The same source states that events include "requests that fail or are denied" and that `detail` carries "`errorCode` with `errorMessage` for failed or denied requests", so the source pattern would also match an `UpdateTableMetadataLocation` request that did not commit. `exists` matching: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html#eb-filtering-exists-matching (retrieved 2026-12-24).
 
 ## Related
 
