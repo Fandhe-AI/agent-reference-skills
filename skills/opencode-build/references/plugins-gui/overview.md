@@ -84,4 +84,5 @@ covering every context method, contribution, service, UI node, semantic token, a
 - [Package](./package.md)
 - [Manifest and folder](./define-plugin.md)
 - [Contributions](./registries.md)
+- [Build UI](./build-ui.md)
 - [Host services](./host-apis.md)
