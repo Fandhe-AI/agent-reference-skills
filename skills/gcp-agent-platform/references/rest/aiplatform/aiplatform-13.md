@@ -1194,13 +1194,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The resource name of the session to append event to. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/sessions/{session}` |
+| `name` | path | string | yes | Required. The resource name of the session to append event to. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}/sessions/{sessionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `aiplatform.reasoningEngines.sessions.create` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the location to create the session in. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `parent` | path | string | yes | Required. The resource name of the location to create the session in. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `sessionId` | query | string | no | Optional. The user defined ID to use for session, which will become the final component of the session resource name. If not provided, Vertex AI will generate a value for this ID. This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first and last characters must be a letter or number. Prefer an ID that contains at least one letter. An ID made up only of digits cannot be reused by a new session until the original session has been permanently deleted, which happens some time after you delete it. An ID containing a letter becomes available again as soon as the session is deleted. |
 
 ### `aiplatform.reasoningEngines.sessions.delete` parameters
@@ -1229,7 +1229,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the location to list sessions from. Format: `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}` |
+| `parent` | path | string | yes | Required. The resource name of the location to list sessions from. Format for this method (from its `flatPath`): `reasoningEngines/{reasoningEnginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | Optional. The standard list filter. Supported fields: \* `display_name` \* `user_id` \* `labels` Example: `display_name="abc"`, `user_id="123"`, `labels.key="value"`. |
 | `orderBy` | query | string | no | Optional. A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `create_time` \* `update_time` Example: `create_time desc`. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of sessions to return. The service may return fewer than this value. If unspecified, the default page size is 100. Values greater than 100 will be capped at 100. |
