@@ -72,7 +72,9 @@ Archive extraction limits: 100,000 entries; 512 MiB per file; 1 GiB total uncomp
 - Changelog 2.1.325: marketplace `ref` accepts the full ID of any commit on a branch or tag; clients before this version can't clone such a pin, so a marketplace pinned this way stops loading there.
 - Changelog 2.1.323: one malformed entry in a marketplace's `renames` map no longer makes Claude Code ignore the marketplace's other renames. Marketplace and plugin installs fail when a git submodule isn't on the commit its repository records.
 - Changelog 2.1.325: the `HTTPS authentication failed` message for private plugin marketplaces now says git's terminal prompts and askpass programs are disabled.
+- v2.1.348+: removed plugins stay installed for users whose `github` or `git` marketplace source has a `path` field other than `.claude-plugin/marketplace.json`.
 - Source: https://code.claude.com/docs/en/plugins/host-marketplace.md (retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/plugins/host-marketplace.md (retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.323, 2.1.325, retrieved 2026-11-14)
 
 ## Related
