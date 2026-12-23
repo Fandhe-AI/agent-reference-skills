@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json
 ---
 
 # Amazon CloudFront data types (cloudfront) (part 2/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cloudfront`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json#L18759-L18771 (shape `MissingBody`, lines 18759-18771 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json#L18935-L18947 (shape `MissingBody`, lines 18935-18947 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cloudfront#MissingBody": {
@@ -222,7 +222,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Comment` | string | yes |  | A comment to describe the function. |
+| `Comment` | string | yes |  | A comment to describe the function. The comment cannot be longer than 128 characters. |
 | `Runtime` | [FunctionRuntime](shapes-1.md#functionruntime) | yes |  | The function's runtime environment version. |
 | `KeyValueStoreAssociations` | [KeyValueStoreAssociations](shapes-2.md#keyvaluestoreassociations) | no |  | The configuration for the key value store associations. |
 
@@ -269,7 +269,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `Paths` | [Paths](shapes-2.md#paths) | yes |  | A complex type that contains information about the objects that you want to invalidate. For more information, see [Specifying the Objects to Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in the Amazon CloudFront Developer Guide. |
+| `Paths` | [Paths](shapes-2.md#paths) | yes |  | A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see [Specifying the Objects to Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in the Amazon CloudFront Developer Guide. |
 | `CallerReference` | string | yes |  | A value that you specify to uniquely identify an invalidation request. CloudFront uses the value to prevent you from accidentally resubmitting an identical request. Whenever you create a new invalidation request, you must specify a new value for `CallerReference` and change other values in the request as applicable. One way to ensure that the value of `CallerReference` is unique is to use a `timestamp`, for example, `20120301090000`.<br>If you make a second invalidation request with the same value for `CallerReference`, and if the rest of the request is the same, CloudFront doesn't create a new invalidation request. Instead, CloudFront returns information about the invalidation request that you previously created with the same `CallerReference`.<br>If `CallerReference` is a value you already sent in a previous invalidation batch request but the content of any `Path` is different from the original request, CloudFront returns an `InvalidationBatchAlreadyExists` error. |
 
 ### KeyValueStore
@@ -933,12 +933,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Paths
 
 - Kind: structure
-- A complex type that contains information about the objects that you want to invalidate. For more information, see [Specifying the Objects to Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in the Amazon CloudFront Developer Guide.
+- A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see [Specifying the Objects to Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in the Amazon CloudFront Developer Guide.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `Quantity` | integer | yes |  | The number of invalidation paths specified for the objects that you want to invalidate. |
-| `Items` | list<string> | no |  | A complex type that contains a list of the paths that you want to invalidate. |
+| `Items` | list<string> | no |  | A complex type that contains a list of the paths and tags that you want to invalidate. |
 
 ### PreconditionFailed
 
@@ -1463,7 +1463,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudfront/service/2020-05-31/cloudfront-2020-05-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: the model description of the data type `ForwardedValues` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.".
 - Deprecated: members of the data type `ForwardedValues`: the model description of `QueryString` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field."; the model description of `Cookies` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field."; the model description of `Headers` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field."; the model description of `QueryStringCacheKeys` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.".
 - Deprecated: the model description of the data type `QueryStringCacheKeys` says "This field is deprecated. We recommend that you use a cache policy or an origin request policy instead of this field.".
