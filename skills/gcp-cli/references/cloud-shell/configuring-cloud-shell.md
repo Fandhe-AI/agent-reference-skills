@@ -74,12 +74,11 @@ Syntax errors or explicit exit commands in your configured files can cause Cloud
    Adapted (not in the official docs): the official `mv -n`, `cp`, and `chown` commands are wrapped in checks, so the current `.bashrc` is not overwritten unless it was backed up first.
 
    ```sh
-   cs_home="/home/${SUDO_USER:?}"
-   if [ -e "$cs_home/.bashrc.bak" ]; then
+   if [ -e "/home/${SUDO_USER:?}/.bashrc.bak" ]; then
      echo ".bashrc.bak already exists; rename it and run this again"
-   elif [ ! -e "$cs_home/.bashrc" ] || mv -n "$cs_home/.bashrc" "$cs_home/.bashrc.bak"; then
-     cp /etc/skel/.bashrc "$cs_home/.bashrc" &&
-       chown "$SUDO_USER:$SUDO_USER" "$cs_home/.bashrc"
+   elif [ ! -e "/home/${SUDO_USER:?}/.bashrc" ] || mv -n "/home/${SUDO_USER:?}/.bashrc" "/home/${SUDO_USER:?}/.bashrc.bak"; then
+     cp /etc/skel/.bashrc "/home/${SUDO_USER:?}/.bashrc" &&
+       chown "$SUDO_USER:$SUDO_USER" "/home/${SUDO_USER:?}/.bashrc"
    fi
    ```
 
@@ -90,13 +89,12 @@ Syntax errors or explicit exit commands in your configured files can cause Cloud
    Adapted (not in the official docs): the three official `mv` commands are written as a loop that skips missing files and does not overwrite an existing backup.
 
    ```sh
-   cs_home="/home/${SUDO_USER:?}"
    for f in .bash_profile .tmux.conf .customize_environment; do
-     [ -e "$cs_home/$f" ] || continue
-     if [ -e "$cs_home/$f.bak" ]; then
+     [ -e "/home/${SUDO_USER:?}/$f" ] || continue
+     if [ -e "/home/${SUDO_USER:?}/$f.bak" ]; then
        echo "$f was not moved: $f.bak already exists"
      else
-       mv "$cs_home/$f" "$cs_home/$f.bak"
+       mv "/home/${SUDO_USER:?}/$f" "/home/${SUDO_USER:?}/$f.bak"
      fi
    done
    ```
