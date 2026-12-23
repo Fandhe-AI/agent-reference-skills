@@ -34,6 +34,8 @@ The role trust policy allows the `lambda.amazonaws.com` service principal to ass
 
 Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-webfunction.html
 
+Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
@@ -47,7 +49,7 @@ Resources:
       CodeUri:
         Bucket: amzn-s3-demo-bucket
         Key: webfn.zip
-        Version: {{object-version-id}}
+        Version: object-version-id
       Timeout: 30
 
 Outputs:
@@ -60,6 +62,8 @@ Outputs:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-webfunction.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-webfunction.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-webfunction.html (retrieved 2026-12-24): it declares a Web Function without `ExecutionRoleArn`, the scenario on this page.
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: the source Markdown twin wraps 1 placeholder value in the code on this page in double curly braces (for example `{{object-version-id}}`); only the braces were removed, leaving the values unchanged.
+- The `{{...}}` values in the text and tables are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values.
 
 ## Related
 

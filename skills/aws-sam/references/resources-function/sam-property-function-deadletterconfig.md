@@ -17,10 +17,12 @@ To declare this entity in your AWS Serverless Application Model (AWS SAM) templa
 
 #### YAML
 
+Adapted (not in the official docs): the source Markdown twin wraps 3 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
-  Arn: {{String}}
-  QueueLogicalId: {{String}}
-  Type: {{String}}
+  Arn: String
+  QueueLogicalId: String
+  Type: String
 ```
 
 ### Examples
@@ -50,6 +52,7 @@ DeadLetterConfig:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deadletterconfig.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deadletterconfig.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Adapted from the official docs: the source Markdown twin wraps 3 placeholder values in the code on this page in double curly braces (for example `{{String}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

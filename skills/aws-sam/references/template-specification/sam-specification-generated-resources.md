@@ -50,6 +50,8 @@ The following table summarizes the AWS SAM resources and properties that make up
 
 Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-webfunction.html
 
+Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
@@ -63,7 +65,7 @@ Resources:
       CodeUri:
         Bucket: amzn-s3-demo-bucket
         Key: webfn.zip
-        Version: {{object-version-id}}
+        Version: object-version-id
       Timeout: 30
 
 Outputs:
@@ -78,6 +80,7 @@ Outputs:
 - Source inconsistency: the source says "The following table summarizes the AWS SAM resources and properties that make up the scenarios that generate CloudFormation resources."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-websocketapi.html (retrieved 2026-12-24) states "When an `AWS::Serverless::WebSocketApi` is specified, AWS Serverless Application Model (AWS SAM) generates an `AWS::ApiGatewayV2::Api` base CloudFormation resource." The table has no row for `AWS::Serverless::WebSocketApi`, `AWS::Serverless::GraphQLApi` or `AWS::Serverless::Connector`.
 - Source inconsistency: the source says "The following table summarizes the AWS SAM resources and properties that make up the scenarios that generate CloudFormation resources."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-generated-resources-function.html (retrieved 2026-12-24) states "When the `FunctionUrlConfig` property is specified, AWS SAM generates different CloudFormation resources based on the `AuthType`." The table does not list that scenario.
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: the source Markdown twin wraps 1 placeholder value in the code on this page in double curly braces (for example `{{object-version-id}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

@@ -16,8 +16,10 @@ To declare this entity in your AWS Serverless Application Model (AWS SAM) templa
 
 #### YAML
 
+Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
-AcceleratorMemorySize: {{Integer}}
+AcceleratorMemorySize: Integer
 ```
 
 ### Examples
@@ -28,18 +30,20 @@ The following example defines a container image function that requests 24 GiB of
 
 ##### YAML
 
+Adapted (not in the official docs): the source Markdown twin wraps 2 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 Resources:
   MyGpuFunction:
     Type: AWS::Serverless::Function
     Properties:
       PackageType: Image
-      ImageUri: {{111122223333.dkr.ecr.us-east-1.amazonaws.com/my-gpu-image:latest}}
+      ImageUri: 111122223333.dkr.ecr.us-east-1.amazonaws.com/my-gpu-image:latest
       Architectures:
         - x86_64
       MemorySize: 2048
       CapacityProviderConfig:
-        Arn: !GetAtt {{MyCapacityProvider}}.Arn
+        Arn: !GetAtt MyCapacityProvider.Arn
       AcceleratorConfig:
         AcceleratorMemorySize: 24
 ```
@@ -56,6 +60,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-acceleratorconfig.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-acceleratorconfig.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Adapted from the official docs: the source Markdown twin wraps 3 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

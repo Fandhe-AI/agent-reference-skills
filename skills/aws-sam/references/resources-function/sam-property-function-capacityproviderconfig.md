@@ -17,10 +17,12 @@ To declare this entity in your AWS Serverless Application Model (AWS SAM) templa
 
 #### YAML
 
+Adapted (not in the official docs): the source Markdown twin wraps 3 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
-Arn: {{String}}
-ExecutionEnvironmentMemoryGiBPerVCpu: {{Float}}
-PerExecutionEnvironmentMaxConcurrency: {{Integer}}
+Arn: String
+ExecutionEnvironmentMemoryGiBPerVCpu: Float
+PerExecutionEnvironmentMaxConcurrency: Integer
 ```
 
 ### Examples
@@ -29,9 +31,11 @@ PerExecutionEnvironmentMaxConcurrency: {{Integer}}
 
 The following example shows a capacity provider configuration that references a capacity provider resource.
 
+Adapted (not in the official docs): the source Markdown twin wraps 1 placeholder value in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 CapacityProviderConfig:
-  Arn: !GetAtt {{MyCapacityProvider}}.Arn
+  Arn: !GetAtt MyCapacityProvider.Arn
   ExecutionEnvironmentMemoryGiBPerVCpu: 4.0
   PerExecutionEnvironmentMaxConcurrency: 100
 ```
@@ -49,6 +53,7 @@ CapacityProviderConfig:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-capacityproviderconfig.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-capacityproviderconfig.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Adapted from the official docs: the source Markdown twin wraps 4 placeholder values in the code on this page in double curly braces (for example `{{String}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

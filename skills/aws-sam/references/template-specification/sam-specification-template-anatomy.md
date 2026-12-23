@@ -17,32 +17,34 @@ All other sections of an AWS SAM template file correspond to the CloudFormation 
 
 The following example shows a YAML-formatted template fragment.
 
+Adapted (not in the official docs): the source Markdown twin wraps 8 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 Transform: AWS::Serverless-2016-10-31
 
 Globals:
-  {{set of globals}}
+  set of globals
 
 Description:
-  {{String}}
+  String
 
 Metadata:
-  {{template metadata}}
+  template metadata
 
 Parameters:
-  {{set of parameters}}
+  set of parameters
 
 Mappings:
-  {{set of mappings}}
+  set of mappings
 
 Conditions:
-  {{set of conditions}}
+  set of conditions
 
 Resources:
-  {{set of resources}}
+  set of resources
 
 Outputs:
-  {{set of outputs}}
+  set of outputs
 ```
 
 ### Template sections
@@ -103,6 +105,7 @@ To download and deploy a sample serverless application that contains an AWS SAM 
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Source inconsistency: the source says "All the `AWS::Serverless::Function`, `AWS::Serverless::Api`, `AWS::Serverless::CapacityProvider`, `AWS::Serverless::HttpApi`, `AWS::Serverless::SimpleTable`, and `AWS::Serverless::StateMachine` resources inherit the properties that are defined in the `Globals` section."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy-globals.html (retrieved 2026-12-24) also lists `AWS::Serverless::MicrovmImage`, `AWS::Serverless::NetworkConnector` and `AWS::Serverless::WebFunction` as supported resource types.
+- Adapted from the official docs: the source Markdown twin wraps 8 placeholder values in the code on this page in double curly braces (for example `{{set of globals}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

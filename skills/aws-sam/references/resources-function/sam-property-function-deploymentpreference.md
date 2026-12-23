@@ -17,14 +17,16 @@ To declare this entity in your AWS Serverless Application Model (AWS SAM) templa
 
 #### YAML
 
+Adapted (not in the official docs): the source Markdown twin wraps 7 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
-  Alarms: {{List}}
-  Enabled: {{Boolean}}
-  Hooks: {{Hooks}}
-  PassthroughCondition: {{Boolean}}
-  Role: {{String}}
-  TriggerConfigurations: {{List}}
-  Type: {{String}}
+  Alarms: List
+  Enabled: Boolean
+  Hooks: Hooks
+  PassthroughCondition: Boolean
+  Role: String
+  TriggerConfigurations: List
+  Type: String
 ```
 
 ### Examples
@@ -86,6 +88,7 @@ DeploymentPreference:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deploymentpreference.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deploymentpreference.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
 - Adapted (not in the official docs): the first example writes `!Ref:` with a colon, which is not the CloudFormation short form; changed to `!Ref`, as a corresponding example in https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html (retrieved 2026-12-24) writes it.
+- Adapted from the official docs: the source Markdown twin wraps 7 placeholder values in the code on this page in double curly braces (for example `{{List}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 

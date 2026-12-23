@@ -19,32 +19,34 @@ When developing, you will often find it beneficial to break up your application 
 
 Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html
 
+Adapted (not in the official docs): the source Markdown twin wraps 8 placeholder values in this code in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
 ```yaml
 Transform: AWS::Serverless-2016-10-31
 
 Globals:
-  {{set of globals}}
+  set of globals
 
 Description:
-  {{String}}
+  String
 
 Metadata:
-  {{template metadata}}
+  template metadata
 
 Parameters:
-  {{set of parameters}}
+  set of parameters
 
 Mappings:
-  {{set of mappings}}
+  set of mappings
 
 Conditions:
-  {{set of conditions}}
+  set of conditions
 
 Resources:
-  {{set of resources}}
+  set of resources
 
 Outputs:
-  {{set of outputs}}
+  set of outputs
 ```
 
 ## Notes
@@ -52,6 +54,7 @@ Outputs:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification-template-anatomy.html (retrieved 2026-12-24): it is the YAML skeleton of an AWS SAM template, the file this page describes.
 - Omitted: the Topics link list (page navigation).
+- Adapted from the official docs: the source Markdown twin wraps 8 placeholder values in the code on this page in double curly braces (for example `{{set of globals}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related
 
