@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53/service/2013-04-01/route-53-2013-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/route-53/service/2013-04-01/route-53-2013-04-01.json
 ---
 
 # Amazon Route 53 operations (route-53) (part 2/2)
@@ -187,7 +187,7 @@ Response (`GetHostedZoneResponse`):
 
 Errors: [`InvalidInput`](shapes-1.md#invalidinput), [`NoSuchHostedZone`](shapes-1.md#nosuchhostedzone)
 
-Example from the model (`smithy.api#examples` of `GetHostedZone`, lines 8244-8269 of the model file, verbatim): To get information about a hosted zone
+Example from the model (`smithy.api#examples` of `GetHostedZone`, lines 8250-8275 of the model file, verbatim): To get information about a hosted zone
 
 ```json
           {
@@ -704,6 +704,7 @@ Errors: [`InvalidDomainName`](shapes-1.md#invaliddomainname), [`InvalidInput`](s
 - CLI: `aws route53 list-hosted-zones-by-vpc`
 - boto3: `list_hosted_zones_by_vpc` (client `route53`)
 - IAM actions: `route53:ListHostedZonesByVPC`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `HostedZoneSummaries`, pageSize `MaxItems`
 
 Request (`ListHostedZonesByVPCRequest`):
 
@@ -1274,11 +1275,11 @@ Errors: [`ConflictingTypes`](shapes-1.md#conflictingtypes), [`InvalidInput`](sha
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53/service/2013-04-01/route-53-2013-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/route53/2013-04-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/route-53/service/2013-04-01/route-53-2013-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/route53/2013-04-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/route53/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/route53/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

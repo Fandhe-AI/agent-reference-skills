@@ -52,6 +52,8 @@ Menu {
 - Nest `Menu` inside another `Menu` to create submenus.
 - When `primaryAction` is set, a tap triggers the primary action while a long-press/chevron opens the menu.
 - Content can include `Button`, `Divider`, `Picker`, `Toggle`, and nested `Menu` views.
+- The `.borderlessButton` menu style is deprecated at 27.3; use `menuStyle(.button)` with `buttonStyle(.borderless)`.
+- Source: https://developer.apple.com/documentation/swiftui/menustyle/borderlessbutton (DocC JSON fetched 2026-12-24)
 
 ## Related
 

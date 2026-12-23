@@ -28,3 +28,5 @@
 | Pricing | Operations, egress, trials | [pricing.md](./pricing.md) |
 | AI assistance | Gemini, MCP server, agent skills | [ai-assistance.md](./ai-assistance.md) |
 | Cloud Audit Logs | Audited methods and permissions | [cloud-audit-logs.md](./cloud-audit-logs.md) |
+| Indexes | @index, @unique, composite, vector and array indexes | [indexing.md](./indexing.md) |
+| Troubleshooting | Error messages, causes and fixes | [troubleshooting.md](./troubleshooting.md) |

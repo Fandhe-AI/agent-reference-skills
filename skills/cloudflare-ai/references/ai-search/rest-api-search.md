@@ -85,7 +85,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai-sear
 
 ## Notes
 
-- Image `image_url` must be `https://` or `data:image/<subtype>;base64,...`. Response `query_kind` is `image`; image-only responses omit `search_query`. Native image embedding needs `@cf/qwen/qwen3-vl-embedding-2b` or `google-ai-studio/gemini-embedding-2`; text-only embedding models caption the image first.
+- Image `image_url` must be `https://` or `data:image/<subtype>;base64,...`. Response `query_kind` is `image`; image-only responses omit `search_query`. Native image embedding needs `@cf/qwen/qwen3-vl-embedding-2b` (an AI Search model; not in the Workers AI model catalog at pin 41582ade) or `google-ai-studio/gemini-embedding-2`; text-only embedding models caption the image first.
 - Other `ai_search_options` fields match the Workers binding (see search.md).
 - Public (unauthenticated) variants: public-endpoint-usage.md.
 

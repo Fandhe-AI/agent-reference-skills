@@ -47,3 +47,4 @@
 | VPC endpoints for S3 Vectors | Learn how to use AWS PrivateLink to access S3 Vectors privately from your VPC without using the internet. | [s3-vectors-privatelink.md](./s3-vectors-privatelink.md) |
 | Logging with AWS CloudTrail for S3 Vectors | Amazon S3 Vectors is integrated with AWS CloudTrail, a service that provides a record of actions that are taken by a user, role, or an AWS service. | [s3-vectors-logging.md](./s3-vectors-logging.md) |
 | CloudTrail log file example for S3 Vectors | Examples of CloudTrail log entries for S3 Vectors data events. | [s3-vectors-cloudtrail-log-example.md](./s3-vectors-cloudtrail-log-example.md) |
+| Server access logging | Use server access logging to record the requests that are made to your vector buckets and vector indexes, and deliver the log records to an Amazon S3 general purpose bucket. | [s3-vectors-server-logs.md](./s3-vectors-server-logs.md) |

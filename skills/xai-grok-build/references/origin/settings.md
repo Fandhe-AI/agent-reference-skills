@@ -26,7 +26,7 @@ origin repo edit --visibility private
 - **Collaborators** (personal repos only): invite specific users. Personal repos have no per-repo visibility control.
 - **Rules and Protections**: branch rules and merge protections.
 - **Apps**: apps installed for this repository; **Manage Apps** opens codebase-level Apps settings.
-- **Advanced**: under **Danger Zone**, **Detach from GitHub** stops syncing and makes the Origin copy a standalone Origin-hosted repository.
+- **Advanced**: under **Danger Zone**, **Transfer** moves the repository (with git history and pull requests) to another team's codebase, and **Detach from GitHub** stops syncing and makes the Origin copy a standalone Origin-hosted repository (pushes no longer flow to GitHub).
 
 ### Codebase settings
 
@@ -37,9 +37,12 @@ origin repo edit --visibility private
 
 ## Notes
 
+- Transfer needs admin access in the current codebase and permission to create repositories in the destination; a team repo can move only within the same organization, and no repo can move into a personal account. A GitHub-linked repo must be detached first, and transferring a detached repo removes the GitHub link for good.
+- On transfer, direct shares survive only for people on the destination team or another team in its organization; team groups, default permissions, apps, service accounts, custom-role grants and pending invites are not transferred, and removed access isn't restored if the repo moves back. The old name keeps redirecting (update remotes with `git remote set-url origin <new-repository-url>`); automations using the old codebase or repository name don't move.
+- A codebase admin can rename the codebase (codebase page > **Advanced** > **Rename**): repositories move to the new path, old links and clones redirect, SSH certificates keep working with the old path, and automations using the old name need updating by hand.
 - The Access, Collaborators, and Rules and Protections UIs are being redesigned; labels and layout may change during early beta.
 - Grok Build doesn't post a private or internal repo's activity to a channel shared with another organization through Slack Connect; saving such a subscription fails with "This channel is shared with another organization, so it can't get updates from a private repository." (or "an internal repository").
-- Source: https://docs.grok.com/build/agents-window/origin/settings (retrieved 2026-12-07; product naming re-checked against the source 2026-12-10)
+- Source: https://docs.grok.com/build/agents-window/origin/settings (retrieved 2026-12-24; product naming re-checked against the source 2026-12-10)
 
 ## Related
 

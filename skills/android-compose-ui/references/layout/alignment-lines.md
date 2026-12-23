@@ -5,19 +5,23 @@
 ## Signature / Usage
 
 ```kotlin
-abstract class AlignmentLine(val merger: (Int, Int) -> Int)
+sealed class AlignmentLine(internal val merger: (Int, Int) -> Int)
 class HorizontalAlignmentLine(merger: (Int, Int) -> Int) : AlignmentLine(merger)
 class VerticalAlignmentLine(merger: (Int, Int) -> Int) : AlignmentLine(merger)
 
 val FirstBaseline: HorizontalAlignmentLine
 val LastBaseline: HorizontalAlignmentLine
 
-@Stable fun RowScope.alignBy(alignmentLine: HorizontalAlignmentLine): Modifier
-@Stable fun RowScope.alignBy(alignmentLineBlock: (Measured) -> Int): Modifier
-@Stable fun RowScope.alignByBaseline(): Modifier
+interface RowScope {
+    @Stable fun Modifier.alignBy(alignmentLine: HorizontalAlignmentLine): Modifier
+    @Stable fun Modifier.alignBy(alignmentLineBlock: (Measured) -> Int): Modifier
+    @Stable fun Modifier.alignByBaseline(): Modifier
+}
 
-@Stable fun ColumnScope.alignBy(alignmentLine: VerticalAlignmentLine): Modifier
-@Stable fun ColumnScope.alignBy(alignmentLineBlock: (Measured) -> Int): Modifier
+interface ColumnScope {
+    @Stable fun Modifier.alignBy(alignmentLine: VerticalAlignmentLine): Modifier
+    @Stable fun Modifier.alignBy(alignmentLineBlock: (Measured) -> Int): Modifier
+}
 ```
 
 ```kotlin
@@ -70,6 +74,7 @@ Layout(content = { /* ... */ }) { _, constraints ->
 - Custom alignment lines are declared as top-level `HorizontalAlignmentLine`/`VerticalAlignmentLine` properties; use `HorizontalAlignmentLine` for a line consumed for vertical positioning, `VerticalAlignmentLine` for horizontal positioning.
 - `alignBy`/`alignByBaseline` override the row/column's `verticalAlignment`/`horizontalAlignment` for that single child, similarly to `RowScope.align`/`ColumnScope.align` but positioning relative to a line instead of the box edge.
 - Package: `androidx.compose.ui.layout` (`AlignmentLine`, `FirstBaseline`, `LastBaseline`), `androidx.compose.foundation.layout` (`alignBy`, `alignByBaseline`).
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-layout-android/1.13.1/foundation-layout-android-1.13.1-sources.jar ; https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

@@ -53,8 +53,8 @@ https://docs.grok.com/build/agents-window/agent-sdk/ to read it as Markdown.
 - Your instructions, tools, and evals are files you review, test, and version like the rest of your code. You write the instructions and tools, and Grok Build runs the model loop that calls them.
 - After you deploy an agent, open Deployed Agents (https://grok.com/dashboard/cloud-agents/deployed-agents) to manage it.
 - This Agent SDK (`@grok/agent-sdk`, agents and bots as code, CLI `agent-sdk`) is distinct from the Grok Build SDK (`@cursor/sdk`, documented in the `sdk-api` category), from the Claude Agent SDK (anthropic-agent-sdk skill), and from the OpenAI Agents SDK (openai-agents skill).
-- The source page ends with an empty `## Architecture` heading (no content in the retrieved Markdown), so nothing is recorded for it.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk (retrieved 2026-12-07)
+- Architecture: you bring the agent as code (prompts as `.md` or `.ts` files, plus deterministic code hooks). Grok Build-managed hosting or your infrastructure provides source control, issue tracker, and Slack triggers; model routing; evals; MCP connections; sessions, model loops, subagents, and tool calls; secret management; sandboxing; deployment; and storage and artifacts.
+- Source: https://docs.grok.com/build/agents-window/agent-sdk (retrieved 2026-12-24)
 
 ## Related
 

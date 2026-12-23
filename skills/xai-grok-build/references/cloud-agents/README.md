@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Cloud Agents overview | Cloud agents running in isolated VMs with full development environments, and how to access, share, and pay for them | [overview.md](./overview.md) |
 | Cloud environment setup | Environment options, dependencies, Dockerfiles, and install and start scripts for Cloud Agents | [setup.md](./setup.md) |
+| Configuration in code | Committing `.cursor/environment.json` to keep an environment's base image and scripts in the repository | [configuration-in-code.md](./configuration-in-code.md) |
 | Environment variables, secrets, and AWS IAM roles | Secret types exposed as environment variables and AWS IAM role trust policies | [setup-secrets-iam.md](./setup-secrets-iam.md) |
 | Running Docker, Tailscale, and Cloudflare Tunnel in Cloud Agents | Recipes for Docker workflows and private-network access inside Cloud Agent VMs | [setup-network-recipes.md](./setup-network-recipes.md) |
 | Cloud Agent capabilities | Computer use, demos and artifacts, remote desktop control, MCP tools, and CI auto-fix | [capabilities.md](./capabilities.md) |
@@ -18,7 +19,7 @@
 | Automation triggers | Trigger types and webhooks that decide when an automation runs, and fire when any trigger matches | [automations-triggers.md](./automations-triggers.md) |
 | OIDC tokens | Minting short-lived OIDC JWTs from the agent's machine to assume cloud roles without stored credentials | [identity-oidc.md](./identity-oidc.md) |
 | Agent metadata | Reading key-value run metadata from inside the VM through a Unix socket | [agent-metadata.md](./agent-metadata.md) |
-| Grok Build for iOS | Using the native app on iPhone and iPad to start, follow, and review cloud and local agents | [mobile.md](./mobile.md) |
+| Grok Build for iOS and Android | Using the native app on iPhone, iPad, and Android to start, follow, and review cloud and local agents | [mobile.md](./mobile.md) |
 | Private connectivity | Reaching systems not on the public internet through AWS PrivateLink or Cloudflare Tunnel | [private-connectivity.md](./private-connectivity.md) |
 | Secrets and network | Secret types, signed commits, data retention, and network access controls for Cloud Agents | [security-network.md](./security-network.md) |
 | Egress IP ranges | The IP address ranges Cloud Agents connect from to external services | [egress-ip-ranges.md](./egress-ip-ranges.md) |

@@ -45,6 +45,19 @@ curl "https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/openai/ch
   }'
 ```
 
+A spend cap with alert thresholds (API `action` object):
+
+```jsonc
+// Spend cap with alert thresholds
+{
+	"type": "limit",
+	"amount": 1000,
+	"period": "monthly",
+	"technique": "named-interval",
+	"alerts": [{ "percentage": 50 }, { "percentage": 80 }]
+}
+```
+
 ## Options / Props
 
 ### Policy object (API)
@@ -60,7 +73,17 @@ curl "https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/openai/ch
 | `action` | `object` | `{ "type": "no-limit" }`, `{ "type": "block" }`, `{ "type": "block", "except": true }` (allowlist), or `{ "type": "limit", "amount": 1000, "period": "monthly", "technique": "named-interval" }` |
 | `created_at` / `modified_at` | `string` | ISO 8601, read-only |
 
-For a spend cap, `amount` is USD (> 0), `period` is `hourly` / `daily` / `weekly` / `monthly` (UTC calendar windows: hour start, 00:00 UTC, Monday 00:00 UTC, first of month 00:00 UTC), and `technique` must be `named-interval`.
+For a spend cap, `amount` is USD (> 0), `period` is `hourly` / `daily` / `weekly` / `monthly` (UTC calendar windows: hour start, 00:00 UTC, Monday 00:00 UTC, first of month 00:00 UTC), and `technique` must be `named-interval`. `alerts` (optional) is an array of up to five threshold objects, each with a unique whole-number `percentage` from `1` to `100`; only supported when `technique` is `named-interval`.
+
+### Spend alerts (dashboard)
+
+1. In the **Policies** tab, create or edit a policy, choose **Allow until capped**, and select an hourly, daily, weekly, or monthly time window.
+2. In **Alert at (% of limit)**, enter a whole number from 1 to 100 and press **Enter** (up to five distinct thresholds).
+3. Select **Stage policy** or **Stage changes**, then **Publish changes**.
+4. In the same gateway, go to **Settings** > **Limits** > **Policy alert notifications** and select **Add notification**.
+5. Enter a notification name, add email addresses or select a configured webhook, then **Create**.
+
+The notification covers all policies with alert thresholds on that gateway; to verify delivery, open it, select **Test**, then **Send test**.
 
 ### Endpoints
 
@@ -137,12 +160,13 @@ cf.country == "US"
 ## Notes
 
 - Adapted from the official docs: the `cf-aig-metadata` curl example adds `cf-aig-authorization: Bearer $CLOUDFLARE_API_TOKEN` because new gateways require authentication, and quotes the URL.
-- Source: https://developers.cloudflare.com/ai-gateway/features/policies/ (cloudflare-docs production e254aca, retrieved 2026-12-10). The official API examples render `{account_id}` as `%7Baccount_id%7D` in the Markdown twin; the page source uses `{account_id}`, which is kept here.
+- Source: https://developers.cloudflare.com/ai-gateway/features/policies/ (cloudflare-docs production 41582ade, retrieved 2026-12-23). Changelog: https://developers.cloudflare.com/changelog/post/2026-12-10-policy-spend-alerts/. The official API examples render `{account_id}` as `%7Baccount_id%7D` in the Markdown twin; the page source uses `{account_id}`, which is kept here.
 - Evaluation: every policy is evaluated; creation order is irrelevant. A matching block always wins (`403`). Remaining matches are grouped by resolved actor and resource into budget buckets; an `Allow without a cap` policy in a bucket skips the spend check, several caps with the same window take the highest amount, and the request must be under the limit in every bucket (`429` otherwise). No match returns `403` (default deny).
 - The first policy turns on enforcement: with no enabled policies everything is allowed; after the first, requests matching no policy are blocked. Add an Everyone / All models policy first.
 - If a block policy references an identity field missing from the request, the request is blocked when the resource matches; other policies with a missing field do not apply.
 - `cf.user.*` needs Cloudflare Access (see configuration-cloudflare-access.md). `cf-aig-metadata` is set by the application and cannot be verified, so use it only from a trusted backend. Service-token requests have no groups; if groups cannot be loaded the request is rejected with `503`.
 - Limits: up to 100 policies per gateway; changes take up to 15 minutes; failures to evaluate policies or read spend allow traffic (except the IdP groups `503`); cost is an estimate and models without known pricing do not count; concurrent requests can slightly exceed a cap; cached responses are still subject to block / default-deny but skip spend caps and do not count toward budgets; no remaining-budget headers; policies are evaluated once before a dynamic route runs, so a cap rejects the whole request instead of falling back to another model.
+- Spend alerts: AI Gateway checks recorded spend when a matching request arrives; after spend crosses a threshold, a later matching request must see the updated spend to trigger the alert. If recorded spend jumps from 40% to 85% between checks, the 80% alert is sent and the 50% alert is skipped. Each alert is sent at most once per threshold, policy, budget bucket, and time window; when policies share a bucket and window, the policy with the highest cap determines which alerts apply.
 - Dashboard: Policies tab, `Add policy`, then `Stage policy` and `Publish changes` (staged changes do not apply until published; deleting applies immediately). `Test policies` evaluates staged changes without calling a provider or recording spend and ignores spend already recorded.
 - Migration from spend limits (both are enforced while both exist): no dimensions = Everyone; metadata split = Actor bucket such as `user:{metadata.user_id}`; `cf.user_id` split = `user:{cf.user.id}` or User; metadata filter = condition; model / provider filter = Resources; model / provider split = one policy each. Calendar windows replace spend-limit windows and there are no dynamic-route fallbacks.
 

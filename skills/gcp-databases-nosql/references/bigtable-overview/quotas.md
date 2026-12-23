@@ -73,12 +73,12 @@ With autoscaling, the configured maximum nodes counts toward the limit. Quota do
 | Cluster SSD usage to enable hot automated backups | 400 TB per cluster |
 | Backup retention | min 6 hours; max 90 days (Enterprise) or 365 days (Enterprise Plus) |
 | Change stream retention | 7 days |
-| Continuous materialized views | 50 per instance, 5 per table |
+| Continuous materialized views | 50 per instance, 25 per table |
 | Data Boost read requests | 1,000 per second per cluster |
 | Recommended: column families per table | 100 |
 | Recommended: column qualifier / cell value / values in a row | 16 KB / 10 MB / 100 MB |
 | Hard: row key / cell value / values in a row / single mutation | 4 KB / 100 MB / 256 MB / 200 MB |
-| In-memory tier (Preview) | base 40,000 QPS per node, up to 120,000; rows larger than 1 MiB not served |
+| In-memory tier | base 40,000 QPS per node, up to 120,000; rows larger than 1 MiB not served |
 | Logical views per instance | 1,000 |
 | Mutations per batch | 100,000 (`CheckAndMutate`: 100,000 true and 100,000 false mutations) |
 | Regions per instance | 8 (one cluster per zone) |
@@ -112,7 +112,7 @@ With autoscaling, the configured maximum nodes counts toward the limit. Quota do
 - The "Backup operations" per-minute figure carries footnote 1 in the source (footnote text not included in the twin).
 - Admin write quotas should not grow with usage; growth suggests unnecessary admin API calls in the application.
 - The source contains no code samples; the fenced block quotes the quota-increase steps verbatim.
-- Source: https://docs.cloud.google.com/bigtable/quotas (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigtable/quotas (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

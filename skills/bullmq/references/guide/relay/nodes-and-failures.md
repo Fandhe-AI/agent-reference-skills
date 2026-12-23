@@ -61,11 +61,11 @@ What happens when:
 - Every node sweeps periodically, at most 100 expired nodes at a time, and emits `'swept'` with the ids it removed.
 - `close()` stops the timers, interrupts the inbox read, unregisters the node and closes the connections the relay opened. Messages still in the inbox are dropped.
 - A node uses two connections: one for commands and one for reading its inbox (a blocking read on Redis, `LISTEN` on PostgreSQL). Create one relay per process and share it.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/relay/nodes-and-failures.md (tag v6.7.6, fetched 2026-11-14). Official page: https://docs.bullmq.io/guide/relay/nodes-and-failures
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/relay/nodes-and-failures.md (tag v6.9.1, fetched 2026-12-23). Official page: https://docs.bullmq.io/guide/relay/nodes-and-failures
 
 ## Related
 
 - [messages.md](./messages.md)
 - [retained-messages.md](./retained-messages.md)
 - [backends.md](./backends.md)
-- [Relay: nodes and failures (official, v6.7.6)](https://docs.bullmq.io/guide/relay/nodes-and-failures)
+- [Relay: nodes and failures (official, v6.9.1)](https://docs.bullmq.io/guide/relay/nodes-and-failures)

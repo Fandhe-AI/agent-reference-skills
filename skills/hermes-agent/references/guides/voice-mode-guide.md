@@ -1,3 +1,7 @@
+---
+source: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes
+---
+
 # Voice Mode with Hermes Agent
 
 Guide for enabling and configuring voice interaction in Hermes, covering CLI microphone input, messaging platform voice replies, and Discord voice channel integration.
@@ -92,6 +96,9 @@ tts:
 | `tts.edge.voice` | Edge TTS voice name |
 
 ## Notes
+
+- Source: https://hermesagent.com/docs/guides/use-voice-mode-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
+- The subsections below group the guidance by topic.
 
 ### CLI Voice Workflow
 

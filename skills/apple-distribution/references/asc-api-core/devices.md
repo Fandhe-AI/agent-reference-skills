@@ -27,7 +27,7 @@ PATCH https://api.appstoreconnect.apple.com/v1/devices/{id}
 | `data.type` | `"devices"` | Resource type |
 | `data.attributes.udid` | string | Device UDID (Unique Device Identifier) |
 | `data.attributes.name` | string | Friendly device name |
-| `data.attributes.platform` | `BundleIdPlatform` | `IOS` or `MAC_OS` |
+| `data.attributes.platform` | `BundleIdPlatform` | `IOS`, `MAC_OS`, `UNIVERSAL` |
 
 ### `PATCH /v1/devices/{id}` Request Body (`DeviceUpdateRequest`)
 
@@ -42,11 +42,10 @@ PATCH https://api.appstoreconnect.apple.com/v1/devices/{id}
 |-----------|------|-------------|
 | `name` | string | Device name |
 | `udid` | string | Unique Device Identifier |
-| `deviceClass` | string | `APPLE_WATCH`, `IPAD`, `IPHONE`, `IPOD`, `APPLE_TV`, `MAC` |
+| `deviceClass` | string | `APPLE_VISION_PRO`, `APPLE_WATCH`, `IPAD`, `IPHONE`, `IPOD`, `APPLE_TV`, `MAC` |
 | `model` | string | Device model string |
-| `os` | string | OS name |
-| `osVersion` | string | OS version |
-| `platform` | string | `IOS` or `MAC_OS` |
+| `addedDate` | date-time | (no description in the source) |
+| `platform` | `BundleIdPlatform` | `IOS`, `MAC_OS`, `UNIVERSAL` |
 | `status` | string | `ENABLED` or `DISABLED` |
 
 ### Query Parameters — `GET /v1/devices`
@@ -65,6 +64,7 @@ PATCH https://api.appstoreconnect.apple.com/v1/devices/{id}
 - Devices can only be **removed** through the Apple Developer website; the API does not support deletion
 - Supports iOS, Apple TV, Apple Watch, iPad, and Mac devices
 - Disabled devices are excluded from provisioning profiles
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/device/attributes-data.dictionary , https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 

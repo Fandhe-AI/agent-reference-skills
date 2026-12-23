@@ -93,6 +93,8 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 | VectorBucket | [PutVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketPolicy.html) | s3vectors:PutVectorBucketPolicy | Grants permission to apply or update a resource-based policy on a vector bucket | Permissions management |  |
 | VectorBucket | [GetVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketPolicy.html) | s3vectors:GetVectorBucketPolicy | Grants permission to retrieve the resource-based policy attached to a vector bucket | Read |  |
 | VectorBucket | [DeleteVectorBucketPolicy](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_DeleteVectorBucketPolicy.html) | s3vectors:DeleteVectorBucketPolicy | Grants permission to remove the resource-based policy from a vector bucket | Permissions management |  |
+| VectorBucket | [PutVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_PutVectorBucketLogging.html) | s3vectors:PutVectorBucketLogging | Grants permission to turn server access logging on or off for a vector bucket | Write |  |
+| VectorBucket | [GetVectorBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetVectorBucketLogging.html) | s3vectors:GetVectorBucketLogging | Grants permission to retrieve the server access logging configuration of a vector bucket | Read |  |
 | Index | [CreateIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_CreateIndex.html) | s3vectors:CreateIndex | Grants permission to create a new vector index with specified dimensions and metadata configuration | Write |  |
 | Index | [GetIndex](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_GetIndex.html) | s3vectors:GetIndex | Grants permission to retrieve vector index attributes and configuration | Read |  |
 | Index | [UpdateIndexMode](https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_UpdateIndexMode.html) | s3vectors:UpdateIndexMode | Grants permission to change the index mode of a vector index | Write |  |
@@ -114,7 +116,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-access-management.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the source says "you set metadata filters, set `returnMetadata` to true in your request.<br /> **With both `s3vectors:QueryVectors` and `s3vectors:GetVectors`**, you can filter results by using metadata criteria and retrieve vector keys along with their associated data, metadata, and"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html (retrieved 2026-12-08) shows that `queryTexts`, a metadata filter, or `returnMetadata` set to `true` each require both `s3vectors:QueryVectors` and `s3vectors:GetVectors`, and that each returned vector has only `distance`, `key`, `metadata` and `scores`, so `QueryVectors` does not return vector data.
 - Corrected from the official docs: the source says "you don't set any metadata filters and"; https://docs.aws.amazon.com/AmazonS3/latest/API/API_S3VectorBuckets_QueryVectors.html (retrieved 2026-12-08) shows that `s3vectors:QueryVectors` alone is sufficient only when you don't set `queryTexts`, don't set any metadata filters, and don't request metadata.
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-iam-policies.html (retrieved 2026-12-02): a policy that uses the `s3vectors:` actions in the table.
@@ -166,3 +168,4 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vect
 - [VPC endpoints for S3 Vectors](./s3-vectors-privatelink.md)
 - [Logging with AWS CloudTrail for S3 Vectors](./s3-vectors-logging.md)
 - [CloudTrail log file example for S3 Vectors](./s3-vectors-cloudtrail-log-example.md)
+- [Server access logging](./s3-vectors-server-logs.md)

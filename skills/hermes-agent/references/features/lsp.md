@@ -21,11 +21,13 @@ hermes lsp which <id>      # print resolved binary path
 }
 ```
 
+Adapted (not in the official docs): comments shortened or omitted, `initialization_options` left empty, and the `typescript` server entry omitted.
+
 ```yaml
 lsp:
   enabled: false
   wait_mode: document      # "document" or "full"
-  wait_timeout: 5.0        # per wait (pre-edit baseline, post-edit re-check)
+  wait_timeout: 5.0        # max seconds for each verdict an edit waits for
   warmup_timeout: 0        # extra budget for the first request to a cold server
   broken_retry_seconds: 0  # 0 = broken until `hermes lsp restart`
   exclude_roots: []        # globs of workspace roots where no server runs
@@ -47,12 +49,12 @@ lsp:
 | --- | --- | --- | --- |
 | `lsp.enabled` | boolean | `false` | `true` turns the subsystem on; off by default |
 | `lsp.wait_mode` | string | `document` | `document` or `full` |
-| `lsp.wait_timeout` | number | `5.0` | Per wait (pre-edit baseline, post-edit re-check) |
+| `lsp.wait_timeout` | number | `5.0` | Max seconds for each verdict an edit waits for: the post-edit check and, when it is needed for comparison, the pre-edit one |
 | `lsp.warmup_timeout` | number | `0` | Extra budget for the first request to a cold server |
 | `lsp.broken_retry_seconds` | number | `0` | `0` = broken until `hermes lsp restart` |
 | `lsp.exclude_roots` | list | `[]` | Globs of workspace roots where no server runs |
 | `lsp.trusted_workspaces` | list | `[]` | e.g. `["~/code/my-app"]` |
-| `lsp.install_strategy` | string | `manual` | `manual` (and `off`): use servers already in `<HERMES_HOME>/lsp/bin`, on `PATH` or pinned with `lsp.servers.<id>.command`, download nothing; `auto`: also install a missing server on first use |
+| `lsp.install_strategy` | string | `manual` | `manual` (and `off`): use servers already in `<HERMES_HOME>/lsp/bin` (or, for the Python servers, Hermes' managed tool environment), on `PATH` or pinned with `lsp.servers.<id>.command`, download nothing; `auto`: also install a missing server on first use |
 | `lsp.package_manager` | string | `npm` | `npm`, `pnpm` or `yarn` |
 | `lsp.idle_timeout` | number (seconds) | `600` | `0` disables reaping; values below 30 clamp to 30 |
 | `lsp.servers.<id>.disabled` | boolean | `false` | Disable one language server |
@@ -112,10 +114,10 @@ Per-server keys: `disabled`, `command`, `env`, `initialization_options`. Custom 
 - `bash-language-server` delegates diagnostics to `shellcheck`; without `shellcheck` on PATH Hermes does not start it at all. Install it or `hermes lsp status` shows `Backend warnings`.
 - A crashed server is added to the broken set until `hermes lsp restart` (or `broken_retry_seconds`). Logs: `~/.hermes/logs/agent.log` (`[agent.lsp.client]`).
 - `lsp.enabled: false` disables the subsystem; disable one language with `lsp.servers.<id>.disabled: true`.
-- Off by default (v1.0.8): upgrading to config version 60 turns language servers off once, even if previously enabled, and sets downloads to manual (installed binaries and server settings are kept). Opt in with `hermes config set lsp.enabled true` and restart.
+- Off by default (v1.0.8): upgrading to config version 60 turns language servers off once, even if previously enabled, and sets downloads to manual (installed binaries and server settings are kept). Opt in with `hermes config set lsp.enabled true` and restart; downloads are a separate opt-in (`hermes config set lsp.install_strategy auto`).
 - Even when enabled, Hermes skips the home directory and its ancestors, the Hermes home, its cache and the shared scratch directory (repositories inside scratch still work).
-- For `.ts`, `.go` and `.rs` files with no runnable language server, the per-file shell linter (`npx --no-install tsc`, `go vet`, `rustfmt --check`) runs instead; a `.ts` file under a `tsconfig.json` is not shell-linted.
-- Source: https://hermesagent.com/docs/user-guide/features/lsp (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- For `.ts`, `.go` and `.rs` files with no runnable language server, the per-file shell linter (`npx --no-install tsc`, `go vet`, `rustfmt --check`) runs instead; a `.ts` file under a `tsconfig.json` is not shell-linted (use a language server or `tsc -p tsconfig.json`), and `tsc` / `rustfmt` are skipped when the terminal's current directory is untrusted (local backend).
+- Source: https://hermesagent.com/docs/user-guide/features/lsp (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ### Migration (v0.22 -> v0.23)
 

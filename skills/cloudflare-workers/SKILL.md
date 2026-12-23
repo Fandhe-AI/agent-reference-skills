@@ -1,11 +1,7 @@
 ---
 name: cloudflare-workers
 description: >
-  Cloudflare Workers (V8 isolate サーバーレス実行環境, workerd) リファレンス。
-  fetch/scheduled/tail/connect handler, waitUntil, WorkerEntrypoint RPC, service bindings,
-  compatibility flags (nodejs_compat), HTMLRewriter, Cache API, static assets, cron triggers,
-  framework guides (Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash), spending limit, wrangler types。
-  Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage。
+  Cloudflare Workers (V8 isolate サーバーレス/workerd)。federated credentials、oidc_tokens、fetch/scheduled/tail/connect handler、waitUntil、WorkerEntrypoint RPC、service bindings、compatibility flags (nodejs_compat)、HTMLRewriter、Cache API、static assets、cron triggers、framework (Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash)、spending limit、wrangler types。Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage
 user-invocable: false
 ---
 
@@ -18,14 +14,18 @@ Workers アプリの設計・実装時に参照する。
 
 ## 対象バージョン
 
-- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `9849621`（フル SHA `9849621b82009740ec8458ee720b6e94f949b787`）と取得日 2026-12-10 で pin。旧 pin は `34d908a`（2026-11-14）、初回は `d0995b9`（2026-11-03）。`34d908a` から `9849621` の間に本文が変わったページのみ再取得し、変更のないページと一部の samples / scripts の取得日は 2026-11-14（`34d908a`）または 2026-11-03（`d0995b9`）のまま（未追従）
+- 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA と取得日で pin
+- `548ef49a0`（フル SHA `548ef49a067cb471a01b35aa7e5a964d81f1f014`、取得日 2026-12-24）を反映した範囲: `federated-credentials` カテゴリ、`bindings-rpc/{bindings-overview,secrets}`、`configuration/integrations`、`platform/{overview,best-practices}`（`platform/overview` の Glossary は再取得なし）、`platform/changelog` の federated credentials / OIDC tokens の記載のみ
+- **上記以外のページは `9849621`（2026-12-10）以前のままで `548ef49a0` に未追従**。`9849621`（フル SHA `9849621b82009740ec8458ee720b6e94f949b787`）の旧 pin は `34d908a`（2026-11-14）、初回は `d0995b9`（2026-11-03）。`34d908a` から `9849621` の間に本文が変わったページのみ再取得し、変更のないページと一部の samples / scripts の取得日は 2026-11-14（`34d908a`）または 2026-11-03（`d0995b9`）のまま（未追従）
 - 参考版数: `@cloudflare/workers-types` 5.20261208.1、wrangler 4.172.1、`@cloudflare/vite-plugin` 2.0.1、`cf` 1.0.0（CLI の仕様は cloudflare-wrangler が担当）
-- この更新での主な追加: `connect()` ハンドラー（inbound TCP、public beta）、`fetch` の `redirect: "error"`（`fetch_redirect_error`）、`udp_ingress` / `rpc_dispose_cancels_call` 等の compatibility flag、バージョン保持 30 日、Workers for Platforms の roles、Firebase / GitHub Pages からの移行ガイド、Temporal API
+- `548ef49a0` での主な追加: `federated_credentials`（AWS / Google Cloud / Anthropic / OpenAI）と `oidc_tokens` binding（public beta）
+- `9849621` での主な追加: `connect()` ハンドラー（inbound TCP、public beta）、`fetch` の `redirect: "error"`（`fetch_redirect_error`）、`udp_ingress` / `rpc_dispose_cancels_call` 等の compatibility flag、バージョン保持 30 日、Workers for Platforms の roles、Firebase / GitHub Pages からの移行ガイド、Temporal API
 - Workers サイドバーの再編（#35572）で `best-practices/workers-best-practices` は `/workers/best-practices/`、`wrangler types` は `commands/workers/#types` に移動、`framework-guides/ai-and-agents` は `agent-harnesses`（外部リンクのみ）に置換
 
 ## 他スキルとの使い分け
 
 - cloudflare-wrangler: Wrangler CLI コマンド、`wrangler.jsonc` のキー仕様、`wrangler dev` / remote bindings、`@cloudflare/vite-plugin`、Vitest 統合 / Miniflare、Workers Builds / versions / gradual deployments、observability
+- federated credentials / OIDC tokens は binding の使い方・設定キー・provider 側の trust 設定を本スキルが扱う。Wrangler・Vitest・Previews 全般は cloudflare-wrangler、`cloudflare.config.ts` 全般は cloudflare-cli
 - cloudflare-storage: KV / D1 / R2 / Hyperdrive の binding API と wrangler サブコマンド
 - binding の配置: env / bindings の概念・一覧、service bindings、RPC、secrets は本スキル（`bindings-rpc`）。各ストレージの API は cloudflare-storage
 - 同ファミリーの他製品: Durable Objects / Queues / Workflows は cloudflare-stateful、Workers AI / AI Gateway / Vectorize / AI Search は cloudflare-ai、Pages / Pages Functions は cloudflare-pages、Sandbox SDK / Containers は cloudflare-sandbox-containers、Agents SDK（Cloudflare 上の MCP サーバーを含む）は cloudflare-agents。本スキルは各製品の binding 一覧・ハンドラー入口のみ扱う
@@ -64,6 +64,16 @@ skills/cloudflare-workers/
       service-bindings-http.md
       service-bindings-rpc.md
       version-metadata.md
+    federated-credentials/
+      README.md
+      anthropic.md
+      aws.md
+      custom-provider-gateways.md
+      google-cloud.md
+      oidc-identity.md
+      oidc-tokens.md
+      openai.md
+      overview.md
     web-apis/
       README.md
       cache.md
@@ -287,6 +297,7 @@ skills/cloudflare-workers/
 | `ctx.waitUntil` / `passThroughOnException` を使いたい | handlers-context | [references/handlers-context/README.md](references/handlers-context/README.md) |
 | env bindings・環境変数・secrets を扱いたい | bindings-rpc | [references/bindings-rpc/README.md](references/bindings-rpc/README.md) |
 | service bindings・`WorkerEntrypoint` RPC を使いたい | bindings-rpc | [references/bindings-rpc/README.md](references/bindings-rpc/README.md) |
+| AWS / Google Cloud / Anthropic / OpenAI / その他 OIDC プロバイダーを静的キーなしで呼びたい | federated-credentials | [references/federated-credentials/README.md](references/federated-credentials/README.md) |
 | Rate Limiting・mTLS・Analytics binding を調べたい | bindings-rpc | [references/bindings-rpc/README.md](references/bindings-rpc/README.md) |
 | Request / Response / Headers / `fetch` の仕様を調べたい | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |
 | HTMLRewriter・Cache API・WebSocket・TCP sockets・Streams を使いたい | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |

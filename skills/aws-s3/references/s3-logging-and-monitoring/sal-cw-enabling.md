@@ -66,6 +66,17 @@ To set up server access log delivery to CloudWatch Logs using the AWS Command Li
      --delivery-destination-arn arn:aws:logs:{{us-east-1}}:{{123456789012}}:delivery-destination:{{my-sal-destination}}
    ```
 
+   By default, the delivery includes all fields. To include only some fields, add the `--record-fields` option. List every field that you want. The list must include all mandatory fields. For more information about mandatory and optional fields, see [Mandatory and optional fields](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-log-format.html#sal-cw-field-selection).
+
+   To include only some fields, run the following AWS CLI command instead of the previous one. This example includes the mandatory fields and `remote_ip`:
+
+   ```bash
+   aws logs create-delivery \
+     --delivery-source-name {{my-sal-source}} \
+     --delivery-destination-arn arn:aws:logs:{{us-east-1}}:{{123456789012}}:delivery-destination:{{my-sal-destination}} \
+     --record-fields schema_version_id bucket_arn request_time bucket_owner_id remote_ip requester request_id operation key_name http_status error_code version_id
+   ```
+
 After you complete these steps, Amazon S3 begins delivering server access logs to your CloudWatch Logs log group. The configuration takes 15–20 minutes to propagate. After propagation, log delivery typically begins within a few hours. Only new requests are logged – there is no backfill of historical data.
 
 ### Setting up delivery (Amazon S3 console)
@@ -83,6 +94,8 @@ After you complete these steps, Amazon S3 begins delivering server access logs t
 1. Choose **Enable**.
 
 1. Select or create a CloudWatch Logs log group as the delivery destination.
+
+1. (Optional) Under **Field selection**, clear the check box for each optional field that you want to leave out. The console always selects mandatory fields. For more information about each field, see [Log record fields](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-log-format.html#sal-cw-log-record-fields).
 
 1. (Optional) To deliver logs to S3 Tables in Apache Iceberg format, select **Enable S3 Tables integration**.
 
@@ -133,6 +146,68 @@ Resources:
       DeliverySourceName: !Ref SALDeliverySource
       DeliveryDestinationArn: !GetAtt SALDeliveryDestination.Arn
 ```
+
+With this template, the delivery includes all fields. To include only some fields, add the `RecordFields` property to the `AWS::Logs::Delivery` resource. List every field that you want. The list must include all mandatory fields. The following example sets `RecordFields` to the mandatory fields and `remote_ip`:
+
+```yaml
+  SALDelivery:
+    Type: AWS::Logs::Delivery
+    Properties:
+      DeliverySourceName: !Ref SALDeliverySource
+      DeliveryDestinationArn: !GetAtt SALDeliveryDestination.Arn
+      RecordFields:
+        - schema_version_id
+        - bucket_arn
+        - request_time
+        - bucket_owner_id
+        - remote_ip
+        - requester
+        - request_id
+        - operation
+        - key_name
+        - http_status
+        - error_code
+        - version_id
+```
+
+### Changing which fields a delivery includes
+
+You can change the fields for an existing delivery. Log records that were already delivered don't change. For more information about mandatory and optional fields, see [Mandatory and optional fields](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-log-format.html#sal-cw-field-selection).
+
+To change fields in the Amazon S3 console:
+
+1. Sign in to the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
+
+1. In the left navigation pane, choose **Buckets**.
+
+1. Choose the name of the source bucket.
+
+1. Choose the **Properties** tab.
+
+1. In the **Server access log delivery to CloudWatch Logs** section, choose **Edit**.
+
+1. Under **Field selection**, select or clear the check boxes for the optional fields.
+
+1. Choose **Save changes**.
+
+To change fields with the AWS CLI, you need the `logs:DescribeDeliveries` and `logs:UpdateDeliveryConfiguration` permissions.
+
+1. Get the delivery ID and the current field list. Replace {{my-sal-source}} with the name of your delivery source.
+
+   ```bash
+   aws logs describe-deliveries \
+     --query "deliveries[?deliverySourceName=='{{my-sal-source}}'].[id,deliveryDestinationArn,recordFields]"
+   ```
+
+1. Update the delivery. Replace {{delivery-id}} with the ID from the previous step. The `--record-fields` list replaces the current list, so include every field that you want to keep. The list must include all mandatory fields.
+
+   ```bash
+   aws logs update-delivery-configuration \
+     --id {{delivery-id}} \
+     --record-fields schema_version_id bucket_arn request_time bucket_owner_id remote_ip requester request_id operation key_name http_status error_code version_id
+   ```
+
+If you manage the delivery with CloudFormation, change the `RecordFields` list on the `AWS::Logs::Delivery` resource, and then update the stack.
 
 ### Enabling the S3 Tables integration (optional)
 
@@ -287,7 +362,7 @@ Previously delivered logs remain in the log group and in the S3 Tables integrati
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Corrected from the official docs: the source says "the delivery or the delivery source"; the CloudWatch Logs API reference for DeleteDeliverySource (https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteDeliverySource.html, retrieved 2026-12-10) shows "You can't delete a delivery source if any current deliveries are associated with it.", so the delivery source can be deleted only after its deliveries are deleted.
 
 ## Related

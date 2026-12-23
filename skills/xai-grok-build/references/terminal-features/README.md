@@ -11,7 +11,7 @@
 | Permissions | Permission modes and allow and deny rules for tool calls | [permissions.md](./permissions.md) |
 | Terminal UI plan mode | Creating and approving plans with `/plan` and `/view-plan` | [plan-mode.md](./plan-mode.md) |
 | AGENTS.md (project rules) | Project rules that Grok loads for each session, their lookup order, `--rules`, and `grok inspect` | [project-rules.md](./project-rules.md) |
-| Remote control | Following and answering sessions on one computer from iOS or another computer with `/remote` | [remote-control.md](./remote-control.md) |
+| Remote control | Following and answering sessions on your computer from the Grok Build app on iOS or Android with `/remote` | [remote-control.md](./remote-control.md) |
 | Sandbox | Sandbox profiles such as workspace and strict, and custom profile definitions | [sandbox.md](./sandbox.md) |
 | Sessions | Automatic saving of every conversation, with fork, rewind, and compact | [sessions.md](./sessions.md) |
 | Agent Skills (SKILL.md) | Where SKILL.md skills are discovered and their frontmatter fields | [skills.md](./skills.md) |

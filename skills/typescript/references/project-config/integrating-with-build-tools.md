@@ -14,8 +14,9 @@ Babel:
 npm install @babel/cli @babel/core @babel/preset-typescript --save-dev
 ```
 
+`.babelrc`:
+
 ```js
-// .babelrc
 {
   "presets": ["@babel/preset-typescript"]
 }
@@ -74,6 +75,8 @@ Svelte (`svelte-preprocess`; `typescript` is an optional peer dependency install
 import preprocess from 'svelte-preprocess';
 
 const config = {
+  // Consult https://github.com/sveltejs/svelte-preprocess
+  // for more information about preprocessors
   preprocess: preprocess()
 };
 
@@ -87,6 +90,8 @@ browserify main.ts -p [ tsify --noImplicitAny ] > bundle.js
 ```
 
 Gulp (`gulp-typescript`):
+
+> Note: this example does not work with TypeScript 6.0 and later as written: it uses `out` (the older name of `outFile`), and `outFile` has been removed. Drop the `out` line to emit separate files, or use a bundler to produce a single file.
 
 ```js
 var gulp = require("gulp");
@@ -118,8 +123,8 @@ MSBuild: include `Microsoft.TypeScript.Default.props` at the top and `Microsoft.
 - Jspm: `npm install -g jspm@beta`; the source notes TypeScript support in jspm was in 0.16beta.
 - NuGet: Manage NuGet Packages, search for `Microsoft.TypeScript.MSBuild`, Install, then rebuild.
 - Svelte: consider `svelte-check` for CLI type checking. Webpack alternative listed: `awesome-typescript-loader`.
-- The Gulp example uses the `out` option, which maps to `outFile`. Deprecated (6.0) / Removed (7.0 not stated): the 6.0 release notes state `outFile` has been removed from TypeScript 6.0 in favor of external bundlers (Webpack, Rollup, esbuild, Vite, Parcel).
-- Changed (7.0): TypeScript 7.0 ships no stable programmatic API (7.1 is expected to ship a new, different API); `@typescript/typescript6` provides the 6.0 API side-by-side for tools that still need it, so loaders/plugins that call the compiler API (ts-loader, rollup plugin, gulp-typescript, etc.) may need it. Whether each specific integration works with 7.0 is not stated in the sources. Source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/.
+- The Gulp example uses the `out` option, which maps to `outFile`. Deprecated (6.0) / Removed: `--outFile` fails with TS5102 in 7.1.2; the 6.0 release notes state `outFile` has been removed from TypeScript 6.0 in favor of external bundlers (Webpack, Rollup, esbuild, Vite, Parcel).
+- TypeScript 7.0 ships no stable programmatic API; 7.1 ships a new, different API (see [TypeScript 7.1 API](../versions/typescript-7-1-api.md)). `@typescript/typescript6` provides the 6.0 API side-by-side for tools that still need it, so loaders/plugins that call the 6.0 compiler API (ts-loader, rollup plugin, gulp-typescript, etc.) may need it. Whether each specific integration works with 7.x is not stated in the sources. Sources: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ and https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/ (retrieved 2026-12-23).
 - Biome formats and lints TypeScript but does not type-check; see the separate biome skill.
 
 ## Related

@@ -40,6 +40,8 @@ const bullmqWorker = new BullMQWorker('myQueue', async job => {
 
 - Taskforce.sh などのダッシュボードで移行の進捗を監視し、旧キューが完全にドレインされたことを確認してから廃止すること
 - Bull と BullMQ を完全に分離して並行運用することで、ロールバックリスクを最小化できる
+- `job.attemptsMade` counts every finished attempt, completed or failed. In Bull it counts only failed attempts, so a job that succeeds on its first try has `attemptsMade = 1` in BullMQ and `0` in Bull. To count failures only, read `job.attemptsMade - 1` in a `completed` handler, or use `job.attemptsMade` in a `failed` handler.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/migrations/bull-to-bullmq.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

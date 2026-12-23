@@ -32,8 +32,8 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
-- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-okta.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers external identity providers that federate with SAML 2.0, and the borrowed snippet shows a SAML attribute statement sent by an external identity provider.
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source-idp.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
+- Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-okta.html (retrieved 2026-12-24): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers external identity providers that federate with SAML 2.0, and the borrowed snippet shows a SAML attribute statement sent by an external identity provider.
 - Distance: this page describes IAM Identity Center only; for GitHub Actions OIDC federation see github-docs, and for organization administration of other vendors see anthropic-admin-platform and openai-platform-ops.
 
 ## Related
@@ -41,3 +41,4 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/gs-
 - [identity-center-set-up-your-workforce](./README.md)
 - [Supported user and group attributes in IAM Identity Center](./manage-your-identity-source-attribute-use.md)
 - [How to connect to an external identity provider](./how-to-connect-idp.md)
+- [Connect multiple external identity providers](./connect-multiple-idps.md)

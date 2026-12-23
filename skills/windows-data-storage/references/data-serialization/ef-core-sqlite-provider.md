@@ -41,6 +41,7 @@ public class Note
 ## Notes
 
 - Supported database engine: SQLite 3.46.1 onward.
+- `dotnet add package` without a version installs the latest stable release. EF Core 11.0 requires .NET 11, and EF Core 10.0 requires .NET 10. In a .NET 10 project, pass a 10.0.x version with `--version` (see `scripts/install.md`). Source: https://learn.microsoft.com/en-us/ef/core/what-is-new/ (retrieved 2026-12-24)
 - Use `Entity Framework Core` when you want change tracking, LINQ-to-Entities queries, and migrations; use plain `Microsoft.Data.Sqlite` for lightweight direct ADO.NET access (see sqlite-data-access.md) when an ORM's overhead is unnecessary.
 - The connection string points at a file path; place the `.db` file under `ApplicationData.Current.LocalFolder` (or `LocalCacheFolder` for regenerable data) for packaged Windows apps.
 - Per "Connect a WinUI app to a database": a context that stores its database under `Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)` works for both packaged and unpackaged desktop apps (unlike `ApplicationData.Current.LocalFolder`, which is for packaged apps). "Don't write a database into the installed application directory."

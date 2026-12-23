@@ -5,8 +5,8 @@ Handle raw hardware/software keyboard events on a focused, `focusable` component
 ## Signature / Usage
 
 ```kotlin
-fun Modifier.onKeyEvent(onEvent: (KeyEvent) -> Boolean): Modifier
-fun Modifier.onPreviewKeyEvent(onPreviewEvent: (KeyEvent) -> Boolean): Modifier
+fun Modifier.onKeyEvent(onKeyEvent: (KeyEvent) -> Boolean): Modifier
+fun Modifier.onPreviewKeyEvent(onPreviewKeyEvent: (KeyEvent) -> Boolean): Modifier
 ```
 
 ```kotlin
@@ -44,7 +44,7 @@ TextField(
 
 | Name | Type | Description |
 |------|------|-------------|
-| `onEvent` / `onPreviewEvent` | `(KeyEvent) -> Boolean` | Return `true` to consume the event and stop propagation, `false` to let it propagate. |
+| `onKeyEvent` / `onPreviewKeyEvent` | `(KeyEvent) -> Boolean` | Return `true` to consume the event and stop propagation, `false` to let it propagate. |
 | `KeyEvent.type` | `KeyEventType` | `KeyDown` or `KeyUp` — each keystroke fires both. |
 | `KeyEvent.key` | `Key` | The physical/logical key, e.g. `Key.S`, `Key.Tab`, `Key.Escape`. |
 | `KeyEvent.isAltPressed` / `isCtrlPressed` / `isMetaPressed` / `isShiftPressed` | `Boolean` | Modifier key state (`Meta` = Command on macOS, Windows key on Windows, Search key on ChromeOS). |
@@ -55,6 +55,7 @@ TextField(
 - `onPreviewKeyEvent` on a parent is called before both the child's `onPreviewKeyEvent` and `onKeyEvent`, enabling app-wide/screen-wide shortcuts and interception of default behavior (e.g. custom Tab handling in a text field).
 - Spacebar/Enter automatically trigger click on `clickable` components without extra wiring.
 - Package: `androidx.compose.ui.input.key`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-android/1.13.1/ui-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

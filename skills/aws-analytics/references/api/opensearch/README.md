@@ -12,11 +12,14 @@
 | `AttachDataSource` | Attaches a data source to an OpenSearch application. | [operations-1.md](operations-1.md#attachdatasource) |
 | `AuthorizeVpcEndpointAccess` | Provides access to an Amazon OpenSearch Service domain through the use of an interface VPC endpoint. | [operations-1.md](operations-1.md#authorizevpcendpointaccess) |
 | `CancelDomainConfigChange` | Cancels a pending configuration change on an Amazon OpenSearch Service domain. | [operations-1.md](operations-1.md#canceldomainconfigchange) |
+| `CancelIngestionJob` | Cancels an in-progress ingestion job. | [operations-2.md](operations-2.md#cancelingestionjob) |
 | `CancelServiceSoftwareUpdate` | Cancels a scheduled service software update for an Amazon OpenSearch Service domain. | [operations-1.md](operations-1.md#cancelservicesoftwareupdate) |
 | `CompareDomainConfiguration` | Compares the metadata of two domains and reports where they differ. | [operations-1.md](operations-1.md#comparedomainconfiguration) |
 | `CreateApplication` | Creates an OpenSearch UI application. | [operations-1.md](operations-1.md#createapplication) |
 | `CreateDomain` | Creates an Amazon OpenSearch Service domain. | [operations-1.md](operations-1.md#createdomain) |
 | `CreateIndex` | Creates an OpenSearch index with optional automatic semantic enrichment for specified text fields. | [operations-1.md](operations-1.md#createindex) |
+| `CreateIngestionJob` | Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an ... | [operations-2.md](operations-2.md#createingestionjob) |
+| `CreateIngestionStream` | Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch ... | [operations-2.md](operations-2.md#createingestionstream) |
 | `CreateOutboundConnection` | Creates a new cross-cluster search connection from a source Amazon OpenSearch Service domain to a destination domain. | [operations-1.md](operations-1.md#createoutboundconnection) |
 | `CreatePackage` | Creates a package for use with Amazon OpenSearch Service domains. | [operations-1.md](operations-1.md#createpackage) |
 | `CreateVpcEndpoint` | Creates an Amazon OpenSearch Service-managed VPC endpoint. | [operations-1.md](operations-1.md#createvpcendpoint) |
@@ -26,6 +29,7 @@
 | `DeleteDomain` | Deletes an Amazon OpenSearch Service domain and all of its data. | [operations-1.md](operations-1.md#deletedomain) |
 | `DeleteInboundConnection` | Allows the destination Amazon OpenSearch Service domain owner to delete an existing inbound cross-cluster search ... | [operations-1.md](operations-1.md#deleteinboundconnection) |
 | `DeleteIndex` | Deletes an OpenSearch index. | [operations-1.md](operations-1.md#deleteindex) |
+| `DeleteIngestionStream` | Deletes an ingestion stream. | [operations-2.md](operations-2.md#deleteingestionstream) |
 | `DeleteOutboundConnection` | Allows the source Amazon OpenSearch Service domain owner to delete an existing outbound cross-cluster search connection. | [operations-1.md](operations-1.md#deleteoutboundconnection) |
 | `DeletePackage` | Deletes an Amazon OpenSearch Service package. | [operations-1.md](operations-1.md#deletepackage) |
 | `DeleteVpcEndpoint` | Deletes an Amazon OpenSearch Service-managed interface VPC endpoint. | [operations-1.md](operations-1.md#deletevpcendpoint) |
@@ -60,6 +64,8 @@
 | `GetDirectQueryDataSource` | Returns detailed configuration information for a specific direct query data source in Amazon OpenSearch Service. | [operations-1.md](operations-1.md#getdirectquerydatasource) |
 | `GetDomainMaintenanceStatus` | The status of the maintenance action. | [operations-1.md](operations-1.md#getdomainmaintenancestatus) |
 | `GetIndex` | Retrieves information about an OpenSearch index including its schema and semantic enrichment configuration. | [operations-1.md](operations-1.md#getindex) |
+| `GetIngestionJob` | Returns information about an ingestion job, including its configuration, status, and processing state. | [operations-2.md](operations-2.md#getingestionjob) |
+| `GetIngestionStream` | Returns information about an ingestion stream, including its configuration, status, and processing state. | [operations-2.md](operations-2.md#getingestionstream) |
 | `GetMigration` | Retrieves the current status and progress of a migration job, including the number of exported and imported objects and ... | [operations-2.md](operations-2.md#getmigration) |
 | `GetPackageVersionHistory` | Returns a list of Amazon OpenSearch Service package versions, along with their creation time, commit message, and ... | [operations-2.md](operations-2.md#getpackageversionhistory) |
 | `GetUpgradeHistory` | Retrieves the complete history of the last 10 upgrades performed on an Amazon OpenSearch Service domain. | [operations-2.md](operations-2.md#getupgradehistory) |
@@ -72,6 +78,8 @@
 | `ListDomainMaintenances` | A list of maintenance actions for the domain. | [operations-2.md](operations-2.md#listdomainmaintenances) |
 | `ListDomainNames` | Returns the names of all Amazon OpenSearch Service domains owned by the current user in the active Region. | [operations-2.md](operations-2.md#listdomainnames) |
 | `ListDomainsForPackage` | Lists all Amazon OpenSearch Service domains associated with a given package. | [operations-2.md](operations-2.md#listdomainsforpackage) |
+| `ListIngestionJobs` | Returns a list of ingestion jobs in a domain. | [operations-2.md](operations-2.md#listingestionjobs) |
+| `ListIngestionStreams` | Returns a list of ingestion streams in a domain. | [operations-2.md](operations-2.md#listingestionstreams) |
 | `ListInsights` | Lists insights for an Amazon OpenSearch Service domain or Amazon Web Services account. | [operations-2.md](operations-2.md#listinsights) |
 | `ListInstanceTypeDetails` | Lists all instance types and available features for a given OpenSearch or Elasticsearch version. | [operations-2.md](operations-2.md#listinstancetypedetails) |
 | `ListMigrations` | Lists migration jobs for an Amazon OpenSearch Service application. | [operations-2.md](operations-2.md#listmigrations) |

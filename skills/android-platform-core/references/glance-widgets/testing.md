@@ -4,10 +4,14 @@ Lightweight unit-test API for Glance composables that runs without inflating vie
 
 ## Signature / Usage
 
-```kotlin
-// build.gradle(.kts)
-testImplementation("androidx.glance:glance-testing:1.2.0")
-testImplementation("androidx.glance:glance-appwidget-testing:1.2.0")
+Adapted (not in the official docs): the `...` placeholder lines of the guide example are removed.
+
+```groovy
+// Other Glance and Compose runtime dependencies.
+testImplementation 'androidx.glance:glance-testing:1.2.0'
+testImplementation 'androidx.glance:glance-appwidget-testing:1.2.0'
+// You may include additional dependencies, such as Robolectric, if your test
+// needs to set a LocalContext.
 ```
 
 ```kotlin
@@ -25,15 +29,16 @@ class MyGlanceComposableTest {
         onNode(hasTestTag("headline"))
             .assertHasText(FAKE_HEADLINE)
     }
-}
 
-@Composable
-fun MyNewsItemComposable(headline: String) {
-    Row {
-        Text(
-            text = headline,
-            modifier = GlanceModifier.semantics { testTag = "headline" },
-        )
+
+    @Composable
+    fun MyNewsItemComposable(headline: String) {
+        Row {
+            Text(
+                text = headline,
+                modifier = GlanceModifier.semantics { testTag = "headline" },
+            )
+        }
     }
 }
 ```
@@ -55,8 +60,10 @@ fun MyNewsItemComposable(headline: String) {
 - Composables are not rendered, so clicks cannot be performed — instead, assert on the `Action` attached to a clickable (e.g. that it starts a given activity/service) rather than simulating a tap.
 - Organize composable functions outside the `GlanceAppWidget` class so they can be called directly from `provideComposable` and reused.
 - Matchers include `hasTestTag`, `hasContentDescriptionEqualTo`, `isChecked`; apply `testTag` via `GlanceModifier.semantics { testTag = "..." }` on the composable under test.
-- Version: the official guide snippet shows `1.1.1`; both artifacts are also published at `1.2.0`, which this page uses (guide: https://developer.android.com/develop/ui/compose/glance/testing; releases: https://developer.android.com/jetpack/androidx/releases/glance).
 - May be combined with Robolectric if a test needs to set a `LocalContext` in a JVM (non-instrumented) test.
+
+- The dependency example is adapted from the guide by removing its `...` placeholder lines.
+- Source: https://developer.android.com/develop/ui/compose/glance/testing (fetched 2026-12-23).
 
 ## Related
 

@@ -73,7 +73,7 @@ for (let i = 1; i < 11; i++) {
 | `ttl` | `number` | Throttle/Debounce モードでの有効期間（ミリ秒） |
 | `extend` | `boolean` | TTL を延長するかどうか（Debounce モード用） |
 | `replace` | `boolean` | 既存ジョブを新しいジョブで置き換えるか（Debounce モード用） |
-| `reschedule` | `boolean` | Applies the incoming job's delay to an existing job with the same deduplication ID, but only while that job is still delayed (v6.7.6 official page) |
+| `reschedule` | `boolean` | Applies the incoming job's delay to an existing job with the same deduplication ID, but only while that job is still delayed (v6.9.1 official page) |
 
 ### reschedule option
 
@@ -142,9 +142,9 @@ const isRemoved = await job.removeDeduplicationKey();
 
 - Rescheduling is independent of TTL management. Combine it with `ttl` and `extend: true` to refresh the deduplication window as well. If the deduplication key has expired, a new job is added normally instead.
 - Jobs that are no longer delayed are not rescheduled, and existing deduplication behavior (including `keepLastIfActive`) is preserved. If `replace: true` is also provided, replacement takes precedence over rescheduling. Rescheduling emits a `delayed` event for the existing job as well as the usual `deduplicated` event.
-- Related changelog entries: v6.6.0 "deduplication: support schedule option (python) (elixir) (php) (rust) (dotnet)" (https://github.com/taskforcesh/bullmq/releases/tag/v6.6.0) and v6.7.6 "flow: remove deduplication key that is associated with parent job that is removed (python) (elixir) (php) (rust) (dotnet)" (https://github.com/taskforcesh/bullmq/releases/tag/v6.7.6). The TypeScript `reschedule` description comes from the v6.7.6 guide.
+- Related changelog entries: v6.6.0 "deduplication: support schedule option (python) (elixir) (php) (rust) (dotnet)" (https://github.com/taskforcesh/bullmq/releases/tag/v6.6.0) and v6.7.6 "flow: remove deduplication key that is associated with parent job that is removed (python) (elixir) (php) (rust) (dotnet)" (https://github.com/taskforcesh/bullmq/releases/tag/v6.7.6). The TypeScript `reschedule` description comes from the v6.9.1 guide.
 - In the official page, the `reschedule` section opens with a paragraph of PostgreSQL implementation notes (obliteration batches and advisory locks) that is only loosely related to rescheduling: intermediate obliteration batches lock only the deduplication rows pointing to their selected jobs, while the final batch locks all remaining queue deduplication rows before deleting jobs; completion and failure take a shared advisory lock for the queue and the direct parent's queue, obliteration takes the exclusive one; PostgreSQL bulk adds and flows acquire deduplication advisory locks in lock-key order; pausing a queue only pauses processing, not adds.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/jobs/deduplication.md (tag v6.7.6, fetched 2026-11-14).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/jobs/deduplication.md (tag v6.9.1, fetched 2026-12-23).
 - Manually removing a job (calling `job.remove()`) disables its deduplication.
 - Design the deduplication ID as an identifier that uniquely represents the job (for example a hash of the whole job data or a subset of it).
 - Simple mode suits long-running jobs and important work that must not run twice.

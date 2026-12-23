@@ -82,7 +82,7 @@ firebase deploy --only functions:addmessage
 - The function uses the Admin SDK, so Security Rules do not protect this write. The checks in the function are the only protection.
 - Show the text with `textContent`, not `innerHTML`, because users write it.
 - On `localhost`, connect [Authentication to its emulator](../references/emulator-suite/connect_auth.md) too. The functions emulator reads the ID token without checking its signature, so a local test does not prove that the check of the token works.
-- To accept calls only from your own app, add [App Check](https://firebase.google.com/docs/app-check/cloud-functions).
+- To reject calls with a missing or invalid App Check token, add [App Check](https://firebase.google.com/docs/app-check/cloud-functions) and set `enforceAppCheck: true`; it does not eliminate all abuse.
 - Source: https://firebase.google.com/docs/functions/callable (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

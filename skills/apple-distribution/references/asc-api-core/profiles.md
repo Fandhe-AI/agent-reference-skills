@@ -45,6 +45,10 @@ DELETE https://api.appstoreconnect.apple.com/v1/profiles/{id}
 | `TVOS_APP_DEVELOPMENT` | tvOS app development |
 | `TVOS_APP_STORE` | tvOS App Store distribution |
 | `TVOS_APP_ADHOC` | tvOS ad hoc distribution |
+| `TVOS_APP_INHOUSE` | (no description in the source) |
+| `MAC_CATALYST_APP_DEVELOPMENT` | (no description in the source) |
+| `MAC_CATALYST_APP_STORE` | (no description in the source) |
+| `MAC_CATALYST_APP_DIRECT` | (no description in the source) |
 
 ### `Profile` Attributes
 
@@ -56,7 +60,7 @@ DELETE https://api.appstoreconnect.apple.com/v1/profiles/{id}
 | `uuid` | string | Profile UUID |
 | `createdDate` | date-time | Creation date |
 | `expirationDate` | date-time | Expiry date |
-| `platform` | string | Associated platform |
+| `platform` | `BundleIdPlatform` | `IOS`, `MAC_OS`, `UNIVERSAL` |
 | `profileState` | string | `ACTIVE` or `INVALID` |
 
 ### Key Relationship Endpoints
@@ -73,6 +77,7 @@ DELETE https://api.appstoreconnect.apple.com/v1/profiles/{id}
 - Profiles become `INVALID` when associated certificates expire or devices/capabilities change
 - `PATCH` is not supported — delete and recreate to update a profile
 - Individual API keys cannot access Provisioning endpoints
+- Source: https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip (version 4.6.1) (fetched 2026-12-24)
 
 ## Related
 
