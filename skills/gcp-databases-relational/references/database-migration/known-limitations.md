@@ -62,8 +62,8 @@ Quotas apply per project; delete unused jobs and profiles to create space.
 | Topic | Behavior |
 |---|---|
 | Demotion (standard migrations) | The instance is demoted to an external replica: not read-only, but avoid writes; backups and PITR suspended; no read replicas until promotion. Confirm in console by entering the instance ID, or via `gcloud database-migration migration-jobs demote-destination` |
-| Quick-start migrations | Use `pgnative` logical replication; no demotion |
-| Contents | Only default system databases; user data in the destination isn't supported. The source's fix is to clear the extra databases and retry (see Diagnose issues), which permanently removes them; export anything you need first, or use a different, empty destination instance |
+| Quick-start migrations | Use `pgnative` logical replication; no demotion, and the destination can serve other databases (see [quick-start-migrations.md](./quick-start-migrations.md)) |
+| Contents (standard migrations) | Only default system databases; user data in the destination isn't supported. The source's fix is to clear the extra databases and retry (see Diagnose issues), which permanently removes them; export anything you need first, or use a different, empty destination instance |
 | Jobs per destination | One migration job per destination instance |
 | Destination type | Standalone Cloud SQL instances only (not external server replicas) |
 | After promotion | Turn on PITR again; restore customized backup settings (reset to defaults); Terraform may drift |
@@ -89,6 +89,7 @@ Target pool of 10 subscriptions across all databases, at least 1 per migrated da
 - Quotas page (https://docs.cloud.google.com/database-migration/docs/quotas) is merged here: up to 2,000 connection profiles and 1,000 migration jobs; quotas are per project, limits per instance or project.
 - Cloud SQL / AlloyDB context: managed PostgreSQL on Google Cloud — distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the `drizzle` / `mssql` client skills.
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/known-limitations (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/database-migration/docs/about-quick-start-migrations (retrieved 2026-12-24; quick-start destination state only)
 - Source: https://docs.cloud.google.com/database-migration/docs/quotas (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from: https://docs.cloud.google.com/database-migration/docs/postgres/configure-source-database (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

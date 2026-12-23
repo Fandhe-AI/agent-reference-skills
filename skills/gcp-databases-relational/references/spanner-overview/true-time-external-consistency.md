@@ -38,13 +38,14 @@ gcloud spanner databases execute-sql example-db \
 
 - `gcloud spanner databases execute-sql` reads with a strong bound by default (`--strong`; `gcloud spanner databases execute-sql --help`: "Read-only query timestamp bound. The default is --strong"), so the borrowed query is a strong read.
 - The borrowed command assumes the default instance was set with `gcloud config set spanner/instance test-instance` (see gcloud.md); otherwise pass `--instance=INSTANCE`.
-- External consistency applies when the isolation level is unspecified or set to serializable. Repeatable read isolation instead gives each transaction a consistent snapshot as of its start; it fits high read-write concurrency.
+- External consistency applies when the isolation level is set to serializable, or is unspecified and the database default isn't `repeatable read` (see [isolation-levels.md](../spanner-dml-queries/isolation-levels.md)). Repeatable read isolation instead gives each transaction a consistent snapshot as of its start; it fits high read-write concurrency.
 - By default writes are not blocked by read-only transactions and the repeatable-read anomalies do not occur.
 - MVCC: each write creates a new immutable version at the transaction's timestamp; a snapshot read returns the latest version before its timestamp without blocking writes. "Proper timestamping" (timestamps consistent with observed commit order) is equivalent to external consistency.
 - Spanner uses TrueTime timestamps as proper timestamps for write transactions without global communication, and as strong-read timestamps so strong reads need one round of communication, even across servers.
 - Spanner is not eventually consistent: eventual consistency lets readers see states that never existed.
 - Source: https://docs.cloud.google.com/spanner/docs/true-time-external-consistency (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/getting-started/gcloud (borrowed command)
+- Source: https://docs.cloud.google.com/spanner/docs/use-repeatable-read-isolation (retrieved 2026-12-24; database default isolation level)
 
 ## Related
 

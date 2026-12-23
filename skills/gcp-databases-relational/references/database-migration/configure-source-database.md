@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/database-migration/docs/postgres/configure
 
 # Configure your source database
 
-How to prepare a source PostgreSQL instance for standard homogeneous migrations with Database Migration Service: network client authentication, a dedicated migration user, the `pglogical` extension, primary keys, and WAL / replication parameters. Sections exist for self-managed PostgreSQL, Amazon RDS, Amazon Aurora, Azure Database for PostgreSQL Flexible Server and Cloud SQL for PostgreSQL. Quick-start migrations (`pgnative` replication, Private Service Connect interfaces) use a different flow.
+How to prepare a source PostgreSQL instance for standard homogeneous migrations with Database Migration Service: network client authentication, a dedicated migration user, the `pglogical` extension, primary keys, and WAL / replication parameters. Sections exist for self-managed PostgreSQL, Amazon RDS, Amazon Aurora, Azure Database for PostgreSQL Flexible Server and Cloud SQL for PostgreSQL. Quick-start migrations (`pgnative` replication; Private Service Connect interfaces or public IP) use a different flow: see [quick-start-migrations.md](./quick-start-migrations.md).
 
 ## Signature / Usage
 
@@ -144,6 +144,7 @@ GRANT SELECT ON ALL SEQUENCES IN SCHEMA SCHEMA_NAME TO "MIGRATION_USER_ACCOUNT_N
 - The source also shows per-source step lists with extra prose, omitted here beyond the parameter and privilege tables.
 - Cloud SQL / AlloyDB context: managed PostgreSQL on Google Cloud — distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the `drizzle` / `mssql` client skills.
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/configure-source-database (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/database-migration/docs/postgres/quick-start-migrations-guide (retrieved 2026-12-24; quick-start connectivity only)
 - Source: https://docs.cloud.google.com/sql/docs/postgres/replication/configure-logical-replication (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0; the pglogical enablement order)
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/create-connection-profiles (retrieved 2026-11-16; CC BY 4.0; the None / Basic / TLS / mTLS definitions)
 

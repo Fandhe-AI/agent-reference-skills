@@ -46,7 +46,7 @@ Other single read methods can't query `SPANNER_SYS` tables.
 | Oldest active queries statistics | Examine running, long-running queries: what they are, when they started, which session; change stream queries are not included |
 | Query statistics | Aggregated statistics for queries (including DML and change stream queries) over 1, 10 and 60 minute intervals, for successful, failed, timed-out and canceled statements; Query insights dashboards |
 | Read statistics | Most common and resource-consuming reads via the Reads API, in minute, 10-minute and hour intervals |
-| Split statistics | Debug hotspots; warm or hot splits with the highest split CPU usage scores over the last 6 hours in 1-minute intervals |
+| Split statistics | Debug hotspots; warm or hot splits with the highest split CPU usage scores over the last 6 hours in 1-minute intervals. `LATENCY_IMPACT_CORRELATION_SCORE` (`CRITICAL`, `HIGH`, `MEDIUM` or `LOW`) indicates whether a split is likely saturating server resources and impacting latency |
 | Table operations statistics | Monitor table and index usage and traffic changes; correlate storage with write traffic |
 | Table sizes statistics | Historical sizes of tables, indexes and change stream tables; not for real-time monitoring |
 | Transaction statistics | Slow transactions, shape changes; 1, 10 and 60 minute intervals; Transaction insights dashboard |
@@ -107,6 +107,7 @@ The Query Details page adds query text, execution count, avg CPU (ms), avg laten
 - Source: https://docs.cloud.google.com/spanner/docs/introspection (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/using-query-insights (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/spanner/docs/introspection/query-statistics (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/spanner/docs/introspection/hot-split-statistics (retrieved 2026-12-24; the latency impact correlation score only)
 - Snippet taken from https://docs.cloud.google.com/spanner/docs/introspection/query-statistics. That page has more queries and the full table schemas.
 - Source inconsistency: in `using-query-insights` the TopN table says "Avg latency (ms): Average length of time, in microseconds", while the Query Details page says "Avg. Latency (ms): ... in milliseconds". The unit is kept as written in each place.
 - Use query parameters or tag your queries (request tags) to keep the dashboard responsive; otherwise too many results can return and the TopN table might not load. Time-series graphs show average rates per minute.

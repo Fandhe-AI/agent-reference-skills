@@ -54,9 +54,10 @@ Source-specific setup is in the per-source connectivity pages (self-hosted, AWS,
 - Private connectivity to a destination created by Database Migration Service: only VPC peering (private services access) is possible; PSC interfaces need a pre-created destination instance.
 - IP allowlist exposes the source on a public IP; prefer a private method. For sources inside Google Cloud (Cloud SQL or self-hosted), the source recommends PSC interfaces or VPC peering over reverse SSH; an IP allowlist for Cloud SQL sources is "not recommended".
 - Migrating to a new destination instance doesn't support PSC interfaces connectivity.
-- Quick-start migration connectivity is described on the quick-start migrations guide, not here.
+- Quick-start migrations connect differently (public IP or PSC interfaces, mediated by Database Migration Service): see [quick-start-migrations.md](./quick-start-migrations.md).
 - Cloud SQL / AlloyDB context: managed PostgreSQL on Google Cloud — distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the `drizzle` / `mssql` client skills. VPC and Private Service Connect basics belong to `gcp-foundation` / networking skills.
 - Source: https://docs.cloud.google.com/database-migration/docs/postgres/networking-methods (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/database-migration/docs/postgres/quick-start-migrations-guide (retrieved 2026-12-24; quick-start connectivity only)
 - Snippet taken from: https://docs.cloud.google.com/database-migration/docs/postgres/configure-source-database (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
