@@ -36,7 +36,7 @@ claude -p "<prompt>"
 | Connector | An MCP server added to a claude.ai account rather than configured locally |
 | Context window | The working memory for a session: history, files, outputs, CLAUDE.md, memory, skills, system instructions |
 | Dispatch | Phone-initiated task router that spawns a Desktop app session (Pro/Max) |
-| Effort level | Controls thinking-budget depth per turn (Fable 5, Opus 4.6+, Sonnet 4.6+) |
+| Effort level | Controls adaptive reasoning, how much to think on each step (Fable models, Opus 4.6+, Sonnet 4.6+, Haiku 5.5) |
 | Extended thinking | Visible step-by-step reasoning before responding |
 | Hook | User-defined handler executing at a lifecycle point (shell command, HTTP endpoint, MCP tool, LLM prompt, or subagent) |
 | Managed settings | Settings enforced org-wide by IT/DevOps; user/project settings cannot override |
