@@ -137,7 +137,7 @@ a('OUT', 'assurance')
 a('aws-iam', 'coda coda-access')
 a('OUT', 'context')
 a('OUT', 'partnercentral-analytics startups')
-# ---- 2026-12-23 追加、担当は未承認（根拠: それぞれの公式の認可リファレンスとユーザーガイド） ----
+# ---- 2026-12-23 追加（了承済み。根拠は下の q） ----
 a('aws-governance-ops', 'account-resolution-center', S)
 a('aws-iam', 'greenlight', S)
 
@@ -188,6 +188,8 @@ for n, why in {
     L[n] = why
 
 # ---- 要確認（担当の議論の余地 / 一次情報での未確認） ----
+q('account-resolution-center', 'アカウントの制限解除とサポート起票の action（SAR: list_account-resolution-center）。support / account 系を持つ aws-governance-ops')
+q('greenlight', 'ポリシーの分析・模擬評価の action（SAR: list_greenlight の AnalyzePolicies / CheckAction / SimulatePolicies）。ポリシー分析を持つ aws-iam')
 q('dsql', '計画どおり aws-rds-aurora（Aurora DSQL）。DynamoDB 系ではない')
 q('sfn', '計画どおり aws-app-integration（Step Functions）')
 q('organizations mpa', '計画どおり aws-governance-ops。SCP / RCP の文法は aws-iam が担当（距離線）')

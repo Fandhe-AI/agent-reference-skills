@@ -392,6 +392,8 @@ def main():
             # 行数が変わっても ec2-1〜6 / dms-1・2 のファイル名と中身の waiter を動かさない）
             # 固定した waiter が無くなった・改名された場合は止める（意図して受け入れるときだけ --allow-removed-waiters）
             gone = sorted(set(PIN_SPLIT[ns]) - {x["name"] for x in blocks})
+            if gone:
+                print(f"pinned waiters not found: {ns} {gone}")
             if gone and not allow_removed:
                 raise SystemExit(f"--split-from: pinned waiter not found: {ns} {gone}")
             byfile, new = {}, []

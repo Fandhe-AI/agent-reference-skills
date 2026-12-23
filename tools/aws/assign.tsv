@@ -464,7 +464,7 @@ prefix	abuse	aws-governance-ops
 prefix	access-analyzer	aws-iam			
 prefix	account	aws-governance-ops			
 prefix	account-access	aws-iam			新サービス / 認証系。aws-iam に仮置き
-prefix	account-resolution-center	aws-governance-ops			
+prefix	account-resolution-center	aws-governance-ops			アカウントの制限解除とサポート起票の action（SAR: list_account-resolution-center）。support / account 系を持つ aws-governance-ops
 prefix	acm	aws-security			
 prefix	acm-pca	aws-security			
 prefix	aco-automation	aws-cost-billing			
@@ -669,7 +669,7 @@ prefix	globalaccelerator	aws-networking
 prefix	glue	aws-analytics			
 prefix	grafana	aws-observability			
 prefix	greengrass	OUT			
-prefix	greenlight	aws-iam			
+prefix	greenlight	aws-iam			ポリシーの分析・模擬評価の action（SAR: list_greenlight の AnalyzePolicies / CheckAction / SimulatePolicies）。ポリシー分析を持つ aws-iam
 prefix	groundstation	OUT			
 prefix	groundtruthlabeling	aws-ml-services			
 prefix	guardduty	aws-security			
