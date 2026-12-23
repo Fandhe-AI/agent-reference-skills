@@ -37,7 +37,8 @@ import { useLegacyTable, getCoreRowModel, getSortedRowModel } from '@tanstack/re
 - `createTableHook`/`Subscribe`/`AppTable*` (typed-component-factory pattern) are not distilled as separate per-item pages here — they are an advanced opt-in layer on top of `useTable`; consult the source page (`framework/react/reference/index/index`) directly if needed.
 - Non-React frameworks (Solid/Vue/Svelte/Angular/etc.) expose the same `table-core` surface through their own adapter entry point (`createTable`, `injectTable`, ...) instead of `useTable`.
 - 9.3.7 depends on `@tanstack/react-store` `^0.11.4`, and its `@tanstack/table-core` depends on `@tanstack/store` `^0.11.3`.
-- Source: https://registry.npmjs.org/@tanstack/react-table/9.3.7 and https://registry.npmjs.org/@tanstack/table-core/9.3.7
+- Source: https://registry.npmjs.org/@tanstack/react-table/9.3.7
+- Source: https://registry.npmjs.org/@tanstack/table-core/9.3.7
 
 ## Related
 

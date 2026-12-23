@@ -56,6 +56,8 @@ type BuiltInSortFn = keyof typeof sortFns;
 - Since 9.3.6, `sortFn_alphanumeric` / `sortFn_alphanumericCaseSensitive` sort digit runs longer than 15 digits (such as snowflake IDs) by value; they previously compared as equal once precision was lost.
 - Since 9.3.7, sorting by a function made with `constructSortFn` keeps each `resolveDataValue` result for the rest of the sort, unless that result is an object, a function, `null`, or `undefined`. Make `resolveDataValue` depend only on the value it receives.
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/CHANGELOG.md
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/sortFns.ts
+- Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/table-core/src/features/row-sorting/createSortedRowModel.ts
 - Source: tanstack-table docs reference for table-core 9.3.7.
 
 ## Related
