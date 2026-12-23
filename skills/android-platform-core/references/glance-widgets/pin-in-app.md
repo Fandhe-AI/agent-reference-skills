@@ -59,6 +59,7 @@ fun AnInAppComposable() {
 - If the user declines, or the device's launcher doesn't support pinning, the call resolves without error and nothing is added.
 - Since `androidx.glance:glance-appwidget` 1.2.0-alpha01 (stable since 1.2.0, 2026-08-26; https://developer.android.com/jetpack/androidx/releases/glance), an overload adds a separate `previewSize: DpSize?` parameter (inserted before `previewState`) for controlling the preview's rendered size — confirming `previewState` itself is never a size.
 - Artifact: `androidx.glance:glance-appwidget`.
+- The usage example is adapted from the guide: the `previewState = DpSize(245.dp, 115.dp)` argument is removed, because the 1.2.0 source defines `previewState` as the widget state.
 
 - Source: https://developer.android.com/develop/ui/compose/glance/pin-in-app (fetched 2026-12-23).
 - Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).

@@ -32,6 +32,7 @@ val allowed = notificationManager.canPostPromotedNotifications()
 
 - `POST_PROMOTED_NOTIFICATIONS` is a normal (non-runtime) manifest permission — no runtime prompt, unlike `POST_NOTIFICATIONS`.
 - Actually requesting promotion on a given notification is done via `NotificationCompat.Builder#setRequestPromotedOngoing(true)` (or the `EXTRA_REQUEST_PROMOTED_ONGOING` extra); the full eligibility checklist lives on the Live Update page since the two features share one requirements list.
+- The Live Update guide lists `contentTitle` as required, but the MetricStyle guide says `setContentTitle()` is not required for a `MetricStyle` Live Update; see [metric-style](./metric-style.md).
 - OEMs may layer additional eligibility criteria on top of the platform's own checks.
 - Handle `ActivityNotFoundException`: a matching settings activity may not exist on every device.
 - Platform: `android.app.Notification` and `android.app.NotificationManager`. `androidx.core` also has `NotificationCompat.hasPromotableCharacteristics(notification)` and `NotificationManagerCompat.canPostPromotedNotifications()`.

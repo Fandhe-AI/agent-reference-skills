@@ -6,14 +6,14 @@ Defines where and how a `GlanceAppWidget`'s persisted state is stored, and how t
 
 ```kotlin
 public interface GlanceStateDefinition<T> {
-    public suspend fun getLocation(context: Context, fileKey: String): File
+    public fun getLocation(context: Context, fileKey: String): File
     public suspend fun getDataStore(context: Context, fileKey: String): DataStore<T>
 }
 
 public object PreferencesGlanceStateDefinition : GlanceStateDefinition<Preferences>
 
 @Composable
-public fun <T> currentState(): T
+public inline fun <reified T> currentState(): T
 
 public suspend fun updateAppWidgetState(
     context: Context,
@@ -26,10 +26,10 @@ public suspend fun updateAppWidgetState(
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `getLocation(context, fileKey)` | `suspend fun` | — | File path used to persist the widget's state. |
+| `getLocation(context, fileKey)` | `fun` | — | File path used to persist the widget's state. |
 | `getDataStore(context, fileKey)` | `suspend fun` | — | Creates the underlying `DataStore<T>`. |
 | `PreferencesGlanceStateDefinition` | `GlanceStateDefinition<Preferences>` | — | Built-in definition backed by Jetpack DataStore `Preferences`; the default `stateDefinition` on `GlanceAppWidget`. |
-| `currentState<T>()` | `@Composable fun` | — | Reads the current state value inside a Glance composition. |
+| `currentState<T>()` | `@Composable inline fun` (reified `T`) | — | Reads the current state value inside a Glance composition. |
 | `updateAppWidgetState(context, glanceId, updateState)` | `suspend fun` | — | Mutates the persisted `Preferences` for one widget instance. |
 
 ## Notes
@@ -40,7 +40,9 @@ public suspend fun updateAppWidgetState(
 - Package: `androidx.glance.state` (base module) with app-widget update helpers in `androidx.glance.appwidget.state`, artifacts `androidx.glance:glance` / `androidx.glance:glance-appwidget`.
 
 - `updateAppWidgetState` alone does not redraw the widget; follow it with `update(context, glanceId)` or `updateAll(context)`.
+- Source: https://developer.android.com/develop/ui/compose/glance/create-app-widget (redraw after `updateAppWidgetState`; fetched 2026-12-24).
 - Source: https://developer.android.com/develop/ui/compose/glance/glance-app-widget (fetched 2026-12-23).
+- Source: `androidx.glance:glance:1.2.0` sources.jar (`GlanceStateDefinition`, `currentState`), https://dl.google.com/android/maven2/androidx/glance/glance/1.2.0/glance-1.2.0-sources.jar (fetched 2026-12-24).
 - Source: `androidx.glance:glance-appwidget:1.2.0` sources.jar, https://dl.google.com/android/maven2/androidx/glance/glance-appwidget/1.2.0/glance-appwidget-1.2.0-sources.jar (fetched 2026-12-23).
 
 ## Related
