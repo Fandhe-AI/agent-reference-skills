@@ -6,6 +6,7 @@
 | CanvasTarget | Represents the final output destination of the… | [CanvasTarget.md](./CanvasTarget.md) |
 | CubeRenderTarget | A cube render target. A special version of… | [CubeRenderTarget.md](./CubeRenderTarget.md) |
 | DirectRenderPipeline | An alternative render pipeline (extends… | [DirectRenderPipeline.md](./DirectRenderPipeline.md) |
+| GPUTimer | Measures the GPU time of render and compute passes. | [GPUTimer.md](./GPUTimer.md) |
 | IndirectStorageBufferAttribute | A special buffer attribute intended for compute… | [IndirectStorageBufferAttribute.md](./IndirectStorageBufferAttribute.md) |
 | Info | A renderer module that provides statistical… | [Info.md](./Info.md) |
 | PostProcessing | A post-processing management module for… | [PostProcessing.md](./PostProcessing.md) |

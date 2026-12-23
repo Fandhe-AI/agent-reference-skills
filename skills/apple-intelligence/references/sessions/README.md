@@ -13,5 +13,6 @@
 | LanguageModelSession.Error / GenerationError | A failure caused by incorrect use of a language model session, and the deprecated iOS 26 error enum it replaces. | [session-errors.md](./session-errors.md) |
 | SessionPropertyKey / SessionPropertyValues / SessionPropertyEntry() | Custom session properties: a protocol for defining a key, a container for the values, and a macro to declare entries. | [session-property-key.md](./session-property-key.md) |
 | LanguageModelSession.SessionProperty | A property wrapper that provides access to properties from within profiles, dynamic instructions, and tools. | [session-property.md](./session-property.md) |
+| LanguageModelSession.SessionState / SessionBinding | Property wrappers that store mutable session state and pass a binding to it to child components. | [session-state.md](./session-state.md) |
 | TranscriptErrorHandlingPolicy | Options for controlling how a language model session manages the transcript when errors occur. | [transcript-error-handling-policy.md](./transcript-error-handling-policy.md) |
 | LanguageModelSession.Usage | Information about how many tokens were used by a response. | [usage.md](./usage.md) |

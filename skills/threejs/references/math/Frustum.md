@@ -40,10 +40,11 @@ if (frustum.intersectsObject(mesh)) {
 
 ## Notes
 
-- `setFromProjectionMatrix` accepts either `camera.projectionMatrix` or the combined `P * V` matrix.
+- `setFromProjectionMatrix` expresses the planes in the space the matrix maps from: pass `camera.projectionMatrix` multiplied by `camera.matrixWorldInverse` to get world space planes.
 - `intersectsObject` computes a bounding sphere if one is not already cached.
 - `intersectsBox` and `intersectsSphere` are fast, conservative tests that favor performance over precision: they can report false positives for large boxes / spheres outside the frustum that are not separated by a single frustum plane, but never false negatives, so they are safe for culling.
 - See official docs for full method list: https://threejs.org/docs/#api/en/math/Frustum
+- Source: https://threejs.org/docs/pages/Frustum.html (three.js r188, `src/math/Frustum.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

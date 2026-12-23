@@ -51,6 +51,7 @@
 | turborepo | turbo >= 1.0.0 | モノレポ環境変数管理 |
 | drizzle | drizzle-orm >= 0.9.0 | Safe DB ORM operations (WHERE clause validation, misuse of the outer db object inside a transaction, etc.) |
 | convex | convex >= 1.0.0 | Convex-specific rules (`collect` and `process.env` in queries, access control, argument validators, etc.; all nursery) |
+| github | — | GitHub Actions-specific rules (`useGithubActionsWorkflowName` / `useGithubActionsWorkflowJobName` / `useGithubActionsWorkflowStepName`; all nursery). Added in 2.6.12 |
 | biomePlugin | — | For authoring Biome JS plugins (encourages efficient use of the plugin API). Not auto-enabled, so enable it explicitly in the configuration (all nursery) |
 
 ## 特徴
@@ -61,8 +62,9 @@
 
 ## Notes
 
-- All 18 domains (astro / biomePlugin / convex / drizzle / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / tanstackQuery / test / turborepo / types / vue). 2.6 added biomePlugin / convex / tanstackQuery, and the tailwind auto-detection condition changed from tailwindcss >= 3.0.0 to >= 4.0.0. Configuration keys are lowerCamelCase (`reactNative` / `biomePlugin` / `tanstackQuery`); `reactnative` in the 2.5 official example was corrected to `reactNative` in the 2.6 official example (confirmed with configuration_schema.json of 2.6.10)
-- The official page states at the top of each domain that Biome automatically enables the recommended rules when the dependency is present. biomePlugin is not auto-enabled
-- astro / biomePlugin / convex / svelte / tailwind / tanstackQuery have only nursery rules (the official page notes "No recommended rules"; drizzle / playwright / reactNative have recommended rules on the 2.6.10 official page, so the earlier "all nursery" description is corrected), so specifying `"recommended"` enables no rules. Enable individual rules explicitly
+- All 19 domains (astro / biomePlugin / convex / drizzle / github / next / playwright / project / qwik / react / reactNative / solid / svelte / tailwind / tanstackQuery / test / turborepo / types / vue). 2.6 added biomePlugin / convex / tanstackQuery, and the tailwind auto-detection condition changed from tailwindcss >= 3.0.0 to >= 4.0.0. Configuration keys are lowerCamelCase (`reactNative` / `biomePlugin` / `tanstackQuery`); `reactnative` in the 2.5 official example was corrected to `reactNative` in the 2.6 official example (confirmed with configuration_schema.json of 2.6.10)
+- 2.6.12 added the `github` domain ("Use this domain with GitHub actions."). The official page lists no dependencies that enable it automatically. It also added rules to the `playwright` / `solid` / `types` / `vue` domains
+- The official page states at the top of each domain that Biome automatically enables the recommended rules when the dependency is present. biomePlugin is not auto-enabled. The `github` section has no such statement
+- astro / biomePlugin / convex / github / svelte / tailwind / tanstackQuery have only nursery rules (the official page notes "No recommended rules"; drizzle / playwright / reactNative have recommended rules on the 2.6.10 official page, so the earlier "all nursery" description is corrected), so specifying `"recommended"` enables no rules. Enable individual rules explicitly
 - types ドメインは project 同様にプロジェクト全体をスキャンし、型推論エンジンを有効化する
-- Source: https://biomejs.dev/linter/domains/ (website commit 7e55b3de, 2.6.10, retrieved 2026-12-10)
+- Source: https://biomejs.dev/linter/domains/ (website commit b83164e00b, 2.6.12, retrieved 2026-12-23)

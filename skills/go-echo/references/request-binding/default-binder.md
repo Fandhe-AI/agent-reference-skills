@@ -26,6 +26,8 @@ echo.BindHeaders(c, &payload)
 - `echo.DefaultBinder` is assigned to `Echo#Binder` by default; a custom binder can wrap it to add or replace behavior.
 - Since v5.4.5, `BindHeaders` no longer panics on nil or empty header value slices. Since v5.4.1, binding supports OpenAPI date formats. Source: https://github.com/labstack/echo/releases/tag/v5.4.5 and https://github.com/labstack/echo/releases/tag/v5.4.1 (fetched 2026-11-14).
 - Since v5.4.7, binding path, query, header or form data into a map whose value type is not `string`, `[]string` or `any` returns an error (`400 Bad Request`) instead of skipping the values, and named string types no longer panic. Source: https://github.com/labstack/echo/releases/tag/v5.4.7 (fetched 2026-12-10).
+- Since v5.5.0, `BindBody` matches the request media type case-insensitively. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/bind.go (fetched 2026-12-23).
+- Since v5.5.0, binding into an embedded scalar pointer such as ``struct { *Identifier `query:"id"` }`` no longer panics; a nil embedded pointer is allocated during binding. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/bind.go (fetched 2026-12-23).
 
 ## Related
 

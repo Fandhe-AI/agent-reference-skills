@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/develop-tests / last verified: 2026-12-23 -->
 
 # Define success criteria and build evaluations
 
@@ -67,7 +67,7 @@ def build_grader_prompt(answer, rubric):
 
 def grade_completion(output, golden_answer):
     grader_message = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=2048,
         messages=[
             {"role": "user", "content": build_grader_prompt(output, golden_answer)}
@@ -88,6 +88,7 @@ def grade_completion(output, golden_answer):
 
 - Tips from the official page: writing hundreds of test cases by hand is hard, so get Claude to help generate more from a baseline set of example test cases; if you don't know which eval methods suit your success criteria, brainstorm with Claude.
 - This page is the prerequisite step referenced by [Prompt engineering overview](../prompt-engineering/overview.md) — establish success criteria and evals before iterating on prompts.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/develop-tests> (retrieved 2026-12-23).
 
 ## Related
 

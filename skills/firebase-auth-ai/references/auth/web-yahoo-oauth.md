@@ -116,7 +116,7 @@ The pending credential is the Yahoo credential. Sign the user in with the existi
 - Source: https://firebase.google.com/docs/auth/web/yahoo-oauth (retrieved 2026-12-23)
 - Firebase does not accept Yahoo OAuth access tokens as credentials, because it cannot verify their audience (a replay risk across projects). In unsupported environments use a third-party OAuth library together with [custom tokens](./admin-create-custom-tokens.md).
 - A custom redirect domain is configured as described in [Google Sign-In](./web-google-signin.md), with the callback URL registered in the Yahoo developer console.
-- For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
+- For Chrome extensions, use offscreen documents: [Chrome extensions](./web-chrome-extension.md#use-offscreen-documents)
 - Adapted: the official comments refer to `result.additionalUserInfo.profile`, but the modular `UserCredential` only has `user`, `providerId` and `operationType`, so reading it throws a `TypeError`.
 - Adapted: an unquoted URL containing `?` is treated as a glob pattern by some shells.
 

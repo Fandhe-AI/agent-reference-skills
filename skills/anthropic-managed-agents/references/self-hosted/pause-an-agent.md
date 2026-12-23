@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent / last verified: 2026-12-23 -->
 
 # Pause an agent on your server
 
@@ -6,7 +6,7 @@ On a self-hosted Claude Managed Agents server, a pause interrupts the agent's ru
 
 ## Signature / Usage
 
-Pause (the `x-api-key` header holds the server API key; with a token send `Authorization: Bearer $ANTHROPIC_AUTH_TOKEN` instead, here and in later requests):
+Pause (this ends the sandboxes of the agent's sessions; see the warning under "Pause the agent". The `x-api-key` header holds the server API key; with a token send `Authorization: Bearer $ANTHROPIC_AUTH_TOKEN` instead, here and in later requests):
 
 ```bash
 curl "$ANTHROPIC_BASE_URL/v1/agents/agent_local_011CYm1BLqPXpQRk5khsSXrs/pause" \
@@ -35,7 +35,7 @@ The response is the agent with a `status` object, shortened:
 }
 ```
 
-Unpause (response is the agent without `status`; each of its own sessions waits for a message or for the answer to an open call; a coordinator's session can run the agent's work at once):
+Unpause, only after the checks under "Unpause the agent" (the response is the agent with a `status.type` of `active`; each of its own sessions waits for a message or for the answer to an open call unless one of the session's workflow runs ends; a coordinator's session can run the agent's work at once):
 
 ```bash
 curl "$ANTHROPIC_BASE_URL/v1/agents/agent_local_011CYm1BLqPXpQRk5khsSXrs/unpause" \
@@ -61,7 +61,7 @@ What clients see during a pause:
 | Where | Change |
 |-------|--------|
 | Requests | New sessions, messages, and tool confirmations get a `400` with `error.details.error_code` of `agent_paused`; so do new sessions of a coordinator that lists the agent as a subagent. The server still accepts tool results unless the request also has an interrupt |
-| Session status | For each session that has not ended, `status` is an object like the agent's, not a string. The C#, Java, PHP, and Ruby SDKs can throw when your code reads it |
+| Session status | For each session that has not ended, `status` is an object like the agent's, not a string. The C#, Java, PHP, Ruby, and Rust SDKs can throw when your code reads it |
 
 The server API key counts as an administrator. With the built-in roles, only an administrator can lift a pause an administrator set; if an administrator pauses an agent a non-administrator already paused, the pause becomes the administrator's.
 
@@ -86,7 +86,7 @@ The list of the agent's sessions leaves out sessions of coordinators that use th
 
 Warning: a pause ends the sandboxes of the agent's sessions (idle ones included) and of coordinators' sessions where the agent is running a command. Unpausing does not bring back their processes, logs, or files outside a `/workspace` volume.
 
-This page describes servers and sandbox stacks on the current release. On release 0.17.x a tool call can still run after a pause; on Kubernetes that release can also delete idle volumes during a pause, so set `dispatcher.retentionDays` to `0` until the sessions run again. If the console shows risk detection, you can instead use the console for an agent that is not archived or paused: under **Agents**, open the agent, check its ID in the URL, click **Pause agent**, and confirm.
+If the console shows risk detection, you can instead use the console for an agent that is not archived or paused: under **Agents**, open the agent, check its ID in the URL, click **Pause agent**, and confirm.
 
 ### Check the result
 
@@ -129,6 +129,8 @@ When you follow a linked page, send its requests to `$ANTHROPIC_BASE_URL`, not `
 - **Tools:** existing sessions keep the tools they started with. If you changed the agent's tools, update each session's tools while the agent is `paused`, or archive the session (see `../sessions/session-operations.md`).
 - **Archiving:** prevents a repeated call but cannot be undone, and the session can lose `/workspace` at the stack's next check, which can come at once. Follow all the stop steps, copy the files, then archive. With the built-in roles only an administrator can archive during an administrator's pause.
 - **Unfinished turns:** if a session's last model call failed or came back empty, the next message can make the server repeat it, and the agent can call tools before it reads that message; a late or repeated tool result can also restart a failed model call. Archiving prevents both; otherwise hold back applications and your own workers until you end those turns.
+- **Scheduled deployments:** the agent's scheduled deployments start sessions again after you unpause, so pause or archive any that you don't want to run (see `./scheduled-deployments.md`).
+- **Workflow runs:** if a run ends after you unpause, such as at its time limit, the agent can start a turn with no message. To prevent that, end each session's runs and wait until they leave the list of open runs (see `./dynamic-workflows.md`). Runs that paused with the agent stay paused, and that time counts toward their time limits; to continue one, send its session a message that asks the agent to resume it.
 - **Files:** a session past its idle limit can lose `/workspace` soon after you unpause; reset its idle time first.
 - **Risk detection:** only an administrator can lift an automatic pause, and the next check can pause the agent again. The console calls unpausing **Resume**.
 
@@ -151,7 +153,7 @@ Copy files from the running container or pod, or mount the volume read-only. On 
 Idle time can keep counting during a pause:
 
 - **Docker Compose:** the next check after you unpause (hourly or at a restart) can delete a volume past the idle limit. `CMA_SANDBOX_WORKSPACE_KEEP` in `.env` sets it; default 7 days.
-- **Kubernetes:** the days of `dispatcher.retentionDays` restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes and records a pause only while the setting is above `0`.
+- **Kubernetes:** the days of `dispatcher.retentionDays` restart from zero only if the dispatcher recorded the pause. It checks every 5 minutes and records a pause only while the setting is above `0`. If you don't run the latest release, check whether this setting can delete files during a pause ("From 0.17.0 or earlier" in `./upgrade.md`).
 
 To reset idle time, as an administrator send an update session request with no changes to each session that is idle or `paused`. For a paused agent, wait for `paused` and send the requests just before you unpause. Once per session:
 
@@ -173,9 +175,9 @@ ant beta:sessions update --session-id sesn_local_011CZkZAtmR3yMPDzynEDxu7
 ## Notes
 
 - Access to self-hosted Claude Managed Agents is requested through your Anthropic account team. Applies to self-hosted servers only, not hosted agents.
-- The official page also gives Python, TypeScript, C#, Go, Java, PHP, and Ruby examples for retrieving the agent, listing its sessions (`include_archived`), and resetting idle time (list with `statuses=["idle"]`, then update with no changes); the cURL and CLI forms are kept here.
+- The official page also gives Python, TypeScript, C#, Go, Java, PHP, Ruby, and Rust examples for retrieving the agent, listing its sessions (`include_archived`), and resetting idle time (list with `statuses=["idle"]`, then update with no changes); the cURL and CLI forms are kept here.
 - The pause is recorded by the server: a database restore can lose it. See `./keep-a-pause-through-a-database-restore.md`.
-- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent.md (fetched 2026-12-10)
+- Source: https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent.md (fetched 2026-12-23)
 
 ## Related
 

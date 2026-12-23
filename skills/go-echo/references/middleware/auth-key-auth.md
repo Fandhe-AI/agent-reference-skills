@@ -33,8 +33,9 @@ e.Use(middleware.KeyAuthWithConfig(middleware.KeyAuthConfig{
 
 ## Notes
 
-- Missing keys return `400 Bad Request`; invalid keys return `401 Unauthorized`.
+- By default, missing and invalid keys both return `401 Unauthorized`. The docs site (https://echo.labstack.com/middleware/key-auth/) still says `400 Bad Request` for a missing key. Source: https://github.com/labstack/echo/blob/v5.5.0/middleware/key_auth.go (fetched 2026-12-23).
 - `KeyLookup` supports combining multiple sources, e.g. `"header:Authorization,header:X-Api-Key"`.
+- When `ErrorHandler` returns `nil`, the handler chain continues only if `ContinueOnIgnoredError` is `true`. Source: https://github.com/labstack/echo/releases/tag/v5.5.0 and https://github.com/labstack/echo/blob/v5.5.0/middleware/key_auth.go (fetched 2026-12-23).
 
 ## Related
 

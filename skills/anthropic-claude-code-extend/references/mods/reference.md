@@ -53,6 +53,7 @@ Hooks on `turn.step` and `process.spawn` are async generators; others are async 
 |-------|-------|-----------|-------------------|
 | Tools | `tool.call` | Tool about to run | `next(e)`, `{ deny: reason }`, `{ result }` |
 | Tools | `tool.check` | Decision on whether a call may run (after `tool.call` and `PreToolUse`) | `{ decision }`: `allow`, `ask`, `deny` |
+| Tools | `tool.offer` | A tool is offered for the main conversation's tool list; `$.ui.invalidate('tool.offer')` asks again (v2.1.331+) | `{ isOffered }`, optional `breakPromptCache: true` (the prompt cache starts over) |
 | Tools | `tool.describe` | Once per tool when description first sent | `{ description }`, optional `isDeferred` |
 | Prompts | `prompt.submit` | Prompt submitted | `next({ ...e, text })`, `next({ ...e, context })`, `{ drop: reason }` |
 | Prompts | `prompt.fill`, `prompt.suggest` | Text going into prompt box as draft / dim suggestion | `next(e)` with changed text |
@@ -87,6 +88,7 @@ Hooks on `turn.step` and `process.spawn` are async generators; others are async 
 | Interface | `ui.press`, `ui.input`, `ui.select` | A `Button`, `Input`, or `Select` a mod drew is used | - |
 | Interface | `ui.focus`, `ui.scroll` | Focus or scroll position about to change | - |
 | Interface | `ui.close` | Pane about to close; `e.origin.kind` is `plugin`, `person`, `unload` | - |
+| Interface | `ui.pointer` | A click on a backdrop (v2.1.326+; two a second, the app drops the rest) | - |
 | Interface | `ui.message` | A `Client` element posts data to its mod | - |
 | Interface | `ui.fault` | A `Client` failed; `e.phase` is `load`, `render`, `run` (v2.1.289+) | - |
 | Other mods | `plugin.register` | Hooks module about to load; `e.uses` lists events, calls, env vars, state | `{ refuse: reason }` |
@@ -129,14 +131,18 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 | Site | `e.props` | Rendered on |
 |------|-----------|-------------|
 | `Pane` | `title`, `isFocused`, `bodyColumns`, `placement`, `scroll`, `view` | Terminal, Desktop, VS Code |
-| `AbovePrompt` | `hasSurvey`, `isCollapsed`, `isWorking`, `maxRows`, `bodyColumns`, `scroll`, `view` | Terminal, Desktop |
-| `AbovePromptList` | `rows` (one `{ plugin, tree }` per mod's row) plus the `AbovePrompt` props (v2.1.323+) | Terminal, Desktop |
+| `AbovePrompt` | `hasSurvey`, `isCollapsed`, `isWorking`, `maxRows`, `bodyColumns`, `scroll`, `view` | Terminal, Desktop, VS Code |
+| `AbovePromptList` | `rows` (one `{ plugin, tree }` per mod's row) plus the `AbovePrompt` props (v2.1.323+) | Terminal, Desktop, VS Code |
+| `BesidePrompt` | A cell to the right of the prompt; `maxColumns` (v2.1.331+) | Terminal (fullscreen), Desktop |
+| `Underlay` | A layer visible only where the interface is blank (v2.1.331+) | Terminal (fullscreen) |
+| `BesidePromptList`, `UnderlayList` | The order of the `BesidePrompt` cells and `Underlay` layers (v2.1.331+) | Same apps as the site it orders |
+| `AgentRow` | A subagent's or teammate's row in the agent panel (v2.1.326+) | Terminal, VS Code (Focus view) |
 | `Placed` | `id`, `plugin`, `onScreen`; `e.requestId` is the id `$.ui.place` returned | Terminal |
 | `Backdrop` | `scene`, `plugin`, `glass`, `overrideColorScheme` (before v2.1.323: `id` and `colorScheme`) | Desktop, mobile |
 | `UserMessage` | `text`, `origin`, `isExpanded` | Terminal, Desktop, VS Code |
 | `AssistantMessage` | Reply text | Terminal, Desktop, VS Code |
 | `ToolUse`, `ToolResult`, `ToolGroup` | Tool name, input, result | Terminal, Desktop, VS Code |
-| `CommandOutput` | `command`, `text` | Terminal, Desktop |
+| `CommandOutput` | `command`, `text` | Terminal, Desktop, VS Code (extension v2.1.333+) |
 | `AskUserQuestion` | Question and options | Terminal, Desktop, VS Code |
 | `ToolProgress` | `kind` | Terminal |
 | `Spinner` | `word`, `message`, `suffix`, `mode` | Terminal, Desktop, VS Code |
@@ -160,6 +166,7 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 | `Input` | `key`, `label`, `placeholder`, `value`, `submitLabel`, `onSubmit`, `onInput`, `autoFocus` | yes | yes | yes |
 | `Select` | `key`, `label`, `options`, `value`, `onSelect`, `autoFocus` | yes | yes | yes |
 | `Svg` | SVG document up to 131,072 characters | no | yes | yes |
+| `Shader` | A backdrop drawn on the GPU over an `Svg` child; `values` takes eight numbers (Desktop Code tab, v2.1.326+) | no | yes | no |
 | `Client` | `module`, `key` | yes | yes | no |
 | `Raster` | `key`, `columns` (max 512), `rows` (max 256), `cells` | yes | no | no |
 | `Image` | PNG / RGBA bytes up to 2 MiB or file path, `columns` / `rows` up to 255, `alt` | yes | no | no |
@@ -184,6 +191,7 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 | `Code` `language` / `path`, `Select` option `value`, `Client` `module` | 10,000 characters |
 | `Link` `href` | 2,048 characters (longer keeps the whole tree from drawing) |
 | `$.store` | 4 MiB of JSON total |
+| Text passed to `$.session.redact` | 100,000 characters (a longer text rejects) |
 | `$.session.messages()` | Newest 4,096 entries |
 | `$.ui.invalidate('ui.render')` | 10 redraws/s, 30/s in the terminal for visible pane, expanded band, hint line |
 | `$.ui.toast` | 4 s unless `{ timeoutMs }` |
@@ -243,6 +251,7 @@ Version-gated fields: `tool.check` `e.agentId` / `e.ceiling` (v2.1.290+) and `e.
 - 2.1.305: a mod's docked pane stays within 45% of the terminal's width, including a width kept from a wider terminal.
 - 2.1.304: `tool.check` accepts `decider: "person"` and carries `e.isReadOnly`; `settings.read` hooks receive each settings layer and can rewrite the merged settings. `claude plugin validate` no longer prints notes predicting where a mod's hooks would run.
 - Source: https://code.claude.com/docs/en/plugins/mods/reference.md (retrieved 2026-12-10)
+- Source: https://code.claude.com/docs/en/plugins/mods/reference.md and https://code.claude.com/docs/en/plugins/mods/interface.md (retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.304, 2.1.305, 2.1.318, 2.1.321, 2.1.323, 2.1.325 – 2.1.339, retrieved 2026-12-10)
 
 ## Related

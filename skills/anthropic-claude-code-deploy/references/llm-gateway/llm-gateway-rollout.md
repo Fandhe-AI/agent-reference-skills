@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/llm-gateway-rollout.md / last verified: 2026-11-14 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-rollout.md / last verified: 2026-12-23 -->
 
 # Roll out an LLM gateway for your organization
 
@@ -48,6 +48,11 @@ curl -X POST "https://llm-gateway.example.com/v1/messages" \
 - Verify with a streaming curl (`"stream": true`, `curl -N`) from a developer machine: `data:` lines should arrive incrementally (a single late burst = buffering). In `/status` the `Setting sources` line should include managed settings for managed distribution. A first-use approval prompt for `ANTHROPIC_API_KEY` is expected on an `x-api-key` gateway. `/fast` may report unavailable/disabled because its check calls `api.anthropic.com` directly.
 - Maintain: new Claude Code releases (new `anthropic-beta` values / body fields -> forward `anthropic-*` verbatim, test releases first), new Claude models (add routing entries, update distributed `ANTHROPIC_MODEL` / default-model variables), credential rotation (`apiKeyHelper` handles per-developer rotation).
 - Plan upgrades: pin with `requiredMaximumVersion` or `DISABLE_UPDATES`, read the changelog and re-test before raising the pin. Version-dependent changes that raise no error: feature-flag defaults (sessions that don't fetch flags from Anthropic, such as cloud-provider sessions or telemetry off, use defaults built into the installed version; keep constant with the version pin); model capability assumptions for unrecognized IDs such as an alias `prod-opus` (route Anthropic model IDs at the gateway or add a `modelOverrides` entry; on cloud-provider connections declare a pinned model's capabilities); default model and aliases (set `ANTHROPIC_DEFAULT_MODEL`, requires v2.1.236+, and the `ANTHROPIC_DEFAULT_*_MODEL` variables).
+
+### Sign-in with company accounts (v2.1.347+)
+
+- Developers who reach the gateway through `ANTHROPIC_BASE_URL` can sign in with identity-provider accounts instead of a gateway key, if the gateway accepts those tokens (Microsoft Entra ID, Okta, and other OpenID Connect providers that need no client secret). Register Claude Code as a native or public client, add the redirect address ending in `/gateway-sign-in/callback`, have the gateway check signature, issuer, expiry and audience of every token, and distribute the `inferenceIdpOidc` setting. Omit it on CI runners, self-hosted runners and other machines where nobody can sign in; earlier versions ignore it. `/status` shows the account on the `Gateway sign-in` line.
+- Source: https://code.claude.com/docs/en/llm-gateway-rollout.md, fetched 2026-12-23
 
 ## Related
 

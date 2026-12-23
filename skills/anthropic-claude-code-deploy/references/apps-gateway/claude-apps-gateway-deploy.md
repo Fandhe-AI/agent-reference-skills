@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md / last verified: 2026-12-23 -->
 
 # Claude apps gateway deployment and operations
 
@@ -140,6 +140,11 @@ JSON operational logs: set `CLAUDE_GATEWAY_LOG_FORMAT=json`; each line is then a
 - Long thinking: for non-`anthropic` upstreams, a proxy logging one request open for about 12.5 minutes then a run of `504`s means Claude Code ended a ping-only stream and re-sent without streaming (10 sends by default; non-streaming waits 300 s). Raise `CLAUDE_STREAM_IDLE_TIMEOUT_MS`; no longer proxy timeout needed. Confirm with `claude --debug-file ./claude-debug.txt` and search for `Error streaming, falling back to non-streaming mode: Stream idle timeout - no chunks received` (if `CLAUDE_CODE_DISABLE_NONSTREAMING_FALLBACK` is `1` the turn ends with `API Error: Stream idle timeout - no chunks received`). With the default `300000` a stream can stay on pings alone about 12.5 minutes; `900000` about 22.5; `1800000` about 37.5 (start with `1800000` if unknown). Fully silent connections still end after 5 to 6 minutes (the body idle timeout doesn't follow this variable). Restart the gateway after editing policy, then developers restart Claude Code. The `cli` key covers terminal, IDE extension, and Agent SDK; Claude Desktop's Code tab needs the `code` key (see "Choose `cli` or `code`").
 - Long thinking on a `provider: anthropic` upstream (sole upstream): one request open about 20 minutes then `502` or `504`; non-streaming retries fail with a gateway `502` or the proxy's `504` when its timeout is below `timeouts.upstream_ttfb_ms` (no need to raise that). About 20 minutes at the default, 30 at `900000`, 45 at `1800000`. Same fix and delivery.
 - Capacity: slow starts, hangs, or `502 all upstreams failed` at peak load with a `client requests are open` warning: add replicas or raise the per-replica limit.
+
+### TLS key exchange change (v2.1.354)
+
+- After upgrading the gateway to v2.1.354+, it can exit at startup (`Client network socket disconnected before secure TLS connection was established`, `outgoing request timed out after 3500ms`, `SSLV3_ALERT_ILLEGAL_PARAMETER`), or requests can fail or hang with `all upstreams failed` (for example after `ECONNRESET` or `EPROTO: The TLS handshake failed`). The gateway opens TLS connections with a P-384 key exchange in place of X25519, and a server or proxy closes or ignores them. To go back to X25519, set `CLAUDE_GATEWAY_KEY_EXCHANGES=X25519MLKEM768:X25519:P-256:P-384:MLKEM1024` in the gateway's environment variables.
+- Source: https://code.claude.com/docs/en/claude-apps-gateway-deploy.md, fetched 2026-12-23
 
 ## Related
 

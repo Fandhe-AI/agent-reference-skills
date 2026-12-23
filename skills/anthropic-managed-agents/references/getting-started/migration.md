@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/migration / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/migration / last verified: 2026-12-10 (model IDs updated 2026-12-23) -->
 
 # Migration
 
@@ -22,7 +22,7 @@ If you built an agent by calling `messages.create` in a `while` loop, executing 
 messages = [{"role": "user", "content": task}]
 while True:
     response = client.messages.create(
-        model="claude-opus-5", max_tokens=1024, messages=messages, tools=tools,
+        model="claude-opus-5-6", max_tokens=1024, messages=messages, tools=tools,
     )
     messages.append({"role": "assistant", "content": response.content})
     if response.stop_reason == "end_turn":
@@ -37,7 +37,7 @@ while True:
 
 # After (Claude Managed Agents)
 agent = client.beta.agents.create(
-    name="Task Runner", model="claude-opus-5",
+    name="Task Runner", model="claude-opus-5-6",
     tools=[{"type": "agent_toolset_20260401"}],
 )
 session = client.beta.sessions.create(
@@ -99,7 +99,7 @@ The Agent SDK executes in a process you operate; Managed Agents runs in Anthropi
 Updating an agent's `model` field is typically a one-field change that takes effect on the next session you create:
 
 ```python
-client.beta.agents.update(agent.id, version=agent.version, model="claude-opus-5")
+client.beta.agents.update(agent.id, version=agent.version, model="claude-opus-5-6")
 ```
 
 Most model-level behavior changes documented in the Messages API migration guide do not require action: `max_tokens` defaults and `thinking` configuration are handled by the runtime and not exposed on the agent definition; assistant message prefilling doesn't exist in the event-based session model; tool argument JSON is parsed before you receive `agent.custom_tool_use` events (structured data, not raw strings).

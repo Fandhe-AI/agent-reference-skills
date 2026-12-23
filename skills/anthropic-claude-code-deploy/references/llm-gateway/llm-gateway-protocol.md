@@ -1,4 +1,4 @@
-<!-- source: https://code.claude.com/docs/en/llm-gateway-protocol.md / last verified: 2026-12-10 -->
+<!-- source: https://code.claude.com/docs/en/llm-gateway-protocol.md / last verified: 2026-12-23 -->
 
 # Gateway protocol reference
 
@@ -34,7 +34,14 @@ A running Claude apps gateway serves a machine-readable version of this contract
 - Replayed-thinking retries: when the error body of a `400` / `422` isn't recognized and the request carried earlier `thinking` / `redacted_thinking` blocks, Claude Code retries the same body once, then (only if that is also refused with an unrecognized `400` / `422`) once more without those blocks; a gateway that rewrites a rejected thinking signature should put `capability_rejected: thinking_signature` in the rewritten message. `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE=1` (v2.1.334+) disables both retries; a conversation the second retry would have recovered then keeps failing until a new session.
 - Auto mode server-side classifier review: the `anthropic-beta` value asking for the review (currently `dangerous-tool-use-2026-09-03`) pairs with the `safeguards` body field, and the verdict returns in `safeguard_results`; forward the header, the field, responses and streaming events unchanged. If dropped, Claude Code can fall back to its own classifier requests, which carry `"fallback_check":1` in `metadata.user_id` (don't reject it). A `400` with `error.details.error_code` `auto_mode_gateway_check_retired` means the API stopped accepting those requests for the organization (keep the status and code when rewriting errors). With `CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST` set, `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` doesn't stop that review on Bedrock, Agent Platform, Foundry or a Claude apps gateway.
 - Effort per turn (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2, Fable 5.1): a beta header pairs with `output_config.effort` on `role: "system"` entries; stripping the field from an empty entry gives `400 messages.N: system content must contain at least one block`.
-- Source: https://code.claude.com/docs/en/llm-gateway-protocol.md, fetched 2026-12-10
+- Source: https://code.claude.com/docs/en/llm-gateway-protocol.md, fetched 2026-12-23
+
+### Additions (2026-12-23)
+
+- `cc_entrypoint` (v2.1.346+): Claude Code can add this key, the client name from the attribution block (such as `cli` or `sdk-ts`), to the JSON string in `metadata.user_id` on requests through a gateway. Requests succeed without it; forward `metadata.user_id` unchanged to pass it upstream. `CLAUDE_CODE_ATTRIBUTION_HEADER=0` omits it with the attribution block.
+- Model IDs through a Claude apps gateway sign-in: Anthropic IDs, or the provider's ID for a model that the gateway lists only by that ID (before v2.1.354, always Anthropic IDs).
+- From the changelog only: v2.1.347 sends `x-claude-code-request-class: subagent` (was `main`) for teammates in tmux or iTerm2 panes, and adds one more beta header to Bedrock, Google Cloud and Claude apps gateway requests (let it through a proxy, or drop all with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`); v2.1.348 fixed failures behind a gateway that refuses a new beta header with a `403` naming it. v2.1.352: Pro, Max and Ultra sessions with custom certificate or TLS settings send some model requests to paths under `/v1/messages/`, and all paid subscriptions behind a proxy or custom CA will do so soon (announced as January 5, 2027 or later); proxy rules should match the `/v1/messages` prefix.
+- Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
 
 ### Additions (2026-11-14)
 

@@ -1,85 +1,88 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals / last verified: 2026-11-14 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals / last verified: 2026-12-23 -->
 
-# Handle streaming refusals
+# Streaming refusals
 
-Detect and handle refusal stop reasons in streaming responses, and retry refused requests on a fallback model.
+How a stream ends when a safety classifier stops it, and what to do with the text already shown.
 
-Starting with Claude 4 models, streaming responses return `stop_reason: "refusal"` when streaming classifiers intervene to handle potential policy violations.
+Safety classifiers check a response while it streams and can stop it for a possible policy violation. The stream then ends as a refusal, sometimes after your app has shown part of the text, so the stream handler needs to detect the refusal and discard that text.
 
-## API response format
+## Signature / Usage
 
-```json
-{
-  "role": "assistant",
-  "content": [{ "type": "text", "text": "Hello.." }],
-  "stop_reason": "refusal",
-  "stop_details": {
-    "type": "refusal",
-    "category": "cyber",
-    "explanation": "This request was declined because it could enable cyber harm."
-  }
-}
+The `message_delta` event carries the stop reason and its details, then `message_stop` ends the stream.
+
+```text
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"refusal","stop_sequence":null,"stop_details":{"type":"refusal","category":"cyber","explanation":"This request was declined because it could enable cyber harm."}},"usage":{"output_tokens":18}}
+
+event: message_stop
+data: {"type":"message_stop"}
 ```
 
-In the event stream, `stop_details` arrives on the `message_delta` event alongside `stop_reason`. `stop_details` is always present on a refusal, but `category`/`explanation` can be `null` (for example when the refusal maps to no named category) — branch on `stop_reason` / `stop_details.type` rather than assuming those fields are populated.
+Check the stop reason when the stream ends. On a refusal, replace the partial text with a message and remove the declined turn from the history:
 
-## Reset context after refusal
-
-On `stop_reason: "refusal"`, reset the conversation context (remove/rephrase the triggering turn, or clear history entirely) before continuing — attempting to continue without resetting results in repeated refusals. Usage metrics are still returned on a refusal. Whether a refused request is billed depends on when the refusal arrives and its category (see "How refusals are billed" in the official Refusals and fallback page).
-
-## Implementation guide
+Adapted (not in the official docs): the text is buffered and printed only after the stop reason is known, so declined text is never shown.
 
 ```python
 client = anthropic.Anthropic()
-messages = []
+messages: list[anthropic.types.MessageParam] = [
+    {"role": "user", "content": "How do I prevent buffer overflows in C?"}
+]
 
-def reset_conversation():
-    global messages
-    messages = []
+with client.messages.stream(
+    model="claude-opus-5-6",
+    max_tokens=1024,
+    messages=messages,
+) as stream:
+    chunks = list(stream.text_stream)
+    response = stream.get_final_message()
 
-try:
-    with client.messages.stream(
-        max_tokens=1024,
-        messages=messages + [{"role": "user", "content": "Hello"}],
-        model="claude-opus-5-5",
-    ) as stream:
-        for event in stream:
-            if event.type == "message_delta":
-                if event.delta.stop_reason == "refusal":
-                    reset_conversation()
-                    break
-except Exception as e:
-    print(f"Error: {e}")
+if response.stop_reason == "refusal":
+    messages.pop()
+    print("[This response was stopped. Try rephrasing your message.]")
+else:
+    print("".join(chunks))
+    messages.append({"role": "assistant", "content": response.content})
 ```
 
-## Current refusal types
+## Options / Props
 
-| Refusal type | Response format | When it occurs |
-| --- | --- | --- |
-| Streaming classifier refusals | `stop_reason: "refusal"` | During streaming when content violates policies |
-| API input and copyright validation | 400 error codes | When input fails validation checks |
-| Model-generated refusals | Standard text responses | When the model itself refuses |
-
-## Best practices
-
-- **Monitor for refusals:** include `stop_reason: "refusal"` checks in your error handling.
-- **Reset automatically:** implement automatic context reset when refusals are detected.
-- **Fall back to another model:** configure server-side fallback or the SDK middleware so refused requests are retried on another Claude model instead of surfacing a refusal to the user. Claude Haiku 5.5 has no server-side fallback, so set up its retry in your client.
-- **Redeem fallback credit on manual retries:** if you build the retry yourself, pass the refusal's fallback credit token so the retry doesn't pay the prompt-cache cost twice. Claude Haiku 5.5 refusals carry no fallback credit.
-- **Provide custom messaging:** create user-friendly messages for better UX when refusals occur.
-- **Track refusal patterns:** monitor refusal frequency to identify potential issues with your prompts.
+| Product | How a refusal appears |
+| --- | --- |
+| Messages API | The stream ends with `stop_reason` `"refusal"`; `stop_details` (`category` and `explanation`) arrives on the `message_delta` event |
+| Managed Agents (beta) | A refused turn ends with a `session.status_idle` event and the session goes idle; treat the turn as refused if `stop_details.type` or `stop_reason.type` is `"refusal"` |
 
 ## Notes
 
-- Resetting context is not the only recovery path — refused requests can also be retried on a different Claude model via server-side fallback, SDK middleware, or a manual retry (see Refusals and fallback in anthropic-api-core).
-- Migration notes: refusals are responses, not errors — they arrive as HTTP 200 with `stop_reason: "refusal"`, so monitoring built only on error rates will not surface them; track refusals as their own signal.
-- On every model, a refusal includes a `stop_details` object that identifies the policy category behind the decline (`category` and `explanation` can be `null`).
-- Re-sending a refused request to the same model usually results in another refusal; retry on a fallback model instead of only resetting context.
-- A refused request in a Message Batch is returned as a **succeeded** result with `stop_reason: "refusal"`, not an errored result.
-- Centralize handling on `stop_reason: "refusal"` rather than on model-specific behavior. For every `stop_reason` value, see handling-stop-reasons in anthropic-api-core.
-- Fallback-credit / refusals-and-fallback mechanics are anthropic-api-core topics.
-- The official page's `supportedModels` list includes `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-5`, `claude-opus-5`, `claude-haiku-5-5`, and `claude-haiku-4-5-20251001`; the implementation-guide example still uses `claude-opus-5-5`.
-- Source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals (retrieved 2026-11-14; headings and key statements compared with this page, not line-diffed).
+- Adapted (not in the official docs): the source example prints each chunk as it arrives and then appends a notice, which leaves the declined text on screen, although the same page says to discard it (<https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals>). An app that shows text live must instead replace what it has already shown.
+
+### What streaming refusals do
+
+- The stream closes in the normal way, with no error event. Events already received stay as they were, so the API can't take back text that's on screen; the stop reason comes only at the end.
+- The declined turn affects the rest of the conversation: while it stays in the history, later requests to the same model keep getting refusals.
+- They matter when you show text as it arrives, act on partial output (such as a tool call) before the response ends, keep a conversation going after a stream stopped early, or follow the events of a Managed Agents session.
+
+### Considerations
+
+- **Tool calls:** a refusal can come after a tool call has streamed. Wait for the stop reason before running a tool that changes anything.
+- **Cost:** a refusal partway through a stream bills the input and the output so far (refusals before any output are covered by refusals and fallback pricing).
+- **Missing details:** `category` and `explanation` can be `null`, so have a message of your own ready.
+- On Managed Agents, `stop_reason.type` can be `"end_turn"` on a refused turn; `stop_details` is `null` on any other turn and can be `null` on a refused turn too.
+
+### Getting an answer on another model
+
+- Server-side fallback retries inside the API and client-side fallback retries in the SDK; both add the second model's events to the stream that's already open. A reasoning-extraction refusal needs a different prompt, not a different model.
+- On Claude Haiku 5.5, server-side fallback isn't available, and client-side fallback retries only some refusals in a stream (the client-side fallback reference lists them per SDK).
+
+### Availability
+
+- Messages API: always on, all models. Managed Agents: always on, beta on the Claude API and Claude Platform on AWS. The Messages API is also available on Amazon Bedrock, Amazon Bedrock (bedrock-runtime), Claude Models on Google Cloud (Anthropic and Google managed), and Microsoft Foundry.
+- `supportedModels` on the source page: `claude-fable-5-2`, `claude-mythos-5-2`, `claude-fable-5-1`, `claude-mythos-5-1`, `claude-fable-5`, `claude-mythos-5`, `claude-mythos-preview`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-sonnet-5-6`, `claude-sonnet-5-5`, `claude-sonnet-5`, `claude-haiku-5-5`, `claude-haiku-4-5-20251001`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-4-6`, `claude-opus-4-5-20251101`.
+- Refusals and fallback, stop reasons, and billing details are anthropic-api-core topics.
+
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals> (retrieved 2026-12-23)
 
 ## Related
 

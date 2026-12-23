@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency / last verified: 2026-12-23 -->
 
 # Reducing latency
 
@@ -37,7 +37,6 @@ print(next(block.text for block in message.content if block.type == "text"))
 - Be clear but concise — Claude lacks context on your use case, so unclear instructions won't be filled in correctly by inference.
 - Ask directly for shorter responses; because LLMs count tokens (not words), a paragraph/sentence-count limit is more effective than a word-count request.
 - Set `max_tokens` as a hard output-length cap — note this is a blunt technique: the response is cut off (possibly mid-word) when the limit is reached, so it's best for multiple-choice/short-answer cases where the answer comes right at the start.
-- Experiment with `temperature` — lower values (for example 0.2) can produce more focused, shorter responses; higher values (for example 0.8) more diverse but potentially longer ones. Claude 4.7 and later models and Claude Mythos Preview accept only the default `temperature` and return a 400 error for any other value, so on those models lower `effort` instead.
 
 ### 3. Stream responses
 
@@ -45,7 +44,8 @@ print(next(block.text for block in message.content if block.type == "text"))
 
 ## Notes
 
-- `temperature`, `max_tokens`, and streaming event mechanics are anthropic-api-core parameter/API topics; this page covers the latency-reduction strategy.
+- `max_tokens` and streaming event mechanics are anthropic-api-core parameter/API topics; this page covers the latency-reduction strategy.
+- Source: <https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency> (retrieved 2026-12-23).
 
 ## Related
 

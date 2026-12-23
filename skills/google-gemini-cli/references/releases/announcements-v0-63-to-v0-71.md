@@ -4,7 +4,7 @@ source: https://geminicli.com/docs/changelogs/
 
 # Announcements v0.63.0 - v0.71.0 (2026-10-06 to 2026-11-24)
 
-Release announcements for v0.63.0 - v0.71.0 (the latest announcement in the v0.73.0 changelog): autonomous plan execution, `models` command and `--list-models`, `/stats heatmap`, standalone `theme.json`, extension validation, SubagentStop hook, policy engine hardening, asynchronous PowerShell parsing.
+Release announcements for v0.63.0 - v0.71.0 (the latest announcement in the v0.74.1 changelog): autonomous plan execution, `models` command and `--list-models`, `/stats heatmap`, standalone `theme.json`, extension validation, SubagentStop hook, policy engine hardening, asynchronous PowerShell parsing.
 
 ## Signature / Usage
 
@@ -82,7 +82,7 @@ PR/author citations from the source are omitted below; bullet text is taken from
 - **Development Infrastructure & Artifact Registry:** Pushed development worker images to a private Artifact Registry to improve container builds and release workflows.
 
 - Hooks, MCP, sandbox, and the policy engine here are Gemini CLI's own and are distinct from Claude Code, OpenAI Codex, and OpenCode equivalents.
-- Source: https://geminicli.com/docs/changelogs/ (v0.73.0, retrieved 2026-12-10)
+- Source: https://geminicli.com/docs/changelogs/ (v0.74.1, retrieved 2026-12-23)
 
 ## Related
 

@@ -4,6 +4,7 @@
 |------|-------------|------|
 | Categorizing and organizing data with content tags | Identify topics, actions, objects, and emotions in input text with a content tagging model. | [content-tags.md](./content-tags.md) |
 | Running a Core AI model in a Foundation Models session | Send requests on device to an open source model you export with Core AI to get a consistent API experience. | [core-ai-model-session.md](./core-ai-model-session.md) |
+| Detecting available Apple Foundation Models | Discover which Apple Foundation Models your app can use across devices and platforms. | [detecting-available-models.md](./detecting-available-models.md) |
 | Designing effective evaluations | Design evaluations that tell you how well your feature works, why it fails, and where to focus next. | [designing-effective-evaluations.md](./designing-effective-evaluations.md) |
 | Designing specific, measurable criteria in an evaluation suite | Define quality for your feature by choosing measurable criteria, scoring approaches, and ground-truth strategies. | [designing-evaluation-criteria.md](./designing-evaluation-criteria.md) |
 | Designing datasets to test your feature | Build categorized test datasets that reflect the full range of real-world use of your feature. | [designing-evaluation-datasets.md](./designing-evaluation-datasets.md) |
