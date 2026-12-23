@@ -46,7 +46,7 @@ Request body shape for a BigQuery-based batch job (see the BigQuery page for the
 - Cloud Storage input: this category has no page for it. The official guide is Create a batch job with Cloud Storage (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-cloud-storage): "Batch inference for Gemini models accepts one JSON Lines (JSONL) file stored in Cloud Storage as input data. Each line in the batch input data is a request to the model." The BigQuery flow is in new-job-from-bigquery.md.
 - The source page has no code block; the snippet is the BigQuery batch job request body from the BigQuery page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference (retrieved 2026-11-21; supported models rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue"), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). How they relate is not settled.
 
 ## Related

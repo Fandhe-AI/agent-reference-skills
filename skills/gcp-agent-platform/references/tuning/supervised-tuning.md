@@ -102,7 +102,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 - Use cases named by the source: classification (specific word or phrase output), summarization in a specific format (for example removing PII), extractive question answering, chat persona; also when prompts are not consistent enough, the task is too complicated to define in a prompt, or to shorten context by removing few-shot examples.
 - Evaluating tuned models: tuning and validation metrics after the job, or the integrated Gen AI evaluation service (Preview), which supports these interfaces, models and regions: "**Supported interfaces**: Google Gen AI SDK and REST API."; "**Supported models**: `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`." (all listed as retired, above); supported regions are listed at https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#supported-regions.
 - Agent Platform was formerly Vertex AI.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning (retrieved 2026-11-21; supported models, dataset limits and thinking settings rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Not in the official docs: the validation-dataset row is the source's wording in all four tables ("5000 examples or 30% of the number of training examples if there are more than 1000 validation examples"); the source does not say which of the two limits applies when they differ.
 - The source labels the two `tuningJobs` URLs `bash`; they are URLs, not commands, so they are shown as `text`.
 

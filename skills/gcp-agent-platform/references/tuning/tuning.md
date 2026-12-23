@@ -57,7 +57,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (the source page has no code block).
 - Pricing is not copied: see https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#model-tuning.
 - Product naming: Agent Platform was formerly Vertex AI.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning (retrieved 2026-11-21; supported models rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

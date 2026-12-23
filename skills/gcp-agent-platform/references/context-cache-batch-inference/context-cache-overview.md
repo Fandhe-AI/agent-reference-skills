@@ -75,7 +75,7 @@ A request then references the cache by its resource name (`cached_content` in th
 - The source page has no code block; the snippet is borrowed from the create page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The source says "Gemini Enterprise API" for the Agent Platform API (formerly the Vertex AI API).
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview (retrieved 2026-11-21; limits and supported models rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the limits table labels Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash and 3.8 Flash "(implicit caching only)", but the same page's list of models with explicit caching has all four, and each model's own page lists "explicit context caching" as supported (https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-7-flash, https://docs.cloud.google.com/gemini/platform/models/gemini/3-1-pro, https://docs.cloud.google.com/gemini/platform/models/gemini/3-flash, retrieved 2026-12-24). The list and the model pages are followed here, and the label is left out of the limits table above.
 
 ## Related
