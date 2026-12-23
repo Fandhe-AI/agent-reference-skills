@@ -79,7 +79,6 @@ deployment. Code inside the `onInit()` hook will only run when the function is
 deployed to Cloud Run functions, not during the deployment process
 itself.
 
-Adapted (not in the official docs): the handler awaits the initialization promise instead of reading a variable that may not be set yet.
 ```javascript
 const { onInit } = require('firebase-functions/v2/core');
 const { onRequest } = require('firebase-functions/v2/https');
@@ -94,14 +93,14 @@ function slowInitialization() {
       }, 20000); // Simulate a 20-second delay
   });
 }
-let initialization;
+let initializedValue;
 
-onInit(() => {
-  initialization = slowInitialization();
+onInit(async () => {
+  initializedValue = await slowInitialization();
 });
 
-exports.myFunction = onRequest(async (req, res) => {
-  const initializedValue = await initialization;
+exports.myFunction = onRequest((req, res) => {
+  // Access the initialized value. It will be ready after the first invocation.
   res.send(`Value: ${initializedValue}`);
 });
 ```
@@ -235,6 +234,44 @@ the node.js code or adding `type: module` to the package.json file.
 }
 ```
 
+```javascript
+import Firestore from '@google-cloud/firestore';
+import * as functions from '@google-cloud/functions-framework';
+
+const firestore = new Firestore({preferRest: true});
+
+// Pre-warm firestore connection pool, and preload our global config
+// document in cache. In order to ensure no other request comes in,
+// block the module loading with a synchronous global request:
+const config = await firestore.collection('collection').doc('config').get();
+
+functions.http('fetch', (req, res) => {
+
+// Do something with config and firestore client, which are now preloaded
+// and will execute at lower latency.
+});
+```
+
+#### Examples of global initialization
+
+```javascript
+const functions = require('firebase-functions');
+let myCostlyVariable;
+
+exports.function = functions.https.onRequest((req, res) => {
+  doUsualWork();
+  if(unlikelyCondition()){
+      myCostlyVariable = myCostlyVariable || buildCostlyVariable();
+  }
+  res.status(200).send('OK');
+});
+```
+
+This is particularly important if you define several functions in a single file,
+and different functions use different variables. Unless you use lazy
+initialization, you may waste resources on variables that are initialized but
+never used.
+
 ### Lazy-load dependencies
 
 To isolate functions with heavy dependencies from latency-sensitive functions, the primary recommendation is to configure [codebase isolation in
@@ -271,7 +308,6 @@ export async function functionTwo(request: CallableRequest) {
 ## Notes
 
 - Unit of `FUNCTIONS_DISCOVERY_TIMEOUT` is seconds: `firebase-tools` 16.0.1 multiplies the value by 1000 milliseconds, and uses 10 seconds when it is unset.
-- Adapted: the official `onInit()` sample says the value "will be ready after the first invocation" but reads it without waiting, so an early request can see `undefined`.
 - In the prewarming example, the official text shows `"main": "main.js"` with `"type": "module"` and also mentions an `.mjs` extension; either one makes the file an ES module, which top-level `await` requires.
 - `heavyComputation`, `lightweightComputation`, `doUsualWork`, `unlikelyCondition`, and `buildCostlyVariable` are placeholders. Snippets that use `functions.https.onRequest` rely on the root `firebase-functions` import, which is the 2nd gen API in 7.4.1, and have no authentication.
 - Do not cache per-user data or credentials in global variables: instances serve concurrent requests from different users.

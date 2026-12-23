@@ -98,6 +98,11 @@ COPY . ./
 CMD [ "node", "index.js" ]
 ```
 
+Adapted (not in the official docs): `npm install` creates the `package-lock.json` that `npm ci` requires. Run it in the sample directory before the build.
+```bash
+npm install
+```
+
 Build the image with Cloud Build from the directory that contains the Dockerfile:
 
 ```
@@ -165,7 +170,8 @@ You can also [test the container locally](https://cloud.google.com/run/docs/test
 
 ## Notes
 
-- `npm ci` requires a `package-lock.json`, which the official steps do not create; run `npm install` once in the sample directory before building. Add a `.dockerignore` so that `node_modules`, `.env`, and key files are not copied into the image.
+- Adapted: `npm ci` requires a `package-lock.json`, which the official steps do not create, so `npm install` is added before the build.
+- Add a `.dockerignore` so that `node_modules`, `.env`, and key files are not copied into the image.
 - The official build command uses a `gcr.io` image name. Container Registry has been replaced by Artifact Registry; `gcr.io` names work only where the project serves that domain from Artifact Registry. A `REGION-docker.pkg.dev/PROJECT_ID/REPOSITORY/helloworld` name targets a repository that you create.
 - Allowing unauthenticated invocations makes the service public on its `run.app` URL too; authenticate requests in the app where needed.
 - Adapted: the official Dockerfile says "Node.js 24 LTS" but uses `node:25-bookworm-slim`; Node.js 25 reached end of life on 2026-06-01.

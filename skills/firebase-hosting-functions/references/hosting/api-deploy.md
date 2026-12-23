@@ -14,7 +14,7 @@ Enable the [Firebase Hosting API](https://console.cloud.google.com/apis/library/
 
 Retrieve a short-lived OAuth 2.0 access token with a service account and the [Google Auth Library](https://github.com/googleapis?q=auth):
 
-Adapted (not in the official docs): the current object form of the `JWT` constructor is used, the scope is defined, and the key path comes from an environment variable.
+Adapted (not in the official docs): `google.auth.JWT` from the `googleapis` package is replaced with `JWT` from `google-auth-library` in its current object form, the scope is defined, and the key path comes from an environment variable.
 ```javascript
 const {JWT} = require('google-auth-library');
 const key = require(process.env.GOOGLE_APPLICATION_CREDENTIALS);

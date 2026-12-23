@@ -119,8 +119,9 @@ By default, callable functions allow requests from all origins. To allow only so
 
 ### Deploy flows to Firebase
 
+Adapted (not in the official docs): the directory variable is quoted.
 ```bash
-cd $PROJECT_ROOT
+cd "$PROJECT_ROOT"
 firebase deploy --only functions
 ```
 
