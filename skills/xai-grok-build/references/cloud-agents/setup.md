@@ -23,10 +23,11 @@ Point at a prebuilt registry image when the base OS and toolchains are already b
 ```json
 {
   "image": "public.ecr.aws/docker/library/node:22-bookworm",
-  "install": "npm ci",
-  "start": "sudo service docker start"
+  "install": "npm ci"
 }
 ```
+
+Adapted (not in the official docs): the official example also sets `"start": "sudo service docker start"`; it is omitted here because that registry image ships neither `sudo` nor a Docker service. Add `start` only for an image that has them.
 
 Repository dependencies (git access to extra repos without cloning them):
 

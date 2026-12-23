@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/account/teams/admin-api
 
 # Team Admin API: spend limits, member removal, repo blocklists, member sessions, IP allowlist, pool access
 
-Admin API routes for setting per-user spend limits, removing members, managing repository blocklists, and listing or revoking member sessions. Basic Authentication with a Team API key.
+Admin API routes for setting per-user spend limits, removing members, managing repository blocklists, and listing or revoking member sessions. Basic Authentication with a Team API key; also reading and replacing the team ingress IP allowlist and private worker pool access.
 
 ## Signature / Usage
 
@@ -140,6 +140,7 @@ curl -X POST https://api.cursor.com/teams/members/user_PDSPmvukpYgZEDXsoNirw3CFh
 - Remove member: at least one paid member and at least one admin (owner or free-owner) must remain. Errors include `User is not a member of this team`, `Either userId or email must be provided`, and `Only one of userId or email should be provided, not both`. Success returns `success`, `userId`, and `hasBillingCycleUsage`.
 - Repo blocklist patterns: `*` blocks the entire repository, `*.env` all `.env` files, `config/*` a directory, `**/*.secret` any subdirectory, `src/api/keys.ts` a specific file.
 - Member sessions need the View member sign-ins permission (list) or Sign members out (revoke); a legacy key needs `admin:*`; a `read:*` key returns `401`. `:userId` takes the `user_...` ID or the numeric user ID; free-owner members return `404`. Revoking all sessions ends the member's sessions for every team, organization, and personal use (the member stays on the team). Every revoke is audited with your API key's name as the actor.
+- IP allowlist: `shadow` allows off-list requests and records them as would-deny; `enforce` refuses them while `enabled` is `true` and `entries` isn't empty. While an organization IP policy applies, `PUT` returns `400`.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
 - Source: https://docs.grok.com/build/agents-window/account/teams/admin-api (retrieved 2026-12-24)
 
