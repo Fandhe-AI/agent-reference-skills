@@ -161,7 +161,7 @@ uploadTask.on('state_changed',
 - `contentType` is set by the client and is not proof of the content. Limit size and type in the Security Rules.
 - Without `contentType` and a file extension, the type is `application/octet-stream`.
 - Cancelling makes the upload fail with `storage/canceled`.
-- Anyone who has a download URL can read the file, regardless of the rules. The official example logs the URL, which gives access to everyone who can read the log.
+- Anyone who has a download URL can read the file, regardless of the rules, until the URL is revoked. The official example logs the URL, which gives access to everyone who can read the log.
 - Source: https://www.npmjs.com/package/firebase/v/13.5.1 (function signatures, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/web/upload-files (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

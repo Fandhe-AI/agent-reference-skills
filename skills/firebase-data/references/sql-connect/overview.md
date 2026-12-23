@@ -65,7 +65,7 @@ mutation CreatePost($text: String!, $visibility: String) @auth(level: USER) {
 ## Notes
 
 - Clients cannot send their own queries. Operations are stored on the server when you deploy, and the client calls them by name.
-- An operation without `@auth` is `NO_ACCESS`: only the Admin SDK can run it.
+- An operation without `@auth` is `NO_ACCESS`: clients cannot run it, only administrators, for example through the Admin SDK.
 - This skill covers the Web and Node.js SDKs.
 - Source: https://firebase.google.com/docs/sql-connect/authorization-and-security (default access level, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/sql-connect (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

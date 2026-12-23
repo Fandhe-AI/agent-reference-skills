@@ -1,9 +1,9 @@
 ---
 name: firebase-data
 description: >
-  Firebase Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules。Web SDK(modular)、Admin SDK(Node.js)、REST、CLI。
-  setDoc / getDocs / onSnapshot / where / runTransaction、onValue / push / onDisconnect / .indexOn、uploadBytes、
-  GraphQL @auth、match / allow / request.auth、rules-unit-testing、onDocumentWritten / onValueWritten、
+  Firebase Firestore・Realtime Database(RTDB)・Cloud Storage・SQL Connect(Data Connect)・Security Rules。Web SDK(modular)、Admin SDK(Node.js)、REST、Firebase CLI。
+  setDoc/getDocs/onSnapshot/where/runTransaction、onValue/push/onDisconnect/.indexOn、uploadBytes、GraphQL、
+  match/allow/request.auth、エミュレータテスト(rules-unit-testing)、Cloud Functions トリガー(onDocumentWritten/onValueWritten)、
   インデックス、料金と制限、集計、プレゼンス、ベクトル検索(findNearest)。
 user-invocable: false
 ---

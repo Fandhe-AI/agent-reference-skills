@@ -57,7 +57,7 @@ service firebase.storage {
 
 - The default rules allow reads and writes for every signed-in user. If anyone can create an account, that is close to public access. Restrict paths to their owner.
 - The official validation example has no `request.auth` check, so it lets anyone upload images.
-- Rules apply only at the path where they are written and do not cascade, unlike Realtime Database rules.
+- A rule applies to the paths that its `match` pattern covers. It does not cascade to deeper paths unless the pattern has a recursive wildcard, unlike Realtime Database rules.
 - `contentType` comes from the client. It does not prove what the file contains.
 - Google Cloud APIs and the Admin SDK bypass these rules.
 - In a legacy `*.appspot.com` bucket, the rules also affect App Engine files.

@@ -85,7 +85,7 @@ gcloud storage buckets update gs://BUCKET_NAME --cors-file=cors.json
 
 ## Notes
 
-- A download URL works for everyone who has it. For private files, prefer `getBlob()` or `getBytes()`, which check the Security Rules on each call.
+- A download URL works for everyone who has it, until it is revoked. For private files, prefer `getBlob()` or `getBytes()`, which check the Security Rules on each call.
 - `getBlob()`, `getBytes()` and the XHR example need the CORS configuration in a browser. An `<img>` element does not.
 - The official CORS example allows every origin (`"*"`). Use it only if any website may read the files.
 - Corrected: the official HTTPS example has no `/v0` segment and joins folder and file with an encoded space. `@firebase/storage` 0.14.7 (`firebase` 13.5.1) accepts only URLs with a version segment, so the official form throws `storage/invalid-url`.

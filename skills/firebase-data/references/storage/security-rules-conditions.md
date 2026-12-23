@@ -133,7 +133,7 @@ service firebase.storage {
 
 ## Notes
 
-- A rule without `request.auth` is public. The official page also has an example that lets anyone upload `.txt` files (`allow write: if imageId.matches(".*\\.txt")`). Do not use it in production: anyone could fill the bucket at your cost.
+- A condition that can be true for a signed-out user gives access to signed-out users in that case. An `allow` without a condition, such as `allow read;` in the owner example, is always public. A rule can also restrict access without `request.auth`, for example with file properties. The official page also has an example that lets anyone upload `.txt` files (`allow write: if imageId.matches(".*\\.txt")`). Do not use it in production: anyone could fill the bucket at your cost.
 - `allow write` also covers deletes, where there is no uploaded file to check. Use `allow create` for validation and a separate `allow delete`.
 - The group rule compares custom metadata that the uploader sets. Validate `request.resource.metadata.owner` on writes.
 - Up to two Cloud Firestore documents can be read per evaluation. These reads are billed, and only the default database is available. The console or CLI asks for the permission when you save the first such rule.

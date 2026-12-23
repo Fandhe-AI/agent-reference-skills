@@ -104,7 +104,7 @@ gcloud storage buckets update gs://BUCKET_NAME --lifecycle-file=lifecycle.json
 ## Notes
 
 - **`rm -r` deletes without a confirmation prompt.** Check the path first with `gcloud storage ls`. `gcloud storage rm -r gs://BUCKET_NAME` also deletes the bucket; deleting the default bucket can break the Firebase SDKs in the project.
-- A lifecycle rule applies to **all** files in the bucket, including existing ones. Keep files with a different lifetime in another bucket.
+- A lifecycle rule applies to **all** files that meet its conditions, including existing ones. The example has only `age`, so it deletes every file in the bucket after a day. Keep files with a different lifetime in another bucket.
 - With versioning, old versions are stored and billed. Reads return the latest version; restore an older one with the Google Cloud tools.
 - In a legacy `*.appspot.com` bucket, App Engine files share the bucket. Public Security Rules expose them too.
 - A project with a former Datastore Master/Slave app or a domain-prefixed ID (`domain.com:project-1234`) cannot use Cloud Storage for Firebase.
