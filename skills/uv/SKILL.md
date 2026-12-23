@@ -17,15 +17,7 @@ uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャ
 uv 0.14.0 (GitHub tag `0.14.0` = commit `5fa93ac02c84eea0a6dd6eb672562b94d79a75a6`, released 2026-12-17; main は使用禁止)。0.13.13 からの差分は tag 間の `docs/` diff・CHANGELOG・`crates/uv-cli` / `uv-settings` / `uv-static` の diff で確認済み。
 生成ページ（reference/cli・reference/settings・reference/environment・concepts の preview 一覧）はリポジトリに未コミットのため、docs.astral.sh の Markdown twin（`<path>/index.md`）から取得（初回 2026-10-16、0.14.0 追従分は 2026-12-23）。live の installation ページが install.sh 0.14.0 を配布しており、live サイトと tag の一致を確認済み。Notes 内の旧版番号は当時の記述の出典版（履歴）。
 
-0.13.13 → 0.14.0 の要点（詳細は `references/getting-started/breaking-changes-0-14.md`）: content-addressed cache の既定化、macOS / Windows の system certificates 既定と `--tls-ca-store`、`native-tls` 系と `UV_LEGACY_TAR_BACKEND` の削除、`UV_SYSTEM_PYTHON` の非推奨（`UV_PIP_SYSTEM_PYTHON`）、`uv pip` の build policy 環境変数の尊重、`cache clean` / `prune` の `CACHEDIR.TAG` 検査。
-
-### 未追従（0.14.0 の差分が未反映）
-
-- `references/build-publish/`（`uv_build>=0.14.0,<0.15`、スクリプト名検査、`--check-url` の基準、`--attestations`、`--tls-ca-store`、tar 退避策）
-- `references/projects/` の `workspaces.md`（`uv_build` の範囲）、`layout.md`・`run.md`・`dependencies.md`（`.venv` redirect、Ctrl-C / Ctrl-Break、PyTorch 例の `conflicts`）
-- `references/pip-interface/environments.md`（Conda base）、`references/tools/tools.md`（proxy index の upgrade）、`references/getting-started/getting-help.md`（`uv -V`）
-- `references/project-commands/`（`uv-run.md` の Notes 以外）と `references/tools/uv-tool-{install,upgrade}.md` の `--no-build-package` / `--no-binary-package` オプション表
-- 版文字列 0.13.13 が残るページ: `scripts/install.md`
+0.13.13 → 0.14.0 の要点（詳細は `references/getting-started/breaking-changes-0-14.md`）: content-addressed cache の既定化、macOS / Windows の system certificates 既定と `--tls-ca-store`、`native-tls` 系と `UV_LEGACY_TAR_BACKEND` の削除、`UV_SYSTEM_PYTHON` の非推奨（`UV_PIP_SYSTEM_PYTHON`）、`uv pip` の build policy 環境変数の尊重、`cache clean` / `prune` の `CACHEDIR.TAG` 検査、wheel の console / GUI スクリプト名検査、`uv_build>=0.14.0,<0.15` への範囲更新（`<0.14` 指定は古い backend の取得が必要になりうる）、相対 `--check-url` の `--directory` 基準化。publish attestations の生成は `pypi-attestations` preview。
 
 ## ディレクトリ構成
 

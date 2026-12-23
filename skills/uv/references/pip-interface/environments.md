@@ -71,16 +71,21 @@ Since uv has no dependency on Python, it can install into virtual environments o
 When running a command that mutates an environment such as `uv pip sync` or `uv pip install`, uv searches for a virtual environment in the following order:
 
 1. An activated virtual environment based on the `VIRTUAL_ENV` environment variable.
-2. An activated Conda environment based on the `CONDA_PREFIX` environment variable.
+2. An activated Conda environment based on the `CONDA_PREFIX` environment variable, unless it is the base environment.
 3. A virtual environment at `.venv` in the current directory, or in the nearest parent directory.
 
-If no virtual environment is found, uv will prompt the user to create one in the current directory via `uv venv`.
+If uv cannot find a virtual environment, it suggests creating one in the current directory with `uv venv`.
+
+Conda can activate its base environment automatically when you open a shell. To avoid installing packages there unintentionally, uv treats it as a system Python installation.
+
+For example, suppose your project has a `.venv` and only Conda's base environment is active. `uv pip install ruff` installs `ruff` into `.venv`, while `uv pip install --system ruff` installs it into the base environment.
 
 If the `--system` flag is included, uv skips virtual environment search for an installed Python version. When running a command that does not mutate the environment such as `uv pip compile`, uv does not require a virtual environment, but a Python interpreter is still required.
 
 ## Notes
 
 - Changed in 0.13.0: uv omits the distutils startup patch (`_virtualenv.py` and `_virtualenv.pth`) from new virtual environments on Python 3.10 and later (Python 3.9 and earlier retain it). There is no opt-out; existing virtual environments are not modified automatically; recreate an environment with Python 3.10 or later to remove the patch. See `../getting-started/breaking-changes-0-13.md`.
+- Source: https://github.com/astral-sh/uv/blob/0.14.0/docs/pip/environments.md (tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

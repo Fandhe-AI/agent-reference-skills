@@ -61,6 +61,7 @@ $ uv tool upgrade black --reinstall-package click
 - Upgrades respect the version constraints provided at install time. `uv tool install 'black>=23,<24'` followed by `uv tool upgrade black` upgrades Black to the latest version in `>=23,<24`.
 - To replace the version constraints, reinstall with `uv tool install 'black>=24'`.
 - Upgrades retain the settings provided at install time (e.g., `--prerelease allow`).
+- For proxy indexes, `uv tool upgrade` uses the current configuration. If you remove the only proxy for an index, uv queries that index directly.
 - Tool upgrades reinstall the tool executables, even if they have not changed.
 
 ## Including additional dependencies
