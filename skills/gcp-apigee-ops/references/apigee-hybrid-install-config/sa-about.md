@@ -64,7 +64,7 @@ The component name is used in the downloaded service account key's file name.
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - Limit from the source: Google Cloud projects have a limit of 100 service accounts, including the default service accounts (if any).
 - Warning from the source: reusing the name of a deleted service account may result in unexpected behavior. If you create a service account and delete it, always recreate it with a unique name.
 - A single service account with all roles is for nonproduction, test and demo environments only; it is not recommended for production. Treat the downloaded private key files as secrets (see "Choosing service account authentication methods").
@@ -75,7 +75,7 @@ The component name is used in the downloaded service account key's file name.
 - In the console, roles of an existing service account must be changed in the **IAM & Admin** view, not in the **Service accounts** view. Apigee hybrid validates key files and permissions when you apply configuration changes (enabled by default); see the validation page.
 - The source also shows the Google Cloud console steps and screenshots.
 - Distance line: service accounts and IAM in general are covered by `gcp-foundation`; the machine-generated IAM page for `apigeeconnect` is in `gcp-apigee-ops`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

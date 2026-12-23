@@ -100,14 +100,14 @@ create-service-account [flags]
 
 ## Notes
 
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - The Project ID is part of the key file name and service account email: for a project `my-hybrid-project`, the logger key file is `my-hybrid-project-apigee-logger.json` and the email is `apigee-logger@my-hybrid-project.iam.gserviceaccount.com`. Before creating anything the tool prints the resolved deployment type, project and output directory.
 - The tool cannot create the `apigee-org-admin` service account used to enable synchronizer access; use the Google Cloud console or the IAM APIs.
 - The downloaded key files are credentials; protect them (see "Choosing service account authentication methods" for Kubernetes secrets, Vault and keyless options). `--dir` overwrites existing files with the same names.
 - `--non-prod` creates one account with all roles; the source does not recommend it for production (see "About service accounts").
 - Corrected from the official docs: "users invoking the utility should have the role `Service Account Admin`" names only one role. The IAM predefined roles pages (https://docs.cloud.google.com/iam/docs/roles-permissions/iam and https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager, retrieved 2026-11-14) list `roles/iam.serviceAccountAdmin` without `iam.serviceAccountKeys.create` and without `resourcemanager.projects.setIamPolicy`; `iam.serviceAccountKeys.create` is in `roles/iam.serviceAccountKeyAdmin` and `resourcemanager.projects.setIamPolicy` in `roles/resourcemanager.projectIamAdmin`. The source does not say which API calls the tool makes.
 - Distance line: service accounts and IAM roles in general are covered by `gcp-foundation`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

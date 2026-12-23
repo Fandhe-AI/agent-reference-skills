@@ -47,4 +47,4 @@ for batch in dataset:
 - MLX is Apple's open-source array framework (ml-explore), not Core ML; Core ML / Create ML / Vision are covered by the separate apple-ml skill.
 - Evaluating too often (e.g. every element of a Python loop) adds fixed per-call overhead; evaluating too rarely lets the recorded graph grow very large. A per-iteration `mx.eval` at the outer training loop is the documented sweet spot.
 - Using a scalar `mx.array` in an `if`/`while` condition forces an evaluation at that point, since Python control flow needs a concrete boolean.
-- Derived from the official MLX documentation source `docs/src/usage/quick_start.rst` and `docs/src/usage/lazy_evaluation.rst` at tag v0.32.4 (MIT License).
+- Derived from the official MLX documentation source `docs/src/usage/quick_start.rst` and `docs/src/usage/lazy_evaluation.rst` at tag v0.33.0 (MIT License).

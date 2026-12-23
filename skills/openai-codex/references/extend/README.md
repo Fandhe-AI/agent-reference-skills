@@ -20,3 +20,4 @@
 | Visualizations | Visualizations turn questions and data into charts, maps, diagrams, calculators, simulations, and interactive explanations inside a ChatGPT chat. The preview is rolling out; availability depends on plan, platform, account, and... | [visualizations.md](./visualizations.md) |
 | ChatGPT Voice | Powered by GPT-Live, ChatGPT Voice lets you talk through ideas and coordinate tasks in Chat, Work, and Codex in the ChatGPT desktop app: start work, check progress, or change direction by speaking. | [voice.md](./voice.md) |
 | Site tools (WebMCP) | Site tools are ChatGPT's implementation of the proposed WebMCP standard: a website offers actions directly to an AI agent alongside its normal interface. In the built-in browser of the ChatGPT desktop app, ChatGPT Work and... | [webmcp.md](./webmcp.md) |
+| Skydive | Voice or text control of your computer from the ChatGPT desktop app: access, setup, steering, stop, settings. | [skydive.md](./skydive.md) |

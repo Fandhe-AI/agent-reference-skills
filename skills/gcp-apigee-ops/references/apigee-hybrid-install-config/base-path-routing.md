@@ -80,13 +80,13 @@ helm upgrade ENV_RELEASE_NAME apigee-env/ \
 - Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Adapted from the official docs: both commands had `--namespace apigee`; they use `APIGEE_NAMESPACE` (`apigee` by default) like the Helm chart installation steps, so a non-default namespace works.
-- Applies to Apigee hybrid v1.17. The source lists v1.14 to v1.17 as supported versions and v1.13 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17. The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - If you see `Error: UPGRADE FAILED: "ENV_GROUP" has no deployed releases` (or `"ENV_NAME" has no deployed releases` for the environment command), replace `upgrade` with `install` and run the command again.
 - Best practice from the source: use a separate TLS cert/key pair for each virtual host. If you use a Subject Alternative Name (SAN) certificate, use that pair on one virtual host that is shared across the domain.
 - The key and certificate secure communication with the ingress gateway and must be compatible with the host aliases of the environment group. The Let's Encrypt sample and self-signed credentials described in the source are for trying out or testing a new hybrid installation only; self-signed pairs are for testing purposes only.
 - The `...` elisions are from the source, so the overrides fragments are shown as `text`.
 - For TLS and mTLS options see "Configuring TLS and mTLS on the Istio ingress".
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/base-path-routing (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/base-path-routing (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

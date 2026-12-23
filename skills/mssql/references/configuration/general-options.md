@@ -45,7 +45,7 @@ const config = {
 ## Notes
 
 - Complete list of pool options can be found at https://github.com/vincit/tarn.js/#usage.
-- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.4/README.md (tag v12.8.4, fetched 2026-12-10)
+- Source: https://raw.githubusercontent.com/tediousjs/node-mssql/v12.8.9/README.md (tag v12.8.9, fetched 2026-12-23)
 
 ## Related
 

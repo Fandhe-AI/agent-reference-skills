@@ -217,4 +217,4 @@ Initialize the world (first event of a session):
 ## Related
 
 - [Video generation with Gemini Omni](./omni.md)
-- [Ephemeral tokens](../live-realtime/ephemeral-tokens.md)
+- [Live Interactions API (interaction-scoped `auth_tokens`)](../live-realtime/live-interactions.md)

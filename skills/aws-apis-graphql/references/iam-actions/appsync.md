@@ -18,25 +18,25 @@ Use `appsync:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `appsync:AssociateMergedGraphqlApi` | Grants permission to associate a merged API to a source API | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:AssociateSourceGraphqlApi` | Grants permission to associate a source API to a merged API | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:CreateApi` | Grants permission to create an API | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `appsync:CreateApiCache` | Grants permission to create an API cache in AppSync | Write | not listed | not listed |
-| `appsync:CreateApiKey` | Grants permission to create a unique key that you can distribute to clients who are executing your API | Write | not listed | not listed |
+| `appsync:CreateApiCache` | Grants permission to create an API cache in AppSync | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:CreateApiKey` | Grants permission to create a unique key that you can distribute to clients who are executing your API | Write | api\*, graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:CreateChannelNamespace` | Grants permission to create a channel namespace | Write | channelNamespace\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `appsync:CreateDataSource` | Grants permission to create a data source | Write | not listed | not listed |
+| `appsync:CreateDataSource` | Grants permission to create a data source | Write | datasource\* | not listed |
 | `appsync:CreateDomainName` | Grants permission to create a custom domain name in AppSync | Write | domain\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `appsync:CreateFunction` | Grants permission to create a new function | Write | not listed | not listed |
+| `appsync:CreateFunction` | Grants permission to create a new function | Write | function\* | not listed |
 | `appsync:CreateGraphqlApi` | Grants permission to create a GraphQL API, which is the top level AppSync resource | Write | not listed | `appsync:Visibility`, `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
-| `appsync:CreateResolver` | Grants permission to create a resolver. A resolver converts incoming requests into a format that a data source can understand, and converts the data source's responses into GraphQL | Write | not listed | not listed |
-| `appsync:CreateType` | Grants permission to create a type | Write | not listed | not listed |
+| `appsync:CreateResolver` | Grants permission to create a resolver. A resolver converts incoming requests into a format that a data source can understand, and converts the data source's responses into GraphQL | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:CreateType` | Grants permission to create a type | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:DeleteApi` | Grants permission to delete a API. This will also clean up every AppSync resource below that API | Write | api\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:DeleteApiCache` | Grants permission to delete an API cache in AppSync | Write | not listed | not listed |
-| `appsync:DeleteApiKey` | Grants permission to delete an API key | Write | not listed | not listed |
+| `appsync:DeleteApiCache` | Grants permission to delete an API cache in AppSync | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:DeleteApiKey` | Grants permission to delete an API key | Write | api\*, graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:DeleteChannelNamespace` | Grants permission to delete a channel namespace | Write | channelNamespace\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:DeleteDataSource` | Grants permission to delete a data source | Write | not listed | not listed |
+| `appsync:DeleteDataSource` | Grants permission to delete a data source | Write | datasource\* | not listed |
 | `appsync:DeleteDomainName` | Grants permission to delete a custom domain name in AppSync | Write | domain\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:DeleteFunction` | Grants permission to delete a function | Write | not listed | not listed |
+| `appsync:DeleteFunction` | Grants permission to delete a function | Write | function\* | not listed |
 | `appsync:DeleteGraphqlApi` | Grants permission to delete a GraphQL Api. This will also clean up every AppSync resource below that API | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:DeleteResolver` | Grants permission to delete a resolver | Write | not listed | not listed |
-| `appsync:DeleteType` | Grants permission to delete a type | Write | not listed | not listed |
+| `appsync:DeleteResolver` | Grants permission to delete a resolver | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:DeleteType` | Grants permission to delete a type | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:DisassociateApi` | Grants permission to detach a GraphQL API to a custom domain name in AppSync | Write | domain\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:DisassociateMergedGraphqlApi` | Grants permission to remove an associated source API from a merged API identified by the source API | Write | mergedApiAssociation\* | not listed |
 | `appsync:DisassociateSourceGraphqlApi` | Grants permission to remove an associated source API from a merged API identified by the merged API | Write | sourceApiAssociation\* | not listed |
@@ -45,53 +45,53 @@ Use `appsync:<Action>` in the `Action` element of an IAM policy. The tables belo
 | `appsync:EventConnect` | Grants permission to connect to an Event API | Write | api\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:EventPublish` | Grants permission to publish events to a channel namespace | Write | channelNamespace\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:EventSubscribe` | Grants permission to subscribe to a channel namespace | Write | channelNamespace\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:FlushApiCache` | Grants permission to flush an API cache in AppSync | Write | not listed | not listed |
+| `appsync:FlushApiCache` | Grants permission to flush an API cache in AppSync | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:GetApi` | Grants permission to retrieve an API | Read | api\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:GetApiAssociation` | Grants permission to read custom domain name - GraphQL API association details in AppSync | Read | domain\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:GetApiCache` | Grants permission to read information about an API cache in AppSync | Read | not listed | not listed |
+| `appsync:GetApiCache` | Grants permission to read information about an API cache in AppSync | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:GetChannelNamespace` | Grants permission to retrieve a channel namespace | Read | channelNamespace\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:GetDataSource` | Grants permission to retrieve a data source | Read | not listed | not listed |
+| `appsync:GetDataSource` | Grants permission to retrieve a data source | Read | datasource\* | not listed |
 | `appsync:GetDataSourceIntrospection` | Grants permission to retrieve a data source introspection | Read | not listed | not listed |
 | `appsync:GetDomainName` | Grants permission to read information about a custom domain name in AppSync | Read | domain\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:GetFunction` | Grants permission to retrieve a function | Read | not listed | not listed |
+| `appsync:GetFunction` | Grants permission to retrieve a function | Read | function\* | not listed |
 | `appsync:GetGraphqlApi` | Grants permission to retrieve a GraphQL API | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:GetGraphqlApiEnvironmentVariables` | Grants permission to retrieve the environment variables for a GraphQL API | Read | not listed | not listed |
-| `appsync:GetIntrospectionSchema` | Grants permission to retrieve the introspection schema for a GraphQL API | Read | not listed | not listed |
-| `appsync:GetResolver` | Grants permission to retrieve a resolver | Read | not listed | not listed |
-| `appsync:GetSchemaCreationStatus` | Grants permission to retrieve the current status of a schema creation operation | Read | not listed | not listed |
+| `appsync:GetGraphqlApiEnvironmentVariables` | Grants permission to retrieve the environment variables for a GraphQL API | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:GetIntrospectionSchema` | Grants permission to retrieve the introspection schema for a GraphQL API | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:GetResolver` | Grants permission to retrieve a resolver | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:GetSchemaCreationStatus` | Grants permission to retrieve the current status of a schema creation operation | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:GetSourceApiAssociation` | Grants permission to read information about a merged API associated source API | Read | sourceApiAssociation\* | not listed |
-| `appsync:GetType` | Grants permission to retrieve a type | Read | not listed | not listed |
-| `appsync:ListApiKeys` | Grants permission to list the API keys for a given API | List | not listed | not listed |
+| `appsync:GetType` | Grants permission to retrieve a type | Read | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:ListApiKeys` | Grants permission to list the API keys for a given API | List | api\*, graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListApis` | Grants permission to list APIs | List | not listed | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListChannelNamespaces` | Grants permission to list channel namespace | List | api\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:ListDataSources` | Grants permission to list the data sources for a given API | List | not listed | not listed |
+| `appsync:ListDataSources` | Grants permission to list the data sources for a given API | List | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListDomainNames` | Grants permission to enumerate custom domain names in AppSync | List | not listed | `aws:ResourceTag/${TagKey}` |
-| `appsync:ListFunctions` | Grants permission to list the functions for a given API | List | not listed | not listed |
+| `appsync:ListFunctions` | Grants permission to list the functions for a given API | List | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListGraphqlApis` | Grants permission to list GraphQL APIs | List | not listed | not listed |
-| `appsync:ListResolvers` | Grants permission to list the resolvers for a given API and type | List | not listed | not listed |
-| `appsync:ListResolversByFunction` | Grants permission to list the resolvers that are associated with a specific function | List | not listed | not listed |
+| `appsync:ListResolvers` | Grants permission to list the resolvers for a given API and type | List | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:ListResolversByFunction` | Grants permission to list the resolvers that are associated with a specific function | List | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListSourceApiAssociations` | Grants permission to list source APIs associated to a given merged API | List | not listed | not listed |
 | `appsync:ListTagsForResource` | Grants permission to list the tags for a resource | Read | api, channelNamespace, domain, graphqlapi | `aws:ResourceTag/${TagKey}` |
-| `appsync:ListTypes` | Grants permission to list the types for a given API | List | not listed | not listed |
+| `appsync:ListTypes` | Grants permission to list the types for a given API | List | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:ListTypesByAssociation` | Grants permission to list the types for a given merged API and source API association | List | not listed | not listed |
-| `appsync:PutGraphqlApiEnvironmentVariables` | Grants permission to update the environment variables for a GraphQL API | Write | not listed | not listed |
+| `appsync:PutGraphqlApiEnvironmentVariables` | Grants permission to update the environment variables for a GraphQL API | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:SetWebACL` | Grants permission to set a web ACL | Permissions management, Write | not listed | not listed |
 | `appsync:StartDataSourceIntrospection` | Grants permission to introspect a data source | Write | not listed | not listed |
-| `appsync:StartSchemaCreation` | Grants permission to add a new schema to your GraphQL API. This operation is asynchronous - GetSchemaCreationStatus can show when it has completed | Write | not listed | not listed |
+| `appsync:StartSchemaCreation` | Grants permission to add a new schema to your GraphQL API. This operation is asynchronous - GetSchemaCreationStatus can show when it has completed | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:StartSchemaMerge` | Grants permission to initiate a schema merge for a given merged API and associated source API | Write | sourceApiAssociation\* | not listed |
 | `appsync:TagResource` | Grants permission to tag a resource | Tagging, Write | api, channelNamespace, domain, graphqlapi | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `appsync:UntagResource` | Grants permission to untag a resource | Tagging, Write | api, channelNamespace, domain, graphqlapi | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `appsync:UpdateApi` | Grants permission to update an API | Write | api\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:UpdateApiCache` | Grants permission to update an API cache in AppSync | Write | not listed | not listed |
-| `appsync:UpdateApiKey` | Grants permission to update an API key for a given API | Write | not listed | not listed |
+| `appsync:UpdateApiCache` | Grants permission to update an API cache in AppSync | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
+| `appsync:UpdateApiKey` | Grants permission to update an API key for a given API | Write | api\*, graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:UpdateChannelNamespace` | Grants permission to update a channel namespace | Write | channelNamespace\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:UpdateDataSource` | Grants permission to update a data source | Write | not listed | not listed |
+| `appsync:UpdateDataSource` | Grants permission to update a data source | Write | datasource\* | not listed |
 | `appsync:UpdateDomainName` | Grants permission to update a custom domain name in AppSync | Write | domain\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:UpdateFunction` | Grants permission to update an existing function | Write | not listed | not listed |
+| `appsync:UpdateFunction` | Grants permission to update an existing function | Write | function\* | not listed |
 | `appsync:UpdateGraphqlApi` | Grants permission to update a GraphQL API | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
-| `appsync:UpdateResolver` | Grants permission to update a resolver | Write | not listed | not listed |
+| `appsync:UpdateResolver` | Grants permission to update a resolver | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:UpdateSourceApiAssociation` | Grants permission to update a merged API source API association | Write | sourceApiAssociation\* | not listed |
-| `appsync:UpdateType` | Grants permission to update a type | Write | not listed | not listed |
+| `appsync:UpdateType` | Grants permission to update a type | Write | graphqlapi\* | `aws:ResourceTag/${TagKey}` |
 | `appsync:AssociateWebACL` | Grants permission to associate a web ACL and a resource | Write | api, graphqlapi | `aws:ResourceTag/${TagKey}` |
 | `appsync:DeleteResourcePolicy` | Grants permission to remove a resource policy | Write | not listed | not listed |
 | `appsync:DisassociateWebACL` | Grants permission to disassociate a web ACL and a resource | Write | api, graphqlapi | `aws:ResourceTag/${TagKey}` |
@@ -207,7 +207,7 @@ Use `appsync:<Action>` in the `Action` element of an IAM policy. The tables belo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `appsync:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

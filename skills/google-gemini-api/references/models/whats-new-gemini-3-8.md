@@ -147,7 +147,7 @@ print(interaction.output_text)
 
 ## Related
 
-- [What's new in Gemini 4 Hydrogen](./whats-new-gemini-4-hydrogen.md)
+- [What's new in Gemini Hydrogen](./whats-new-gemini-4-hydrogen.md)
 - [What's new in Gemini 3.7 Flash](./whats-new-gemini-3-7.md)
 - [Gemini 4 / 3.x model cards](./gemini-4-3-models.md)
 - [Models](./models-catalog.md)

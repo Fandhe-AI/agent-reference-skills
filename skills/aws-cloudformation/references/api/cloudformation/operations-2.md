@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json
 ---
 
 # AWS CloudFormation operations (cloudformation) (part 2/2)
@@ -9,6 +9,55 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 Operations of `cloudformation` (sdkId `CloudFormation`, protocol `awsQuery`), from the Smithy model. Nested types link to `shapes-N.md`.
 
 ## Options / Props
+
+### `DeleteTypePolicy`
+
+- Deletes the type policy for a private resource type. The type must be in your current account and Region. After you delete the policy, other accounts can't use the type. Only the management account can call this action. The account must belong to an organization in Organizations.<br>Deleting a type policy doesn't deregister or change the type. The type stays registered in your account. The type might have no type policy. In that case, the call still succeeds and changes nothing.<br>Before you delete a type policy, check your member accounts. They might have stacks that use this type. After you delete the policy, those accounts can't use the type. Stack operations that rely on it might fail.<br>CloudFormation records `DeleteTypePolicy` calls as events in CloudTrail. These events appear in the management account. We recommend that you watch them.<br>For more about sharing resource types, see PutTypePolicy.
+- HTTP: `POST /` with `Action=DeleteTypePolicy`
+- CLI: `aws cloudformation delete-type-policy`
+- boto3: `delete_type_policy` (client `cloudformation`)
+- IAM actions: `cloudformation:DeleteTypePolicy`
+- Idempotent
+
+Request (`DeleteTypePolicyInput`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [RegistryType](shapes-1.md#registrytype) | yes |  | The kind of extension. The only supported value is `RESOURCE`. |
+| `TypeName` | string | yes | length 10..204; pattern `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$` | The name of the private resource type whose type policy you want to delete, for example `MyOrg::Storage::Bucket`. |
+
+Response (`DeleteTypePolicyOutput`):
+
+(no members)
+
+Errors: [`CFNRegistryException`](shapes-1.md#cfnregistryexception), [`TypeNotFoundException`](shapes-2.md#typenotfoundexception)
+
+### `GetTypePolicy`
+
+- Returns the type policy for a private resource type. The type must be in your current account and Region. A type policy says which accounts can use the type. Those accounts are in your organization. Only the management account can call this action. The account must belong to an organization in Organizations.<br>The type might have no type policy yet. In that case, this action returns a `TypePolicyNotFoundException` error.<br>For more about sharing resource types, see PutTypePolicy.
+- HTTP: `POST /` with `Action=GetTypePolicy`
+- CLI: `aws cloudformation get-type-policy`
+- boto3: `get_type_policy` (client `cloudformation`)
+- IAM actions: `cloudformation:GetTypePolicy`
+- Idempotent
+
+Request (`GetTypePolicyInput`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [RegistryType](shapes-1.md#registrytype) | yes |  | The kind of extension. The only supported value is `RESOURCE`. |
+| `TypeName` | string | yes | length 10..204; pattern `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$` | The name of the private resource type whose type policy you want to return, for example `MyOrg::Storage::Bucket`. |
+
+Response (`GetTypePolicyOutput`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `PolicyDocument` | string | length 1..8192 | The type policy document, in JSON format. CloudFormation returns the policy in a normalized form, so key order and whitespace might differ from the document that you specified in PutTypePolicy. |
+| `OrganizationId` | string | length 12..34; pattern `^o-[a-z0-9]{10,32}$` | The ID of the organization in Organizations that the type policy applies to. |
+| `OwnerAccountId` | string | length 1..12 | The ID of the Amazon Web Services account that owns the resource type and the type policy. This is the management account of the organization. |
+| `UpdatedAt` | timestamp |  | The date and time when the type policy was created or last updated. |
+
+Errors: [`CFNRegistryException`](shapes-1.md#cfnregistryexception), [`TypeNotFoundException`](shapes-2.md#typenotfoundexception), [`TypePolicyNotFoundException`](shapes-2.md#typepolicynotfoundexception)
 
 ### `ListExports`
 
@@ -135,7 +184,7 @@ Response (`ListResourceScanRelatedResourcesOutput`):
 
 Errors: [`ResourceScanInProgressException`](shapes-1.md#resourcescaninprogressexception), [`ResourceScanNotFoundException`](shapes-1.md#resourcescannotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListResourceScanRelatedResources`, lines 9048-9102 of the model file, verbatim): To list resource scan related resources
+Example from the model (`smithy.api#examples` of `ListResourceScanRelatedResources`, lines 9198-9252 of the model file, verbatim): To list resource scan related resources
 
 ```json
           {
@@ -628,6 +677,30 @@ Response (`PublishTypeOutput`):
 
 Errors: [`CFNRegistryException`](shapes-1.md#cfnregistryexception), [`TypeNotFoundException`](shapes-2.md#typenotfoundexception)
 
+### `PutTypePolicy`
+
+- Creates or replaces the type policy for a private resource type. The type must be in your current account and Region. A type policy shares the type with other accounts. Those accounts are in your organization in Organizations. Allowed accounts can use the type in their templates. They refer to it by its type name. They don't need to register or activate it.<br>You must call this action as the organization's management account. That account must own the type. To register the type, use RegisterType. You can share only private resource types (`RESOURCE`). You can't share modules or Hooks. You can't share a type with accounts outside the organization. A type policy works only in the Region where you create it.<br>Each type has no more than one type policy. If a policy already exists, `PutTypePolicy` replaces it.<br>A type policy uses the IAM JSON policy format. It can have 1 to 25 statements. The document can be up to 8,192 characters. A type policy must meet the following requirements:<br>- `Version` must be `2012-10-17`.<br>- `Effect` must be `Allow` or `Deny`. An explicit `Deny` beats any `Allow`.<br>- `Action` must be exactly `cloudformation:DescribeType`.<br>- `Resource` must be the unversioned ARN of the type. Use the ARN in the management account and current Region. For example: `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`. Don't add a version ID. Don't add a trailing wildcard such as `/*`.<br>- `Principal` must be `"*"` or an `AWS` principal. An `AWS` principal lists 1 to 50 account IDs or account root ARNs. A `"*"` principal must also include a `Condition`. The condition must use `aws:PrincipalOrgID` or `aws:PrincipalOrgPaths`.<br>- `Condition` supports only a few operators and keys. Use `StringEquals` with `aws:PrincipalOrgID`. Or use `ForAnyValue:StringEquals` or `ForAnyValue:StringLike` with `aws:PrincipalOrgPaths`. Condition values must stay in your own organization. `ForAnyValue:StringEquals` matches an account's full path. To cover an organizational unit (OU), use `ForAnyValue:StringLike`. This also covers its child OUs. Use a path that ends in `/*`.<br>- `NotAction`, `NotResource`, and `NotPrincipal` aren't supported. `Sid` values must be alphanumeric.<br>A shared type has these security notes:<br>- Credentials in member accounts – The type's execution role isn't shared. The management account set that role. It did so when it registered the type. In a member account, the type's handlers need Amazon Web Services credentials. They get them from the stack operation's `RoleARN` parameter. The caller sets this service role. Without a `RoleARN`, the handlers get no credentials. CloudFormation doesn't pass the caller's credentials to them. The shared type might call Amazon Web Services services. Then the member account must set a `RoleARN`. That role must grant the permissions the type needs.<br>- Handler logs – The management account can set a logging configuration (`LoggingConfig`). It sets this when it registers the type. If it does, CloudFormation sends handler logs to the management account's log group. These logs come from stack operations in member accounts. They can include resource property values. They can also include error messages.<br>- Name precedence – Templates refer to types by name. A member account might have its own private type with the same name. A public or Amazon Web Services type might also share the name. In either case, CloudFormation uses that type instead of the shared type. To prevent this, deny `cloudformation:RegisterType` for those accounts. Use IAM policies or service control policies (SCPs).<br>- Monitoring – CloudFormation records `PutTypePolicy` and `DeleteTypePolicy` calls as events in CloudTrail. These events appear in the management account. Watch them. They track which accounts can use your types.<br>To view a type policy, use GetTypePolicy. To stop sharing a type, use DeleteTypePolicy.<br>Type policies aren't supported in the Amazon Web Services GovCloud (US) Regions or the Amazon Web Services China Regions.
+- HTTP: `POST /` with `Action=PutTypePolicy`
+- CLI: `aws cloudformation put-type-policy`
+- boto3: `put_type_policy` (client `cloudformation`)
+- IAM actions: `cloudformation:PutTypePolicy`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `cloudformation:DescribeType`, `cloudformation:RegisterType`
+- Idempotent
+
+Request (`PutTypePolicyInput`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Type` | [RegistryType](shapes-1.md#registrytype) | yes |  | The kind of extension. The only supported value is `RESOURCE`. |
+| `TypeName` | string | yes | length 10..204; pattern `^[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}::[A-Za-z0-9]{2,64}(::MODULE){0,1}$` | The name of the private resource type to share, for example `MyOrg::Storage::Bucket`. The resource type must be registered in the management account in the current Region and must not be deprecated. |
+| `PolicyDocument` | string | yes | length 1..8192 | The type policy document, in JSON format, that specifies which accounts in your organization can use the resource type. The document can be up to 8,192 characters.<br>Each statement's `Resource` must be exactly the unversioned ARN of the resource type, for example `arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket`, with no version ID and no trailing wildcard. For the full list of policy requirements, see PutTypePolicy. |
+
+Response (`PutTypePolicyOutput`):
+
+(no members)
+
+Errors: [`CFNRegistryException`](shapes-1.md#cfnregistryexception), [`TypeNotFoundException`](shapes-2.md#typenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
+
 ### `RecordHandlerProgress`
 
 - Reports progress of a resource handler to CloudFormation.<br>Reserved for use by the [CloudFormation CLI](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/what-is-cloudformation-cli.html). Don't use this API in your code.
@@ -723,7 +796,7 @@ Request (`RemoveAliasInput`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `RemoveAlias`, lines 12082-12088 of the model file, verbatim): Example – Remove an alias from a stack
+Example from the model (`smithy.api#examples` of `RemoveAlias`, lines 12305-12311 of the model file, verbatim): Example – Remove an alias from a stack
 
 ```json
           {
@@ -781,7 +854,7 @@ Response: none
 
 Errors: [`AlreadyExistsException`](shapes-1.md#alreadyexistsexception), [`LimitExceededException`](shapes-1.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `SetAlias`, lines 13573-13580 of the model file, verbatim): Example – Set an alias for a stack
+Example from the model (`smithy.api#examples` of `SetAlias`, lines 13796-13803 of the model file, verbatim): Example – Set an alias for a stack
 
 ```json
           {
@@ -904,7 +977,7 @@ Response (`StartResourceScanOutput`):
 
 Errors: [`ResourceScanInProgressException`](shapes-1.md#resourcescaninprogressexception), [`ResourceScanLimitExceededException`](shapes-1.md#resourcescanlimitexceededexception)
 
-Example from the model (`smithy.api#examples` of `StartResourceScan`, lines 16800-16806 of the model file, verbatim): To start a resource scan
+Example from the model (`smithy.api#examples` of `StartResourceScan`, lines 17029-17035 of the model file, verbatim): To start a resource scan
 
 ```json
           {
@@ -992,7 +1065,7 @@ Response (`UpdateGeneratedTemplateOutput`):
 
 Errors: [`AlreadyExistsException`](shapes-1.md#alreadyexistsexception), [`GeneratedTemplateNotFoundException`](shapes-1.md#generatedtemplatenotfoundexception), [`LimitExceededException`](shapes-1.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 17868-17891 of the model file, verbatim): To add resources to a generated template
+Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 18126-18149 of the model file, verbatim): To add resources to a generated template
 
 ```json
           {
@@ -1021,7 +1094,7 @@ Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 17892-17902 of the model file, verbatim): To update a generated template's name
+Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 18150-18160 of the model file, verbatim): To update a generated template's name
 
 ```json
           {
@@ -1037,7 +1110,7 @@ Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 17903-17916 of the model file, verbatim): To remove resources from a generated template
+Example from the model (`smithy.api#examples` of `UpdateGeneratedTemplate`, lines 18161-18174 of the model file, verbatim): To remove resources from a generated template
 
 ```json
           {
@@ -1219,9 +1292,10 @@ Response (`ValidateTemplateOutput`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/cloudformation/2010-05-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/cloudformation/service/2010-05-15/cloudformation-2010-05-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Mentions deprecation: input members of the operation `PutTypePolicy`: the model description of `TypeName` says "The name of the private resource type to share, for example MyOrg::Storage::Bucket. The resource type must be registered in the management account in the current Region and must not be deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudcontrol.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/cloudformation/2010-05-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `ListStackResourcesInput` says "The input for the ListStackResource action."; the operation is `ListStackResources`; the model has no operation `ListStackResource`, and the API Reference page repeats the model text. The AWS CloudFormation API Reference (ListStackResources) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ListStackResources.html, retrieved 2026-12-02) states "Returns descriptions of all resources of the specified stack.". The table keeps the model text.
 - Corrected from the official docs: the model documentation of `ListStackSetOperationResultsOutput.NextToken` says "call ListOperationResults again"; the operation that returns this token is `ListStackSetOperationResults`; the model has no operation `ListOperationResults`, and the API Reference page repeats the model text. The AWS CloudFormation API Reference (ListStackSetOperationResults) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ListStackSetOperationResults.html, retrieved 2026-12-02) states "Returns summary information about the results of a StackSet operation.". The table keeps the model text.
@@ -1234,7 +1308,7 @@ Response (`ValidateTemplateOutput`):
 - Source inconsistency: the model documentation of `SetTypeConfigurationOutput.ConfigurationArn` says "You must specify ConfigurationArn, or Type and TypeName."; the AWS CloudFormation API Reference (SetTypeConfiguration, Response Elements) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_SetTypeConfiguration.html, retrieved 2026-12-17) states "The following element is returned by the service."; that condition is the one of the request members `Type` and `TypeName`; `ConfigurationArn` is a response element and cannot be specified in the request, where the member that identifies the extension by ARN is `TypeArn`. The table keeps the model text.
 - Corrected from the official docs: the model documentation of `UpdateStackInput.Capabilities` says "Only one of the Capabilities and ResourceType parameters can be specified."; the model has no member `ResourceType`; the parameter of `UpdateStackInput` is `ResourceTypes`. The AWS CloudFormation API Reference (UpdateStack, request parameter `ResourceTypes`) (https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_UpdateStack.html, retrieved 2026-12-17) states "Specifies which resource types you can work with, such as `AWS::EC2::Instance` or `Custom::MyCustomInstance`.". The table keeps the model text.
 - 2 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/cloudformation/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
