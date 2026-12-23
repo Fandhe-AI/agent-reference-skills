@@ -2,7 +2,12 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the two import lines and the three calls are taken from separate places of `fp16_gemm_4_iket.py` and reordered into one block, so the definitions of `c`, `epi_smem_layout_staged`, `epi_tile`, the CTA layout values and the other surrounding setup are omitted.
+
 ```python
+import cutlass.cute as cute
+from cutlass.cute.nvgpu import cpasync, tcgen05
+
 tma_mcast_mask_a = cute.nvgpu.cpasync.create_tma_multicast_mask(
     cta_layout_vmnk, cta_in_cluster_coord_vmnk, mcast_mode=2
 )
