@@ -25,7 +25,7 @@ EOF
 sudo apt update
 ```
 
-2. Instinct / Radeon: install the AMD GPU Driver (amdgpu) from the AMD Instinct Data Center GPU Documentation (31.70.1 is recommended for ROCm 10.2.0), then reboot. On Ryzen APUs with Ubuntu 24.04, install the OEM kernel instead, then reboot:
+2. Instinct / Radeon: install the AMD GPU Driver (amdgpu) from the AMD Instinct Data Center GPU Documentation (31.70.1 is recommended for ROCm 10.2.0), then reboot. On Ryzen APUs with Ubuntu 24.04, install the OEM kernel instead, then reboot. The command is the one on the official install page; the official pages disagree on the required kernel version (see Notes), so check the compatibility matrix for the target APU first:
 
 ```bash
 sudo apt update && sudo apt install linux-oem-24.04d

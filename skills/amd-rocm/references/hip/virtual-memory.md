@@ -4,7 +4,7 @@ Low-level API to reserve virtual address ranges, create physical memory handles 
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the official steps joined into one sequence, with the access flag spelled as in the header (see Notes); `ptr` is a `void*` and `ROUND_UP` rounds up to a multiple of the granularity
+Adapted (not in the official docs): the official steps joined into one sequence, with the access flag spelled as in the header (see Notes); `padded_size` is declared here. `ptr` (`void*`), `size` (the requested size in bytes), `currentDev` (the device id) and `ROUND_UP` (rounds up to a multiple of the granularity) come from your own code
 
 ```cpp
 size_t granularity = 0;
@@ -14,7 +14,7 @@ prop.type = hipMemAllocationTypePinned;
 prop.location.type = hipMemLocationTypeDevice;
 prop.location.id = currentDev;
 hipMemGetAllocationGranularity(&granularity, &prop, hipMemAllocationGranularityMinimum);
-padded_size = ROUND_UP(size, granularity);
+size_t padded_size = ROUND_UP(size, granularity);
 hipMemCreate(&allocHandle, padded_size, &prop, 0);
 
 hipMemAddressReserve(&ptr, padded_size, 0, 0, 0);

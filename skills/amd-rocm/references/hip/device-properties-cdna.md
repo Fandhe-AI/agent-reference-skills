@@ -4,7 +4,7 @@ How to read HIP device properties on chiplet-based CDNA GPUs such as MI300 (CDNA
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `%d` instead of `%zu` for `l2CacheSize` (see Notes)
+Adapted (not in the official docs): `%d` instead of `%zu` for `l2CacheSize`. Do not rely on the printed L2 value: the header lists a known bug that it is always 0 with HIP-Clang (see Notes)
 
 ```cpp
 hipDeviceProp_t props;
