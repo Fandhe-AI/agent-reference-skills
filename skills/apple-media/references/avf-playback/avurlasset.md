@@ -45,6 +45,8 @@ let player = AVPlayer(playerItem: item)
 | `audiovisualContentTypes` | `class var audiovisualContentTypes: [UTType]`; supported content types (26.0+) |
 | `audiovisualMIMETypes()` | Returns supported MIME types |
 | `isPlayableExtendedMIMEType(_:)` | Check codec/container playability |
+| `setUpConnection(for:options:completionHandler:)` | Prewarms a network connection to the URL's host without creating an asset (27.3+) |
+| `setUpConnection(for:options:) async throws` | `async` variant of the above (27.3+) |
 
 ## Notes
 
@@ -54,6 +56,8 @@ let player = AVPlayer(playerItem: item)
 - `AVURLAssetPreferPreciseDurationAndTimingKey` can significantly increase initialization time for MP4 files; only set when precise seeking is required.
 - `AVAssetResourceLoader.sendsCommonMediaClientDataAsHTTPHeaders` (iOS 18.0+, macOS 15.0+), reached through `resourceLoader`, sends Common Media Client Data (CMCD) as HTTP headers when enabled.
 - Source: https://developer.apple.com/documentation/avfoundation/avassetresourceloader/sendscommonmediaclientdataashttpheaders (DocC JSON, fetched 2026-11-14)
+- `setUpConnection` requires iOS 27.3+, iPadOS 27.3+, Mac Catalyst 27.3+, macOS 27.3+, tvOS 27.3+, or watchOS 27.3+ (visionOS is not listed). The URL path is ignored and no HTTP request is sent. Pass the same `options` you will use to create the `AVURLAsset` so the connection can be reused. It is a best-effort API.
+- Source: https://developer.apple.com/documentation/avfoundation/avurlasset/setupconnection(for:options:completionhandler:) (DocC JSON, fetched 2026-12-23)
 
 ## Related
 
