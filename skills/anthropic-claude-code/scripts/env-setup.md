@@ -25,10 +25,6 @@ claude
 }
 ```
 
-## 設定ディレクトリの切り替え（`CLAUDE_CONFIG_DIR`）
-
-設定ファイルの `env` の値はシェルを通らず、`~` や `$HOME` は展開されない。パスは絶対パスで書く。`CLAUDE_CONFIG_DIR` を設定すると `~/.claude` の指示ファイルは読み込まれなくなる（v2.1.347+、breaking。移行は `references/getting-started/memory.md` 参照）。changelog 2.1.352 で、値が `~` で始まる場合は起動時に警告が出る。出典: https://code.claude.com/docs/en/env-vars.md / https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
-
 ## API キー認証
 
 ```bash
@@ -161,3 +157,5 @@ A settings file can set a variable but cannot remove one. For a variable you can
 - Between settings files, `env` values follow settings precedence, so a managed settings entry overrides the same variable in user or project settings. Project and local settings cannot set some variables, such as `CLAUDE_CONFIG_DIR` and the OpenTelemetry exporter variables.
 - Shell environment variables are read at startup; `env` entries in settings files are reapplied to a running session when the file changes.
 - The full variable list and precedence rules are covered by `references/settings/env-vars.md`.
+- Settings-file `env` values are copied as written (no shell), so `~` and `$HOME` are not expanded; write absolute paths, such as `"CLAUDE_CONFIG_DIR": "/home/you/.claude-work"`. Setting `CLAUDE_CONFIG_DIR` stops instruction files in `~/.claude` from loading (v2.1.347+, breaking; see references/getting-started/memory.md). Changelog 2.1.352 adds a startup warning when the value starts with `~`.
+- Source: https://code.claude.com/docs/en/env-vars.md and https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)

@@ -44,7 +44,7 @@ claude --continue --fork-session  # branch from the CLI
 - `/export <file>` on v2.1.327 or later refuses to overwrite: the file can't already exist. Source: https://code.claude.com/docs/en/sessions (retrieved 2026-12-10)
 - Resuming a running background session also works from inside a session: `/resume` moves the current conversation to the background and attaches to the running one. A prompt starting with `/` or `!`, or sent while the session waits on a question, is not sent. Use `--fork-session` to resume a copy, or `claude stop <id>` and repeat the command to apply your own flags.
 - Flags to pass again on an ordinary resume also include `--tools`, `--allowedTools`, and `--disallowedTools`; don't repeat launch flags when reopening a background session that is still running.
-- When `claude -p` with `--resume` / `--continue` stops with a `This session was started with` message, `--allow-account-switch` continues on the current sign-in (v2.1.341+).
+- When `claude -p` with `--resume` / `--continue` stops with a `This session was started with` message, `--allow-account-switch` continues on the current sign-in (v2.1.341+). Source: https://code.claude.com/docs/en/cli-reference.md (retrieved 2026-12-23)
 - Source: https://code.claude.com/docs/en/sessions.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
 
 ## Related

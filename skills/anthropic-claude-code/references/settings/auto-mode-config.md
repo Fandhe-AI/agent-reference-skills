@@ -102,7 +102,7 @@ By default, narrow Bash/PowerShell allow rules (e.g. `Bash(npm test)`) still res
 
 ## Review denials
 
-If Claude stops at a `Blocked by auto mode` prompt for an action you intended, allow it from that prompt so Claude can retry; **Always allow** for a shell command can also add a permission rule for that exact command. Otherwise use `/permissions` → **Recently blocked** (not available in the desktop app). The shown reason is usually the fixed text `Blocked by classifier` (v2.1.208+); some sessions show a short model-written explanation instead. Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
+If Claude stops at a `Blocked by auto mode` prompt for an action you intended, allow it from that prompt so Claude can retry; **Always allow** for a shell command can also add a permission rule for that exact command. Otherwise use `/permissions` → **Recently blocked** (not available in the desktop app). Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
 
 ## Options / Props
 
