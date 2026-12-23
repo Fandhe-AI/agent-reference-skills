@@ -26,7 +26,7 @@ Connection kinds:
 | SSH | A Hermes install reached over SSH; the app opens the tunnel and attaches to the host's gateway (starting it if needed) | SSH key + per-request gateway tickets |
 | Hermes Cloud | A hosted instance discovered through your Hermes Cloud account | portal sign-in |
 
-Fields: **Name** (required, unique case-insensitively, max 64 chars); Remote machine: **Machine URL** (e.g. `http://homelab.lan:9119`) and **Authentication** (**Session token**, the default, or **Sign in**: the browser sign-in path, not limited to Nous Portal; the app probes the machine URL and labels the action **Sign in with `<provider>`**, keeps the generic **Sign in** for password-only providers (opens the backend's `/login` page in an app window), and shows **Sign in with your identity provider** when probing fails or returns no providers; the form has no username/password fields); SSH: **SSH host** (`user@host:22`) and optional **Hermes path** (e.g. `/opt/hermes/bin/hermes`).
+Fields: **Name** (required, unique case-insensitively, max 64 chars); Remote machine: **Machine URL** (e.g. `http://homelab.lan:9120`) and **Authentication** (**Session token**, the default, or **Sign in**: the browser sign-in path, not limited to Nous Portal; the app probes the machine URL and labels the action **Sign in with `<provider>`**, keeps the generic **Sign in** for password-only providers (opens the backend's `/login` page in an app window), and shows **Sign in with your identity provider** when probing fails or returns no providers; the form has no username/password fields); SSH: **SSH host** (`user@host:22`) and optional **Hermes path** (e.g. `/opt/hermes/bin/hermes`).
 
 ## Notes
 
@@ -43,7 +43,7 @@ Fields: **Name** (required, unique case-insensitively, max 64 chars); Remote mac
 - A remote machine missing from the roster is down or unreachable; the roster lists it with the error and Desktop keeps redialing it (v0.22.2: SSH connections showed *connect-on-demand* until first use).
 - SSH attach (v1.0.0): on a Linux or macOS host whose Hermes has `hermes gateway tickets`, the app attaches to that host's own gateway (`hermes gateway attach --start`) instead of starting a private `hermes serve --isolated`; chats then run in the host's gateway, keep running when you quit Desktop or the SSH link drops, and are picked up again on reconnect. An older Hermes without that command, and every Windows host, keeps the private `serve --isolated` path (adopting that dashboard's token). On an attached host each named agent you open gets its own SSH connection attached as that agent. If the host does not answer whether it supports attaching, or its gateway refuses the attach or does not come up in time, the connection fails instead of falling back (the startup screen and **Settings -> Machines** show the gateway's reason). Launch Desktop with `--no-ssh-gateway-attach` to keep every SSH connection on the private `serve --isolated` path.
 - Terminology (v1.0.0): the official page now says "machine" for what earlier docs called "gateway" in the connection registry, and "agent" for "profile"; plugin SDK identifiers (`host.agents()`, `(gateway, profile)`) are unchanged.
-- Source: https://hermesagent.com/docs/user-guide/multi-connection-desktop (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/multi-connection-desktop (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 

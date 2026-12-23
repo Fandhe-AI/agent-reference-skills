@@ -18,7 +18,7 @@ Model switching:
 /model google/gemini-3.8-flash
 /model deepseek/deepseek-v3.2
 /model anthropic/claude-opus-4.6
-hermes config set model.default anthropic/claude-sonnet-4.6
+hermes config set model.default anthropic/claude-sonnet-5.5
 ```
 
 Tool Gateway routing and voice:
@@ -53,7 +53,7 @@ hermes cron create "0 9 * * *" \
 - Each agent (profile) is an independent credential island and fails closed without its own sign-in (`hermes -p <name> portal`; offers to import an existing shared session). Separate users have separate `~/.hermes/auth.json`.
 - Troubleshooting: "not logged in" (run `hermes portal`); provider drift (`hermes config set model.provider nous` or `hermes model`); partner names in routing (`hermes tools`); "Re-authentication required" (refresh token quarantined locally; `hermes auth add nous`); missing model (type the OpenRouter-style slug); billing missing (check `model.provider`, OAuth fallback, `hermes profile list`); start clean with `hermes auth logout nous`.
 - The model catalog draws on OpenRouter's 300+ models plus models served via proprietary or secondary providers.
-- Source: https://hermesagent.com/docs/guides/run-hermes-with-nous-portal (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/run-hermes-with-nous-portal (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ## Related
 

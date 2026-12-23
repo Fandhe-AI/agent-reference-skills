@@ -17,7 +17,7 @@ hermes auth remove xai-oauth <index|id|label>
 ```bash
 hermes config set model.default grok-4.6
 hermes config set model.provider xai-oauth
-hermes --provider xai-oauth
+hermes chat --provider xai-oauth
 ```
 
 ```yaml
@@ -64,7 +64,7 @@ hermes config set model.provider xai
 - v1.0.3: the desktop Grok Voice engine (`voice.voice_chat_mode: grok-live`) mints its short-lived realtime token with the SuperGrok / X Premium+ sign-in, so no API key is needed. With both a sign-in and an xAI API key (`XAI_API_KEY` or `voice.grok_live.api_key`), `voice.grok_live.auth: auto` (the default) uses the sign-in first and the key only when xAI refuses the sign-in or its allowance is used up; `subscription` and `api_key` pin one of them.
 - Logout clears the singleton OAuth entry in `auth.json` and credential-pool rows for `xai-oauth`.
 - Comparing the two products? Hermes Agent vs Grok Bot (https://hermesagent.com/compare/grok-bot) covers model choice, platforms and pricing with sources.
-- Source: https://hermesagent.com/docs/guides/xai-grok-oauth (v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/guides/xai-grok-oauth (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - Distance: the xAI Grok API itself (endpoints, xAI SDK, models) is covered by the xai-grok-api skill.
 
 ## Related

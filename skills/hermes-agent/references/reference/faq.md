@@ -136,7 +136,7 @@ Slack supports thread-based sessions for multiple users. Discord supports channe
 
 ### Machine Export
 
-Install Hermes on the new machine, run `hermes backup` on the source (zip at `~/hermes-backup-<timestamp>.zip`), copy it over, and run `hermes import <zip>` (stop the gateway first), then `hermes setup` to verify keys. A single profile moves with `hermes profile export work ./work-backup.tar.gz` and `hermes profile import ./work-backup.tar.gz work`.
+Install Hermes on the new machine, run `hermes backup` on the source (zip at `~/hermes-backup-<timestamp>.zip`), copy it over, and run `hermes import <zip>` (stop the gateway first), then `hermes setup` to verify keys. A single profile moves with `hermes profile export work -o ./work-backup.tar.gz` and `hermes profile import ./work-backup.tar.gz work`.
 
 | Feature | `hermes backup` | `hermes profile export` |
 |---------|-----------------|-------------------------|
@@ -159,7 +159,7 @@ Search GitHub Issues, ask on the Nous Research Discord, or file a bug report wit
 ## Notes
 
 - Adapted: official docs pipe the installer straight into the shell; this page downloads and reviews it first.
-- Source: https://hermesagent.com/docs/reference/faq (pinned to v1.0.3, retrieved 2026-12-13). v1.0: the "Skills Hub page won't load in the desktop app (403 / blocked)" entry was removed from the FAQ; use `/reload mcp` (was `/reload-mcp`) after changing MCP config; "One running process per agent" replaces "one agent per agent" in the shared-home warning.
+- Source: https://hermesagent.com/docs/reference/faq (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23). v1.0: the "Skills Hub page won't load in the desktop app (403 / blocked)" entry was removed from the FAQ; use `/reload mcp` (was `/reload-mcp`) after changing MCP config; "One running process per agent" replaces "one agent per agent" in the shared-home warning.
 
 ## Related
 
