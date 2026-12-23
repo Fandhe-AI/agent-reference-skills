@@ -178,7 +178,7 @@ Copy the file to the `mcdc` CLI host and import it (replace `PATH_TO_TAR`):
 - Passing a password on the command line (`--passphrase PASSWORD`, `--password PASSWORD` in embedded mode, which the source describes as the way "To specify the password on the command line") exposes it in the shell history and process list; prefer default mode with the prompt.
 - Source inconsistency: the embedded-mode examples use `--passphrase PASSWORD` with password login and `--password PASSWORD` with a key file; no verification source settles which flag the CLI accepts for which secret.
 - Supported SSH modes on Linux: default (`native`) uses the `ssh` binary and local configuration files such as `~/.ssh/config`; embedded uses the built-in library, does not read `~/.ssh/config`, and needs `-i` for a private key.
-- Trust-on-first-use verification in the embedded SSH client arrived with discovery client 6.3.16 (release notes, 2026-12-05): https://docs.cloud.google.com/migration-center/docs/release-notes
+- Trust-on-first-use verification in the embedded SSH client arrived with discovery client 6.3.16 (release notes, 2026-12-05): https://docs.cloud.google.com/migration-center/docs/release-notes (the 6.3.16 entry is in the HTML version; the `.md.txt` twin retrieved 2026-12-24 does not contain it)
 - Adapted from the official docs: the commands that skip host key verification (`--insecure-ignore-host-key`, and `-a` options that set `StrictHostKeyChecking=no` with `UserKnownHostsFile=/dev/null`) are not reproduced; the text states that they exist and quotes the source warning.
 - The `discover` commands connect to real hosts with real credentials; try them on a few test machines first.
 
