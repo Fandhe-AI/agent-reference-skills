@@ -1,10 +1,10 @@
 ---
-source: https://github.com/fastify/fastify-cli/blob/v8.0.0/README.md
+source: https://github.com/fastify/fastify-cli/blob/v8.0.4/README.md
 ---
 
 # debug
 
-`fastify-cli` 8.0.0 時点（main ブランチ README.md、2026-08-29 取得）によるルーティング・プラグイン構造の可視化コマンド。
+`fastify-cli` 8.0.4 時点（`v8.0.4` タグの README.md、2026-12-23 取得）によるルーティング・プラグイン構造の可視化コマンド。
 
 ## ルーティングツリーの表示
 

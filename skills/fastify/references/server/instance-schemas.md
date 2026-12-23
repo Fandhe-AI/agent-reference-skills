@@ -36,6 +36,7 @@ fastify.setReplySerializer(function (payload, statusCode) {
 ## Notes
 
 - v4 → v5: schemas passed to `addSchema`/route `schema` must be complete, valid JSON Schema; partial/loosely-typed schemas that worked in v4 may now be rejected.
+- Migration (v5 → v6): `schemaController.validatorOptions` replaces the top-level `ajv` option. An encapsulated `setSchemaController` call inherits the parent's `validatorOptions` when it does not set them; when it sets them they replace the parent's, without merging. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 
