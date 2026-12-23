@@ -56,7 +56,7 @@ aws iam create-role \
   --output text
 ```
 
-Attach only the permissions the Worker needs (`permissions-policy.json`):
+Attach only the permissions the Worker needs (`permissions-policy.json`). The S3 examples use `s3:GetObject` to read an object. Grant `s3:PutObject` only if your Worker also uploads objects:
 
 ```json
 {

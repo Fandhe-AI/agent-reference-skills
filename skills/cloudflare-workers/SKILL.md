@@ -1,7 +1,7 @@
 ---
 name: cloudflare-workers
 description: >
-  Cloudflare Workers (V8 isolate サーバーレス、workerd) リファレンス。OIDC federated credentials、fetch/scheduled/tail/connect handler、waitUntil、WorkerEntrypoint RPC、service bindings、compatibility flags/nodejs_compat、HTMLRewriter、Cache API、static assets、cron triggers、framework guides (Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash)、spending limit、wrangler types。CLI=cloudflare-wrangler、KV/D1/R2=cloudflare-storage
+  Cloudflare Workers(V8 isolateサーバーレス実行環境、workerd)リファレンス。federated credentials、fetch/scheduled/tail/connect handler、waitUntil、WorkerEntrypoint RPC、service bindings、compatibility flags/nodejs_compat、HTMLRewriter、Cache API、static assets、cron triggers、framework guides(Hono/Next.js/Astro/SvelteKit/Nuxt/Remix 3/EmDash)、spending limit、wrangler types。Wrangler=cloudflare-wrangler、KV/D1/R2=cloudflare-storage
 user-invocable: false
 ---
 

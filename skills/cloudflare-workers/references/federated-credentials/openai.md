@@ -43,6 +43,8 @@ curl -X POST "https://api.openai.com/v1/organization/workload_identity_providers
   }'
 ```
 
+To narrow API access below the service account's default permissions, include `"permissions": { "type": "restricted", "scopes": [...] }` in the request body.
+
 ### 2. Configure the binding
 
 ```jsonc

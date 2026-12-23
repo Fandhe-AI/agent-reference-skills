@@ -97,7 +97,7 @@ export default {
 
 ### Service account impersonation
 
-Direct access caches STS tokens for about three minutes. Add `service_account` (`serviceAccount`) for high-traffic Workers (one-hour tokens cached for 55 minutes) or APIs that require a service account principal. Grant `roles/iam.workloadIdentityUser` on the service account to the federated principal:
+Direct access caches STS tokens for about three minutes. Add `service_account` (`serviceAccount`) for high-traffic Workers (one-hour tokens cached for 55 minutes) or APIs that require a service account principal. Grant `roles/iam.workloadIdentityUser` on the service account to the federated principal, and ensure the service account has the IAM roles required for its API calls:
 
 ```sh
 gcloud iam service-accounts add-iam-policy-binding "<SERVICE_ACCOUNT_EMAIL>" \
