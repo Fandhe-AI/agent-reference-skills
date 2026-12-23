@@ -72,12 +72,15 @@ aws events put-targets \
 
 To match a specific namespace, note that the namespace is recorded as a list, so the value to match is `[sales]`, not `sales`.
 
+Adapted (not in the official docs): `"errorCode": [{ "exists": false }]` is added to `detail` so that failed or denied requests do not match.
+
 ```json
 {
   "source": ["aws.s3tables"],
   "detail-type": ["AWS API Call via CloudTrail"],
   "detail": {
     "eventName": ["CreateNamespace"],
+    "errorCode": [{ "exists": false }],
     "requestParameters": {
       "namespace": ["[{{sales}}]"]
     }
@@ -94,7 +97,7 @@ S3 Tables events are available in all AWS Regions where S3 Tables are available.
 ## Notes
 
 - Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-eventbridge.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
-- Adapted (not in the official docs): the commit event pattern adds `"errorCode": [{ "exists": false }]`. The same source states that events include "requests that fail or are denied" and that `detail` carries "`errorCode` with `errorMessage` for failed or denied requests", so the source pattern would also match an `UpdateTableMetadataLocation` request that did not commit. `exists` matching: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html#eb-filtering-exists-matching (retrieved 2026-12-24).
+- Adapted (not in the official docs): the commit event pattern and the namespace creation event pattern add `"errorCode": [{ "exists": false }]`. The same source states that events include "requests that fail or are denied" and that `detail` carries "`errorCode` with `errorMessage` for failed or denied requests", so the source patterns would also match an `UpdateTableMetadataLocation` request that did not commit or a `CreateNamespace` request that did not create a namespace. `exists` matching: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-pattern-operators.html#eb-filtering-exists-matching (retrieved 2026-12-24).
 
 ## Related
 
