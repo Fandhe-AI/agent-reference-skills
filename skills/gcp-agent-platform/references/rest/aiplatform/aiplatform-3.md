@@ -2050,7 +2050,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name of the memory. `{memory}` is opaque and server-assigned. Format: `projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project}/memories/{memory}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collaborativeProjects/{collaborativeProjectsId}/memories/{memoriesId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to replace all three. If not set, every mutable field populated on `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A path naming `category` or `path` is ignored if the value is unchanged and fails with `INVALID_ARGUMENT` otherwise; output-only paths are ignored. In the REST URL, send each path in lowerCamelCase: `collaborativeProjectMemory` (see Notes). |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The fields to update: any of `content`, `title` and `summary`, or `*` to replace all three. If not set, every mutable field populated on `collaborative_project_memory` is updated (AIP-134). An empty mask changes nothing. A path naming `category` or `path` is ignored if the value is unchanged and fails with `INVALID_ARGUMENT` otherwise; output-only paths are ignored. |
 
 ### `aiplatform.projects.locations.collaborativeProjects.memories.undelete` parameters
 
