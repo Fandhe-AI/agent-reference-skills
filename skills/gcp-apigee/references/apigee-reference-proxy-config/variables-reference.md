@@ -244,7 +244,8 @@ Populated when a Quota or SpikeArrest policy executes. For SpikeArrest use `rate
 - The source's `target.url` and `target.evaluated.url` rows carry opposite cautions; both are kept as written.
 - Variable scope: see "Understanding flow variable scope" in the flow variables overview. The Debug tool shows variable values while stepping through a flow; the AssignMessage policy modifies variables.
 - The `current` variable can be viewed in the Apigee UI's Trace view.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/variables-reference (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/variables-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- `ai`: proxies with `<ProxyOperationMode>LLM</ProxyOperationMode>` also get read-only `ai.llm.request.*` variables; see [llm-proxies-overview.md](../apigee-policies-ai-llm/llm-proxies-overview.md).
 
 ## Related
 
