@@ -29,7 +29,7 @@ export async function GET() {
 
 ## Duration Behavior
 
-- Fluid compute increases default max duration to 300s (Hobby) / 800s (Pro/Enterprise)
+- With fluid compute, the default max duration is 300s on every plan; the maximum is 300s (Hobby) / 800s (Pro/Enterprise; up to 1,800s per function in beta). Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-12-24)
 - Edge runtime: response must begin within **25 seconds**; can continue streaming up to **300 seconds**
 - Node.js runtime: configure `maxDuration` as needed up to plan limit
 

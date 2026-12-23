@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 data types (resiliencehubv2) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `resiliencehubv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L12888-L12894 (shape `SystemCreatedMetadata`, lines 12888-12894 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L14440-L14446 (shape `SystemCreatedMetadata`, lines 14440-14446 of the model file, verbatim):
 
 ```json
     "com.amazonaws.resiliencehubv2#SystemCreatedMetadata": {
@@ -48,6 +48,83 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `multiRegionDrApproach` | [DisasterRecoverySource](shapes-1.md#disasterrecoverysource) | no |  | The effective multi-Region disaster recovery approach for the service. |
 | `dataRecoveryTimeBetweenBackups` | [TargetSource](shapes-2.md#targetsource) | no |  | The effective data recovery time between backups value for the service. |
 
+### EnablementStatus
+
+- Kind: enum
+- The enablement status of scoring or of a signal.
+
+| Value | Description |
+|---|---|
+| `ENABLED` |  |
+| `DISABLED` |  |
+
+### FailureModeAssessmentRecencySignal
+
+- Kind: structure
+- Defines the settings of the failure mode assessment recency signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | no |  | The enablement status of the signal. |
+| `weight` | integer | no | range 0..100 | The weight of the signal in the resilience score. |
+| `stalenessThresholdDays` | integer | no | range 1..90 | The number of days after which the latest assessment counts as stale, from 1 to 90. |
+
+### FailureModeAssessmentSignals
+
+- Kind: structure
+- Contains the settings of the signals that use failure mode assessment results.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `failureModeFindingSeverity` | [FailureModeFindingSeveritySignal](shapes-2.md#failuremodefindingseveritysignal) | no |  | The settings of the failure mode finding severity signal. |
+| `failureModeFindingResolutionRate` | [FailureModeFindingResolutionRateSignal](shapes-2.md#failuremodefindingresolutionratesignal) | no |  | The settings of the failure mode finding resolution rate signal. |
+| `policyAchievability` | [PolicyAchievabilitySignal](shapes-2.md#policyachievabilitysignal) | no |  | The settings of the policy achievability signal. |
+| `failureModeAssessmentRecency` | [FailureModeAssessmentRecencySignal](shapes-2.md#failuremodeassessmentrecencysignal) | no |  | The settings of the failure mode assessment recency signal. |
+
+### FailureModeFindingResolutionRateDetails
+
+- Kind: structure
+- Contains the data behind the failure mode finding resolution rate signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `resolvedFindingCount` | integer | no |  | The number of resolved findings that the signal counted. |
+| `totalResolutionDays` | integer | no |  | The total number of days that your team took to resolve those findings. |
+| `openFindingCount` | integer | no |  | The number of open findings that the signal counted. |
+| `totalOpenDays` | integer | no |  | The total number of days that those findings have been open, counted when the score was calculated. |
+
+### FailureModeFindingResolutionRateSignal
+
+- Kind: structure
+- Defines the settings of the failure mode finding resolution rate signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | no |  | The enablement status of the signal. |
+| `weight` | integer | no | range 0..100 | The weight of the signal in the resilience score. |
+| `resolutionTargetDays` | integer | no | range 1..90 | The target average number of days to resolve a finding, from 1 to 90. |
+
+### FailureModeFindingSeverityDetails
+
+- Kind: structure
+- Contains the data behind the failure mode finding severity signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `openHighFindingCount` | integer | no |  | The number of open high severity findings. |
+| `openMediumFindingCount` | integer | no |  | The number of open medium severity findings. |
+| `openLowFindingCount` | integer | no |  | The number of open low severity findings. |
+
+### FailureModeFindingSeveritySignal
+
+- Kind: structure
+- Defines the settings of the failure mode finding severity signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | no |  | The enablement status of the signal. |
+| `weight` | integer | no | range 0..100 | The weight of the signal in the resilience score. |
+
 ### Finding
 
 - Kind: structure
@@ -70,6 +147,158 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `testingRecommendations` | list<[TestingRecommendation](shapes-2.md#testingrecommendation)> | no | length ..5 | Testing recommendations to address the finding. |
 | `updatedAt` | timestamp | no |  | The timestamp when the finding was last updated. |
 | `investigationDeepLink` | string | no |  | A deep link to an interactive DevOps Agent investigation seeded with this finding. This value is null until DevOps Agent creates an investigation. |
+
+### PolicyAchievabilitySignal
+
+- Kind: structure
+- Defines the settings of the policy achievability signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | no |  | The enablement status of the signal. |
+| `weight` | integer | no | range 0..100 | The weight of the signal in the resilience score. |
+
+### ResilienceScore
+
+- Kind: structure
+- Contains the resilience score of a service and the signals behind it.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `score` | double | no |  | The resilience score of the service, from 0 to 100. |
+| `band` | [ScoreBand](shapes-2.md#scoreband) | no |  | The band that the resilience score falls into. |
+| `signals` | list<[ScoreSignal](shapes-2.md#scoresignal)> | no |  | The signals that make up the resilience score. |
+
+### ResilienceScoreSummary
+
+- Kind: structure
+- Contains the resilience score of a service, without its signals.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `score` | double | no |  | The resilience score of the service, from 0 to 100. |
+| `band` | [ScoreBand](shapes-2.md#scoreband) | no |  | The band that the resilience score falls into. |
+
+### ResilienceTestingSignals
+
+- Kind: structure
+- Contains the settings of the signals that use resilience test results.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `testRunSuccessRate` | [TestRunSuccessRateSignal](shapes-2.md#testrunsuccessratesignal) | no |  | The settings of the test run success rate signal. |
+
+### ScoreBand
+
+- Kind: enum
+- The band that a resilience score falls into.
+
+| Value | Description |
+|---|---|
+| `GOOD` |  |
+| `FAIR` |  |
+| `NEEDS_ATTENTION` |  |
+
+### ScoreSignal
+
+- Kind: structure
+- Contains one signal that contributes to the resilience score.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `name` | [ScoreSignalName](shapes-2.md#scoresignalname) | yes |  | The name of the signal. |
+| `weight` | integer | yes |  | The weight of the signal in the resilience score. |
+| `status` | [ScoreSignalStatus](shapes-2.md#scoresignalstatus) | yes |  | The status of the signal. |
+| `subScore` | double | no |  | The sub-score of the signal, from 0 to 100. |
+| `details` | [ScoreSignalDetails](shapes-2.md#scoresignaldetails) | no |  | The data behind the sub-score of the signal. |
+
+### ScoreSignalDetails
+
+- Kind: union
+- Contains the data behind the sub-score of a signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `failureModeFindingSeverity` | [FailureModeFindingSeverityDetails](shapes-2.md#failuremodefindingseveritydetails) | no |  | The data behind the failure mode finding severity signal. |
+| `failureModeFindingResolutionRate` | [FailureModeFindingResolutionRateDetails](shapes-2.md#failuremodefindingresolutionratedetails) | no |  | The data behind the failure mode finding resolution rate signal. |
+| `testRunSuccessRate` | [TestRunSuccessRateDetails](shapes-2.md#testrunsuccessratedetails) | no |  | The data behind the test run success rate signal. |
+
+### ScoreSignalName
+
+- Kind: enum
+- The name of a signal that contributes to the resilience score.
+
+| Value | Description |
+|---|---|
+| `FAILURE_MODE_FINDING_SEVERITY` |  |
+| `FAILURE_MODE_FINDING_RESOLUTION_RATE` |  |
+| `POLICY_ACHIEVABILITY` |  |
+| `FAILURE_MODE_ASSESSMENT_RECENCY` |  |
+| `TEST_RUN_SUCCESS_RATE` |  |
+
+### ScoreSignalStatus
+
+- Kind: enum
+- The status of a signal, based on whether the service has data for it.
+
+| Value | Description |
+|---|---|
+| `SCORED` |  |
+| `INSUFFICIENT_DATA` |  |
+
+### ScoreThresholds
+
+- Kind: structure
+- Contains the score thresholds that map a resilience score to a band.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `good` | integer | no | range 0..100 | The lowest score, from 0 to 100, in the GOOD band. |
+| `fair` | integer | no | range 0..100 | The lowest score, from 0 to 100, in the FAIR band. |
+
+### ScoringConfiguration
+
+- Kind: structure
+- Contains the resilience scoring configuration of an account.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | yes |  | The enablement status of scoring for the account. |
+| `scope` | [ScoringConfigurationScope](shapes-2.md#scoringconfigurationscope) | no |  | The scope of the scoring configuration. |
+| `source` | [ScoringConfigurationSource](shapes-2.md#scoringconfigurationsource) | no |  | The source of the active scoring configuration. |
+| `signals` | [ScoringSignals](shapes-2.md#scoringsignals) | no |  | The settings of the signals that contribute to the resilience score. |
+| `scoreThresholds` | [ScoreThresholds](shapes-2.md#scorethresholds) | no |  | The score thresholds that define the score bands. |
+| `updatedAt` | timestamp | no |  | The timestamp when the configuration was last updated. |
+
+### ScoringConfigurationScope
+
+- Kind: enum
+- The scope of a scoring configuration.
+
+| Value | Description |
+|---|---|
+| `ACCOUNT` |  |
+| `ORG_STANDARD` |  |
+
+### ScoringConfigurationSource
+
+- Kind: enum
+- The source of the active scoring configuration of an account.
+
+| Value | Description |
+|---|---|
+| `SELF` |  |
+| `ORG` |  |
+
+### ScoringSignals
+
+- Kind: structure
+- Contains the settings of the signals that contribute to the resilience score.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `failureModeAssessment` | [FailureModeAssessmentSignals](shapes-2.md#failuremodeassessmentsignals) | no |  | The settings of the signals that use failure mode assessment results. |
+| `resilienceTesting` | [ResilienceTestingSignals](shapes-2.md#resiliencetestingsignals) | no |  | The settings of the signals that use resilience test results. |
 
 ### Service
 
@@ -101,6 +330,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ouId` | string | no | length 16..68; pattern `^ou-[a-z0-9]{4,32}-[a-z0-9]{8,32}$` | The organizational unit (OU) identifier for the service. |
 | `accountId` | string | no | length 12..12; pattern `^[0-9]{12}$` | The AWS account ID that owns the service. |
 | `devOpsAgentConfiguration` | [DevOpsAgentConfigurationView](shapes-1.md#devopsagentconfigurationview) | no |  | The current DevOps Agent integration state for the service. |
+| `resilienceScore` | [ResilienceScore](shapes-2.md#resiliencescore) | no |  | The resilience score of the service. |
 | `createdAt` | timestamp | no |  | The timestamp when the service was created. |
 | `updatedAt` | timestamp | no |  | The timestamp when the service was last updated. |
 
@@ -155,6 +385,45 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `assertionCreated` | [AssertionCreatedMetadata](shapes-1.md#assertioncreatedmetadata) | no |  | Metadata for an assertion created event. |
 | `assertionUpdated` | [AssertionUpdatedMetadata](shapes-1.md#assertionupdatedmetadata) | no |  | Metadata for an assertion updated event. |
 | `assertionDeleted` | [AssertionDeletedMetadata](shapes-1.md#assertiondeletedmetadata) | no |  | Metadata for an assertion deleted event. |
+
+### ServiceScoreEvent
+
+- Kind: structure
+- Contains a change in the resilience score of a service and its cause.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `eventId` | string | yes | length 36..36; pattern `^[0-9a-f]{8}-[0-9a-f]{4}-[0-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}$` | The unique identifier of the event. |
+| `timestamp` | timestamp | yes |  | The timestamp of the event. |
+| `serviceArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service the event belongs to. |
+| `eventType` | [ServiceScoreEventType](shapes-2.md#servicescoreeventtype) | yes |  | The type of the event. |
+| `oldScore` | double | no |  | The score of the service before the change. |
+| `newScore` | double | no |  | The score of the service after the change. |
+| `band` | [ScoreBand](shapes-2.md#scoreband) | no |  | The band of the score after the change. |
+| `eventDetails` | [ServiceScoreEventDetails](shapes-2.md#servicescoreeventdetails) | no |  | The title and description of the event. |
+
+### ServiceScoreEventDetails
+
+- Kind: structure
+- Contains the title and description of a score event.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `title` | string | yes |  | The title of the event. |
+| `description` | string | no |  | The description of the event. |
+
+### ServiceScoreEventType
+
+- Kind: enum
+- The type of a score event, which is the cause of the change in the score.
+
+| Value | Description |
+|---|---|
+| `FAILURE_MODE_ASSESSMENT_COMPLETED` |  |
+| `FAILURE_MODE_FINDING_CHANGED` |  |
+| `TEST_RUN_COMPLETED` |  |
+| `FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED` |  |
+| `SCORING_CONFIGURATION_CHANGED` |  |
 
 ### ServiceTopologyEdgeSummary
 
@@ -445,6 +714,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `testId` | string | yes | length 1.. | The unique identifier of the test. |
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template the test was created from. |
+| `testTemplateVersion` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template that the test is pinned to. This value is 1 for recommended test templates. |
 | `serviceArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service the test belongs to. |
 | `name` | string | yes |  | The name of the test. |
 | `actions` | list<[TestAction](shapes-2.md#testaction)> | no |  | The fault actions the test runs. |
@@ -452,6 +722,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `stopConditions` | list<[StopCondition](shapes-2.md#stopcondition)> | no |  | The stop conditions for the test. |
 | `roleName` | string | no | length 1..576; pattern `^([A-Za-z0-9_+=,.@\-]+/)*[A-Za-z0-9_+=,.@\-]+$` | The name of the IAM execution role used to run the test. |
 | `parameters` | map<string, list<string>> | no | length ..20 | The parameter values configured for the test. |
+| `evaluationCriteria` | [TestEvaluationCriteria](shapes-2.md#testevaluationcriteria) | no |  | How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only. |
+| `testBoundary` | [TestBoundary](shapes-2.md#testboundary) | no |  | The test boundary of the test template that the test was created from. Present for tests created from custom test templates only. |
+| `maxDurationInMinutes` | integer | no |  | The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only. |
 | `totalTestRuns` | integer | yes |  | The total number of runs of the test. |
 | `successfulTestRuns` | integer | yes |  | The number of successful runs of the test. |
 | `creationTime` | timestamp | yes |  | The timestamp when the test was created. |
@@ -466,6 +739,30 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `actionId` | string | yes |  | The identifier of the fault action. |
 | `description` | string | no |  | A description of the fault action. |
 | `resourceType` | string | yes |  | The resource type that the action targets. |
+| `actionName` | string | no | length 1..255; pattern `^\S{1,255}$` | The name of the action within the test template. Present for custom test templates only. |
+| `parameters` | map<string, string> | no | length ..60 | The parameters of the FIS action. Present for custom test templates only. |
+| `startAfter` | list<string> | no | length ..9 | The names of the actions in the same test template that must finish before this action starts. |
+
+### TestBoundary
+
+- Kind: enum
+- The scope of the disruption that a test simulates. Same values as `TestTemplateTestBoundary`.
+
+| Value | Description |
+|---|---|
+| `MULTI_REGION` |  |
+| `AVAILABILITY_ZONE` |  |
+| `REGION` |  |
+
+### TestEvaluationCriteria
+
+- Kind: enum
+- How AWS Resilience Hub evaluates the runs of a test. Same values as `TestTemplateEvaluationCriteria`.
+
+| Value | Description |
+|---|---|
+| `RTO` |  |
+| `SUSTAINED_HEALTH` |  |
 
 ### TestRun
 
@@ -483,11 +780,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `experiments` | list<[ExperimentDetails](shapes-1.md#experimentdetails)> | no |  | The AWS Fault Injection Service (AWS FIS) experiments run as part of the test run. |
 | `eventCount` | integer | no |  | The number of events recorded for the test run. Use ListTestRunEvents to retrieve the details. |
 | `parameters` | map<string, list<string>> | no | length ..20 | The parameter values used for the test run. |
+| `maxDurationInMinutes` | integer | no |  | The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only. |
 | `errorMessage` | string | no |  | A human-readable reason for test run failure. Only present when the status is FAILED or ERROR. |
+| `reasonCode` | [TestRunReasonCode](shapes-2.md#testrunreasoncode) | no |  | Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run. |
 | `stopConditions` | list<[StopCondition](shapes-2.md#stopcondition)> | no |  | The stop conditions snapshotted from the test when the run was started. |
 | `loggingConfiguration` | [LoggingConfiguration](shapes-1.md#loggingconfiguration) | no |  | The logging configuration snapshotted from the test when the run was started. |
 | `roleName` | string | no | length 1..576; pattern `^([A-Za-z0-9_+=,.@\-]+/)*[A-Za-z0-9_+=,.@\-]+$` | The IAM execution role name snapshotted from the test when the run was started. |
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template snapshotted from the test when the run was started. |
+| `testTemplateVersion` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template that the test run used. This value is 1 for recommended test templates. |
 | `reportConfiguration` | [TestRunReportConfiguration](shapes-2.md#testrunreportconfiguration) | no |  | The report configuration snapshotted from the service when the run was started. |
 | `policy` | [TestRunPolicySnapshot](shapes-2.md#testrunpolicysnapshot) | no |  | The resilience policy snapshotted from the service when the run was started. |
 | `effectivePolicyValues` | [TestRunEffectivePolicyValues](shapes-2.md#testruneffectivepolicyvalues) | no |  | The effective resilience policy values snapshotted from the service when the run was started. The test run is evaluated against these values. |
@@ -579,6 +879,23 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `multiAz` | [MultiAzTargets](shapes-1.md#multiaztargets) | no |  | The multi-AZ resilience targets. |
 | `multiRegion` | [MultiRegionTargets](shapes-1.md#multiregiontargets) | no |  | The multi-Region resilience targets. |
 | `dataRecovery` | [DataRecoveryTargets](shapes-1.md#datarecoverytargets) | no |  | The data recovery targets. |
+
+### TestRunReasonCode
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SUCCESS_CRITERIA_NOT_MET` |  |
+| `PERMISSION_DENIED` |  |
+| `INVALID_CONFIGURATION` |  |
+| `STOP_CONDITION_NOT_OK` |  |
+| `TARGET_NOT_FOUND` |  |
+| `QUOTA_EXCEEDED` |  |
+| `POLICY_NOT_CONFIGURED` |  |
+| `POLICY_RTO_MISMATCH` |  |
+| `TIMEOUT` |  |
+| `INTERNAL_ERROR` |  |
 
 ### TestRunReportConfiguration
 
@@ -674,6 +991,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `FAILED` |  |
 | `STOPPED` |  |
 | `ERROR` |  |
+| `FAILED_TO_COMPLETE` |  |
 
 ### TestRunSuccessCriteriaAlarmSummary
 
@@ -689,6 +1007,26 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `outcome` | [TestSourceOutcome](shapes-2.md#testsourceoutcome) | no |  | The evaluation outcome of the source. Absent while the source has not yet been evaluated; set to the terminal outcome afterwards. |
 | `outcomeReason` | string | no |  | A human-readable reason for the outcome. |
 
+### TestRunSuccessRateDetails
+
+- Kind: structure
+- Contains the data behind the test run success rate signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `totalTestRunCount` | integer | no |  | The number of recommended test templates whose latest run passed or failed. |
+| `passedTestRunCount` | integer | no |  | The number of recommended test templates whose latest run passed. |
+
+### TestRunSuccessRateSignal
+
+- Kind: structure
+- Defines the settings of the test run success rate signal.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `status` | [EnablementStatus](shapes-2.md#enablementstatus) | no |  | The enablement status of the signal. |
+| `weight` | integer | no | range 0..100 | The weight of the signal in the resilience score. |
+
 ### TestRunSummary
 
 - Kind: structure
@@ -701,8 +1039,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `startedAt` | timestamp | yes |  | The timestamp when the test run started. |
 | `endedAt` | timestamp | no |  | The timestamp when the test run ended. |
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template the test run was based on. |
+| `testTemplateVersion` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template that the test run used. This value is 1 for recommended test templates. |
 | `serviceArn` | string | no | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service the test run belongs to. |
 | `errorMessage` | string | no |  | A human-readable reason for test run failure. Only present when the status is FAILED or ERROR. |
+| `reasonCode` | [TestRunReasonCode](shapes-2.md#testrunreasoncode) | no |  | Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run. |
 | `accountTargeting` | [AccountTargeting](shapes-1.md#accounttargeting) | no |  | Indicates whether the test run targets resources in a single AWS account or across multiple accounts. |
 
 ### TestSourceInput
@@ -755,6 +1095,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `testId` | string | yes | length 1.. | The unique identifier of the test. |
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template the test was created from. |
+| `testTemplateVersion` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template that the test is pinned to. This value is 1 for recommended test templates. |
 | `serviceArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the service the test belongs to. |
 | `totalTestRuns` | integer | yes |  | The total number of runs of the test. |
 | `successfulTestRuns` | integer | yes |  | The number of successful runs of the test. |
@@ -769,9 +1110,42 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template. |
 | `name` | string | yes |  | The name of the test template. |
+| `testBoundary` | [TestTemplateTestBoundary](shapes-2.md#testtemplatetestboundary) | no |  | The scope of the disruption that the test template simulates. |
+| `evaluationCriteria` | [TestTemplateEvaluationCriteria](shapes-2.md#testtemplateevaluationcriteria) | no |  | How AWS Resilience Hub evaluates the runs of tests that you create from this test template. |
 | `description` | string | no |  | A description of the test template. |
+| `versionDescription` | string | no |  | The description of the changes in this version. Absent when the version has no description. |
 | `parameters` | list<[TestTemplateParameter](shapes-2.md#testtemplateparameter)> | no |  | The parameters the test template accepts. |
 | `actions` | list<[TestAction](shapes-2.md#testaction)> | no |  | The fault actions the test template runs. |
+| `maxDurationInMinutes` | integer | no |  | The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only. |
+| `version` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template. Recommended test templates have a single version, 1. |
+| `createdAt` | timestamp | no |  | The date and time that the test template was created. |
+| `updatedAt` | timestamp | no |  | The date and time that the description or organization sharing of the test template was last updated. |
+| `versionCreatedAt` | timestamp | no |  | The date and time that this version was created. Absent for version 1. For version 1, see `createdAt`. |
+| `tags` | map<string, string> | no | length 1..50; sensitive | The tags on the test template. Recommended test templates don't have tags. |
+| `sharingEnabled` | boolean | no |  | Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template. |
+| `organizationId` | string | no | length 12..34; pattern `^o-[a-z0-9]{10,32}$` | The identifier of the organization that the test template is shared with. Present only while sharing is enabled. |
+
+### TestTemplateActionInput
+
+- Kind: structure
+- Defines a fault action in a custom test template.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `actionName` | string | yes | length 1..255; pattern `^\S{1,255}$` | A name for the action that is unique within the test template. The name can have up to 64 characters and can't contain whitespace. Other actions use this name in `startAfter`. |
+| `actionId` | string | yes | length 1..255; pattern `^\S{1,255}$` | The identifier of the AWS Fault Injection Service (FIS) action to run, for example `aws:ec2:stop-instances`. |
+| `parameters` | map<string, string> | no | length ..60 | The parameters of the FIS action, as key-value pairs. |
+| `startAfter` | list<string> | no | length ..9 | The names of the actions in the same test template that must finish before this action starts. You can specify up to 9 unique action names, and the actions can't form a loop. If you don't specify any, the action starts when the test run starts. |
+
+### TestTemplateEvaluationCriteria
+
+- Kind: enum
+- How AWS Resilience Hub evaluates the runs of tests that you create from a test template. The value is one of the following:<br>- RTO — the service must recover within its recovery time objective (RTO).<br>- SUSTAINED_HEALTH — the service must stay healthy for the whole test run.
+
+| Value | Description |
+|---|---|
+| `RTO` |  |
+| `SUSTAINED_HEALTH` |  |
 
 ### TestTemplateParameter
 
@@ -787,6 +1161,17 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `defaultValue` | string | no |  | The default value of the parameter. |
 | `maxValues` | integer | no |  | The maximum number of values the parameter accepts. |
 
+### TestTemplateSource
+
+- Kind: enum
+- Where a test template comes from, relative to you. The value is one of the following:<br>- AWS — a recommended test template owned by AWS.<br>- SELF — a custom test template in your account, including one that you share with your organization.<br>- CROSS_ACCOUNT — a custom test template that another account in your organization shares with you.
+
+| Value | Description |
+|---|---|
+| `AWS` |  |
+| `SELF` |  |
+| `CROSS_ACCOUNT` |  |
+
 ### TestTemplateSummary
 
 - Kind: structure
@@ -797,6 +1182,37 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template. |
 | `name` | string | yes |  | The name of the test template. |
 | `description` | string | yes |  | A description of the test template. |
+| `testBoundary` | [TestTemplateTestBoundary](shapes-2.md#testtemplatetestboundary) | no |  | The scope of the disruption that the test template simulates. |
+| `latestVersion` | string | no | pattern `^[1-9][0-9]{0,9}$` | The latest version of the test template. |
+| `source` | [TestTemplateSource](shapes-2.md#testtemplatesource) | no |  | Where the test template comes from, relative to you. |
+| `createdAt` | timestamp | no |  | The date and time that the test template was created. |
+| `sharingEnabled` | boolean | no |  | Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template. |
+| `organizationId` | string | no | length 12..34; pattern `^o-[a-z0-9]{10,32}$` | The identifier of the organization that the test template is shared with. Present only while sharing is enabled. |
+
+### TestTemplateTestBoundary
+
+- Kind: enum
+- The scope of the disruption that a test template simulates. The value is one of the following:<br>- AVAILABILITY_ZONE — the actions affect a single Availability Zone. Every action must be able to target a single Availability Zone.<br>- REGION — the actions affect a single AWS Region.<br>- MULTI_REGION — the actions affect more than one AWS Region.
+
+| Value | Description |
+|---|---|
+| `MULTI_REGION` |  |
+| `AVAILABILITY_ZONE` |  |
+| `REGION` |  |
+
+### TestTemplateVersionSummary
+
+- Kind: structure
+- Contains summary information about a version of a test template.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `testTemplateArn` | string | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template. |
+| `name` | string | yes |  | The name of the test template. |
+| `description` | string | no |  | The description of the test template. |
+| `versionDescription` | string | no |  | The description of the changes in this version. Absent when the version has no description. |
+| `versionCreatedAt` | timestamp | no |  | The date and time that this version was created. Absent for version 1. For version 1, see the `createdAt` of the test template. |
+| `version` | string | no | pattern `^[1-9][0-9]{0,9}$` | The version number. |
 
 ### TestingRecommendation
 
@@ -898,7 +1314,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 
