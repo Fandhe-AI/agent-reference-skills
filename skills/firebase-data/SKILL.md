@@ -50,12 +50,23 @@ references/
     authorization-and-security.md / cel-reference.md / iam-configuration.md / cloud-audit-logs.md
     solutions-full-text-search.md / solutions-vector-similarity-search.md / custom-resolvers.md / extend-data-connect-with-functions.md
     configuration-reference.md / cli-reference.md / data-connect-emulator-suite.md / manage-schemas-and-connectors.md
-    manage-services-and-databases.md / pricing.md / ai-assistance.md
+    manage-services-and-databases.md / indexing.md / troubleshooting.md / pricing.md / ai-assistance.md
   rules/
     README.md                         索引
     overview.md / get-started.md / basics.md / rules-language.md / rules-behavior.md / rules-and-auth.md
     data-validation.md / insecure-rules.md / manage-deploy.md / simulator.md
     emulator-setup.md / unit-tests.md / emulator-reports.md / cloud-audit-logs.md
+  rules-reference/
+    README.md                         索引
+    rules.md / firestore.md / boolean.md / number.md / string.md / bytes.md / list.md / set.md / map.md / map-diff.md
+    path.md / duration.md / timestamp.md / latlng.md / math.md / hashing.md / debug.md
+    rest.md / rest-projects-releases.md / rest-projects-rulesets.md / rest-projects-test.md
+samples/
+  README.md                           索引
+  firestore-owner-data.md / rules-unit-test.md / storage-user-upload.md / rtdb-presence.md / sql-connect-reviews.md
+scripts/
+  README.md                           索引
+  setup.md / emulator.md / deploy.md / operations.md
 ```
 
 ## 探索手順
@@ -93,11 +104,12 @@ references/
 | Storage の Cloud Functions トリガー | storage | [README](references/storage/README.md)（extend-with-functions） |
 | Storage の監視・組織ポリシー・Blaze 必須化とエラー | storage | [README](references/storage/README.md)（monitor-storage / custom-constraints / faq-and-troubleshooting） |
 | SQL Connect の概要・始め方・設定ファイル | sql-connect | [README](references/sql-connect/README.md)（overview / quickstart / configuration-reference） |
-| SQL Connect のスキーマ・クエリ・ミューテーション | sql-connect | [README](references/sql-connect/README.md)（schemas-guide / `queries-guide-*` / mutations-guide / native-sql） |
+| SQL Connect のスキーマ・クエリ・ミューテーション | sql-connect | [README](references/sql-connect/README.md)（schemas-guide / `queries-guide-*` / mutations-guide / native-sql / indexing） |
 | SQL Connect を Web アプリから使う・リアルタイム更新 | sql-connect | [README](references/sql-connect/README.md)（web-sdk / realtime） |
 | SQL Connect の全文検索・ベクトル検索 | sql-connect | [README](references/sql-connect/README.md)（`solutions-*`） |
 | SQL Connect を Cloud Functions で拡張 | sql-connect | [README](references/sql-connect/README.md)（custom-resolvers / extend-data-connect-with-functions） |
 | SQL Connect の配備・移行・CLI・エミュレータ | sql-connect | [README](references/sql-connect/README.md)（manage-schemas-and-connectors / cli-reference / data-connect-emulator-suite） |
+| SQL Connect のエラー対処 | sql-connect | [README](references/sql-connect/README.md)（troubleshooting） |
 | SQL Connect の Cloud SQL・IAM・料金・監査ログ | sql-connect | [README](references/sql-connect/README.md)（manage-services-and-databases / iam-configuration / pricing / cloud-audit-logs） |
 | SQL Connect の認可と式 | sql-connect | [README](references/sql-connect/README.md)（authorization-and-security / cel-reference） |
 | SQL Connect をサーバーから操作 | sql-connect | [README](references/sql-connect/README.md)（admin-sdk / data-seeding-bulk-operations） |
@@ -107,10 +119,14 @@ references/
 | Rules の管理とデプロイ | rules | [README](references/rules/README.md)（get-started / manage-deploy） |
 | Rules の監査ログ | rules | [README](references/rules/README.md)（cloud-audit-logs） |
 | Rules のテストとレポート | rules | [README](references/rules/README.md)（simulator / emulator-setup / unit-tests / emulator-reports） |
+| Rules の型・関数（String / List / Map / `get()` など） | rules-reference | [README](references/rules-reference/README.md)（rules / firestore / string / map-diff） |
+| Rules の REST API | rules-reference | [README](references/rules-reference/README.md)（`rest*`） |
+| 複数の機能を組み合わせた完成例 | samples | [README](samples/README.md) |
+| 導入・エミュレータ・配備・運用のコマンド | scripts | [README](scripts/README.md) |
 
 ## 他スキルとの使い分け
 
-- 製品共通の Security Rules（言語・挙動・認証連携・テスト・デプロイ）は `rules/`、Firestore 固有の落とし穴とテストは `firestore/security-*`、RTDB 固有の構文・条件・索引は `database/security*`、Storage 固有のものは `storage/security*`。SQL Connect は Security Rules を使わず `@auth` で認可する。
+- 製品共通の Security Rules（言語・挙動・認証連携・テスト・デプロイ）は `rules/`、型と関数の一覧は `rules-reference/`（Firestore と Storage 用。RTDB は別の言語）、Firestore 固有の落とし穴とテストは `firestore/security-*`、RTDB 固有の構文・条件・索引は `database/security*`、Storage 固有のものは `storage/security*`。SQL Connect は Security Rules を使わず `@auth` で認可する。
 - Firestore のサーバー側・運用（IAM、バックアップ、ロケーション、TTL、サーバー向けのインデックス管理）と、Firestore 用 Rules の詳細ガイド（構造・条件・フィールド単位の制御・クエリとの関係）は `gcp-databases-nosql`。
 - バケットの IAM・署名付き URL・ストレージクラスなど Google Cloud Storage 側の機能は `gcp-storage`。Cloud SQL の運用は `gcp-databases-relational`。
 - Cloud Run functions そのものは `gcp-run`。
@@ -119,7 +135,7 @@ references/
 ## 対象外
 
 - Apple / Android / Flutter / Unity / C++ の専用ページと言語タブ、Node.js 以外のサーバー言語のコード例。
-- SQL Connect の索引・トラブルシューティングと、Security Rules の型・関数リファレンスは未収録。
+- GraphQL リファレンス（`docs/reference/sql-connect`）と各 SDK の API リファレンス。必要な点だけを各ページに取り込んだ。
 
 ## 鮮度・ライセンス
 
