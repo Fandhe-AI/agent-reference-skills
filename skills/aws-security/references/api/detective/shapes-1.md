@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/detective/service/2018-10-26/detective-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/detective/service/2018-10-26/detective-2018-10-26.json
 ---
 
 # Amazon Detective data types (detective)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `detective`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/detective/service/2018-10-26/detective-2018-10-26.json#L3850-L3860 (shape `Reason`, lines 3850-3860 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/detective/service/2018-10-26/detective-2018-10-26.json#L3850-L3860 (shape `Reason`, lines 3850-3860 of the model file, verbatim):
 
 ```json
     "com.amazonaws.detective#Reason": {
@@ -527,7 +527,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/detective/service/2018-10-26/detective-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/detective/service/2018-10-26/detective-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Deprecated: members of the data type `MemberDetail`: `MasterId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. Use AdministratorId instead."); `VolumeUsageInBytes` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. Use VolumeUsageByDatasourcePackage instead."); `VolumeUsageUpdatedTime` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. Use VolumeUsageByDatasourcePackage instead."); `PercentOfGraphUtilization` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. Use VolumeUsageByDatasourcePackage instead."); `PercentOfGraphUtilizationUpdatedTime` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is deprecated. Use VolumeUsageByDatasourcePackage instead.").
 
 ## Related
