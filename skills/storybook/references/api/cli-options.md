@@ -310,7 +310,7 @@ storybook[@version] sandbox [framework-filter] [options]
 - Telemetry collects anonymous usage data; opt out with `--disable-telemetry` on any command
 - `storybook init` is also available as `create storybook[@version]`
 - The official `upgrade --yes` row says 'use `--features` to include them', but `--features` only covers experimental feature flag automigrations (see the `--features` row and releases/upgrading).
-- Source inconsistency: the `--install-typescript` row names `typescript@^7.1` for React only, while the `typescript-dependency` automigration in the migration guide and `MIGRATION.md` also covers Svelte.
+- Source inconsistency: the `--install-typescript` row names `typescript@^7.1` for React only, while the `typescript-dependency` automigration in the migration guide and `MIGRATION.md` (https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md) also covers Svelte.
 - Source: https://storybook.js.org/docs/api/cli-options (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related

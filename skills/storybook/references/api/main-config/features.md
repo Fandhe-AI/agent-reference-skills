@@ -80,7 +80,7 @@ export default config;
 - `experimentalCodeExamples` reads source files directly; dynamic control updates are not reflected. Prefer `docgenServer`, which supersedes it (with it enabled, `experimentalCodeExamples` is not needed)
 - Flags are renderer-specific: `experimentalCodeExamples` and `experimentalTestSyntax` apply to React only; `angularFilterNonInputControls` to Angular only
 - `angularFilterNonInputControls` is deprecated on `@storybook/angular-vite` in favor of the `propsTable` framework option; setting both leaves `propsTable` in charge. `@storybook/angular` (webpack) still reads it and is unaffected
-- Source inconsistency: the official features page still says Svelte needs TypeScript 5.9 or 6 for the `docgenServer` default, while the TypeScript configuration page and `MIGRATION.md` (Storybook 11.1.0) say Svelte projects can use TypeScript 7.1 (see [TypeScript](../../configure/typescript.md)).
+- Source inconsistency: the official features page still says Svelte needs TypeScript 5.9 or 6 for the `docgenServer` default, while the TypeScript configuration page and `MIGRATION.md` (Storybook 11.1.0, https://github.com/storybookjs/storybook/blob/v11.1.0/MIGRATION.md) say Svelte projects can use TypeScript 7.1 (see [TypeScript](../../configure/typescript.md)).
 - Source: https://storybook.js.org/docs/api/main-config/main-config-features and https://storybook.js.org/docs/releases/migration-guide (Storybook v11.1.0, retrieved 2026-12-23)
 
 ## Related

@@ -111,6 +111,7 @@ export default {
 - Debug the effective Webpack config with `npm run storybook -- --debug-webpack`.
 - Webpack 4 is no longer supported; upgrade to Webpack 5.
 - Storybook now uses esbuild for the manager UI — remove any `managerWebpack` configuration.
+- Source: https://storybook.js.org/docs/builders/webpack (Storybook v11.1.0, retrieved 2026-12-23).
 
 ## Related
 
