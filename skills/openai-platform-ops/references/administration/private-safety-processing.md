@@ -105,7 +105,6 @@ Projects using Zero Data Retention or Modified Abuse Monitoring set up PSP befor
 
 ## Notes
 
-- Updated 2026-12-23: added the models that require PSP (https://developers.openai.com/api/docs/guides/private-safety-processing, `.md` twin retrieved 2026-12-23).
 - Three principles: customers control their content; no human review (decryption only in a hardware-attested Safety Review Runtime, only bounded safety signals and operational metadata leave in plaintext); content retention for safety only (no training).
 - Records are doubly encrypted: OpenAI-managed HPKE inner layer plus optional customer-managed Enterprise Key Management (EKM) outer layer. Revoking EKM authorization prevents decryption but does not delete records.
 - Enabled per project; once enabled the PSP policy applies to all API traffic in that project, including models that do not otherwise require PSP. Use a separate project for ZDR without PSP.
@@ -120,7 +119,7 @@ Projects using Zero Data Retention or Modified Abuse Monitoring set up PSP befor
 - Validation writes test objects named `csg_validation_<hex suffix>` (no customer content) and attempts an unauthenticated `GET` to check for public access; for AWS it also tests `AssumeRole` without an external ID and with `proj_smoketest-verifier`, both expected to return `AccessDenied`. Do not weaken the trust policy to make probes succeed.
 - Refresh reloads saved status and does not rerun validation. Disconnecting the last storage connection of a ZDR with PSP project resets the project to the organization default retention policy (if other connections remain the policy is unchanged) and may make PSP-required models unavailable; it does not delete cloud storage contents.
 - Customer responsibilities: register and validate storage per project and residency location, retain encrypted records at least 30 days, maintain storage and key access, repair configuration issues after notification, respond to safety-concern notices.
-- Source: https://developers.openai.com/api/docs/guides/private-safety-processing (fetched 2026-10-17; OCI Object Storage, Modified Abuse Monitoring base policy and PSP decryption added from the page re-fetched 2026-11-14).
+- Source: https://developers.openai.com/api/docs/guides/private-safety-processing (fetched 2026-10-17; OCI Object Storage, Modified Abuse Monitoring base policy and PSP decryption added from the page re-fetched 2026-11-14; the list of models that require PSP added 2026-12-23).
 - Dated onboarding video: psp-onboarding-2026-10-07 (AWS walkthrough).
 
 ## Related
