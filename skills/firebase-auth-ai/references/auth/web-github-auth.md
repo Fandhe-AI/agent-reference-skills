@@ -117,7 +117,7 @@ The pending credential is the GitHub access token. Sign the user in with the exi
 - Source: https://firebase.google.com/docs/auth/web/github-auth (retrieved 2026-12-23)
 - The SDK exports the class as `GithubAuthProvider` (lowercase `h`), although the official account-linking example writes `GitHubAuthProvider`.
 - A custom redirect domain is configured as described in [Google Sign-In](./web-google-signin.md), with the callback URL registered in the GitHub developer console.
-- For Chrome extensions, use offscreen documents: <https://firebase.google.com/docs/auth/web/chrome-extension#use_offscreen_documents>
+- For Chrome extensions, use offscreen documents: [Chrome extensions](./web-chrome-extension.md#use-offscreen-documents)
 - Adapted: the `catch` handlers read `error.customData?.email` instead of `error.customData.email`, so that an error without `customData` (for example one thrown by your own code in `then`) does not raise a `TypeError` inside the handler.
 
 ## Related

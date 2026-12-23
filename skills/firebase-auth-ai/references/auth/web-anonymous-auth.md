@@ -94,7 +94,7 @@ linkWithCredential(auth.currentUser, credential)
 - Source: https://firebase.google.com/docs/auth/web/anonymous-auth (retrieved 2026-12-23)
 - Firebase limits new email/password and anonymous sign-ups from the same IP address in a short period. Temporary quota changes can be requested in the console.
 - Automatic clean-up of anonymous accounts older than 30 days requires upgrading to [Firebase Authentication with Identity Platform](https://firebase.google.com/docs/auth#identity-platform). With it enabled, anonymous authentication does not count toward usage limits or billing quotas. Accounts created before enabling become eligible 30 days after enabling; turning it off does not cancel already scheduled deletions; linked ("upgraded") accounts are not deleted.
-- Linking also works for any two accounts: <https://firebase.google.com/docs/auth/web/account-linking>
+- Linking also works for any two accounts: [account linking](./web-account-linking.md)
 
 ## Related
 
