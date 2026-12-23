@@ -397,6 +397,14 @@ cf deploy
 
 Once `cloudflare.config.ts` exists, `cf` ignores the Wrangler configuration file. Delete the Wrangler file after you deploy with `cf` and your scripts and CI use `cf`. If you still run Wrangler commands in the project, keep the file until you no longer need them.
 
+### Install `cf` manually
+
+To install `cf` as a development dependency, run:
+
+```sh
+npm i -D cf
+```
+
 ## Options / Props
 
 ### `cf migrate` options
@@ -449,12 +457,6 @@ Resolve the remaining items as follows, then delete each TODO comment:
 | A missing `name` or `compatibility_date` | Replaced with the placeholders `"TODO"` and `"YYYY-MM-DD"`. Set real values. |
 | Unsupported or unknown fields, such as `keep_vars` | Remove them, or find an equivalent in the [configuration reference](https://developers.cloudflare.com/cf/projects/cloudflare-config/). |
 | Installing `cf` | Appears after a failed install or when no `package.json` is beside the configuration file. Install `cf` in the Worker's package. |
-
-To install `cf` as a development dependency, run:
-
-```sh
-npm i -D cf
-```
 
 ## Notes
 

@@ -96,15 +96,7 @@ npx cf previews deploy --preview-name my-feature
 
 Refer to [Deploy a preview](https://developers.cloudflare.com/cf/projects/#deploy-a-preview).
 
-## Options / Props
-
-### Credentials
-
-| Variable | Purpose |
-| --- | --- |
-| `CLOUDFLARE_API_TOKEN` | Authenticates API requests. Takes priority over any stored login. |
-| `CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account. For Build Output deploys, a value that differs from the recorded `accountId` fails. |
-| `CLOUDFLARE_ZONE_ID` | Selects a zone for zone-level commands when you do not pass `--zone`. |
+### Multiple accounts
 
 If the token can access more than one account and no account is set, the command fails instead of prompting:
 
@@ -116,6 +108,16 @@ Available accounts are (`<name>`: `<account_id>`):
 ```
 
 In CI, `cf` replaces account names with `(redacted)`. To fix the error, set `CLOUDFLARE_ACCOUNT_ID`, or add `accountId` to the default export in `cloudflare.config.ts`.
+
+## Options / Props
+
+### Credentials
+
+| Variable | Purpose |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Authenticates API requests. Takes priority over any stored login. |
+| `CLOUDFLARE_ACCOUNT_ID` | Selects the account. Without it, `cf` uses `accountId` from `cloudflare.config.ts`, then prompts you to choose if the token can access more than one account. For Build Output deploys, a value that differs from the recorded `accountId` fails. |
+| `CLOUDFLARE_ZONE_ID` | Selects a zone for zone-level commands when you do not pass `--zone`. |
 
 ### Non-interactive behavior
 
