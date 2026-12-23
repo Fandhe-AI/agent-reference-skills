@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/apihub/spec-boost
 
 # Specification boost add-on
 
-Specification boost is an AI-powered add-on in Apigee API hub (Preview, Pre-GA Offerings Terms) with two capabilities, enabled independently or together. **Boost specifications** enriches existing OpenAPI specifications registered in API hub; **Generate specifications** infers OpenAPI specifications from live Apigee X runtime traffic. Applies to **Apigee** and **Apigee hybrid** pages, but specification generation supports Apigee X only.
+Specification boost is an AI-powered add-on in Apigee API hub (Preview, Pre-GA Offerings Terms) with two capabilities, enabled independently or together. **Boost specifications** enriches existing OpenAPI specifications registered in API hub; **Generate specifications** infers OpenAPI specifications from live Apigee X runtime traffic. The source page applies to **Apigee** and **Apigee hybrid**, but specification generation supports Apigee X only.
 
 ## Signature / Usage
 
