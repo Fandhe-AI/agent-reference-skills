@@ -119,6 +119,16 @@ WITH CHECK (
   auth.jwt() ->> 'role' = 'admin'
 );
 
+-- === Broadcast の保存（Replay）の認可 ===
+create policy "authenticated can send and store broadcast on topic"
+on "realtime"."messages"
+for insert
+to authenticated
+with check (
+  (select realtime.topic()) = 'room:1'
+  and realtime.messages.extension in ('broadcast', 'persistence')
+);
+
 -- === Postgres Changes の認可 ===
 -- 既存の RLS ポリシーがそのまま適用される
 
@@ -136,7 +146,7 @@ USING (user_id = auth.uid());
 ## 注意点
 
 - Broadcast / Presence の認可は `realtime.messages` テーブルに RLS ポリシーを設定しない限り、全ユーザーがアクセスできる（デフォルトは未制限）
-- `realtime.messages` テーブルはアクセス検証のためだけに使用される。実際のメッセージデータは保存されない（データベース経由の Broadcast を除く）
+- `realtime.messages` はアクセス検証に使うほか、Database 経由の Broadcast と `persist` を指定した送信を保存する。保存には `persistence` extension を許可する policy が要り、`broadcast` だけを許可した場合は配信のみで保存されない。匿名サインインのユーザーも `authenticated` ロールを持つ
 - Postgres Changes の認可は対象テーブルの RLS ポリシーに完全に依存する。RLS が無効なテーブルは全変更が全クライアントに配信される
 - `setAuth()` は JWT トークンの更新に使用する。Supabase Auth を使用している場合、トークンの更新は `onAuthStateChange` で自動的に処理される
 - 認可ポリシーのキャッシュは接続時に作成され、再接続または新しい JWT 送信時のみ更新される

@@ -52,6 +52,7 @@ select * from pg_available_extensions order by name;
 
 ## 注意点
 
+- `http` extension は `extensions` スキーマにだけインストールされる（他を指定しても `extensions` になる。2026-12-22 本番適用）。`public.http_get` のようにスキーマを固定した参照は失敗するため、`extensions.http_get` に直すか search path に任せる。Source: https://supabase.com/changelog/http-extension-install-extensions-schema.md 、 https://supabase.com/docs/guides/database/extensions/http.md （取得日 2026-12-24）
 - Extension は `extensions` スキーマにインストールすることを推奨
 - 一部の Extension はスーパーユーザー権限が必要（Supabase が事前インストール）
 - Extension のバージョンは PostgreSQL のバージョンに依存する

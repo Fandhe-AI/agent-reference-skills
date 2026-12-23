@@ -82,6 +82,7 @@ skills/supabase/
       analytics-buckets.md
       cdn.md
       debugging.md
+      object-versioning.md
       overview.md
       s3-protocol.md
       serving.md

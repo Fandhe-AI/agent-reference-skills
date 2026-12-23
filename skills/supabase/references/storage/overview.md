@@ -56,6 +56,10 @@ const { data: deleted, error: deleteError } = await supabase.storage.deleteBucke
 - バケット名はプロジェクト内で一意である必要がある
 - バケット名に使える文字は英小文字、数字、ハイフン、ピリオドのみ
 
+## 版管理
+
+- バケット単位の versioning と lifecycle policy（Public Alpha）は [object-versioning.md](./object-versioning.md)
+
 ## 関連
 
 - [アップロード](./uploads.md)

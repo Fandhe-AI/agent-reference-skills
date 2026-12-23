@@ -622,6 +622,10 @@ interface TransformOptions {
 - ファイルサイズ制限はバケット単位で設定可能
 - RLS ポリシーでファイルアクセスを制御できる（`storage.objects` テーブル）
 
+## Notes
+
+- 版管理（Public Alpha、supabase-js 2.116.0 以降）の `versioningStatus` / `versionId` / lifecycle の操作は [Storage の versioning](../storage/object-versioning.md) を参照
+
 ## 関連
 - [Initialization](./initialization.md)
 - [Storage Analytics](./storage-analytics.md)

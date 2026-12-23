@@ -204,7 +204,7 @@ GOOS=js GOARCH=wasm go build -o module.wasm main.go
 - `wasm-bindgen`（Rust）を使うと JavaScript/TypeScript との連携が容易
 - Go WASM は `wasm_exec.js` ランタイムが必要だが、TinyGo を使うとより小さなバイナリになる
 - WASM のデバッグは TypeScript より困難なため、充分なテストを行うこと
-- Edge Functions のメモリ制限（256MB/512MB/1GB）は WASM のメモリ使用量にも適用される
+- Edge Functions のメモリ制限（256MB）は WASM のメモリ使用量にも適用される
 
 ## 関連
 
