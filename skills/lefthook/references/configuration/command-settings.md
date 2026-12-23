@@ -147,7 +147,7 @@ pre-commit:
       run: yarn test "{staged_files}" # will run `yarn test file1.spec.js file2.spec.js '[strange name].spec.js'`
 ```
 
-- Source: https://lefthook.dev/configuration/run (lefthook v2.3.3 `docs/configuration/run.md`、取得 2026-12-23)。git 引数 (`{0}` / `{1}`) のシェルエスケープは v2.3.3 からの挙動 (CHANGELOG 2.3.3、#1620)。v2.2.2 までは `"{staged_files}"` が各ファイルを個別にダブルクォートする挙動として記載されていた (Migration (v2.2 → v2.3): 引用符付きショートハンドの扱いが変更)
+- Source: https://lefthook.dev/configuration/run (lefthook v2.3.3 `docs/configuration/run.md`、取得 2026-12-23)。git 引数 (`{0}` / `{1}`) のシェルエスケープは v2.3.3 からの挙動 ([CHANGELOG 2.3.3](https://github.com/evilmartians/lefthook/blob/v2.3.3/CHANGELOG.md)、[#1620](https://github.com/evilmartians/lefthook/pull/1620))。v2.2.2 までは `"{staged_files}"` が各ファイルを個別にダブルクォートする挙動として記載されていた (Migration (v2.2 → v2.3): 引用符付きショートハンドの扱いが変更)
 
 ### マルチラインスクリプト
 

@@ -63,9 +63,7 @@ The collector logs the `lefthook.*` metrics from the run.
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `metrics` | boolean | `false` | Turns metrics export on or off. |
-
-Export hook and job metrics over OTLP/HTTP, JSON-encoded. The [`LEFTHOOK_OTEL_METRICS`](../usage/environment-variables.md) environment variable overrides this value, and `OTEL_SDK_DISABLED=true` always turns it off.
+| `metrics` | boolean | `false` | Export hook and job metrics over OTLP/HTTP, JSON-encoded. The [`LEFTHOOK_OTEL_METRICS`](../usage/environment-variables.md) environment variable overrides this value, and `OTEL_SDK_DISABLED=true` always turns it off. |
 
 ### Exporter settings
 

@@ -266,7 +266,7 @@ You can also override this list with the environment variable `LEFTHOOK_OUTPUT`.
 
 エラー以外のすべての出力を無効にするには `output: false` を設定する。
 
-- Source: https://lefthook.dev/configuration/output (lefthook v2.3.3 `docs/configuration/output.md`、取得 2026-12-23)。v2.3.2 までは `summary` が `success` と `failure` を含んでいた（`internal/logger/execution_settings.go`）。v2.3.3 以降でジョブごとの明細も表示するには `success` / `failure` を併記する
+- Source: https://lefthook.dev/configuration/output (lefthook v2.3.3 `docs/configuration/output.md`、取得 2026-12-23)。v2.3.2 では `summary` が `success` と `failure` を含んでいた（[v2.3.2](https://github.com/evilmartians/lefthook/blob/v2.3.2/internal/logger/execution_settings.go) と [v2.3.3](https://github.com/evilmartians/lefthook/blob/v2.3.3/internal/logger/execution_settings.go) の `execution_settings.go`）。v2.3.3 以降でジョブごとの明細も表示するには `success` / `failure` を併記する
 
 ---
 
