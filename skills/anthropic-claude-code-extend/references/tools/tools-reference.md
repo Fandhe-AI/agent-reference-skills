@@ -31,7 +31,7 @@ Built-in tools (name — description — permission required by default inside t
 | `Edit` | Targeted exact-string-replacement edits | Yes |
 | `EndConversation` | Ends the session (abuse / demo only, v2.1.213+) | No |
 | `EnterPlanMode` / `ExitPlanMode` | Switch to / present and exit plan mode | No / Yes |
-| `EnterWorktree` / `ExitWorktree` | Create/switch into, or exit, a git worktree | Yes / No |
+| `EnterWorktree` / `ExitWorktree` | Create/switch into, or exit, a git worktree | Yes / No (in Manual mode on v2.1.327+, `ExitWorktree` asks before removing a worktree with unpushed commits or files that `git status` lists) |
 | `Glob` | Finds files by name pattern. Absent by default on macOS, Linux, WSL | No |
 | `Grep` | Searches file contents (ripgrep-backed). Absent by default on macOS, Linux, WSL | No |
 | `ListAgents` | Lists the agents `SendMessage` can reach: subagents, agent-team teammates, your other local sessions, and (while connected to Remote Control) cloud and other-machine sessions. Backs `/list-agents`. v2.1.224+; only where cross-session messaging is enabled | No |
@@ -42,14 +42,15 @@ Built-in tools (name — description — permission required by default inside t
 | `Monitor` | Watches a background command or WebSocket, feeding events back | Yes |
 | `NotebookEdit` | Modifies Jupyter notebook cells | Yes |
 | `PowerShell` | Native PowerShell execution | Yes |
+| `propose_skills` | Shows a card of proposed skills to review and save to your claude.ai account; some Projects and cloud Cowork sessions only | Not stated in the official docs |
 | `PushNotification` | Desktop/phone notification | No |
 | `Read` | Reads file contents (text, images, PDF, `.ipynb`) | No |
 | `ReadNotifications` | Reads MCP events and the notifications queued for a cloud or Remote Control session | Not stated in the official docs |
-| `RemoteTrigger` | Manages claude.ai Routines; backs `/schedule` | No |
+| `RemoteTrigger` | Creates, updates, runs and lists cloud scheduled tasks (formerly routines) on claude.ai; backs `/schedule` | Yes to create, change or run a task (v2.1.317+) |
 | `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `ReportFindings` | Structured code-review findings list | No |
 | `ScheduleWakeup` | Reschedules the next self-paced `/loop` iteration | No |
-| `SendFeedback` | Claude drafts a feedback report about Claude Code locally (`~/.claude/feedback/drafts/`); nothing is sent until you choose to send it. v2.1.238+ | No |
+| `SendFeedback` | Removed on December 7, 2026. Previously drafted feedback reports for you to review and send | - |
 | `SendMessage` | Message an agent-team teammate, resume a subagent by agent ID or name, or message one of your other Claude Code sessions (cross-session; v2.1.224+) | No |
 | `SendUserFile` | Sends a generated file to the user's device | No |
 | `ShareOnboardingGuide` | Uploads `ONBOARDING.md`, returns a share link | Yes |
