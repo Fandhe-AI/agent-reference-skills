@@ -220,7 +220,7 @@ app.once("ready", |event| {
 });
 ```
 
-Events emitted from Rust with the [`Emitter`](https://docs.rs/tauri/2/tauri/trait.Emitter.html) functions are delivered to Rust listeners as well, so you can also use events to communicate between different parts of your Rust code:
+Events emitted from Rust with the [`Emitter`](https://docs.rs/tauri/2/tauri/trait.Emitter.html) functions are delivered to Rust listeners as well, so you can also use events to communicate between different parts of your Rust code (`tauri::Emitter` and `tauri::Listener` must be in scope):
 
 ```rust
 app.listen("job-finished", |event| {
