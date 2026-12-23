@@ -10,8 +10,10 @@ source: https://developers.cloudflare.com/agents/model-context-protocol/apis/age
 
 `McpAgent` requires `@modelcontextprotocol/sdk` (an optional peer of `agents`); keep the SDK v1 `McpServer` import (an SDK v2 server cannot run inside `McpAgent`).
 
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
 ```sh
-npm i agents @modelcontextprotocol/sdk@1.32.1 zod
+npm i agents @modelcontextprotocol/sdk@1.32.2 zod
 ```
 
 ```ts
@@ -122,6 +124,7 @@ Override `protected getRpcTransportOptions() { return { timeout: 120000 }; }` to
 
 ## Notes
 
+- Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
 - State resets after the session ends: each client session is its own `McpAgent` instance, so a reconnecting client starts with fresh state.
 - Hibernation (WebSocket Hibernation) is on by default. Streamable HTTP survives the roughly 5-minute edge idle-stream watchdog: POST streams are always kept alive; GET listen streams recover via `Last-Event-ID` when an `EventStore` is configured (otherwise a 25-second `: keepalive` comment frame is sent). `DurableObjectEventStore` is exported from `agents/mcp`.
 - Legacy elicitation: call `this.server.server.elicitInput({ mode: "form" | "url", ... }, { relatedRequestId: extra.requestId })` inside a tool handler. Results are `accept`, `decline`, or `cancel`; form `content` appears only on accepted forms. Never request secrets via form mode; URL mode URLs must not contain secrets, personal data, or pre-authenticated URLs, should be HTTPS in production, and must be bound to the authenticated user. Not all clients implement elicitation; provide a fallback.
