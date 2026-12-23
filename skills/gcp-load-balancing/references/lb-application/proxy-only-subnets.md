@@ -25,6 +25,8 @@ Replace `SUBNET_PURPOSE` with `REGIONAL_MANAGED_PROXY` or `GLOBAL_MANAGED_PROXY`
 
 The VPC network must be custom subnet mode (`--subnet-mode custom`) with `--enable-ula-internal-ipv6`.
 
+A dual-stack proxy-only subnet is needed to send IPv6 traffic to dual-stack or IPv6-only (Preview) backends of regional internal, regional external and cross-region Application Load Balancers and proxy Network Load Balancers.
+
 ```bash
 gcloud compute networks subnets create NEW_PROXY_ONLY_SUBNET_NAME \
    --purpose=SUBNET_PURPOSE \
@@ -134,6 +136,7 @@ No downtime; takes effect nearly instantly.
 - Subnet creation is a Compute Engine / VPC resource; the full flag list is in the `gcp-compute` skill (official reference: https://docs.cloud.google.com/sdk/gcloud/reference/compute/networks/subnets/create). Subnets in general are in the `gcp-networking` skill.
 - The source also shows Console steps.
 - Source: https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets (dual-stack proxy-only subnet, retrieved 2026-12-24)
 
 ## Related
 

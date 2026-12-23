@@ -171,6 +171,8 @@ dig TXT _cloud-eoips.googleusercontent.com | grep -Eo 'ip4:[^ ]+' | cut -d':' -f
 - Source inconsistency: the health check source ranges above (global external and classic: `35.191.0.0/16` only) differ from the hybrid NEG page (https://docs.cloud.google.com/load-balancing/docs/negs/hybrid-neg-concepts, retrieved 2026-11-17), which says "The ranges to be allowed are: `35.191.0.0/16` and `130.211.0.0/22`". `130.211.0.0/22` is also a documented GFE request source range here. When hybrid NEGs are backends, allow both ranges.
 - Source inconsistency: the load balancer overview page (https://docs.cloud.google.com/load-balancing/docs/features, retrieved 2026-11-17) lists TLS early data without a mode qualifier and Service Extensions for all Application Load Balancers, and lists custom headers as "Only global and regional modes"; this page scopes TLS early data to global external and classic, says Service Extensions are not available on classic, and says classic configures custom headers on the backend service or bucket. This page follows the https page text for those cells.
 - Source: https://docs.cloud.google.com/load-balancing/docs/https (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- IPv6 to backends (regional external Application Load Balancer): the backend subnet can be `IPV4_ONLY`, `IPV4_IPV6` or `IPV6_ONLY` (IPv6-only, Preview). Sending IPv6 to backends requires a dual-stack (`IPV4_IPV6`) proxy-only subnet and a dual-stack or `IPV6_ONLY` backend subnet with `ipv6-access-type` `EXTERNAL`.
+- Source: https://docs.cloud.google.com/load-balancing/docs/https (backend IP versions, retrieved 2026-12-24)
 
 ## Related
 

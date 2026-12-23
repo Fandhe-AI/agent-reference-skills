@@ -90,6 +90,8 @@ Check the scheme, region and tier in the output (see table below). After creatio
 - The source also shows a Console flow for identifying the mode.
 - Source inconsistency: the session affinity advice says to "use the `RATE` or `CONNECTION` balancing mode" instead of `UTILIZATION`, but the same source lists only `CONNECTION` and `UTILIZATION` as balancing modes for internal proxy Network Load Balancer backends, so only `CONNECTION` applies here.
 - Source: https://docs.cloud.google.com/load-balancing/docs/tcp/internal-proxy (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- IPv6 to backends (regional and cross-region internal proxy Network Load Balancer): the backend subnet can be `IPV4_ONLY`, `IPV4_IPV6` or `IPV6_ONLY` (IPv6-only, Preview). Sending IPv6 to backends requires a dual-stack (`IPV4_IPV6`) proxy-only subnet and a dual-stack or `IPV6_ONLY` backend subnet with `ipv6-access-type` `INTERNAL`.
+- Source: https://docs.cloud.google.com/load-balancing/docs/tcp/internal-proxy (backend IP versions, retrieved 2026-12-24)
 
 ## Related
 

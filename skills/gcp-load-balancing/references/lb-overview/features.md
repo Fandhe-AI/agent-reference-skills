@@ -53,7 +53,7 @@ gcloud compute backend-services list
 | Serverless backends | App Int and Ext |
 | Self-managed Kubernetes and GKE | App; Pass (Pass Ext regional only) |
 | Dual-stack backends | All; App Ext and Proxy Ext global and regional only; Pass Ext global and regional |
-| IPv6-only backends | Pass Int; Pass Ext global and regional |
+| IPv6-only backends | App Int (Preview); App Ext global and regional (Preview); Proxy Int (Preview); Proxy Ext global and regional (Preview); Pass Int; Pass Ext global and regional |
 
 ### Health checks
 
@@ -181,6 +181,9 @@ gcloud compute backend-services list
 - Source inconsistency: this page lists Service Extensions for both internal and external Application Load Balancers without a mode qualifier, but the Service Extensions overview (https://docs.cloud.google.com/service-extensions/docs/lb-extensions-overview, retrieved 2026-11-17) says "Extensions aren't supported on classic Application Load Balancers".
 - Source inconsistency: this page lists custom request and response headers (configured on the backend service) as "Only global and regional modes", but the external Application Load Balancer page (https://docs.cloud.google.com/load-balancing/docs/https, retrieved 2026-11-17) says classic is "Configured on the backend service or backend bucket" and regional external is "Configured in the URL map".
 - Source: https://docs.cloud.google.com/load-balancing/docs/features (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- The `DENY_BY_DEFAULT` action of authorization policies isn't supported on global external Application Load Balancers (see [auth-policy-overview.md](../lb-traffic-management/auth-policy-overview.md)).
+- Source: https://docs.cloud.google.com/load-balancing/docs/features (IPv6-only backends row, retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/load-balancing/docs/auth-policy/auth-policy-overview (retrieved 2026-12-24)
 
 ## Related
 

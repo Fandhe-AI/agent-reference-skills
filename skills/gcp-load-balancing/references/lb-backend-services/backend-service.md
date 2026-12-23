@@ -114,7 +114,7 @@ gcloud compute backend-services update my-backend-service \
 |---|---|
 | Backend service timeout | Default 30 s; range 1 - 2,147,483,647 s. Application LBs: request/response timeout. Proxy Network LBs: idle time before the proxy closes the connection. Passthrough: ignored. Cloud Service Mesh proxyless gRPC: `timeoutSec` unsupported, use `maxStreamDuration` |
 | Session affinity default | `NONE` = 5-tuple hash (source IP, source port, destination IP, destination port, protocol); best effort only |
-| IP address selection policy (proxy LBs) | Only IPv4; Prefer IPv6 (happy eyeballs fallback to IPv4); Only IPv6 (IPv4-only backends become unhealthy and clients get HTTP `503`) |
+| IP address selection policy (proxy LBs) | Only IPv4; Prefer IPv6 (happy eyeballs fallback to IPv4); Only IPv6 (IPv4-only backends become unhealthy and clients get HTTP `503`). IPv6-only backends (Preview) need Only IPv6 or Prefer IPv6 |
 | Backend subsetting, regional internal Application LB (Preview) | Not supported by cross-region internal Application LB; requires session affinity `NONE`; `--subsetting-policy` and `--session-affinity` both default to `NONE` and only one can be changed at a time; toggling breaks existing connections |
 | Backend subsetting, internal passthrough Network LB | Without subsetting, up to 250 backend instances or endpoints; only 5-tuple session affinity; Packet Mirroring unsupported; toggling breaks existing connections; no charge |
 
@@ -139,6 +139,8 @@ gcloud compute backend-services update my-backend-service \
 - Corrected from the official docs: the source spells the in-flight balancing mode `IN-FLIGHT` in some places (the mode list and "use the `RATE`, `IN-FLIGHT`, or `CONNECTION` balancing modes") and `IN_FLIGHT` in others (the balancing mode tables and the in-flight section); this page uses `IN_FLIGHT` throughout. The source also writes the target capacity parameter as `max-flight-requests-per-endpoint` once; this page uses `max-in-flight-requests-per-endpoint`, the form used in the source's in-flight section.
 - Source inconsistency: the SHORT / LONG traffic duration tables in the source list "Application Load Balancer" backends without a classic exception, but the in-flight section says "Application Load Balancers (except classic Application Load Balancers) and Cloud Service Mesh backends with a long traffic duration setting can use the `IN_FLIGHT` balancing mode". The exception is applied above.
 - Source: https://docs.cloud.google.com/load-balancing/docs/backend-service (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- IPv6-only backends (Preview, global, regional and cross-region Application and proxy Network Load Balancers, not classic): set `ipAddressSelectionPolicy` to `IPV6_ONLY` or `PREFER_IPV6`; with the default `IPV4_ONLY` they are marked unhealthy and receive no traffic. Only VM instance groups and `GCE_VM_IP_PORT` zonal NEGs support them.
+- Source: https://docs.cloud.google.com/load-balancing/docs/ipv6 (load balancer support and limitations, retrieved 2026-12-24)
 
 ## Related
 

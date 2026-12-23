@@ -48,6 +48,7 @@ https://storage.googleapis.com/STORAGE_BUCKET/FILENAME
 | Google-managed SSL certificates | Can be used when Cloud CDN is enabled. |
 | Google Cloud Armor | Two policy types: edge security policies (applied to Cloud CDN-enabled origins, apply to all traffic before CDN lookup) and backend security policies (enforced only for dynamic content, cache misses, or other requests destined for the origin). |
 | Service Extensions | Plugins on global external Application Load Balancers run on the request path or response path, pre-cache, and can influence how content is cached. |
+| Image optimization (GA) | Transforms images at the edge with the `imop` query parameter; global external Application Load Balancers only (see configure-image-optimization.md). |
 | GKE Gateway | Cache behavior is defined with `GCPHTTPFilter` resources attached to `HTTPRoute` resources (cache modes and TTL settings). |
 | Global Front End (Preview) | Combines Cloud CDN, global external Application Load Balancers, Google Cloud Armor and Service Extensions under the Global Front End Enterprise billing tier. Cloud CDN can still use standalone pricing. |
 
@@ -61,11 +62,15 @@ https://storage.googleapis.com/STORAGE_BUCKET/FILENAME
 - Google Cloud Armor and Service Extensions detail pages: Cloud Armor is covered by the `gcp-security` skill; Service Extensions is in this skill.
 - The source also shows Console steps and figures that are omitted here. Pricing is not copied; see https://cloud.google.com/cdn/pricing.
 - Source: https://docs.cloud.google.com/cdn/docs/overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/cdn/docs/imageoptimization (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/cdn/docs/release-notes (2026-12-02, retrieved 2026-12-24)
 
 ## Related
 
 - [choose-cdn-product.md](./choose-cdn-product.md)
 - [caching.md](./caching.md)
+- [configure-image-optimization.md](./configure-image-optimization.md)
+- [image-opt-supportedops.md](./image-opt-supportedops.md)
 - [using-cache-modes.md](./using-cache-modes.md)
 - [using-cache-keys.md](./using-cache-keys.md)
 - [cache-invalidation-overview.md](./cache-invalidation-overview.md)
