@@ -54,6 +54,11 @@ gcloud access-context-manager perimeters describe integrationPerimeter
 | Call REST Endpoint task |
 | Cloud function task |
 | Send email task |
+| Secret Manager - Access task |
+| Workflows - Execute task |
+| All other tasks for Google Cloud services |
+
+Tasks for Google Cloud services rely on the **Call REST Endpoint** task and do not work when VPC Service Controls is enabled.
 
 ## Notes
 
@@ -63,7 +68,7 @@ gcloud access-context-manager perimeters describe integrationPerimeter
 - Corrected from the official docs: the create command was shown as `gcloud access-context-manager perimeters create  \ --title=PERIMETER_TITLE --resources=projects/PROJECT_ID --restricted-services=integrations.googleapis.com \` (no `PERIMETER` positional argument, which the gcloud 593.0.0 SYNOPSIS requires, and a trailing `\`). The gcloud help describes `--resources` as "currently only projects, in the form projects/<projectnumber>".
 - Corrected from the official docs: the update command was shown as `gcloud access-context-manager perimeters update integrationPerimeter` followed by an unjoined `--set-egress-policies=vpcsc-egress.yaml` line (missing `\`).
 - `perimeters create`, `update` and `describe` also take `--policy=POLICY` (the access policy ID); per the gcloud help it is set automatically only if the current account belongs to an organization with exactly one access policy. Add it to the commands above otherwise.
-- Source: https://docs.cloud.google.com/application-integration/docs/vpc-service-controls (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/vpc-service-controls (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

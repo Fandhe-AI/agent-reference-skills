@@ -43,7 +43,7 @@ local str2 = f.extVar("inputVar2"); // Access integration input variable "Inputs
 - When creating an integration, the service-account option appears only if integration governance is enabled for the selected region; the Regions list shows only provisioned regions.
 - An error handling strategy for the task specifies the action to take if the task fails due to a temporary error (https://docs.cloud.google.com/application-integration/docs/error-handling-strategy). Usage limits for the task: https://docs.cloud.google.com/application-integration/docs/quotas#usage-limits.
 - Omitted: the legacy-ticket-system example (Diagram-mode screenshots only) and the Console click-paths, which are summarized above.
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-transformer-script-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-data-transformer-script-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
