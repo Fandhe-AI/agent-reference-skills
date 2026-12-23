@@ -13,7 +13,7 @@ nemoclaw list
 nemoclaw my-assistant status
 ```
 
-Create `news-sources.yaml` (news digest source allowlist):
+Create `news-sources.yaml` (news digest source allowlist). `tls: skip` does not disable certificate verification; it makes the OpenShell proxy relay the encrypted connection without inspecting it:
 
 ```yaml
 preset:
@@ -96,10 +96,17 @@ tar czf - -C ~/nemoclaw-projects/my-app . \
   | nemoclaw "$SANDBOX_NAME" exec --stdin -- bash -lc 'mkdir -p /sandbox/project && tar xzf - -C /sandbox/project'
 ```
 
-After the agent finishes, pull the results back into the same host copy (this overwrites the files there):
+After the agent finishes, pull the results into a new directory and compare them with the host copy before you replace it.
+
+Adapted (not in the official docs): the README extracts over `~/nemoclaw-projects/my-app`, which overwrites files there and keeps files that the agent deleted or renamed; a new directory and a `diff` step were added.
 
 ```bash
-nemoclaw "$SANDBOX_NAME" exec -- bash -lc 'cd /sandbox/project && tar czf - .' | tar xzf - -C ~/nemoclaw-projects/my-app
+mkdir ~/nemoclaw-projects/my-app-result && \
+  nemoclaw "$SANDBOX_NAME" exec -- bash -lc 'cd /sandbox/project && tar czf - .' | tar xzf - -C ~/nemoclaw-projects/my-app-result
+```
+
+```bash
+diff -r ~/nemoclaw-projects/my-app ~/nemoclaw-projects/my-app-result
 ```
 
 Remove a custom endpoint: preview with `--dry-run`, then apply:
@@ -135,6 +142,8 @@ openshell policy get "$SANDBOX_NAME" --full
 - Sandbox `chmod` only prevents accidental writes: the `sandbox` user owns the files and can change the mode. A kernel-enforced write boundary requires a custom OpenShell `filesystem_policy` at sandbox creation
 - Coordinate with other sandbox operators so the policy does not change between preview and apply
 - The `--stdin` flag of `nemoclaw exec` forwards the tar archive from the host into the sandbox
+- The playbook uses both `policy-add` and `policy add` for the same operation
+- Adapted from the official docs: results are pulled into a new directory and compared with `diff -r` instead of being extracted over the host copy.
 - Adapted from the official docs: shell variables in the commands were double-quoted to prevent word splitting and globbing.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-nemoclaw-applications/README.md (commit c2de3ce, 2026-12-18)
 

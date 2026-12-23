@@ -75,8 +75,10 @@ Before continuing, confirm that no partitions on the target SSD are mounted, and
 
 Warning: this command permanently erases the selected SSD. Verify the device path and PSID before running it. Replace `<PSID>` with the PSID from the SSD label, using uppercase letters and no spaces or dashes:
 
+Adapted (not in the official docs): the placeholder is quoted, because the shell reads a bare `<PSID> /dev/nvme0` as redirections.
+
 ```
-sudo ./sedutil-cli --yesIreallywanttoERASEALLmydatausingthePSID <PSID> /dev/nvme0
+sudo ./sedutil-cli --yesIreallywanttoERASEALLmydatausingthePSID "<PSID>" /dev/nvme0
 ```
 
 Wait for `INFO: revertTper completed successfully`. `NOT_AUTHORIZED` means the PSID was entered incorrectly: verify it on the label and run the command again. For any other error, stop and investigate. After the reset succeeds, shut down the live environment, download the latest recovery media for your device, create a recovery USB, and re-image the system. Founders Edition follows the recovery process on this page; other manufacturers' systems use that manufacturer's media and instructions.
@@ -86,6 +88,7 @@ Wait for `INFO: revertTper completed successfully`. `NOT_AUTHORIZED` means the P
 - Creating the bootable USB drive completely erases its existing contents; back up data beforehand.
 - Use wired USB keyboards for UEFI navigation; some Bluetooth keyboards do not function during this phase.
 - Applies only to Founders Edition hardware.
+- Adapted from the official docs: the `"<PSID>"` placeholder in the `sedutil-cli` command was quoted.
 - Source: https://docs.nvidia.com/dgx/dgx-spark/system-recovery.html (retrieved 2026-12-23)
 - Recovery restores factory state and erases the internal SSD. To repair the installed system or back up files without erasing the SSD, see [System Repair](./boot-repair.md).
 
