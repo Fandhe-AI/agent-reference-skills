@@ -20,3 +20,4 @@
 | Which File Does What? | A one-page map of the markdown files that shape the agent… | [which-file-does-what.md](./which-file-does-what.md) |
 | Windows (Native) Guide | Hermes runs natively on Windows 10 and 11 without WSL, Cygwin, or Docker… | [windows-native.md](./windows-native.md) |
 | Windows (WSL2) Guide | Running Hermes Agent on Windows through WSL2: setup, filesystem access… | [windows-wsl-quickstart.md](./windows-wsl-quickstart.md) |
+| Hermes Mobile | Connect the Hermes Mobile app to your self-hosted Hermes gateway over Tailscale Serve or Cloudflare Tunnel with Nous Portal OAuth and end-to-end encrypted push notifications. | [mobile.md](./mobile.md) |
