@@ -162,6 +162,7 @@ export default {
 - Corrected from the official docs: the API reference lists `trimFunction` as `boolean` but tells you to pass the `autoTrimTools` helper, so it is documented here as a callback function; the exact parameter and return types are not stated on the page. https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/api-reference/
 - Corrected from the official docs: the troubleshooting page showed `...` placeholders that are not valid TypeScript; the second snippet is a complete composition of its documented options.
 - `@hf/nousresearch/hermes-2-pro-mistral-7b` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Both have the function calling property. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
+- Adapted from the official docs: the example ID in the options table is the listed `@cf/zai-org/glm-4.7-flash`; the official docs still name `@hf/nousresearch/hermes-2-pro-mistral-7b` there.
 
 ## Related
 
