@@ -51,12 +51,13 @@ Templates:
 - Package managers: npm (Expo Build default if **package-lock.json**), Yarn 1 (**yarn.lock**), Yarn 2+ (uses `nodeLinker: node-modules` in **.yarnrc.yml**; on Expo Build set `corepack: true` in the build profile of **eas.json** and pin `packageManager` in **package.json**), pnpm (`nodeLinker: hoisted` by default in **pnpm-workspace.yaml**; SDK 54 and later support isolated installations, so the setting can be deleted), Bun (see the Using Bun guide).
 - Migrating between package managers requires manually carrying out the extra configuration, including for Expo Services.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
+- The official page on main commit 6c77f16 adds a `--cocoapods` option and says `--no-install` also skips setting up Swift Package Manager; `--cocoapods` is not in the published `create-expo` 5.1.11 build, so neither change is included above.
 - Versions checked 2026-12-23 (`create-expo-app` 5.0.0); page content as of the 2026-12-10 fetch (modificationDate: November 17, 2026).
 
 ```yaml
 nodeLinker: node-modules
 ```
-- Source: https://docs.expo.dev/more/create-expo/ (docs/pages/more/create-expo.mdx at main commit baaa7e6 (retrieved 2026-12-10)); the docs now say "Expo Build" / "Expo Services" (formerly "EAS"). The `--template default@sdk-58` flag and the SDK 58 transition note were removed from the official commands.
+- Source: https://docs.expo.dev/more/create-expo/ (docs/pages/more/create-expo.mdx at main commit 6c77f16 (retrieved 2026-12-23)); the docs now say "Expo Build" / "Expo Services" (formerly "EAS"). The `--template default@sdk-58` flag and the SDK 58 transition note were removed from the official commands.
 
 ## Related
 

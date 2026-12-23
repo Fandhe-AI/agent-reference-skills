@@ -42,7 +42,7 @@ Commands:
 | `npx expo config` | Evaluate app config; `--full`, `--json`, `-t, --type` (`public`, `prebuild`, `introspect`). |
 | `npx expo install <pkg>` | Install packages at versions compatible with the project's `react-native`. `--check` (non-zero exit in CI), `--fix`, `--bun/--npm/--pnpm/--yarn`, pass-through args after `--`. |
 | `npx expo customize` | Generate default config files: **babel.config.js**, **webpack.config.js**, **metro.config.js**, **tsconfig.json**. |
-| `npx expo serve` | Serve the exported web build locally (see the export / API Routes guides). |
+| `npx expo serve <dir>` | Host the production server locally (help text of `@expo/cli` 58.1.27); `--port <number>` sets the port. |
 | `npx expo command:ps` / `command:events` | SDK 58 and later. List command sessions and read their events (see below). |
 | `register` / `login` / `whoami` / `logout` | Authentication, shared with EAS CLI; used to code-sign manifests. |
 

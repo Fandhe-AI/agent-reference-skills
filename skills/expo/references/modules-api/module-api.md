@@ -381,7 +381,7 @@ export default function MainView() {
 - Distinct from the apple-swift skill (Swift language and Apple SDKs) and the android-architecture skill (Android app architecture); this page only covers the Expo Modules DSL built on them.
 - This page covers the module definition DSL (Expo Modules API 1.0). Expo Modules API 2.0 requires SDK 59 or later and is not covered here.
 - Source modificationDate: November 23, 2026 (fetched 2026-12-10).
-- Source: https://docs.expo.dev/modules/module-api/ (docs/pages/modules/module-api.mdx at main commit baaa7e6 (retrieved 2026-12-10)).
+- Source: https://docs.expo.dev/modules/module-api/ (docs/pages/modules/module-api.mdx at main commit 6c77f16 (retrieved 2026-12-23)).
 
 ## Related
 

@@ -195,7 +195,7 @@ npx expo logout
 
 Credentials are shared between Expo CLI and EAS CLI.
 
-## Serve the exported web build
+## Host the production server locally
 
 ```sh
 npx expo serve
