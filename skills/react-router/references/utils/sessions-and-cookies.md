@@ -42,7 +42,7 @@ export { getSession, commitSession, destroySession };
 | `session.has(key)` | Check if a key exists |
 | `session.set(key, value)` | Set a value |
 | `session.flash(key, value)` | Set a one-time value (cleared after next read) |
-| `session.unset(key)` | Remove a value |
+| `session.unset(key)` | Remove the regular and flashed values for the key (8.5.3+) |
 
 ### Login / Logout Pattern
 
@@ -161,6 +161,7 @@ export const cookie = createCookie("user-prefs", {
 - When multiple nested route loaders run in parallel, be careful with `session.flash()` and `session.unset()` to avoid race conditions where one loader clears data before another reads it
 - Available in **Framework Mode** and **Data Mode** only (not Declarative Mode)
 - 8.5.1 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.1/packages/react-router/CHANGELOG.md), [PR #15639](https://github.com/remix-run/react-router/pull/15639)): `destroySession` skips `deleteData` when the session has no ID
+- 8.5.3 ([CHANGELOG](https://github.com/remix-run/react-router/blob/react-router@8.5.5/CHANGELOG.md), [PR #15811](https://github.com/remix-run/react-router/pull/15811)): `session.unset()` removes both regular and flashed values for the given key. The official docs still say pending flash values are not removed
 
 ## Related
 

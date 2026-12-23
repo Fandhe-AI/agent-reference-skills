@@ -90,7 +90,7 @@ async function matchRSCServerRequest({
 | opts.generateResponse | `(match, { onError, temporaryReferences }) => Response` | Uses your `renderToReadableStream` to generate a `Response` encoding the `unstable_RSCPayload`. |
 | opts.loadServerAction | `LoadServerActionFunction` | Your `react-server-dom-xyz/server` `loadServerAction`, used to load a server action by ID. |
 | opts.clientVersion | `string` | A version derived from the client build output, used to detect stale clients during lazy route discovery. |
-| opts.onError | `(error: unknown) => void` | Called with any errors that occur during request processing. |
+| opts.onError | `(error: unknown) => void` | Called with any errors that occur during request processing. Defaults to logging errors with `console.error` unless the request was aborted. |
 | opts.request | `Request` | The request to match against. |
 | opts.requestContext | `RouterContextProvider` | Instance created per request, passed to actions, loaders and middleware. |
 | opts.routeDiscovery | `RouteDiscovery` | Route discovery configuration, determining how the router discovers new routes during navigations. |
@@ -103,7 +103,7 @@ Returns a `Response` that contains the RSC data for hydration.
 - Data Mode only. Experimental (`unstable_`): subject to breaking changes in minor/patch releases; watch release notes closely.
 - Treat every React Server Function as a public endpoint. Server Functions are not inherently associated with a route. Any route middleware that runs is selected from the URL used to call a Server Function, but the client controls both the Server Function identifier and the URL. Perform all access control checks within each Server Function, or use a route action for middleware-driven access control.
 - Docs example for `decodeFormState` omits its import; it comes from your `react-server-dom-xyz/server`.
-- Source: https://reactrouter.com/api/rsc/matchRSCServerRequest (docs/api/rsc/matchRSCServerRequest.md at tag react-router@8.5.1: https://github.com/remix-run/react-router/blob/react-router@8.5.1/docs/api/rsc/matchRSCServerRequest.md)
+- Source: https://reactrouter.com/api/rsc/matchRSCServerRequest (docs/api/rsc/matchRSCServerRequest.md at tag react-router@8.5.5: https://github.com/remix-run/react-router/blob/react-router@8.5.5/docs/api/rsc/matchRSCServerRequest.md)
 
 ## Related
 

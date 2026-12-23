@@ -43,3 +43,4 @@ useRouteLoaderData("app")
 
 - [useLoaderData](./useLoaderData.md) — access loader data for the current route only
 - [useMatches](./useMatches.md) — access all matched routes and their data
+- [unstable_useRoute](./useRoute.md) — read `handle`, `loaderData`, and `actionData` by route ID
