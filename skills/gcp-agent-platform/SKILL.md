@@ -70,6 +70,7 @@ skills/gcp-agent-platform/
       aiplatform-1.md ... aiplatform-6.md
       automl.md automlrecommendations.md cloudaicompanion-1.md cloudaicompanion-2.md
       datalabeling.md geminicloudassist-1.md ... geminicloudassist-4.md
+      agentgateway.md agentidentity.md agentregistry.md businessaicode.md generativelanguage.md iamconnectors.md mcp.md
       geminicodeassistmanagement.md ml.md seclm.md vectorsearch.md
     overview-setup-sdk/              # 11 ページ
     text-generation-structured-output/  # 3 ページ
