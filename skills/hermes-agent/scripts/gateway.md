@@ -135,6 +135,8 @@ tail -f ~/.hermes/logs/gateway.log
 sudo loginctl enable-linger $USER
 ```
 
+`hermes gateway install` は先に `sudo` なしで `loginctl enable-linger` を試みる。上のコマンドは、権限不足などで有効にできなかったと表示された場合にのみ実行する。
+
 ## Termux でのバックグラウンド実行
 
 ```bash

@@ -103,7 +103,7 @@ Type `/` to open the autocomplete dropdown. Commands are case-insensitive.
 | `/model` | Show or change the current model |
 | `/tools` | List available tools |
 | `/skills browse` | Browse the skills hub |
-| `/bg <prompt>` (also `/background`) | Run a separate background session |
+| `/bg <prompt>` | Run a separate background session |
 | `/btw <question>` | Ask a side question without interrupting the current conversation |
 | `/status` | Session info followed by a local Session recap block (no LLM call) |
 | `/context [all]` | Context-usage breakdown by category (`all` adds per-skill and per-toolset costs) |
@@ -200,7 +200,7 @@ The first 3 turns and last 20 turns are preserved; middle content is summarized.
 Run isolated prompts as separate daemon threads without blocking the foreground session.
 
 ```
-/background Analyze the logs in /var/log and summarize any errors from today
+/bg Analyze the logs in /var/log and summarize any errors from today
 ```
 
 | Property | Behavior |
