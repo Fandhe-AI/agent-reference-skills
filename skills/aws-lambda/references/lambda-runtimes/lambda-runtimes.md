@@ -134,6 +134,7 @@ aws lambda list-functions --function-version ALL --region {{us-east-1}} --output
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-02): the source page has no code, so the AWS CLI command of the runtime deprecation page that lists the functions using a given runtime identifier is shown here, because it applies the runtime identifiers (such as `nodejs24.x`) that this page lists.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- Node.js 27 in the upcoming runtimes list is as published on the source page (checked in both the Markdown twin and the HTML page on 2026-12-24). It does not conflict with the long-term support (LTS) rule stated in the same section: starting with Node.js 27, every Node.js release line is promoted to LTS, and the LTS start of 27.x is 2027-10-20 (Node.js Release working group, https://github.com/nodejs/Release, retrieved 2026-12-24).
 
 ## Related
 

@@ -232,6 +232,7 @@ For continuous monitoring and alarms, you can also use [Amazon CloudWatch Contri
 - Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-update.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Omitted: 1 image(s) (figures and screenshots); sentences that refer to them are kept, and the figures are not reproduced.
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
+- The CloudWatch Logs Insights queries are as written on the source page: their patterns expect no space after the colon (for example `"type":"platform.initStart"`), while the `platform.initStart` event examples on the page are shown as indented JSON. The queries were not run. If the log events in your log group have a space after the colon, the patterns need to allow it.
 
 ## Related
 
