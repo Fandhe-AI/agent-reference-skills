@@ -28,6 +28,7 @@ session = client.beta.sessions.create(agent=agent.id, environment_id=environment
 
 ## Notes
 
+- Code in a `limited` cloud sandbox cannot create or update vaults or vault credentials through the Claude API (errors reach sandboxes in stages from 2026-12-14). Do not archive or delete them from the sandbox to replace them (see [Claude API restrictions](./limited-sandbox-api-calls.md)).
 - `environment_variable` credentials are not yet supported with self-hosted sandboxes, and substitution is outbound-only (a client that exchanges the secret for a session token receives that token unredacted in the sandbox).
 - `networking.allowed_hosts` on a credential controls which hosts get the secret substituted, not which hosts are reachable — the destination must also be allowed at the environment level.
 - MCP credential matching: normalized `mcp_server_url` comparison against the agent's declared `mcp_servers[].url`; no match falls back to unauthenticated connection; first vault with a match wins when multiple `vault_ids` are passed.

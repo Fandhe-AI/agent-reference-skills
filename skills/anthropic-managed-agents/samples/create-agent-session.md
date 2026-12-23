@@ -53,6 +53,7 @@ with client.beta.sessions.events.stream(session.id) as stream:
 
 ## Notes
 
+- In a `limited` cloud sandbox, the Claude API rejects some calls from sandbox code (see `references/environments/limited-sandbox-api-calls.md`).
 - The `agent_toolset_20260401` tool type enables the full set of pre-built agent tools (bash, file operations, web search, and more).
 - Open the event stream before sending the user message to avoid a race condition where early events are missed.
 - The session flow is: provision sandbox → run agent loop → run tools inside the sandbox → stream events → go idle (`session.status_idle`) when nothing more to do.

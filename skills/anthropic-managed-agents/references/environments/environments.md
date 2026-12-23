@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/environments / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/environments / last verified: 2026-12-23 -->
 
 # Cloud environment setup
 
@@ -9,9 +9,13 @@ Environments define the sandbox configuration where an agent runs. Create one, t
 ```python
 environment = client.beta.environments.create(
     name="python-dev",
-    config={"type": "cloud", "networking": {"type": "unrestricted"}},
+    config={
+        "type": "cloud",
+        "networking": {"type": "limited", "allow_package_managers": True},
+    },
 )
-session = client.beta.sessions.create(agent=agent.id, environment_id=environment.id)
+
+print(f"Environment ID: {environment.id}")
 ```
 
 ## Options / Props
@@ -60,6 +64,7 @@ Cloud sandboxes include common language runtimes, databases, and command-line to
 
 ## Notes
 
+- With `limited` networking, listing `api.anthropic.com` in `allowed_hosts` does not allow every Claude API call: some calls from the sandbox are rejected (see [Claude API restrictions](./limited-sandbox-api-calls.md)).
 - Environments persist until archived/deleted and are not versioned — keep your own record of config changes to know which config a session used.
 - For production, use `limited` networking with an explicit `allowed_hosts` list (least privilege).
 - `allow_mcp_servers` scope, two separate contracts: (1) MCP host check: while `false`, session creation (and a session update that changes `mcp_servers`) is rejected with 400 if a declared MCP server's host is not in `allowed_hosts`; `true` turns this check off. (2) Sandbox reachability: the Secure deployment guide says it opens no host to code in the sandbox, because Managed Agents connects to MCP servers from Anthropic's servers, while the Environments page describes it as allowing outbound access to agent-configured MCP endpoints beyond `allowed_hosts`. The official pages word this differently and do not reconcile it; the Secure deployment guide recommends the default `false` with each MCP server host you operate or trust listed in `allowed_hosts` (each listed host is also open to code in the sandbox).
@@ -67,7 +72,7 @@ Cloud sandboxes include common language runtimes, databases, and command-line to
 - A request from the sandbox on port 80 or 443 refused because its host is not allowed gets a 403 naming the blocked host. Files, memory stores, and GitHub repositories attached to the session stay available under `limited` networking.
 - Network access is granted per host, not per operation: the sandbox can send any request (including `git push` and package publishing) to an allowed host. If the agent processes untrusted input, set the `bash` tool's permission policy to `always_ask` or `auto`.
 - Risks of `unrestricted` networking: the agent can change things on external sites, nothing pauses these requests by default (the agent toolset's default policy is `always_allow`), anything in the sandbox can leave it, and fetched content can steer the agent (prompt injection). The safety blocklist is not an allowlist.
-- API-created environments default to `unrestricted` networking; sandboxes provisioned through Claude Studio default to `limited`.
+- API-created environments default to `unrestricted` networking; the Claude Console form for creating an environment starts with **Limited** selected and nothing else allowed. Set `networking` explicitly in API requests.
 
 ## Related
 
