@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/sessions/create, /list, /retrieve, /update, /delete, /archive, /events/list, /events/send, /events/stream, /resources/add, /resources/list, /resources/retrieve, /resources/update, /resources/delete, /threads/list, /threads/retrieve, /threads/archive, /threads/events/list, /threads/events/stream / last verified: 2026-12-10 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # Sessions API
 
@@ -31,7 +31,7 @@ A `session` is a running instance of an `agent`: it holds conversation state, mo
 ```bash
 curl https://api.anthropic.com/v1/sessions \
   -H 'Content-Type: application/json' \
-  -H 'anthropic-version: 2023-06-01' \
+  -H 'anthropic-version: 2026-10-21' \
   -H 'anthropic-beta: managed-agents-2026-04-01' \
   -H "X-Api-Key: $ANTHROPIC_API_KEY" \
   -d '{
@@ -61,7 +61,7 @@ curl https://api.anthropic.com/v1/sessions \
 
 | Name | Type | Description |
 |------|------|-------------|
-| `model.id` | `BetaManagedAgentsModel` (e.g. `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, ...) or string | Model powering the agent |
+| `model.id` | `BetaManagedAgentsModel` (e.g. `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-sonnet-5`, `claude-opus-5`, `claude-sonnet-4-6`, ...) or string | Model powering the agent |
 | `model.effort` | `"low"\|"medium"\|"high"\|"xhigh"\|"max"` or `{type: <level>}` | Reasoning depth vs latency tradeoff; invalid combos rejected at create |
 | `model.speed` | `"standard"\|"fast"` | `fast` = faster output tokens at premium price; not all models support it. Fast mode on Claude Opus 4.8 was removed on 2026-11-30 (see `../getting-started/migration.md`) |
 | `tools[].type` | `"agent_toolset_20260401"` \| `"mcp_toolset"` \| `"custom"` | Built-in toolset, MCP-server toolset, or client-executed custom tool |

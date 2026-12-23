@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/deployments/create.md, https://platform.claude.com/docs/en/api/beta/deployments/list.md, https://platform.claude.com/docs/en/api/beta/deployments/retrieve.md, https://platform.claude.com/docs/en/api/beta/deployments/update.md, https://platform.claude.com/docs/en/api/beta/deployments/archive.md, https://platform.claude.com/docs/en/api/beta/deployments/pause.md, https://platform.claude.com/docs/en/api/beta/deployments/unpause.md, https://platform.claude.com/docs/en/api/beta/deployments/run.md, https://platform.claude.com/docs/en/api/beta/deployment_runs/list.md, https://platform.claude.com/docs/en/api/beta/deployment_runs/retrieve.md / last verified: 2026-10-17 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/deployments/create.md, https://platform.claude.com/docs/en/api/beta/deployments/list.md, https://platform.claude.com/docs/en/api/beta/deployments/retrieve.md, https://platform.claude.com/docs/en/api/beta/deployments/update.md, https://platform.claude.com/docs/en/api/beta/deployments/archive.md, https://platform.claude.com/docs/en/api/beta/deployments/pause.md, https://platform.claude.com/docs/en/api/beta/deployments/unpause.md, https://platform.claude.com/docs/en/api/beta/deployments/run.md, https://platform.claude.com/docs/en/api/beta/deployment_runs/list.md, https://platform.claude.com/docs/en/api/beta/deployment_runs/retrieve.md / last verified: 2026-10-17 (`anthropic-version` header updated 2026-12-23) -->
 
 # Deployments API
 
@@ -22,7 +22,7 @@ A `deployment` binds an `agent` to everything needed to run it autonomously: an 
 ```http
 curl https://api.anthropic.com/v1/deployments \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d '{

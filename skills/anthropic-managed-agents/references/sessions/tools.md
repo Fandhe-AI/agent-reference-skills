@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/managed-agents/tools / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/managed-agents/tools / last verified: 2026-12-10 (model IDs updated 2026-12-23) -->
 
 # Tools
 
@@ -9,7 +9,7 @@ Built-in tools Claude uses autonomously within a session, plus custom user-defin
 ```python
 agent = client.beta.agents.create(
     name="Coding Assistant",
-    model="claude-opus-5",
+    model="claude-opus-5-6",
     tools=[
         {
             "type": "agent_toolset_20260401",

@@ -1,4 +1,4 @@
-<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-12-10 -->
+<!-- source: https://platform.claude.com/docs/en/api/beta/agents/create.md, https://platform.claude.com/docs/en/api/beta/agents/list.md, https://platform.claude.com/docs/en/api/beta/agents/retrieve.md, https://platform.claude.com/docs/en/api/beta/agents/update.md, https://platform.claude.com/docs/en/api/beta/agents/archive.md, https://platform.claude.com/docs/en/api/beta/agents/versions/list.md / last verified: 2026-12-10 (`anthropic-version` header and model IDs updated 2026-12-23) -->
 
 # Agents API
 
@@ -18,11 +18,11 @@ Managed Agents `agent` resource: reusable agent configurations (model, system pr
 ```http
 curl https://api.anthropic.com/v1/agents \
     -H 'Content-Type: application/json' \
-    -H 'anthropic-version: 2023-06-01' \
+    -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: managed-agents-2026-04-01' \
     -H "X-Api-Key: $ANTHROPIC_API_KEY" \
     -d "{
-          \"model\": \"claude-sonnet-4-6\",
+          \"model\": \"claude-opus-5-5\",
           \"name\": \"My First Agent\",
           \"description\": \"A general-purpose starter agent.\",
           \"system\": \"You are a general-purpose agent that can research, write code, run commands, and use connected tools to complete the user's task end to end.\",
