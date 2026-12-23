@@ -42,7 +42,7 @@ Pricing: Pro/Max/Ultra get 3 free runs (one-time, don't refresh). After free run
 ## Notes
 
 - Team and Enterprise plans need Claude Code v2.1.321+, access to cloud sessions and usage credits turned on for the organization (earlier versions run a local review). Claude Code also refuses ultrareview while the organization's **Allow self-hosted environments** setting is on, and it needs feature-flag fetching.
-- 2.1.352 (changelog): the folder trust question in `claude ultrareview` is a menu that starts on No.
+- 2.1.352 (changelog): the folder trust question in `claude ultrareview` is a menu that starts on No. The ultrareview page still shows it as `Trust <folder>? [y/N]` (see the workspace trust item below); the two disagree.
 - Alias `/ultrareview` is available once ultrareview is enabled for the account.
 - A review typically takes 5 to 15 minutes (the previous version of this page said 15–25) and runs as a background task; track/stop with `/tasks`. Stopping a review archives the cloud session and returns no partial findings.
 - Workspace trust: `claude ultrareview` asks `Trust <folder>? [y/N]`; answering `n`, pressing Enter or Ctrl-C exits 1. Where it can't ask (CI, output sent to a file) it exits with `Error: Workspace not trusted`; append `--trust-workspace` (v2.1.309+) to trust the folder for that run, or set `CLAUDE_CODE_DISABLE_ULTRAREVIEW_TRUST_CHECK=1` (2.1.309: `claude ultrareview` now requires workspace trust). With `CI` set it refuses an untrusted folder at once instead of asking (2.1.314), and 2.1.314 made `/ultrareview` check workspace trust before it runs git, as the subcommand does. To review an untrusted PR, run `claude ultrareview <PR number> --trust-workspace` from a branch you trust; the PR is cloned in the cloud.

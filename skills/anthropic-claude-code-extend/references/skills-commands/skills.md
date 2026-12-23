@@ -66,7 +66,7 @@ Frontmatter fields (all optional; only `description` recommended):
 
 Outside Claude Code (claude.ai uploads, Skills API, `package_skill.py`), only `name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools` are valid — any other field is a hard packaging error.
 
-String substitutions available in skill content: `$ARGUMENTS`, `$ARGUMENTS[N]` / `$N` (`N` is one digit from 2.1.347), `$name` (from `arguments`), `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFORT}`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`.
+String substitutions available in skill content: `$ARGUMENTS`, `$ARGUMENTS[N]` / `$N` (from 2.1.347 `$N` takes one digit only; use `$ARGUMENTS[10]` for later arguments), `$name` (from `arguments`), `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFORT}`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`.
 
 ## Notes
 
