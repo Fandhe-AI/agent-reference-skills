@@ -84,7 +84,7 @@ There you go! You can now extend your tests to cover more scenarios.
 
 Two different things can go wrong, and this flag only touches one of them.
 
-An exception inside one of **your tools** is not a protocol failure. It becomes a normal result with `is_error=True` (and if it was a `ToolError`, the model reads your message). `raise_exceptions` doesn't change that: with or without it, `call_tool` returns the same `is_error=True` result. There's a whole page on it: **[Handling errors](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/handling-errors.md)**.
+An exception inside one of **your tools** is not a protocol failure. It becomes a normal result with `is_error=True` (and if it was a `ToolError`, the model reads your message). `raise_exceptions` doesn't change that: with or without it, `call_tool` returns the same `is_error=True` result. There's a whole page on it: **[Handling errors](../py-servers/handling-errors.md)**.
 
 A failure **outside** a tool body is different. On the connection `Client(mcp)` gives you, the server sanitises it into a generic `"Internal server error"` before the client sees it. You should never leak the details of an unexpected crash to a remote caller. In a test that is exactly what you *don't* want, and it is what `raise_exceptions=True` changes: your test sees the real message instead of the sanitised one.
 

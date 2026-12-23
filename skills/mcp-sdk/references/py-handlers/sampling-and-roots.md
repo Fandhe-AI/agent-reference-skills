@@ -76,7 +76,7 @@ async def catalog_folder(roots: Annotated[ListRootsResult, Resolve(workspace_roo
 - The injected `ListRootsResult` carries a list of `Root`s: a `file://` URI and an optional display name.
 - The gate is the same as for sampling: without a declared `roots` capability the call fails with `-32021` instead of sending the request.
 
-On the other side of the wire, the client answers both requests with the callbacks it already has: `sampling_callback` and `list_roots_callback`, covered in **[Client callbacks](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/callbacks.md)**.
+On the other side of the wire, the client answers both requests with the callbacks it already has: `sampling_callback` and `list_roots_callback`, covered in **[Client callbacks](../py-client/callbacks.md)**.
 
 ### On 2025-era connections
 

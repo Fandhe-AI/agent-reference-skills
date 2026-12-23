@@ -6,7 +6,7 @@ source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/clie
 
 A **client middleware** is an async function that wraps the requests and notifications your `Client` sends. Use one to log, approve or retry every call, including the calls that an agent framework makes with your client.
 
-It works on MCP messages, so it is the same on every transport. To set HTTP headers, see **[Client transports](./transports.md#bring-your-own-httpx2asyncclient)**. For servers, see **[Middleware](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/middleware.md)**.
+It works on MCP messages, so it is the same on every transport. To set HTTP headers, see **[Client transports](./transports.md#bring-your-own-httpx2asyncclient)**. For servers, see **[Middleware](../py-advanced/middleware.md)**.
 
 ## Signature / Usage
 
@@ -152,7 +152,7 @@ if __name__ == "__main__":
 - Retry only requests that are safe to repeat. The server may have run the tool before the connection dropped, so retrying `order_book` could order two books.
 - Don't retry `subscriptions/listen`, because the subscriber wouldn't know that it missed events.
 
-The first middleware in the list is the outermost: it sees the request first and the result last. With `middleware=[ask_first, retry]`, a retry doesn't ask the user again. **[Middleware order](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/extension-points.md#middleware-order)** lists every step.
+The first middleware in the list is the outermost: it sees the request first and the result last. With `middleware=[ask_first, retry]`, a retry doesn't ask the user again. **[Middleware order](../py-advanced/extension-points.md#middleware-order)** lists every step.
 
 ### Caching
 
@@ -185,7 +185,7 @@ To read the notifications your client *receives*, use a **[callback](./callbacks
 ## Related
 
 - [Client transports](./transports.md)
-- [Middleware](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/middleware.md)
+- [Middleware](../py-advanced/middleware.md)
 - [Multi-round-trip requests](../py-handlers/multi-round-trip.md)
 - [The Client](./overview.md)
-- [Extension points](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/extension-points.md)
+- [Extension points](../py-advanced/extension-points.md)

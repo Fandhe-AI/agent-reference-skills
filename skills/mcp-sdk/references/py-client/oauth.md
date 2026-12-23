@@ -15,7 +15,7 @@ Pass `auth=` to `Client` and the SDK handles the token for you. What you pass de
 | A token from somewhere else | [`BearerAuth`](#a-token-you-already-have) |
 | A web application with many users | [`OAuthApp`](./oauth-many-users.md) |
 
-This page is the client side. To protect your own server, see **[Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)**.
+This page is the client side. To protect your own server, see **[Authorization](../py-run/authorization.md)**.
 
 ## Signature / Usage
 
@@ -336,7 +336,7 @@ To choose scopes or change a step, see **[Customising OAuth](./oauth-customising
 ## Related
 
 - [OAuth for many users](./oauth-many-users.md)
-- [Authorization](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/authorization.md)
+- [Authorization](../py-run/authorization.md)
 - [Migrating from OAuthClientProvider](./oauth-migration.md)
 - [Multi-round-trip requests](../py-handlers/multi-round-trip.md)
 - [Troubleshooting](../py-get-started/troubleshooting.md)
