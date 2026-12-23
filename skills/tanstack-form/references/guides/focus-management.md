@@ -71,6 +71,8 @@ export default function App() {
 
 Without `querySelector`, keep refs to the inputs yourself.
 
+Adapted (not in the official docs): the number held in the form is converted to and from the string that `TextInput` uses.
+
 ```tsx
 import { useRef } from 'react'
 import { Text, View, TextInput, Button, Alert } from 'react-native'
@@ -127,8 +129,12 @@ export default function App() {
                 marginTop: 8,
                 padding: 8,
               }}
-              onChangeText={(val) => field.handleChange(Number(val))}
-              value={field.state.value}
+              onChangeText={(val) =>
+                field.handleChange(val.trim() === '' ? NaN : Number(val))
+              }
+              value={
+                Number.isNaN(field.state.value) ? '' : String(field.state.value)
+              }
             />
           </View>
         )}
@@ -148,6 +154,7 @@ export default function App() {
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/focus-management.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Adapted: the official React Native code passes the number `field.state.value` to `TextInput`'s string `value` and calls `Number(val)`, which turns a blank input into `0`. Here a blank or non-numeric input is stored as `NaN` (rejected by `z.number()`) and shown as an empty string. Because the state is a number, partial input such as `-` is not kept; see [React Native](./react-native.md).
 - The DOM version relies on `aria-invalid` being set on the input.
 - In the React Native version the index in `fields.current` must be maintained manually so that it reflects which fields are rendered and in what order.
 

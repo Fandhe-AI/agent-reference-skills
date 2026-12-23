@@ -10,6 +10,8 @@ TanStack Form is headless and works with component libraries such as Mantine, Ma
 
 ### Mantine
 
+Adapted (not in the official docs): the text input is controlled with `value`.
+
 ```tsx
 import { TextInput, Checkbox } from '@mantine/core'
 import { useForm } from '@tanstack/react-form'
@@ -38,7 +40,7 @@ export default function App() {
           name="name"
           children={({ state, handleChange, handleBlur }) => (
             <TextInput
-              defaultValue={state.value}
+              value={state.value}
               onChange={(e) => handleChange(e.target.value)}
               onBlur={handleBlur}
               placeholder="Enter your name"
@@ -66,6 +68,8 @@ export default function App() {
 
 ### Material UI
 
+Adapted (not in the official docs): the text field is controlled with `value`.
+
 ```tsx
 <Field
   name="name"
@@ -75,7 +79,7 @@ export default function App() {
         id="filled-basic"
         label="Filled"
         variant="filled"
-        defaultValue={state.value}
+        value={state.value}
         onChange={(e) => handleChange(e.target.value)}
         onBlur={handleBlur}
         placeholder="Enter your name"
@@ -174,6 +178,7 @@ With the closed `Checkbox` component:
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/ui-libraries.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Adapted: the official Mantine and Material UI examples pass `defaultValue={state.value}`. An uncontrolled input does not follow `form.reset()` or programmatic value changes, so the displayed text can differ from the submitted value; both examples use `value={state.value}` here.
 - Destructure only what the component needs (`state.value`, `handleChange`, `handleBlur`), because component prop types differ slightly from the field object.
 - shadcn/ui and Chakra UI checkboxes use `onCheckedChange` instead of `onChange`. Chakra passes `details.checked`, which can be `"indeterminate"`; `!!` coerces it to a boolean.
 - The Mantine example renders `state.values` without subscribing; use `form.Subscribe` or `useSelector` to keep such a preview current. See [Reactivity](./reactivity.md).
