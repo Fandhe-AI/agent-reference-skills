@@ -29,6 +29,7 @@ data class User(
 - Table and column names are case-insensitive in SQLite.
 - Room requires public fields or getter/setter access; Kotlin data classes are recommended.
 - Composite primary key example: `@Entity(primaryKeys = ["firstName", "lastName"])`.
+- Source: https://developer.android.com/training/data-storage/room/defining-data (retrieved 2026-12-23)
 
 ## Related
 
