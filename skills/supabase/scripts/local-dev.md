@@ -44,10 +44,10 @@ npx supabase start --network-id local-network
 ## 特定サービスを除外して起動
 
 ```sh
-supabase start --exclude studio,imgproxy,inbucket
+supabase start --exclude studio,imgproxy,mailpit
 ```
 
-除外可能なサービス: `auth`, `realtime`, `storage`, `edge-runtime`, `studio`, `imgproxy`, `inbucket`, `postgrest`, `pgbouncer`
+除外可能なサービス（stack 無効時）: `gotrue`, `realtime`, `storage-api`, `imgproxy`, `kong`, `mailpit`, `postgrest`, `postgres-meta`, `studio`, `edge-runtime`, `logflare`, `vector`, `supavisor`。stack 有効時の名前は `rest`, `auth`, `realtime`, `storage`, `functions`, `studio`, `mail`, `analytics`, `pooler`。
 
 ## 実験的 stack コマンドの有効化（config.toml）
 
@@ -61,10 +61,10 @@ stack = true
 ## 実験的 stack コマンドの有効化（環境変数）
 
 ```sh
-export SUPABASE_EXPERIMENTAL_STACK=1
+export SUPABASE_EXPERIMENTAL_STACK_ENABLED=1
 ```
 
-`config.toml` が無いディレクトリではこちらを使う。環境変数が config より優先される。`SUPABASE_EXPERIMENTAL_STACK=0` で 1 セッションのみ無効化できる。
+`config.toml` が無いディレクトリではこちらを使う。環境変数が config より優先される。旧名 `SUPABASE_EXPERIMENTAL_STACK` は deprecated。`SUPABASE_EXPERIMENTAL_STACK_ENABLED=0` で 1 セッションのみ無効化できる。
 
 ## stack コマンドの確認
 
@@ -102,13 +102,9 @@ supabase stack destroy --stack test --yes
 supabase stop
 ```
 
-## データをバックアップして停止
+## 停止とデータの扱い
 
-```sh
-supabase stop --backup
-```
-
-次回 `supabase start` 時にデータが復元される。stack 有効時は `--no-backup` / `--project-id` が使えず、データ削除は `supabase stack destroy` を使う。
+`supabase stop` は既定でデータを残し、次回の `supabase start` で使える。stack 有効時は `--no-backup` / `--project-id` が使えず、データ削除は `supabase stack destroy` を使う。
 
 ## 状態と接続情報の確認
 
@@ -136,13 +132,9 @@ supabase link --project-ref <project-ref>
 
 `<project-ref>` は Supabase Dashboard の URL または `supabase projects list` で確認できる。
 
-## パスワード付きでリンク
-
-```sh
-supabase link --project-ref <project-ref> --password <db-password>
-```
-
 ## 環境変数でパスワードを指定してリンク
+
+`link --password` は deprecated で無視される。
 
 ```sh
 export SUPABASE_DB_PASSWORD=<db-password>

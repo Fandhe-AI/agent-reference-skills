@@ -38,13 +38,13 @@ supabase projects create "<project-name>" \
 ## プロジェクトの API キー確認
 
 ```sh
-supabase projects api-keys --project-ref <project-ref>
+supabase projects api-keys --remote=<project-ref>
 ```
 
 ## プロジェクトの削除
 
 ```sh
-supabase projects delete --ref <project-ref>
+supabase projects delete <project-ref>
 ```
 
 > **警告**: プロジェクトが完全に削除される。この操作は元に戻せない。
@@ -91,7 +91,17 @@ supabase secrets set --env-file .env.production
 supabase secrets unset <NAME>
 ```
 
+## 全シークレットの削除対象を確認
+
+```sh
+supabase secrets unset --all --dry-run
+```
+
+名前を指定しない削除には `--all` が必須（`SUPABASE_` 以外の全件）。
+
 ## Storage ファイル一覧の表示
+
+`storage` コマンドはローカルが既定。リモートを対象にするときは末尾に `--remote`（または `--remote=<project-ref>`）を付け、非対話の書き込みでは `--yes` も要る。
 
 ```sh
 supabase storage ls ss:///<bucket-name>/

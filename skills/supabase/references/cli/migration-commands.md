@@ -20,7 +20,7 @@ supabase migration new <name>
 
 | 引数 | 説明 |
 |------|------|
-| `name` | マイグレーション名（スネークケース推奨） |
+| `name` | マイグレーション名（スネークケース推奨）。`/` と `\` を含む名前は拒否される（3.7.0 以降） |
 
 ### 使用例
 
@@ -163,18 +163,13 @@ supabase migration fetch [flags]
 
 | フラグ | 説明 |
 |-------|------|
-| `--db-url <url>` | Fetches migrations from the database specified by the connection string (must be percent-encoded). v3 で deprecated（v4 で削除）。 |
-| `--linked` | Fetches migration history from the linked project.（既定: true）v3 で deprecated（v4 で削除）。 |
-| `--local` | Fetches migration history from the local database.（既定: false）v3 で deprecated（v4 で削除）。 |
-| `--project-ref <ref>` | Project ref of the Supabase project.（TS 実装のみの上書きフラグ）v3 で deprecated（v4 で削除）。 |
+| `--remote[=<ref\|branch\|url>]` | 指定したリモート DB の履歴から取得（省略時はローカル DB） |
 
 ### Notes
 
-- v3 公式 CLI リファレンスはフラグ表を載せていない。上記 deprecated は v3 の横断的な記述（`--linked` / `--local` / `--project-ref` / `--db-url` は v4 で削除、`--remote` を使用）に基づく。v3 では `supabase pull` が `config pull` / `db pull` / `migration fetch` / `functions download` をまとめて実行する
-
-- `--project-ref` は CLI v2.121.0 のソース（`fetch.command.ts`）で "TS-only override of the linked project ref" とコメントされており、公式 CLI リファレンス（llms/cli.txt）にはフラグ表が無い
-- 公式 CLI リファレンスの記載は説明文と `supabase migration fetch [flags]` のみ
-- v3 の対象指定（ローカル / リモート、`--remote` の要否）は公式で未確認
+- 対象はローカル DB が既定。`--db-url` / `--linked` / `--local` / `--project-ref` は deprecated（v4 で削除）
+- v3 では `supabase pull` が `config pull` / `db pull` / `migration fetch` / `functions download` をまとめて実行する
+- Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）。フラグは `supabase@3.8.0` の `migration fetch -h` で確認
 
 ## supabase migration repair
 
@@ -188,20 +183,20 @@ supabase migration repair
 
 | フラグ | 説明 |
 |-------|------|
-| `--remote` | リモートの履歴を修復（CLI v3） |
+| `--remote[=<ref\|branch\|url>]` | リモートの履歴を修復（ローカルが既定） |
 | `--yes` | 確認プロンプトを承認（非対話・JSON・agent 実行では必須） |
 | `--status <status>` | マイグレーションのステータスを設定（`applied`, `reverted`） |
-| `--version <version>` | 対象のマイグレーションバージョン |
+| `<version...>` | 対象のマイグレーションバージョン（位置引数） |
 | `--password <password>` | DB パスワード |
 
 ### 使用例
 
 ```bash
 # リモートのマイグレーション履歴を「適用済み」に修正
-supabase migration repair --remote --status applied --version 20240101120000
+supabase migration repair 20240101120000 --status applied --remote
 
 # リモートのマイグレーション履歴を「未適用」に修正
-supabase migration repair --remote --status reverted --version 20240103150000
+supabase migration repair 20240103150000 --status reverted --remote
 ```
 
 ### ユースケース

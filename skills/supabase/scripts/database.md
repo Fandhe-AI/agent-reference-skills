@@ -32,6 +32,8 @@ supabase migration fetch
 
 ## マイグレーションのロールバック
 
+対象はローカル DB が既定。`--remote` を付けるとリモートの migration を巻き戻すため、対象を確かめてから実行する。
+
 ```sh
 supabase migration down
 ```
@@ -39,13 +41,15 @@ supabase migration down
 ## 複数件のロールバック
 
 ```sh
-supabase migration down --count 3
+supabase migration down --last 3
 ```
 
 ## マイグレーション履歴の修復
 
+対象 version は位置引数。非対話の実行では `--yes` が必要。
+
 ```sh
-supabase migration repair --remote --yes --status applied --version <timestamp>
+supabase migration repair <timestamp> --status applied --remote
 ```
 
 ## マイグレーションの統合

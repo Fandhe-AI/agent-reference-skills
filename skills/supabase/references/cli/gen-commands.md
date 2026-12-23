@@ -3,7 +3,7 @@
 ## Signature / Usage
 
 ```bash
-supabase gen types typescript [flags]
+supabase gen types [<language>] [flags]
 ```
 
 詳細は以下の節に記載する。
@@ -22,9 +22,11 @@ supabase gen types typescript
 |-------|------|
 | `--remote` | リモート（リンク済みプロジェクト）から型生成（CLI v3）。`--remote=<ref>` で別プロジェクト、`--remote=<url>` で DB URL を指定 |
 | `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`）。名前を指定したスキーマが出力に無いと v3.2.0 以降は stderr に警告する |
-| `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `json`、既定 `typescript`。CLI 3.6.0 の `gen types -h` で確認） |
+| `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `csharp` / `json`、既定 `typescript`）。位置引数 `<language>` でも指定できる |
+| `--csharp-namespace <name>` | C# 型の namespace。既定はカレントの唯一の `.csproj` の `<RootNamespace>.Database` |
+| `--query-timeout <duration>` | DB クエリの最大タイムアウト（既定 `15s`） |
 | `--swift-access-control <internal\|public>` | Swift 型のアクセス制御（既定 `internal`） |
-| `--swift-typegen-source <version\|branch\|sha\|path>` | supabase-swift のどこから typegen をビルドするか。省略時は最寄りの `Package.resolved` の pin。`SUPABASE_TYPEGEN` と `PATH` フォールバックは v3.3.0 で削除。初回は Swift ツールチェーンが要りビルドに数分かかる |
+| `--swift-typegen-source <version\|branch\|sha\|path>` | 実行する `supabase-typegen` の指定。supabase-swift の版は検証済みの prebuilt binary をダウンロードし、branch / 完全な commit SHA / ローカル checkout はソースからビルドする。省略時は最寄りの `Package.resolved` の pin、無ければ最新の 3.x リリース |
 | `--linked` | deprecated（v3、v4 で削除）。`--remote` を使用 |
 | `--local` | deprecated（v3、v4 で削除）。v3 ではローカルが既定のため no-op |
 | `--db-url <url>` | deprecated（v3、v4 で削除）。`--remote=<url>` を使用 |
@@ -259,7 +261,7 @@ jobs:
 
 ## Notes
 
-- `supabase gen types --lang <lang>` は CLI 3.6.0 のヘルプにある形で、本ページの `gen types typescript` は v2 系の書き方。どちらも実測は 3.6.0 の `gen types -h`（`typescript` サブコマンドの有無は未確認）
+- 言語は位置引数（`gen types typescript`）か `--lang` で指定する（CLI 3.8.0 の `gen types -h`、取得日 2026-12-24）。`typegen` の C# 出力は 3.7.0 で追加: https://github.com/supabase/cli/releases/tag/v3.7.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.3.0（Swift 型生成の変更）、v3.2.0（`--schema` の警告、`RETURNS TABLE` / Postgres 14 の型の改善）、取得日 2026-12-10
 
 ## Related

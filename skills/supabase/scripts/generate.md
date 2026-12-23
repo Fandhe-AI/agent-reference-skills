@@ -36,6 +36,12 @@ supabase gen types typescript --remote="postgresql://postgres:<password>@<host>:
 supabase gen types typescript --schema public,auth > src/types/database.types.ts
 ```
 
+## C# 型定義の生成（CLI 3.7.0 以降）
+
+```sh
+supabase gen types csharp --csharp-namespace <Namespace> > Database.cs
+```
+
 ## JWT 署名鍵の生成
 
 ```sh
