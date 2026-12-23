@@ -79,6 +79,35 @@ gcloud compute firewall-rules create allow-msdtc-ingress-from-cloudsql \
     --priority=1000
 ```
 
+In these firewall rules, replace:
+
+- `NETWORK`: the VPC network that the Cloud SQL instances use.
+- `ALLOCATED_RANGE`: the IP address range allocated for private services access, for example `10.20.0.0/16`.
+- `CLIENT_IP_ADDRESSES`: comma-separated internal IP addresses of the client VMs that coordinate distributed transactions, each with a `/32` suffix, for example `10.128.0.10/32`.
+- `INSTANCE_IP_ADDRESSES`: comma-separated private IP addresses of the participating Cloud SQL instances, each with a `/32` suffix, for example `10.20.0.5/32,10.20.0.6/32`.
+
+For client-coordinated transactions without Managed Microsoft AD, publish each client name in a private Cloud DNS zone and share the zone with Cloud SQL:
+
+```bash
+gcloud dns managed-zones create msdtc-clients \
+    --dns-name="REGION.msdtc-vpc-psa.goog." \
+    --networks=NETWORK \
+    --visibility=private \
+    --description="MSDTC client computers"
+
+gcloud dns record-sets create "CLIENT_NAME.REGION.msdtc-vpc-psa.goog." \
+    --zone=msdtc-clients \
+    --type=A \
+    --ttl=300 \
+    --rrdatas=CLIENT_IP
+
+gcloud services peered-dns-domains create msdtc-clients \
+    --network=NETWORK \
+    --dns-suffix="REGION.msdtc-vpc-psa.goog."
+```
+
+Here `REGION` is the region of the instances, `NETWORK` is the short network name (a full resource path makes `peered-dns-domains create` fail with a 404 error), `CLIENT_NAME` is the client's computer name in lowercase as returned by `hostname`, and `CLIENT_IP` is its private IP address.
+
 ## Options / Props
 
 | Item | Detail |
@@ -88,6 +117,7 @@ gcloud compute firewall-rules create allow-msdtc-ingress-from-cloudsql \
 | Participants | All in the same region and the same VPC network |
 | High availability | The configuration is applied to primary and standby, so MSDTC keeps working after a failover |
 | Machine name | Participants are identified by `SELECT SERVERPROPERTY('MachineName');`, not by the instance name or IP address |
+| Name resolution | Every participant must be able to resolve every other participant's machine name. Cloud SQL maintains the records for its instances; a client computer outside Cloud SQL must publish its name in a private Cloud DNS zone shared with Cloud SQL (Active Directory DNS with Managed Microsoft AD) |
 | RPC auth mode | `msdtcRpcAuthMode` must be set explicitly to `TURN_OFF_RPC_SECURITY` (gcloud `turn-off-rpc-security`); any other mode fails |
 
 ## Notes
@@ -102,7 +132,7 @@ gcloud compute firewall-rules create allow-msdtc-ingress-from-cloudsql \
 - Organizations that don't allow unauthenticated MSDTC can block it with a custom organization policy constraint.
 - There's no additional charge for enabling MSDTC.
 - Source: https://docs.cloud.google.com/sql/docs/sqlserver/about-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the gcloud commands)
+- Source: https://docs.cloud.google.com/sql/docs/sqlserver/configure-msdtc (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the gcloud commands and placeholder definitions)
 - Source: https://docs.cloud.google.com/sql/docs/release-notes (retrieved 2026-12-24; CC BY 4.0; the December 15, 2026 GA entry)
 
 ## Related

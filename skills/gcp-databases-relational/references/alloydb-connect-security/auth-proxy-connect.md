@@ -188,7 +188,7 @@ const createTcpPool = async config => {
 | `--port INITIAL_PORT_NUMBER` | Starting local port; default `5432`, incremented by one per additional instance. |
 | `--address LOCAL_LISTENER_ADDRESS` | Listener address; default `127.0.0.1`. |
 | `--auto-iam-authn` | Authenticate automatically; works only for the database user matching the IAM account running the proxy. |
-| `--psc` | Connect to a Private Service Connect instance (needs an endpoint and DNS resolution of the instance name). |
+| `--psc` | Connect to a Private Service Connect instance (needs an endpoint and resolution of the instance's DNS name). |
 | `--public-ip` | Connect to the instance's public IP (Public IP must be enabled; no authorized network entry needed). |
 | `--disable-built-in-telemetry` | Opt out of connection and network health metrics reported to the `alloydb.googleapis.com` metric prefix. |
 | `--gcloud-auth` | Use `gcloud auth login` credentials; not recommended. |
@@ -199,7 +199,7 @@ Requirements:
 
 | Requirement | Detail |
 |-------------|--------|
-| Network path | Private services access: VPC visibility (in-VPC host, or external network via Cloud VPN / Dedicated Interconnect / Partner Interconnect). PSC: endpoint + DNS resolution of the instance name + `--psc`. Public IP: enabled + `--public-ip`. |
+| Network path | Private services access: VPC visibility (in-VPC host, or external network via Cloud VPN / Dedicated Interconnect / Partner Interconnect). PSC: endpoint + resolution of the instance's DNS name + `--psc`. Public IP: enabled + `--public-ip`. |
 | Outbound firewall | Port `5433` to instance IPs and port `443` to all IP addresses. |
 | Compute Engine host | Needs access scope `https://www.googleapis.com/auth/cloud-platform`. |
 | IAM roles | `roles/alloydb.client` and `roles/serviceusage.serviceUsageConsumer` (`roles/alloydb.admin` also provides the permissions). |

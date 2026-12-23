@@ -19,7 +19,7 @@ gcloud alloydb clusters create CLUSTER_ID \
     --enable-private-service-connect
 ```
 
-To connect through PSC, start the Auth Proxy with its `--psc` flag; the instance name `pscDnsName` needs to resolve to the endpoint IP (see DNS usage below for when a manual record is needed).
+To connect through PSC, start the Auth Proxy with its `--psc` flag; the instance's DNS name (`pscDnsName`) needs to resolve to the endpoint IP (see DNS usage below for when a manual record is needed).
 
 ## Options / Props
 
