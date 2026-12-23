@@ -54,7 +54,7 @@ export default function App() {
 ## Notes
 
 - The default export (`Rive`) is a drop-in component for simple use cases; use `useRive` for advanced control.
-- `@rive-app/react-webgl2`: enable the draft `WEBGL_shader_pixel_local_storage` Chrome extension to get full performance benefits of the Rive Renderer. Browsers without it fall back to MSAA.
+- `@rive-app/react-webgl2` draws through an MSAA path by default; from web runtime 2.61.0 (`@rive-app/react-webgl2` 4.45.0 depends on it), the `WEBGL_shader_pixel_local_storage` path is used only on Apple silicon Macs (sources: https://rive.app/docs/runtimes/web/canvas-vs-webgl.md, fetched 2026-12-23; https://github.com/rive-app/rive-wasm/releases/tag/2.61.0).
 - Use `stateMachine` (singular). The props `stateMachines`, `animations` and `automaticallyHandleEvents` are deprecated.
 - The canvas sizes itself from its container; if nothing appears, give the parent element a defined width and height.
 - Property hooks run after load, so the first frame renders with the file's shipped data even with `autoplay: false`. To set values before the first render, use the `rive` instance passed to the `onRiveReady` callback of `useRive`.
