@@ -104,17 +104,13 @@ With the OAuth 2.0 and OpenID Connect (OIDC) tokens that an Amazon Cognito user 
 | OIDC relying party | Transform OIDC tokens into ID and access tokens | 
 | Social provider relying party | Transform ID tokens from Apple, Facebook, Amazon, or Google to your own ID and access tokens | 
 | Authentication frontend service | Sign up, manage, and authenticate users with managed login | 
-| API support for your own UI | Create, manage and authenticate users through authentication API requests in supported AWS SDKs¹ | 
-| Multi-factor authentication | Use SMS messages, TOTPs, or your user's device as an additional authentication factor¹ | 
-| Security monitoring & response | Secure against malicious activity and insecure passwords¹ | 
-| Customize authentication flows | Build your own authentication mechanism, or add custom steps to existing flows² | 
+| API support for your own UI | Create, manage and authenticate users through authentication API requests in supported AWS SDKs (unavailable to federated users) | 
+| Multi-factor authentication | Use SMS messages, TOTPs, or your user's device as an additional authentication factor (unavailable to federated users) | 
+| Security monitoring & response | Secure against malicious activity and insecure passwords (unavailable to federated users) | 
+| Customize authentication flows | Build your own authentication mechanism, or add custom steps to existing flows (unavailable to federated and managed login users) | 
 | Groups | Create logical groupings of users, and a hierarchy of IAM role claims when you pass tokens to identity pools | 
 | Customize tokens | Customize your ID and access tokens with new, modified, and suppressed claims | 
 | Customize user attributes | Assign values to user attributes and add your own custom attributes | 
-
-¹ Feature is unavailable to federated users.
-
-² Feature is unavailable to federated and managed login users.
 
 For more information about user pools, see [Create a new application in the Amazon Cognito console](https://docs.aws.amazon.com/cognito/latest/developerguide/getting-started-user-pools-application.html) and the [Amazon Cognito user pools API reference](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/).
 
@@ -146,32 +142,30 @@ For more information about identity pools, see [Getting started with Amazon Cogn
 
 | Feature | Description | User pools | Identity pools | 
 | --- |--- |--- |--- |
-| OIDC identity provider | Issue OIDC ID tokens to authenticate app users | ✓ |  | 
-| User directory | Store user profiles for authentication | ✓ |  | 
-| Authorize API access | Issue access tokens to authorize user access to APIs (including user profile self-service API operations), databases, and other resources that accept OAuth scopes | ✓ |  | 
-| IAM web identity authorization | Generate tokens that you can exchange with AWS STS for temporary AWS credentials |  | ✓ | 
-| SAML 2.0 service provider & OIDC identity provider | Issue customized OIDC tokens based on claims from a SAML 2.0 identity provider | ✓ |  | 
-| OIDC relying party & OIDC identity provider | Issue customized OIDC tokens based on claims from an OIDC identity provider | ✓ |  | 
-| OAuth 2.0 relying party & OIDC identity provider | Issue customized OIDC tokens based on scopes from OAuth 2.0 social providers like Apple and Google | ✓ |  | 
-| SAML 2.0 service provider & credentials broker | Issue temporary AWS credentials based on claims from a SAML 2.0 identity provider |  | ✓ | 
-| OIDC relying party & credentials broker | Issue temporary AWS credentials based on claims from an OIDC identity provider |  | ✓ | 
-| Social provider relying party & credentials broker | Issue temporary AWS credentials based on JSON web tokens from developer applications with social providers like Apple and Google |  | ✓ | 
-| Amazon Cognito user pool relying party & credentials broker | Issue temporary AWS credentials based on JSON web tokens from Amazon Cognito user pools |  | ✓ | 
-| Custom relying party & credentials broker | Issue temporary AWS credentials to arbitrary identities, authorized by developer IAM credentials |  | ✓ | 
-| Authentication frontend service | Sign up, manage, and authenticate users with managed login | ✓ |  | 
-| API support for your own authentication UI | Create, manage and authenticate users through API requests in supported AWS SDKs¹ | ✓ |  | 
-| MFA | Use SMS messages, TOTPs, or your user's device as an additional authentication factor¹ | ✓ |  | 
-| Security monitoring & response | Protect against malicious activity and insecure passwords¹ | ✓ |  | 
-| Customize authentication flows | Build your own authentication mechanism, or add custom steps to existing flows¹ | ✓ |  | 
-| User groups | Create logical groupings of users, and a hierarchy of IAM role claims when you pass tokens to identity pools | ✓ |  | 
-| Customize tokens | Customize your ID and access tokens with new, modified, and suppressed claims and scopes | ✓ |  | 
-| AWS WAF web ACLs | Monitor and control requests to your authentication front end with AWS WAF | ✓ |  | 
-| Customize user attributes | Assign values to user attributes and add your own custom attributes | ✓ |  | 
-| Unauthenticated access | Issue limited-access web identity credentials from AWS STS without authentication |  | ✓ | 
-| Role-based access control | Choose an IAM role for your authenticated user based on their claims, and configure your role trust to limit access to web identity users |  | ✓ | 
-| Attribute-based access control | Transform user claims into principal tags for your AWS STS temporary session, and use IAM policies to filter resource access based on principal tags |  | ✓ | 
-
-¹ Feature is not available to federated users.
+| OIDC identity provider | Issue OIDC ID tokens to authenticate app users | Yes ✓ | No | 
+| User directory | Store user profiles for authentication | Yes ✓ | No | 
+| Authorize API access | Issue access tokens to authorize user access to APIs (including user profile self-service API operations), databases, and other resources that accept OAuth scopes | Yes ✓ | No | 
+| IAM web identity authorization | Generate tokens that you can exchange with AWS STS for temporary AWS credentials | No | Yes ✓ | 
+| SAML 2.0 service provider & OIDC identity provider | Issue customized OIDC tokens based on claims from a SAML 2.0 identity provider | Yes ✓ | No | 
+| OIDC relying party & OIDC identity provider | Issue customized OIDC tokens based on claims from an OIDC identity provider | Yes ✓ | No | 
+| OAuth 2.0 relying party & OIDC identity provider | Issue customized OIDC tokens based on scopes from OAuth 2.0 social providers like Apple and Google | Yes ✓ | No | 
+| SAML 2.0 service provider & credentials broker | Issue temporary AWS credentials based on claims from a SAML 2.0 identity provider | No | Yes ✓ | 
+| OIDC relying party & credentials broker | Issue temporary AWS credentials based on claims from an OIDC identity provider | No | Yes ✓ | 
+| Social provider relying party & credentials broker | Issue temporary AWS credentials based on JSON web tokens from developer applications with social providers like Apple and Google | No | Yes ✓ | 
+| Amazon Cognito user pool relying party & credentials broker | Issue temporary AWS credentials based on JSON web tokens from Amazon Cognito user pools | No | Yes ✓ | 
+| Custom relying party & credentials broker | Issue temporary AWS credentials to arbitrary identities, authorized by developer IAM credentials | No | Yes ✓ | 
+| Authentication frontend service | Sign up, manage, and authenticate users with managed login | Yes ✓ | No | 
+| API support for your own authentication UI | Create, manage and authenticate users through API requests in supported AWS SDKs (unavailable to federated users) | Yes ✓ | No | 
+| MFA | Use SMS messages, TOTPs, or your user's device as an additional authentication factor (unavailable to federated users) | Yes ✓ | No | 
+| Security monitoring & response | Protect against malicious activity and insecure passwords (unavailable to federated users) | Yes ✓ | No | 
+| Customize authentication flows | Build your own authentication mechanism, or add custom steps to existing flows (unavailable to federated users) | Yes ✓ | No | 
+| User groups | Create logical groupings of users, and a hierarchy of IAM role claims when you pass tokens to identity pools | Yes ✓ | No | 
+| Customize tokens | Customize your ID and access tokens with new, modified, and suppressed claims and scopes | Yes ✓ | No | 
+| AWS WAF web ACLs | Monitor and control requests to your authentication front end with AWS WAF | Yes ✓ | No | 
+| Customize user attributes | Assign values to user attributes and add your own custom attributes | Yes ✓ | No | 
+| Unauthenticated access | Issue limited-access web identity credentials from AWS STS without authentication | No | Yes ✓ | 
+| Role-based access control | Choose an IAM role for your authenticated user based on their claims, and configure your role trust to limit access to web identity users | No | Yes ✓ | 
+| Attribute-based access control | Transform user claims into principal tags for your AWS STS temporary session, and use IAM policies to filter resource access based on principal tags | No | Yes ✓ | 
 
 ### Getting started with Amazon Cognito
 
@@ -223,8 +217,8 @@ To get started with AWS, you need an AWS account. There are two ways to sign up 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-getting-started-account-iam.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-getting-started-account-iam.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10): merged as "Getting started with AWS" (decision 2026-12-02).
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-getting-started-account-iam.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-getting-started-account-iam.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14): merged as "Getting started with AWS" (decision 2026-12-02).
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain-prefix.html (retrieved 2026-12-11): the source page has no code, so the prefix-domain URL form that managed login pages are served from (the pages that the sign-in-page descriptions of this overview refer to) is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); links to in-page anchors that have no heading in this skill page are written as absolute links to the source page; list markers `+` are written as `-`; the wording is unchanged.
