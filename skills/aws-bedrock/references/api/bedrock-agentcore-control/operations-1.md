@@ -977,6 +977,8 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 Request (`CreatePolicyEngineRequest`):
 
+Adapted (not in the official docs): the `policyInformationProviderConfiguration` row shows each valid provider ID and its display name on one line (`ID: display name`).
+
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `name` | string | body | yes | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The customer-assigned immutable name for the policy engine. This name identifies the policy engine and cannot be changed after creation. |
@@ -984,7 +986,7 @@ Request (`CreatePolicyEngineRequest`):
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy engine. |
 | `encryptionKeyArn` | string | body | no | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 | `tags` | map<string, string> | body | no | length 0..50 | A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment. |
-| `policyInformationProviderConfiguration` | map<string, [CreatePolicyInformationProviderConfiguration](shapes-5.md#createpolicyinformationproviderconfiguration)> | body | no | length 1..7 | The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (`when guardrails` or `unless guardrails`). Valid provider IDs:<br>CheckPoint<br>Check Point AI Guardrails<br>Netskope<br>Netskope AI Guardrails<br>PromptSecurity<br>Prompt Security<br>Rubrik<br>Rubrik Agent Cloud<br>Zscaler<br>Zscaler AI Guard<br>For more information about each provider, see [Supported providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers). Amazon Bedrock Guardrails (`BedrockGuardrails`) is a built-in provider on every policy engine. You can't include it in this map. |
+| `policyInformationProviderConfiguration` | map<string, [CreatePolicyInformationProviderConfiguration](shapes-5.md#createpolicyinformationproviderconfiguration)> | body | no | length 1..7 | The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (`when guardrails` or `unless guardrails`). Valid provider IDs:<br>CheckPoint: Check Point AI Guardrails<br>Netskope: Netskope AI Guardrails<br>PromptSecurity: Prompt Security<br>Rubrik: Rubrik Agent Cloud<br>Zscaler: Zscaler AI Guard<br>For more information about each provider, see [Supported providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers). Amazon Bedrock Guardrails (`BedrockGuardrails`) is a built-in provider on every policy engine. You can't include it in this map. |
 
 Response (`CreatePolicyEngineResponse`):
 
@@ -1482,6 +1484,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Adapted from the official docs: the model lists the valid provider IDs of `CreatePolicyEngineRequest.policyInformationProviderConfiguration` as a definition list (term: provider ID, description: display name); flattened into a table cell, the IDs and the display names cannot be told apart, so each pair is shown as `ID: display name`.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
