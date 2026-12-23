@@ -33,15 +33,18 @@ POST https://REGION_ID-dialogflow.googleapis.com/v3/projects/PROJECT_ID/location
 
 ## Notes
 
-- Models that typically have the best performance and broad regional serving capacity: `telephony_short` (best for telephony Dialogflow CX); `telephony` (best for Agent Assist; also good for telephony Dialogflow CX when advanced timeout-based end of speech sensitivity is enabled); `phone_call` (good for Agent Assist and telephony Dialogflow CX); `latest_short` (best for non-telephony Dialogflow CX); `command_and_search` (best for languages where other models aren't available).
+- Models that typically have the best performance and broad regional serving capacity: `telephony_short` (best for single-utterance telephony Dialogflow CX); `telephony` (best for telephony Agent Assist); `phone_call` (good for Agent Assist and telephony Dialogflow CX); `latest_short` (best for single-utterance non-telephony Dialogflow CX); `latest_long` (best for non-telephony Agent Assist); `command_and_search` (best for languages where other models aren't available). When you enable advanced timeout-based end of speech sensitivity or smart endpointing, `telephony` automatically replaces `telephony_short` and `latest_long` automatically replaces `latest_short`.
 - All available models are listed on the Speech-to-Text models page. Select a model suited to your domain that supports your agent language and speech features. If no model is specified, Dialogflow CX auto-selects one based on the audio configuration in API requests and agent settings.
 - To select Speech-to-Text V2 (`chirp_3`) in the Dialogflow CX console, your project requires access approval. High-volume production deployments also require an advance capacity review with your Google Cloud account team.
 - Dialogflow CX agents in `us-central1` route Speech-to-Text V2 traffic to the `us` multi-region endpoint, except for `chirp_2` requests. The single-region `chirp` model isn't available on that endpoint. For 8 kHz `MULAW` telephony audio, use `chirp_3`, `telephony`, or `telephony_short` instead of the broadband Speech-to-Text V2 `short` model.
-- Specifying the model in a detect intent or conversation profile API call overrides model selections on the agent, flow, or page, unless **Override request-level speech model** is enabled. If you specify the model with a conversation profile, Agent Assist and the associated virtual agent use that model for all speech recognition.
+- A request that sets `InputAudioConfig.model` uses that model instead of the agent settings by default. **Override request-level speech model** on the active agent resource applies the configured model instead only if that resource defines a model for the request language (otherwise the request model is used) and session state is initialized (on an initial audio turn before any runtime turn, the setting takes effect from the next turn).
+- How `ConversationProfile.stt_config.model` applies depends on the integration mode:
+  - Direct `Participants` API calls to a Dialogflow CX virtual agent ignore it and resolve the model from request `InputAudioConfig.model` and the agent settings.
+  - Dialogflow CX Phone Gateway and managed telephony integrations pass it as the request-level `InputAudioConfig.model`. Phone Gateway doesn't forward it when `v2beta1` `ConversationProfile.use_bidi_streaming` is enabled.
+  - Agent Assist (human-agent assist stage) uses it, taking precedence over request `InputAudioConfig.model` in `StreamingAnalyzeContent`, and the Dialogflow CX agent **Model selection** settings don't apply.
 - The request line is borrowed from the playbook tool page, where it starts a detect intent request with a text query; the source page has no code block.
 - Distance: Speech-to-Text itself (models, languages, request fields) is covered by `gcp-ai-apis`.
-- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models (model selection levels, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/speech-models (retrieved 2026-12-24; the two Speech-to-Text V2 notes on console access approval and `us-central1` routing are carried over from the 2026-11-28 retrieval and aren't on the 2026-12-24 page; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool
 
 ## Related
