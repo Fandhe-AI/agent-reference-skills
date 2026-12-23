@@ -75,7 +75,7 @@ var camera = cameraProvider.bindToLifecycle(
 - Coroutines: methods returning `ListenableFuture` can be awaited via `androidx.concurrent:concurrent-futures-ktx:1.1.0` (`await()`).
 - CameraX 1.3.0-alpha02 or later: `startRecording()` on `CameraController` takes an additional `AudioConfig` parameter (microphone permission needed for audio), `stopRecording()` is removed, and `startRecording()` returns a `Recording` for pause / resume / stop.
 - `getTapToFocusInfoState()` returns `LiveData<TapToFocusInfo>`, which carries the focus state and the tap point. The older `getTapToFocusState()` (`LiveData<Integer>`) is deprecated; the new API was added in 1.5.0-alpha06.
-- To migrate with the CameraX Android skill, the guide gives the Android CLI command `android skills add camerax`.
+- The guide's "Android skills" card titled "Migrate to CameraX" offers an official Android skill (`camera/camerax` in github.com/android/skills) that migrates Camera1 or Camera2 implementations to CameraX. It is distributed through the Android CLI, separately from this reference skill; the card gives the install command `android skills add camerax`.
 - The source snippets are illustrative and contain inconsistencies (e.g. the CameraProvider preview snippet passes an undeclared `useCases`, and the CameraController recording snippet calls `stopRecording()`, which was removed in 1.3.0-alpha02); treat them as sketches, not compilable code.
 - Source: https://developer.android.com/media/camera/camerax/camera1-to-camerax (retrieved 2026-12-23)
 - Source: https://developer.android.com/jetpack/androidx/releases/camera (1.5.0-alpha06; retrieved 2026-12-23); deprecation checked against camera-view-1.7.0-sources.jar (Google Maven)
