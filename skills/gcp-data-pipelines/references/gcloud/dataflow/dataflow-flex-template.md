@@ -20,10 +20,11 @@ NAME
 SYNOPSIS
     gcloud dataflow flex-template build TEMPLATE_FILE_GCS_PATH
         --sdk-language=SDK_LANGUAGE
-        (--image=IMAGE | --env=[ENV,...]
+        (--image=IMAGE | [--env=[ENV,...]
           --flex-template-base-image=FLEX_TEMPLATE_BASE_IMAGE
           --image-gcr-path=IMAGE_GCR_PATH (--go-binary-path=GO_BINARY_PATH
           | --jar=[JAR,...] | --py-path=[PY_PATH,...])
+          : --cloud-build-worker-pool=CLOUD_BUILD_WORKER_POOL]
           | [--yaml-pipeline-path=YAML_PIPELINE_PATH
           : --yaml-image=YAML_IMAGE])
         [--additional-experiments=[ADDITIONAL_EXPERIMENTS,...]]
@@ -124,6 +125,19 @@ REQUIRED FLAGS
 
             This flag argument must be specified if any of the other arguments
             in this group are specified.
+
+         --cloud-build-worker-pool=CLOUD_BUILD_WORKER_POOL
+            Private Cloud Build worker pool to run the template image build in,
+            in the format
+            projects/{project}/locations/{region}/workerPools/{workerPool}. The
+            build is submitted to the worker pool's region and runs on the
+            worker release configured on the pool. If the pool does not set
+            one, Cloud Build's default legacy release is used, which cannot
+            pull some Flex Template base images; set it with gcloud builds
+            worker-pools update POOL --region=REGION --worker-release=stable.
+            See
+            https://cloud.google.com/build/docs/private-pools/private-pools-overview
+            for more information.
 
          Exactly one of these must be specified:
 
@@ -479,10 +493,11 @@ NAME
 SYNOPSIS
     gcloud beta dataflow flex-template build TEMPLATE_FILE_GCS_PATH
         --sdk-language=SDK_LANGUAGE
-        (--image=IMAGE | --env=[ENV,...]
+        (--image=IMAGE | [--env=[ENV,...]
           --flex-template-base-image=FLEX_TEMPLATE_BASE_IMAGE
           --image-gcr-path=IMAGE_GCR_PATH (--go-binary-path=GO_BINARY_PATH
           | --jar=[JAR,...] | --py-path=[PY_PATH,...])
+          : --cloud-build-worker-pool=CLOUD_BUILD_WORKER_POOL]
           | [--yaml-pipeline-path=YAML_PIPELINE_PATH
           : --yaml-image=YAML_IMAGE])
         [--additional-experiments=[ADDITIONAL_EXPERIMENTS,...]]
@@ -542,6 +557,7 @@ SYNOPSIS
 | `gcloud dataflow flex-template build` | `--env=[ENV,...]` | REQUIRED FLAGS | Environment variables to create for the Dockerfile. |
 | `gcloud dataflow flex-template build` | `--flex-template-base-image=FLEX_TEMPLATE_BASE_IMAGE` | REQUIRED FLAGS | Flex template base image to be used while building the container image. |
 | `gcloud dataflow flex-template build` | `--image-gcr-path=IMAGE_GCR_PATH` | REQUIRED FLAGS | The Google Container Registry or Google Artifact Registry location to store the flex template image to be built. |
+| `gcloud dataflow flex-template build` | `--cloud-build-worker-pool=CLOUD_BUILD_WORKER_POOL` | REQUIRED FLAGS | Private Cloud Build worker pool to run the template image build in, in the format projects/{project}/locations/{region}/workerPools/{workerPool}. |
 | `gcloud dataflow flex-template build` | `--go-binary-path=GO_BINARY_PATH` | REQUIRED FLAGS | Local path to your compiled dataflow pipeline Go binary. |
 | `gcloud dataflow flex-template build` | `--jar=[JAR,...]` | REQUIRED FLAGS | Local path to your dataflow pipeline jar file and all their dependent jar files required for the flex template classpath. |
 | `gcloud dataflow flex-template build` | `--py-path=[PY_PATH,...]` | REQUIRED FLAGS | Local path to your dataflow pipeline python files and all their dependent files required for the flex template classpath. |
@@ -598,13 +614,13 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `build` / `run` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`JOB_NAME_ID`), also in their descriptions.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes `--image-gcr-path=gcr://path-to-store-image`; gcloud 593.0.0 rejects it ("Must begin with '[multi-region.]gcr.io/' or '[region.]-docker.pkg.dev/'"), and Container Registry (`gcr.io`) was shut down on March 18, 2025 (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr), so the runnable form uses an Artifact Registry path (`us-central1-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE`).
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes `--image=gcr://image-path`, which is not an image path (an image path has no `gcr://` scheme), and Container Registry was shut down on March 18, 2025; the runnable form uses an Artifact Registry image path (`us-central1-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE:TAG`). The `--metadata-file` in these examples is a local file, which must exist when the command runs.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataflow/flex-template (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
