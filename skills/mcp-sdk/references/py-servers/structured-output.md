@@ -272,7 +272,7 @@ Dictionary results use Pydantic's `TypeAdapter` for validation and serialization
 
 A Pydantic `RootModel` is a model, so it isn't wrapped, even when its root is a list, a scalar or a union. Return a `RootModel[list[str]]` and `structured_content` is the list itself: `["rain", "wind"]`.
 
-**[Legacy clients](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/legacy-clients.md)** only accept an object there, so for them the SDK wraps the schema and the value: `{"result": ["rain", "wind"]}`.
+**[Legacy clients](../py-run/legacy-clients.md)** only accept an object there, so for them the SDK wraps the schema and the value: `{"result": ["rain", "wind"]}`.
 
 ### Validation
 
@@ -425,7 +425,7 @@ You now own everything a tool can say back. Next, the second primitive: **[Resou
   ```
 
   No error, no warning, a useless tool. Move the annotations onto the class body, or pass `structured_output=True`, which turns this into a hard error the moment the module imports: `Function get_station: return type <class 'server.Station'> is not serializable for structured output`.
-- Tip (section: A class without type hints): Need full control (building the `CallToolResult` yourself, or attaching `_meta` that the application can see but the model can't)? That's **[The low-level Server](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/advanced/low-level-server.md)**.
+- Tip (section: A class without type hints): Need full control (building the `CallToolResult` yourself, or attaching `_meta` that the application can see but the model can't)? That's **[The low-level Server](../py-advanced/low-level-server.md)**.
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/servers/structured-output.md (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/structured_output/tutorial001.py (pinned to v2.4.1, retrieved 2026-12-23)
 - Source: https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs_src/structured_output/tutorial002.py (pinned to v2.4.1, retrieved 2026-12-23)

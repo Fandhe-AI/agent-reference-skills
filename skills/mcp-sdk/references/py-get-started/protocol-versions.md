@@ -10,7 +10,7 @@ Servers released before 2026-07-28 open every connection with the **`initialize`
 
 You almost never have to care, because `Client` negotiates for you. This page is about the one constructor argument that controls it, `mode=`, and the three times you change it.
 
-Every snippet on this page is a `client.py` that talks to the Bookshop `server.py` from **[The Client](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/index.md)**. Start that server in one terminal:
+Every snippet on this page is a `client.py` that talks to the Bookshop `server.py` from **[The Client](../py-client/overview.md)**. Start that server in one terminal:
 ```console
 uv run mcp run server.py --transport streamable-http
 ```
@@ -77,9 +77,9 @@ You want this for the **push-style** features.
 
 A server-initiated request is the server calling *you*: `ctx.elicit(...)` putting a form in front of your user, sampling asking your model for a completion mid-tool-call. That channel only exists on a handshake-era session.
 
-At 2026-07-28 it is gone. The server *returns* its questions and you retry the call with the answers (**[Multi-round-trip requests](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/handlers/multi-round-trip.md)**).
+At 2026-07-28 it is gone. The server *returns* its questions and you retry the call with the answers (**[Multi-round-trip requests](../py-handlers/multi-round-trip.md)**).
 
-`mode="auto"` only gives you a handshake when the server is too old for anything else. `mode="legacy"` guarantees one. Reach for it whenever you hand `Client(...)` a `sampling_callback`, an `elicitation_callback` you want driven as a request, or a `message_handler`. **[Client callbacks](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/client/callbacks.md)** goes through each.
+`mode="auto"` only gives you a handshake when the server is too old for anything else. `mode="legacy"` guarantees one. Reach for it whenever you hand `Client(...)` a `sampling_callback`, an `elicitation_callback` you want driven as a request, or a `message_handler`. **[Client callbacks](../py-client/callbacks.md)** goes through each.
 
 ### Pinning a version
 

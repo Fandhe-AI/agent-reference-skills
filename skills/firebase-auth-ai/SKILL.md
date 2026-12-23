@@ -1,14 +1,13 @@
 ---
 name: firebase-auth-ai
 description: >
-  Firebase Authentication/App Check/AI Logic（Gemini）リファレンス。Web JS/Admin Node.js SDK。getAI、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken、createCustomToken、custom
-  claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話番号・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、ID token失効確認、永続化、service worker
+  Firebase Authentication/App Check/AI Logic（Gemini）。Web/Node Admin SDK。getAI、構造化出力、prompt template、Live API、enforceAppCheck、signInWithPopup、signInWithRedirect、onAuthStateChanged、verifyIdToken・失効、createCustomToken、custom claims、session cookie、blocking functions、beforeUserCreated、TOTP/SMS MFA、電話・メールリンク・パスワード・匿名認証、OIDC/SAML、FirebaseUI、Google/GitHub/Yahoo/Facebookログイン、ユーザー管理・インポート、永続化、service worker
 user-invocable: false
 ---
 
 # Firebase Authentication / App Check / AI Logic（firebase-auth-ai）
 
-Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic の一部（`references/ai-logic/`）。AI Logic の残りのページと Extensions は未収録。
+Firebase の認証・AI 系スキル。分割作成の途中で、現在の収録は Authentication（`references/auth/`）、App Check（`references/app-check/`）、AI Logic の主要ページ（`references/ai-logic/`）。AI Logic の残り（モデル一覧、料金・割り当て、ロケーション、音声生成、Google Maps grounding、テンプレートの構文、Live API の設定、監視・本番チェックリストなど）と Extensions は未収録。
 
 - 対象: Web（JavaScript / TypeScript、modular API）、Node.js（Admin SDK / Cloud Functions）、言語に依存しない内容
 - 版: `firebase` 13.5.1、`firebase-admin` 14.7.0、`firebase-functions` 7.4.1、`firebase-tools` 16.0.1
@@ -36,9 +35,16 @@ firebase-auth-ai/
       custom-resource-backend.md / enable-enforcement.md / monitor-metrics.md / recaptcha-keys.md / cloud-audit-logs.md
     ai-logic/
       README.md
+      overview.md / get-started.md / migrate-to-latest-sdk.md / faq-and-troubleshooting-*.md
       app-check.md / error-codes.md / chat.md / function-calling.md / input-file-requirements.md
-      analyze-images.md / analyze-audio.md / analyze-documents.md / generate-audio.md
-      hybrid-web-get-started.md / hybrid-web-generate-structured-output.md
+      generate-text.md / generate-structured-output.md / generate-images-gemini.md
+      control-content-gen.md / model-parameters.md / safety-settings.md / system-instructions.md / thinking.md
+      count-tokens.md / context-caching.md
+      url-context.md / code-execution.md / grounding-google-search.md
+      server-prompt-templates-*.md   サーバー側のプロンプトテンプレート（Preview）
+      solutions-*.md / change-model-name-remotely.md   Remote Config との連携
+      analyze-images.md / analyze-audio.md / analyze-documents.md / analyze-video.md / generate-audio.md
+      hybrid.md / hybrid-web-get-started.md / hybrid-web-generate-structured-output.md
       live-api.md / live-api-limits-and-specs.md
       imagen-models-migration.md / migrate-from-google-ai-client-sdks.md
 ```
@@ -89,15 +95,25 @@ firebase-auth-ai/
 | 自前バックエンドの保護・トークン検証 | app-check | references/app-check/README.md（web-custom-resource、custom-resource-backend） |
 | reCAPTCHA キーの作成 | app-check | references/app-check/README.md（recaptcha-keys） |
 | App Check の監査ログ | app-check | references/app-check/README.md（cloud-audit-logs） |
+| AI Logic の概要・最初の一歩・利用規約 | ai-logic | references/ai-logic/README.md（overview、get-started） |
+| テキスト生成・ストリーミング | ai-logic | references/ai-logic/README.md（generate-text） |
+| JSON / enum の構造化出力 | ai-logic | references/ai-logic/README.md（generate-structured-output） |
+| 画像の生成・編集（Nano Banana） | ai-logic | references/ai-logic/README.md（generate-images-gemini） |
+| 生成パラメーター・安全設定・システム指示・thinking | ai-logic | references/ai-logic/README.md（control-content-gen、model-parameters、safety-settings、system-instructions、thinking） |
+| トークン数・コスト・コンテキストキャッシュ | ai-logic | references/ai-logic/README.md（count-tokens、context-caching） |
+| URL / Google 検索 / コード実行のツール | ai-logic | references/ai-logic/README.md（url-context、grounding-google-search、code-execution） |
+| プロンプトをサーバーに置く | ai-logic | references/ai-logic/README.md（server-prompt-templates-get-started、server-prompt-templates-manage-templates、server-prompt-templates-advanced-workflows） |
+| モデル名や設定をリリースなしで変える（Remote Config） | ai-logic | references/ai-logic/README.md（change-model-name-remotely、solutions-overview、solutions-remote-config） |
+| AI Logic の FAQ（レート制限、モデル停止、API key） | ai-logic | references/ai-logic/README.md（faq-and-troubleshooting-1、faq-and-troubleshooting-2） |
 | AI Logic の保護（App Check、replay protection） | ai-logic | references/ai-logic/README.md（app-check） |
 | AI Logic のチャット・ストリーミング | ai-logic | references/ai-logic/README.md（chat） |
-| 画像 / 音声 / PDF の解析 | ai-logic | references/ai-logic/README.md（analyze-images、analyze-audio、analyze-documents） |
+| 画像 / 音声 / 動画 / PDF の解析 | ai-logic | references/ai-logic/README.md（analyze-images、analyze-audio、analyze-video、analyze-documents） |
 | 入力ファイルの形式と上限 | ai-logic | references/ai-logic/README.md（input-file-requirements） |
 | function calling | ai-logic | references/ai-logic/README.md（function-calling） |
 | Live API・音声対話・制限 | ai-logic | references/ai-logic/README.md（live-api、live-api-limits-and-specs、generate-audio） |
-| ハイブリッド推論・オンデバイス推論 | ai-logic | references/ai-logic/README.md（hybrid-web-get-started、hybrid-web-generate-structured-output） |
+| ハイブリッド推論・オンデバイス推論 | ai-logic | references/ai-logic/README.md（hybrid、hybrid-web-get-started、hybrid-web-generate-structured-output） |
 | AI Logic のエラー対処 | ai-logic | references/ai-logic/README.md（error-codes） |
-| Imagen や旧 Google AI SDK からの移行 | ai-logic | references/ai-logic/README.md（imagen-models-migration、migrate-from-google-ai-client-sdks） |
+| Imagen・旧 Google AI SDK・Vertex AI in Firebase からの移行 | ai-logic | references/ai-logic/README.md（imagen-models-migration、migrate-from-google-ai-client-sdks、migrate-to-latest-sdk） |
 
 ## 対象外
 
