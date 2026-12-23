@@ -28,7 +28,7 @@
 | フィールド | 必須 | 説明 |
 |-----------|------|------|
 | **Callback URL** | No | OAuth ベースのユーザー認証フローで使用するリダイレクト URL（最大 10 個）。ユーザー代理で動作しない場合は不要 |
-| **Token expiration** | 推奨 | ユーザーアクセストークンの有効期限設定。GitHub は有効化を強く推奨 |
+| **Token expiration** | 推奨 | ユーザーアクセストークンの有効期限設定。GitHub は有効化を強く推奨。2027-01-05 から、新規登録する App ではトークンの有効期限を無効化（期限なしに設定）できない |
 | **Request user authorization during installation** | No | インストール時に OAuth 認証を要求するかどうか |
 | **Enable Device Flow** | No | デバイスフロー認証のサポート |
 
@@ -81,6 +81,12 @@
 - PEM 形式でダウンロードされる
 - JWT の署名に使用する
 - 安全に保管し、ソースコードにコミットしないこと
+
+## Notes
+
+- 2027-01-05 から、新規登録する GitHub App は期限付き user access token（8 時間、refresh token で更新）のみになる。それ以前に発行されたトークンは影響を受けない
+- コールバック URL の fragment（`#...`）は 2027-02-01 から登録できなくなる
+- Source: https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/ （2026-12-24 取得）
 
 ## 公式ドキュメント
 

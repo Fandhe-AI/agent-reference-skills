@@ -12,7 +12,7 @@ By default, `useChat` uses HTTP POST requests to `/api/chat`. This default is eq
 
 ```tsx
 import { useChat } from '@ai-sdk/react';
-import { DefaultChatTransport } from 'ai';
+import { DefaultChatTransport } from 'ai/ui';
 
 const { messages, sendMessage } = useChat({
   transport: new DefaultChatTransport({
@@ -70,7 +70,7 @@ const { messages, sendMessage } = useChat({
 
 ```tsx
 import { useChat } from '@ai-sdk/react';
-import { WebSocketChatTransport } from 'ai';
+import { WebSocketChatTransport } from 'ai/ui';
 import { useMemo } from 'react';
 
 export default function Chat() {
@@ -217,7 +217,7 @@ On the client, point the default transport at the route:
 'use client';
 
 import { useChat } from '@ai-sdk/react';
-import { DefaultChatTransport } from 'ai';
+import { DefaultChatTransport } from 'ai/ui';
 
 export default function Chat() {
   const { messages, sendMessage } = useChat({
@@ -238,7 +238,8 @@ For all options, including the `ag-ui` protocol and `useChat` wrappers for React
 
 ## Notes
 
-- Source: https://ai-sdk.dev/docs/ai-sdk-ui/transport (ai@7.0.173)
+- Client-side transports may be imported from `ai/ui` so the client bundle stays small and excludes server-only generation and gateway code; server-side transports such as `DirectChatTransport` remain on `ai`.
+- Source: https://ai-sdk.dev/docs/ai-sdk-ui/transport (ai@7.1.19, retrieved 2026-12-24)
 - Browser WebSocket APIs cannot set arbitrary handshake headers. The `headers` option is included inside each application-level request frame. Authenticate the handshake with secure cookies, a short-lived query parameter, or a subprotocol, and validate the connection origin and every frame on the server.
 - `DirectChatTransport` does not support stream reconnection; `reconnectToStream()` always returns `null`.
 - To build a custom transport, see the sources `packages/ai/src/ui/default-chat-transport.ts`, `http-chat-transport.ts`, and the `ChatTransport` interface in `chat-transport.ts` in `vercel/ai`.

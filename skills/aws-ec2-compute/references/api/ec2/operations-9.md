@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 9/19)
@@ -294,7 +294,7 @@ Response (`DescribeKeyPairsResult`):
 |---|---|---|---|
 | `KeyPairs` | list<[KeyPairInfo](shapes-11.md#keypairinfo)> |  | Information about the key pairs. |
 
-Example from the model (`smithy.api#examples` of `DescribeKeyPairs`, lines 49109-49125 of the model file, verbatim): To display a key pair
+Example from the model (`smithy.api#examples` of `DescribeKeyPairs`, lines 49274-49290 of the model file, verbatim): To display a key pair
 
 ```json
           {
@@ -348,7 +348,7 @@ Response (`DescribeLaunchTemplateVersionsResult`):
 | `LaunchTemplateVersions` | list<[LaunchTemplateVersion](shapes-14.md#launchtemplateversion)> |  | Information about the launch template versions. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeLaunchTemplateVersions`, lines 49225-49282 of the model file, verbatim): To describe the versions for a launch template
+Example from the model (`smithy.api#examples` of `DescribeLaunchTemplateVersions`, lines 49390-49447 of the model file, verbatim): To describe the versions for a launch template
 
 ```json
           {
@@ -439,7 +439,7 @@ Response (`DescribeLaunchTemplatesResult`):
 | `LaunchTemplates` | list<[LaunchTemplate](shapes-11.md#launchtemplate)> |  | Information about the launch templates. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeLaunchTemplates`, lines 49403-49423 of the model file, verbatim): To describe a launch template
+Example from the model (`smithy.api#examples` of `DescribeLaunchTemplates`, lines 49568-49588 of the model file, verbatim): To describe a launch template
 
 ```json
           {
@@ -775,7 +775,7 @@ Response (`DescribeMovingAddressesResult`):
 | `MovingAddressStatuses` | list<[MovingAddressStatus](shapes-7.md#movingaddressstatus)> |  | The status for each Elastic IP address. |
 | `NextToken` | string |  | The token to use to retrieve the next page of results. This value is `null` when there are no more results to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeMovingAddresses`, lines 50456-50467 of the model file, verbatim): To describe your moving addresses
+Example from the model (`smithy.api#examples` of `DescribeMovingAddresses`, lines 50621-50632 of the model file, verbatim): To describe your moving addresses
 
 ```json
           {
@@ -818,7 +818,7 @@ Response (`DescribeNatGatewaysResult`):
 | `NatGateways` | list<[NatGateway](shapes-11.md#natgateway)> |  | Information about the NAT gateways. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeNatGateways`, lines 50569-50601 of the model file, verbatim): To describe a NAT gateway
+Example from the model (`smithy.api#examples` of `DescribeNatGateways`, lines 50734-50766 of the model file, verbatim): To describe a NAT gateway
 
 ```json
           {
@@ -882,7 +882,7 @@ Response (`DescribeNetworkAclsResult`):
 | `NetworkAcls` | list<[NetworkAcl](shapes-11.md#networkacl)> |  | Information about the network ACLs. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkAcls`, lines 50771-50812 of the model file, verbatim): To describe a network ACL
+Example from the model (`smithy.api#examples` of `DescribeNetworkAcls`, lines 50936-50977 of the model file, verbatim): To describe a network ACL
 
 ```json
           {
@@ -1066,7 +1066,7 @@ Response (`DescribeNetworkInterfaceAttributeResult`):
 | `SourceDestCheck` | [AttributeBooleanValue](shapes-1.md#attributebooleanvalue) |  | Indicates whether source/destination checking is enabled. |
 | `AssociatePublicIpAddress` | boolean |  | Indicates whether to assign a public IPv4 address to a network interface. This option can be enabled for any network interface but will only apply to the primary network interface (eth0). |
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51272-51291 of the model file, verbatim): To describe the attachment attribute of a network interface
+Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51437-51456 of the model file, verbatim): To describe the attachment attribute of a network interface
 
 ```json
           {
@@ -1091,7 +1091,7 @@ Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttrib
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51292-51305 of the model file, verbatim): To describe the description attribute of a network interface
+Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51457-51470 of the model file, verbatim): To describe the description attribute of a network interface
 
 ```json
           {
@@ -1110,7 +1110,7 @@ Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttrib
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51306-51322 of the model file, verbatim): To describe the groupSet attribute of a network interface
+Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51471-51487 of the model file, verbatim): To describe the groupSet attribute of a network interface
 
 ```json
           {
@@ -1132,7 +1132,7 @@ Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttrib
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51323-51336 of the model file, verbatim): To describe the sourceDestCheck attribute of a network interface
+Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaceAttribute`, lines 51488-51501 of the model file, verbatim): To describe the sourceDestCheck attribute of a network interface
 
 ```json
           {
@@ -1203,7 +1203,7 @@ Response (`DescribeNetworkInterfacesResult`):
 | `NetworkInterfaces` | list<[NetworkInterface](shapes-11.md#networkinterface)> |  | Information about the network interfaces. |
 | `NextToken` | string |  | The token to include in another request to get the next page of items. This value is `null` when there are no more items to return. |
 
-Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaces`, lines 51530-51591 of the model file, verbatim): To describe a network interface
+Example from the model (`smithy.api#examples` of `DescribeNetworkInterfaces`, lines 51695-51756 of the model file, verbatim): To describe a network interface
 
 ```json
           {
@@ -1448,13 +1448,13 @@ Response (`DescribePublicIpv4PoolsResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `DescribeMovingAddresses` says "This action is deprecated.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `DescribeMovingAddresses`: `ec2:DescribeMovingAddresses` (linked to https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeMovingAddresses.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -47,6 +47,7 @@ The entrypoint file must define one of these top-level names:
 | 3.12 | default |
 | 3.13 | |
 | 3.14 | |
+| 3.15 | |
 
 Set it with `pyproject.toml`, `.python-version`, or `Pipfile.lock`. If undefined or unsupported, the default is used.
 
@@ -83,6 +84,7 @@ Define dependencies in `pyproject.toml` (with or without `uv.lock`), `requiremen
 - Existing projects can still define file-based functions in an `/api` directory (documented on a separate page `/docs/functions/runtimes/python/api-directory`)
 - Python and a frontend can be combined in one project with Services
 - Source: https://vercel.com/docs/functions/runtimes/python (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/runtimes/python/python-version (fetched 2026-12-24)
 
 ### Routing Middleware in Python
 

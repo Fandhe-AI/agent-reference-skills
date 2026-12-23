@@ -14,12 +14,14 @@ TypeScript 向け LLM アプリ開発ツールキット `ai`（AI SDK Core / UI 
 
 ## 対象バージョン
 
-- `ai` **7.1.4**（npm latest、2026-12-09 公開。旧 pin 7.0.173 = 2026-11-13）
-- GitHub タグ `vercel/ai` の `ai@7.1.4`（lightweight tag、commit `5d87b5fc94f9fb35bb86dd8889ae6727b85759d8`）
-- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.1.4/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
-- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.199 / `@ai-sdk/rsc` 3.0.194 / `@ai-sdk/workflow` 2.0.126 / `@ai-sdk/harness` 1.0.206 / `@ai-sdk/tui` 1.0.195 / `@ai-sdk/mcp` 2.0.113 / `@ai-sdk/devtools` 1.0.98 / `@ai-sdk/provider` 4.0.40 / `@ai-sdk/provider-utils` 5.0.91 / `@ai-sdk/gateway` 4.0.166 / `@ai-sdk/openai` 4.0.133 / `@ai-sdk/anthropic` 4.0.119 / `@ai-sdk/google` 4.0.137 / `@ai-sdk/amazon-bedrock` 5.0.159 / `@ai-sdk/openai-compatible` 3.0.103
-- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10）。各ページの `source:` は版なしの `ai-sdk.dev` パス
-- 7.0.173 から 7.1.4 で本文が変わらなかったページの Notes の `Source: ... (ai@7.0.173)` は未更新のまま（内容は 7.1.4 と同一）。スキルが収録しないプロバイダー（xai / azure / groq 等）の 7.1 の変更は未追従
+- `ai` **7.1.19**（npm latest、取得日 2026-12-24。旧 pin 7.1.4 = 2026-12-09、7.0.173 = 2026-11-13）
+- GitHub タグ `vercel/ai` の `ai@7.1.19`（commit `a57710c493348f2f5f67140938910ea2d23fbfee`）
+- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.1.19/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
+- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.215 / `@ai-sdk/rsc` 3.0.210 / `@ai-sdk/workflow` 2.0.141 / `@ai-sdk/harness` 2.0.13 / `@ai-sdk/harness-claude-code` 2.0.13 / `@ai-sdk/harness-codex` 2.0.13 / `@ai-sdk/harness-ai-sdk` 1.0.13 / `@ai-sdk/sandbox-vercel` 1.0.225 / `@ai-sdk/tui` 1.0.210 / `@ai-sdk/mcp` 2.0.122 / `@ai-sdk/devtools` 1.0.113 / `@ai-sdk/provider` 4.0.43 / `@ai-sdk/provider-utils` 5.0.99 / `@ai-sdk/gateway` 4.0.180 / `@ai-sdk/openai` 4.0.144 / `@ai-sdk/anthropic` 4.0.128 / `@ai-sdk/google` 4.0.149 / `@ai-sdk/amazon-bedrock` 5.0.172 / `@ai-sdk/openai-compatible` 3.0.112
+- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10、7.1.19 追従分は 2026-12-24）。各ページの `source:` は版なしの `ai-sdk.dev` パス
+- 7.1.19 で本文が変わらなかったページの Notes の `Source: ... (ai@7.0.173)` / `(ai@7.1.4, ...)` は未更新のまま（内容は 7.1.19 と同一）
+- 未収録・未追従のプロバイダー: xai / azure / google-vertex / groq / deepgram / elevenlabs / klingai など個別ページを持たないものの 7.1 系の変更、7.1.19 で増えた Inworld / Meta / deAPI と OpenAI 互換 5 件の詳細（索引ページに名前と URL のみ）
+- 未収録の harness アダプター: Pi / OpenCode / fx / Cline / Cursor / Deep Agents / GitHub Copilot / Grok Build / ACP は個別ページなし（V1 / V2 の区分は `harness-adapters.md`）
 
 ## ディレクトリ構成
 
@@ -56,7 +58,7 @@ skills/vercel-ai-sdk/
       ai-gateway.md, openai.md, anthropic.md, google.md, amazon-bedrock.md, wrap-language-model.md ...
     workflow-harnesses/ # HarnessAgent・Claude Code / Codex harness・WorkflowAgent・Terminal UI
       README.md
-      harness-agent.md, claude-code-harness.md, codex-harness.md, workflow-agent.md, terminal-ui.md ...
+      harness-agent.md, harness-migration-v1-to-v2.md, ai-sdk-harness.md, claude-code-harness.md, codex-harness.md, workflow-agent.md, terminal-ui.md ...
     operations/         # エラー・telemetry・testing・DevTools・キャッシュ・デプロイ
       README.md
       error-handling.md, telemetry.md, testing.md, devtools.md, vercel-deployment-guide.md ...
@@ -103,11 +105,13 @@ skills/vercel-ai-sdk/
 | RSC から AI SDK UI へ移行したい | rsc | [references/rsc/README.md](references/rsc/README.md) |
 | embed / embedMany / cosineSimilarity で埋め込みを扱いたい | embeddings-batch | [references/embeddings-batch/README.md](references/embeddings-batch/README.md) |
 | rerank・batch API・uploadFile / uploadSkill・experimental_decide / experimental_extract を使いたい | embeddings-batch | [references/embeddings-batch/README.md](references/embeddings-batch/README.md) |
-| 画像・音声（streamSpeech 含む）・動画の生成、文字起こし、翻訳、realtime を使いたい | media | [references/media/README.md](references/media/README.md) |
+| 画像・音声（streamSpeech 含む）・動画の生成、文字起こし、翻訳、realtime（server-owned 接続 connectRealtime 含む）を使いたい | media | [references/media/README.md](references/media/README.md) |
 | OpenAI / Anthropic / Google / Amazon Bedrock プロバイダーを設定したい | providers | [references/providers/README.md](references/providers/README.md) |
 | AI Gateway・provider registry・customProvider・OpenAI 互換プロバイダーを使いたい | providers | [references/providers/README.md](references/providers/README.md) |
 | wrapLanguageModel と language model middleware を使いたい | providers | [references/providers/README.md](references/providers/README.md) |
 | HarnessAgent で Claude Code / Codex を駆動したい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
+| harness を V1 から V2 へ移行したい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
+| ToolLoopAgent から自作の harness を作りたい（AI SDK harness） | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
 | WorkflowAgent / Azure Durable Task で durable なエージェントを作りたい（Durability） | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
 | @ai-sdk/tui のターミナル UI を使いたい | workflow-harnesses | [references/workflow-harnesses/README.md](references/workflow-harnesses/README.md) |
 | エラー処理・telemetry・テスト・DevTools を設定したい | operations | [references/operations/README.md](references/operations/README.md) |

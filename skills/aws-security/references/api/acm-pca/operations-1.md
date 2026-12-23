@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json
 ---
 
 # AWS Certificate Manager Private Certificate Authority operations (acm-pca)
@@ -8,14 +8,40 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `acm-pca` (sdkId `ACM PCA`, protocol `awsJson1_1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `CreateCertificateAuthority`, built from the `awsJson1_1` protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
+Generated example (not in the official docs): the request line of `BatchCreateCertificateAuthorityReplica`, built from the `awsJson1_1` protocol (`X-Amz-Target: <service>.<operation>`); no values or body.
 
 ```http
 POST / HTTP/1.1
-X-Amz-Target: ACMPrivateCA.CreateCertificateAuthority
+X-Amz-Target: ACMPrivateCA.BatchCreateCertificateAuthorityReplica
 ```
 
 ## Options / Props
+
+### `BatchCreateCertificateAuthorityReplica`
+
+- Creates replicas of an `ACTIVE` multi-Region private certificate authority (CA) in up to 20 Amazon Web Services Regions. Call this operation in the Region of the primary CA. Each replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region.<br>If the request is not valid, for example because the primary CA is not `ACTIVE`, the operation returns an error and creates no replicas.<br>Amazon Web Services Private CA processes each Region independently and lists the results under `Successful` or `Failed`. For more information about failure reasons, see `FailedReplica`.<br>To use this operation, you must have the `acm-pca:CreateCertificateAuthorityReplica` permission on the primary CA, and the `acm-pca:CreateCertificateAuthority` permission in each replica Region. If you tag the replicas, you must also have the `acm-pca:TagCertificateAuthority` permission in each replica Region. Amazon Web Services Private CA checks `acm-pca:CreateCertificateAuthorityReplica` once for each replica. If any replica is denied, the whole request is denied and Amazon Web Services Private CA creates no replicas.<br>Amazon Web Services Private CA creates replicas asynchronously. To check the status of each replica, use the `ListCertificateAuthorityReplicas` operation.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.BatchCreateCertificateAuthorityReplica`
+- CLI: `aws acm-pca batch-create-certificate-authority-replica`
+- boto3: `batch_create_certificate_authority_replica` (client `acm-pca`)
+- IAM actions: `acm-pca:CreateCertificateAuthorityReplica`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `acm-pca:CreateCertificateAuthority`, `acm-pca:TagCertificateAuthority`
+- Idempotent
+
+Request (`BatchCreateCertificateAuthorityReplicaRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:<br>`arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111` |
+| `Replicas` | list<[BatchCreateCertificateAuthorityReplicaRequestEntry](shapes-1.md#batchcreatecertificateauthorityreplicarequestentry)> | yes | length 1..20 | The replicas to create, one entry for each replica Region. You can specify up to 20 entries. |
+
+Response (`BatchCreateCertificateAuthorityReplicaResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `Successful` | list<[Replica](shapes-1.md#replica)> |  | The replicas that Amazon Web Services Private CA started to create. A new replica has the status `CREATING`. If you retry an entry with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request. |
+| `Failed` | list<[FailedReplica](shapes-1.md#failedreplica)> |  | The replica Regions where the request failed, with the reason for each failure. |
+
+Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `CreateCertificateAuthority`
 
@@ -36,7 +62,8 @@ Request (`CreateCertificateAuthorityRequest`):
 | `IdempotencyToken` | string | no | length 1..36; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]*$` | Custom string that can be used to distinguish between calls to the CreateCertificateAuthority action. Idempotency tokens for CreateCertificateAuthority time out after five minutes. Therefore, if you call CreateCertificateAuthority multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only certificate authority and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificate authorities. |
 | `KeyStorageSecurityStandard` | [KeyStorageSecurityStandard](shapes-1.md#keystoragesecuritystandard) | no |  | Specifies a cryptographic key management compliance standard for handling and protecting CA keys.<br>Default: FIPS_140_2_LEVEL_3_OR_HIGHER<br>Note:<br>Some Amazon Web Services Regions don't support the default value. When you create a CA in these Regions, you must use `CCPC_LEVEL_1_OR_HIGHER` for the `KeyStorageSecurityStandard` parameter. If you don't, the operation returns an `InvalidArgsException` with this message: "A certificate authority cannot be created in this region with the specified security standard."<br>For information about security standard support in different Amazon Web Services Regions, see [Storage and security compliance of Amazon Web Services Private CA private keys](https://docs.aws.amazon.com/privateca/latest/userguide/data-protection.html#private-keys). |
 | `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 1..50 | Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see [Controlling Access Using IAM Tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html). |
-| `UsageMode` | [CertificateAuthorityUsageMode](shapes-1.md#certificateauthorityusagemode) | no |  | Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.<br>The default value is GENERAL_PURPOSE. |
+| `UsageMode` | [CertificateAuthorityUsageMode](shapes-1.md#certificateauthorityusagemode) | no |  | Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.<br>You can't change the usage mode after you create the CA.<br>The default value is GENERAL_PURPOSE. |
+| `ServiceAffiliation` | [ServiceAffiliation](shapes-1.md#serviceaffiliation) | no |  | Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set `UsageMode` to `SERVICE_AFFILIATED`. You can't change the service affiliation after you create the CA. |
 
 Response (`CreateCertificateAuthorityResponse`):
 
@@ -45,6 +72,26 @@ Response (`CreateCertificateAuthorityResponse`):
 | `CertificateAuthorityArn` | string | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | If successful, the Amazon Resource Name (ARN) of the certificate authority (CA). This is of the form:<br>`arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012`. |
 
 Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidPolicyException`](shapes-1.md#invalidpolicyexception), [`InvalidTagException`](shapes-1.md#invalidtagexception), [`LimitExceededException`](shapes-1.md#limitexceededexception)
+
+### `CreateCertificateAuthorityAssociation`
+
+- Associates an Amazon Web Services resource with a service-affiliated private certificate authority (CA), authorizing the affiliated Amazon Web Services service to use the CA to issue certificates for that resource. The association is identified by the private CA and the Amazon Resource Name (ARN) of the associated resource. This operation is idempotent; associating a resource that is already associated with the private CA succeeds.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.CreateCertificateAuthorityAssociation`
+- CLI: `aws acm-pca create-certificate-authority-association`
+- boto3: `create_certificate_authority_association` (client `acm-pca`)
+- IAM actions: `acm-pca:CreateCertificateAuthorityAssociation`
+- Idempotent
+
+Request (`CreateCertificateAuthorityAssociationRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with. |
+| `AssociatedResourceArn` | string | yes | length 5..256; pattern `^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}\|o-[a-z0-9]{10,32}):.+$` | The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA. |
+
+Response: none
+
+Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `CreateCertificateAuthorityAuditReport`
 
@@ -70,7 +117,34 @@ Response (`CreateCertificateAuthorityAuditReportResponse`):
 | `AuditReportId` | string | length 36..36; pattern `^[a-z0-9]{8}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{12}$` | An alphanumeric string that contains a report identifier. |
 | `S3Key` | string | length 0..1024 | The key that uniquely identifies the report file in your S3 bucket. |
 
-Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`RequestInProgressException`](shapes-1.md#requestinprogressexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidRequestException`](shapes-1.md#invalidrequestexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`RequestInProgressException`](shapes-1.md#requestinprogressexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+
+### `CreateCertificateAuthorityReplica`
+
+- Creates a replica of an `ACTIVE` multi-Region private certificate authority (CA) in the Amazon Web Services Region that you specify. Call this operation in the Region of the primary CA. The replica has the same Amazon Resource Name (ARN) as the primary CA, except for the Region, and counts against the CA quota of its Region. If the Region already has a replica, the operation returns a `ConflictException`.<br>Amazon Web Services Private CA creates the replica in its Region with your credentials. To use this operation, you must also have the `acm-pca:CreateCertificateAuthority` permission in the replica Region, and the `acm-pca:TagCertificateAuthority` permission there if you tag the replica.<br>Amazon Web Services Private CA creates replicas asynchronously. To check the status of the replica, use the `ListCertificateAuthorityReplicas` operation.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.CreateCertificateAuthorityReplica`
+- CLI: `aws acm-pca create-certificate-authority-replica`
+- boto3: `create_certificate_authority_replica` (client `acm-pca`)
+- IAM actions: `acm-pca:CreateCertificateAuthorityReplica`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `acm-pca:CreateCertificateAuthority`, `acm-pca:TagCertificateAuthority`
+- Idempotent
+
+Request (`CreateCertificateAuthorityReplicaRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:<br>`arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111` |
+| `ReplicaRegion` | string | yes | length 1..64; pattern `^([a-z]+-){2,3}\d+$` | The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first. |
+| `Tags` | list<[Tag](shapes-1.md#tag)> | no | length 1..50 | The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica. |
+| `IdempotencyToken` | string | no | length 1..64; pattern `^[!-~]+$` | A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.<br>If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you. |
+
+Response (`CreateCertificateAuthorityReplicaResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `Replica` | [Replica](shapes-1.md#replica) |  | The replica that Amazon Web Services Private CA started to create. A new replica has the status `CREATING`. If you retry the request with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request. |
+
+Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`InvalidTagException`](shapes-1.md#invalidtagexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`RequestInProgressException`](shapes-1.md#requestinprogressexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `CreatePermission`
 
@@ -87,11 +161,11 @@ Request (`CreatePermissionRequest`):
 | `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the CA that grants the permissions. You can find the ARN by calling the [ListCertificateAuthorities](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html) action. This must have the following form:<br>`arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012`. |
 | `Principal` | string | yes | length 0..128; pattern `^[^*]+$` | The Amazon Web Services service or identity that receives the permission. At this time, the only valid principal is `acm.amazonaws.com`. |
 | `SourceAccount` | string | no | length 12..12; pattern `^[0-9]+$` | The ID of the calling account. |
-| `Actions` | list<[ActionType](shapes-1.md#actiontype)> | yes | length 1..3 | The actions that the specified Amazon Web Services service principal can use. These include `IssueCertificate`, `GetCertificate`, and `ListPermissions`. |
+| `Actions` | list<[ActionType](shapes-1.md#actiontype)> | yes | length 1..4 | The actions that the specified Amazon Web Services service principal can use. These include `IssueCertificate`, `GetCertificate`, and `ListPermissions`. |
 
 Response: none
 
-Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`PermissionAlreadyExistsException`](shapes-1.md#permissionalreadyexistsexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidRequestException`](shapes-1.md#invalidrequestexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`PermissionAlreadyExistsException`](shapes-1.md#permissionalreadyexistsexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `DeleteCertificateAuthority`
 
@@ -110,7 +184,27 @@ Request (`DeleteCertificateAuthorityRequest`):
 
 Response: none
 
-Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`ResourceInUseException`](shapes-1.md#resourceinuseexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+
+### `DeleteCertificateAuthorityAssociation`
+
+- Removes the association between an Amazon Web Services resource and a service-affiliated private certificate authority (CA). After the association is removed, the affiliated Amazon Web Services service can no longer use the CA to issue certificates for that resource. This operation is idempotent; removing an association that does not exist succeeds.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.DeleteCertificateAuthorityAssociation`
+- CLI: `aws acm-pca delete-certificate-authority-association`
+- boto3: `delete_certificate_authority_association` (client `acm-pca`)
+- IAM actions: `acm-pca:DeleteCertificateAuthorityAssociation`
+- Idempotent
+
+Request (`DeleteCertificateAuthorityAssociationRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove. |
+| `AssociatedResourceArn` | string | yes | length 5..256; pattern `^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}\|o-[a-z0-9]{10,32}):.+$` | The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove. |
+
+Response: none
+
+Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `DeletePermission`
 
@@ -148,7 +242,7 @@ Request (`DeletePolicyRequest`):
 
 Response: none
 
-Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LockoutPreventedException`](shapes-1.md#lockoutpreventedexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidRequestException`](shapes-1.md#invalidrequestexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LockoutPreventedException`](shapes-1.md#lockoutpreventedexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `DescribeCertificateAuthority`
 
@@ -330,14 +424,17 @@ Request (`IssueCertificateRequest`):
 | `Validity` | [Validity](shapes-1.md#validity) | yes |  | Information describing the end of the validity period of the certificate. This parameter sets the “Not After” date for the certificate.<br>Certificate validity is the period of time during which a certificate is valid. Validity can be expressed as an explicit date and time when the certificate expires, or as a span of time after issuance, stated in days, months, or years. For more information, see [Validity](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.5) in RFC 5280.<br>This value is unaffected when `ValidityNotBefore` is also specified. For example, if `Validity` is set to 20 days in the future, the certificate will expire 20 days from issuance time regardless of the `ValidityNotBefore` value.<br>The end of the validity period configured on a certificate must not exceed the limit set on its parents in the CA hierarchy. |
 | `ValidityNotBefore` | [Validity](shapes-1.md#validity) | no |  | Information describing the start of the validity period of the certificate. This parameter sets the “Not Before" date for the certificate.<br>By default, when issuing a certificate, Amazon Web Services Private CA sets the "Not Before" date to the issuance time minus 60 minutes. This compensates for clock inconsistencies across computer systems. The `ValidityNotBefore` parameter can be used to customize the “Not Before” value.<br>Unlike the `Validity` parameter, the `ValidityNotBefore` parameter is optional.<br>The `ValidityNotBefore` value is expressed as an explicit date and time, using the `Validity` type value `ABSOLUTE`. For more information, see [Validity](https://docs.aws.amazon.com/privateca/latest/APIReference/API_Validity.html) in this API reference and [Validity](https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.5) in RFC 5280. |
 | `IdempotencyToken` | string | no | length 1..36; pattern `^[\u0009\u000A\u000D\u0020-\u00FF]*$` | Alphanumeric string that can be used to distinguish between calls to the IssueCertificate action. Idempotency tokens for IssueCertificate time out after five minutes. Therefore, if you call IssueCertificate multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates. |
+| `ReturnValues` | [IssueCertificateReturnValue](shapes-1.md#issuecertificatereturnvalue) | no |  | Specifies what the response contains. With `ARN`, the default, the response contains only the ARN of the issued certificate. With `CERTIFICATE`, the response also contains the issued certificate and its certificate chain. To use `CERTIFICATE`, you must have the `acm-pca:GetCertificate` permission on the private CA. |
 
 Response (`IssueCertificateResponse`):
 
 | Name | Type | Constraints | Description |
 |---|---|---|---|
 | `CertificateArn` | string | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the issued certificate and the certificate serial number. This is of the form:<br>`arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012/certificate/286535153982981100925020015808220737245` |
+| `Certificate` | string |  | The base64 PEM-encoded issued certificate. This field is present only when the `ReturnValues` parameter is `CERTIFICATE`. |
+| `CertificateChain` | string |  | The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the `ReturnValues` parameter is `CERTIFICATE`. |
 
-Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedCSRException`](shapes-1.md#malformedcsrexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`MalformedCSRException`](shapes-1.md#malformedcsrexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`RequestInProgressException`](shapes-1.md#requestinprogressexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `ListCertificateAuthorities`
 
@@ -364,6 +461,61 @@ Response (`ListCertificateAuthoritiesResponse`):
 | `CertificateAuthorities` | list<[CertificateAuthority](shapes-1.md#certificateauthority)> |  | Summary information about each certificate authority you have created. |
 
 Errors: [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception)
+
+### `ListCertificateAuthorityAssociations`
+
+- Lists the resource associations for a service-affiliated private certificate authority (CA). Each entry pairs the private CA with an associated Amazon Web Services resource. The results can be paginated.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.ListCertificateAuthorityAssociations`
+- CLI: `aws acm-pca list-certificate-authority-associations`
+- boto3: `list_certificate_authority_associations` (client `acm-pca`)
+- IAM actions: `acm-pca:ListCertificateAuthorityAssociations`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `Associations`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListCertificateAuthorityAssociationsRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MaxResults` | integer | no | range 1..1000 | Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the `NextToken` element is sent in the response. Use this `NextToken` value in a subsequent request to retrieve additional associations. |
+| `NextToken` | string | no | length 1..43739 | Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the `NextToken` parameter from the response you just received. |
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list. |
+
+Response (`ListCertificateAuthorityAssociationsResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `NextToken` | string | length 1..43739 | When the list is truncated, this value is present and should be used for the `NextToken` parameter in a subsequent pagination request. |
+| `Associations` | list<[Association](shapes-1.md#association)> |  | Summary information about each Amazon Web Services resource associated with the private CA. |
+| `ServiceAffiliation` | [ServiceAffiliation](shapes-1.md#serviceaffiliation) |  | Service-affiliation details for the CA whose associations are listed. Present only when the CA is service-affiliated. |
+
+Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+
+### `ListCertificateAuthorityReplicas`
+
+- Lists the replicas of a multi-Region private certificate authority (CA). Call this operation in the Region of the primary CA, and specify the ARN of the primary CA. The response does not include deleted replicas. We recommend using pagination to ensure that the operation returns quickly and successfully. To retrieve additional replicas, use the `NextToken` value from the response in a subsequent request.
+- HTTP: `POST /` with `X-Amz-Target: ACMPrivateCA.ListCertificateAuthorityReplicas`
+- CLI: `aws acm-pca list-certificate-authority-replicas`
+- boto3: `list_certificate_authority_replicas` (client `acm-pca`)
+- IAM actions: `acm-pca:ListCertificateAuthorityReplicas`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `Replicas`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListCertificateAuthorityReplicasRequest`):
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `MaxResults` | integer | no | range 1..1000 | The maximum number of replicas to return on each page. If more replicas exist, the response includes a `NextToken` value that you can use in a subsequent request to retrieve them. |
+| `NextToken` | string | no | length 1..43739 | Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the `NextToken` parameter from the response you just received. |
+| `CertificateAuthorityArn` | string | yes | length 5..200; pattern `^arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*$` | The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:<br>`arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111` |
+
+Response (`ListCertificateAuthorityReplicasResponse`):
+
+| Name | Type | Constraints | Description |
+|---|---|---|---|
+| `NextToken` | string | length 1..43739 | When the list is truncated, the response includes this value. To retrieve the next page, pass it as the `NextToken` parameter in a subsequent request. |
+| `Replicas` | list<[Replica](shapes-1.md#replica)> |  | Summary information about each replica of the primary CA. |
+
+Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidNextTokenException`](shapes-1.md#invalidnexttokenexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `ListPermissions`
 
@@ -434,7 +586,7 @@ Request (`PutPolicyRequest`):
 
 Response: none
 
-Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidPolicyException`](shapes-1.md#invalidpolicyexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LockoutPreventedException`](shapes-1.md#lockoutpreventedexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
+Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`InvalidArnException`](shapes-1.md#invalidarnexception), [`InvalidPolicyException`](shapes-1.md#invalidpolicyexception), [`InvalidRequestException`](shapes-1.md#invalidrequestexception), [`InvalidStateException`](shapes-1.md#invalidstateexception), [`LockoutPreventedException`](shapes-1.md#lockoutpreventedexception), [`RequestFailedException`](shapes-1.md#requestfailedexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception)
 
 ### `RestoreCertificateAuthority`
 
@@ -534,13 +686,13 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm-pca.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/acm-pca/2017-08-22/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm-pca/service/2017-08-22/acm-pca-2017-08-22.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm-pca.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation. "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/acm-pca/2017-08-22/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Corrected from the official docs: the model documentation of `DeleteCertificateAuthority` says "call the UpdateCertificateAuthority action and set the CertificateAuthorityStatus parameter to DISABLED."; the request member of `UpdateCertificateAuthority` that sets the status is `Status` (`UpdateCertificateAuthorityRequest.Status` in the same model); `CertificateAuthorityStatus` is the name of its type. The API Reference page of `DeleteCertificateAuthority` (https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html, retrieved 2026-12-13) repeats the model text. The AWS Private CA API Reference (UpdateCertificateAuthority, request parameter `Status`) (https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html, retrieved 2026-12-13) states "Status of your private CA. Type: String Valid Values: `CREATING | PENDING_CERTIFICATE | ACTIVE | DELETED | DISABLED | EXPIRED | FAILED`". The page shows the corrected text "Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) of the private CA that you want to delete. You can find the ARN by calling the [ListCertificateAuthorities](https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html) action.<br>Note:<br>Deleting a CA will invalidate other CAs and certificates below it in your CA hierarchy.<br>Before you can delete a CA that you have created and activated, you must disable it. To do this, call the [UpdateCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html) action and set the `Status` parameter to `DISABLED`.<br>Additionally, you can delete a CA if you are waiting for it to be created (that is, the status of the CA is `CREATING`). You can also delete it if the CA has been created but you haven't yet imported the signed certificate into Amazon Web Services Private CA (that is, the status of the CA is `PENDING_CERTIFICATE`).<br>When you successfully call [DeleteCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html), the CA's status changes to `DELETED`. However, the CA won't be permanently deleted until the restoration period has passed. By default, if you do not set the `PermanentDeletionTimeInDays` parameter, the CA remains restorable for 30 days. You can set the parameter from 7 to 30 days. The [DescribeCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html) action returns the time remaining in the restoration window of a private CA in the `DELETED` state. To restore an eligible CA, call the [RestoreCertificateAuthority](https://docs.aws.amazon.com/privateca/latest/APIReference/API_RestoreCertificateAuthority.html) action.<br>Important:<br>A private CA can be deleted if it is in the `PENDING_CERTIFICATE`, `CREATING`, `EXPIRED`, `DISABLED`, or `FAILED` state. To delete a CA in the `ACTIVE` state, you must first disable it, or else the delete request results in an exception. If you are deleting a private CA in the `PENDING_CERTIFICATE` or `DISABLED` state, you can set the length of its restoration period to 7-30 days. The default is 30. During this time, the status is set to `DELETED` and the CA can be restored. A private CA deleted in the `CREATING` or `FAILED` state has no assigned restoration period and cannot be restored." instead of the model text.
 - Corrected from the official docs: the model documentation of `PutPolicyRequest.Policy` says "The path and file name of a JSON-formatted IAM policy to attach to the specified private CA resource."; the member carries the JSON policy text itself; reading it from a file is the AWS CLI `file://` prefix used in the same guide (`--policy file:///[path]/policyN.json`), and the `GetPolicy` response member `Policy` is the policy attached to the private CA as a JSON document (https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html, retrieved 2026-12-13). The API Reference page of `PutPolicy` repeats the model text. The AWS Private CA User Guide (Resource-based policies) (https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html, retrieved 2026-12-13) states "The JSON of each of the following policies is formatted as a file for readability, but can also be supplied as an inline CLI arguments.". The table shows the corrected text "The JSON-formatted IAM policy to attach to the specified private CA resource. If this policy does not contain all required statements or if it includes any statement that is not allowed, the `PutPolicy` action returns an `InvalidPolicyException`. For information about IAM policy and statement structure, see [Overview of JSON Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json)." instead of the model text.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/acm-pca/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/acm-pca/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

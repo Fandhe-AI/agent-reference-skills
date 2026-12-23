@@ -8,6 +8,52 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `drs:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `drs` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/drs/latest/userguide/supported-iam-actions-tagging.html (lines 24-64 of its Markdown twin https://docs.aws.amazon.com/drs/latest/userguide/supported-iam-actions-tagging.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+	"Version":"2012-10-17",
+	"Statement": [
+		{
+			"Effect": "Allow",
+			"Action": [
+				"drs:GetAgentInstallationAssetsForDrs",
+				"drs:SendClientLogsForDrs",
+				"drs:CreateSourceServerForDrs",
+				"drs:CreateRecoveryInstanceForDrs",
+				"drs:DescribeRecoveryInstances"
+			],
+			"Resource": "*"
+		},
+		{
+			"Effect": "Allow",
+			"Action": "drs:TagResource",
+			"Resource": "arn:aws:drs:*:*:source-server/*",
+			"Condition": {
+				"StringEquals": {
+					"drs:CreateAction": "CreateSourceServerForDrs"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": "drs:TagResource",
+			"Resource": "arn:aws:drs:*:*:recovery-instance/*",
+			"Condition": {
+				"StringEquals": {
+					"drs:CreateAction": "CreateRecoveryInstanceForDrs"
+				}
+			}
+		},
+		{
+			"Effect": "Allow",
+			"Action": "drs:IssueAgentCertificateForDrs",
+			"Resource": "arn:aws:drs:*:*:source-server/*"
+		}
+	]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -110,6 +156,7 @@ Use `drs:<Action>` in the `Action` element of an IAM policy. The tables below li
 | `drs:NotifyConsistencyAttainedForDrs` | Grants permission to notify consistency attained | Write | RecoveryInstanceResource\* | `aws:ResourceTag/${TagKey}`, `drs:EC2InstanceARN` |
 | `drs:NotifyReplicationServerAuthenticationForDrs` | Grants permission to notify replication server authentication | Write | RecoveryInstanceResource\* | `aws:ResourceTag/${TagKey}`, `drs:EC2InstanceARN` |
 | `drs:NotifyVolumeEventForDrs` | Grants permission to notify replicator volume events | Write | SourceServerResource\* | `aws:ResourceTag/${TagKey}` |
+| `drs:RebindSourceServer` | Grants permission to rebind a source server to a new instance after an availability zone failover | Write | SourceServerResource\* | `aws:ResourceTag/${TagKey}` |
 | `drs:SendAgentLogsForDrs` | Grants permission to send agent logs | Write | RecoveryInstanceResource\*, SourceServerResource\* | `aws:ResourceTag/${TagKey}`, `drs:EC2InstanceARN` |
 | `drs:SendAgentMetricsForDrs` | Grants permission to send agent metrics | Write | RecoveryInstanceResource\*, SourceServerResource\* | `aws:ResourceTag/${TagKey}`, `drs:EC2InstanceARN` |
 | `drs:SendChannelCommandResultForDrs` | Grants permission to send channel command result | Write | not listed | not listed |
@@ -223,8 +270,8 @@ Use `drs:<Action>` in the `Action` element of an IAM policy. The tables below li
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `drs:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/drs/latest/userguide/supported-iam-actions-tagging.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/drs/latest/userguide/supported-iam-actions-tagging.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 68 entries for this prefix (the rows of "API operations and the actions they authorize"). For 2 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 

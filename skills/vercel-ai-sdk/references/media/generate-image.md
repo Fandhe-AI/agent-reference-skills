@@ -51,7 +51,7 @@ import { generateImage } from 'ai';
 
 | Name | Type | Description |
 | --- | --- | --- |
-| image | `GeneratedFile` | The first image that was generated. Properties: `base64: string` (image as a base64 encoded string), `uint8Array: Uint8Array`, `mediaType: string` (the IANA media type of the image). |
+| image | `GeneratedFile` | The first image that was generated. Properties: `base64: string` (image as a base64 encoded string), `uint8Array: Uint8Array`, `text?: string` (image decoded as a UTF-8 string, useful for SVGs; always populated on files returned by the SDK), `mediaType: string` (the IANA media type of the image). |
 | images | `Array<GeneratedFile>` | All images that were generated (same `GeneratedFile` properties). |
 | warnings | `Warning[]` | Warnings from the model provider (e.g. unsupported settings). |
 | usage | `ImageModelUsage` | The usage statistics for the image generation. Properties: `imagesGenerated: number` (the total number of images generated). |
@@ -63,6 +63,7 @@ import { generateImage } from 'ai';
 - Stability: stable (no `experimental_` prefix).
 - The guide page also documents `calls` (per underlying provider call), `image.providerMetadata`, and `AI_NoImageGeneratedError`; see Image Generation.
 - This is the AI SDK function via provider packages; for raw OpenAI image APIs see openai-images-video and openai-api-core.
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/generate-image (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 
