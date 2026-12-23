@@ -47,7 +47,7 @@ const unsubscribe = obj.onValuesChange((newValues) => {
 - Use `obj.onValuesChange` to drive DOM/Three.js updates whenever values change
 - `obj.initialValue` sets values that are used when no keyframe exists, without recording animation data
 - Call `sheet.detachObject(key)` to remove the object; unsubscribe listeners first to avoid memory leaks
-- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sheets/TheatreSheet.ts
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.js, https://www.theatrejs.com/docs/latest/api/core and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sheets/TheatreSheet.ts
 
 ## Related
 
