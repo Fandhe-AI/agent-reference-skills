@@ -19,7 +19,7 @@ Google Cloud (GCP) のネットワーク系スキル。VPC（ネットワーク�
 skills/gcp-networking/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-12-01）/ 596.0.1（取得 2026-12-23）
       README.md
       dns/
         README.md                 # gcloud dns（Cloud DNS: managed-zones・record-sets・policies・response-policies・dns-keys・outbound-endpoints）
@@ -52,15 +52,15 @@ skills/gcp-networking/
       zone-management/
         README.md                 # gcloud zone-management（alpha のみ）
         zone-management-<group>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
-    iam/                          # 機械生成: IAM roles-permissions reference、取得 2026-11-14
+    iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
       <service>.md                # apim / dns / edgecontainer / edgenetwork / firewallinsights / ids / networkactions（Service Extensions）/ networkconnectivity / networkmanagement / networksecurity-1・2 / networkservices-1・2 / servicedirectory / vpcaccess
-    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14
+    rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # apim / dns / ids / networkconnectivity / networkmanagement / networksecurity / networkservices / servicedirectory / trafficdirector / vpcaccess
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
         README.md                 # rest/ と同じ 10 API
@@ -127,7 +127,7 @@ skills/gcp-networking/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（12）: `dns` / `edge-cache`（Media CDN）/ `edge-cloud` / `ids` / `network-connectivity` / `network-management` / `network-security` / `network-services` / `number-registry` / `service-directory` / `service-extensions` / `zone-management`。`number-registry` と `zone-management` は README 上 alpha コマンドのみ。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ（各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（12）: `dns` / `edge-cache`（Media CDN）/ `edge-cloud` / `ids` / `network-connectivity` / `network-management` / `network-security` / `network-services` / `number-registry` / `service-directory` / `service-extensions` / `zone-management`。`number-registry` と `zone-management` は README 上 alpha コマンドのみ。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）（各ページ冒頭に明記）。
 
 `references/rest/` `references/rest-schemas/` の API（10）: `apim`（API Management API。README の説明は既存インフラの shadow API の検出）/ `dns` / `ids` / `networkconnectivity` / `networkmanagement` / `networksecurity` / `networkservices` / `servicedirectory` / `trafficdirector`（Traffic Director API）/ `vpcaccess`（Serverless VPC Access API。README の説明は VPC access connector の管理）。
 
@@ -213,10 +213,10 @@ skills/gcp-networking/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-17（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分）、gcloud 593.0.0。Google Distributed Cloud connected のページは正規 URL `distributed-cloud/connected/latest/` を `source:` に使う
+- 取得日: 2026-11-17（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分）、gcloud 593.0.0 / 596.0.1。Google Distributed Cloud connected のページは正規 URL `distributed-cloud/connected/latest/` を `source:` に使う
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 20 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ
+- `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document（`main` 時点、commit SHA は未記録））。他の 20 カテゴリは公式ガイド由来の手書き
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - `number-registry` と `zone-management` は README 上 alpha コマンドのみ。`gcloud` のグループ名と製品名の対応は公式 reference で確認する
 - 非推奨: Classic VPN の動的ルーティング（BGP）は 2025-08-01 に非推奨（`cloud-vpn/classic-vpn-deprecation.md`）。
 - Preview の機能（Media CDN の拡張・Secure Web Proxy の拡張等）は一部ページが Preview と明記している。各ページの前提を確認してから当てはめる
