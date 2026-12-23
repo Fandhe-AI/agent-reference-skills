@@ -16,6 +16,8 @@ Steps 1 through 8 can be automated with the official `extension-to-functions-cod
 npx skills add firebase/agent-skills --skill extension-to-functions-codebase
 ```
 
+The command downloads instructions from an external repository without a pinned version, and your agent then follows them. Review the skill before you use it.
+
 AI agents are non-deterministic: audit the changes against these steps, test thoroughly (step 9), and learn the new codebase.
 
 ### 1. Inventory the extension
@@ -435,6 +437,7 @@ Google scans known extension READMEs for the comment and records the replacement
 
 - Source: https://firebase.google.com/docs/extensions/publishers/migrate (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date)
+- `handleDocumentWrite` and `getHandlerContext` in the region example are not `firebase-functions` APIs. They are helpers of the BigQuery kit; `getHandlerContext` is defined in its [`index.ts`](https://github.com/firebase/extensions/blob/b3e42bdc42037f664ed8dd496862adb3814fbcfe/kits/firestore-bigquery-export/src/index.ts). Replace them with your own handler.
 - The `expr` change: converting a param to a string in a template literal gives `params.MAIL_COLLECTION` (firebase-functions 7.4.1 `Param.toString()`), not the collection name. `expr` from `firebase-functions/params` builds the path expression.
 - Some before/after worked examples and sample CLI output are left out.
 - `<your-extesion-id>` is spelled as in the official template.

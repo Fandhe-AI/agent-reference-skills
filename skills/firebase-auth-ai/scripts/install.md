@@ -28,7 +28,7 @@ npm install @firebase-oss/ui-react @firebase-oss/ui-styles
 
 - Source: https://firebase.google.com/docs/auth/web/get-started-react (retrieved 2026-12-23; Firebase CLI)
 - Source: https://firebase.google.com/docs/auth/web/firebaseui (retrieved 2026-12-23; Web SDK and FirebaseUI)
-- The pages of this skill were checked against `firebase` 13.5.1, `firebase-admin` 14.7.0, `firebase-functions` 7.4.1 and `firebase-tools` 16.0.1.
+- The pages of this skill were checked against `firebase` 13.5.1, `firebase-admin` 14.7.0, `firebase-functions` 7.4.1 and `firebase-tools` 16.0.1. The commands above install the latest versions, which can behave differently. To get the checked CLI version, use `firebase-tools@16.0.1`.
 
 ## Related
 
