@@ -62,9 +62,10 @@ service firebase.storage {
 
 ### Granular operations
 
-Adapted (not in the official docs): the second `match` block is moved out of the first one.
+Adapted (not in the official docs): the second `match` block is moved out of the first one, and the version line is added, because `list` needs version 2.
 
 ```
+rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     // A read rule can be divided into read and list rules
@@ -92,7 +93,10 @@ service firebase.storage {
 
 ### Rules are not filters
 
+Adapted (not in the official docs): the version line is added, because the List API needs version 2.
+
 ```
+rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     // Allow the client to read files with contentType 'image/png'
