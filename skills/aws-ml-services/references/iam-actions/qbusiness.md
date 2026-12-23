@@ -8,6 +8,22 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `qbusiness:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `qbusiness` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/conversation-api.html (lines 65-75 of its Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/conversation-api.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+   {
+   "Version":"2012-10-17",
+       "Statement": [
+           {
+               "Sid": "MyQBusinessWebsocketPolicy",
+                   "Effect": "Allow",
+                   "Action": "qbusiness:Chat",
+                   "Resource": "*"
+           }
+       ]
+   }
+```
+
 ## Options / Props
 
 ### Actions
@@ -223,8 +239,8 @@ Use `qbusiness:<Action>` in the `Action` element of an IAM policy. The tables be
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the Service Authorization Reference links no IAM page of the service's own guide, and none of the 655 pages of the IAM User Guide searched (Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `qbusiness:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/conversation-api.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/conversation-api.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - Not added from the actions table: the actions table links the following actions to the operation's API Reference page, but they are not permissions for this API, so the rows do not show them (the same mapping as the API reference pages generated from the service models). `ListTagsForResource` (SDK client not listed): `qapps:ListTagsForResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_ListTagsForResource.html) | `TagResource` (SDK client not listed): `qapps:TagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_TagResource.html) | `UntagResource` (SDK client not listed): `qapps:UntagResource` (linked to https://docs.aws.amazon.com/amazonq/latest/api-reference/API_UntagResource.html). The Amazon Q Business API Reference (Amazon Q Apps TagResource) (https://docs.aws.amazon.com/amazonq/latest/api-reference/API_qapps_TagResource.html, retrieved 2026-12-20) states "Associates tags with an Amazon Q Apps resource."; the `qapps:` actions authorize the Amazon Q Apps API (`API_qapps_*.html`), not the Q Business operations of the same names, so they are listed with the Q Apps operations (`references/api/qapps/` and `references/iam-actions/qapps.md`) even though the actions table links `qapps:TagResource`, `qapps:UntagResource` and `qapps:ListTagsForResource` to the Q Business pages.
 
