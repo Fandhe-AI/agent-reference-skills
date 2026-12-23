@@ -98,6 +98,8 @@ gcloud access-context-manager perimeters describe PERIMETER_ID \
     --policy=POLICY_ID
 ```
 
+In the `status` section, which is the enforced configuration, check whether `restrictedServices` includes `apigee.googleapis.com`, and note the projects and folders in `resources`. A perimeter with `perimeterType: PERIMETER_TYPE_BRIDGE` is a perimeter bridge and has an empty `restrictedServices` field: whether `apigee.googleapis.com` is restricted for a project depends only on the regular perimeter that the project belongs to. To find the perimeter that applies to a project, including through a folder:
+
 ```bash
 gcloud access-context-manager lookup-configured-perimeter \
     --resource=projects/PROJECT_NUMBER

@@ -171,7 +171,16 @@ Then upgrade the `apigee-org` chart (release `ORG_NAME`) again. Encryption keys 
 
 ### Rollback (Redis and Valkey)
 
-Redis rollback upgrades `apigee-redis` then `apigee-operator`. In version 1.17.4 and later, also clear the property in the `valkey` block. Set the value to an empty string instead of deleting the line: if the line is the only property under `valkey.auth`, deleting it leaves an empty `auth:` key, which Helm reads as null, and the chart then drops its default Valkey password settings.
+Redis rollback upgrades `apigee-redis` then `apigee-operator`. First remove the Redis password reference from the `redis` block in `overrides.yaml`:
+
+```yaml
+redis:
+  auth:
+  # Comment out or delete the following line:
+  # secretProviderClass: apigee-redis-spc
+```
+
+In version 1.17.4 and later, also clear the property in the `valkey` block. Set the value to an empty string instead of deleting the line: if the line is the only property under `valkey.auth`, deleting it leaves an empty `auth:` key, which Helm reads as null, and the chart then drops its default Valkey password settings.
 
 ```yaml
 valkey:
@@ -186,6 +195,17 @@ In version 1.17.4 and later, upgrade the `apigee-valkey` chart first, then `redi
 
 ```bash
 helm upgrade valkey apigee-valkey/ \
+  --namespace APIGEE_NAMESPACE \
+  -f overrides.yaml
+```
+
+Then upgrade the `redis` and `operator` charts, in this order:
+
+```bash
+helm upgrade redis apigee-redis/ \
+  --namespace APIGEE_NAMESPACE \
+  -f overrides.yaml
+helm upgrade operator apigee-operator/ \
   --namespace APIGEE_NAMESPACE \
   -f overrides.yaml
 ```
@@ -221,7 +241,7 @@ helm upgrade valkey apigee-valkey/ \
 - `VAULT_ADDRESS` is the Vault endpoint; for Vault in the same cluster and namespace as Apigee it is generally `http://vault.APIGEE_NAMESPACE.svc.cluster.local:VAULT_SERVICE_PORT` (plain `http://` inside the cluster, as the source writes it).
 - Source inconsistency: the source says the `contractEncryptionKey` value "must be a base64 encoded string with a length of 16, 24, or 32 characters"; the key encryption page requires a Base64-encoded string of exactly 16, 24 or 32 bytes, and its example, which pipes 32 bytes from `/dev/random` into `openssl base64` (in the source it prints the key; key-encryption.md stores it in a variable instead), encodes 32 random bytes into a 44-character string. The byte rule is used here. The source also links "Data encryption" for the key format to this same page.
 - Adapted from the official docs: the source's `SecretProviderClass` examples leave `secretPath` and `secretKey` as empty strings and then apply the file, so the CSI driver would have no Vault path to read. The AX hash salt example is filled with the path that the policy grants (`secret/data/apigee/axhashsalt`) and the key in that secret (`ax-hash-salt`); the Cassandra Vault page shows the same form in its comment (`secretPath: "secret/data/apigee/cassandra"`, https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/storing-cassandra-secrets-in-vault, retrieved 2026-11-30). Fill the Redis, org and env classes the same way from the table above (for example `secret/data/apigee/redis` / `redis-password`).
-- The source also shows the Redis, org and env `SecretProviderClass` YAML, the other three policy files and Vault role commands, and the full rollback for Redis and encryption keys; they follow the AX hash salt pattern.
+- The source also shows the Redis, org and env `SecretProviderClass` YAML, the other three policy files and Vault role commands, and the full rollback for encryption keys; they follow the AX hash salt pattern.
 - Corrected from the official docs: the source's upgrade and rollback commands use the Helm release name `org` (`helm upgrade org apigee-org/`); the Helm chart installation page installs the organization chart as release `$ORG_NAME` (`helm upgrade $ORG_NAME apigee-org/`, https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), and [key-encryption.md](./key-encryption.md) uses `helm upgrade ORG_NAME apigee-org/`, so `ORG_NAME` is used here.
 - Other Vault pages (Cassandra secrets, service account keys) are separate Apigee hybrid pages.
 - Distance: `gcp-security` covers Secret Manager and KMS.
