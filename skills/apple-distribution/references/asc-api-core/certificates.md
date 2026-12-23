@@ -14,6 +14,9 @@ GET https://api.appstoreconnect.apple.com/v1/certificates
 # Read a specific certificate
 GET https://api.appstoreconnect.apple.com/v1/certificates/{id}
 
+# Update a certificate
+PATCH https://api.appstoreconnect.apple.com/v1/certificates/{id}
+
 # Revoke (delete) a certificate
 DELETE https://api.appstoreconnect.apple.com/v1/certificates/{id}
 ```
