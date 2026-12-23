@@ -64,11 +64,11 @@ print(session.id)
 
 ## Options / Props
 
-| `agent_id` | GitHub token read access | Put in `input` |
+| Name | Type | Description |
 |------|------|-------------|
-| `openai-code-review-v1` | Contents, Pull requests | PR URL, `merge_base`, `base_tip`, `head` (full SHAs), `changed_files` (all files in the PR) |
-| `openai-ci-v1` | Contents, Actions | `OWNER/REPO` and the completed run ID |
-| `openai-security-v1` | Contents | Repository, PR number, full merge-base and head commit IDs; also supply the diff and the paths the agent may read (its `get_file_contents` tool cannot fetch the PR diff) |
+| `openai-code-review-v1` | `agent_id` | GitHub token read access: Contents, Pull requests. In `input`: PR URL, `merge_base`, `base_tip`, `head` (full SHAs), `changed_files` (all files in the PR) |
+| `openai-ci-v1` | `agent_id` | GitHub token read access: Contents, Actions. In `input`: `OWNER/REPO` and the completed run ID |
+| `openai-security-v1` | `agent_id` | GitHub token read access: Contents. In `input`: repository, PR number, full merge-base and head commit IDs. For a complete review, also supply the diff and the paths the agent may read, in `input` or a follow-up message (its `get_file_contents` tool cannot fetch the PR diff; the example above does not include them) |
 
 ## Notes
 
