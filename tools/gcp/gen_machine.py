@@ -1076,6 +1076,14 @@ ML_DEP = ('the VPC Service Controls page of supported products (https://docs.clo
           'Training "This legacy version of AI Platform Training is deprecated and will no longer be available on Google Cloud after January 31, 2025. '
           'Migrate your resources to Gemini Enterprise Agent Platform Managed Training to get new machine learning features that are unavailable in AI '
           'Platform."')
+# servicemanagement の returnPartialSuccess の Notes: 共通の文 → このメソッドの事実(`name` は使わないクエリ引数、パスは `v1/operations`)
+SM_RPS_NOTE = (
+    ('On those routes the example value does not match the method\'s `flatPath` (the form of `name` in the table), so it does not fit the route',
+     'The path of this method (`v1/operations`) has no project or location and its `name` query parameter is marked "Not used.", so the example value does not fit it'),
+    ('whether these routes support reading', 'whether this method supports reading'),
+    ('description of the `operations.list` methods marked', 'description of `operations.list` marked'),
+)
+
 REST_ERRATA = [
     ('contactcenterinsights', 'contains the customer (corrected', 'Corrected from the Discovery document: `IngestConversationsRequest.ConversationConfig.customerChannel` repeats the `agentChannel` text "contains the agent" (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto). `Conversation.CallMetadata.customerChannel` is "The audio channel that contains the customer." (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto)'),
     ('contactcenterinsights', 'to read the feedback labels from', 'Source inconsistency: `BulkUploadFeedbackLabelsRequest.SheetsSource.spreadsheetUri` says "The Google Sheets document to write the feedback labels to.", the wording of the download destination, while its type says "Google Sheets document details to get the feedback label file from". The type is not in the public protos'),
@@ -3128,13 +3136,13 @@ def page_notes(text, name=''):
     if not re.search(r'[Cc]mekConfig', text):
         n = [x.replace(', or for a single resource such as `cmekConfig` the matching `get...` / `update...` method', '') for x in n]
     if name == 'servicemanagement':
-        # 経路の説明(flatPath の name)が当てはまらないので、Notes の理由を差し替える
-        n = [x.replace('On those routes the example value does not match the method\'s `flatPath` (the form of `name` in the table), so it does not fit the route',
-                       'The path of this method (`v1/operations`) has no project or location and its `name` query parameter is marked "Not used.", so the example value does not fit it')
-             .replace('whether these routes support reading', 'whether this method supports reading')
-             .replace('description of the `operations.list` methods marked', 'description of `operations.list` marked') for x in n]
-        if any('does not match the method\'s `flatPath`' in x and '`returnPartialSuccess`' in x for x in n):
-            print('WARNING: servicemanagement: the returnPartialSuccess note was not rewritten (the wording of the common note changed)', file=sys.stderr)
+        # 経路の説明(flatPath の name)が当てはまらないので、共通の Notes の理由を差し替える。1 件でも当たらなければ止める
+        _hit = [i for i, x in enumerate(n) if x.startswith('- Shortened from the Discovery document: the `returnPartialSuccess`')]
+        for i in _hit:
+            for _old, _new in SM_RPS_NOTE:
+                if _old not in n[i]:
+                    raise SystemExit(f'servicemanagement: the returnPartialSuccess note no longer contains {_old!r}')
+                n[i] = n[i].replace(_old, _new)
     if name == 'aiplatform' and 'a2aEndpoint' in text:
         _an = _a2a_note(text)
         if _an:
