@@ -6,12 +6,10 @@ Subscribes to value changes on a pointer. The callback fires whenever the pointe
 
 ```ts
 import { onChange } from '@theatre/core'
+```
 
-onChange(
-  pointer: Pointer<T>,
-  callback: (value: T) => void,
-  rafDriver?: RafDriver
-): () => void
+```ts
+declare function onChange<P extends PointerType<$IntentionalAny> | Prism<$IntentionalAny>>(pointer: P, callback: (value: P extends PointerType<infer T> ? T : P extends Prism<infer T> ? T : unknown) => void, rafDriver?: IRafDriver): VoidFn;
 ```
 
 ```ts
@@ -33,16 +31,17 @@ unsub()
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `pointer` | `Pointer<T>` | The pointer to observe |
+| `pointer` | `PointerType<T> \| Prism<T>` | The pointer or prism to observe |
 | `callback` | `(value: T) => void` | Called with the new value on each change |
-| `rafDriver` | `RafDriver` | Optional custom RAF driver for scheduling callbacks |
+| `rafDriver` | `IRafDriver` | Optional custom RAF driver for scheduling callbacks |
 
 ## Notes
 
 - The returned function must be called to avoid memory leaks (analogous to `addEventListener`/`removeEventListener`)
-- `onChange` fires on every change, including programmatic writes and Studio edits
+- `onChange` calls the callback with the current value on subscribe, then on every change, including programmatic writes and Studio edits
 - For subscribing to all props of an object at once, prefer `object.onValuesChange(callback)` over multiple `onChange` calls
 - `rafDriver` allows batching updates to a custom animation loop instead of the default `requestAnimationFrame`
+- Source: https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts (fetched 2026-12-24) and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/coreExports.ts
 
 ## Related
 

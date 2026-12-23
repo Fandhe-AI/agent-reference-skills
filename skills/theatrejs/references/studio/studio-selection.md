@@ -4,9 +4,17 @@ Provides read and write access to the current selection of sheets and sheet obje
 
 ## Signature / Usage
 
+Declared as a member of `IStudio`; call it on the `studio` instance.
+
+```ts
+readonly selection: Array<ISheetObject<{}> | ISheet>;
+onSelectionChange(fn: (s: Array<ISheetObject<{}> | ISheet>) => void): VoidFunction;
+setSelection(selection: Array<ISheetObject<any> | ISheet>): void;
+```
+
 ```ts
 // Read current selection
-const selected = studio.selection // ISheetObject[] | ISheet[]
+console.log(studio.selection) // [ISheetObject, ISheet]
 
 // Subscribe to selection changes
 const unsubscribe = studio.onSelectionChange((newSelection) => {
@@ -43,6 +51,7 @@ studio.setSelection([obj])
 - `studio.selection` is a snapshot; use `onSelectionChange` to react to changes
 - Passing an empty array to `setSelection([])` clears the selection
 - Typically used in extensions to sync a custom editor pane with the selected object
+- Source: https://unpkg.com/@theatre/studio@0.7.2/dist/index.d.ts (fetched 2026-12-24)
 
 ## Related
 

@@ -41,7 +41,8 @@ project.ready.then(() => {
 
 ## Notes
 
-- `getProject` returns the same instance if a project with that name already exists
+- `getProject` returns the same instance if a project with that name already exists (passing a different config for it throws in development builds)
 - A sheet groups objects that animate together; one scene typically uses one sheet
-- `onValuesChange` fires on every frame during playback and on manual edits in Studio
+- `onValuesChange` fires once with the current values when subscribing, then whenever the values change (during playback or on edits in Studio)
 - Use `{ state: projectState }` in `getProject` to load exported animation JSON in production
+- Source: https://www.theatrejs.com/docs/latest/api/core (fetched 2026-12-24) and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/coreExports.ts

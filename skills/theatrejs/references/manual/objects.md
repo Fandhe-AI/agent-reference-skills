@@ -32,10 +32,11 @@ sheet.object('Basics / Boxes / box-1', { x: 0 })
 
 ## Notes
 
-- Calling `sheet.object()` with an existing key returns the same instance
-- With `reconfigure: true`, the same reference is returned but old props are removed; `obj.value.oldProp` becomes `undefined`
+- Calling `sheet.object()` again with the same key and the same props returns the existing object. Different props without `reconfigure: true` throw an error in development builds; with it, the same reference is returned and its props are replaced. The replacement also happens only in development builds: production builds ignore `reconfigure` and silently return the existing object with its old props
+- After reconfiguring, removed props are gone: `obj.value.oldProp` becomes `undefined`
 - Use `sheet.detachObject(key)` (v0.5.1+) to remove an object while preserving its stored values — recreating with the same key restores them
 - Forward-slash namespacing (`'Group / Sub / item'`) creates indented hierarchy in the Studio Outline Panel
+- Source: https://www.theatrejs.com/docs/latest/manual/objects (fetched 2026-12-24) and https://unpkg.com/@theatre/core@0.7.2/dist/index.js
 
 ## Related
 
