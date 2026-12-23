@@ -7,14 +7,20 @@ The DSL receiver used inside `LazyColumn` / `LazyRow` content blocks to declare 
 ```kotlin
 public interface LazyListScope {
     fun item(key: Any? = null, contentType: Any? = null, content: @Composable LazyItemScope.() -> Unit)
-}
 
-public fun LazyListScope.items(
-    count: Int,
-    key: ((index: Int) -> Any)? = null,
-    contentType: (index: Int) -> Any? = { null },
-    itemContent: @Composable LazyItemScope.(index: Int) -> Unit,
-)
+    fun items(
+        count: Int,
+        key: ((index: Int) -> Any)? = null,
+        contentType: (index: Int) -> Any? = { null },
+        itemContent: @Composable LazyItemScope.(index: Int) -> Unit,
+    )
+
+    fun stickyHeader(
+        key: Any? = null,
+        contentType: Any? = null,
+        content: @Composable LazyItemScope.(Int) -> Unit,
+    )
+}
 
 public inline fun <T> LazyListScope.items(
     items: List<T>,
@@ -28,12 +34,6 @@ public inline fun <T> LazyListScope.itemsIndexed(
     noinline key: ((index: Int, item: T) -> Any)? = null,
     crossinline contentType: (index: Int, item: T) -> Any? = { _, _ -> null },
     crossinline itemContent: @Composable LazyItemScope.(index: Int, item: T) -> Unit,
-)
-
-public fun LazyListScope.stickyHeader(
-    key: Any? = null,
-    contentType: Any? = null,
-    content: @Composable LazyItemScope.(Int) -> Unit,
 )
 ```
 
@@ -62,6 +62,7 @@ LazyColumn {
 - Use `Modifier.animateItem()` inside item content to animate additions, removals, and reordering (requires a stable `key`).
 - Available equivalently on `LazyGridScope` (`LazyVerticalGrid`/`LazyHorizontalGrid`) and `LazyStaggeredGridScope`.
 - Package: `androidx.compose.foundation.lazy`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (retrieved 2026-12-24)
 
 ## Related
 
