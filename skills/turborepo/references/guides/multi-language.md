@@ -126,7 +126,7 @@ dotnet apps/api/bin/Release/net10.0/Api.dll
 - For experimental native workspace support, see the Rust, Python, and Go guides in `guides-tools/`: those integrations discover projects and dependencies from their native workspace files (Go via `go.work` behind `futureFlags.experimentalGoWorkspaces`; see the Go page for package-name and caching rules).
 - Non-JS toolchains must be installed separately; Turborepo does not manage them.
 - Changed in v2.11.9-v2.11.11 docs: the page previously used a JavaScript + Go modules example (`go.work`, `go.mod`, `experimentalGoWorkspaces`); that content now lives only in the Go guide.
-- Source: https://turborepo.dev/docs/guides/multi-language (vercel/turborepo tag v2.11.11, `apps/docs/content/docs/guides/multi-language.mdx`, fetched 2026-11-14).
+- Source: https://turborepo.dev/docs/guides/multi-language (vercel/turborepo tag v2.11.17, `apps/docs/content/docs/guides/multi-language.mdx`, fetched 2026-12-23).
 
 ## Related
 

@@ -15,6 +15,7 @@
 | `TURBO_ENV_MODE` | Sets the environment mode (`strict` / `loose`), like the `--env-mode` flag |
 | `TURBO_ROOT_TURBO_JSON` | Use the `turbo.json` at the provided path instead of the one at the repository root |
 | `FORCE_COLOR` | Force colored output in terminal logs |
+| `NO_COLOR` | When set to any non-empty value, suppresses color in terminal logs, including task output, like `--no-color`. `FORCE_COLOR` takes precedence |
 
 ### CI / Platform
 
@@ -79,7 +80,13 @@
 |---|---|
 | `TURBO_DANGEROUSLY_DISABLE_PACKAGE_MANAGER_CHECK` | Disables the package manager declaration check in root `package.json` (`true` or `1`) |
 | `TURBO_DOWNLOAD_LOCAL_ENABLED` | Allows installation of the correct local version |
+| `TURBO_EXPERIMENTAL_TRACE` | Set to `1` or `true` to enable the experimental `turbo trace` command. Only read from the environment: it is not a `turbo.json` key and not an input to task hashes |
 | `TURBO_GLOBAL_WARNING_DISABLED` | Suppresses the warning when no local version is detected |
 | `TURBO_NO_UPDATE_NOTIFIER` | Hides the update notification |
-| `TURBO_TELEMETRY_MESSAGE_DISABLED` | Suppresses the telemetry notice |
+| `TURBO_SETUP_HOST_TOOLS` | Lists runtimes that `turbo setup` prefers to reuse from `PATH`. Separate names with commas, for example `node,python,go,rust`. If a runtime is missing or incompatible, Turbo provisions the version the repository requires. Run setup again if a runtime that Turbo reused changes |
 | `TURBO_SSO_LOGIN_CALLBACK_PORT` | SSO callback port (default: 9789) |
+
+## Notes
+
+- `TURBO_TELEMETRY_MESSAGE_DISABLED` is no longer listed in the official table: the CLI telemetry notice was removed in v2.11.14 (https://github.com/vercel/turborepo/pull/15026).
+- Source: https://turborepo.dev/docs/reference/system-environment-variables (vercel/turborepo tag v2.11.17, fetched 2026-12-23).

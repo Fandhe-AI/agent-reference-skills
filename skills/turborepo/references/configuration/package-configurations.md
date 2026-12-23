@@ -37,6 +37,7 @@ packages/ui/turbo.json   # defines outputs for the UI library
   ```jsonc
   { "extends": ["//", "shared-config"], "tasks": { "build": { "env": ["MY_API_URL"] } } }
   ```
+- When packages share a name, `extends` uses the package from the declaring configuration's toolchain. To choose a different one, use a [toolchain prefix](https://turborepo.dev/docs/reference/run#filtering-by-toolchain), such as `"extends": ["//", "javascript:config"]`. If multiple packages match and none share your toolchain, you must specify a prefix.
 - Sharing patterns: extend from an existing "canonical" package, or create a dedicated configuration package containing only `package.json` and `turbo.json`.
 - Excluding tasks: task-level `extends: false` with no other config excludes the inherited task from the package (the package is skipped for that task); with other config it creates a fresh definition that inherits nothing. Exclusions propagate to packages that extend the excluding package. Task-level `extends` in the root `turbo.json` is a validation error.
   ```jsonc

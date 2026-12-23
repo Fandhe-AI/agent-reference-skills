@@ -36,6 +36,11 @@ turbo run test --filter=@acme/web --filter=@acme/api
 # Exclude a package
 turbo run lint --filter=!@acme/docs
 
+# Select one toolchain when a name is shared
+turbo run build --filter=rust:vercel-blob
+turbo run python:vercel-blob#build
+turbo run build --filter='go:*'
+
 # Shorthand: run specific package#task pairs (v2.2.4+)
 turbo run web#build docs#lint
 ```
@@ -56,6 +61,7 @@ Root `package.json` scripts for common workflows:
 ## Notes
 
 - Multiple `--filter` flags are combined as OR (union)
+- A package name without a prefix matches every enabled toolchain; `javascript:`, `rust:`, `python:`, or `go:` selects one
 - `...pkg` means "pkg and all packages that depend on it"; `pkg...` means "pkg and all packages it depends on"
 - `^` in filter syntax (e.g. `^...ui`) excludes the matched package itself and includes only its relatives
 - `--affected` combined with `--filter` narrows to the intersection (e.g. `--affected --filter=web`)

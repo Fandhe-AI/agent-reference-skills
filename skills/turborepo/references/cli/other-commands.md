@@ -37,7 +37,7 @@ npx turbo-ignore [workspace] [flags...]   # deprecated
 
 | Flag | Description |
 |---|---|
-| `-m, --package-manager` | Specify the package manager (`npm`, `yarn`, `pnpm`, `bun`, `nub`, `aube`); runner forms include `pnpm dlx` / `yarn dlx` / `npx` / `bunx` / `nubx` / `aubx create-turbo@latest` |
+| `-m, --package-manager` | Specify the package manager (`npm`, `yarn`, `pnpm`, `bun`, `vlt`, `nub`, `aube`); runner forms include `pnpm dlx` / `yarn dlx` / `npx` / `bunx` / `nubx` / `aubx create-turbo@latest` |
 | `-e, --example` | Template name or GitHub URL |
 | `-p, --example-path` | Path when the GitHub URL's branch name contains a slash |
 | `--skip-install` | Skip dependency installation |

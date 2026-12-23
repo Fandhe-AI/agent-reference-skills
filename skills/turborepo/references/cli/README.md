@@ -9,4 +9,5 @@
 | turbo prune | Generates a partial monorepo containing only a target package and its dependencies. Useful for optimizing Docker layer caching in deployments. | [prune.md](./prune.md) |
 | turbo query | Runs GraphQL queries against the monorepo to analyze package dependencies and task relationships. | [query.md](./query.md) |
 | turbo run | All flags and options for running tasks specified in `turbo.json`. | [run.md](./run.md) |
+| turbo trace | Experimental command that selects the test files a change can affect (`affected` / `why` / `lint`). | [trace.md](./trace.md) |
 | turbo watch | Re-runs tasks based on code changes. | [watch.md](./watch.md) |

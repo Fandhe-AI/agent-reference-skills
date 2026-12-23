@@ -61,6 +61,18 @@ turbo query affected --exit-code
 
 `--exit-code` フラグ: 変更あり=1、なし=0、エラー=2
 
+## 影響テストの分析（turbo trace、実験的）
+
+Adapted (not in the official docs): `why` and `lint` are prefixed with `TURBO_EXPERIMENTAL_TRACE=1`, which the command requires.
+
+```sh
+TURBO_EXPERIMENTAL_TRACE=1 turbo trace affected
+TURBO_EXPERIMENTAL_TRACE=1 turbo trace why packages/app/test/total.test.js packages/math/src/add.js
+TURBO_EXPERIMENTAL_TRACE=1 turbo trace lint
+```
+
+単体コマンドは Windows 非対応。フラグと終了コードは `references/cli/trace.md`。
+
 ## 依存関係違反の検査（turbo boundaries）
 
 ```sh
