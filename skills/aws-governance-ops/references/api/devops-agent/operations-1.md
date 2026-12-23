@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json
 ---
 
 # AWS DevOps Agent Service operations (devops-agent) (part 1/2)
@@ -32,6 +32,7 @@ Request (`AssociateServiceInput`):
 | `serviceId` | string | body | yes | length 1..255; pattern `^[a-zA-Z0-9_-]+$` | The unique identifier of the service. |
 | `configuration` | [ServiceConfiguration](shapes-2.md#serviceconfiguration) | body | yes |  | The configuration that directs how AgentSpace interacts with the given service. |
 | `capabilities` | map<[CapabilityType](shapes-1.md#capabilitytype), [CapabilityConfiguration](shapes-2.md#capabilityconfiguration)> | body | no |  | Enabled capabilities for this association. |
+| `notificationPolicy` | [NotificationPolicy](shapes-2.md#notificationpolicy) | body | no |  | The notification policy to set on the new association. If you omit it, the association receives every notification. |
 
 Response (`AssociateServiceOutput`):
 
@@ -1199,7 +1200,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Vali
 
 ### `ListTagsForResource`
 
-- Lists tags for the specified AWS DevOps Agent resource.
+- Lists tags for the specified AWS Ops Agent resource.
 - HTTP: `GET /tags/{resourceArn}` (success 200)
 - CLI: `aws devops-agent list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `devops-agent`)
@@ -1308,7 +1309,7 @@ Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`Inva
 
 - Sends a chat message and streams the response for the specified agent space execution
 - HTTP: `POST /agents/agent-space/{agentSpaceId}/chat/sendMessage`
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `send_message` (client `devops-agent`)
 - IAM actions: `aidevops:SendMessage`
 
@@ -1334,7 +1335,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `TagResource`
 
-- Adds or overwrites tags for the specified AWS DevOps Agent resource.
+- Adds or overwrites tags for the specified AWS Ops Agent resource.
 - HTTP: `POST /tags/{resourceArn}` (success 204)
 - CLI: `aws devops-agent tag-resource`
 - boto3: `tag_resource` (client `devops-agent`)
@@ -1356,7 +1357,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ### `UntagResource`
 
-- Removes tags from the specified AWS DevOps Agent resource.
+- Removes tags from the specified AWS Ops Agent resource.
 - HTTP: `DELETE /tags/{resourceArn}` (success 204)
 - CLI: `aws devops-agent untag-resource`
 - boto3: `untag_resource` (client `devops-agent`)
@@ -1461,15 +1462,15 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/devops-agent/service/2026-01-01/devops-agent-2026-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `CreateChat`: `userId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "userId is managed by the service and should not be provided by the caller", since "2026-04-15").
 - Deprecated: input members of the operation `ListChats`: `userId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "userId is managed by the service and should not be provided by the caller", since "2026-04-15").
 - Deprecated: input members of the operation `SendMessage`: `userId` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "userId is managed by the service and should not be provided by the caller", since "2026-04-15").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-agent.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-agent.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `CreateAsset`: `aidevops:CreateAsset` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateAsset.html) | `CreateAssetFile`: `aidevops:CreateAssetFile` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateAssetFile.html) | `CreateBacklogTask`: `aidevops:CreateBacklogTask` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateBacklogTask.html) | `CreateChat`: `aidevops:CreateChat` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateChat.html) | `CreateTrigger`: `aidevops:CreateTrigger` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateTrigger.html) | `DeleteAsset`: `aidevops:DeleteAsset` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_DeleteAsset.html) | `DeleteAssetFile`: `aidevops:DeleteAssetFile` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_DeleteAssetFile.html) | `DeleteTrigger`: `aidevops:DeleteTrigger` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_DeleteTrigger.html) | `GetAccountUsage`: `aidevops:GetAccountUsage` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetAccountUsage.html) | `GetAsset`: `aidevops:GetAsset` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetAsset.html) | `GetAssetContent`: `aidevops:GetAssetContent` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetAssetContent.html) | `GetAssetFile`: `aidevops:GetAssetFile` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetAssetFile.html) | `GetBacklogTask`: `aidevops:GetBacklogTask` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetBacklogTask.html) | `GetRecommendation`: `aidevops:GetRecommendation` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetRecommendation.html) | `GetTrigger`: `aidevops:GetTrigger` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_GetTrigger.html) | `ListAssetFiles`: `aidevops:ListAssetFiles` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListAssetFiles.html) | `ListAssetTypes`: `aidevops:ListAssetTypes` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListAssetTypes.html) | `ListAssetVersions`: `aidevops:ListAssetVersions` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListAssetVersions.html) | `ListAssets`: `aidevops:ListAssets` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListAssets.html) | `ListBacklogTasks`: `aidevops:ListBacklogTasks` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListBacklogTasks.html) | `ListChats`: `aidevops:ListChats` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListChats.html) | `ListExecutions`: `aidevops:ListExecutions` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListExecutions.html) | `ListGoals`: `aidevops:ListGoals` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListGoals.html) | `ListJournalRecords`: `aidevops:ListJournalRecords` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListJournalRecords.html) | `ListPendingMessages`: `aidevops:ListPendingMessages` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListPendingMessages.html) | `ListRecommendations`: `aidevops:ListRecommendations` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListRecommendations.html) | `ListTriggers`: `aidevops:ListTriggers` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListTriggers.html) | `SendMessage`: `aidevops:SendMessage` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_SendMessage.html) | `UpdateApprovalAction`: `aidevops:UpdateApprovalAction` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_UpdateApprovalAction.html) | `UpdateAsset`: `aidevops:UpdateAsset` (linked to https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_UpdateAsset.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/devops-agent/2026-01-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/devops-agent/2026-01-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/devops-agent/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/devops-agent/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 
