@@ -139,6 +139,7 @@ service firebase.storage {
 - Up to two Cloud Firestore documents can be read per evaluation. These reads are billed, and only the default database is available. The console or CLI asks for the permission when you save the first such rule.
 - Functions hold `let` bindings (version 2) and one `return`. They cannot loop or recurse, and the call depth is limited to 10.
 - Corrected: the official function tests `resource.data.visibility`. `data` belongs to Cloud Firestore; the property table on the same page lists `metadata` for custom values.
+- Version: the examples without a `service` line are excerpts. Nest them under `service firebase.storage` and `match /b/{bucket}/o`. No example on this page needs version 2, but put `rules_version = '2';` on the first line of your file. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/storage/security/rules-conditions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

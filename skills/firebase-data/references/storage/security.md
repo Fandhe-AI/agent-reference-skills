@@ -61,6 +61,7 @@ service firebase.storage {
 - `contentType` comes from the client. It does not prove what the file contains.
 - Google Cloud APIs and the Admin SDK bypass these rules.
 - In a legacy `*.appspot.com` bucket, the rules also affect App Engine files.
+- Version: the rules examples without a `rules_version` line run as version 1, the default. They do not need a version 2 feature. In your own file, put `rules_version = '2';` on the first line. In Cloud Storage, only version 2 lets `allow read` include `list`.
 - Source: https://firebase.google.com/docs/storage/security/get-started (steps, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/gcp-integration (Google Cloud API access, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/storage/security (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

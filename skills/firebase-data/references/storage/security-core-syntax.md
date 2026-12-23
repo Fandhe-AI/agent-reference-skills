@@ -152,6 +152,7 @@ listAll(filesRef)
 - Corrected: the official example nests the write rules inside the first `match` block. Nested paths are joined, so they would apply to `/images/{imageId}/images/{imageId}`.
 - Corrected: one official version 2 example declares `service cloud.storage`. The service name is `firebase.storage`.
 - `<condition>` is a placeholder. Replace it before you deploy the rules.
+- The `match` examples without a `service` line are excerpts. Nest them under `service firebase.storage` and `match /b/{bucket}/o`. They work with both versions. Only `list` and a recursive wildcard before the end of the path need version 2, and those examples declare it.
 - Source: https://firebase.google.com/docs/storage/security/core-syntax (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
