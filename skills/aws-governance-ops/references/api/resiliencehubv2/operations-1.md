@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 operations (resiliencehubv2) (part 1/2)
@@ -110,6 +110,7 @@ Request (`CreateReportRequest`):
 |---|---|---|---|---|---|
 | `serviceArn` | string | body | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` |  |
 | `reportType` | [ReportType](shapes-1.md#reporttype) | body | yes |  | The type of report to generate. |
+| `testRunId` | string | body | no | length 1.. | The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types. |
 | `clientToken` | string | body | no | length 1..64; pattern `^[A-Za-z0-9_.-]{1,64}$` |  |
 
 Response (`CreateReportResponse`):
@@ -250,6 +251,7 @@ Request (`CreateTestRequest`):
 | `stopConditions` | list<[StopCondition](shapes-2.md#stopcondition)> | body | no |  | The stop conditions for the test. |
 | `roleName` | string | body | no | length 1..576; pattern `^([A-Za-z0-9_+=,.@\-]+/)*[A-Za-z0-9_+=,.@\-]+$` | The name of the IAM execution role to use when running the test. |
 | `parameters` | map<string, list<string>> | body | no | length ..20 | The parameter values for the test. |
+| `testTemplateVersion` | string | body | no | pattern `^[1-9][0-9]{0,9}$` | The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1. |
 
 Response (`CreateTestResponse`):
 
@@ -698,6 +700,7 @@ Request (`GetTestTemplateRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `testTemplateArn` | string | query `testTemplateArn` | yes | length 31..; pattern `^arn:(aws\|aws-cn\|aws-iso\|aws-iso-[a-z]{1}\|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}\|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$` | The ARN of the test template to retrieve. |
+| `testTemplateVersion` | string | query `testTemplateVersion` | no | pattern `^[1-9][0-9]{0,9}$` | The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version. |
 
 Response (`GetTestTemplateResponse`):
 
@@ -1450,39 +1453,13 @@ Response (`ListTestSourcesResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ValidationException`](shapes-2.md#validationexception)
 
-### `ListTestTemplates`
-
-- Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
-- HTTP: `GET /v2/list-test-templates`
-- CLI: `aws resiliencehubv2 list-test-templates`
-- boto3: `list_test_templates` (client `resiliencehubv2`)
-- IAM actions: `resiliencehub:ListTestTemplates`
-- Paginated: inputToken `nextToken`, outputToken `nextToken`, pageSize `maxResults`, items `testTemplates`
-- Read-only
-
-Request (`ListTestTemplatesRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `maxResults` | integer | query `maxResults` | no | range 1..100; model default `100` |  |
-| `nextToken` | string | query `nextToken` | no | length 1..2000; pattern `^\S{1,2000}$` |  |
-
-Response (`ListTestTemplatesResponse`):
-
-| Name | Type | In | Constraints | Description |
-|---|---|---|---|---|
-| `testTemplates` | list<[TestTemplateSummary](shapes-2.md#testtemplatesummary)> | body |  | The list of test template summaries. |
-| `nextToken` | string | body | length 1..2000; pattern `^\S{1,2000}$` |  |
-
-Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/resiliencehubv2/2026-02-17/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_resilience-hub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/resiliencehubv2/2026-02-17/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/resiliencehubv2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/resiliencehubv2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

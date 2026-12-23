@@ -44,6 +44,7 @@ Snippet taken from https://docs.aws.amazon.com/health/latest/ug/security_iam_id-
 | `health:DescribeEvents` | Grants permission to retrieve information about events that meet the specified filter criteria | Read | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `health:DescribeEventsForOrganization` | Grants permission to retrieve information about events that meet the specified filter criteria in organization | Read | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `health:DescribeHealthServiceStatusForOrganization` | Grants permission to retrieve the status of enabling or disabling the Organizational View feature | Read | not listed | not listed |
+| `health:DescribeServiceLifecycle` | Grants permission to retrieve lifecycle information for AWS services | Read | not listed | not listed |
 | `health:DescribeTagKeys` | Grants permission to retrieve the resource tag keys configured for an account | Read | not listed | not listed |
 | `health:DescribeTagKeysForOrganization` | Grants permission to retrieve the resource tag keys configured for an organization | Read | not listed | not listed |
 | `health:DescribeTags` | Grants permission to retrieve the resource tags configured for an account | Read | not listed | not listed |
@@ -92,6 +93,7 @@ Snippet taken from https://docs.aws.amazon.com/health/latest/ug/security_iam_id-
 | `DescribeEvents` | not listed | `health:DescribeEvents` |
 | `DescribeEventsForOrganization` | not listed | `health:DescribeEventsForOrganization`, `organizations:ListAccounts` |
 | `DescribeHealthServiceStatusForOrganization` | not listed | `health:DescribeHealthServiceStatusForOrganization`, `organizations:ListAccounts` |
+| `DescribeServiceLifecycle` | not listed | `health:DescribeServiceLifecycle` |
 | `DescribeTagKeys` | not listed | `health:DescribeTagKeys` |
 | `DescribeTagKeysForOrganization` | not listed | `health:DescribeTagKeysForOrganization`, `organizations:ListAccounts` |
 | `DescribeTags` | not listed | `health:DescribeTags` |
@@ -107,7 +109,7 @@ Snippet taken from https://docs.aws.amazon.com/health/latest/ug/security_iam_id-
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_health.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_health.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/health/latest/ug/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
