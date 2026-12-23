@@ -36,8 +36,10 @@ notificationManager.notify(notificationId, notification)
 ## Notes
 
 - **Eligibility requirements** (all must hold): style is Standard, `BigTextStyle`, `CallStyle`, `ProgressStyle`, or `MetricStyle`; manifest declares `POST_PROMOTED_NOTIFICATIONS`; promotion requested via `setRequestPromotedOngoing(true)` (or `EXTRA_REQUEST_PROMOTED_ONGOING`); `setOngoing(true)` / `FLAG_ONGOING_EVENT`; `contentTitle` is set; the notification channel does **not** use `IMPORTANCE_MIN`. Must **not**: set a custom `RemoteViews` via `setCustomContentView()`, be a group summary (`setGroupSummary(true)`), or `setColorized(true)`.
-- **Status-bar chip**: max width 96dp, always shows the small icon; text under 7 characters is shown in full, longer text is shown only if it fits (otherwise icon-only) or truncated past ~50% fit. A future countdown of 2+ minutes shows remaining time (e.g. "5min"); a past time shows no text.
-- To check whether the system will actually promote the notification, see `Notification.hasPromotableCharacteristics()` and `NotificationManager.canPostPromotedNotifications()` — covered on the promoted-notifications page, along with the `FLAG_PROMOTED_ONGOING` flag and the permission itself.
+- The Live Update guide lists `contentTitle` as required, but the MetricStyle guide says `setContentTitle()` is not required for a `MetricStyle` Live Update; see [metric-style](./metric-style.md).
+- **Status-bar chip**: max width 96dp, always shows an icon; text under 7 characters is shown in full; if less than half of the text would fit, only the icon is shown; if more than half would fit, as much as possible is shown. A `when` time at least 2 minutes in the future shows the remaining time (e.g. "5min"); a past time shows no text.
+- On Android 17 (API level 37) and higher, a `MetricStyle` Live Update without `setShortCriticalText` shows the critical metric in the chip (the first by default); see [metric-style](./metric-style.md).
+- To check whether the system will actually promote the notification, see `Notification.hasPromotableCharacteristics()` and `NotificationManager.canPostPromotedNotifications()` — covered on the promoted-notifications page, along with the `FLAG_PROMOTED_ONGOING` flag, the permission itself, and the `Settings.ACTION_APP_NOTIFICATION_PROMOTION_SETTINGS` screen where the user can allow promotion.
 - OEMs can impose additional eligibility criteria beyond the platform's own list.
 - Live Updates bridge to some connected Wear OS devices.
 - Valid use cases: active navigation, ongoing calls, rideshare/delivery tracking. Not for ads, chat messages, alerts, upcoming calendar events, or low-urgency package tracking.
@@ -48,27 +50,29 @@ notificationManager.notify(notificationId, notification)
 Android 17 adds semantic coloring (green = safe, orange = caution, red = danger, blue = informational) supported by `Notification`, `Notification.Metric`, `Notification.ProgressStyle.Point`, and `Notification.ProgressStyle.Segment`. Official example for text in a notification:
 
 ```kotlin
-  val ssb = SpannableStringBuilder()
-        .append("Colors: ")
-        .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
-        .append(", ")
-        .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
-        .append(", ")
-        .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
-        .append(", ")
-        .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
-        .append(", ")
-        .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
+val ssb = SpannableStringBuilder()
+    .append("Colors: ")
+    .append("NONE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_UNSPECIFIED), 0)
+    .append(", ")
+    .append("INFO", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_INFO), 0)
+    .append(", ")
+    .append("SAFE", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_SAFE), 0)
+    .append(", ")
+    .append("CAUTION", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_CAUTION), 0)
+    .append(", ")
+    .append("DANGER", Notification.createSemanticStyleAnnotation(SEMANTIC_STYLE_DANGER), 0)
 
-    Notification.Builder(context, channelId)
-          .setSmallIcon(R.drawable.ic_icon)
-          .setContentTitle("Hello World!")
-          .setContentText(ssb)
-          .setOngoing(true)
-              .setRequestPromotedOngoing(true)
+Notification.Builder(context, channelId)
+    .setSmallIcon(R.drawable.ic_icon)
+    .setContentTitle("Hello World!")
+    .setContentText(ssb)
+    .setOngoing(true)
+    .setRequestPromotedOngoing(true)
 ```
 
-- The official snippet is not terminated with `build()`, and the `SEMANTIC_STYLE_*` constants are written unqualified. Source: https://developer.android.com/about/versions/17/features (fetched 2026-11-14).
+- The official snippet is not terminated with `build()`, and the `SEMANTIC_STYLE_*` constants are written unqualified.
+- Source: https://developer.android.com/about/versions/17/features (fetched 2026-12-23).
+- Source: https://developer.android.com/develop/ui/compose/notifications/live-update (fetched 2026-12-23).
 
 ## Related
 

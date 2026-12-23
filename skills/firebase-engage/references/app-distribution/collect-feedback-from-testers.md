@@ -66,7 +66,7 @@ export const logfeedback = onInAppFeedbackPublished((event) => {
 - `showFeedbackNotification()` needs the `POST_NOTIFICATIONS` runtime permission on Android 13 and higher.
 - Enabling alerts or feedback is one sign-in per device. It lasts until the app is uninstalled or `signOutTester()` is called.
 - In-app alerts cannot be tested on an iOS simulator; use a device that can install App Distribution builds.
-- Project Owners and Editors get an email for each new feedback by default. Members with `firebase.projects.update` can opt out one by one. Delete reports in the **Tester feedback** tab of a release.
+- By default, every project member with `firebase.projects.update` (included in Owner, Editor, and Firebase Admin) gets an email for each new feedback; members can opt out one by one. Delete reports in the **Tester feedback** tab of a release.
 - Feedback contains the tester's email address and free text. Send it to another service only if the testers were told so. The complete [Jira sample](https://github.com/firebase/functions-samples/tree/main/Node/app-distribution-feedback-to-jira) forwards both.
 - Download the screenshot in the function itself; do not store `screenshotUri`.
 - Field names come from the `firebase-functions` 7.4.1 type definitions. The function was checked against them but not run.

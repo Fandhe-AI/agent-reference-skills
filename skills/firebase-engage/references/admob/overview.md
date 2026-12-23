@@ -34,7 +34,7 @@ implementation 'com.google.android.gms:play-services-ads:25.6.0'
 - Link the app in the AdMob console, not in the Firebase console. In a multi-user AdMob account only the user who made the first link can add more.
 - `firebase-ads` and `firebase-ads-lite` are no longer published. After moving to `play-services-ads`, add `firebase-analytics` yourself if the app calls Analytics.
 - User revenue metrics include `in_app_purchase` automatically. Other purchases need your own events; see [Measure ecommerce](../analytics/measure-ecommerce.md).
-- The Mobile Ads SDK collects device information, and location if the publisher provides it. Its use is subject to the [AdMob terms](https://support.google.com/admob/answer/6128543).
+- By default, the Mobile Ads SDK collects device information, publisher-provided location information, and general in-app purchase information (such as item purchase price and currency). Its use is subject to the [AdMob terms](https://support.google.com/admob/answer/6128543).
 - The Swift, Objective-C, Kotlin, Java, and Unity setup is not copied; see the [iOS](https://firebase.google.com/docs/admob/ios/quick-start) and [Android](https://firebase.google.com/docs/admob/android/quick-start) guides.
 - Source: https://firebase.google.com/docs/admob (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/admob/analytics-and-firebase (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

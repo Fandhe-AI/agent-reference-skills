@@ -4,17 +4,17 @@ source: https://orm.drizzle.team/docs/connect-supabase
 
 # Connect to Supabase Postgres
 
-Initialize Drizzle against a Supabase Postgres database using the `postgres-js` driver, disabling prepared statements when connecting through Supabase's transaction-mode pooler.
+Connect to Supabase with Drizzle Postgres (bundled in `drizzle-orm`); port `6543` of the transaction-mode pooler is detected. With Drizzle Postgres on Node.js, a URL without `sslmode` connects without TLS; for a remote database put `sslmode=verify-full` in the URL (see [PostgreSQL](../references/connect/get-started-postgresql.md)).
 
 ```ts
-import { drizzle } from 'drizzle-orm/postgres-js'
+import { drizzle } from 'drizzle-orm/postgres';
 
-const db = drizzle(process.env.DATABASE_URL);
+const db = drizzle(process.env.DATABASE_URL!);
 
 const allUsers = await db.select().from(users);
 ```
 
-Through the Supabase connection pooler in "Transaction" pool mode:
+With the `postgres.js` driver through the pooler in "Transaction" pool mode:
 
 ```ts
 import { drizzle } from 'drizzle-orm/postgres-js'
@@ -30,5 +30,5 @@ const allUsers = await db.select().from(users);
 ## Notes
 
 - Use the Connection Pooler URL for serverless environments and the Direct Connection URL for long-running servers.
-- `{ prepare: false }` is required specifically when the pooler is in "Transaction" pool mode, since prepared statements aren't supported there.
+- `{ prepare: false }` is needed only with `postgres.js` in "Transaction" pool mode; Drizzle Postgres turns off prepared statements itself on port `6543`.
 - Supabase-specific features (Auth, RLS policies, Storage, project setup) are covered by the separate `supabase` skill; this page only covers the Drizzle client connection.
