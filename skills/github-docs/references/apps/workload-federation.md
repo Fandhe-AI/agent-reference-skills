@@ -6,7 +6,9 @@ Public preview. A trusted GitHub Actions workflow uses its OpenID Connect (OIDC)
 
 ## Signature / Usage
 
-Official example with `actions/create-github-app-token` (the action uses OIDC automatically when no private key is provided):
+Example with `actions/create-github-app-token` (the action uses OIDC automatically when no private key is provided):
+
+Adapted (not in the official docs): the action is pinned to the commit SHA of v3.5.0; the official example uses `@v3`.
 
 ```yaml
 jobs:
@@ -17,7 +19,7 @@ jobs:
       id-token: write
     steps:
       - id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.APP_CLIENT_ID }}
 ```
@@ -77,6 +79,7 @@ jobs:
 - After all workflows have moved to OIDC, delete the private key secret
 - An app with policies cannot be made public or transferred until the policies are deleted
 - `401 Federated credential authentication failed`: the token probably matches no policy. If the workflow cannot get an OIDC token, check `id-token: write`. If the action asks for a private key, check that `client-id` is used and the action is `v3` or v3.5.0 or later
+- Adapted from the official docs: the first example pins `actions/create-github-app-token` to the v3.5.0 commit SHA instead of `@v3`
 - Pin the action to a full-length commit SHA, or lock it with a lockfile (see [lockfiles.md](../actions/lockfiles.md))
 - Source: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps (github/docs commit `19518d61`, fetched 2026-12-24)
 - Source: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app (fetched 2026-12-24)

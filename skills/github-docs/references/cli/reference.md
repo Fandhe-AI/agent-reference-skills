@@ -219,7 +219,7 @@ gh issue list --assignee @me --state open
 
 ### gh event（イベント待受け、preview）
 
-`gh event listen` は pull request のイベントをポーリングせずに待つ（v2.105.0 以降）。既定では最初のイベントで終了し、`--count` / `--follow` で継続する。出力は CloudEvent の JSON。下の例の `com.github.pull_request.comment.created.v1` は v2.108.0 以降。
+`gh event listen` は pull request のイベントをポーリングせずに待つ（v2.105.0 以降）。既定では最初のイベントで終了し、`--count` / `--follow` で継続する。`--timeout 30m` のように待ち時間を区切ると、時間切れでは終了コード `8` になる。出力は CloudEvent の JSON。下の例の `com.github.pull_request.comment.created.v1` は v2.108.0 以降。
 
 利用条件: ウェイトリストで有効化されたアカウントのみ。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。
 

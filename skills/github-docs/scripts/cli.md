@@ -115,7 +115,7 @@ gh issue artifact view 142 2
 ウェイトリストで有効化されたアカウントのみ利用可。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。出典: https://docs.github.com/en/integrations/how-tos/using-github-event-streams
 
 ```shell
-# Wait for a review event
+# Wait for a review event (exits with status 8 after 30 minutes without one)
 gh event listen --resource https://github.com/OWNER/REPO/pull/NUMBER --event com.github.pull_request.review.submitted.v1 --timeout 30m
 ```
 

@@ -25,12 +25,14 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 ### ハードウェアセキュリティキー
 
 ```bash
-# Ed25519-SK（推奨）
+# Ed25519-SK（公式の例）
 ssh-keygen -t ed25519-sk -C "your_email@example.com"
 
 # ECDSA-SK（Ed25519-SK がサポートされない場合）
 ssh-keygen -t ecdsa-sk -C "your_email@example.com"
 ```
+
+通常の鍵の既定例は ECDSA P-384 に変わったが、ハードウェアセキュリティキーの公式手順は Ed25519-SK のまま。
 
 プロンプトが表示されたら、デフォルトのファイルパスを受け入れるか、カスタムパスを指定します。パスフレーズの設定も推奨されます。
 

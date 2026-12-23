@@ -64,7 +64,7 @@ on:
 
 | キー | 説明 |
 |---|---|
-| `type` | `boolean`, `choice`, `number`, `environment`, `string` のいずれか。`environment` は既存の環境をドロップダウンに出し、選んだ環境名を文字列で渡す（`options` は指定不可） |
+| `type` | `boolean`, `choice`, `number`, `environment`, `string` のいずれか。`environment` は既存の環境をドロップダウンに出し、選んだ環境名を文字列で渡す（`options` は指定不可）。`number` 宣言の入力も、`inputs` コンテキストでは文字列になる |
 | `description` | 入力の説明（文字列） |
 | `default` | 手動実行で指定しなかったときの値。`type: choice` では `options` の値のいずれか |
 | `options` | `choice` の選択肢（文字列の列）。他の type に指定したワークフローは無効で実行に失敗する |

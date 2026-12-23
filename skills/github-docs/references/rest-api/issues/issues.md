@@ -55,7 +55,4 @@ Issue の CRUD 操作を行うエンドポイント。PR も Issue として扱�
 
 - PR も Issue として返される。レスポンスに `pull_request` キーが存在する場合はプルリクエストである
 - ロック時に `lock_reason` パラメータで理由を指定可能（`off-topic`, `too heated`, `resolved`, `spam`）
-
-## Notes
-
 - 出典（2026-12-24 に追記・変更した項目）: https://docs.github.com/en/rest/issues/issues （取得 2026-12-24）
