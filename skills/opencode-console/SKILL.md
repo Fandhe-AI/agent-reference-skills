@@ -11,7 +11,7 @@ user-invocable: false
 
 # OpenCode Console リファレンス
 
-OpenCode Console（opencode.ai/console）を扱う。従量課金モデルのゲートウェイ（モデル ID・エンドポイント・料金・System One モデル・画像 / 動画 / 音声 / Embedding モデル）、自前プロバイダー接続と `x-opencode-actor` JWT、ホスト型 web search とその HTTP API、OpenCode Go サブスクリプション（Go / Go Plus / Go Teams、Gift Go、利用上限、プライバシー）、ワークスペース管理（メンバー・SSO・SCIM・予算・課金）、Console の Inference API / Responses WebSocket / Images API / Videos API / Batch API / Model list API / AI SDK provider / Providers API / Usage export API / Budget policies API / Management API / API キー、外部 harness（Claude Code / Codex / Hermes / OpenClaw / Pi / Raycast、Console CLI による一括設定）からの接続を参照する。
+OpenCode Console（opencode.ai/console）を扱う。従量課金モデルのゲートウェイ（モデル ID・エンドポイント・料金・System One モデル・画像 / 動画 / 音声 / Embedding モデル）、自前プロバイダー接続と `x-opencode-actor` JWT、ホスト型 web search とその HTTP API、OpenCode Go サブスクリプション（Go / Go Plus / Go Teams、利用上限、プライバシー）、ワークスペース管理（メンバー・SSO・SCIM・予算・課金）、Console の Inference API / Responses WebSocket / Images API / Videos API / Batch API / Model list API / AI SDK provider / Providers API / Usage export API / Budget policies API / Management API / API キー、外部 harness（Claude Code / Codex / Hermes / OpenClaw / Pi / Raycast、Console CLI による一括設定）からの接続を参照する。
 
 ## 対象バージョン
 
@@ -123,7 +123,7 @@ skills/opencode-console/
 | モデル ID・エンドポイント・AI SDK パッケージ・料金・System One モデル・画像 / 動画 / 音声 / Embedding モデルを調べたい | console | [references/console/README.md](references/console/README.md) |
 | 自前プロバイダーの接続・独自料金・`x-opencode-actor` JWT を知りたい | console | [references/console/README.md](references/console/README.md) |
 | ホスト型 web search の料金・有効化・HTTP API を知りたい | console | [references/console/README.md](references/console/README.md) |
-| OpenCode Go のプラン・Gift Go・利用上限・エンドポイント・プライバシーを知りたい | console | [references/console/README.md](references/console/README.md) |
+| OpenCode Go のプラン・利用上限・エンドポイント・プライバシーを知りたい | console | [references/console/README.md](references/console/README.md) |
 | ワークスペースの作成・切替・削除・ロールを知りたい | workspace | [references/workspace/README.md](references/workspace/README.md) |
 | メンバー招待・ロール変更・削除をしたい | workspace | [references/workspace/README.md](references/workspace/README.md) |
 | SSO (OIDC / SAML)・ドメイン検証・SCIM 2.0 ディレクトリ同期を設定したい | workspace | [references/workspace/README.md](references/workspace/README.md) |

@@ -109,16 +109,29 @@ The `usage` on `response.completed` has the same cost fields as an HTTP response
 
 Send a delta after the previous response completes. Its input is appended to the connection's checkpoint, which holds the earlier input and the completed response output. Inside the `response.completed` handler in the example above, remove the `socket.close()` and send the next turn with the ID you just received.
 
-```js
-const responseID = event.response.id
+Adapted (not in the official docs): a guard sends the follow-up only once.
 
-socket.send(
-  JSON.stringify({
-    type: "response.create",
-    previous_response_id: responseID,
-    input: "And in one word?",
-  }),
-)
+```js
+// Outside the message handler
+let continued = false
+
+// Inside the message handler, in place of the official `response.completed` branch
+if (event.type === "response.completed") {
+  if (continued) {
+    socket.close()
+  } else {
+    continued = true
+    const responseID = event.response.id
+
+    socket.send(
+      JSON.stringify({
+        type: "response.create",
+        previous_response_id: responseID,
+        input: "And in one word?",
+      }),
+    )
+  }
+}
 ```
 
 `previous_response_id` must name the last response completed on this connection. The ID is the `response.id` from `response.created` or `response.completed`, such as `resp_ws_...`.
@@ -214,6 +227,7 @@ Other pre-stream refusals keep the connection and its previous checkpoint. A fai
 
 ## Notes
 
+- Adapted from the official docs: the docs send the next turn from the `response.completed` handler without a condition. The follow-up also ends with `response.completed`, so that code would keep sending billed requests. Send each further turn only on new user input or under a condition that ends.
 - Source: https://opencode.ai/docs/console/api/responses-websocket/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build. The Responses request fields are OpenAI's own API, covered by openai-api-core.
 - The run command for `example.mjs` sets the key inline, as in the source; typing a real key on the command line leaves it in the shell history, so export it from a secret store instead.
