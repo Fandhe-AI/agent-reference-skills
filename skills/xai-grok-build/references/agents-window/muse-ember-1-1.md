@@ -66,7 +66,7 @@ Learn more about [how tools work](./agent-overview.md#tools) and [tool calling f
 
 Muse Ember 1.1 is a third-party model, so it isn't part of the usage included with your [plan](./models-and-pricing.md#third-party-models). On The X Subscription it's billed at the rates below from your prepaid credit. On legacy plans it draws from the **Other Models** pool. All prices are per million tokens.
 
-- Muse Ember 1.1 (Meta): input free, cache write -, cache read free, output free
+- Muse Ember 1.1 (Meta): input $0.07, cache write -, cache read $0.002, output $0.35
 
 Muse Ember 1.1 is free during Meta's promotional period through December 15, 2026 at 4:00 PM PST. After December 15, 2026 at 4:00 PM PST, it bills at $0.07 input, $0.002 cache read, and $0.35 output per million tokens. Prompts bill at the base per-token rates, including in Max Mode above 300k tokens, with no long-context multiplier and no cache-write charge.
 
@@ -76,6 +76,7 @@ Muse Ember 1.1 runs under Grok Build's standard provider terms. See Meta's [zero
 
 ## Notes
 
+- Corrected from the official docs: the source price list still shows the promotional free rates, although the same page says the promotion ran through December 15, 2026. The list above shows the rates the page gives for the period after that.
 - Source: https://docs.grok.com/build/agents-window/models/muse-ember-1-1 (retrieved 2026-12-23)
 
 ## Related

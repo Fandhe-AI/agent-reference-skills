@@ -8,7 +8,13 @@ GPT-6.3 Astra is OpenAI's flagship model in the GPT-6 family. It replaces [GPT-6
 
 ## Signature / Usage
 
-Fast mode model ID:
+Model ID:
+
+```text
+gpt-6.3-astra
+```
+
+Fast mode model ID (billed at a higher rate):
 
 ```text
 gpt-6.3-astra-fast

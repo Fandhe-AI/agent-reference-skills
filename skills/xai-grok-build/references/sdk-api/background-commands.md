@@ -12,7 +12,7 @@ When a local [TypeScript SDK](https://docs.grok.com/build/agents-window/sdk/type
 
 Hold on to the agent object and send each turn through it. The first run below starts a dev server. The second run checks that server and runs a smoke test against it.
 
-```typescript customLanguage="javascriptXAI"
+```typescript
 import { Agent } from "@cursor/sdk";
 
 const agent = await Agent.create({
@@ -32,7 +32,7 @@ try {
 }
 ```
 
-```python customLanguage="pythonWithoutSDK"
+```python
 import os
 
 from cursor_sdk import Agent, LocalAgentOptions

@@ -8,7 +8,13 @@ Claude Opus 5.6 is Anthropic's latest Opus model and the successor to [Claude Op
 
 ## Signature / Usage
 
-Fast mode model ID:
+Model ID:
+
+```text
+claude-opus-5-6
+```
+
+Fast mode model ID (billed at a higher rate):
 
 ```text
 claude-opus-5-6-fast

@@ -6,14 +6,14 @@ source: https://docs.grok.com/build/agents-window/origin/ci/network-access
 
 A job's `egress` setting controls what its sandbox may connect to:
 
-## Signature / Usage
-
 | `egress`                              | Behavior                                                        |
 | ------------------------------------- | --------------------------------------------------------------- |
 | omitted                               | Any host is reachable. Every route the job uses is reported.    |
 | `{ allow: ["registry.npmjs.org"] }`   | Only the listed hosts are reachable. Other attempts are denied. |
 | `{ allow: [...], mode: "alert" }`     | Unlisted hosts are reachable, and reported as new routes.       |
 | `{ allow: [] }`                       | No network.                                                     |
+
+## Signature / Usage
 
 List each host by its exact lowercase name, without a scheme, port, path, or
 wildcard. In block mode, Origin CI refuses a job whose list has anything

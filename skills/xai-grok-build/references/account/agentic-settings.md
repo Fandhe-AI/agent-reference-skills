@@ -6,21 +6,17 @@ source: https://docs.grok.com/build/agents-window/account/teams/agentic-settings
 
 Give [Cloud Agents](../cloud-agents/overview.md) the ability to view and update your team's admin settings directly from chat.
 
-For example, ask an agent:
-
 ## Signature / Usage
 
-Example request from the source page:
+For example, ask an agent:
 
 ```text
 Set Michael's spend limit to $200 and turn off voice chat for the team.
 ```
 
-## Options / Props
-
-> "Set Michael's spend limit to $200 and turn off voice chat for the team."
-
 The agent previews both changes for Michael in one approval card with before-and-after values, and only applies them when you click **Approve**.
+
+## Options / Props
 
 > [!NOTE]
 >

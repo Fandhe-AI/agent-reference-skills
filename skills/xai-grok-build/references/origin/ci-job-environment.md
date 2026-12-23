@@ -232,6 +232,7 @@ six-hour limit, which ends any job still running, with or without its own
 
 ## Notes
 
+- The examples are reproduced as written in the source. Some narrow `inputs` lists show only the source directories; in a real configuration, also list the files each command reads, such as `package.json`, a lockfile or a `Makefile`.
 - Source: https://docs.grok.com/build/agents-window/origin/ci/job-environment (retrieved 2026-12-23)
 
 ## Related

@@ -113,7 +113,7 @@ receiver. A job restored from the cache has no spans.
 
 A minimal Node step:
 
-```javascriptWithoutSDK
+```javascript
 import { ROOT_CONTEXT, defaultTextMapGetter } from "@opentelemetry/api";
 import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-proto";

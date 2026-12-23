@@ -6,6 +6,9 @@ source: https://docs.grok.com/build/agents-window/enterprise/custom-roles
 
 Custom roles let an [Organization](./organizations.md) define its own roles next to the built-in ones. A custom role has a name, a level, and a set of scopes:
 
+- A **team-level** role applies in the team where a member holds it.
+- An **organization-level** role applies to the Organization's own pages. See [Organization-level roles](#organization-level-roles).
+
 ## Signature / Usage
 
 ### Who manages custom roles
@@ -192,9 +195,6 @@ Your role in this organization doesn't include "Manage groups".
 To give the member access, edit the role to include the scope, or assign them a role that has it.
 
 ## Options / Props
-
-- A **team-level** role applies in the team where a member holds it.
-- An **organization-level** role applies to the Organization's own pages. See [Organization-level roles](#organization-level-roles).
 
 Use a custom role when **Team member** allows too little and **Team admin** allows too much. For example, a role with **View member usage** lets a finance partner see each member's usage on a team without becoming a team admin.
 
