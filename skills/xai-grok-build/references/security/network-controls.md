@@ -48,7 +48,7 @@ A refused request returns `403` naming the address and team; an unreadable list 
 | Blocked domains and IPs | The sandbox | Always blocked, even if allowed elsewhere; Cloud Agents don't use it |
 | Cloud agent allowed destinations | Grok Build-hosted Cloud Agents | Applied at the egress proxy; an entry can allow a public IPv4 address or range on one port |
 
-Cloud Agent network access policy: Allow all network access, Defaults + team allowlist, Team allowlist only (Enterprise). Lock network access policy applies the team setting to every member and saved environment (on by default on Enterprise teams; on other teams a member's or environment's setting wins unless an admin turns the lock on). **Cloud agent egress uses the sandbox allowlist** makes Cloud Agents use the sandbox list; turn it off to give them their own.
+Cloud Agent network access policy: Allow all network access, Defaults + team allowlist, Team allowlist only (Enterprise). Lock network access policy applies the team setting to every member and saved environment (on by default on Enterprise teams; on other teams a member's or environment's setting wins unless an admin turns the lock on). The setting named **Cloud agent egress uses the sandbox allowlist**, when on, makes Cloud Agents use the sandbox allowed destinations. Turn it off to give Cloud Agents their own list (Cloud agent allowed destinations).
 
 ### Organization network blocklist limits
 
