@@ -231,6 +231,7 @@ Components exported from `@expo/ui/swift-ui`:
 
 - Platforms: iOS, tvOS, included in Expo Go. Package `@expo/ui`, source `https://github.com/expo/expo/tree/sdk-58/packages/expo-ui`. Pinned to Expo SDK 58 docs (modificationDate September 23, 2026). The official section has 50 pages; per-component pages (`/versions/v58.0.0/sdk/ui/swift-ui/<name>/`) and the "Extending with SwiftUI" page are not collected here.
 - `Host` accepts `fitContents` (`@expo/ui` 58.1.2 and later; boolean or `{ vertical?, horizontal? }`, default `false`, set once on mount): the host takes the ideal size of its content, up to the free space in its parent, and takes precedence over `matchContents` on the same axis. See [universal components](./expo-ui-universal.md) for an example.
+- Source: https://docs.expo.dev/versions/v58.0.0/sdk/ui/swift-ui/host/ (docs/pages/versions/v58.0.0/sdk/ui/swift-ui/host.mdx at main commit 6c77f16 (retrieved 2026-12-23)); `fitContents`.
 - `@expo/ui/swift-ui` works only on Apple platforms; use `@expo/ui/jetpack-compose` for Android or the universal components for cross-platform.
 - `glassEffect` (Liquid Glass) requires Xcode 26+ and iOS 26+. This is distinct from the `expo-glass-effect` package (see the GlassEffect page).
 - Distinct from native SwiftUI: these are `@expo/ui` React wrappers (`Host`, `HStack` with `modifiers` arrays), not Apple's SwiftUI API. See the apple-swiftui skill for the native SwiftUI reference and android-compose-ui / android-compose-components for Compose.

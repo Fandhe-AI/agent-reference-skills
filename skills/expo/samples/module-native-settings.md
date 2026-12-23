@@ -171,4 +171,4 @@ npx expo run:ios
 - Passing an invalid value (for example `"not-a-real-theme"`) raises a runtime `EnumNoSuchValueException` listing the allowed enum values.
 - This sample shows Expo Modules API usage, not the Kotlin or Swift language references (see the apple-swift and android-architecture skills for platform APIs).
 - The official page was rewritten for Expo Modules API 2.0, which requires SDK 59 or later; this sample keeps the DSL version.
-- Source: https://docs.expo.dev/modules/native-module-tutorial/ (the DSL version at main commit baaa7e6; fetched 2026-10-17).
+- Source: https://docs.expo.dev/modules/native-module-tutorial/ (fetched 2026-10-17; re-checked against the DSL version of docs/pages/modules/native-module-tutorial.mdx at main commit baaa7e6, retrieved 2026-12-23).

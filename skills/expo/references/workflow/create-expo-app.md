@@ -27,7 +27,8 @@ bun create expo
 | Option | Description |
 | --- | --- |
 | `--yes` | Uses the default options to create a new project. |
-| `--no-install` | Skips installing npm dependencies or CocoaPods. |
+| `--no-install` | Skips installing npm packages, CocoaPods, or Swift packages. |
+| `--swiftpm` | iOS: use Swift Package Manager instead of CocoaPods (preview). Requires React Native 0.88 or later. |
 | `--no-agents-md` | Skips generating **AGENTS.md** and **.claude/settings.json**. By default **AGENTS.md** is generated (pointing to versioned Expo docs matching the project's SDK); when Claude Code is installed, **.claude/settings.json** is also generated. |
 | `--template` | Select a template (e.g. `--template default`). |
 | `--example` | Initialize from an example in `expo/examples`. `npx create-expo-app --example` lists examples; `--example with-router`; `--example with-react-navigation`. |
@@ -51,8 +52,8 @@ Templates:
 - Package managers: npm (Expo Build default if **package-lock.json**), Yarn 1 (**yarn.lock**), Yarn 2+ (uses `nodeLinker: node-modules` in **.yarnrc.yml**; on Expo Build set `corepack: true` in the build profile of **eas.json** and pin `packageManager` in **package.json**), pnpm (`nodeLinker: hoisted` by default in **pnpm-workspace.yaml**; SDK 54 and later support isolated installations, so the setting can be deleted), Bun (see the Using Bun guide).
 - Migrating between package managers requires manually carrying out the extra configuration, including for Expo Services.
 - Distinct from React itself and from React Native core components (View, Text, FlatList); see the react / react-native skills for those.
-- The official page on main commit 6c77f16 adds a `--cocoapods` option and says `--no-install` also skips setting up Swift Package Manager; `--cocoapods` is not in the published `create-expo` 5.1.11 build, so neither change is included above.
-- Versions checked 2026-12-23 (`create-expo-app` 5.0.0); page content as of the 2026-12-10 fetch (modificationDate: November 17, 2026).
+- The official page on main commit 6c77f16 documents Swift Package Manager as the default for new projects, with a `--cocoapods` option to opt out. `--cocoapods` is not in the published `create-expo` 5.1.11 build, where the opt-in is `--swiftpm`; the table above follows the published help text for `--no-install` and `--swiftpm`.
+- Versions checked 2026-12-23 (`create-expo-app` 5.0.0, a wrapper around `create-expo`; `create-expo` 5.1.11); page content as of the 2026-12-10 fetch (modificationDate: November 17, 2026).
 
 ```yaml
 nodeLinker: node-modules

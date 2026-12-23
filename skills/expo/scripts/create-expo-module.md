@@ -37,23 +37,11 @@ npx create-expo-module@latest my-module --features Function AsyncFunction
 npx create-expo-module@latest my-module --features all
 ```
 
-Adapted (not in the official docs): the next command combines `--features` with two of the SwiftUI and Jetpack Compose feature names.
-
-```sh
-npx create-expo-module@latest my-module --features SwiftUIView ComposeView
-```
-
-Allowed values: `Constant` / `Function` / `AsyncFunction` / `Event` / `View` / `ViewEvent` / `SharedObject` / `SwiftUIView` / `SwiftUIModifier` / `ComposeView` / `ComposeModifier` / `all`. `all` and `--full-example` exclude the four SwiftUI and Jetpack Compose examples. For a local module, install `@expo/ui` (`npx expo install @expo/ui`) before using them.
+Allowed values: `Constant` / `Function` / `AsyncFunction` / `Event` / `View` / `ViewEvent` / `SharedObject` / `SwiftUIView` / `SwiftUIModifier` / `ComposeView` / `ComposeModifier` / `all`. `all` and `--full-example` exclude the four SwiftUI and Jetpack Compose examples; to include any of them, list the features by name and omit `all`. For a local module, install `@expo/ui` (`npx expo install @expo/ui`) before using them.
 
 ## Local module in an older SDK
 
-Adapted (not in the official docs): the command combines `--local` with the `--ignore-compatibility-check` flag described in the package README.
-
-```sh
-npx create-expo-module@latest --local --ignore-compatibility-check
-```
-
-The current version supports local modules in SDK 56 and later; with the flag, the generated native code may not build in older SDKs.
+The current version supports local modules in SDK 56 and later. To use its template in an older SDK anyway, pass `--ignore-compatibility-check`; the generated native code may not build in that SDK.
 
 ## Create without an example app
 

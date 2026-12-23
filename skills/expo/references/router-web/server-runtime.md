@@ -224,7 +224,7 @@ app.listen(port, () => {
 
 #### Netlify
 
-The adapters for Netlify and Vercel are subject to breaking changes and have no continuous tests. The location of the entry file matters.
+The adapters for Netlify and Vercel are subject to breaking changes and have no continuous tests. The exact location of the entry file matters. Create it at **netlify/functions/server.ts**:
 
 ```ts
 import path from 'node:path';
@@ -234,6 +234,8 @@ export default createRequestHandler({
   build: path.join(__dirname, '../../dist/server'),
 });
 ```
+
+Create **netlify.toml** at the root of the project:
 
 ```yaml
 [build]
@@ -261,6 +263,8 @@ Deploy with the Netlify CLI (`netlify deploy`; `netlify deploy --prod` publishes
 
 #### Vercel
 
+Create the server entry file at **api/index.ts**:
+
 ```ts
 const { createRequestHandler } = require('expo-server/adapter/vercel');
 
@@ -269,7 +273,7 @@ module.exports = createRequestHandler({
 });
 ```
 
-**vercel.json** (v3 form; it serves public assets from **dist/client** automatically):
+Create **vercel.json** at the root of the project (v3 form; it serves public assets from **dist/client** automatically):
 
 ```json
 {

@@ -28,7 +28,7 @@ npx create-expo-app@latest --yes
 npx create-expo-app@latest --no-install
 ```
 
-Skips installing npm dependencies and CocoaPods.
+Skips installing npm packages, CocoaPods, and Swift packages.
 
 ## Create without generating AGENTS.md
 
