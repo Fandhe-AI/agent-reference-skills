@@ -208,7 +208,7 @@ query GetMovieCast($movieId: UUID!, $actorId: UUID!) @auth(level: PUBLIC) {
 
 | Filter | Operators |
 | --- | --- |
-| All | `eq`, `ne`, `in`, `nin`, `isNull` |
+| All fields except lists | `eq`, `ne`, `in`, `nin`, `isNull` |
 | Numbers, dates, strings | `gt`, `ge`, `lt`, `le` |
 | `String` | `contains`, `startsWith`, `endsWith`, `pattern: { like \| regex, ignoreCase }` |
 | Lists | `includes`, `excludes`, `includesAll`, `excludesAll` |
@@ -228,7 +228,7 @@ query GetMovieCast($movieId: UUID!, $actorId: UUID!) @auth(level: PUBLIC) {
 - A lookup of a missing record returns `null`, not an error. Use `@check` to reject it.
 - A list returns at most 100 rows if you give no `limit`. Page through longer lists.
 - Corrected: the official pages filter `actors_on_movies(where: { movie: { key: { eq: $myKey } } })`. The generated filter types have no `key`, and the relation field is not named like this. Use the `_via_` field, or `movieActors(where: { movieId: { eq: $id } })`.
-- Corrected: the official example with `last:` is not in the query reference, which lists only `id`, `key` and `first`. It also filters on `popularity`, which the schema does not have.
+- Corrected: the official example with `last:` is not in the query reference, which lists only `id`, `key` and `first`. It also filters by `genre` and sorts by `popularity`, which the `Review` table does not have.
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/query (arguments and default limit, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/input_object (filter operators, retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/sql-connect/gql/object (relation names, retrieved 2026-12-23)
