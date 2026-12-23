@@ -120,7 +120,7 @@ const sessionConfig = JSON.stringify({
 - Realtime API: the official guide uses `gpt-realtime-2.1-mini`; set `session.audio.output.voice` to an object with the voice ID before the session's first audio response. For text-to-speech generation, add a user message containing the text, then send `response.create` with `output_modalities` set to `["audio"]`. Receive audio through the WebRTC audio track.
 - GPT-Live: use a project-scoped API key approved for GPT-Live and custom voice creation. Reading consent phrases and using a custom voice require `api.voices.read`; creating consents and voices requires `api.voices.write` plus custom-voice API access. Use the same project for every request and keep the key on a trusted server.
 - GPT-Live recordings: sample needs at least 5 seconds of actual speech and at least 15 transcribed text tokens (silence does not count); recommended 10-60 seconds of several complete sentences; each upload is limited to 10 MiB; the transcript is extracted by the service. Browser audio labeled `audio/webm;codecs=opus` is rejected, so upload with base MIME type `audio/webm` keeping the original bytes.
-- GPT-Live session: pass the voice as an object in the initial session; `gpt-live-1` supports custom voices with English accents, specified in `session.instructions` (e.g. "Speak British English." or "Speak Irish English."):
+- GPT-Live session: pass the voice as an object in the initial session; `gpt-live-1.1` supports custom voices with English accents, specified in `session.instructions` (e.g. "Speak British English." or "Speak Irish English."):
 
   ```json
   {
@@ -135,6 +135,7 @@ const sessionConfig = JSON.stringify({
 - Changed since the 2026-10-17 pin: the guide now leads with prompt-to-voice, raised the sample limit from 30 to 60 seconds and the GPT-Live recommended length from 10-30 to 10-60 seconds, uses `gpt-realtime-2.1-mini` in the Realtime example (previously `gpt-realtime-2`), and no longer includes the `/v1/audio/speech` custom-voice curl example (the guide still lists the Text to Speech API as a target for voices from recordings).
 - Source: https://developers.openai.com/api/docs/guides/custom-voices (Markdown twin, fetched 2026-11-14)
 - Source: https://developers.openai.com/api/docs/changelog (Oct 16, 2026 entry, fetched 2026-11-14)
+- Updated 2026-12-23: the GPT-Live example and accent note use `gpt-live-1.1`, following https://developers.openai.com/api/docs/guides/custom-voices.
 
 ## Related
 
