@@ -41,13 +41,13 @@ Other limits:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). For more than 100 sites the source recommends Workers for Platforms (no project limit, supports static assets) or Workers Static Assets (paid plans: up to 500 Workers per account, each up to 100,000 static asset files). The Workers project limit (100 Free, 500 paid) is separate from the Pages limit.
-- The page now says the limits apply by plan type (previously Free plan as the baseline); request increases through the Limit Increase Request Form where allowed.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages). For more than 100 sites the source recommends Workers for Platforms (no project limit, supports static assets) or Workers Static Assets (paid plans: up to 500 Workers per account, each up to 100,000 static asset files). The Workers project limit (100 Free, 500 paid) is separate from the Pages limit.
+- The page now says the limits apply by plan type (previously Free plan as the baseline); to request an increase where allowed, open **Settings** > **Limits** under **Manage account** in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage), select **Request increase**, then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit. If Cloudflare can increase the limit, it contacts you with next steps.
 - Pages Functions requests count toward your Workers plan request quota and CPU limits. Subrequests from a Function to bindings such as KV or Durable Objects do not count as additional Workers requests, though each bound service has its own usage quotas and pricing. Pages supports the Workers Standard usage model.
 - New Pages projects are rate-limited during your first 48 hours of use to prevent abuse; the block lifts automatically afterwards.
 
 - When a deployment is deleted it disappears from the dashboard and API deployment list, its unique preview URL (`<hash>.<project>.pages.dev`) stops working, and you cannot roll back to it.
-- Source: https://developers.cloudflare.com/pages/platform/limits/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/platform/limits/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

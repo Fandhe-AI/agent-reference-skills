@@ -41,6 +41,9 @@ All handlers have the signature `(context: EventContext) => Response | Promise<R
 
 - Cloudflare recommends Workers (with static assets) for new projects — see the cloudflare-workers skill (static-assets, including migrate-from-pages).
 - If both `onRequest` and `onRequestGet` are exported, only `onRequestGet` is called for `GET` requests.
+- A method-specific handler runs only for its own method, so a `HEAD` request does not invoke `onRequestGet`. If you export neither `onRequestHead` nor `onRequest`, the request falls back to [static assets](../configuration/serving-pages.md): Pages returns the asset at that path if one exists; otherwise it returns your `404.html` with a `404` status, or your root `index.html` if the project has no top-level `404.html`.
+- To answer `HEAD` requests, export `onRequestHead` or `onRequest` (`onRequest` is invoked for every method that has no method-specific handler).
+- Source: https://developers.cloudflare.com/pages/functions/api-reference/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 - `env.ASSETS` is the binding to the asset-serving behavior; it is present on `EnvWithFetch`.
 
 ## Related

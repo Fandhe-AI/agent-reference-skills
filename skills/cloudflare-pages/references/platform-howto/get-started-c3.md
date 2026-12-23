@@ -56,7 +56,7 @@ export CREATE_CLOUDFLARE_TELEMETRY_DISABLED=1
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages). Without `--platform=pages`, C3 creates a Workers project.
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages). Without `--platform=pages`, C3 creates a Workers project.
 - To connect a C3 project to Git later, run `npm create cloudflare@latest -- --platform=pages`, choose **Framework Starter**, select a framework, and answer `no` to "Do you want to deploy your application?". Deploying from the terminal makes it a Direct Upload project that cannot be connected to Git; create a new project instead.
 - Non-interactive use (such as CI) requires all needed arguments on the command line. Boolean options accept `--open`, `--open true`, `--no-open`, `--open false`.
 - Telemetry subcommands: `telemetry disable`, `telemetry status`, `telemetry enable`, for example `npm create cloudflare@latest -- telemetry disable`.
