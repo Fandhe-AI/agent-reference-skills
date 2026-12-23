@@ -55,8 +55,8 @@ Apigee supports REST, gRPC, SOAP, and GraphQL (the source links gRPC to the Exte
 ## Notes
 
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/what-apigee (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/ai-capabilities (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
-- `API insights` under Key benefits is the what-apigee page's own heading for security, monitoring and analytics; it is not the API hub dashboard that the release notes renamed to Insights.
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/ai-capabilities (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- The "Insights page in API hub" wording in the AI and MCP tool performance insights row follows the ai-capabilities page as retrieved 2026-12-23. The what-apigee page still read "API insights" under Key benefits on the same date.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/apigee/apis (gcloud 593.0.0 help); neither source page contains code.
 - The twins have no code; the source also shows next-step links for eval orgs, Pay-as-you-go provisioning in the Cloud Console, and building a first proxy (create, deploy, call).
 - Apigee AI gateway tutorials and the AI Gateway Labs repository on GitHub are referenced by the source; Apigee API hub, Agent Registry (`gcp-agent-platform`), and Model Armor (`gcp-security-compliance`) are covered by other skills, `gcp-api-management` for API hub.
