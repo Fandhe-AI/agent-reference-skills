@@ -213,7 +213,7 @@ try {
 ## Notes
 
 - Source: https://firebase.google.com/docs/auth/web/totp-mfa (retrieved 2026-12-23)
-- `case ...:` and `= // Code from user input.` are placeholders in the official code; replace them before running.
+- `case ...:`, `= // Code from user input.`, and `= // OTP typed by the user.` are placeholders in the official code; replace them before running.
 - Enrollment patterns: at registration (required or skippable), from the account page, or only when the user needs more secure features.
 - In TypeScript, `MultiFactorConfig` of `firebase-admin` 14.7.0 requires `state`, which the official example omits.
 

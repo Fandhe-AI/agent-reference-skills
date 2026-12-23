@@ -29,6 +29,14 @@ firebase deploy --only functions
 
 Throw an `HttpsError`:
 
+```javascript
+import { HttpsError } from "firebase-functions/v2/identity";
+
+throw new HttpsError('invalid-argument');
+```
+
+The examples below that throw `HttpsError` need this import.
+
 Adapted (not in the official docs): check the email domain with `endsWith` instead of `includes`, which also accepts `@acme.com.example.net`.
 
 ```javascript
@@ -91,7 +99,11 @@ export const beforecreated = beforeUserCreated((event) => {
 
 ### Block by IP address
 
+Adapted (not in the official docs): added the `beforeUserSignedIn` import, which the `beforeUserSignedIn` examples on this page need.
+
 ```javascript
+import { beforeUserSignedIn } from "firebase-functions/v2/identity";
+
 export const beforesignedin = beforeUserSignedIn((event) => {
   if (isSuspiciousIpAddress(event.ipAddress)) {
     throw new HttpsError(
@@ -285,6 +297,7 @@ exports.beforesmssentv2 = beforeSmsSent((event) => {
 - In the client example, the `else` branch is still inside `catch`: any other error reaches it, so do not treat it as success.
 - Omitted: the official example that calls the Google Calendar API with the user's refresh token, because it does not run as written (mismatched `oauth2client` / `oAuth2Client`, unbalanced braces, redeclared `event`). The flow is: save `event.credential.refreshToken`, set it on an OAuth2 client, and call the API as best effort.
 - Related product view: the `gcp-security` skill (`identity-platform`) covers Identity Platform itself; this page covers the Firebase Functions SDK.
+- Adapted: the official page shows no import for `beforeUserSignedIn`; `firebase-functions` 7.4.1 exports it from `firebase-functions/v2/identity`.
 - Adapted: `includes` matches the domain anywhere in the address, so look-alike domains pass.
 - Adapted: `createUserWithEmailAndPassword` takes `(auth, email, password)` and `IdTokenResult` has `claims` (`firebase` 13.5.1 types). The page states that blocking errors reach the client as internal errors, so the official `!==` check hid them.
 - Adapted: the official IP example rejected requests when the change was not suspicious (the sibling comment and the Python version reject suspicious changes), used the removed `admin.auth()`, and lacked a `)`.

@@ -129,7 +129,7 @@ The link may open on a device where the original user is not signed in. Then sho
 | --- | --- |
 | `url` | Deep link to embed, plus state to pass along. Its domain must be authorized |
 | `handleCodeInApp` | Must be `true` for email link sign-in |
-| `android`, `ios` | Whether to create a web-only or mobile link |
+| `android`, `iOS` | Whether to create a web-only or mobile link |
 | `linkDomain` | Custom Hosting link domain to use for mobile app links. Defaults to for example `PROJECT_ID.firebaseapp.com` |
 | `dynamicLinkDomain` | Deprecated. Do not specify |
 
@@ -139,7 +139,7 @@ The link may open on a device where the original user is not signed in. Then sho
 - Dynamic Links shut down on August 25, 2025, which affects email link authentication for mobile apps, OAuth flows for Android apps using older Auth SDKs, and Cordova OAuth support. Upgrade the SDK and follow the [Dynamic Links deprecation FAQ](https://firebase.google.com/support/dynamic-links-faq#impacts-on-email-link-authentication).
 - Projects created on or after September 15, 2023 have email enumeration protection enabled by default, which disables `fetchSignInMethodsForEmail()` (formerly recommended for identifier-first flows). Disabling the protection is not recommended.
 - The default link email includes a timestamp in the subject and body so that later emails are not collapsed into one thread.
-- The object key in the official `actionCodeSettings` example is `iOS`.
+- Corrected from the official docs: the page's field description writes `ios`, but the SDK type (`ActionCodeSettings` in `@firebase/auth` 1.13.13) and the official example use `iOS`.
 
 ## Related
 
