@@ -34,7 +34,7 @@ new THREE.WebGLCubeRenderTarget(size, options)
 | Name | Type | Description |
 |------|------|-------------|
 | `isWebGLCubeRenderTarget` | boolean (readonly) | Always `true`. Used for type testing. |
-| `texture` | DataArrayTexture | The cube map texture. Overrides `WebGLRenderTarget#texture` type. |
+| `texture` | CubeTexture | The cube map texture. Overrides `WebGLRenderTarget#texture` type. |
 
 Inherits properties from `WebGLRenderTarget` → `RenderTarget` → `EventDispatcher`.
 
@@ -71,6 +71,7 @@ Clears the cube render target's buffers.
 - Migration (r182 → r183): `WebGLCubeRenderTarget` cannot be used with `WebGPURenderer` anymore; use `CubeRenderTarget` instead (https://github.com/mrdoob/three.js/pull/32871).
 - Typically used with `CubeCamera` for real-time environment reflections.
 - Use `fromEquirectangularTexture` as an efficient way to bake HDR environment maps into a cube map at runtime.
+- Source: https://threejs.org/docs/pages/WebGLCubeRenderTarget.html (three.js r188, `src/renderers/WebGLCubeRenderTarget.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

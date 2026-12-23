@@ -33,7 +33,7 @@ Constructor: `new Audio( listener : AudioListener )` — the global audio listen
 | `.duration` | undefined \| number | Overrides the default duration of the audio. Default `undefined` |
 | `.filters` | Array.\<AudioNode\> (readonly) | Low-order filters (e.g. `BiquadFilterNode`); set by `setFilters` |
 | `.gain` | GainNode (readonly) | Gain node used for volume control |
-| `.hasPlaybackControl` | boolean (readonly) | Whether playback can be controlled with `play` / `pause`; set automatically when sources are defined. Default `true` |
+| `.hasPlaybackControl` | boolean (readonly) | Whether playback can be controlled with `play` / `pause`; set to `false` by `setNodeSource`, `setMediaElementSource` and `setMediaStreamSource`. Default `true` |
 | `.isPlaying` | boolean (readonly) | Set when using `play` / `pause` / `stop`. Default `false` |
 | `.listener` | AudioListener (readonly) | The global audio listener |
 | `.loop` | boolean (readonly) | Whether the audio loops; defined via `setLoop`. Default `false` |
@@ -60,7 +60,7 @@ Constructor: `new Audio( listener : AudioListener )` — the global audio listen
 | `onEnded()` | — | Automatically called when playback finished |
 | `pause()` | Audio \| undefined | Pauses playback. Only with sources that allow playback control |
 | `play( delay : number )` | Audio \| undefined | Starts playback; `delay` in seconds (default `0`). Only with sources that allow playback control |
-| `setBuffer( audioBuffer : AudioBuffer )` | Audio | Sets the buffer as source; `sourceType` becomes `buffer`, `hasPlaybackControl` becomes `true` |
+| `setBuffer( audioBuffer : AudioBuffer )` | Audio | Sets the buffer as source; `sourceType` becomes `buffer` |
 | `setDetune( value : number )` | Audio | Detuning in cents |
 | `setFilter( filter : AudioNode )` | Audio | Applies a single filter node |
 | `setFilters( value : Array.<AudioNode> )` | Audio | Sets an array of filters and connects them with the source |
@@ -77,7 +77,7 @@ Constructor: `new Audio( listener : AudioListener )` — the global audio listen
 ## Notes
 
 - `play`, `pause`, `stop`, `setLoop`, `setPlaybackRate` and `getLoop` only work with sources that allow playback control (`hasPlaybackControl`); media element, media stream and audio node sources set it to `false`.
-- Source: https://threejs.org/docs/pages/Audio.html (three.js r186, `src/audio/Audio.js`)
+- Source: https://threejs.org/docs/pages/Audio.html (three.js r188, `src/audio/Audio.js`)
 
 ## Related
 

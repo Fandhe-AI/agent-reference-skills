@@ -27,10 +27,11 @@ class ViewportTextureNode extends TextureNode {
 | Method | Returns | Description |
 |--------|---------|-------------|
 | `getTextureForReference(reference = null)` | `Texture` | Texture for the given `RenderTarget` or `CanvasTarget`; unique framebuffer textures are used per render context to avoid rendering errors |
+| `dispose()` | `void` | Frees internal resources (the framebuffer textures created per render context); call when the node is no longer in use |
 
 ## Notes
 
-- Source: https://threejs.org/docs/pages/ViewportTextureNode.html (three.js r186, `src/nodes/display/ViewportTextureNode.js`)
+- Source: https://threejs.org/docs/pages/ViewportTextureNode.html (three.js r188, `src/nodes/display/ViewportTextureNode.js`; JSDoc from tag r188 / commit ef8cc64)
 - Inheritance: EventDispatcher > Node > InputNode > UniformNode > TextureNode > ViewportTextureNode.
 
 ## Related

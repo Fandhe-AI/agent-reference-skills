@@ -32,7 +32,7 @@ new UniformsGroup()
 |------|------|-------------|
 | `id` | number (readonly) | Unique ID |
 | `isUniformsGroup` | boolean (readonly) | Type flag |
-| `name` | string | Name of the UBO |
+| `name` | string | Name of the UBO. Must match the name of the respective uniform block in the shader |
 | `uniforms` | Uniform[] | Ordered array of uniforms (must match shader layout) |
 | `usage` | Usage constant | Buffer usage hint. Default: `StaticDrawUsage` |
 
@@ -50,9 +50,10 @@ copy(source)              // Copy from another group
 
 ## Notes
 
-- The official docs page merges this class with the WebGPU-side `renderers/common` UniformsGroup (extends `UniformBuffer`). `release()`, `addUniform()`, `removeUniform()`, `addUniformUpdateRange()`, `buffer`, `byteLength` and similar members marked `Overrides: UniformBuffer#...` belong to that WebGPU class, not to `THREE.UniformsGroup`.
+- The r187 docs page merged this class with the WebGPU-side `renderers/common` UniformsGroup (extends `UniformBuffer`); the r188 page documents `THREE.UniformsGroup` only, so `release()`, `addUniform()`, `removeUniform()`, `addUniformUpdateRange()`, `buffer` and `byteLength` are not members of this class.
 - The order of `uniforms` in the array must exactly match the UBO binding layout in the shader.
 - Call `dispose()` to free GPU resources when the group is no longer needed.
+- Source: https://threejs.org/docs/pages/UniformsGroup.html (three.js r188, `src/core/UniformsGroup.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 

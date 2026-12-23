@@ -40,7 +40,7 @@ new GLBufferAttribute(buffer, type, itemSize, elementSize, count, normalized?)
 | `isGLBufferAttribute` | boolean (readonly) | Type flag |
 | `itemSize` | number | Components per vertex |
 | `name` | string | Attribute name |
-| `needsUpdate` | boolean | Flag GPU re-upload |
+| `needsUpdate` | boolean | Flags that the attribute has changed; setting `true` increments `version` |
 | `normalized` | boolean | Whether data is normalized |
 | `type` | number | Native GL data type |
 | `version` | number | Increments on `needsUpdate` |
@@ -58,6 +58,7 @@ new GLBufferAttribute(buffer, type, itemSize, elementSize, count, normalized?)
 
 - The renderer does not create a VBO for this attribute; it uses the one you provide.
 - Use `setBuffer()` to swap the VBO after a GPGPU computation completes.
+- Source: https://threejs.org/docs/pages/GLBufferAttribute.html (three.js r188, `src/core/GLBufferAttribute.js`; JSDoc from tag r188 / commit ef8cc64)
 
 ## Related
 
