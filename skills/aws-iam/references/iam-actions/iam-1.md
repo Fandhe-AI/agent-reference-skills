@@ -253,6 +253,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:AssociateWorkloadIdentityTemplate` | Grants permission to associate a workload identity template with an organization-scoped workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPattern`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityProviderScope`, `iam:WorkloadIdentityResourceScope` |
 | `iam:DisassociateWorkloadIdentityTemplate` | Grants permission to disassociate a workload identity template from an organization-scoped workload identity provider | Write | workload-identity-provider\* | `aws:ResourceTag/${TagKey}`, `iam:WorkloadIdentityPathPattern`, `iam:WorkloadIdentityPathPrefix`, `iam:WorkloadIdentityProviderScope`, `iam:WorkloadIdentityResourceScope` |
 | `iam:PassRole` | Grants permission to pass a role to a service | Write | role\* | `aws:ResourceTag/${TagKey}`, `iam:AssociatedResourceArn`, `iam:PassedToService`, `iam:ResourceTag/${TagKey}` |
+| `iam:PassWorkloadIdentityTemplate` | Grants permission to pass a workload identity template to a service | Write | workload-identity-template\* | `aws:ResourceTag/${TagKey}`, `iam:PassedToService` |
 
 ### Resource types
 
@@ -273,6 +274,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `server-certificate` | `arn:${Partition}:iam::${Account}:server-certificate/${CertificateNameWithPath}` | `aws:ResourceTag/${TagKey}` |
 | `sms-mfa` | `arn:${Partition}:iam::${Account}:sms-mfa/${MfaTokenIdWithPath}` | not listed |
 | `user` | `arn:${Partition}:iam::${Account}:user/${UserNameWithPath}` | `aws:ResourceTag/${TagKey}`, `iam:ResourceTag/${TagKey}` |
+| `workload-identity-provider` | `arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-provider/${WorkloadIdentityProviderName}` | `aws:ResourceTag/${TagKey}` |
 | `workload-identity-template` | `arn:${Partition}:iam::${AccountOrOrganizationId}:workload-identity-template/${WorkloadIdentityTemplateName}` | `aws:ResourceTag/${TagKey}` |
 
 ### Condition keys
@@ -301,6 +303,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `iam:RegisterSecurityKey` | Filters access by the current state of MFA device enablement | String |
 | `iam:RequestIdentityCenterInstanceArn` | Filters access by the ARN of the IAM Identity Center instance in the request | ARN |
 | `iam:RequestIdentityProviderIssuers` | Filters access by the issuer values in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString |
+| `iam:RequestSigninSessionDuration` | Filters access by the maximum sign-in session duration, in seconds, that the request sets on a role or login profile | Numeric |
 | `iam:ResourceIdentityCenterInstanceArn` | Filters access by the ARN of the IAM Identity Center instance associated with the existing IAM identity provider in the request | ARN |
 | `iam:ResourceIdentityProviderIssuers` | Filters access by the issuer values of the existing IAM identity provider in the request: the issuer URL without the https:// prefix for OIDC providers, or a lowercase hex SHA-384 hash of each signing certificate's DER SubjectPublicKeyInfo for SAML providers | ArrayOfString |
 | `iam:ResourceTag/${TagKey}` | Filters access by the tags attached to an IAM entity (user or role) | String |
@@ -367,7 +370,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 208 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 - Other parts of this prefix: [iam-2.md](iam-2.md).
-- Interim update: the rows for `iam:CreateLoginProfile`, `iam:CreateRole`, `iam:GetHumanReadableSummary`, `iam:UpdateLoginProfile`, `iam:UpdateRole`, `delegation-request` are still as retrieved 2026-12-01; 3 further rows of the 2026-12-23 reference are not listed yet (`iam:PassWorkloadIdentityTemplate`, `workload-identity-provider`, `iam:RequestSigninSessionDuration`); all other rows are as retrieved 2026-12-23.
+- Interim update: the rows for `iam:CreateLoginProfile`, `iam:CreateRole`, `iam:GetHumanReadableSummary`, `iam:UpdateLoginProfile`, `iam:UpdateRole`, `delegation-request` are still as retrieved 2026-12-01; all other rows are as retrieved 2026-12-23.
 
 ## Related
 
