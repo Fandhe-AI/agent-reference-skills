@@ -8,7 +8,7 @@ Isolation level defines which data is visible to concurrent transactions. Spanne
 
 ## Signature / Usage
 
-The isolation levels page has no code for setting the level; it points to the repeatable read guide. The database-wide statements below come from that guide, and the scenarios after them (GoogleSQL, shown for repeatable read) from the isolation levels page.
+The isolation levels page has no code for setting the level; it points to the repeatable read guide. The `default_transaction_isolation` statements and queries below come from that guide, the `default_read_lock_mode` statements from the concurrency control page, and the scenarios after them (GoogleSQL, shown for repeatable read) from the isolation levels page.
 
 ### Database-wide defaults
 

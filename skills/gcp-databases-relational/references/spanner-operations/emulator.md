@@ -141,7 +141,7 @@ gcloud emulators spanner start --remote-functions-host-port=localhost:8080
 ## Notes
 
 - Source: https://docs.cloud.google.com/spanner/docs/emulator (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- The emulator supports one connection to one Functions Framework instance, which serves one function; for several remote functions use a router function (shown on the remote functions page).
+- The emulator supports one connection to one Functions Framework instance, which serves one function; for several remote functions use a router function (shown on the official remote functions page, https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function).
 - Adapted from the official docs: the remote functions flag is written `--remote-functions-host-port`, as in the `gcloud emulators spanner start` help.
 - Source inconsistency: the guide writes `--remote_functions_host_port` (https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function); the gcloud help writes `--remote-functions-host-port` (https://docs.cloud.google.com/sdk/gcloud/reference/emulators/spanner/start).
 - Source: https://docs.cloud.google.com/spanner/docs/cloud-run-remote-function (rendered HTML, retrieved 2026-12-24; the local remote function steps; CC BY 4.0, code samples Apache 2.0)
