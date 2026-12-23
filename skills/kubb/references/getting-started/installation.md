@@ -52,11 +52,7 @@ config 作成後は `kubb add` が Kubb レジストリで pin されたバー�
 npx kubb add plugin-zod
 ```
 
-```bash
-npx kubb search zod
-```
-
-`kubb search <words>` finds extensions matching the registry id, package name, display name, and description. Use `kubb list` to check installed extensions and updates, and `kubb update` to update to the pinned versions and regenerate. `kubb remove plugin-zod` removes it from the config and uninstalls it.
+Find extensions on the [registry](https://kubb.dev/extensions). `kubb update` moves installed extensions to the pinned versions; run `kubb generate` afterward. `kubb remove plugin-zod` removes it from the config and uninstalls it.
 
 ## 推奨 TypeScript 設定
 
@@ -73,6 +69,8 @@ npx kubb search zod
 
 ## Notes
 
+- Source inconsistency: the official 5.42.0 installation page still says `kubb update` regenerates. The changelog (5.41.6, #5010) and `packages/cli/src/runners/update/run.ts` show it does not; run `kubb generate` afterward.
+- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: `kubb search` / `kubb list` were removed (5.41.7, #5030) and `kubb update` no longer regenerates (5.41.6, #5010).
 - Source: https://kubb.dev/docs/5.x/introduction/installation (kubb@5.40.0 docs/5.x/introduction/installation.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the official path moved from `how-to/installation` to `introduction/installation`. The description of `kubb init` adding the `generate` script, the addition of `kubb search` (5.34.0, #4912), and installation of `runtimeDependencies` (5.33.0, #4902) are reflected.
 - Migration (5.11 → 5.20): the Node.js requirement is 22.22+ (was 22.12+); the 5.13.0 changelog records "Require Node.js 22.22+" for `@kubb/adapter-oas` (#4426). The 5.20.0 installation page no longer lists what the `kubb` package ships, while the 5.20.0 `kubb remove` page states that `@kubb/adapter-oas`, `@kubb/parser-ts`, `@kubb/parser-md` and `@kubb/plugin-barrel` ship with `kubb`.
