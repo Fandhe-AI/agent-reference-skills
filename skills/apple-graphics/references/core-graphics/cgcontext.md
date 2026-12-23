@@ -130,6 +130,7 @@ PDF tagging (marked content) methods are available on iOS / macOS / visionOS 27.
 The two `init(data:...space: CGColorSpace, bitmapInfo: UInt32)` overloads show `deprecatedAt` 27.3 in the DocC metadata ("update space parameter to CGColorSpace?, bitmapInfo parameter to CGBitmapInfo"). The 27.3 SDK header declares the deprecation version as `API_TO_BE_DEPRECATED`, so the release is not fixed. Use the typed overloads listed under Bitmap Context Initializers.
 
 - Source: https://developer.apple.com/documentation/coregraphics/cgcontext (retrieved 2026-12-23)
+- Source (placeholder version): `CoreGraphics.framework/Headers/CGBitmapContext.h` in the macOS SDK of Xcode 27.3 (build 27C47), checked 2026-12-23
 
 ## Related
 

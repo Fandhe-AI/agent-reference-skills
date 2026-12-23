@@ -74,6 +74,7 @@ Available on iOS 2.0+, macOS 10.0+, tvOS 9.0+, watchOS 2.0+, visionOS 1.0+. Conf
 All of these members show `deprecatedAt` 27.3 in the DocC metadata. In the 27.3 SDK the deprecation version is a placeholder (`API_TO_BE_DEPRECATED` in the C headers, `deprecated: 10000.0` in the Swift interface): deprecation is announced, but the release is not fixed.
 
 - Source: https://developer.apple.com/documentation/coregraphics/cgbitmapinfo (retrieved 2026-12-23)
+- Source (placeholder version): `CoreGraphics.framework/Headers/CGImage.h`, `CoreGraphics.framework/Headers/CGBase.h` (the `*_SOFT_DEPRECATED_WITH_REPLACEMENT` macros), and `CoreGraphics.framework/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface` in the macOS SDK of Xcode 27.3 (build 27C47), checked 2026-12-23
 
 ## Related
 
