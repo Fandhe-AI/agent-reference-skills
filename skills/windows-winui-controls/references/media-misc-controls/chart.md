@@ -151,10 +151,10 @@ Omit axes to use automatic configuration. Add them to set a numeric range or int
 | `SortOrder` | `CategoryAxis` | `SortOrder` | Category sort order. |
 | `IntervalType` | `DateTimeAxis` | `DateTimeIntervalType` | Interval of the axis. |
 | `LabelFormat` | `DateTimeAxis` | `string` | Format of date-time labels. |
-| `Minimum` / `Maximum` | `DateTimeAxis` | `DateTimeOffset?` | Range bounds. |
-| `Minimum` / `Maximum` | `LinearAxis` | `double?` | Range bounds. |
-| `Spacing` | `LinearAxis` | `double?` | Interval of the axis. |
-| `Label`, `IsVisible` | all axes | `string`, `bool` | Axis title and visibility. |
+| `Minimum` / `Maximum` | `DateTimeAxis` | `DateTimeOffset?` | Not described in the guide. |
+| `Minimum` / `Maximum` | `LinearAxis` | `double?` | Numeric range bounds. |
+| `Spacing` | `LinearAxis` | `double?` | Not described in the guide. |
+| `Label`, `IsVisible` | all axes | `string`, `bool` | Not described in the guide. |
 | `GridLines` | all axes | `GridLines` | Grid lines to show. |
 | `ShowTickLabels`, `ShowTickMarks` | all axes | `bool` | Tick labels and tick marks. |
 | `TickLabelBrush`, `TickBrush`, `AxisLineBrush`, `GridLineMajorBrush`, `GridLineMinorBrush` | all axes | `Brush` | Axis colors. |
@@ -220,7 +220,7 @@ chart.Series.Add(new AreaSeries
 
 ### Series
 
-`LineSeries`, `AreaSeries`, and `BarSeries` share these members unless the owner says otherwise.
+`LineSeries`, `AreaSeries`, and `BarSeries` share these members; `Fill` and `Orientation` apply only to the series types named in their rows.
 
 | Member | Type | Description |
 |------|------|-------------|
