@@ -180,7 +180,7 @@ that can't send the token and whose signature the channel verifies.
 
 Push the new ref and deploy the same slug. Each redeploy replaces the
 watched repositories, so pass every `--cursor-events-repo` value again, or
-the deployment watches only its GitHub source repository. Run
+the deployment watches only its GitHub or Origin source repository. Run
 `agent-sdk deployment get weather-agent` to check a rollout.
 
 ### Keep state across replacements
@@ -227,6 +227,7 @@ boundary.
 
 ## Notes
 
+- Corrected from the official docs: the source page says a redeploy without `--cursor-events-repo` watches only the GitHub source repository. Per the 0.8.0 entry of the [changelog](./changelog.md), it watches the GitHub or Origin source repository on that forge only.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/deployment (retrieved 2026-12-23)
 
 ## Related

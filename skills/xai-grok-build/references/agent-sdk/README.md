@@ -18,9 +18,11 @@
 | Agent SDK CLI: managed hosting and environment | `agent-sdk` hosting commands (`deploy`, `deployment`, `secret`), environment variables, and exit codes | [reference-cli-hosting.md](./reference-cli-hosting.md) |
 | Agent SDK CLI | Development, session, eval, project, credential, and version commands of the `agent-sdk` CLI | [reference-cli.md](./reference-cli.md) |
 | MCP connections | Giving the agent tools from MCP servers via `defineConnection` files under `bot/mcp-connections/` | [reference-connections.md](./reference-connections.md) |
+| Egress IPs | Public IPv4 addresses that hosted agents connect out from, for allowlists | [reference-egress-ips.md](./reference-egress-ips.md) |
 | Evals reference | Fixed cases that record whether turns, tools, events, and output meet a contract | [reference-evals.md](./reference-evals.md) |
 | Extensions | Packaging tools, skills, and connections into a namespace through one mount file | [reference-extensions.md](./reference-extensions.md) |
 | Hooks | Side effects run after selected session events; hooks cannot change the turn, prompt, or reply | [reference-hooks.md](./reference-hooks.md) |
+| Hosted route results | Reading a hosted custom channel route's session events, status, reply, and token usage with the alias token | [reference-hosted-results.md](./reference-hosted-results.md) |
 | HTTP API | HTTP routes served by an Agent SDK server: sessions, streaming, tools, discovery, artifacts, and channels | [reference-http-api.md](./reference-http-api.md) |
 | Instructions | The always-on prompt for every turn, required for a root agent | [reference-instructions.md](./reference-instructions.md) |
 | Limits | Default caps on Agent SDK deployments for every team | [reference-limits.md](./reference-limits.md) |
@@ -40,7 +42,9 @@
 | GitLab agents | Agents that wake on merge request, note, and pipeline events from GitLab.com or self-managed servers | [guide-gitlab.md](./guide-gitlab.md) |
 | Self-improvement | Turning an agent's request to change how it works into a pull request against its own source | [guide-improve.md](./guide-improve.md) |
 | Use Jev in review tools | Using Jev to return a typed choice, score, or probability in review workflows | [guide-jev.md](./guide-jev.md) |
+| Linear agents | Agents that wake when someone creates a Linear issue, one session per issue | [guide-linear.md](./guide-linear.md) |
 | Connect a private MCP server with OAuth | Authorizing a remote MCP server from the machine running the agent with host MCP OAuth | [guide-mcp-oauth.md](./guide-mcp-oauth.md) |
+| Origin agents | Agents that work with Grok Build Origin repositories and pull requests | [guide-origin.md](./guide-origin.md) |
 | Migrate an early-alpha project to architecture v2 | Migration steps for Agent SDK projects deployed on architecture v1 during the early alpha | [guide-migrate.md](./guide-migrate.md) |
 | OpenTelemetry | Sending traces, metrics, and logs to an OTLP collector through `OTEL_*` variables | [guide-opentelemetry.md](./guide-opentelemetry.md) |
 | PagerDuty agents | Agents that wake on PagerDuty incidents and write investigation results back to the incident | [guide-pagerduty.md](./guide-pagerduty.md) |
@@ -51,7 +55,3 @@
 | Authenticate deployed agents with OIDC | Minting short-lived OIDC JWTs to exchange for cloud credentials without static keys in secrets | [guide-workload-identity.md](./guide-workload-identity.md) |
 | Review pull requests with owners policies | Template that risk-tiers pull requests, requests owners as reviewers, and approves what policy allows | [template-agentic-owners.md](./template-agentic-owners.md) |
 | Review and triage templates | Single-turn templates for a diff review comment and a triage comment on an existing ticket | [template-reviews.md](./template-reviews.md) |
-| Hosted route results | Reading a hosted custom channel route's session events, status, reply, and token usage with the alias token | [reference-hosted-results.md](./reference-hosted-results.md) |
-| Egress IPs | Public IPv4 addresses that hosted agents connect out from, for allowlists | [reference-egress-ips.md](./reference-egress-ips.md) |
-| Origin agents | Agents that work with Grok Build Origin repositories and pull requests | [guide-origin.md](./guide-origin.md) |
-| Linear agents | Agents that work with Linear | [guide-linear.md](./guide-linear.md) |

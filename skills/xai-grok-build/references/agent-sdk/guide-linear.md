@@ -125,6 +125,7 @@ the event above.
 
 ## Notes
 
+- This is the Agent SDK's own Linear channel and connector (`@grok/agent-sdk`), distinct from Linear integrations of Claude Code, OpenAI Codex, and OpenCode.
 - Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/linear (retrieved 2026-12-23)
 
 ## Related
