@@ -29,6 +29,9 @@ val cronetEngine: CronetEngine = CronetEngine.Builder(context).build()
 - Features request prioritization, in-memory/disk response caching, and fully asynchronous, non-blocking requests.
 - Create **only one `CronetEngine` instance per app** and reuse it.
 - For request/response details see [cronet-urlrequest](./cronet-urlrequest.md); to route OkHttp/Retrofit traffic through Cronet see [cronet-okhttp-interceptor](./cronet-okhttp-interceptor.md).
+- The snippet above keeps the version shown in the official guide (`18.0.1`); the latest release on Google Maven is `com.google.android.gms:play-services-cronet:18.1.1`.
+- If Cronet cannot be loaded from Google Play services, a less performant implementation is available: depend on `org.chromium.net:cronet-fallback` and call `JavaCronetProvider(context).createBuilder()`.
+- Source: https://developer.android.com/develop/connectivity/cronet/start (retrieved 2026-12-23)
 
 ## Related
 
