@@ -35,7 +35,7 @@ Only a subset of global options is accepted: `--allow-insecure-host` (alias `--t
 
 ## Notes
 
-- Global options for `uv help` (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options for `uv help` (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 
 ## Related
 

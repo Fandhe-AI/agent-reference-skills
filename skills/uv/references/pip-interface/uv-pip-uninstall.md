@@ -34,12 +34,12 @@ $ uv pip uninstall flask
 | `--prefix` | prefix | Uninstall packages from the specified `--prefix` directory. |
 | `--python`, `-p` | python | Python interpreter from which packages should be uninstalled. By default uninstallation requires a virtual environment; an alternative Python is only recommended in CI and can modify the system Python installation. Env: `UV_PYTHON`. |
 | `--requirements`, `--requirement`, `-r` | requirements | Uninstall the packages listed in the given files. Supported formats: `requirements.txt`, `.py` files with inline metadata, `pylock.toml`, `pyproject.toml`, `setup.py`, `setup.cfg`. |
-| `--system` | | Use the system Python to uninstall packages (the first Python in `PATH`). Intended for CI; can modify the system Python installation. Env: `UV_SYSTEM_PYTHON`. |
+| `--system` | | Use the system Python to uninstall packages (the first Python in `PATH`). Intended for CI; can modify the system Python installation. Env: `UV_PIP_SYSTEM_PYTHON`. |
 | `--target`, `-t` | target | Uninstall packages from the specified `--target` directory. |
 
 ## Notes
 
-- Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface (the pip guides use it only as the source directory for `--group` in `uv pip compile` / `uv pip install`).
+- Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface (the pip guides use it only as the source directory for `--group` in `uv pip compile` / `uv pip install`).
 
 ## Related
 

@@ -81,7 +81,7 @@ $ uvx ruff@0.3.0 --version
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in uv.md (project-commands).
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in uv.md (project-commands).
 - `--torch-backend` is documented as "in preview and may change in any future release".
 - Execution is nearly equivalent to `uv run --no-project --with <name> -- <name>` (see tools.md).
 

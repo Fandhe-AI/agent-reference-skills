@@ -48,7 +48,7 @@ uv cache [OPTIONS] <COMMAND>
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 - `uv cache size` is a preview feature (`cache-size`); enabling the feature silences the preview warning. See the preview features page.
 - `uv cache clean` removes cached data and is destructive for the cache only: the next command re-downloads or rebuilds what it needs.
 - This page covers uv's package cache only; it is unrelated to the application caches of upstash, turborepo, tanstack-query, or drizzle.

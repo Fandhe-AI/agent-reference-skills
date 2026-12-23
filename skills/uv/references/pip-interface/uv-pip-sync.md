@@ -75,13 +75,13 @@ The input file is presumed to be the output of a `pip compile` or `uv export` op
 | `--require-build-hashes` | | Require hashes for all build dependencies (via a `--build-constraint` file). Does not require hashes for runtime dependencies; use `--require-hashes`. |
 | `--require-hashes` | | Require a matching hash for each requirement. When enabled, all requirements must include a hash and be pinned to exact versions (`==1.0.0`) or specified via direct URL. Git dependencies, editable installations, and local directory dependencies are not supported (local wheels / archives are). Env: `UV_REQUIRE_HASHES`. |
 | `--strict` | | Validate the Python environment after completing the installation, to detect packages with missing dependencies or other issues. |
-| `--system` | | Install packages into the system Python environment (the first Python found in the system `PATH`). Intended for CI; can modify the system Python installation. Env: `UV_SYSTEM_PYTHON`. |
+| `--system` | | Install packages into the system Python environment (the first Python found in the system `PATH`). Intended for CI; can modify the system Python installation. Env: `UV_PIP_SYSTEM_PYTHON`. |
 | `--target`, `-t` | target | Install packages into the specified directory (top level), rather than into the virtual or system Python environment. Does not require an existing Python environment; installs one if none is found (disable with `--no-python-downloads`). |
 | `--torch-backend` | torch-backend | Backend for the PyTorch ecosystem (e.g., `cpu`, `cu126`, `auto`). Preview; may change in any future release. Same value list as `uv pip compile`. Env: `UV_TORCH_BACKEND`. |
 
 ## Notes
 
-- Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface (the pip guides use it only as the source directory for `--group` in `uv pip compile` / `uv pip install`).
+- Global options (`--allow-insecure-host` / `--trusted-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in `../project-commands/uv.md`. The CLI reference states `--project` has no effect in the `uv pip` interface (the pip guides use it only as the source directory for `--group` in `uv pip compile` / `uv pip install`).
 - `uv pip sync` removes packages not in the input file; use `uv pip install` to keep them.
 - `--torch-backend` is in preview per the CLI reference.
 
