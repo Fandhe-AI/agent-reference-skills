@@ -20,7 +20,7 @@ npm create cloudflare@latest -- --platform=pages
 - The page's `canonical` is the Workers guide, and the previous Pages setup walkthrough (C3 flow, bindings, build settings) is no longer in the official page; this skill does not reproduce it. For new projects use the matching Workers guide; see cloudflare-workers framework-guides.
 - SolidStart is not in the C3 list of frameworks that support Pages, so the scaffold command above is generic.
 - The official page does not mention Framework presets; it only points to the Pages to Workers migration guide.
-- Source: https://developers.cloudflare.com/pages/framework-guides/deploy-a-solid-start-site/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/framework-guides/deploy-a-solid-start-site/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

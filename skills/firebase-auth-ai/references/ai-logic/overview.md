@@ -46,9 +46,9 @@ run();
 | Key capability | Description |
 | --- | --- |
 | Multimodal and natural language input | Prompts can include text, images, PDFs, video, and audio; some models also generate multimodal output |
-| Features | [Chat](./chat.md), [image generation](./generate-images-gemini.md), [speech (TTS)](https://firebase.google.com/docs/ai-logic/generate-speech), [function calling](./function-calling.md), Grounding with [Google Search](./grounding-google-search.md) or [Google Maps](https://firebase.google.com/docs/ai-logic/grounding-google-maps), [bidirectional streaming with the Live API](./live-api.md) |
+| Features | [Chat](./chat.md), [image generation](./generate-images-gemini.md), [speech (TTS)](./generate-speech.md), [function calling](./function-calling.md), Grounding with [Google Search](./grounding-google-search.md) or [Google Maps](./grounding-google-maps.md), [bidirectional streaming with the Live API](./live-api.md) |
 | Security and abuse prevention | [App Check](./app-check.md) against unauthorized clients; per-user [rate limits](./faq-and-troubleshooting-1.md#how-to-set-a-per-user-rate-limit) by default, fully configurable |
-| Infrastructure | Files through [Cloud Storage for Firebase](https://firebase.google.com/docs/ai-logic/solutions/cloud-storage); run-time configuration with [Remote Config](./solutions-remote-config.md) or [server prompt templates](./server-prompt-templates-get-started.md) |
+| Infrastructure | Files through [Cloud Storage for Firebase](./solutions-cloud-storage.md); run-time configuration with [Remote Config](./solutions-remote-config.md) or [server prompt templates](./server-prompt-templates-get-started.md) |
 
 | Implementation path | What to do |
 | --- | --- |
@@ -70,7 +70,7 @@ run();
 - Several client SDKs also offer [hybrid and on-device inference](./hybrid.md).
 - Firebase AI Logic and its SDKs were formerly called "Vertex AI in Firebase"; they were renamed in May 2025. See [migration](./migrate-to-latest-sdk.md).
 - Reference docs: [JavaScript SDK](https://firebase.google.com/docs/reference/js/ai), [Gemini Developer API REST](https://ai.google.dev/api/generate-content), [Agent Platform REST](https://cloud.google.com/vertex-ai/docs/reference/rest#rest-resource:-v1beta1.projects.locations.endpoints).
-- For models, see [supported models](https://firebase.google.com/docs/ai-logic/models), [quotas](https://firebase.google.com/docs/ai-logic/quotas), and [pricing](https://firebase.google.com/docs/ai-logic/pricing).
+- For models, see [supported models](./models.md), [quotas](./quotas.md), and [pricing](./pricing.md).
 
 ### Data governance
 

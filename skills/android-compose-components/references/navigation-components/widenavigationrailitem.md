@@ -50,7 +50,7 @@ WideNavigationRailItem(
 ## Notes
 
 - Package: `androidx.compose.material3`. Only usable as a child of `WideNavigationRail` or `ModalWideNavigationRail`, not of the plain `NavigationRail`.
-- Distinct type from `NavigationRailItem`: it requires `railExpanded` and always renders a label, animating the icon between a top position (collapsed rail) and a leading position (expanded rail).
+- Distinct type from `NavigationRailItem`: it requires `railExpanded`, and `label` has no default value (pass `null` to omit it). It animates the icon between a top position (collapsed rail) and a leading position (expanded rail).
 
 ## Related
 

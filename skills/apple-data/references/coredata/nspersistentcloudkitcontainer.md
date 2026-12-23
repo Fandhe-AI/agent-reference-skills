@@ -78,7 +78,7 @@ let event: NSPersistentCloudKitContainer.Event
 ```
 
 - Typed `NotificationCenter` message nested in `NSPersistentCloudKitContainer`; posted when a CloudKit event occurs, on the CloudKit private serial queue. It is the message-API counterpart of `eventChangedNotification`
-- Source: https://developer.apple.com/documentation/coredata/nspersistentcloudkitcontainer/eventchangedmessage (fetched 2026-11-14, DocC JSON of the iOS & iPadOS 27.3 beta SDK)
+- Source: https://developer.apple.com/documentation/coredata/nspersistentcloudkitcontainer/eventchangedmessage (fetched 2026-12-23, DocC JSON, iOS 27.3 SDK)
 
 ## Related
 

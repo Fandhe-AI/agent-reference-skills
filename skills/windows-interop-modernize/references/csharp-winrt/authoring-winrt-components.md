@@ -47,6 +47,8 @@ namespace AuthoringDemo
 - Consuming apps that are **not packaged** (e.g. a native C++/WinRT console app) must register activatable classes via an application manifest (`*.exe.manifest`) with `<activatableClass>` entries pointing at `WinRT.Host.dll`; packaged apps register them in `Package.appxmanifest` instead.
 - Consuming a C#/WinRT-authored component from another C#/.NET app (package or project reference) does not involve WinRT activation in most cases — it behaves like an ordinary class library reference. Project references from C# consumers require C#/WinRT 1.3.5+ and .NET 6+.
 - For AOT-published authored components, classes must be marked `partial`; see [AOT and Trimming with C#/WinRT](./aot-trimming.md).
+- The .NET 6+ figure above is a historical minimum: CsWinRT 2.3.1 dropped support for .NET 6 and .NET 7.
+- Source: https://github.com/microsoft/CsWinRT/releases/tag/2.3.1.260716.1 (fetched 2026-12-23)
 
 ## Related
 

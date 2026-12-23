@@ -204,7 +204,7 @@ Base URL: `https://bigtableadmin.googleapis.com`. Methods are listed by `id`; th
 
 - Versions: v2
 - `PUT https://bigtableadmin.googleapis.com/v2/{+name}`
-- Updates a cluster within an instance. Note that UpdateCluster does not support updating cluster_config.cluster_autoscaling_config. In order to update it, you must use PartialUpdateCluster.
+- Updates a cluster within an instance. This method updates only the serve_nodes for a Cluster, and can only be used on manually scaled clusters. To update autoscaled clusters or enable autoscaling via cluster_config.cluster_autoscaling_config, use PartialUpdateCluster.
 - Scopes: `https://www.googleapis.com/auth/bigtable.admin`, `https://www.googleapis.com/auth/bigtable.admin.cluster`, `https://www.googleapis.com/auth/bigtable.admin.instance`, `https://www.googleapis.com/auth/cloud-bigtable.admin`, `https://www.googleapis.com/auth/cloud-bigtable.admin.cluster`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Cluster`; Response: `Operation`
 
@@ -1238,7 +1238,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2 of `bigtableadmin` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/bigtableadmin.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261017) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/bigtableadmin.v2.json). Resources on this page: operations, projects.
+- Generated from the Discovery document(s) v2 of `bigtableadmin` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/bigtableadmin.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261112) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/bigtableadmin.v2.json). Resources on this page: operations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/bigtableadmin/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the official docs (the Discovery text above is verbatim): Discovery dropped bracket expressions from the instance name format; in google/bigtable/admin/v2/instance.proto (googleapis commit 97f6460, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/bigtable/admin/v2/instance.proto) it is `projects/{project}/instances/[a-z][a-z0-9\\-]+[a-z0-9]` (shown above as `instances/a-z+[a-z0-9]`).

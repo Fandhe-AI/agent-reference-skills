@@ -44,7 +44,7 @@ Options:
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 - See `uv help python` to view supported request formats.
 - Changed in 0.13.0: the default stable Python version changed from 3.14 to 3.15. This affects Python downloads when no version is requested or pinned, e.g., when running `uv python install`. Opt out with an explicit request such as `uv python install 3.14`, or `uv python pin 3.14` to record the version in `.python-version`.
 

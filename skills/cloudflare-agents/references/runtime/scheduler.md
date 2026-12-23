@@ -140,7 +140,16 @@ Per-schedule options (fourth argument):
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | `retry` | object | scheduler's policy | Overrides the retry policy for this schedule. |
-| `idempotent` | boolean | `true` for cron and interval; `false` for delayed and dated | Returns an existing schedule with the same callback, timing, and payload instead of adding a row. |
+| `idempotent` | boolean | `true` for cron and interval; `false` for delayed and dated | Reuses an existing matching schedule instead of adding a row (matching criteria depend on type, below). |
+
+With `idempotent: true`, the scheduler compares pending schedules owned by the same capability on schedule `type`, `callback`, and serialized `payload`, plus type-specific fields:
+
+| Schedule type | Additional matching criteria |
+| --- | --- |
+| `cron` | `cron` expression |
+| `interval` | `intervalSeconds` |
+| `delayed` | None (requested delay is not compared) |
+| `scheduled` | None (requested `Date` is not compared) |
 
 Management:
 
@@ -154,6 +163,7 @@ A returned `Schedule` has `id`, `callback`, `payload`, `type`, and next run `tim
 
 ## Notes
 
+- **One-shot deduplication keeps the original run time.** Because `delayed` and `scheduled` deduplication ignores the requested run time, calling `set()` with `{ idempotent: true }` for an existing type, callback, and payload returns the existing schedule ID and keeps its original run time instead of moving it. To reschedule a one-shot job, call `cancel(id)` first and create its replacement. To schedule two independent one-shot runs with the same callback and payload, leave `idempotent` off.
 - A schedule stores the callback's name, not the function. Register every callback unconditionally in the field initializer so schedules created before an eviction find their callback. `set()` / `every()` check the callback name and payload type. Callbacks run in the object's invocation context.
 - A one-time schedule is deleted after it runs; cron/interval schedules move to their next time. A throwing callback retries with exponential backoff up to `maxAttempts`, then `onError` runs; recurring schedules continue.
 - If the object is evicted while a callback runs, the alarm wakes it and the callback runs again; make external effects idempotent.
@@ -162,6 +172,7 @@ A returned `Schedule` has `id`, `callback`, `payload`, `type`, and next run `tim
 - Events `schedule:create`, `schedule:execute`, `schedule:retry`, `schedule:error`, `schedule:cancel` go to the `agents:schedule` diagnostics channel.
 - Adapted from the official docs: the `onRequest()` above originally created a new schedule per request with no caller check; it now calls a fail-closed `isAuthorizedCaller()` placeholder. Also authenticate in the Worker.
 - On the `Agent` class use `this.schedule()`, `this.scheduleEvery()`, `this.getSchedule()`, `this.listSchedules()`, `this.cancelSchedule()`. Cloudflare Workers Cron Triggers are separate (cloudflare-workers).
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/scheduler/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 
 ## Related
 

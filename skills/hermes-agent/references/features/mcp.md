@@ -199,7 +199,7 @@ It used to be built in as `hermes mcp serve`. A client configured with `"args": 
 - HTTP and SSE proxy settings: a `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` value without a scheme such as `proxy.corp:3128` is read as `http://proxy.corp:3128`, as `curl` reads it.
 - On a `trust: untrusted` server every tool call asks, including tools annotated `readOnlyHint: true` (untrusted annotations are not trusted), and the prompt carries the cost.
 - Server responses: Hermes accepts up to 10 MiB per HTTP response or per SSE event of a streamed response. On the legacy SSE transport (`transport: sse`) the MCP SDK caps each event at 1 MiB with no way to raise it; if the server also serves Streamable HTTP, remove `transport: sse` from its entry.
-- Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - v1.0.3: OAuth JSON state is kept in the active profile's `$HERMES_HOME/mcp-tokens/` directory (`~/.hermes/mcp-tokens/` for the default profile): `<server>.json` stores tokens, `<server>.client.json` the client registration, and `<server>.meta.json` the discovered authorization-server metadata, including the token endpoint (`<server>` is the sanitized server name used for filenames). On Unix the JSON state files are written with mode `0600`. Hermes restores cached metadata on startup. If it is missing and stored tokens exist, Hermes attempts metadata discovery before refresh; missing metadata does not by itself require a new login, but failed discovery or refresh can still require re-authorization. (v1.0.2 said tokens are cached at `~/.hermes/mcp-tokens/<server>.json` with 0o600 perms.)
 
 ### Tool costs and spend limits
@@ -247,6 +247,12 @@ platforms:
 ### Migration (v0.22 -> v0.23)
 
 - `hermes mcp serve` (built-in MCP server) moved to the `mcp-serve` plugin: `hermes plugins install mcp-serve`, client args `["mcp", "serve"]` -> `["mcp-serve"]`. The 10-tool list and event-bridge description from v0.22.2 now live in the plugin README, so they are not reproduced here.
+
+### v1.0.8 additions
+
+- Chat management: `manage_connections` with `mcp: true` and `install`, `status`, `enable`, `disable`, `remove`, `authorize`; every change asks first, unattended runs can only check status, removing a server deletes its OAuth tokens.
+- Stored OAuth tokens are bound to the server `url`.
+- `mcp_discovery_timeout` (1.5 s, interactive) and `mcp_single_query_discovery_timeout` (15 s, one-shot) bound only the startup wait. Reloading asks first (`approvals.mcp_reload_confirm: false` disables the question).
 
 ## Related
 

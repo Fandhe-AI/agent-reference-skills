@@ -41,7 +41,6 @@ preview-features = ["foo", "bar"]
 | `cache-size` | The `uv cache size` command reports the total size of uv's cache. |
 | `centralized-project-envs` | Default project virtual environments are stored in uv's cache and `.venv` is linked to the cached environment. |
 | `check-command` | `uv check` runs Python type checking with ty. |
-| `content-addressed-cache` | Cached wheel archives are identified by a digest of their contents. |
 | `detect-module-conflicts` | Warns when multiple packages install conflicting Python modules into the same environment. |
 | `extra-build-dependencies` | The `extra-build-dependencies` setting augments a package's declared build dependencies without disabling build isolation (also `match-runtime = true`). |
 | `format-command` | `uv format` formats Python code with Ruff, downloading the formatter when needed; supports `--check` and `--diff`. |
@@ -53,6 +52,7 @@ preview-features = ["foo", "bar"]
 | `index-hash-algorithm` | Each configured index can require a hash algorithm with `hash-algorithm`; recorded in the lockfile. |
 | `init-project-flag` | `uv init` rejects the deprecated `--project` option; pass the target directory positionally (e.g., `uv init my-project`). |
 | `json-output` | Commands supporting `--output-format json`, such as `uv tree`, produce machine-readable output; schemas are experimental. |
+| `local-date-exclude-newer` | In configuration files, `exclude-newer` and `exclude-newer-package` reject dates and datetimes without a UTC offset. The command line and `UV_EXCLUDE_NEWER` still accept local dates and use the system time zone. |
 | `lock-without-metadata` | uv omits `package.metadata` tables from `uv.lock`, except for remote URL and Git dependencies. |
 | `lockfile-format-check` | Commands using `--locked` or `--check` reject non-canonical lockfile formatting. |
 | `lockfile-normalization` | Equivalent dependency declarations are combined when writing lockfiles. |
@@ -67,6 +67,7 @@ preview-features = ["foo", "bar"]
 | `proxy-index` | Allows using proxy indexes (`[[tool.uv.proxy-index]]` / `UV_PROXY_INDEX`); see the package indexes page. |
 | `publish-require-normalized` | `uv publish` requires normalized distribution filenames; others are skipped. |
 | `pylock` | `uv pip install` / `uv pip sync` can install from `pylock.toml` files. |
+| `pypi-attestations` | Add support for publish attestations with `uv publish`. Generating attestations requires trusted publishing. |
 | `python-install-default` | `uv python install --default` installs `python` and `python3` executables; also default when no version is requested and no `.python-version` is found. |
 | `reject-dynamic-version-exact` | uv rejects overrides and exclusions scoped to an exact version of a local package whose dynamic version is omitted from the lockfile. Omit `version` from the scope or declare a static package version. |
 | `relocatable-envs-default` | Virtual environments are relocatable by default; `uv venv --no-relocatable` opts out. |
@@ -74,10 +75,10 @@ preview-features = ["foo", "bar"]
 | `s3-endpoint` | Authenticate requests to an S3-compatible endpoint using AWS Signature Version 4. Set `UV_S3_ENDPOINT_URL`. |
 | `sbom-export` | `uv export --format cyclonedx1.5` exports a CycloneDX 1.5 JSON software bill of materials. |
 | `special-conda-env-names` | Conda environments named `base` or `root` are classified using their paths. |
+| `system-certs-default` | Enables system certificates by default on Linux. |
 | `target-workspace-discovery` | For a local `uv run` target, discovery starts from the directory containing the target. Takes effect before configuration is loaded. |
 | `toml-backwards-compatibility` | The uv build backend rewrites `pyproject.toml` as TOML 1.0 in source distributions; the original is included as `pyproject.toml.orig`. |
 | `tool-install-locks` | uv stores a `uv.lock` alongside each installed tool and reuses it for installs and upgrades. |
-| `venv-redirect-files` | uv supports `.venv` redirect files (PEP 832). Enabling this feature silences the preview warning. |
 | `venv-safe-clear` | `uv venv --clear` refuses to clear a directory without `pyvenv.cfg`; `--force` overrides. |
 | `wheel-variants` | Experimental support for wheel variants (PEP 825). |
 | `workspace-dir` | `uv workspace dir` prints the workspace root (`--package` for a member). |
@@ -88,13 +89,14 @@ preview-features = ["foo", "bar"]
 ## Notes
 
 - Often preview features can be used without changing preview settings if the behavior change is gated by user interaction. For example, while `pylock.toml` support is in preview, `uv pip install` with a `pylock.toml` works without additional configuration, but a warning is displayed; enabling the feature silences it.
-- The timing of the `malware-check` preview feature is inconsistent in the official docs: this page says installation commands check packages before installing, while the environment-variable reference (`UV_MALWARE_CHECK`) says the check runs after `uv sync` (after every lockfile sync). Verify the behavior against the pinned 0.13.13 release before relying on it as a pre-install gate.
+- The timing of the `malware-check` preview feature is inconsistent in the official docs: this page says installation commands check packages before installing, while the environment-variable reference (`UV_MALWARE_CHECK`) says the check runs after `uv sync` (after every lockfile sync). Verify the behavior against the pinned 0.14.0 release before relying on it as a pre-install gate.
+- `content-addressed-cache` was stabilized in 0.14.0 (content-addressed caching is now the default). PEP 832 `.venv` redirect files (`venv-redirect-files`) work without enabling a preview feature since 0.13.17. Source: https://github.com/astral-sh/uv/blob/0.14.0/CHANGELOG.md (tag `0.14.0`; fetched 2026-12-23).
 - Some preview features take effect before configuration files are loaded and cannot be enabled from configuration.
 - For backwards compatibility, enabling preview features that do not exist warns but does not error, regardless of the source.
 
 ### Preview features in the lockfile
 
-If a preview feature changes the structure of your `uv.lock`, you can only install from that lockfile while the feature is active. To downgrade the lockfile, disable the feature and run `uv sync --refresh`. If uv can't read the locked packages without the feature, it can't retain their versions or hashes. In that case, use `uv sync --refresh --upgrade` to resolve all packages from scratch. Source: https://docs.astral.sh/uv/concepts/preview/ (uv 0.13.13, tag `0.13.13`; fetched 2026-12-10).
+If a preview feature changes the structure of your `uv.lock`, you can only install from that lockfile while the feature is active. To downgrade the lockfile, disable the feature and run `uv sync --refresh`. If uv can't read the locked packages without the feature, it can't retain their versions or hashes. In that case, use `uv sync --refresh --upgrade` to resolve all packages from scratch. Source: https://docs.astral.sh/uv/concepts/preview/ (uv 0.14.0, tag `0.14.0`; fetched 2026-12-23).
 
 ## Related
 

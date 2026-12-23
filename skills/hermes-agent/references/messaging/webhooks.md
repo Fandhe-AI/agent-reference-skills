@@ -86,7 +86,13 @@ hermes webhook test github-issues --payload '{"issue": {"number": 42, "title": "
 - `hermes webhook subscribe` prints the URL and a masked form of the HMAC secret; the full secret is stored under the route's name in `~/.hermes/webhook_subscriptions.json` (pass `--secret` to choose your own). New subscriptions are pinned to `--signature generic` unless you pass `--signature github`, `gitlab` or `linear`; updating keeps the existing pin. The dashboard's New subscription form has the same Signature select (default `generic`); `POST /api/webhooks` takes an optional `signature` (anything else is a `422`).
 - `hermes webhook test` signs the way the route's `signature` pin expects: `X-Hub-Signature-256` for `github`, `X-Gitlab-Token` for `gitlab`, `Linear-Signature` for `linear`, `X-Webhook-Signature-V2` + `X-Webhook-Timestamp` for `generic` or unpinned routes. Without `--payload` each run sends a body with a fresh random `id` (a new delivery); a `--payload` body is sent as given, so repeating the same `--payload` is the same delivery on a `github`, `gitlab` or `linear` route (and on a `generic` route within the same second) and returns `duplicate`, or `503` once the route has been edited; change a field such as an `id` to send a new delivery.
 - Troubleshooting (v1.0): a route with `signature` set rejects every other scheme with the same `404 Unknown route` (look for `is pinned to signature` in the gateway log); a bad signature also returns that `404`, so check the gateway log for `Invalid signature` warnings.
-- Source: https://hermesagent.com/docs/user-guide/messaging/webhooks (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/messaging/webhooks (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 additions and example skill names, 2026-12-23)
+
+### v1.0.8 additions
+
+- Cron-job routes can batch events with a `batch` block (`window_seconds` default 30, `max_wait_seconds` 300, `max_events` 20, max 200) or `--batch-window` / `--batch-max`; accepted events return `202` `queued`, and `429` when a full batch waits behind a running one.
+- `hermes webhook pending <name>` / `flush <name>`. The queue is in memory: a graceful stop runs the waiting batch first, a crash loses it.
+- An agent-run route has the agent's memory in its system prompt, so a public reply (for example `github_comment`) can repeat it.
 
 ## Related
 

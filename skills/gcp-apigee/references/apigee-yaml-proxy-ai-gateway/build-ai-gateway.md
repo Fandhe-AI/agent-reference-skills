@@ -88,7 +88,7 @@ Importing creates a new revision and does not deploy it. Deploy the revision pri
 Adapted (not in the official docs): the deploy command was added; the source shows only the import.
 
 ```bash
-gcloud beta apigee apis deploy REVISION \
+gcloud apigee apis deploy REVISION \
   --api=aft-demo-01-hello-llm \
   --environment=APIGEE_ENV \
   --organization=APIGEE_ORG \
@@ -217,7 +217,7 @@ gcloud beta apigee apis import aft-demo-04-add-fallback \
 Adapted (not in the official docs): the deploy command was added; the source shows only the import.
 
 ```bash
-gcloud beta apigee apis deploy REVISION \
+gcloud apigee apis deploy REVISION \
   --api=aft-demo-04-add-fallback \
   --environment=APIGEE_ENV \
   --organization=APIGEE_ORG \
@@ -292,9 +292,9 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth application-default print-a
 - Corrected from the official docs: the source's Stage 1 to 4 templates check no API key, OAuth token or JWT from the caller, while the proxies call the models with the runtime service account's token and the OpenAI key from the KVM, so anyone who can reach the hostname could send billed requests. The source lists authentication only under next steps: "**Configure authentication**: Implement federated JWT, OpenID Connect (OIDC), or Apigee API keys in front of the proxy to enforce tenant-specific token quotas and provider access controls." The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "API proxy developers are responsible for securing all API endpoints in Apigee using appropriate security policies." The templates on this page include the `verify-api-key.yaml` feature, and the test request sends `x-api-key`. The feature is listed right after `llm-base.yaml` so that the key check comes before prompt extraction, Model Armor and the model call; the source's YAML example (configure-proxy-with-yaml-example.md) lists `spike-arrest` before `verify-api-key` and says the compiled request PreFlow runs "rate limiting first, then the API key check", but no page states the order rule for every feature, so check the PreFlow order in the deployed revision.
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml-example (the `features/verify-api-key.yaml` feature, retrieved 2026-11-30). On that page a request without the key "returns an authorization failure from the `VerifyAPIKey` policy". The API product needs an operation for the proxy; on that page the operation path `/` matches the proxy's base path, while `/**` matches only paths below it.
 - Corrected from the official docs: the debug-session request sends `"validity":600`; the Apigee API Discovery document describes `GoogleCloudApigeeV1DebugSession.validity` as "Optional. The length of time, in seconds, that this debug session is valid, starting from when it's received in the control plane. Min = 1, Max = 15, Default = 10." That range matches the one given for `count`, so it may be a Discovery error; the request omits `validity`, so the default applies either way.
-- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-ai-gateway (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-ai-gateway (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Distance line: Model Armor and Vector Search live under `gcp-security-compliance` and `gcp-agent-platform`; `gcp-apigee` covers only their use as Apigee policies.
-- Corrected from the official docs: each stage says "Deploy the template:" and shows only `gcloud beta apigee apis import`, which creates a revision without deploying it (gcloud 593.0.0 help: "Each import creates a new API proxy revision rather than overwriting an existing one. Deploy the new revision to an environment with gcloud apigee apis deploy."). A `gcloud beta apigee apis deploy` with `--service-account` follows the Stage 1 and Stage 4 imports; `--service-account` exists only in the beta track (see configure-proxy-with-yaml-example.md).
+- Corrected from the official docs: each stage says "Deploy the template:" and shows only `gcloud beta apigee apis import`, which creates a revision without deploying it (gcloud 593.0.0 help: "Each import creates a new API proxy revision rather than overwriting an existing one. Deploy the new revision to an environment with gcloud apigee apis deploy."). A `gcloud apigee apis deploy` with `--service-account` follows the Stage 1 and Stage 4 imports; the flag is GA from gcloud 595.0.0 (https://docs.cloud.google.com/sdk/docs/release-notes, retrieved 2026-12-23).
 
 ## Related
 

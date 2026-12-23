@@ -28,7 +28,7 @@ hermes setup --portal
 | Media & Web | Wake Word | Hands-free "Hey Hermes" trigger for CLI, TUI, and desktop app |
 | Media & Web | Browser Automation | Browserbase, Browser Use, local Chrome/Brave/Chromium/Edge via CDP, or local Chromium |
 | Media & Web | Vision & Image Paste | Paste clipboard images into the CLI for any vision-capable model |
-| Media & Web | Image Generation | FAL.ai text-to-image; eleven models, picked via `hermes tools` |
+| Media & Web | Image Generation | FAL.ai text-to-image; model picked via `hermes tools` |
 | Media & Web | Voice & TTS | Text-to-speech and voice transcription; ten native providers plus custom command providers |
 | Integrations | MCP Integration | stdio or HTTP MCP servers, per-server tool filtering, sampling |
 | Integrations | Provider Routing | Sorting, whitelists, blacklists, priority ordering |
@@ -44,10 +44,10 @@ hermes setup --portal
 
 ## Notes
 
-- Image Generation lists eleven models: FLUX 2 Klein/Pro, GPT-Image 1.5/2, Nano Banana Pro, Ideogram V3, Recraft V4 Pro, Qwen, Z-Image Turbo, Krea V2 Medium/Large.
+- Image Generation models include FLUX 2 Klein/Pro, GPT Image 2, Nano Banana Pro, Ideogram V3, Recraft V4 Pro, Qwen, Z-Image Turbo, Krea V2 Medium/Large.
 - TTS providers: Edge TTS (free), ElevenLabs, OpenAI TTS, MiniMax, Mistral Voxtral, Google Gemini, xAI, NeuTTS, KittenTTS, Piper.
 - Memory providers named in the overview: Honcho, Hindsight, Supermemory, Mem0, OpenViking, Holographic and the Hermes Labs ByteRover and RetainDB plugins, all from the plugin catalog.
-- Source: https://hermesagent.com/docs/user-guide/features/overview (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/features/overview (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
 
 ## Related
 

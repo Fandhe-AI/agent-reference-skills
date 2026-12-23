@@ -32,6 +32,7 @@ Use `user-subscriptions:<Action>` in the `Action` element of an IAM policy. The 
 | `user-subscriptions:ListClaimAddOns` | Grants permission to list all User subscription Claim add-ons | List | not listed | not listed |
 | `user-subscriptions:ListClaims` | Grants permission to list all User subscription Claims | List | not listed | not listed |
 | `user-subscriptions:ListEntitlements` | Grants permission to list all User subscription entitlements | List | not listed | not listed |
+| `user-subscriptions:ListSeatAssignments` | Grants permission to list User subscription seat assignments | List | not listed | not listed |
 | `user-subscriptions:ListUsageLimits` | Grants permission to list all User subscription usage limits | List | not listed | not listed |
 | `user-subscriptions:ListUsagesAndLimits` | Grants permission to list User subscription usages and limits | List | not listed | not listed |
 | `user-subscriptions:ListUserSubscriptions` | Grants permission to list all User subscriptions | List | not listed | not listed |
@@ -48,7 +49,7 @@ Use `user-subscriptions:<Action>` in the `Action` element of an IAM policy. The 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_user-subscriptions.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `user-subscriptions:`.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

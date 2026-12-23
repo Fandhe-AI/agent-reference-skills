@@ -100,13 +100,13 @@ pub async fn sample() -> anyhow::Result<()> {
 - `DEBUG` spans carry the full request body, full successful response body and full error details. Their target is the crate name followed by `::tracing` (for example `google_cloud_secretmanager_v1::tracing`) and the span name is the method name (for example `access_secret_version`); filter on either.
 - Warning from the source: signals at any level may contain sensitive data (resource names, full URLs, error messages). Review span contents and set up filters and formatters before configuring exporters.
 - Trace context propagation: active trace contexts are propagated to Google Cloud services automatically, even without `.with_tracing()`. Use `tracing-opentelemetry` or `opentelemetry` to supply the context.
-- From the function body of `tracing_enabled` in `src/options.rs` of google-cloud-gax-internal 0.7.22 (a code comment, not a doc comment): `GOOGLE_CLOUD_RUST_LOGGING` is read as `LOGGING_VAR` ("Returns true if the environment or client configuration enables tracing"), and only the exact value `true` enables tracing.
+- From the function body of `tracing_enabled` in `src/options.rs` of google-cloud-gax-internal 0.7.23 (a code comment, not a doc comment): `GOOGLE_CLOUD_RUST_LOGGING` is read as `LOGGING_VAR` ("Returns true if the environment or client configuration enables tracing"), and only the exact value `true` enables tracing.
 - Not stated on the source page: `tracing_subscriber::EnvFilter` needs the `env-filter` feature and `.json()` needs the `json` feature of `tracing-subscriber`; neither is in its default features. The OTLP example also uses the `opentelemetry`, `opentelemetry_sdk`, `opentelemetry-otlp` and `tracing-opentelemetry` crates. The source page gives no dependency lines for either example.
 - Trace correlation fields (`logging.googleapis.com/trace`) in the JSON formatter: see the "Overview of collector-based instrumentation samples" page under Cloud Observability instrumentation.
-- Applies to google-cloud-gax 1.15.0 (`with_tracing`).
+- Applies to google-cloud-gax 1.16.0 (`with_tracing`).
 - Source: https://docs.cloud.google.com/rust/docs/observability (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.rs/crate/google-cloud-gax/1.15.0/source/src/client_builder.rs (retrieved 2026-11-16; google-cloud-gax 1.15.0)
-- Source: https://docs.rs/crate/google-cloud-gax-internal/0.7.22/source/src/options.rs (retrieved 2026-11-16; google-cloud-gax-internal 0.7.22)
+- Source: https://docs.rs/crate/google-cloud-gax/1.16.0/source/src/client_builder.rs (retrieved 2026-12-23; google-cloud-gax 1.16.0)
+- Source: https://docs.rs/crate/google-cloud-gax-internal/0.7.23/source/src/options.rs (retrieved 2026-12-23; google-cloud-gax-internal 0.7.23)
 
 ## Related
 

@@ -547,7 +547,7 @@ This keeps messaging connections separate from command execution.
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Changes in v1.0.0
 
@@ -578,6 +578,12 @@ approvals:
 - Secret-store paths: the Bitwarden cache moved from `cache/bws_cache*.json` to `bws_cache.json` / `bws_cache.enc.json` directly under HERMES_HOME, and the 1Password cache is `op_cache.json`.
 - `browser_navigate` is replaced by `browser_exec` in the website-blocklist enforcement list.
 - `allow_private_urls: true` no longer opens cloud-metadata endpoints (v0.22 text listed "cloud metadata debugging" among its use cases and said cloud-metadata destinations were no longer rejected).
+
+### v1.0.8 additions
+
+- `browser_exec` asks with the same whole-script prompt: its Python runs on the Hermes host whatever browser or `terminal.backend` is used.
+- The local terminal blocks Hermes infrastructure variables and secrets that installed plugins declare; variables from external secret sources are passed through, except Hermes-managed credentials.
+- A provider plugin that drives Claude Code takes over its login, and the built-in `anthropic` provider stops borrowing it while the plugin is enabled.
 
 ## Related
 

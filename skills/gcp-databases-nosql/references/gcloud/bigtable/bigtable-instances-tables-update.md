@@ -154,9 +154,10 @@ FLAGS
        Group for automated backup policy parameters.
 
        --automated-backup-retention-period=AUTOMATED_BACKUP_RETENTION_PERIOD
-          The retention period of automated backup in the format of 30d for 30
-          days. Min retention period is 3d and max is 90d. Setting this flag
-          enables automated backup for the table.
+          The retention period for the automated backup (for example, 30d for
+          30 days). The minimum retention period is 3d and the maximum is 90d.
+          Setting this flag enables automated backup for the table. If you
+          don't specify this flag, the retention period defaults to 7 days.
 
        At most one of these can be specified:
 
@@ -176,9 +177,9 @@ FLAGS
        At most one of these can be specified:
 
          --automated-backup-locations=[LOCATION,...]
-            List of Cloud Bigtable zones where automated backups are allowed to
-            be created. If empty, automated backups will be created in all
-            zones of the instance. Locations are in the format
+            A list of Cloud Bigtable zones where automated backups are allowed
+            to be created. If empty, automated backups are created in all zones
+            of the instance. Locations are in the format
             projects/{project}/locations/{zone}. Setting this flag enables
             automated backup for the table.
 
@@ -191,10 +192,9 @@ FLAGS
             Once set, disables automated backup policy for the table.
 
          --enable-automated-backup
-            Once set, enables the default automated backup policy
-            (retention_period=7d, frequency=1d) for the table. Note: If a table
-            has automated backup enabled, this flag resets it to the default
-            policy.
+            Enables the default automated backup policy (retention_period=7d,
+            frequency=1d) for the table. Note: If a table has automated backup
+            enabled, this flag resets it to the default policy.
 
      At most one of these can be specified:
 
@@ -324,13 +324,13 @@ SYNOPSIS
 | `gcloud bigtable instances tables update` | `--deletion-protection` | FLAGS | Once specified, the table is deletion protected. |
 | `gcloud bigtable instances tables update` | `--ignore-warnings` | FLAGS | If true, warnings about potentially risky changes (such as enabling tiered storage or clearing row key schemas) will be ignored and the update will proceed. |
 | `gcloud bigtable instances tables update` | `--row-key-schema-pre-encoded-bytes` | FLAGS | By default, Base64 encoding is applied to all binary fields in the YAML/JSON file (for example, encoding.delimitedBytes.delimiter). |
-| `gcloud bigtable instances tables update` | `--automated-backup-retention-period=AUTOMATED_BACKUP_RETENTION_PERIOD` | FLAGS | The retention period of automated backup in the format of 30d for 30 days. |
+| `gcloud bigtable instances tables update` | `--automated-backup-retention-period=AUTOMATED_BACKUP_RETENTION_PERIOD` | FLAGS | The retention period for the automated backup (for example, 30d for 30 days). |
 | `gcloud bigtable instances tables update` | `--automated-backup-keep-hot-duration=AUTOMATED_BACKUP_KEEP_HOT_DURATION` | FLAGS | The amount of time that automated backups remain hot, in the format of 24h for 24 hours. |
 | `gcloud bigtable instances tables update` | `--clear-automated-backup-keep-hot-duration` | FLAGS | Stops keeping automated backups hot. |
-| `gcloud bigtable instances tables update` | `--automated-backup-locations=[LOCATION,...]` | FLAGS | List of Cloud Bigtable zones where automated backups are allowed to be created. |
+| `gcloud bigtable instances tables update` | `--automated-backup-locations=[LOCATION,...]` | FLAGS | A list of Cloud Bigtable zones where automated backups are allowed to be created. |
 | `gcloud bigtable instances tables update` | `--clear-automated-backup-locations` | FLAGS | Empty the automated backup locations list if populated. |
 | `gcloud bigtable instances tables update` | `--disable-automated-backup` | FLAGS | Once set, disables automated backup policy for the table. |
-| `gcloud bigtable instances tables update` | `--enable-automated-backup` | FLAGS | Once set, enables the default automated backup policy (retention\_period=7d, frequency=1d) for the table. |
+| `gcloud bigtable instances tables update` | `--enable-automated-backup` | FLAGS | Enables the default automated backup policy (retention\_period=7d, frequency=1d) for the table. |
 | `gcloud bigtable instances tables update` | `--change-stream-retention-period=CHANGE_STREAM_RETENTION_PERIOD` | FLAGS | The length of time to retain change stream data for the table, in the range of \[1 day, 7 days\]. |
 | `gcloud bigtable instances tables update` | `--clear-change-stream-retention-period` | FLAGS | This disables the change stream and eventually removes the change stream data. |
 | `gcloud bigtable instances tables update` | `--clear-row-key-schema` | FLAGS | Whether to clear the row key schema in the updated table. |
@@ -338,11 +338,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`, `TABLE_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the flag description says "Locations are in the format projects/{project}/locations/{zone}" and gcloud 593.0.0 passes the values to the API unchanged (`api_lib/bigtable/tables.py`), but the example passes bare zone IDs (`us-central1-b,us-east1-c`); the runnable form uses full location names with the placeholder project `PROJECT_ID`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/tables/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

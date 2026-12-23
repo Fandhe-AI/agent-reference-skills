@@ -31,9 +31,6 @@ vzdump 123 --storage my_backup_storage --prune-backups keep-last=3,keep-daily=13
 # Restore a VM backup to new VMID 601
 qmrestore /mnt/backup/vzdump-qemu-123-2024_01_15.vma.zst 601
 
-# Live-restore VM (starts immediately, data loads in background — PBS only)
-qmrestore /mnt/backup/vzdump-qemu-123.vma 601 --live-restore
-
 # Restore a container backup to new CTID 600
 pct restore 600 /mnt/backup/vzdump-lxc-200-2024_01_15.tar.zst
 

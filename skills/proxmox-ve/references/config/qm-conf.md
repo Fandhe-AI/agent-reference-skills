@@ -43,7 +43,7 @@ onboot: 1
 | `vcpus` | integer | — | Number of hotplugged vCPUs (subset of total cores×sockets) |
 | `cpu` | complex | `cputype=kvm64` | Emulated CPU type and flags; e.g., `cputype=host,flags=+aes` |
 | `cpulimit` | float (0–128) | 0 | Hard CPU usage cap in CPU units; 0 = unlimited |
-| `cpuunits` | integer (1–262144) | 1024 | Relative CPU weight for fair scheduling |
+| `cpuunits` | integer (1–262144) | 1024 (cgv1) / 100 (cgv2) | Relative CPU weight for fair scheduling |
 | `kvm` | boolean | 1 | Enable KVM hardware virtualisation |
 | `numa` | boolean | 0 | Enable NUMA topology |
 | `numa[n]` | complex | — | NUMA node definition: `cpus=<id[-id]>,hostnodes=<...>,memory=<MiB>,policy=<preferred\|bind\|interleave>` |
@@ -190,7 +190,7 @@ Common models: `virtio`, `e1000`, `e1000e`, `rtl8139`, `vmxnet3`.
 - The `watchdog` model `ib700` is no longer offered (`model` accepts `i6300esb` only); `lock` additionally accepts `create` and `import`.
 - The per-device `bps`, `bps_rd` and `bps_wr` options are deprecated in favor of `mbps`, `mbps_rd` and `mbps_wr`; the `numa[n]` policy `preferred` / `bind` / `interleave` and the `intel-tdx` `attestation` sub-option (now optional) are documented in the same generated option reference.
 - The `meta` property is ignored and dropped by nodes older than 9.3 (see [guest-identity.md](../core/guest-identity.md)).
-- Source: https://pve.proxmox.com/pve-docs/qm.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-10)
+- Source: https://pve.proxmox.com/pve-docs/qm.conf.5.html (pve-docs 9.3.1, git.proxmox.com pve-docs commit fd588bc, retrieved 2026-12-23)
 
 ## Related
 

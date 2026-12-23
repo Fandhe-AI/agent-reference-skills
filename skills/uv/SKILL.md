@@ -2,7 +2,7 @@
 name: uv
 description: >
   uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャー) のリファレンス。
-  pyproject.toml, uv.lock, uv init / add / sync / run / lock, uv pip, uv venv, uvx / uv tool,
+  pyproject.toml, uv.lock, tls-ca-store, uv init / add / sync / run / lock, uv pip, uv venv, uvx / uv tool,
   uv python install / pin, PEP 723, tool.uv.sources, uv build / publish, uv_build,
   uv.toml, UV_* 環境変数, uv auth, proxy-index, Docker / GitHub Actions / PyTorch 連携。
 user-invocable: false
@@ -14,8 +14,10 @@ uv (Astral 製 高速 Python パッケージ / プロジェクトマネージャ
 
 ## 対象バージョン
 
-uv 0.13.13 (GitHub tag `0.13.13` = commit `f213d1e48907decaf429002021f5f8a0c282c074`, released 2026-12-04; main は使用禁止)。0.13.8 からの差分は tag 間の `docs/` diff（空白・折り返しを無視した単語単位の比較）・CHANGELOG・`crates/uv-cli` / `uv-settings` / `uv-static` の diff で確認済み。0.13.9〜0.13.13 の主な変更は proxy index（preview `proxy-index`）、preview 機能 `venv-redirect-files` / `http2-keep-alive` / `reject-dynamic-version-exact` の追加、`uv check` の ty 既定範囲（`>=0,<2`）、GitHub Actions ガイドの `setup-uv` v10.4.0 化。
-生成ページ（reference/cli・reference/settings・reference/environment・concepts の preview 一覧）はリポジトリに未コミットのため、docs.astral.sh の Markdown twin（`<path>/index.md`）から取得（初回 2026-10-16、0.13.13 追従分は 2026-12-10 に再確認）。live の installation ページが install.sh 0.13.13 を配布しており、live サイトと tag の一致を確認済み。一部ページの Notes 内の「0.13.8」は当時の記述の出典版として残している（未追従ではなく履歴）。
+uv 0.14.0 (GitHub tag `0.14.0` = commit `5fa93ac02c84eea0a6dd6eb672562b94d79a75a6`, released 2026-12-17; main は使用禁止)。0.13.13 からの差分は tag 間の `docs/` diff・CHANGELOG・`crates/uv-cli` / `uv-settings` / `uv-static` の diff で確認済み。
+生成ページ（reference/cli・reference/settings・reference/environment・concepts の preview 一覧）はリポジトリに未コミットのため、docs.astral.sh の Markdown twin（`<path>/index.md`）から取得（初回 2026-10-16、0.14.0 追従分は 2026-12-23）。live の installation ページが install.sh 0.14.0 を配布しており、live サイトと tag の一致を確認済み。Notes 内の旧版番号は当時の記述の出典版（履歴）。
+
+0.13.13 → 0.14.0 の要点（詳細は `references/getting-started/breaking-changes-0-14.md`）: content-addressed cache の既定化、macOS / Windows の system certificates 既定と `--tls-ca-store`、`native-tls` 系と `UV_LEGACY_TAR_BACKEND` の削除、`UV_SYSTEM_PYTHON` の非推奨（`UV_PIP_SYSTEM_PYTHON`）、`uv pip` の build policy 環境変数の尊重、`cache clean` / `prune` の `CACHEDIR.TAG` 検査、wheel の console / GUI スクリプト名検査、`uv_build>=0.14.0,<0.15` への範囲更新（`<0.14` 指定は古い backend の取得が必要になりうる）、相対 `--check-url` の `--directory` 基準化。publish attestations の生成は `pypi-attestations` preview。
 
 ## ディレクトリ構成
 
@@ -26,6 +28,7 @@ skills/uv/
     getting-started/
       README.md
       breaking-changes-0-13.md
+      breaking-changes-0-14.md
       features.md
       first-steps.md
       getting-help.md
@@ -225,7 +228,7 @@ skills/uv/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| uv のインストール・初回起動・バージョニング・0.13 の破壊的変更を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| uv のインストール・初回起動・バージョニング・0.13 / 0.14 の破壊的変更を知りたい | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | プロジェクト作成、依存関係、dependency groups、workspace、lock / sync、PEP 723 スクリプトを扱いたい | projects | [references/projects/README.md](references/projects/README.md) |
 | `uv add` / `uv run` / `uv sync` / `uv lock` / `uv export` 等のコマンドオプションを調べたい | project-commands | [references/project-commands/README.md](references/project-commands/README.md) |
 | `uvx` / `uv tool install` でコマンドラインツールを実行・管理したい | tools | [references/tools/README.md](references/tools/README.md) |

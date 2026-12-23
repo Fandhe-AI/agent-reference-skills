@@ -23,7 +23,7 @@ Streaming partial images:
 
 ```javascript
 const stream = await openai.responses.create({
-  model: "gpt-6-astra",
+  model: "gpt-6.3-astra",
   input: "Draw a river made of white owl feathers ...",
   stream: true,
   tools: [{ type: "image_generation", model: "gpt-image-2.5-sunburst", partial_images: 2 }],
@@ -52,6 +52,7 @@ for await (const event of stream) {
 
 ## Notes
 
+- Updated 2026-12-23: model IDs follow the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).
 - The `image_generation_call` output includes a base64-encoded `result` and, when the mainline model revises the prompt, a `revised_prompt` field.
 - Multi-turn editing: reference `previous_response_id` or pass back the prior `image_generation_call` item (by `id`) as input to iteratively refine an image.
 - Prompting tip: use `draw` / `edit` verbs; to combine images say "edit the first image by adding this element from the second image" rather than "combine"/"merge".
@@ -59,7 +60,7 @@ for await (const event of stream) {
 - `size`, `quality`, and `background` support `auto`. `gpt-image-2` supports flexible `size` values that meet its resolution constraints.
 - If the application serves individual end users, send a stable, privacy-preserving `safety_identifier` on each top-level Responses request, including later edits; it is a request parameter, not an `image_generation` tool option.
 - Input images can be provided via file IDs or base64 data.
-- Non-deprecated mainline models with documented support (use in the top-level `model` field): `chat-latest`, `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.6-cyber`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-cyber`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`. The GPT Image model itself is not a valid top-level `model` value; check Deprecations for availability and shutdown dates.
+- Non-deprecated mainline models with documented support (use in the top-level `model` field): `chat-latest`, `gpt-5.2`, `gpt-5.2-pro`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-pro`, `gpt-5.5`, `gpt-5.5-pro`, `gpt-5.6-cyber`, `gpt-5.6-luna`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6-astra`, `gpt-6-cyber`, `gpt-6-luna`, `gpt-6-sol`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.3-astra`. The GPT Image model itself is not a valid top-level `model` value; check Deprecations for availability and shutdown dates.
 - Source: https://developers.openai.com/api/docs/guides/tools-image-generation (fetched 2026-11-14).
 
 ## Related

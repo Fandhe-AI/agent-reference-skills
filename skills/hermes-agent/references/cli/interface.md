@@ -22,7 +22,7 @@ hermes chat --provider openrouter
 hermes chat --toolsets "web,terminal,skills"
 
 # Preload skills (rendered once into the session's prompt)
-hermes chat -s hermes-agent-dev,github-auth
+hermes chat -s codebase-inspection,github
 
 # Resume most recent session
 hermes --continue
@@ -140,8 +140,8 @@ Then type `/status`, `/gpu`, or `/restart` in any chat.
 ## Preloading Skills at Launch
 
 ```bash
-hermes -s hermes-agent-dev,github-auth
-hermes chat -s github -s github-auth
+hermes -s codebase-inspection,github
+hermes chat -s github -s codebase-inspection
 ```
 
 Each named skill is loaded into the session prompt before the first turn (interactive and single-query mode). To load skills at the start of every new session (CLI, TUI, gateway, cron, API), set `skills.auto_load` in `config.yaml`:
@@ -149,7 +149,7 @@ Each named skill is loaded into the session prompt before the first turn (intera
 ```yaml
 skills:
   auto_load:
-    - hermes-agent-dev
+    - codebase-inspection
     - github
 ```
 

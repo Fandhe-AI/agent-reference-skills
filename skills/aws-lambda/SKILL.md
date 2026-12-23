@@ -1,7 +1,7 @@
 ---
 name: aws-lambda
 description: >
-  AWS (Amazon Web Services) の AWS Lambda。Lambda@Edge・Web Functions(webFunction・endpoint・revision)・MicroVMs・ライフサイクル・クォータ。lambda・lambda-web・lambda-core・lambda-microvms API operation表(Invoke・CreateFunction・AddPermission・CreateWebFunction・CreateWebFunctionEndpoint・UpdateWebFunctionEndpoint・PutResourcePolicy・CreateRuntime・RunMicrovm)、lambda: IAMアクション156件・リソース型・condition key・ARN形式、データ型、boto3・CLI名。
+  AWS (Amazon Web Services) の AWS Lambda。Lambda@Edge・Web Functions(webFunction・endpoint・revision)・MicroVMs・ライフサイクル・クォータ。lambda・lambda-web・lambda-core・lambda-microvms API operation表(Invoke・CreateFunction・AddPermission・CreateWebFunction・CreateWebFunctionEndpoint・UpdateWebFunctionEndpoint・PutResourcePolicy・CreateRuntime・RunMicrovm)、lambda: IAMアクション164件・リソース型・condition key・ARN形式、データ型、boto3・CLI名。
 user-invocable: false
 ---
 
@@ -10,8 +10,8 @@ user-invocable: false
 AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録しているのは `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` の API モデル、`lambda` の IAM アクション、ガイド第 1〜22 部（第 10 部は API Gateway のチュートリアルを除く）（`overview` / `core-concepts` / `programming-languages` / `lambda-runtimes` / `customer-managed-runtimes` / `configuring-event-functions` / `invoking-event-functions` / `event-function-scaling` / `monitoring-and-debugging` / `integrating-other-services` / `durable-functions` / `snapstart` / `tenant-isolation` / `managed-instances` / `extensions` / `troubleshooting` / `development-tools` / `permissions` / `web-functions` / `microvms` / `security-governance-and-compliance` / `lambda-edge`）のみ**。
 
 - 収録済み:
-  - API operation 表とデータ型（Smithy モデル由来）: `lambda` 91 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
-  - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 16 件、operation と IAM アクションの対応
+  - API operation 表とデータ型（Smithy モデル由来）: `lambda` 99 operation（sdkId `Lambda`、service version `2015-03-31`）、`lambda-web` 20（`Lambda Web`、`2025-03-07`）、`lambda-core` 22（`Lambda Core`、`2026-04-30`）、`lambda-microvms` 24（`Lambda Microvms`、`2025-09-09`）。protocol はいずれも `restJson1`
+  - `lambda:` プレフィックスの IAM アクション 164 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 17 件、operation と IAM アクションの対応
   - ガイド第 1〜4 部（Lambda Developer Guide）: `overview`（概要・クォータ・セキュリティ）・`core-concepts`（仕組み・ライフサイクル・入門）・`programming-languages`（Node.js / TypeScript / Python / .NET / Rust）・`lambda-runtimes`（ランタイム一覧・更新モード・非推奨・wrapper script・OSS RIC）
   - ガイド第 5 部: `customer-managed-runtimes`（イメージ構築・Runtime API・runtime / version / alias の作成・利用・更新の展開・監視・共有と権限・マルチリージョン・ライフサイクル・削除と復元・チュートリアル）
   - ガイド第 6 部（レスポンスストリーミングのチュートリアルを除く）: `configuring-event-functions`（.zip・コンテナイメージ・暗号化・メモリ・ストレージ・タイムアウト・環境変数・VPC・ファイルシステム・alias / version・タグ・レスポンスストリーミング・metadata endpoint）
@@ -42,7 +42,7 @@ skills/aws-lambda/
   references/
     api/                          # 機械生成: api-models-aws の Smithy モデル
       README.md
-      <model>/                    # lambda（91）/ lambda-core（22）/ lambda-microvms（24）/ lambda-web（20）
+      <model>/                    # lambda（99）/ lambda-core（22）/ lambda-microvms（24）/ lambda-web（20）
         README.md                 # operation 一覧
         operations-N.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名
         shapes-N.md               # データ型・エラー型
@@ -86,7 +86,7 @@ skills/aws-lambda/
 - operation の入力・出力・エラー → 各モデルの `README.md` から `operations-N.md` のアンカーへ。型は同じモデルの `shapes-N.md`
 - `DeleteResourcePolicy` / `GetResourcePolicy` / `PutResourcePolicy` は `lambda` と `lambda-web`、`ListTags` / `TagResource` / `UntagResource` は `lambda`・`lambda-web`・`lambda-microvms` にあるため、必ずモデルを指定して引く
 - IAM ポリシーに書くアクション名・リソース ARN・condition key → `references/iam-actions/lambda.md`（`lambda:InvokeFunctionUrl` 等 operation に現れないアクションも含む）
-- `lambda-web` / `lambda-microvms` の要求行は `Generated example (not in the official docs)`（値を含まない）。`lambda` / `lambda-core` は要求行を持たず `Example from the model`
+- `lambda-web` / `lambda-microvms` の要求行は `Generated example (not in the official docs)`（値を含まない）。`lambda` / `lambda-core` の `Example from the model` は公式例がある operation のみ。`lambda` の 1 件だけは `Generated example` の要求行（`operations-4.md`）
 - `InvokeAsync`（Deprecated）と `InvokeWithResponseStream` は AWS CLI v2 command reference に載らない（`CLI: not listed`）。`IAM actions` 行には `iam:PassRole` 等 `lambda:` 以外のプレフィックスが並ぶ operation がある。`not listed` は Service Authorization Reference が対応アクションを確かめられる形で記載していないことを示す（理由は各ページの Notes）
 - ガイドのコードの無いページは同じスキルの関連ページから `Snippet taken from <URL>` で fence を借用している。クォータ値（`overview/gettingstarted-limits.md`）は取得日時点の原文
 
@@ -132,12 +132,12 @@ skills/aws-lambda/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`lambda-web` は `models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json`、`lambda-core` は `models/lambda-core/service/2026-04-30/lambda-core-2026-04-30.json`、`lambda-microvms` は `models/lambda-microvms/service/2025-09-09/lambda-microvms-2025-09-09.json`、`lambda` は `models/lambda/service/2015-03-31/lambda-2015-03-31.json`（同 commit、Apache-2.0）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。各モデルは `models/<model>/service/<version>/<model>-<version>.json`
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（`lambda-edge`）: Amazon CloudFront Developer Guide (`https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/`) の Lambda@Edge 章の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `service-2.json` から、botocore の `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` ページに載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から、botocore の `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` ページに載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

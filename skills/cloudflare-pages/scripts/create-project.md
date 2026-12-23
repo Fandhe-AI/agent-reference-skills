@@ -71,7 +71,7 @@ Adapted from the official docs: `{account_id}` / `<API_TOKEN>` placeholders repl
 
 ## Notes
 
-- Source inconsistency: wrangler 4.172.1 `wrangler pages project create --help` lists `project-name` as a required positional (`wrangler pages project create <project-name>`), with `--production-branch`, `--compatibility-date` and `--compatibility-flags` options, whereas the official page runs it with no arguments and says it prompts. Pass the project name explicitly when running non-interactively.
+- Source inconsistency: wrangler 4.177.0 `wrangler pages project create --help` lists `project-name` as a required positional (`wrangler pages project create <project-name>`), with `--production-branch`, `--compatibility-date` and `--compatibility-flags` options, whereas the official page runs it with no arguments and says it prompts. Pass the project name explicitly when running non-interactively.
 - Source inconsistency: the official page lists only `angular`, `astro`, `docusaurus`, `gatsby`, `hono`, `nuxt`, `qwik`, `react`, `vue` for Pages; older versions listed `next`, `redwood`, `remix`, `solid`, `svelte` too (not verified against the `create-cloudflare` package here).
 - Installing and logging in to Wrangler belongs to the cloudflare-wrangler skill, as do the full `wrangler pages` flag tables (`commands/pages.md`).
 - A project created by deploying from the terminal (including via C3) is a Direct Upload project and cannot be switched to Git integration later; a new project is required.

@@ -83,8 +83,9 @@ export default {
 
 ## Notes
 
+- Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
 - A call without payment returns `402` with payment requirements; the client pays via x402, retries with proof, and gets the result.
-- `agents/x402` needs `@modelcontextprotocol/sdk`, an optional peer dependency of `agents`; it is not loaded at runtime but its types refer to MCP SDK v1. Pin the exact version your Agents release expects (for example `@modelcontextprotocol/sdk@1.32.1`).
+- `agents/x402` needs `@modelcontextprotocol/sdk`, an optional peer dependency of `agents`; it is not loaded at runtime but its types refer to MCP SDK v1. Pin the exact version your Agents release expects (for example `@modelcontextprotocol/sdk@1.32.2`).
 - Test with `base-sepolia` and Circle faucet USDC (https://faucet.circle.com/). `0xYourWalletAddress` is a placeholder for your public receiving address.
 - Server-side MCP publishing guide: [remote-mcp-server.md](../mcp/remote-mcp-server.md) . The MCP protocol itself: mcp-spec skill.
 

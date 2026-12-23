@@ -151,11 +151,15 @@ curl -X POST -H "Content-Type: application/json" -H "X-Hermes-Session-Token: $TO
 - `model_aliases:` entries take precedence over `model.aliases:`; user aliases shadow built-in short names. If an alias sets neither `api_key` nor `key_env`, the key resolves from the alias host, never from the previously active provider.
 - The REST session token rotates on every server restart unless you provision it: start the dashboard with `HERMES_DASHBOARD_SESSION_TOKEN=<token>` (or `file:<path>`) to script against it with a known token. No dashboard page carries it (v1.0.2; earlier versions injected it into the dashboard HTML).
 - v1.0.3: the Voice Chat slot row changed: reasoning is off on voice turns by default (v1.0.2: unset model and effort followed the live session), and GPT-Live, Grok and Gemini live voice never use this model but their task delegations take its reasoning effort.
-- Source: https://hermesagent.com/docs/user-guide/configuring-models (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/user-guide/configuring-models (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 
 ### Migration (v0.22 -> v0.23)
 
 - Migration (v0.22 -> v0.23): the dashboard auxiliary table drops the Web Extract and Skills Hub rows and adds Review and Voice Chat; the "11 task slots" count is replaced by "one row per auxiliary task". The v0.23.1 page does not state that the underlying `web_extract` / skills-search slots were removed.
+
+### v1.0.8 additions
+
+- **Persistent** effort is an opt-in mode for GPT-6.3 Astra (`/reasoning persistent` where supported). An auxiliary task assigned to an unauthenticated provider does not silently switch to another one.
 
 ## Related
 

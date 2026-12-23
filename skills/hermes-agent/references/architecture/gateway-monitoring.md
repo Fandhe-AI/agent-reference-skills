@@ -67,7 +67,7 @@ hermes_gateway_previous_exit{hermes_previous_exit=~"oom_kill_cgroup|watchdog_mem
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/gateway-monitoring (pinned to v1.0.3, retrieved 2026-12-13)
+- Source: https://hermesagent.com/docs/developer-guide/gateway-monitoring (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
 - Never exported: prompts, messages, tool arguments/results, job names, destinations, schedules, raw errors, session history, usage analytics, audit logs, detailed traces. Trajectory capture is a separate plane (NeMo Relay SDK integration).
 - `active_agents` counts foreground turns + in-flight cron + API runs; `background_work` counts detached work (task-granular); `background_delegations` counts async delegation units (alert against `delegation.max_concurrent_children`).
 - The OpenTelemetry SDK belongs to the `otlp` extra and installs on first use when policy permits. If the SDK or endpoint is missing the gateway runs unaffected; terminal cron events make one bounded fail-open flush of up to one second.
@@ -75,7 +75,7 @@ hermes_gateway_previous_exit{hermes_previous_exit=~"oom_kill_cgroup|watchdog_mem
 - Status reports (separate from OTLP, off unless the deployment sets the launch-only `GATEWAY_STATUS_REPORT_URL`; no `config.yaml` key, ignored in an agent's `.env`): the default agent's gateway POSTs a small content-free report (`beat` about every 2 minutes, a `goodbye` before a scale-to-zero suspend, a final `draining` beat on stop) to that `https` URL, moving the `t` query credential into `Authorization: Bearer`. The reply body is never read; `Report-Interval` (60-600 s), `Retry-After` on `429`/`503` and a back-off on `401`/`403` are honoured. Contract and test vectors: `tests/fixtures/status_report/v1/`; code `gateway/status_report/`.
 - Group fleet views by the opaque `service.instance.id`; use both explicit-state and missing-series detection.
 - Cron span attributes: `hermes.status = failed|unknown`, `hermes.delivery_outcome = failed|not_configured`, `hermes.error_class = auth_failed|rate_limited|timeout|network_error|dispatch_failed|interrupted|empty_response|invalid_config|unknown`; job key is the opaque `hermes.job_key`.
-- Extending the plane: the vocabulary is fixed and enumerated. A new gauge must be emitted in the snapshot builder (`agent/monitoring/gateway_health.py`, `cron_health.py`), registered in `gateway_health_export.py::_start_metric_provider` `metric_names`, documented, and added to any collector metric allowlist. New span attributes go in `agent/monitoring/otlp_exporter.py::_span_attrs` `keep_by_kind`. Hash identifiers (`sha256(...)[:24]`), pass strings through `redaction.redact_for_export`.
+- Extending the plane: the vocabulary is fixed and enumerated. A new gauge must be emitted in the snapshot builder (`agent/monitoring/gateway_health.py`, `cron_health.py`), registered in `gateway_health_export.py::_start_metric_provider` `metric_names`, documented, and added to any collector metric allowlist. New span attributes go in the per-kind `_KEEP_BY_KIND` allowlist in `agent/monitoring/otlp_exporter.py` (applied by `_span_attrs`). Hash identifiers (`sha256(...)[:24]`), pass strings through `redaction.redact_for_export`.
 - Release validation scenarios: cron success, cron failure, cron interruption, bridge outage, killed gateway.
 - Local smoke test (no Docker):
 

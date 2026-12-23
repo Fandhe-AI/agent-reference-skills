@@ -113,7 +113,7 @@ run();
 - Keep your debug token and debug build private: do not commit the token to a public repository, and do not ship either in production. See [Web debug provider](../app-check/web-debug-provider.md).
 - Adapted: `@firebase/app-check` 0.14.0 exports no `DebugProvider`; debug mode is enabled with `self.FIREBASE_APPCHECK_DEBUG_TOKEN`.
 - The debug snippet names the Firebase app `app`; in the code on this page it is `firebaseApp`, and `initializeAppCheck` is imported from `firebase/app-check`.
-- Choose a model for your use case from the [supported models](https://firebase.google.com/docs/ai-logic/models), and check their [quotas](https://firebase.google.com/docs/ai-logic/quotas) and [pricing](https://firebase.google.com/docs/ai-logic/pricing).
+- Choose a model for your use case from the [supported models](./models.md), and check their [quotas](./quotas.md) and [pricing](./pricing.md).
 - The official page shows Gemini Developer API code. In the SDK, the Agent Platform Gemini API is selected with `AgentPlatformBackend` (optional `location`, default `global`) instead of `GoogleAIBackend`.
 - Sample app: the [Web quickstart](https://github.com/firebase/quickstart-js/tree/master/ai/ai-react-app). You can also try prompts and get generated code in [Google AI Studio](https://aistudio.google.com).
 

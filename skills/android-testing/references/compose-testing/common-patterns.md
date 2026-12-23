@@ -56,6 +56,69 @@ composeTestRule
 - Custom semantics properties (`SemanticsPropertyKey`) should only be added when existing finders/matchers can't match an item; avoid exposing purely visual properties (colors, font size, rounded corners) as it pollutes production code.
 - `DeviceConfigurationOverride.then()` combines multiple overrides, e.g. `FontScale(1.5f) then FontWeightAdjustment(200)`.
 - Package: `androidx.compose.ui.test`.
+- Source: https://developer.android.com/develop/ui/compose/testing/common-patterns (fetched 2026-12-23)
+- Source: https://dl.google.com/android/maven2/androidx/compose/ui/ui-test-android/1.13.1/ui-test-android-1.13.1-sources.jar (fetched 2026-12-23)
+
+### Custom failure handling
+
+`TestFailurePolicy`, passed as `ComposeUiTestConfig(failurePolicy = ...)`, captures a screenshot and the UI hierarchy when a test fails and runs custom `TestFailureHandler`s (`ui-test` / `ui-test-junit4` 1.13.0-alpha01+).
+
+```kotlin
+class MyComposeTest {
+    private val customConfig = ComposeUiTestConfig(
+        failurePolicy = TestFailurePolicy(
+            screenshotCaptureMode = TestFailurePolicy.CaptureMode.Enabled,
+            uiHierarchyCaptureMode = TestFailurePolicy.CaptureMode.Enabled
+        )
+    )
+
+    @Test
+    fun myFirstTest() = runComposeUiTest(config = customConfig) {
+        // ...
+    }
+}
+```
+
+Each handler receives a `FailureContext` with the original `error` and the `artifacts` produced before it.
+
+```kotlin
+class MyComposeTestWithHandler {
+    private val customConfig = ComposeUiTestConfig(
+        failurePolicy = TestFailurePolicy(
+            screenshotCaptureMode = TestFailurePolicy.CaptureMode.Enabled,
+            failureHandlers = listOf(
+                TestFailureHandler { context ->
+                    val screenshot = context.artifacts.firstOrNull {
+                        it.type == FailureArtifact.Type.Screenshot
+                    }
+                    // ...
+                }
+            )
+        )
+    )
+
+    @get:Rule
+    val rule = createComposeRule(config = customConfig)
+
+    // ...
+}
+```
+
+Captures can also be enabled for a whole module with instrumentation runner arguments.
+
+```kotlin
+// build.gradle.kts
+android {
+    defaultConfig {
+        // ...
+        testInstrumentationRunnerArguments["androidx.compose.ui.test.failure.isUiHierarchyCaptureEnabled"] = "true"
+        testInstrumentationRunnerArguments["androidx.compose.ui.test.failure.isScreenshotCaptureEnabled"] = "true"
+    }
+}
+```
+
+- Precedence: `CaptureMode.Enabled` / `Disabled` in `failurePolicy` overrides the runner argument; `CaptureMode.Unspecified` (the default) falls back to it. The guide also mentions leaving `failurePolicy` as null, but in the 1.13.1 sources the parameter is non-null with the default `TestFailurePolicy()`.
+- The screenshot and UI hierarchy artifacts contain whatever is on screen, so treat them like any other test output that may hold user data.
 
 ## Related
 

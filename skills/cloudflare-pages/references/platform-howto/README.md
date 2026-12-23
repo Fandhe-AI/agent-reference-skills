@@ -7,7 +7,7 @@
 | Direct Upload | Upload prebuilt assets with Wrangler or drag and drop | [get-started-direct-upload.md](./get-started-direct-upload.md) |
 | Get started with Git integration | Connect GitHub or GitLab and deploy a first site | [get-started-git-integration.md](./get-started-git-integration.md) |
 | Limits | Build, domain, deployment retention, file, header, redirect and project limits | [limits.md](./limits.md) |
-| Known issues | Documented bugs and limitations, cleanup scripts | [known-issues.md](./known-issues.md) |
+| Known issues | Documented bugs and limitations | [known-issues.md](./known-issues.md) |
 | Changelog | Archived Pages release notes 2022 to 2025 | [changelog.md](./changelog.md) |
 | Add custom HTTP headers | Worker that changes headers on Pages responses | [add-custom-http-headers.md](./add-custom-http-headers.md) |
 | Set build commands per branch | Branch-specific build script with CF_PAGES_BRANCH | [build-commands-branches.md](./build-commands-branches.md) |

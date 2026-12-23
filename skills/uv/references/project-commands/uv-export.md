@@ -50,11 +50,11 @@ $ uv export --format requirements.txt --output-file requirements.txt
 | `--locked` | | Assert that the `uv.lock` will remain unchanged [env: UV_LOCKED=]. Requires that the lockfile is up-to-date. If the lockfile is missing or needs to be updated, uv will exit with an error. |
 | `--no-annotate` | | Exclude comment annotations indicating the source of each package |
 | `--no-binary` | | Don't install pre-built wheels. May also be set with the `UV_NO_BINARY` environment variable. |
-| `--no-binary-package` | `no-binary-package` | Don't install pre-built wheels for a specific package [env: UV_NO_BINARY_PACKAGE=] |
+| `--no-binary-package` | `no-binary-package` | Don't install pre-built wheels for a specific package [env: UV_NO_BINARY_PACKAGE=]. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--no-build` | | Don't build source distributions. First-party packages, such as projects in the workspace, will still be built. May also be set with the `UV_NO_BUILD` environment variable. |
 | `--no-build-isolation` | | Disable isolation when building source distributions. Assumes that build dependencies specified by PEP 518 are already installed. May also be set with the `UV_NO_BUILD_ISOLATION` environment variable. |
 | `--no-build-isolation-package` | `no-build-isolation-package` | Disable isolation when building source distributions for a specific package. |
-| `--no-build-package` | `no-build-package` | Don't build source distributions for a specific package [env: UV_NO_BUILD_PACKAGE=]. First-party packages, such as projects in the workspace, will still be built. |
+| `--no-build-package` | `no-build-package` | Don't build source distributions for a specific package [env: UV_NO_BUILD_PACKAGE=]. First-party packages, such as projects in the workspace, will still be built. Package names extend the lists from the environment and configuration. Use `:none:` to clear those lists and any package names given earlier on the command line. |
 | `--no-default-groups` | | Ignore the default dependency groups. uv includes the groups defined in `tool.uv.default-groups` by default. This disables that option, however, specific groups can still be included with `--group`. May also be set with the `UV_NO_DEFAULT_GROUPS` environment variable. |
 | `--no-dev` | | Disable the development dependency group [env: UV_NO_DEV=]. This option is an alias of `--no-group dev`. See `--no-default-groups` to disable all default groups instead. This option is only available when running in a project. |
 | `--no-editable` | | Export any editable dependencies, including the project and any workspace members, as non-editable [env: UV_NO_EDITABLE=] |

@@ -4,13 +4,17 @@ source: https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket
 
 # Bitbucket agents
 
-A Bitbucket agent wakes on pull request, comment, and push events from Bitbucket Cloud or Data Center, then writes its results back to the repository. Declare `onPullRequest`, `onPullRequestComment`, or `onPush` on `bitbucketChannel()` for each event that should wake it.
+A Bitbucket agent wakes on pull request, comment, and push events from
+Bitbucket Cloud or Data Center, then writes its results back to the
+repository. Declare `onPullRequest`, `onPullRequestComment`, or `onPush`
+on `bitbucketChannel()` for each event that should wake it.
 
 ## Signature / Usage
 
 ### Connect a repository
 
-Name the repository hook secret and list the repositories that may wake the agent.
+Name the repository hook secret and list the repositories that may wake
+the agent.
 
 ```typescript
 // bot/channels/bitbucket.ts
@@ -22,7 +26,10 @@ export default bitbucketChannel({
 });
 ```
 
-For Data Center, set the REST base and the API token (for Bitbucket Cloud, omit `apiBaseUrl`):
+Add a repository webhook for
+`https://<your-host>/<slug>/v1/channels/bitbucket` with the same secret.
+On Grok Build hosting, a delivery with the wrong secret gets a `401` and
+never reaches your agent. For Data Center, set the REST base and the API token:
 
 ```typescript
 export default bitbucketChannel({
@@ -33,14 +40,26 @@ export default bitbucketChannel({
 });
 ```
 
+For Bitbucket Cloud, omit `apiBaseUrl`. To set the secrets on a deployment, see
+[Add egress and secrets](./deployment.md).
+
+For Bitbucket Cloud on Grok Build hosting, you can skip the repository
+webhook. Set `cursorAccount: { repos: ["acme/widgets"] }`, and events and
+`ctx.bitbucket` calls go through your signed-in Grok Build account.
+
+## Options / Props
+
 ### Review a pull request
 
-When someone opens a pull request, or pushes new commits to a Data Center pull request, the agent reads the diff and posts its review as a comment on the pull request.
+When someone opens a pull request, or pushes new commits to a Data Center
+pull request, the agent reads the diff and posts its review as a comment
+on the pull request.
 
 ```typescript
 // bot/channels/bitbucket.ts
 import {
   bitbucketChannel,
+  createBitbucketPullRequestReadApi,
   defaultBitbucketAuth,
 } from "@grok/agent-sdk/channels/bitbucket";
 import { postPullRequestComment } from "../lib/bitbucket.js";
@@ -60,12 +79,14 @@ export default bitbucketChannel({
       return null;
     }
 
-    const diff = await ctx.bitbucket.api.getPullRequestDiff(pullRequest.id);
+    const files = await createBitbucketPullRequestReadApi(ctx.bitbucket).listChangedFiles(
+      pullRequest.id,
+    );
     return {
       // `auth` starts a model turn running as the event sender.
       auth: defaultBitbucketAuth(ctx),
       message: `Review ${ctx.repository.fullName}#${pullRequest.id}.`,
-      context: [`<bitbucket_diff>${diff}</bitbucket_diff>`],
+      context: [`<bitbucket_changed_files>${JSON.stringify(files)}</bitbucket_changed_files>`],
     };
   },
   events: {
@@ -89,9 +110,24 @@ export default bitbucketChannel({
 });
 ```
 
+`listChangedFiles` returns each changed file with its status and patch. On
+Bitbucket Cloud it reads the file list page by page and fetches patches a few
+files at a time, so a large pull request still loads. A file whose own patch
+is over the size limit comes back without `patch`.
+
+`postPullRequestComment` is a small helper you write in
+`bot/lib/bitbucket.ts` that posts a comment through the Bitbucket API
+with `BITBUCKET_TOKEN`. It uses the repository and pull request from the
+session state, so the model never picks where the review goes.
+
+Each hook returns `{ auth }`, `{ task }`, or `null`, as
+[handler results](./reference-channels.md) describes.
+All events on the same pull request go to the same session, so the agent
+sees the whole conversation.
+
 ### Answer a pull-request comment
 
-Skip the agent's own comments, and answer a comment that mentions the agent. Add this property to the same `bitbucketChannel()` as the review handler.
+Skip the agent's own comments, and answer a comment that mentions the agent:
 
 ```typescript
 const AGENT_USERNAME = "cursor-reviewer";
@@ -109,6 +145,8 @@ onPullRequestComment: (ctx, comment) => {
   };
 },
 ```
+
+Add this property to the same `bitbucketChannel()` as the review handler.
 
 ### Triage a push to `main`
 
@@ -194,9 +232,14 @@ async "turn.failed"(_event, channel, ctx) {
 },
 ```
 
+This status reports the triage run, not the health of the pushed commit.
+
 ### Test with replay
 
-Replay a pull request you can read against your local agent, or save the payloads as fixtures. For Data Center, pass the full pull request URL.
+Replay a pull request you can read against your local agent, or save the
+payloads as fixtures. For Data Center, pass the full pull request URL.
+[`bitbucket replay`](./reference-cli.md) lists
+every flag.
 
 ```text
 agent-sdk dev
@@ -206,14 +249,8 @@ agent-sdk bitbucket replay acme/widgets#42 --events '*' --dry-run --fixtures-dir
 
 ## Notes
 
-- Add a repository webhook for `https://<your-host>/<slug>/v1/channels/bitbucket` with the same secret. On Grok Build hosting, a delivery with the wrong secret gets a `401` and never reaches your agent.
-- For Bitbucket Cloud on Grok Build hosting, the repository webhook can be skipped: set `cursorAccount: { repos: ["acme/widgets"] }`, and events and `ctx.bitbucket` calls go through your signed-in Grok Build account.
-- `postPullRequestComment` is a helper you write in `bot/lib/bitbucket.ts` that posts a comment through the Bitbucket API with `BITBUCKET_TOKEN`; it uses the repository and pull request from the session state, so the model never picks where the review goes.
-- Each hook returns `{ auth }`, `{ task }`, or `null`. All events on the same pull request go to the same session.
-- The push-triage status reports the triage run, not the health of the pushed commit.
-- Secrets on a deployment are set as described under "Add egress and secrets" in the Deployment page.
 - `@grok/agent-sdk` is the Grok Build Agent SDK; its webhook channels are distinct from the hooks and webhook features of Claude Code, OpenAI Codex, and OpenCode.
-- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/agent-sdk/guides/bitbucket (retrieved 2026-12-23)
 
 ## Related
 

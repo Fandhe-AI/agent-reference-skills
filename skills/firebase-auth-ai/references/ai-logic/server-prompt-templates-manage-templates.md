@@ -53,8 +53,8 @@ const text = response.text();
 - **Important:** always lock your template before going to production, and lock templates that code actively uses.
 - Locking protects against unintentional edits but does **not** entirely block editing: a project member with the appropriate permissions can always unlock the template.
 - **Caution:** deleting a template cannot be undone, and **any request from your app that uses a deleted template will fail**. You can create a new template with the same template ID afterwards.
-- Versioning: append a [semantic version](https://semver.org/) to the template ID (for example `my-first-template-v1-0-0`); [use Remote Config](https://firebase.google.com/docs/ai-logic/server-prompt-templates/versioning-with-remote-config) to switch templates and other request values; or, for standard versioning infrastructure, provide templates as files with the [REST API](./server-prompt-templates-advanced-workflows.md).
-- If [AI monitoring](https://firebase.google.com/docs/ai-logic/monitoring) is enabled, the **Details** of a trace in the Google Cloud console [Trace Explorer](https://console.cloud.google.com/traces/explorer) shows which requests use server prompt templates (described as coming soon to the Firebase console).
+- Versioning: append a [semantic version](https://semver.org/) to the template ID (for example `my-first-template-v1-0-0`); [use Remote Config](./server-prompt-templates-versioning-with-remote-config.md) to switch templates and other request values; or, for standard versioning infrastructure, provide templates as files with the [REST API](./server-prompt-templates-advanced-workflows.md).
+- If [AI monitoring](./monitoring.md) is enabled, the **Details** of a trace in the Google Cloud console [Trace Explorer](https://console.cloud.google.com/traces/explorer) shows which requests use server prompt templates (described as coming soon to the Firebase console).
 
 ## Related
 

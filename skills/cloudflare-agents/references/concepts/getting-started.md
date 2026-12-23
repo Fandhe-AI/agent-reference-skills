@@ -13,7 +13,7 @@ Create a project and install (quick start with the Pi harness and Cloudflare Com
 ```sh
 npm create cloudflare@latest -- my-agent --type=hello-world --lang=ts
 cd my-agent
-npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/chord @cloudflare/computer
+npm i agents @earendil-works/pi-durable @earendil-works/pi-ai @earendil-works/pi-schema @earendil-works/chord @cloudflare/computer
 ```
 
 Wrangler configuration (Workers AI binding and a SQLite-backed Durable Object):
@@ -390,7 +390,7 @@ Capabilities and imports:
 - The SDK adds tables with the `cf_agents_` prefix and storage keys with `cf_agents:`; the Pi harness uses `pi_`. Existing data is untouched.
 - Counter notes: each name is a separate agent; `State` writes survive restarts; clients may also call `agent.setState()` — guard with `validateStateChange` or readonly connections. In React, `useAgent<CounterState>({ agent: "Counter", name: "demo" })` gives `agent.state` and `agent.stub.increment()`.
 - Testing: new Workers projects already include `vitest` and `@cloudflare/vitest-plugin`; otherwise `npm install vitest@^4.1.0 @cloudflare/vitest-plugin --save-dev`. `npx wrangler dev` runs the same runtime locally (Miniflare). Details of the Vitest integration and Wrangler: cloudflare-wrangler.
-- Source: https://developers.cloudflare.com/agents/getting-started/quick-start/, https://developers.cloudflare.com/agents/getting-started/add-to-existing-project/, https://developers.cloudflare.com/agents/getting-started/testing-your-agent/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/getting-started/quick-start/, https://developers.cloudflare.com/agents/getting-started/add-to-existing-project/, https://developers.cloudflare.com/agents/getting-started/testing-your-agent/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
 - Pi harness and Cloudflare Computer (workspace) are documented in [pi.md](../harnesses/pi.md) and [filesystem.md](../tools/filesystem.md).
 
 ## Related

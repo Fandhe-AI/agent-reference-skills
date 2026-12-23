@@ -36,7 +36,7 @@ uv self [OPTIONS] <COMMAND>
 
 ## Notes
 
-- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--verbose`) are listed in the project-commands uv.md page.
+- Global options (`--allow-insecure-host`, `--cache-dir`, `--color`, `--config-file`, `--directory`, `--help`, `--managed-python`, `--no-managed-python`, `--no-cache`, `--no-config`, `--no-progress`, `--no-python-downloads`, `--offline`, `--project`, `--quiet`, `--system-certs`, `--tls-ca-store`, `--verbose`) are listed in the project-commands uv.md page.
 - The `UV_INSTALLER_GITHUB_BASE_URL` and `UV_INSTALLER_GHE_BASE_URL` environment variables override `UV_ASTRAL_MIRROR_URL` for `uv self update`. `UV_INSTALL_DIR` and `UV_NO_MODIFY_PATH` also apply to the `self update` feature.
 
 ## Related

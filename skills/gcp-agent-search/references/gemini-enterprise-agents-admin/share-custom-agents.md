@@ -4,13 +4,15 @@ source: https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents
 
 # Share agents and transfer agent ownership
 
-Administrators of Gemini Enterprise (formerly Agentspace) can share available agents (Google-made, employee-made and custom-made) with individual users, groups, Workforce Identity Pool groups or all users in the organization, and can transfer ownership of shared employee-made agents to themselves or another user. Both are done on the agent's **User permissions** tab in the Google Cloud console.
+Administrators of Gemini Enterprise (formerly Agentspace) can share available agents (Google-made, employee-made and custom-made) with individual users, groups, Workforce Identity Pool groups or all users in the organization, and can transfer ownership of shared employee-made agents to themselves or another user. Sharing with users and groups, and ownership transfer, are done on the agent's **User permissions** tab in the Google Cloud console; sharing with service accounts and external workloads uses the Discovery Engine REST API (Preview).
 
 ## Signature / Usage
 
 ### Share an agent (Console)
 
 Gemini Enterprise page > project > app > **Agents** > the agent's **Display name** > **User permissions** tab > **Add user** > choose the **Member type**, enter the member and select a role in **Assign role** > **Save**.
+
+The **Add user** dialog doesn't accept service accounts or workload identity pool principals (external workloads); for them use the Preview Discovery Engine API described in Notes.
 
 ### Workforce Identity Federation principal identifiers
 
@@ -67,8 +69,8 @@ Agent's **User permissions** tab > **Transfer ownership** > under **Transfer own
 - Sharing with **All users** or a whole pool (`.../workforcePools/POOL_ID/*`) opens the agent to everyone in that scope; choose the role deliberately.
 - Ownership transfer: only administrators with the Gemini Enterprise Admin role (`roles/discoveryengine.agentspaceAdmin`) or the Discovery Engine Admin role (`roles/discoveryengine.admin`) can transfer ownership; the current owner cannot unless also an administrator. Only agents that are already shared can be transferred (the **Sharing** column on the **Agents** page must show **Enabled**; private agents cannot). Each agent has exactly one owner. The previous owner becomes a user with the `agentUser` role: can query and run the agent but not edit its configuration or settings. Supported for employee-made agents (low-code and workflow agents created in the web app). A schedule trigger or event trigger on the transferred agent is marked disabled; the new owner must enable it before using the agent.
 - Typical transfer scenarios: departing employees, contractor handoffs, team restructuring.
-- The source shows Console steps only (no REST or gcloud for this page).
-- Source: https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Service accounts and external workloads (Preview, REST only; not available in client libraries): update the agent's IAM policy with the `v1alpha` methods `agents:getIamPolicy` and `agents:setIamPolicy`. The caller of these methods needs the Gemini Enterprise Admin role (`roles/discoveryengine.agentspaceAdmin`; with a custom role and if not the agent's owner, `discoveryengine.agents.getIamPolicy`, `.setIamPolicy` and `.manage`). The service account or workload needs a project-level role with `discoveryengine.assistants.assist` (such as `roles/discoveryengine.agentspaceUser`), `roles/discoveryengine.agentUser` on the agent, and a Gemini Enterprise license in the app's multi-region. Check the agent first: the policy of an agent whose `state` is `PRIVATE` (available only to its creator) can't be updated; `agentUser` principals can call the agent only when its `state` is `ENABLED` (for Workflow Builder agents, also only after it is published); and this procedure applies to agents whose `sharingConfig.scope` is `RESTRICTED` (shared with only the principals in its IAM policy). `setIamPolicy` replaces the whole policy: keep `version`, `etag` and every existing binding and change only the `agentUser` members. Procedure and code: https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents#share-with-service-account.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/share-custom-agents (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

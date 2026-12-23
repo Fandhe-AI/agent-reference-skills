@@ -327,6 +327,17 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 - Represents a monitored agent in a specific Location.
 - Version: v1beta1
 
+### `GoogleCloudAiplatformV1beta1MoveArtifactRequest`
+
+- Request for ArtifactService.MoveArtifact.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1MoveArtifactResponse`
+
+- Response for ArtifactService.MoveArtifact.
+- Version: v1beta1
+- Fields: none in the Discovery document (REST JSON form: `{}`)
+
 ### `GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig`
 
 - Configuration for a multi-speaker text-to-speech request.
@@ -558,6 +569,16 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 ### `GoogleCloudAiplatformV1beta1ObservabilityConfig`
 
 - Observability settings for one agent's sessions.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1OmniHyperParameters`
+
+- Hyperparameters for Omni LoRA tuning.
+- Version: v1beta1
+
+### `GoogleCloudAiplatformV1beta1OmniLoraTuningSpec`
+
+- Tuning Spec for Omni LoRA Model Tuning.
 - Version: v1beta1
 
 ### `GoogleCloudAiplatformV1beta1OneOffSchedule`
@@ -1328,11 +1349,19 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `statusMessage` | string | Output only. A brief message explaining the current state. |
 | `updateTime` | string (google-datetime) | Output only. The time the MonitoredAgent was last updated. |
 
+### `GoogleCloudAiplatformV1beta1MoveArtifactRequest` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `destinationParent` | string | Required. The task or collaborative project to move the file into, in the same project and location as `parent`. Format: projects/{project}/locations/{location}/agents/{agent}/tasks/{task} or projects/{project}/locations/{location}/collaborativeProjects/{collaborative_project} |
+| `destinationPath` | string | Required. Absolute path for the file in `destination_parent`'s workspace: under `/workspace/project/` for a collaborative project, and not under it for a task. Fails with `ALREADY_EXISTS` if a file is already there. |
+| `path` | string | Required. Absolute path of the file in the task's workspace, e.g. `/workspace/deliverables/report.md`. |
+
 ### `GoogleCloudAiplatformV1beta1MultiSpeakerVoiceConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `speakerVoiceConfigs` | `array<GoogleCloudAiplatformV1beta1SpeakerVoiceConfig>` | Required. A list of configurations for the voices of the speakers. Exactly two speaker voice configurations must be provided. |
+| `speakerVoiceConfigs` | `array<GoogleCloudAiplatformV1beta1SpeakerVoiceConfig>` | Required. A list of configurations for the voices of the speakers. Between two and ten speaker voice configurations must be provided. |
 
 ### `GoogleCloudAiplatformV1beta1MutateDeployedIndexOperationMetadata` fields
 
@@ -1755,8 +1784,25 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `artifactGcsBucket` | string | Optional. Customer bucket (`gs://bucket`) the media of observed turns is written to; unset means media is not persisted. |
 | `observabilityEnabled` | boolean | Optional. Enables observability for this agent's sessions: OpenTelemetry span emission covering tool names, model names, token counts, latencies and status. If `false`, the other fields here are ignored. |
 | `sensitiveLoggingEnabled` | boolean | Optional. Enables sensitive logging. Sensitive logging includes customer core content (prompts, model completions, tool argument payloads and tool responses). If `false`, those are sanitized and only structural attributes are recorded. No effect unless `observability_enabled` is true. Settable and returned, but NOT YET ENFORCED. Nothing reads it at runtime, so `true` does not currently cause content to be captured, and `false` is not what keeps content from being captured. Treat it as a recorded intention that takes effect when enforcement lands. |
+
+### `GoogleCloudAiplatformV1beta1OmniHyperParameters` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `adapterSize` | string enum | Optional. Adapter size for Omni LoRA tuning. Values: `ADAPTER_SIZE_UNSPECIFIED`, `ADAPTER_SIZE_EIGHT`, `ADAPTER_SIZE_SIXTEEN`, `ADAPTER_SIZE_THIRTY_TWO`. |
+| `epochCount` | string (int64) | Optional. Number of complete passes the model makes over the entire training dataset during training. |
+| `learningRateMultiplier` | number (double) | Optional. Multiplier for adjusting the default learning rate. |
+| `tuningTask` | string enum | Optional. The tuning task for Omni LoRA tuning. Values: `TUNING_TASK_UNSPECIFIED`, `TUNING_TASK_I2V`, `TUNING_TASK_T2V`. |
+
+### `GoogleCloudAiplatformV1beta1OmniLoraTuningSpec` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `hyperParameters` | GoogleCloudAiplatformV1beta1OmniHyperParameters | Optional. Hyperparameters for Omni LoRA tuning. |
+| `trainingDatasetUri` | string | Required. Cloud Storage path to the file containing training dataset for Omni LoRA tuning. The dataset must be formatted as a JSONL file. |
 
 ### `GoogleCloudAiplatformV1beta1OneOffSchedule` fields
 
@@ -1995,7 +2041,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1beta1 of `aiplatform` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1beta1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the `sliceDimensions` description of `ModelEvaluation` gives the filter as `slice.dimension = `, with the value dropped; the proto comment (`ModelEvaluation.slice_dimensions` in https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation.proto) gives `slice.dimension = <dimension>`.
 - Source inconsistency: the `allValues` description of `ModelEvaluationSlice.Slice.SliceSpec.SliceConfig` gives the example `{"all_values":{"value":true}}`, and Examples 4 and 5 of the `SliceConfig` schema description write `"all_values": { "value": true }`; the proto comments (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/model_evaluation_slice.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/model_evaluation_slice.proto) have the same examples, and the field is `google.protobuf.BoolValue all_values = 3`. The Discovery type of `allValues` is boolean, and protobuf's `wrappers.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/wrappers.proto) says "The JSON representation for `BoolValue` is JSON `true` and `false`.", so in a REST JSON request the field is `"allValues": true`. The descriptions in the table are verbatim.
 - Corrected from the Discovery document: the link https://cloud.google.com//compute/docs/networks-and-firewalls#networks has a double slash after the host name; this page shows it as https://cloud.google.com/compute/docs/networks-and-firewalls#networks.

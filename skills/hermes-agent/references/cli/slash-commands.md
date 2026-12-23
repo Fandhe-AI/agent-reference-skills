@@ -34,7 +34,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/undo` | Remove the last user/assistant exchange |
 | `/rewind [N \| fork N]` | Backtrack (classic CLI; also `Esc`, `Esc` on an idle, empty prompt). Opens a transcript browser with the latest prompt selected: `←`/`→` (`h`/`l`) pick a prompt, `Enter` puts it back in the composer so sending the edit cuts the session back to just before it, `f` forks a new branched session holding only the history before that prompt, `Esc`/`q` closes. `/rewind N` edits prompt N directly and `/rewind fork N` forks before it |
 | `/title` | Set a title for the current session |
-| `/compress [here [N] \| focus topic]` | Manually compress context. `here [N]` keeps the most recent N exchanges (default 2) verbatim. |
+| `/compress [here [N] \| focus topic \| --preview]` | Manually compress context. `here [N]` keeps the most recent N exchanges (default 2) verbatim. |
 | `/rollback` | List or restore filesystem checkpoints (`/rollback [number]`) |
 | `/diff [staged\|all\|session] [--stat] [path...]` | Show git changes; `session` is the cumulative diff of everything Hermes changed (requires checkpoints) |
 | `/backup [snapshot\|export\|import]` | CLI only. One command for state snapshots and agent archives; bare `/backup` lists the three |
@@ -44,7 +44,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/discard <admission_id>` | Drop a turn the gateway lost in a restart without re-running it (recorded as interrupted) |
 | `/queue <prompt>` (alias `/q`) | Queue a prompt for the next turn; `list`, `edit N`, `rm N`, `move A B`, `clear`, `add <prompt>` manage the queue |
 | `/steer <prompt>` | Inject a mid-run note delivered after the next tool call (no interrupt) |
-| `/goal <text>` | Set a standing goal worked across turns; judged after each turn. Subcommands `status`, `pause`, `resume`, `clear`, `add <criterion>`, `subgoals`, `remove <N\|all>`. Default budget 20 turns (`goals.max_turns`). |
+| `/goal <text>` | Set a standing goal worked across turns; judged after each turn. Subcommands `status`, `pause`, `resume`, `clear`, `add <criterion>`, `subgoals`, `remove <N\|all>`. Default budget 250 turns (`goals.max_turns`). |
 | `/loop [interval] <prompt> [--times N] [--forever] [--later] [--until <condition>]` | Re-run a prompt on an interval in this session (no interval: self-paced). `--times N` caps runs (default cap 100, `loops.max_ticks`); `--forever` removes the cap; `--later` holds the first run one interval; `--until` lets a judge stop it. Subcommands `status`, `pause`, `resume`, `stop`. Replaces `/heartbeat` (`/loop 10m <prompt> --later --forever`). |
 | `/refine [focus]` | Run the memory/skill self-improvement review now |
 | `/review [instructions]` | Spawn an independent reviewer subagent (model via `auxiliary.review`) |
@@ -57,7 +57,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/bg <prompt>` | Run a prompt in a separate background session |
 | `/btw <question>` | Side question about the current conversation without interrupting it |
 | `/branch [--here] [name]` (alias `/fork`) | Branch the current session into an independent copy |
-| `/worktree [new [name]\|list]` | CLI only. Inspect or create isolated git worktrees mid-session |
+| `/worktree [new [--anyway] [name]\|list\|prune [--dry-run]]` | CLI only. Inspect, create or prune isolated git worktrees mid-session (`prune` removes safe clean, merged trees and fully merged local branches) |
 | `/handoff <platform>` | CLI only. Hand the session off to a messaging platform (requires running gateway and a home channel) |
 | `/journey [list\|delete <id>\|edit <id>]` (aliases `/learning`, `/memory-graph`) | Learning journey timeline of learned skills and memories |
 
@@ -70,7 +70,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/model --runtime` | Toggle the optional Codex app-server runtime (replaces `/codex-runtime`; `auto`, `codex_app_server`, `on`, `off`) |
 | `/personality` | Set a predefined personality (`none` / `default` / `neutral` clears) |
 | `/verbose [off\|new\|all\|verbose]` | Cycle or set tool progress display. `/verbose focus [on\|off\|status]`: focus view (display-only reduced output; replaces `/focus`) |
-| `/fast [normal\|fast\|auto\|cold\|status]` | Fast mode (OpenAI Priority Processing / Anthropic Fast Mode) |
+| `/fast [normal\|fast\|auto\|cold\|ultrafast\|status] [--global]` | Fast mode (OpenAI Priority Processing / Anthropic Fast Mode; v1.0.8 adds `ultrafast`, shorthand `ultra`, for OpenAI Ultrafast on supported models) |
 | `/reasoning [level\|show\|hide\|full\|clamp] [--global]` | Reasoning effort (`none` ... `ultra`) and display |
 | `/skin` | Show or change the display skin/theme |
 | `/backup export [agent] [-o out.tar.gz]` | CLI only. Pack an agent into a `.tar.gz` (credentials stripped) |
@@ -107,7 +107,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/reload [mcp\|skills]` | Bare `/reload` reloads `.env` into the running session; `/reload mcp` reloads MCP servers (asks first: invalidates the prompt cache); `/reload skills` re-scans `~/.hermes/skills/` |
 | `/mcp` | CLI only. Interactive MCP server picker: inspect servers, toggle tools live, reconnect, enable/disable, authenticate OAuth servers |
 | `/plugins [update\|auto-update [on\|off]]` | List installed plugins and status; `update` updates every plugin that has an update, `auto-update` shows or sets unattended plugin updates |
-| `/pet [list\|hatch <description>\|<slug>]` | Toggle or adopt a petdex mascot; `hatch` generates a new pet from a description (replaces `/hatch`) |
+| `/pet [toggle\|list\|scale <n>\|hatch <description>\|<slug>]` | Toggle or adopt a petdex mascot; `hatch` generates a new pet from a description (replaces `/hatch`) |
 
 #### Info and Exit
 
@@ -158,7 +158,7 @@ Supported inside Telegram, Discord, Slack, WhatsApp, Signal, Email, Home Assista
 | `/init`, `/learn`, `/plan`, `/bundles`, `/reload skills`, `/curator`, `/suggestions`, `/blueprint`, `/memory`, `/skills [pending\|approve\|reject\|diff\|approval]`, `/kanban`, `/reload mcp` | Skills, memory, automation |
 | `/platforms [list\|pause <name>\|resume <name>]` | Operate a running gateway platform adapter (a connected adapter cannot be paused) |
 | `/approve [session\|always]`, `/deny` | Approve or reject a pending dangerous command |
-| `/update`, `/restart`, `/debug [upload]`, `/help [page]` | Maintenance (`/help <page>` browses all commands and skills; replaces `/commands`) |
+| `/update`, `/restart`, `/debug [upload\|local]`, `/help [page]` | Maintenance (`/help <page>` browses all commands and skills; replaces `/commands`) |
 | `/<skill-name>` | Invoke an installed skill |
 
 ### Custom model aliases
@@ -216,11 +216,15 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 - Switching models mid-conversation resets the prompt cache.
 - Destructive commands (`/clear`, `/new` / `/reset`, `/undo`, `/exit --delete` / `/quit --delete`) open a modal: Approve Once, Always Approve (persists `approvals.destructive_slash_confirm: false`), or Cancel. Append `now`, `--yes`, or `-y` to skip once; set `approvals.destructive_slash_confirm: false` to disable globally.
 - On the gateway's session, prompts queued mid-run with `/queue` live in the gateway's shared queue: `list`/`rm`/`edit`/`clear` act on every prompt queued there (other windows' too), and `move` is refused for prompts the gateway holds. In classic `hermes chat`, `/backup snapshot restore` closes the local readers and drains the local gateway before restoring offline, then reconnects with the restored history. `/worktree` on exit asks keep / archive / remove for a dirty or unpushed tree. In messaging, `/model reset` clears this chat's session override (memory, persisted copy, any pending `--once` restore) so `channel_overrides` / `config.yaml` decide again. `/refine` works on an idle chat and posts its result in the same chat.
-- Source: https://hermesagent.com/docs/reference/slash-commands (pinned to v1.0.3, retrieved 2026-12-13). This page is condensed; the official page carries the full per-command descriptions.
+- Source: https://hermesagent.com/docs/reference/slash-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23). This page is condensed; the official page carries the full per-command descriptions.
 
 ### Migration (v0.22 -> v0.23)
 
 Migration (v0.22 -> v0.23): `/save` is no longer CLI-only. It now takes `<json|md|html> [filename] [redact]` and also works on messaging platforms, where it sends the exported file into the chat; it was a bare "save the current conversation" command in v0.22.
+
+### v1.0.8 additions
+
+- `/goal resume [N]` / `/goal continue [N]` start a fresh round of N turns; `/queue` gains `list`, `edit N`, `rm N`, `move A B`, `clear`; `/backup export [profile] [-o out.tar.gz]` (CLI only; credentials stripped); `/usage reset [--force]`; `/deny [all] [reason]`.
 
 ## Related
 

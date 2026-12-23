@@ -47,7 +47,7 @@ Environment cost configurations:
 - Test isolation: each file runs in its own worker (`threads`), child process (`forks`), or VM context (`vmThreads`). Disable with `--no-isolate` / `isolate: false`, or only for some files using `projects` (separate `name`, `include` / `exclude`). `vmThreads` cannot disable isolation; use `threads`. `fileParallelism: false` can improve startup time.
 - DOM environments are expensive: `jsdom` roughly 200-500ms per import, `happy-dom` roughly 90-200ms. Prefer `isolate: false` with `threads` if tests tolerate shared state; use `vmThreads` when every file needs a fresh `window`. `happy-dom` is cheaper than `jsdom` everywhere.
 - Limit the search directory with `test.dir`.
-- Caching: `fsModuleCache` (enabled by default) persists the transform cache across runs; most noticeable when rerunning a few tests with a large module graph.
+- Caching: `fsModuleCache` (enabled by default) persists the transform cache across runs; most noticeable when rerunning a few tests with a large module graph. `VITEST_FS_MODULE_CACHE` / `VITEST_FS_MODULE_CACHE_PATH` set it when the config and CLI do not; details and the cache manifest are in [Config](./config.md).
 - Node compile cache: set `NODE_COMPILE_CACHE` to a persistent directory (`NODE_COMPILE_CACHE=node_modules/.cache/node-compile-cache vitest`); `NODE_DISABLE_COMPILE_CACHE=1` disables it. Automatically disabled in workers with the `v8` coverage provider.
 - Pool: default `forks` is more compatible but can be slightly slower than `threads` in larger projects.
 - Sharding splits test files (not test cases):
@@ -61,7 +61,7 @@ vitest run --merge-reports
 
 - Set `VITEST_BLOB_LABEL` to label environments in merged reports; upload and restore `attachmentsDir` in the merge job if tests create file attachments.
 - On high CPU-count machines the main thread's single Vite server can bottleneck; run several shards with `VITEST_MAX_WORKERS` (e.g. 4 shards x `VITEST_MAX_WORKERS=7` on 32 CPUs), then `vitest run --merge-reports`.
-- Source: https://vitest.dev/guide/improving-performance (Vitest v5.1.0)
+- Source: https://vitest.dev/guide/improving-performance (Vitest v5.1.0); https://vitest.dev/config/fsmodulecache and https://vitest.dev/config/fsmodulecachepath (Vitest v5.1.2)
 
 ## Related
 

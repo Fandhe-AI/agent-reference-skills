@@ -10,10 +10,12 @@ Move Agents SDK MCP servers to the split MCP TypeScript SDK v2 packages, keep a 
 
 Install only the generations you import (keep the v2 version exact):
 
+Adapted (not in the official docs): the MCP package versions are raised to ones that resolve with `agents` 0.38.1 (see Notes).
+
 ```sh
-npm i agents @modelcontextprotocol/server@2.3.1 zod
-npm i agents @modelcontextprotocol/sdk@1.32.1 zod
-npm i agents @modelcontextprotocol/client@2.3.1
+npm i agents @modelcontextprotocol/server@2.4.0 zod
+npm i agents @modelcontextprotocol/sdk@1.32.2 zod
+npm i agents @modelcontextprotocol/client@2.4.0
 ```
 
 (first: stateless server; second: temporary legacy lane; third: an Agent that connects to MCP servers.)
@@ -86,6 +88,7 @@ Sessionful features that need a legacy lane: protocol sessions or a supplied `Wo
 
 ## Notes
 
+- Adapted from the official docs: the official install commands pin `@modelcontextprotocol/server@2.3.1`, `@modelcontextprotocol/client@2.3.1`, and `@modelcontextprotocol/sdk@1.32.1`. `agents` 0.38.1 declares the peer ranges `@modelcontextprotocol/client@^2.4.0`, `@modelcontextprotocol/server@^2.4.0`, and `@modelcontextprotocol/sdk@1.32.2`, so `npm install` of each official pin with `agents@0.38.1` fails with `ERESOLVE`, while `2.4.0` / `1.32.2` resolve (checked with npm on 2026-12-23; other package managers not checked).
 - Deprecated in this release line: passing an SDK v1 server to `createMcpHandler` (scheduled for removal in the next major; use `createLegacyMcpHandler` only as a temporary bridge); `McpAgent` (feature-frozen, no removal version announced); `MCPClientManager.callTool(params, resultSchema, options)` and `withX402Client(...).callTool(confirm, params, resultSchema, options)` (use the forms without `resultSchema`); `experimental_createMcpHandler` (already deprecated).
 - `@modelcontextprotocol/server` and `@modelcontextprotocol/sdk` are optional peers of `agents`; add them to your own `package.json`. `@modelcontextprotocol/client` is a required peer. An existing legacy server that imports the SDK without listing it worked only because `agents` installed it.
 - `agents/mcp` loads `@modelcontextprotocol/sdk` even for client helpers; import `RPCClientTransport`, `RPC_DO_PREFIX`, and `McpClientOptions` from `agents/mcp/client`.

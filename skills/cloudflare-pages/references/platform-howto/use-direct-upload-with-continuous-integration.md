@@ -96,14 +96,14 @@ script:
 
 ## Notes
 
-- Cloudflare's Pages landing page says "Start new projects with Workers" (Workers + static assets supports most Pages use cases); see the cloudflare-workers skill (static-assets/migrate-from-pages).
+- Cloudflare's Pages landing page says "For new static sites and full-stack applications, start with Cloudflare Workers" (Workers supports static assets, framework guides and Git-connected builds); see the cloudflare-workers skill (static-assets/migrate-from-pages).
 - Adapted (not in the official docs): the source references `actions/checkout@v6` and `cloudflare/wrangler-action@v4` by tag; they are pinned here to the commit SHAs of those tags as of 2026-11-03 (tag kept as a trailing comment). Re-resolve the SHAs when upgrading. The workflow's job-level `permissions` is `contents: read` plus `deployments: write`.
 - Corrected from the official docs: the CircleCI and Travis files used `<PROJECT NAME>` (with a space); the placeholder is `<PROJECT_NAME>`. The Travis `env:` block was removed because Travis reads the variables set in its project settings (**More options** > **Settings** > **Environment Variables**).
 - The official deploy command no longer has a `$` prompt prefix, so it is verbatim.
 - Store the token and account ID as CI secrets (GitHub **Settings** > **Secrets** > **Actions**, CircleCI **Environment Variables**), never in the workflow file.
 - The CircleCI (`cimg/node:22.14`) and Travis (`"22"`) Node versions are from the current source. The page now says Wrangler supports Current, Active and Maintenance LTS versions of Node.js and links the Wrangler install page for current system requirements (it no longer states 16.17.0).
 - Wrangler `pages deploy` options can be added to the command. The page now links Workers CI/CD and Workers Direct Upload for deployments on Cloudflare Workers.
-- Source: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ (fetched 2026-12-10, cloudflare-docs 9849621)
+- Source: https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/ (fetched 2026-12-23, cloudflare-docs 41582ade5)
 
 ## Related
 

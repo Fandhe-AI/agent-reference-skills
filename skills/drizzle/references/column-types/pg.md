@@ -1,5 +1,5 @@
 ---
-source: https://orm.drizzle.team/docs/column-types/pg
+source: https://orm.drizzle.team/docs/column-types
 ---
 
 # PostgreSQL column types
@@ -60,7 +60,7 @@ export const table = pgTable('table', {
 - `.generatedAlwaysAsIdentity()` / `.generatedByDefaultAsIdentity()` define PostgreSQL identity columns backed by sequences (`startWith`, `increment`, etc.)
 - `.$type<T>()` customizes the inferred TypeScript type for branded/unknown values without runtime checks
 - `.$defaultFn()` / `.$onUpdateFn()` generate values at runtime (insert / update); they do not affect `drizzle-kit` migrations
-- Source: `pg/column-types.mdx`
+- Source: https://orm.drizzle.team/docs/column-types (docs repo commit db7f140, retrieved 2026-12-23; transcribed from `pg/column-types.mdx`)
 
 ## Related
 
