@@ -3,10 +3,27 @@
 ## Signature / Usage
 
 ```python
-import cutlass.utils.sm90 as sm90
+import cutlass.utils.hopper_helpers as sm90_utils
 
-layout_a = sm90.make_smem_layout_a(mma_tiler, major_mode, dtype, num_stages)
-layout_epi = sm90.make_smem_layout_epi(epi_tile, dtype, num_stages)
+# Create SMEM layouts (includes swizzle + staging)
+a_smem_layout = sm90_utils.make_smem_layout_a(
+    a_layout,          # LayoutEnum — row-major or col-major
+    tile_shape_mnk,    # CTA tile (M, N, K)
+    a_dtype,           # element type (e.g. Float16)
+    num_stages,        # pipeline depth
+)
+b_smem_layout = sm90_utils.make_smem_layout_b(
+    b_layout,
+    tile_shape_mnk,
+    b_dtype,
+    num_stages,
+)
+epi_smem_layout = sm90_utils.make_smem_layout_epi(
+    c_dtype,
+    c_layout,
+    epi_tile,
+    epi_stage,
+)
 ```
 
 ## Options / Props
@@ -18,6 +35,12 @@ layout_epi = sm90.make_smem_layout_epi(epi_tile, dtype, num_stages)
 | `make_smem_layout_b()` | Same process as `make_smem_layout_a()`, for tensor B |
 | `make_smem_layout_epi()` | Builds SMEM layout for epilogue tensors C/D: heuristic atom by epilogue tile shape + dtype → tile to epilogue dims → pipeline staging; supports optional target shape/ordering |
 | `compute_tile_shape_or_override()` | Computes epilogue tile shape from CTA dims + element type, or uses a provided override; supports cooperative execution modes |
+
+## Notes
+
+- `cutlass.utils.sm90` is an attribute alias of `cutlass.utils.hopper_helpers`, not a submodule.
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/media/docs/pythonDSL/guides/mma/wgmma_programming.rst (tag v4.9.0, retrieved 2026-12-24)
+- Source: https://github.com/NVIDIA/cutlass/blob/v4.9.0/python/CuTeDSL/cutlass/utils/hopper_helpers.py (tag v4.9.0, retrieved 2026-12-24)
 
 ## Related
 

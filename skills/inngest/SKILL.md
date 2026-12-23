@@ -1,16 +1,13 @@
 ---
 name: inngest
 description: >
-  Inngest イベント駆動 Durable Execution。バックグラウンドジョブ、長時間ワークフロー。
-  createFunction,step.run,step.sleep,step.waitForEvent,step.invoke,
-  step.sendEvent,step.subscribe,step.ai.infer,inngest.send,serve,checkpointing,Inngest CLI。
-  concurrency,throttle,debounce,rate-limit,batching,idempotency,singleton。
-  Realtime (channels, topics, useRealtime)、Sandbox (step.sandbox)、Agent Evals、MCP。
-  Next.js, Hono, Cloudflare Workers。
+  Inngest イベント駆動 Durable Execution。バックグラウンドジョブ、長時間ワークフロー。Agents、compute。createFunction,step.run,step.sleep,step.waitForEvent,step.invoke,step.sendEvent,step.subscribe,step.ai.infer,inngest.send,serve,checkpointing,Inngest CLI。concurrency,throttle,debounce,rate-limit,batching,idempotency,singleton。Realtime (channels, topics, useRealtime)、step.sandbox、Agent Evals、MCP。Next.js, Hono, Cloudflare Workers
 user-invocable: false
 ---
 
-対象: TypeScript SDK `inngest` v4.27.0（npm latest、2026-11-23 リリース）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-12-10。`step.subscribe`・`is()`・Sandboxes の新規 5 ページ（exit-codes / run-code / run-owned / sandbox-functions / troubleshooting）のみ 2026-12-10 時点、Sandboxes の既存ページと 4.25〜4.26 の差分ページは 2026-11-14、その他は 2026-10-16 時点の v4.24.0 から据え置き。docs 全ページの再突き合わせは未実施）
+対象: TypeScript SDK `inngest` v4.28.1（npm latest、2026-12-18 リリース）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-12-24、公式サイトのソース `inngest/website` の `607ee2d69` まで）。2026-10-16 以降の公式差分を commit 単位で照合して反映した（全ページの全文照合ではない。各ページの取得日は Notes を参照）。
+
+未追従: Labs Agents の overview / quick-start 以外（threads / inboxes / models / custom-models / tools / sandboxes / call-tools-from-sandboxes / agent-teams / skills / workers / reliability / observability / reference / reference-sandboxes / recipes）、`labs/ci`（`@inngest/ci`）、`patterns/*`、Python / Go、v3 リファレンス、getting-started。
 
 ## ディレクトリ構成
 
@@ -115,6 +112,11 @@ skills/inngest/
       README.md
       api-keys.md
       bulk-cancellation.md
+      compute.md
+      compute-connect.md
+      compute-limits.md
+      compute-reference.md
+      compute-troubleshooting.md
       connect.md
       datadog-integration.md
       deploy-cloudflare.md
@@ -193,6 +195,10 @@ skills/inngest/
       tools.md
       traces.md
       troubleshooting.md
+    agents/
+      README.md
+      overview.md
+      quick-start.md
     realtime/
       README.md
       channels.md
@@ -257,7 +263,7 @@ skills/inngest/
 | step.metadata・ループ内 step の扱い | steps | [references/steps/README.md](references/steps/README.md) |
 | step.subscribe（inbox、experimental、`inboxMiddleware`）・`event.is()` による multi-trigger の型絞り込み | steps / events | [references/steps/README.md](references/steps/README.md) |
 | イベント送信・イベントペイロードスキーマ定義 | events | [references/events/README.md](references/events/README.md) |
-| ファンアウト・Webhook・イベント命名規約・TypeScript 型定義 | events | [references/events/README.md](references/events/README.md) |
+| ファンアウト / ファンイン・Webhook（`respond` カスタム応答・API / CLI 管理）・イベント命名規約・TypeScript 型定義 | events | [references/events/README.md](references/events/README.md) |
 | セッションによるラン集約・CEL 式によるマッチング条件記述 | events | [references/events/README.md](references/events/README.md) |
 | concurrency / throttle / rate-limit / debounce 設定 | flow-control | [references/flow-control/README.md](references/flow-control/README.md) |
 | priority / batching / idempotency / singleton によるフロー制御 | flow-control | [references/flow-control/README.md](references/flow-control/README.md) |
@@ -272,6 +278,7 @@ skills/inngest/
 | Dev Server のセットアップ・オブザーバビリティ・トレース・リプレイ | platform | [references/platform/README.md](references/platform/README.md) |
 | Insights によるクエリ分析・Datadog 連携・バルクキャンセル | platform | [references/platform/README.md](references/platform/README.md) |
 | 関数の pause / resume・単一 run の rerun | platform | [references/platform/README.md](references/platform/README.md) |
+| Inngest compute（early access、`inngest deploy`・`inngest.toml`・secrets・制限・トラブルシュート） | platform | [references/platform/README.md](references/platform/README.md) |
 | step.ai.infer / step.ai.wrap による AI 推論ステップ | ai | [references/ai/README.md](references/ai/README.md) |
 | エージェントループ・Human-in-the-Loop・サブエージェント委譲 | ai | [references/ai/README.md](references/ai/README.md) |
 | Agent Evals・scoring・group.experiment によるエージェント評価 | ai | [references/ai/README.md](references/ai/README.md) |
@@ -279,6 +286,7 @@ skills/inngest/
 | モデル・プロンプト比較・評価コスト管理ガイド | ai | [references/ai/README.md](references/ai/README.md) |
 | Agent Skills / MCP dev server などエージェント向け開発ツール | ai | [references/ai/README.md](references/ai/README.md) |
 | Inngest CLI をコーディングエージェントから使う | ai | [references/ai/README.md](references/ai/README.md) |
+| Inngest Agents（Labs、`createAgents`、thread / inbox / sandbox。入口のみ） | agents | [references/agents/README.md](references/agents/README.md) |
 | チャンネル・トピックの定義とリアルタイム配信の publish/subscribe | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | useRealtime での購読・subscription token の発行 | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | AI 応答のストリーミング・サーバー側購読 | realtime | [references/realtime/README.md](references/realtime/README.md) |

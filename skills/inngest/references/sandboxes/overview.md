@@ -36,6 +36,7 @@ await sandbox.destroy("destroy-sandbox");
 
 ## Related
 
+- [Troubleshooting](./troubleshooting.md)
 - [Quick start](./quick-start.md)
 - [Features overview](./features-overview.md)
 - [Base images](./base-images.md)

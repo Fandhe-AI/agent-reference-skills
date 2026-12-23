@@ -2,9 +2,11 @@
 
 ## Signature / Usage
 
+Adapted (not in the official docs): illustrative outline condensed from the v4.9.0 guide, with qualified names from the source.
+
 ```python
-mma_op = cute.nvgpu.MmaF16BF16Op(...)          # SM80+
-# or MmaFP8Op (SM89+), MmaMXF4Op / MmaMXF4NVF4Op (block-scaled, SM120a+)
+mma_op = cute.nvgpu.warp.MmaF16BF16Op(cutlass.Float16, cutlass.Float32, (16, 8, 16))  # SM80+
+# or warp.MmaFP8Op (SM89+), MmaMXF4Op / MmaMXF4NVF4Op (block-scaled, SM120a+)
 
 tiled_mma = cute.make_tiled_mma(mma_op, ...)
 # data flow: GMEM -> SMEM via cp.async -> RMEM via ldmatrix -> warp-synchronous MMA
