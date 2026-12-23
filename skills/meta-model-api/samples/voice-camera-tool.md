@@ -56,7 +56,9 @@ Validate the frame that the page sends:
             and image.startswith("data:image/jpeg;base64,")
             and len(image) <= MAX_FRAME_CHARS
         )
-        waiting = self.frames.get(frame.get("call_id") or "")
+        call_id = frame.get("call_id")
+        # Adapted: ignore a call_id that is not a string.
+        waiting = self.frames.get(call_id) if isinstance(call_id, str) else None
         if (
             waiting is not None
         ):  # a fresh frame for look_at_camera; no image means the camera is off
@@ -132,6 +134,7 @@ Parameters shown in the cookbook at a734562; not an exhaustive list.
 
 - Tool outputs cannot hold images, so the relay returns the vision model's words about the frame.
 - A camera that is off, a timeout, and a vision error each return an output. Without one the delegation model keeps waiting.
+- Adapted: the source looks up `self.frames.get(frame.get("call_id") or "")`. A `call_id` that is a list or an object raises `TypeError` there and ends the session, so the example checks the type first.
 - `on_frame` checks the prefix and the length of the data URL, not that it decodes to a valid JPEG.
 - The prompt tells the model not to describe faces, expressions, or identity. Camera frames show people and private spaces, so get consent before you send them.
 - Text in a frame reaches the model as input and can try to steer it.

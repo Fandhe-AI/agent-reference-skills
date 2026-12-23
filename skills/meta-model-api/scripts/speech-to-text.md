@@ -1,3 +1,7 @@
+---
+source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/06_muse_voice/01_voice_api_fundamentals/README.md
+---
+
 # Speech-to-text commands
 
 Stream, dictate, or upload audio with the transcription scripts of the cookbook.

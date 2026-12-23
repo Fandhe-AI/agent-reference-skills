@@ -1,3 +1,7 @@
+---
+source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/09_muse_image_video/README.md
+---
+
 # Image, video, and SAM commands
 
 Run the image and video recipes and the SAM scripts of the cookbook.

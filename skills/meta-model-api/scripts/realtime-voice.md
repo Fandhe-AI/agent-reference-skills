@@ -1,3 +1,7 @@
+---
+source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/10_muse_realtime_voice/01_voice_relay_with_vision/README.md
+---
+
 # Realtime voice commands
 
 Run the browser relay, the LiveKit agent, and the Pipecat bot of the cookbook.

@@ -1,3 +1,7 @@
+---
+source: https://github.com/meta-models/meta-model-cookbook/blob/a734562c09ab810319e6d0f8eb132d208de42923/03_use_cases/15_glimmer_api_agent/README.md
+---
+
 # Get the cookbook and set the key
 
 Clone the cookbook at the pinned commit, set `MODEL_API_KEY`, and install what each recipe needs.

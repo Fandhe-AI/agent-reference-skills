@@ -1,9 +1,9 @@
 ---
 name: meta-model-api
 description: >
-  Meta Model API (api.meta.ai/v1、Muse Spark / Ember / Image / Video / Voice、SAM 3.1) を OpenAI SDK の Chat Completions / Responses API と HTTP / WebSocket で使うリファレンス。
-  streaming、tool calling、構造化出力、reasoning_effort、web_search、vision、Files / input_file、画像の生成・編集、動画生成 (reference_images / previous_video)、画像・動画の分割、文字起こし、リアルタイム音声 (LiveKit / Pipecat)、エラー再試行。
-  公式 cookbook の例にある項目だけ。Muse Code CLI・OpenAI API とは別。
+  Meta Model API (api.meta.ai/v1、Muse Spark / Ember / Image / Video / Voice、SAM 3.1) を OpenAI SDK の Chat Completions / Responses API のリファレンス。
+  streaming、tool calling、構造化出力、reasoning_effort、prompt_cache_key、web_search、vision、input_tokens、Files / input_file、画像生成・編集、動画生成 (reference_images / previous_video)、SAM 分割、文字起こし、リアルタイム音声 (LiveKit / Pipecat)、エラー再試行。
+  公式 cookbook の例の項目だけ。Muse Code CLI・OpenAI API とは別。
 user-invocable: false
 ---
 
