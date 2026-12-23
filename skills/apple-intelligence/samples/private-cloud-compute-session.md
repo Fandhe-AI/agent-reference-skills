@@ -68,5 +68,5 @@ let response = try await session.respond(
 
 - Requires iOS 27 / macOS 27 / watchOS 27 / visionOS 27 or later; PCC needs a network connection, so fall back to the on-device model when the request fails for lack of connectivity.
 - Developing with PCC requires eligibility and the managed entitlement `com.apple.developer.private-cloud-compute`.
-- Per the article, PCC offers a 32K-token context and multiple reasoning levels; the on-device model offers 4-8K tokens (8K needs 27.2 or later on a chip newer than the M1 family) and no reasoning.
+- Per the article, PCC offers a 32K-token context and multiple reasoning levels; the on-device model offers 4-8K tokens (AFM 3 Core needs 27.2 or later and a chip newer than the M1 family for 8K; AFM 3 Core Advanced has 8K) and no reasoning.
 - `PrivateCloudComputeLanguageModel.Error.quotaLimitReached(_:)` is thrown when the daily quota is exhausted; Xcode scheme options can simulate approaching or reaching the limit.
