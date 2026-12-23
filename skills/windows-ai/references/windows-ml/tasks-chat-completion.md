@@ -114,9 +114,9 @@ for question in ("Name three primary colors.", "Which of those is the color of t
         result = stream.result
         result.raise_for_error()
         reused = result.prompt_cache_use.cached_prompt_token_count
-    print(f"Tokens: prompt={result.prompt_token_count} (reused={reused}) "
-          f"completion={result.completion_token_count}")
-    history.append(ChatCompletionMessage(role=ChatRole.ASSISTANT, content=result.content))
+        print(f"Tokens: prompt={result.prompt_token_count} (reused={reused}) "
+              f"completion={result.completion_token_count}")
+        history.append(ChatCompletionMessage(role=ChatRole.ASSISTANT, content=result.content))
 ```
 
 ## Options / Props
@@ -134,6 +134,7 @@ for question in ("Name three primary colors.", "Which of those is the color of t
 
 - **Experimental**, not supported for production use.
 - Prefix reuse: when the formatted prompt starts with the token sequence the session retained, generation continues with the new suffix; the content is the same either way. The result reports the full prompt count, the retained-prefix count, and the tokens evaluated.
+- Adapted: the official Python example prints the token counts and appends `result.content` to the history after the `with` block; here both are inside it, because the example's own comment says the result stays readable only until the stream closes.
 - Sessions and streams belong to the thread that created them; calls from another thread return `RPC_E_WRONG_THREAD`.
 - Any way of [choosing how a Task runs your model](./tasks-choose-model-path.md) yields a session the chat Task can use.
 - Source: https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/tasks/chat-completion (retrieved 2026-12-23; page updated 2026-11-18)
