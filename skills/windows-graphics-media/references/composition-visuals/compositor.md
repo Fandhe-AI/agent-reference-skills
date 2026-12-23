@@ -26,7 +26,7 @@ root.Children.InsertAtTop(child);
 | CreateExpressionAnimation() / CreateExpressionAnimation(String) | method | Creates an [ExpressionAnimation](./expression-animation.md). |
 | CreateSpringVector3Animation() | method | Creates a [SpringVector3NaturalMotionAnimation](./natural-motion-animation.md) for physics-based spring motion on a `Vector3` property. |
 | CreateImplicitAnimationCollection() | method | Creates an [ImplicitAnimationCollection](./implicit-animation-collection.md). |
-| CreateEffectFactory(IGraphicsEffect) | method | Creates a `CompositionEffectFactory` from a Win2D/`Windows.UI.Composition.Effects` graph, used to build a [CompositionEffectBrush](./composition-effect-brush.md). |
+| CreateEffectFactory(IGraphicsEffect) | method | Creates a `CompositionEffectFactory` from a Win2D (`Microsoft.Graphics.Canvas.Effects`) effect graph, used to build a [CompositionEffectBrush](./composition-effect-brush.md). |
 | DispatcherQueue | property | The dispatcher queue for this compositor. |
 | GlobalPlaybackRate | property | Rate at which animation plays for all KeyFrame animations created by this compositor. |
 
@@ -41,6 +41,7 @@ root.Children.InsertAtTop(child);
 - Distinct from `android-compose-graphics-animation` Compose `Canvas`/`Modifier.graphicsLayer`, Apple `CALayer`/Core Animation, and three.js `Scene` — this is the WinRT retained-mode compositor for Win32/WinUI/UWP apps.
 - Source: https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/release-notes/windows-app-sdk-2-0 (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.compositionengine (fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.composition.compositor.createeffectfactory (fetched 2026-12-23)
 
 ## Related
 

@@ -25,6 +25,7 @@ session.Dispose();
 | `IsCursorCaptureEnabled` | `Boolean` | Whether the cursor is included in the captured content. |
 | `IsBorderRequired` | `Boolean` | Whether a colored border must be drawn around the captured window/display to indicate capture is in progress. |
 | `IncludeSecondaryWindows` | `Boolean` | Whether secondary windows are included in the capture. |
+| `ConfigurationIteration` | `UInt64` | Read-only. No description in the official reference; listed for `winrt-26100` and later. |
 | `MinUpdateInterval` | `TimeSpan` | No description in the official reference; listed for `winrt-26100` and later. |
 | `DirtyRegionMode` | `GraphicsCaptureDirtyRegionMode` | No description in the official reference; listed for `winrt-26100` and later. |
 
@@ -45,6 +46,7 @@ session.Dispose();
 - The border is also displayed if another app on the device sets `IsBorderRequired` to `true` for the same window or display.
 - Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession.isborderrequired (fetched 2026-12-23)
+- Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession.configurationiteration (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession.minupdateinterval (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscapturesession.dirtyregionmode (fetched 2026-12-23)
 - Source: https://learn.microsoft.com/en-us/uwp/api/windows.graphics.capture.graphicscaptureaccess.requestaccessasync (fetched 2026-12-23)
