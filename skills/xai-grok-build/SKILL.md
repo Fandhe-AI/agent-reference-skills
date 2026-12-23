@@ -19,7 +19,8 @@ xAI の AI コーディングエージェント Grok Build のリファレンス
 - 出典: `docs.grok.com/build` の `.md` twin。URL に版が無いため取得日 2026-12-07 で pin（2026-12-10 に changelog 2 件と Cloud Agents・Enterprise の 6 ページを追補）。`source:` は `https://docs.grok.com/build/<path>` 形式
 - `grok` CLI の版数は `references/terminal-ui/whats-new.md` に記載が無い。版数は推測せず、各ページの原文に従う
 - Grok Build SDK（`@cursor/sdk` / `cursor-sdk`）は `references/sdk-api/sdk-changelog.md` に 1.0.20 から 1.5.4（Dec 3, 2026）の記載がある
-- Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`
+- Agent SDK（`@grok/agent-sdk`）の変更履歴は `references/agent-sdk/changelog.md`（0.8.7 まで。2026-12-23 追補）
+- **未追従**: 2026-12-23 の追補は Agent SDK と Origin API の changelog 2 ページのみ。他のページは 0.7.7 / 2026-12-07 時点のままで、0.8.0 の破壊的変更（トレース形式の既定が OpenTelemetry GenAI semantic conventions に変更）などは反映していない。0.7.8 以降に触れる場合は changelog と公式ページを確認する
 
 ## 収録範囲と対象外
 
