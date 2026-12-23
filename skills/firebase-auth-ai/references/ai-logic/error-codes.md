@@ -43,8 +43,11 @@ Both messages mean that requests lack a valid App Check token. The first is retu
 
 1. [Set up App Check](./app-check.md), with the debug provider for local development.
 2. Resend the request.
-3. If the error remains, check whether replay protection is enforced, including **Monitoring only** mode. In that case only limited-use tokens count as verified: either complete the replay protection setup (enable limited-use tokens in the app), or unenforce replay protection in the console.
-4. Before releasing, set up a production attestation provider.
+3. If the error remains, check that the request carries a valid App Check token: the app is registered, the attestation or debug provider works, and App Check is initialized before Firebase AI Logic is used.
+4. Then check whether replay protection is **Enforced**. If it is, session tokens and reused tokens are rejected, so enable limited-use tokens in the app ([setup](./app-check.md)). Turn replay protection off in the console only if you decided not to use it; keep baseline protection **Enforced**.
+5. Before releasing, set up a production attestation provider.
+
+Corrected: the official error page says that step 4 also applies to replay protection in **Monitoring only** mode. That contradicts [Enable App Check enforcement](https://firebase.google.com/docs/app-check/enable-enforcement), which calls this mode "Unenforced (monitoring only)" and says that session tokens are blocked when replay protection is enforced. In monitoring mode, look for a missing or invalid token first; do not turn protection off to clear the error. The behavior was not tested against a live project.
 
 ### 404: model and location
 
