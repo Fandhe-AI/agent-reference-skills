@@ -22,7 +22,7 @@ var tintColor: NSColor? { get set }
 |------|------|-------------|
 | `contentView` | `NSView?` | The view to embed in glass. |
 | `cornerRadius` | `CGFloat` | The amount of curvature for all corners of the glass. |
-| `effectIsInteractive` | `Bool` | Enables interactive glass behavior, which adds a visual response to user interactions. |
+| `effectIsInteractive` | `Bool` | Enables interactive glass behavior, which adds a visual response to user interactions (macOS 27.0+) |
 | `style` | `NSGlassEffectView.Style` | The style of glass this view uses. |
 | `tintColor` | `NSColor?` | The color the glass effect view uses to tint the background and glass effect toward. |
 

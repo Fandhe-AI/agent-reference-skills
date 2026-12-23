@@ -6,11 +6,11 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html
 
 ## Signature / Usage
 
-A Lambda layer is a .zip file archive that contains supplementary code or data. Layers usually contain library dependencies, a [custom runtime](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html), or configuration files.
+A Lambda layer is a .zip file archive that contains supplementary code or data. Layers usually contain library dependencies, a runtime for [bring your own language (BYOL)](https://docs.aws.amazon.com/lambda/latest/dg/runtimes-custom.html), or configuration files.
 
 This section explains how to properly package your layer content. For more conceptual information about layers and why you might consider using them, see [Managing Lambda Event Function dependencies with layers](https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html).
 
-The first step to creating a layer is to bundle all of your layer content into a .zip file archive. Because Lambda functions run on [Amazon Linux](https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html), your layer content must be able to compile and build in a Linux environment.
+Before you publish a layer version, bundle all of your layer content into a .zip file archive. Because Lambda functions run on [Amazon Linux](https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html), your layer content must be able to compile and build in a Linux environment.
 
 To ensure that your layer content works properly in a Linux environment, we recommend creating your layer content using a tool like [Docker](https://docs.docker.com/get-docker).
 
@@ -74,15 +74,11 @@ To use external dependencies with Go and Rust Lambda Event Functions, include th
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/packaging-layers.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-17)
 - Dropped languages: Java, Ruby (decision 2026-12-02: aws-* guide pages keep JavaScript / TypeScript, Python, Rust and AWS CLI / shell only).
 <!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Node.js **"; the spaces just inside the emphasis markers were removed (MD037).
-<!-- markdownlint-enable MD037 -->
-<!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** Python **"; the spaces just inside the emphasis markers were removed (MD037).
-<!-- markdownlint-enable MD037 -->
-<!-- markdownlint-disable MD037 -->
 - Corrected from the official docs: the source says "** All runtimes **"; the spaces just inside the emphasis markers were removed (MD037).
 <!-- markdownlint-enable MD037 -->
 

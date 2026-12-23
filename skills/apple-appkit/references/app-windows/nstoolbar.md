@@ -24,7 +24,7 @@ window.toolbar = toolbar
 | `delegate` | `NSToolbarDelegate?` | Provides items and responds to changes |
 | `items` | `[NSToolbarItem]` | Current ordered items in the toolbar |
 | `visibleItems` | `[NSToolbarItem]?` | Items currently visible (not in overflow) |
-| `centeredItemIdentifiers` | `Set<NSToolbarItem.Identifier>` | Identifiers of items to display centered |
+| `centeredItemIdentifiers` | `Set<NSToolbarItem.Identifier>` | Identifiers of items to display centered (macOS 13.0+) |
 | `selectedItemIdentifier` | `NSToolbarItem.Identifier?` | Identifier of the currently selected item |
 | `displayMode` | `NSToolbar.DisplayMode` | `.iconAndLabel`, `.iconOnly`, or `.labelOnly` |
 | `isVisible` | `Bool` | Whether the toolbar is shown |

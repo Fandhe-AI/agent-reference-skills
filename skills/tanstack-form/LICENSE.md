@@ -1,12 +1,14 @@
 # License and attribution (tanstack-form)
 
-The pages under `references/` are derived from the TanStack Form documentation in the `TanStack/form` repository,
+The pages under `references/`, `samples/`, and `scripts/` are derived from the TanStack Form documentation and React
+examples (`examples/react/`) in the `TanStack/form` repository,
 tag `@tanstack/react-form@1.33.6` (commit `9e4588b8109c52bb37f378367f10434116d5a27d`):
 https://github.com/TanStack/form/tree/9e4588b8109c52bb37f378367f10434116d5a27d/docs
+https://github.com/TanStack/form/tree/9e4588b8109c52bb37f378367f10434116d5a27d/examples/react
 
 The content has been modified: it is excerpted and reorganized, only the React parts are included, and the prose is
 condensed. Code blocks are contiguous excerpts of the official ones, except those marked
-`Adapted (not in the official docs)`. The install commands on the installation page come from tanstack.com.
+`Adapted (not in the official docs)`. The install commands on the installation and install pages come from tanstack.com.
 
 TanStack Form is distributed under the MIT License. The full text below is copied verbatim from
 https://github.com/TanStack/form/blob/9e4588b8109c52bb37f378367f10434116d5a27d/LICENSE

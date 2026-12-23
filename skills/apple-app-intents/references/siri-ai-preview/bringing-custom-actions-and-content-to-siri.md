@@ -114,13 +114,13 @@ struct FlightSearch: TransientAppEntity {
 
 ## Notes
 
-- iOS 27.3+ (beta) for the new symbols this article uses (`ToolIntent`, `AppIntentTraits`, `IntentVisibility`, `GenerableEntity`, the `visibility:` macro overloads). The article page itself carries no platform metadata.
+- iOS 27.3+ for the new symbols this article uses (`ToolIntent`, `AppIntentTraits`, `IntentVisibility`, `GenerableEntity`, the `visibility:` macro overloads). The article page itself carries no platform metadata.
 - Apple states that during the Siri AI Developer Preview the App Intents API and Siri functionality may change.
 - If an intent already conforms to a schema in a primary domain listed under app schema domains, Siri already supports it; adding `@AppIntent(.tool)` to it is not needed. A schema that Siri already supports (such as `sendMessage`) combined with the tool trait is a build error (stated on the ToolIntent page).
 - Example code in this page is verbatim from the article; the first two listings differ slightly from the ToolIntent page (`LocalizedStringResource(...)` wrapping), which is kept as published.
-- Known issue (iOS 27.3 beta release notes): if you define `authenticationPolicy` on an `AppEntity` or `AppEntity` property that requires unlock, Siri AI might not request an unlock before it displays these entities.
-- Source: https://developer.apple.com/documentation/appintents/bringing-custom-actions-and-content-to-siri (fetched 2026-11-14)
-- Source: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes (fetched 2026-11-14)
+- Fixed in 27.3 (release notes, Resolved Issues, 190573761): if you defined `authenticationPolicy` on an `AppEntity` or `AppEntity` property that requires unlock, Siri AI might not have requested an unlock before it displayed these entities.
+- Source: https://developer.apple.com/documentation/appintents/bringing-custom-actions-and-content-to-siri (fetched 2026-12-23)
+- Source: https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27_3-release-notes (fetched 2026-12-23)
 
 ## Related
 

@@ -1,18 +1,19 @@
 ---
 name: cloudflare-cli
 description: >
-  Cloudflare CLI (cf コマンド, npm cf 1.x) のリファレンス。cf init / dev / build / deploy、cf auth login、cf cli search、cf migrate (Wrangler からの移行)、cloudflare.config.ts。zones / dns records、--dry-run、--mode、named profiles、CLOUDFLARE_API_TOKEN、GitHub Actions、環境変数、wrangler.jsonc 対応表。Wrangler は cloudflare-wrangler、ランタイム API は cloudflare-workers。cloudflared とは別。
+  Cloudflare CLI (cf コマンド, npm cf 1.x) のリファレンス。cf init / dev / build / deploy、cloudflare.config.ts (defineConfig / bindings / triggers / exports)、コマンドグループ、cf auth login、cf cli search、cf migrate (Wrangler からの移行)。zones / dns records、--dry-run、--mode、named profiles、CLOUDFLARE_API_TOKEN、GitHub Actions、環境変数、wrangler.jsonc 対応表。Wrangler は cloudflare-wrangler、ランタイム API は cloudflare-workers。cloudflared とは別。
 user-invocable: false
 ---
 
 # Cloudflare CLI (cf) リファレンス
 
-Cloudflare の公開 API と Workers プロジェクトを 1 つの CLI で扱う `cf` (npm `cf`) の参照スキル。`cf` の導入・認証・リソース操作・CI 利用と、Wrangler からの移行を扱う。
+Cloudflare の公開 API と Workers プロジェクトを 1 つの CLI で扱う `cf` (npm `cf`) の参照スキル。`cf` の導入・認証・リソース操作・CI 利用、プロジェクトの開発・ビルド・デプロイ、`cloudflare.config.ts`、コマンドグループ、Wrangler からの移行を扱う。
 
 ## 対象バージョン
 
 - CLI: `cf` 1.3.0 (npm latest。tag `cf@1.3.0` = commit `f1b4d09e2f154cf4b8a9a407091a123bffd1a0e4`)
 - 公式ドキュメント: `cloudflare/cloudflare-docs` の commit `06018372b584cb7aa48e217e2fcbb09363563e0d` (2026-12-16)、取得日 2026-12-23
+- 設定の型: `@cloudflare/config` 1.3.1 (CLI とは別の版。configuration explorer の表示と npm の型定義)
 - ドキュメントの pin は CLI 1.3.0 のリリースより前の最終更新で、CLI の版とは別に管理する
 - `cf` の実行による動作確認はしていない (公式ドキュメントに基づく記述)
 
@@ -20,6 +21,8 @@ Cloudflare の公開 API と Workers プロジェクトを 1 つの CLI で扱�
 
 - 出典: <https://developers.cloudflare.com/cf/> (各ページの Source を参照)
 - ドキュメント本文は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode)、リポジトリ内のコードは [MIT License](https://opensource.org/licenses/MIT) ([cloudflare-docs の license 節](https://github.com/cloudflare/cloudflare-docs#license-and-legal-notices))
+- コマンドグループ表の出典は [cloudflare/cf](https://github.com/cloudflare/cf) (Apache-2.0 / MIT のデュアルライセンス)
+- 設定の型の出典は npm `@cloudflare/config` ([cloudflare/workers-sdk](https://github.com/cloudflare/workers-sdk/tree/main/packages/config)、MIT)
 - 本スキルは英語原文を要約・再構成した改変版
 - Cloudflare の名称・ロゴ・商標は上記ライセンスの許諾対象外
 
@@ -32,8 +35,8 @@ Cloudflare の公開 API と Workers プロジェクトを 1 つの CLI で扱�
 
 ## 収録範囲外
 
-- `agent-feedback` ページと全コマンドの一覧
-- プロジェクト設定 (`cloudflare.config.ts` の全項目) とコマンドの詳細は後続で追加
+- `agent-feedback` ページ
+- 個々のコマンドの引数・フラグの全一覧 (`cf <group> --help` と `cf schema` で調べる)
 
 ## ディレクトリ構成
 
@@ -57,6 +60,20 @@ skills/cloudflare-cli/
       migrate.md
       reference-commands.md
       reference-config.md
+    projects/
+      README.md
+      projects.md
+      config-overview.md
+      config-worker.md
+      config-bindings-1.md
+      config-bindings-2.md
+      config-triggers.md
+      config-exports-1.md
+      config-exports-2.md
+      config-explorer.md
+    commands/
+      README.md
+      command-groups.md
 ```
 
 ## 探索手順
@@ -78,3 +95,11 @@ skills/cloudflare-cli/
 | `cf` と Wrangler の違い、併用 | wrangler-migration | [references/wrangler-migration/README.md](references/wrangler-migration/README.md) |
 | `cf migrate` の手順・要対応項目・トラブルシュート | wrangler-migration | [references/wrangler-migration/README.md](references/wrangler-migration/README.md) |
 | `wrangler` コマンドや `wrangler.jsonc` キーの `cf` 対応を調べる | wrangler-migration | [references/wrangler-migration/README.md](references/wrangler-migration/README.md) |
+| `cf dev` / `build` / `deploy`、`--prebuilt`、modes、previews、`--local`、トラブルシュート | projects | [references/projects/README.md](references/projects/README.md) |
+| `cloudflare.config.ts` の構造、default export、account defaults、mode の選択 | projects | [references/projects/README.md](references/projects/README.md) |
+| Worker の設定項目 (assets / domains / placement / observability など) | projects | [references/projects/README.md](references/projects/README.md) |
+| bindings の宣言と builder のオプション | projects | [references/projects/README.md](references/projects/README.md) |
+| triggers の宣言 (fetch / queue / scheduled / email / connect) | projects | [references/projects/README.md](references/projects/README.md) |
+| exports の宣言、Durable Object の rename / delete / transfer、Containers | projects | [references/projects/README.md](references/projects/README.md) |
+| `defineConfig`・triggers・exports の型の一覧 | projects | [references/projects/README.md](references/projects/README.md) |
+| 目的のコマンドグループを探す | commands | [references/commands/README.md](references/commands/README.md) |
