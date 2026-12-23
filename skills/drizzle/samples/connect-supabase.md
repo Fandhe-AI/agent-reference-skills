@@ -11,7 +11,7 @@ import { drizzle } from 'drizzle-orm/postgres';
 
 const db = drizzle(process.env.DATABASE_URL!);
 
-const allUsers = await db.select().from(...);
+const allUsers = await db.select().from(users);
 ```
 
 With the `postgres.js` driver through the pooler in "Transaction" pool mode:
@@ -20,11 +20,11 @@ With the `postgres.js` driver through the pooler in "Transaction" pool mode:
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 
-// Disable prefetch as it is not supported for "Transaction" pool mode 
+// Disable prepare as prepared statements are not supported in "Transaction" pool mode
 const client = postgres(process.env.DATABASE_URL, { prepare: false })
 const db = drizzle({ client });
 
-const allUsers = await db.select().from(...);
+const allUsers = await db.select().from(users);
 ```
 
 ## Notes
