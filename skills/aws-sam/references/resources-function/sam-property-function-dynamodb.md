@@ -39,29 +39,6 @@ Adapted (not in the official docs): the source Markdown twin wraps 16 placeholde
 
 ### Examples
 
-#### MetricsConfig event
-
-The following is an example of a resource that uses the `MetricsConfig` property to capture each stage of processing for their event source mappings.
-
-```yaml
-Resources:
-  FilteredEventsFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: s3://sam-demo-bucket/metricsConfig.zip
-      Handler: index.handler
-      Runtime: nodejs16.x
-      Events:
-        KinesisStream:
-          Type: Kinesis
-          Properties:
-            Stream: !GetAtt KinesisStream.Arn
-            StartingPosition: LATEST
-            MetricsConfig:
-              Metrics:
-              - EventCount
-```
-
 #### DynamoDB event source for existing DynamoDB table
 
 DynamoDB event source for a DynamoDB table that already exists in an AWS account.
@@ -111,7 +88,7 @@ Events:
 | `MaximumBatchingWindowInSeconds` | Integer | No | — | The maximum amount of time to gather records before invoking the function, in seconds.<br>*CloudFormation compatibility*: This property is passed directly to the [`MaximumBatchingWindowInSeconds`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-maximumbatchingwindowinseconds) property of an `AWS::Lambda::EventSourceMapping` resource. |
 | `MaximumRecordAgeInSeconds` | Integer | No | — | The maximum age of a record that Lambda sends to a function for processing.<br>*CloudFormation compatibility*: This property is passed directly to the [`MaximumRecordAgeInSeconds`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-maximumrecordageinseconds) property of an `AWS::Lambda::EventSourceMapping` resource. |
 | `MaximumRetryAttempts` | Integer | No | — | The maximum number of times to retry when the function returns an error.<br>*CloudFormation compatibility*: This property is passed directly to the [`MaximumRetryAttempts`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-maximumretryattempts) property of an `AWS::Lambda::EventSourceMapping` resource. |
-| `MetricsConfig` | [MetricsConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-eventsourcemapping-metricsconfig) | No | — | An opt-in configuration to get enhanced metrics for event source mappings that capture each stage of processing. For an example, see [MetricsConfig event](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-dynamodb.html#sam-property-function-dynamodb-example-metricsconfigevent).<br>*CloudFormation compatibility*: This property is passed directly to the [`MetricsConfig`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-eventsourcemapping-metricsconfig) property of an `AWS::Lambda::EventSourceMapping` resource. |
+| `MetricsConfig` | [MetricsConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-eventsourcemapping-metricsconfig) | No | — | An opt-in configuration to get enhanced metrics for event source mappings that capture each stage of processing.<br>*CloudFormation compatibility*: This property is passed directly to the [`MetricsConfig`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-lambda-eventsourcemapping-metricsconfig) property of an `AWS::Lambda::EventSourceMapping` resource. |
 | `ParallelizationFactor` | Integer | No | — | The number of batches to process from each shard concurrently.<br>*CloudFormation compatibility*: This property is passed directly to the [`ParallelizationFactor`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-parallelizationfactor) property of an `AWS::Lambda::EventSourceMapping` resource. |
 | `StartingPosition` | String | Yes | — | The position in a stream from which to start reading.<br>- `AT_TIMESTAMP` – Specify a time from which to start reading records.<br>- `LATEST` – Read only new records.<br>- `TRIM_HORIZON` – Process all available records.<br>*Valid values*: `AT_TIMESTAMP` \| `LATEST` \| `TRIM_HORIZON`<br>*CloudFormation compatibility*: This property is passed directly to the [`StartingPosition`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-startingposition) property of an `AWS::Lambda::EventSourceMapping` resource. |
 | `StartingPositionTimestamp` | Double | No | — | The time from which to start reading, in Unix time seconds. Define `StartingPositionTimestamp` when `StartingPosition` is specified as `AT_TIMESTAMP`.<br>*CloudFormation compatibility*: This property is passed directly to the [`StartingPositionTimestamp`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html#cfn-lambda-eventsourcemapping-startingpositiontimestamp) property of an `AWS::Lambda::EventSourceMapping` resource. |
@@ -122,9 +99,9 @@ Events:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-dynamodb.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-dynamodb.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Links to `docs.aws.amazon.com` that the source Markdown twin writes with `http://` are written with `https://` on this page.
 - Adapted from the official docs: the source Markdown twin wraps 16 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
-- Source inconsistency: the "MetricsConfig event" example on this DynamoDB page declares an event of `Type: Kinesis`; it is kept as published.
-- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 16 |  nodejs16.x  | Amazon Linux 2 |  Jun 12, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs16.x` is used in an example on this page.
+- Omitted: the "MetricsConfig event" example, and the sentence in the `MetricsConfig` description that refers to it, because the example on this DynamoDB page declares an event of `Type: Kinesis` and references a `KinesisStream` resource that the template does not define.
 
 ## Related
 

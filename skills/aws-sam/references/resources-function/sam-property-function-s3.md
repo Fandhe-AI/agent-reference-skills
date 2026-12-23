@@ -57,6 +57,7 @@ Events:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-s3.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-s3.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Links to `docs.aws.amazon.com` that the source Markdown twin writes with `http://` are written with `https://` on this page.
 - Adapted from the official docs: the source Markdown twin wraps 3 placeholder values in the code on this page in double curly braces (for example `{{String}}`); only the braces were removed, leaving the values unchanged.
 
 ## Related

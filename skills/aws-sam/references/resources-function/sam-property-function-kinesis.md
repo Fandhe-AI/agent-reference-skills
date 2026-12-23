@@ -107,6 +107,7 @@ Events:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-kinesis.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-kinesis.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Links to `docs.aws.amazon.com` that the source Markdown twin writes with `http://` are written with `https://` on this page.
 - Adapted from the official docs: the source Markdown twin wraps 16 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 16 |  nodejs16.x  | Amazon Linux 2 |  Jun 12, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs16.x` is used in an example on this page.
 

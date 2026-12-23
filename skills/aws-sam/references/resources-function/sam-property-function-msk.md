@@ -10,7 +10,7 @@ The object describing an `MSK` event source type. For more information, see [Usi
 
 AWS Serverless Application Model (AWS SAM) generates an [AWS::Lambda::EventSourceMapping](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-eventsourcemapping.html) resource when this event type is set.
 
-To use Schema Registry, you need to define specific IAM role permissions for your function. See [Complete setup with IAM roles](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-msk.html#sam-property-function-msk-example-complete) for an example of the required configuration.
+To use Schema Registry, you need to define specific IAM role permissions for your function.
 
 ### Syntax
 
@@ -44,116 +44,6 @@ Adapted (not in the official docs): the source Markdown twin wraps 20 placeholde
 ```
 
 ### Examples
-
-#### Complete setup with IAM roles
-
-The following example shows a complete setup including the required IAM role configuration for using Schema Registry:
-
-Adapted (not in the official docs): removed the `AccessConfigs` entry (`BASIC_AUTH`) from `SchemaRegistryConfig`, because `SchemaRegistryURI` in this example is an AWS Glue registry.
-
-```yaml
-Parameters:
-  PreCreatedSubnetOne:
-    Type: String
-  PreCreatedSubnetTwo:
-    Type: String
-  MskClusterName4:
-    Type: String
-
-Resources:
-  MyLambdaExecutionRole:
-    Type: AWS::IAM::Role
-    Properties:
-      AssumeRolePolicyDocument:
-        Version: '2012-10-17'
-        Statement:
-        - Action: [sts:AssumeRole]
-          Effect: Allow
-          Principal:
-            Service: [lambda.amazonaws.com]
-      Policies:
-      - PolicyName: KafkaClusterPermissions
-        PolicyDocument:
-          Statement:
-          - Action: [kafka:DescribeClusterV2, kafka:GetBootstrapBrokers]
-            Effect: Allow
-            Resource: 'arn:aws:kafka:us-east-1:123456789012:cluster/*'
-      - PolicyName: KafkaAuthPolicy
-        PolicyDocument:
-          Statement:
-          - Action: [secretsmanager:GetSecretValue, kms:Decrypt]
-            Effect: "Allow"
-            Resource: ['arn:aws:secretsmanager:us-west-2:123456789012:secret:kafkaSecret-******',
-                        'arn:aws:kms:us-west-2:123456789012:key/keyId']
-      - PolicyName: ENIPolicy
-        PolicyDocument:
-          Statement:
-          - Action: [ec2:CreateNetworkInterface,
-              ec2:DescribeNetworkInterfaces, ec2:DescribeVpcs, ec2:DeleteNetworkInterface,
-              ec2:DescribeSubnets, ec2:DescribeSecurityGroups]
-            Effect: Allow
-            Resource: '*'
-      - PolicyName: SchemaRegistryPolicy
-        PolicyDocument:
-          Statement:
-          - Action: [glue:GetRegistry]
-            Effect: Allow
-            Resource: 'arn:aws:glue:{region}:{account-id}:registry/{registry-name}'
-      - PolicyName: SchemaVersionsPolicy
-        PolicyDocument:
-          Statement:
-          - Action: [glue:GetSchemaVersion]
-            Effect: Allow
-            Resource: '*'
-      ManagedPolicyArns:
-      - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
-      Tags:
-      - {Value: SAM, Key: lambda:createdBy}
-
-  MyMskCluster:
-    Type: AWS::MSK::Cluster
-    Properties:
-      BrokerNodeGroupInfo:
-        ClientSubnets:
-        - Ref: PreCreatedSubnetOne
-        - Ref: PreCreatedSubnetTwo
-        InstanceType: kafka.t3.small
-        StorageInfo:
-          EBSStorageInfo:
-            VolumeSize: 1
-      ClusterName:
-        Ref: MskClusterName4
-      KafkaVersion: 3.8.x
-      NumberOfBrokerNodes: 2
-
-  MyMskStreamProcessor:
-    Type: AWS::Serverless::Function
-    Properties:
-      Runtime: nodejs18.x
-      Handler: index.handler
-      CodeUri: ${codeuri}
-      Role:
-        Fn::GetAtt: [MyLambdaExecutionRole, Arn]
-      Events:
-        MyMskEvent:
-          Type: MSK
-          Properties:
-            StartingPosition: LATEST
-            Stream:
-              Ref: MyMskCluster
-            SourceAccessConfigurations:
-            - Type: SASL_SCRAM_512_AUTH
-              URI: !Sub arn:${AWS::Partition}:secretsmanager:us-west-2:123456789012:secret:my-path/my-secret-name-1a2b3c
-            Topics:
-            - SchemaRegistryTestTopic
-            ProvisionedPollerConfig:
-              MinimumPollers: 1
-            SchemaRegistryConfig:
-              SchemaValidationConfigs:
-              - Attribute: KEY
-              EventRecordFormat: JSON
-              SchemaRegistryURI: !Sub arn:${AWS::Partition}:glue:us-west-2:123456789012:registry/myregistry
-```
 
 #### ProvisionedPollerConfig example
 
@@ -279,14 +169,12 @@ Events:
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-msk.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-msk.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Callout labels in "Properties" were restored from the rendered page (the Markdown twin dropped them).
 - Links that the Markdown twin adds inside code blocks were removed to match the rendered page.
+- Links to `docs.aws.amazon.com` that the source Markdown twin writes with `http://` are written with `https://` on this page.
 - Adapted from the official docs: the source Markdown twin wraps 20 placeholder values in the code on this page in double curly braces (for example `{{Integer}}`); only the braces were removed, leaving the values unchanged.
-- The source Markdown twin has stray tab and space characters inside the `Version` value of the first example; the value shown on the rendered page is used.
-- Corrected from the official docs: the source says "*Valid values*: `CLIENT_CERTIFICATE_TLS_AUTH`" for `SourceAccessConfigurations`; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-eventsourcemapping-sourceaccessconfiguration.html (retrieved 2026-12-24) lists both `SASL_SCRAM_512_AUTH` and `CLIENT_CERTIFICATE_TLS_AUTH` for Amazon MSK, and an example on this page uses `SASL_SCRAM_512_AUTH`.
-- Corrected from the official docs: the source says "This propertyrty is part of" (typo) in the `SourceAccessConfigurations` description.
-- Adapted (not in the official docs): the first example sets `AccessConfigs` with `BASIC_AUTH` for an AWS Glue schema registry; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-eventsourcemapping-schemaregistryaccessconfig.html (retrieved 2026-12-24) states "If you're working with an AWS Glue schema registry, don't provide authentication details in this object." and https://docs.aws.amazon.com/lambda/latest/dg/services-consume-kafka-events.html (retrieved 2026-12-24) states that Lambda relies on IAM authentication for it.
-- Source inconsistency: in the first example, the `KafkaAuthPolicy` statement allows `secretsmanager:GetSecretValue` on `secret:kafkaSecret-******`, while the event source reads `secret:my-path/my-secret-name-1a2b3c`; the values are kept as published.
+- Corrected from the official docs: the source says "*Valid values*: `CLIENT_CERTIFICATE_TLS_AUTH`" for `SourceAccessConfigurations`; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-lambda-eventsourcemapping-sourceaccessconfiguration.html (retrieved 2026-12-24) lists both `SASL_SCRAM_512_AUTH` and `CLIENT_CERTIFICATE_TLS_AUTH` for Amazon MSK.
+- Corrected from the official docs: the source says "This propertyrty is part of" (typo) in the `SourceAccessConfigurations` description; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-msk.html (retrieved 2026-12-24) shows "This property is passed directly to" in other property descriptions on the same page.
+- Omitted: the "Complete setup with IAM roles" example, and the sentence that refers to it, because the template does not work as published: its `AWS::MSK::Cluster` sets no `ClientAuthentication` while the event source uses `SASL_SCRAM_512_AUTH`, the `secretsmanager:GetSecretValue` resource (`secret:kafkaSecret-******`) does not match the secret the event source reads (`secret:my-path/my-secret-name-1a2b3c`), and the Kafka policy names a cluster ARN in `us-east-1` while the other ARNs are in `us-west-2`.
 - Source inconsistency: the `Stream` property is described as "The Amazon Resource Name (ARN) of the data stream or a stream consumer.", while the examples on this page pass an Amazon MSK cluster.
-- Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 18 |  nodejs18.x  | Amazon Linux 2 |  Sep 1, 2025  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `nodejs18.x` is used in an example on this page.
 
 ## Related
 
