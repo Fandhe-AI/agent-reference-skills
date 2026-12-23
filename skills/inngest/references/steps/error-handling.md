@@ -62,6 +62,7 @@ throw new RetryAfterError("Rate limited", retryAfterHeader);
 - After a step exhausts all retries and throws `StepError`, subsequent steps in the function are cancelled unless caught
 - `NonRetriableError` skips the remaining retries for the step or function where it is thrown; use a standard `Error` for timeouts or other temporary failures so Inngest can retry. When a `step.run()` fails it throws a `StepError` into the function even if its handler threw `NonRetriableError` — the caught value is not the original `NonRetriableError` instance. Throwing `NonRetriableError` outside a step stops retries for the function itself (useful for validation before any step runs).
 - `onFailure` handler: triggered once after the entire function (including all step retries) fails; useful for notifications, rollbacks, and metrics
+- inngest@4.28.0 preserves `code` on `StepError` (including nested `cause` errors) when a step fails. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24)
 
 ### onFailure handler
 

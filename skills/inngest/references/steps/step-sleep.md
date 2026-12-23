@@ -26,6 +26,7 @@ await step.run("send-followup", () => sendEmail(event.data.email));
 - Maximum sleep duration is 1 year; 7 days on the free plan
 - Bypasses serverless provider timeout limits entirely — the function is not running during the sleep period
 - String format uses the [`ms`](https://github.com/vercel/ms) package conventions: `"30m"`, `"3 hours"`, `"2.5d"`
+- inngest@4.28.0 supports compound duration strings (like `"1h30m"` and `"1h 30m"`) in `step.sleep`, `step.waitForEvent`, etc., and throws on unparseable duration strings instead of silently returning `""`. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24)
 
 ## Related
 
