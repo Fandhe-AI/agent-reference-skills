@@ -110,6 +110,11 @@ Turn telemetry off for the organization via the managed `env` block:
 - v2.1.331: on Windows check registry-delivered managed settings before upgrading, because an `HKLM` policy outranks `managed-settings.json` and a broken value can stop startup; non-ASCII values in the registry no longer prevent startup. Plugin marketplaces in managed `extraKnownMarketplaces` will auto-update by default on or after November 30, 2026; set `"autoUpdate": false` on an entry to opt out (changelog only). v2.1.329: `/status` has a "Marketplace auto-update" row.
 - v2.1.326: fixed managed settings with certain key names stopping Claude Code from starting; `allowedHttpHookUrls` and `httpHookAllowedEnvVars` apply differently to hooks from managed settings; v2.1.328: apps that embed Claude Code can switch on the policy plugin's `allowManagedModsOnly` option, while an admin's managed settings still win (changelog only).
 - Source: https://code.claude.com/docs/en/managed-settings.md (fetched 2026-12-10); https://code.claude.com/docs/en/changelog.md (2.1.326-2.1.341, fetched 2026-12-10)
+- `inferenceIdpOidc` (v2.1.347+): sign developers in to an LLM gateway with company accounts. Read only from on-device sources (`managed-settings.json`, macOS plist, Windows HKLM); ignored in per-user registry policy, server-managed settings and policy helper output.
+- `disableDirectMcpSkills`: a `true` in any admin source turns off skills from MCP servers other than claude.ai connectors; set `false` in the highest-ranked admin source to turn them on. These skills need v2.1.331+, or v2.1.347+ on a cloud provider.
+- The sandbox binary paths `sandbox.bwrapPath` and `sandbox.socatPath` are read from any admin source.
+- `pluginRedirects` (v2.1.352, changelog only; not on the live pages as of 2026-12-23): organizations can move users from a plugin to a vetted copy in a marketplace they manage.
+- Source: https://code.claude.com/docs/en/managed-settings.md, https://code.claude.com/docs/en/changelog.md (only the v2.1.345-2.1.356 items above; fetched 2026-12-23)
 
 ## Related
 
