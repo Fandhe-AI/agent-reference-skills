@@ -108,7 +108,7 @@ When the connection drops, the client reconnects with the last event id it recei
 
 The stateless default is the scaling story: every node builds a fresh instance from the same factory and holds nothing between requests, so put the nodes behind any load balancer — no session affinity, nothing to share, nothing to configure.
 
-Sessionful 2025-era nodes hold their sessions in process memory, so they scale two ways. **Persistent storage**: keep `sessionIdGenerator` and point every node at the same `eventStore`, so a dropped stream is resumable from any node that shares the store. **Local state with message routing**: keep per-node sessions and send each session's traffic to the node that owns it — load-balancer affinity, or pub/sub routing between nodes.
+Sessionful 2025-era nodes hold their sessions in process memory, so send each session's traffic to the node that owns it — load-balancer affinity, or pub/sub routing between nodes. A shared `eventStore` persists events, not sessions, and does not replace that routing: a reconnect with `Last-Event-ID` that lands on a node without the session gets the `404` from the route above before anything is replayed. The SDK has no option that restores a session's transport on another node.
 
 One thing still crosses nodes on a stateless deployment: `subscriptions/listen`. Its streams deliver the change events published on the handler's **`ServerEventBus`** ([Notifications](../ts-servers/notifications.md)), and the default bus is in-process — `handler.notify.toolsChanged()` on node A never reaches a subscriber whose stream node B holds. Implement `ServerEventBus` over your pub/sub (`publish(event)` forwards to the broker; `subscribe(listener)` registers for events arriving from it) and hand one to every node's `createMcpHandler`.
 
@@ -132,6 +132,7 @@ Do the same for `prompts` and `resources` if you or an extension such as skills 
 
 - **Tip**: On shutdown, close every stored transport — `for (const { transport } of sessions.values()) await transport.close()` — before exiting; `close()` ends the session's SSE streams and rejects its pending requests.
 - **Tip**: `examples/shared/src/inMemoryEventStore.ts` in the SDK repository is a complete `EventStore` reference implementation — in memory, so single-process only.
+- Corrected from the official docs: the upstream page says that with a shared `eventStore` a dropped stream is resumable from any node that shares the store. Replay runs on the transport that owns the session, and a sessionful transport rejects a request before replay unless it has handled that session's `initialize` (`validateSession` in `packages/server/src/server/streamableHttp.ts` at v2.6.0).
 - Omitted: the Recap section.
 - Source: https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/docs/serving/sessions-state-scaling.md (pinned to v2.6.0, retrieved 2026-12-23)
 
