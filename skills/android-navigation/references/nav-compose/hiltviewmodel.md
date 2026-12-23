@@ -42,9 +42,10 @@ NavHost(navController, startDestination = Match) {
 ## Notes
 
 - If no `viewModelStoreOwner` is passed, the `ViewModel` is scoped to the current destination's own `NavBackStackEntry` (the default `LocalViewModelStoreOwner`), not the whole navigation graph.
-- The `androidx.hilt.navigation.compose.hiltViewModel` function (artifact `androidx.hilt:hilt-navigation-compose`) is `@Deprecated` in favor of `androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel`; the old artifact remains the one documented and commonly used in current official guides.
+- Use `androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel` (artifact `androidx.hilt:hilt-lifecycle-viewmodel-compose`), which the current Hilt guide adds for Navigation Compose and Navigation 3. The `androidx.hilt.navigation.compose.hiltViewModel` function (artifact `androidx.hilt:hilt-navigation-compose`) is `@Deprecated` in its favor in the `hilt-navigation-compose` 1.4.0 sources, although the Compose libraries guide (https://developer.android.com/develop/ui/compose/libraries#hilt-navigation) still shows the old artifact and import.
+- Source: https://developer.android.com/training/dependency-injection/hilt-jetpack (retrieved 2026-12-23); signature checked against the `hilt-lifecycle-viewmodel-compose` 1.4.0 sources.
 - The `@HiltViewModel` annotation itself and general `ViewModel`/`SavedStateHandle` usage are documented in the `android-architecture` skill (`lifecycle-viewmodel` category); this page covers only the navigation-graph-scoping usage.
-- Package: `androidx.hilt.navigation.compose`.
+- Package: `androidx.hilt.lifecycle.viewmodel.compose`.
 
 ## Related
 

@@ -18,6 +18,30 @@ fun MyScreen() {
 }
 ```
 
+Enable the handler only while there is custom state to close:
+
+```kotlin
+@Composable
+fun MyScreen() {
+    var isExpanded by remember { mutableStateOf(false) }
+
+    // Intercept the back button or gesture only when isExpanded is true
+    BackHandler(enabled = isExpanded) {
+        // Collapsing the content disables this handler, so it does not
+        // receive the next back event.
+        isExpanded = false
+    }
+
+    if (isExpanded) {
+        Text("Expanded content. Go back to collapse it.")
+    } else {
+        Button(onClick = { isExpanded = true }) {
+            Text("Expand")
+        }
+    }
+}
+```
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -33,6 +57,7 @@ fun MyScreen() {
 - The handler is registered once and stays attached for the lifetime of the `LifecycleOwner`; `isEnabled` automatically follows `enabled` combined with `Lifecycle.State.STARTED`.
 - For progress-tracked predictive back animations, use `PredictiveBackHandler` instead.
 - Requires `androidx.activity:activity-compose`.
+- Source: https://developer.android.com/guide/navigation/custom-back (retrieved 2026-12-23; the second example)
 
 ## Related
 
