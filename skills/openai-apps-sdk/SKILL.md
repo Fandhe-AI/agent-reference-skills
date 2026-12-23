@@ -11,7 +11,7 @@ user-invocable: false
 
 ## 対象バージョン
 
-出典 developers.openai.com/plugins の `.md` twin（URL に版が無いため取得日 2026-11-14 で pin。widget origin 移行（changelog 2026-11-30、期限 12-15）は 2026-12-10 に再取得）。変換仕様 3 件（product-checkout / restaurant-reservation / local-services-request-quote）は未収録。
+出典 developers.openai.com/plugins の `.md` twin（URL に版が無いため取得日 2026-11-14 で pin。widget origin 移行（changelog 2026-11-30、期限 12-15）は 2026-12-10 に再取得。managed authorization・plugin template・`mcp_auth_incomplete` は 2026-12-23 に取得し、他のページは再照合していない）。変換仕様 3 件（product-checkout / restaurant-reservation / local-services-request-quote）は未収録。
 
 ## ディレクトリ構成
 
@@ -34,6 +34,7 @@ skills/openai-apps-sdk/
       mcp-server.md
       chatgpt-ui.md
       auth.md
+      managed-authorization.md
       build-skills.md
       package-plugin.md
       checkout-monetization.md
@@ -103,6 +104,7 @@ skills/openai-apps-sdk/
 | MCP サーバーを実装してツール・結果返却・デプロイを作り込みたい | build | [references/build/README.md](references/build/README.md) |
 | MCP Apps ブリッジで UI（iframe / window.openai 拡張）を追加したい | build | [references/build/README.md](references/build/README.md) |
 | OAuth 2.1 認証・ルート plugin.json + mcp.json (Agent Plugins 形式) マニフェスト・課金（checkout）を実装したい | build | [references/build/README.md](references/build/README.md) |
+| 管理者が有効化する managed authorization (EMA / ID-JAG) や、顧客ごとに MCP URL が異なる plugin template (`urlTemplates`) を実装したい | build | [references/build/README.md](references/build/README.md) |
 | MCP サーバーのイベント購読・webhook 配信 (MCP Events) を実装したい | build | [references/build/README.md](references/build/README.md) |
 | ChatGPT のサイドバー・会話パネル・ファイルビューア・composer メンション・拡張フォーム (Plugin Extensions) を使いたい | build | [references/build/README.md](references/build/README.md) |
 | 複数アカウントのプロファイル切替ツール (openai/profile) を実装したい | build | [references/build/README.md](references/build/README.md) |
