@@ -139,6 +139,8 @@ After it is configured, you can analyze the DynamoDB data in Amazon Redshift usi
 
    1. The user responsible for configuring the destination Amazon Redshift namespace requires an identity-based policy that authorizes the following actions: `PutResourcePolicy`, `DeleteResourcePolicy`, and `GetResourcePolicy`.
 
+      Corrected (not in the official docs): the `redshift:DescribeInboundIntegrations` statement uses `"Resource": "*"` (see Notes).
+
       *JSON*
 
       ```json
@@ -161,9 +163,7 @@ After it is configured, you can analyze the DynamoDB data in Amazon Redshift usi
                   "Action": [
                       "redshift:DescribeInboundIntegrations"
                   ],
-                  "Resource": [
-                      "arn:aws:redshift:{{us-east-1}}:{{111122223333}}:cluster:{{cluster-name}}"
-                  ]
+                  "Resource": "*"
               }
           ]
       }
@@ -251,6 +251,7 @@ When you delete a zero-ETL integration, your data isn't deleted from DynamoDB or
 - Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/RedshiftforDynamoDB-zero-etl-deleting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/RedshiftforDynamoDB-zero-etl-deleting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20): merged as "Deleting DynamoDB zero-ETL integrations with Amazon Redshift" (decision 2026-12-02).
 - Omitted: the "Topics" link list of the source page (the category README and the Related list cover the pages).
 - The `{{...}}` values in the policies are placeholders of the source page and are kept as written; `111122223333` is the page's own placeholder account ID, and `<account>` / `<region>` in the KMS statement must be replaced with your own values.
+- Corrected from the official docs: in the identity-based policy of the destination namespace, the `redshift:DescribeInboundIntegrations` statement uses `"Resource": "*"` instead of the cluster ARN. The Service Authorization Reference lists no resource type for it (https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html, retrieved 2026-12-23), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-23).
 - The resource policy, the identity-based policy (`dynamodb:ListTables`, `redshift:DescribeIntegrations` with `"Resource": "*"`) and the KMS key policy statement (`"Resource": "*"`) are intentionally broad examples. Narrow the resources for real use; the resource policy limits access with the `aws:SourceAccount` and `aws:SourceArn` conditions, and in a key policy `"Resource": "*"` refers to the key itself.
 - The two statements of the cross-account resource policy carry the same `Sid`; the source shows them as written and this page keeps them verbatim.
 - The source requires the source table to be encrypted with an Amazon-owned or customer managed AWS KMS key and states that Amazon managed encryption is not supported; the cross-account page of this category states that the key must be a customer managed key.
