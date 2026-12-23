@@ -120,7 +120,7 @@ terminal:
   docker_extra_args: []                   # Extra flags appended verbatim to `docker run`
 ```
 
-Security hardening applied automatically: `--cap-drop ALL` with only `DAC_OVERRIDE`, `CHOWN`, `FOWNER` re-added; `--security-opt no-new-privileges`; `--pids-limit 2048` (only when the pids cgroup controller is available); sized tmpfs mounts.
+Security hardening applied automatically: `--cap-drop ALL` with `DAC_OVERRIDE`, `CHOWN`, `FOWNER` re-added, plus `SETUID` / `SETGID` unless `docker_run_as_host_user` is in effect; `--security-opt no-new-privileges` unless `docker_snap_compat: true`; `--pids-limit 2048` (only when the pids cgroup controller is available); sized tmpfs mounts.
 
 Container lifecycle (v0.22.x docs): Hermes starts one long-lived container shared across processes and sessions, found again by label (`hermes-agent`, `hermes-task-id`, `hermes-profile`, `hermes-environment`). Default cleanup on exit is a no-op. The container is torn down only with `docker_persist_across_processes: false`, by the idle reaper (`lifetime_seconds`, default 300, non-persist envs only), by the orphan reaper (Exited hermes-labeled containers older than `2 × lifetime_seconds`, profile-scoped; running containers never touched), or by direct user action. `docker_shared_container_key` lets trusted profiles share one container; the profile that creates it fixes its image and mounts. Every `terminal:` key has a `TERMINAL_<KEY_UPPERCASE>` env override (e.g. `TERMINAL_DOCKER_PERSIST_ACROSS_PROCESSES`, `TERMINAL_DOCKER_SHARED_CONTAINER_KEY`, `TERMINAL_DOCKER_ORPHAN_REAPER`); `HERMES_DOCKER_BINARY=podman` forces Podman. With `container_persistent: false` (one container per session) Hermes does not automatically mount uploaded files into the container.
 
@@ -869,7 +869,7 @@ Defaults:
 
 ## Notes
 
-- Corrected: the official page gives `--pids-limit 256`; v1.0.8 passes `2048` (`_DEFAULT_PIDS_LIMIT` in `terminal_backends/docker.py`).
+- Corrected: the official page gives `--pids-limit 256`; v1.0.8 passes `2048` (`_DEFAULT_PIDS_LIMIT` in `terminal_backends/docker.py`), and `_build_security_args` there also adds `SETUID` / `SETGID` by default, which the official list omits.
 - Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - This page is a condensed digest; the v1.0.3 source is much larger. Only the changes since v0.23.1 (v1.0.0, v1.0.2 and v1.0.3) are folded in above and below.
 

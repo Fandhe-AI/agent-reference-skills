@@ -42,8 +42,9 @@ Text(verbatim: "No localization")
 ## Notes
 
 - Available on iOS 13.0+, macOS 10.15+, tvOS 13.0+, watchOS 6.0+, visionOS 1.0+.
-- `Text` views are concatenated with `+` to combine different styles in one line.
+- Combining `Text` views with `+` is deprecated at 26.0 (the DocC data shows no deprecation version for visionOS); use string interpolation on `Text` instead.
 - Localized string keys are looked up in `Localizable.strings` by default; pass `bundle:` and `tableName:` to override.
+- Source: https://developer.apple.com/documentation/swiftui/text/+(_:_:) (DocC JSON fetched 2026-12-24)
 
 ## Related
 
