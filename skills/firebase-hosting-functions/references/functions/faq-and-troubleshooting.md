@@ -52,7 +52,7 @@ In the Firebase console, go to the **Settings** \> [**Usage and billing** dashbo
 
 ## Notes
 - The code sample is borrowed from the manage-functions page because this page has no code of its own.
-- Adapted: the borrowed `engines` sample uses `22` where the manage-functions page shows `20`. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
+- Adapted: the borrowed `engines` sample uses `22` where the official manage-functions page shows `20`. The runtime table bundled with `firebase-tools` 16.0.1 gives decommission dates of 2025-10-30 for Node.js 18 and 2026-10-30 for Node.js 20, after which the CLI refuses to deploy them; Node.js 22 and 24 are GA and 26 is beta (checked 2026-12-23). The CLI itself requires Node.js 22 or later.
 - Omitted: storage pricing for Firebase CLI 11.1.x and earlier, and the questions about Firebase Extensions.
 - Source: https://firebase.google.com/docs/functions/faq-and-troubleshooting (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -55,8 +55,8 @@ To increase quotas above the defaults listed here, go to the [Cloud Functions Qu
 | Quota | Description | Limit (1st gen) | Limit (2nd gen) | Can be increased | Scope |
 |---|---|---|---|---|---|
 | API calls (READ) | Calls to describe or list functions via the Cloud Functions API | 5000 per 100 seconds | 1200 per 60 seconds | Only for 1st gen | per project (1st gen) per region (2nd gen) |
-| API calls (WRITE) | Calls to deploy or delete functions via the Cloud Functions API | 80 per 100 seconds | 60 per 60 seconds | No [^1^](#rate-limits) | per project (1st gen) per region (2nd gen) |
-| API calls (CALL) | Calls to the "call" API | 16 per 100 seconds | N/A | No [^2^](#rate-limits) | per project |
+| API calls (WRITE) | Calls to deploy or delete functions via the Cloud Functions API | 80 per 100 seconds | 60 per 60 seconds | No ^1^ | per project (1st gen) per region (2nd gen) |
+| API calls (CALL) | Calls to the "call" API | 16 per 100 seconds | N/A | No ^2^ | per project |
 
 > ^1^ You cannot increase the WRITE quota. Insufficient quota generally occurs due to one of the following:
 >
