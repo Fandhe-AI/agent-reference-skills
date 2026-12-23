@@ -38,7 +38,7 @@ Connectivity paths:
 | Path | How |
 |------|-----|
 | Private services access (default) | Internal IP in a peered VPC |
-| Private Service Connect | Pass `--psc`; needs a PSC endpoint and private DNS record |
+| Private Service Connect | Pass `--psc`; needs a PSC endpoint and DNS resolution of the instance name (see `about-private-service-connect.md` for when a manual record isn't required) |
 | Public IP | Pass `--public-ip`; no need to add the client IP to Authorized external networks |
 
 Credential sources:
