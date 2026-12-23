@@ -1,13 +1,13 @@
 ---
 name: firebase-engage
 description: >
-  Firebase の通知・設定配信・分析・品質監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の getMessaging、onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、FID / 登録トークン。Remote Config の fetchAndActivate、条件式、ロールアウト、パーソナライズ。Crashlytics の recordError、ソースマップ、MCP、BigQuery / Cloud Logging。Google Analytics の logEvent、DebugView。Performance Monitoring の trace、Core Web Vitals。App Distribution。
+  Firebase の通知・設定配信・分析・品質監視リファレンス（Web JS SDK / Admin Node.js SDK / REST）。Cloud Messaging（FCM）プッシュ通知の onMessage、onBackgroundMessage、send、topic、TTL、優先度、クォータ、登録トークン。Remote Config の fetchAndActivate、条件式、ロールアウト、パーソナライズ、A/B Testing。Crashlytics の recordError、ソースマップ、MCP、BigQuery / Cloud Logging。Google Analytics の logEvent。Performance Monitoring。App Distribution、In-App Messaging、Test Lab（廃止予定）、AdMob。
 user-invocable: false
 ---
 
 # firebase-engage
 
-Firebase の配信・分析・品質系のリファレンス。分割して追加中で、現時点の収録は Cloud Messaging（FCM）、Remote Config、Crashlytics、Analytics、Performance Monitoring、App Distribution（一部）。対象言語は Web（JavaScript / TypeScript）と Node.js、および言語に依存しない内容（REST・コンソール・運用）。参照本文は英語。
+Firebase の配信・分析・品質系のリファレンス。収録は Cloud Messaging（FCM）、Remote Config、Crashlytics、Analytics、Performance Monitoring、App Distribution、A/B Testing、In-App Messaging、Test Lab、AdMob 連携。対象言語は Web（JavaScript / TypeScript）と Node.js、および言語に依存しない内容（REST・コンソール・運用）。参照本文は英語。
 
 ## 対象バージョンと取得日
 
@@ -18,17 +18,18 @@ Firebase の配信・分析・品質系のリファレンス。分割して追�
 | `firebase-functions` | 7.4.1 |
 | `firebase-tools` | 16.0.1 |
 
-公式ページの取得日は 2026-12-23。公式の誤りを直した箇所は各ページの `## Notes` に英語で記載。`AndroidConfigV2` と Remote Config のサーバーテンプレート、Crashlytics の Web 対応は preview、Performance Monitoring の Web SDK は beta。
+公式ページの取得日は 2026-12-23。公式の誤りを直した箇所は各ページの `## Notes` に英語で記載。`AndroidConfigV2` と Remote Config のサーバーテンプレート、Crashlytics の Web 対応は preview、Performance Monitoring の Web SDK は beta。Test Lab は 2027-09-30 に終了予定。
 
 ## 出典とライセンス
 
-- 出典: [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)、[Firebase Remote Config](https://firebase.google.com/docs/remote-config)、[Firebase Crashlytics](https://firebase.google.com/docs/crashlytics)、[Google Analytics](https://firebase.google.com/docs/analytics)、[Performance Monitoring](https://firebase.google.com/docs/perf-mon)、[App Distribution](https://firebase.google.com/docs/app-distribution)（各ページの frontmatter と `## Notes` に URL）
+- 出典: [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)、[Firebase Remote Config](https://firebase.google.com/docs/remote-config)、[Firebase Crashlytics](https://firebase.google.com/docs/crashlytics)、[Google Analytics](https://firebase.google.com/docs/analytics)、[Performance Monitoring](https://firebase.google.com/docs/perf-mon)、[App Distribution](https://firebase.google.com/docs/app-distribution)、[A/B Testing](https://firebase.google.com/docs/ab-testing)、[In-App Messaging](https://firebase.google.com/docs/in-app-messaging)、[Test Lab](https://firebase.google.com/docs/test-lab)、[AdMob](https://firebase.google.com/docs/admob)、[Developer Device Platform](https://docs.cloud.google.com/developer-device-platform/device-run/migrate)、[functions-samples](https://github.com/firebase/functions-samples)（各ページの frontmatter と `## Notes` に URL）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（[Google Developers Site Policies](https://developers.google.com/terms/site-policies)）
 - 改変あり: 抜粋・再構成・訂正を加えている。公式と異なるコードは `Adapted (not in the official docs):` 行、別ページから借りたコードは `Snippet taken from` 行を直前に置く
 
 ## 収録範囲外
 
 - iOS・Android・Flutter・Unity・C++ の専用ページと言語タブ、Java・Python・Go・C# の例、SDK API リファレンス（モバイル専用の機能でも、コンソール操作、REST、BigQuery、CLI、サーバー側の配信オプションは収録）
+- In-App Messaging、App Distribution SDK、AdMob のモバイル向け実装コード（各ページから公式へ誘導）
 - モバイル専用の広告収益計測（`ad_impression`）のネイティブコード（概要は `measure-ecommerce`、コードは公式の [measure-ad-revenue](https://firebase.google.com/docs/analytics/measure-ad-revenue)）、ネイティブ側の WebView ブリッジのコード
 - iOS・Android・Flutter・Unity 向け Crashlytics の導入手順（公式の [get started](https://firebase.google.com/docs/crashlytics/get-started)）
 
@@ -50,12 +51,18 @@ skills/firebase-engage/
     crashlytics/       # README.md（索引）+ 24 ページ
     analytics/         # README.md（索引）+ 10 ページ
     perf-mon/          # README.md（索引）+ 14 ページ
-    app-distribution/  # README.md（索引）+ 4 ページ
+    app-distribution/  # README.md（索引）+ 6 ページ
+    ab-testing/        # README.md（索引）+ 5 ページ
+    in-app-messaging/  # README.md（索引）+ 2 ページ
+    test-lab/          # README.md（索引）+ 5 ページ
+    admob/             # README.md（索引）+ 1 ページ
+  samples/             # README.md（索引）+ 4 ページ
+  scripts/             # README.md（索引）+ 5 ページ
 ```
 
 ## 探索手順
 
-1. 下の表でページを選ぶ。迷う場合はカテゴリの README.md（索引）を読む
+1. 下の表でページを選ぶ。迷う場合はカテゴリの README.md（索引）を読む。複数の手順をつないだ例は `samples/`、コマンドだけなら `scripts/`
 2. 該当ページの `## Signature / Usage` のコードを確認し、`## Notes` の訂正と注意を読む
 
 ## タスク → カテゴリ マッピング
@@ -101,3 +108,12 @@ skills/firebase-engage/
 | 性能データの確認・アラート | [perf-mon](references/perf-mon/README.md) | `console`、`alerts` |
 | モバイルの性能トレースと BigQuery | [perf-mon](references/perf-mon/README.md) | `app-start-foreground-background-traces`、`screen-traces`、`bigquery-export` |
 | App Distribution でのビルド配布とテスター・端末の管理 | [app-distribution](references/app-distribution/README.md) | `overview`、`add-remove-testers`、`import-testers-csv-files`、`register-additional-devices` |
+| テスターのフィードバック、アプリ内の更新通知、配布のトラブル対応 | [app-distribution](references/app-distribution/README.md) | `collect-feedback-from-testers`、`troubleshooting` |
+| A/B テストの概念・上限、Remote Config の実験 | [ab-testing](references/ab-testing/README.md) | `overview`、`abtest-config` |
+| 通知・アプリ内メッセージの実験（モバイル）、結果の BigQuery 分析 | [ab-testing](references/ab-testing/README.md) | `abtest-with-console`、`abtest-inappmessaging`、`bigquery` |
+| アプリ内メッセージ（モバイル専用） | [in-app-messaging](references/in-app-messaging/README.md) | `overview`、`customize-messages` |
+| Test Lab の実行・料金・結果の通知 | [test-lab](references/test-lab/README.md) | `overview`、`extend-with-functions`、`game-loop`、`troubleshooting` |
+| Test Lab から Developer Device Platform への移行 | [test-lab](references/test-lab/README.md) | `migrate` |
+| AdMob と Firebase の連携 | [admob](references/admob/README.md) | `overview` |
+| 実例（Web push、テンプレートの安全な更新、Slack・Discord への通知） | [samples](samples/README.md) | `web-push-with-fcm`、`remote-config-safe-update`、`app-distribution-device-to-discord`、`test-lab-results-to-slack` |
+| コマンド集（導入、Remote Config、Crashlytics、App Distribution、Test Lab） | [scripts](scripts/README.md) | `setup`、`remote-config`、`crashlytics`、`app-distribution`、`test-lab` |
