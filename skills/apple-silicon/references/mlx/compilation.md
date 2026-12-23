@@ -36,7 +36,8 @@ mx.enable_compile()    # re-enable
 ## Notes
 
 - Compiled functions must be pure: any input not in the traced parameter list is treated as a constant baked into the graph, so mutating external/global state inside a compiled function will not be reflected on later calls unless it is threaded through `inputs`/`outputs`.
-- The `MLX_DISABLE_COMPILE` environment variable is an alternative to `mx.disable_compile()` (`compile.rst`). It is enabled by its presence, so setting it to `0` also disables compilation (`environment_variables.rst`, v0.32.4).
+- The `MLX_DISABLE_COMPILE` environment variable is an alternative to `mx.disable_compile()` (`compile.rst`). It is enabled by its presence, so setting it to `0` also disables compilation (`environment_variables.rst`, v0.33.0).
+- `MLX_COMPILE_RECOMPUTE=1` (default `0`, experimental) recomputes some forward values during the backward pass instead of keeping them (0.33.0). It is not in the environment variables page. Source: https://github.com/ml-explore/mlx/releases/tag/v0.33.0, https://github.com/ml-explore/mlx/blob/v0.33.0/mlx/compile/compile.cpp
 - You cannot evaluate (e.g. print) arrays inside a compiled function during normal operation — use `mx.disable_compile()` while debugging.
 - `shapeless=True` is a correctness trade-off, not just a performance flag — any shape-conditional logic embedded in the function body silently produces wrong results for shapes other than the one it first traced against.
 - Because MLX's evaluation is already lazy (see lazy-evaluation.md), `compile` builds on the same graph representation to fuse and specialize it, rather than requiring a separate tracing step like eager frameworks need.
