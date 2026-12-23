@@ -61,6 +61,7 @@ Both sides of a row share the PCIe address in the middle (for example `p1s0f0` i
 ### Next Steps
 
 - Cluster with NVIDIA Sync: the Cluster Assistant validates the devices, applies ConnectX-7 network settings, checks link performance, and configures SSH between nodes, with automatic discovery and network creation instead of manual terminal configuration. It supports up to three DGX Spark systems connected directly through cables, and up to four systems when using a switch. See the NVIDIA Sync User Guide.
+- After setup, inspect and verify the network configuration and peer connectivity with [Inspect and Verify a ConnectX-7 Cluster Network Plan](./cluster-network-inspection.md).
 - Manual configuration: the playbooks Connect Two Sparks, Connect Three Sparks, and Multi Sparks Through a Switch.
 
 ## Options / Props
@@ -90,7 +91,7 @@ Both sides of a row share the PCIe address in the middle (for example `p1s0f0` i
 - Moving left to right across the PCIe Address Fields table gives the address corresponding to `lspci` output.
 - Renamed: this page was previously titled "Spark Stacking"; the current official title is "ConnectX-7 Networking" (spark-clustering.html). The file name is kept for stability.
 - The previous version of this page stated "NCCL v2.28.3"; the current official page does not state an NCCL version. The release notes say NCCL 2.30u1 supports the 3-node ring (per https://docs.nvidia.com/dgx/dgx-spark/release-notes.html, June 2026 Release).
-- Source: https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html (no version in URL; retrieved 2026-10).
+- Source: https://docs.nvidia.com/dgx/dgx-spark/spark-clustering.html (no version in URL; retrieved 2026-12-23).
 
 ## Related
 
