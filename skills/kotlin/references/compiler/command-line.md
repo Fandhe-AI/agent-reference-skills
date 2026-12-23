@@ -36,7 +36,6 @@ Manual install: download `kotlin-compiler-2.5.0.zip` from GitHub Releases, unzip
 | `-d` | Output path for generated class files; a directory or a .jar file |
 | `-include-runtime` | Makes the resulting .jar self-contained by including the Kotlin runtime library |
 | `-help` | Shows all available options |
-| `-Xrepl` | Interactive shell (REPL) |
 | `-script` | Runs a Kotlin script (`.kts`) |
 | `-script-templates` | Manually specifies script definitions |
 
@@ -46,6 +45,8 @@ Manual install: download `kotlin-compiler-2.5.0.zip` from GitHub Releases, unzip
 - Scripts: `kotlinc -script list_folders.kts -- -d <path_to_folder_to_inspect>`. Script customization (script definitions) is experimental; `kotlinc -script-templates org.example.CustomScriptDefinition -script custom.script1.kts`.
 - `kotlinr` replaced `kotlin` as the runner command in Kotlin 2.4.20; `kotlin` still works but warns.
 - On Windows, manual install is recommended.
+- `-Xrepl` was removed in Kotlin 2.5.0 (https://github.com/JetBrains/kotlin/blob/v2.5.0/compiler/arguments/src/org/jetbrains/kotlin/arguments/description/removed/removedCommonCompilerArguments.kt).
+- Source: https://kotlinlang.org/docs/command-line.html (`JetBrains/kotlin-web-site` commit `a0c743f34a7408bb00adfbd40f390d728e17ba93`, retrieved 2026-12-23).
 - For Kotlin/Native applications and libraries use the Kotlin/Native compiler (not covered by this skill).
 
 ## Related

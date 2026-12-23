@@ -18,16 +18,17 @@ user-invocable: false
 | Kotlin | 2.5.0（2026-12-02、languageVersion / apiVersion 2.5。2.4.21 = 2026-10-08 は 1 つ前の bug fix） | `docs/v.list` と `gh api repos/JetBrains/kotlin/releases/latest` で確認 |
 | kotlinx.coroutines | 1.11.0 | |
 | kotlinx.serialization | 1.13.0（2026-11-11。1.12.0 は例外ラップの挙動変更が入り 1.13.0 で巻き戻し） | `docs/v.list` の serializationVersion |
-| KSP | 2.3.15 | 公式 docs/v.list の kspVersion |
+| KSP | 2.3.15 | 公式 docs/v.list の kspVersion（GitHub の 2.3.16 は公式 docs 未追従） |
 
-- 取得日: 2026-12-10（kotlin-web-site d37bdfc、Kotlin 2.5.0 へ更新。coroutines は master の `8de702c` で channels のみ再確認、serialization は twin を 2026-12-10 に取得して API 名を照合し、バージョン表記のみ 1.13.0 へ更新）
+- 取得日: 2026-12-23（kotlin-web-site a0c743f で data-classes・classes・command-line・compiler-reference・whatsnew25・`scripts/`（`install.md`・`ksp.md` を除く）を、twin で serialization-json-io-sources の依存版を更新。他のページは下記の取得時点のまま）
+- 前回取得日: 2026-12-10（kotlin-web-site d37bdfc、Kotlin 2.5.0 へ更新。coroutines は master の `8de702c` で channels のみ再確認、serialization は twin を 2026-12-10 に取得して API 名を照合し、バージョン表記のみ 1.13.0 へ更新）
 - 本文の一次ソース: [kotlinlang.org/docs/llms.txt](https://kotlinlang.org/docs/llms.txt) が列挙する Markdown twin `https://kotlinlang.org/docs/_llms/<slug>.txt`（例: [basic-syntax.txt](https://kotlinlang.org/docs/_llms/basic-syntax.txt)）。URL に版が無いため取得日を記録
 - 照合用の原本
-  - Kotlin 本体ドキュメント: `JetBrains/kotlin-web-site` commit [`d37bdfc24c84752337ad01c57d18f3df7ee0e2e0`](https://github.com/JetBrains/kotlin-web-site/tree/d37bdfc24c84752337ad01c57d18f3df7ee0e2e0)（リリースタグが無いため SHA で pin）
-  - kotlinx.coroutines: `Kotlin/kotlinx.coroutines` commit [`7e0d1b3e9ca83652427ae00dda7d1673f058a743`](https://github.com/Kotlin/kotlinx.coroutines/tree/7e0d1b3e9ca83652427ae00dda7d1673f058a743)（サイトは master から生成され、タグ 1.11.0 の docs は古い構成のため。2026-12-10 時点の master は `8de702c`（docs のみ 5 commit、版は 1.11.0 のまま）で、`channels.md` の差分のみ反映し他の 13 件は 7e0d1b3 のまま）
+  - Kotlin 本体ドキュメント: `JetBrains/kotlin-web-site` commit [`a0c743f34a7408bb00adfbd40f390d728e17ba93`](https://github.com/JetBrains/kotlin-web-site/tree/a0c743f34a7408bb00adfbd40f390d728e17ba93)（リリースタグが無いため SHA で pin。各ページの取得時点は `## Notes` の Source 行）
+  - kotlinx.coroutines: `Kotlin/kotlinx.coroutines` commit [`7e0d1b3e9ca83652427ae00dda7d1673f058a743`](https://github.com/Kotlin/kotlinx.coroutines/tree/7e0d1b3e9ca83652427ae00dda7d1673f058a743)（サイトは master から生成され、タグ 1.11.0 の docs は古い構成のため。2026-12-10 時点の master は `8de702c`（docs のみ 5 commit、版は 1.11.0 のまま）で、`channels.md` の差分のみ反映し他の 13 件は 7e0d1b3 のまま。2026-12-23 時点の master `c4b492a719ab8e944c183cb7f00d8ba494fc2715` の差分は 1.12.0-rc01 の `nonCancellable` への書き換えのため未反映）
   - kotlinx.serialization: Writerside ソースが公開されていないため twin のみ。補助として GitHub ガイドをタグ [`v1.11.0`](https://github.com/Kotlin/kotlinx.serialization/tree/v1.11.0/docs) で保存していた（本文の元はこの v1.11.0 のまま。1.12.0 / 1.13.0 のリリースノートに記載された API の安定化・Protobuf の unknown fields・CBOR / Json の改善は本文に未反映）
-- 除外した版: kotlinx.serialization 1.12.0（例外ラップの破壊的挙動変更あり、1.13.0 で巻き戻し）
-- 未追従: `scripts/`（`install.md`・`ksp.md` 以外は Kotlin 2.4.21 / 2026-10-16 時点の記述）、`references/` の KSP 以外の「kotlin-web-site 0b10373」等の旧 pin を引用する Notes（ページ本文の再確認はしていない）、`references/releases/whatsnew24.md` `whatsnew2320.md` の Maven 例（当時の版のまま）
+- 除外した版: kotlinx.serialization 1.12.0（例外ラップの破壊的挙動変更あり、1.13.0 で巻き戻し）、Kotlin 2.5.20-Beta1、kotlinx.coroutines 1.12.0-rc01
+- 未追従: `references/` の KSP 以外の「kotlin-web-site 0b10373」等の旧 pin を引用する Notes（ページ本文の再確認はしていない）、`references/releases/whatsnew24.md` `whatsnew2320.md` の Maven 例（当時の版のまま）
 
 ## ディレクトリ構成
 
