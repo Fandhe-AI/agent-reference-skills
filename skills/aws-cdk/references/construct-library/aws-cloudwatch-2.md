@@ -180,11 +180,10 @@ const withDomain = cloudwatch.Space.fromSpaceAttributes(this, 'WithDomain', {
 - Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Part 2 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudwatch-readme.html
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 2 holds the source lines 1334-1501 (the "CloudWatch Omni" section).
-- Caution: `removalPolicy: RemovalPolicy.DESTROY` deletes the domain or space with the stack; as the source says, deleting a space deletes everything in it.
 - Distance: CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.
 
 ## Related
 
 - [construct-library](./README.md)
-- [Amazon CloudWatch Construct Library (part 1 of 2)](./aws-cloudwatch.md)
+- [Amazon CloudWatch Construct Library (part 1 of 2)](./aws-cloudwatch-1.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)

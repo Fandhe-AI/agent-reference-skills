@@ -566,6 +566,6 @@ For more information about groups, see the [CloudWatch Synthetics Groups documen
 ## Related
 
 - [construct-library](./README.md)
-- [Amazon CloudWatch Construct Library](./aws-cloudwatch.md)
+- [Amazon CloudWatch Construct Library](./aws-cloudwatch-1.md)
 - [AWS Lambda Construct Library (part 1 of 3)](./aws-lambda-1.md)
 - [The CloudFormation layer (L1 constructs)](../developing-cdk-applications/cfn-layer.md)
