@@ -118,8 +118,10 @@ npm run lint:editorconfig
 
 ### Docker で実行
 
+Adapted (not in the official docs): the volume option is quoted.
+
 ```sh
-docker run --rm --volume=$PWD:/check ghcr.io/editorconfig-checker/editorconfig-checker:4.1.0
+docker run --rm --volume="$PWD:/check" ghcr.io/editorconfig-checker/editorconfig-checker:4.1.0
 ```
 
 ### バージョン表示（editorconfig-checker）
@@ -148,6 +150,7 @@ editorconfig-checker -format github-actions
 - `-exclude` takes a single regular expression; combine patterns with `|` (`-exclude "vendor|testdata"`). Repeating `--exclude` is not shown in the README.
 - `-f` and `-format` both select the output format (`default`, `codeclimate`, `gcc`, `github-actions`).
 - The README gives the Docker image with the version tag `4.1.0`.
+- Adapted: the README writes `--volume=$PWD:/check` without quotes, which a POSIX shell splits when the path contains spaces.
 - `-fix` (written `--fix` in the README) fixes `trim_trailing_whitespace = true`, `end_of_line` and `insert_final_newline`. Since v4.1.0 it also adds or removes the BOM of UTF-8 files to match `charset` (`utf-8-bom` / `utf-8`), unless `-disable-charset` is given. The "Fixing files" section of the v4.1.0 README still says `charset` violations are check-only; the release notes ("honor charset when applying --fix", #647) and `internal/fix/fix.go` contradict it. Indentation, `indent_size` and `max_line_length` violations are check-only.
 - `-fix` rewrites files in place; run it on a committed working tree so changes can be reviewed.
 - `ec` is an alias provided by the npm wrapper (stated in its README); the v4.1.0 README of editorconfig-checker itself does not mention it.
