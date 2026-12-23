@@ -32,6 +32,7 @@ Box(
 - Assigned via `Modifier.graphicsLayer { renderEffect = ... }`.
 - Requires the compositing layer to rasterize offscreen; setting `renderEffect` implicitly forces this regardless of `CompositingStrategy`.
 - Package: `androidx.compose.ui.graphics`.
+- For a blur whose radius varies across the surface, use the progressive blur overloads in [Modifier.blur](./modifier-blur.md).
 
 ## Related
 

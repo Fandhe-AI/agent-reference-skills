@@ -88,10 +88,13 @@ class MorphPolygonShape(private val morph: Morph, private val percentage: Float)
 - `Morph` matches convex corners to convex corners and concave to concave between `start` and `end`, so morph quality depends on both polygons having a comparable structure.
 - `Path.asComposePath()` converts the returned `android.graphics.Path`-based path to a Compose `androidx.compose.ui.graphics.Path` for use with `DrawScope.drawPath` or a custom `Shape.createOutline`.
 - `MaterialShapes` (in `androidx.compose.material3`) ships 35+ predefined `RoundedPolygon` shapes (Cookie, Heart, Clover, etc.) built on this library for Material3 Expressive shape-morphing.
+- Compose Foundation 1.13.0 has its own `PolygonShape`, `CornerRounding`, and `MorphPolygonShape(start, end, progress)` in `androidx.compose.foundation.shape`. They are different APIs: the `MorphPolygonShape` class in the snippet above is user code, and the foundation `CornerRounding` is not `androidx.graphics.shapes.CornerRounding`.
 - Package: `androidx.graphics.shapes`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/foundation/foundation-android/1.13.1/foundation-android-1.13.1-sources.jar (`shape/PolygonShape.kt`, `shape/MorphPolygonShape.kt`, Compose Foundation 1.13.1, retrieved 2026-12-23); Compose Foundation note only.
 
 ## Related
 
 - [Shape](./shape.md)
 - [Path](./path.md)
 - [Modifier.clip](./modifier-clip.md)
+- [PolygonShape (foundation)](./polygon-shape.md)
