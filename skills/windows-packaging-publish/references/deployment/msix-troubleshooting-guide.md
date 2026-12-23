@@ -44,7 +44,8 @@ Servicing a package in use (`ERROR_PACKAGES_IN_USE`, `0x80073D02`):
 
 ## Notes
 
-- Source: https://learn.microsoft.com/en-us/windows/msix/msix-troubleshooting-guide
+- Source: https://learn.microsoft.com/en-us/windows/msix/msix-troubleshooting-guide (msix-docs `d0ff3bc`; fetched 2026-12-23).
+- The .NET 8 Desktop Runtime is not included with the Windows App SDK: for an app that targets .NET 8 and is not self-contained, install it from .NET downloads (https://dotnet.microsoft.com/download), or publish the app as self-contained.
 - The source page maps 0x80073CF3 to `ERROR_INSTALL_PACKAGE_DOWNGRADE` and 0x80073CF9 to `ERROR_INSTALL_PACKAGE_NOT_FOUND`; per winerror.h 0x80073CF3 is `ERROR_INSTALL_RESOLVE_DEPENDENCY_FAILED`, downgrade is 0x80073D06 `ERROR_INSTALL_PACKAGE_DOWNGRADE`, and 0x80073CF9 is `ERROR_INSTALL_FAILED`.
 - The source page's filter example `Where-Object {$_.EventId -eq 404}` is not reproduced: event records returned by `Get-AppxLog` expose the event number as `Id`, not `EventId`; filter with `Where-Object { $_.Id -eq 404 }`.
 - Installing from a UNC network share is a common cause of misleading 0x80073CF0 / 0x80070002 errors; copy the package locally first.
