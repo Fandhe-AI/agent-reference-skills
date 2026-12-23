@@ -111,6 +111,8 @@ echo "deno task --eval commitlint --edit \"\$1\"" > .husky/commit-msg
 
 On Windows, the hook file is written with Node instead of `echo`.
 
+Adapted (not in the official docs): every `node -e` command below writes double quotes around the hook argument as `\x22`, and the deno block uses `npm:husky`.
+
 #### npm
 
 ```sh

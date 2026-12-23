@@ -76,3 +76,7 @@ echo "npm run commitlint \"\${1}\"" > .husky/commit-msg
   }
 }
 ```
+
+## Notes
+
+- Adapted in the commit-msg hook commands: docs/guides/local-setup.md (v21.3.0) leaves `$1` / `${1}` unquoted in the generated `commit-msg` file, which splits a path that contains spaces. The Windows command writes the quotes as `\x22`.

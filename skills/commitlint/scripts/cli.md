@@ -111,3 +111,7 @@ npx commitlint --from HEAD~5 --to HEAD --git-log-args "--first-parent"
 ```sh
 npx commitlint --from main --to HEAD --path packages/a
 ```
+
+## Notes
+
+- Adapted in the Git hook command: the argument is written as `"$1"` so that a commit message file path that contains spaces is passed as one argument.
