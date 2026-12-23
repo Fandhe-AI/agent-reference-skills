@@ -150,6 +150,7 @@ fmt.Println("created schedule", scheduleID)
 
 ## Notes
 
+- Requires Go 1.22 or newer (the `"POST /enqueue"` method patterns need it)
 - qstash-go is marked **experimental**: its API may change between versions
 - Fail at startup when either signing key is empty: with an empty key a forged signature could pass the check
 - `/process` is public, so verify before parsing, and pass the raw body bytes exactly as received. `http.MaxBytesReader` caps the body (64 KiB in the example) because it is read before verification

@@ -229,6 +229,7 @@ cargo lambda deploy --env-file .env --enable-function-url
 - No connection pool is needed: `ConnectionManager` multiplexes commands over one connection and cloning it is cheap. Blocking commands such as `BLPOP` or `SUBSCRIBE` need their own connection (`bb8` feature or a dedicated one)
 - When the connection drops, the command that finds it broken fails and the manager reconnects for later ones. Retry only commands that are safe to run twice (a retried `INCR` can count twice)
 - The example trusts `Fly-Client-IP` only when `FLY_APP_NAME` is set; elsewhere it uses the socket peer address. Behind another proxy, read the header that proxy sets, only when requests can reach the app through that proxy alone
+- Lambda prerequisites: Rust, cargo-lambda, and AWS credentials configured for the AWS CLI
 - Lambda: the connection is opened once per execution environment; each concurrent environment holds one connection
 - `cargo lambda deploy --enable-function-url` creates a **public** function URL
 - On Cloudflare Workers use the REST API instead (see Rust on Cloudflare Workers)

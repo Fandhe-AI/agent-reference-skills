@@ -258,6 +258,7 @@ box.delete()
 
 - The SDKs read the API key from `UPSTASH_BOX_API_KEY` (console: **Box > Settings > Box API Keys**)
 - A box without a harness runs commands and code and has files, git, and snapshots; add `agent` with a harness, model, and provider key to run an agent
+- Typed agent output needs the schema library: `npm install zod` (TypeScript) or `pip install pydantic` (Python)
 - Import Zod from `zod/v3`: the SDK's types do not accept Zod 4 schemas yet
 - `run.cost` carries token counts and the price of a run
 - Pushing and opening a pull request need a GitHub token on the box

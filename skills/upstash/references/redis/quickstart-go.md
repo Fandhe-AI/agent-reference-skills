@@ -263,6 +263,7 @@ func main() {
 ## Notes
 
 - A `redis.Client` is a connection pool safe for concurrent use; pool tuning is on the Connect a TCP Client page
+- Lambda prerequisites: Go 1.26 or newer, and the AWS SAM CLI with AWS credentials configured
 - Lambda: `init` runs once per execution environment, so only the cold start pays the TCP and TLS handshake. With thousands of concurrent instances, check the plan's connection limit or use the REST API
 - Lambda packaging: the `go1.x` runtime is retired; ship a binary named `bootstrap` on `provided.al2023`. The docs deploy with AWS SAM (`BuildMethod: go1.x`) and pass the connection string as a `NoEcho: true` parameter
 - The docs' SAM template sets the function URL to `AuthType: NONE`, which makes it public (the template is not copied here). Use `AWS_IAM` for functions that shouldn't be public, and Secrets Manager to rotate the connection string without redeploying
