@@ -58,6 +58,12 @@ https://sqladmin.googleapis.com/v1/projects/PROJECT_ID/instances/REPLICA_NAME/st
 | MySQL 8.4 | Any 8.4 release | Same major; the minor version can't be chosen, so the source must run the same or an earlier 8.4 minor version |
 | MySQL 5.6, 9.7 | — | Not supported |
 
+### Before you begin
+
+- The external server must meet the requirements for replication (Set up the external server for replication: https://docs.cloud.google.com/sql/docs/mysql/replication/configure-replication-from-external#set_up_the_external_server_for_replication).
+- Create a replication user account on the external server if there isn't one; its user name and password are needed for the source representation instance.
+- The user that runs the backup (`--user=USERNAME`) must have the `BACKUP_ADMIN` privilege on the source database.
+
 ### Procedure
 
 1. Back up (full backup only) and prepare, then upload to Cloud Storage.
